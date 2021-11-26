@@ -2,19 +2,118 @@
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <h3 class="page-title text-uppercase">
-                <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+                <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                        class="mdi mdi-keyboard-backspace"></i></button>
                 {{"busi-proc-criteria-config_title" | translate}}
             </h3>
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-major_handling' | translate}}</a></li>
-                <li class="breadcrumb-item" title="{{'busi-proc-criteria-mng_title' | translate}}" aria-current="page"><a routerLink="/major-handling/criteria-management">{{'busi-proc-criteria-mng_title' | translate}}</a></li>
-                <li class="breadcrumb-item breadcrumb-overflow active">{{'busi-proc-criteria-config_title' | translate}}</li>
+                <li class="breadcrumb-item"><a href="javascript:;"
+                        class="cursor-disabled">{{'sidebar-menu-major_handling' | translate}}</a></li>
+                <li class="breadcrumb-item" title="{{'busi-proc-criteria-mng_title' | translate}}" aria-current="page">
+                    <a routerLink="/major-handling/criteria-management">{{'busi-proc-criteria-mng_title' |
+                        translate}}</a>
+                </li>
+                <li class="breadcrumb-item breadcrumb-overflow active">{{'busi-proc-criteria-config_title' | translate}}
+                </li>
             </ol>
         </nav>
     </div>
-    <!-- <div class="card full-height">
-        
-    </div> -->
+    <app-header [data]="admstrProcedData"></app-header>
+
+    <div class="row">
+        <div class="col-5 p-1 stretch-card">
+            <div class="w-100">
+                <div class="card full-height">
+                    <div class="card-body">
+                        <div class="title-header mb-2">
+                            <span class="title">{{'busi-proc-criteria-general-title' | translate}}</span>
+                        </div>
+                        <p-treeTable [scrollable]="true" [value]="treeCriterias"
+                            [loading]="isLoadingLeft"
+                            [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
+                            selectionMode="checkbox" [(selection)]="selectedCriterias"
+                            styleClass="p-treetable-sm" [scrollable]="true"
+                            scrollHeight="calc(100vh - 17rem)">
+                            <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                                <tr>
+                                    <td style="width: 90% !important">
+                                        <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>{{rowData.name}}
+                                    </td>
+                                    <td class="text-center">
+                                        <p-treeTableCheckbox [value]="rowNode" (click)="chooseNodeLeft(rowNode)"></p-treeTableCheckbox>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="emptymessage">
+                                <tr>
+                                    <td><i class="not-found-content">{{'global_not-found' | translate}}</i></td>
+                                </tr>
+                            </ng-template>
+                        </p-treeTable>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-2 p-1 stretch-card">
+            <div class="w-100 text-center text align-self-center">
+                <div class="mt-2">
+                    <button type="button" title="{{'busi-proc-criteria-move_selection' | translate}}" [disabled]="selectedCriterias.length == 0" class="btn btn-light direction shadow-sm bg-white rounded hover" (click)="toLeft()">
+                        <span class="btn-icon mdi mdi-chevron-right font-weight-bold"></span></button>
+                </div>
+                <div class="mt-2">
+                    <button type="button" title="{{'busi-proc-criteria-move_all' | translate}}" [disabled]="treeCriterias.length == 0" class="btn btn-light direction shadow-sm bg-white rounded" (click)="toLeftAll()">
+                        <span class="btn-icon mdi mdi-chevron-double-right font-weight-bold"></span></button>
+                </div>
+                <div class="mt-2">
+                    <button type="button" title="{{'busi-proc-criteria-move_selection' | translate}}" [disabled]="selectedAdmstrProcedCriterias.length == 0" class="btn btn-light direction shadow-sm bg-white rounded" (click)="toRight()">
+                        <span class="btn-icon mdi mdi-chevron-left font-weight-bold"></span></button>
+                </div>
+                <div class="mt-2">
+                    <button type="button" title="{{'busi-proc-criteria-move_all' | translate}}" [disabled]="treeAdmstrProcedCriteria.length == 0" class="btn btn-light direction shadow-sm bg-white rounded" (click)="toRightAll()">
+                        <span class="btn-icon mdi mdi-chevron-double-left font-weight-bold"></span></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-5 p-1 stretch-card">
+            <div class="w-100">
+                <div class="card full-height">
+                    <div class="card-body">
+                        <div class="title-header mb-2">
+                            <span class="title">{{'busi-proc-criteria-title' | translate}}</span>
+                            <span *ngIf="isChoosingAll" class="spinner-border spinner-border-sm text-primary mt-2"></span><br>
+                            <span class="sub-title">{{admstrProcedName}}</span>
+                        </div>
+                        <p-treeTable [scrollable]="true" [value]="treeAdmstrProcedCriteria"
+                            [loading]="isLoadingRight"
+                            [resizableColumns]="true" [autoLayout]="true"
+                            columnResizeMode="expand" 
+                            selectionMode="checkbox" [(selection)]="selectedAdmstrProcedCriterias"
+                            styleClass="p-treetable-sm"
+                            [scrollable]="true" scrollHeight="calc(100vh - 18rem)">
+                            <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                                <tr>
+                                    <td style="width: 90% !important">
+                                        <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>{{rowData.name}}
+                                    </td>
+                                    <td class="text-center">
+                                        <p-treeTableCheckbox [value]="rowNode" (click)="chooseNodeRight(rowNode)"></p-treeTableCheckbox>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="emptymessage">
+                                <tr>
+                                    <td><i class="not-found-content">{{'global_not-found' | translate}}</i></td>
+                                </tr>
+                            </ng-template>
+                        </p-treeTable>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
 </div>

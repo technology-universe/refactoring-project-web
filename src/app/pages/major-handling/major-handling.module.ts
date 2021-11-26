@@ -4,14 +4,42 @@ import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
 import { MajorHandlingRoutingModule } from './major-handling-routing.module';
 import { MajorHandlingComponent } from './major-handling.component';
+import { ProcessStepperComponent } from './reused/process-stepper/process-stepper.component';
+import { DocsStatusComponent } from './reused/docs-status/docs-status.component';
+import { StatusDocIdComponent } from './reused/status-doc-id/status-doc.component';
+import { GraphDocComponent } from './reused/graph-doc/graph-doc.component';
+import { SearchBoxDocumentComponent } from './reused/search-box/search-box.component';
+import { StatusDocumentComponent } from './reused/status-document/status-document.component';
+import { NgxGraphModule } from '@swimlane/ngx-graph';
+import { NgxChartsModule } from '@swimlane/ngx-charts';
+import { FormatDatePipe } from './shared/services/format-date.pipe';
 
 @NgModule({
-  declarations: [MajorHandlingComponent],
+  declarations: [MajorHandlingComponent, 
+    ProcessStepperComponent, 
+    DocsStatusComponent,
+    StatusDocIdComponent,
+    GraphDocComponent,
+    SearchBoxDocumentComponent,
+    StatusDocumentComponent,
+    FormatDatePipe,
+  ],
   imports: [
     CommonModule,
     MajorHandlingRoutingModule,
     SharedModule,
-    ReusedModule
+    ReusedModule,
+    NgxChartsModule,
+    NgxGraphModule,
+  ],
+  exports: [
+    ProcessStepperComponent,
+    DocsStatusComponent,
+    StatusDocIdComponent,
+    GraphDocComponent,
+    SearchBoxDocumentComponent,
+    StatusDocumentComponent,
+    FormatDatePipe
   ]
 })
 export class MajorHandlingModule { }

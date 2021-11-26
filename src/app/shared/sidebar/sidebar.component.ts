@@ -161,7 +161,8 @@ export class SidebarComponent implements OnInit {
         this.toast.error(result.message);
       }
     }, error => {
-      this.toast.error(error.statusText);
+      if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
     })
     CacheAll.deleteCookie(CacheConst.USER_TOKEN);
     CacheAll.deleteCookie(CacheConst.USER_ID);
@@ -249,22 +250,6 @@ export class SidebarComponent implements OnInit {
           }
         ]
       }, {
-        name: "Xử lý nghiệp vụ", //"sidebar-menu-major_handling",
-        routerLink: "/major-handling",
-        icon: "mdi-checkbox-multiple-marked-outline",
-        isExpand: false,
-        isAdmin: false,
-        child: [{
-          name: "Quản lý quy trình",
-          routerLink: "/major-handling/process-management",
-        }, {
-          name: "Quản lý hồ sơ",
-          routerLink: "/major-handling/document-management",
-        }, {
-          name: "Tiêu chí thẩm định",
-          routerLink: "/major-handling/criteria-management",
-        }]
-      }, {
         name: "Quản lý dữ liệu",
         routerLink: "/data-management",
         icon: "mdi-layers-outline",
@@ -299,7 +284,7 @@ export class SidebarComponent implements OnInit {
           routerLink: "/zoning-management/planning-results",
         }]
       }, {
-        name: this.translate.instant("sidebar-menu-indicators"),
+        name: "Quản lý chỉ tiêu",
         routerLink: "/indicators",
         icon: "mdi-gauge",
         isExpand: false,
@@ -320,8 +305,43 @@ export class SidebarComponent implements OnInit {
           {
             name: this.translate.instant("sidebar-menu-indicators_year"),
             routerLink: "/indicators/year",
+          },
+          {
+            name: this.translate.instant("sidebar-menu-indicators_icon"),
+            routerLink: "/indicators/icon",
           }
         ]
+      }, {
+        name: "Xử lý nghiệp vụ", //"sidebar-menu-major_handling",
+        routerLink: "/major-handling",
+        icon: "mdi-checkbox-multiple-marked-outline",
+        isExpand: false,
+        isAdmin: false,
+        child: [{
+          name: "Quản lý quy trình",
+          routerLink: "/major-handling/process-management",
+        }, {
+          name: "Tiêu chí thẩm định",
+          routerLink: "/major-handling/criteria-management",
+        }, {
+          name: "Quản lý hồ sơ",
+          routerLink: "/major-handling/document-management",
+        }, {
+          name: "Phân công thụ lý hồ sơ",
+          routerLink: "/major-handling/doc-assign",
+        }, {
+          name: "Thụ lý hồ sơ",
+          routerLink: "/major-handling/doc-handle",
+        }, {
+          name: "Lãnh Đạo Phòng kiểm tra",
+          routerLink: "/major-handling/doc-check",
+        }, {
+          name: "Ban Giám Đốc phê duyệt",
+          routerLink: "/major-handling/doc-approve",
+        }, {
+          name: "Chuyển trả hồ sơ",
+          routerLink: "/major-handling/doc-return",
+        }]
       }, {
         name: "Báo cáo thống kê",
         routerLink: "/statistic",

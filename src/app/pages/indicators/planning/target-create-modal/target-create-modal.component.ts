@@ -22,6 +22,7 @@ import { UnitModel } from '../../../category/shared/models/unit.model';
 import { UnitService } from '../../../category/shared/services/unit.service';
 import { IconModel } from '../../shared/models/icon.model';
 import { IconService } from '../../shared/services/icon.service';
+import { ReportModel } from '../../shared/models/report.model';
 
 @Component({
 	selector: 'app-target-create-modal',
@@ -38,9 +39,8 @@ export class TargetCreateModalComponent implements OnInit {
 
 	targetId: string;
 	planId: string;
-	reportId: string;
-	report: string;
-
+	report: ReportModel;
+	
 	isCreatePage: boolean;
 	actionFormGroup: FormGroup;
 	targetDetail: TargetModel;
@@ -63,7 +63,7 @@ export class TargetCreateModalComponent implements OnInit {
 	file: File;
 	isUpload: boolean;
 
-	constructor(public service: TargetService
+	constructor(public targetService: TargetService
 		, private planTargetService: PlanTargetService
 		, private unitService: UnitService
 		, private iconService: IconService
@@ -168,7 +168,7 @@ export class TargetCreateModalComponent implements OnInit {
 
 	async loadIcon() {
 		try {
-			const result = <ApiReturnModel>await this.iconService.search("2", this.reportId ? this.reportId : "description", "asc", "", "").toPromise();
+			const result = <ApiReturnModel>await this.iconService.search("2", this.report.reportId ? this.report.reportId : "description", "asc", "", "").toPromise();
 			if (result.code == 0) {
 				this.icons = result.data.filter(x => x.show == "1");
 			} else {
@@ -181,7 +181,7 @@ export class TargetCreateModalComponent implements OnInit {
 
 	async loadData() {
 		try {
-			const result = <ApiReturnModel>await this.service.getDetail(this.targetId).toPromise();
+			const result = <ApiReturnModel>await this.targetService.getDetail(this.targetId).toPromise();
 			if (result.code == 0) {
 				this.targetDetail = result.data;
 
@@ -199,10 +199,9 @@ export class TargetCreateModalComponent implements OnInit {
 					"amountForecast": this.targetDetail.amountForecast,
 
 					"iconId": this.targetDetail.iconId ? this.targetDetail.iconId : null,
-					"iconImage": this.targetDetail.iconId ? this.targetDetail.iconDescription : null,
+					"iconImage": this.targetDetail.icon ? this.targetDetail.icon.description : null,
 					"parentId": this.targetDetail.parentId ? this.targetDetail.parentId : null,
-					//"parentText": this.targetDetail.parent == null ? "" : this.targetDetail.parent.name,
-					"parentText": this.targetDetail.parentId ? this.targetDetail.parentName : "",
+					"parentText": this.targetDetail.parent ? this.targetDetail.parent.name : "",
 					"planId": this.targetDetail.planId
 				});
 
@@ -230,7 +229,7 @@ export class TargetCreateModalComponent implements OnInit {
 		data.valueUnitId = data.valueUnitId == '' ? null : data.valueUnitId;
 		data.amountUnitId = data.amountUnitId == '' ? null : data.amountUnitId;
 		data.planId = this.planId;
-		data.type = "1";
+		data.type = "2";
 
 		if (!data.name || data.name == '') {
 			this.toast.error("Tên chỉ tiêu là bắt buộc. Có độ dài từ 1 đến 1024 ký tự!");
@@ -246,7 +245,7 @@ export class TargetCreateModalComponent implements OnInit {
 		if(this.isUpload) {
 			const reqIconData = {
 				"type": "2",
-				"reportId": this.reportId,
+				"reportId": this.report.reportId,
 				"description": data.name,
 				"fileName": this.file.name,
 				"fileContentType": this.file.type,
@@ -267,8 +266,7 @@ export class TargetCreateModalComponent implements OnInit {
 			// Tạo mới
 			try {
 				const reqPlanTargetData = {
-					"reportId": this.reportId,
-					"report": this.report,
+					"reportId": this.report.reportId,
 					"type": data.type,
 					"name": data.name,
 					"description": data.description,
@@ -298,7 +296,7 @@ export class TargetCreateModalComponent implements OnInit {
 						"planId": this.planId
 					}
 
-					this.service.create(reqObjectData).subscribe(rs => {
+					this.targetService.create(reqObjectData).subscribe(rs => {
 						let result = rs as ApiReturnModel;
 						if (result.code == 0) {
 							this.toast.success(this.translate.instant("create-success"));
@@ -321,7 +319,7 @@ export class TargetCreateModalComponent implements OnInit {
 			try {
 				data.planTargetId = null;
 
-				this.service.update(data).subscribe(rs => {
+				this.targetService.update(data).subscribe(rs => {
 					let result = rs as ApiReturnModel;
 					if (result.code == 0) {
 						this.toast.success(this.translate.instant("update-success"));
@@ -340,8 +338,7 @@ export class TargetCreateModalComponent implements OnInit {
 	}
 
 
-
-
+	
 	json2TreeNode(jsonNode: any): TreeNode {
 		let newNode: TreeNode = {
 			leaf: jsonNode.childCount == 0,
@@ -358,7 +355,7 @@ export class TargetCreateModalComponent implements OnInit {
 
 	loadNodes() {
 		try {
-			this.service.getByPlanId(this.planId, '').subscribe(rs => {
+			this.targetService.search("", "", "", "", this.planId).subscribe(rs => {
 				let result = rs as ApiReturnModel;
 				if (result.code == 0) {
 					this.targets = result.data;

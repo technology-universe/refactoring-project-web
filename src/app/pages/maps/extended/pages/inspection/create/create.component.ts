@@ -10,6 +10,8 @@ import { SelectboxWSearchComponent } from '@reused/selectbox-w-search/selectbox-
 import { ExtendedManagementService } from '../../../shared/services/extended-management.service';
 import { FormComponent } from './form/form.component';
 import { ActivatedRoute, Router, NavigationEnd } from "@angular/router";
+import { TranslateService } from '@ngx-translate/core';
+
 @Component({
   selector: 'app-create',
   templateUrl: './create.component.html',
@@ -37,7 +39,7 @@ export class CreateComponent implements OnInit {
   public iscreateByCode: boolean = false;
   public isCreatePage: boolean = true;
   constructor(public authService: AuthService, readonly mapService: MapService, public layerListService: LayerListService, private toast: ToastrService,
-    private extMgntService: ExtendedManagementService, private router: Router, private activatedRoute: ActivatedRoute) {
+    private extMgntService: ExtendedManagementService, private router: Router, private activatedRoute: ActivatedRoute, public translate: TranslateService) {
     this.activatedRoute.paramMap.subscribe(data => {
       this.codeEnt = data.get("code");
       this.idExtendLayer = data.get("id");
@@ -75,7 +77,8 @@ export class CreateComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -92,7 +95,8 @@ export class CreateComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -117,7 +121,8 @@ export class CreateComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -134,7 +139,8 @@ export class CreateComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -180,9 +186,9 @@ export class CreateComponent implements OnInit {
   }
 
   back() {
-    if(this.iscreateByCode) this.router.navigate(["data-management/extended/Inspection/detail", this.codeEnt]);
-    else if (this.isCreatePage) this.router.navigate(["data-management/extended/Inspection"]);
-    else this.router.navigate(["data-management/extended/Inspection/detail", this.extendInfoData.code],
+    if(this.iscreateByCode) this.router.navigate([`data-management/extended/${this.selectionExtendedLayer.code}/detail`, this.codeEnt]);
+    else if (this.isCreatePage) this.router.navigate([`data-management/extended/${this.selectionExtendedLayer.code}`]);
+    else this.router.navigate([`data-management/extended/${this.selectionExtendedLayer.code}/detail`, this.extendInfoData.code],
       { queryParams: {id: this.extendInfoData.id}});
   }
   //#endregion

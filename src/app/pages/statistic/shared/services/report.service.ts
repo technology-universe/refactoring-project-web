@@ -16,6 +16,7 @@ import { jsPDF } from 'jspdf';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { statisticPBCert, statisticPBDoc } from '../sharemodles/models';
 import * as moment from 'moment';
+import { LayerConstant } from '@app/core/constant/api-main/Layer_Constant';
 
 
 @Injectable()
@@ -25,11 +26,11 @@ export class ReportService {
 
     sortBy = 'asdasdas';
 
-    private dataTable = new BehaviorSubject<any>('');
-    dataTableOb = this.dataTable.asObservable();
+    // private dataTable = new BehaviorSubject<any>('');
+    // dataTableOb = this.dataTable.asObservable();
 
-    private statistic = new BehaviorSubject<any>('');
-    statisticOb = this.statistic.asObservable();
+    // private statistic = new BehaviorSubject<any>('');
+    // statisticOb = this.statistic.asObservable();
 
     // private refesStatistic = new BehaviorSubject<any>('');
     // refesStatisticObservable = this.refesStatistic.asObservable();
@@ -44,13 +45,13 @@ export class ReportService {
     }
 
 
-    shreData(data) {
-        this.dataTable.next(data);
-    }
+    // shreData(data) {
+    //     this.dataTable.next(data);
+    // }
 
-    shreStatistic(statistic) {
-        this.statistic.next(statistic);
-    }
+    // shreStatistic(statistic) {
+    //     this.statistic.next(statistic);
+    // }
 
     // sharerefesStatistic(data) {
     //     this.refesStatistic.next(data);
@@ -59,7 +60,9 @@ export class ReportService {
     // systemApiUrl = environment.SYSTEM_API_URL;
     mainApiUrl = environment.MAIN_API_URL;
     reportAPI = environment.REPORT_API_URL;
+    systemApiUrl = environment.SYSTEM_API_URL;
 
+    
     getListDepartment(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
@@ -167,7 +170,15 @@ export class ReportService {
 
         return this.http.post(url, data, { headers: headers });
     }
-
+    getList(searchKey:string){
+        const headers = new HttpHeaders({
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + this.token
+        });
+        
+        const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_ALL).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA,FMITDE");
+        return this.http.get(url, {headers: headers});
+      }
     saveReportCtrol(data: any) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
@@ -472,11 +483,12 @@ export class ReportService {
         return _url
     }
     checkDataCallApiRecordPBDoc(data,code) {
+        // debugger
         var url = "";
-        if(data.departmentCode != 'all'){
+        if(data.departmentCode != null){
             url = `departmentCode=${data.departmentCode}`;
         }
-        if(data.admstrProcedCode != 'all'){
+        if(data.admstrProcedCode != null){
             url = url +`&admstrProcedCode=${data.admstrProcedCode}`;
         }
         if (data.criteriaCode != null) {
@@ -488,10 +500,10 @@ export class ReportService {
     checkDataCallApiRecordPBCert(data,code) {
         // debugger
         var url = "";
-        if(data.departmentCode != 'all'){
+        if(data.departmentCode != null){
             url = `departmentCode=${data.departmentCode}`;
         }
-        if(data.objClassCode != 'all'){
+        if(data.objClassCode != null){
             url = url+ `&objClassCode=${data.objClassCode}`;
         }
         if(data.objClassSubCode != null){

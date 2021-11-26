@@ -4,7 +4,6 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { TranslateService } from '@ngx-translate/core';
-import { Location } from '@angular/common';
 import { environment } from '@env/environment';
 import { Constant } from '@app/core/constant/api-main/Constant';
 
@@ -13,6 +12,7 @@ import { IconService } from '../shared/services/icon.service';
 import { IconCreateModalComponent } from './icon-create-modal/icon-create-modal.component';
 import { ReportModel } from '../shared/models/report.model';
 import { ReportService } from '../shared/services/report.service';
+import { IconSelectModalComponent } from './icon-select-modal/icon-select-modal.component';
 
 @Component({
 	selector: 'app-icon',
@@ -27,7 +27,7 @@ export class IconComponent implements OnInit {
 	reports: ReportModel[] = [];
 
 	type: string ="";
-	reportId = "";
+	reportId: string = "";
 	searchKey: string = "";
 	sortBy: string = "createdAt";
 	sortOrder: string = "asc";
@@ -44,14 +44,12 @@ export class IconComponent implements OnInit {
 	isLoading: boolean;
 
 	@ViewChild(IconCreateModalComponent) private iconCreateModalComponent: IconCreateModalComponent
+	@ViewChild(IconSelectModalComponent) private iconSelectModalComponent: IconSelectModalComponent
 
-	constructor(private iconService: IconService,
-		private reportService: ReportService
+	constructor(private iconService: IconService
+		, private reportService: ReportService
 
-		, private location: Location
-		, private router: Router
 		, public toast: ToastrService
-		, private routerService: Router
 		, public translate: TranslateService) { }
 
 	ngOnInit(): void {
@@ -63,10 +61,23 @@ export class IconComponent implements OnInit {
 			this.closeIconModal();
 		})
 
+		this.iconSelectModalComponent.passEntry.subscribe(() => {
+			this.closeReportModal();
+		})
 	}
 
 	changeTab($event) {
 		this.active = $event.nextId;
+	}
+
+	onTypeChange(id: string) {
+		this.type = id;
+		this.loadIcon();
+	}
+
+	onReportIdChange(id: string) {
+		this.reportId = id;
+		this.loadIcon();
 	}
 
 	loadData() {
@@ -159,16 +170,13 @@ export class IconComponent implements OnInit {
 	}
 
 	editReport(id: string) {
+		this.iconSelectModalComponent.report = this.reports.find(x => x.id == id);
 		
+		this.iconSelectModalComponent.loadIcon();
+		this.iconSelectModalComponent.open();
 	}
 
-	onTypeChange(id: string) {
-		this.type = id;
-		this.loadIcon();
-	}
-
-	onReportIdChange(id: string) {
-		this.reportId = id;
-		this.loadIcon();
+	closeReportModal() {
+		this.loadReport();
 	}
 }

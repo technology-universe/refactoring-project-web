@@ -93,7 +93,7 @@
                 </div>
                 <div class="col-lg-2 col-md-1" style="text-align: right;">
                     <button *ngIf="isUpload" type="button" class="btn btn-danger p-2 ml-1" style="padding: 0.7rem !important" (click)="onFileDelete()"><i class="mdi mdi-delete"></i></button>
-                    <input type="file" class="form-control mb-2 custom-file-input" #fileInput (change)="onFileSelected($event)" (click)="onFileClick($event);" style="display: none;">
+                    <input type="file" class="form-control mb-2 custom-file-input" #fileInput (change)="onFileSelected($event)" (click)="onFileClick($event);" style="display: none;" accept="image/*">
                     <button *ngIf="!isUpload" type="button" class="btn btn-success p-2" style="padding: 0.7rem !important" (click)="fileInput.click();"><i class="mdi mdi-upload"></i></button>
                 </div>
             </div>
@@ -137,7 +137,7 @@
                 </div>
             </div>
 
-            <ng-container *ngIf="report == '2'" >
+            <ng-container *ngIf="report.reportType == '2'" >
 
             <div class="row ml-2">
                 <label style="height: 0px !important;" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></label>

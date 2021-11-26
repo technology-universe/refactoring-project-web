@@ -7,7 +7,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PopupExtendComponent } from './popup-extend/popup-extend.component';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { FieldsService } from '@core/services/fields/fields.service';
-import { LayerFieldsModel, LayerEditorModel, LayerListModel, PopupDataModel } from '@shared/models/layerlist.model';
+import { LayerFieldsModel, LayerEditorModel, LayerListModel, PopupDataModel, ChildTableModel } from '@shared/models/layerlist.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { PopupConfig } from '@reused/shared/config/popup.config';
@@ -16,6 +16,7 @@ import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
+import { LinkTableMngComponent } from './link-table-mng/link-table-mng.component';
 
 @Component({
   selector: 'popup-data',
@@ -45,6 +46,7 @@ export class PopupDataComponent implements OnInit {
   _permissionDeleteType: PermissionType = PermissionType.delete;
   listLayers: LayerListModel[] = [];
   currentLayer: LayerListModel;
+  linkTable: ChildTableModel[] = [];
   //popup
   _data: any = {};
   _title: string = "";
@@ -54,8 +56,8 @@ export class PopupDataComponent implements OnInit {
   _layerSubCode: string = "";
   _basicInforFields: string[] = PopupConfig.basicInforFields;
   _notShowingFields: string[] = PopupConfig.notShowingFields;
-  _basicInforData: object;
-  _detailInforData: object;
+  _basicInforData: object = {};
+  _detailInforData: object = {};
   
   _isShowBasicInfor: boolean = true;
   _isShowDetailInfor: boolean = true;
@@ -73,6 +75,8 @@ export class PopupDataComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
+  //link mng
+  @ViewChild(LinkTableMngComponent) _linkTableModal: LinkTableMngComponent;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   content: string = "";
@@ -91,21 +95,19 @@ export class PopupDataComponent implements OnInit {
 
     if (!PopupConfig.position.includes(this.position)) this.position = 'top-left';
   }
-
+  //#region getLayer and check perm
   loadData(){
     try {
       this.layerListService.getList("").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];
-          // for (let layer of this.listLayers) {
-          //   if (!this.checkPermission(layer, this._permissionType)) this.listLayers = Basic.removeObj(this.listLayers, layer);
-          // }
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -121,6 +123,7 @@ export class PopupDataComponent implements OnInit {
   checkPermission(objClass: LayerListModel, type: PermissionType){
     return this.userPermService.checkPermission(objClass, type)
   }
+  //#endregion
 
   //#region sort original when show data
 
@@ -137,10 +140,8 @@ export class PopupDataComponent implements OnInit {
   }
   
   //#endregion
-  // hướng phân quyền
-  // get list objclass
-  // lọc ra theo Code và SubCode -> lấy objClass hiện tại
-  // thực hiện phân quyền 
+
+  //#region open & close popup
   open(title: string, data: object, code: string, subCode: string){
     this._popupExtend.close();
     this.isHiddenPopup = false;
@@ -156,6 +157,15 @@ export class PopupDataComponent implements OnInit {
     this.getLayerFields(this._layerCode, this._layerSubCode);
 
     this.currentLayer = this.getCurrentLayerForPopup(this._layerCode, this._layerSubCode);
+    this.linkTable = [];
+    if (Basic.checkValidJSONString(this.currentLayer.extra)) {
+      let extraData = JSON.parse(this.currentLayer.extra)
+      if (extraData.childs) {
+        for (let item of extraData.childs) {
+          this.linkTable.push(this.processAndRenderColorAndIcon(item))
+        }
+      }
+    }
   }
 
   close(){
@@ -164,7 +174,29 @@ export class PopupDataComponent implements OnInit {
     this._popupExtend.close();
     this.onClose.emit();
   }
+  
+  openInfoModal(title: string, data: any){
+    this._popupExtend.open(title, data);
+  }
 
+  toggleBasicInfor(){
+    this._isShowBasicInfor = !this._isShowBasicInfor;
+  }
+
+  toggleDetailInfor(){
+    this._isShowDetailInfor = !this._isShowDetailInfor;
+  }
+
+  tooglePopupSize(){
+    this._isMinimizePopup = !this._isMinimizePopup;
+  }
+
+  headerClick(){
+    if (this._isMinimizePopup) this._isMinimizePopup = !this._isMinimizePopup;
+  }
+  //#endregion
+
+  //#region Format to show data
   getLayerFields(layerCode, layerSubCode){
     try {
       this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
@@ -176,7 +208,8 @@ export class PopupDataComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -184,45 +217,66 @@ export class PopupDataComponent implements OnInit {
   }
 
   checkNotSharingFields(layerFields: LayerFieldsModel[]) {
-     //create basic data and detail data
-     this._basicInforData = Basic.sortObjectByArray(this._data, this._basicInforFields);
-     this._detailInforData = Basic.diffenceBetweenObjects(this._data, this._basicInforData);
-    //format data to accept null layerfields
-    for (const [key, value] of Object.entries(this._basicInforData)) {
-      this._basicInforData[key] = {
-        value: value,
-        name: key
-      }
-      for (let field of layerFields){ 
-        if (key.toLowerCase() == field.code.toLowerCase()) {
-          this._basicInforData[key] = {
-            value: value,
-            name: field.name,
-            seqNumber: field.seqNum,
-            dataType: field.dataType
-          }
+    //showing all layerfields & check basic || detail data
+    this._basicInforData = [];
+    this._detailInforData = [];
+    for (let field of layerFields){
+      if (this._basicInforFields.includes(field.code.toLowerCase())) {
+        this._basicInforData[Basic.lowercaseFirstLetter(field.code)] = {
+          value: this._data[Basic.lowercaseFirstLetter(field.code)],
+          name: field.name,
+          seqNumber: field.seqNum,
+          dataType: field.dataType
         }
-        if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP")  delete this._basicInforData[key];
+        if (field.allowShare === 0 && this._currentRole === "LGSP") delete this._basicInforData[Basic.lowercaseFirstLetter(field.code)];
+      }
+      else {
+        this._detailInforData[Basic.lowercaseFirstLetter(field.code)] = {
+          value: this._data[Basic.lowercaseFirstLetter(field.code)],
+          name: field.name,
+          seqNumber: field.seqNum,
+          dataType: field.dataType
+        }
+        if (field.allowShare === 0 && this._currentRole === "LGSP") delete this._detailInforData[Basic.lowercaseFirstLetter(field.code)];
       }
     }
-
-    for (const [key, value] of Object.entries(this._detailInforData)) {
-      this._detailInforData[key] = {
-        value: value,
-        name: key
-      }
-      for (let field of layerFields){ 
-        if (key.toLowerCase() == field.code.toLowerCase()) {
-          this._detailInforData[key] = {
-            value: value,
-            name: field.name,
-            seqNumber: field.seqNum,
-            dataType: field.dataType
-          }
-        }
-        if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP")  delete this._detailInforData[key];
-      }
-    }
+    ////////////////////////////////////////// OLD METHOD SHOW ONLY FIELD IS HAVING VALUE //////////////////////////////////////////////
+    // this._basicInforData = Basic.sortObjectByArray(this._data, this._basicInforFields);
+    // this._detailInforData = Basic.diffenceBetweenObjects(this._data, this._basicInforData);
+    // for (const [key, value] of Object.entries(this._basicInforData)) {
+    //   this._basicInforData[key] = {
+    //     value: value,
+    //     name: key
+    //   }
+    //   for (let field of layerFields){ 
+    //     if (key.toLowerCase() == field.code.toLowerCase()) {
+    //       this._basicInforData[key] = {
+    //         value: value,
+    //         name: field.name,
+    //         seqNumber: field.seqNum,
+    //         dataType: field.dataType
+    //       }
+    //     }
+    //     if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP")  delete this._basicInforData[key];
+    //   }
+    // }
+    // for (const [key, value] of Object.entries(this._detailInforData)) {
+    //   this._detailInforData[key] = {
+    //     value: value,
+    //     name: key
+    //   }
+    //   for (let field of layerFields){ 
+    //     if (key.toLowerCase() == field.code.toLowerCase()) {
+    //       this._detailInforData[key] = {
+    //         value: value,
+    //         name: field.name,
+    //         seqNumber: field.seqNum,
+    //         dataType: field.dataType
+    //       }
+    //     }
+    //     if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP")  delete this._detailInforData[key];
+    //   }
+    // }
   } 
 
   checkAndFormatValue(data: PopupDataModel, value: string){
@@ -232,7 +286,8 @@ export class PopupDataComponent implements OnInit {
     } else if (data.dataType == "DateTime") {
       const [date, time] = value.split(' ');
       const [year, month, day] = date.split('-');
-      return `${time} ${day}-${month}-${year}`;
+      if (time) return `${time} ${day}-${month}-${year}`;
+      else return `${day}-${month}-${year}`;
     } else {
       return value;
     }
@@ -247,10 +302,6 @@ export class PopupDataComponent implements OnInit {
     return typeof value;
   }
 
-  openInfoModal(title: string, data: any){
-    this._popupExtend.open(title, data);
-  }
-
   openLinkTable(title: string, tableCode: string, layerCode: string){
     this._popupExtend.openByUrl(title, tableCode, layerCode);
   }
@@ -259,7 +310,9 @@ export class PopupDataComponent implements OnInit {
     if (this._notShowingFields.includes(field)) return false;
     else return true;
   }
+  //#endregion
 
+  //#region CRUD
   openDeleteModal(){
     this.title = "popup-info-modal-confirm_delete_title";
     this.subTitle = "popup-info-modal-confirm_delete_subtitle";
@@ -285,7 +338,8 @@ export class PopupDataComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -329,28 +383,55 @@ export class PopupDataComponent implements OnInit {
     //             link.remove();
     //         }, 100);
     //   }, error => {
-    //     this.toast.error(error.statusText);
+    //     if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+    //     else this.toast.error(error.statusText);
     //   })
     // } catch (error) {
     //   this.toast.error(error.statusText);
     // }  
   }
+  //#endregion
 
-  toggleBasicInfor(){
-    this._isShowBasicInfor = !this._isShowBasicInfor;
+  //#region Link Table
+  openLinkTableModal(child: ChildTableModel) {
+    this._linkTableModal.open(child, this._data, this.currentLayer);
   }
 
-  toggleDetailInfor(){
-    this._isShowDetailInfor = !this._isShowDetailInfor;
-  }
+  processAndRenderColorAndIcon(child: ChildTableModel){
+    let icon = "mdi mdi-file-table-box";
+    let color = "success";
 
-  tooglePopupSize(){
-    this._isMinimizePopup = !this._isMinimizePopup;
-  }
+    if (child.name.toLowerCase().includes("sự cố")) {
+      icon = "mdi mdi-alert-outline";
+      color = "warning";
+    }
 
-  headerClick(){
-    if (this._isMinimizePopup) this._isMinimizePopup = !this._isMinimizePopup;
+    if (child.name.toLowerCase().includes("sản lượng")) {
+      icon = "mdi mdi-weight-kilogram";
+      color = "primary";
+    }
+
+    if (child.name.toLowerCase().includes("thiết bị") && child.name.toLowerCase().includes("sự cố")) {
+      icon = "mdi mdi-fire-extinguisher";
+      color = "danger";
+    }
+
+    if (child.name.toLowerCase().includes("chi tiết")) {
+      icon = "mdi mdi-order-alphabetical-ascending";//mdi-information-outline
+      color = "info";
+    }
+
+    if (child.name.toLowerCase().includes("doanh thu")) {
+      icon = "mdi mdi-currency-usd";
+      color = "warning";
+    }
+
+    child["iconCode"] = icon;
+    child["btnColor"] = color;
+
+    return child;
   }
+  //#endregion
 }
 
 

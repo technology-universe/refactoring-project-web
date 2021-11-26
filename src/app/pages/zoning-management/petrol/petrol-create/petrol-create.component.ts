@@ -191,6 +191,9 @@ export class PetrolCreateComponent implements OnInit {
     }
 
     initFormGroup() {
+        let defautlActive = false;
+        if (this.isCreatePage) defautlActive = true;
+        else defautlActive = false;
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
             code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
@@ -205,7 +208,7 @@ export class PetrolCreateComponent implements OnInit {
             numOfNewStore: new FormControl('0', [Validator.IntegerValidator]),
             numOfNewStorage: new FormControl('0', [Validator.IntegerValidator]),
             totalNewStorageCap: new FormControl('', [Validator.IntegerValidator]),
-            isActive: new FormControl('1'),
+            isActive: new FormControl(defautlActive),
         });
     }
 
@@ -224,13 +227,13 @@ export class PetrolCreateComponent implements OnInit {
             attachedFile: data.attachedFile ? data.attachedFile : null,
             outOfRanProDis: data.outOfRanProDis ? data.outOfRanProDis.toString() : null,
             pointViewObsDis: data.pointViewObsDis ? data.pointViewObsDis.toString() : null,
-            crowPlaDis: data.crowPlaDis ? data.crowPlaDis.toString()  : null,
-            famPlaDis: data.famPlaDis ? data.famPlaDis.toString()  : null,
-            disBet2Store: data.disBet2Store ? data.disBet2Store.toString()  : null,
-            roofHeight: data.roofHeight ? data.roofHeight.toString()  : null,
-            numOfNewStore: data.numOfNewStore ? data.numOfNewStore.toString()  : null,
-            numOfNewStorage: data.numOfNewStorage ? data.numOfNewStorage.toString()  : null,
-            totalNewStorageCap: data.totalNewStorageCap ? data.totalNewStorageCap.toString()  : null,
+            crowPlaDis: data.crowPlaDis ? data.crowPlaDis.toString() : null,
+            famPlaDis: data.famPlaDis ? data.famPlaDis.toString() : null,
+            disBet2Store: data.disBet2Store ? data.disBet2Store.toString() : null,
+            roofHeight: data.roofHeight ? data.roofHeight.toString() : null,
+            numOfNewStore: data.numOfNewStore ? data.numOfNewStore.toString() : null,
+            numOfNewStorage: data.numOfNewStorage ? data.numOfNewStorage.toString() : null,
+            totalNewStorageCap: data.totalNewStorageCap ? data.totalNewStorageCap.toString() : null,
             isActive: data.isActive ? '1' : '0',
         }
         if (data.id.toString() === '') {
@@ -239,9 +242,12 @@ export class PetrolCreateComponent implements OnInit {
                 this.service.create(reqObjectData).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
-                        this.petrolId = result.data.id;
-                        this.open();
                         this.toast.success(this.translate.instant("create-success"));
+
+                        this.petrolId = result.data.id;
+                        this.modeView = "edit";
+                        this.isDisabledButton = false;
+                        this.open();                        
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
@@ -276,14 +282,16 @@ export class PetrolCreateComponent implements OnInit {
     //#region event emitter
     open() {
         this.isHidden = false;
-        this.initFormGroup();
+
         // ngành nghề
         this.getStage()
         if (this.petrolId !== "") {
             this.isCreatePage = false;
+            this.initFormGroup();
             this.loadData();
         } else {
             this.isCreatePage = true;
+            this.initFormGroup();
             this.isDisabledButton = true;
             this.actionFormGroup.patchValue({
                 stageCode: this.passStageCode
@@ -350,7 +358,7 @@ export class PetrolCreateComponent implements OnInit {
 
     getStage() {
         try {
-            this.stageService.getList('name', 'asc', '').subscribe(rs => {
+            this.stageService.getList('fromDate', 'desc', '').subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.liststageCodes = result.data;

@@ -1,0 +1,45 @@
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-10 col-10">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0 mr-3 my-auto">
+                                <img src="assets/images/icons/config.png" alt="" class="avatar-md rounded-circle img-thumbnail">
+                            </div>
+                            <div class="flex-grow-1 align-self-center">   
+                                <div class="text-muted" *ngIf="!data.admstrProcedSectorName">
+                                    <p class="mb-0"><i class="text-recommend">{{'busi-proc-config-selection_recommend' | translate}}</i></p>
+                                </div>
+                                <div *ngIf="data.admstrProcedSectorName">
+                                    <p class="mb-0">
+                                        <span class="title">
+                                            {{'busi-proc-config-admstr_proced_sector' | translate}} 
+                                            {{data.admstrProcedSectorName}}
+                                        </span>
+                                    </p>
+                                    <p class="mb-0" *ngIf="!data.admstrProcedName">
+                                        <span class="not-found-title">
+                                            {{"busi-proc-config-admstr_proced_unselect" | translate}}
+                                        </span>
+                                    </p>
+                                    <p class="mb-0" *ngIf="data.admstrProcedName">
+                                        <span class="sub-title">
+                                            {{'busi-proc-config-admstr_proced' | translate}} 
+                                            {{data.admstrProcedName}}
+                                        </span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2 col-2 text-right my-auto">
+                        <button class="btn btn-primary" (click)="openSelectionModal()" title="{{'busi-proc-criteria-admstr-proced-select-title' | translate}}"><i class="mdi mdi-cog mdi-24px"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<admstr-proced-selection-modal></admstr-proced-selection-modal>

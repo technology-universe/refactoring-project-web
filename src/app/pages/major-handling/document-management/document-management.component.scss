@@ -1,30 +1,4 @@
-@mixin color($i) {
-    @if $i == 0 {
-        background-color: #49cc90;
-    }
-    @else if $i == 1 {
-        background-color: rgba(255, 206, 86, 0.8);
-    }
-    @else if $i == 2 {
-        background-color: #ff9f40cc;
-    }
-    @else if $i == 3 {
-        background-color: #cca349;
-    }
-    @else if $i == 4 {
-        background-color: #6492ef;
-    }
-    @else if $i == 5 {
-        background-color: #d91f1fcc;
-    }
-    @else if $i == 6 {
-        background-color: #817778;
-    }
-    @else{
-        background-color: #b9afb0;
-    }
-}
-.titleStatus{
+.titleStatus {
     font-weight: bold;
 }
 // th,td{
@@ -34,16 +8,34 @@
 
 //     }
 // }
-table.table thead th{
+table.table thead th {
     font-size: 0.8rem;
     vertical-align: middle !important;
-    p{
+    p {
         font-size: 0.8rem;
-
     }
-
 }
-th.hiden, td.hiden {
+@mixin color($i) {
+    @if $i == 0 {
+        background-color: #49cc90;
+    } @else if $i == 1 {
+        background-color: rgba(255, 206, 86, 0.8);
+    } @else if $i == 2 {
+        background-color: #ff9f40cc;
+    } @else if $i == 3 {
+        background-color: #cca349;
+    } @else if $i == 4 {
+        background-color: #6492ef;
+    } @else if $i == 5 {
+        background-color: #d91f1fcc;
+    } @else if $i == 6 {
+        background-color: #817778;
+    } @else {
+        background-color: #b9afb0;
+    }
+}
+th.hiden,
+td.hiden {
     display: none;
     width: 0 !important;
 }
@@ -52,10 +44,26 @@ th.hiden, td.hiden {
         color: #fff;
         border-radius: 10px;
         @include color($i);
+        font-size: 0.7rem;
+        font-weight: initial;
+        line-height: 1;
+        padding: 0.275rem 0.4625rem;
+        font-family: "ubuntu-medium", sans-serif;
+        display: inline-block;
     }
 }
 table.table thead.table-light {
     color: #fff;
     border-color: #eff2f7;
     background-color: #2d91f5;
+}
+.searIcon {
+    font-size: 1rem;
+}
+button.btn.btn-success {
+    border-radius: 20px;
+}
+.poButSear {
+    display: flex;
+    flex-direction: row-reverse;
 }

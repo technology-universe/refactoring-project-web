@@ -61,23 +61,23 @@
                                 <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="openUpdateObjClassModal(perm.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                             </td>                                  
                             <td class="text-center">
-                                <input [disabled]="Perm_disabled(perm.id, 'view')" type="checkbox" class="form-check-input my-auto" 
-                                [checked]="Perm_checkBox(perm.id, 'view')" #perm_view 
+                                <input [disabled]="Perm_disabled(perm, perm.id, 'view')" type="checkbox" class="form-check-input my-auto" 
+                                [checked]="Perm_checkBox(perm, perm.id, 'view')" #perm_view 
                                 (change)="Perm_onCheck(perm, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)" name="permissionCheckbox">
                             </td>
                              <td class="text-center">
-                                <input [disabled]="Perm_disabled(perm.id, 'create')" type="checkbox" class="form-check-input my-auto" 
-                                [checked]="Perm_checkBox(perm.id, 'create')" #perm_create 
+                                <input [disabled]="Perm_disabled(perm, perm.id, 'create')" type="checkbox" class="form-check-input my-auto" 
+                                [checked]="Perm_checkBox(perm, perm.id, 'create')" #perm_create 
                                 (change)="Perm_onCheck(perm, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)" name="permissionCheckbox">
                             </td>
                             <td class="text-center">
-                                <input [disabled]="Perm_disabled(perm.id, 'update')" type="checkbox" class="form-check-input my-auto" 
-                                [checked]="Perm_checkBox(perm.id, 'update')" #perm_update 
+                                <input [disabled]="Perm_disabled(perm, perm.id, 'update')" type="checkbox" class="form-check-input my-auto" 
+                                [checked]="Perm_checkBox(perm, perm.id, 'update')" #perm_update 
                                 (change)="Perm_onCheck(perm, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)" name="permissionCheckbox">
                             </td>
                             <td class="text-center">
-                                <input [disabled]="Perm_disabled(perm.id, 'delete')" type="checkbox" class="form-check-input my-auto" 
-                                [checked]="Perm_checkBox(perm.id, 'delete')" #perm_delete 
+                                <input [disabled]="Perm_disabled(perm, perm.id, 'delete')" type="checkbox" class="form-check-input my-auto" 
+                                [checked]="Perm_checkBox(perm, perm.id, 'delete')" #perm_delete 
                                 (change)="Perm_onCheck(perm, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)" name="permissionCheckbox">
                             </td>
                             <!-- <td class="text-center">

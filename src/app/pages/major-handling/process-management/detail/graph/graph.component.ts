@@ -1,6 +1,6 @@
-import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
 import * as shape from 'd3-shape';
-import { NgxGraphModule } from '@swimlane/ngx-graph';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'detail-graph',
@@ -8,92 +8,95 @@ import { NgxGraphModule } from '@swimlane/ngx-graph';
   styleUrls: ['./graph.component.scss']
 })
 export class GraphComponent implements OnInit {
-  name = 'Angular 5';
+
+  nodeProc = [];
+  linkProc = [];
   hierarchialGraph = { nodes: [], links: [] };
   curve = shape.curveBundle.beta(1);
+  @Input()
+  get node(): any { return this._node; }
+  set node(node: any) {
+    // debugger
+    if (node != null) {
+      let nodeInput = node;
+      for (let i = 0; i < nodeInput.length; i++) {
+        let IsCurrentStep = false;
+
+        let stringNodes = nodeInput[i].name;
+        var arr = stringNodes.split(" ");
+        let arrLenght = arr.length;
+        let arrNode1 = "";
+        let arrNode2 = "";
+        let newArr = [];
+        if (arrLenght > 3) {
+          arrNode1 = arr[0] + " " + arr[1] + " " + arr[2];
+          newArr.push(arrNode1);
+          let u = 3;
+          while (u < arrLenght) {
+            arrNode2 = arrNode2 + " " + arr[u];
+            u++;
+          }
+          newArr.push(arrNode2);
+        }
+        // newArr.push(nodeInput[i].label)
+        let nodes = {
+          id: nodeInput[i].id,
+          label: newArr,
+          active: IsCurrentStep
+          // position: `x${i}`,
+        }
+        this.nodeProc.push(nodes);
+      }
+    }
+    if (node == null) {
+      this.nodeProc = [];
+    }
+  }
+  private _node: any = null;
+
+  @Input()
+  get link(): any { return this._link; }
+  set link(link: any) {
+    if (link != null) {
+      // console.log(link)
+
+      for (let i = 0; i < link.length; i++) {
+
+
+        let links = {
+          source: link[i].source.id,
+          target: link[i].target.id,
+          // label: newArr,
+          label: link[i].name,
+
+        }
+        this.linkProc.push(links);
+      }
+      // this.showGraph();
+
+    }
+    if (link == null) {
+      this.linkProc = [];
+    }
+  }
+  private _link: any = null;
+
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   public ngOnInit(): void {
-    this.showGraph();
+    var app = this;
+    setTimeout(function () { app.showGraph(); }, 1000);
+
   }
 
   showGraph() {
-    this.hierarchialGraph.nodes = [
-      {
-        id: 'start',
-        label: 'scan',
-        position: 'x0',
-      },
-      {
-        id: '1',
-        label: 'Event#a',
-        position: 'x1',
-      },
-      {
-        id: '2',
-        label: 'Event#x',
-        position: 'x2',
-      },
-      {
-        id: '3',
-        label: 'Event#b',
-        position: 'x3',
-      },
-      {
-        id: '4',
-        label: 'Event#c',
-        position: 'x4',
-      },
-      {
-        id: '5',
-        label: 'Event#y',
-        position: 'x5',
-      },
-      {
-        id: '6',
-        label: 'Event#z',
-        position: 'x6',
-      },
-    ];
-
-    this.hierarchialGraph.links = [
-      {
-        source: 'start',
-        target: '1',
-        label: 'Process#1',
-      },
-      {
-        source: 'start',
-        target: '2',
-        label: 'Process#2',
-      },
-      {
-        source: '1',
-        target: '3',
-        label: 'Process#3',
-      },
-      {
-        source: '2',
-        target: '4',
-        label: 'Process#4',
-      },
-      {
-        source: '2',
-        target: '6',
-        label: 'Process#6',
-      },
-      {
-        source: '3',
-        target: '5',
-      },
-      {
-        source: '6',
-        target: '2',
-        label: 'Process#6_2',
-      },
-    ];
+    // console.log(this.nodeProc, this.linkProc);
+    this.hierarchialGraph.nodes = this.nodeProc;
+    // console.log(this.hierarchialGraph.nodes)
+    this.hierarchialGraph.links = this.linkProc;
   }
 
-  onNodeClick(node){
+  onNodeClick(node) {
     console.log(node)
   }
 

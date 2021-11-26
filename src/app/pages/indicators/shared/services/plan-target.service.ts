@@ -17,6 +17,16 @@ export class PlanTargetService {
         this.token = CacheAll.getCookie("token")
     }
     
+    getList() {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.INDICATOR_PLANTARGET_LIST)
+        return this.http.get(url, { headers: headers });
+    }
+
     getDetail(id: string) {
         const headers = new HttpHeaders({
           'Content-Type': 'application/json',
@@ -27,6 +37,20 @@ export class PlanTargetService {
         return this.http.get(url, {headers: headers});
     }
     
+    search(sortBy: string, sortOrder: string, searchKey: string, reportId: string, searchType: string) {
+        const url = this.apiUrl.concat(Constant.INDICATOR_PLANTARGET_SEARCH).replace("{sortBy}", sortBy)
+                                                        .replace("{sortOrder}", sortOrder)
+                                                        .replace("{searchKey}", searchKey)
+                                                        .replace("{reportId}", reportId)
+                                                        .replace("{searchType}", searchType)
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+    
+        return this.http.get(url, {headers: headers})
+    }
+
     create(data: any) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',

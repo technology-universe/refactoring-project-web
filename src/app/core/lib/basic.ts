@@ -46,6 +46,27 @@ export class Basic {
         return retVal;
     }
 
+    public static DateTimeLocalToDateTime(datetimeLocal: string) {
+        if (datetimeLocal) {
+            let returnData = "";
+            let arr = datetimeLocal.split("T");
+            returnData = arr[0] + " " + arr[1] + ":00"
+            return returnData;
+        } 
+        else return null;
+    }
+
+    public static DateTimeToDateTimeLocal(datetime: string) {
+        if (datetime) {
+            let returnData = "";
+            let arr = datetime.split(" ");
+            if (arr[1]) returnData = arr[0] + "T" + arr[1].replace(":00", "")
+            else returnData = arr[0] + "T00:00"
+            return returnData;
+        } 
+        else return null;
+    }
+
     public static maskPassword(password) {
         return Array(password.length + 1).join("*");
     }
@@ -260,7 +281,8 @@ export class Basic {
     public static formatDateTime(dateTime: string){
         const [date, time] = dateTime.split(' ');
         const [year, month, day] = date.split('-');
-        return `${time} ${day}-${month}-${year}`;
+        if (time) return `${time} ${day}-${month}-${year}`;
+        else return `${day}-${month}-${year}`;
     }
 
     public static formatFileSize(size: number, type: FileSizeType) :number{

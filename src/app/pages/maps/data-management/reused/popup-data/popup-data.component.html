@@ -17,6 +17,11 @@
     </div>
     <div class="card-body pr-0" [hidden]="_isMinimizePopup">
         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+            <div class="text-center">
+                <ng-container *ngFor="let child of linkTable" >
+                    <button class="btn btn-{{child.btnColor}} p-1" title="Xem liên kết {{child.name}}" (click)="openLinkTableModal(child)"><span class="{{child.iconCode}}"></span></button>
+                </ng-container>
+            </div>
             <div *ngIf="_data" class="popup-content">
                 <div>
                     <p class="title-group-data bg-title-basic p-2"> {{'popup-data-title_basic' | translate}} 
@@ -152,3 +157,4 @@
 </div>
 <popup-extend [position]="position"></popup-extend>
 <confirm-modal (onClick)="deleteFeature($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<link-table-mng></link-table-mng>

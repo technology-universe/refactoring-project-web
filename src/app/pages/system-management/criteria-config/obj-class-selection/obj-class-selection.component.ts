@@ -7,6 +7,7 @@ import { ObjTypeModel, ObjClassEvent } from '../../shared/models/criteria-config
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { LayerListModel } from '@shared/models/layerlist.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'obj-class-selection',
@@ -33,7 +34,8 @@ export class ObjClassSelectionComponent implements OnInit {
   sort: string = "asc";
   sortBy: string = "name";
 
-  constructor(private authService: AuthService, public activatedRoute: ActivatedRoute, public toast: ToastrService, private basicService: BasicService, public layerListService:LayerListService) { 
+  constructor(private authService: AuthService, public activatedRoute: ActivatedRoute, public toast: ToastrService, private basicService: BasicService, 
+    public layerListService:LayerListService, public translate: TranslateService) { 
       this.activatedRoute.queryParams.subscribe(data => {
         this.searchKey = data.searchKey ? data.searchKey : "";
         this.page = data.page ? data.page : 1;
@@ -81,7 +83,8 @@ export class ObjClassSelectionComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -100,7 +103,8 @@ export class ObjClassSelectionComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);

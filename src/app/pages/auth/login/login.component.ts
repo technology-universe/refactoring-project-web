@@ -141,6 +141,8 @@ export class LoginComponent implements OnInit {
 
   checkLoginUser(){
     this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
-    if (this.token) this.routerService.navigate(['data-management'], {});
+    if (this.token) this.routerService.navigate(['data-management'], {}).then(() => {
+      window.location.reload();
+    });
   }
 }

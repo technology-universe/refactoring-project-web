@@ -139,13 +139,16 @@ export class MiningMineralCreateComponent implements OnInit {
   }
 
   initFormGroup() {
+    let defautlActive = false;
+    if (this.isCreatePage) defautlActive = true;
+    else defautlActive = false;
     this.actionFormGroup = new FormGroup({
       id: new FormControl(''),
       code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
       stageCode: new FormControl('', [Validators.required]),
       attachedFile: new FormControl('', [Validator.FloatValidator]),
       numOfPlanning: new FormControl('0', [Validator.IntegerValidator]),
-      isActive: new FormControl('1'),
+      isActive: new FormControl(defautlActive),
     });
   }
 
@@ -171,9 +174,12 @@ export class MiningMineralCreateComponent implements OnInit {
         this.service.create(reqObjectData).subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
-            this.marketId = result.data.id;
-            this.open();
             this.toast.success(this.translate.instant("create-success"));
+
+            this.marketId = result.data.id;
+            this.modeView = "edit";
+            this.isDisabledButton = false;
+            this.open();            
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
@@ -208,13 +214,14 @@ export class MiningMineralCreateComponent implements OnInit {
   //#region event emitter
   open() {
     this.isHidden = false;
-    this.initFormGroup();
     this.getStage();
     if (this.marketId !== "") {
       this.isCreatePage = false;
+      this.initFormGroup();
       this.loadData();
     } else {
       this.isCreatePage = true;
+      this.initFormGroup();
       this.isDisabledButton = true;
       this.actionFormGroup.patchValue({
         stageCode: this.passStageCode
@@ -269,13 +276,13 @@ export class MiningMineralCreateComponent implements OnInit {
 
   closeMarketDetail() {
     this.isShowMarketDetail = false;
-	this.loadData();
+    this.loadData();
   }
   //#endregion
 
   getStage() {
     try {
-      this.stageService.getList('name', 'asc', '').subscribe(rs => {
+      this.stageService.getList('fromDate', 'desc', '').subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.liststageCodes = result.data;

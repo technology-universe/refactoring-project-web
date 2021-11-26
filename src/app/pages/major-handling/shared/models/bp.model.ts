@@ -1,3 +1,5 @@
+import { ObjTypeModel } from "@app/shared/models/layerlist.model";
+
 //#region Lĩnh vực + Thủ tục
 export class AdmstrProcedSectorModel {
   code: string;
@@ -94,3 +96,25 @@ export class UpdateProcessModel {
   name: string;
 }
 
+// Criteria Management
+export class CriteriaModel {
+  id: string
+  name: string
+  appraisalType: ObjTypeModel
+  admstrProcedSector: AdmstrProcedSectorModel
+  parent: CriteriaModel
+}
+
+export class ProcedSectorEvent {
+  procedSector: AdmstrProcedSectorModel;
+}
+
+export class CriteriaEvent {
+  criteria: CriteriaModel;
+}
+
+export class AdmstrProcedCriteriaModel {
+  id: string
+  admstrProced: AdmstrProcedModel
+  criteria: CriteriaModel
+}

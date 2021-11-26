@@ -37,7 +37,7 @@ export class UpdateComponent implements OnInit {
     this.actionFormGroup = new FormGroup({
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
       nameEn: new FormControl('', [Validators.required, Validator.TextValidator]),
-      seqNum: new FormControl('', [Validators.required]),
+      seqNum: new FormControl('', [Validators.required, Validators.max(99), Validators.min(1)]),
       required: new FormControl('', [Validators.required]),
       allowStatistic:  new FormControl('', [])
     })
@@ -129,7 +129,8 @@ export class UpdateComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);

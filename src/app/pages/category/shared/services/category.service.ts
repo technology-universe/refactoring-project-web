@@ -192,6 +192,11 @@ export class CategoryService {
       name: "Ngành nghề kinh doanh",
       url: "category/shared",
       category: ""
+    },{
+      id: 16,
+      name: "Văn bản quy phạm pháp luật",
+      url: "category/shared",
+      category: ""
     }];
 
     this.menu = [{

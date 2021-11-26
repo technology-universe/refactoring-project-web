@@ -46,7 +46,7 @@ export class PlanningForecastComponent implements OnInit {
 
 	loadData() {
 		try {
-			this.service.getByPlanId(this.planId).subscribe(rs => {
+			this.service.search("" ,"", "", this.planId).subscribe(rs => {
 				let result = rs as ApiReturnModel;
 				if (result.code == 0) {
 					this.planForecastModels = result.data;

@@ -109,7 +109,7 @@ export class MainComponent implements OnInit {
     require : false,
     format : false
   }
-
+  showZone: boolean = true;
 
 
   isHiddenEditorWidget: boolean = true;
@@ -139,8 +139,9 @@ export class MainComponent implements OnInit {
     this.years = this.getyear();
     this.loadListLayer();
     this.loadListDistrict();
-    this.statistictService.shreData('change');
-    this.statistictService.shreStatistic('');
+    this.dataStatistic = null;
+    // this.statistictService.shreData('change');
+    // this.statistictService.shreStatistic('');
 
   }
   
@@ -176,7 +177,7 @@ export class MainComponent implements OnInit {
   }
   loadListLayer() {
     try {
-      this.LayerListService.getList("").subscribe(rs => {
+      this.statistictService.getList("").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layer = result.data;
@@ -185,7 +186,11 @@ export class MainComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -202,7 +207,11 @@ export class MainComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -230,6 +239,7 @@ export class MainComponent implements OnInit {
   }
 
   saveStatistic(e) {
+    // debugger
     let name = e.trim();
     name = name.replace(/\s+/g, ' ')
     let data = {
@@ -248,7 +258,11 @@ export class MainComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -281,7 +295,7 @@ export class MainComponent implements OnInit {
     this.check();
     this.checkArea();
     this.checkCriterion();
-    let data = {
+    const data = {
       objClassCode: this.selectionDataId,
       objClassSubCode: this.selectionDataSub,
       timeType: this.statisticByTimeId,
@@ -309,19 +323,27 @@ export class MainComponent implements OnInit {
       this.statistictService.createReportCtrol(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result);
-          this.dataStatistic = result.data;
-          this.statistictService.shreData(result);
+          this.data = data;
+          // console.log(result)
+          // this.dataStatistic = result.data;
+          this.dataStatistic = {
+            dataStatistic: result.data,
+            dataAPI: data
+          }
+          // this.statistictService.shreData(result);
           this.toast.success(result.message);
           this.showOrHiden = true;
-          this.statistictService.shreStatistic(this.data);
-          this.data=data;
+          // this.statistictService.shreStatistic(this.data);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
 
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -402,6 +424,11 @@ export class MainComponent implements OnInit {
   onSelectLayer($event) {
     this.selectionDataId = $event.data.code;
     this.selectionDataSub = $event.data.subCode;
+    this.showZone = true;
+    if (this.selectionDataId == 'FairsEventsTradePromoDomestic'|| this.selectionDataId == 'FairsEventsTradePromoForeign'|| this.selectionDataId == 'EnterprisesDPI') {
+      this.showZone = false;
+    }
+
     this.statisticByTimeId = null;
     this.selectionDistrict = null;
     this.selectionWard = null;
@@ -415,7 +442,8 @@ export class MainComponent implements OnInit {
     this.validTo.format = false;
     this.validAll = false;
     this.data=null;
-    this.statistictService.shreData('change');
+    // this.statistictService.shreData('change');
+    this.dataStatistic = null;
     this.showOrHiden = false;
     this.dataStatistic=null;
     if(this.selectionDataSub== ''){ 
@@ -439,7 +467,11 @@ export class MainComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -491,8 +523,12 @@ export class MainComponent implements OnInit {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
-          this.toast.error(error.statusText);
-        })
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
+      })
       } catch (error) {
         this.toast.error(error.statusText);
       }
@@ -576,10 +612,10 @@ export class MainComponent implements OnInit {
     this.selectionCriterionId = null;
     this._selectbox.refresh();
     this.selectionDataId = null;
-    this.statistictService.shreData('change');
-    this.statistictService.shreStatistic('');
     this.dataStatistic = null;
-    this.data=null;
+    // this.statistictService.shreData('change');
+    // this.statistictService.shreStatistic('');
+    this.dataStatistic = null;
   }
 
 }
