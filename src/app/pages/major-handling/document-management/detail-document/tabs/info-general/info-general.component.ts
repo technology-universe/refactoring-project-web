@@ -34,24 +34,24 @@ export class InfoGeneralComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   @Input()
-  get node() { return this._node }
-  set node(data: any) {
+  get data() { return this._data }
+  set data(data: any) {
     if (data != null) {
-      // debugger
-      data.data.sort(function (a, b) {
+      let dataStep = data.node;
+      dataStep.sort(function (a, b) {
         return a.baseStep.seqNum - b.baseStep.seqNum;
       });
       this.currentStep = data.currentStep;
       let current = data.currentStep;
-      for (let step of data.data) {
+      for (let step of dataStep) {
         if (step.id === current) this.indexStep = step.baseStep.seqNum;
       }
-      this.listStepDoc = data.data.filter(item => item.baseStep.seqNum <= this.indexStep);
+      this.listStepDoc = dataStep.filter(item => item.baseStep.seqNum <= this.indexStep);
       this.getListDocStep();
     }
   }
 
-  private _node = null;
+  private _data = null;
   constructor(
     public activatedRoute: ActivatedRoute,
     private documentService: DocumentService,
