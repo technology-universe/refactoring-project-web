@@ -27,7 +27,7 @@
                         <div *ngIf="currentObjFields" class="popup-content">
                             <div class="row popup-row align-items-center" *ngIf="isCreatePage">
                                 <div class="col-5 p-1">
-                                    <span class="popup-content-title">{{_codeFieldName}}</span><span class="text-danger"> *</span>:
+                                    <span class="popup-content-title font-weight-bold">{{_codeFieldName}}</span><span class="text-danger"> *</span>:
                                 </div>
                                 <div class="col-7 p-1">
                                     <selectbox-w-search  [searchId]="'selectionBaseEntForSupportedForeignSearchId'" [data]="allBaseEntData" [title]="'extended-management-select_ent_placeholder'" (onSelect)="onSelectionCode($event)"></selectbox-w-search>
@@ -37,7 +37,7 @@
                             <div *ngFor="let item of _returnData | keyvalue: orderBySeqNumber">
                                 <div *ngIf="isCreatePage || (!isCreatePage && item.key != 'Code')" class="row popup-row align-items-center">
                                     <div class="col-5 p-1">
-                                        <span class="popup-content-title">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>:
+                                        <span class="popup-content-title font-weight-bold">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>:
                                     </div>
                                     <div class="col-7 p-1">
                                         <input *ngIf="item.value.type == 'string'" type="text" [(ngModel)]="item.value.value" class="form-control mb-2">

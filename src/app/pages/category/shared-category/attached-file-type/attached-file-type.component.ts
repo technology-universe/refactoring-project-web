@@ -10,6 +10,11 @@ import { TreeService } from '@app/core/services/tree/tree.service';
 import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
+import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
+import { LgspService } from '../../shared/services/lgsp.service';
+import { LgspAttachedFileType } from '../../shared/models/lgsp.model';
+import { AdmstrProcedService } from '../../shared/services/admstr-proced.service';
+import { AdmstrProcedModel } from '../../shared/models/admstr-proced.model';
 
 @Component({
     selector: 'app-attached-file-type',
@@ -17,74 +22,57 @@ import { UserPermissionService } from '@app/core/services/permission/services/us
     styleUrls: ['./attached-file-type.component.scss']
 })
 export class AttachedFileTypeComponent implements OnInit {
-
-    loading: boolean;
-    treeNodes: TreeNode[] = [];
-    @ViewChild('tt') treeTable
-
     searchKey: string = "";
     sortBy: string = 'code';
     sortOrder: string = 'asc';
 
-    trees: TreeNode[] = []
     page: number = 1;
     pageSize: number = 10;
 
     listFiles: AttachedFileTypeModel[] = []
+    listFileSyncs: AttachedFileTypeModel[] = []
+    // sync modal
+    @ViewChild(ConfirmSyncModalComponent) notifyModal;
+    title: string;
+    subTitle: string;
+    modalType: string;
+    isLoading: boolean
+    isHide: boolean = true
+    isSearch: boolean = false;
+    lgspList: LgspAttachedFileType[] = []
+
+    //
+    createCount: number = 0;
+    updateCount: number = 0;
+    createCheck: number
+    updateCheck: number
+    //
+    
+    listAdmstrProceds: AdmstrProcedModel[] = []
     constructor(public authService: AuthService, public attachedFileTypeService: AttachedFileTypeService, public toast: ToastrService,
-        private routerService: Router, public translate: TranslateService,
-        private treeService: TreeService, private userPermService: UserPermissionService) { }
+        public translate: TranslateService,
+        private userPermService: UserPermissionService,
+        private lgspService: LgspService,
+        private admstrProcedSvc: AdmstrProcedService) { }
 
     ngOnInit(): void {
-        this.loadTreeTable()
+        this.loadData()
+        this.getAdmstrProceds()
     }
 
     isAdmin() {
         return this.userPermService.isAdmin()
     }
 
-    // json => tree
-    json2TreeNode(jsonNode: any): TreeNode {
-        let newNode: TreeNode = {
-            leaf: jsonNode.childCount,
-            data: {
-                id: jsonNode.id,
-                code: jsonNode.code,
-                name: jsonNode.name,
-                parentCode: jsonNode.parentCode,
-                show: jsonNode.show,
-                syncDate: jsonNode.syncDate,
-            },
-            children: []
-        }
-        return newNode;
-    }
-
-    // tạo TreeTable (PrimeNG)
-    loadTreeTable() {
-        this.loading = true;
-        this.listFiles = []
+    loadData() {
         try {
             this.attachedFileTypeService.getList(this.sortBy, this.sortOrder, this.searchKey).subscribe(async rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listFiles = result.data;
-                    this.treeService.nodeArray = []
-                    this.treeService.treeNodes = []
-                    for (let i = 0; i < this.listFiles.length; i++) {
-                        const ecomValue = this.listFiles[i];
-                        let treeNode = this.json2TreeNode(ecomValue);
-                        let treeNodeItem = new TreeNodeItem(ecomValue.id, ecomValue.parentId, treeNode);
-                        this.treeService.nodeArray.push(treeNodeItem);
+                    if (this.isSearch == false) {
+                        this.listFileSyncs = this.listFiles
                     }
-
-                    this.treeService.buildTree();
-                    // this.treeNodes = this.treeService.treeNodes;
-                    this.trees = this.treeService.treeNodes
-
-                    this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize)
-                    this.treeService.nodeArray = []
-
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
@@ -95,16 +83,143 @@ export class AttachedFileTypeComponent implements OnInit {
         } catch (error) {
             this.toast.error(error.statusText);
         }
-        this.loading = false;
     }
 
     search($event) {
+        this.page = 1
+        this.isSearch = true;
         this.searchKey = $event['search_string'];
-        
-        this.loadTreeTable();
+        this.loadData()
     }
 
-    onPageChange() {
-        this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
+    getAdmstrProceds() {
+        try {
+            this.admstrProcedSvc.getAdmstrProced("code", "asc", "").subscribe(rs => {
+                let result = rs as ApiReturnModel
+                if (result.code == 0) {
+                    this.listAdmstrProceds = result.data
+                }
+                else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            })
+        }
+        catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    async getListFromLgspWithAdmstrProcedCode(admstrProcedCode: string) {
+        let token: string
+        await this.lgspService.loginDVC_MC().toPromise().then(res => {
+            let result = res as ApiReturnModel
+            if (result.code == 0) {
+                token = result.data
+            }
+            else {
+                this.isLoading = false;
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
+            }
+        })
+
+        let body = {
+            key: "SoCongThuong",
+            secretkey: "U0NUQmluaER1b25n",
+            ThuTucHanhChinhID: admstrProcedCode
+        }
+        await this.lgspService.getListFromMC_SCT('WSDongBoThanhPhanKemTheoThuTuc', token, body).toPromise().then(rs => {
+            let result = rs['resultObject']
+            if (result != []) {
+                let list = JSON.parse(result)
+                this.lgspList.push(list)
+            }
+        })
+    }
+
+    async getListFromLgspMC_SCT() {
+        if (this.listAdmstrProceds) {
+            this.lgspList = []
+            var sub: any
+            await Promise.all(this.listAdmstrProceds.map(async x => {
+                await this.getListFromLgspWithAdmstrProcedCode(x.code)
+            }))
+            console.log(this.lgspList)
+            this.notify()
+            this.notifyModal.open();
+            this.isLoading = false;
+        }
+        
+
+        setTimeout(() => {
+            if (this.lgspList.length == 0) {
+                sub.unsubscribe()
+                this.isLoading = false;
+                this.toast.error(this.translate.instant('category-sync-error'));
+            }
+        }, 5000);
+    }
+
+    notify() {
+        let exist = 0
+        this.notifyModal.listItem = []
+        for (let lgsp of this.lgspList) {
+            if (this.listFileSyncs.length == 0) {
+                this.createCount++
+                // show list in modal
+                lgsp.PhanLoai = "Tạo mới"
+                this.notifyModal.listItem = this.lgspList
+            }
+            else {
+                for (let file of this.listFileSyncs) {
+                    if (file.lgspId == lgsp.MaLoaiHoSoDinhKem) {
+                        exist = 1;
+                        if (!(file.code == lgsp.MaLoaiHoSoDinhKem && file.name == lgsp.TenLoaiHoSoDinhKem)) {
+                            this.updateCount++
+                            // show list in modal
+                            lgsp.PhanLoai = "Cập nhật"
+                            this.notifyModal.listItem.push(lgsp)
+                        }
+                        break
+                    }
+                    else {
+                        exist = 0
+                    }
+                }
+
+                if (exist == 0) {
+                    this.createCount++
+                    // show list in modal
+                    lgsp.PhanLoai = "Tạo mới"
+                    this.notifyModal.listItem.push(lgsp)
+                }
+            }
+        }
+        this.notifyModal.listItem.sort((a: any, b: any) => (a.PhanLoai < b.PhanLoai ? -1 : 1))
+        this.notifyModal.listItem = this.notifyModal.listItem.map(item => ({
+            'Mã hồ sơ': item.MaLoaiHoSoDinhKem,
+            'Tên hồ sơ': item.TenLoaiHoSoDinhKem,
+            'Phân loại': item.PhanLoai
+        }));
+        this.title = "warning-conflict-data";
+        if (this.createCount == 0 && this.updateCount == 0) {
+            this.isHide = false;
+            this.subTitle = this.translate.instant('no-data-need-sync')
+        }
+        else
+        {
+            this.isHide = true;
+            this.subTitle = this.translate.instant('sync-data-from-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
+        }
+        this.createCheck = this.createCount
+        this.updateCheck = this.updateCount
+        this.createCount = 0
+        this.updateCount = 0
+    }
+
+    submit() {}
+
+    syncConfig() {
+        this.isLoading = true
+        //this.getListFromLgspMC_SCT()
     }
 }

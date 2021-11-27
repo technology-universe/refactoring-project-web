@@ -4,7 +4,7 @@
             <div class= "col-6 p-1">
                 <div class="form-group">
                     <div class="input-container">
-                        <input  type="text" class="form-control" id="longitude" formControlName="longitude" required="required" placeholder="VD: 592216.5515"/>
+                        <input [autofocus] type="text" class="form-control" id="longitude" formControlName="longitude" required="required" placeholder="VD: 592216.5515"/>
                         <label>{{'global_longitude' | translate}}</label>		
                     </div>
                     <div *ngIf="longitude.invalid && (longitude.dirty || longitude.touched)" class="error-status">

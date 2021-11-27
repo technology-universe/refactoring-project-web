@@ -586,6 +586,8 @@
     "schedule-day_off_invalid_input_start_stop": "Ngày bắt đầu và ngày kết thúc không hợp lệ (Gợi ý: Ngày kết thúc không thể diễn ra trước ngày bắt đầu)",
 
     "extended-management-info_detail": "Thông tin chi tiết",
+    "extended-management-info_detail-inspection": "Thông tin chi tiết thanh tra - kiểm tra",
+    "extended-management-info_detail-cleaner_ent": "Thông tin chi tiết cơ sở sản xuất sạch hơn",
     "extended-management-menu_cleaner_prod": "Doanh nghiệp sản xuất sạch hơn",
     "extended-management-info_cleaner_prod": "Thông tin cơ sở sản xuất sạch hơn",
     "extended-management-latestTime_cleaner_prod": "Đánh giá lần cuối",
@@ -634,6 +636,7 @@
     "extended-management-no_infor": "Chưa có thông tin Quản lý dữ liệu mở rộng",
     "extended-management-delete-title": "Xác nhận xóa dữ liệu",
     "extended-management-delete-confirm": "Sau khi xác nhận, dữ liệu sẽ bị xóa khỏi hệ thống",
+    "extended-management-delete-success": "Xóa dữ liệu thành công",
     "extended-management-analytics_group_ent": "Phân nhóm doanh nghiệp",
     "extended-management-analytics_group_ent-title": "Chắc chắn phân nhóm tự động?",
     "extended-management-analytics_group_ent-subtitle": "Hệ thống sẽ tự động phân tích và phân bổ Doanh nghiệp vào Nhóm phù hợp với ngành nghề của Doanh nghiệp",
@@ -1384,8 +1387,8 @@
     "category-process-time-description": "Mô tả",
 
     "category-attached-file-type_title": "Hồ sơ đính kèm TTHC",
-    "category-attached-file-type-name": "Tên",
-    "category-attached-file-type-code": "Mã",
+    "category-attached-file-type-name": "Tên hồ sơ",
+    "category-attached-file-type-code": "Mã hồ sơ",
     "category-attached-file-type-description": "Mô tả",
     "category-attached-file-type-detail": "Xem chi tiết hồ sơ đính kèm",
 

@@ -15,6 +15,7 @@ import { Basic } from '@app/core/lib/basic';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { ActivatedRoute, Router, NavigationEnd } from "@angular/router";
+import { BasicService } from '@core/services/basic/basic.service';
 @Component({
   selector: 'extended-form',
   templateUrl: './form.component.html',
@@ -47,7 +48,8 @@ export class FormComponent implements OnInit {
   constructor(public translate: TranslateService, private pubSubService: PubSubService,
     private fieldsDicService: FieldsService, private router: Router, private activatedRoute: ActivatedRoute,
     private mapService: MapService, private toast: ToastrService,
-    private layerListService: LayerListService, private authService: AuthService) {
+    private layerListService: LayerListService, private authService: AuthService,
+    private basicService : BasicService) {
     this._iscreateByCode = this.router.url.includes("/createByCode")
   }
 
@@ -305,6 +307,8 @@ export class FormComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("extended-management-action_create_success"));
+          if (this._iscreateByCode) this.basicService.backToPreviousPage(`data-management/extended/${this.selectionExtendedLayer.code}/detail/${data["Code"]}`);
+          else if (this._isCreateExtened) this.basicService.backToPreviousPage(`data-management/extended/${this.selectionExtendedLayer.code}`);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

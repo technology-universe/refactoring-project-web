@@ -33,7 +33,7 @@
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-task-name-detail'
                                 | translate}}: <span style="color:red;">*</span></label>
                             <div class="col-lg-8 col-md-7">
-                                <input type="text" class="form-control form-control-lg" id="name" formControlName="name"
+                                <input [autofocus] type="text" class="form-control form-control-lg" id="name" formControlName="name"
                                     placeholder="{{'sync-config-task-name-detail' | translate}}">
                                 <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
                                     <div *ngIf="name.errors.required">
