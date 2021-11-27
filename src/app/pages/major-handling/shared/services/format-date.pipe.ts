@@ -5,12 +5,16 @@ import { Pipe, PipeTransform } from '@angular/core';
 })
 export class FormatDatePipe implements PipeTransform {
 
-  transform(date :string): string {
-    if(date!= null){
+  transform(date: string): string {
+    if (date != null) {
       let newDate = "";
       let spliTime = date.split(" ");
       let arr = spliTime[0].split("-");
-      newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
+      if (spliTime[1]) {
+        newDate = `${arr[2]}-${arr[1]}-${arr[0]} ${spliTime[1]}`;
+      }
+      else newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
+
       return newDate
     }
 

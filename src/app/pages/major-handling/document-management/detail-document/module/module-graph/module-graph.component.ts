@@ -9,28 +9,28 @@ import { ToastrService } from 'ngx-toastr';
   styleUrls: ['./module-graph.component.scss']
 })
 export class ModuleGraphComponent implements OnInit {
-  node: any = null;
-  link: any = null;
+  data: any = null;
+  // link: any = null;
 
   // @Output() onClick = new EventEmitter<object>();
 
   @Input() size: string;
 
-  fileCode: string;
-  fileName: string;
-  yearReport: number;
+  // fileCode: string;
+  // fileName: string;
+  // yearReport: number;
 
   @ViewChild('saveSampleModal') modal: any;
   closeResult: string;
   modalReference: NgbModalRef;
 
   // actionFormGroup: FormGroup;
-  isCreateModal: boolean = true;
+  // isCreateModal: boolean = true;
   actionType: string;
-  isDisabled: boolean = true;
-  permissionObjId: string;
-  selectionYear: number = null;
-  years: any[] = [];
+  // isDisabled: boolean = true;
+  // permissionObjId: string;
+  // selectionYear: number = null;
+  // years: any[] = [];
   constructor(public toast: ToastrService,
     public translate: TranslateService,
     private modalService: NgbModal) {
@@ -53,10 +53,10 @@ export class ModuleGraphComponent implements OnInit {
     this.modalReference.close();
   }
 
-  open(node, link) {
+  open(data) {
     // this.actionFormGroup.reset();
-    this.node=node;
-    this.link=link;
+    // this.node=node;
+    this.data=data;
 
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',

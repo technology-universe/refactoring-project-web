@@ -15,28 +15,27 @@ form {
         border-radius: 5px;
         font-size: 0.8rem !important;
         font-weight: 500 !important;
-        height: 33px;
+        height: 25px !important;
+    }
+    select {
+        height: 25px !important;
+        line-height: 0.9rem;
     }
     .boxInput {
         padding: 0 0 0.5rem 0 !important;
-        // height: 25px;
-
         input {
             background-color: #fff;
-            // height: 33px;
+            height: 25px !important;
+            padding-left: 1rem;
             &:disabled {
                 background-color: #e9ecef;
                 color: #6c757d;
+                height: 25px !important;
             }
         }
     }
-    .selectbox {
-        height: 33.94px;
-        padding: 0;
-    }
     .form-control-lg {
-        padding-left: 1rem !important;
-        padding-right: 1rem !important;
+        padding: 0 1rem !important;
     }
 }
 .modal-footer {
@@ -55,9 +54,20 @@ button.btn {
     font-size: 0.8rem;
     margin-left: 80px;
 }
-:host ::ng-deep .boxwidth span.text-overflow {
-    padding-left: 0 !important;
+:host ::ng-deep .boxwidth {
+    padding-top: 0px !important;
+    span.text-overflow {
+        padding-left: 0.5rem !important;
+        padding-top: 5px !important;
+        line-height: 0.9rem !important;
+    }
+    button{
+        height: 25px !important;
+        padding: 0 8px !important;
+        line-height: 0.9rem;
+    }
 }
-button{
+
+button {
     cursor: pointer;
 }
