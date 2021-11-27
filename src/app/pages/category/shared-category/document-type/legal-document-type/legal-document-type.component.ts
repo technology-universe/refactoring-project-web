@@ -90,16 +90,13 @@ export class LegalDocumentTypeComponent implements OnInit {
     }
 
     getListFromLgspNGSP() {
-        let sub = this.lgspService.loginDVC_MC().subscribe(res => {
-            let result = res as ApiReturnModel
+        let sub = this.lgspService.getListFromNGSP('Category/MaTenVanBanTheoQDPL').subscribe(rs => {
+            var result = rs as ApiReturnModel
             if (result.code == 0) {
-                this.lgspService.getListFromNGSP('Category/MaTenVanBanTheoQDPL').subscribe(rs => {
-                    var result = rs as ApiReturnModel
-                    this.lgspList = JSON.parse(result.data) as LgspLegalDocType[]
-                    this.notify()
-                    this.notifyModal.open();
-                    this.isLoading = false;
-                })
+                this.lgspList = JSON.parse(result.data) as LgspLegalDocType[]
+                this.notify()
+                this.notifyModal.open();
+                this.isLoading = false;
             }
             else {
                 this.isLoading = false;

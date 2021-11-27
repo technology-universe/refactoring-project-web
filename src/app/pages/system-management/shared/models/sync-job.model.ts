@@ -4,5 +4,5 @@ export class SyncJobModel {
     description: string;
     objClass: string;
     syncURL: string;
-    apiMain: string
+    // apiMain: string
 }
