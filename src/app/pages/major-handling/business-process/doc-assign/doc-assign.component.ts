@@ -12,6 +12,9 @@ import { AdmstrDocModel } from '@app/pages/major-handling/shared/models/document
 import { DocAssignService } from './reused/service/service-doc-assign.service';
 import { ModalAssignComponent } from '../../reused/modal-assign/modal-assign.component';
 import { Basic } from '@app/core/lib/basic';
+import { CacheAll } from '@app/core/lib/cache';
+import { CacheConst } from '@app/core/constant/AnyConstant';
+import { Base64 } from '@app/core/lib/encode';
 
 @Component({
   selector: 'app-doc-assign',
@@ -20,6 +23,8 @@ import { Basic } from '@app/core/lib/basic';
 })
 export class DocAssignComponent implements OnInit {
   baseStepCode: string = "DOC_ASSIGN";
+  userAssignId: string;
+  stepCode: string = `&currBaseStepCode=${this.baseStepCode}`;
   // currentBaseStep: BaseStepModel = new BaseStepModel;
   currentTab: string = "unassigned";
 
@@ -43,7 +48,7 @@ export class DocAssignComponent implements OnInit {
   sortBy: string = "code";
   //table
   isCheckAll: boolean = false;
-  selectDoc :string[] = [];
+  selectDoc: string[] = [];
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   @ViewChild(ModalAssignComponent) ModalAssign;
@@ -67,18 +72,30 @@ export class DocAssignComponent implements OnInit {
 
   ngOnInit() {
     this.getListBaseStep();
-
+    this.getUsername();
     this.getLayerFields("PBDocument", "");
   }
   onCheckAll() {
     // debugger
     if (this.isCheckAll) {
       this.selectDoc = []
-      for (let doc of this.listDocs){
+      for (let doc of this.listDocs) {
         this.selectDoc.push(doc.id);
       }
     } else {
       this.selectDoc = []
+    }
+  }
+  getUsername() {
+    let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
+    if (json) {
+      let userDetail = JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
+
+      let id = userDetail.id;
+      this.userAssignId = id;
+      // console.log(userDetail);
+      this.loadData(this.page, this.searchKey, this.pageSize, this.userAssignId, this.stepCode);
+    } else {
     }
   }
   checkBox(data: AdmstrDocModel) {
@@ -160,16 +177,16 @@ export class DocAssignComponent implements OnInit {
     this.basicService.replaceUrlParams(currentUrl, data);
   }
 
-  loadData(page: number, sort: string, sortBy: string, searchKey: string, urlJoint: string, pageSize: number) {
+  loadData(page: number, searchKey: string, pageSize: number, assignerId: string, currBaseStepCode: string) {
     this.isShowLoading = true;
     // debugger
     try {
-      this.docAssignServie.listPagingAdmstrDocs(page, sort, sortBy, searchKey, urlJoint, pageSize).subscribe(rs => {
+      this.docAssignServie.listPagingAdmstrDocsByBaseStep(page, searchKey, pageSize, assignerId, currBaseStepCode).subscribe(rs => {
         this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let data = result.data as ListPagingModel;
-          // console.log(rs)
+          // console.log(result)
           this.changeUrl();
           if (data.content) this._listDocs = data.content as AdmstrDocModel[];
           this.totalDocs = data.totalElements;
@@ -196,13 +213,14 @@ export class DocAssignComponent implements OnInit {
 
   changePage($event) {
     this.page = $event as number;
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.url, this.pageSize);
+    this.loadData(this.page, this.searchKey, this.pageSize, this.userAssignId, this.baseStepCode);
   }
 
   search($event) {
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.url, this.pageSize);
+    this.loadData(this.page, this.searchKey, this.pageSize, this.userAssignId, this.baseStepCode);
+
   }
 
   getData() {
@@ -296,10 +314,17 @@ export class DocAssignComponent implements OnInit {
     this.routerService.navigate(['major-handling/doc-assign/detail', id], { queryParams: {} });
   }
   unassigned() {
+    this.page = 1;
     this.currentTab = 'unassigned';
+    this.stepCode = `&currBaseStepCode=${this.baseStepCode}`;
+    this.loadData(this.page, this.searchKey, this.pageSize, this.userAssignId, this.stepCode);
+
   }
   assigned() {
+    this.page = 1;
     this.currentTab = 'assigned';
+    this.stepCode = `&prevBaseStepCode=${this.baseStepCode}`;
+    this.loadData(this.page, this.searchKey, this.pageSize, this.userAssignId, this.stepCode);
 
   }
   saveAssign(e) {
@@ -327,7 +352,8 @@ export class DocAssignComponent implements OnInit {
               this.url = `&currProcStepId=${step.id}`;
             }
           }
-          this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.url, this.pageSize);
+          // this.loadData(this.page, this.searchKey, this.pageSize, this.userAssignId, this.baseStepCode);
+
 
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

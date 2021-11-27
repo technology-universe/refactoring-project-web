@@ -103,8 +103,12 @@
                         <button class="btn btn-primary mb-2" *ngIf="showTab"><i class="mdi mdi-pencil"></i> {{"global_update" | translate}}</button>
                     </div>
                     <div class="row">
-                        <p class="col-form-p col-lg-4 col-md-4 mt-3 ">{{'document-result' |
-                            translate}} :</p>
+                        <p class="col-form-p  mt-3 ">{{'document-result' |
+                            translate}} :  
+                        </p>
+                        <p class="col-form-p mt-3 ml-2 backColor9" *ngIf="!resultDoc"> {{"document-no-result" | translate}}</p>
+                        <p class="col-form-p mt-3 ml-2 backColor0" *ngIf="resultDoc == 'PASS'" > {{"document-pass-result" | translate}} </p>
+                        <p class="col-form-p mt-3 ml-2 backColor5" *ngIf="resultDoc == 'FAIL'" > {{"document-fail-result" | translate}} </p> 
                     </div>
                 </div>
             </div>

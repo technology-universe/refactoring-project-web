@@ -67,6 +67,7 @@ export class DocumentService {
       .replace("{id}", id);
     return this.http.get(url, { headers: headers });
   }
+
   getDocsStepByID(id: string) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
@@ -77,14 +78,14 @@ export class DocumentService {
       .replace("{documentId}", id);
     return this.http.get(url, { headers: headers });
   }
-  listBaseSteps(searchKey: string){
+  listBaseSteps(searchKey: string) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
-    
+
     const url = this.mainApiUrl.concat(BusiProcConstant.LIST_BASE_STEP).replace("{searchKey}", searchKey);
-    return this.http.get(url, {headers: headers});
+    return this.http.get(url, { headers: headers });
   }
   getAdmstrProcedSectorById(id: string) {
     const headers = new HttpHeaders({
@@ -158,6 +159,23 @@ export class DocumentService {
 
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_APPLICANT_BY_ID}`
       .replace("{id}", id);
+    return this.http.get(url, { headers: headers });
+  }
+  getAttachmentByID(id: string, page: number, pageSize: number, sort: string, sortBy: string, searchKey: string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    // /PBDocAttachment/listPaging?documentId={id}&pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}
+    const url = `${this.mainApiUrl}${BusiProcConstant.GET_ATTACHMENT_BY_ID}`
+      .replace("{id}", id)
+      .replace("{sort}", sort)
+      .replace("{sortBy}", sortBy)
+      .replace("{searchKey}", searchKey)
+      .replace("{page}", "" + page)
+      .replace("{pageSize}", "" + pageSize)
+
+
     return this.http.get(url, { headers: headers });
   }
   getListDepartment(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {

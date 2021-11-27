@@ -9,6 +9,11 @@ export interface statisticPBDoc {
   criteriaCode: string,
   admstrProcedCode: string,
 }
+export class Attachment {
+  document: { name: string };
+  fileURL: string;
+  type: { name: string }
+}
 export class AdmstrDocModel {
   code: string;
   name: string;
@@ -40,7 +45,7 @@ export class docDetail {
   formOfSubm: string;
   currProcStep: any;
   name: string;
-  dataLog:any;
+  dataLog: any;
 }
 export class department {
   code: string;
@@ -64,7 +69,7 @@ export class listStepDoc {
   id: string;
   name: string;
   upcExpWarningTime: number;
-  dataLog:any;
+  dataLog: any;
 }
 export class listStepDocLog {
   assignedAt: string
@@ -80,5 +85,5 @@ export class listStepDocLog {
   status: { code: string, name: string, objClass: string }
   statusUpdAt: string
   updatedAt: string
-  currProcStep:any;
+  currProcStep: any;
 }

@@ -48,7 +48,6 @@ export class InfoGeneralComponent implements OnInit {
       }
       this.listStepDoc = data.data.filter(item => item.baseStep.seqNum <= this.indexStep);
       this.getListDocStep();
-      // console.log(this.listStepDoc)
     }
   }
 
@@ -185,6 +184,7 @@ export class InfoGeneralComponent implements OnInit {
       this.documentService.getDocsStepByID(this.selectedDocumentId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          // console.log(result.data)
           this.checkLog(result.data);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

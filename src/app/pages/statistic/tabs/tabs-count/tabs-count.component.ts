@@ -49,7 +49,7 @@ export class TabsCountComponent implements OnInit {
   @Input()
   get data(): any { return this._data; }
   set data(data: any) {
-    debugger
+    // debugger
     if (data != null) {
       // this.selectItem(data.item, data.id);
       this.currentSelect = data.id;

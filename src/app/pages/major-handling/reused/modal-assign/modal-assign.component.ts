@@ -81,8 +81,6 @@ export class ModalAssignComponent implements OnInit {
       var todayDate = new Date();
       this.dateAssign = todayDate;
     } else {
-      // this.userLastname = "T";
-      // this.userFirstname = "H";
     }
   }
 

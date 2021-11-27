@@ -488,6 +488,10 @@
     "unit": "Đơn vị",
     "economic-sectors": "Lĩnh vực",
     "document-type": "Loại hồ sơ",
+    "document-no-result": "Chưa có",
+    "document-pass-result": "Đạt",
+    "document-fail-result": "Không đạt",
+
     "deparmant": "Phòng ban",
     "receipt-number": "Số biên nhận",
     "from-date": "Từ ngày",
@@ -502,7 +506,6 @@
     "file-attach":"Hồ sơ đính kèm",
     "infomation-document":"Thông tin hồ sơ",
     "infomation-person-submit":"Thông tin người nộp",
-
     "full-name":"Họ tên",
     "document_detail_information":"Chi tiết hồ sơ",
     "status":"Tình trạng",
@@ -517,6 +520,9 @@
     "document-processing-process_id": "Quy trình",
     "document-export-report": "Xuất báo cáo",
     "document-result":"Kết quả",
+    "document-file-name":"Tên hồ sơ",
+    "document-type-file-attachment":"Kiểu hố sơ",
+    "document-file-attachment":"File đính kèm",
 
     "applicant-name":"Họ tên người nộp",
     "type-doc":"Loại giấy tờ",
