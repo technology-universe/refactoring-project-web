@@ -24,7 +24,7 @@ export class SyncJobService {
         description: '',
         objClass: '',
         syncURL: '',
-        apiMain: ''
+        // apiMain: ''
     }
     constructor(private http: HttpClient, public translate: TranslateService) {
         this.token = CacheAll.getCache("token")

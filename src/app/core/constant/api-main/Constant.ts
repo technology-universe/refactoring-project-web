@@ -79,11 +79,14 @@ export const Constant = {
     //LEGALDOCTYPE CATEGORY
     LEGALDOCTYPE_LIST: "LegalDocType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     LEGALDOCTYPE_DETAIL: 'LegalDocType/{id}',
-
+    LEGALDOCTYPE_CRUD: 'LegalDocType/{id}',
+    
     //ADMSTRDOCTYPE CATEGORY
     ADMSTRDOCTYPE_LIST: 'AdmstrDocType',
     ADMSTRDOCTYPE_SEARCH: "AdmstrDocType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ADMSTRDOCTYPE_DETAIL: 'AdmstrDocType/{id}',
+    ADMSTRDOCTYPE_CRUD: 'AdmstrDocType/{id}',
+
 
     //STATEAGENCY CATEGORY
     STATEAGENCY_LIST: "StateAgency?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -373,6 +376,7 @@ export const Constant = {
     // CONNECT LGSP
     CONNECT_LGSP_DVCQG: "ConnectLGSP/dvcqg?service={service}",
     CONNECT_LGSP_DVCMC: "ConnectLGSP/dvcmc",
+    CONNECT_LGSP_NGSP: "ConnectLGSP/ngsp?url={url}",
     // ITP Industrial Cluster
     ITP_INDUSTRIAL_CLUSTER_LIST: 'ITPIndustrialCluster?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     ITP_INDUSTRIAL_CLUSTER_SEARCH: "ITPIndustrialCluster?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",

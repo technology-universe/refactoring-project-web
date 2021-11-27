@@ -11,7 +11,9 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 export class LgspService {
 
     mainApiUrl = environment.MAIN_API_URL;
-    lgspApiMC_get = environment.API_DVCMC
+    apiDVCMC = environment.API_LGSP.concat("DVC-MC/1.0/")
+    apiNGSP = environment.API_LGSP.concat("dmdc/1.0/")
+    apiMC_SCT = environment.API_LGSP.concat("MC-SCT/1.0/")
     //auth
     token: string;
     userId: string;
@@ -42,7 +44,7 @@ export class LgspService {
     }
 
     getListFromDVC_MC(obj: string, lgspToken: string, body: any){
-        const url = this.lgspApiMC_get.concat(obj)
+        const url = this.apiDVCMC.concat(obj)
         const headers = new HttpHeaders({
             'Authorization': 'Bearer ' + lgspToken
         });
@@ -50,4 +52,22 @@ export class LgspService {
         return this.http.post(url, body, {headers: headers})
     }
 
+    getListFromNGSP(apiName: string){
+        let urlNgsp = this.apiNGSP.concat(apiName)
+        const url = this.mainApiUrl.concat(Constant.CONNECT_LGSP_NGSP).replace("{url}", urlNgsp)
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+        
+        return this.http.get(url, {headers: headers})
+    }
+
+    getListFromMC_SCT(apiName: string, lgspToken: string, body: any) {
+        let url = this.apiMC_SCT.concat(apiName)
+        const headers = new HttpHeaders({
+            'Authorization': 'Bearer ' + lgspToken
+        });
+        return this.http.post(url, body, {headers: headers})
+    }
 }

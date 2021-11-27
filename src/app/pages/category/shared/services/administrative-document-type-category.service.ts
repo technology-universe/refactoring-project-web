@@ -42,16 +42,24 @@ export class AdministrativeDocumentTypeService {
     return this.http.get(url, {headers: headers})
   }
 
-  getAdministrativeDocumentTypeDetail(id: string) {
+  create(data: any) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
 
+    const url = this.mainApiUrl.concat(Constant.ADMSTRDOCTYPE_CRUD).replace("/{id}", "");
+    return this.http.post(url, data, { headers: headers });
   }
 
-  updateAdministrativeDocumentType(data: AdministrativeDocumentTypeModel){
+  update(data: any, id: string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
 
-  }
-
-  createAdministrativeDocumentType(data: any){
-
+    const url = this.mainApiUrl.concat(Constant.ADMSTRDOCTYPE_CRUD).replace("{id}", id);
+    return this.http.put(url, data, { headers: headers });
   }
 
   delete(id: string){
