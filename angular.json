@@ -39,7 +39,8 @@
               "crypto-js",
               "js-sha256",
               "dagre",
-              "webcola"
+              "webcola",
+              "clone-deep"
             ],
             "assets": [
               {
