@@ -208,7 +208,7 @@ export class InfoGeneralComponent implements OnInit {
         }
       }
     }
-    // console.log(this.listStepDoc)
+    console.log(this.listStepDoc)
   }
 
 }
