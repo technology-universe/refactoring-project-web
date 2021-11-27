@@ -14,7 +14,7 @@
                         <label for="name">{{'schedule-day_off_name' | translate}}<required-notify></required-notify>:</label>
                     </div>
                     <div class="row pb-0">
-                        <textarea class="form-control edit-form" id="name" rows="2" formControlName="name" placeholder="{{'schedule-day_off_name' | translate}}"></textarea>
+                        <textarea [autofocus] class="form-control edit-form" id="name" rows="2" formControlName="name" placeholder="{{'schedule-day_off_name' | translate}}"></textarea>
                         <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
                             <div *ngIf="name.errors.required">
                                 {{'validate-day_off_name_require' | translate}}
