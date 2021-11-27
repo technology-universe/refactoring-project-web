@@ -1,7 +1,7 @@
 <perfect-scrollbar [config]="scrollbarConfig" class="scroll">
     <div style="width: 200%; height:100%; padding-top: 20px;">
-        <ngx-graph class="chart-container" [links]="hierarchialGraph.links" [nodes]="hierarchialGraph.nodes" [legend]="false" [curve]="curve" [draggingEnabled]=false [panningEnabled]=true [enableZoom]=false [showMiniMap]=false [view]="undefined"  [autoCenter]="false" >
-
+        <ngx-graph class="chart-container" [links]="hierarchialGraph.links" [nodes]="hierarchialGraph.nodes" [legend]="false"  [draggingEnabled]=false [panningEnabled]=true [enableZoom]=false [showMiniMap]=false [view]="undefined" [curve]="curve" [autoCenter]="false" [layout]="layout">
+            
             <ng-template #defsTemplate>
                 <svg:marker id="arrow" viewBox="0 -5 10 10" refX="8" refY="0" markerWidth="4" markerHeight="4"
                     orient="auto">
@@ -9,12 +9,12 @@
                 </svg:marker>
             </ng-template>
 
-            <ng-template #clusterTemplate let-cluster>
+            <!-- <ng-template #clusterTemplate let-cluster>
                 <svg:g class="node cluster">
                     <svg:rect rx="1" ry="20" [attr.width]="cluster.dimension.width"
                         [attr.height]="cluster.dimension.height" [attr.fill]="cluster.data.color" />
                 </svg:g>
-            </ng-template>
+            </ng-template> -->
 
             <ng-template #nodeTemplate let-node>
 
@@ -33,12 +33,6 @@
             <ng-template #linkTemplate let-link>
                 <svg:g class="edge" >
                     <svg:path  class="line" stroke-width="2"  marker-end="url(#arrow)" marker-start="url(#EndMarker)"></svg:path>
-                    <!-- <svg:text alignment-baseline="central">
-                        <svg:tspan x="10" dy="1.2em" *ngFor="let line of link.label">
-                            {{line}}
-                        </svg:tspan>
-                    </svg:text> -->
-                    <!-- link.dominantBaseline -->
                     <svg:text  class="edge-label" text-anchor="middle" >
                         <textPath  class="text-path" [attr.href]="'#' + link.id"
                             [style.dominant-baseline]="link.dominantBaseline"  startOffset="50%"  >

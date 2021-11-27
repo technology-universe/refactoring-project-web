@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { DagreNodesOnlyLayout, Edge, Layout } from '@swimlane/ngx-graph';
 import * as shape from 'd3-shape';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
@@ -12,7 +13,8 @@ export class GraphDocComponent implements OnInit {
   nodeProc = [];
   linkProc = [];
   hierarchialGraph = { nodes: [], links: [] };
-  curve = shape.curveBundle.beta(1);
+  layout: Layout = new DagreNodesOnlyLayout();
+  curve: any = shape.curveLinear;
   @Input()
   get node(): any { return this._node; }
   set node(node: any) {
@@ -22,7 +24,7 @@ export class GraphDocComponent implements OnInit {
       for (let i = 0; i < nodeInput.length; i++) {
         let IsCurrentStep = false;
 
-        if (node.currentStep!= null && node.currentStep == nodeInput[i].name) { IsCurrentStep = true; }
+        if (node.currentStep!= null && node.currentStep == nodeInput[i].id) { IsCurrentStep = true; }
         let stringNodes = nodeInput[i].name;
         var arr = stringNodes.split(" ");
         let arrLenght = arr.length;

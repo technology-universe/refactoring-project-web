@@ -100,31 +100,48 @@
                 <div class="verticalLine">
                 </div>
                 <div class="infoproces">
-                    <div class="row">
+                    <div class="headbullet">
                         <div class="bullet">
                         </div>
                         <div class="step-title">
                             {{item.name}}
                         </div>
                         <div class="status ml-auto">
-                            <p 
+                            <p
                                 [ngClass]="{'backColor0': item?.dataLog?.status?.name=='Đang xử lý' || item?.dataLog?.status?.name=='Đã thanh toán','backColor1':item?.dataLog?.status?.name=='Đang chờ bổ sung','backColor2':item?.dataLog?.status?.name=='Chưa xử lý quá hạn','backColor3':item?.dataLog?.status?.name=='Đã xử lý trước hạn','backColor4':item?.dataLog?.status?.name=='Đã xử lý đúng hạn','backColor5':item?.dataLog?.status?.name=='Đã xử lý trễ hạn' || item?.dataLog?.status?.name=='Chưa thanh toán','backColor6':item?.dataLog?.status?.name=='Hủy','backColor7': item?.dataLog?.status?.name=='Tồn'}">
                                 {{item?.dataLog?.status?.name}}</p>
-                            <!-- <p class="backColor0" *ngIf="indexStep != item?.baseStep?.seqNum">
-                                {{'document-processing-process-status-finish' | translate}} </p> -->
                         </div>
                     </div>
                     <div class="content">
-                        <li>
-                            {{item?.dataLog?.assignedAt | formatDate}}  {{item?.dataLog?.assigner?.firstName}} {{item?.dataLog?.assigner?.lastName}}  {{'document_assign_2' | translate}}
-                            {{item?.dataLog?.assignee?.firstName}} {{item?.dataLog?.assignee?.lastName}}
-                        </li>
-                        <li>
-                            {{item?.dataLog?.completedAt | formatDate}}  {{item?.dataLog?.assignee?.firstName}} {{item?.dataLog?.assignee?.lastName}} {{'document_confirm-complete' | translate}}
-                        </li>
-                        <li>
-                            {{'document_handlingTime-proced' | translate}} {{item?.dataLog?.currProcStep?.handlingTime}}h.
-                        </li>
+                            <li *ngIf="!item?.dataLog?.assignedAt && !item?.dataLog?.assigner?.firstName && !item?.dataLog?.assignee?.firstName"
+                                class="not-found-content mb-1">
+                                <i>{{'global_no-infor' |
+                                    translate}}</i>
+                            </li>
+                            <li *ngIf="item?.dataLog?.assignedAt && item?.dataLog?.assigner?.firstName && item?.dataLog?.assignee?.firstName"
+                                >
+                                {{item?.dataLog?.assignedAt | formatDate}} {{item?.dataLog?.assigner?.firstName}}
+                                {{item?.dataLog?.assigner?.lastName}} {{'document_assign_2' | translate}}
+                                {{item?.dataLog?.assignee?.firstName}} {{item?.dataLog?.assignee?.lastName}}</li>
+
+                            <li *ngIf="item?.dataLog?.completedAt && item?.dataLog?.assignee?.firstName"
+                                >
+                                {{item?.dataLog?.completedAt | formatDate}} {{item?.dataLog?.assignee?.firstName}}
+                                {{item?.dataLog?.assignee?.lastName}} {{'document_confirm-complete' | translate}}</li>
+                            <li *ngIf="!item?.dataLog?.completedAt && !item?.dataLog?.assignee?.firstName"
+                                class="not-found-content mb-1">
+                                <i>{{'global_no-infor' |
+                                    translate}}</i>
+                            </li>
+
+
+                            <li *ngIf="item?.dataLog?.currProcStep?.handlingTime" >
+                                {{'document_handlingTime-proced' | translate}}
+                                {{item?.dataLog?.currProcStep?.handlingTime}}h.</li>
+                            <li *ngIf="!item?.dataLog?.currProcStep?.handlingTime" class="not-found-content mb-1">
+                                <i>{{'global_no-infor' |
+                                    translate}}</i>
+                                </li>
                     </div>
                 </div>
 
