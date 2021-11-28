@@ -132,12 +132,16 @@ export class DetailDocumentComponent implements OnInit {
     }
   }
   checkResult(data) {
+    // debugger
     let count = this.listStepDoc.length;
-    let idResult = this.listStepDoc[count - 1].id;
-    let procedResult = data.filter(item => item?.currProcStep?.id == idResult);
-    if (procedResult.length > 0) {
-      this.resultDoc = procedResult[0]?.result;
+    if (count > 0) {
+      let idResult = this.listStepDoc[count - 1].id;
+      let procedResult = data.filter(item => item?.currProcStep?.id == idResult);
+      if (procedResult.length > 0) {
+        this.resultDoc = procedResult[0]?.result;
+      }
     }
+
     // console.log(data);
   }
   checkLog(data) {
@@ -162,6 +166,7 @@ export class DetailDocumentComponent implements OnInit {
       this.documentService.getProcStepByID(this.admstrProced, this.admstrProcedSectorId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          // debugger
           // console.log(result);
           this.listStepDoc = result.data;
           this.getListDocStep();

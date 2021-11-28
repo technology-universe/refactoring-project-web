@@ -48,20 +48,19 @@ export class DocAssignService {
     const url = this.systemApiUrl.concat(Constant.GET_STATUS_OF_DOC);
     return this.http.get(url, { headers: headers });
   }
-  listPagingAdmstrDocsByBaseStep(page, searchKey, pageSize, assignerId,StepCode) {
+  listPagingAdmstrDocsByBaseStep(page, searchKey, pageSize,StepCode) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
 
     var url = `${this.mainApiUrl}${BusiProcConstant.LIST_DOCUMENT_PROC_STEP}${StepCode}`
-      .replace("{page}", "" + page)
+      .replace("{pageIndex}", "" + page)
       .replace("{searchKey}", searchKey)
       .replace("{pageSize}", "" + pageSize)
-      .replace("{assignerId}", "" + assignerId)
 
     url = url.replace(/&+/g, '&')
-    // console.log(url);
+    console.log(url);
     return this.http.get(url, { headers: headers });
   }
   listPagingAdmstrDocs(page: number, sort: string, sortBy: string, searchKey: string, urlJoint: string, pageSize: number) {

@@ -5,7 +5,7 @@
     // opacity:0.5;
 }
 .current {
-    fill: #2797ef;
+    fill: #006dff;
     stroke: #fff;
     stroke-width: 1;
 }
@@ -15,7 +15,12 @@
     stroke-width: 1;
 }
 .complete{
-    fill: #c6d131;
+    fill: hsla(138, 100%, 50%, 0.2) !important;
+    stroke: #fff !important;
+    stroke-width: 1 !important;
+}
+.notcomplete{
+    fill: hsla(199, 100%, 50%, 0.2);
     stroke: #fff;
     stroke-width: 1;
 }
@@ -24,8 +29,14 @@
     stroke: #fff;
     stroke-width: 1;
 }
-.textColor {
+.textcurrent {
     fill: #fff;
+}
+.textcomplete{
+    fill: rgb(0, 100, 30) !important;
+}
+.textnotcomplete{
+    fill: rgb(0, 68, 100);
 }
 .shadow {
     -webkit-filter: drop-shadow(4px 4px 5px rgba(0, 0, 0, 0.7));

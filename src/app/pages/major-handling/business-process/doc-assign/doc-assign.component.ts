@@ -3,7 +3,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@app/shared/models/global.model';
-import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
@@ -23,16 +22,15 @@ import { Base64 } from '@app/core/lib/encode';
 })
 export class DocAssignComponent implements OnInit {
   baseStepCode: string = "DOC_ASSIGN";
-  userAssignId: string;
+  userId: string;
   stepCode: string = `&currBaseStepCode=${this.baseStepCode}`;
-  // currentBaseStep: BaseStepModel = new BaseStepModel;
+
   currentTab: string = "unassigned";
 
   isShowLoading: boolean = false;
-  // selectStatus: string = '';
-  // titleStatus: string = '';
-  _listDocs: AdmstrDocModel[] = [];
-  listDocs: AdmstrDocModel[] = [];
+
+  _listDocs: any[] = [];
+  listDocs:  any[]= [];
   totalDocs: number = 0;
   objectData = [];
   newData: any[] = [];
@@ -73,7 +71,9 @@ export class DocAssignComponent implements OnInit {
   ngOnInit() {
     this.getListBaseStep();
     this.getUsername();
-    this.getLayerFields("PBDocument", "");
+    // this.loadData(this.page, this.searchKey, this.pageSize, this.userAssignId, this.stepCode);
+
+    // this.getLayerFields("PBDocument", "");
   }
   onCheckAll() {
     // debugger
@@ -92,9 +92,10 @@ export class DocAssignComponent implements OnInit {
       let userDetail = JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
 
       let id = userDetail.id;
-      this.userAssignId = id;
+      this.userId = id;
+      this.stepCode = this.stepCode + `&assigneeId=${this.userId}`;
       // console.log(userDetail);
-      this.loadData(this.page, this.searchKey, this.pageSize, this.userAssignId, this.stepCode);
+      this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
     } else {
     }
   }
@@ -138,27 +139,27 @@ export class DocAssignComponent implements OnInit {
   //   }
   // }
 
-  getLayerFields(layerCode, layerSubCode) {
-    try {
-      this.docAssignServie.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.layerFields = result.data as LayerFieldsModel[];
-          // console.log(this.layerFields)
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
+  // getLayerFields(layerCode, layerSubCode) {
+  //   try {
+  //     this.docAssignServie.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         this.layerFields = result.data as LayerFieldsModel[];
+  //         // console.log(this.layerFields)
+  //       } else {
+  //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  //       }
+  //     }, error => {
+  //       if (error.statusText && error.statusText == "Unknown Error") {
+  //         this.toast.error(this.translate.instant("globle_system_error"))
+  //       }
+  //       else this.toast.error(error.statusText);
 
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
+  //     })
+  //   } catch (error) {
+  //     this.toast.error(error.statusText);
+  //   }
+  // }
   changeUrl() {
     let currentUrl = window.location.pathname;
     let data = [{
@@ -177,20 +178,23 @@ export class DocAssignComponent implements OnInit {
     this.basicService.replaceUrlParams(currentUrl, data);
   }
 
-  loadData(page: number, searchKey: string, pageSize: number, assignerId: string, currBaseStepCode: string) {
+  loadData(page: number, searchKey: string, pageSize: number, currBaseStepCode: string) {
     this.isShowLoading = true;
     // debugger
     try {
-      this.docAssignServie.listPagingAdmstrDocsByBaseStep(page, searchKey, pageSize, assignerId, currBaseStepCode).subscribe(rs => {
+      this.docAssignServie.listPagingAdmstrDocsByBaseStep(page, searchKey, pageSize, currBaseStepCode).subscribe(rs => {
         this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          let data = result.data as ListPagingModel;
-          // console.log(result)
+          // as ListPagingModel
+          let data = result.data ;
+          // console.log(result.data.content[0].document.receiptNumber);
           this.changeUrl();
-          if (data.content) this._listDocs = data.content as AdmstrDocModel[];
+          // as AdmstrDocModel[];
+          if (data.content) this._listDocs = data.content 
+          // console.log(data.content)
           this.totalDocs = data.totalElements;
-          this.getData();
+          // this.getData();
 
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -213,67 +217,58 @@ export class DocAssignComponent implements OnInit {
 
   changePage($event) {
     this.page = $event as number;
-    this.loadData(this.page, this.searchKey, this.pageSize, this.userAssignId, this.baseStepCode);
+    this.loadData(this.page, this.searchKey, this.pageSize,  this.stepCode);
   }
 
   search($event) {
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData(this.page, this.searchKey, this.pageSize, this.userAssignId, this.baseStepCode);
+    this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
 
   }
 
-  getData() {
-    this.newData = [];
-    // this._objectData = [];
-    this.objectData = [];
-    if (this._listDocs.length > 0) {
-      const valueToRemove = ["id", "objectId", "currProcStep", "admstrProced", "code", "reprName", "email", "createdAt", "statusUpdAt", "updatedAt", "district", "ward", "name"];
-      const dateFormat = ["receivedDate", , "returnedDate", "completedDate"]
-      for (let a = 0; a < valueToRemove.length; a++) {
-        this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
-      }
-      this.layerFields.forEach(item => this.objectData.push(item.name));
-      // this.genderHeadTable();
-      for (let i = 0; i < this._listDocs.length; i++) {
-        let objectData = Object.keys(this._listDocs[i]);
-        // let _data=[];
-        let _dataDetail = {};
-        for (let key of objectData) {
-          // debugger
-          let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
-          const obj = this._listDocs[i][key];
-          // key= b[0].name;
-          let a = dateFormat.filter(item => item.toLowerCase() == key.toLowerCase())
-          if (a.length > 0) {
-            this._listDocs[i][key] = this.FormatDateToDDMMYYY(this._listDocs[i][key])
-          }
-          if (obj instanceof Object) {
-            this._listDocs[i][key] = obj.name;
-          }
-          if (b.length == 0) {
-            _dataDetail[key] = this._listDocs[i][key];
-            // _dataDetail[key] = this._listDocs[i][key];
-            // this._objectData.push(b[0].name);
-          }
-          if (b.length > 0) {
-            _dataDetail[b[0].name] = this._listDocs[i][key];
-            // _dataDetail[key] = this._listDocs[i][key];
-            // this._objectData.push(b[0].name);
+  // getData() {
+  //   this.newData = [];
+  //   this.objectData = [];
+  //   if (this._listDocs.length > 0) {
+  //     const valueToRemove = ["id", "objectId", "currProcStep", "admstrProced", "code", "reprName", "email", "createdAt", "statusUpdAt", "updatedAt", "district", "ward", "name"];
+  //     const dateFormat = ["receivedDate", , "returnedDate", "completedDate"]
+  //     for (let a = 0; a < valueToRemove.length; a++) {
+  //       this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
+  //     }
+  //     this.layerFields.forEach(item => this.objectData.push(item.name));
+  //     for (let i = 0; i < this._listDocs.length; i++) {
+  //       let objectData = Object.keys(this._listDocs[i]);
+  //       let _dataDetail = {};
+  //       for (let key of objectData) {
+  //         let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
+  //         const obj = this._listDocs[i][key];
+  //         let a = dateFormat.filter(item => item.toLowerCase() == key.toLowerCase())
+  //         if (a.length > 0) {
+  //           this._listDocs[i][key] = this.FormatDateToDDMMYYY(this._listDocs[i][key])
+  //         }
+  //         if (obj instanceof Object) {
+  //           this._listDocs[i][key] = obj.name;
+  //         }
+  //         if (b.length == 0) {
+  //           _dataDetail[key] = this._listDocs[i][key];
 
-          }
-          // _dataDetail[b[0].name] = this.allDataTable[i][key]
-        }
-        this.newData.push(_dataDetail);
-
-      }
-      // console.log(this.newData)
-
-      this.listDocs = this.newData;
-    }
+  //         }
+  //         if (b.length > 0) {
+  //           _dataDetail[b[0].name] = this._listDocs[i][key];
 
 
-  }
+  //         }
+  //       }
+  //       this.newData.push(_dataDetail);
+
+  //     }
+
+  //     this.listDocs = this.newData;
+  //   }
+
+
+  // }
   // genderHeadTable() {
   //   this._objectData = [];
   //   for (let key of this.objectData) {
@@ -310,21 +305,20 @@ export class DocAssignComponent implements OnInit {
     this.ModalAssign.open(type);
   }
   detail(id) {
-    // console.log(id)
     this.routerService.navigate(['major-handling/doc-assign/detail', id], { queryParams: {} });
   }
   unassigned() {
     this.page = 1;
     this.currentTab = 'unassigned';
-    this.stepCode = `&currBaseStepCode=${this.baseStepCode}`;
-    this.loadData(this.page, this.searchKey, this.pageSize, this.userAssignId, this.stepCode);
+    this.stepCode = `&currBaseStepCode=${this.baseStepCode}&assigneeId=${this.userId}`;
+    this.loadData(this.page, this.searchKey, this.pageSize,  this.stepCode);
 
   }
   assigned() {
     this.page = 1;
     this.currentTab = 'assigned';
-    this.stepCode = `&prevBaseStepCode=${this.baseStepCode}`;
-    this.loadData(this.page, this.searchKey, this.pageSize, this.userAssignId, this.stepCode);
+    this.stepCode = `&prevBaseStepCode=${this.baseStepCode}&assignerId=${this.userId}`;
+    this.loadData(this.page, this.searchKey, this.pageSize,  this.stepCode);
 
   }
   saveAssign(e) {
