@@ -10,7 +10,7 @@
             <div class="row mb-1 pt-0 pb-0">
                 <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'process-management-name' | translate}}<required-notify></required-notify>:</label>
                 <div class="col-lg-8 col-md-7">
-                    <textarea type="text" class="form-control p-2" formControlName="name" id="name" placeholder="{{'process-management-name' | translate}}" rows="4"></textarea>
+                    <textarea [autofocus] type="text" class="form-control p-2" formControlName="name" id="name" placeholder="{{'process-management-name' | translate}}" rows="4"></textarea>
                     <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
                         <div *ngIf="name.errors.required">
                             {{'validate-name_require' | translate}}
