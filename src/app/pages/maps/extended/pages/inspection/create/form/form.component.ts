@@ -16,6 +16,8 @@ import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { ActivatedRoute, Router, NavigationEnd } from "@angular/router";
 import { BasicService } from '@core/services/basic/basic.service';
+import { AutoFormProcess } from "@core/lib/auto-form-process";
+
 @Component({
   selector: 'extended-form',
   templateUrl: './form.component.html',
@@ -372,5 +374,9 @@ export class FormComponent implements OnInit {
     else if (this._isCreateExtened) this.router.navigate([`data-management/extended/${this.selectionExtendedLayer.code}`]);
     else this.router.navigate([`data-management/extended/${this.selectionExtendedLayer.code}/detail`, this.baseEntData.code],
       { queryParams: { id: this._data.id } });
+  }
+
+  checkFirstInputKey(key: string){
+    return AutoFormProcess.checkFirstInputKey(key, this._returnData);
   }
 }
