@@ -49,7 +49,7 @@ export class DocAssignComponent implements OnInit {
   selectDoc: string[] = [];
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
-  @ViewChild(ModalAssignComponent) ModalAssign;
+  // @ViewChild(ModalAssignComponent) ModalAssign;
   constructor(
     public authService: AuthService,
     private bpService: BPService,
@@ -287,23 +287,23 @@ export class DocAssignComponent implements OnInit {
     newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
     return newDate
   }
-  assignDoc(e) {
-    let type = "Assign";
-    this.ModalAssign.open(type);
-  }
-  returnDoc(doc) {
-    let type = "Return";
-    this.ModalAssign.open(type);
-  }
-  assignDocAll() {
-    let type = "Assign";
-    this.ModalAssign.open(type);
-  }
-  returnDocAll() {
+  // assignDoc(e) {
+  //   let type = "Assign";
+  //   this.ModalAssign.open(type);
+  // }
+  // returnDoc(doc) {
+  //   let type = "Return";
+  //   this.ModalAssign.open(type);
+  // }
+  // assignDocAll() {
+  //   let type = "Assign";
+  //   this.ModalAssign.open(type);
+  // }
+  // returnDocAll() {
 
-    let type = "Return";
-    this.ModalAssign.open(type);
-  }
+  //   let type = "Return";
+  //   this.ModalAssign.open(type);
+  // }
   detail(id) {
     this.routerService.navigate(['major-handling/doc-assign/detail', id], { queryParams: {} });
   }

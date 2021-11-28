@@ -185,9 +185,9 @@ export class GraphDocComponent implements OnInit {
       }
 
 
-      console.log(this.nodeProc)
-      console.log(this.linkProc)
-      console.log(data)
+      // console.log(this.nodeProc)
+      // console.log(this.linkProc)
+      // console.log(data)
 
       this.showGraph();
 
@@ -214,7 +214,7 @@ export class GraphDocComponent implements OnInit {
   }
 
   onNodeClick(node) {
-    console.log(node)
+    // console.log(node)
   }
 
 }

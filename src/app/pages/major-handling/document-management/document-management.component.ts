@@ -104,7 +104,7 @@ export class DocumentManagementComponent implements OnInit {
           this.layerFields = result.data as LayerFieldsModel[];
           this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
 
-          console.log(this.layerFields)
+          // console.log(this.layerFields)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
