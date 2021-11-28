@@ -96,17 +96,7 @@ export class ValueTargetService {
         const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_GETTARGETLIST).replace('{planId}', planId).replace('{timeId}', timeId);
         return this.http.get(url, { headers: headers });
     }
-
-    exportTargetListToExcel(planId: string, timeId: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
-        const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_EXPORTTARGETLIST).replace('{planId}', planId).replace('{timeId}', timeId);
-        return this.http.get(url, { headers: headers, responseType: 'blob' });
-    }
-
+    
     exportReport(planId: string, timeId: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
