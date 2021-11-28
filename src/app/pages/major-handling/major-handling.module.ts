@@ -14,6 +14,7 @@ import { NgxGraphModule } from '@swimlane/ngx-graph';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { FormatDatePipe } from './shared/services/format-date.pipe';
 import { ModalAssignComponent } from './reused/modal-assign/modal-assign.component';
+import { TableBusinessProcessComponent } from './reused/table-business-process/table-business-process.component';
 
 @NgModule({
   declarations: [MajorHandlingComponent, 
@@ -24,7 +25,8 @@ import { ModalAssignComponent } from './reused/modal-assign/modal-assign.compone
     SearchBoxDocumentComponent,
     StatusDocumentComponent,
     FormatDatePipe,
-    ModalAssignComponent
+    ModalAssignComponent,
+    TableBusinessProcessComponent
   ],
   imports: [
     CommonModule,
@@ -42,7 +44,8 @@ import { ModalAssignComponent } from './reused/modal-assign/modal-assign.compone
     SearchBoxDocumentComponent,
     StatusDocumentComponent,
     FormatDatePipe,
-    ModalAssignComponent
+    ModalAssignComponent,
+    TableBusinessProcessComponent
   ]
 })
 export class MajorHandlingModule { }

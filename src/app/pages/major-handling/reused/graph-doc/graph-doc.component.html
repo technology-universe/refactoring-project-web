@@ -21,13 +21,14 @@
             <ng-template #nodeTemplate let-node>
 
                 <svg:g (click)="onNodeClick($event)" class="node">
-
+                    <!-- [ngClass]="{'current':node.active=='current' ,'nodego':node.active=='go','nodeback':node.active=='back','complete': idx > node.seqNum}" -->
                     <svg:rect [attr.width]="node.dimension.width" [attr.height]="node.dimension.height" rx="8" ry="8"
-                        class="shadow1 shadow"
-                        [ngClass]="{'current':node.active=='current' ,'nodego':node.active=='go','nodeback':node.active=='back','complete': idx > node.seqNum}" />
+                        class="shadow1 shadow "
+                        [ngClass]="{'notcomplete':node.active!='current','complete': idx > node.seqNum,'current':node.active=='current'}" />
                     <svg:text alignment-baseline="central">
-                        <svg:tspan x="10" dy="1.2em" *ngFor="let line of node.label"
-                            [ngClass]="node.active != '' || idx > node.seqNum ? 'textColor':''">
+                        <!-- [ngClass]="node.active != '' || idx > node.seqNum ? 'textColor':''" -->
+                        <svg:tspan  x="10" dy="1.2em" *ngFor="let line of node.label"
+                            [ngClass]="{'textnotcomplete':node.active!='current', 'textcomplete': idx > node.seqNum,'textcurrent':node.active=='current'  }" >
                             {{line}}
                         </svg:tspan>
                     </svg:text>
@@ -37,16 +38,15 @@
             <ng-template #linkTemplate let-link>
                 <svg:g class="edge">
                     <!-- [ngClass]="{'linkgo':link.active== 'go', 'linkback': link.active== 'back'}" -->
-                    <svg:path class="line" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#EndMarker)" [ngClass]="{'linkgo':link.active== 'go', 'linkback': link.active== 'back'}"></svg:path>
+                    <svg:path class="line" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#EndMarker)">
+                    </svg:path>
                     <svg:text class="edge-label" text-anchor="middle">
-                        
+                        <!-- [ngClass]="{'linklabelgo':link.active== 'go', 'linklabelback': link.active== 'back'}" -->
                         <textPath class="text-path" [attr.href]="'#' + link.id"
-                            [style.dominant-baseline]="link.dominantBaseline" startOffset="50%"
-                            [ngClass]="{'linklabelgo':link.active== 'go', 'linklabelback': link.active== 'back'}">
+                            [style.dominant-baseline]="link.dominantBaseline" startOffset="50%">
 
                             {{link.label}}
                         </textPath>
-                        <!-- [style.fill]="link.lineColor" -->
                     </svg:text>
                 </svg:g>
             </ng-template>
