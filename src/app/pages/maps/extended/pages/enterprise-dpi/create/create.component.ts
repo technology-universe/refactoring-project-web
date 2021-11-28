@@ -134,6 +134,10 @@ export class CreateComponent implements OnInit {
       group: data["Group"]
     }
   }
+
+  checkFirstInputKey(key: string){
+    return AutoFormProcess.checkFirstInputKey(key, this._returnData);
+  }
   //#endregion
 
   //#region submit data
