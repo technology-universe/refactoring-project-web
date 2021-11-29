@@ -14,6 +14,7 @@ import { FileUploadService } from '@app/pages/zoning-management/shared/services/
 import { FileUploadComponent } from '@app/reused/file-upload/file-upload.component';
 import { FileSizeType } from '@app/shared/enums/fileSizeType';
 import { ApiReturnModel } from '@app/shared/models/global.model';
+import { ObjTypeModel } from '@app/shared/models/main.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { ViewFileComponent } from '../view-file/view-file.component';
@@ -41,13 +42,14 @@ export class CreateComponent implements OnInit {
     titleAdmstrProcedSector = 'category-legal-document-admstr-proced-sector-select'
     titleLegalDocType = 'category-legal-document-legal-doc-type-select'
     titlePromugateAgency = 'category-legal-document-promugate-agency-select'
-
+    titleDocumentScope = 'category-legal-document-scope-select'
     selectedLegalDocType: any
     selectedPromugateAgency: any
     selectedAdmstrProcedSector: any
-
+    selectedDocumentScope: any
     fileUpload: any;
     downloadFileURI: string
+    listDocumentScope: ObjTypeModel[] = []
     constructor(public authService: AuthService, public service: LegalDocService, public toast: ToastrService
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
@@ -69,9 +71,9 @@ export class CreateComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        this.getAdmstrProcedSectors()
         this.getLegalDocTypes()
         this.getPromugateAgencys()
+        this.getDocumentScopeList()
         this.checkUrl();
         if (!this.isCreatePage && this._id) {
             this.loadData();
@@ -153,7 +155,14 @@ export class CreateComponent implements OnInit {
                         "attachedFile": this._detail.attachedFile ? this._detail.attachedFile : "",
                         "note": this._detail.note ? this._detail.note : "",
                     });
-                    this.titleAdmstrProcedSector = this._detail.admstrProcedSector.name
+                    this.titleDocumentScope = this._detail.scope.name
+                    if (this._detail.scope.code == "ADMSTRPROCED") {
+                        this.titleAdmstrProcedSector = this._detail.admstrProcedSector.name
+                    }
+                    else {
+                        this.titleAdmstrProcedSector = this._detail.kindMission.name
+                    }
+                    
                     this.titleLegalDocType = this._detail.legalDocType.name
                     this.titlePromugateAgency = this._detail.promugateAgency.name
                 } else {
@@ -168,7 +177,7 @@ export class CreateComponent implements OnInit {
     }
 
     back() {
-        this.routerService.navigate(['category/shared/16/'], { queryParams: {} });
+        this.routerService.navigate(['category/industry-and-trade/21/'], { queryParams: {} });
     }
 
     submit() {
@@ -185,8 +194,14 @@ export class CreateComponent implements OnInit {
                     },
                     "promugateDate": data.promugateDate,
                     "effectDate": data.effectDate,
+                    "scope": {
+                        code: this.selectedDocumentScope.data.code
+                    },
+                    "kindMission": {
+                        code: (this.selectedAdmstrProcedSector && this.selectedDocumentScope.data.code == "MISSION") ? this.selectedAdmstrProcedSector.data.code : null
+                    },
                     "admstrProcedSector": {
-                        id: this.selectedAdmstrProcedSector.id
+                        id: (this.selectedAdmstrProcedSector && this.selectedDocumentScope.data.code == "ADMSTRPROCED") ? this.selectedAdmstrProcedSector.id : null
                     },
                     "legalDocType": {
                         id: this.selectedLegalDocType.id
@@ -221,8 +236,14 @@ export class CreateComponent implements OnInit {
                     },
                     "promugateDate": data.promugateDate,
                     "effectDate": data.effectDate,
+                    "scope": {
+                        code: this.selectedDocumentScope.data.code
+                    },
+                    "kindMission": {
+                        code: (this.selectedAdmstrProcedSector && this.selectedDocumentScope.data.code == "MISSION") ? this.selectedAdmstrProcedSector.data.code : null
+                    },
                     "admstrProcedSector": {
-                        id: this.selectedAdmstrProcedSector ? this.selectedAdmstrProcedSector.id : null
+                        id: (this.selectedAdmstrProcedSector && this.selectedDocumentScope.data.code == "ADMSTRPROCED") ? this.selectedAdmstrProcedSector.id : null
                     },
                     "legalDocType": {
                         id: this.selectedLegalDocType ? this.selectedLegalDocType.id : null
@@ -299,12 +320,47 @@ export class CreateComponent implements OnInit {
         }
     }
 
+    getDocumentScopeList() {
+        try {
+            this.service.objType_list_by_objClass("DocumentScope").subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.listDocumentScope = result.data;
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    getMissionList() {
+        try {
+            this.service.objType_list_by_objClass("KindMission").subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.listAdmstrProcedSectors = result.data;
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
     onSelectType(event) {
         this.selectedLegalDocType = event
     }
 
     onSelectAdmstrProcedSector(event) {
         this.selectedAdmstrProcedSector = event
+        console.log(event)
     }
 
     onSelectAgency(event) {
@@ -341,6 +397,19 @@ export class CreateComponent implements OnInit {
             this.viewFileModal.open(this._detail.code)
         }
     }
+
+    onSelectDocumentScope(event) {
+        this.selectedDocumentScope = event
+        if (this.selectedDocumentScope.data.code == "ADMSTRPROCED") {
+            this.getAdmstrProcedSectors()
+        }
+        else {
+            this.listAdmstrProcedSectors = []
+            this.getMissionList()
+            // TO DO
+        }
+    }
+
     formatDate(date: string){
         const [day, month, year] = date.split('/');
         return `${year}-${month}-${day}`;

@@ -94,7 +94,7 @@ export const Constant = {
     STATEAGENCY_GET_BY_PARENTCODE: "StateAgency/of/{id}",
 
     //LEGALDOC CATEGORY
-    LEGALDOC_LIST: "LegalDoc?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGALDOC_LIST: "LegalDoc?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&documentScope={scope}",
     LEGALDOC_LIST_PAGING: "LegalDoc/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}",
     LEGALDOC_CRUD: 'LegalDoc/{id}',
     LEGALDOC_ADMSTRPROCED_CRUD: "LegalDocAdmstrproced/{id}",
@@ -328,6 +328,7 @@ export const Constant = {
     ATTACHED_FILE_GET_LIST: "AttachedFileType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ATTACHED_FILE_GET_BY_ID: "AttachedFileType/{id}",
     ATTACHED_FILE_LIST_PAGING: "AttachedFileType/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
+    ATTACHED_FILE_CRUD: "AttachedFileType/{id}",
 
     // FILE STATUS
     FILE_STATUS_GET_LIST: "FileStatus?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",

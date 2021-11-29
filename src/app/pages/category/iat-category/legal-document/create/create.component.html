@@ -90,6 +90,20 @@
                                     formControlName="effectDate">
                             </div>
                         </div>
+
+                        <div class="row mb-3">
+                            <label for="documentScope"
+                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-scope'
+                                | translate}}: <required-notify></required-notify></label>
+                            <div class="col-lg-8 col-md-7">
+                                <selectbox-w-search 
+                                    [data]="listDocumentScope"
+                                    [searchId]="'selectedDocumentScopeId'"
+                                    [title]="titleDocumentScope"
+                                    (onSelect)="onSelectDocumentScope($event)"></selectbox-w-search>
+                            </div>
+                        </div>
+
                         <div class="row mb-3">
                             <label for="admstrProcedSector"
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-admstr-proced-sector'
