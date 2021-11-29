@@ -24,58 +24,19 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
+                    <tr *ngFor="let item of listCriteriaFile">
                         <td class="pl-3 " style="width: 50%">
-                            Bản sao giấy chứng nhận đăng ký doanh nghiệp
+                            {{item?.name}}
                         </td>
                         <!-- [ngClass]="{'backColor0': true,'backColor5':true}" -->
                         <td class="pl-3 text-center" style="width: 10%">
-                            <p class="backColor0">Đạt</p>
+                            <!-- <p class="backColor0">Đạt</p> -->
                         </td>
                         <td class="pl-3 text-center" style="width: 30%">
-                            Văn bản chứng nhận đáp ứng các yêu cầu quy cách mẫu nội dung
+                            <!-- Văn bản chứng nhận đáp ứng các yêu cầu quy cách mẫu nội dung -->
                         </td>
                         <td class="pl-3 text-center" style="width: 10%">
                             <button class="btn btn-action" title="{{'global_detail' | translate}}"  (click)="viewChildCriteria()"><span
-                                    class="mdi mdi-eye text-success"></span></button>
-                            <button class="btn btn-action" title="{{'global_edit' | translate}}"><span
-                                    class="mdi mdi-pencil text-primary"></span></button>
-                            <button class="btn btn-action" title="{{'global_edit_?' | translate}}"><span
-                                    class="mdi mdi-file-document text-warning"></span></button>
-                        </td>
-                    </tr>
-                    <!-- sample -->
-                    <tr>
-                        <td class="pl-3" style="width: 50%">
-                            Bản sao Giấy chứng nhận đăng ký doanh nghiệp hoặc Giấy chứng nhận đăng ký hợp tác xã hoặc Giấy chứng nhận đăng ký hộ kinh doanh
-                        </td>
-                        <td class="pl-3 text-center" style="width: 10%">
-                            <p class="backColor5">Không đạt</p>
-                        </td>
-                        <td class="pl-3 text-center" style="width: 30%">
-                            Văn bản đề nghị cấp giấy chứng nhận thỏa mãn các yêu cầu về quy cách mẫu, nội dung mẫu, khối lượng, 
-                        </td>
-                        <td class="pl-3 text-center" style="width: 10%">
-                            <button class="btn btn-action" title="{{'global_detail' | translate}}"  (click)="viewChildCriteria()"><span
-                                    class="mdi mdi-eye text-success"></span></button>
-                            <button class="btn btn-action" title="{{'global_edit' | translate}}"><span
-                                    class="mdi mdi-pencil text-primary"></span></button>
-                            <button class="btn btn-action" title="{{'global_edit_?' | translate}}"><span
-                                    class="mdi mdi-file-document text-warning"></span></button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="pl-3" style="width: 50%">
-                            Bản sao giấy chứng nhận đăng ký doanh nghiệp
-                        </td>
-                        <td class="pl-3 text-center" style="width: 10%">
-                            <p class="backColor0">Đạt</p>
-                        </td>
-                        <td class="pl-3 text-center" style="width: 30%">
-                            Văn bản đề nghị cấp giấy chứng nhận thỏa mãn các yêu cầu về quy cách mẫu, nội dung mẫu, khối lượng, 
-                        </td>
-                        <td class="pl-3 text-center" style="width: 10%">
-                            <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="viewChildCriteria()"><span
                                     class="mdi mdi-eye text-success"></span></button>
                             <button class="btn btn-action" title="{{'global_edit' | translate}}"><span
                                     class="mdi mdi-pencil text-primary"></span></button>

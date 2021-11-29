@@ -87,3 +87,10 @@ export class listStepDocLog {
   updatedAt: string
   currProcStep: any;
 }
+export class CriteriaDoc{
+  admstrProcedSector: any;
+  appraisalType: any;
+  id: string;
+  name: string;
+  parent: {id:string,name:string};
+}

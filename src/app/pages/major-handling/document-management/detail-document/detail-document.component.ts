@@ -3,7 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
-import { data } from 'jquery';
+
 import { ToastrService } from 'ngx-toastr';
 import { ModalAssignComponent } from '../../reused/modal-assign/modal-assign.component';
 import { admstrProcedSector, docDetail, listStepDoc } from '../../shared/models/document.model';
@@ -68,6 +68,7 @@ export class DetailDocumentComponent implements OnInit {
 
           this.documentDetail = result.data;
           this.admstrProcedSectorId = this.documentDetail.admstrProced.admstrProcedSectorId;
+          this.documentService.shareadmstrProcedSectorId(this.admstrProcedSectorId);
           this.admstrProced = this.documentDetail.admstrProced.id;
           // console.log(this.documentDetail);
           this.getAdmstrProcedSectorById(this.admstrProcedSectorId);
