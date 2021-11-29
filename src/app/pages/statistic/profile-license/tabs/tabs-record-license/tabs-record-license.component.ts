@@ -211,7 +211,7 @@ export class TabsRecordLicenseComponent implements OnInit {
   getData() {
     this.newData = [];
     this.dataTableFilter = [];
-
+    this.objectData=[];
     if (this.allDataTable.length > 0) {
       // this.objectData = Object.keys(this.allDataTable[0]);
       const valueToRemove = ["shape", "objectId", "status", "id"];

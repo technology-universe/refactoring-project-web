@@ -12,7 +12,7 @@
                         class="valid">*</span></label>
                 <div class="col-lg-8 col-md-7">
 
-                    <input type="text" class="form-control form-control-lg" id="name" formControlName="name"
+                    <input type="text" [autofocus] class="form-control form-control-lg" id="name" formControlName="name"
                         [(ngModel)]="nameReport" placeholder="{{'statistic-name' | translate}}"
                         [ngClass]="valid ? 'red' : ''">
                     <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">

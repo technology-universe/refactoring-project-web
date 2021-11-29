@@ -104,7 +104,7 @@ export class DocumentManagementComponent implements OnInit {
           this.layerFields = result.data as LayerFieldsModel[];
           this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
 
-          // console.log(this.layerFields)
+          console.log(this.layerFields)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -210,7 +210,7 @@ export class DocumentManagementComponent implements OnInit {
     // this._objectData = [];
     this.objectData = [];
     if (this._listDocs.length > 0) {
-      const valueToRemove = ["id", "objectId", "currProcStep", "admstrProced", "code", "reprName", "email", "createdAt", "statusUpdAt", "updatedAt", "district", "ward", "name"];
+      const valueToRemove = ["id", "objectId", "currProcStep", "admstrProced", "code", "reprName", "email", "createdAt", "statusUpdAt", "updatedAt", "district", "ward", "name","DocApplicantId","CurrDocProcStepId"];
       const dateFormat = ["receivedDate", , "returnedDate", "completedDate"]
       for (let a = 0; a < valueToRemove.length; a++) {
         this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());

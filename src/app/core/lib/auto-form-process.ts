@@ -133,5 +133,18 @@ export class AutoFormProcess {
         }
         return obj;
     }
+
+    public static checkFirstInputKey(key: string, data: any){ 
+      let focusInput: string[] = ["string", "double", "int", "float"];
+      let focusFieldKey = '';
+      for (const [key, value] of Object.entries(data)) {
+        if (focusInput.includes(value['type'].toLowerCase())) {
+          focusFieldKey = key;
+          break;
+        }
+      }
+      if (focusFieldKey == key) return true;
+      else return false;
+    }
 }
 

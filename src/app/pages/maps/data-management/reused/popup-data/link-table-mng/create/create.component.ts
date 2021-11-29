@@ -46,7 +46,6 @@ export class CreateComponent implements OnInit {
   mapClickedShape: ShapeModel = new ShapeModel;
   _returnData: object = {};
   basicDataType: string[] = ["string", "double", "int", "float", "Date", "DateTime", "ArrayObjType"];
-  focusInput: string[] = ["string", "double", "int", "float"];
 
   constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
     private authService: AuthService, private mapService: MapService) { }
@@ -264,14 +263,6 @@ export class CreateComponent implements OnInit {
   }
 
   checkFirstInputKey(key: string){
-    let focusFieldKey = '';
-    for (const [key, value] of Object.entries(this._returnData)) {
-      if (this.focusInput.includes(value.type.toLowerCase())) {
-        focusFieldKey = key;
-        break;
-      }
-    }
-    if (focusFieldKey == key) return true;
-    else return false;
+    return AutoFormProcess.checkFirstInputKey(key, this._returnData);
   }
 }

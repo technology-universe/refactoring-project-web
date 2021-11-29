@@ -223,7 +223,8 @@ export class TargetCreateModalComponent implements OnInit {
 	async submit() {
 		const form = this.actionFormGroup.value;
 		let data = form as TargetModel;
-
+		
+		data.name = data.name.trim().replace(/ +(?= )/g,'');
 		data.parentId = (data.parentId == '' ? null : data.parentId);
 		data.iconId = (data.iconId == '' ? null : data.iconId);
 		data.valueUnitId = data.valueUnitId == '' ? null : data.valueUnitId;

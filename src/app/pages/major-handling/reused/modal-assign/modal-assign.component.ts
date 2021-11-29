@@ -8,8 +8,8 @@ import { Base64 } from '@app/core/lib/encode';
 import { BPService } from '@app/pages/major-handling/shared/services/bp.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { Router } from '@angular/router';
-import { BaseStepModel } from '../model/model';
+import { ActivatedRoute, Router } from '@angular/router';
+import { BaseStepModel } from '../../business-process/doc-assign/reused/model/model';
 
 @Component({
   selector: 'modal-assign',
@@ -42,25 +42,31 @@ export class ModalAssignComponent implements OnInit {
     private bpService: BPService,
     public authService: AuthService,
     private routerService: Router,
-
+    // private activatedRoute: ActivatedRoute
 
   ) {
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'create';
-
   }
 
   ngOnInit(): void {
     this.checkUrl();
     this.getUsername();
     this.getListBaseStep();
+
+
   }
   checkUrl() {
-    let url = this.routerService.url;
-    url = url.replace('/major-handling/', "");
-    url = url.replace('-', "_");
+    // debugger
+    let url = this.routerService.parseUrl(this.routerService.url);
+    url.queryParams = {}; 
+    let arrData = url.toString();
 
-    let arr = url.split('?');
+    // let url = this.routerService.url;
+    arrData = arrData.replace('/major-handling/', "");
+    arrData = arrData.replace('-', "_");
+
+    let arr = arrData.split('/');
 
     this.baseStepCode = arr[0].toUpperCase();
     // console.log(this.baseStepCode)
@@ -75,8 +81,6 @@ export class ModalAssignComponent implements OnInit {
       var todayDate = new Date();
       this.dateAssign = todayDate;
     } else {
-      // this.userLastname = "T";
-      // this.userFirstname = "H";
     }
   }
 
