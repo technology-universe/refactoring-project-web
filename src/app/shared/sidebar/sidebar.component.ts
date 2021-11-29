@@ -18,6 +18,8 @@ import { Subscription } from 'rxjs';
 import { Basic } from '@app/core/lib/basic';
 import { NotificationMessageModel } from '@shared/models/global.model';
 import { NotifyModalComponent } from '@reused/notify-modal/notify-modal.component';
+import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
+import { UserBPPermissionModel } from '@shared/models/user-permission.model';
 
 @Component({
   selector: 'app-sidebar',
@@ -49,8 +51,10 @@ export class SidebarComponent implements OnInit {
   title: string = "";
   @ViewChild(NotifyModalComponent) _notiModal: NotifyModalComponent;
 
+  userBPPermissionData: UserBPPermissionModel[] = [];
+
   constructor(private routerService: Router, public translate: TranslateService, private pubSubService: PubSubService,
-    private authService: AuthService, public toast: ToastrService,
+    private authService: AuthService, public toast: ToastrService, public userPermissionService: UserPermissionService,
     private readonly notificationService: NotificationService) {
     this.routerService.events.subscribe((val) => {
       if (val instanceof NavigationEnd) {
@@ -78,7 +82,7 @@ export class SidebarComponent implements OnInit {
     this.initSidebarData();
     this.initSearchMenu("searchMenuInput");
     this.subscribeToTopic();
-    //this.checkToken();
+    this.getUserPBPermission();
   }
 
   ngAfterViewInit() {
@@ -111,28 +115,6 @@ export class SidebarComponent implements OnInit {
       else return false
     }
     else return false;
-  }
-
-  checkToken() {
-    try {
-      this.authService.checkToken().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.currentUser = result.data as UserDataModel;
-          this.isAdmin = this.checkAdmin(this.currentUser);
-          // CacheAll.setCookie(CacheConst.USER_ID, this.currentUser.id, TTL.TOKEN);
-          // CacheAll.setCookie(CacheConst.USER_IMAGE, this.currentUser.avatarUrl, TTL.TOKEN);
-          // CacheAll.setCookie(CacheConst.USER_TOKEN, this.currentUser., TTL.TOKEN);
-          // CacheAll.setCookie(CacheConst.USER_DETAIL, Base64.encode(JSON.stringify(data.user)), TTL.TOKEN);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
   }
 
   checkImg() {
@@ -205,16 +187,12 @@ export class SidebarComponent implements OnInit {
             routerLink: "/system-management/business-process-config",
           },
           {
-            name: "Cấu hình sao lưu",
-            routerLink: "/system-management/backup"
+            name: "Cấu hình xử lý nghiệp vụ",
+            routerLink: "/system-management/business-process-permission"
           },
           {
             name: "Cấu hình hệ thống mail",
             routerLink: "/system-management/mail"
-          },
-          {
-            name: "Cấu hình đồng bộ",
-            routerLink: "/system-management/sync-config"
           },
           {
             name: "Cấu hình tiêu chí",
@@ -227,6 +205,14 @@ export class SidebarComponent implements OnInit {
           {
             name: "Cấu hình lịch công tác",
             routerLink: "/system-management/schedule"
+          },
+          {
+            name: "Cấu hình đồng bộ",
+            routerLink: "/system-management/sync-config"
+          },
+          {
+            name: "Cấu hình sao lưu",
+            routerLink: "/system-management/backup"
           },
           {
             name: "Nhật ký",
@@ -326,21 +312,6 @@ export class SidebarComponent implements OnInit {
         }, {
           name: "Quản lý hồ sơ",
           routerLink: "/major-handling/document-management",
-        }, {
-          name: "Phân công thụ lý hồ sơ",
-          routerLink: "/major-handling/doc-assign",
-        }, {
-          name: "Thụ lý hồ sơ",
-          routerLink: "/major-handling/doc-handle",
-        }, {
-          name: "Lãnh Đạo Phòng kiểm tra",
-          routerLink: "/major-handling/doc-check",
-        }, {
-          name: "Ban Giám Đốc phê duyệt",
-          routerLink: "/major-handling/doc-approve",
-        }, {
-          name: "Chuyển trả hồ sơ",
-          routerLink: "/major-handling/doc-return",
         }]
       }, {
         name: "Báo cáo thống kê",
@@ -431,6 +402,35 @@ export class SidebarComponent implements OnInit {
         callback.apply(context, args);
       }, ms || 0);
     };
+  }
+
+  getUserPBPermission(){
+    try {
+      this.userPermissionService.getCurrentUserPBPermissionByUserId().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.userBPPermissionData = result.data as UserBPPermissionModel[];
+          for (let data of this.sidebarData){
+            if (data.routerLink == "/major-handling") {
+              for (let bpPerm of this.userBPPermissionData) {
+                let routing = bpPerm.baseStep ? (bpPerm.baseStep.code.toLowerCase().replace("_","-")) : "";
+                if (routing) data.child.push({
+                  name: bpPerm.baseStep.name,
+                  routerLink: "/major-handling/" + routing
+                })
+              }
+            }
+          }
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   //mqtt

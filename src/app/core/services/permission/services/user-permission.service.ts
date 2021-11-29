@@ -9,6 +9,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@core/services/auth/auth.service';
 import { PermissionType } from '../enums/permission.enum';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
+import { CreateUserBPPermissionModel } from '@shared/models/user-permission.model';
 
 @Injectable({
   providedIn: 'root'
@@ -16,13 +17,16 @@ import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 export class UserPermissionService {
   /**Kiểm tra nếu không phải ROLE ADMIN thì mới sử dụng Permission Service*/ 
   systemApiUrl = environment.SYSTEM_API_URL;
+  mainApiUrl = environment.MAIN_API_URL;
   token: string = "";
+  userId: string = "";
   _isAdmin: boolean = false;
   _currentRole: string = "";
   _currentPermission: UserPermisisonModel[] = [];
 
   constructor(private http: HttpClient, private authService: AuthService) { 
     this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+    this.userId = CacheAll.getCookie(CacheConst.USER_ID);
     this._isAdmin = this.authService.isAdmin();
     this._currentRole = this.authService.getCurrentRole();
   }
@@ -173,4 +177,74 @@ export class UserPermissionService {
     }
     return returnData;
   }
+
+  //#region Business Process Permission
+  getCurrentUserPBPermissionByUserId(){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.mainApiUrl.concat(Constant.GET_BP_PERMISSON).replace("{userId}", this.userId);
+    return this.http.get(url, {headers: headers});
+  }
+
+  getUserPBPermissionByUserId(userId: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.mainApiUrl.concat(Constant.GET_BP_PERMISSON).replace("{userId}", userId);
+    return this.http.get(url, {headers: headers});
+  }
+
+  getListPagingUserPBPermission(userId: string, page: number, sort: string, sortBy:string, searchKey: string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    let url = this.mainApiUrl.concat(Constant.GET_LIST_PAGING_BP_PERMISSON)
+                                        .replace("{page}", "" + page)
+                                        .replace("{sort}", sort)
+                                        .replace("{sortBy}", sortBy)
+                                        .replace("{searchKey}", searchKey);    
+    if (userId) url = url.replace("{userId}", userId);
+    else url = url.replace("&userId={userId}", "");
+
+    return this.http.get(url, {headers: headers});
+  }
+
+  createUserPBPermission(data: CreateUserBPPermissionModel){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.mainApiUrl.concat(Constant.CRUD_BP_PERMISSON).replace("/{id}", "");
+    return this.http.post(url, data, {headers: headers});
+  }
+
+  updateUserPBPermission(id: string, data: CreateUserBPPermissionModel){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.mainApiUrl.concat(Constant.CRUD_BP_PERMISSON).replace("{id}", id);
+    return this.http.put(url, data, {headers: headers});
+  }
+
+  deleteUserPBPermission(id: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.mainApiUrl.concat(Constant.CRUD_BP_PERMISSON).replace("{id}", id);
+    return this.http.delete(url, {headers: headers});
+  }
+
+  //#endregion
 }
