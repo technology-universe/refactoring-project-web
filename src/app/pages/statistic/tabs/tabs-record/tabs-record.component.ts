@@ -54,10 +54,6 @@ export class TabsRecordComponent implements OnInit {
     // debugger
     if (data != null) {
       this.newData = [];
-      this.dataTable = [];
-      this.allDataTable = [];
-      this.dataTableFilter = [];
-      this.filterData = [];
       this.objectData = [];
       this.url = this.reported.checkDataCallApiRecord(data);
       this.objClassCode = data.objClassCode;

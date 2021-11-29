@@ -33,7 +33,7 @@ export class ReportSaveModalComponent implements OnInit {
     if (!this.actionType) this.actionType = 'create';
 
     this.actionFormGroup = new FormGroup({
-      name: new FormControl(this.nameReport, [Validators.required, Validator.TextValidator, this.validSpace]),
+      name: new FormControl(this.nameReport, [Validators.required, Validators.maxLength(250), Validator.TextValidator, this.validSpace]),
     })
   }
 

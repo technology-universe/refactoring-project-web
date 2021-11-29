@@ -17,11 +17,10 @@
             </form>
         </div>
 
-        <div class="row mt-4">
-            <div class="col-12">
-                <div class="table-responsive">
+        <div class="row mt-2">
+                <!-- <div class="table-responsive"> -->
                     <perfect-scrollbar [config]="scrollbarConfig">
-                        
+
                         <table class="table table-hover fixed-width" *ngIf="totalDocs>0">
                             <thead class="table-light">
                                 <tr>
@@ -37,11 +36,12 @@
                                     <th class="text-center">{{'document-processing-process-status'| translate}}</th>
                                     <th class="text-center">{{'document-status-pay'| translate}}</th>
                                     <th class="text-center">{{'document-remaining-hour'| translate}}</th>
-                                    <th *ngIf="currentTab=='assigned' && assignee!=''" class="text-center">{{ assignee| translate}}</th>
+                                    <th *ngIf="currentTab=='assigned' && assignee!=''" class="text-center">{{ assignee|
+                                        translate}}</th>
 
                                     <th class="text-center row-w-100">
                                         {{'global_action' | translate}}</th>
-                                        
+
                                 </tr>
                             </thead>
                             <tbody *ngIf="totalDocs > 0">
@@ -109,7 +109,8 @@
                                         </p>
                                     </td>
                                     <td class="pl-3 text-center">
-                                        <p *ngIf="row?.document?.paymentStatus?.name" [ngClass]="{'backColor0': row?.document?.paymentStatus?.name=='Đã thanh toán','backColor5':row?.document?.paymentStatus?.name=='Chưa thanh toán'}">
+                                        <p *ngIf="row?.document?.paymentStatus?.name"
+                                            [ngClass]="{'backColor0': row?.document?.paymentStatus?.name=='Đã thanh toán','backColor5':row?.document?.paymentStatus?.name=='Chưa thanh toán'}">
                                             {{row?.document?.paymentStatus?.name}}
                                         </p>
                                         <p *ngIf="!row?.document?.paymentStatus?.name" class="not-found-content mb-1">
@@ -125,26 +126,35 @@
 
                                     </td>
                                     <td class="pl-3 text-center" *ngIf="currentTab=='assigned'&& assignee!=''">
-                                        <p *ngIf="row?.assignee?.firstName || row?.assignee?.lastName" >
+                                        <p *ngIf="row?.assignee?.firstName || row?.assignee?.lastName">
                                             {{row?.assignee?.firstName}} {{row?.assignee?.lastName}}
                                         </p>
-                                        <p *ngIf="!row?.assignee?.firstName && !row?.assignee?.lastName" class="not-found-content mb-1">
+                                        <p *ngIf="!row?.assignee?.firstName && !row?.assignee?.lastName"
+                                            class="not-found-content mb-1">
                                             <i>{{'global_no-infor' |
                                                 translate}}</i>
                                         </p>
                                     </td>
 
-
-                                    <td class="text-center">
+                                    
+                                    <td class="pl-3 text-center">
                                         <button class="btn btn-action" title="{{'global_detail' | translate}}"
                                             (click)="detail(row?.document?.id)"><span
                                                 class="mdi mdi-eye text-success"></span></button>
-                                        <button *ngIf="currentTab=='unassigned'" class="btn btn-action"
+                                        <div *ngIf="currentTab=='unassigned' && row?.nextProcStepLinks">
+                                            <div *ngFor="let item of row?.nextProcStepLinks">
+                                                <button class="btn btn-primary header-btn btnTable" (click)="actionDoc(row,item)">
+                                                    {{item?.name}}</button>
+                                                    
+                                            </div>
+                                        </div>
+
+                                        <!-- <button *ngIf="currentTab=='unassigned'" class="btn btn-action"
                                             title="{{'document_return' | translate}}" (click)="returnDoc(row)"><span
-                                                class="mdi mdi-arrow-left-drop-circle text-alert"></span></button>
-                                        <button *ngIf="currentTab=='unassigned'" class="btn btn-action"
+                                                class="mdi mdi-arrow-left-drop-circle text-alert"></span></button> -->
+                                        <!-- <button *ngIf="currentTab=='unassigned'" class="btn btn-action"
                                             title="{{'document_assign' | translate}}" (click)="assignDoc(row)"><span
-                                                class="mdi mdi-arrow-right-drop-circle text-primary"></span></button>
+                                                class="mdi mdi-arrow-right-drop-circle text-primary"></span></button> -->
 
                                     </td>
                                 </tr>
@@ -154,15 +164,13 @@
                     <div class="mt-2" *ngIf="totalDocs == 0">
                         <i class="not-found-content">{{'global_not-found' | translate}}</i>
                     </div>
-                </div>
-            </div>
+                <!-- </div> -->
         </div>
         <div class="card-footer">
             <div class="mt-2" *ngIf="totalDocs > 0">
                 <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
-                    [collectionSize]="totalDocs" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
-                    [ellipses]="false" aria-label="Default pagination"
-                    class="pt-3 pagination-rounded d-flex justify-content-end">
+                    [collectionSize]="totalDocs" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                    aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
                 </ngb-pagination>
             </div>
         </div>

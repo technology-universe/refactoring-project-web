@@ -45,7 +45,7 @@ export const BusiProcConstant = {
     LIST_PAGING_DOC_CRITERIA: 'PBDocCriteria/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_DOC_CRITERIA: 'PBDocCriteria/{id}',
     // Hồ sơ
-    LIST_PROC_STEP_DOCID: 'PBDocProcStep?documentId={documentId}',
+    LIST_PROC_STEP_DOCID: 'PBDocProcStep?documentId={documentId}&sortBy=assignedAt&sortOrder=desc',
     LIST_DOCUMENT: 'PBDocument?searchKey={searchKey}',
     LIST_DOCUMENT_PROC_STEP: 'PBDocProcStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy=code&sortOrder=desc&isLatest=true&searchKey={searchKey}',
 

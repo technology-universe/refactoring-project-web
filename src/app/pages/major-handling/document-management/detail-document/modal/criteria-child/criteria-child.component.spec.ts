@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ModuleGraphComponent } from './module-graph.component';
+import { CriteriaChildComponent } from './criteria-child.component';
 
-describe('ModuleGraphComponent', () => {
-  let component: ModuleGraphComponent;
-  let fixture: ComponentFixture<ModuleGraphComponent>;
+describe('CriteriaChildComponent', () => {
+  let component: CriteriaChildComponent;
+  let fixture: ComponentFixture<CriteriaChildComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ModuleGraphComponent ]
+      declarations: [ CriteriaChildComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ModuleGraphComponent);
+    fixture = TestBed.createComponent(CriteriaChildComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

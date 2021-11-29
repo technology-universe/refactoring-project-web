@@ -109,7 +109,7 @@ export class InfoSubmittedComponent implements OnInit {
       this.documentService.getAttachmentByID(id, page, pageSize, sort, sortBy, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result);
+          // console.log(result);
           let data = result.data as ListPagingModel;
           // console.log(rs)
           // this.changeUrl();

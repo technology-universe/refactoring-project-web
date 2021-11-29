@@ -7,6 +7,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ApiReturnModel, ChangeURLModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
+import { Row } from 'jspdf-autotable';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { DocAssignService } from '../../business-process/doc-assign/reused/service/service-doc-assign.service';
@@ -85,7 +86,7 @@ export class TableBusinessProcessComponent implements OnInit {
     }
     if (this.baseStepCode == 'DOC_HANDLE') {
       this.nameTab1 = 'document-not-process';
-      this.nameTab2 = 'document-handle';
+      this.nameTab2 = 'document-have-handle';
       this.assignee = 'document--department-leader';
 
     }
@@ -98,6 +99,11 @@ export class TableBusinessProcessComponent implements OnInit {
     if (this.baseStepCode == 'DOC_APPROVE') {
       this.nameTab1 = 'document-not-approved';
       this.nameTab2 = 'document-approved';
+      this.assignee = '';
+    }
+    if (this.baseStepCode == 'DOC_RETURN') {
+      this.nameTab1 = 'document-have-return';
+      this.nameTab2 = 'document-not-return';
       this.assignee = '';
     }
 
@@ -180,13 +186,19 @@ export class TableBusinessProcessComponent implements OnInit {
     this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
 
   }
-  assignDoc(e) {
-    let type = "Assign";
+  // assignDoc(e) {
+  //   let type = "Assign";
+  //   this.ModalAssign.open(type);
+  // }
+  // returnDoc(doc) {
+  //   let type = "Return";
+  //   this.ModalAssign.open(type);
+  // }
+  actionDoc(row,item){
+    // console.log(row,item);
+    let type = item?.name;
     this.ModalAssign.open(type);
-  }
-  returnDoc(doc) {
-    let type = "Return";
-    this.ModalAssign.open(type);
+
   }
   assignDocAll() {
     let type = "Assign";

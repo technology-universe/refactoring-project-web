@@ -4,11 +4,11 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
-  selector: 'module-graph',
-  templateUrl: './module-graph.component.html',
-  styleUrls: ['./module-graph.component.scss']
+  selector: 'modal-graph',
+  templateUrl: './modal-graph.component.html',
+  styleUrls: ['./modal-graph.component.scss']
 })
-export class ModuleGraphComponent implements OnInit {
+export class ModalGraphComponent implements OnInit {
   data: any = null;
   // link: any = null;
 

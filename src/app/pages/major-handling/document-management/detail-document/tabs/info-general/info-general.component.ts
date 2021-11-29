@@ -33,23 +33,23 @@ export class InfoGeneralComponent implements OnInit {
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
-  @Input()
-  get data() { return this._data }
-  set data(data: any) {
-    if (data != null) {
-      let dataStep = data.node;
-      dataStep.sort(function (a, b) {
-        return a.baseStep.seqNum - b.baseStep.seqNum;
-      });
-      this.currentStep = data.currentStep;
-      let current = data.currentStep;
-      for (let step of dataStep) {
-        if (step.id === current) this.indexStep = step.baseStep.seqNum;
-      }
-      this.listStepDoc = dataStep.filter(item => item.baseStep.seqNum <= this.indexStep);
-      this.getListDocStep();
-    }
-  }
+  // @Input()
+  // get data() { return this._data }
+  // set data(data: any) {
+  //   if (data != null) {
+  //     let dataStep = data.node;
+  //     dataStep.sort(function (a, b) {
+  //       return a.baseStep.seqNum - b.baseStep.seqNum;
+  //     });
+  //     this.currentStep = data.currentStep;
+  //     let current = data.currentStep;
+  //     for (let step of dataStep) {
+  //       if (step.id === current) this.indexStep = step.baseStep.seqNum;
+  //     }
+  //     this.listStepDoc = dataStep.filter(item => item.baseStep.seqNum <= this.indexStep);
+      
+  //   }
+  // }
 
   private _data = null;
   constructor(
@@ -79,7 +79,7 @@ export class InfoGeneralComponent implements OnInit {
 
   ngOnInit(): void {
     this.getDocumentID(this.selectedDocumentId);
-
+    this.getListDocStep();
   }
   // get dateFinish() {
   //   return this.actionFormGroup.get('dateFinish');
@@ -184,8 +184,10 @@ export class InfoGeneralComponent implements OnInit {
       this.documentService.getDocsStepByID(this.selectedDocumentId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result.data)
-          this.checkLog(result.data);
+          // debugger 
+          this.listStepDocLog =result.data;
+          // console.log(result.data);
+
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -197,18 +199,17 @@ export class InfoGeneralComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  checkLog(data) {
-    // let i=0;i<this.listStepDoc.length; i++
-    for (let stepDoc of this.listStepDoc) {
-      for (let i = 0; i < data.length; i++) {
-        if (data[i]?.currProcStep) {
-          if (data[i].currProcStep.id == stepDoc.id) {
-            stepDoc.dataLog = data[i];
-          }
-        }
-      }
-    }
-    // console.log(this.listStepDoc)
-  }
+  // checkLog(data) {
+  //   // let i=0;i<this.listStepDoc.length; i++
+  //   for (let stepDoc of this.listStepDoc) {
+  //     for (let i = 0; i < data.length; i++) {
+  //       if (data[i]?.currProcStep) {
+  //         if (data[i].currProcStep.id == stepDoc.id) {
+  //           stepDoc.dataLog = data[i];
+  //         }
+  //       }
+  //     }
+  //   }
+  // }
 
 }
