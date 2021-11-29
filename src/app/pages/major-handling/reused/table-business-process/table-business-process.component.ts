@@ -74,7 +74,7 @@ export class TableBusinessProcessComponent implements OnInit {
     this.baseStepCode = arr[0].toUpperCase();
     this.getUsername();
     this.checkTab();
-    console.log(this.baseStepCode)
+    // console.log(this.baseStepCode)
   }
   checkTab() {
     // debugger
@@ -129,7 +129,7 @@ export class TableBusinessProcessComponent implements OnInit {
           this.changeUrl();
           // as AdmstrDocModel[];
           if (data.content) this._listDocs = data.content
-          console.log(data.content)
+          // console.log(data.content)
           this.totalDocs = data.totalElements;
           // this.getData();
 
@@ -174,6 +174,7 @@ export class TableBusinessProcessComponent implements OnInit {
   }
 
   search($event) {
+    // debugger
     this.page = 1;
     this.searchKey = $event.search_string;
     this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
@@ -197,8 +198,8 @@ export class TableBusinessProcessComponent implements OnInit {
     this.ModalAssign.open(type);
   }
   detail(id) {
-    console.log(this.pageDetail);
-    this.routerService.navigate(['major-handling/doc-assign/detail', id], { queryParams: {} });
+    // console.log(this.pageDetail);
+    this.routerService.navigate([`major-handling/${this.pageDetail}/detail`, id], { queryParams: {} });
   }
   unassigned() {
     this.page = 1;
@@ -212,6 +213,9 @@ export class TableBusinessProcessComponent implements OnInit {
     this.currentTab = 'assigned';
     this.stepCode = `&prevBaseStepCode=${this.baseStepCode}&assignerId=${this.userId}`;
     this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
+
+  }
+  saveAssign(e) {
 
   }
 
