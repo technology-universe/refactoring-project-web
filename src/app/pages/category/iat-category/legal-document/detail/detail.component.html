@@ -84,8 +84,9 @@
                             <div class="row mb-1">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-admstr-proced-sector' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
-                                    <span *ngIf="legalDocDetail.admstrProcedSector">{{legalDocDetail.admstrProcedSector.name}}</span>
-                                    <span *ngIf="!legalDocDetail.admstrProcedSector"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="(legalDocDetail.admstrProcedSector && legalDocDetail.scope && legalDocDetail.scope.code == 'ADMSTRPROCED')">{{legalDocDetail.admstrProcedSector.name}}</span>
+                                    <span *ngIf="(legalDocDetail.kindMission && legalDocDetail.scope && legalDocDetail.scope.code == 'MISSION')">{{legalDocDetail.kindMission.name}}</span>
+                                    <span *ngIf="!(legalDocDetail.admstrProcedSector || legalDocDetail.kindMission)"><i>{{'global_no-infor' | translate}}</i></span>
                                 </div>
                             </div>
                             <div class="row mb-1">
