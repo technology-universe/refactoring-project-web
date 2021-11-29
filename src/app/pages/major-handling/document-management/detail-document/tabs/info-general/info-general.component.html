@@ -95,59 +95,59 @@
     </div>
     <div class="col-lg-7 col-md-7 padRow">
         <h4 class="">{{'document-processing-process-status' | translate}}</h4>
-        <div class="stepHeader">
-            <div class="step" *ngFor="let item of listStepDoc; let i = index">
-                <div class="verticalLine">
-                </div>
-                <div class="infoproces">
-                    <div class="headbullet">
-                        <div class="bullet">
-                        </div>
-                        <div class="step-title">
-                            {{item.name}}
-                        </div>
-                        <div class="status ml-auto">
-                            <p
-                                [ngClass]="{'backColor0': item?.dataLog?.status?.name=='Đang xử lý' || item?.dataLog?.status?.name=='Đã thanh toán','backColor1':item?.dataLog?.status?.name=='Đang chờ bổ sung','backColor2':item?.dataLog?.status?.name=='Chưa xử lý quá hạn','backColor3':item?.dataLog?.status?.name=='Đã xử lý trước hạn','backColor4':item?.dataLog?.status?.name=='Đã xử lý đúng hạn','backColor5':item?.dataLog?.status?.name=='Đã xử lý trễ hạn' || item?.dataLog?.status?.name=='Chưa thanh toán','backColor6':item?.dataLog?.status?.name=='Hủy','backColor7': item?.dataLog?.status?.name=='Tồn'}">
-                                {{item?.dataLog?.status?.name}}</p>
-                        </div>
+        <perfect-scrollbar [config]="scrollbarConfig" class="heightscroll">
+            <div class="stepHeader">
+                <div class="step" *ngFor="let item of listStepDocLog; let i = index">
+                    <div class="verticalLine">
                     </div>
-                    <div class="content">
-                            <li *ngIf="!item?.dataLog?.assignedAt && !item?.dataLog?.assigner?.firstName && !item?.dataLog?.assignee?.firstName"
+                    <div class="infoproces">
+                        <div class="headbullet">
+                            <div class="bullet">
+                            </div>
+                            <div class="step-title">
+                                {{item?.currProcStep?.name}}
+                            </div>
+                            <div class="status ml-auto">
+                                <p
+                                    [ngClass]="{'backColor0': item?.status?.name=='Đang xử lý' || item?.status?.name=='Đã thanh toán','backColor1':item?.status?.name=='Đang chờ bổ sung','backColor2':item?.status?.name=='Chưa xử lý quá hạn','backColor3':item?.status?.name=='Đã xử lý trước hạn','backColor4':item?.status?.name=='Đã xử lý đúng hạn','backColor5':item?.status?.name=='Đã xử lý trễ hạn' || item?.status?.name=='Chưa thanh toán','backColor6':item?.status?.name=='Hủy','backColor7': item?.status?.name=='Tồn'}">
+                                    {{item?.status?.name}}</p>
+                            </div>
+                        </div>
+                        <div class="content">
+                            <li *ngIf="!item?.assignedAt && !item?.assigner?.firstName && !item?.assignee?.firstName"
                                 class="not-found-content mb-1">
                                 <i>{{'global_no-infor' |
                                     translate}}</i>
                             </li>
-                            <li *ngIf="item?.dataLog?.assignedAt && item?.dataLog?.assigner?.firstName && item?.dataLog?.assignee?.firstName"
-                                >
-                                {{item?.dataLog?.assignedAt | formatDate}} {{item?.dataLog?.assigner?.firstName}}
-                                {{item?.dataLog?.assigner?.lastName}} {{'document_assign_2' | translate}}
-                                {{item?.dataLog?.assignee?.firstName}} {{item?.dataLog?.assignee?.lastName}}</li>
+                            <li *ngIf="item?.assignedAt && item?.assigner?.firstName && item?.assignee?.firstName">
+                                {{item?.assignedAt | formatDate}} {{item?.assigner?.firstName}}
+                                {{item?.assigner?.lastName}} {{'document_assign_2' | translate}}
+                                {{item?.assignee?.firstName}} {{item?.assignee?.lastName}}</li>
 
-                            <li *ngIf="item?.dataLog?.completedAt && item?.dataLog?.assignee?.firstName"
-                                >
-                                {{item?.dataLog?.completedAt | formatDate}} {{item?.dataLog?.assignee?.firstName}}
-                                {{item?.dataLog?.assignee?.lastName}} {{'document_confirm-complete' | translate}}</li>
-                            <li *ngIf="!item?.dataLog?.completedAt && !item?.dataLog?.assignee?.firstName"
-                                class="not-found-content mb-1">
+                            <li *ngIf="item?.completedAt && item?.assignee?.firstName">
+                                {{item?.completedAt | formatDate}} {{item?.assignee?.firstName}}
+                                {{item?.assignee?.lastName}} {{'document_confirm-complete' | translate}}</li>
+                            <li *ngIf="!item?.completedAt && !item?.assignee?.firstName" class="not-found-content mb-1">
                                 <i>{{'global_no-infor' |
                                     translate}}</i>
                             </li>
 
 
-                            <li *ngIf="item?.dataLog?.currProcStep?.handlingTime" >
+                            <li *ngIf="item?.handlingTime">
                                 {{'document_handlingTime-proced' | translate}}
-                                {{item?.dataLog?.currProcStep?.handlingTime}}h.</li>
-                            <li *ngIf="!item?.dataLog?.currProcStep?.handlingTime" class="not-found-content mb-1">
+                                {{item?.handlingTime}}h.</li>
+                            <li *ngIf="!item?.handlingTime" class="not-found-content mb-1">
                                 <i>{{'global_no-infor' |
                                     translate}}</i>
-                                </li>
+                            </li>
+                        </div>
                     </div>
+
                 </div>
 
             </div>
+        </perfect-scrollbar>
 
-        </div>
     </div>
 </div>
 

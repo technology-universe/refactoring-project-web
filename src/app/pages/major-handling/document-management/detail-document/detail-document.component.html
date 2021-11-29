@@ -121,7 +121,7 @@
                             text-info ml-2 colorinformation"></i>
                         </ng-template>
                         <ng-template ngbTabContent>
-                            <info-general [data]="data"></info-general>
+                            <info-general ></info-general>
                         </ng-template>
                     </ngb-tab>
                     <ngb-tab id="information-attach">
@@ -134,31 +134,31 @@
                         </ng-template>
                     </ngb-tab>
                     
-                    <ngb-tab id="document-file-appraisal" *ngIf="showTab">
+                    <ngb-tab id="document-handle" *ngIf="showTab">
                         <ng-template ngbTabTitle>
-                            {{"document-file-appraisal" | translate}}
+                            {{"document-handle" | translate}}
                             <i class="mdi mdi-file-check text-danger ml-2"></i>
                         </ng-template>
                         <ng-template ngbTabContent>
-                            <file-appraisal></file-appraisal>>
+                            <tab-handle></tab-handle>
                         </ng-template>
                     </ngb-tab>
-                    <ngb-tab id="document-factual-appraisal" *ngIf="showTab">
+                    <ngb-tab id="document-approval-department-leader" *ngIf="showTab">
                         <ng-template ngbTabTitle>
-                            {{"document-factual-appraisal" | translate}}
+                            {{"document-approval-department-leader" | translate}}
                             <i class="mdi mdi-account-search text-danger ml-2"></i>
                         </ng-template>
                         <ng-template ngbTabContent>
-                            <factual-appraisal></factual-appraisal>>
+                            <approval-department-leader></approval-department-leader>>
                         </ng-template>
                     </ngb-tab>
-                    <ngb-tab id="document-result-appraisal" *ngIf="showTab">
+                    <ngb-tab id="document-approval-directors" *ngIf="showTab">
                         <ng-template ngbTabTitle>
-                            {{"document-result-appraisal" | translate}}
+                            {{"document-approval-directors" | translate}}
                             <i class="mdi mdi-account-search text-danger ml-2"></i>
                         </ng-template>
                         <ng-template ngbTabContent>
-                            <result-appraisal></result-appraisal>>
+                            <approval-directors></approval-directors>
                         </ng-template>
                     </ngb-tab>
                 </ngb-tabset>
@@ -170,5 +170,5 @@
     </div>
 </div>
 
-<module-graph ></module-graph>
+<modal-graph ></modal-graph>
 <modal-assign (onClick)="saveAssign($event)"></modal-assign>

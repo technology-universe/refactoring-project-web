@@ -17,20 +17,6 @@ export class StatusDocIdComponent implements OnInit {
   url: string;
   header: any;
   data: any[]=[];
-  // @Input()
-  // get dataHeader(): any { return this._dataHeader; }
-  // set dataHeader(dataHeader: any) {
-  //   // debugger
-  //   if (dataHeader != null) {
-  //     this.header = dataHeader;
-  //     this.selectStatus(this.header[0]);
-  //   }
-  //   if (dataHeader == null) {
-  //   }
-  // }
-  // private _dataHeader = null;
-
-  // @Output() status = new EventEmitter<any>();
 
   constructor(
     public authService: AuthService,
@@ -47,8 +33,6 @@ export class StatusDocIdComponent implements OnInit {
   ngOnInit() {
     this.checkUrl();
     
-
-
   }
   checkUrl() {
     let url = this.routerService.url;
@@ -66,9 +50,7 @@ export class StatusDocIdComponent implements OnInit {
       this.docAssignServie.listAdmstrDocs("", this.url).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result)
           this.data = result.data;
-          // this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.url, this.pageSize);
           this.getStatusDoc();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -89,9 +71,7 @@ export class StatusDocIdComponent implements OnInit {
       this.bpService.listBaseSteps("").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result)
           for (let step of result.data) {
-            // debugger
             if (step.code === this.baseStepCode) {
               this.url = `&currProcStepId=${step.id}`;
             }

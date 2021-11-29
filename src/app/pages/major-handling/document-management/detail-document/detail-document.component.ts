@@ -8,7 +8,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ModalAssignComponent } from '../../reused/modal-assign/modal-assign.component';
 import { admstrProcedSector, docDetail, listStepDoc } from '../../shared/models/document.model';
 import { DocumentService } from '../../shared/services/document.service';
-import { ModuleGraphComponent } from './module/module-graph/module-graph.component';
+import { ModalGraphComponent } from './modal/modal-graph/modal-graph.component';
 
 @Component({
   selector: 'app-detail-document',
@@ -34,7 +34,7 @@ export class DetailDocumentComponent implements OnInit {
   resultDoc: string = null;
 
 
-  @ViewChild(ModuleGraphComponent) ViewGraphModal;
+  @ViewChild(ModalGraphComponent) ViewGraphModal;
   @ViewChild(ModalAssignComponent) ModalAssign;
 
   constructor(
@@ -152,11 +152,13 @@ export class DetailDocumentComponent implements OnInit {
         if (data[i].currProcStep.id == this.currentStep) {
           this.documentDetail.dataLog = data[i];
           // console.log(data[i])
-          this.data = { node: this.listStepDoc, currentStep: this.currentStep, prevProcStep: data[i].prevProcStep,link : this.linkProcStep, procStepLink: data[i].procStepLink };
+          this.data = { node: this.listStepDoc, currentStep: this.currentStep, prevProcStep: data[i].prevProcStep, link: this.linkProcStep, procStepLink: data[i].procStepLink };
           // this.link = {link : this.linkProcStep, procStepLink: data[i].procStepLink }
         }
       }
+
     }
+    console.log(this.data);
 
     // console.log(this.documentDetail.dataLog)
   }
