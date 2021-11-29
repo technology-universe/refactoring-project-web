@@ -94,7 +94,7 @@ export const Constant = {
     STATEAGENCY_GET_BY_PARENTCODE: "StateAgency/of/{id}",
 
     //LEGALDOC CATEGORY
-    LEGALDOC_LIST: "LegalDoc?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGALDOC_LIST: "LegalDoc?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&documentScope={scope}",
     LEGALDOC_LIST_PAGING: "LegalDoc/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}",
     LEGALDOC_CRUD: 'LegalDoc/{id}',
     LEGALDOC_ADMSTRPROCED_CRUD: "LegalDocAdmstrproced/{id}",
@@ -328,6 +328,7 @@ export const Constant = {
     ATTACHED_FILE_GET_LIST: "AttachedFileType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ATTACHED_FILE_GET_BY_ID: "AttachedFileType/{id}",
     ATTACHED_FILE_LIST_PAGING: "AttachedFileType/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
+    ATTACHED_FILE_CRUD: "AttachedFileType/{id}",
 
     // FILE STATUS
     FILE_STATUS_GET_LIST: "FileStatus?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -513,13 +514,13 @@ export const Constant = {
     INDICATOR_ICON_DOWNLOAD: "IndicatorIconFile/download/{id}",
 
     INDICATOR_VALUETARGET_DETAIL: 'IndicatorValueTarget/{id}',
+    INDICATOR_VALUETARGET_SEARCH: "IndicatorValueTarget?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planId={planId}&timeId={timeId}&timeId={timeId}",
     INDICATOR_VALUETARGET_CREATE: 'IndicatorValueTarget',
     INDICATOR_VALUETARGET_UPDATE: 'IndicatorValueTarget/{id}',
     INDICATOR_VALUETARGET_DELETE: "IndicatorValueTarget/{id}",
     INDICATOR_VALUETARGET_DELETERANGE: "IndicatorValueTarget/DeleteRange?planId={planId}&timeId={timeId}",
     INDICATOR_VALUETARGET_GETTIMELIST: "IndicatorValueTarget/TimeList?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}",
     INDICATOR_VALUETARGET_GETTARGETLIST: "IndicatorValueTarget/TargetList?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}&timeId={timeId}",
-    INDICATOR_VALUETARGET_EXPORTTARGETLIST: "IndicatorValueTarget/TargetListExportExcel?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}&timeId={timeId}",
     INDICATOR_VALUETARGET_EXPORTREPORT: "IndicatorValueTarget/ExportReport?planId={planId}&timeId={timeId}",
     INDICATOR_VALUETARGET_EXPORTREPORTFULL: "IndicatorValueTarget/ExportReportFull?planId={planId}&timeId={timeId}",
 

@@ -18,6 +18,7 @@ import { ReportModel } from '../../shared/models/report.model';
 import { ReportService } from '../../shared/services/report.service';
 import { TargetModel } from '../../shared/models/target.model';
 import { TargetService } from '../../shared/services/target.service';
+import { ValueTargetService } from '../../shared/services/value-target.service';
 import { TimeService } from '../../shared/services/time.service';
 import { YearModel } from '../../shared/models/year.model';
 import { YearService } from '../../shared/services/year.service';
@@ -65,9 +66,12 @@ export class CreateComponent implements OnInit {
 
     searchKey: string = "";
 
+    listToDelete: TargetModel[] = [];
+
     constructor(public planService: PlanService
         , public reportService: ReportService
         , public targetService: TargetService
+        , public valueTargetService: ValueTargetService
         , public timeService: TimeService
         , public yearService: YearService
         , public originService: OriginService
@@ -421,12 +425,12 @@ export class CreateComponent implements OnInit {
                 description: jsonNode.description,
 
                 valueUnitId: jsonNode.valueUnitId,
-                valueUnitName: jsonNode.valueUnitName,
+                valueUnitName: jsonNode.valueUnit ? jsonNode.valueUnit.name : "",
                 valueTarget: jsonNode.valueTarget,
                 valueForecast: jsonNode.valueForecast,
 
                 amountUnitId: jsonNode.amountUnitId,
-                amountUnitName: jsonNode.amountUnitName,
+                amountUnitName: jsonNode.amountUnit ? jsonNode.amountUnit.name : "",
                 amountTarget: jsonNode.amountTarget,
                 amountForecast: jsonNode.amountForecast,
 
@@ -506,25 +510,62 @@ export class CreateComponent implements OnInit {
         this.deleteModal.open(id);
     }
 
-    submitTargetDelete($event) {
+    async submitTargetDelete($event) {
         try {
-            this.targetService.delete($event).subscribe(rs => {
-                let result = rs as ApiReturnModel;
+            // Tìm tất cả node con cần xóa
+            this.listToDelete = [];
+            this.listToDelete.push(this.targets.find(x => x.id == $event));
+            this.submitTargetDelete_search($event);
+
+            // Kiễm tra xem có node con nào đã nhập dữ liệu hay không
+            for (let i = 0; i < this.listToDelete.length; ++i) {
+                const result = <ApiReturnModel>await this.valueTargetService.search("","", "", this.planId, this.listToDelete[i].id, "").toPromise();
                 if (result.code == 0) {
-                    this.toast.success(this.translate.instant("delete-success"));
-                    this.loadNodes(true);
+                    if(result.data.length > 0) {
+                        this.toast.error("Chỉ tiêu: \"" + this.listToDelete[i].name + "\" đã nhập dữ liệu báo cáo. Không thể xóa.");
+                        this.deleteModal.close();
+                        return;
+                    }
+                } else {
+                    this.toast.error(result.message);
+                    this.deleteModal.close();
+                    return;
+                }
+            }
+
+            // Tiến hành xóa
+            let hasError: boolean = false;
+            for(let i = 0 ; i< this.listToDelete.length; ++i) {
+                const target: TargetModel = this.listToDelete[i];
+                const result = <ApiReturnModel>await this.targetService.delete(target.id).toPromise();
+                if (result.code == 0) {
+                    hasError = true;
                 } else {
                     this.toast.error(result.message);
                 }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
+            }
+
+            if(!hasError) {
+                this.toast.success(this.translate.instant("delete-success"));
+            }
+
+            this.loadNodes(true);
         } catch (error) {
             this.toast.error(error.statusText);
         }
 
         this.deleteModal.close();
     }
+
+    submitTargetDelete_search(targetid: string) {
+        this.targets.forEach(x => {
+            if(x.parentId == targetid) {
+                this.listToDelete.push(x);
+                this.submitTargetDelete_search(x.id);
+            }
+        });
+    }
+
 
     openPlanModal() {
         this.planningSelectModal.planId = this.planId;
@@ -610,6 +651,23 @@ export class CreateComponent implements OnInit {
         this.isLoading = true;
 
         try {
+            // Kiễm tra xem có target nào đã nhập liệu chưa
+            for (let i = 0; i < this.targets.length; ++i) {
+                const result = <ApiReturnModel>await this.valueTargetService.search("","", "", this.planId, this.targets[i].id, "").toPromise();
+                if (result.code == 0) {
+                    if(result.data.length > 0) {
+                        this.toast.error("Chỉ tiêu: \"" + this.targets[i].name + "\" đã nhập dữ liệu báo cáo. Không thể xóa.");
+                        this.isLoading = false;
+                        return;
+                    }
+                } else {
+                    this.toast.error(result.message);
+                    this.isLoading = false;
+                    return;
+                }
+            }
+
+            // Tiến hành xóa Target
             let hasError: boolean = false;
             for (let i = 0; i < this.targets.length; ++i) {
                 const result = <ApiReturnModel>await this.targetService.delete(this.targets[i].id).toPromise();

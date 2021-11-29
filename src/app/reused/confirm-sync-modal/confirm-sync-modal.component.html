@@ -15,17 +15,14 @@
                 <table class="table table-hover" *ngIf="!isHide">
                     <thead class="table-light">
                         <tr>
-                            <th *ngFor="let header of headers">{{header}}</th>
-                            <!-- <th>Mã</th>
-                        <th>Tên</th> -->
+                            <th *ngFor="let header of headers" class="text-left" style="white-space: nowrap;">{{header}}</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr *ngFor="let item of listItem">
-                            <td *ngFor="let col of headers">{{item[col]}}</td>
+                            <td *ngFor="let col of headers" class="text-left">{{item[col]}}</td>
                         </tr>
                     </tbody>
-
                 </table>
             </div>
         </perfect-scrollbar>

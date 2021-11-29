@@ -15,6 +15,7 @@ import { LgspService } from '../../shared/services/lgsp.service';
 import { LgspAttachedFileType } from '../../shared/models/lgsp.model';
 import { AdmstrProcedService } from '../../shared/services/admstr-proced.service';
 import { AdmstrProcedModel } from '../../shared/models/admstr-proced.model';
+import { formatDate } from '@angular/common';
 
 @Component({
     selector: 'app-attached-file-type',
@@ -36,10 +37,11 @@ export class AttachedFileTypeComponent implements OnInit {
     title: string;
     subTitle: string;
     modalType: string;
+    modalSize: string
     isLoading: boolean
     isHide: boolean = true
     isSearch: boolean = false;
-    lgspList: LgspAttachedFileType[] = []
+    lgspList: any
 
     //
     createCount: number = 0;
@@ -129,70 +131,72 @@ export class AttachedFileTypeComponent implements OnInit {
         }
         await this.lgspService.getListFromMC_SCT('WSDongBoThanhPhanKemTheoThuTuc', token, body).toPromise().then(rs => {
             let result = rs['resultObject']
-            if (result != []) {
-                let list = JSON.parse(result)
-                this.lgspList.push(list)
-            }
+            let value = JSON.parse(result)
+            value.admstrProcedCode = admstrProcedCode
+            this.lgspList.push(value)
+            console.log(this.lgspList)
         })
     }
 
     async getListFromLgspMC_SCT() {
         if (this.listAdmstrProceds) {
+            this.isLoading = true
             this.lgspList = []
-            var sub: any
             await Promise.all(this.listAdmstrProceds.map(async x => {
                 await this.getListFromLgspWithAdmstrProcedCode(x.code)
             }))
-            console.log(this.lgspList)
             this.notify()
             this.notifyModal.open();
             this.isLoading = false;
         }
         
 
-        setTimeout(() => {
-            if (this.lgspList.length == 0) {
-                sub.unsubscribe()
-                this.isLoading = false;
-                this.toast.error(this.translate.instant('category-sync-error'));
-            }
-        }, 5000);
+        // setTimeout(() => {
+        //     if (this.lgspList.length == 0) {
+        //         sub.unsubscribe()
+        //         this.isLoading = false;
+        //         this.toast.error(this.translate.instant('category-sync-error'));
+        //     }
+        // }, 5000);
     }
 
     notify() {
         let exist = 0
         this.notifyModal.listItem = []
-        for (let lgsp of this.lgspList) {
-            if (this.listFileSyncs.length == 0) {
-                this.createCount++
-                // show list in modal
-                lgsp.PhanLoai = "Tạo mới"
-                this.notifyModal.listItem = this.lgspList
-            }
-            else {
-                for (let file of this.listFileSyncs) {
-                    if (file.lgspId == lgsp.MaLoaiHoSoDinhKem) {
-                        exist = 1;
-                        if (!(file.code == lgsp.MaLoaiHoSoDinhKem && file.name == lgsp.TenLoaiHoSoDinhKem)) {
-                            this.updateCount++
-                            // show list in modal
-                            lgsp.PhanLoai = "Cập nhật"
-                            this.notifyModal.listItem.push(lgsp)
-                        }
-                        break
-                    }
-                    else {
-                        exist = 0
-                    }
-                }
-
-                if (exist == 0) {
+        for (let listItem of this.lgspList) {
+            for (let lgsp of listItem) {
+                if (this.listFileSyncs.length == 0) {
                     this.createCount++
                     // show list in modal
                     lgsp.PhanLoai = "Tạo mới"
-                    this.notifyModal.listItem.push(lgsp)
+                    this.notifyModal.listItem = listItem
+                }
+                else {
+                    for (let file of this.listFileSyncs) {
+                        if (file.lgspId == lgsp.MaLoaiHoSoDinhKem) {
+                            exist = 1;
+                            if (!(file.code == lgsp.MaLoaiHoSoDinhKem && file.name == lgsp.TenLoaiHoSoDinhKem)) {
+                                this.updateCount++
+                                // show list in modal
+                                lgsp.PhanLoai = "Cập nhật"
+                                this.notifyModal.listItem.push(lgsp)
+                            }
+                            break
+                        }
+                        else {
+                            exist = 0
+                        }
+                    }
+    
+                    if (exist == 0) {
+                        this.createCount++
+                        // show list in modal
+                        lgsp.PhanLoai = "Tạo mới"
+                        this.notifyModal.listItem.push(lgsp)
+                    }
                 }
             }
+            
         }
         this.notifyModal.listItem.sort((a: any, b: any) => (a.PhanLoai < b.PhanLoai ? -1 : 1))
         this.notifyModal.listItem = this.notifyModal.listItem.map(item => ({
@@ -216,10 +220,98 @@ export class AttachedFileTypeComponent implements OnInit {
         this.updateCount = 0
     }
 
-    submit() {}
+    async submit() {
+        this.notifyModal.isLoading = true
+
+        if (this.createCheck == 0 && this.updateCheck == 0) {
+            this.notifyModal.close();
+            return this.toast.info(this.translate.instant("no-data-need-sync"));
+        }
+        let createMes = 0
+        let updateMes = 0
+        for (let listItem of this.lgspList) {
+            for (let lgsp of listItem) {
+                let data = {
+                    'code': lgsp.MaLoaiHoSoDinhKem.toString(),
+                    'name': lgsp.TenLoaiHoSoDinhKem.toString(),
+                    'admstrProcedCode': listItem.admstrProcedCode,
+                    'lgspId': lgsp.MaLoaiHoSoDinhKem.toString(),
+                    'syncStatus': '1',
+                    'syncDate': formatDate(new Date(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
+                } as AttachedFileTypeModel
+                if (this.listFileSyncs.length == 0) {
+                    await this.attachedFileTypeService.create(data).toPromise().then(rs => {
+                        let result = rs as ApiReturnModel;
+                        if (result.code == 0) {
+                            createMes = 0
+                        }
+                        else {
+                            createMes = 1
+                        }
+                    })
+                }
+                else {
+                    let exist = 0
+                    for (let file of this.listFileSyncs) {
+                        if (file.lgspId == lgsp.MaLoaiHoSoDinhKem) {
+                            exist = 1;
+                            if (!(file.code == lgsp.MaLoaiHoSoDinhKem && file.name == lgsp.TenLoaiHoSoDinhKem)) {
+                                await this.attachedFileTypeService.update(data, file.id).toPromise().then(rs => {
+                                    let result = rs as ApiReturnModel
+                                    if (result.code == 0) {
+                                        updateMes = 0
+                                    }
+                                    else {
+                                        updateMes = 1
+                                    }
+                                })
+                            }
+                            break
+                        }
+                        else {
+                            exist = 0
+                        }
+                    }
+    
+                    if (exist == 0) {
+                        await this.attachedFileTypeService.create(data).toPromise().then(rs => {
+                            let result = rs as ApiReturnModel
+                            if (result.code == 0) {
+                                createMes = 0
+                            }
+                            else {
+                                createMes = 1
+                            }
+                        })
+                    }
+                }
+            }
+        }
+        if (this.createCheck > 0) {
+            if (createMes == 0) {
+                this.toast.success(this.translate.instant("category-admstrproced-sector-create-success"));
+            }
+            else {
+                this.toast.error(this.translate.instant("category-admstrproced-sector-create-failed"));
+            }
+        }
+
+        if (this.updateCheck > 0) {
+            if (updateMes == 0 && this.updateCount > 0) {
+                this.toast.success(this.translate.instant("category-admstrproced-sector-update-success"));
+            }
+            else {
+                this.toast.error(this.translate.instant("category-admstrproced-sector-update-failed"))
+            }
+        }
+
+        this.loadData()
+        this.notifyModal.isLoading = false
+        this.notifyModal.close();
+    }
 
     syncConfig() {
         this.isLoading = true
-        //this.getListFromLgspMC_SCT()
+        this.getListFromLgspMC_SCT()
     }
 }

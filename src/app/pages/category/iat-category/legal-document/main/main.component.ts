@@ -4,7 +4,6 @@ import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { BasicService } from '@core/services/basic/basic.service';
 import { TranslateService } from '@ngx-translate/core';
-import { CareerModel } from '@app/pages/zoning-management/shared/models/career.model';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
@@ -12,6 +11,7 @@ import { ObjClassModel } from '@app/core/services/permission/models/permission.m
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 import { LegalDocService } from '@app/pages/category/shared/services/legal-doc.service';
 import { LegalDocModel } from '@app/pages/category/shared/models/legal-doc.model';
+import { ObjTypeModel } from '@app/shared/models/main.model';
 
 @Component({
     selector: 'app-main',
@@ -39,6 +39,8 @@ export class MainComponent implements OnInit {
     _permissionDeleteType: PermissionType = PermissionType.delete;
     _permissionCreateType: PermissionType = PermissionType.create;
 
+    listDocumentScope: ObjTypeModel[] = []
+    scope: string = ""
     constructor(public authService: AuthService, private router: Router, private service: LegalDocService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
         public translate: TranslateService, private userPermService: UserPermissionService) {
@@ -51,8 +53,9 @@ export class MainComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        this.getListLegalDocs(this.sortBy, this.sortOrder, this.searchKey);
-        // this.getCurrentObjClass();
+        this.getDocumentScopeList()
+        this.getListLegalDocs(this.sortBy, this.sortOrder, this.searchKey, this.scope);
+        this.getCurrentObjClass();
     }
 
     checkPermission(objClass: ObjClassModel, type: PermissionType) {
@@ -84,8 +87,8 @@ export class MainComponent implements OnInit {
         }
     }
 
-    getListLegalDocs(sortBy: string, sortOrder: string, searchKey: string) {
-        this.service.listLegalDocs(sortBy, sortOrder, searchKey).subscribe(data => {
+    getListLegalDocs(sortBy: string, sortOrder: string, searchKey: string, scope: string) {
+        this.service.listLegalDocs(sortBy, sortOrder, searchKey, scope).subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listLegalDocs = result.data
@@ -100,7 +103,7 @@ export class MainComponent implements OnInit {
     search($event) {
         this.page = 1
         this.searchKey = $event['search_string']
-        this.getListLegalDocs(this.sortBy, this.sortOrder, this.searchKey);
+        this.getListLegalDocs(this.sortBy, this.sortOrder, this.searchKey, this.scope);
     }
 
     changePage($event) {
@@ -108,19 +111,19 @@ export class MainComponent implements OnInit {
     }
 
     create() {
-        this.router.navigate(['category/shared/16/create'], { queryParams: {} });
+        this.router.navigate(['category/industry-and-trade/21/create'], { queryParams: {} });
     }
 
     edit(id: string) {
-        this.router.navigate(['category/shared/16/update', id], { queryParams: {} });
+        this.router.navigate(['category/industry-and-trade/21/update', id], { queryParams: {} });
     }
 
     detail(id: string) {
-        this.router.navigate(['category/shared/16/detail', id], { queryParams: {} });
+        this.router.navigate(['category/industry-and-trade/21/detail', id], { queryParams: {} });
     }
 
     assign(id: string) {
-        this.router.navigate(['category/shared/16/assign', id], { queryParams: {} });
+        this.router.navigate(['category/industry-and-trade/21/assign', id], { queryParams: {} });
     }
 
     delete(id: string) {
@@ -137,7 +140,7 @@ export class MainComponent implements OnInit {
                 if (result.code == 0) {
                     this.toast.success(this.translate.instant("category-legal-document-delete-success"));
                     this.deleteAssignAdmstrProced($event)
-                    this.getListLegalDocs(this.sortBy, this.sortOrder, this.searchKey);
+                    this.getListLegalDocs(this.sortBy, this.sortOrder, this.searchKey, this.scope);
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
@@ -165,5 +168,26 @@ export class MainComponent implements OnInit {
         } catch (error) {
             this.toast.error(error.statusText);
         }
+    }
+
+    getDocumentScopeList() {
+        try {
+            this.service.objType_list_by_objClass("DocumentScope").subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.listDocumentScope = result.data;
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    loadData(){
+        this.getListLegalDocs(this.sortBy, this.sortOrder, this.searchKey, this.scope);
     }
 }
