@@ -514,13 +514,13 @@ export const Constant = {
     INDICATOR_ICON_DOWNLOAD: "IndicatorIconFile/download/{id}",
 
     INDICATOR_VALUETARGET_DETAIL: 'IndicatorValueTarget/{id}',
+    INDICATOR_VALUETARGET_SEARCH: "IndicatorValueTarget?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planId={planId}&timeId={timeId}&timeId={timeId}",
     INDICATOR_VALUETARGET_CREATE: 'IndicatorValueTarget',
     INDICATOR_VALUETARGET_UPDATE: 'IndicatorValueTarget/{id}',
     INDICATOR_VALUETARGET_DELETE: "IndicatorValueTarget/{id}",
     INDICATOR_VALUETARGET_DELETERANGE: "IndicatorValueTarget/DeleteRange?planId={planId}&timeId={timeId}",
     INDICATOR_VALUETARGET_GETTIMELIST: "IndicatorValueTarget/TimeList?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}",
     INDICATOR_VALUETARGET_GETTARGETLIST: "IndicatorValueTarget/TargetList?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}&timeId={timeId}",
-    INDICATOR_VALUETARGET_EXPORTTARGETLIST: "IndicatorValueTarget/TargetListExportExcel?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}&timeId={timeId}",
     INDICATOR_VALUETARGET_EXPORTREPORT: "IndicatorValueTarget/ExportReport?planId={planId}&timeId={timeId}",
     INDICATOR_VALUETARGET_EXPORTREPORTFULL: "IndicatorValueTarget/ExportReportFull?planId={planId}&timeId={timeId}",
 
