@@ -45,7 +45,7 @@ export class AssignAdmstrProcedComponent implements OnInit {
     }
 
     back() {
-        this.routerService.navigate(['category/shared/16/'], { queryParams: {} });
+        this.routerService.navigate(['category/industry-and-trade/21/'], { queryParams: {} });
     }
 
     async loadLegalDocById() {

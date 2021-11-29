@@ -596,7 +596,7 @@ export class MainComponent implements AfterViewInit {
     let obj = {}
     for (const [key, value] of Object.entries(data)) {
       let _value = value as any
-      if ((_value.type == "ObjType" || _value.type == "EconomicSector") && _value.componentUi == "Combobox(SingleChoice)") {
+      if (_value.componentUi == "Combobox(SingleChoice)") {
         if (_value.value) {
           obj[key] = {
             code: _value.value

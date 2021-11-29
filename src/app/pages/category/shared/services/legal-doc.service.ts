@@ -21,7 +21,7 @@ export class LegalDocService {
         this.userId = CacheAll.getCookie(CacheConst.USER_ID);
     }
 
-    listLegalDocs(sortBy: string, sortOrder: string, searchKey: string) {
+    listLegalDocs(sortBy: string, sortOrder: string, searchKey: string, scope: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
@@ -31,6 +31,7 @@ export class LegalDocService {
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
+            .replace("{scope}", scope)
         return this.http.get(url, { headers: headers });
     }
 
@@ -137,5 +138,15 @@ export class LegalDocService {
         const url = this.mainApiUrl.concat(Constant.LEGALDOC_ADMSTRPROCED_DELETE_LEGAL_DOC)
             .replace("legalDocId", legalDocId)
         return this.http.delete(url, { headers: headers });
+    }
+
+    objType_list_by_objClass(objClass: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.mainApiUrl.concat(Constant.OBJ_TYPE_OBJ_CLASS).replace("{objClass}", objClass);
+        return this.http.get(url, { headers: headers });
     }
 }

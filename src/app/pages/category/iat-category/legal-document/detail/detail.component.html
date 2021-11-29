@@ -75,10 +75,18 @@
                                 </div>
                             </div>
                             <div class="row mb-1">
+                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-scope' | translate}}:</p>
+                                <div class="col-lg-9 col-md-8">
+                                    <span *ngIf="legalDocDetail.scope">{{legalDocDetail.scope.name}}</span>
+                                    <span *ngIf="!legalDocDetail.scope"><i>{{'global_no-infor' | translate}}</i></span>
+                                </div>
+                            </div>
+                            <div class="row mb-1">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-admstr-proced-sector' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
-                                    <span *ngIf="legalDocDetail.admstrProcedSector">{{legalDocDetail.admstrProcedSector.name}}</span>
-                                    <span *ngIf="!legalDocDetail.admstrProcedSector"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="(legalDocDetail.admstrProcedSector && legalDocDetail.scope && legalDocDetail.scope.code == 'ADMSTRPROCED')">{{legalDocDetail.admstrProcedSector.name}}</span>
+                                    <span *ngIf="(legalDocDetail.kindMission && legalDocDetail.scope && legalDocDetail.scope.code == 'MISSION')">{{legalDocDetail.kindMission.name}}</span>
+                                    <span *ngIf="!(legalDocDetail.admstrProcedSector || legalDocDetail.kindMission)"><i>{{'global_no-infor' | translate}}</i></span>
                                 </div>
                             </div>
                             <div class="row mb-1">
@@ -91,8 +99,8 @@
 
                             <div class="row mt-3">
                                 <div class="col-12 text-center">
-                                    <button class="btn btn-primary p-2" (click)="edit()"><span class="mdi mdi-pencil"></span> {{'global_edit' | translate}}</button>
-                                    <button class="btn btn-danger p-2 ml-2" (click)="delete()"><span class="mdi mdi-delete"></span> {{'global_delete' | translate}}</button>
+                                    <button *ngIf="checkPermission(currentObjClass, _permissionUpdateType)" class="btn btn-primary p-2" (click)="edit()"><span class="mdi mdi-pencil"></span> {{'global_edit' | translate}}</button>
+                                    <button *ngIf="checkPermission(currentObjClass, _permissionDeleteType)" class="btn btn-danger p-2 ml-2" (click)="delete()"><span class="mdi mdi-delete"></span> {{'global_delete' | translate}}</button>
                                 </div>
                             </div>  
                         </div>
