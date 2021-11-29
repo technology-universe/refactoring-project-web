@@ -1513,7 +1513,8 @@
     "category-legal-document-assign-admstr-proced": "Gán thủ tục hành chính",
     "category-legal-document-admstr-proced": "Thủ tục hành chính",
     "category-legal-document-assign-update-success": "Cập nhật gán thủ tục hành chính thành công",
-
+    "category-legal-document-scope": "Phạm vi văn bản",
+    "category-legal-document-scope-select": "--- Chọn phạm vi văn bản ---",
 
     "sync-config-job": "Công việc",
     "sync-config-job-name": "Tên",

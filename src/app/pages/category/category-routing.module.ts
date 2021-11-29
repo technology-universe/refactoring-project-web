@@ -35,7 +35,6 @@ const routes: Routes = [
         { path: 'shared/13', canActivate: [AuthGuard], component: AttachedFileTypeComponent },
         { path: 'shared/14', canActivate: [AuthGuard], component: ProcessTimeComponent },
         { path: 'shared/15', canLoad:[AuthGuard], loadChildren: () => import('./shared-category/career/career.module').then(m => m.CareerModule) },
-        { path: 'shared/16', canLoad:[AuthGuard], loadChildren: () => import('./shared-category/legal-document/legal-document.module').then(m => m.LegalDocModule) },
 
         { path: 'shared/:id', canActivate: [AuthGuard], component: SharedCategoryComponent },
 
@@ -59,6 +58,7 @@ const routes: Routes = [
         { path: 'industry-and-trade/18', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/fresh-food/fresh-food.module').then(m => m.FreshFoodModule) },
         { path: 'industry-and-trade/19', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/product-quality/product-quality.module').then(m => m.ProductQualityModule) },
         { path: 'industry-and-trade/20', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/product-of-industry/product-of-industry.module').then(m => m.ProductOfIndustryModule) },
+        { path: 'industry-and-trade/21', canLoad:[AuthGuard], loadChildren: () => import('./iat-category/legal-document/legal-document.module').then(m => m.LegalDocModule) },
 
         { path: 'industry-and-trade/:id', canActivate: [AuthGuard], component: IatCategoryComponent },
       ]
