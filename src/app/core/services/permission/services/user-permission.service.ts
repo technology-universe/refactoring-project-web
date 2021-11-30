@@ -9,7 +9,8 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@core/services/auth/auth.service';
 import { PermissionType } from '../enums/permission.enum';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
-import { CreateUserBPPermissionModel } from '@shared/models/user-permission.model';
+import { UserBPPermissionModel, CreateUserBPPermissionModel } from '@shared/models/user-permission.model';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
@@ -24,7 +25,7 @@ export class UserPermissionService {
   _currentRole: string = "";
   _currentPermission: UserPermisisonModel[] = [];
 
-  constructor(private http: HttpClient, private authService: AuthService) { 
+  constructor(private http: HttpClient, private authService: AuthService, private routerService: Router) { 
     this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
     this.userId = CacheAll.getCookie(CacheConst.USER_ID);
     this._isAdmin = this.authService.isAdmin();
@@ -246,5 +247,24 @@ export class UserPermissionService {
     return this.http.delete(url, {headers: headers});
   }
 
+  checkPermissionToAccessBPPage(baseStepCode: string){
+    try {
+      this.getCurrentUserPBPermissionByUserId().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let currentUserPBPermission = result.data as UserBPPermissionModel[];
+          let isHavePerm = false;
+          for (let perm of currentUserPBPermission) if (perm.baseStep.code === baseStepCode) isHavePerm = true;
+          if (!isHavePerm) this.routerService.navigate(['error/401'], {queryParams: {}});
+        } else {
+          this.routerService.navigate(['error/401'], {queryParams: {}});
+        }
+      }, error => {
+        this.routerService.navigate(['error/401'], {queryParams: {}});
+      })
+    } catch (error) {
+      this.routerService.navigate(['error/401'], {queryParams: {}});
+    }
+  }
   //#endregion
 }
