@@ -120,7 +120,9 @@ export class BaseStepPermissionComponent implements OnInit {
       if (i === (this.listBaseStep.length - 1)) {
         this._quickConfigModal.close();
         this.toast.success(this.translate.instant('busi-proc-permission-quick_config-success'));
-        this.loadData(this.selectedUser.id);
+        setTimeout(() => {
+          this.loadData(this.selectedUser.id);
+        }, 500);
       }
     }
   }
