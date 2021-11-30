@@ -10,7 +10,7 @@
         </div>
         <perfect-scrollbar class="scrollView perf-scrollbar" [config]="scrollbarConfig">
             <div *ngFor="let item of showingData">
-                <div class="row ml-2 dropdown-items" (click)="selectedRow(item)">
+                <div class="row ml-2 dropdown-items">
                     <div class="col-2">
                         <input type="checkbox" [checked]="checkCheckbox(item.code)" id="{{item.code}}" class="form-check-input my-auto" #checkMultiple (change)="onCheck(item, checkMultiple.checked)">
                     </div>

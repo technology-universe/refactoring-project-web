@@ -1,0 +1,114 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+        </h3>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="detail-page">
+                <div class="title">
+                    <span>{{'category-legal-document-detail' | translate}}</span>
+                </div> 
+                <div *ngIf="legalDocDetail" class="pr-5 pl-5">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="row mb-1">
+                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-code' | translate}}:</p>
+                                <div class="col-lg-9 col-md-8">
+                                    <span *ngIf="legalDocDetail.code" class="font-weight-bold">{{legalDocDetail.code}}</span>
+                                    <span *ngIf="!legalDocDetail.code"><i>{{'global_no-infor' | translate}}</i></span>
+                                </div>
+                            </div>
+                            <div class="row mb-1">
+                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-abstract' | translate}}:</p>
+                                <div class="col-lg-9 col-md-8">
+                                    <span *ngIf="legalDocDetail.abstract">{{legalDocDetail.abstract}}</span>
+                                    <span *ngIf="!legalDocDetail.abstract"><i>{{'global_no-infor' | translate}}</i></span>
+                                </div>
+                            </div> 
+                            <div class="row mb-1">
+                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-legal-doc-type' | translate}}:</p>
+                                <div class="col-lg-9 col-md-8">
+                                    <span *ngIf="legalDocDetail.legalDocType">{{legalDocDetail.legalDocType.name}}</span>
+                                    <span *ngIf="!legalDocDetail.legalDocType"><i>{{'global_no-infor' | translate}}</i></span>
+                                </div>
+                            </div>
+                            <div class="row mb-1">
+                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-promugate-agency' | translate}}:</p>
+                                <div class="col-lg-9 col-md-8">
+                                    <span *ngIf="legalDocDetail.promugateAgency">{{legalDocDetail.promugateAgency.name}}</span>
+                                    <span *ngIf="!legalDocDetail.promugateAgency"><i>{{'global_no-infor' | translate}}</i></span>
+                                </div>
+                            </div>
+                            <div class="row mb-1">
+                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-promugate-date' | translate}}:</p>
+                                <div class="col-lg-9 col-md-8">
+                                    <span *ngIf="legalDocDetail.promugateDate">{{legalDocDetail.promugateDate}}</span>
+                                    <span *ngIf="!legalDocDetail.promugateDate"><i>{{'global_no-infor' | translate}}</i></span>
+                                </div>
+                            </div>
+                            <div class="row mb-1">
+                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-effect-date' | translate}}:</p>
+                                <div class="col-lg-9 col-md-8">
+                                    <span *ngIf="legalDocDetail.effectDate">{{legalDocDetail.effectDate}}</span>
+                                    <span *ngIf="!legalDocDetail.effectDate"><i>{{'global_no-infor' | translate}}</i></span>
+                                </div>
+                            </div>
+                            <div class="row mb-1">
+                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-attached-file' | translate}}:</p>
+                                <div class="col-lg-9 col-md-8">
+                                    <div class="row">
+                                        <a class="col-10" *ngIf="legalDocDetail.attachedFile" href="{{legalDocDetail.attachedFile}}">{{legalDocDetail.attachedFile}}</a>
+                                        <button class="col-1 btn btn-action" *ngIf="legalDocDetail.attachedFile" title="{{'view-file-title' | translate}}" (click)="viewFile()"><span
+                                            class="mdi mdi-eye"></span></button>    
+                                    </div>
+                                    <span *ngIf="!legalDocDetail.attachedFile"><i>{{'global_no-infor' | translate}}</i></span>
+                                </div>
+                            </div>
+                            <div class="row mb-1">
+                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-effect' | translate}}:</p>
+                                <div class="col-lg-9 col-md-8">
+                                    <span *ngIf="legalDocDetail.effect == '1'">{{'category-legal-document-effect-1' | translate}}</span>
+                                    <span *ngIf="legalDocDetail.effect == '0'">{{'category-legal-document-effect-0' | translate}}</span>
+                                    <span *ngIf="!legalDocDetail.effect"><i>{{'global_no-infor' | translate}}</i></span>
+                                </div>
+                            </div>
+                            <div class="row mb-1">
+                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-scope' | translate}}:</p>
+                                <div class="col-lg-9 col-md-8">
+                                    <span *ngIf="legalDocDetail.scope">{{legalDocDetail.scope.name}}</span>
+                                    <span *ngIf="!legalDocDetail.scope"><i>{{'global_no-infor' | translate}}</i></span>
+                                </div>
+                            </div>
+                            <div class="row mb-1">
+                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-admstr-proced-sector' | translate}}:</p>
+                                <div class="col-lg-9 col-md-8">
+                                    <span *ngIf="(legalDocDetail.admstrProcedSector && legalDocDetail.scope && legalDocDetail.scope.code == 'ADMSTRPROCED')">{{legalDocDetail.admstrProcedSector.name}}</span>
+                                    <span *ngIf="(legalDocDetail.kindMission && legalDocDetail.scope && legalDocDetail.scope.code == 'MISSION')">{{legalDocDetail.kindMission.name}}</span>
+                                    <span *ngIf="!(legalDocDetail.admstrProcedSector || legalDocDetail.kindMission)"><i>{{'global_no-infor' | translate}}</i></span>
+                                </div>
+                            </div>
+                            <div class="row mb-1">
+                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-note' | translate}}:</p>
+                                <div class="col-lg-9 col-md-8">
+                                    <span *ngIf="legalDocDetail.note">{{legalDocDetail.note}}</span>
+                                    <span *ngIf="!legalDocDetail.note"><i>{{'global_no-infor' | translate}}</i></span>
+                                </div>
+                            </div>
+
+                            <div class="row mt-3">
+                                <div class="col-12 text-center">
+                                    <button *ngIf="checkPermission(currentObjClass, _permissionUpdateType)" class="btn btn-primary p-2" (click)="edit()"><span class="mdi mdi-pencil"></span> {{'global_edit' | translate}}</button>
+                                    <button *ngIf="checkPermission(currentObjClass, _permissionDeleteType)" class="btn btn-danger p-2 ml-2" (click)="delete()"><span class="mdi mdi-delete"></span> {{'global_delete' | translate}}</button>
+                                </div>
+                            </div>  
+                        </div>
+                    </div>
+                </div>       
+            </div>
+        </div>
+    </div>
+</div>
+<confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<app-view-file [srcUrl]="downloadFileURI"></app-view-file>

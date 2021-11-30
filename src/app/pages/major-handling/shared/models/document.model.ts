@@ -1,0 +1,96 @@
+export interface statisticPBDoc {
+  timeType: string,
+  year: number,
+  quarter: number,
+  month: number,
+  fromDate: string,
+  toDate: string,
+  departmentCode: string,
+  criteriaCode: string,
+  admstrProcedCode: string,
+}
+export class Attachment {
+  document: { name: string };
+  fileURL: string;
+  type: { name: string }
+}
+export class AdmstrDocModel {
+  code: string;
+  name: string;
+  admstrProcedSectorId: string;
+  lgspId: string;
+  syncStatus: string;
+  syncDate: string;
+  sectorName: string;
+  admstrSectorLgspId: string;
+  resolvedDate: string;
+  attachedFile: any;
+  id: string;
+}
+export class docDetail {
+  constructor() {
+
+  }
+  code: string;
+  admstrProced: any;
+  receivedDate: string;
+  returnedDate: string;
+  completedDate: string;
+  status: any;
+  applicantName: string;
+  receiptNumber: string;
+  orgName: string;
+  actType: any;
+  address: string;
+  formOfSubm: string;
+  currProcStep: any;
+  name: string;
+  dataLog: any;
+}
+export class department {
+  code: string;
+  name: string;
+}
+export class formOfSubm {
+  code: string;
+  id: string;
+  name: string;
+  objClass: string;
+}
+export class admstrProcedSector {
+  code: string;
+  name: string;
+}
+export class listStepDoc {
+  admstrProced: { code: string, name: string, };
+  admstrProcedSector: any;
+  baseStep: { code: string, name: string, seqNum: number, id: string };
+  handlingTime: number;
+  id: string;
+  name: string;
+  upcExpWarningTime: number;
+  dataLog: any;
+}
+export class listStepDocLog {
+  assignedAt: string
+  assignedNote: string
+  assignee: { firstName: string, lastName: string, username: string, email: string, id: string }
+  assigner: { firstName: string, lastName: string, username: string, email: string, id: string }
+  completedAt: string
+  createdAt: string
+  document: { code: string, name: string, id: string }
+  id: string
+  note: string
+  result: string
+  status: { code: string, name: string, objClass: string }
+  statusUpdAt: string
+  updatedAt: string
+  currProcStep: any;
+}
+export class CriteriaDoc{
+  admstrProcedSector: any;
+  appraisalType: any;
+  id: string;
+  name: string;
+  parent: {id:string,name:string};
+}

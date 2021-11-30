@@ -44,14 +44,14 @@ export class DetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.showingData = result.data;
-          console.log(this.showingData)
           this.loadObjFieldsData();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.isShowLoading = false;
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.isShowLoading = false;
@@ -69,7 +69,8 @@ export class DetailComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -86,7 +87,8 @@ export class DetailComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -123,7 +125,8 @@ export class DetailComponent implements OnInit {
   }
 
   back(){
-    this.routerService.navigate([`data-management/extended/${this.extendedCode}`], {queryParams: {}});
+    // this.routerService.navigate([`data-management/extended/${this.extendedCode}`], {queryParams: {}});
+    this.basicService.backToPreviousPage(`data-management/extended/${this.extendedCode}`);
   }
 
 

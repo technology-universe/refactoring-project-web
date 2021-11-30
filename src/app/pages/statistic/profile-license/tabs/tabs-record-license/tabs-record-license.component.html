@@ -1,12 +1,12 @@
 <div class="card">
 
-    <!-- <div class="row mt-1 tableStyle"> -->
-    <!-- <div class="col-12"> -->
+    <!-- [style.background-color]="itemClicked == id ? '#0086fa' : ''"
+        [style.color]="itemClicked == id ? 'white' : ''" -->
+        <!-- d="{{ 'backColor' + id }}" -->
     <div *ngIf="titleStatictis.length >1" class="d-flex flex-wrap justify-content-center">
         <nav class="nav navTitle" *ngFor="let item of titleStatictis let id = index;">
-            <a class="nav-link border" (click)="selectItem(item,id)"
-                [style.background-color]="itemClicked == id ? '#0086fa' : 'white'"
-                [style.color]="itemClicked == id ? 'white' : 'black'">{{item.name}}  ({{item.value}})</a>
+            <a class="nav-link border" (click)="selectItem(item,id)" id="backColor4"
+                [ngClass]="{'itemClicked': itemClicked == id }">{{item.name}} ({{item.value}})</a>
         </nav>
     </div>
     <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
@@ -24,7 +24,13 @@
                 <tbody *ngIf="dataTable.length > 0">
                     <tr *ngFor="let row of dataTable">
                         <td *ngFor="let col of objectData" class="text-center"
-                            style="min-width: 150px;min-height: 30px;">{{row[col]}}</td>
+                            style="min-width: 150px;min-height: 30px;">
+                            <p *ngIf="!row[col]" class="not-found-content mb-1">{{'global_no-infor' | translate}}</p>
+                            <p *ngIf="row[col]">{{row[col]}}</p>
+
+                        </td>
+                        <!-- <td *ngFor="let col of objectData" class="text-center"
+                            style="min-width: 150px;min-height: 30px;" >{{row[col]}}</td> -->
                     </tr>
                 </tbody>
             </table>
@@ -63,7 +69,7 @@
             </div>
             <!-- <i class="mdi mdi-magnify ml-2"></i> -->
             <input class="searchInput" type="text" name="search" [(ngModel)]="searchKey" autocomplete="off"
-                placeholder="Tìm kiếm..." (ngModelChange)="onModelChangeForm($event)" >
+                placeholder="Tìm kiếm..." (ngModelChange)="onModelChangeForm($event)">
         </div>
     </div>
 </div>

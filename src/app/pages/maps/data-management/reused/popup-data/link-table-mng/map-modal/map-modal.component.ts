@@ -1,16 +1,13 @@
-import { Component, Input, ElementRef, ViewChild, OnInit } from '@angular/core';
+import { Component, Input, ViewChild, OnInit } from '@angular/core';
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { LayerFieldsModel, LayerListModel, ChildTableModel } from '@shared/models/layerlist.model';
+import { LayerFieldsModel, ChildTableModel } from '@shared/models/layerlist.model';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { MapService } from '@core/map/services/map.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
-import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ApiReturnModel, ShapeModel } from '@shared/models/global.model';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@core/services/auth/auth.service';
-import { PopupEditorInputModel } from "@reused/shared/models/popup.model";
-import { AutoFormProcess } from "@core/lib/auto-form-process";
 
 @Component({
   selector: 'map-modal',
@@ -91,7 +88,8 @@ export class MapModalComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);

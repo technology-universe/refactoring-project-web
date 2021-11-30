@@ -57,7 +57,8 @@ export class DetailComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -70,12 +71,12 @@ export class DetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listProcSteps = result.data as ProcStepModel[];
-          console.log(this.listProcSteps)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -94,14 +95,13 @@ export class DetailComponent implements OnInit {
       this.bpService.getProcStepLinkByID( proc.id,proc.admstrProcedSectorId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result);
           this.link = result.data;
-          // this.toast.success(result.message);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);

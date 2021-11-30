@@ -10,9 +10,8 @@ import { ExtendedDataService } from '../../../shared/services/extended-data.serv
 import { ExtendedManagementService } from '../../../shared/services/extended-management.service';
 import { BasicService } from '@core/services/basic/basic.service';
 import { BaseEntModel, SupportedForeignModel } from '../../../shared/models/extended-data.model';
-import { PopupEditorInputModel } from "@reused/shared/models/popup.model";
 import { PopupConfig } from '@reused/shared/config/popup.config';
-import { Basic } from '@app/core/lib/basic';
+import { AutoFormProcess } from "@core/lib/auto-form-process";
 
 @Component({
   selector: 'app-create',
@@ -30,7 +29,7 @@ export class CreateComponent implements OnInit {
   _selectedCodeForCreate: string = "";
   _selectedNameForCreate: string = "";
 
-  _notShowingEditorFields: string[] = PopupConfig.notShowingExtendedFields;
+  _notShowingEditorFields: string[] = PopupConfig.notShowingExtendedFieldsSupported;
 
   dataId: string = "";
   showingData: SupportedForeignModel = new SupportedForeignModel;
@@ -85,7 +84,8 @@ export class CreateComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -106,7 +106,8 @@ export class CreateComponent implements OnInit {
         }
       }, error => {
         this.isShowLoading = false;
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.isShowLoading = false;
@@ -115,7 +116,8 @@ export class CreateComponent implements OnInit {
   }
   
   back(){
-    this.routerService.navigate([`data-management/extended/${this.extendedCode}`], {queryParams: {}});
+    // this.routerService.navigate([`data-management/extended/${this.extendedCode}`], {queryParams: {}});
+    this.basicService.backToPreviousPage(`data-management/extended/${this.extendedCode}`);
   }
   //#region baseEnt
 
@@ -129,7 +131,8 @@ export class CreateComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -155,128 +158,19 @@ export class CreateComponent implements OnInit {
     }
   }
 
-  checkShowingField(field: string){
-    if (this._notShowingEditorFields.includes(field.toLowerCase())) return false;
-    else return true;
+  filterNotInputFields() {
+    this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreatePage, this.currentObjFields, this._notShowingEditorFields);
   }
 
-  filterNotInputFields() {
-    for (let field of this.currentObjFields){
-      if (this.checkShowingField(field.code)) {
-        if (field.dataType === "string") this._returnData[field.code] = {
-          type: field.dataType,
-          name: field.name,
-          seqNumber: field.seqNum,
-          value: this.isCreatePage ? null : this.showingData[Basic.lowercaseFirstLetter(field.code)],
-          apiUrl: field.apiURL ? field.apiURL : "",
-          componentUi: field.componentUI ? field.componentUI : "",
-          required: field.required ? field.required : 0
-        } as PopupEditorInputModel;
-
-        if (field.dataType === "ObjType" && field.componentUI == "Combobox(SingleChoice)") {
-          let value;
-          if (this.isCreatePage) value = null
-          else value = this.showingData[Basic.lowercaseFirstLetter(field.code)] ? this.showingData[Basic.lowercaseFirstLetter(field.code)].code : null;
-          
-          this._returnData[field.code] = {
-            type: field.dataType,
-            name: field.name,
-            seqNumber: field.seqNum,
-            value: value,
-            apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : "",
-            required: field.required ? field.required : 0
-          } as PopupEditorInputModel;
-        }
-
-        if (field.dataType.includes("List") && field.componentUI == "Combobox(MultiChoice)") {
-          let value;
-          if (this.isCreatePage)  {
-            value = null
-          } else {
-            let currentValue = this.showingData[Basic.lowercaseFirstLetter(field.code)] ? this.showingData[Basic.lowercaseFirstLetter(field.code)] : null;
-            if (currentValue){
-              value = [];
-              for (let item of currentValue){
-                value.push(item.code)
-              }
-            } else {
-              value = null;
-            }
-          } 
-          this._returnData[field.code] = {
-            type: "ArrayObjType",
-            name: field.name,
-            seqNumber: field.seqNum,
-            value: this.isCreatePage ? null : value,//dạng string[]
-            apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : "",
-            required: field.required ? field.required : 0
-          } as PopupEditorInputModel;
-        }
-        
-        if (field.dataType === "double" || field.dataType === "int") this._returnData[field.code] = {
-          type: field.dataType,
-          name: field.name,
-          seqNumber: field.seqNum,
-          value:  this.isCreatePage ? null : this.showingData[Basic.lowercaseFirstLetter(field.code)],
-          apiUrl: field.apiURL ? field.apiURL : "",
-          componentUi: field.componentUI ? field.componentUI : "",
-          required: field.required ? field.required : 0
-        } as PopupEditorInputModel; 
-
-        if (field.dataType === "Date" || field.dataType === "DateTime") this._returnData[field.code] = {
-          type: field.dataType,
-          name: field.name,
-          seqNumber: field.seqNum,
-          value:  this.isCreatePage ? null : this.showingData[Basic.lowercaseFirstLetter(field.code)],
-          apiUrl: field.apiURL ? field.apiURL : "",
-          componentUi: field.componentUI ? field.componentUI : "",
-          required: field.required ? field.required : 0
-        } as PopupEditorInputModel; 
-      }
-    }
+  checkFirstInputKey(key: string){
+    return AutoFormProcess.checkFirstInputKey(key, this._returnData);
   }
   //#endregion
 
   //#region submit data
-  dataProcessingForActionObj(data){
-    let obj = {}
-    for (const [key, value] of Object.entries(data)) {
-      let _value = value as any
-      if (_value.type == "ObjType" && _value.componentUi == "Combobox(SingleChoice)") {
-        if (_value.value) {
-          obj[key] = {
-            code: _value.value
-          }
-        } else {
-          obj[key] = null
-        }
-      } else if (_value.type == "ArrayObjType" && _value.componentUi == "Combobox(MultiChoice)") {
-        if (_value.value) {
-          let stringArr = _value.value as string[];
-          let arr = [];
-          for (let i of stringArr) {
-            arr.push({
-              code: i
-            })
-          }
-          obj[key] = arr;
-        } else {
-          obj[key] = null
-        }
-      } else if (_value.type == "string"){
-        obj[key] = Basic.trimAndRemoveDoubleSpace(_value.value);
-      } else {
-        obj[key] = _value.value;
-      }
-    }
-    return obj;
-  }
-
   submit(){
-    let data = this.dataProcessingForActionObj(this._returnData);
-    data["status"] = 1;
+    let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+    data["status"] = "1";
     data["code"] = this.isCreatePage ? this._selectedCodeForCreate : this._codeFieldValue;
     
     if (this.isCreatePage) {
@@ -297,7 +191,8 @@ export class CreateComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -314,7 +209,8 @@ export class CreateComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);

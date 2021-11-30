@@ -135,6 +135,7 @@ export class ReportService {
         return this.http.get<any>(url, { headers: headers })
     }
     callExcel(data: any) {
+        // console.log(data)
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
@@ -483,11 +484,12 @@ export class ReportService {
         return _url
     }
     checkDataCallApiRecordPBDoc(data,code) {
+        // debugger
         var url = "";
-        if(data.departmentCode != 'all'){
+        if(data.departmentCode != null){
             url = `departmentCode=${data.departmentCode}`;
         }
-        if(data.admstrProcedCode != 'all'){
+        if(data.admstrProcedCode != null){
             url = url +`&admstrProcedCode=${data.admstrProcedCode}`;
         }
         if (data.criteriaCode != null) {
@@ -499,10 +501,10 @@ export class ReportService {
     checkDataCallApiRecordPBCert(data,code) {
         // debugger
         var url = "";
-        if(data.departmentCode != 'all'){
+        if(data.departmentCode != null){
             url = `departmentCode=${data.departmentCode}`;
         }
-        if(data.objClassCode != 'all'){
+        if(data.objClassCode != null){
             url = url+ `&objClassCode=${data.objClassCode}`;
         }
         if(data.objClassSubCode != null){

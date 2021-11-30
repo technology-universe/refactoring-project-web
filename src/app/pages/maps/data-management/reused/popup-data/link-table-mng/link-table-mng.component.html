@@ -11,7 +11,7 @@
             <!-- <form class="app-search mr-2">
                 <searchbox [id]='"searchForLinkTableMng"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
             </form> -->
-            <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+            <button class="btn btn-primary" *ngIf="checkPermission(parentLayer, _permissionCreateType)" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
         </div>
         <perfect-scrollbar class="scrollView" style="width: 100%; height: calc(100vh - 20rem);" [config]="scrollbarConfig">
             <div class="table-responsive mt-2">
@@ -25,13 +25,13 @@
                     <tbody *ngIf="showingData.length > 0">
                         <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize">
                             <td style="height: 40px; font-size: .8rem;" *ngFor="let field of childFields" class="text-center">
-                                <span *ngIf="returnFieldData(field, data)"> {{returnFieldData(field, data)}} </span>
+                                <span *ngIf="returnFieldData(field, data)" [innerHTML]="returnFieldData(field, data)"></span>
                                 <i class="not-found-content" *ngIf="!returnFieldData(field, data)"> {{'global_no-infor'| translate}} </i>    
                             </td>
                             <td class="text-center">
                                 <button class="btn btn-action" *ngIf="childData.code ==='ChemicalDepot'" title="{{'extended-management-view_on_map-title' | translate}}" (click)="viewMap(data)"><span class="mdi mdi-earth text-info"></span></button>
-                                <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="update(data)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(data)"><span class="mdi mdi-delete text-danger"></span></button>    
+                                <button class="btn btn-action" *ngIf="checkPermission(parentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="update(data)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                <button class="btn btn-action" *ngIf="checkPermission(parentLayer, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data)"><span class="mdi mdi-delete text-danger"></span></button>    
                             </td>
                         </tr>
                     </tbody> 

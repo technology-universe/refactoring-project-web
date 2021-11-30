@@ -14,12 +14,16 @@ import { PopupConfig } from '@reused/shared/config/popup.config';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { BasicService } from '@core/services/basic/basic.service';
+import { PermissionType } from '@core/services/permission/enums/permission.enum';
+import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 
 import { ToastrService } from 'ngx-toastr';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 import { ExtendedManagementService } from '../../../shared/services/extended-management.service';
 import { BaseEntModel } from '../../../shared/models/extended-data.model';
+import { ExtendedDataService } from '../../../shared/services/extended-data.service';
+
 @Component({
   selector: 'app-detail',
   templateUrl: './detail.component.html',
@@ -35,11 +39,14 @@ export class DetailComponent implements OnInit, OnDestroy {
     private toast: ToastrService,
     private layerListService: LayerListService,
     private translate: TranslateService,
-    private basicService: BasicService) {
+    private basicService: BasicService,
+    private userPermService: UserPermissionService,
+    private extendedDataService: ExtendedDataService) {
     this.activatedRoute.paramMap.subscribe(params => {
       this.enterpriseCode = params.get('code');
       this.getDetail(this.enterpriseCode);
       this.getEnterprisesByCode(this.enterpriseCode);
+      this.loadObjClassData();
       // this.getExtendLayerByCode(this.layerCode, this.layerSubCode, this.enterpriseCode);
       // this.getListData(this.layerCode, this.layerSubCode, "", this.enterpriseCode);
     })
@@ -67,6 +74,12 @@ export class DetailComponent implements OnInit, OnDestroy {
   public cleanerProdEntInfo: any;
   private _notShowingExtendedFields: string[] = PopupConfig.notShowingExtendedFields;
   private _notShowingEditorFields: string[] = PopupConfig.notShowingEditorFields;
+  public currentLayer: LayerListModel = new LayerListModel;
+
+  _permissionViewType: PermissionType = PermissionType.view;
+  _permissionUpdateType: PermissionType = PermissionType.update;
+  _permissionCreateType: PermissionType = PermissionType.create;
+  _permissionDeleteType: PermissionType = PermissionType.delete;
 
   private getDetail$: any;
   ngOnInit(): void {
@@ -78,6 +91,9 @@ export class DetailComponent implements OnInit, OnDestroy {
         this._returnData = this.filterNotInputFields(this.allFields, this.dictExtendInfoData[this.curId]);
       }
     })
+  }
+  checkPermission(objClass: LayerListModel, type: PermissionType){
+    return this.userPermService.checkPermission(objClass, type)
   }
   ngOnDestroy() {
     this.getDetail$.unsubscribe()
@@ -94,8 +110,11 @@ export class DetailComponent implements OnInit, OnDestroy {
         const dictExtendInfoData: any = {};
         const cleanerProdList = values[1] as ApiReturnModel;
         if (cleanerProdList.code == 0) {
+          if(cleanerProdList.data.length == 0){
+            this.basicService.backToPreviousPage(`data-management/extended/${this.layerSubCode}`);
+          }
           for (let item of cleanerProdList.data) {
-            listTime.push({ id: item.id, name: this.formatDateTime(item.time) });
+            listTime.push({ id: item.id, name: this.formatDate(item.time) });
             dictExtendInfoData[`${item.id}`] = item;
           }
           this.listTime = listTime;
@@ -119,7 +138,9 @@ export class DetailComponent implements OnInit, OnDestroy {
           if (!this.authService.checkInvalidResponse(cleanerProdInfo)) this.toast.error(cleanerProdInfo.message);
         }
 
-        const currentId = values[0].id ? values[0].id : cleanerProdInfo.data[0].latestId;
+        let currentId = cleanerProdInfo.data[0].latestId;
+        if(values[0].id in dictExtendInfoData) currentId = values[0].id;
+
         if (currentId != null) {
           this.selectionLinkTime = true;
           this.curId = currentId;
@@ -127,7 +148,8 @@ export class DetailComponent implements OnInit, OnDestroy {
           this.curTime = dictExtendInfoData[currentId]['time'];
         }
       }), error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       };
       // this.getDetail$.unsubscribe();
     } catch (error) {
@@ -135,7 +157,8 @@ export class DetailComponent implements OnInit, OnDestroy {
     }
   }
   back() {
-    this.router.navigate([`data-management/extended/${this.layerCode}`]);
+    // this.router.navigate([`data-management/extended/${this.layerCode}`]);
+    this.basicService.backToPreviousPage(`data-management/extended/${this.layerCode}`);
   }
   //#region Function UI
   onSelectTime($event) {
@@ -157,9 +180,11 @@ export class DetailComponent implements OnInit, OnDestroy {
     this.router.navigate([`data-management/extended/${this.layerCode}/createByCode/${this.enterpriseCode}`]);
   }
   updateLink() {
+    if(this.listTime.length == 0) return;
     this.router.navigate([`data-management/extended/${this.layerCode}/update/${this.curId}`]);
   }
   deleteLink() {
+    if(this.listTime.length == 0) return;
     this.title = "extended-management-delete-title";
     this.subTitle = "extended-management-delete-confirm";
     this.modalType = "delete";
@@ -171,19 +196,23 @@ export class DetailComponent implements OnInit, OnDestroy {
       this.extMgntService.deleteData(this.layerCode, this.layerSubCode, event).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant('mail-delete_success'));
+          this.toast.success(this.translate.instant('extended-management-delete-success'));
+          this.curTime = "";
+          this.getListData(this.layerCode, this.layerSubCode, "", this.enterpriseCode);
           this.getExtendLayerByCode(this.layerCode, this.layerSubCode, this.enterpriseCode);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
     }
   }
   formatDate(date: string){
+    if(date === "") return "";
     return Basic.formatDateTime(date);
   }
   changeUrl(id: string = "") {
@@ -211,7 +240,8 @@ export class DetailComponent implements OnInit, OnDestroy {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -225,8 +255,11 @@ export class DetailComponent implements OnInit, OnDestroy {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           // this.listExtendInfoData = result.data;
+          if(result.data.length == 0){
+            this.basicService.backToPreviousPage(`data-management/extended/${this.layerSubCode}`);
+          }
           for (let item of result.data) {
-            this.listTime.push({ id: item.id, name: this.formatDateTime(item.time) });
+            this.listTime.push({ id: item.id, name: this.formatDate(item.time) });
             this.dictExtendInfoData[`${item.id}`] = item;
             this.getLayerFields(this.layerCode, this.layerSubCode, true);
           }
@@ -234,7 +267,8 @@ export class DetailComponent implements OnInit, OnDestroy {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -264,7 +298,8 @@ export class DetailComponent implements OnInit, OnDestroy {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -288,7 +323,8 @@ export class DetailComponent implements OnInit, OnDestroy {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
-          this.toast.error(error.statusText);
+          if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
         })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -371,8 +407,22 @@ export class DetailComponent implements OnInit, OnDestroy {
     }
     return returnData;
   }
-  formatDateTime(date: string){
-    return Basic.formatDateTime(date);
+  loadObjClassData(){
+    try {
+      this.extendedDataService.getExtendedObjClassByCode(this.layerCode).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.currentLayer = result.data[0] as LayerListModel;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
   //#endregion
 }

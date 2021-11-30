@@ -5,8 +5,6 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PopupExtendComponent } from './popup-extend/popup-extend.component';
-import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
-import { FieldsService } from '@core/services/fields/fields.service';
 import { LayerFieldsModel, LayerEditorModel, LayerListModel, PopupDataModel, ChildTableModel } from '@shared/models/layerlist.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
@@ -82,9 +80,8 @@ export class PopupDataComponent implements OnInit {
   content: string = "";
   isHiddenPopup: boolean = true;
   
-  constructor(public translate: TranslateService, private pubSubService: PubSubService, private fieldsDicService: FieldsService, 
-    private mapService: MapService, private toast: ToastrService, private layerListService: LayerListService, private authService: AuthService, 
-    private userPermService: UserPermissionService) { 
+  constructor(public translate: TranslateService, private mapService: MapService, private toast: ToastrService, private layerListService: LayerListService, 
+    private authService: AuthService, private userPermService: UserPermissionService) { 
   }
 
   ngOnInit(): void {
@@ -106,7 +103,8 @@ export class PopupDataComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -207,7 +205,8 @@ export class PopupDataComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -216,6 +215,8 @@ export class PopupDataComponent implements OnInit {
 
   checkNotSharingFields(layerFields: LayerFieldsModel[]) {
     //showing all layerfields & check basic || detail data
+    this._basicInforData = [];
+    this._detailInforData = [];
     for (let field of layerFields){
       if (this._basicInforFields.includes(field.code.toLowerCase())) {
         this._basicInforData[Basic.lowercaseFirstLetter(field.code)] = {
@@ -334,7 +335,8 @@ export class PopupDataComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -378,7 +380,8 @@ export class PopupDataComponent implements OnInit {
     //             link.remove();
     //         }, 100);
     //   }, error => {
-    //     this.toast.error(error.statusText);
+    //     if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+    //     else this.toast.error(error.statusText);
     //   })
     // } catch (error) {
     //   this.toast.error(error.statusText);

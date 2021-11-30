@@ -20,7 +20,7 @@
       <ng-template #nodeTemplate let-node>
         <svg:g (click)="onNodeClick($event)" class="node" >
           <svg:rect [attr.width]="node.dimension.width" [attr.height]="node.dimension.height"
-            [attr.fill]="node.data.color" />
+            [attr.fill]="node.data.color" rx="5" ry="5" />
           <svg:text alignment-baseline="central">
             <svg:tspan x="10" dy="1.2em" *ngFor="let line of node.label">
               {{line}}
@@ -36,7 +36,7 @@
           <svg:text class="edge-label" text-anchor="middle">
             <textPath [attr.x]="10" class="text-path" [attr.href]="'#' + link.id" [style.dominant-baseline]="link.dominantBaseline"
               startOffset="50%">
-              <!-- {{link.label}} -->
+              {{link.label}}
             </textPath>
           </svg:text>
         </svg:g>

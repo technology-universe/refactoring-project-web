@@ -1,17 +1,21 @@
 h4{
-    font-size: large;
+    font-size: 1rem;
+    font-weight: bold;
 }
 .clear{
     clear: both;
-    margin-top: 60px;
+    margin-top: 1.5rem;
 }
 
-.active{
+.activeTab{
     color: #349cf5;
     padding-bottom: 5px;
     border-bottom: #349cf5 solid 3px;
     // text-decoration: underline #349cf5;
 }
+
+
+
 .tab{
     cursor: pointer;
 }
@@ -59,10 +63,19 @@ th.hiden, td.hiden {
         color: #fff;
         border-radius: 10px;
         @include color($i);
+        font-size: 0.7rem;
+        font-weight: initial;
+        line-height: 1;
+        padding: 0.275rem 0.4625rem;
+        font-family: "ubuntu-medium", sans-serif;
+        display: inline-block;
     }
 }
 table.table thead.table-light {
     color: #fff;
     border-color: #eff2f7;
     background-color: #2d91f5;
+}
+.text-alert{
+    color: rgb(238, 84, 84) !important;
 }

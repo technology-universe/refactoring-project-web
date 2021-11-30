@@ -67,6 +67,7 @@ export const Constant = {
     AF_GET_BY_ID: "AdmstrProced/{id}",
     ADMSTRPROCED_CREATE: "AdmstrProced",
     ADMSTRPROCED_UPDATE: "AdmstrProced/{id}",
+    LIST_ADMSTR_PROCED_BY_ADMSTR_PROCED_SECTOR_ID: 'AdmstrProced?admstrProcedSectorId={admstrProcedSectorId}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // ADMSTRPROCED SECTOR
     AS_GET_LIST: "AdmstrProcedSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -78,16 +79,32 @@ export const Constant = {
     //LEGALDOCTYPE CATEGORY
     LEGALDOCTYPE_LIST: "LegalDocType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     LEGALDOCTYPE_DETAIL: 'LegalDocType/{id}',
-
+    LEGALDOCTYPE_CRUD: 'LegalDocType/{id}',
+    
     //ADMSTRDOCTYPE CATEGORY
     ADMSTRDOCTYPE_LIST: 'AdmstrDocType',
     ADMSTRDOCTYPE_SEARCH: "AdmstrDocType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ADMSTRDOCTYPE_DETAIL: 'AdmstrDocType/{id}',
+    ADMSTRDOCTYPE_CRUD: 'AdmstrDocType/{id}',
+
 
     //STATEAGENCY CATEGORY
     STATEAGENCY_LIST: "StateAgency?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     STATEAGENCY_DETAIL: 'StateAgency/{id}',
     STATEAGENCY_GET_BY_PARENTCODE: "StateAgency/of/{id}",
+
+    //LEGALDOC CATEGORY
+    LEGALDOC_LIST: "LegalDoc?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&documentScope={scope}",
+    LEGALDOC_LIST_PAGING: "LegalDoc/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}",
+    LEGALDOC_CRUD: 'LegalDoc/{id}',
+    LEGALDOC_ADMSTRPROCED_CRUD: "LegalDocAdmstrproced/{id}",
+    LEGALDOC_ADMSTRPROCED_LIST: "LegalDocAdmstrproced?legalDocId={legalDocId}",
+    LEGALDOC_ADMSTRPROCED_DELETE_LEGAL_DOC: "LegalDocAdmstrproced/legalDoc/{legalDocId}",
+
+    //LEGALDOC CATEGORY
+    PROMUGATE_AGENCY_LIST: "PromugateAgency?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PROMUGATE_AGENCY_LIST_PAGING: "PromugateAgency/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}",
+    PROMUGATE_AGENCY_CRUD: 'PromugateAgency/{id}',
 
     // PRODUCT SECTOR CATEGORY
     PRODUCTSECTOR_LIST: "ProductSector",
@@ -311,6 +328,7 @@ export const Constant = {
     ATTACHED_FILE_GET_LIST: "AttachedFileType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ATTACHED_FILE_GET_BY_ID: "AttachedFileType/{id}",
     ATTACHED_FILE_LIST_PAGING: "AttachedFileType/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
+    ATTACHED_FILE_CRUD: "AttachedFileType/{id}",
 
     // FILE STATUS
     FILE_STATUS_GET_LIST: "FileStatus?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -359,6 +377,7 @@ export const Constant = {
     // CONNECT LGSP
     CONNECT_LGSP_DVCQG: "ConnectLGSP/dvcqg?service={service}",
     CONNECT_LGSP_DVCMC: "ConnectLGSP/dvcmc",
+    CONNECT_LGSP_NGSP: "ConnectLGSP/ngsp?url={url}",
     // ITP Industrial Cluster
     ITP_INDUSTRIAL_CLUSTER_LIST: 'ITPIndustrialCluster?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     ITP_INDUSTRIAL_CLUSTER_SEARCH: "ITPIndustrialCluster?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -448,23 +467,21 @@ export const Constant = {
     INDICATOR_PLAN_DELETE: "IndicatorPlan/{id}",
 
     INDICATOR_PLANFORECAST_DETAIL: 'IndicatorPlanForecast/{id}',
-    INDICATOR_PLANFORECAST_PLANID: "IndicatorPlanForecast/PlanId/{id}",
+    INDICATOR_PLANFORECAST_SEARCH: "IndicatorPlanForecast?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planId={planId}",
     INDICATOR_PLANFORECAST_CREATE: 'IndicatorPlanForecast',
     INDICATOR_PLANFORECAST_UPDATE: 'IndicatorPlanForecast/{id}',
     INDICATOR_PLANFORECAST_DELETE: "IndicatorPlanForecast/{id}",
 
     INDICATOR_PLANTARGET_LIST: 'IndicatorPlanTarget',
     INDICATOR_PLANTARGET_DETAIL: 'IndicatorPlanTarget/{id}',
-    INDICATOR_PLANTARGET_SEARCH: "IndicatorPlanTarget?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&reportId={reportId}",
+    INDICATOR_PLANTARGET_SEARCH: "IndicatorPlanTarget?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&reportId={reportId}&searchType={searchType}",
     INDICATOR_PLANTARGET_CREATE: 'IndicatorPlanTarget',
     INDICATOR_PLANTARGET_UPDATE: 'IndicatorPlanTarget/{id}',
     INDICATOR_PLANTARGET_DELETE: "IndicatorPlanTarget/{id}",
 
     INDICATOR_TARGET_LIST: 'IndicatorTarget',
     INDICATOR_TARGET_DETAIL: 'IndicatorTarget/{id}',
-    INDICATOR_TARGET_SEARCH: "IndicatorTarget?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
-    INDICATOR_TARGET_PARENTID: "IndicatorTarget/of/{id}",
-    INDICATOR_TARGET_PLANID: "IndicatorTarget/PlanId/{id}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    INDICATOR_TARGET_SEARCH: "IndicatorTarget?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&parentId={parentId}&planId={planId}",
     INDICATOR_TARGET_CREATE: 'IndicatorTarget',
     INDICATOR_TARGET_UPDATE: 'IndicatorTarget/{id}',
     INDICATOR_TARGET_DELETE: "IndicatorTarget/{id}",
@@ -476,6 +493,7 @@ export const Constant = {
 
     INDICATOR_YEAR_LIST: 'IndicatorYear',
     INDICATOR_YEAR_DETAIL: 'IndicatorYear/{id}',
+    INDICATOR_YEAR_SEARCH: 'IndicatorYear?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     INDICATOR_YEAR_CREATE: 'IndicatorYear',
     INDICATOR_YEAR_UPDATE: 'IndicatorYear/{id}',
     INDICATOR_YEAR_DELETE: "IndicatorYear/{id}",
@@ -496,13 +514,13 @@ export const Constant = {
     INDICATOR_ICON_DOWNLOAD: "IndicatorIconFile/download/{id}",
 
     INDICATOR_VALUETARGET_DETAIL: 'IndicatorValueTarget/{id}',
+    INDICATOR_VALUETARGET_SEARCH: "IndicatorValueTarget?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planId={planId}&timeId={timeId}&timeId={timeId}",
     INDICATOR_VALUETARGET_CREATE: 'IndicatorValueTarget',
     INDICATOR_VALUETARGET_UPDATE: 'IndicatorValueTarget/{id}',
     INDICATOR_VALUETARGET_DELETE: "IndicatorValueTarget/{id}",
     INDICATOR_VALUETARGET_DELETERANGE: "IndicatorValueTarget/DeleteRange?planId={planId}&timeId={timeId}",
     INDICATOR_VALUETARGET_GETTIMELIST: "IndicatorValueTarget/TimeList?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}",
     INDICATOR_VALUETARGET_GETTARGETLIST: "IndicatorValueTarget/TargetList?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}&timeId={timeId}",
-    INDICATOR_VALUETARGET_EXPORTTARGETLIST: "IndicatorValueTarget/TargetListExportExcel?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}&timeId={timeId}",
     INDICATOR_VALUETARGET_EXPORTREPORT: "IndicatorValueTarget/ExportReport?planId={planId}&timeId={timeId}",
     INDICATOR_VALUETARGET_EXPORTREPORTFULL: "IndicatorValueTarget/ExportReportFull?planId={planId}&timeId={timeId}",
 

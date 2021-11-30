@@ -69,9 +69,9 @@
                                 *</span>:
                         </div>
                         <div class="col-7 p-1">
-                            <input *ngIf="item.value.type == 'string'" type="text" [(ngModel)]="item.value.value"
+                            <input [autofocus]="checkFirstInputKey(item.key)" *ngIf="item.value.type == 'string'" type="text" [(ngModel)]="item.value.value"
                                 class="form-control mb-2">
-                            <input *ngIf="item.value.type == 'double' || item.value.type == 'int'"
+                            <input [autofocus]="checkFirstInputKey(item.key)" *ngIf="item.value.type == 'double' || item.value.type == 'int' || item.value.type == 'float'"
                                 [(ngModel)]="item.value.value" type="number" class="form-control mb-2">
                             <input *ngIf="item.value.type == 'Date'" [(ngModel)]="item.value.value" type="date"
                                 class="form-control mb-2">
@@ -83,6 +83,17 @@
                                     (onSelect)="item.value.value = $event">
                                 </selecbox-single-choice>
                             </div>
+                            <div *ngIf="item.value.type == 'AdmstrProcedSector' && item.value.componentUi == 'Combobox(SingleChoice)'"
+                                class="mb-2">
+                                <selecbox-single-choice [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value"
+                                    (onSelect)="item.value.value = $event">
+                                </selecbox-single-choice>
+                            </div>
+                            <!-- <div *ngIf="item.value.type == 'BaseStatus' && item.value.componentUi == 'Combobox(SingleChoice)'"
+                                class="mb-2">
+                                <selecbox-single-choice [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value"
+                                    (onSelect)="item.value.value = $event"></selecbox-single-choice>
+                            </div> -->
                             <div *ngIf="item.value.type == 'ArrayObjType' && item.value.componentUi == 'Combobox(MultiChoice)'"
                                 class="mb-2">
                                 <selecbox-multi-choice [searchId]="'searchForSelectMultiChoice'"
@@ -97,8 +108,11 @@
         </div>
     </perfect-scrollbar>
     <div class="card-footer text-right" style="height: 4rem;">
-        <button *ngIf="_isCreateExtened" class="btn btn-success p-2" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
-        <button *ngIf="!_isCreateExtened" class="btn btn-warning p-2" (click)="submit()"><span class="mdi mdi-check"></span> {{'global_update' | translate}}</button>
-        <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
+        <button *ngIf="_isCreateExtened" class="btn btn-success p-2" (click)="submit()"><span
+                class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+        <button *ngIf="!_isCreateExtened" class="btn btn-warning p-2" (click)="submit()"><span
+                class="mdi mdi-check"></span> {{'global_update' | translate}}</button>
+        <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span>
+            {{'global_cancel' | translate}}</button>
     </div>
 </div>

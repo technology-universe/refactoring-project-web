@@ -1,0 +1,174 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                    class="mdi mdi-keyboard-backspace"></i> </button> {{'document_detail_information' |
+            translate}}
+        </h3>
+        <!-- <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><i
+                    class="mdi mdi-file-document-multiple mdi-18px"></i></span>
+            {{"sidebar-menu-major_handling_document_management" | translate}}
+        </h3> -->
+        <nav class="breadcrumb-nav" aria-p="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;"
+                        class="cursor-disabled">{{'sidebar-menu-major_handling' | translate}}</a></li>
+                <li class="breadcrumb-item">
+                    <a href="javascript:;" class="cursor-disabled">
+                        {{'sidebar-menu-major_handling_document_management' | translate}}
+                    </a>
+                </li>
+                <li class="breadcrumb-item active">{{'sidebar-menu-major_handling_document_information' |
+                    translate}}
+                </li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card full-height">
+        <div class="card-body">
+            <h4> {{documentDetail?.code}}-{{documentDetail?.name}}</h4>
+            <div class="row">
+                <div class="col-lg-6 col-md-6">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6">
+                            <div class="row">
+                                <p class="col-form-p col-lg-4 col-md-4  ">{{'economic-sectors' |
+                                    translate}} :</p>
+                                <div class="col-lg-7 col-md-7 boxInput">
+                                    <p *ngIf="!admstrProcedSector?.name"  class="not-found-content mb-1"><i>{{'global_no-infor' |
+                                        translate}}</i></p>
+                                    <p>{{admstrProcedSector?.name}}</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <p class="col-form-p col-lg-4 col-md-4  ">{{'document_assign_1' |
+                                    translate}} :</p>
+                                <div class="col-lg-7 col-md-7 boxInput">
+                                    <p>{{documentDetail?.dataLog?.assignee?.firstName}} {{documentDetail?.dataLog?.assignee?.lastName}}</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <p
+                                    class="col-form-p col-lg-4 col-md-4  ">{{'document-processing-process_id'
+                                    |
+                                    translate}} :</p>
+                                <div class="col-lg-7 col-md-7 boxInput">
+                                    <p>{{documentDetail?.currProcStep?.name}}</p>
+                                    <p *ngIf="!documentDetail?.currProcStep?.name" class="not-found-content mb-1"><i>{{'global_no-infor' |
+                                        translate}}</i></p>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="col-lg-6 col-md-6">
+                            <div class="row">
+                                <p class="col-form-p col-lg-4 col-md-4  ">{{'date-receipt-document'
+                                    |
+                                    translate}} :</p>
+                                <div class="col-lg-7 col-md-7 boxInput">
+                                    <p>{{documentDetail?.receivedDate | formatDate}}</p>
+                                    <p *ngIf="!documentDetail?.receivedDate" class="not-found-content mb-1"><i>{{'global_no-infor' |
+                                        translate}}</i></p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <p class="col-form-p col-lg-4 col-md-4  ">{{'date-finish-document' |
+                                    translate}} :</p>
+                                <div class="col-lg-7 col-md-7 boxInput">
+                                    <p *ngIf="!documentDetail?.completedDate" class="not-found-content mb-1"><i>{{'global_no-infor' |
+                                        translate}}</i></p>
+                                    <p>{{documentDetail?.completedDate | formatDate}}</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <p class="col-form-p col-lg-4 col-md-4  ">{{'status' |
+                                    translate}} :</p>
+                                <div class="col-lg-7 col-md-7 boxInput">
+                                    <p *ngIf="!documentDetail?.status.name" class="not-found-content mb-1"><i>{{'global_no-infor' |
+                                        translate}}</i></p>
+                                    <p [ngClass]="{'backColor0': documentDetail?.status.name=='Đang xử lý' || documentDetail?.status.name=='Đã thanh toán','backColor1':documentDetail?.status.name=='Đang chờ bổ sung','backColor2':documentDetail?.status.name=='Chưa xử lý quá hạn','backColor3':documentDetail?.status.name=='Đã xử lý trước hạn','backColor4':documentDetail?.status.name=='Đã xử lý đúng hạn','backColor5':documentDetail?.status.name=='Đã xử lý trễ hạn' || documentDetail?.status.name=='Chưa thanh toán','backColor6':documentDetail?.status.name=='Hủy','backColor7':documentDetail?.status.name=='Tồn'}">{{documentDetail?.status.name}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-lg-6 col-md-6">
+                    <div class="boxButton">
+                        <button class="btn btn-primary mb-2" (click)="openGraph()"><i class="mdi mdi-brightness-7"></i> {{"document-processing-process_id" | translate}}</button>
+                        <button class="btn btn-primary mb-2" ><i class="mdi mdi-file-export"></i> {{"document-export-report" | translate}}</button>
+                        <button class="btn btn-primary mb-2" *ngIf="showTab" (click)="returnDoc()"><i class="mdi mdi-chevron-double-left"></i> {{"document_return_1" | translate}}</button>
+                        <button class="btn btn-primary mb-2" *ngIf="showTab" (click)="assignDoc()"><i class="mdi mdi-chevron-double-right"></i> {{"document_assign_1" | translate}}</button>
+                        <button class="btn btn-primary mb-2" *ngIf="showTab"><i class="mdi mdi-pencil"></i> {{"global_update" | translate}}</button>
+                    </div>
+                    <div class="row">
+                        <p class="col-form-p  mt-3 ">{{'document-result' |
+                            translate}} :  
+                        </p>
+                        <p class="col-form-p mt-3 ml-2 backColor9" *ngIf="!resultDoc"> {{"document-no-result" | translate}}</p>
+                        <p class="col-form-p mt-3 ml-2 backColor0" *ngIf="resultDoc == 'PASS'" > {{"document-pass-result" | translate}} </p>
+                        <p class="col-form-p mt-3 ml-2 backColor5" *ngIf="resultDoc == 'FAIL'" > {{"document-fail-result" | translate}} </p> 
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4">
+                <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
+                    <ngb-tab id="general-information">
+                        <ng-template ngbTabTitle>
+                            {{"general-information" | translate}}
+                            <i class="mdi mdi-information-outline
+                            text-info ml-2 colorinformation"></i>
+                        </ng-template>
+                        <ng-template ngbTabContent>
+                            <info-general ></info-general>
+                        </ng-template>
+                    </ngb-tab>
+                    <ngb-tab id="information-attach">
+                        <ng-template ngbTabTitle>
+                            {{"information-attach" | translate}}
+                            <i class="mdi mdi-file-multiple text-success ml-2"></i>
+                        </ng-template>
+                        <ng-template ngbTabContent>
+                            <info-submitted></info-submitted>
+                        </ng-template>
+                    </ngb-tab>
+                    
+                    <ngb-tab id="document-handle" *ngIf="showTab">
+                        <ng-template ngbTabTitle>
+                            {{"document-handle" | translate}}
+                            <i class="mdi mdi-file-check text-danger ml-2"></i>
+                        </ng-template>
+                        <ng-template ngbTabContent>
+                            <tab-handle></tab-handle>
+                        </ng-template>
+                    </ngb-tab>
+                    <ngb-tab id="document-approval-department-leader" *ngIf="showTab">
+                        <ng-template ngbTabTitle>
+                            {{"document-approval-department-leader" | translate}}
+                            <i class="mdi mdi-account-search text-danger ml-2"></i>
+                        </ng-template>
+                        <ng-template ngbTabContent>
+                            <approval-department-leader></approval-department-leader>>
+                        </ng-template>
+                    </ngb-tab>
+                    <ngb-tab id="document-approval-directors" *ngIf="showTab">
+                        <ng-template ngbTabTitle>
+                            {{"document-approval-directors" | translate}}
+                            <i class="mdi mdi-account-search text-danger ml-2"></i>
+                        </ng-template>
+                        <ng-template ngbTabContent>
+                            <approval-directors></approval-directors>
+                        </ng-template>
+                    </ngb-tab>
+                </ngb-tabset>
+            </div>
+
+        </div>
+        <div class="card-footer">
+        </div>
+    </div>
+</div>
+
+<modal-graph ></modal-graph>
+<modal-assign (onClick)="saveAssign($event)"></modal-assign>

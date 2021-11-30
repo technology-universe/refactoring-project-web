@@ -4,6 +4,10 @@ export const Constant = {
     AUTH_LOGOUT: 'logout?uid={user_id}&deid={device_id}',
     AUTH_TOKEN_VALIDATE: 'validateToken',
     AUTH_USER_PERMISSION: 'permission/byUserId',
+    //BP PERMISSION FOR USER
+    GET_BP_PERMISSON: 'PBBaseStepUser?sortBy=seqNum&sortOrder=asc&userId={userId}',
+    GET_LIST_PAGING_BP_PERMISSON: 'PBBaseStepUser/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&userId={userId}',
+    CRUD_BP_PERMISSON: 'PBBaseStepUser/{id}',
     //PROFILE USER
     USER_DETAIL: 'user/{user_id}',
     USER_UPDATE: 'user/{user_id}',
@@ -90,5 +94,7 @@ export const Constant = {
     OBJECT_TYPE_DETAIL: 'objType/{id}',
     OBJECT_TYPE_UPDATE: 'objType/{id}',
     OBJECT_TYPE_DELETE: 'objType/{id}',
-    OBJECT_TYPE_CREATE: 'objType'
+    OBJECT_TYPE_CREATE: 'objType',
+    //DOCUMENT
+    GET_STATUS_OF_DOC:'SysStatus/byObjClass/PBDocument',
 }

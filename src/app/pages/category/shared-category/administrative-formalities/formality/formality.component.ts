@@ -1,12 +1,8 @@
 import { Component, OnInit, ViewChild, Input, SimpleChange } from '@angular/core';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
-import { FormalityService } from '../../../shared/services/formality.service'
-import { FormalityModel } from '../../../shared/models/formality.model';
 import { BasicService } from '@core/services/basic/basic.service';
 import { Router, ActivatedRoute } from '@angular/router'
-import { SectorService } from '../../../shared/services/sector.service'
 import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
@@ -15,6 +11,9 @@ import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confir
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { AttachedFileModalComponent } from '@app/reused/attached-file-modal/attached-file-modal.component';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
+import { AdmstrProcedModel } from '@app/pages/category/shared/models/admstr-proced.model';
+import { AdmstrProcedService } from '@app/pages/category/shared/services/admstr-proced.service';
+import { AdmstrProcedSectorService } from '@app/pages/category/shared/services/admstr-proced-sector.service';
 
 @Component({
     selector: 'app-formality',
@@ -29,8 +28,8 @@ export class FormalityComponent implements OnInit {
 
     searchKey: string = "";
 
-    listFormality: FormalityModel[] = []
-    listFormalitySync: FormalityModel[] = []
+    listFormality: AdmstrProcedModel[] = []
+    listFormalitySync: AdmstrProcedModel[] = []
     
     sortBy: string = 'code'
     sortOrder: string = 'asc'
@@ -52,8 +51,8 @@ export class FormalityComponent implements OnInit {
     isHide: boolean
     isLoading: boolean;
     isSearch: boolean = false;
-    constructor(public authService: AuthService, private router: Router, private service: FormalityService, public toast: ToastrService,
-        private basicService: BasicService, public activatedRoute: ActivatedRoute, private sectorService: SectorService,
+    constructor(public authService: AuthService, private router: Router, private service: AdmstrProcedService, public toast: ToastrService,
+        private basicService: BasicService, public activatedRoute: ActivatedRoute, private sectorService: AdmstrProcedSectorService,
         private lgspService: LgspService, public translate: TranslateService,
         private userPermService: UserPermissionService) {
         this.activatedRoute.queryParams.subscribe(data => {
@@ -77,7 +76,7 @@ export class FormalityComponent implements OnInit {
     }
 
     getList(sortBy: string, sortOrder: string, searchKey: string) {
-        this.service.getFormality(sortBy, sortOrder, searchKey).subscribe(data => {
+        this.service.getAdmstrProced(sortBy, sortOrder, searchKey).subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listFormality = result['data']
@@ -178,7 +177,7 @@ export class FormalityComponent implements OnInit {
                 'resolvedDate': lgsp.SoNgayGiaiQuyet.toString(),
                 'syncStatus': '1',
                 'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
-            } as FormalityModel
+            } as AdmstrProcedModel
             if (this.listFormalitySync.length == 0) {
                 await this.service.create(data).then(rs => {
                     if (rs['code'] == 0) {
@@ -287,8 +286,8 @@ export class FormalityComponent implements OnInit {
         this.notifyModal.listItem = this.notifyModal.listItem.map(item => ({
             'Mã': item.ThuTucID,
             'Tên thủ tục': item.TenThuTuc,
-            'ID lĩnh vực': item.LinhVucID,
-            'Só ngày giải quyết': item.SoNgayGiaiQuyet,
+            // 'ID lĩnh vực': item.LinhVucID,
+            'Só ngày': item.SoNgayGiaiQuyet,
             'Phân loại': item.PhanLoai
         }));
         this.title = "warning-conflict-data";
@@ -307,9 +306,9 @@ export class FormalityComponent implements OnInit {
         this.updateCount = 0
     }
 
-    async syncConfig() {
+    syncConfig() {
         this.isLoading = true
-        await this.getListFromLgspDVC()
+        this.getListFromLgspDVC()
     }
 
     detail(id: string) {

@@ -1,4 +1,5 @@
 <div class="detail-page">
+    <app-spinner *ngIf="isLoading"></app-spinner>
     <div class="row">
         <div class="col-12">
             <div class="group-right-items row">
@@ -7,7 +8,7 @@
                         <searchbox [id]='"searchDocumentType"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </div>
                 </form>
-                <button *ngIf="isAdmin()" class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i> {{"log_system-sync" | translate}}</button>
+                <button *ngIf="isAdmin()" (click)="syncConfig()" class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i> {{"log_system-sync" | translate}}</button>
             </div>
         </div>
     </div>
@@ -39,3 +40,4 @@
         </div>
     </div>
 </div>
+<confirm-sync-modal (onClick)="submit()" [title]="title" [content]="subTitle" [isHide]="isHide"></confirm-sync-modal>

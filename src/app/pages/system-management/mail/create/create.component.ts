@@ -9,6 +9,7 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { AES } from '@core/lib/crypto';
+import { BasicService } from '@app/core/services/basic/basic.service';
 
 @Component({
   selector: 'app-create',
@@ -25,7 +26,7 @@ export class CreateComponent implements OnInit {
   listProtocols: MailSystemProtocolModel[] = [];
   
   constructor(public authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, private mailService: MailService, 
-    public toast: ToastrService, public translate: TranslateService) { 
+    public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { 
     this.activatedRoute.params.subscribe(params => {
       this.mailId = params.id;
     })
@@ -68,7 +69,7 @@ export class CreateComponent implements OnInit {
   }
 
   back() {
-    this.routerService.navigate(['system-management/mail'], {queryParams: {}});
+    this.basicService.backToPreviousPage('system-management/mail');
   }
 
   submit() {
@@ -90,7 +91,8 @@ export class CreateComponent implements OnInit {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
-          this.toast.error(error.statusText);
+          if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
         })
       } catch (error) {
         this.toast.error(error.statusText);
@@ -111,7 +113,8 @@ export class CreateComponent implements OnInit {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
-          this.toast.error(error.statusText);
+          if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
         })
       } catch (error) {
         this.toast.error(error.statusText);
@@ -142,7 +145,8 @@ export class CreateComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);

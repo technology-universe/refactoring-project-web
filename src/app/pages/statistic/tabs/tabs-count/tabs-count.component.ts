@@ -56,6 +56,7 @@ export class TabsCountComponent implements OnInit {
       this.titleStatictis = [];
       this.typeLocation = '';
       this.title = '';
+      this.dataStatistic= data.statistic;
       this.statistic = data.dataStatistic.statistic;
       this.location = data.dataStatistic.structure.districts;
       this.cri = data.dataStatistic.structure.criteria;

@@ -27,13 +27,16 @@ export class PlanForecastService {
         return this.http.get(url, {headers: headers});
     }
     
-    getByPlanId(plandId: string){
+    search(sortBy: string, sortOrder: string, searchKey: string, planId: string){
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
         
-        const url = this.apiUrl.concat(Constant.INDICATOR_PLANFORECAST_PLANID).replace('{id}', plandId);
+        const url = this.apiUrl.concat(Constant.INDICATOR_PLANFORECAST_SEARCH).replace("{sortBy}", sortBy)
+                                                                        .replace("{sortOrder}", sortOrder)
+                                                                        .replace("{searchKey}", searchKey)
+                                                                        .replace('{planId}', planId);
         return this.http.get(url, {headers: headers});
     }
 

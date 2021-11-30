@@ -6,14 +6,43 @@ import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@app/shared/mod
 import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
-import { BPService } from '../shared/services/bp.service';
-import { AdmstrDocModel, statisticPBDoc } from './reused/model/model';
-import { DocumentService } from './reused/service/service-document.service';
+import { AdmstrDocModel, statisticPBDoc } from '@app/pages/major-handling/shared/models/document.model';
+import { DocumentService } from '../shared/services/document.service';
+import { TranslateService } from '@ngx-translate/core';
+import { animate, style, transition, trigger } from '@angular/animations';
+
 
 @Component({
   selector: 'app-document-management',
   templateUrl: './document-management.component.html',
-  styleUrls: ['./document-management.component.scss']
+  styleUrls: ['./document-management.component.scss'],
+  animations:[
+    trigger('enterExitRight', [
+      transition(':enter', [
+        style({ opacity: 0, transform: 'translateX(200px)' }),
+        animate(
+          '500ms ease-in',
+          style({ opacity: 1, transform: 'translateX(0)' })
+        ),
+      ]),
+      transition(':leave', [
+        animate(
+          '500ms ease-in',
+          style({ opacity: 0, transform: 'translateX(200px)' })
+        ),
+      ]),
+    ]),
+    // trigger('fadeSlideInOut', [
+    //   transition(':enter', [
+    //     style({ opacity: 0, transform: 'translateY(10px)' }),
+    //     animate('500ms', style({ opacity: 1, transform: 'translateY(0)' })),
+    //   ]),
+    //   transition(':leave', [
+    //     animate('500ms', style({ opacity: 0, transform: 'translateY(10px)' })),
+    //   ]),
+    // ]),
+  ]
+  
 })
 export class DocumentManagementComponent implements OnInit {
   isShowLoading: boolean = false;
@@ -21,21 +50,22 @@ export class DocumentManagementComponent implements OnInit {
   // titleStatus: string = '';
   _listDocs: AdmstrDocModel[] = [];
   listDocs: AdmstrDocModel[] = [];
-  _objectData = [];
+  newData: any[] = [];
+  // _objectData = [];
   totalDocs: number = 0;
   objectData = [];
   //pagination
   page: number;
-  pageSize: number = 10;
-  layerFields: any;
+  pageSize: number = 5;
+  layerFields: any[] = [];
   //search
   searchKey: string = "";
-  url: string="";
+  url: string = "";
   //sort
   sort: string = "asc";
   sortBy: string = "code";
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
-
+  showOrHiden: boolean = false;
   dataHeader: any;
   constructor(
     public authService: AuthService,
@@ -43,7 +73,7 @@ export class DocumentManagementComponent implements OnInit {
     public toast: ToastrService,
     private documentService: DocumentService,
 
-    // public translate: TranslateService, 
+    public translate: TranslateService,
     private routerService: Router,
     public activatedRoute: ActivatedRoute,
     public basicService: BasicService,
@@ -59,7 +89,6 @@ export class DocumentManagementComponent implements OnInit {
   ngOnInit(): void {
     this.getLayerFields("PBDocument", "");
     // this.loadData(this.selectStatus, this.page, this.sort, this.sortBy, this.searchKey);
-    this.loadData( this.page, this.sort, this.sortBy, this.searchKey,this.url);
 
 
   }
@@ -73,12 +102,18 @@ export class DocumentManagementComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
-          console.log(this.layerFields)
+          this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
+
+          // console.log(this.layerFields)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") {
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -111,25 +146,26 @@ export class DocumentManagementComponent implements OnInit {
   }
   submitSearch(e) {
     // debugger
-    console.log(e)
+    // console.log(e)
     let url = this.documentService.checkDataCallApiRecordPBDoc(e);
     this.url = url;
     // console.log(url)
-    this.loadData( this.page, this.sort, this.sortBy, this.searchKey,this.url);
+    this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
 
 
   }
-  loadData(page: number, sort: string, sortBy: string, searchKey: string,url:string) {
+  loadData(pageSize: number, page: number, sort: string, sortBy: string, searchKey: string, url: string) {
     this.isShowLoading = true;
     try {
-      this.documentService.listPagingAdmstrDocs( page, sort, sortBy, searchKey,url).subscribe(rs => {
+      this.documentService.listPagingAdmstrDocs(pageSize, page, sort, sortBy, searchKey, url).subscribe(rs => {
         this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          // debugger
           let data = result.data as ListPagingModel;
           // console.log(rs)
           this.changeUrl();
-          if (data.content) this._listDocs = data.content as AdmstrDocModel[];
+          if (data.content) { this._listDocs = data.content as AdmstrDocModel[]; }
           this.totalDocs = data.totalElements;
           this.getData();
 
@@ -138,7 +174,12 @@ export class DocumentManagementComponent implements OnInit {
         }
       }, error => {
         this.isShowLoading = false;
-        this.toast.error(error.statusText);
+
+        if (error.statusText && error.statusText == "Unknown Error") {
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+
       })
     } catch (error) {
       this.isShowLoading = false;
@@ -148,13 +189,13 @@ export class DocumentManagementComponent implements OnInit {
 
   changePage($event) {
     this.page = $event as number;
-    this.loadData( this.page, this.sort, this.sortBy, this.searchKey,this.url);
+    this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
   }
 
   search($event) {
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData( this.page, this.sort, this.sortBy, this.searchKey,this.url);
+    this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
   }
 
 
@@ -165,64 +206,66 @@ export class DocumentManagementComponent implements OnInit {
   }
 
   getData() {
-
-    this._objectData = [];
+    this.newData = [];
+    // this._objectData = [];
     this.objectData = [];
-    if (this.totalDocs > 0) {
-      this.objectData = Object.keys(this._listDocs[0]);
-      const valueToRemove = ["objectId","currProcStep","admstrProced","code","reprName","email", "createdAt","statusUpdAt", "updatedAt","district","ward","name"];
-      const dateFormat = [ "receivedDate",,"returnedDate","completedDate"]
-      // "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate"
+    if (this._listDocs.length > 0) {
+      const valueToRemove = ["id", "objectId", "currProcStep", "admstrProced", "code", "reprName", "email", "createdAt", "statusUpdAt", "updatedAt", "district", "ward", "name","DocApplicantId","CurrDocProcStepId"];
+      const dateFormat = ["receivedDate", , "returnedDate", "completedDate"]
       for (let a = 0; a < valueToRemove.length; a++) {
-        this.objectData = this.objectData.filter(item => item !== valueToRemove[a]);
+        this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
       }
-      this.genderHeadTable();
+      this.layerFields.forEach(item => this.objectData.push(item.name));
+      // this.genderHeadTable();
       for (let i = 0; i < this._listDocs.length; i++) {
+        let objectData = Object.keys(this._listDocs[i]);
         // let _data=[];
-        // let _dataDetail = {}
-        for (let key of this.objectData) {
+        let _dataDetail = {};
+        for (let key of objectData) {
           // debugger
-          // let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
+          let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
           const obj = this._listDocs[i][key];
           // key= b[0].name;
-          let a = dateFormat.filter(item => item == key)
+          let a = dateFormat.filter(item => item.toLowerCase() == key.toLowerCase())
           if (a.length > 0) {
             this._listDocs[i][key] = this.FormatDateToDDMMYYY(this._listDocs[i][key])
           }
           if (obj instanceof Object) {
             this._listDocs[i][key] = obj.name;
           }
-          // if (b.length == 0) {
-          //   _dataDetail[key] = this._listDocs[i][key];
-          //   this._objectData.push(b[0].name);
-          // }
-          // if (b.length > 0) {
-          //   _dataDetail[key] = this._listDocs[i][key];
-          //   this._objectData.push(b[0].name);
+          if (b.length == 0) {
+            _dataDetail[key] = this._listDocs[i][key];
+            // _dataDetail[key] = this._listDocs[i][key];
+            // this._objectData.push(b[0].name);
+          }
+          if (b.length > 0) {
+            _dataDetail[b[0].name] = this._listDocs[i][key];
+            // _dataDetail[key] = this._listDocs[i][key];
+            // this._objectData.push(b[0].name);
 
-          // }
+          }
           // _dataDetail[b[0].name] = this.allDataTable[i][key]
         }
-        // newData.push(_dataDetail);
+        this.newData.push(_dataDetail);
+
       }
       // console.log(this.newData)
-      this.listDocs = this._listDocs;
-      // this.objectData = Object.keys(this.listDocs[0]);
+
+      this.listDocs = this.newData;
     }
 
-    // this.changePage();
 
   }
-  genderHeadTable() {
-    this._objectData = [];
-    for (let key of this.objectData) {
-      let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
-      if (b.length > 0) {
-        this._objectData.push(b[0].name);
-      }
-    }
-    this._objectData = this._objectData.filter(item => item !== 'Id hồ sơ');
-  }
+  // genderHeadTable() {
+  //   this._objectData = [];
+  //   for (let key of this.objectData) {
+  //     let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
+  //     if (b.length > 0) {
+  //       this._objectData.push(b[0].name);
+  //     }
+  //   }
+  //   this._objectData = this._objectData.filter(item => item !== 'Id hồ sơ');
+  // }
   FormatDateToDDMMYYY(date) {
     let newDate = "";
     let spliTime = date.split(" ");

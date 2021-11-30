@@ -156,7 +156,8 @@ export class MainComponent implements AfterViewInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -178,7 +179,8 @@ export class MainComponent implements AfterViewInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -288,7 +290,8 @@ export class MainComponent implements AfterViewInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -551,7 +554,8 @@ export class MainComponent implements AfterViewInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(this.translate.instant("global_system_error"));
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(this.translate.instant("global_system_error"));
@@ -580,7 +584,8 @@ export class MainComponent implements AfterViewInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(this.translate.instant("global_system_error"));
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(this.translate.instant("global_system_error"));
@@ -591,7 +596,7 @@ export class MainComponent implements AfterViewInit {
     let obj = {}
     for (const [key, value] of Object.entries(data)) {
       let _value = value as any
-      if (_value.type == "ObjType" && _value.componentUi == "Combobox(SingleChoice)") {
+      if (_value.componentUi == "Combobox(SingleChoice)") {
         if (_value.value) {
           obj[key] = {
             code: _value.value
@@ -612,6 +617,10 @@ export class MainComponent implements AfterViewInit {
         } else {
           obj[key] = null
         }
+      } else if (_value.type == "string"){
+        obj[key] = Basic.trimAndRemoveDoubleSpace(_value.value);
+      } else if (_value.type == "DateTime"){
+        obj[key] = Basic.DateTimeLocalToDateTime(_value.value);
       } else {
         obj[key] = _value.value;
       }
@@ -628,6 +637,10 @@ export class MainComponent implements AfterViewInit {
       }
       if ( key === "shape") {
         obj["shape"] = _value;
+      }
+      //applied fields
+      if (key === "appliedFields") {
+        obj["appliedFields"] = _value;
       }
     }
 

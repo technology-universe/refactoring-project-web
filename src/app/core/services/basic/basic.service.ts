@@ -1,14 +1,27 @@
 import { Injectable } from '@angular/core';
 import { Location } from '@angular/common'; 
 import { ChangeURLModel, DateTimeModel } from '@shared/models/global.model';
-
+import { Subscription } from 'rxjs';
+import { Router, NavigationEnd } from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
 })
 export class BasicService {
+  history: string[] = [];
+  historyEvt: Subscription;
+  
+  constructor( private location: Location, private routerService: Router ) { 
+    this.historyEvt = this.routerService.events.subscribe((event) => {
+      if (event instanceof NavigationEnd) {
+        this.history.push(event.urlAfterRedirects);
+      }
+    })
+  }
 
-  constructor( private location: Location ) { }
+  ngOnDestroy(): void {
+    this.historyEvt.unsubscribe();
+  }
 
   replaceUrlParams(currentUrl: string, params: ChangeURLModel[]){
     let newUrl = currentUrl + "?";
@@ -94,5 +107,13 @@ export class BasicService {
       value: "4"
     }] as DateTimeModel[];
     return data;
+  }
+
+  backToPreviousPage(replaceUrl: string){
+    if (this.history.length > 0) {
+      this.location.back();
+    } else {
+      this.routerService.navigate([replaceUrl], {queryParams: {}});
+    }
   }
 }

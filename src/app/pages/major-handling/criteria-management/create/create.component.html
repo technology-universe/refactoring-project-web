@@ -12,7 +12,7 @@
         <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'busi-proc-criteria-name' |
           translate}}<required-notify></required-notify>:</label>
         <div class="col-lg-8 col-md-7">
-          <textarea class="form-control form-control-lg" id="name" formControlName="name"
+          <textarea [autofocus] class="form-control form-control-lg" id="name" formControlName="name"
             placeholder="{{'busi-proc-criteria-name' | translate}}"></textarea>
           <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
             <div *ngIf="name.errors.required">

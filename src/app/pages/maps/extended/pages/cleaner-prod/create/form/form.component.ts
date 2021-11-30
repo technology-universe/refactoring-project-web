@@ -15,6 +15,9 @@ import { Basic } from '@app/core/lib/basic';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { ActivatedRoute, Router, NavigationEnd } from "@angular/router";
+import { BasicService } from '@core/services/basic/basic.service';
+import { AutoFormProcess } from "@core/lib/auto-form-process";
+
 @Component({
   selector: 'extended-form',
   templateUrl: './form.component.html',
@@ -47,7 +50,8 @@ export class FormComponent implements OnInit {
   constructor(public translate: TranslateService, private pubSubService: PubSubService,
     private fieldsDicService: FieldsService, private router: Router, private activatedRoute: ActivatedRoute,
     private mapService: MapService, private toast: ToastrService,
-    private layerListService: LayerListService, private authService: AuthService) {
+    private layerListService: LayerListService, private authService: AuthService,
+    private basicService : BasicService) {
     this._iscreateByCode = this.router.url.includes("/createByCode")
   }
 
@@ -94,7 +98,7 @@ export class FormComponent implements OnInit {
           required: field.required ? field.required : 0
         } as PopupEditorInputModel;
 
-        if (field.dataType === "ObjType" && field.componentUI == "Combobox(SingleChoice)") {
+        if ((field.dataType === "ObjType" || field.dataType === "BaseStatus") && field.componentUI == "Combobox(SingleChoice)") {
           let value;
           if (this._isCreateExtened) value = null
           else value = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)].code : null;
@@ -109,7 +113,7 @@ export class FormComponent implements OnInit {
             required: field.required ? field.required : 0
           } as PopupEditorInputModel;
         }
-
+        
         if (field.dataType.includes("List") && field.componentUI == "Combobox(MultiChoice)") {
           let value;
           if (this._isCreateExtened) {
@@ -149,7 +153,7 @@ export class FormComponent implements OnInit {
           type: field.dataType,
           name: field.name,
           seqNumber: field.seqNum,
-          value: this._isCreateExtened ? null : this.formatDateTime(this._data[Basic.lowercaseFirstLetter(field.code)]),
+          value: this._isCreateExtened ? null : this._data[Basic.lowercaseFirstLetter(field.code)],
           apiUrl: field.apiURL ? field.apiURL : "",
           componentUi: field.componentUI ? field.componentUI : "",
           required: field.required ? field.required : 0
@@ -158,17 +162,8 @@ export class FormComponent implements OnInit {
     }
   }
 
-  formatDateTime(dateTime: string) {
-    const [date, time] = dateTime.split(' ');
-    const [year, month, day] = date.split('-');
-    const [hour, minutes, second] = time.split(':')
-    return `${year}-${month}-${day}T${hour}:${minutes}`;
-  }
-  convertFormatDateTime(dateTime: string) {
-    const [date, time] = dateTime.trim().split('T');
-    const [year, month, day] = date.split('-');
-    // const [hour, minutes, second] = time.split(':')
-    return `${year}-${month}-${day} ${time}:00`;
+  formatDateTime(date: string) {
+    return Basic.formatDate(date);
   }
   checkType(value) {
     return typeof value;
@@ -207,8 +202,6 @@ export class FormComponent implements OnInit {
         } else {
           obj[key] = null
         }
-      } else if (_value.type == "DateTime") {
-        obj[key] = this.convertFormatDateTime(_value.value);
       } else {
         obj[key] = _value.value;
       }
@@ -227,7 +220,7 @@ export class FormComponent implements OnInit {
         obj["shape"] = _value;
       }
     }
-
+    obj["status"] =  "1";
     return obj;
   }
   //#endregion
@@ -246,7 +239,8 @@ export class FormComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -270,7 +264,8 @@ export class FormComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -293,7 +288,8 @@ export class FormComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -313,11 +309,14 @@ export class FormComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("extended-management-action_create_success"));
+          if (this._iscreateByCode) this.basicService.backToPreviousPage(`data-management/extended/${this.selectionExtendedLayer.code}/detail/${data["Code"]}`);
+          else if (this._isCreateExtened) this.basicService.backToPreviousPage(`data-management/extended/${this.selectionExtendedLayer.code}`);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(this.translate.instant("global_system_error"));
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(this.translate.instant("global_system_error"));
@@ -329,12 +328,13 @@ export class FormComponent implements OnInit {
       this.mapService.updateFeatureToLayer(this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode, id, data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant("extended-management-action_success") + this.selectionExtendedLayer.name);
+          this.toast.success(this.translate.instant("extended-management-action_success"));
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(this.translate.instant("global_system_error"));
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(this.translate.instant("global_system_error"));
@@ -345,5 +345,9 @@ export class FormComponent implements OnInit {
     else if (this._isCreateExtened) this.router.navigate([`data-management/extended/${this.selectionExtendedLayer.code}`]);
     else this.router.navigate([`data-management/extended/${this.selectionExtendedLayer.code}/detail`, this.baseEntData.code],
       { queryParams: { id: this._data.id } });
+  }
+
+  checkFirstInputKey(key: string){
+    return AutoFormProcess.checkFirstInputKey(key, this._returnData);
   }
 }

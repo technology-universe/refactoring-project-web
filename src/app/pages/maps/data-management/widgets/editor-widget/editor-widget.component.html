@@ -92,6 +92,7 @@
                     <p class="warning-status ml-0">{{"editor-widget-note_infor_vn2000" | translate}}</p>
                     
                     <div class="text-right mb-2"> 
+                        <span *ngIf="isAddingDataByExcel" class="spinner-border spinner-border-sm text-primary mt-2"></span>
                         <button class="btn btn-success" [disabled]="isDisabledSubmitImport" (click)="submitImportExcel()" title="{{'global_submit' | translate}}"><i class="mdi mdi-check"></i></button>
                         <button class="btn btn-primary" *ngIf="excelFileData" (click)="reviewImportExcel()" title="{{'editor-widget-import_file_review' | translate}}"><i class="mdi mdi-eye"></i></button>
                         <button class="btn btn-info" (click)="downloadSampleFile()" title="{{'editor-widget-download_sample_file' | translate}}"><i class="mdi mdi-file-download"></i></button>
@@ -105,3 +106,4 @@
         <button type="button" class="btn btn-light" (click)="close()"><i class="mdi mdi-cancel"></i> {{'global_close' | translate}}</button>
     </div>
 </div>
+<export-result-modal></export-result-modal>

@@ -21,7 +21,7 @@ export class OnlyNumber {
         // Allow: Ctrl+X
         (e.keyCode == 88 && e.ctrlKey === true) ||
         // Allow: Ctrl+V
-        (e.keyCode == 86 && e.ctrlKey === true) ||
+        // (e.keyCode == 86 && e.ctrlKey === true) ||
         // Allow: home, end, left, right
         (e.keyCode >= 35 && e.keyCode <= 39)) {
           // let it happen, don't do anything

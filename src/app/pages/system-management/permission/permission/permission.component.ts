@@ -42,6 +42,7 @@ export class PermissionComponent implements OnInit {
 
   // func modules
   listFuncModules: FuncModuleModel[] = [];
+  categoryFuncModules: string[] = ["FMCCA", "FMITCA"];
   selectedFuncModuleCode: string = "";
   selectboxFuncModuleTitle: string = "permission-perm_obj_select-funcmodulecode_all";
 
@@ -75,11 +76,13 @@ export class PermissionComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.showingData = result.data as ObjClassModel[];
+          console.log(this.showingData)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -96,7 +99,8 @@ export class PermissionComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -138,7 +142,8 @@ export class PermissionComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -157,7 +162,8 @@ export class PermissionComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -174,16 +180,18 @@ export class PermissionComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
     }
   }
 
-  Perm_checkBox(id: string, action: string){
+  Perm_checkBox(objClass: ObjClassModel, id: string, action: string){
     let check = false;
     if (!this.groupPermissionId) return false;
+    if (this.categoryFuncModules.includes(objClass.funcModuleCode) && action == "view") return true;
     if (this.Perm_listPermissionByGroup.length == 0) return false; 
     else {
       for (let item of this.Perm_listPermissionByGroup){
@@ -211,10 +219,11 @@ export class PermissionComponent implements OnInit {
     return check;
   }
 
-  Perm_disabled(id: string, action: string){
+  Perm_disabled(objClass: ObjClassModel, id: string, action: string){
     let disabled = false;
       
     if (!this.groupPermissionId) return true;
+    if (this.categoryFuncModules.includes(objClass.funcModuleCode) && action == "view") return true;
    
     for (let item of this.Perm_listPermissionByGroup){
       if (item.objClass.id == id) {
@@ -253,54 +262,87 @@ export class PermissionComponent implements OnInit {
     this.Perm_submitSaveChanges(data);
   }
 
-  Perm_checkboxAll(type: string){
-    let check;
+  Perm_checkboxAll(action: string){
+    let check = false;
     if (this.groupPermissionId) {
-      let arr = [];
-      if (this.Perm_listPermissionByGroup.length < this.showingData.length) return false;
-      else {
+        let arr = [];
         for (let objClass of this.showingData) {
           for (let perm of this.Perm_listPermissionByGroup){ 
             if (objClass.id == perm.objClass.id) arr.push(perm);
           }
         }
-        if (type == "view") {
-          check = arr.every(function (e) {
-            return e.allowView === 1;
-          });
-        }
-        if (type == "create") {
-          check = arr.every(function (e) {
-            return e.allowCreate === 1;
-          });
-         }
-         if (type == "update") {
-          check = arr.every(function (e) {
-            return e.​​​allowUpdate === 1;
-          });
-         }
-         if (type == "delete") {
-          check = arr.every(function (e) {
-            return e.allowDelete === 1;
-          });
-         }
-      }
-    } else {
-      check = false;
+        if (arr.length > 0 && (arr.length >= this.showingData.length)) {
+          if (action == "view") { 
+            check = true;
+            arr.map((perm: _PermissionModel) => {
+              if (perm.allowView == 0) check = false;
+            })
+          }
+          if (action == "update") { 
+            check = true;
+            arr.map((perm: _PermissionModel) => {
+              if (perm.allowUpdate == 0) check = false;
+            })
+          }
+          if (action == "create") { 
+            check = true;
+            arr.map((perm: _PermissionModel) => {
+              if (perm.allowCreate == 0) check = false;
+            })
+          }
+          if (action == "delete") { 
+            check = true;
+            arr.map((perm: _PermissionModel) => {
+              if (perm.allowDelete == 0) check = false;
+            })
+          }
+        } else check = false;
+        // if (action == "view") {
+        //   check = true;
+        //   if (arr.length > 0 || (arr.length >= this.showingData.length)) {
+        //     arr.map((perm: _PermissionModel) => {
+        //       if (perm.allowView == 0) check = false;
+        //     })
+        //   } else check = false;
+        // }
+        // if (action == "create") {
+        //   check = true;
+        //   if (arr.length > 0 || (arr.length >= this.showingData.length)) {
+        //     arr.map((perm: _PermissionModel) => {
+        //       if (perm.allowCreate == 0) check = false;
+        //     })
+        //   } else check = false;
+        // }
+        // if (action == "update") {
+        //   check = true;
+        //   if (arr.length > 0 || (arr.length >= this.showingData.length)) {
+        //     arr.map((perm: _PermissionModel) => {
+        //       if (perm.allowUpdate == 0) check = false;
+        //     })
+        //   } else check = false;
+        // }
+        // if (action == "delete") {
+        //   check = true;
+        //   if (arr.length > 0 || (arr.length >= this.showingData.length)) {
+        //     arr.map((perm: _PermissionModel) => {
+        //       if (perm.allowDelete == 0) check = false;
+        //     })
+        //   } else check = false;
+        // }
     }
     return check;
   }
 
-  Perm_onCheckAll(type: string, isCheck: boolean) {
+  Perm_onCheckAll(action: string, isCheck: boolean) {
     for (let obj of this.showingData){
       let data = {
         objClass: obj,
         ​​​permissionGroup: this.selectedGroupPermission
       } as PermissionActionModel;
-      if (type == "view") data​​.allowView = isCheck ? 1 : 0;
-      if (type == "create") data​​.allowCreate = isCheck ? 1 : 0;
-      if (type == "update") data​​.​​​allowUpdate = isCheck ? 1 : 0;
-      if (type == "delete") data​​.allowDelete = isCheck ? 1 : 0;
+      if (action == "view") data​​.allowView = isCheck ? 1 : 0;
+      if (action == "create") data​​.allowCreate = isCheck ? 1 : 0;
+      if (action == "update") data​​.​​​allowUpdate = isCheck ? 1 : 0;
+      if (action == "delete") data​​.allowDelete = isCheck ? 1 : 0;
       this.Perm_submitSaveChanges(data);
     }
   }
@@ -320,7 +362,8 @@ export class PermissionComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -338,7 +381,8 @@ export class PermissionComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);

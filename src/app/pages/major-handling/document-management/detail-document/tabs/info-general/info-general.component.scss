@@ -1,0 +1,143 @@
+h4 {
+    font-weight: bold;
+    padding: 0;
+    font-size: 1rem;
+}
+form {
+    margin-left: 10px;
+    label {
+        display: flex;
+        align-items: center;
+        // justify-content: center;
+        margin: 0 !important;
+        padding: 0 !important;
+        color: black;
+        // background-color: #2797ef;
+        margin: 0 0.5rem 0.5rem 0 !important;
+        border-radius: 5px;
+        font-size: 0.8rem !important;
+        font-weight: 500 !important;
+        height: 33px;
+    }
+    .boxInput {
+        padding: 0 0 0.5rem 0 !important;
+        height: 10px !important;
+
+        input {
+            background-color: #fff;
+            height: 10px !important;
+
+            // height: 33px;
+        }
+    }
+}
+.padRow {
+    padding: 0 !important;
+}
+
+.step-title {
+    padding: 0 10px;
+}
+.green {
+    background-color: #306bff !important;
+}
+.complete {
+    background-color: #32e67f !important;
+}
+.completeLine {
+    border-top: 4px solid #32e67f !important;
+}
+div {
+    .stepHeader {
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column-reverse;
+        &.steps {
+            text-align: center;
+            font-size: 1em;
+        }
+        .step {
+            position: relative;
+            .infoproces {
+                .content {
+                    margin-top: 10px;
+                    margin-left: 10%;
+                    padding-bottom: 10px;
+                }
+                .headbullet{
+                    // height: 25px;
+                    display: flex;
+                    .bullet {
+                        float: left;
+                        height: 15px;
+                        width: 15px;
+                        background-color: #2770da;
+                        border-radius: 50%;
+                    }
+                    .step-title {
+                        float: left;
+                        font-weight: bold;
+                        font-size: 1rem;
+                        color: #2770da;
+                        margin-left: 5px;
+                    }
+                    .status{
+                        float: right;
+                        width: 30%;
+                        display: flex;
+                        justify-content: center;
+                        p{
+                            margin: 0 !important;
+                        }
+                    }
+                }
+                
+            }
+            .verticalLine {
+                margin-left: 7px;
+                position: absolute;
+                border-left: 1px solid #2770da;
+                height: 100%;
+            }
+        }
+    }
+}
+#item-0 {
+    display: none;
+}
+@mixin color($i) {
+    @if $i == 0 {
+        background-color: #49cc90;
+    } @else if $i == 1 {
+        background-color: rgba(255, 206, 86, 0.8);
+    } @else if $i == 2 {
+        background-color: #ff9f40cc;
+    } @else if $i == 3 {
+        background-color: #cca349;
+    } @else if $i == 4 {
+        background-color: #6492ef;
+    } @else if $i == 5 {
+        background-color: #d91f1fcc;
+    } @else if $i == 6 {
+        background-color: #817778;
+    } @else {
+        background-color: #b9afb0;
+    }
+}
+@for $i from 0 through 7 {
+    .backColor#{$i} {
+        color: #fff;
+        border-radius: 10px;
+        @include color($i);
+        font-size: 0.7rem;
+        font-weight: initial;
+        line-height: 1;
+        padding: 0.275rem 0.4625rem;
+        font-family: "ubuntu-medium", sans-serif;
+        display: inline-block;
+    }
+}
+.heightscroll{
+    height: 450px;
+}

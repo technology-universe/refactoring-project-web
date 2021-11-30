@@ -7,6 +7,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { AdmstrProcedSectorModel, ProcedSectorEvent } from '../../shared/models/bp.model';
 import { BPService } from '@app/pages/system-management/business-process-config/shared/services/bp.service';
 import { AdmstrProcedSelectionModalComponent } from '../admstr-proced-selection-modal/admstr-proced-selection-modal.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'proced-sector-selection',
@@ -34,7 +35,7 @@ export class ProcedSectorSelectionComponent implements OnInit {
 
   constructor(private authService: AuthService, public activatedRoute: ActivatedRoute, 
     public toast: ToastrService, private basicService: BasicService, 
-    private bpService: BPService) {
+    private bpService: BPService, private translate: TranslateService) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.searchKey = data.searchKey ? data.searchKey : "";
       this.page = data.page ? data.page : 1;
@@ -74,7 +75,8 @@ export class ProcedSectorSelectionComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);

@@ -1,0 +1,61 @@
+<ng-template #ModalAssign let-modal>
+    <!-- document-assignment -->
+    <div class="modal-header bg-white">
+        <h5 class="modal-title">{{title | translate}}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body bg-white">
+
+            <!-- <div class="row mb-1 pt-0 pb-0">
+                <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2 text-center">{{'step-name' |
+                    translate}}: <span class="red">*</span></label>
+                <select style="margin-bottom: 0.63rem;" class="form-control custom-select col-lg-8 col-md-7 pl-3" [(ngModel)]="selectProcessing" [disabled]= "isDisabledProcess">
+                    <option class="title" value="">---{{'document-processing-process' | translate}}---
+                    </option>
+                    <option *ngFor="let item of baseStep " value="{{item.code}}">{{item.name}}
+                    </option>
+                </select>
+
+            </div> -->
+            <div class="row mb-1 pt-0 pb-0">
+                <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2 text-center">{{'document-data-time' |
+                    translate}}: <span class="red">*</span></label>
+                <div class="col-lg-8 col-md-7 boxInput">
+                    <p>{{dateAssign | date:'dd/MM/yyyy'}}</p>
+
+                </div>
+
+            </div>
+            <div class="row mb-1 pt-0 pb-0">
+                <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2 text-center">{{'mover-name' |
+                    translate}}: <span class="red">*</span></label>
+                <div class="col-lg-8 col-md-7 boxInput">
+                    <p>{{moverName}}</p>
+                </div>
+            </div>
+            <div class="row mb-1 pt-0 pb-0">
+                <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2 text-center">{{'recipient-name' |
+                    translate}}: <span class="red">*</span></label>
+                <div class="col-lg-8 col-md-7 boxInput">
+                    <input type="text" class="form-control form-control-lg" name="recipientName"
+                        placeholder="{{'recipient-name' | translate}}">
+                </div>
+            </div>
+            <div class="row mb-1 pt-0 pb-0">
+                <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2 text-center">{{'document-note' |
+                    translate}}</label>
+                <div class="col-lg-8 col-md-7 boxInput">
+                    <input type="text" class="form-control form-control-lg" name="note"
+                        placeholder="{{'document-note' | translate}}" [(ngModel)]="note">
+                </div>
+            </div>
+    </div>
+    <div class="modal-footer bg-white">
+        <button type="button" class="btn btn-success mr-2 p-2" (click)="clickAssign()">{{'global_submit' |
+            translate}}</button>
+        <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_cancel' |
+            translate}}</button>
+    </div>
+</ng-template>

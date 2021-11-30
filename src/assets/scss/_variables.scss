@@ -94,10 +94,10 @@ $social-colors: (
 
 ////////// FONTS//
 
-$type1-light:     'ubuntu-light', sans-serif;
-$type1-regular:    'ubuntu-medium', sans-serif;
-$type1-medium:    'ubuntu-medium', sans-serif;
-$type1-bold:     'ubuntu-bold', sans-serif;
+$type1-light:    'Noto Sans', sans-serif;//'ubuntu-light', sans-serif;
+$type1-regular:    'Noto Sans', sans-serif;//'ubuntu-medium', sans-serif;
+$type1-medium:    'Noto Sans', sans-serif;//'ubuntu-medium', sans-serif;
+$type1-bold:     'Noto Sans', sans-serif;//'ubuntu-bold', sans-serif;
 
 $default-font-size: .875rem; // 14px as base font size
 
@@ -128,7 +128,7 @@ $sidebar-menu-padding-y: 1.125rem;
 $sidebar-menu-padding-x: 1.5rem;
 
 $sidebar-submenu-font-size: .8125rem;
-$sidebar-submenu-item-padding: .75rem 2rem .75rem 2rem;
+$sidebar-submenu-item-padding: .75rem 0rem .75rem 2rem;
 
 $sidebar-icon-font-size: 1.125rem;
 $sidebar-arrow-font-size: .625rem;
