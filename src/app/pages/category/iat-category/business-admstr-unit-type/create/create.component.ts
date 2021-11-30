@@ -23,7 +23,6 @@ export class CreateComponent implements OnInit {
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
     businessAdmstrUnitTypeDetail: BusinessAdmstrUnitTypeModel;
-    isShow: boolean;
     showValue: string;
 
     constructor(public authService: AuthService, public service: BusinessAdmstrUnitTypeService, public toast: ToastrService
@@ -51,10 +50,6 @@ export class CreateComponent implements OnInit {
         this.checkUrl();
         if (!this.isCreatePage && this.businessAdmstrUnitTypeId) {
             this.loadData();
-        }
-        else {
-            this.showValue = '1';
-            this.isShow = true;
         }
     }
 
@@ -92,14 +87,6 @@ export class CreateComponent implements OnInit {
                         "code": this.businessAdmstrUnitTypeDetail.code,
                         "name": this.businessAdmstrUnitTypeDetail.name,
                     });
-                    this.showValue = this.businessAdmstrUnitTypeDetail.show
-                    if (this.showValue == '0') {
-                        this.isShow = false;
-                    }
-                    else {
-                        this.isShow = true
-                    }
-
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
@@ -118,7 +105,6 @@ export class CreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as BusinessAdmstrUnitTypeModel;
-        data.show = this.showValue
         data.code = data.code.trim().replace(/ +/g, ' ');
         data.name = data.name.trim().replace(/ +/g, ' ');
 
@@ -164,17 +150,6 @@ export class CreateComponent implements OnInit {
             } catch (error) {
                 this.toast.error(error.statusText);
             }
-        }
-
-    }
-
-    toggleShow() {
-        this.isShow = !this.isShow;
-        if (this.isShow == true) {
-            this.showValue = '1';
-        }
-        else {
-            this.showValue = '0';
         }
     }
 }
