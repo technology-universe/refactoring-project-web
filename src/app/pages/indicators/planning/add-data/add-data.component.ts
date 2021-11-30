@@ -65,16 +65,24 @@ export class AddDataComponent implements OnInit {
         , private unitService: UnitService
         , private planForecastService: PlanForecastService
 
-        , private routerService: Router
+        , private router: Router
         , public activatedRoute: ActivatedRoute
         , public translate: TranslateService
         , public timeService: TimeService) {
         this.activatedRoute.params.subscribe(params => {
             this.planId = params.id;
-        })
+        });
+
+		if (this.router.url.includes('/indicators/planning')) {
+			this.module = 'planning';
+		} else if (this.router.url.includes('/indicators/value-target')) {
+			this.module = 'value-target';
+		} else {
+			this.module = 'report';
+		}
+
         this.activatedRoute.queryParams.subscribe(params => {
             this.timeId = params['TimeId'];
-            this.module = params['Module'];
         });
 
         if (this.timeId) { this.isCreatePage = false; } else { this.isCreatePage = true; }
@@ -104,7 +112,7 @@ export class AddDataComponent implements OnInit {
         await this.loadData();
         await this.loadNodes();
 
-        this.routerService.routeReuseStrategy.shouldReuseRoute = () => false;
+        this.router.routeReuseStrategy.shouldReuseRoute = () => false;
     }
 
     createFormGroup() {
@@ -296,7 +304,7 @@ export class AddDataComponent implements OnInit {
     }
 
     back() {
-        this.routerService.navigate(['indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
+        this.router.navigate(['indicators/' + this.module + '/time', this.planId], { queryParams: { } });
     }
 
     async saveData() {
@@ -397,10 +405,10 @@ export class AddDataComponent implements OnInit {
                 }
                 
                 if(isRedirect) {
-                    this.routerService.navigate(['/indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
+                    this.router.navigate(['/indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
                 } else {
-                    this.routerService.navigated = false;
-                    this.routerService.navigate(['indicators/planning/add-data', this.planId], { queryParams: { Module: this.module } });  
+                    this.router.navigated = false;
+                    this.router.navigate(['indicators/planning/add-data', this.planId], { queryParams: { Module: this.module } });  
                 }                
             }
             this.isLoading = false;

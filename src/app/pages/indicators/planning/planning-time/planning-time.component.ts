@@ -13,191 +13,174 @@ import { ValueTargetListTargetModel } from '../../shared/models/value-target-lis
 import { ValueTargetService } from '../../shared/services/value-target.service';
 
 @Component({
-  selector: 'app-planning-time',
-  templateUrl: './planning-time.component.html',
-  styleUrls: ['./planning-time.component.scss']
+	selector: 'app-planning-time',
+	templateUrl: './planning-time.component.html',
+	styleUrls: ['./planning-time.component.scss']
 })
 export class PlanningTimeComponent implements OnInit {
 
-  planId: string;
-  planDetail: PlanModel;
-  
-  module: string;
-  allowEdit: boolean;
+	planId: string;
+	planDetail: PlanModel;
 
-  times: TimeModel[] = [];
+	times: TimeModel[] = [];
 
-  page: number = 1;
-  pageSize: number = 10;
+	page: number = 1;
+	pageSize: number = 10;
 
-  searchKey: string = "";
-  sortBy: string = '';
-  sortOrder: string = '';
+	searchKey: string = "";
+	sortBy: string = '';
+	sortOrder: string = '';
 
-  //delete modal
-  @ViewChild(ConfirmModalComponent) deleteModal;
-  title: string;
-  subTitle: string;
-  modalType: string;
+	//delete modal
+	@ViewChild(ConfirmModalComponent) deleteModal;
+	title: string;
+	subTitle: string;
+	modalType: string;
 
-  isLoading: boolean;
+	isLoading: boolean;
+	module: string;
+	allowEdit: boolean;
 
-  constructor(private service: TimeService
-    , private valueTargetService: ValueTargetService
-    , private planService: PlanService
+	constructor(private service: TimeService
+		, private valueTargetService: ValueTargetService
+		, private planService: PlanService
 
-    , private router: Router
-    , public toast: ToastrService
-    , private routerService: Router
-    , public activatedRoute: ActivatedRoute
-    , public translate: TranslateService) {
-    this.activatedRoute.params.subscribe(params => {
-      this.planId = params.id;
-    });
-    this.activatedRoute.queryParams.subscribe(params => {
-      this.module = params['Module'];
-    });
-    
-    if (this.module == "report") { this.allowEdit = false } else { this.allowEdit = true }
-  }
+		, public toast: ToastrService
+		, private router: Router
+		, public activatedRoute: ActivatedRoute
+		, public translate: TranslateService) {
 
-  ngOnInit(): void {
-    this.loadData();
-  }
+		if (this.router.url.includes('/indicators/planning')) {
+			this.module = 'planning';
+		} else if (this.router.url.includes('/indicators/value-target')) {
+			this.module = 'value-target';
+		} else {
+			this.module = 'report';
+		}
 
-  loadData() {
-    try {
-      this.isLoading = true;
-      this.valueTargetService.getTimeList(this.planId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.times = result.data;
-        } else {
-          this.toast.error(result.message);
-        }
-        this.isLoading = false;
-      }, error => {
-        this.isLoading = false;
-        this.toast.error(error.statusText);
-      })
+		this.activatedRoute.params.subscribe(params => {
+			this.planId = params.id;
+		});
 
-      this.planService.getDetail(this.planId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.planDetail = result.data;
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
+		if (this.module == "report") { this.allowEdit = false } else { this.allowEdit = true }
+	}
 
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
+	ngOnInit(): void {
+		this.loadData();
+	}
 
-  searchData(sortOrder: string, sortBy: string, searchKey: string) {
+	loadData() {
+		try {
+			this.isLoading = true;
+			this.valueTargetService.getTimeList(this.planId).subscribe(rs => {
+				let result = rs as ApiReturnModel;
+				if (result.code == 0) {
+					this.times = result.data;
+				} else {
+					this.toast.error(result.message);
+				}
+				this.isLoading = false;
+			}, error => {
+				this.isLoading = false;
+				this.toast.error(error.statusText);
+			})
 
-  }
+			this.planService.getDetail(this.planId).subscribe(rs => {
+				let result = rs as ApiReturnModel;
+				if (result.code == 0) {
+					this.planDetail = result.data;
+				} else {
+					this.toast.error(result.message);
+				}
+			}, error => {
+				this.toast.error(error.statusText);
+			})
 
-  search($event) {
-    this.page = 1
-    this.searchKey = $event['search_string']
-    this.searchData(this.sortOrder, this.sortBy, this.searchKey);
-  }
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+	}
 
-  create() {
-    this.routerService.navigate(['indicators/planning/add-data', this.planId], { queryParams: { Module: this.module } });
-  }
+	searchData(sortOrder: string, sortBy: string, searchKey: string) {
 
-  edit(id: string) {
-    this.routerService.navigate(['indicators/planning/add-data', this.planId], {
-      queryParams: {
-        TimeId: id,
-        Module: this.module
-      }
-    });
-  }
+	}
 
-  addData(id: string) {
-    this.routerService.navigate(['indicators/planning/add-data', id], { queryParams: {} });
-  }
+	search($event) {
+		this.page = 1
+		this.searchKey = $event['search_string']
+		this.searchData(this.sortOrder, this.sortBy, this.searchKey);
+	}
 
-  addTime(id: string) {
-    this.routerService.navigate(['indicators/planning/time', id], { queryParams: {} });
-  }
+	create() {
+		this.router.navigate(['indicators/' + this.module + '/add-data', this.planId], { queryParams: { Module: this.module } });
+	}
 
-  delete(id: string) {
-    this.title = "indicator-valuetarget-confirmdelete_title";
-    this.subTitle = "indicator-valuetarget-confirmdelete_subtitle";
-    this.modalType = "delete";
-    this.deleteModal.open(id);
-  }
+	edit(id: string) {
+		this.router.navigate(['indicators/' + this.module + '/add-data', this.planId], { queryParams: { TimeId: id } });
+	}
 
-  viewReport(id: string) {
-    let queryParams = {
-      PlanId: this.planId,
-      TimeId: id,
-      Report: this.planDetail.report.reportType,
-      Module: this.module
-    }
+	delete(id: string) {
+		this.title = "indicator-valuetarget-confirmdelete_title";
+		this.subTitle = "indicator-valuetarget-confirmdelete_subtitle";
+		this.modalType = "delete";
+		this.deleteModal.open(id);
+	}
 
-    if (this.planDetail.report.reportType == "1") {
-      this.routerService.navigate(['indicators/planning/view-report/report1'], { queryParams });
-    } else if (this.planDetail.report.reportType == "2") {
-      this.routerService.navigate(['indicators/planning/view-report/report2'], { queryParams });
-    } else {
-      this.routerService.navigate(['indicators/planning/view-report/report3'], { queryParams });
-    }
-  }
+	viewReport(id: string) {
+		let queryParams = {
+			PlanId: this.planId,
+			TimeId: id,
+			Report: this.planDetail.report.reportType
+		}
 
-  viewReportFull(id: string) {
-    let queryParams = {
-      PlanId: this.planId,
-      TimeId: id,
-      Report: this.planDetail.report,
-      Module: this.module
-    }
+		if (this.planDetail.report.reportType == "1") {
+			this.router.navigate(['indicators/' + this.module + '/view-report/report1'], { queryParams });
+		} else if (this.planDetail.report.reportType == "2") {
+			this.router.navigate(['indicators/' + this.module + '/view-report/report2'], { queryParams });
+		} else {
+			this.router.navigate(['indicators/' + this.module + '/view-report/report3'], { queryParams });
+		}
+	}
 
-    if (this.planDetail.report.reportType == "1") {
-      this.routerService.navigate(['indicators/planning/view-report/report1full'], { queryParams });
-    } else if (this.planDetail.report.reportType == "2") {
-      this.routerService.navigate(['indicators/planning/view-report/report2full'], { queryParams });
-    } else {
-      this.routerService.navigate(['indicators/planning/view-report/report3full'], { queryParams });
-    }
-  }
+	viewReportFull(id: string) {
+		let queryParams = {
+			PlanId: this.planId,
+			TimeId: id,
+			Report: this.planDetail.report.reportType
+		}
 
-  back() {
-    if (this.module == "planning") {
-      this.routerService.navigate(['indicators/planning'], { queryParams: {} });
-    } else if (this.module == "value") {
-      this.routerService.navigate(['indicators/value-target'], { queryParams: {} });
-    } else {
-      this.routerService.navigate(['indicators/report'], { queryParams: {} });
-    }
-  }
+		if (this.planDetail.report.reportType == "1") {
+			this.router.navigate(['indicators/' + this.module + '/view-report/report1full'], { queryParams });
+		} else if (this.planDetail.report.reportType == "2") {
+			this.router.navigate(['indicators/' + this.module + '/view-report/report2full'], { queryParams });
+		} else {
+			this.router.navigate(['indicators/' + this.module + '/view-report/report3full'], { queryParams });
+		}
+	}
 
-  submit($event) {
-    try {
-      this.valueTargetService.deleteRange(this.planId, $event).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("delete-success"));
-          this.loadData();
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      });
+	back() {
+		this.router.navigate(['indicators/' + this.module], { queryParams: {} });
+	}
 
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+	submit($event) {
+		try {
+			this.valueTargetService.deleteRange(this.planId, $event).subscribe(rs => {
+				let result = rs as ApiReturnModel;
+				if (result.code == 0) {
+					this.toast.success(this.translate.instant("delete-success"));
+					this.loadData();
+				} else {
+					this.toast.error(result.message);
+				}
+			}, error => {
+				this.toast.error(error.statusText);
+			});
 
-    this.deleteModal.close();
-  }
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+
+		this.deleteModal.close();
+	}
 
 }
