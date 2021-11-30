@@ -22,8 +22,6 @@ export class CreateComponent implements OnInit {
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
     freshFoodDetail: FreshFoodModel;
-    isShow: boolean;
-    showValue: string;
 
     constructor(public authService: AuthService, public service: FreshFoodService, public toast: ToastrService
         , private routerService: Router
@@ -50,10 +48,6 @@ export class CreateComponent implements OnInit {
         this.checkUrl();
         if (!this.isCreatePage && this.freshFoodId) {
             this.loadData();
-        }
-        else {
-            this.showValue = '1';
-            this.isShow = true;
         }
     }
 
@@ -91,13 +85,6 @@ export class CreateComponent implements OnInit {
                         "code": this.freshFoodDetail.code,
                         "name": this.freshFoodDetail.name,
                     });
-                    this.showValue = this.freshFoodDetail.show
-                    if (this.showValue == '0') {
-                        this.isShow = false;
-                    }
-                    else {
-                        this.isShow = true
-                    }
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
@@ -118,16 +105,12 @@ export class CreateComponent implements OnInit {
         let data = form as FreshFoodModel;
         data.code = data.code.trim().replace(/ +/g, ' ');
         data.name = data.name.trim().replace(/ +/g, ' ');
-
-        data.show = this.showValue
-
         if (data.id.toString() === '') {
             // Tạo mới
             try {
                 const reqObjectData = {
                     "code": data.code,
                     "name": data.name,
-                    "show": data.show
                 }
 
                 this.service.create(reqObjectData).subscribe(rs => {
@@ -163,16 +146,6 @@ export class CreateComponent implements OnInit {
             } catch (error) {
                 this.toast.error(error.statusText);
             }
-        }
-    }
-
-    toggleShow() {
-        this.isShow = !this.isShow;
-        if (this.isShow == true) {
-            this.showValue = '1';
-        }
-        else {
-            this.showValue = '0';
         }
     }
 }

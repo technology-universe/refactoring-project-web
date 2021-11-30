@@ -134,7 +134,6 @@ export class AttachedFileTypeComponent implements OnInit {
             let value = JSON.parse(result)
             value.admstrProcedCode = admstrProcedCode
             this.lgspList.push(value)
-            console.log(this.lgspList)
         })
     }
 
@@ -150,7 +149,6 @@ export class AttachedFileTypeComponent implements OnInit {
             this.isLoading = false;
         }
         
-
         // setTimeout(() => {
         //     if (this.lgspList.length == 0) {
         //         sub.unsubscribe()

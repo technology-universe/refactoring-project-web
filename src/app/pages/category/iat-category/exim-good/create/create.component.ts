@@ -6,7 +6,6 @@ import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
 import { TreeNode } from 'primeng/api';
 import { TreeService } from '@app/core/services/tree/tree.service';
@@ -35,8 +34,6 @@ export class CreateComponent implements OnInit {
     loading: boolean;
     treeNodes: TreeNode[] = [];
     selectedNode: TreeNode;
-    isShow: boolean;
-    showValue: string;
 
     parentId: string = ''
     parentCode: string = ''
@@ -69,10 +66,6 @@ export class CreateComponent implements OnInit {
         this.checkUrl();
         if (!this.isCreatePage && this.eximGoodId) {
             this.loadData();
-        }
-        else {
-            this.showValue = '1';
-            this.isShow = true;
         }
         this.loadTreeTable();
     }
@@ -128,14 +121,6 @@ export class CreateComponent implements OnInit {
                     });
                     this.parentId = this.eximGoodDetail.parent == null ? '' : this.eximGoodDetail.parentId
                     this.parentCode = this.eximGoodDetail.parent == null ? '' : this.eximGoodDetail.parentCode
-
-                    this.showValue = this.eximGoodDetail.show
-                    if (this.showValue == '0') {
-                        this.isShow = false;
-                    }
-                    else {
-                        this.isShow = true
-                    }
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
@@ -160,7 +145,6 @@ export class CreateComponent implements OnInit {
 
         data.parentCode = this.parentCode == '' ? null : this.parentCode;
         data.parentId = this.parentId == '' ? null : this.parentId;
-        data.show = this.showValue
 
         if (data.id.toString() === '') {
             // Tạo mới
@@ -172,7 +156,6 @@ export class CreateComponent implements OnInit {
                     "unit": data.unit,
                     "parentCode": data.parentCode,
                     "parentId": data.parentId,
-                    "show": data.show
                 }
 
                 this.service.create(reqObjectData).subscribe(rs => {
@@ -222,7 +205,6 @@ export class CreateComponent implements OnInit {
                 name: jsonNode.name,
                 parentCode: jsonNode.parentCode,
                 parentId: jsonNode.parentId,
-                show: jsonNode.show,
                 syncDate: jsonNode.syncDate,
             },
             children: []
@@ -319,16 +301,6 @@ export class CreateComponent implements OnInit {
         this.parentId = ''
         this.hideTree = true;
         this.selectedNode = null;
-    }
-
-    toggleShow() {
-        this.isShow = !this.isShow;
-        if (this.isShow == true) {
-            this.showValue = '1';
-        }
-        else {
-            this.showValue = '0';
-        }
     }
 
     onClick(event) {
