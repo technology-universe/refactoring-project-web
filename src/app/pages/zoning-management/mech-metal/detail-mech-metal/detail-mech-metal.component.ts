@@ -128,7 +128,7 @@ export class DetailMechMetalComponent implements OnInit {
     // else if (type == 'CHO_NANGCAP') {
     //   this._marketDetailComponent.numOfmarketDetail = this.marketDetail.numOfUpgMark
     // }
-    // else if (type == 'CHO_DUAKHOIQH') {
+    // else if (type == 'CHO_RAKHOIQUYHOACH') {
     //   this._marketDetailComponent.numOfmarketDetail = this.marketDetail.numOfMarkCanPln
     // }
     // else { }

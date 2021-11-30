@@ -303,7 +303,7 @@ export class MallCreateComponent implements OnInit {
             else if (type == 'TTTM_NANGCAP') {
                 this._mallDetailComponent.numOfMallDetail = this.actionFormGroup.controls.numOfUpgMalls.value
             }
-            else if (type == 'TTTM_DUAKHOIQH') {
+            else if (type == 'TTTM_RAKHOIQUYHOACH') {
                 this._mallDetailComponent.numOfMallDetail = this.actionFormGroup.controls.numOfMallsCanPln.value
             }
             this.mallCode = this.mallDetail.code;

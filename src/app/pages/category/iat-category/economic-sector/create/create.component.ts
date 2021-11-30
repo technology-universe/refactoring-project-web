@@ -36,9 +36,6 @@ export class CreateComponent implements OnInit {
     loading: boolean;
     treeNodes: TreeNode[] = [];
     selectedNode: TreeNode;
-    isShow: boolean;
-    showValue: string;
-
     parentId: string = ''
     parentCode: string = ''
     constructor(public authService: AuthService, public service: EconomicSectorService, public toast: ToastrService
@@ -68,10 +65,6 @@ export class CreateComponent implements OnInit {
         this.checkUrl();
         if (!this.isCreatePage && this.economicId) {
             this.loadData();
-        }
-        else {
-            this.showValue = '1';
-            this.isShow = true;
         }
         this.loadTreeTable();
     }
@@ -117,13 +110,6 @@ export class CreateComponent implements OnInit {
                     });
                     this.parentId = this.economicDetail.parent == null ? '' : this.economicDetail.parentId
                     this.parentCode = this.economicDetail.parent == null ? '' : this.economicDetail.parentCode
-                    this.showValue = this.economicDetail.show
-                    if (this.showValue == '0') {
-                        this.isShow = false;
-                    }
-                    else {
-                        this.isShow = true
-                    }
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
@@ -147,7 +133,6 @@ export class CreateComponent implements OnInit {
 
         data.parentCode = this.parentCode == '' ? null : this.parentCode;
         data.parentId = this.parentId == '' ? null : this.parentId;
-        data.show = this.showValue
 
         if (data.id.toString() === '') {
             // Tạo mới
@@ -157,7 +142,6 @@ export class CreateComponent implements OnInit {
                     "name": data.name,
                     "parentCode": data.parentCode,
                     "parentId": data.parentId,
-                    "show": data.show
                 }
 
                 this.service.create(reqObjectData).subscribe(rs => {
@@ -208,7 +192,6 @@ export class CreateComponent implements OnInit {
                 name: jsonNode.name,
                 parentCode: jsonNode.parentCode,
                 parentId: jsonNode.parentId,
-                show: jsonNode.show,
                 syncDate: jsonNode.syncDate,
             },
             children: []

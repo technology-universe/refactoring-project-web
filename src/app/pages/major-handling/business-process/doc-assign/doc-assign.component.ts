@@ -14,6 +14,7 @@ import { Basic } from '@app/core/lib/basic';
 import { CacheAll } from '@app/core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { Base64 } from '@app/core/lib/encode';
+import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 
 @Component({
   selector: 'app-doc-assign',
@@ -58,7 +59,8 @@ export class DocAssignComponent implements OnInit {
     private routerService: Router,
     public activatedRoute: ActivatedRoute,
     public basicService: BasicService,
-    public docAssignServie: DocAssignService
+    public docAssignServie: DocAssignService,
+    private userPermissionService: UserPermissionService
   ) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
@@ -69,12 +71,17 @@ export class DocAssignComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.checkPermission();
     this.getListBaseStep();
     this.getUsername();
-    // this.loadData(this.page, this.searchKey, this.pageSize, this.userAssignId, this.stepCode);
-
-    // this.getLayerFields("PBDocument", "");
   }
+
+  //#region check permission to access page
+  checkPermission() {
+    this.userPermissionService.checkPermissionToAccessBPPage(this.baseStepCode);
+  }
+  //#endregion
+
   onCheckAll() {
     // debugger
     if (this.isCheckAll) {

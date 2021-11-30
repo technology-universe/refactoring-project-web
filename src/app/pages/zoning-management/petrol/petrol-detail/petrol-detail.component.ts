@@ -19,9 +19,9 @@ import { PetrolDetailDetailComponent } from './petrol-detail-detail/petrol-detai
 })
 export class PetrolDetailComponent implements OnInit {
 
-   /********************************
-  **Component hiển thị giao diện**
-  ********************************/
+  /********************************
+ **Component hiển thị giao diện**
+ ********************************/
   // @ViewChild(PetrolCreateComponent) _petrolCreateComponent;
   @ViewChild(PetrolDetailCreateComponent) _petrolDetailCreateComponent;
   @ViewChild(ConfirmModalComponent) deleteModal;
@@ -77,12 +77,12 @@ export class PetrolDetailComponent implements OnInit {
   searchData(sortBy: string, sortOrder: string, searchKey: string, type?: string) {
     try {
       // lấy danh sách phân bổ quy hoạch ở đây
-      this.petrolDetailService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
+      this.petrolDetailService.getList(sortBy, sortOrder, searchKey, '', '').subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listPetrolDetail = result.data;
           this.listPetrolDetail = this.listPetrolDetail.filter(item => item.typeDetail.code === type
-                                                              && item.petrolsCode == this.petrolCode);
+            && item.petrolsCode == this.petrolCode);
         } else {
           this.toast.error(result.message);
         }
@@ -201,7 +201,7 @@ export class PetrolDetailComponent implements OnInit {
     this._detailComponent.petrolDetailId = id
     this._detailComponent.petrolCode = this.petrolCode
     this._detailComponent.typePetrol = this.typePetrol;
-    this._detailComponent.open()    
+    this._detailComponent.open()
   }
 
   closeDetailComponent() {

@@ -127,7 +127,7 @@ export class DetailMallComponent implements OnInit {
     else if (type == 'TTTM_NANGCAP') {
       this._mallDetailComponent.numOfMallDetail = this.mallDetail.numOfUpgMalls
     }
-    else if (type == 'TTTM_DUAKHOIQH') {
+    else if (type == 'TTTM_RAKHOIQUYHOACH') {
       this._mallDetailComponent.numOfMallDetail = this.mallDetail.numOfMallsCanPln
     }
     else { }
