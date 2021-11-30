@@ -303,7 +303,7 @@ export class MarketCreateComponent implements OnInit {
             else if (type == 'CHO_NANGCAP') {
                 this._marketDetailComponent.numOfMarketDetail = this.actionFormGroup.controls.numOfUpgMark.value
             }
-            else if (type == 'CHO_DUAKHOIQH') {
+            else if (type == 'CHO_RAKHOIQUYHOACH') {
                 this._marketDetailComponent.numOfMarketDetail = this.actionFormGroup.controls.numOfMarkCanPln.value
             }
             this.marketCode = this.marketDetail.code;

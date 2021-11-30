@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { ApiReturnModel } from '@app/shared/models/global.model';
@@ -64,7 +64,7 @@ export class DetailLayerFormComponent implements OnInit {
         this.listLeft = [];
         this.listRight = [];
         // this.service.marketId = this.marketId;
-        console.log({ datatransfer: data });
+        // console.log({ datatransfer: data });
         this.planningId = data.planningId;
         this.planningCode = data.planningCode;
         this.service = data.service;
@@ -76,7 +76,7 @@ export class DetailLayerFormComponent implements OnInit {
         this.layerCode = data.layerCode;
         this.separateFields();
         this.getDetail();
-        this.getObjTypeByObjClass(this.objType);
+        // this.getObjTypeByObjClass(this.objType);
     }
 
     close() {
@@ -222,7 +222,7 @@ export class DetailLayerFormComponent implements OnInit {
         // else if (type == 'CHO_NANGCAP') {
         //     this._detailList.numOfdataDetail = this.dataDetail.numOfUpgMark;
         // }
-        // else if (type == 'CHO_DUAKHOIQH') {
+        // else if (type == 'CHO_RAKHOIQUYHOACH') {
         //     this._detailList.numOfdataDetail = this.dataDetail.numOfMarkCanPln;
         // }
         // else { }
@@ -247,37 +247,37 @@ export class DetailLayerFormComponent implements OnInit {
         this._detailList.unHide();
     }
 
-    getObjTypeByObjClass(type: string) {
-        try {
-            this.layerFormDetailService.getDetailTypeByObjClass(type).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listTypes = result.data;
-                    let type1 = Object.assign({}, ...this.listTypes).name;
+    // getObjTypeByObjClass(type: string) {
+    //     try {
+    //         this.layerFormDetailService.getDetailTypeByObjClass(type).subscribe(rs => {
+    //             let result = rs as ApiReturnModel;
+    //             if (result.code == 0) {
+    //                 this.listTypes = result.data;
+    //                 let type1 = Object.assign({}, ...this.listTypes).name;
 
-                    // console.log(type1);
+    //                 // console.log(type1);
 
-                    //   if (this.marketId == "" || this.marketId === undefined) {
-                    //     this.actionFormGroup.patchValue({
-                    //       foodCode: this.marketCode,
-                    //       marketDetailType: type1
-                    //     })
-                    //     this.isCreatePage = true
-                    //   }
-                    //   else {
-                    //     // this.loadData(this.marketId);
-                    //     // this.isCreatePage = false;
-                    //   }
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
-    }
+    //                 //   if (this.marketId == "" || this.marketId === undefined) {
+    //                 //     this.actionFormGroup.patchValue({
+    //                 //       foodCode: this.marketCode,
+    //                 //       marketDetailType: type1
+    //                 //     })
+    //                 //     this.isCreatePage = true
+    //                 //   }
+    //                 //   else {
+    //                 //     // this.loadData(this.marketId);
+    //                 //     // this.isCreatePage = false;
+    //                 //   }
+    //             } else {
+    //                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    //             }
+    //         }, error => {
+    //             this.toast.error(error.statusText);
+    //         })
+    //     } catch (error) {
+    //         this.toast.error(error.statusText);
+    //     }
+    // }
     //#endregion planning detail form
 
 

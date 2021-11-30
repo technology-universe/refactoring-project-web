@@ -116,7 +116,7 @@ export class LayerFormDetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listPlanningDetail = result.data;
-          console.log({ listPlanningDetail: this.listPlanningDetail, planningCode: this.planningCode, planningType: this.planningType });
+          // console.log({ listPlanningDetail: this.listPlanningDetail, planningCode: this.planningCode, planningType: this.planningType });
           // this.listPlanningDetail = this.listPlanningDetail.filter(item => item.typeDetail.code === type); //&& item.marketsCode == this.planningCode
           this.getLayerFields(this.layerCode, '');
         } else {
@@ -210,7 +210,7 @@ export class LayerFormDetailComponent implements OnInit {
           // DO NOTHING
         }
         else {
-          return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'))
+          return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'));
         }
       }
     }
@@ -234,10 +234,17 @@ export class LayerFormDetailComponent implements OnInit {
   }
 
   openDetailComponent(id: string) {
+    
     this._detailComponent.marketDetailId = id;
     this._detailComponent.planningCode = this.planningCode;
     this._detailComponent.planningType = this.planningType;
-    this._detailComponent.open();
+    const data = {
+      planningDetailId: id,
+      service: this.services,
+    }
+    this._detailComponent.open(data);
+
+
   }
 
   closeDetailComponent() {
@@ -272,7 +279,7 @@ export class LayerFormDetailComponent implements OnInit {
 
   setTitle(layerCode: string) {
     this.layerCode = layerCode;
-    console.log({ typePlannning: this.planningType });
+    //console.log({ typePlannning: this.planningType });
 
     switch (this.planningType) {
       case "CHO_MOI":
@@ -284,7 +291,7 @@ export class LayerFormDetailComponent implements OnInit {
       case "CHO_NANGCAP":
         this.title = this.translate.instant('zoning-management-market-det-upg');
         break;
-      case "CHO_DUAKHOIQH":
+      case "CHO_RAKHOIQUYHOACH":
         this.title = this.translate.instant('zoning-management-market-det-can');
         break;
       case "CCN_MOI":
@@ -332,7 +339,7 @@ export class LayerFormDetailComponent implements OnInit {
       case "TTTM_NANGCAP":
         this.title = this.translate.instant('zoning-management-mall-det-upg');
         break;
-      case "TTTM_DUAKHOIQH":
+      case "TTTM_RAKHOIQUYHOACH":
         this.title = this.translate.instant('zoning-management-mall-det-can');
         break;
       case "PETROL_CUAHANGMOI":
@@ -350,7 +357,7 @@ export class LayerFormDetailComponent implements OnInit {
       case "SIEUTHI_NANGCAP":
         this.title = this.translate.instant('zoning-management-supermarket-det-upg');
         break;
-      case "SIEUTHI_DUAKHOIQH":
+      case "SIEUTHI_RAKHOIQUYHOACH":
         this.title = this.translate.instant('zoning-management-supermarket-det-can');
         break;
 
