@@ -1,5 +1,6 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { admstrProcedCriteria } from '@app/pages/major-handling/shared/models/document.model';
 import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { ModalDismissReasons, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -13,9 +14,10 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class CriteriaChildComponent implements OnInit {
 
-  @ViewChild('criteriaChild')criteriaChild :any;
+  @ViewChild('criteriaChild') criteriaChild: any;
 
-
+  admstrProcedCriteria: admstrProcedCriteria[] = [];
+  admstrProcedCriteriaChild: admstrProcedCriteria[] = [];
   closeResult: string;
   modalReference: NgbModalRef;
 
@@ -43,8 +45,10 @@ export class CriteriaChildComponent implements OnInit {
     this.modalReference.close();
   }
 
-  open(data) {
-
+  open(data, dataChild) {
+    // console.log(data)
+    this.admstrProcedCriteria = data;
+    this.admstrProcedCriteriaChild = dataChild;
     this.modalReference = this.modalService.open(this.criteriaChild, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,
@@ -74,7 +78,7 @@ export class CriteriaChildComponent implements OnInit {
   // chua lam
   getCriteriaChild() {
     try {
-      this.documentService.getProcStepLinkByID("a","b").subscribe(rs => {
+      this.documentService.getProcStepLinkByID("a", "b").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           // console.log(result);

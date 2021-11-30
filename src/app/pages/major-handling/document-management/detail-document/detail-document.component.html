@@ -98,9 +98,19 @@
                     <div class="boxButton">
                         <button class="btn btn-primary mb-2" (click)="openGraph()"><i class="mdi mdi-brightness-7"></i> {{"document-processing-process_id" | translate}}</button>
                         <button class="btn btn-primary mb-2" ><i class="mdi mdi-file-export"></i> {{"document-export-report" | translate}}</button>
-                        <button class="btn btn-primary mb-2" *ngIf="showTab" (click)="returnDoc()"><i class="mdi mdi-chevron-double-left"></i> {{"document_return_1" | translate}}</button>
-                        <button class="btn btn-primary mb-2" *ngIf="showTab" (click)="assignDoc()"><i class="mdi mdi-chevron-double-right"></i> {{"document_assign_1" | translate}}</button>
                         <button class="btn btn-primary mb-2" *ngIf="showTab"><i class="mdi mdi-pencil"></i> {{"global_update" | translate}}</button>
+                        
+                        <div class="showButton" *ngIf="showTab && buttonRender">
+                            <div *ngFor="let item of buttonRender">
+                                <button class="btn btn-primary mb-2" (click)="actionDoc(item?.id,item)">
+                                    {{item?.name}}</button>
+                                    
+                            </div>
+                        </div>
+
+                        <!-- <button class="btn btn-primary mb-2" *ngIf="showTab" (click)="returnDoc()"><i class="mdi mdi-chevron-double-left"></i> {{"document_return_1" | translate}}</button>
+                        <button class="btn btn-primary mb-2" *ngIf="showTab" (click)="assignDoc()"><i class="mdi mdi-chevron-double-right"></i> {{"document_assign_1" | translate}}</button> -->
+
                     </div>
                     <div class="row">
                         <p class="col-form-p  mt-3 ">{{'document-result' |

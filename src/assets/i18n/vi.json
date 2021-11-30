@@ -568,7 +568,7 @@
     "document-range_form_of_submit":"---Chọn hình thức nộp---",
     "document_assign":"Phân công hồ sơ",
     "document_assign_1":"Phân công",
-    "document_assign_2":"Phân công cho",
+    "document_assign_2":"Chuyển hồ sơ đến",
     "document_assigned_person":"Người được phân công",
     "document-have-handle":"Đã thụ lý",
     "document-not-process":"Chưa thụ lý",
@@ -588,6 +588,7 @@
     "document_handlingTime-proced":"Thời gian xử lý",
     "document-data-time":"Thời gian",
     "document-criteria-child":"Tiêu chí con",
+    "document-criteria":"Tiêu chí",
     "document_return":"Trả hồ sơ",
     "document_return_1":"Chuyển trả",
     "document-file-appraisal":"Thẩm định hồ sơ",
@@ -595,7 +596,9 @@
     "document-result-appraisal":"Kết quả thẩm định",
     "document-content-appraisal":"Nội dung thẩm định",
     "document-appraisal":"Hồ sơ thẩm định",
-
+    "document-unfulfilled":"Chưa thực hiện",
+    "document-select-assignee":"Chọn người nhận",
+    "document-view-legal-doc":"Xem văn bản pháp lý",
 
     "schedule-work_title": "Cấu hình lịch làm việc",
     "schedule-day_off_title": "Cấu hình lịch nghỉ",

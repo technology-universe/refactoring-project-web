@@ -10,6 +10,9 @@ import { ApiReturnModel } from '@app/shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BaseStepModel } from '../../business-process/doc-assign/reused/model/model';
+import { DocumentService } from '../../shared/services/document.service';
+import { Assign, Assignee } from '../../shared/models/document.model';
+import { formatDate } from '@angular/common';
 
 @Component({
   selector: 'modal-assign',
@@ -18,12 +21,16 @@ import { BaseStepModel } from '../../business-process/doc-assign/reused/model/mo
 })
 export class ModalAssignComponent implements OnInit {
   moverName: string;
-  dateAssign: Date;
+  dateAssign: string;
   note: string = '';
   // baseStep: BaseStepModel[] = [];
   title: string = "";
+  listAssignee: Assignee[] = [];
   // baseStepCode: string;
-  // selectProcessing: string;
+  selectAssignee: Assignee;
+  assigneeId: string = '';
+  documentId: string;
+  nextProcStepLinkId: string;
   // isDisabledProcess:boolean =false;
   @Output() onClick = new EventEmitter<object>();
   @Input() size: string;
@@ -40,6 +47,8 @@ export class ModalAssignComponent implements OnInit {
     public toast: ToastrService,
     public translate: TranslateService,
     private modalService: NgbModal,
+    private documentService: DocumentService,
+
     // private bpService: BPService,
     public authService: AuthService,
     // private routerService: Router,
@@ -51,11 +60,38 @@ export class ModalAssignComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // this.checkUrl();
+
     this.getUsername();
+    this.getAssignee();
     // this.getListBaseStep();
+    // this.checkUrl();
 
+  }
+  getAssignee() {
+    // debugger
+    try {
+      this.documentService.getListAssignee().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          // console.log(result.data)
+          this.listAssignee = result.data;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      },
+        error => {
+          if (error.statusText && error.statusText == "Unknown Error") {
+            this.toast.error(this.translate.instant("globle_system_error"))
+          }
+          else this.toast.error(error.statusText);
 
+        })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  onChangeAssignee(event) {
+    this.assigneeId = event.target.value;
   }
   // checkUrl() {
   //   let url = this.routerService.parseUrl(this.routerService.url);
@@ -75,13 +111,17 @@ export class ModalAssignComponent implements OnInit {
       let userDetail = JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
 
       this.moverName = userDetail.firstName + ' ' + userDetail.lastName;
+      this.dateAssign = formatDate(new Date(), 'YYYY-MM-dd HH:mm:ss', 'en');
 
-      var todayDate = new Date();
-      this.dateAssign = todayDate;
     } else {
     }
   }
-
+  isDisabled() {
+    if (this.assigneeId == '') {
+      return true
+    }
+    return false
+  }
   // getListBaseStep() {
   //   try {
   //     this.bpService.listBaseSteps("").subscribe(rs => {
@@ -119,9 +159,12 @@ export class ModalAssignComponent implements OnInit {
 
 
 
-  open(name) {
+  open(name, docID, item) {
+    // debugger
     this.title = name;
-    this.note="";
+    this.documentId = docID;
+    this.nextProcStepLinkId = item.id;
+    this.note = "";
     // this.actionFormGroup.reset();
     // debugger
 
@@ -163,10 +206,18 @@ export class ModalAssignComponent implements OnInit {
     this.modalReference.close();
   }
   clickAssign() {
-    let date = this.dateAssign.toISOString().slice(0, 10);
-    // console.log(date);
-    this.modalReference.close();
-
+    let data: Assign = {
+      assignDocs: [
+        {
+          documentId: this.documentId,
+          nextProcStepLinkId: this.nextProcStepLinkId,
+        }
+      ],
+      assigneeId: this.assigneeId,
+      assignedAt: this.dateAssign,
+      assignedNote: this.note,
+    }
+    this.onClick.emit(data);
   }
 
 }
