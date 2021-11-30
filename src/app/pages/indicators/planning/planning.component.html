@@ -35,7 +35,7 @@
                         <searchbox [id]='"searchPlan"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </div>
                 </form>
-                <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                <button *ngIf="module == 'planning'" class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
             </div>
         </div>
     </div>
@@ -61,9 +61,9 @@
                             <button class="btn btn-action" title="{{'indicator-plan_buttonAddTime' | translate}}"
                                 (click)="addTime(plan.id)"><span class="mdi mdi-chart-timeline text-primary"></span></button>
 
-                            <button class="btn btn-action" title="{{'global_edit' | translate}}"
+                            <button *ngIf="module == 'planning'" class="btn btn-action" title="{{'global_edit' | translate}}"
                                 (click)="edit(plan.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                            <button class="btn btn-action" title="{{'global_delete' | translate}}"
+                            <button *ngIf="module == 'planning'" class="btn btn-action" title="{{'global_delete' | translate}}"
                                 (click)="delete(plan.id)"><span class="mdi mdi-delete text-danger"></span></button>
                         </td>
                         <td class="text-center"></td>

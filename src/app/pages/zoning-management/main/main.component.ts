@@ -924,6 +924,7 @@ export class MainComponent implements AfterViewInit {
     // this._layerlist.listLayers = this._layerlist.getSelectedLayers().filter((element, index, array) => array.indexOf(element) !== index);
     //this._layerlist.getSelectedLayers().filter((item, index) => this._layerlist.getSelectedLayers().indexOf(item) !== index);
     if (this._layerlist.getSelectedLayers().length === 1) {
+      // this.openLayerForm(this.selectedFeatureLayer[0].code);
       switch (this.selectedFeatureLayer[0].code) {
         case "ITPIndustrialClusterDetail":
           this.openIndustrialCluster();
@@ -958,7 +959,6 @@ export class MainComponent implements AfterViewInit {
           this.closeOtherWidgets("tradesector");
           break;
         case "ITPElectricityEnergyDetail":
-          // this.openLayerForm('ITPElectricityAndEnergyDetail');
           this.openElectricityEnergy();
           this.closeOtherWidgets("electricityenergy");
           break;
@@ -967,7 +967,6 @@ export class MainComponent implements AfterViewInit {
           this.closeOtherWidgets("tradesector");
           break;
         case "ITPFoodDetail":
-          this.openFood();
           this.closeOtherWidgets("food");
           break;
         case "ITPMiningMineralDetail":
@@ -1463,7 +1462,7 @@ export class MainComponent implements AfterViewInit {
   // get industrical park by stage planning
   loadDataIndustrialPark(stage?: StageModel, layer?) {
     try {
-      this.industrialParkDetailService.getList("", "", "").subscribe(rs => {
+      this.industrialParkDetailService.getList("", "", "", "", "").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           if (stage && stage.code !== "") {

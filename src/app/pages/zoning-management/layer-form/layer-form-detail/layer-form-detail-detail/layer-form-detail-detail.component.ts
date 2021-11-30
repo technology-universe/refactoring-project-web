@@ -1,13 +1,14 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { MarketDetailModel } from '@app/pages/zoning-management/shared/models/market.model';
-import { MarketDetailService } from '@app/pages/zoning-management/shared/services/market-detail.service';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
-// import { MarketDetailCreateComponent } from '../market-detail-create/market-detail-create.component';
+import { AuthService } from '@core/services/auth/auth.service';
 import { LayerFormDetailCreateComponent } from '../layer-form-detail-create/layer-form-detail-create.component';
+import { LayerFieldsModel } from '@shared/models/layerlist.model';
+import { PopupConfig } from '@app/pages/zoning-management/reused/popup-data/poup-data.config';
+import { Basic } from '@core/lib/basic';
 
 @Component({
   selector: 'layer-form-detail-detail',
@@ -16,37 +17,50 @@ import { LayerFormDetailCreateComponent } from '../layer-form-detail-create/laye
 })
 export class LayerFormDetailDetailComponent implements OnInit {
 
-  @Input() marketDetailId: string;
-  @Input() marketCode: string;
-  @Input() typeMarket: string;
   @Output() onClose = new EventEmitter<object>();
   @Output() choseLocationIndCltDetCre = new EventEmitter<object>();
 
   @ViewChild(ConfirmModalComponent) deleteModal;
-  @ViewChild(LayerFormDetailCreateComponent) _marketDetailCreateComponent;
+  @ViewChild(LayerFormDetailCreateComponent) _planningDetailListCreateComponent;
 
-  marketDetail = this.service.sample
+  planningDetailList: any; //= this.service.sample
   isHidden: boolean = true;
+  planningDetailId: string;
+  planningCode: string;
+  planningType: string;
+  service: any;
+  layerFields: LayerFieldsModel[] = [];
+  listLeft: any[] = [];
+  listRight: any[] = [];
+  _notShowingFields: string[] = PopupConfig.notShowingFields;
+  _showDetailPlanning: any[] = PopupConfig.showPlanning;
 
-  // delete modal
   title: string;
-  subTitle: string;
+  titleDelete: string;
+  subTitleDelete: string;
   modalType: string;
+  listCareer: string;
 
-  listCareer: string
-  constructor(public service: MarketDetailService, public toast: ToastrService,
-    public activatedRoute: ActivatedRoute, public translate: TranslateService) {
+  constructor(public toast: ToastrService,
+    public activatedRoute: ActivatedRoute, public translate: TranslateService,
+    private authService: AuthService) {
   }
   ngOnInit(): void {
   }
 
+  //#region event form
   back() {
     this.close();
   }
 
-  open() {
+  open(data: any) {
+    this.layerFields = [];
+    this.listLeft = [];
+    this.listRight = [];
     this.isHidden = false;
-    this.getDetail(this.marketDetailId);
+    this.planningDetailId = data.planningDetailId;
+    this.service = data.service;
+    this.getDetail(this.planningDetailId);
   }
 
   close() {
@@ -59,9 +73,10 @@ export class LayerFormDetailDetailComponent implements OnInit {
       this.service.getDetail(id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.marketDetail = result.data;
+          this.planningDetailList = result.data;
+          console.log({ planningDetailList: this.planningDetailList });
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -72,20 +87,20 @@ export class LayerFormDetailDetailComponent implements OnInit {
   }
 
   edit() {
-    this._marketDetailCreateComponent.marketCode = this.marketDetail.marketsCode;
-    this._marketDetailCreateComponent.typeMarket = this.marketDetail.typeDetail.code;
-    this._marketDetailCreateComponent.marketId = this.marketDetail.id;
-    this._marketDetailCreateComponent.open();
+    this._planningDetailListCreateComponent.marketCode = this.planningDetailList.marketsCode;
+    this._planningDetailListCreateComponent.typeMarket = this.planningDetailList.typeDetail.code;
+    this._planningDetailListCreateComponent.marketId = this.planningDetailList.id;
+    this._planningDetailListCreateComponent.open();
   }
 
-  closeMarketDetailCreate() {
-    this.getDetail(this._marketDetailCreateComponent.marketId)
-    this.typeMarket = this.marketDetail.typeDetail.code
+  closePlanningDetailCreate() {
+    this.getDetail(this._planningDetailListCreateComponent.marketId);
+    this.planningType = this.planningDetailList.typeDetail.code;
   }
 
   delete() {
     this.title = "zoning-management-market-det-confirmdelete_title";
-    this.subTitle = "zoning-management-market-det-confirmdelete_subtitle";
+    this.subTitleDelete = "zoning-management-market-det-confirmdelete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open();
   }
@@ -93,14 +108,14 @@ export class LayerFormDetailDetailComponent implements OnInit {
   submit() {
     this.deleteModal.close();
     try {
-      this.service.delete(this.marketDetail.id).subscribe(rs => {
+      this.service.delete(this.planningDetailList.id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant('zoning-management-market-det-delete-success'));
 
-          this.back()
+          this.back();
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -117,8 +132,58 @@ export class LayerFormDetailDetailComponent implements OnInit {
 
   unHide() {
     this.isHidden = false;
-    this._marketDetailCreateComponent.marketId = this.marketDetail.id
-    this._marketDetailCreateComponent.unHide();
+    this._planningDetailListCreateComponent.marketId = this.planningDetailList.id
+    this._planningDetailListCreateComponent.unHide();
   }
+  //#region event form
+
+  //#region show planning detail
+  separateFields() {
+    let numSeparate = (this.layerFields.length - this.layerFields.length % 2) / 2;
+    // remove field not show
+    for (let i = 0; i < this.layerFields.length; i++) {
+      if (!this.checkNotShowingField(this.layerFields[i].code)) {
+        this.layerFields.splice(i, 1);
+      }
+    }
+
+    for (let i = 0; i < numSeparate; i++) {
+      this.listLeft.push(this.layerFields[i]);
+    }
+    for (let i = numSeparate; i < this.layerFields.length; i++) {
+      this.listRight.push(this.layerFields[i]);
+    }
+
+  }
+
+  checkNotShowingField(field: string) {
+    if (this._notShowingFields.includes(Basic.lowercaseFirstLetter(field))) return false;
+    else return true;
+  }
+
+  isString(val): boolean { return typeof val == "string"; }
+
+  isShowDetailPlan(field) {
+    let res = false;
+    for (let check of this._showDetailPlanning) {
+      if (check.field.toLowerCase() == field.toLowerCase()) {
+        res = true;
+        break;
+      }
+    }
+    return res;
+  }
+
+  getValuePlanning(field) {
+    let res = '';
+    for (let check of this._showDetailPlanning) {
+      if (check.field.toLowerCase() == field.toLowerCase()) {
+        res = check.value;
+        break;
+      }
+    }
+    return res;
+  }
+  //#endregion show planning detail
 
 }
