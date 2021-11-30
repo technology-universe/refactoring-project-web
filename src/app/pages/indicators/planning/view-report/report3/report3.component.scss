@@ -15,14 +15,3 @@ img.targetIcon {
     height: 38px;
     width: 38px;
 }
-
-:host ::ng-deep {
-    .p-treetable-scrollable-body {
-        margin-right: -8px !important;
-    }    
-
-    .p-treetable-scrollable-body::-webkit-scrollbar {
-        width: 25px !important;
-        height: 25px !important;
-    }
-}

@@ -139,7 +139,7 @@ export class PlanningTimeComponent implements OnInit {
     let queryParams = {
       PlanId: this.planId,
       TimeId: id,
-      Report: this.planDetail.report,
+      Report: this.planDetail.report.reportType,
       Module: this.module
     }
 
