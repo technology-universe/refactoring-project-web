@@ -54,10 +54,10 @@ export class MallDetailService {
     token: string;
 
     constructor(private http: HttpClient) {
-        this.token = CacheAll.getCookie("token");  
+        this.token = CacheAll.getCookie("token");
     }
 
-    getList(sortBy: string, sortOrder: string, searchKey: string) {
+    getList(sortBy: string, sortOrder: string, searchKey: string, planningCode: string, planningType: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
@@ -66,6 +66,8 @@ export class MallDetailService {
         const url = this.apiUrl.concat(Constant.ITP_MALL_DET_LIST).replace("{searchKey}", searchKey)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
+            .replace("{planningType}", planningType)
+            .replace("{planningCode}", planningCode);
         return this.http.get(url, { headers: headers });
     }
 
@@ -109,79 +111,79 @@ export class MallDetailService {
         return this.http.get(url, { headers: headers });
     }
 
-    getDistrict(){
+    getDistrict() {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
         const url = this.apiUrl.concat(Constant.DISTRICT_OF).replace('{code}', '74')
-                                                            .replace('{sortBy}', 'name')
-                                                            .replace('{sortOrder}', 'asc')
-                                                            .replace('{searchKey}', '')
+            .replace('{sortBy}', 'name')
+            .replace('{sortOrder}', 'asc')
+            .replace('{searchKey}', '')
         return this.http.get(url, { headers: headers });
     }
 
-    getWard(districtCode: any){
+    getWard(districtCode: any) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
         const url = this.apiUrl.concat(Constant.WARD_OF).replace('{code}', districtCode)
-                                                            .replace('{sortBy}', 'name')
-                                                            .replace('{sortOrder}', 'asc')
-                                                            .replace('{searchKey}', '')
+            .replace('{sortBy}', 'name')
+            .replace('{sortOrder}', 'asc')
+            .replace('{searchKey}', '')
         return this.http.get(url, { headers: headers });
     }
 
-    getWardByProvice(proviceCode: any){
+    getWardByProvice(proviceCode: any) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
         const url = this.apiUrl.concat(Constant.WARD_BY).replace('{code}', proviceCode)
-                                                            .replace('{sortBy}', 'name')
-                                                            .replace('{sortOrder}', 'asc')
-                                                            .replace('{searchKey}', '')
+            .replace('{sortBy}', 'name')
+            .replace('{sortOrder}', 'asc')
+            .replace('{searchKey}', '')
         return this.http.get(url, { headers: headers });
     }
 
-    getMall(){
+    getMall() {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
         const url = this.apiUrl.concat(Constant.ITP_MALL_LIST)
-                                                            .replace('{sortBy}', 'code')
-                                                            .replace('{sortOrder}', 'asc')
-                                                            .replace('{searchKey}', '')
+            .replace('{sortBy}', 'code')
+            .replace('{sortOrder}', 'asc')
+            .replace('{searchKey}', '')
         return this.http.get(url, { headers: headers });
     }
 
-    getMallDetailType(){
+    getMallDetailType() {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
         const url = this.apiUrl.concat(Constant.OBJ_TYPE_GET_LIST)
-                                                            .replace('{sortBy}', 'name')
-                                                            .replace('{sortOrder}', 'asc')
-                                                            .replace('{searchKey}', '')
+            .replace('{sortBy}', 'name')
+            .replace('{sortOrder}', 'asc')
+            .replace('{searchKey}', '')
         return this.http.get(url, { headers: headers });
     }
 
-    getMallDetailTypeByObjClass(type: string){
+    getMallDetailTypeByObjClass(type: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
         const url = this.apiUrl.concat(Constant.OBJ_TYPE_OBJ_CLASS)
-                                                            .replace('{objClass}', type)
+            .replace('{objClass}', type)
         return this.http.get(url, { headers: headers });
     }
 }
