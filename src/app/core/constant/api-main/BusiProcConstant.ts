@@ -54,6 +54,7 @@ export const BusiProcConstant = {
     CRUD_DOCUMENT: 'PBDocument/{id}',
     GET_PROC_STEP_BY_ID: 'PBProcStep?admstrProcedId={admstrProcedId}&admstrProcedSectorId={admstrProcedSectorId}',
     GET_PROC_STEP_LINK_BY_ID: 'PBProcStepLink?admstrProcedId={admstrProcedId}&admstrProcedSectorId={admstrProcedSectorId}',
+    GET_LIST_CRITERIA_FILE: 'PBCriteria/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&admstrProcedSectorId={admstrProcedSectorId}&appraisalTypeCode={appraisalTypeCode}',
     GET_OBJTYPE_BY_OBJCLASS:'ObjType/byObjClass/PBActType',
     GET_APPLICANT_BY_ID: 'PBDocApplicant?documentId={id}',
     GET_ATTACHMENT_BY_ID: 'PBDocAttachment/listPaging?documentId={id}&pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
