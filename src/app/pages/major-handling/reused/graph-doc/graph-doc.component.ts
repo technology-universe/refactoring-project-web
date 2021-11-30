@@ -103,13 +103,15 @@ export class GraphDocComponent implements OnInit {
   get data(): any { return this._data; }
   set data(data: any) {
     if (data != null) {
+      console.log(data)
       // debugger
       let nodeInput = data.node;
       let linkInput = data.link;
-      let prevProcStep = data.prevProcStep;
+      // let prevProcStep = data.prevProcStep;
       let currentStep = data.currentStep;
-      let procStepLink = data.procStepLink;
+      // let procStepLink = data.procStepLink;
       let backOrGo: string = '';
+
       //link tranfer
       for (let i = 0; i < linkInput.length; i++) {
         let color = '';
@@ -120,17 +122,17 @@ export class GraphDocComponent implements OnInit {
         // for (let i = 0; i < keys.length; i++) {
         //   console.log(b[keys[i]])
         // }
-        if (linkInput[i].id == procStepLink.id) {
-          if (procStepLink.name == 'Trả về' || procStepLink.name == 'Từ chối') {
-            color = 'back';
-            backOrGo = 'back'
-          }
-          else {
-            color = 'go';
-            backOrGo = 'go';
+        // if (linkInput[i].id == procStepLink.id) {
+        //   if (procStepLink.name == 'Trả về' || procStepLink.name == 'Từ chối') {
+        //     color = 'back';
+        //     backOrGo = 'back'
+        //   }
+        //   else {
+        //     color = 'go';
+        //     backOrGo = 'go';
 
-          }
-        }
+        //   }
+        // }
         let links = {
           source: linkInput[i].source.id,
           target: linkInput[i].target.id,
@@ -149,14 +151,14 @@ export class GraphDocComponent implements OnInit {
           active = 'current';
           this.idx = nodeInput[i].baseStep.seqNum;
         }
-        if (nodeInput[i].id == prevProcStep.id) {
-          if (backOrGo == 'go') {
-            active = 'go';
-          }
-          if (backOrGo == 'back') {
-            active = 'back';
-          }
-        }
+        // if (nodeInput[i].id == prevProcStep.id) {
+        //   if (backOrGo == 'go') {
+        //     active = 'go';
+        //   }
+        //   if (backOrGo == 'back') {
+        //     active = 'back';
+        //   }
+        // }
         let stringNodes = nodeInput[i].name;
         var arr = stringNodes.split(" ");
         let arrLenght = arr.length;

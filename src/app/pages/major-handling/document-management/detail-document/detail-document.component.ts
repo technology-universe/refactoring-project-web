@@ -28,7 +28,7 @@ export class DetailDocumentComponent implements OnInit {
   link: any = null;
   data: any = null;
   buttonRender:any;
-
+  title: string;
   linkProcStep: any = null;
 
   listStepDoc: listStepDoc[] = [];
@@ -71,7 +71,7 @@ export class DetailDocumentComponent implements OnInit {
           this.documentDetail = result.data;
           this.admstrProcedSectorId = this.documentDetail.admstrProced.admstrProcedSectorId;
           this.admstrProced = this.documentDetail.admstrProced.id;
-
+          this.title = this.documentDetail?.code + ' - ' + this.documentDetail?.name;
           this.documentService.shareadmstrProcedSectorId(this.admstrProced);
 
           // console.log(this.documentDetail);
@@ -80,7 +80,6 @@ export class DetailDocumentComponent implements OnInit {
           if (this.documentDetail.currProcStep) {
             this.currentStep = this.documentDetail.currProcStep.id;
           }
-          this.getProcStepDocumentLinkID();
           this.getProcStepDocumentID();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -118,36 +117,32 @@ export class DetailDocumentComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  getListDocStep() {
-    try {
-      this.documentService.getDocsStepByID(this.selectedDocumentId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.checkLog(result.data);
-          this.checkResult(result.data);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-        else this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
+  // getListDocStep() {
+  //   try {
+  //     this.documentService.getDocsStepByID(this.selectedDocumentId).subscribe(rs => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         this.checkLog(result.data);
+  //         this.checkResult(result.data);
+  //       } else {
+  //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  //       }
+  //     }, error => {
+  //       if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+  //       else this.toast.error(error.statusText);
+  //     })
+  //   } catch (error) {
+  //     this.toast.error(error.statusText);
+  //   }
+  // }
   getListButton() {
     try {
       this.documentService.getButtonDocs(this.selectedDocumentId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          if(result.data[0].nextProcStepLinks){
+          if(result.data[0]?.nextProcStepLinks){
             this.buttonRender = result.data[0].nextProcStepLinks;
-            // console.log(this.buttonRender);
-            // console.log(result.data);
           }
-
-
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -159,36 +154,26 @@ export class DetailDocumentComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  checkResult(data) {
-    // debugger
-    let count = this.listStepDoc.length;
-    if (count > 0) {
-      let idResult = this.listStepDoc[count - 1].id;
-      let procedResult = data.filter(item => item?.currProcStep?.id == idResult);
-      if (procedResult.length > 0) {
-        this.resultDoc = procedResult[0]?.result;
-      }
-    }
-
-    // console.log(data);
-  }
-  checkLog(data) {
-    // console.log(data);
-
-    for (let i = 0; i < data.length; i++) {
-      if (data[i]?.currProcStep) {
-        if (data[i].currProcStep.id == this.currentStep) {
-          this.documentDetail.dataLog = data[i];
-          this.data = { node: this.listStepDoc, currentStep: this.currentStep, prevProcStep: data[i].prevProcStep, link: this.linkProcStep, procStepLink: data[i].procStepLink };
-          // this.link = {link : this.linkProcStep, procStepLink: data[i].procStepLink }
-        }
-      }
-
-    }
-    // console.log(this.data);
-
-    // console.log(this.documentDetail.dataLog)
-  }
+  // checkResult(data) {
+  //   let count = this.listStepDoc.length;
+  //   if (count > 0) {
+  //     let idResult = this.listStepDoc[count - 1].id;
+  //     let procedResult = data.filter(item => item?.currProcStep?.id == idResult);
+  //     if (procedResult.length > 0) {
+  //       this.resultDoc = procedResult[0]?.result;
+  //     }
+  //   }
+  // }
+  // checkLog(data) {
+  //   for (let i = 0; i < data.length; i++) {
+  //     if (data[i]?.currProcStep) {
+  //       if (data[i].currProcStep.id == this.currentStep) {
+  //         this.documentDetail.dataLog = data[i];
+  //         this.data = { node: this.listStepDoc, currentStep: this.currentStep, prevProcStep: data[i].prevProcStep, link: this.linkProcStep, procStepLink: data[i].procStepLink };
+  //       }
+  //     }
+  //   }
+  // }
   actionDoc(id,item){
     console.log(id,item)
     let title = item?.name;
@@ -202,7 +187,9 @@ export class DetailDocumentComponent implements OnInit {
           // debugger
           // console.log(result);
           this.listStepDoc = result.data;
-          this.getListDocStep();
+          this.getProcStepDocumentLinkID();
+
+          // this.getListDocStep();
           // this.toast.success(result.message);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -225,6 +212,7 @@ export class DetailDocumentComponent implements OnInit {
         if (result.code == 0) {
           // console.log(result);
           this.linkProcStep = result.data;
+          this.data = { node: this.listStepDoc, currentStep: this.currentStep, link: this.linkProcStep};
           // this.toast.success(result.message);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -263,12 +251,12 @@ export class DetailDocumentComponent implements OnInit {
     }
 
   }
-  assignDoc() {
-    let type = "Assign";
-    this.ModalAssign.open(type);
-  }
-  returnDoc() {
-    let type = "Return";
-    this.ModalAssign.open(type);
-  }
+  // assignDoc() {
+  //   let type = "Assign";
+  //   this.ModalAssign.open(type);
+  // }
+  // returnDoc() {
+  //   let type = "Return";
+  //   this.ModalAssign.open(type);
+  // }
 }

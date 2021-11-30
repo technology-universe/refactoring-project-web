@@ -12,7 +12,7 @@ import { SearchBoxDocumentComponent } from './reused/search-box/search-box.compo
 import { StatusDocumentComponent } from './reused/status-document/status-document.component';
 import { NgxGraphModule } from '@swimlane/ngx-graph';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
-import { FormatDatePipe } from './shared/services/format-date.pipe';
+import { ExcerptPipe, FormatDatePipe } from './shared/services/format-date.pipe';
 import { ModalAssignComponent } from './reused/modal-assign/modal-assign.component';
 import { TableBusinessProcessComponent } from './reused/table-business-process/table-business-process.component';
 
@@ -26,7 +26,8 @@ import { TableBusinessProcessComponent } from './reused/table-business-process/t
     StatusDocumentComponent,
     FormatDatePipe,
     ModalAssignComponent,
-    TableBusinessProcessComponent
+    TableBusinessProcessComponent,
+    ExcerptPipe
   ],
   imports: [
     CommonModule,
@@ -44,6 +45,7 @@ import { TableBusinessProcessComponent } from './reused/table-business-process/t
     SearchBoxDocumentComponent,
     StatusDocumentComponent,
     FormatDatePipe,
+    ExcerptPipe,
     ModalAssignComponent,
     TableBusinessProcessComponent
   ]

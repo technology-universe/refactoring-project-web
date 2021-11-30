@@ -20,3 +20,15 @@ export class FormatDatePipe implements PipeTransform {
 
   }
 }
+
+@Pipe({ name: 'excerpt' })
+export class ExcerptPipe implements PipeTransform {
+  transform(text: string, limit: number = 40) {
+    if (text != null) {
+      if (text.length <= limit)
+        return text;
+      return text.substring(0, limit) + '...';
+    }
+
+  }
+}
