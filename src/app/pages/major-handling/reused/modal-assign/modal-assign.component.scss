@@ -9,7 +9,9 @@
     margin: auto;
     // padding: 0 0 0.5rem 0 !important;
     input {
-        background-color: #f9f9f9;
+        background-color: #ffffff;
+        padding: 3px 10px !important;
+        // line-height: 20px;
         // height: 33px;
     }
 }
@@ -17,7 +19,10 @@ p {
     line-height: 20px;
     margin: 0;
 }
-label {
-    line-height: 20px;
+label,select {
+    // line-height: 20px;
     margin: auto 0;
+}
+select{
+    padding: 0px 10px !important;
 }

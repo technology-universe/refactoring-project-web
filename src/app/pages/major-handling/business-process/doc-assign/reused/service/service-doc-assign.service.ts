@@ -48,6 +48,7 @@ export class DocAssignService {
     const url = this.systemApiUrl.concat(Constant.GET_STATUS_OF_DOC);
     return this.http.get(url, { headers: headers });
   }
+
   listPagingAdmstrDocsByBaseStep(page, searchKey, pageSize,StepCode) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',

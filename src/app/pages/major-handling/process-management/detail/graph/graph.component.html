@@ -22,7 +22,7 @@
           <svg:rect [attr.width]="node.dimension.width" [attr.height]="node.dimension.height"
             [attr.fill]="node.data.color" rx="5" ry="5" />
           <svg:text alignment-baseline="central">
-            <svg:tspan x="10" dy="1.2em" *ngFor="let line of node.label">
+            <svg:tspan x="10" dy="1.2em" class="text" *ngFor="let line of node.label">
               {{line}}
             </svg:tspan>
           </svg:text>

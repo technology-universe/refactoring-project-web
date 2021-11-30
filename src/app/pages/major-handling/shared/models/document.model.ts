@@ -87,10 +87,52 @@ export class listStepDocLog {
   updatedAt: string
   currProcStep: any;
 }
-export class CriteriaDoc{
+export class CriteriaDoc {
   admstrProcedSector: any;
   appraisalType: any;
   id: string;
   name: string;
-  parent: {id:string,name:string};
+  parent: { id: string, name: string };
+}
+export class admstrProcedCriteria {
+  admstrProced: { code: string, name: string, admstrProcedSectorId: string, id: string }
+  criteria: {
+    name: string,
+    appraisalType: {
+      code: string,
+      id: string,
+      name: string,
+      objClass: string,
+    },
+    id: string,
+    parent: { name: string, id: string }
+  }
+  id: string;;
+}
+export class Assignee {
+  avatarUrl: string;
+  department: { code: string, name: string, id: string }
+  email: string;
+  firstName: string;
+  gender: string;
+  id: string;
+  lastName: string;
+  phone: string;
+  position: {
+    code: string,
+    id: string,
+    name: string,
+  }
+}
+
+export class Assign {
+  assignDocs: [
+    {
+      documentId: string,
+      nextProcStepLinkId: string
+    }
+  ];
+  assigneeId: string;
+  assignedAt: string;
+  assignedNote: string
 }

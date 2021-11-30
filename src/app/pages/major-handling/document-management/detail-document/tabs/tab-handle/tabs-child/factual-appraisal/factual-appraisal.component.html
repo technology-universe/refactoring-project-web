@@ -1,8 +1,7 @@
-
-<div class="card full-height" >
+<div class="card">
     <div class="card-body">
         <perfect-scrollbar [config]="scrollbarConfig">
-            <table class="table table-hover fixed-width">
+            <table class="table table-hover fixed-width" *ngIf="listCriteria.length>0">
                 <thead class="table-light">
                     <tr>
                         <th class="text-center" style="width: 50%">
@@ -10,76 +9,41 @@
                         </th>
                         <th class="text-center" style="width: 10%">
                             {{'document-result-appraisal' | translate}}
-        
+
                         </th>
                         <th class="text-center" style="width: 30%">
                             {{'document-content-appraisal' | translate}}
-        
+
                         </th>
                         <th class="text-center" style="width: 10%">
                             {{'global_action' | translate}}
-        
+
                         </th>
-        
+
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
+                    <tr *ngFor="let item of listCriteria | slice: (page-1) * pageSize : page * pageSize">
                         <td class="pl-3 " style="width: 50%">
-                            Bản sao giấy chứng nhận đăng ký doanh nghiệp
+                            {{item?.criteria?.name}}
                         </td>
                         <!-- [ngClass]="{'backColor0': true,'backColor5':true}" -->
                         <td class="pl-3 text-center" style="width: 10%">
-                            <p class="backColor0">Đạt</p>
+                            <p *ngIf="!item?.criteria?.result" class="backColor8" > {{'document-unfulfilled' | translate}}</p>
+                            <p *ngIf="item?.criteria?.result" >{{item?.criteria?.result}}</p>
+
                         </td>
                         <td class="pl-3 text-center" style="width: 30%">
-                            Văn bản chứng nhận đáp ứng các yêu cầu quy cách mẫu nội dung
+                            <p *ngIf="item?.criteria?.content" >{{item?.criteria?.content}}</p>
+                            <p *ngIf="!item?.criteria?.content" class="not-found-content mb-1"><i>{{'global_no-infor' |
+                                translate}}</i></p>
                         </td>
                         <td class="pl-3 text-center" style="width: 10%">
-                            <button class="btn btn-action" title="{{'global_detail' | translate}}"  (click)="viewChildCriteria()"><span
-                                    class="mdi mdi-eye text-success"></span></button>
+                            <button class="btn btn-action" title="{{'global_detail' | translate}}"
+                                (click)="viewChildCriteria(item?.criteria?.id)"><span class="mdi mdi-eye text-success"></span></button>
                             <button class="btn btn-action" title="{{'global_edit' | translate}}"><span
                                     class="mdi mdi-pencil text-primary"></span></button>
-                            <button class="btn btn-action" title="{{'global_edit_?' | translate}}"><span
-                                    class="mdi mdi-file-document text-warning"></span></button>
-                        </td>
-                    </tr>
-                    <!-- sample -->
-                    <tr>
-                        <td class="pl-3" style="width: 50%">
-                            Bản sao Giấy chứng nhận đăng ký doanh nghiệp hoặc Giấy chứng nhận đăng ký hợp tác xã hoặc Giấy chứng nhận đăng ký hộ kinh doanh
-                        </td>
-                        <td class="pl-3 text-center" style="width: 10%">
-                            <p class="backColor5">Không đạt</p>
-                        </td>
-                        <td class="pl-3 text-center" style="width: 30%">
-                            Văn bản đề nghị cấp giấy chứng nhận thỏa mãn các yêu cầu về quy cách mẫu, nội dung mẫu, khối lượng, 
-                        </td>
-                        <td class="pl-3 text-center" style="width: 10%">
-                            <button class="btn btn-action" title="{{'global_detail' | translate}}"  (click)="viewChildCriteria()"><span
-                                    class="mdi mdi-eye text-success"></span></button>
-                            <button class="btn btn-action" title="{{'global_edit' | translate}}"><span
-                                    class="mdi mdi-pencil text-primary"></span></button>
-                            <button class="btn btn-action" title="{{'global_edit_?' | translate}}"><span
-                                    class="mdi mdi-file-document text-warning"></span></button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="pl-3" style="width: 50%">
-                            Bản sao giấy chứng nhận đăng ký doanh nghiệp
-                        </td>
-                        <td class="pl-3 text-center" style="width: 10%">
-                            <p class="backColor0">Đạt</p>
-                        </td>
-                        <td class="pl-3 text-center" style="width: 30%">
-                            Văn bản đề nghị cấp giấy chứng nhận thỏa mãn các yêu cầu về quy cách mẫu, nội dung mẫu, khối lượng, 
-                        </td>
-                        <td class="pl-3 text-center" style="width: 10%">
-                            <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="viewChildCriteria()"><span
-                                    class="mdi mdi-eye text-success"></span></button>
-                            <button class="btn btn-action" title="{{'global_edit' | translate}}"><span
-                                    class="mdi mdi-pencil text-primary"></span></button>
-                            <button class="btn btn-action" title="{{'global_edit_?' | translate}}"><span
+                            <button class="btn btn-action" title="{{'document-view-legal-doc' | translate}}"><span
                                     class="mdi mdi-file-document text-warning"></span></button>
                         </td>
                     </tr>
@@ -88,14 +52,14 @@
         </perfect-scrollbar>
     </div>
 
-    <div class="mt-2" *ngIf="totalDocs == 0">
+    <div class="mt-2" *ngIf="listCriteria.length == 0">
         <i class="not-found-content">{{'global_not-found' | translate}}</i>
     </div>
     <div class="card-footer">
-        <div class="mt-2" *ngIf="totalDocs > 0">
-            <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
-                [collectionSize]="totalDocs" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
-                aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+        <div class="mt-2" *ngIf="listCriteria.length">
+            <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="listCriteria.length"
+                [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false" aria-label="Default pagination"
+                class="pt-3 pagination-rounded d-flex justify-content-end">
             </ngb-pagination>
         </div>
     </div>

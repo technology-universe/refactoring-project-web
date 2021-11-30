@@ -81,6 +81,16 @@ export class DocumentService {
       .replace("{documentId}", id);
     return this.http.get(url, { headers: headers });
   }
+  getButtonDocs(id: string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = `${this.mainApiUrl}${BusiProcConstant.LIST_BUTTON_DOC}`
+      .replace("{documentId}", id);
+    return this.http.get(url, { headers: headers });
+  }
   listBaseSteps(searchKey: string) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
@@ -143,22 +153,51 @@ export class DocumentService {
     // console.log(url)
     return this.http.get(url, { headers: headers });
   }
+  getListAssignee() {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
 
-  getListCriteriaFile(page:number,pageSize:number,sort:string,sortBy:string, searchKey:string, appraisalTypeCode: string, admstrProcedSectorId: string) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_ASSIGNEE}`
+    // console.log(url)
+    return this.http.get(url, { headers: headers });
+  }
+  AssignDoc(data) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = this.mainApiUrl.concat(BusiProcConstant.ASSIGN_DOCUMENT);
+    return this.http.post(url, data, { headers: headers });
+  }
+  getListCriteriaFile(sort:string,sortBy:string, searchKey:string, admstrProcedId: string) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
 
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_CRITERIA_FILE}`
-      .replace("{appraisalTypeCode}", appraisalTypeCode)
-      .replace("{admstrProcedSectorId}", admstrProcedSectorId)
+      // .replace("{appraisalTypeCode}", appraisalTypeCode)
+      .replace("{admstrProcedId}", admstrProcedId)
       .replace("{sort}", sort)
       .replace("{sortBy}", sortBy)
       .replace("{searchKey}", searchKey)
-      .replace("{page}", "" + page)
-      .replace("{pageSize}", "" + pageSize)
-    console.log(url)
+      // .replace("{parentId}", "" + parentId)
+    // console.log(url)
+    return this.http.get(url, { headers: headers });
+  }
+  getListDocCriteriaFile(id:string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_CRITERIA_DOCUMENT}`
+      .replace("{documentId}", id)
+
+    // console.log(url)
     return this.http.get(url, { headers: headers });
   }
   getLayerFields(layerCode, layerSubCode) {

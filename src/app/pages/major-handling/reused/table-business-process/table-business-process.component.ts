@@ -11,6 +11,7 @@ import { Row } from 'jspdf-autotable';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { DocAssignService } from '../../business-process/doc-assign/reused/service/service-doc-assign.service';
+import { DocumentService } from '../../shared/services/document.service';
 import { ModalAssignComponent } from '../modal-assign/modal-assign.component';
 
 @Component({
@@ -46,7 +47,8 @@ export class TableBusinessProcessComponent implements OnInit {
     private routerService: Router,
     public activatedRoute: ActivatedRoute,
     public basicService: BasicService,
-    public docAssignServie: DocAssignService
+    public docAssignServie: DocAssignService,
+    private documentService: DocumentService,
   ) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
@@ -57,7 +59,8 @@ export class TableBusinessProcessComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.checkUrl()
+    this.checkUrl();
+
   }
   checkUrl() {
     // debugger
@@ -109,7 +112,7 @@ export class TableBusinessProcessComponent implements OnInit {
 
   }
   getUsername() {
-    
+
     let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
     if (json) {
       let userDetail = JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
@@ -194,18 +197,16 @@ export class TableBusinessProcessComponent implements OnInit {
   //   let type = "Return";
   //   this.ModalAssign.open(type);
   // }
-  actionDoc(row,item){
+  actionDoc(docId, item) {
     // console.log(row,item);
-    let type = item?.name;
-    this.ModalAssign.open(type);
-
+    let title = item?.name;
+    this.ModalAssign.open(title, docId, item);
   }
   assignDocAll() {
     let type = "Assign";
     this.ModalAssign.open(type);
   }
   returnDocAll() {
-
     let type = "Return";
     this.ModalAssign.open(type);
   }
@@ -227,8 +228,28 @@ export class TableBusinessProcessComponent implements OnInit {
     this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
 
   }
-  saveAssign(e) {
-
+  saveAssign(data) {
+    console.log(data)
+    try {
+      this.documentService.AssignDoc(data).subscribe(rs => {
+        this.isShowLoading = false;
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(result.message);
+          this.ModalAssign.close();
+          this.unassigned();
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      },
+        error => {
+          if (error.statusText && error.statusText == "Unknown Error") {
+            this.toast.error(this.translate.instant("globle_system_error"))
+          }
+          else this.toast.error(error.statusText);
+        })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
-
 }

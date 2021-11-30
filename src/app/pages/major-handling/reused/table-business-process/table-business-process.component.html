@@ -143,7 +143,7 @@
                                                 class="mdi mdi-eye text-success"></span></button>
                                         <div *ngIf="currentTab=='unassigned' && row?.nextProcStepLinks">
                                             <div *ngFor="let item of row?.nextProcStepLinks">
-                                                <button class="btn btn-primary header-btn btnTable" (click)="actionDoc(row,item)">
+                                                <button class="btn btn-primary header-btn btnTable" (click)="actionDoc(row?.document?.id,item)">
                                                     {{item?.name}}</button>
                                                     
                                             </div>
