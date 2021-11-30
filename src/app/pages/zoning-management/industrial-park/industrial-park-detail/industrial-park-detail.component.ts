@@ -75,12 +75,12 @@ export class IndustrialParkDetailComponent implements OnInit {
   searchData(sortBy: string, sortOrder: string, searchKey: string, type?: string) {
     try {
       // lấy danh sách phân bổ quy hoạch ở đây
-      this.industrialParksDetailService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
+      this.industrialParksDetailService.getList(sortBy, sortOrder, searchKey, '', '').subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listIndustrialParksDetail = result.data;
           this.listIndustrialParksDetail = this.listIndustrialParksDetail.filter(item => item.type.code === type
-                                                                                      && item.industrialParksCode == this.industrialParkCode);
+            && item.industrialParksCode == this.industrialParkCode);
         } else {
           this.toast.error(result.message);
         }
@@ -216,7 +216,7 @@ export class IndustrialParkDetailComponent implements OnInit {
     this._detailComponent.indParkDetailId = id
     this._detailComponent.indParkCode = this.industrialParkCode
     this._detailComponent.typeIndPark = this.typeIndPark;
-    this._detailComponent.open()    
+    this._detailComponent.open()
   }
 
   closeDetailComponent() {

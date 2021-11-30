@@ -5,5 +5,4 @@ export class PriceStabilizedGoodModel {
     lgspId: string
     syncStatus: string
     syncDate: string
-    show: string
 }

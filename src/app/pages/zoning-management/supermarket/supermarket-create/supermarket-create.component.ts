@@ -303,7 +303,7 @@ export class SupermarketCreateComponent implements OnInit {
             else if (type == 'SIEUTHI_NANGCAP') {
                 this._supermarketDetailComponent.numOfSupermarketDetail = this.actionFormGroup.controls.numOfUpgSupMark.value
             }
-            else if (type == 'SIEUTHI_DUAKHOIQH') {
+            else if (type == 'SIEUTHI_RAKHOIQUYHOACH') {
                 this._supermarketDetailComponent.numOfSupermarketDetail = this.actionFormGroup.controls.numOfSupMarkCanPln.value
             }
             this.supermarketCode = this.supermarketDetail.code;

@@ -5,7 +5,6 @@ export class InsTradeTargetModel {
     parentCode: string
     parentId: string
     isGroup: number
-    show: string
     lgspId: string
     syncStatus: string
     syncDate: string
