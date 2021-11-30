@@ -18,7 +18,8 @@ import { BehaviorSubject } from 'rxjs';
 export class DocumentService {
   token: string;
 
-
+  private admstrProcedSectorId = new BehaviorSubject<string>('');
+  admstrProcedSectorIdObservable = this.admstrProcedSectorId.asObservable();
 
   constructor(private http: HttpClient,
     public translate: TranslateService
@@ -29,7 +30,9 @@ export class DocumentService {
   mainApiUrl = environment.MAIN_API_URL;
   reportAPI = environment.REPORT_API_URL;
 
-
+  shareadmstrProcedSectorId(id) {
+    this.admstrProcedSectorId.next(id);
+  }
 
   createStatisticPBDoc(data: statisticPBDoc) {
     const headers = new HttpHeaders({
@@ -138,6 +141,24 @@ export class DocumentService {
       .replace("{admstrProcedId}", idAdmstrProced)
       .replace("{admstrProcedSectorId}", admstrProcedSectorId);
     // console.log(url)
+    return this.http.get(url, { headers: headers });
+  }
+
+  getListCriteriaFile(page:number,pageSize:number,sort:string,sortBy:string, searchKey:string, appraisalTypeCode: string, admstrProcedSectorId: string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_CRITERIA_FILE}`
+      .replace("{appraisalTypeCode}", appraisalTypeCode)
+      .replace("{admstrProcedSectorId}", admstrProcedSectorId)
+      .replace("{sort}", sort)
+      .replace("{sortBy}", sortBy)
+      .replace("{searchKey}", searchKey)
+      .replace("{page}", "" + page)
+      .replace("{pageSize}", "" + pageSize)
+    console.log(url)
     return this.http.get(url, { headers: headers });
   }
   getLayerFields(layerCode, layerSubCode) {
