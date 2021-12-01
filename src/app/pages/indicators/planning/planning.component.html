@@ -49,13 +49,17 @@
                 <thead>
                     <tr>
                         <th>{{'indicator-plan-name' | translate}}</th>
-                        <th class="text-center">{{'indicator-plan-year_label' | translate}}</th>
+                        <th style="width: 10%" class="text-center">{{'indicator-plan-forecast' | translate}}</th>
+                        <th style="width: 10%" class="text-center">{{'indicator-plan-unit_label' | translate}}</th>
+                        <th style="width: 10%" class="text-center">{{'indicator-plan-year_label' | translate}}</th>
                         <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr *ngFor="let plan of plans | slice: (page-1) * pageSize : page * pageSize">
                         <td>{{plan.name}}</td>
+                        <td class="text-center">{{plan.forecast}}</td>
+                        <td class="text-center">{{plan.forecastUnit ? plan.forecastUnit.name : ""}}</td>
                         <td class="text-center">{{plan.year}}</td>
                         <td class="text-center">
                             <button class="btn btn-action" title="{{'indicator-plan_buttonAddTime' | translate}}"

@@ -37,22 +37,18 @@ export class TargetCreateModalComponent implements OnInit {
 	private modalRef: NgbModalRef
 	@Output() passEntry: EventEmitter<any> = new EventEmitter();
 
-	targetId: string;
-	planId: string;
-	report: ReportModel;
-	
 	isCreatePage: boolean;
 	actionFormGroup: FormGroup;
+	targetId: string;
 	targetDetail: TargetModel;
+	planId: string;
+	report: ReportModel;
 
 	treeNodes: TreeNode[] = [];
 	treeService: TreeService;
 	hideTree: boolean;
 	selectedNode: TreeNode;
 	targets: TargetModel[] = [];
-
-	page: number = 1;
-	pageSize: number = 10;
 
 	units: UnitModel[] = [];
 	icons: IconModel[] = [];
@@ -68,8 +64,8 @@ export class TargetCreateModalComponent implements OnInit {
 		, private unitService: UnitService
 		, private iconService: IconService
 
-		, private http: HttpClient
 		, private modalService: NgbModal
+		, private http: HttpClient
 		, public toast: ToastrService
 		, public translate: TranslateService) { }
 
@@ -123,8 +119,7 @@ export class TargetCreateModalComponent implements OnInit {
 		this.modalRef.close();
 		this.passEntry.emit();
 	}
-
-
+	
 	get id() {
 		return this.actionFormGroup.get('id');
 	}
