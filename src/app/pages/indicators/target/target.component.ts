@@ -227,11 +227,12 @@ export class TargetComponent implements OnInit {
 	editPlanTarget(id: string) {
 		this.planTargetCreateComponent.isCreatePage = false;
 		this.planTargetCreateComponent.planTargetId = id;
-		this.planTargetCreateComponent.reportId = this.reportId;
+		this.planTargetCreateComponent.report = this.reports.find(x => x.id = this.reportId);
 
 		this.planTargetCreateComponent.resetView();
-		this.planTargetCreateComponent.loadNodes();
-		this.planTargetCreateComponent.loadData();		
+		this.planTargetCreateComponent.loadIcon();
+		this.planTargetCreateComponent.loadData();
+		this.planTargetCreateComponent.loadNodes();			
 		this.planTargetCreateComponent.open();
 	}
 
