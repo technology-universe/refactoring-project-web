@@ -181,12 +181,12 @@ export class PlanTargetCreateComponent implements OnInit {
 					"description": this.planTargetDetail.description,
 
 					"valueUnitId": this.planTargetDetail.valueUnitId ? this.planTargetDetail.valueUnitId : null,
-					"valueTarget": this.planTargetDetail.valueTarget,
-					"valueForecast": this.planTargetDetail.valueForecast,
+					"valueTarget": this.planTargetDetail.valueTarget ?this.planTargetDetail.valueTarget : '',
+					"valueForecast": this.planTargetDetail.valueForecast ? this.planTargetDetail.valueForecast : '',
 
 					"amountUnitId": this.planTargetDetail.amountUnitId ? this.planTargetDetail.amountUnitId : null,
-					"amountTarget": this.planTargetDetail.amountTarget,
-					"amountForecast": this.planTargetDetail.amountForecast,
+					"amountTarget": this.planTargetDetail.amountTarget ? this.planTargetDetail.amountTarget : '',
+					"amountForecast": this.planTargetDetail.amountForecast ? this.planTargetDetail.amountForecast : '',
 
 					"iconId": this.planTargetDetail.iconId ? this.planTargetDetail.iconId : null,
 					"iconImage": this.planTargetDetail.icon ? this.planTargetDetail.icon.description : null,
@@ -209,7 +209,7 @@ export class PlanTargetCreateComponent implements OnInit {
 		}
 	}
 
-	submit() {
+	async submit() {
 		try {
 			const form = this.actionFormGroup.value;
 			let data = form as PlanTargetModel;
@@ -232,17 +232,82 @@ export class PlanTargetCreateComponent implements OnInit {
 				return;
 			}
 
-			this.planTargetService.update(data).subscribe(rs => {
-				let result = rs as ApiReturnModel;
-				if (result.code == 0) {
-					this.toast.success(this.translate.instant("update-success"));
-					this.close();
-				} else {
-					this.toast.error(result.message);
+			// Tạo icom mới
+			if(this.isUpload) {
+				const reqIconData = {
+					"type": "2",
+					"reportId": this.report.reportId,
+					"description": data.name,
+					"fileName": this.file.name,
+					"fileContentType": this.file.type,
+					"path": "",
+					"show": "1",
 				}
-			}, error => {
-				this.toast.error(error.statusText);
-			})
+				const resultIcon = <ApiReturnModel>await this.iconService.create(reqIconData).toPromise();
+				if (resultIcon.code == 0) {
+					let iconDetail : IconModel = resultIcon.data;
+					data.iconId = iconDetail.id;
+					this.uploadFile(iconDetail.id);
+				} else {
+					this.toast.error(resultIcon.message);
+				}
+			}
+
+			if (data.id.toString() === '') {
+				// Tạo mới
+				const reqObjectData = {
+					"reportId": this.report.id,
+					"type": data.type,
+					"name": data.name,
+					"description": data.description,
+					"show": "1",
+
+					"valueUnitId": data.valueUnitId,
+					"valueTarget": data.valueTarget,
+					"valueForecast": data.valueForecast,
+
+					"amountUnitId": data.amountUnitId,
+					"amountTarget": data.amountTarget,
+					"amountForecast": data.amountForecast,
+
+					"iconId": data.iconId,
+					"parentId": data.parentId				}
+
+				this.planTargetService.create(reqObjectData).subscribe(rs => {
+					let result = rs as ApiReturnModel;
+					if (result.code == 0) {
+						this.toast.success(this.translate.instant("create-success"));
+
+						this.close();
+					} else {
+						this.toast.error(result.message);
+					}
+				}, error => {
+					this.toast.error(error.statusText);
+				})
+			}
+			else {
+				// Cập nhật
+				try {
+					data.reportId = null;
+
+					this.planTargetService.update(data).subscribe(rs => {
+						let result = rs as ApiReturnModel;
+						if (result.code == 0) {
+							this.toast.success(this.translate.instant("update-success"));
+	
+							this.close();
+						} else {
+							this.toast.error(result.message);
+						}
+					}, error => {
+						this.toast.error(error.statusText);
+					})
+				} catch (error) {
+					this.toast.error(error.statusText);
+				}
+			}
+			
 		} catch (error) {
 			this.toast.error(error.statusText);
 		}
