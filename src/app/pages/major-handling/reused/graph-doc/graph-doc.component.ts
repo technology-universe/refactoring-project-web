@@ -14,7 +14,6 @@ export class GraphDocComponent implements OnInit {
   idx: any;
   hierarchialGraph = { nodes: [], links: [] };
   curve = shape.curveBundle.beta(1);
-
   // @Input()
   // get node(): any { return this._node; }
   // set node(node: any) {
@@ -103,7 +102,7 @@ export class GraphDocComponent implements OnInit {
   get data(): any { return this._data; }
   set data(data: any) {
     if (data != null) {
-      console.log(data)
+      // console.log(data)
       // debugger
       let nodeInput = data.node;
       let linkInput = data.link;

@@ -11,13 +11,13 @@ import { InfoSubmittedComponent } from './detail-document/tabs/info-submitted/in
 import { MajorHandlingModule } from '../major-handling.module';
 import { DetailDocumentComponent } from './detail-document/detail-document.component';
 import { ModalGraphComponent } from './detail-document/modal/modal-graph/modal-graph.component';
-import { FactualAppraisalComponent } from './detail-document/tabs/tab-handle/tabs-child/factual-appraisal/factual-appraisal.component';
 import { ResultAppraisalComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/result-appraisal.component';
 import { FileAppraisalComponent } from './detail-document/tabs/tab-handle/tabs-child/file-appraisal/file-appraisal.component';
 import { TabHandleComponent } from './detail-document/tabs/tab-handle/tab-handle.component';
 import { TabApprovalDepartmentLeaderComponent } from './detail-document/tabs/tab-approval-department-leader/tab-approval-department-leader.component';
 import { TabApprovalDirectorsComponent } from './detail-document/tabs/tab-approval-directors/tab-approval-directors.component';
 import { CriteriaChildComponent } from './detail-document/modal/criteria-child/criteria-child.component';
+import { AppraisalComponent } from './detail-document/modal/appraisal/appraisal.component';
 
 @NgModule({
   declarations: [
@@ -29,12 +29,13 @@ import { CriteriaChildComponent } from './detail-document/modal/criteria-child/c
     DetailDocumentComponent,
     ModalGraphComponent,
     ResultAppraisalComponent,
-    FactualAppraisalComponent,
+    // FactualAppraisalComponent,
     FileAppraisalComponent,
     TabHandleComponent,
     TabApprovalDepartmentLeaderComponent,
     TabApprovalDirectorsComponent,
-    CriteriaChildComponent
+    CriteriaChildComponent,
+    AppraisalComponent
   ],
   imports: [
     CommonModule,
@@ -48,7 +49,7 @@ import { CriteriaChildComponent } from './detail-document/modal/criteria-child/c
     InfoSubmittedComponent,
     DetailDocumentComponent,
     ResultAppraisalComponent,
-    FactualAppraisalComponent,
+    // FactualAppraisalComponent,
     FileAppraisalComponent
   ]
 })

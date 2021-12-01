@@ -23,11 +23,12 @@ export class DetailDocumentComponent implements OnInit {
   currentStep: string;
   admstrProcedSector: admstrProcedSector;
   admstrProced: string;
+  assignee: string;
   showTab: boolean = false;
   node: any = null;
   link: any = null;
   data: any = null;
-  buttonRender:any;
+  buttonRender: any;
   title: string;
   linkProcStep: any = null;
 
@@ -55,6 +56,7 @@ export class DetailDocumentComponent implements OnInit {
     this.checkUrl();
     this.getDocumentID(this.selectedDocumentId);
     this.getListButton();
+    this.getListDocStep();
   }
   changeTab($event) {
     this.activeTab = $event.nextId;
@@ -117,31 +119,35 @@ export class DetailDocumentComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  // getListDocStep() {
-  //   try {
-  //     this.documentService.getDocsStepByID(this.selectedDocumentId).subscribe(rs => {
-  //       let result = rs as ApiReturnModel;
-  //       if (result.code == 0) {
-  //         this.checkLog(result.data);
-  //         this.checkResult(result.data);
-  //       } else {
-  //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-  //       }
-  //     }, error => {
-  //       if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-  //       else this.toast.error(error.statusText);
-  //     })
-  //   } catch (error) {
-  //     this.toast.error(error.statusText);
-  //   }
-  // }
+  getListDocStep() {
+    try {
+      this.documentService.getButtonDocs(this.selectedDocumentId).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          if (result?.data[0]?.assignee?.firstName) {
+            this.assignee = result?.data[0]?.assignee?.firstName + ' ' + result?.data[0]?.assignee?.lastName;
+          }
+          // console.log(result.data)
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
   getListButton() {
     try {
       this.documentService.getButtonDocs(this.selectedDocumentId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          if(result.data[0]?.nextProcStepLinks){
-            this.buttonRender = result.data[0].nextProcStepLinks;
+          if (result.data[0]?.nextProcStepLinks) {
+            this.buttonRender = result.data[0]?.nextProcStepLinks;
+            this.getStyle(this.buttonRender)
+            console.log(this.buttonRender)
           }
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -152,6 +158,11 @@ export class DetailDocumentComponent implements OnInit {
       })
     } catch (error) {
       this.toast.error(error.statusText);
+    }
+  }
+  getStyle(data) {
+    for (let item of data) {
+      item.styleUI = JSON.parse(item.styleUI);
     }
   }
   // checkResult(data) {
@@ -174,8 +185,8 @@ export class DetailDocumentComponent implements OnInit {
   //     }
   //   }
   // }
-  actionDoc(id,item){
-    console.log(id,item)
+  actionDoc(id, item) {
+    console.log(id, item)
     let title = item?.name;
     this.ModalAssign.open(title, this.selectedDocumentId, item);
   }
@@ -187,6 +198,10 @@ export class DetailDocumentComponent implements OnInit {
           // debugger
           // console.log(result);
           this.listStepDoc = result.data;
+          // console.log(this.listStepDoc);
+          this.listStepDoc.sort(function (a, b) {
+            return a?.baseStep?.seqNum - b?.baseStep?.seqNum;
+          });
           this.getProcStepDocumentLinkID();
 
           // this.getListDocStep();
@@ -212,7 +227,9 @@ export class DetailDocumentComponent implements OnInit {
         if (result.code == 0) {
           // console.log(result);
           this.linkProcStep = result.data;
-          this.data = { node: this.listStepDoc, currentStep: this.currentStep, link: this.linkProcStep};
+          this.data = { node: this.listStepDoc, currentStep: this.currentStep, link: this.linkProcStep };
+          // console.log(this.data);
+
           // this.toast.success(result.message);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

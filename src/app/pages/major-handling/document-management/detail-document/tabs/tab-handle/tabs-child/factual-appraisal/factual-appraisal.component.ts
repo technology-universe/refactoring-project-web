@@ -68,7 +68,7 @@ export class FactualAppraisalComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.admstrProcedCriteria = result.data;
-          console.log(result.data)
+          // console.log(result.data)
           this.checkData(result.data);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -86,14 +86,14 @@ export class FactualAppraisalComponent implements OnInit {
   }
   checkData(data: admstrProcedCriteria[]) {
     this.listCriteria = data.filter(item => item.criteria.appraisalType.code == this.appraisalTypeCode && item.criteria.parent == null);
-    console.log(this.listCriteria)
+    // console.log(this.listCriteria)
   }
   getListDocCriteria() {
     try {
       this.documentService.getListDocCriteriaFile(this.selectedDocumentId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result.data)
+          console.log(result.data)
 
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

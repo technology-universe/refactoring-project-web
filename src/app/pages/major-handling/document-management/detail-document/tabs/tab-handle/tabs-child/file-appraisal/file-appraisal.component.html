@@ -27,21 +27,20 @@
                         <td class="pl-3 " style="width: 50%">
                             {{item?.criteria?.name}}
                         </td>
-                        <!-- [ngClass]="{'backColor0': true,'backColor5':true}" -->
                         <td class="pl-3 text-center" style="width: 10%">
-                            <p *ngIf="!item?.criteria?.result" class="backColor8" > {{'document-unfulfilled' | translate}}</p>
-                            <p *ngIf="item?.criteria?.result" >{{item?.criteria?.result}}</p>
+                            <p *ngIf="!item?.mapDoc?.result?.name" class="backColor8" > {{'document-unfulfilled' | translate}}</p>
+                            <p *ngIf="item?.mapDoc?.result?.name" [ngClass]="{'backColor0': item?.mapDoc?.result?.code =='PASS','backColor5': item?.mapDoc?.result?.code =='FAIL','backColor1': item?.mapDoc?.result?.code =='ADD','backColor2': item?.mapDoc?.result?.code =='SUITABLE','backColor6': item?.mapDoc?.result?.code =='NOT_SUITABLE','backColor4': item?.mapDoc?.result?.code =='EDIT'}" >{{item?.mapDoc?.result?.name}}</p>
                         </td>
                         <td class="pl-3 text-center" style="width: 30%">
-                            <p *ngIf="item?.criteria?.content" >{{item?.criteria?.content}}</p>
-                            <p *ngIf="!item?.criteria?.content" class="not-found-content mb-1"><i>{{'global_no-infor' |
+                            <p *ngIf="item?.mapDoc?.content" >{{item?.mapDoc?.content}}</p>
+                            <p *ngIf="!item?.mapDoc?.content" class="not-found-content mb-1"><i>{{'global_no-infor' |
                                 translate}}</i></p>
                         </td>
                         <td class="pl-3 text-center" style="width: 10%">
                             <button class="btn btn-action" title="{{'global_detail' | translate}}"
                                 (click)="viewChildCriteria(item?.criteria?.id)"><span class="mdi mdi-eye text-success"></span></button>
                             <button class="btn btn-action" title="{{'global_edit' | translate}}"><span
-                                    class="mdi mdi-pencil text-primary"></span></button>
+                                    class="mdi mdi-pencil text-primary" (click)="openModal(item)"></span></button>
                             <button class="btn btn-action" title="{{'document-view-legal-doc' | translate}}"><span
                                     class="mdi mdi-file-document text-warning"></span></button>
                         </td>
@@ -64,3 +63,4 @@
     </div>
 </div>
 <criteria-child></criteria-child>
+<appraisal (submit)="actionAppraisal($event)"></appraisal>

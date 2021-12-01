@@ -594,6 +594,8 @@
     "document-file-appraisal":"Thẩm định hồ sơ",
     "document-factual-appraisal":"Thẩm định thực tế",
     "document-result-appraisal":"Kết quả thẩm định",
+    "document-result-appraisal-select":"Chọn kết quả thẩm định",
+    "validate-document-content-appraisal":"Nội dung thẩm định chỉ chứa ký tự thường, ký tự in hoa có dấu, số, dấu chấm, dấu phẩy, gạch dưới _, gạch ngang -, dấu ngoặc ()!",
     "document-content-appraisal":"Nội dung thẩm định",
     "document-appraisal":"Hồ sơ thẩm định",
     "document-unfulfilled":"Chưa thực hiện",
