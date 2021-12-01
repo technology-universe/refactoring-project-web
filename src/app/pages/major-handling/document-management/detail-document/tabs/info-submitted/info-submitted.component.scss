@@ -36,3 +36,10 @@ tr{
         margin: 0 !important;
     }
 }
+td{
+    a{
+        &:hover{
+            text-decoration: none;
+        }
+    }
+}

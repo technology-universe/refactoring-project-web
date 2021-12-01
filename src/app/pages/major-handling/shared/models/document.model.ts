@@ -114,6 +114,8 @@ export class Assignee {
     id: string,
     name: string,
   }
+  sub1: string;
+  sub2: string;
 }
 
 export class Assign {

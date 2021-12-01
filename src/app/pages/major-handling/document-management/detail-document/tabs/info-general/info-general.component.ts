@@ -58,7 +58,8 @@ export class InfoGeneralComponent implements OnInit {
     public authService: AuthService,
     public toast: ToastrService,
     public translate: TranslateService,
-    private pipeDate: FormatDatePipe
+    private pipeDate: FormatDatePipe,
+    
   ) {
     this.actionFormGroup = new FormGroup({
       receiptNumber: new FormControl({ value: '', disabled: true }),

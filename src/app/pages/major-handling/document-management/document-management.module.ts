@@ -14,8 +14,6 @@ import { ModalGraphComponent } from './detail-document/modal/modal-graph/modal-g
 import { ResultAppraisalComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/result-appraisal.component';
 import { FileAppraisalComponent } from './detail-document/tabs/tab-handle/tabs-child/file-appraisal/file-appraisal.component';
 import { TabHandleComponent } from './detail-document/tabs/tab-handle/tab-handle.component';
-import { TabApprovalDepartmentLeaderComponent } from './detail-document/tabs/tab-approval-department-leader/tab-approval-department-leader.component';
-import { TabApprovalDirectorsComponent } from './detail-document/tabs/tab-approval-directors/tab-approval-directors.component';
 import { CriteriaChildComponent } from './detail-document/modal/criteria-child/criteria-child.component';
 import { AppraisalComponent } from './detail-document/modal/appraisal/appraisal.component';
 
@@ -32,8 +30,8 @@ import { AppraisalComponent } from './detail-document/modal/appraisal/appraisal.
     // FactualAppraisalComponent,
     FileAppraisalComponent,
     TabHandleComponent,
-    TabApprovalDepartmentLeaderComponent,
-    TabApprovalDirectorsComponent,
+    // TabApprovalDepartmentLeaderComponent,
+    // TabApprovalDirectorsComponent,
     CriteriaChildComponent,
     AppraisalComponent
   ],
