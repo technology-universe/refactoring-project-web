@@ -12,8 +12,8 @@ export class UsersModel {
   secondPhone: string;
   address: string;
   birthday: string;
-  gender: string;
-  status: number;
+  gender: RoleModel;
+  status: RoleModel;
   updatedAt: string;
   statusUpdAt: string;
   createdAt: string;
@@ -33,7 +33,9 @@ export class CreateUserModel {
   secondPhone: string;
   address: string;
   birthday: string;
-  gender: string;
+  gender:  {
+    code: string
+  };
   avatarUrl: string;
   role: {
     code: string
@@ -42,6 +44,9 @@ export class CreateUserModel {
     code: string
   };
   position: {
+    code: string
+  };
+  status: {
     code: string
   };
 }
@@ -55,7 +60,9 @@ export class UpdateUserModel {
   secondPhone: string;
   address: string;
   birthday: string;
-  gender: string;
+  gender:  {
+    code: string
+  };
   avatarUrl: string;
   department: {
     code: string

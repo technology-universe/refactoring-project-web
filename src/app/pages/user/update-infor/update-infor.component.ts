@@ -112,6 +112,9 @@ export class UpdateInforComponent implements OnInit {
     const form = this.actionFormGroup.value;
     let data = form as UpdateUserModel;
     data = this.checkAndReplaceNull(data);
+    data.gender = {
+      code: form.gender ? form.gender : null
+    }
     data.firstName = Basic.trimAndRemoveDoubleSpace(data.firstName);
     data.lastName = Basic.trimAndRemoveDoubleSpace(data.lastName);
     data.address = Basic.trimAndRemoveDoubleSpace(data.address);

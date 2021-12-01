@@ -208,7 +208,9 @@ export class CreateComponent implements OnInit {
         avatarUrl: form.avatarUrl ? form.avatarUrl : null,
         phone: form.phone ? form.phone : null,
         secondPhone: form.secondPhone ? form.secondPhone : null,
-        gender: form.gender ? form.gender : null,              
+        gender: {
+          code: form.gender ? form.gender : null
+        },              
         role: {
           code: form.role
         },
@@ -217,6 +219,9 @@ export class CreateComponent implements OnInit {
         },
         position: {
           code: form.position ? form.position : null
+        },
+        status: {
+          code: "1"
         }
       }
       this.createUser(data);
@@ -232,7 +237,9 @@ export class CreateComponent implements OnInit {
         avatarUrl: form.avatarUrl ? form.avatarUrl : null,
         phone: form.phone ? form.phone : null,
         secondPhone: form.secondPhone ? form.secondPhone : null,
-        gender: form.gender ? form.gender : null,              
+        gender: {
+          code: form.gender ? form.gender : null
+        },             
         department: {
           code: form.department ? form.department : null
         },

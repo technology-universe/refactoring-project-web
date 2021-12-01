@@ -40,10 +40,10 @@ export class UserDataModel {
     lastName: string;
     username: string;
     email: string;
-    gender: string;
+    gender: RoleModel;
     role: RoleModel;
     updatedAt: string;
-    status: number;
+    status: RoleModel;
     statusUpdAt: string;
     id: string;
     createdAt: string;
