@@ -160,6 +160,7 @@ export class CreateComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.userDetail = result.data;
+          console.log(this.userDetail)
           this.actionFormGroup.setValue({
             "username": "",
             "password": "",
@@ -171,7 +172,7 @@ export class CreateComponent implements OnInit {
             "avatarUrl":this.userDetail.avatarUrl ? this.userDetail.avatarUrl : "",
             "address":this.userDetail.address ? this.userDetail.address : "",
             "birthday":this.userDetail.birthday ? this.userDetail.birthday : "",
-            "gender":this.userDetail.gender ? this.userDetail.gender : "",
+            "gender":this.userDetail.gender ? this.userDetail.gender.code : "",
             "role":this.userDetail.role ? this.userDetail.role.code : "",
             "position":this.userDetail.position ? this.userDetail.position.code : "",
             "department":this.userDetail.department ? this.userDetail.department.code : ""

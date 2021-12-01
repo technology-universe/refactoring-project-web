@@ -90,7 +90,7 @@ export class UpdateInforComponent implements OnInit {
             "avatarUrl":this.userDetail.avatarUrl ? this.userDetail.avatarUrl : "",
             "address":this.userDetail.address ? this.userDetail.address : "",
             "birthday":this.userDetail.birthday ? this.userDetail.birthday : "",
-            "gender":this.userDetail.gender ? this.userDetail.gender : ""
+            "gender":this.userDetail.gender ? this.userDetail.gender.code : ""
           });
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
