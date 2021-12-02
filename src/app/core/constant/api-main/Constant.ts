@@ -514,7 +514,7 @@ export const Constant = {
     INDICATOR_ICON_DOWNLOAD: "IndicatorIconFile/download/{id}",
 
     INDICATOR_VALUETARGET_DETAIL: 'IndicatorValueTarget/{id}',
-    INDICATOR_VALUETARGET_SEARCH: "IndicatorValueTarget?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planId={planId}&timeId={timeId}&timeId={timeId}",
+    INDICATOR_VALUETARGET_SEARCH: "IndicatorValueTarget?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planId={planId}&targetId={targetId}&planTargetId={planTargetId}&timeId={timeId}&timeId={timeId}",
     INDICATOR_VALUETARGET_CREATE: 'IndicatorValueTarget',
     INDICATOR_VALUETARGET_UPDATE: 'IndicatorValueTarget/{id}',
     INDICATOR_VALUETARGET_DELETE: "IndicatorValueTarget/{id}",

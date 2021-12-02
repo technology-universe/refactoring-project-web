@@ -32,12 +32,13 @@ export class ValueTargetService {
         return this.http.get(url, { headers: headers });
     }
     
-    search(sortBy: string, sortOrder: string, searchKey: string, planId: string, targetId: string, timeId: string) {
+    search(sortBy: string, sortOrder: string, searchKey: string, planId: string, targetId: string, planTargetId: string, timeId: string) {
         const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_SEARCH).replace("{sortBy}", sortBy)
                                                         .replace("{sortOrder}", sortOrder)
                                                         .replace("{searchKey}", searchKey)
                                                         .replace("{planId}", planId)
                                                         .replace("{targetId}", targetId)
+                                                        .replace("{planTargetId}", planTargetId)
                                                         .replace("{timeId}", timeId)
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',

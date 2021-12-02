@@ -83,6 +83,7 @@ export class TargetCreateModalComponent implements OnInit {
 			id: new FormControl(''),
 			name: new FormControl('', [Validators.required]),
 			description: new FormControl(''),
+			order: new FormControl(''),
 
 			valueUnitId: new FormControl('', [Validators.required]),
 			valueTarget: new FormControl(''),
@@ -184,6 +185,7 @@ export class TargetCreateModalComponent implements OnInit {
 					"id": this.targetDetail.id,
 					"name": this.targetDetail.name,
 					"description": this.targetDetail.description,
+					"order": this.targetDetail.order,
 
 					"valueUnitId": this.targetDetail.valueUnitId,
 					"valueTarget": this.targetDetail.valueTarget,
@@ -261,23 +263,40 @@ export class TargetCreateModalComponent implements OnInit {
 		if (data.id.toString() === '') {
 			// Tạo mới
 			try {
+				// Tạo mới PlanTarget
 				const reqPlanTargetData = {
 					"reportId": this.report.reportId,
 					"type": data.type,
 					"name": data.name,
 					"description": data.description,
+					"show": "1",
+					"order": "1000",
+
+					"valueUnitId": data.valueUnitId,
+					"valueTarget": data.valueTarget,
+					"valueForecast": data.valueForecast,
+
+					"amountUnitId": data.amountUnitId,
+					"amountTarget": data.amountTarget,
+					"amountForecast": data.amountForecast,
+
+					"iconId": data.iconId,
 					"parentId": data.parentId ? this.targets.find(x => x.id == data.parentId).planTargetId : null
 				}
 
 				const result = <ApiReturnModel>await this.planTargetService.create(reqPlanTargetData).toPromise();
 				if (result.code == 0) {
+
+					// Tạo mới Target
 					let planTargetId = result.data.id;
 					const reqObjectData = {
+						"planId": this.planId,
 						"planTargetId": planTargetId,
 						"type": data.type,
 						"name": data.name,
 						"description": data.description,
 						"show": "1",
+						"order": "1000",
 
 						"valueUnitId": data.valueUnitId,
 						"valueTarget": data.valueTarget,
@@ -288,8 +307,7 @@ export class TargetCreateModalComponent implements OnInit {
 						"amountForecast": data.amountForecast,
 
 						"iconId": data.iconId,
-						"parentId": data.parentId,
-						"planId": this.planId
+						"parentId": data.parentId
 					}
 
 					this.targetService.create(reqObjectData).subscribe(rs => {
