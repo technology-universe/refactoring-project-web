@@ -6,7 +6,7 @@ import { TranslateService } from '@ngx-translate/core';
 
 import { ToastrService } from 'ngx-toastr';
 import { ModalAssignComponent } from '../../reused/modal-assign/modal-assign.component';
-import { admstrProcedSector, docDetail, listStepDoc } from '../../shared/models/document.model';
+import { admstrProced, admstrProcedCriteria, admstrProcedSector, docDetail, listStepDoc } from '../../shared/models/document.model';
 import { DocumentService } from '../../shared/services/document.service';
 import { ModalGraphComponent } from './modal/modal-graph/modal-graph.component';
 
@@ -22,7 +22,7 @@ export class DetailDocumentComponent implements OnInit {
   admstrProcedSectorId: string;
   currentStep: string;
   admstrProcedSector: admstrProcedSector;
-  admstrProced: string;
+  admstrProced: admstrProced;
   assignee: string;
   showTab: boolean = false;
   node: any = null;
@@ -34,6 +34,7 @@ export class DetailDocumentComponent implements OnInit {
 
   listStepDoc: listStepDoc[] = [];
   resultDoc: string = null;
+  listCriteria: admstrProcedCriteria[] = [];
 
 
   @ViewChild(ModalGraphComponent) ViewGraphModal;
@@ -69,16 +70,14 @@ export class DetailDocumentComponent implements OnInit {
       this.documentService.getDocsByID(id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-
+          // console.log(result.data);
           this.documentDetail = result.data;
           this.admstrProcedSectorId = this.documentDetail.admstrProced.admstrProcedSectorId;
-          this.admstrProced = this.documentDetail.admstrProced.id;
+          this.admstrProced = this.documentDetail.admstrProced;
           this.title = this.documentDetail?.code + ' - ' + this.documentDetail?.name;
           this.documentService.shareadmstrProcedSectorId(this.admstrProced);
 
-          // console.log(this.documentDetail);
           this.getAdmstrProcedSectorById(this.admstrProcedSectorId);
-          // debugger
           if (this.documentDetail.currProcStep) {
             this.currentStep = this.documentDetail.currProcStep.id;
           }
@@ -147,7 +146,7 @@ export class DetailDocumentComponent implements OnInit {
           if (result.data[0]?.nextProcStepLinks) {
             this.buttonRender = result.data[0]?.nextProcStepLinks;
             this.getStyle(this.buttonRender)
-            console.log(this.buttonRender)
+            // console.log(this.buttonRender)
           }
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -186,13 +185,13 @@ export class DetailDocumentComponent implements OnInit {
   //   }
   // }
   actionDoc(id, item) {
-    console.log(id, item)
+    // console.log(id, item)
     let title = item?.name;
     this.ModalAssign.open(title, this.selectedDocumentId, item);
   }
   getProcStepDocumentID() {
     try {
-      this.documentService.getProcStepByID(this.admstrProced, this.admstrProcedSectorId).subscribe(rs => {
+      this.documentService.getProcStepByID(this.admstrProced.id, this.admstrProcedSectorId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           // debugger
@@ -222,7 +221,7 @@ export class DetailDocumentComponent implements OnInit {
   }
   getProcStepDocumentLinkID() {
     try {
-      this.documentService.getProcStepLinkByID(this.admstrProced, this.admstrProcedSectorId).subscribe(rs => {
+      this.documentService.getProcStepLinkByID(this.admstrProced.id, this.admstrProcedSectorId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           // console.log(result);
@@ -268,12 +267,5 @@ export class DetailDocumentComponent implements OnInit {
     }
 
   }
-  // assignDoc() {
-  //   let type = "Assign";
-  //   this.ModalAssign.open(type);
-  // }
-  // returnDoc() {
-  //   let type = "Return";
-  //   this.ModalAssign.open(type);
-  // }
+
 }

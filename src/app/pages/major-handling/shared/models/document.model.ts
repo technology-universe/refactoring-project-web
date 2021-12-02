@@ -131,14 +131,23 @@ export class Assign {
 }
 export class DocCriteria {
   value: string;
-  result: {code:string,name:string};
+  result: { code: string, name: string };
   note: string;
   document: { id: string };
   criteria: { id: string };
-  id:string;
+  id: string;
 }
 export class AppraisalResult {
   code: string;
   id: string;
   name: string;
-  objClass: string;}
+  objClass: string;
+}
+export class admstrProced {
+  admstrProcedSectorId: string;
+  code: string;
+  id: string;
+  name: string;
+  objClassCodeITD: string;
+  objClassSubCodeITD: string;
+}

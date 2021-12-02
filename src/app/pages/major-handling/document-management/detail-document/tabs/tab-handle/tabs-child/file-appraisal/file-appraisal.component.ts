@@ -54,9 +54,9 @@ export class FileAppraisalComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.documentService.admstrProcedSectorIdObservable.subscribe(res => {
-      if (res != '') {
-        this.admstrProcedId = res;
+    this.documentService.admstrProcedSectorObservable.subscribe(res => {
+      if (res != null) {
+        this.admstrProcedId = res.id;
         this.getListCriteria();
       }
     })
@@ -137,7 +137,6 @@ export class FileAppraisalComponent implements OnInit {
         cri.mapDoc = dataMap[0];
       }
     }
-    // console.log(this.listCriteria)
   }
   // changeUrl() {
   //   let currentUrl = window.location.pathname;

@@ -7,7 +7,7 @@ import { ConstantReport } from '@app/core/constant/api-report/Constant';
 import { CacheAll } from '@app/core/lib/cache';
 import { environment } from '@env/environment';
 import { TranslateService } from '@ngx-translate/core';
-import { statisticPBDoc } from '../models/document.model';
+import { admstrProced, statisticPBDoc } from '../models/document.model';
 import { Constant as ContantDepartment } from '@app/core/constant/api-main/Constant';
 import { Constant } from '@core/constant/api-map/Constant';
 import { BehaviorSubject } from 'rxjs';
@@ -18,8 +18,8 @@ import { BehaviorSubject } from 'rxjs';
 export class DocumentService {
   token: string;
 
-  private admstrProcedSectorId = new BehaviorSubject<string>('');
-  admstrProcedSectorIdObservable = this.admstrProcedSectorId.asObservable();
+  private admstrProcedSector = new BehaviorSubject<admstrProced>(null);
+  admstrProcedSectorObservable = this.admstrProcedSector.asObservable();
 
   constructor(private http: HttpClient,
     public translate: TranslateService
@@ -30,8 +30,8 @@ export class DocumentService {
   mainApiUrl = environment.MAIN_API_URL;
   reportAPI = environment.REPORT_API_URL;
 
-  shareadmstrProcedSectorId(id) {
-    this.admstrProcedSectorId.next(id);
+  shareadmstrProcedSectorId(data) {
+    this.admstrProcedSector.next(data);
   }
 
   createStatisticPBDoc(data: statisticPBDoc) {

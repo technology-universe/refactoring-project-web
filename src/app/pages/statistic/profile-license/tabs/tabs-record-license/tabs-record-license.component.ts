@@ -117,6 +117,7 @@ export class TabsRecordLicenseComponent implements OnInit {
       }
     }
     this.titleStatictis = data;
+    // console.log(data)
   }
   selectItem(item, id) {
     this.page = 1;
@@ -135,6 +136,7 @@ export class TabsRecordLicenseComponent implements OnInit {
   }
   async getdataPBCert(item) {
     let url = await this.statistictService.checkDataCallApiRecordPBCert(this.static, item.code);
+    // console.log(url)
     try {
       this.statistictService.createStatisticPBCertRecord("code", "asc", "", url).subscribe(rs => {
         let result = rs as ApiReturnModel;

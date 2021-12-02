@@ -70,21 +70,26 @@ export class AppraisalComponent implements OnInit {
     this.selectResultAppraisal = e.target.value;
     console.log(this.selectResultAppraisal)
   }
-  onModelChangeForm(e){
+  onModelChangeForm(e) {
     // debugger
     let pattern = new RegExp(/^[0-9a-zA-Z_ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂẾưăạảấầẩẫậắằẳẵặẹẻẽềềểếỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵýỷỹ&\s;,.\/\-_'\()]+$/);
-    let valid = pattern.test(e);
-    if (valid) {
-      this.validText = false;
+    if (e != "") {
+      let valid = pattern.test(e);
+      if (!valid) {
+        this.validText = true;
+        return
+      }
     }
   }
   clickLink() {
     debugger
     let pattern = new RegExp(/^[0-9a-zA-Z_ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂẾưăạảấầẩẫậắằẳẵặẹẻẽềềểếỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵýỷỹ&\s;,.\/\-_'\()]+$/);
-    let valid = pattern.test(this.content);
-    if (!valid) {
-      this.validText = true;
-      return
+    if (this.content != "") {
+      let valid = pattern.test(this.content);
+      if (!valid) {
+        this.validText = true;
+        return
+      }
     }
     let data = {
       body: {

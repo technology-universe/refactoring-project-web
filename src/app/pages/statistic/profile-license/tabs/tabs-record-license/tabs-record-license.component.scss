@@ -47,10 +47,19 @@ table.table thead th{
     vertical-align: middle !important;
 
 }
-.table-bordered thead th, .table-bordered thead td{
-    font-size: 0.875rem !important;
+// .table-bordered thead th, .table-bordered thead td{
+//     font-size: 0.875rem !important;
 
+// }
+table{
+    font-size: 0.9rem !important;
+    vertical-align: middle !important;
+    p,th {
+        font-size: 0.9rem !important;
+        margin: 0;
+    }
 }
+
 div.tab-content{
     height: 400px;
 }
