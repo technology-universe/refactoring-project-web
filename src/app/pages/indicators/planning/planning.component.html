@@ -35,7 +35,7 @@
                         <searchbox [id]='"searchPlan"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </div>
                 </form>
-                <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                <button *ngIf="module == 'planning'" class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
             </div>
         </div>
     </div>
@@ -49,21 +49,25 @@
                 <thead>
                     <tr>
                         <th>{{'indicator-plan-name' | translate}}</th>
-                        <th class="text-center">{{'indicator-plan-year_label' | translate}}</th>
+                        <th style="width: 10%" class="text-center">{{'indicator-plan-forecast' | translate}}</th>
+                        <th style="width: 10%" class="text-center">{{'indicator-plan-unit_label' | translate}}</th>
+                        <th style="width: 10%" class="text-center">{{'indicator-plan-year_label' | translate}}</th>
                         <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr *ngFor="let plan of plans | slice: (page-1) * pageSize : page * pageSize">
                         <td>{{plan.name}}</td>
+                        <td class="text-center">{{plan.forecast}}</td>
+                        <td class="text-center">{{plan.forecastUnit ? plan.forecastUnit.name : ""}}</td>
                         <td class="text-center">{{plan.year}}</td>
                         <td class="text-center">
                             <button class="btn btn-action" title="{{'indicator-plan_buttonAddTime' | translate}}"
                                 (click)="addTime(plan.id)"><span class="mdi mdi-chart-timeline text-primary"></span></button>
 
-                            <button class="btn btn-action" title="{{'global_edit' | translate}}"
+                            <button *ngIf="module == 'planning'" class="btn btn-action" title="{{'global_edit' | translate}}"
                                 (click)="edit(plan.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                            <button class="btn btn-action" title="{{'global_delete' | translate}}"
+                            <button *ngIf="module == 'planning'" class="btn btn-action" title="{{'global_delete' | translate}}"
                                 (click)="delete(plan.id)"><span class="mdi mdi-delete text-danger"></span></button>
                         </td>
                         <td class="text-center"></td>

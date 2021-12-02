@@ -15,9 +15,10 @@
         <form class="form" [formGroup]='actionFormGroup'>
 
             <input type="hidden" formControlName="id">
+            <input type="hidden" formControlName="order">
 
             <div class="row ml-2">
-                <label class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-parent_label' | translate}}:</label>
+                <label class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'indicator-target-parent_label' | translate}}:</label>
                 <div class="col-lg-8 col-md-7">
                     <div class="dropdownTree_container">
                         <input type="text" class="form-control dropdownTree_placeholder" formControlName="parentText"
@@ -50,7 +51,7 @@
             </div>
 
             <div class="row ml-2">
-                <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-name' | translate}}: <span style="color: red;">*</span></label>
+                <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'indicator-target-name' | translate}}: <span style="color: red;">*</span></label>
                 <div class="col-lg-8 col-md-7">
                     <input type="text" class="form-control" id="name" formControlName="name">
                     <div *ngIf="actionFormGroupComtrol.name.invalid && (actionFormGroupComtrol.name.dirty || actionFormGroupComtrol.name.touched)" class="error-status">
@@ -62,14 +63,14 @@
             </div>
 
             <div class="row ml-2">
-                <label for="description" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-description' | translate}}:</label>
+                <label for="description" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'indicator-target-description' | translate}}:</label>
                 <div class="col-lg-8 col-md-7">
                     <input type="text" class="form-control" id="description" formControlName="description">
                 </div>
             </div>
             
             <div class="row ml-2">
-                <label for="iconId" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-icon' | translate}}:</label>
+                <label for="iconId" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'indicator-target-icon' | translate}}:</label>
                 <div class="col-lg-6 col-md-6" *ngIf="!isUpload">
 
                     <div class="dropdownTree_container dropdownTree_icon">
@@ -99,7 +100,7 @@
             </div>
 
             <div class="row ml-2">
-                <label style="height: 0px !important;" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></label>
+                <label style="height: 0px !important;" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3"></label>
                 <div style="position: relative; padding: 0px !important;" class="col-lg-8 col-md-7">
                     <hr style="border-top: 1px solid #8c8b8b">
                     <span style="position: absolute; background: #f8f8fb; padding: 10px; top: 0px; left: 40%;" class="mb-2">{{'indicator-target-targetValue' | translate}}</span>
@@ -107,7 +108,7 @@
             </div>
 
             <div class="row ml-2">
-                <label for="valueUnitId" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-exim-good-unit' | translate}}: <span style="color: red;">*</span></label>
+                <label for="valueUnitId" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'category-exim-good-unit' | translate}}: <span style="color: red;">*</span></label>
                 <div class="col-lg-8 col-md-7">
                     <select class="form-control custom-select" formControlName="valueUnitId" (change)="onValueUnitChange($event.target.value)">
                         <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
@@ -116,9 +117,9 @@
             </div>
 
             <div class="row ml-2">
-                <label for="targetValue" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-targetValue' | translate}}:</label>
+                <label for="targetValue" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'indicator-target-targetValue' | translate}}:</label>
                 <div class="col-lg-4 col-md-3">
-                    <input type="text" class="form-control" id="valueTarget" formControlName="valueTarget">
+                    <input OnlyNumber="true" type="text" class="form-control" id="valueTarget" formControlName="valueTarget">
                 </div>
                 <div class="col-lg-1 col-md-1"></div>
                 <div class="col-lg-3 col-md-3">
@@ -127,9 +128,9 @@
             </div>
 
             <div class="row ml-2">
-                <label for="forecast" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-forecast' | translate}}:</label>
+                <label for="forecast" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'indicator-target-forecast' | translate}}:</label>
                 <div class="col-lg-4 col-md-3">
-                    <input type="text" class="form-control" id="valueForecast" formControlName="valueForecast">
+                    <input OnlyNumber="true" type="text" class="form-control" id="valueForecast" formControlName="valueForecast">
                 </div>
                 <div class="col-lg-1 col-md-1"></div>
                 <div class="col-lg-3 col-md-3">
@@ -140,7 +141,7 @@
             <ng-container *ngIf="report.reportType == '2'" >
 
             <div class="row ml-2">
-                <label style="height: 0px !important;" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></label>
+                <label style="height: 0px !important;" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3"></label>
                 <div style="position: relative; padding: 0px !important;" class="col-lg-8 col-md-7">
                     <hr style="border-top: 1px solid #8c8b8b">
                     <span style="position: absolute; background: #f8f8fb; padding: 10px; top: 0px; left: 40%;" class="mb-2">{{'indicator-target-amount' | translate}}</span>
@@ -148,18 +149,18 @@
             </div>
 
             <div class="row ml-2">
-                <label for="amountUnitId" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-exim-good-unit' | translate}}:</label>
+                <label for="amountUnitId" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'category-exim-good-unit' | translate}}:</label>
                 <div class="col-lg-8 col-md-7">
-                    <select class="custom-select" formControlName="amountUnitId" (change)="onAmountUnitChange($event.target.value)">
+                    <select class="form-control custom-select" formControlName="amountUnitId" (change)="onAmountUnitChange($event.target.value)">
                         <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
                     </select>
                 </div>
             </div>
 
             <div class="row ml-2">
-                <label for="targetValue" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-targetValue' | translate}}:</label>
+                <label for="targetValue" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'indicator-target-targetValue' | translate}}:</label>
                 <div class="col-lg-4 col-md-3">
-                    <input type="text" class="form-control" id="amountTarget" formControlName="amountTarget">
+                    <input OnlyNumber="true" type="text" class="form-control" id="amountTarget" formControlName="amountTarget">
                 </div>
                 <div class="col-lg-1 col-md-1"></div>
                 <div class="col-lg-3 col-md-3">
@@ -168,9 +169,9 @@
             </div>
 
             <div class="row ml-2">
-                <label for="forecast" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-forecast' | translate}}:</label>
+                <label for="forecast" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'indicator-target-forecast' | translate}}:</label>
                 <div class="col-lg-4 col-md-3">
-                    <input type="text" class="form-control" id="amountForecast" formControlName="amountForecast">
+                    <input OnlyNumber="true" type="text" class="form-control" id="amountForecast" formControlName="amountForecast">
                 </div>
                 <div class="col-lg-1 col-md-1"></div>
                 <div class="col-lg-3 col-md-3">

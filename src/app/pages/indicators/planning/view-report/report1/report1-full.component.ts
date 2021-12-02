@@ -13,156 +13,163 @@ import { ValueTargetService } from '../../../shared/services/value-target.servic
 import { ValueTargetListTargetModel } from '../../../shared/models/value-target-listtarget.model';
 
 @Component({
-  selector: 'app-report1-full',
-  templateUrl: './report1-full.component.html',
-  styleUrls: ['./report1-full.component.scss']
+	selector: 'app-report1-full',
+	templateUrl: './report1-full.component.html',
+	styleUrls: ['./report1-full.component.scss']
 })
 export class Report1FullComponent implements OnInit {
-  @ViewChildren('report') reportElement: QueryList<ElementRef>;
+	@ViewChildren('report') reportElement: QueryList<ElementRef>;
 
-  planId: string;
-  planDetail: PlanModel;
+	planId: string;
+	planDetail: PlanModel;
 
-  timeId: string;
-  timeDetail: TimeModel;
-  times: TimeModel[] = [];
-  currentValueModel: ValueTargetListTargetModel[];
-  month: number;
-  year: number;
+	timeId: string;
+	timeDetail: TimeModel;
+	times: TimeModel[] = [];
+	currentValueModel: ValueTargetListTargetModel[];
+	month: number;
+	year: number;
 
-  data: any[] = [];
+	data: any[] = [];
 
-  module: string;
+	module: string;
 
-  constructor(private service: TimeService
-    , private valueTargetService: ValueTargetService
-    , private planService: PlanService
-    , private timeService: TimeService
+	constructor(private service: TimeService
+		, private valueTargetService: ValueTargetService
+		, private planService: PlanService
+		, private timeService: TimeService
 
-    , public toast: ToastrService
-    , public translate: TranslateService
-    , private routerService: Router
-    , public activatedRoute: ActivatedRoute) {
-    this.activatedRoute.queryParams.subscribe(params => {
-      this.planId = params['PlanId'];
-      this.timeId = params['TimeId'];
-      this.module = params['Module'];
-    });
-  }
+		, public toast: ToastrService
+		, public translate: TranslateService
+		, private routerService: Router
+		, public activatedRoute: ActivatedRoute) {
+		this.activatedRoute.queryParams.subscribe(params => {
+			this.planId = params['PlanId'];
+			this.timeId = params['TimeId'];
+		});
 
-  ngOnInit(): void {
-    this.loadData();
-  }
+		if (this.routerService.url.includes('/indicators/planning')) {
+			this.module = 'planning';
+		} else if (this.routerService.url.includes('/indicators/value-target')) {
+			this.module = 'value-target';
+		} else {
+			this.module = 'report';
+		}
+	}
 
-  loadData() {
-    this.loadData_plan();
-    this.loadData_times();
-  }
-  loadData_plan() {
-    try {
-      this.planService.getDetail(this.planId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.planDetail = result.data;
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
+	ngOnInit(): void {
+		this.loadData();
+	}
 
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-  async loadData_times() {
-    try {
-      const resultTime = <ApiReturnModel>await this.timeService.getDetail(this.timeId).toPromise();
-      if (resultTime.code == 0) {
-        this.timeDetail = resultTime.data;
-        let t = new Date(this.timeDetail.startDate);
-        this.month = t.getMonth() + 1;
-        this.year = t.getFullYear();
-      } else { this.toast.error(resultTime.message); }
+	loadData() {
+		this.loadData_plan();
+		this.loadData_times();
+	}
+	loadData_plan() {
+		try {
+			this.planService.getDetail(this.planId).subscribe(rs => {
+				let result = rs as ApiReturnModel;
+				if (result.code == 0) {
+					this.planDetail = result.data;
+				} else {
+					this.toast.error(result.message);
+				}
+			}, error => {
+				this.toast.error(error.statusText);
+			})
 
-      this.valueTargetService.getTimeList(this.planId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+	}
+	async loadData_times() {
+		try {
+			const resultTime = <ApiReturnModel>await this.timeService.getDetail(this.timeId).toPromise();
+			if (resultTime.code == 0) {
+				this.timeDetail = resultTime.data;
+				let t = new Date(this.timeDetail.startDate);
+				this.month = t.getMonth() + 1;
+				this.year = t.getFullYear();
+			} else { this.toast.error(resultTime.message); }
 
-          // Chỉ lấy số liệu chỉ tiêu đến thời điểm được chọn
-          for (let i = 0; i < result.data.length; ++i) {
-            if (result.data[i].order > this.timeDetail.order) {
-              continue;
-            }
-            this.times.push(result.data[i]);
-          }
+			this.valueTargetService.getTimeList(this.planId).subscribe(rs => {
+				let result = rs as ApiReturnModel;
+				if (result.code == 0) {
 
-          this.loadData_report();
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-  async loadData_report() {
-    try {
-      for (let i = 0; i < this.times.length; ++i) {
-        const time = this.times[i];
-        const result = <ApiReturnModel>await this.valueTargetService.getTargetList(this.planId, time.id).toPromise();
-        if (result.code == 0) {
-          let valueTargetListTargets: ValueTargetListTargetModel[];
-          valueTargetListTargets = result.data;
+					// Chỉ lấy số liệu chỉ tiêu đến thời điểm được chọn
+					for (let i = 0; i < result.data.length; ++i) {
+						if (result.data[i].order > this.timeDetail.order) {
+							continue;
+						}
+						this.times.push(result.data[i]);
+					}
 
-          this.data.push(valueTargetListTargets);
+					this.loadData_report();
+				} else {
+					this.toast.error(result.message);
+				}
+			}, error => {
+				this.toast.error(error.statusText);
+			})
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+	}
+	async loadData_report() {
+		try {
+			for (let i = 0; i < this.times.length; ++i) {
+				const time = this.times[i];
+				const result = <ApiReturnModel>await this.valueTargetService.getTargetList(this.planId, time.id).toPromise();
+				if (result.code == 0) {
+					let valueTargetListTargets: ValueTargetListTargetModel[];
+					valueTargetListTargets = result.data;
 
-          if (time.id == this.timeId) {
-            this.currentValueModel = valueTargetListTargets;
-          }
+					this.data.push(valueTargetListTargets);
 
-        } else {
-          this.toast.error(result.message);
-        }
-      }
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
+					if (time.id == this.timeId) {
+						this.currentValueModel = valueTargetListTargets;
+					}
 
-  exportExcel() {
-    try {
-      this.valueTargetService.exportReport(this.planId, this.timeId).subscribe(rs => {
-        Basic.exportExcel(rs, "ValueTargetListTarget");
-      })
+				} else {
+					this.toast.error(result.message);
+				}
+			}
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+	}
 
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
+	exportExcel() {
+		try {
+			this.valueTargetService.exportReport(this.planId, this.timeId).subscribe(rs => {
+				Basic.exportExcel(rs, "ValueTargetListTarget");
+			})
 
-  exportExcelFull() {
-    try {
-      this.valueTargetService.exportReportFull(this.planId, this.timeId).subscribe(rs => {
-        Basic.exportExcel(rs, "ValueTargetListTarget");
-      })
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+	}
 
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
+	exportExcelFull() {
+		try {
+			this.valueTargetService.exportReportFull(this.planId, this.timeId).subscribe(rs => {
+				Basic.exportExcel(rs, "ValueTargetListTarget");
+			})
 
-  back() {
-    this.routerService.navigate(['indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
-  }
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+	}
 
-  printReport() {
-    var printWindow = window.open('', 'PRINT', 'height=400,width=600');
-    printWindow.document.write('<html><head><title>' + document.title + '</title>');
+	back() {
+		this.routerService.navigate(['indicators/' + this.module + '/time', this.planId], { queryParams: { Module: this.module } });
+	}
 
-    printWindow.document.write(`<style>
+	printReport() {
+		var printWindow = window.open('', 'PRINT', 'height=400,width=600');
+		printWindow.document.write('<html><head><title>' + document.title + '</title>');
+
+		printWindow.document.write(`<style>
       @media print {
         @page { margin: 0; }
         body { margin: 1.6cm; }
@@ -198,16 +205,16 @@ export class Report1FullComponent implements OnInit {
           min-width: 150px;
       }</style>`);
 
-    printWindow.document.write('<style>table { border-collapse: collapse; }</style>');
+		printWindow.document.write('<style>table { border-collapse: collapse; }</style>');
 
-    printWindow.document.write('</head><body >');
-    printWindow.document.write(this.reportElement.toArray()[0].nativeElement.innerHTML);
-    printWindow.document.write('</body></html>');
+		printWindow.document.write('</head><body >');
+		printWindow.document.write(this.reportElement.toArray()[0].nativeElement.innerHTML);
+		printWindow.document.write('</body></html>');
 
-    printWindow.document.close(); // necessary for IE >= 10
-    printWindow.focus(); // necessary for IE >= 10*/
+		printWindow.document.close(); // necessary for IE >= 10
+		printWindow.focus(); // necessary for IE >= 10*/
 
-    printWindow.print();
-    printWindow.close();
-  }
+		printWindow.print();
+		printWindow.close();
+	}
 }

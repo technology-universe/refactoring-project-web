@@ -4,14 +4,13 @@
 h4{
     font-size: 1rem;
     font-weight: bold;
+    width: 40%;
 }
 p{
     font-size: 0.8rem;
     margin: 0;
 }
-.boxButton{
-    margin-top: 5%;
-}
+
 @mixin color($i) {
     @if $i == 0 {
         background-color: #49cc90;
@@ -42,5 +41,34 @@ p{
         padding: 0.275rem 0.4625rem;
         font-family: "ubuntu-medium", sans-serif;
         display: inline-block;
+    }
+}
+.backColor9 {
+    color: #fff;
+    border-radius: 10px;
+    background-color: #2f74ff;
+    font-size: 0.7rem;
+    font-weight: initial;
+    line-height: 1;
+    padding: 0.275rem 0.4625rem;
+    font-family: "ubuntu-medium", sans-serif;
+    display: inline-block;
+}
+
+.butRender{
+    border: none;
+}
+div.boxButton{
+    margin-top: 5%;
+    display: flex;
+    flex-wrap: wrap;
+    button{
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        i{
+            font-size: 1.3rem;
+            margin-right: 4px;
+        }
     }
 }

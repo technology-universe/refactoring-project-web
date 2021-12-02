@@ -82,3 +82,9 @@ export class LgspAdmstrDocType {
   CoQuanBanHanhQd: string
   PhanLoai: string
 }
+
+export class LgspAttachedFileType {
+  MaLoaiHoSoDinhKem: string
+  TenLoaiHoSoDinhKem: string
+  PhanLoai: string
+}

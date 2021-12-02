@@ -1,0 +1,52 @@
+<div class="detail-page">
+    <div class="row">
+        <div class="col-12">
+            <div class="group-right-items row">
+                <form class="app-search mr-2">
+                    <div class="position-relative">
+                        <searchbox [id]='"searchWine"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                    </div>
+                </form>
+                <button class="btn btn-primary btnHeader" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><i class="mdi mdi-plus"></i>
+                    {{"global_create" |
+                    translate}}</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>{{'category-promulgate-agency-code' | translate}}</th>
+                            <th>{{'category-promulgate-agency-name' | translate}}</th>
+                            <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" style="width: 20%" class="text-center">{{'global_action' | translate}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item of listAgencys | slice: (page-1) * pageSize : page * pageSize">
+                            <td style="height: 45px;">{{item.code}}</td>
+                            <td>{{item.name}}</td>
+                            <td *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" class="text-center">
+                                <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionUpdateType)" title="{{'global_edit' | translate}}"
+                                    (click)="edit(item.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionDeleteType)" title="{{'global_delete' | translate}}"
+                                    (click)="delete(item.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="mt-2" *ngIf="listAgencys.length == 0">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                </div>
+                <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="listAgencys.length"
+                    [boundaryLinks]="true" aria-label="Default pagination"
+                    class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
+                    [ellipses]="false"></ngb-pagination>
+            </div>
+        </div>
+    </div>
+</div>
+<confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

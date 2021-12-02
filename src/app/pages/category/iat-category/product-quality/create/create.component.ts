@@ -22,8 +22,6 @@ export class CreateComponent implements OnInit {
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
     productQualityDetail: ProductQualityModel;
-    isShow: boolean;
-    showValue: string;
 
     constructor(public authService: AuthService, public service: ProductQualityService, public toast: ToastrService
         , private routerService: Router
@@ -51,11 +49,6 @@ export class CreateComponent implements OnInit {
         if (!this.isCreatePage && this.productQualityId) {
             this.loadData();
         }
-        else {
-            this.showValue = '1';
-            this.isShow = true;
-        }
-
     }
 
     get id() {
@@ -92,14 +85,6 @@ export class CreateComponent implements OnInit {
                         "code": this.productQualityDetail.code,
                         "name": this.productQualityDetail.name,
                     });
-                    this.showValue = this.productQualityDetail.show
-                    if (this.showValue == '0') {
-                        this.isShow = false;
-                    }
-                    else {
-                        this.isShow = true
-                    }
-
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
@@ -118,7 +103,6 @@ export class CreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as ProductQualityModel;
-        data.show = this.showValue
         data.code = data.code.trim().replace(/ +/g, ' ');
         data.name = data.name.trim().replace(/ +/g, ' ');
 
@@ -128,7 +112,6 @@ export class CreateComponent implements OnInit {
                 const reqObjectData = {
                     "code": data.code,
                     "name": data.name,
-                    "show": data.show
                 }
 
                 this.service.create(reqObjectData).subscribe(rs => {
@@ -164,16 +147,6 @@ export class CreateComponent implements OnInit {
             } catch (error) {
                 this.toast.error(error.statusText);
             }
-        }
-    }
-
-    toggleShow() {
-        this.isShow = !this.isShow;
-        if (this.isShow == true) {
-            this.showValue = '1';
-        }
-        else {
-            this.showValue = '0';
         }
     }
 }

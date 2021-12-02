@@ -1,0 +1,198 @@
+<div class="card full-height">
+    <div class="card-body">
+        <div class="row">
+            <div class="d-flex flex-wrap mt-3">
+                <h4 class="mt-2 tab" [ngClass]="{'activeTab': currentTab=='unassigned'}" (click)="unassigned()">
+                    {{ nameTab1 | translate}}</h4>
+                <h4 class="mt-2 ml-3 tab" [ngClass]="{'activeTab': currentTab=='assigned'}" (click)="assigned()">
+                    {{ nameTab2 | translate}}</h4>
+            </div>
+            <form class="app-search mr-2 mt-3 ml-auto">
+                <div class="row">
+                    <!-- <button class="btn btn-primary mr-2 mt-1" (click)="returnDocAll()"><i class="mdi mdi-chevron-double-left"></i> {{"document_return_1" | translate}}</button> -->
+                    <!-- <button class="btn btn-primary mr-2 mt-1" (click)="assignDocAll()"><i class="mdi mdi-chevron-double-right" ></i> {{"document_assign_1" | translate}}</button> -->
+                    <searchbox [id]='"searchPermissionId"' [value]="searchKey" (onSearch)="search($event)">
+                    </searchbox>
+                </div>
+            </form>
+        </div>
+
+        <div class="row mt-2">
+            <!-- <div class="table-responsive"> -->
+            <perfect-scrollbar [config]="scrollbarConfig">
+
+                <table class="table table-hover fixed-width" *ngIf="totalDocs>0">
+                    <thead class="table-light">
+                        <tr>
+                            <!-- <th class="text-center" scope="col"><input type="checkbox" [(ngModel)]="isCheckAll" (change)="onCheckAll()" name="docAllCheckbox"/></th> -->
+                            <th class="text-center">
+                                {{'receipt-number' | translate}}
+                            </th>
+                            <th class="text-center">{{'name-of-person-submit'| translate}}</th>
+                            <th class="text-center">{{'name-organization-unit'| translate}}</th>
+                            <th class="text-center">{{'date-receipt-document'| translate}}</th>
+                            <th class="text-center">{{'date-return-document'| translate}}</th>
+                            <th class="text-center">{{'document-type'| translate}}</th>
+                            <th class="text-center">{{'document-processing-process-status'| translate}}</th>
+                            <th class="text-center">{{'document-status-pay'| translate}}</th>
+                            <th class="text-center">{{'document-remaining-hour'| translate}}</th>
+                            <th *ngIf="currentTab=='assigned' && assignee!=''" class="text-center">{{ assignee|
+                                translate}}</th>
+
+                            <th class="text-center row-w-100">
+                                {{'global_action' | translate}}</th>
+
+                        </tr>
+                    </thead>
+                    <tbody *ngIf="totalDocs > 0">
+                        <tr *ngFor="let row of _listDocs; let i=index;">
+                            <!-- <th scope="col"><input type="checkbox" [checked]="checkBox(row)" #checkRow  (change)="onCheck(row, checkRow.checked)"  name="docCheckbox"/></th> -->
+                            <td class="pl-3 text-center">
+                                <p *ngIf="row?.document?.receiptNumber">
+                                    {{row?.document?.receiptNumber}}
+                                </p>
+                                <p *ngIf="!row?.document?.receiptNumber" class="not-found-content mb-1">
+                                    <i>{{'global_no-infor' |
+                                        translate}}</i>
+                                </p>
+                            </td>
+                            <td class="pl-3 text-center">
+                                <p *ngIf="row?.document?.applicantName">
+                                    {{row?.document?.applicantName}}
+                                </p>
+                                <p *ngIf="!row?.document?.applicantName" class="not-found-content mb-1">
+                                    <i>{{'global_no-infor' |
+                                        translate}}</i>
+                                </p>
+                            </td>
+                            <td class="pl-3 text-center">
+                                <p *ngIf="row?.document?.orgName">
+                                    {{row?.document?.orgName}}
+                                </p>
+                                <p *ngIf="!row?.document?.orgName" class="not-found-content mb-1">
+                                    <i>{{'global_no-infor' |
+                                        translate}}</i>
+                                </p>
+                            </td>
+                            <td class="pl-3 text-center">
+                                <p *ngIf="row?.document?.receivedDate">
+                                    {{row?.document?.receivedDate |formatDate}}
+                                </p>
+                                <p *ngIf="!row?.document?.receivedDate" class="not-found-content mb-1">
+                                    <i>{{'global_no-infor' |
+                                        translate}}</i>
+                                </p>
+                            </td>
+                            <td class="pl-3 text-center">
+                                <p *ngIf="row?.document?.returnedDate">
+                                    {{row?.document?.returnedDate |formatDate}}
+                                </p>
+                                <p *ngIf="!row?.document?.returnedDate" class="not-found-content mb-1">
+                                    <i>{{'global_no-infor' |
+                                        translate}}</i>
+                                </p>
+                            </td>
+                            <td class="pl-3 text-center">
+                                <p *ngIf="row?.document?.admstrProced?.name">
+                                    {{row?.document?.admstrProced?.name}}
+                                </p>
+                                <p *ngIf="!row?.document?.admstrProced?.name" class="not-found-content mb-1">
+                                    <i>{{'global_no-infor' |
+                                        translate}}</i>
+                                </p>
+                            </td>
+                            <td class="pl-3 text-center">
+                                <p *ngIf="row?.status?.name"
+                                    [ngClass]="{'backColor0': row?.status?.name=='Đang xử lý' ,'backColor1':row?.status?.name=='Đang chờ bổ sung','backColor2':row?.status?.name=='Chưa xử lý quá hạn','backColor3':row?.status?.name=='Đã xử lý trước hạn','backColor4':row?.status?.name=='Đã xử lý đúng hạn','backColor5':row?.status?.name=='Đã xử lý trễ hạn','backColor6':row?.status?.name=='Hủy','backColor7':row?.status?.name=='Tồn'}">
+
+                                    {{row?.status?.name}}
+                                </p>
+                                <p *ngIf="!row?.status?.name" class="not-found-content mb-1">
+                                    <i>{{'global_no-infor' |
+                                        translate}}</i>
+                                </p>
+                            </td>
+                            <td class="pl-3 text-center">
+                                <p *ngIf="row?.document?.paymentStatus?.name"
+                                    [ngClass]="{'backColor0': row?.document?.paymentStatus?.name=='Đã thanh toán','backColor5':row?.document?.paymentStatus?.name=='Chưa thanh toán'}">
+                                    {{row?.document?.paymentStatus?.name}}
+                                </p>
+                                <p *ngIf="!row?.document?.paymentStatus?.name" class="not-found-content mb-1">
+                                    <i>{{'global_no-infor' |
+                                        translate}}</i>
+                                </p>
+                            </td>
+                            <td class="pl-3 text-center">
+                                <p>
+                                    chưa có
+
+                                </p>
+
+                            </td>
+                            <td class="pl-3 text-center" *ngIf="currentTab=='assigned'&& assignee!=''">
+                                <p *ngIf="row?.assignee?.firstName || row?.assignee?.lastName">
+                                    {{row?.assignee?.firstName}} {{row?.assignee?.lastName}}
+                                </p>
+                                <p *ngIf="!row?.assignee?.firstName && !row?.assignee?.lastName"
+                                    class="not-found-content mb-1">
+                                    <i>{{'global_no-infor' |
+                                        translate}}</i>
+                                </p>
+                            </td>
+
+
+                            <td class="pl-3 text-center">
+                                <div class="iconwrap">
+                                    <button class="btn btn-action" title="{{'global_detail' | translate}}"
+                                        (click)="detail(row?.document?.id)"><span
+                                            class="mdi mdi-eye text-success"></span></button>
+                                    <div *ngFor="let item of row?.nextProcStepLinks">
+                                        <button class="btn btn-action" (click)="actionDoc(row?.document?.id,item)"
+                                            *ngIf="currentTab=='unassigned' && row?.nextProcStepLinks"
+                                            title="{{item?.name}}">
+                                            <span class="{{item?.styleUI?.icon}}"
+                                                [style.color]="item?.styleUI?.backgroundColor"></span></button>
+
+                                    </div>
+                                </div>
+
+
+
+
+                                <!-- </div> -->
+                                <!-- <div *ngIf="currentTab=='unassigned' && row?.nextProcStepLinks">
+                                            <div *ngFor="let item of row?.nextProcStepLinks">
+                                                <button class="btn btn-primary header-btn btnTable" (click)="actionDoc(row?.document?.id,item)">
+                                                    {{item?.name}}</button>
+                                                    
+                                            </div>
+                                        </div> -->
+
+                                <!-- <button *ngIf="currentTab=='unassigned'" class="btn btn-action"
+                                            title="{{'document_return' | translate}}" (click)="returnDoc(row)"><span
+                                                class="mdi mdi-arrow-left-drop-circle text-alert"></span></button> -->
+                                <!-- <button *ngIf="currentTab=='unassigned'" class="btn btn-action"
+                                            title="{{'document_assign' | translate}}" (click)="assignDoc(row)"><span
+                                                class="mdi mdi-arrow-right-drop-circle text-primary"></span></button> -->
+
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </perfect-scrollbar>
+            <div class="mt-2" *ngIf="totalDocs == 0">
+                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+            </div>
+            <!-- </div> -->
+        </div>
+        <div class="card-footer">
+            <div class="mt-2" *ngIf="totalDocs > 0">
+                <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
+                    [collectionSize]="totalDocs" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                    aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                </ngb-pagination>
+            </div>
+        </div>
+    </div>
+</div>
+<modal-assign (onClick)="saveAssign($event)"></modal-assign>

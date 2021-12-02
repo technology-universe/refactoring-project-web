@@ -21,28 +21,28 @@ export class LegalDocService {
         this.userId = CacheAll.getCookie(CacheConst.USER_ID);
     }
 
-    listLegalDocs(sortBy: string, sortOrder: string, searchKey: string) {
+    listLegalDocs(sortBy: string, sortOrder: string, searchKey: string, urlJoint: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.mainApiUrl.concat(Constant.LEGALDOC_LIST)
+        const url = this.mainApiUrl.concat(Constant.LEGALDOC_LIST).concat(urlJoint)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
         return this.http.get(url, { headers: headers });
     }
 
-    listPagingLegalDocs(page: number, sortOrder: string, sortBy: string, searchKey: string) {
+    listPagingLegalDocs(page: number, sortBy: string, sortOrder: string, searchKey: string, urlJoint: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.mainApiUrl.concat(Constant.LEGALDOC_LIST_PAGING)
+        const url = this.mainApiUrl.concat(Constant.LEGALDOC_LIST_PAGING).concat(urlJoint)
             .replace("{page}", "" + page)
-            .replace("{sort}", sortOrder)
+            .replace("{sortOrder}", sortOrder)
             .replace("{sortBy}", sortBy)
             .replace("{searchKey}", searchKey)
         return this.http.get(url, { headers: headers });
@@ -137,5 +137,35 @@ export class LegalDocService {
         const url = this.mainApiUrl.concat(Constant.LEGALDOC_ADMSTRPROCED_DELETE_LEGAL_DOC)
             .replace("legalDocId", legalDocId)
         return this.http.delete(url, { headers: headers });
+    }
+
+    objType_list_by_objClass(objClass: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.mainApiUrl.concat(Constant.OBJ_TYPE_OBJ_CLASS).replace("{objClass}", objClass);
+        return this.http.get(url, { headers: headers });
+    }
+
+    checkQueryParamFromApi(data) {
+        var url = "";
+        if (data.documentScope != '' && data.documentScope != undefined) {
+            url = `&documentScope=${data.documentScope}`;
+        }
+        if (data.legalDocType != "") {
+            url = url + `&legalDocTypeId=${data.legalDocType}`;
+        }
+        if (data.docFormType != "") {
+            url = url + `&docFormTypeCode=${data.docFormType}`;
+        }
+        if (data.promulgateAgency != "") {
+            url = url + `&promulgateAgencyId=${data.promulgateAgency}`;
+        }
+        if (data.admstrProcedSector != "") {
+            url = url + `&admstrProcedSectorId=${data.admstrProcedSector}`;
+        }
+        return url
     }
 }

@@ -116,7 +116,8 @@ export class CreateComponent implements OnInit {
   }
   
   back(){
-    this.routerService.navigate([`data-management/extended/${this.extendedCode}`], {queryParams: {}});
+    // this.routerService.navigate([`data-management/extended/${this.extendedCode}`], {queryParams: {}});
+    this.basicService.backToPreviousPage(`data-management/extended/${this.extendedCode}`);
   }
   //#region baseEnt
 
@@ -159,6 +160,10 @@ export class CreateComponent implements OnInit {
 
   filterNotInputFields() {
     this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreatePage, this.currentObjFields, this._notShowingEditorFields);
+  }
+
+  checkFirstInputKey(key: string){
+    return AutoFormProcess.checkFirstInputKey(key, this._returnData);
   }
   //#endregion
 

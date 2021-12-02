@@ -12,7 +12,10 @@ import { SearchBoxDocumentComponent } from './reused/search-box/search-box.compo
 import { StatusDocumentComponent } from './reused/status-document/status-document.component';
 import { NgxGraphModule } from '@swimlane/ngx-graph';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
-import { FormatDatePipe } from './shared/services/format-date.pipe';
+import { FormatDatePipe, LimitText35 } from './shared/services/format-date.pipe';
+import { ModalAssignComponent } from './reused/modal-assign/modal-assign.component';
+import { TableBusinessProcessComponent } from './reused/table-business-process/table-business-process.component';
+import { SelectboxWSearchForDocComponent } from './reused/selectbox-w-search/selectbox-w-search.component';
 
 @NgModule({
   declarations: [MajorHandlingComponent, 
@@ -23,6 +26,11 @@ import { FormatDatePipe } from './shared/services/format-date.pipe';
     SearchBoxDocumentComponent,
     StatusDocumentComponent,
     FormatDatePipe,
+    ModalAssignComponent,
+    TableBusinessProcessComponent,
+    LimitText35,
+    SelectboxWSearchForDocComponent
+
   ],
   imports: [
     CommonModule,
@@ -39,7 +47,11 @@ import { FormatDatePipe } from './shared/services/format-date.pipe';
     GraphDocComponent,
     SearchBoxDocumentComponent,
     StatusDocumentComponent,
-    FormatDatePipe
+    FormatDatePipe,
+    LimitText35,
+    ModalAssignComponent,
+    TableBusinessProcessComponent,
+    // SelectboxWSearchForDocComponent
   ]
 })
 export class MajorHandlingModule { }

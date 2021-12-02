@@ -1,5 +1,5 @@
 <div class="row">
-    <div class="col-lg-5 col-md-5 padRow">
+    <div class="col-lg-6 col-md-6 padRow">
         <h4 class="">{{'infomation-document' | translate}}</h4>
         <form class="form" [formGroup]='actionFormGroup'>
             <div class="row ">
@@ -13,7 +13,7 @@
             <div class="row ">
                 <label for="fullName" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'full-name' |
                     translate}}</label>
-                <div class="col-lg-7 col-md-7 boxInput">
+                <div class="col-lg-7 col-md-7 boxInput" placement="bottom" ngbTooltip="{{actionFormGroup.controls.fullName.value}}">
                     <input type="text" class="form-control form-control-lg" id="fullName" formControlName="fullName"
                         placeholder="{{'global_no-infor' | translate}}">
                 </div>
@@ -22,9 +22,9 @@
                 <label for="organization"
                     class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'name-organization-unit' |
                     translate}}</label>
-                <div class="col-lg-7 col-md-7 boxInput">
+                <div class="col-lg-7 col-md-7 boxInput" placement="bottom" ngbTooltip="{{actionFormGroup.controls.organization.value}}">
                     <input type="text" class="form-control form-control-lg" id="organization"
-                        formControlName="organization" placeholder="{{'global_no-infor' | translate}}">
+                        formControlName="organization" placeholder="{{'global_no-infor' | translate}}" >
                 </div>
             </div>
             <div class="row ">
@@ -40,7 +40,7 @@
                 <label for="address" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'registered-address' |
                     translate}}
                 </label>
-                <div class="col-lg-7 col-md-7 boxInput">
+                <div class="col-lg-7 col-md-7 boxInput" placement="bottom" ngbTooltip="{{actionFormGroup.controls.address.value}}">
                     <input type="text" class="form-control form-control-lg" id="address" formControlName="address"
                         placeholder="{{'global_no-infor' | translate}}">
                 </div>
@@ -93,40 +93,61 @@
         </form>
 
     </div>
-    <div class="col-lg-7 col-md-7 padRow">
+    <div class="col-lg-6 col-md-6 padRow">
         <h4 class="">{{'document-processing-process-status' | translate}}</h4>
-        <div class="stepHeader">
-            <div class="step" *ngFor="let item of listBaseStepCode; let i = index">
-                <div class="verticalLine">
-                </div>
-                <div class="infoproces">
-                    <div class="row">
-                        <div class="bullet">
+        <perfect-scrollbar [config]="scrollbarConfig" class="heightscroll">
+            <div class="stepHeader">
+                <div class="step" *ngFor="let item of listStepDocLog; let i = index">
+                    <div class="verticalLine">
+                    </div>
+                    <div class="infoproces">
+                        <div class="headbullet">
+                            <div class="bullet">
+                            </div>
+                            <div class="step-title">
+                                {{item?.currProcStep?.name}}
+                            </div>
+                            <div class="status ml-auto">
+                                <p
+                                    [ngClass]="{'backColor0': item?.status?.name=='Đang xử lý' || item?.status?.name=='Đã thanh toán','backColor1':item?.status?.name=='Đang chờ bổ sung','backColor2':item?.status?.name=='Chưa xử lý quá hạn','backColor3':item?.status?.name=='Đã xử lý trước hạn','backColor4':item?.status?.name=='Đã xử lý đúng hạn','backColor5':item?.status?.name=='Đã xử lý trễ hạn' || item?.status?.name=='Chưa thanh toán','backColor6':item?.status?.name=='Hủy','backColor7': item?.status?.name=='Tồn'}">
+                                    {{item?.status?.name}}</p>
+                            </div>
                         </div>
-                        <div class="step-title">
-                            {{item.name}}
-                        </div>
-                        <div class="status ml-auto" >
-                            <p *ngIf="indexStep == item.seqNum" [ngClass]="{'backColor0': documentDetail?.status.name=='Đang xử lý' || documentDetail?.status.name=='Đã thanh toán','backColor1':documentDetail?.status.name=='Đang chờ bổ sung','backColor2':documentDetail?.status.name=='Chưa xử lý quá hạn','backColor3':documentDetail?.status.name=='Đã xử lý trước hạn','backColor4':documentDetail?.status.name=='Đã xử lý đúng hạn','backColor5':documentDetail?.status.name=='Đã xử lý trễ hạn' || documentDetail?.status.name=='Chưa thanh toán','backColor6':documentDetail?.status.name=='Hủy','backColor7':documentDetail?.status.name=='Tồn'}">{{documentDetail?.status.name}}</p>
-                            <p class="backColor0" *ngIf="indexStep != item.seqNum">{{'document-processing-process-status-finish' | translate}} </p>
+                        <div class="content">
+                            <li *ngIf="!item?.assignedAt && !item?.assigner?.firstName && !item?.assignee?.firstName"
+                                class="not-found-content mb-1">
+                                <i>{{'global_no-infor' |
+                                    translate}}</i>
+                            </li>
+                            <li *ngIf="item?.assignedAt && item?.assigner?.firstName && item?.assignee?.firstName">
+                                {{item?.assignedAt | formatDate}} {{item?.assigner?.firstName}}
+                                {{item?.assigner?.lastName}} {{'document_assign_2' | translate}}
+                                {{item?.assignee?.firstName}} {{item?.assignee?.lastName}}</li>
+
+                            <li *ngIf="item?.completedAt && item?.assignee?.firstName">
+                                {{item?.completedAt | formatDate}} {{item?.assignee?.firstName}}
+                                {{item?.assignee?.lastName}} {{'document_confirm-complete' | translate}}</li>
+                            <li *ngIf="!item?.completedAt && !item?.assignee?.firstName" class="not-found-content mb-1">
+                                <i>{{'global_no-infor' |
+                                    translate}}</i>
+                            </li>
+
+
+                            <li *ngIf="item?.handlingTime">
+                                {{'document_handlingTime-proced' | translate}}
+                                {{item?.handlingTime}}h.</li>
+                            <li *ngIf="!item?.handlingTime" class="not-found-content mb-1">
+                                <i>{{'global_no-infor' |
+                                    translate}}</i>
+                            </li>
                         </div>
                     </div>
-                    <div class="content">
-                        <li>
-                            Nộp hồ sơ trực tuyến. Thủ tục có thời hạn 8h cần xử lý trước 09h30 18/11/2021.
-                        </li>
-                        <li>
-                            Phân công tự động cho Trần Thanh Nam
-                        </li>
-                        <li>
-                            Trần Thanh Nam xác nhận hoàn thành, chuyển xử lý cho Bùi Hồ Duy Thái
-                        </li>
-                    </div>
+
                 </div>
 
             </div>
+        </perfect-scrollbar>
 
-        </div>
     </div>
 </div>
 

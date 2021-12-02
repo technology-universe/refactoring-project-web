@@ -36,6 +36,7 @@ export class PlanningComponent implements OnInit {
 	modalType: string;
 
 	isLoading: boolean;
+	module: string;
 
 	constructor(private service: PlanService
 		, private timeService: TimeService
@@ -43,8 +44,15 @@ export class PlanningComponent implements OnInit {
 
 		, private router: Router
 		, public toast: ToastrService
-		, private routerService: Router
-		, public translate: TranslateService) { }
+		, public translate: TranslateService) {
+		if (this.router.url.includes('/indicators/planning')) {
+			this.module = 'planning';
+		} else if (this.router.url.includes('/indicators/value-target')) {
+			this.module = 'value-target';
+		} else {
+			this.module = 'report';
+		}
+	}
 
 	ngOnInit() {
 		this.year = (new Date()).getFullYear().toString();
@@ -101,19 +109,19 @@ export class PlanningComponent implements OnInit {
 	}
 
 	create() {
-		this.routerService.navigate(['indicators/planning/create'], { queryParams: {} });
+		this.router.navigate(['indicators/planning/create'], { queryParams: {} });
 	}
 
 	edit(id: string) {
-		this.routerService.navigate(['indicators/planning/update', id], { queryParams: {} });
+		this.router.navigate(['indicators/planning/update', id], { queryParams: {} });
 	}
 
 	addData(id: string) {
-		this.routerService.navigate(['indicators/planning/add-data', id], { queryParams: {} });
+		this.router.navigate(['indicators/planning/add-data', id], { queryParams: {} });
 	}
 
 	addTime(id: string) {
-		this.routerService.navigate(['indicators/planning/time', id], { queryParams: { Module: "planning" } });
+		this.router.navigate(['indicators/' + this.module + '/time', id], { queryParams: {} });
 	}
 
 	delete(id: string) {

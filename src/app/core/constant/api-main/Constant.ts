@@ -95,16 +95,16 @@ export const Constant = {
 
     //LEGALDOC CATEGORY
     LEGALDOC_LIST: "LegalDoc?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
-    LEGALDOC_LIST_PAGING: "LegalDoc/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}",
+    LEGALDOC_LIST_PAGING: "LegalDoc/listPaging?pageIndex={page}&sortOrder={sortOrder}&sortBy={sortBy}&searchKey={searchKey}",
     LEGALDOC_CRUD: 'LegalDoc/{id}',
     LEGALDOC_ADMSTRPROCED_CRUD: "LegalDocAdmstrproced/{id}",
     LEGALDOC_ADMSTRPROCED_LIST: "LegalDocAdmstrproced?legalDocId={legalDocId}",
     LEGALDOC_ADMSTRPROCED_DELETE_LEGAL_DOC: "LegalDocAdmstrproced/legalDoc/{legalDocId}",
 
     //LEGALDOC CATEGORY
-    PROMUGATE_AGENCY_LIST: "PromugateAgency?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
-    PROMUGATE_AGENCY_LIST_PAGING: "PromugateAgency/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}",
-    PROMUGATE_AGENCY_CRUD: 'PromugateAgency/{id}',
+    PROMULGATE_AGENCY_LIST: "PromulgateAgency?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PROMULGATE_AGENCY_LIST_PAGING: "PromulgateAgency/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}",
+    PROMULGATE_AGENCY_CRUD: 'PromulgateAgency/{id}',
 
     // PRODUCT SECTOR CATEGORY
     PRODUCTSECTOR_LIST: "ProductSector",
@@ -328,6 +328,7 @@ export const Constant = {
     ATTACHED_FILE_GET_LIST: "AttachedFileType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ATTACHED_FILE_GET_BY_ID: "AttachedFileType/{id}",
     ATTACHED_FILE_LIST_PAGING: "AttachedFileType/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
+    ATTACHED_FILE_CRUD: "AttachedFileType/{id}",
 
     // FILE STATUS
     FILE_STATUS_GET_LIST: "FileStatus?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -513,13 +514,13 @@ export const Constant = {
     INDICATOR_ICON_DOWNLOAD: "IndicatorIconFile/download/{id}",
 
     INDICATOR_VALUETARGET_DETAIL: 'IndicatorValueTarget/{id}',
+    INDICATOR_VALUETARGET_SEARCH: "IndicatorValueTarget?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planId={planId}&targetId={targetId}&planTargetId={planTargetId}&timeId={timeId}&timeId={timeId}",
     INDICATOR_VALUETARGET_CREATE: 'IndicatorValueTarget',
     INDICATOR_VALUETARGET_UPDATE: 'IndicatorValueTarget/{id}',
     INDICATOR_VALUETARGET_DELETE: "IndicatorValueTarget/{id}",
     INDICATOR_VALUETARGET_DELETERANGE: "IndicatorValueTarget/DeleteRange?planId={planId}&timeId={timeId}",
     INDICATOR_VALUETARGET_GETTIMELIST: "IndicatorValueTarget/TimeList?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}",
     INDICATOR_VALUETARGET_GETTARGETLIST: "IndicatorValueTarget/TargetList?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}&timeId={timeId}",
-    INDICATOR_VALUETARGET_EXPORTTARGETLIST: "IndicatorValueTarget/TargetListExportExcel?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}&timeId={timeId}",
     INDICATOR_VALUETARGET_EXPORTREPORT: "IndicatorValueTarget/ExportReport?planId={planId}&timeId={timeId}",
     INDICATOR_VALUETARGET_EXPORTREPORTFULL: "IndicatorValueTarget/ExportReportFull?planId={planId}&timeId={timeId}",
 
@@ -531,7 +532,7 @@ export const Constant = {
     STAGE_DETAIL: "Stage/{id}",
 
     // ITP INDUSTRIAL CLUSTER DETAIL
-    ITP_IND_CLT_DET_LIST: 'ITPIndustrialClusterDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_IND_CLT_DET_LIST: 'ITPIndustrialClusterDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningCode={planningCode}&planningType={planningType}',
     ITP_IND_CLT_DET_SEARCH: "ITPIndustrialClusterDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_IND_CLT_DET_DETAIL: 'ITPIndustrialClusterDetail/{id}',
     ITP_IND_CLT_DET_CREATE: "ITPIndustrialClusterDetail",
@@ -539,7 +540,7 @@ export const Constant = {
     ITP_IND_CLT_DET_DELETE: "ITPIndustrialClusterDetail/{id}",
 
     // ITP PARK DETAIL
-    ITP_IND_PARK_DET_LIST: 'ITPIndustrialParkDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_IND_PARK_DET_LIST: 'ITPIndustrialParkDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningCode={planningCode}&planningType={planningType}',
     ITP_IND_PARK_DET_SEARCH: "ITPIndustrialParkDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_IND_PARK_DET_DETAIL: 'ITPIndustrialParkDetail/{id}',
     ITP_IND_PARK_DET_CREATE: "ITPIndustrialParkDetail",
@@ -577,7 +578,7 @@ export const Constant = {
     ITP_SUPERMARKET_UPDATE: "ITPSuperMarket/{id}",
     ITP_SUPERMARKET_DELETE: "ITPSuperMarket/{id}",
     // ITP Supermarket DETAIL
-    ITP_SUPERMARKET_DET_LIST: 'ITPSuperMarketDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_SUPERMARKET_DET_LIST: 'ITPSuperMarketDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningCode={planningCode}&planningType={planningType}',
     ITP_SUPERMARKET_DET_SEARCH: "ITPSuperMarketDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_SUPERMARKET_DET_DETAIL: 'ITPSuperMarketDetail/{id}',
     ITP_SUPERMARKET_DET_CREATE: "ITPSuperMarketDetail",
@@ -592,14 +593,14 @@ export const Constant = {
     ITP_TRADE_SECTOR_DELETE: "ITPTradeSector/{id}",
 
     // ITP TRADE SECTOR DETAIL
-    ITP_TRADE_SECTOR_DET_LIST: "ITPTradeSectorDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_TRADE_SECTOR_DET_LIST: "ITPTradeSectorDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningCode={planningCode}&planningType={planningType}",
     ITP_TRADE_SECTOR_DET_DETAIL: 'ITPTradeSectorDetail/{id}',
     ITP_TRADE_SECTOR_DET_CREATE: "ITPTradeSectorDetail",
     ITP_TRADE_SECTOR_DET_UPDATE: "ITPTradeSectorDetail/{id}",
     ITP_TRADE_SECTOR_DET_DELETE: "ITPTradeSectorDetail/{id}",
     
     // ITP MALL
-    ITP_MALL_DET_LIST: 'ITPMallDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_MALL_DET_LIST: 'ITPMallDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningCode={planningCode}&planningType={planningType}',
     ITP_MALL_DET_DETAIL: 'ITPMallDetail/{id}',
     ITP_MALL_DET_CREATE: "ITPMallDetail",
     ITP_MALL_DET_UPDATE: "ITPMallDetail/{id}",
@@ -612,7 +613,7 @@ export const Constant = {
     ITP_BUSINESS_LPG_UPDATE: "ITPBusinessLPG/{id}",
     ITP_BUSINESS_LPG_DELETE: "ITPBusinessLPG/{id}",
     // ITP LPG DETAIL
-    ITP_BUSINESS_LPG_DET_LIST: 'ITPBusinessLPGDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_BUSINESS_LPG_DET_LIST: 'ITPBusinessLPGDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningCode={planningCode}&planningType={planningType}',
     ITP_BUSINESS_LPG_DET_DETAIL: 'ITPBusinessLPGDetail/{id}',
     ITP_BUSINESS_LPG_DET_CREATE: "ITPBusinessLPGDetail",
     ITP_BUSINESS_LPG_DET_UPDATE: "ITPBusinessLPGDetail/{id}",
@@ -625,7 +626,7 @@ export const Constant = {
     ITP_PETROL_UPDATE: "ITPPetrol/{id}",
     ITP_PETROL_DELETE: "ITPPetrol/{id}",
     // ITP Petrol Detail
-    ITP_PETROL_DET_LIST: 'ITPPetrolDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_PETROL_DET_LIST: 'ITPPetrolDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningCode={planningCode}&planningType={planningType}',
     ITP_PETROL_DET_DETAIL: 'ITPPetrolDetail/{id}',
     ITP_PETROL_DET_CREATE: "ITPPetrolDetail",
     ITP_PETROL_DET_UPDATE: "ITPPetrolDetail/{id}",
@@ -646,7 +647,7 @@ export const Constant = {
     ITP_ELECTRICITY_ENERGY_DELETE: "ITPElectricityEnergy/{id}",
 
     // ITP Electricity Energy Detail
-    ITP_ELECTRICITY_ENERGY_DET_LIST: 'ITPElectricityEnergyDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_ELECTRICITY_ENERGY_DET_LIST: 'ITPElectricityEnergyDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningCode={planningCode}&planningType={planningType}',
     ITP_ELECTRICITY_ENERGY_DET_SEARCH: "ITPElectricityEnergyDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_ELECTRICITY_ENERGY_DET_DETAIL: 'ITPElectricityEnergyDetail/{id}',
     ITP_ELECTRICITY_ENERGY_DET_CREATE: "ITPElectricityEnergyDetail",
@@ -661,7 +662,7 @@ export const Constant = {
     ITP_LOGISTIC_DELETE: "ITPLogistic/{id}",
 
     // ITP Logistic Detail
-    ITP_LOGISTIC_DET_LIST: 'ITPLogisticDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_LOGISTIC_DET_LIST: 'ITPLogisticDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningCode={planningCode}&planningType={planningType}',
     ITP_LOGISTIC_DET_SEARCH: "ITPLogisticDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_LOGISTIC_DET_DETAIL: 'ITPLogisticDetail/{id}',
     ITP_LOGISTIC_DET_CREATE: "ITPLogisticDetail",
@@ -676,7 +677,7 @@ export const Constant = {
     ITP_FOOD_DELETE: "ITPFood/{id}",
 
     // ITP Food Detail
-    ITP_FOOD_DET_LIST: 'ITPFoodDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_FOOD_DET_LIST: 'ITPFoodDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningCode={planningCode}&planningType={planningType}',
     ITP_FOOD_DET_SEARCH: "ITPFoodDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_FOOD_DET_DETAIL: 'ITPFoodDetail/{id}',
     ITP_FOOD_DET_CREATE: "ITPFoodDetail",
@@ -691,7 +692,7 @@ export const Constant = {
     ITP_MINING_MINERAL_DELETE: "ITPMiningMineral/{id}",
 
     // ITP Mining Mieral Detail
-    ITP_MINING_MINERAL_DET_LIST: 'ITPMiningMineralDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_MINING_MINERAL_DET_LIST: 'ITPMiningMineralDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningCode={planningCode}&planningType={planningType}',
     ITP_MINING_MINERAL_DET_SEARCH: "ITPMiningMineralDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_MINING_MINERAL_DET_DETAIL: 'ITPMiningMineralDetail/{id}',
     ITP_MINING_MINERAL_DET_CREATE: "ITPMiningMineralDetail",
@@ -706,7 +707,7 @@ export const Constant = {
     ITP_CHEMISTRY_EXPLOSIVE_DELETE: "ITPChemistryExplosive/{id}",
 
     // ITP Chemistry Explosive Detail
-    ITP_CHEMISTRY_EXPLOSIVE_DET_LIST: 'ITPChemistryExplosiveDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_CHEMISTRY_EXPLOSIVE_DET_LIST: 'ITPChemistryExplosiveDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningCode={planningCode}&planningType={planningType}',
     ITP_CHEMISTRY_EXPLOSIVE_DET_SEARCH: "ITPChemistryExplosiveDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_CHEMISTRY_EXPLOSIVE_DET_DETAIL: 'ITPChemistryExplosiveDetail/{id}',
     ITP_CHEMISTRY_EXPLOSIVE_DET_CREATE: "ITPChemistryExplosiveDetail",
@@ -721,7 +722,7 @@ export const Constant = {
     ITP_MECH_METAL_DELETE: "ITPMechMetal/{id}",
 
     // ITP Logistic Detail
-    ITP_MECH_METAL_DET_LIST: 'ITPMechMetalDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_MECH_METAL_DET_LIST: 'ITPMechMetalDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningCode={planningCode}&planningType={planningType}',
     ITP_MECH_METAL_DET_SEARCH: "ITPMechMetalDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_MECH_METAL_DET_DETAIL: 'ITPMechMetalDetail/{id}',
     ITP_MECH_METAL_DET_CREATE: "ITPMechMetalDetail",

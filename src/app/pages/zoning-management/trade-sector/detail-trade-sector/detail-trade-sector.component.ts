@@ -134,7 +134,7 @@ export class DetailTradeSectorComponent implements OnInit {
     // else if (type == 'CHO_NANGCAP') {
     //   this._tradeSectorComponent.numOftradeSector = this.tradeSector.numOfUpgMark
     // }
-    // else if (type == 'CHO_DUAKHOIQH') {
+    // else if (type == 'CHO_RAKHOIQUYHOACH') {
     //   this._tradeSectorComponent.numOftradeSector = this.tradeSector.numOfMarkCanPln
     // }
     // else { }

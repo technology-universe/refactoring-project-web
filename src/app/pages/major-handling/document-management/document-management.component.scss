@@ -34,11 +34,6 @@ table.table thead th {
         background-color: #b9afb0;
     }
 }
-th.hiden,
-td.hiden {
-    display: none;
-    width: 0 !important;
-}
 @for $i from 0 through 7 {
     .backColor#{$i} {
         color: #fff;
@@ -52,6 +47,12 @@ td.hiden {
         display: inline-block;
     }
 }
+th.hiden,
+td.hiden {
+    display: none;
+    width: 0 !important;
+}
+
 table.table thead.table-light {
     color: #fff;
     border-color: #eff2f7;

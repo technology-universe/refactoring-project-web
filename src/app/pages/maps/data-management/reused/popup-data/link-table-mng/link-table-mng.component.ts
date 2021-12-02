@@ -13,6 +13,8 @@ import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@core/services/auth/auth.service';
 import { CreateComponent } from './create/create.component';
 import { MapModalComponent } from './map-modal/map-modal.component';
+import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
+import { PermissionType } from '@core/services/permission/enums/permission.enum';
 
 @Component({
   selector: 'link-table-mng',
@@ -56,16 +58,20 @@ export class LinkTableMngComponent implements OnInit {
   isShowLoading: boolean = false;
   isShowMap: boolean = false;
 
+  _permissionCreateType: PermissionType = PermissionType.create;
+  _permissionUpdateType: PermissionType = PermissionType.update;
+  _permissionDeleteType: PermissionType = PermissionType.delete;
+
   constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
-    private authService: AuthService, private mapService: MapService) { }
+    private authService: AuthService, private mapService: MapService, private userPermService: UserPermissionService) { }
 
   ngOnInit(): void {
     if (!this.centerPage) this.centerPage = false;
     if (!this.size) this.size = 'lg'; //size: sm, md, lg
   }
 
-  clickLink(){
-    // this.onClick.emit(this.confirmData);
+  checkPermission(objClass: LayerListModel, type: PermissionType){
+    return this.userPermService.checkPermission(objClass, type)
   }
 
   open(data: ChildTableModel, parentData: any, parentLayer: LayerListModel) {

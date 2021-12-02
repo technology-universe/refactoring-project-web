@@ -1,6 +1,7 @@
 <perfect-scrollbar [config]="scrollbarConfig" class="scroll">
-    <div style="width: 200%; height:100%; padding-top: 20px;">
-        <ngx-graph class="chart-container" [links]="hierarchialGraph.links" [nodes]="hierarchialGraph.nodes" [legend]="false" [curve]="curve" [draggingEnabled]=false [panningEnabled]=true [enableZoom]=false [showMiniMap]=false [view]="undefined"  [autoCenter]="false" >
+    <div style="width: 100%; height:400px; padding-top: 20px;">
+        <ngx-graph class="chart-container" [links]="hierarchialGraph.links" [nodes]="hierarchialGraph.nodes"
+            [legend]="false" [draggingEnabled]=false [panningEnabled]=true [enableZoom]=false [showMiniMap]=false [view]="undefined" [curve]="curve"  [autoCenter]=true >
 
             <ng-template #defsTemplate>
                 <svg:marker id="arrow" viewBox="0 -5 10 10" refX="8" refY="0" markerWidth="4" markerHeight="4"
@@ -9,21 +10,24 @@
                 </svg:marker>
             </ng-template>
 
-            <ng-template #clusterTemplate let-cluster>
+            <!-- <ng-template #clusterTemplate let-cluster>
                 <svg:g class="node cluster">
                     <svg:rect rx="1" ry="20" [attr.width]="cluster.dimension.width"
                         [attr.height]="cluster.dimension.height" [attr.fill]="cluster.data.color" />
                 </svg:g>
-            </ng-template>
+            </ng-template> -->
 
             <ng-template #nodeTemplate let-node>
 
                 <svg:g (click)="onNodeClick($event)" class="node">
-
-                    <svg:rect [attr.width]="node.dimension.width" [attr.height]="node.dimension.height"
-                          rx="8" ry="8" class="test1 shadow" [ngClass]="node.active==true ? 'test':''" />
+                    <!-- [ngClass]="{'current':node.active=='current' ,'nodego':node.active=='go','nodeback':node.active=='back','complete': idx > node.seqNum}" -->
+                    <svg:rect [attr.width]="node.dimension.width" [attr.height]="node.dimension.height" rx="8" ry="8"
+                        class="shadow1 shadow "
+                        [ngClass]="{'notcomplete':node.active!='current','complete': idx > node.seqNum,'current':node.active=='current'}" />
                     <svg:text alignment-baseline="central">
-                        <svg:tspan x="10" dy="1.2em" *ngFor="let line of node.label" [ngClass]="node.active==true ? 'textColor':''">
+                        <!-- [ngClass]="node.active != '' || idx > node.seqNum ? 'textColor':''" -->
+                        <svg:tspan  x="10" dy="1.2em" *ngFor="let line of node.label"
+                            [ngClass]="{'textnotcomplete':node.active!='current', 'textcomplete': idx > node.seqNum,'textcurrent':node.active=='current'  }" >
                             {{line}}
                         </svg:tspan>
                     </svg:text>
@@ -31,17 +35,14 @@
             </ng-template>
 
             <ng-template #linkTemplate let-link>
-                <svg:g class="edge" >
-                    <svg:path  class="line" stroke-width="2"  marker-end="url(#arrow)" marker-start="url(#EndMarker)"></svg:path>
-                    <!-- <svg:text alignment-baseline="central">
-                        <svg:tspan x="10" dy="1.2em" *ngFor="let line of link.label">
-                            {{line}}
-                        </svg:tspan>
-                    </svg:text> -->
-                    <!-- link.dominantBaseline -->
-                    <svg:text  class="edge-label" text-anchor="middle" >
-                        <textPath  class="text-path" [attr.href]="'#' + link.id"
-                            [style.dominant-baseline]="link.dominantBaseline"  startOffset="50%"  >
+                <svg:g class="edge">
+                    <!-- [ngClass]="{'linkgo':link.active== 'go', 'linkback': link.active== 'back'}" -->
+                    <svg:path class="line" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#EndMarker)">
+                    </svg:path>
+                    <svg:text class="edge-label" text-anchor="middle">
+                        <!-- [ngClass]="{'linklabelgo':link.active== 'go', 'linklabelback': link.active== 'back'}" -->
+                        <textPath class="text-path" [attr.href]="'#' + link.id"
+                            [style.dominant-baseline]="link.dominantBaseline" startOffset="50%">
 
                             {{link.label}}
                         </textPath>

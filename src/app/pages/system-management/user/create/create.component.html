@@ -26,7 +26,7 @@
                                 <div class="row mb-3" *ngIf="isCreatePage">
                                     <label for="username" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-username' | translate}} <span style="color:red;">*</span></label>
                                     <div class="col-lg-8 col-md-6">
-                                        <input type="text" class="form-control form-control-lg" id="username" formControlName="username" placeholder="{{'user-username' | translate}}">
+                                        <input type="text" [autofocus] class="form-control form-control-lg" id="username" formControlName="username" placeholder="{{'user-username' | translate}}">
                                         <div *ngIf="username.invalid && (username.dirty || username.touched)" class="error-status">
                                             <div *ngIf="username.errors.required">
                                                 {{'validate-username_require' | translate}}
@@ -145,8 +145,9 @@
                                     <div class="col-lg-8 col-md-6">
                                         <select formControlName="gender" class="form-control custom-select edit-form" name="gender">
                                             <option value="">{{'user-select_gender' | translate}}</option> 
-                                            <option value="M">{{'user-gender_m' | translate}}</option>
-                                            <option value="F">{{'user-gender_f' | translate}}</option>                           
+                                            <option value="0">{{'global_no-infor-yet' | translate}}</option>
+                                            <option value="1">{{'user-gender_m' | translate}}</option>
+                                            <option value="2">{{'user-gender_f' | translate}}</option>                           
                                         </select> 
                                     </div>
                                 </div>

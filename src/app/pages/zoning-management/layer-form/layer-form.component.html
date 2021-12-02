@@ -34,7 +34,7 @@
                         <div class="group-right-items row">
                             <form class="app-search mr-2">
                                 <div class="position-relative">
-                                    <searchbox [id]='"searchMarket"' [value]="searchKey" (onSearch)="search($event)">
+                                    <searchbox [id]='"searchPlanning"' [value]="searchKey" (onSearch)="search($event)">
                                     </searchbox>
                                 </div>
                             </form>
@@ -59,7 +59,7 @@
                                         <td *ngFor="let data of listDataShow" class="text-center">{{item[data]}}</td>
                                         <td class="text-center">
                                             <button class="btn btn-action" title="{{'global_view-detail' | translate}}"
-                                                (click)="openDetailComponent(item.id)">
+                                                (click)="openDetailComponent(item)">
                                                 <span class="mdi mdi-eye text-success"></span>
                                             </button>
                                             <button class="btn btn-action" title="{{'global_edit' | translate}}"

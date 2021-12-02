@@ -1,3 +1,5 @@
+import { RoleModel } from "@shared/models/auth.model";
+
 export class UpdateUserModel {
   appliedFields: string[];
   firstName: string;
@@ -7,7 +9,9 @@ export class UpdateUserModel {
   phone: string;
   address: string;
   birthday: string;
-  gender: string;
+  gender: {
+    code: string;
+  };
   secondPhone: string;
 }
 
