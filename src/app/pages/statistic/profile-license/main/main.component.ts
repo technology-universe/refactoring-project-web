@@ -393,7 +393,7 @@ export class MainComponent implements OnInit {
     if (this.typeLicense == 'GP') {
       this.title = this.title + ' giấy phép';
     }
-    if (this.selectionDepartmantName != null) {
+    if (this.selectionDepartmantName != null && this.selectionDepartmantName != '--- Chọn phòng ban ---') {
       this.title = this.title + ' thuộc ' + this.selectionDepartmantName.toLowerCase();
       this.checkTitleTime();
     }
