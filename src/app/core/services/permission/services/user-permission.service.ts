@@ -187,6 +187,7 @@ export class UserPermissionService {
     });
     
     const url = this.mainApiUrl.concat(Constant.GET_BP_PERMISSON).replace("{userId}", this.userId);
+
     return this.http.get(url, {headers: headers});
   }
 
@@ -200,7 +201,17 @@ export class UserPermissionService {
     return this.http.get(url, {headers: headers});
   }
 
-  getListPagingUserPBPermission(userId: string, page: number, sort: string, sortBy:string, searchKey: string) {
+  getUserPBPermissionByBaseStepId(baseStepId: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.mainApiUrl.concat(Constant.GET_BP_PERMISSON_BY_BASE_STEP).replace("{baseStepId}", baseStepId);
+    return this.http.get(url, {headers: headers});
+  }
+
+  getListPagingUserPBPermission(userId: string, baseStepId: string, page: number, sort: string, sortBy:string, searchKey: string) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
@@ -213,6 +224,8 @@ export class UserPermissionService {
                                         .replace("{searchKey}", searchKey);    
     if (userId) url = url.replace("{userId}", userId);
     else url = url.replace("&userId={userId}", "");
+    if (baseStepId) url = url.replace("{baseStepId}", baseStepId);
+    else url = url.replace("&baseStepId={baseStepId}", "");
 
     return this.http.get(url, {headers: headers});
   }
