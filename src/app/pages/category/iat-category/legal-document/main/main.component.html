@@ -7,22 +7,17 @@
                         <searchbox [id]='"searchLegalDoc"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </div>
                 </form>
-                <button class="btn btn-primary btnHeader" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                <button class="btn btn-success" (click)="showOrHidden =!showOrHidden">
+                    <span class="mdi mdi-magnify"></span> {{'category-advance-search' | translate}}</button>
+                <button class="btn btn-primary btnHeader"
+                    *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><i
+                        class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
             </div>
         </div>
     </div>
 
-    <div class="row">
-        <div class="col-12">
-            <div class="row">
-                <label for="selectedScope" class="p-2 pr-3 font-weight-bold">{{'category-legal-document-scope' | translate}}</label>
-                <select id="selectedScope" class="form-control custom-select" style="width: 35%" [(ngModel)]="scope"
-                    (change)="loadData()">
-                    <option value="" selected>{{'global_all' | translate}}</option>
-                    <option *ngFor="let item of listDocumentScope" [value]="item.code">{{item.name}}</option>
-                </select>
-            </div>
-        </div>
+    <div *ngIf="showOrHidden" @enterExitRight>
+        <legal-doc-search-box (submitDataOut)="submitSearch($event)"></legal-doc-search-box>
     </div>
 
     <div class="row">
@@ -31,26 +26,31 @@
                 <table class="table table-hover">
                     <thead class="table-light">
                         <tr>
-                            <th class="text-center" style="width: 15%">{{'category-legal-document-code' | translate}}</th>
-                            <th class="text-center" style="width: 15%">{{'category-legal-document-promugate-date' | translate}}</th>
+                            <th class="text-center" style="width: 15%">{{'category-legal-document-code' | translate}}
+                            </th>
+                            <th class="text-center" style="width: 15%">{{'category-legal-document-promugate-date' |
+                                translate}}</th>
                             <th class="text-center">{{'category-legal-document-abstract' | translate}}</th>
                             <th class="text-center" style="width: 13%">{{'global_action' | translate}}</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr
-                            *ngFor="let doc of listLegalDocs | slice: (page-1) * pageSize : page * pageSize">
+                        <tr *ngFor="let doc of listLegalDocs">
                             <td style="height: 45px;">{{doc.code}}</td>
-                            <td class="text-center">{{doc.promugateDate}}</td>
+                            <td class="text-center">{{doc.promulgateDate}}</td>
                             <td>{{doc.abstract}}</td>
                             <td class="text-center">
-                                <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(doc.id)"><span
-                                        class="mdi mdi-eye text-success"></span></button>
-                                <button *ngIf="checkPermission(currentObjClass, _permissionUpdateType)" class="btn btn-action" title="{{'global_edit' | translate}}" (click)="edit(doc.id)"><span
-                                        class="mdi mdi-pencil text-primary"></span></button>
-                                <button *ngIf="checkPermission(currentObjClass, _permissionDeleteType)" class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(doc.id)"><span
-                                        class="mdi mdi-delete text-danger"></span></button>
-                                <button *ngIf="doc.scope.code != 'MISSION'" class="btn btn-action" title="{{'category-legal-document-assign-admstr-proced' | translate}}" (click)="assign(doc.id)"><span
+                                <button class="btn btn-action" title="{{'global_detail' | translate}}"
+                                    (click)="detail(doc.id)"><span class="mdi mdi-eye text-success"></span></button>
+                                <button *ngIf="checkPermission(currentObjClass, _permissionUpdateType)"
+                                    class="btn btn-action" title="{{'global_edit' | translate}}"
+                                    (click)="edit(doc.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                <button *ngIf="checkPermission(currentObjClass, _permissionDeleteType)"
+                                    class="btn btn-action" title="{{'global_delete' | translate}}"
+                                    (click)="delete(doc.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                                <button *ngIf="doc.scope.code != 'MISSION'" class="btn btn-action"
+                                    title="{{'category-legal-document-assign-admstr-proced' | translate}}"
+                                    (click)="assign(doc.id)"><span
                                         class="mdi mdi-link-variant text-info"></span></button>
                             </td>
                         </tr>
@@ -59,13 +59,10 @@
                 <div class="mt-2" *ngIf="listLegalDocs.length == 0">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
-                <ngb-pagination [(page)]="page" 
-                    (pageChange)="changePage($event)"
-                    [pageSize]="pageSize"
-                    [collectionSize]="listLegalDocs.length" [boundaryLinks]="true"
-                    aria-label="Default pagination"
-                    class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5"
-                    [rotate]="true" [ellipses]="false"></ngb-pagination>
+                <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
+                    [collectionSize]="listLegalDocs.length" [boundaryLinks]="true" aria-label="Default pagination"
+                    class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
+                    [ellipses]="false"></ngb-pagination>
             </div>
         </div>
     </div>
