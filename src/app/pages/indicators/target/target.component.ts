@@ -109,46 +109,6 @@ export class TargetComponent implements OnInit {
 		}
 	}
 
-	json2TreeNode(jsonNode: any): TreeNode {
-		let newNode: TreeNode = {
-			leaf: jsonNode.childCount == 0,
-			data: {
-				id: jsonNode.id,
-				name: jsonNode.name,
-				description: jsonNode.description,
-				show: jsonNode.show,
-			}
-		}
-		return newNode;
-	}
-
-	loadTargets() {
-		this.loading = true;
-
-		try {
-			this.targetService.search("", "", "", "", "").subscribe(rs => {
-				let result = rs as ApiReturnModel;
-				if (result.code == 0) {
-					let treeNodes: TreeNode[] = [];
-					let targets: TargetComponent[] = result.data;
-
-					for (let target of targets) {
-						treeNodes.push(this.json2TreeNode(target));
-					}
-
-				} else {
-					this.toast.error(result.message);
-				}
-			}, error => {
-				this.toast.error(error.statusText);
-			})
-
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
-		this.loading = false;
-	}
-
 	json2TreeNodePlanTarget(jsonNode: any): TreeNode {
         let newNode: TreeNode = {
             leaf: jsonNode.childCount == 0,
@@ -187,51 +147,31 @@ export class TargetComponent implements OnInit {
         }
     }
 
-	onPageChange() {
-		//this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
-	}
-
-	onNodeExpand(event) {
-		this.loading = true;
-		const node = event.node;
-		let ParentId = node.data.id;
-
-		try {
-			this.targetService.search("", "", "", ParentId, "").subscribe(rs => {
-				let result = rs as ApiReturnModel;
-				if (result.code == 0) {
-					node.children = [];
-					let departments: TargetModel[] = result.data;
-
-					for (let department of departments) {
-						node.children.push(this.json2TreeNode(department));
-					}
-
-				} else {
-					this.toast.error(result.message);
-				}
-			}, error => {
-				this.toast.error(error.statusText);
-			})
-
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
-		this.loading = false;
-	}
-
 	closePlanTarget() {
 		this.loadPlanTarget();
+	}
+	
+	createPlanTarget(){
+        this.planTargetCreateComponent.isCreatePage = true;
+        this.planTargetCreateComponent.planTargetId = undefined;
+        this.planTargetCreateComponent.report = this.reports.find(x => x.id = this.reportId);
+
+        this.planTargetCreateComponent.resetForm();
+        this.planTargetCreateComponent.resetView();
+		this.planTargetCreateComponent.loadIcon();
+        this.planTargetCreateComponent.loadNodes();
+        this.planTargetCreateComponent.open();
 	}
 
 	editPlanTarget(id: string) {
 		this.planTargetCreateComponent.isCreatePage = false;
 		this.planTargetCreateComponent.planTargetId = id;
-		this.planTargetCreateComponent.reportId = this.reportId;
+		this.planTargetCreateComponent.report = this.reports.find(x => x.id = this.reportId);
 
 		this.planTargetCreateComponent.resetView();
-		this.planTargetCreateComponent.loadNodes();
-		this.planTargetCreateComponent.loadData();		
+		this.planTargetCreateComponent.loadIcon();
+		this.planTargetCreateComponent.loadData();
+		this.planTargetCreateComponent.loadNodes();			
 		this.planTargetCreateComponent.open();
 	}
 
@@ -262,39 +202,4 @@ export class TargetComponent implements OnInit {
         this.confirmPlanTargetDeleteModal.close();
 	}
 
-	createTarget() {
-		this.routerService.navigate(['indicators/target/create'], { queryParams: {} });
-	}
-
-	editTarget(id: string) {
-		this.routerService.navigate(['indicators/target/update', id], { queryParams: {} });
-	}
-
-	deleteTarget(id: string) {
-		this.title = "indicator-target-confirmdelete_title";
-		this.subTitle = "indicator-target-confirmdelete_subtitle";
-		this.modalType = "delete";
-		this.confirmTargetDeleteModal.open(id);
-	}
-
-	submitDeleteTarget($event) {
-		try {
-			this.targetService.delete($event).subscribe(rs => {
-				let result = rs as ApiReturnModel;
-				if (result.code == 0) {
-					this.toast.success(this.translate.instant("delete-success"));
-
-					this.loadTargets();
-				} else {
-					this.toast.error(result.message);
-				}
-			}, error => {
-				this.toast.error(error.statusText);
-			})
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
-
-		this.confirmTargetDeleteModal.close();
-	}
 }

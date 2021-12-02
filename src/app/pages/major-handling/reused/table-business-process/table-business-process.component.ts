@@ -7,7 +7,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ApiReturnModel, ChangeURLModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
-import { Row } from 'jspdf-autotable';
+import { getStyle } from 'highcharts';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { DocAssignService } from '../../business-process/doc-assign/reused/service/service-doc-assign.service';
@@ -138,10 +138,10 @@ export class TableBusinessProcessComponent implements OnInit {
           this.changeUrl();
           // as AdmstrDocModel[];
           if (data.content) this._listDocs = data.content
-          // console.log(data.content)
+          console.log(data.content)
           this.totalDocs = data.totalElements;
           // this.getData();
-
+          this.getStyle(this._listDocs);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -158,6 +158,14 @@ export class TableBusinessProcessComponent implements OnInit {
     } catch (error) {
       this.isShowLoading = false;
       this.toast.error(error.statusText);
+    }
+  }
+  getStyle(data){
+    for(let item of data){
+      let button = item.nextProcStepLinks;
+      for(let buttons of button){
+        buttons.styleUI = JSON.parse(buttons.styleUI);
+      }
     }
   }
   changeUrl() {

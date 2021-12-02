@@ -1,6 +1,4 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Validator } from '@app/core/lib/validator';
 import { ModalDismissReasons, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
@@ -30,7 +28,7 @@ export class SampleSaveModalComponent implements OnInit {
   permissionObjId: string;
   selectionYear: number = null;
   years: any[] = [];
-  constructor(public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) { 
+  constructor(public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) {
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'create';
   }
@@ -51,11 +49,11 @@ export class SampleSaveModalComponent implements OnInit {
   }
   onChangeYear($event) {
     let year = $event.target.value;
-    if(year=='null'){
+    if (year == 'null') {
       this.isDisabled = true;
       return
     }
-    else{
+    else {
       this.yearReport = year;
       this.isDisabled = false;
     }
@@ -63,7 +61,7 @@ export class SampleSaveModalComponent implements OnInit {
   }
 
 
-  clickLink(){
+  clickLink() {
     // let form = this.actionFormGroup.value;
     let data = {
       fileCode: this.fileCode,
@@ -75,12 +73,12 @@ export class SampleSaveModalComponent implements OnInit {
     this.modalReference.close();
   }
 
-  open(code,name) {
-    // this.actionFormGroup.reset();
+  open(code, name) {
+    this.isDisabled = true;
     this.fileCode = code;
     this.fileName = name;
     this.modalReference = this.modalService.open(this.modal, {
-      ariaLabelledBy: 'modal-basic-title', 
+      ariaLabelledBy: 'modal-basic-title',
       centered: false,
       size: this.size
     });
@@ -97,11 +95,11 @@ export class SampleSaveModalComponent implements OnInit {
     } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
       return 'by clicking on a backdrop';
     } else {
-      return  `with: ${reason}`;
+      return `with: ${reason}`;
     }
   }
 
-  close(){
+  close() {
     this.modalReference.close();
   }
 

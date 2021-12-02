@@ -148,7 +148,7 @@
 
                                 </td>
                                 <td class="text-center">
-                                    <p *ngIf="row?.fileURL">{{row?.fileURL}}</p>
+                                    <a href="{{row?.fileURL}}" target="_blank" rel="noopener noreferrer" *ngIf="row?.fileURL">{{row?.fileURL | limit35}}</a>
                                     <p *ngIf="!row?.fileURL" class="not-found-content mb-1">
                                         <i>{{'global_no-infor' |
                                             translate}}</i>

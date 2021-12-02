@@ -27,7 +27,11 @@ export class UserService {
         id: ""
     },
     updatedAt: "",
-    status: 1,
+    status: {
+      code: "",
+      name: "",
+      id: ""
+    },
     statusUpdAt: "",
     id: "",
     createdAt: "",
@@ -44,7 +48,11 @@ export class UserService {
     avatarUrl: "",
     phone: "",
     secondPhone: "",
-    gender: ""
+    gender: {
+      code: "",
+      name: "",
+      id: ""
+    }
   }
 
   //truyền thêm token xác thực khi gọi api ở comp
@@ -122,7 +130,9 @@ export class UserService {
       'Authorization': 'Bearer ' + this.token
     });
     let data = {
-      "newStatus": status ? 1 : 0
+      "newStatus": {
+        code: status ? "1" : "0"
+      }
     }
     const url = this.systemApiUrl.concat(Constant.SM_USER_CHANGE_STATUS).replace('{user_id}', user_id);
     return this.http.post(url, data, {headers: headers});

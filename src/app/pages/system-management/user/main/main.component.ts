@@ -6,7 +6,7 @@ import { UpdateRoleModalComponent } from '../update-role-modal/update-role-modal
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
-import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
+import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
 import { UsersModel } from '../../shared/models/user.model';
 import { Constant } from '@core/constant/AnyConstant';
@@ -21,7 +21,7 @@ export class MainComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface =  { suppressScrollX: false };
   defaultRoles: string[] = Constant.DEFAULT_ROLES;
   listUsers: UsersModel[] = [];
-  allUsers: UsersModel[] = [];
+  totalUsers: number = 0;
   isShowLoading: boolean = false;
   //pagination
   page: number;
@@ -73,24 +73,6 @@ export class MainComponent implements OnInit {
     this.basicService.replaceUrlParams(currentUrl, data);
   }
 
-  getListUsers(searchKey){
-    try {
-      this.userService.getListUsers(searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allUsers = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-        else this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-
   changePage($event) {
     this.page = $event as number;
     this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
@@ -114,8 +96,9 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.changeUrl();
-          this.getListUsers(searchKey);
-          if (result.data.content) this.listUsers = result.data.content as UsersModel[];
+          let data = result.data as ListPagingModel;
+          this.totalUsers = data.totalElements;
+          this.listUsers = data.content as UsersModel[];
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

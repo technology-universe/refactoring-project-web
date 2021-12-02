@@ -57,7 +57,7 @@ export class ModalGraphComponent implements OnInit {
     // this.actionFormGroup.reset();
     // this.node=node;
     this.data=data;
-
+    // console.log(data)
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,

@@ -140,7 +140,7 @@ export class TabsRecordLicenseComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.allDataTable = result.data;
-          console.log(this.allDataTable);
+          // console.log(this.allDataTable);
           this.getData();
 
           return
@@ -215,7 +215,7 @@ export class TabsRecordLicenseComponent implements OnInit {
     if (this.allDataTable.length > 0) {
       // this.objectData = Object.keys(this.allDataTable[0]);
       const valueToRemove = ["shape", "objectId", "status", "id"];
-      const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate"]
+      const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate","ReceivedDate","ReturnedDate"]
       for (let a = 0; a < valueToRemove.length; a++) {
         this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
       }
@@ -230,7 +230,7 @@ export class TabsRecordLicenseComponent implements OnInit {
           let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
           const obj = this.allDataTable[i][key];
           // key= b[0].name;
-          let a = dateFormat.filter(item => item == key)
+          let a = dateFormat.filter(item => item.toLowerCase() == key.toLowerCase())
           if (a.length > 0) {
             this.allDataTable[i][key] = this.FormatDateToDDMMYYY(this.allDataTable[i][key])
           }
@@ -248,7 +248,7 @@ export class TabsRecordLicenseComponent implements OnInit {
         }
         this.newData.push(_dataDetail);
       }
-      console.log(this.newData)
+      // console.log(this.newData)
       this.dataTableFilter = this.newData;
       // this.objectData = Object.keys(this.dataTableFilter[0]);
 

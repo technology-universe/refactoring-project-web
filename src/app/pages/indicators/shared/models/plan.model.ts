@@ -1,3 +1,4 @@
+import { UnitModel } from '@app/pages/category/shared/models/unit.model';
 import { ReportModel } from './report.model'
 
 export class PlanModel {
@@ -12,4 +13,6 @@ export class PlanModel {
     growthRateUnitId: string
 
     report: ReportModel
+    forecastUnit: UnitModel
+    growthRateUnit: UnitModel
 }
