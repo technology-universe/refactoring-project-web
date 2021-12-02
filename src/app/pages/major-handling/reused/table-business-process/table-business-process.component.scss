@@ -71,14 +71,24 @@ table.table thead.table-light {
 }
 .btnTable {
     font-size: 0.7rem !important;
-    padding: 0 !important;
+    padding: 4px !important;
     line-height: 1;
     font-family: "Noto Sans", sans-serif;
-    // border-radius: 5px;
+    border-radius: 5px;
     box-shadow: none !important;
     margin-right: 4px;
     margin-top: 4px;
 }
 .btn.btn-action{
     padding: 0 !important;
+}
+button span{
+    font-size: 1.3rem;
+}
+.iconwrap{
+    display: inline-flex;
+    // flex-wrap: wrap;
+}
+td p{
+    margin: 0 !important;
 }

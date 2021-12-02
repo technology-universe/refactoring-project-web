@@ -1,15 +1,15 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
-import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@app/shared/models/global.model';
+import { ApiReturnModel, ChangeURLModel } from '@app/shared/models/global.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { BPService } from '../../shared/services/bp.service';
 import { AdmstrDocModel } from '@app/pages/major-handling/shared/models/document.model';
 import { DocAssignService } from './reused/service/service-doc-assign.service';
-import { ModalAssignComponent } from '../../reused/modal-assign/modal-assign.component';
+// import { ModalAssignComponent } from '../../reused/modal-assign/modal-assign.component';
 import { Basic } from '@app/core/lib/basic';
 import { CacheAll } from '@app/core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';

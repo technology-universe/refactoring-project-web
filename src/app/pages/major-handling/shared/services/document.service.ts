@@ -153,6 +153,34 @@ export class DocumentService {
     // console.log(url)
     return this.http.get(url, { headers: headers });
   }
+  getListAppraisalResult() {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_APPRAISAL_RESULT}`
+    // console.log(url)
+    return this.http.get(url, { headers: headers });
+  }
+  updateAppraisal(data,id){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = this.mainApiUrl.concat(BusiProcConstant.PUT_APPRAISAL_DOCUMENT).replace("{id}",id);
+    return this.http.put(url, data, { headers: headers });
+  }
+  createAppraisal(data){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = this.mainApiUrl.concat(BusiProcConstant.POST_APPRAISAL_DOCUMENT);
+    return this.http.post(url, data, { headers: headers });
+  }
   getListAssignee() {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',

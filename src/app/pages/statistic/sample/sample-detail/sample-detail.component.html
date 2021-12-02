@@ -40,8 +40,16 @@
                         <tbody *ngIf="dataTable.length > 0">
                             <tr *ngFor="let row of dataTable">
                                 <!-- class="text-center" -->
-                                <td style="min-width: 150px;" height="30">{{row.name}}</td>
-                                <td class="text-center" style="min-width: 150px;" height="30">{{row.decription}}</td>
+                                <td style="min-width: 150px;" height="30">
+                                    <p *ngIf="row.name">{{row.name}}</p>
+                                    <p *ngIf="!row.name" class="not-found-content mb-1">
+                                        <i>{{'global_no-infor' | translate}}</i></p>
+                                </td>
+                                <td class="text-center" style="min-width: 150px;" height="30">
+                                    <p *ngIf="row.decription">{{row.decription}}</p>
+                                    <p *ngIf="!row.decription" class="not-found-content mb-1">
+                                        <i>{{'global_no-infor' | translate}}</i></p>
+                                </td>
                                 <td class="text-center" style="max-width: 100px;" height="30">
                                     <button class="btn btn-action" title="{{'global_detail' | translate}}"
                                         (click)="detailSample(row.url,row.name)"><span

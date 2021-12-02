@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { FactualAppraisalComponent } from './factual-appraisal.component';
+import { AppraisalComponent } from './appraisal.component';
 
-describe('FactualAppraisalComponent', () => {
-  let component: FactualAppraisalComponent;
-  let fixture: ComponentFixture<FactualAppraisalComponent>;
+describe('AppraisalComponent', () => {
+  let component: AppraisalComponent;
+  let fixture: ComponentFixture<AppraisalComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ FactualAppraisalComponent ]
+      declarations: [ AppraisalComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(FactualAppraisalComponent);
+    fixture = TestBed.createComponent(AppraisalComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

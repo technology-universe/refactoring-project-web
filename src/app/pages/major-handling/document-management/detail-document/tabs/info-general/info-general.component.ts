@@ -58,7 +58,8 @@ export class InfoGeneralComponent implements OnInit {
     public authService: AuthService,
     public toast: ToastrService,
     public translate: TranslateService,
-    private pipeDate: FormatDatePipe
+    private pipeDate: FormatDatePipe,
+    
   ) {
     this.actionFormGroup = new FormGroup({
       receiptNumber: new FormControl({ value: '', disabled: true }),
@@ -138,6 +139,7 @@ export class InfoGeneralComponent implements OnInit {
             "dateReturn": this.documentDetail.returnedDate ? this.pipeDate.transform(this.documentDetail.returnedDate) : "",
             "dateFinish": this.documentDetail.completedDate ? this.pipeDate.transform(this.documentDetail.completedDate) : "",
           });
+          
           // this.toast.success(result.message);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
