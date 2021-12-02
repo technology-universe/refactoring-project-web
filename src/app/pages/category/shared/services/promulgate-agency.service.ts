@@ -1,16 +1,14 @@
 import { Injectable } from '@angular/core';
-import { LegalDocumentTypeModel } from '../models/legal-document-type';
 import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { CacheAll } from '@core/lib/cache';
 import { Constant } from '@core/constant/api-main/Constant';
 import { CacheConst } from '@app/core/constant/AnyConstant';
-import { LegalDocModel } from '../models/legal-doc.model';
 
 @Injectable({
     providedIn: 'root'
 })
-export class PromugateAgencyService {
+export class PromulgateAgencyService {
     mainApiUrl = environment.MAIN_API_URL;
     //auth
     token: string;
@@ -21,26 +19,26 @@ export class PromugateAgencyService {
         this.userId = CacheAll.getCookie(CacheConst.USER_ID);
     }
 
-    listPromugateAgencys(sortBy: string, sortOrder: string, searchKey: string) {
+    listPromulgateAgencys(sortBy: string, sortOrder: string, searchKey: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.mainApiUrl.concat(Constant.PROMUGATE_AGENCY_LIST)
+        const url = this.mainApiUrl.concat(Constant.PROMULGATE_AGENCY_LIST)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
         return this.http.get(url, { headers: headers });
     }
 
-    listPagingPromugateAgencys(page: number, sortOrder: string, sortBy: string, searchKey: string) {
+    listPagingPromulgateAgencys(page: number, sortOrder: string, sortBy: string, searchKey: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.mainApiUrl.concat(Constant.PROMUGATE_AGENCY_LIST_PAGING)
+        const url = this.mainApiUrl.concat(Constant.PROMULGATE_AGENCY_LIST_PAGING)
             .replace("{page}", "" + page)
             .replace("{sort}", sortOrder)
             .replace("{sortBy}", sortBy)
@@ -54,7 +52,7 @@ export class PromugateAgencyService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.mainApiUrl.concat(Constant.PROMUGATE_AGENCY_CRUD).replace("/{id}", "");
+        const url = this.mainApiUrl.concat(Constant.PROMULGATE_AGENCY_CRUD).replace("/{id}", "");
         return this.http.post(url, data, { headers: headers });
     }
 
@@ -64,7 +62,7 @@ export class PromugateAgencyService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.mainApiUrl.concat(Constant.PROMUGATE_AGENCY_CRUD).replace("{id}", "");
+        const url = this.mainApiUrl.concat(Constant.PROMULGATE_AGENCY_CRUD).replace("{id}", data.id);
         return this.http.put(url, data, { headers: headers });
     }
 
@@ -74,7 +72,7 @@ export class PromugateAgencyService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.mainApiUrl.concat(Constant.PROMUGATE_AGENCY_CRUD).replace("{id}", id);
+        const url = this.mainApiUrl.concat(Constant.PROMULGATE_AGENCY_CRUD).replace("{id}", id);
         return this.http.get(url, { headers: headers });
     }
 
@@ -84,7 +82,7 @@ export class PromugateAgencyService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.mainApiUrl.concat(Constant.PROMUGATE_AGENCY_CRUD).replace("{id}", id);
+        const url = this.mainApiUrl.concat(Constant.PROMULGATE_AGENCY_CRUD).replace("{id}", id);
         return this.http.delete(url, { headers: headers });
     }
 }
