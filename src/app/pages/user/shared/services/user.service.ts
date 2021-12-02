@@ -30,7 +30,11 @@ export class UserService {
         id: ""
     },
     updatedAt: "",
-    status: 1,
+    status: { 
+      code: "",
+      name: "",
+      id: ""
+    },
     statusUpdAt: "",
     id: "",
     createdAt: "",
@@ -47,7 +51,11 @@ export class UserService {
     avatarUrl: "",
     phone: "",
     secondPhone: "",
-    gender: ""
+    gender: {
+      code: "",
+      name: "",
+      id: ""
+    }
   }
 
   constructor( private http: HttpClient, private authService: AuthService) {
