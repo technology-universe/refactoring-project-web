@@ -160,6 +160,7 @@ export class CreateComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.userDetail = result.data;
+          console.log(this.userDetail)
           this.actionFormGroup.setValue({
             "username": "",
             "password": "",
@@ -171,7 +172,7 @@ export class CreateComponent implements OnInit {
             "avatarUrl":this.userDetail.avatarUrl ? this.userDetail.avatarUrl : "",
             "address":this.userDetail.address ? this.userDetail.address : "",
             "birthday":this.userDetail.birthday ? this.userDetail.birthday : "",
-            "gender":this.userDetail.gender ? this.userDetail.gender : "",
+            "gender":this.userDetail.gender ? this.userDetail.gender.code : "",
             "role":this.userDetail.role ? this.userDetail.role.code : "",
             "position":this.userDetail.position ? this.userDetail.position.code : "",
             "department":this.userDetail.department ? this.userDetail.department.code : ""
@@ -208,7 +209,9 @@ export class CreateComponent implements OnInit {
         avatarUrl: form.avatarUrl ? form.avatarUrl : null,
         phone: form.phone ? form.phone : null,
         secondPhone: form.secondPhone ? form.secondPhone : null,
-        gender: form.gender ? form.gender : null,              
+        gender: {
+          code: form.gender ? form.gender : null
+        },              
         role: {
           code: form.role
         },
@@ -217,6 +220,9 @@ export class CreateComponent implements OnInit {
         },
         position: {
           code: form.position ? form.position : null
+        },
+        status: {
+          code: "1"
         }
       }
       this.createUser(data);
@@ -232,7 +238,9 @@ export class CreateComponent implements OnInit {
         avatarUrl: form.avatarUrl ? form.avatarUrl : null,
         phone: form.phone ? form.phone : null,
         secondPhone: form.secondPhone ? form.secondPhone : null,
-        gender: form.gender ? form.gender : null,              
+        gender: {
+          code: form.gender ? form.gender : null
+        },             
         department: {
           code: form.department ? form.department : null
         },

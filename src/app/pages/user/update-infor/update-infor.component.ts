@@ -90,7 +90,7 @@ export class UpdateInforComponent implements OnInit {
             "avatarUrl":this.userDetail.avatarUrl ? this.userDetail.avatarUrl : "",
             "address":this.userDetail.address ? this.userDetail.address : "",
             "birthday":this.userDetail.birthday ? this.userDetail.birthday : "",
-            "gender":this.userDetail.gender ? this.userDetail.gender : ""
+            "gender":this.userDetail.gender ? this.userDetail.gender.code : ""
           });
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -112,6 +112,9 @@ export class UpdateInforComponent implements OnInit {
     const form = this.actionFormGroup.value;
     let data = form as UpdateUserModel;
     data = this.checkAndReplaceNull(data);
+    data.gender = {
+      code: form.gender ? form.gender : null
+    }
     data.firstName = Basic.trimAndRemoveDoubleSpace(data.firstName);
     data.lastName = Basic.trimAndRemoveDoubleSpace(data.lastName);
     data.address = Basic.trimAndRemoveDoubleSpace(data.address);
