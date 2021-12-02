@@ -4,7 +4,6 @@ import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
 import { DocumentManagementRoutingModule } from './document-management-routing.module';
 import { DocumentManagementComponent } from './document-management.component';
-import { DetailComponent } from './detail/detail.component';
 import { UpdateComponent } from './update/update.component';
 import { InfoGeneralComponent } from './detail-document/tabs/info-general/info-general.component';
 import { InfoSubmittedComponent } from './detail-document/tabs/info-submitted/info-submitted.component';
@@ -20,18 +19,14 @@ import { AppraisalComponent } from './detail-document/modal/appraisal/appraisal.
 @NgModule({
   declarations: [
     DocumentManagementComponent, 
-    DetailComponent, 
     UpdateComponent, 
     InfoGeneralComponent,
     InfoSubmittedComponent,
     DetailDocumentComponent,
     ModalGraphComponent,
     ResultAppraisalComponent,
-    // FactualAppraisalComponent,
     FileAppraisalComponent,
     TabHandleComponent,
-    // TabApprovalDepartmentLeaderComponent,
-    // TabApprovalDirectorsComponent,
     CriteriaChildComponent,
     AppraisalComponent
   ],
@@ -47,7 +42,6 @@ import { AppraisalComponent } from './detail-document/modal/appraisal/appraisal.
     InfoSubmittedComponent,
     DetailDocumentComponent,
     ResultAppraisalComponent,
-    // FactualAppraisalComponent,
     FileAppraisalComponent
   ]
 })
