@@ -149,14 +149,23 @@ export class CategoryComponent implements OnInit {
         this.categorySubTitle = "category-career-create"
         this.activeUrl = "/category/shared/15"
         break;
-      case "/category/industry-and-trade/21": 
-        this.categoryTitle = "category-legal-document-title"; 
+      case "/category/industry-and-trade/21":
+        this.categoryTitle = "category-promulgate-agency-title";
         this.categorySubTitle = "";
         break;
       case "/category/industry-and-trade/21/create":
+        this.categoryTitle = "category-promulgate-agency-title";
+        this.categorySubTitle = "category-promulgate-agency-create-title"
+        this.activeUrl = "/category/industry-and-trade/21"
+        break;
+      case "/category/industry-and-trade/22": 
+        this.categoryTitle = "category-legal-document-title"; 
+        this.categorySubTitle = "";
+        break;
+      case "/category/industry-and-trade/22/create":
         this.categoryTitle = "category-legal-document-title";
         this.categorySubTitle = "category-legal-document-create"
-        this.activeUrl = "/category/industry-and-trade/21"
+        this.activeUrl = "/category/industry-and-trade/22"
         break;
 
       case "/category/industry-and-trade/1":
@@ -471,19 +480,24 @@ export class CategoryComponent implements OnInit {
       this.activeUrl = "/category/shared/8"
     }
     else if (this.activeUrl.includes("/category/industry-and-trade/21/update/")) {
+      this.categoryTitle = "category-promulgate-agency-title";
+      this.categorySubTitle = "category-promulgate-agency-update-title"
+      this.activeUrl = "/category/industry-and-trade/21"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/22/update/")) {
       this.categoryTitle = "category-legal-document-title";
       this.categorySubTitle = "category-legal-document-update"
-      this.activeUrl = "/category/industry-and-trade/21"
+      this.activeUrl = "/category/industry-and-trade/22"
     }
-    else if (this.activeUrl.includes("/category/industry-and-trade/21/detail/")) {
+    else if (this.activeUrl.includes("/category/industry-and-trade/22/detail/")) {
       this.categoryTitle = "category-legal-document-title";
       this.categorySubTitle = "category-legal-document-detail"
-      this.activeUrl = "/category/industry-and-trade/21"
+      this.activeUrl = "/category/industry-and-trade/22"
     }
-    else if (this.activeUrl.includes("/category/industry-and-trade/21/assign/")) {
+    else if (this.activeUrl.includes("/category/industry-and-trade/22/assign/")) {
       this.categoryTitle = "category-legal-document-title";
       this.categorySubTitle = "category-legal-document-assign-admstr-proced"
-      this.activeUrl = "/category/industry-and-trade/21"
+      this.activeUrl = "/category/industry-and-trade/22"
     }
     else if (this.activeUrl.includes("/category/industry-and-trade/1/update/")) {
       this.categoryTitle = "category-economic-sector_category_title";

@@ -95,11 +95,11 @@ export class DetailComponent implements OnInit {
     }
 
     back() {
-        this.routerService.navigate(['category/industry-and-trade/21/'], { queryParams: {} });
+        this.routerService.navigate(['category/industry-and-trade/22/'], { queryParams: {} });
     }
 
     edit() {
-        this.routerService.navigate(['category/industry-and-trade/21/update', this.legalDocDetail.id], { queryParams: {} });
+        this.routerService.navigate(['category/industry-and-trade/22/update', this.legalDocDetail.id], { queryParams: {} });
     }
 
     delete() {

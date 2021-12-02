@@ -6,6 +6,7 @@ export class LegalDocumentTypeModel {
     promulgate: string
     promulgateDate: string
     promulgateAgency: string
+    abbreviation: string
     lgspId : string
     syncStatus: string
     syncDate: string

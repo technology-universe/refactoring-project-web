@@ -55,6 +55,10 @@ export class PlanTargetCreateComponent implements OnInit {
 	file: File;
 	isUpload: boolean;
 
+	searchKey: string = "";
+	sortBy: string = "";
+	sortOrder: string = "";
+
 	constructor(private planTargetService: PlanTargetService
 		, private unitService: UnitService
 		, private iconService: IconService
@@ -78,6 +82,7 @@ export class PlanTargetCreateComponent implements OnInit {
 			id: new FormControl(''),
 			name: new FormControl('', [Validators.required]),
 			description: new FormControl(''),
+			order: new FormControl(''),
 
 			valueUnitId: new FormControl('', [Validators.required]),
 			valueTarget: new FormControl(''),
@@ -179,6 +184,7 @@ export class PlanTargetCreateComponent implements OnInit {
 					"id": this.planTargetDetail.id,
 					"name": this.planTargetDetail.name,
 					"description": this.planTargetDetail.description,
+					"order": this.planTargetDetail.order,
 
 					"valueUnitId": this.planTargetDetail.valueUnitId ? this.planTargetDetail.valueUnitId : null,
 					"valueTarget": this.planTargetDetail.valueTarget ?this.planTargetDetail.valueTarget : '',
@@ -221,6 +227,7 @@ export class PlanTargetCreateComponent implements OnInit {
 			data.amountUnitId = data.amountUnitId == '' ? null : data.amountUnitId;
 			data.type = "2";
 			data.reportId = this.report.id;
+			data.order 
 
 			if (!data.name || data.name == '') {
 				this.toast.error("Tên chỉ tiêu là bắt buộc. Có độ dài từ 1 đến 1024 ký tự!");
@@ -261,6 +268,7 @@ export class PlanTargetCreateComponent implements OnInit {
 					"name": data.name,
 					"description": data.description,
 					"show": "1",
+					"order": "1000",
 
 					"valueUnitId": data.valueUnitId,
 					"valueTarget": data.valueTarget,
@@ -330,7 +338,7 @@ export class PlanTargetCreateComponent implements OnInit {
 
 	loadNodes() {
 		try {
-			this.planTargetService.search("", "", "", this.report.reportId, "").subscribe(rs => {
+			this.planTargetService.search(this.sortOrder, this.sortBy, this.searchKey, this.report.reportId).subscribe(rs => {
 				let result = rs as ApiReturnModel;
 				if (result.code == 0) {
 					this.planTargets = result.data;
