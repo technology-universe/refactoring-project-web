@@ -13,10 +13,12 @@
     </div>
     <div class="row">
         <div class="col-lg-3 col-md-6 col-12 p-1 stretch-card">
-            <selection-user (onSelectedUser)="onSelectedUser($event)" class="w-100"></selection-user>
+            <!-- <selection-user (onSelectedUser)="onSelectedUser($event)" class="w-100"></selection-user> -->
+            <selection-base-step class="w-100" (onSelectedBaseStep)="onSelectedBaseStep($event)"></selection-base-step>
         </div>
         <div class="col-lg-9 col-md-6 col-12 p-1 stretch-card">
-            <base-step-permission class="w-100"></base-step-permission>
+            <!-- <base-step-permission class="w-100"></base-step-permission> -->
+            <config-user class="w-100"></config-user>
         </div> 
     </div>
 </div>
