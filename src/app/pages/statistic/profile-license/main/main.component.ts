@@ -565,7 +565,7 @@ export class MainComponent implements OnInit {
           newArr.unshift(dataNull);
           this.typeObjCert = newArr;
 
-          console.log(this.typeObjCert)
+          // console.log(this.typeObjCert)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

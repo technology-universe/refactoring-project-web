@@ -73,7 +73,7 @@ export class ModalAssignComponent implements OnInit {
       this.documentService.getListAssignee().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result.data)
+          // console.log(result.data)
           this.listAssignee = result.data;
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -92,7 +92,7 @@ export class ModalAssignComponent implements OnInit {
   }
   onChangeAssignee(event) {
     this.assigneeId = event.id;
-    console.log(this.assigneeId)
+    // console.log(this.assigneeId)
   }
   // checkUrl() {
   //   let url = this.routerService.parseUrl(this.routerService.url);

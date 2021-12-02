@@ -21,9 +21,9 @@ export class ProfileLicenseDetailComponent implements OnInit {
   dataTableGenerate = [];
   dataCount: any;
   dataChart: any;
-  title:string;
+  title: string;
   dataRecord: any;
-  type:string;
+  type: string;
   @Input()
   get data(): dataPBDoc { return this._data; }
   set data(data: dataPBDoc) {
@@ -33,22 +33,22 @@ export class ProfileLicenseDetailComponent implements OnInit {
       this.time = data.data.structure.times;
       this.statistic = data.data.statistic;
       this.department = data.data.structure.departments;
-      this.type=data.type;
-      this.title=data.title;
+      this.type = data.type;
+      this.title = data.title;
       this.loadAll(data);
-      this.dataRecord={
+      this.dataRecord = {
         cri: data.cri,
         static: data.static,
-        title:this.title,
+        title: this.title,
         type: this.type,
         count: data.data.statistic
       }
     }
-    if(data == null){
-      this.dataCount=null;
-      this.dataChart =null;
-      this.dataRecord =null;
-
+    if (data == null) {
+      this.dataCount = null;
+      this.dataChart = null;
+      this.dataRecord = null;
+      this.title = null;
     }
   }
   private _data: dataPBDoc = null;
@@ -65,9 +65,9 @@ export class ProfileLicenseDetailComponent implements OnInit {
   ngOnInit(): void {
 
   }
-  async loadAll(data){
+  async loadAll(data) {
     this.objectDataCovert();
-    
+
     let b = await this.generate(data);
     this.dataCount = {
       table: this.dataTableGenerateAll,

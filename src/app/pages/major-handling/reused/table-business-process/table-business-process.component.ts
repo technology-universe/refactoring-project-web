@@ -138,7 +138,7 @@ export class TableBusinessProcessComponent implements OnInit {
           this.changeUrl();
           // as AdmstrDocModel[];
           if (data.content) this._listDocs = data.content
-          console.log(data.content)
+          // console.log(data.content)
           this.totalDocs = data.totalElements;
           // this.getData();
           this.getStyle(this._listDocs);
@@ -237,7 +237,7 @@ export class TableBusinessProcessComponent implements OnInit {
 
   }
   saveAssign(data) {
-    console.log(data)
+    // console.log(data)
     try {
       this.documentService.AssignDoc(data).subscribe(rs => {
         this.isShowLoading = false;

@@ -15,6 +15,9 @@ import { FileAppraisalComponent } from './detail-document/tabs/tab-handle/tabs-c
 import { TabHandleComponent } from './detail-document/tabs/tab-handle/tab-handle.component';
 import { CriteriaChildComponent } from './detail-document/modal/criteria-child/criteria-child.component';
 import { AppraisalComponent } from './detail-document/modal/appraisal/appraisal.component';
+import { SelecboxMultiChoiceDocComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/selecbox-multi-choice/selecbox-multi-choice.component';
+import { SelecboxSingleChoiceDocComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/selecbox-single-choice/selecbox-single-choice.component';
+import { MapAppraisalComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/map/map.component';
 
 @NgModule({
   declarations: [
@@ -28,7 +31,10 @@ import { AppraisalComponent } from './detail-document/modal/appraisal/appraisal.
     FileAppraisalComponent,
     TabHandleComponent,
     CriteriaChildComponent,
-    AppraisalComponent
+    AppraisalComponent,
+    SelecboxMultiChoiceDocComponent,
+    SelecboxSingleChoiceDocComponent,
+    MapAppraisalComponent
   ],
   imports: [
     CommonModule,
@@ -42,7 +48,10 @@ import { AppraisalComponent } from './detail-document/modal/appraisal/appraisal.
     InfoSubmittedComponent,
     DetailDocumentComponent,
     ResultAppraisalComponent,
-    FileAppraisalComponent
+    FileAppraisalComponent,
+    SelecboxMultiChoiceDocComponent,
+    SelecboxSingleChoiceDocComponent,
+    MapAppraisalComponent
   ]
 })
 export class DocumentManagementModule { }
