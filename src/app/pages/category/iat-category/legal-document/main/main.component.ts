@@ -12,14 +12,33 @@ import { UserPermissionService } from '@app/core/services/permission/services/us
 import { LegalDocService } from '@app/pages/category/shared/services/legal-doc.service';
 import { LegalDocModel } from '@app/pages/category/shared/models/legal-doc.model';
 import { ObjTypeModel } from '@app/shared/models/main.model';
+import { SearchBoxComponent } from '../search-box/search-box.component';
+import { animate, style, transition, trigger } from '@angular/animations';
 
 @Component({
     selector: 'app-main',
     templateUrl: './main.component.html',
-    styleUrls: ['./main.component.scss']
+    styleUrls: ['./main.component.scss'],
+    animations:[
+        trigger('enterExitRight', [
+          transition(':enter', [
+            style({ opacity: 0, transform: 'translateX(200px)' }),
+            animate(
+              '500ms ease-in',
+              style({ opacity: 1, transform: 'translateX(0)' })
+            ),
+          ]),
+          transition(':leave', [
+            animate(
+              '500ms ease-in',
+              style({ opacity: 0, transform: 'translateX(200px)' })
+            ),
+          ]),
+        ]),
+      ]
 })
 export class MainComponent implements OnInit {
-
+    @ViewChild(SearchBoxComponent) _searchbox
     //pagination
     page: number
     pageSize: number = 10;
@@ -40,7 +59,11 @@ export class MainComponent implements OnInit {
     _permissionCreateType: PermissionType = PermissionType.create;
 
     listDocumentScope: ObjTypeModel[] = []
-    scope: string = ""
+    url: string = ""
+
+    //search box
+    showOrHidden: boolean = false;
+
     constructor(public authService: AuthService, private router: Router, private service: LegalDocService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
         public translate: TranslateService, private userPermService: UserPermissionService) {
@@ -54,7 +77,7 @@ export class MainComponent implements OnInit {
 
     ngOnInit(): void {
         this.getDocumentScopeList()
-        this.getListLegalDocs(this.sortBy, this.sortOrder, this.searchKey, this.scope);
+        this.getListLegalDocs(this.page, this.sortBy, this.sortOrder, this.searchKey, this.url);
         this.getCurrentObjClass();
     }
 
@@ -87,12 +110,14 @@ export class MainComponent implements OnInit {
         }
     }
 
-    getListLegalDocs(sortBy: string, sortOrder: string, searchKey: string, scope: string) {
-        this.service.listLegalDocs(sortBy, sortOrder, searchKey, scope).subscribe(data => {
-            let result = data as ApiReturnModel
+    getListLegalDocs(page: number, sortBy: string, sortOrder: string, searchKey: string, url: string) {
+        this.service.listPagingLegalDocs(page, sortBy, sortOrder, searchKey, url).subscribe(rs => {
+            let result = rs as ApiReturnModel
             if (result.code === 0) {
-                this.listLegalDocs = result.data
-                //this.getCurrentObjClass();
+                let data = result.data
+                if (data.content) {
+                    this.listLegalDocs = data.content
+                }
             }
             else {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -103,7 +128,7 @@ export class MainComponent implements OnInit {
     search($event) {
         this.page = 1
         this.searchKey = $event['search_string']
-        this.getListLegalDocs(this.sortBy, this.sortOrder, this.searchKey, this.scope);
+        this.getListLegalDocs(this.page, this.sortBy, this.sortOrder, this.searchKey, this.url);
     }
 
     changePage($event) {
@@ -111,19 +136,19 @@ export class MainComponent implements OnInit {
     }
 
     create() {
-        this.router.navigate(['category/industry-and-trade/21/create'], { queryParams: {} });
+        this.router.navigate(['category/industry-and-trade/22/create'], { queryParams: {} });
     }
 
     edit(id: string) {
-        this.router.navigate(['category/industry-and-trade/21/update', id], { queryParams: {} });
+        this.router.navigate(['category/industry-and-trade/22/update', id], { queryParams: {} });
     }
 
     detail(id: string) {
-        this.router.navigate(['category/industry-and-trade/21/detail', id], { queryParams: {} });
+        this.router.navigate(['category/industry-and-trade/22/detail', id], { queryParams: {} });
     }
 
     assign(id: string) {
-        this.router.navigate(['category/industry-and-trade/21/assign', id], { queryParams: {} });
+        this.router.navigate(['category/industry-and-trade/22/assign', id], { queryParams: {} });
     }
 
     delete(id: string) {
@@ -140,7 +165,7 @@ export class MainComponent implements OnInit {
                 if (result.code == 0) {
                     this.toast.success(this.translate.instant("category-legal-document-delete-success"));
                     this.deleteAssignAdmstrProced($event)
-                    this.getListLegalDocs(this.sortBy, this.sortOrder, this.searchKey, this.scope);
+                    this.getListLegalDocs(this.page, this.sortBy, this.sortOrder, this.searchKey, this.url);
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
@@ -187,7 +212,9 @@ export class MainComponent implements OnInit {
         }
     }
 
-    loadData(){
-        this.getListLegalDocs(this.sortBy, this.sortOrder, this.searchKey, this.scope);
+    submitSearch(event) {
+        let url = this.service.checkQueryParamFromApi(event);
+        this.url = url;
+        this.getListLegalDocs(this.page, this.sortBy, this.sortOrder, this.searchKey, this.url);
     }
 }

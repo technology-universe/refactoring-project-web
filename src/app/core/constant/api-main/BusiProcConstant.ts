@@ -14,7 +14,7 @@ export const BusiProcConstant = {
     CRUD_PROC: 'PBProcess/{id}',
     // Bước cơ bản trong quy trình nghiệp vụ
     LIST_BASE_STEP: 'PBBaseStep?searchKey={searchKey}',
-    LIST_PAGING_BASE_STEP: '​PBBaseStep​/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    LIST_PAGING_BASE_STEP: 'PBBaseStep/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_BASE_STEP: 'PBBaseStep/{id}',
     // Bước tổng hợp trong quy trình nghiệp vụ
     LIST_PROC_STEP: 'PBProcStep?admstrProcedSectorId={admstrProcedSectorId}&admstrProcedId={admstrProcedId}&searchKey={searchKey}&sortOrder=asc&sortBy=seqNum',

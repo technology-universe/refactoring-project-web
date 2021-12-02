@@ -9,9 +9,10 @@ import { DetailComponent } from './detail/detail.component';
 import { AssignAdmstrProcedComponent } from './assign-admstr-proced/assign-admstr-proced.component';
 import { ViewFileComponent } from './view-file/view-file.component';
 import { NgxDocViewerModule } from 'ngx-doc-viewer';
+import { SearchBoxComponent } from './search-box/search-box.component';
 
 @NgModule({
-  declarations: [MainComponent, CreateComponent, DetailComponent, AssignAdmstrProcedComponent, ViewFileComponent],
+  declarations: [MainComponent, CreateComponent, DetailComponent, AssignAdmstrProcedComponent, ViewFileComponent, SearchBoxComponent],
   imports: [
     CommonModule,
     SharedModule,
