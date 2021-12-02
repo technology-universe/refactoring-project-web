@@ -11,6 +11,7 @@ export class PlanTargetModel {
     show: string
     parentId: string
     iconId: string
+    order: string
 
     valueUnitId: string
     valueTarget: string
@@ -19,7 +20,7 @@ export class PlanTargetModel {
     amountUnitId: string
     amountTarget: string
     amountForecast: string
-
+    
     createdAt: string
     updatedAt: string
 

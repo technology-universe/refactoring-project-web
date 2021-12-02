@@ -1,6 +1,4 @@
-<app-spinner *ngIf="isLoading"></app-spinner>
-
-<div *ngIf="!isLoading" class="content-wrapper">
+<div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-gauge mdi-18px"></i></span>
@@ -17,12 +15,12 @@
         <div class="card-body">
 
             <div class="row">
-                <!-- <div class="col" style="display: flex">
+                <div class="col" style="display: flex">
                     <label style="white-space: nowrap; padding: 7px; margin-left: 20px; margin-right: 10px;">{{'indicator-plan-report' | translate}}</label>
                     <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" (change)="onReportIdChange($event.target.value)">
                         <option *ngFor="let report of reports" [value]="report.reportId">{{report.name}}</option>
                     </select>
-                </div> -->
+                </div>
                 <div class="col">
                     <div class="col-12">
                         <div class="group-right-items row">
@@ -36,26 +34,14 @@
                     </div>
                 </div>
             </div>
-            
-            <form class="form pl-5 pr-5">                      
-                <div class="row">
-                    <label for="reportId" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Báo cáo:</label>
-                    <div class="col-lg-8 col-md-7">
-                        <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" (change)="onReportIdChange($event.target.value)">
-                            <option *ngFor="let report of reports" [value]="report.reportId">{{report.name}}</option>
-                        </select>
-                    </div>
-                </div>
-            </form>
 
-            <p-treeTable [scrollable]="true" [value]="treeNodePlanTargets" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
+            <p-treeTable [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodePlanTargets" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
                 selectionMode="checkbox"
                 styleClass="p-treetable-sm">
                 <ng-template pTemplate="header">
                     <tr>
                         <th>{{'indicator-target-name' | translate}}</th>
-                        <th>{{'indicator-target-description' | translate}}</th>
-                        <th style="width: 15%" class="text-center">{{'global_created-date' | translate}}</th>
+                        <!-- <th style="width: 15%" class="text-center">{{'global_created-date' | translate}}</th> -->
                         <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
                     </tr>
                 </ng-template>
@@ -65,8 +51,7 @@
                             <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                             {{rowData.name}}
                         </td>
-                        <td>{{rowData.description}}</td>
-                        <td style="width: 15%" class="text-center">{{rowData.createdAt}}</td>
+                        <!-- <td style="width: 15%" class="text-center">{{rowData.createdAt}}</td> -->
                         <td style="width: 10%" class="text-center">
                             <button type="button" class="btn btn-action" title="{{'global_edit' | translate}}"
                                 (click)="editPlanTarget(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
@@ -82,4 +67,4 @@
 </div>
 
 <app-plan-target-create></app-plan-target-create>
-<confirm-modal #confirmPlanTargetDeleteModal (onClick)="submitDeletePlanTarget($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<confirm-modal #confirmDeleteModal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
