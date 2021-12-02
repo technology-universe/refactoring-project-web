@@ -1,7 +1,7 @@
-import { Component, AfterViewInit, ViewChild, ElementRef, Input } from '@angular/core';
+import { Component, AfterViewInit, ViewChild, ElementRef, Input, Output, EventEmitter } from '@angular/core';
 import { MapService } from '@core/map/services/map.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { ApiReturnModel } from '@shared/models/global.model';
+import { ApiReturnModel, ShapeModel } from '@shared/models/global.model';
 import { LayerListModel, LayerEditorModel, ClickResultModel } from '@shared/models/layerlist.model';
 // import { PopupComponent } from '../popup/popup.component';
 import { ToastrService } from 'ngx-toastr';
@@ -35,15 +35,16 @@ export class MapAppraisalComponent implements AfterViewInit {
   selectedLayersObjClass: LayerEditorModel[] = [];
   clickData: object = {};
   clickLayerName: string = "";
+  @Output() onMapClicked = new EventEmitter<ShapeModel>();
 
   constructor(public authService: AuthService, readonly mapService: MapService, public layerListService:LayerListService, private toast:ToastrService, public translate: TranslateService) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG(); 
   }
 
   ngOnInit(): void {
-    setTimeout(() => {
-      if (this._map) this.loadMapData();
-    }, 500);
+    // setTimeout(() => {
+    //   if (this._map) this.loadMapData();
+    // }, 500);
   }
 
   ngAfterViewInit(): void {
@@ -55,10 +56,19 @@ export class MapAppraisalComponent implements AfterViewInit {
     this._view = this.mapService.mapView;
     //this._basemapImage = this.mapService.initDistrictBasemapImage();
 
+    this.mapService.onClickGetCoord(coord => {
+      let shape = {
+        type: "Point",
+        coordinates: coord
+      } as ShapeModel;
+      this.mapService.addPointMarker(shape);
+      this.onMapClicked.emit(shape);
+    });
     // this.mapService.onClick((e) => {
     //   if (e) {
     //     this.getClickData(e);
-    //   } else {
+    //   }
+    //   else {
     //     this._popup.close();
     //   }
     // })
@@ -102,26 +112,26 @@ export class MapAppraisalComponent implements AfterViewInit {
     }
   }
 
-  loadMapData(){
-    if (this.selectedFeatureLayer) this._map.remove(this.selectedFeatureLayer);
-    // this._popup.close();
-    if (this._layerData.layerUrl) {
-      this.selectedFeatureLayer = this.mapService.initFeatureLayer(this._layerData.layerUrl);
-      this._map.add(this.selectedFeatureLayer);
-      //zoom to layer
-      let query = this.selectedFeatureLayer.createQuery();          
-      query.where = "1=1";
-      query.outSpatialReference = this._view.spatialReference;
-      this.selectedFeatureLayer.queryFeatures(query).then(function(response){   
-        this._view.goTo(response.features, {
-          zoom: 13
-        }).then(() => {
-          let zoom = this._view.zoom;
-          if (zoom < 13) this._view.zoom = 13
-        });       
-      }.bind(this));
-    }
-  }
+  // loadMapData(){
+  //   if (this.selectedFeatureLayer) this._map.remove(this.selectedFeatureLayer);
+  //   this._popup.close();
+  //   if (this._layerData.layerUrl) {
+  //     this.selectedFeatureLayer = this.mapService.initFeatureLayer(this._layerData.layerUrl);
+  //     this._map.add(this.selectedFeatureLayer);
+  //     // zoom to layer
+  //     let query = this.selectedFeatureLayer.createQuery();          
+  //     query.where = "1=1";
+  //     query.outSpatialReference = this._view.spatialReference;
+  //     this.selectedFeatureLayer.queryFeatures(query).then(function(response){   
+  //       this._view.goTo(response.features, {
+  //         zoom: 13
+  //       }).then(() => {
+  //         let zoom = this._view.zoom;
+  //         if (zoom < 13) this._view.zoom = 13
+  //       });       
+  //     }.bind(this));
+  //   }
+  // }
 
   // subscribe(data: LayerListModel){
   //   this._layerData = data;
