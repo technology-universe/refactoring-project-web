@@ -13,6 +13,10 @@ const routes: Routes = [
   { path: 'report', canLoad:[AuthGuard], loadChildren: () => import('./planning/planning.module').then(m => m.PlanningModule) },
   { path: 'year', canActivate: [AuthGuard], component: YearComponent },
   { path: 'icon', canActivate: [AuthGuard], component: IconComponent },
+  
+  { path: 'planning-forecast', canLoad:[AuthGuard], loadChildren: () => import('./planning/planning.module').then(m => m.PlanningModule) },
+  { path: 'add-data', canLoad:[AuthGuard], loadChildren: () => import('./value-target/value-target.module').then(m => m.ValueTargetModule) },
+  { path: 'view-report', canLoad:[AuthGuard], loadChildren: () => import('./report/report.module').then(m => m.ReportModule) },
 ];
 
 @NgModule({

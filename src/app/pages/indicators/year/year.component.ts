@@ -286,7 +286,7 @@ export class YearComponent implements OnInit {
 					let result = rs as ApiReturnModel;
 					if (result.code == 0) {
 						this.toast.success(this.translate.instant("update-success"));
-						this.loadTime();
+						this.loadYear();
 					} else {
 						this.toast.error(result.message);
 					}
@@ -310,7 +310,7 @@ export class YearComponent implements OnInit {
 					let result = rs as ApiReturnModel;
 					if (result.code == 0) {
 						this.toast.success(this.translate.instant("update-success"));
-						this.loadTime();
+						this.loadOrigin();
 					} else {
 						this.toast.error(result.message);
 					}

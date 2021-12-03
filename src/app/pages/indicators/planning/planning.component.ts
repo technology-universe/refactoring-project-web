@@ -7,7 +7,6 @@ import { TranslateService } from '@ngx-translate/core';
 
 import { PlanModel } from '../shared/models/plan.model';
 import { PlanService } from '../shared/services/plan.service';
-import { TimeService } from '../shared/services/time.service';
 import { YearService } from '../shared/services/year.service';
 import { YearModel } from '../shared/models/year.model';
 
@@ -39,7 +38,6 @@ export class PlanningComponent implements OnInit {
 	module: string;
 
 	constructor(private service: PlanService
-		, private timeService: TimeService
 		, private yearService: YearService
 
 		, private router: Router
@@ -109,15 +107,19 @@ export class PlanningComponent implements OnInit {
 	}
 
 	create() {
-		this.router.navigate(['indicators/planning/create'], { queryParams: {} });
+		if (this.router.url.includes('/indicators/planning-forecast')) {
+			this.router.navigate(['indicators/planning-forecast/create'], { queryParams: {} });
+		} else {
+			this.router.navigate(['indicators/planning/create'], { queryParams: {} });
+		}
 	}
 
 	edit(id: string) {
-		this.router.navigate(['indicators/planning/update', id], { queryParams: {} });
-	}
-
-	addData(id: string) {
-		this.router.navigate(['indicators/planning/add-data', id], { queryParams: {} });
+		if (this.router.url.includes('/indicators/planning-forecast')) {
+			this.router.navigate(['indicators/planning-forecast/update', id], { queryParams: {} });
+		} else {
+			this.router.navigate(['indicators/planning/update', id], { queryParams: {} });
+		}
 	}
 
 	addTime(id: string) {
