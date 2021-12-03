@@ -71,8 +71,8 @@
                 <label for="code" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'hide-show' | translate}}:</label>
                 <div class="col-lg-8 col-md-7 showhide-control" style="text-align: left;">
                     <div class="btn pl-0" (click)="toggleShow()">
-                        <label *ngIf="!isShow"><i class="mdi mdi-eye-off text-danger pr-2"></i>{{'hide' | translate}}</label>
-                        <label *ngIf="isShow"><i class="mdi mdi-eye text-success pr-2"></i>{{'show' | translate}}</label>
+                        <label *ngIf="!isShow" style="cursor: pointer;"><i class="mdi mdi-eye-off text-danger pr-2"></i>{{'hide' | translate}}</label>
+                        <label *ngIf="isShow" style="cursor: pointer;"><i class="mdi mdi-eye text-success pr-2"></i>{{'show' | translate}}</label>
                     </div>
                 </div>
             </div>
