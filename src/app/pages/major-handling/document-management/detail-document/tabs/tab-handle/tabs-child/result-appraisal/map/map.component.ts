@@ -1,7 +1,6 @@
 import { Component, AfterViewInit, ViewChild, ElementRef, Input, Output, EventEmitter } from '@angular/core';
 import { MapService } from '@core/map/services/map.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { ApiReturnModel, ShapeModel } from '@shared/models/global.model';
 import { LayerListModel, LayerEditorModel, ClickResultModel } from '@shared/models/layerlist.model';
 // import { PopupComponent } from '../popup/popup.component';
 import { ToastrService } from 'ngx-toastr';
@@ -9,6 +8,8 @@ import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { TranslateService } from '@ngx-translate/core';
+import { ShapeModel } from '@app/pages/major-handling/shared/models/document.model';
+import { AdvancedPieChartComponent } from '@swimlane/ngx-charts';
 
 @Component({
   selector: 'data-apprasal-maps',
@@ -35,10 +36,13 @@ export class MapAppraisalComponent implements AfterViewInit {
   selectedLayersObjClass: LayerEditorModel[] = [];
   clickData: object = {};
   clickLayerName: string = "";
+
+  addingFeatureDistWard: any;
+  addingFeatureData: any;
   @Output() onMapClicked = new EventEmitter<ShapeModel>();
 
-  constructor(public authService: AuthService, readonly mapService: MapService, public layerListService:LayerListService, private toast:ToastrService, public translate: TranslateService) {
-    this._crs_BDG = this.mapService.spatialReferenceVn2000BDG(); 
+  constructor(public authService: AuthService, readonly mapService: MapService, public layerListService: LayerListService, private toast: ToastrService, public translate: TranslateService) {
+    this._crs_BDG = this.mapService.spatialReferenceVn2000BDG();
   }
 
   ngOnInit(): void {
@@ -51,19 +55,21 @@ export class MapAppraisalComponent implements AfterViewInit {
     this.mapService.initDefaultMap(this.mapElementRef, {
       showZoom: false
     });
+    this.addPoint();
     this.mapService.addAllMapWidgets();
     this._map = this.mapService.map;
     this._view = this.mapService.mapView;
     //this._basemapImage = this.mapService.initDistrictBasemapImage();
 
-    this.mapService.onClickGetCoord(coord => {
-      let shape = {
-        type: "Point",
-        coordinates: coord
-      } as ShapeModel;
-      this.mapService.addPointMarker(shape);
-      this.onMapClicked.emit(shape);
-    });
+
+    // this.mapService.onClickGetCoord(coord => {
+    //   let shape = {
+    //     type: "Point",
+    //     coordinates: coord
+    //   } as ShapeModel;
+    //   this.mapService.addPointMarker(shape);
+    //   this.onMapClicked.emit(shape);
+    // });
     // this.mapService.onClick((e) => {
     //   if (e) {
     //     this.getClickData(e);
@@ -73,14 +79,37 @@ export class MapAppraisalComponent implements AfterViewInit {
     //   }
     // })
   }
+  addPoint() {
+    this.mapService.drawPoint((coord, geometry) => {
+      // debugger
+      this.addingFeatureData = coord;
+      this.mapService.spatialQueryGetWardDistrict(geometry, (e) => {
+        this.addingFeatureDistWard = e;
+        let result = {
+          type: "Point",
+          distWard: this.addingFeatureDistWard,
+          coord: this.addingFeatureData
+        }
+        this.onMapClicked.emit(result);
+      })
+    })
+  }
+  refes() {
+    this.mapService.resetDraw();
+    this.addPoint();
+    // this.onSelectLayerEditor({
+    //   mode: EditorWidgetConfig.mode.handmade,
+    //   data: this.selectedLayerToEditor
+    // });
+  }
 
-  isDataLayer() :boolean{
+  isDataLayer(): boolean {
     if (!this._layerData) return true;
     else {
       if (this._layerData.layerUrl) return true;
       else return false;
     }
-    
+
   }
 
   // getClickData(e){

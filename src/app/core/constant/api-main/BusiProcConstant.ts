@@ -60,6 +60,7 @@ export const BusiProcConstant = {
     ASSIGN_DOCUMENT: 'PBDocProcStep/assign',
     POST_APPRAISAL_DOCUMENT: 'PBDocCriteria',
     PUT_APPRAISAL_DOCUMENT: 'PBDocCriteria/{id}',
+    UPDATE_DOCUMENT: 'PBDocument/{id}',
 
     GET_LIST_CRITERIA_FILE: 'PBAdmstrProcedCriteria?sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&admstrProcedId={admstrProcedId}',
     GET_OBJTYPE_BY_OBJCLASS: 'ObjType/byObjClass/PBActType',

@@ -543,8 +543,8 @@
     "document-processing-process": "Quy trình xử lý hồ sơ",
     "document-status-pay": "Trạng thái thanh toán",
     "document-remaining-hour": "Số giờ còn lại",
-
-
+    "document-appraisal-refes-coordinate": "Lấy lại tọa độ",
+    "document-license" : "Giấy CN/ Giấy phép",
     "document-processing-process-status": "Tình trạng xử lý",
     "document-processing-process-status-finish":"Hoàn thành",
     "document-processing-process_id": "Quy trình",
@@ -911,7 +911,7 @@
     "statistic-count-record":"Số lượng",
     "statistic-record":"Bảng số liệu",
     "statistic-export":"Xuất báo cáo",
-    "statistic-export-excel":"Xuất Excel .xls",
+    "statistic-export-excel":"Xuất Excel .xlsx",
     "statistic-export-pdf":"Xuất PDF .pdf",
     "statistic-select-date":"Chọn ngày ...",
     "statistic-select-this-month":"Tháng hiện tại",
@@ -953,7 +953,7 @@
     "popup-editor-coordinates_lon": "Kinh độ",
     "popup-editor-coordinates_lat": "Vĩ độ",
     "popup-editor-coordinates_recommend": "(Có thể kéo/thả điểm trên bản đồ đến vị trí mong muốn)",
-    "popup-editor-coordinates_recommend1": "(Có thể chọn vị trí trên bản đồ để lấy tọa độ)",
+    "popup-editor-coordinates_recommend1": "(Click chọn vị trí trên bản đồ để lấy tọa độ)",
     "popup-editor-sync_enterprise_DPI": "Đồng bộ dữ liệu DN từ Sở KHĐT",
     "popup-editor-sync_enterprise_DPI_success": "Đồng bộ dữ liệu thành công",
     "popup-editor-sync_enterprise_DPI_confirm": "Chắc chắn đồng bộ dữ liệu từ Sở KHĐT có Mã doanh nghiệp/cơ sở {code}?",
