@@ -9,80 +9,243 @@
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-indicators' | translate}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">{{'sidebar-menu-indicators_valuetarget' | translate}}</li>
+
+                <li *ngIf="module == 'planning'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/planning">{{'sidebar-menu-indicators_planning' | translate}}</a></li>
+                <li *ngIf="module == 'value'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/value-target">{{'sidebar-menu-indicators_valuetarget' | translate}}</a></li>
+
+                <li class="breadcrumb-item" aria-current="page"><a routerLink="{{'/indicators/planning/time/' + planId}}" [queryParams]="{Module: module}">{{'indicator-time' | translate}}</a></li>
+                
+                <li *ngIf="isCreatePage" class="breadcrumb-item active" aria-current="page">{{'indicator-report-addData' | translate}}</li>
+                <li *ngIf="!isCreatePage" class="breadcrumb-item active" aria-current="page">{{'indicator-report-editData' | translate}}</li>
             </ol>
         </nav>
     </div>
-    <div class="row">
-        <div class="col-12 stretch-card">
-            <div class="card">
-                <div class="card-body">
+    <div class="card">
+        <div class="card-body">
+            <div class="detail-page">
+                <div class="title">
+                    <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+                    <span *ngIf="isCreatePage">{{'indicator-report-addData' | translate}}</span>
+                    <span *ngIf="!isCreatePage">{{'indicator-report-editData' | translate}}</span>
+                </div>
+                <form class="form" [formGroup]='actionFormGroup'>
+                    <div class="pr-5 pl-5">
+                        <input type="hidden" formControlName="id">
 
+                        <div class="row">
+                            <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-name' | translate}}</label>
+                            <div class="col-lg-8 col-md-7">
+                                <input type="text" class="form-control" formControlName="name">
+                                <div *ngIf="actionFormGroupComtrol.name.invalid && (actionFormGroupComtrol.name.dirty || actionFormGroupComtrol.name.touched)" class="error-status">
+                                    <div *ngIf="actionFormGroupComtrol.name.errors.required">
+                                        {{'indicator-plan-name_require' | translate}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
-<div class="row">
-    <div class="col" style="display: flex">
-        <label style="white-space: nowrap; padding: 7px; margin-left: 20px; margin-right: 10px;">{{'indicator-plan-year' | translate}}</label>
-        <select style="width: 40%;" [(ngModel)]="year" class="form-control custom-select edit-form" (change)="loadData(true)">
-            <option value="0">(Tất cả)</option>
-            <option *ngFor="let year of years">{{year.year}}</option>
-        </select>
-    </div>
-    <div class="col">
-        <div class="col-12">
-            <div class="group-right-items row">
-                <form class="app-search mr-2">
-                    <div class="position-relative">
-                        <searchbox [id]='"searchValueTarget"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                        <div class="row">
+                            <label for="time" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">Tháng báo cáo</label>
+                            <div class="col-lg-8 col-md-7">
+                                <!-- <select class="form-control custom-select" style="width: 25%;" formControlName="timeId" (change)="onTimeIdChange($event.target.value)">
+                                    <option *ngFor="let time of times" [value]="time.id">{{time.name}}</option>
+                                </select> -->
+                                <input type="text" class="form-control" style="width: 100px; float: left" (change)="onChangeMonth()" formControlName="month">
+                                <button *ngIf="isCreateData" class="btn btn-primary p-2" (click)="createData()" style="margin-left: 8px; height: 36px"> Tạo dữ liệu 6T/năm </button>
+                                <button class="btn btn-primary p-2" (click)="createMonthData()" style="margin-left: 8px; height: 33px"><span class="mdi mdi-calculator"></span> Tính dữ liệu tháng </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pr-5 pl-5" style="padding-right: 0px !important;">
+                        <p-treeTable *ngIf="planDetail && planDetail.report.reportType == '1'" [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th style="width: 300px !important">{{'indicator-target-name' | translate}}</th>
+
+                                    <th class="text-center">{{'indicator-valuetarget-valueUnit' | translate}}</th>
+                                    <th class="text-center">{{'indicator-valuetarget-value' | translate}}</th>
+                                    
+                                    <th>{{'indicator-valuetarget-compare1' | translate}}</th>
+                                    <th>{{'indicator-valuetarget-compare2' | translate}}</th>
+                                    <th>{{'indicator-valuetarget-compare3' | translate}}</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                                <tr>
+                                    <td style="width: 300px !important"><p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>{{rowData.name}}</td>
+
+                                    <td class="text-center">{{ rowData.valueUnitName }}</td>
+
+                                    <td class="text-center"><input OnlyNumber="true" [formControlName]="'valueTarget-value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td class="text-center"><input OnlyNumber="true" [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td class="text-center"><input OnlyNumber="true" [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td class="text-center"><input OnlyNumber="true" [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                </tr>
+                            </ng-template>
+                        </p-treeTable>
+                        
+
+                        <p-treeTable *ngIf="planDetail && planDetail.report.reportType == '2'" class="report2" frozenWidth="300px" [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+                            <ng-template pTemplate="frozencolgroup" let-columns>
+                                <colgroup>
+                                    <col style="width:700px">
+                                </colgroup>
+                            </ng-template>
+                            <ng-template pTemplate="colgroup" let-columns>
+                                <colgroup>
+                                    <col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col>
+                                </colgroup>
+                            </ng-template>
+                            <ng-template pTemplate="frozenheader" let-columns>
+                                <tr>
+                                    <th style="width: 300px !important; text-align: left; padding-left: 20px; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th rowspan="2" colspan="2" style="width: 240px !important;" class="MainTable_RowHeader">{{'indicator-valuetarget-value' | translate}}</th>
+                                    
+                                    <th colspan="6" style="width: 720px !important;" class="MainTable_RowHeader YearHeader">Năm báo cáo</th>
+                                    <th colspan="4" style="width: 480px !important;" class="MainTable_RowHeader YearHeader">Năm trước</th>
+                                    <th colspan="6" style="width: 720px !important;" class="MainTable_RowHeader YearHeader">Tỷ lệ (%)</th>
+                                </tr>
+                                <tr>
+                                    <th colspan="2" style="width: 240px !important;" class="MainTable_RowHeader">{{'indicator-valuetarget-data1' | translate}}</th>
+                                    <th colspan="2" style="width: 240px !important;" class="MainTable_RowHeader stripedRow">{{'indicator-valuetarget-data2' | translate}}</th>
+                                    <th colspan="2" style="width: 240px !important;" class="MainTable_RowHeader">{{'indicator-valuetarget-data3' | translate}}</th>
+                                    <th colspan="2" style="width: 240px !important;" class="MainTable_RowHeader stripedRow">{{'indicator-valuetarget-data4' | translate}}</th>
+                                    <th colspan="2" style="width: 240px !important;" class="MainTable_RowHeader">{{'indicator-valuetarget-data5' | translate}}</th>
+                                    
+                                    <th colspan="2" style="width: 240px !important;" class="MainTable_RowHeader stripedRow">{{'indicator-valuetarget-compare1' | translate}}</th>
+                                    <th colspan="2" style="width: 240px !important;" class="MainTable_RowHeader">{{'indicator-valuetarget-compare2' | translate}}</th>
+                                    <th colspan="2" style="width: 240px !important;" class="MainTable_RowHeader stripedRow">{{'indicator-valuetarget-compare3' | translate}}</th>
+                                </tr>
+                                <tr class="SubHeader">
+                                    <th class="MainTable_RowHeader">Số lượng <br > {{amountUnitName}}</th>
+                                    <th class="MainTable_RowHeader">Trị giá <br> {{valueUnitName}}</th>
+
+                                    <th class="MainTable_RowHeader">Số lượng <br > {{amountUnitName}}</th>
+                                    <th class="MainTable_RowHeader">Trị giá <br> {{valueUnitName}}</th>
+                                    <th class="MainTable_RowHeader stripedRow">Số lượng <br > {{amountUnitName}}</th>
+                                    <th class="MainTable_RowHeader stripedRow">Trị giá <br> {{valueUnitName}}</th>
+                                    <th class="MainTable_RowHeader">Số lượng <br > {{amountUnitName}}</th>
+                                    <th class="MainTable_RowHeader">Trị giá <br> {{valueUnitName}}</th>
+                                    <th class="MainTable_RowHeader stripedRow">Số lượng <br > {{amountUnitName}}</th>
+                                    <th class="MainTable_RowHeader stripedRow">Trị giá <br> {{valueUnitName}}</th>
+                                    <th class="MainTable_RowHeader">Số lượng <br > {{amountUnitName}}</th>
+                                    <th class="MainTable_RowHeader">Trị giá <br> {{valueUnitName}}</th>
+                                    <th class="MainTable_RowHeader stripedRow">Số lượng <br > {{amountUnitName}}</th>
+                                    <th class="MainTable_RowHeader stripedRow">Trị giá <br> {{valueUnitName}}</th>
+                                    <th class="MainTable_RowHeader">Số lượng <br > {{amountUnitName}}</th>
+                                    <th class="MainTable_RowHeader">Trị giá <br> {{valueUnitName}}</th>
+                                    <th class="MainTable_RowHeader stripedRow">Số lượng <br > {{amountUnitName}}</th>
+                                    <th class="MainTable_RowHeader stripedRow">Trị giá <br> {{valueUnitName}}</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="frozenbody" let-rowNode let-rowData="rowData">
+                                <tr>
+                                    <td style="width: 700px !important">
+                                        <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>{{rowData.name}}
+                                    </td>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                                <tr>
+                                    <td><input OnlyNumber="true" [formControlName]="'valueTarget-data1Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td><input OnlyNumber="true" [formControlName]="'valueTarget-data1Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-data2Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-data2Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td><input OnlyNumber="true" [formControlName]="'valueTarget-data3Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td><input OnlyNumber="true" [formControlName]="'valueTarget-data3Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-data4Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-data4Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td><input OnlyNumber="true" [formControlName]="'valueTarget-data5Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td><input OnlyNumber="true" [formControlName]="'valueTarget-data5Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    
+                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare1Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td><input OnlyNumber="true" [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td><input OnlyNumber="true" [formControlName]="'valueTarget-compare2Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare3Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                </tr>
+                            </ng-template>
+                        </p-treeTable>
+                        
+
+                        <p-treeTable *ngIf="planDetail && planDetail.report.reportType == '3'" class="report3" frozenWidth="300px" [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+                            <ng-template pTemplate="frozencolgroup" let-columns>
+                                <colgroup>
+                                    <col style="width: 700px !important; ">
+                                </colgroup>
+                            </ng-template>
+                            <ng-template pTemplate="colgroup" let-columns>
+                                <colgroup>
+                                    <col><col><col><col><col><col><col><col><col>
+                                </colgroup>
+                            </ng-template>
+                            <ng-template pTemplate="frozenheader" let-columns>
+                                <tr>
+                                    <th style="height: 111px !important; width: 300px !important; text-align: left; padding-left:20px; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th rowspan="2" class="MainTable_RowHeader">{{'indicator-valuetarget-valueUnit' | translate}}</th>
+                                    <th rowspan="2" class="MainTable_RowHeader">{{'indicator-valuetarget-value' | translate}}</th>
+
+                                    <th colspan="3" style="width: 360px !important;" class="MainTable_RowHeader YearHeader">Năm báo cáo</th>
+                                    <th colspan="2" style="width: 240px !important;" class="MainTable_RowHeader YearHeader">Năm trước</th>
+                                    <th colspan="3" style="width: 360px !important;" class="MainTable_RowHeader YearHeader">Tỷ lệ (%)</th>
+                                </tr>
+                                <tr>
+                                    <th class="MainTable_RowHeader">{{'indicator-valuetarget-data1' | translate}}</th>
+                                    <th class="MainTable_RowHeader stripedRow">{{'indicator-valuetarget-data2' | translate}}</th>
+                                    <th class="MainTable_RowHeader">{{'indicator-valuetarget-data3' | translate}}</th>
+                                    <th class="MainTable_RowHeader stripedRow">{{'indicator-valuetarget-data4' | translate}}</th>
+                                    <th class="MainTable_RowHeader">{{'indicator-valuetarget-data5' | translate}}</th>
+
+                                    <th class="MainTable_RowHeader stripedRow">{{'indicator-valuetarget-compare1' | translate}}</th>
+                                    <th class="MainTable_RowHeader">{{'indicator-valuetarget-compare2' | translate}}</th>
+                                    <th class="MainTable_RowHeader stripedRow">{{'indicator-valuetarget-compare3' | translate}}</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="frozenbody" let-rowNode let-rowData="rowData">
+                                <tr>
+                                    <td style="width: 700px !important;"><p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>{{rowData.name}}</td>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                                <tr>
+                                    <td class="text-center">{{ rowData.valueUnitName }}</td>
+                                    <td><input OnlyNumber="true" [formControlName]="'valueTarget-value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+
+                                    <td><input OnlyNumber="true" [formControlName]="'valueTarget-data1Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-data2Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td><input OnlyNumber="true" [formControlName]="'valueTarget-data3Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-data4Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td><input OnlyNumber="true" [formControlName]="'valueTarget-data5Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    
+                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td><input OnlyNumber="true" [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                </tr>
+                            </ng-template>
+                        </p-treeTable>
                     </div>
                 </form>
-            </div>
-        </div>
-    </div>
-
-</div> 
-
-<div class="row mt-4">
-    <div class="col-12">
-        <div class="table-responsive">
-            <table class="table table-hover fixed-width">
-                <thead>
-                    <tr>
-                        <th>{{'indicator-plan-name' | translate}}</th>
-                        <th class="text-center">{{'indicator-plan-year_label' | translate}}</th>
-                        <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr *ngFor="let plan of plans | slice: (page-1) * pageSize : page * pageSize">
-                        <td>{{plan.name}}</td>
-                        <td class="text-center">{{plan.year}}</td>
-                        <td class="text-center">
-                            <button class="btn btn-action" title="{{'indicator-plan_buttonAddTime' | translate}}"
-                                (click)="addTime(plan.id)"><span class="mdi mdi-chart-timeline text-primary"></span></button>
-                        </td>
-                        <td class="text-center"></td>
-                    </tr>
-                </tbody>
-            </table>
-            <div class="mt-2" *ngIf="plans.length == 0">
-                <i class="not-found-content">{{'global_not-found' | translate}}</i>
-            </div>
-            <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="plans.length"
-                [boundaryLinks]="true" aria-label="Default pagination"
-                class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
-                [ellipses]="false"></ngb-pagination>
-        </div>
-    </div>
-</div>
-
-
-
-
-
+                
+                <div class="row mb-3">
+                    <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
+                    <div class="col-lg-8 col-md-7">
+                        <button class="btn btn-success p-2" (click)="submit(true)"><span class="mdi mdi-content-save"></span> Lưu</button>
+                        <button *ngIf="isCreatePage" class="btn btn-success p-2" (click)="submit(false)"><span class="mdi mdi-content-save"></span> Lưu  & Thêm mới </button>
+                        <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-
+<confirm-modal #confirmCreateDataModal (onClick)="submitCreateData($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
