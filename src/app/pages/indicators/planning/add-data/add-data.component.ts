@@ -157,11 +157,7 @@ export class AddDataComponent implements OnInit {
     get name() {
         return this.actionFormGroup.get('name');
     }
-
-    /*     get timeId() {
-            return this.actionFormGroup.get('timeId');
-        } */
-
+    
     get actionFormGroupComtrol() {
         return this.actionFormGroup.controls;
     }
