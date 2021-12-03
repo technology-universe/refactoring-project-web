@@ -33,7 +33,7 @@ export class DetailDocumentComponent implements OnInit {
   linkProcStep: any = null;
 
   listStepDoc: listStepDoc[] = [];
-  resultDoc: string = null;
+  resultDoc: any = null;
   listCriteria: admstrProcedCriteria[] = [];
 
 
@@ -70,13 +70,13 @@ export class DetailDocumentComponent implements OnInit {
       this.documentService.getDocsByID(id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result.data);
+          console.log(result.data);
           this.documentDetail = result.data;
           this.admstrProcedSectorId = this.documentDetail.admstrProced.admstrProcedSectorId;
           this.admstrProced = this.documentDetail.admstrProced;
           this.title = this.documentDetail?.code + ' - ' + this.documentDetail?.name;
-          this.documentService.shareadmstrProcedSectorId(this.admstrProced);
-
+          this.documentService.sharedocumentDetail(this.documentDetail);
+          this.resultDoc = this.documentDetail?.result;
           this.getAdmstrProcedSectorById(this.admstrProcedSectorId);
           if (this.documentDetail.currProcStep) {
             this.currentStep = this.documentDetail.currProcStep.id;

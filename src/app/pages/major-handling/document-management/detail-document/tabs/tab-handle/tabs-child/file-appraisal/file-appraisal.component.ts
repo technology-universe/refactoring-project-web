@@ -56,7 +56,7 @@ export class FileAppraisalComponent implements OnInit {
   ngOnInit(): void {
     this.documentService.admstrProcedSectorObservable.subscribe(res => {
       if (res != null) {
-        this.admstrProcedId = res.id;
+        this.admstrProcedId = res.admstrProced.id;
         this.getListCriteria();
       }
     })
@@ -168,7 +168,7 @@ export class FileAppraisalComponent implements OnInit {
       this.documentService.updateAppraisal(data,id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result.data)
+          // console.log(result.data)
           this.toast.success(result.message);
           this.appraisal.close();
           this.getListDocCriteria();
@@ -191,7 +191,7 @@ export class FileAppraisalComponent implements OnInit {
       this.documentService.createAppraisal(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result.data)
+          // console.log(result.data)
           this.toast.success(result.message);
           this.appraisal.close();
           this.getListDocCriteria();
@@ -210,7 +210,7 @@ export class FileAppraisalComponent implements OnInit {
     }
   }
   openModal(data) {
-    console.log(data)
+    // console.log(data)
     this.appraisal.open(data);
   }
 }

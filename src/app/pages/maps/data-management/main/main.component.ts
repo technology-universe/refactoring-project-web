@@ -518,7 +518,8 @@ export class MainComponent implements AfterViewInit {
     this.isUpdatingFeature = false;
   }
 
-  onSubmitPopupCreate($event){
+  onSubmitPopupCreate($event) {
+    debugger
     this.addFeature($event);
   }
 
