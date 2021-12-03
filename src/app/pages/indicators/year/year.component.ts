@@ -251,7 +251,7 @@ export class YearComponent implements OnInit {
 		}
 	}
 
-	editTime(id: string) {
+	showHideTime(id: string) {
 		try {
 			let selectTimeModel = this.timeModels.find(x => x.id == id);
 
@@ -259,6 +259,54 @@ export class YearComponent implements OnInit {
 				selectTimeModel.show = (selectTimeModel.show == "1" ? "0" : "1");
 
 				this.timeService.update(selectTimeModel).subscribe(rs => {
+					let result = rs as ApiReturnModel;
+					if (result.code == 0) {
+						this.toast.success(this.translate.instant("update-success"));
+						this.loadTime();
+					} else {
+						this.toast.error(result.message);
+					}
+				}, error => {
+					this.toast.error(error.statusText);
+				})
+			}
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+	}
+
+	showHideYear(id: string) {
+		try {
+			let selectYearModel = this.years.find(x => x.id == id);
+
+			if(selectYearModel) {
+				selectYearModel.show = (selectYearModel.show == "1" ? "0" : "1");
+
+				this.yearService.update(selectYearModel).subscribe(rs => {
+					let result = rs as ApiReturnModel;
+					if (result.code == 0) {
+						this.toast.success(this.translate.instant("update-success"));
+						this.loadTime();
+					} else {
+						this.toast.error(result.message);
+					}
+				}, error => {
+					this.toast.error(error.statusText);
+				})
+			}
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+	}
+
+	showHideOrigin(id: string) {
+		try {
+			let originModel = this.origins.find(x => x.id == id);
+
+			if(originModel) {
+				originModel.show = (originModel.show == "1" ? "0" : "1");
+
+				this.originService.update(originModel).subscribe(rs => {
 					let result = rs as ApiReturnModel;
 					if (result.code == 0) {
 						this.toast.success(this.translate.instant("update-success"));
