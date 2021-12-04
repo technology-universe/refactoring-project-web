@@ -276,7 +276,7 @@ export class SidebarComponent implements OnInit {
         isExpand: false,
         isAdmin: false,
         child: [
-          {
+          /* {
             name: this.translate.instant("sidebar-menu-indicators_planning"),
             routerLink: "/indicators/planning",
           },
@@ -287,15 +287,27 @@ export class SidebarComponent implements OnInit {
           {
             name: this.translate.instant("sidebar-menu-indicators_report"),
             routerLink: "/indicators/report",
+          }, */
+          {
+            name: this.translate.instant("sidebar-menu-indicators_planning"),
+            routerLink: "/indicators/planning-forecast",
           },
           {
+            name: this.translate.instant("sidebar-menu-indicators_report"),
+            routerLink: "/indicators/view-report",
+          },
+          {
+            name: this.translate.instant("sidebar-menu-indicators_target"),
+            routerLink: "/indicators/target",
+          },
+          /* {
             name: this.translate.instant("sidebar-menu-indicators_year"),
             routerLink: "/indicators/year",
-          },
+          }, */
           {
             name: this.translate.instant("sidebar-menu-indicators_icon"),
             routerLink: "/indicators/icon",
-          }
+          },
         ]
       }, {
         name: "Xử lý nghiệp vụ", //"sidebar-menu-major_handling",
