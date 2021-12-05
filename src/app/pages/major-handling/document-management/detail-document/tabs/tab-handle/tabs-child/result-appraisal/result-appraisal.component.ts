@@ -8,10 +8,11 @@ import { docDetail, ShapeModel } from '@app/pages/major-handling/shared/models/d
 import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
 import { PopupConfig } from '@app/reused/shared/config/popup.config';
 import { ApiReturnModel } from '@app/shared/models/global.model';
-import { LayerEditorModel, LayerFieldsModel, LayerListModel } from '@app/shared/models/layerlist.model';
+import { ChildTableModel, LayerEditorModel, LayerFieldsModel, LayerListModel } from '@app/shared/models/layerlist.model';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
+import { LinkTableMngForDocComponent } from './link-table-mng/link-table-mng.component';
 import { MapAppraisalComponent } from './map/map.component';
 
 @Component({
@@ -30,6 +31,7 @@ export class ResultAppraisalComponent implements OnInit {
   businessCode: string;
   actType: string;
   buisinessCode:string; 
+  linkTable: ChildTableModel[] = [];
 
   _returnData: any;
   _basicInforData: object;
@@ -54,6 +56,7 @@ export class ResultAppraisalComponent implements OnInit {
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @ViewChild(MapAppraisalComponent) _mapAparaisal
+  @ViewChild(LinkTableMngForDocComponent) _linkTableModal: LinkTableMngForDocComponent;
 
   constructor(
     private layerListService: LayerListService,
@@ -148,6 +151,15 @@ export class ResultAppraisalComponent implements OnInit {
       //   });
       // }
     }
+    this.linkTable = [];
+    if (Basic.checkValidJSONString(this.selectedLayer.extra)) {
+      let extraData = JSON.parse(this.selectedLayer.extra)
+      if (extraData.childs) {
+        for (let item of extraData.childs) {
+          this.linkTable.push(this.processAndRenderColorAndIcon(item))
+        }
+      }
+    }
     this.getLayerFields(layerEditor.code, layerEditor.subCode)
   }
   getSelectedLayerToEdit(code: string, subCode: string): LayerListModel {
@@ -173,6 +185,8 @@ export class ResultAppraisalComponent implements OnInit {
           if (this.actType != 'LIC_NEW' || this.buisinessCode) {
             // this.getdataObj();
             this._isCreateNew = false;
+            this.open(layerEditor);
+
           }
           if (this.actType == 'LIC_NEW' && !this.buisinessCode) {
             this.open(layerEditor);
@@ -392,4 +406,43 @@ export class ResultAppraisalComponent implements OnInit {
     }
   }
 
+  //link table
+  processAndRenderColorAndIcon(child: ChildTableModel){
+    let icon = "mdi mdi-file-table-box";
+    let color = "success";
+
+    if (child.name.toLowerCase().includes("sự cố")) {
+      icon = "mdi mdi-alert-outline";
+      color = "warning";
+    }
+
+    if (child.name.toLowerCase().includes("sản lượng")) {
+      icon = "mdi mdi-weight-kilogram";
+      color = "primary";
+    }
+
+    if (child.name.toLowerCase().includes("thiết bị") && child.name.toLowerCase().includes("sự cố")) {
+      icon = "mdi mdi-fire-extinguisher";
+      color = "danger";
+    }
+
+    if (child.name.toLowerCase().includes("chi tiết")) {
+      icon = "mdi mdi-order-alphabetical-ascending";//mdi-information-outline
+      color = "info";
+    }
+
+    if (child.name.toLowerCase().includes("doanh thu")) {
+      icon = "mdi mdi-currency-usd";
+      color = "warning";
+    }
+
+    child["iconCode"] = icon;
+    child["btnColor"] = color;
+
+    return child;
+  }
+
+  openLinkTableModal(child: ChildTableModel) {
+    this._linkTableModal.open(child, this._data, this.selectedLayer);
+  }
 }
