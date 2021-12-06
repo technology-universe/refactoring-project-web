@@ -13,76 +13,77 @@
             </ol>
         </nav>
     </div>
-    <div class="row">
-        <div class="col-12 stretch-card">
-            <div class="card">
-                <div class="card-body">
+    <div class="card">
+        <div class="card-body">
+            <div class="detail-page">
+                <div class="title">
+                    <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+                    <span>{{'indicator-report-addData' | translate}}</span>
+                </div>
+                <form class="form" [formGroup]='actionFormGroup'>
+                    <div class="pr-5 pl-5">
 
+                        <div class="row">
+                            <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-report' | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" formControlName="reportId">
+                                    <option *ngFor="let report of reports" [value]="report.reportId">{{report.name}}</option>
+                                </select>
+                            </div>
+                        </div>
 
-<div class="row">
-    <div class="col" style="display: flex">
-        <label style="white-space: nowrap; padding: 7px; margin-left: 20px; margin-right: 10px;">{{'indicator-plan-year' | translate}}</label>
-        <select style="width: 40%;" [(ngModel)]="year" class="form-control custom-select edit-form" (change)="loadData(true)">
-            <option value="0">(Tất cả)</option>
-            <option *ngFor="let year of years">{{year.year}}</option>
-        </select>
-    </div>
-    <div class="col">
-        <div class="col-12">
-            <div class="group-right-items row">
-                <form class="app-search mr-2">
-                    <div class="position-relative">
-                        <searchbox [id]='"searchValueTarget"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                        <div class="row">
+                            <label for="time" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">Tháng báo cáo:</label>
+                            <div class="col-lg-1 col-md-1" style="margin-right: 10px">
+                                <input type="number" class="form-control" style="float: left" min="1" max="12" formControlName="month">
+                            </div>
+                            <label for="time" class="col-form-p col-lg-1 col-md-1 font-weight-bold pt-3">Năm báo cáo:</label>
+                            <div class="col-lg-1 col-md-1">
+                                <input type="number" class="form-control" style="float: left" min="1970" max="3000" formControlName="year">
+                            </div>
+                            <div class="col-lg-2 col-md-2">
+                                <button class="btn btn-primary p-2" (click)="loadData()" style="margin-left: 8px; height: 34px"> Tải dữ liệu tháng </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pr-5 pl-5" style="padding-right: 0px !important;">
+                        <p-treeTable *ngIf="planDetail" [scrollable]="true" [scrollHeight]="'calc(100vh - 340px)'" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th style="width: 300px !important">{{'indicator-target-name' | translate}}</th>
+
+                                    <th style="width: 10% !important" class="text-center">{{'indicator-plan-unit_label' | translate}}</th>
+                                    <th style="width: 10% !important" class="text-center">{{'indicator-valuetarget-value' | translate}}</th>
+
+                                    <!-- <th class="text-center">{{'indicator-valuetarget-amountUnit' | translate}}</th>
+                                    <th class="text-center">{{'indicator-valuetarget-amount' | translate}}</th> -->
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                                <tr>
+                                    <td style="width: 300px !important"><p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>{{rowData.name}}</td>
+
+                                    <td style="width: 10% !important" class="text-center">{{ rowData.valueUnitName }}</td>
+                                    <td style="width: 10% !important" class="text-center"><input OnlyNumber="true" [formControlName]="'valueTarget-value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+
+                                    <!-- <td class="text-center">{{ rowData.amountUnitName }}</td>
+                                    <td class="text-center"><input OnlyNumber="true" [formControlName]="'valueTarget-amount-' + rowData.id" type="text" class="form-control form-control-lg"></td> -->
+                            </ng-template>
+                        </p-treeTable>
                     </div>
                 </form>
-            </div>
-        </div>
-    </div>
-
-</div> 
-
-<div class="row mt-4">
-    <div class="col-12">
-        <div class="table-responsive">
-            <table class="table table-hover fixed-width">
-                <thead>
-                    <tr>
-                        <th>{{'indicator-plan-name' | translate}}</th>
-                        <th class="text-center">{{'indicator-plan-year_label' | translate}}</th>
-                        <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr *ngFor="let plan of plans | slice: (page-1) * pageSize : page * pageSize">
-                        <td>{{plan.name}}</td>
-                        <td class="text-center">{{plan.year}}</td>
-                        <td class="text-center">
-                            <button class="btn btn-action" title="{{'indicator-plan_buttonAddTime' | translate}}"
-                                (click)="addTime(plan.id)"><span class="mdi mdi-chart-timeline text-primary"></span></button>
-                        </td>
-                        <td class="text-center"></td>
-                    </tr>
-                </tbody>
-            </table>
-            <div class="mt-2" *ngIf="plans.length == 0">
-                <i class="not-found-content">{{'global_not-found' | translate}}</i>
-            </div>
-            <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="plans.length"
-                [boundaryLinks]="true" aria-label="Default pagination"
-                class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
-                [ellipses]="false"></ngb-pagination>
-        </div>
-    </div>
-</div>
-
-
-
-
-
+                
+                <div class="pr-5 pl-5">
+                    <div *ngIf="isLoaded" class="row mb-3">
+                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
+                        <div class="col-lg-8 col-md-7">
+                            <button class="btn btn-success p-2" (click)="submit(true)"><span class="mdi mdi-content-save"></span> Lưu</button>
+                            <button class="btn btn-success p-2" (click)="submit(false)"><span class="mdi mdi-content-save"></span> Lưu  & Thêm mới </button>
+                            <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
-
-

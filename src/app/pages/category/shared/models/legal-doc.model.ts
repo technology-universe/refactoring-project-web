@@ -1,23 +1,28 @@
 import { LegalDocumentTypeModel } from "./legal-document-type";
 import { AdmstrProcedSectorModel } from "./admstr-proced-sector.model";
 import { AdmstrProcedModel } from "./admstr-proced.model";
+import { ObjTypeModel } from "@app/shared/models/main.model";
 
 export class LegalDocModel {
     id: string;
     code: string
     abstract: string
-    promugateAgency: PromugateAgencyModel
-    promugateDate: string
+    promulgateAgency: PromulgateAgencyModel
+    promulgateDate: string
     effectDate: string
     legalDocType: LegalDocumentTypeModel
     attachedFile: string
     effect: string
     admstrProcedSector: AdmstrProcedSectorModel
     note: string
+    scope: ObjTypeModel
+    kindMission: ObjTypeModel
+    docFormType: ObjTypeModel
 }
 
-export class PromugateAgencyModel {
+export class PromulgateAgencyModel {
     id: string
+    code: string
     name: string
 }
 

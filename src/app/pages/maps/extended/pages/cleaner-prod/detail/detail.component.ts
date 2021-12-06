@@ -157,7 +157,8 @@ export class DetailComponent implements OnInit, OnDestroy {
     }
   }
   back() {
-    this.router.navigate([`data-management/extended/${this.layerCode}`]);
+    // this.router.navigate([`data-management/extended/${this.layerCode}`]);
+    this.basicService.backToPreviousPage(`data-management/extended/${this.layerCode}`);
   }
   //#region Function UI
   onSelectTime($event) {

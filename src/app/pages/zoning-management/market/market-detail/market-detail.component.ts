@@ -77,12 +77,12 @@ export class MarketDetailComponent implements OnInit {
   searchData(sortBy: string, sortOrder: string, searchKey: string, type?: string) {
     try {
       // lấy danh sách phân bổ quy hoạch ở đây
-      this.marketDetailService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
+      this.marketDetailService.getList(sortBy, sortOrder, searchKey, '', '').subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listMarketDetail = result.data;
           this.listMarketDetail = this.listMarketDetail.filter(item => item.typeDetail.code === type
-                                               && item.marketsCode == this.marketCode);
+            && item.marketsCode == this.marketCode);
         } else {
           this.toast.error(result.message);
         }
@@ -200,7 +200,7 @@ export class MarketDetailComponent implements OnInit {
     this._detailComponent.marketDetailId = id
     this._detailComponent.marketCode = this.marketCode
     this._detailComponent.typeMarket = this.typeMarket;
-    this._detailComponent.open()    
+    this._detailComponent.open()
   }
 
   closeDetailComponent() {

@@ -1,7 +1,9 @@
 <ng-template #criteriaModal let-modal>
   <div class="modal-header bg-white">
-    <h5 class="modal-title" *ngIf="isCreateModal">{{'busi-proc-criteria-create' | translate}}</h5>
-    <h5 class="modal-title" *ngIf="!isCreateModal">{{'busi-proc-criteria-update' | translate}}</h5>
+    <h5 class="modal-title" *ngIf="isCreateModal && parentCriteria">{{'busi-proc-criteria-create' | translate}}</h5>
+    <h5 class="modal-title" *ngIf="isCreateModal && !parentCriteria">{{'busi-proc-criteria_parent-create' | translate}}</h5>
+    <h5 class="modal-title" *ngIf="!isCreateModal && parentCriteria">{{'busi-proc-criteria-update' | translate}}</h5>
+    <h5 class="modal-title" *ngIf="!isCreateModal && !parentCriteria">{{'busi-proc-criteria_parent-update' | translate}}</h5>
     <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
       <span aria-hidden="true">&times;</span>
     </button>
@@ -12,8 +14,8 @@
         <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'busi-proc-criteria-name' |
           translate}}<required-notify></required-notify>:</label>
         <div class="col-lg-8 col-md-7">
-          <textarea class="form-control form-control-lg" id="name" formControlName="name"
-            placeholder="{{'busi-proc-criteria-name' | translate}}"></textarea>
+          <textarea [autofocus] class="form-control form-control-lg pt-0" id="name" formControlName="name"
+            placeholder="{{'busi-proc-criteria-name' | translate}}" rows="5"></textarea>
           <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
             <div *ngIf="name.errors.required">
               {{'busi-proc-criteria-name-required' | translate}}

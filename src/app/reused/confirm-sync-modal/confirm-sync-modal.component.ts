@@ -57,7 +57,6 @@ export class ConfirmSyncModalComponent implements OnInit {
         else {
             this.headers = []
         }
-        //
     }
 
     private getDismissReason(reason: any): string {

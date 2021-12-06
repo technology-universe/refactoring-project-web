@@ -2,12 +2,13 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { TranslateService } from '@ngx-translate/core';
+import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+
+import { PlanningForecastModalComponent } from './planning-forecast-modal/planning-forecast-modal.component';
 
 import { PlanModel } from '../shared/models/plan.model';
 import { PlanService } from '../shared/services/plan.service';
-import { TimeService } from '../shared/services/time.service';
 import { YearService } from '../shared/services/year.service';
 import { YearModel } from '../shared/models/year.model';
 
@@ -29,22 +30,31 @@ export class PlanningComponent implements OnInit {
 	year: string;
 	years: YearModel[] = [];
 
+	@ViewChild('PlanningForecastModal') private planningForecastModal: PlanningForecastModalComponent
+
 	//delete modal
 	@ViewChild(ConfirmModalComponent) deleteModal;
 	title: string;
 	subTitle: string;
 	modalType: string;
-
+	
 	isLoading: boolean;
+	module: string;
 
 	constructor(private service: PlanService
-		, private timeService: TimeService
 		, private yearService: YearService
 
 		, private router: Router
 		, public toast: ToastrService
-		, private routerService: Router
-		, public translate: TranslateService) { }
+		, public translate: TranslateService) {
+		if (this.router.url.includes('/indicators/planning')) {
+			this.module = 'planning';
+		} else if (this.router.url.includes('/indicators/value-target')) {
+			this.module = 'value-target';
+		} else {
+			this.module = 'report';
+		}
+	}
 
 	ngOnInit() {
 		this.year = (new Date()).getFullYear().toString();
@@ -101,19 +111,15 @@ export class PlanningComponent implements OnInit {
 	}
 
 	create() {
-		this.routerService.navigate(['indicators/planning/create'], { queryParams: {} });
+		this.router.navigate(['indicators/planning/create'], { queryParams: {} });
 	}
 
 	edit(id: string) {
-		this.routerService.navigate(['indicators/planning/update', id], { queryParams: {} });
-	}
-
-	addData(id: string) {
-		this.routerService.navigate(['indicators/planning/add-data', id], { queryParams: {} });
+		this.router.navigate(['indicators/planning/update', id], { queryParams: {} });
 	}
 
 	addTime(id: string) {
-		this.routerService.navigate(['indicators/planning/time', id], { queryParams: { Module: "planning" } });
+		this.router.navigate(['indicators/' + this.module + '/time', id], { queryParams: {} });	
 	}
 
 	delete(id: string) {
@@ -143,4 +149,12 @@ export class PlanningComponent implements OnInit {
 
 		this.deleteModal.close();
 	}
+
+	openForecastModal(planId: string) {      
+		if(this.plans.find(x => x.id == planId).forecast) {
+			this.planningForecastModal.planId = planId;
+			this.planningForecastModal.loadData();
+			this.planningForecastModal.open();
+		}
+    }
 }

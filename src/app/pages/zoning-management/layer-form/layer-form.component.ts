@@ -21,7 +21,6 @@ import { PetrolService } from '@app/pages/zoning-management/shared/services/petr
 import { SupermarketService } from '@app/pages/zoning-management/shared/services/supermarket.service';
 import { TradeSectorService } from '@app/pages/zoning-management/shared/services/trade-sector.service';
 import { LayerFormCreateComponent } from './layer-form-create/layer-form-create.component';
-import { LayerFormDetailComponent } from './layer-form-detail/layer-form-detail.component';
 import { StageModel } from '../shared/models/stage.model';
 import { LayerFormService } from '../shared/services/layer-form.service';
 import { DetailLayerFormComponent } from './detail-layer-form/detail-layer-form.component';
@@ -40,7 +39,6 @@ export class LayerFormComponent implements OnInit {
       **Component hiển thị thông tin quy hoạch**
       ********************************/
     @ViewChild(LayerFormCreateComponent) _create;
-    @ViewChild(LayerFormDetailComponent) _detail;
     @ViewChild(ConfirmModalComponent) deleteModal;
     @ViewChild(DetailLayerFormComponent) _detailComponent;
 
@@ -70,8 +68,11 @@ export class LayerFormComponent implements OnInit {
     marketId: string;
     modeView: string;
     title: string;
+    titleDetail: string;
     services: any;
     layerCode: string;
+    layerDetailCode: string;
+    objType: string;
 
     liststageCodes: StageModel[] = []
     stage: string = ''
@@ -159,8 +160,8 @@ export class LayerFormComponent implements OnInit {
 
     //#region event emitter
     open(layerCode: string) {
+        this.layerDetailCode = layerCode;
         this.layerCode = layerCode.replace("Detail", "");
-        // console.log(layerCode);
         this.isHidden = false;
         this.setTitle(this.layerCode);
         this.getStage();
@@ -247,12 +248,22 @@ export class LayerFormComponent implements OnInit {
     //#endregion stage
 
     //#region detail component
-    openDetailComponent(id: string) {
+    openDetailComponent(planning: any) {
         if (!this.isShowDetail) {
-            this._detailComponent.marketId = id;
-            this.layerFormService.marketId = id;
-            
-            this._detailComponent.open(id, this.services, this.layerFields);
+            this._detailComponent.marketId = planning.id;
+            this.layerFormService.marketId = planning.id;
+            let data = {
+                service: this.services,
+                layerFields: this.layerFields,
+                titleDetele: this.titleDetele,
+                subTitleDelete: this.subTitleDelete,
+                objType: this.objType,
+                layerCode: this.layerDetailCode,
+                titleDetail: this.titleDetail,
+                planningId: planning.id,
+                planningCode: planning.code
+            }
+            this._detailComponent.open(data);
             this.isShowDetail = !this.isShowDetail;
         }
         else {
@@ -294,104 +305,133 @@ export class LayerFormComponent implements OnInit {
     }
 
     setTitle(layerCode: string) {
+        this.layerCode = layerCode;
         switch (layerCode) {
             case "ITPIndustrialCluster":
                 this.title = this.translate.instant('zoning-management-industrial-cluster');
+                this.titleDetail = this.translate.instant('zoning-management-ind-cluster-detail');
                 this.services = this.industrialClustersService;
                 this.titleDetele = "zoning-managementind-cluster-ind-cluster-confirmdelete_title";
                 this.subTitleDelete = "zoning-management-ind-cluster-confirmdelete_subtitle";
                 this.notifyDeteleSuccess = this.translate.instant('zoning-management-ind-cluster-delete-success');
+                this.objType = 'IndustrialClustersType';
                 break;
             case "ITPIndustrialPark":
                 this.title = this.translate.instant('zoning-management-industrial-park');
+                this.titleDetail = this.translate.instant('zoning-management-ind-park-detail');
                 this.services = this.industrialParkService;
                 this.titleDetele = "zoning-management-ind-park-confirmdelete_title";
                 this.subTitleDelete = "zoning-management-ind-park-confirmdelete_subtitle";
                 this.notifyDeteleSuccess = this.translate.instant('zoning-management-ind-park-delete-success');
+                this.objType = 'IndustrialParksType';
                 break;
-            case "ITPMarketDetail":
+            case "ITPMarket":
                 this.title = this.translate.instant('zoning-management-market');
+                this.titleDetail = this.translate.instant('zoning-management-market-detail');
                 this.services = this.marketService;
                 this.titleDetele = "zoning-management-market-confirmdelete_title";
                 this.subTitleDelete = "zoning-management-market-confirmdelete_subtitle";
                 this.notifyDeteleSuccess = this.translate.instant('zoning-management-market-delete-success');
+                this.objType = 'MarketTypeDetail';
                 break;
             case "ITPSuperMarket":
                 this.title = this.translate.instant('zoning-management-supermarket');
+                this.titleDetail = this.translate.instant('zoning-management-supermarket-detail');
                 this.services = this.supermarketService;
                 this.titleDetele = "zoning-management-supermarket-confirmdelete_title";
                 this.subTitleDelete = "zoning-management-supermarket-confirmdelete_subtitle";
                 this.notifyDeteleSuccess = this.translate.instant('zoning-management-supermarket-delete-success');
+                this.objType = 'SuperMarketTypeDetail';
                 break;
             case "ITPMall":
                 this.title = this.translate.instant('zoning-management-mall');
+                this.titleDetail = this.translate.instant('zoning-management-mall-detail');
                 this.services = this.mallService;
                 this.titleDetele = "zoning-management-mall-confirmdelete_title";
                 this.subTitleDelete = "zoning-management-mall-confirmdelete_subtitle";
                 this.notifyDeteleSuccess = this.translate.instant('zoning-management-mall-delete-success');
+                this.objType = 'MallType';
                 break;
             case "ITPBusinessLPG":
                 this.title = this.translate.instant('zoning-management-lpg');
+                this.titleDetail = this.translate.instant('zoning-management-lpg-detail');
                 this.services = this.lpgService;
                 this.titleDetele = "zoning-management-lpg-confirmdelete_title";
                 this.subTitleDelete = "zoning-management-lpg-confirmdelete_subtitle";
                 this.notifyDeteleSuccess = this.translate.instant('zoning-management-lpg-delete-success');
+                this.objType = '';
                 break;
             case "ITPPetrol":
                 this.title = this.translate.instant('zoning-management-petrol');
+                this.titleDetail = this.translate.instant('zoning-management-petrol-detail');
                 this.services = this.petrolService;
                 this.titleDetele = "zoning-management-petrol-confirmdelete_title";
                 this.subTitleDelete = "zoning-management-petrol-confirmdelete_subtitle";
                 this.notifyDeteleSuccess = this.translate.instant('zoning-management-petrol-delete-success');
+                this.objType = 'PetrolTypeDetail';
                 break;
             case "ITPTradeSector":
                 this.title = this.translate.instant('zoning-management-trade-sector');
+                this.titleDetail = this.translate.instant('zoning-management-trade-sector-detail');
                 this.services = this.tradeSectorService;
                 this.titleDetele = "zoning-management-trade-sector-confirm-delete_title";
                 this.subTitleDelete = "zoning-management-trade-sector-confirm_delete_subtitle";
                 this.notifyDeteleSuccess = this.translate.instant('zoning-management-trade-sector-delete-success');
+                this.objType = '';
                 break;
             case "ITPElectricityEnergy":
                 this.title = this.translate.instant('zoning-management-electricity-energy');
+                this.titleDetail = this.translate.instant('zoning-management-electricity-energy-detail');
                 this.services = this.elecEnergyService;
                 this.titleDetele = "zoning-management-electricity-energ-confirm-delete_title";
                 this.subTitleDelete = "zoning-management-electricity-energ-confirm_delete_subtitle";
                 this.notifyDeteleSuccess = this.translate.instant('zoning-management-electricity-energy-delete-success');
+                this.objType = '';
                 break;
             case "ITPLogisticsService":
                 this.title = this.translate.instant('zoning-management-logistics-service');
+                this.titleDetail = this.translate.instant('zoning-management-logistics-service-detail');
                 this.services = this.logisticService;
                 this.titleDetele = "zoning-management-logistics-service-confirm-delete_title";
                 this.subTitleDelete = "zoning-management-logistics-service-confirm_delete_subtitle";
                 this.notifyDeteleSuccess = this.translate.instant('zoning-management-logistics-service-delete-success');
+                this.objType = '';
                 break;
-            case "ITPMechMetalDetail":
+            case "ITPMechMetal":
                 this.title = this.translate.instant('zoning-management-mechanical-metallurgical');
+                this.titleDetail = this.translate.instant('zoning-management-mechanical-metallurgical-detail');
                 this.services = this.mechMetalService;
                 this.titleDetele = "zoning-management-logistics-service-confirm-delete_title";
                 this.subTitleDelete = "zoning-management-logistics-service-confirm_delete_subtitle";
                 this.notifyDeteleSuccess = this.translate.instant('zoning-management-mechanical-metallurgical-delete-success');
+                this.objType = '';
                 break;
             case "ITPFood":
                 this.title = this.translate.instant('zoning-management-food');
+                this.titleDetail = this.translate.instant('zoning-management-food-detail');
                 this.services = this.foodService;
                 this.titleDetele = "zoning-management-food-confirm-delete_title";
                 this.subTitleDelete = "zoning-management-food-confirm_delete_subtitle";
                 this.notifyDeteleSuccess = this.translate.instant('zoning-management-food-delete-success');
+                this.objType = '';
                 break;
             case "ITPMiningMineral":
                 this.title = this.translate.instant('zoning-management-mining-mineral');
+                this.titleDetail = this.translate.instant('zoning-management-mining-mineral-detail');
                 this.services = this.miningMineralService;
                 this.titleDetele = "zoning-management-mining-mineral-confirm-delete_title";
                 this.subTitleDelete = "zoning-management-mining-mineral-confirm_delete_subtitle";
                 this.notifyDeteleSuccess = this.translate.instant('zoning-management-mining-mineral-delete-success');
+                this.objType = '';
                 break;
             case "ITPChemistryExplosives":
                 this.title = this.translate.instant('zoning-management-chemistry-explosivess');
+                this.titleDetail = this.translate.instant('zoning-management-chemistry-explosives-detail');
                 this.services = this.chemistryExplosiveService;
                 this.titleDetele = "zoning-management-chemistry-explosives-confirm-delete_title";
                 this.subTitleDelete = "zoning-management-chemistry-explosives-confirm_delete_subtitle";
                 this.notifyDeteleSuccess = this.translate.instant('zoning-management-chemistry-explosives-delete-success');
+                this.objType = '';
                 break;
 
             default:

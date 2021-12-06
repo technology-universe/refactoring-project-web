@@ -179,4 +179,28 @@ export class IconComponent implements OnInit {
 	closeReportModal() {
 		this.loadReport();
 	}
+
+	showHideIcon(id: string) {
+		try {
+			let iconModel = this.icons.find(x => x.id == id);
+
+			if(iconModel) {
+				iconModel.show = (iconModel.show == "1" ? "0" : "1");
+
+				this.iconService.update(iconModel).subscribe(rs => {
+					let result = rs as ApiReturnModel;
+					if (result.code == 0) {
+						this.toast.success(this.translate.instant("update-success"));
+						this.loadIcon();
+					} else {
+						this.toast.error(result.message);
+					}
+				}, error => {
+					this.toast.error(error.statusText);
+				})
+			}
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}	
+	}
 }

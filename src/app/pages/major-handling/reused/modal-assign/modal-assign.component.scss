@@ -1,0 +1,31 @@
+.red {
+    color: red;
+}
+.modal-title {
+    font-weight: bold;
+    text-align: center;
+}
+.boxInput {
+    margin: auto;
+    // padding: 0 0 0.5rem 0 !important;
+    input {
+        background-color: #ffffff;
+        padding: 3px 10px !important;
+        // line-height: 20px;
+        // height: 33px;
+    }
+}
+p {
+    line-height: 20px;
+    margin: 0;
+}
+label,select {
+    // line-height: 20px;
+    margin: auto 0;
+}
+select{
+    padding: 0px 10px !important;
+}
+.searchbox{
+    line-height: 5px;
+}

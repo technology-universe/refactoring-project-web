@@ -52,7 +52,7 @@
                         <div class="row">
                             <!-- Forecast -->
                             <label for="year" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">{{'indicator-plan-forecast' | translate}}:</label>
-                            <div class="col-lg-1 col-md-1"><input type="text" class="form-control" id="forecast" formControlName="forecast"></div>
+                            <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="text" class="form-control" id="forecast" formControlName="forecast"></div>
                             
                             <!-- Forecast UnitId -->
                             
@@ -78,7 +78,7 @@
 
                             <!-- Growth Rate -->
                             <label for="growthRate" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2">{{'indicator-plan-growthRate' | translate}}:</label>
-                            <div class="col-lg-1 col-md-1"><input type="text" class="form-control" id="growthRate" formControlName="growthRate"></div>
+                            <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="text" class="form-control" id="growthRate" formControlName="growthRate"></div>
                             
                             <!-- Growth Rate UnitId -->
                             <label for="growthRateUnitId" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2 text-right" style="padding-right: 0.75rem !important">{{'indicator-plan-unit_label' | translate}}: </label>
@@ -217,4 +217,4 @@
 
 <app-target-create-modal #targetCreateModal></app-target-create-modal>
 <app-planning-select-modal #PlanningSelectModal></app-planning-select-modal>
-<app-planning-forecast #PlanningForecastModal></app-planning-forecast>
+<app-planning-forecast-modal #PlanningForecastModal></app-planning-forecast-modal>

@@ -90,16 +90,13 @@ export class LegalDocumentTypeComponent implements OnInit {
     }
 
     getListFromLgspNGSP() {
-        let sub = this.lgspService.loginDVC_MC().subscribe(res => {
-            let result = res as ApiReturnModel
+        let sub = this.lgspService.getListFromNGSP('Category/MaTenVanBanTheoQDPL').subscribe(rs => {
+            var result = rs as ApiReturnModel
             if (result.code == 0) {
-                this.lgspService.getListFromNGSP('Category/MaTenVanBanTheoQDPL').subscribe(rs => {
-                    var result = rs as ApiReturnModel
-                    this.lgspList = JSON.parse(result.data) as LgspLegalDocType[]
-                    this.notify()
-                    this.notifyModal.open();
-                    this.isLoading = false;
-                })
+                this.lgspList = JSON.parse(result.data) as LgspLegalDocType[]
+                this.notify()
+                this.notifyModal.open();
+                this.isLoading = false;
             }
             else {
                 this.isLoading = false;
@@ -191,19 +188,19 @@ export class LegalDocumentTypeComponent implements OnInit {
         }
         if (this.createCheck > 0) {
             if (createMes == 0) {
-                this.toast.success(this.translate.instant("category-admstrproced-sector-create-success"));
+                this.toast.success(this.translate.instant("create-success"));
             }
             else {
-                this.toast.error(this.translate.instant("category-admstrproced-sector-create-failed"));
+                this.toast.error(this.translate.instant("create-failed"));
             }
         }
 
         if (this.updateCheck > 0) {
             if (updateMes == 0 && this.updateCount > 0) {
-                this.toast.success(this.translate.instant("category-admstrproced-sector-update-success"));
+                this.toast.success(this.translate.instant("update-success"));
             }
             else {
-                this.toast.error(this.translate.instant("category-admstrproced-sector-update-failed"))
+                this.toast.error(this.translate.instant("update-failed"))
             }
         }
 

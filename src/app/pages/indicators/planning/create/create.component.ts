@@ -10,7 +10,7 @@ import { TreeService } from '@core/services/tree/tree.service';
 
 import { TargetCreateModalComponent } from '../target-create-modal/target-create-modal.component';
 import { PlanningSelectModalComponent } from '../planning-select-modal/planning-select-modal.component';
-import { PlanningForecastComponent } from '../planning-forecast/planning-forecast.component';
+import { PlanningForecastModalComponent } from '../planning-forecast-modal/planning-forecast-modal.component';
 
 import { PlanModel } from '../../shared/models/plan.model';
 import { PlanService } from '../../shared/services/plan.service';
@@ -18,7 +18,7 @@ import { ReportModel } from '../../shared/models/report.model';
 import { ReportService } from '../../shared/services/report.service';
 import { TargetModel } from '../../shared/models/target.model';
 import { TargetService } from '../../shared/services/target.service';
-import { TimeService } from '../../shared/services/time.service';
+import { ValueTargetService } from '../../shared/services/value-target.service';
 import { YearModel } from '../../shared/models/year.model';
 import { YearService } from '../../shared/services/year.service';
 import { OriginModel } from '../../shared/models/origin.model';
@@ -50,7 +50,7 @@ export class CreateComponent implements OnInit {
 
     @ViewChild('targetCreateModal') private targetCreateModal: TargetCreateModalComponent
     @ViewChild('PlanningSelectModal') private planningSelectModal: PlanningSelectModalComponent
-    @ViewChild('PlanningForecastModal') private planningForecastModal: PlanningForecastComponent
+    @ViewChild('PlanningForecastModal') private planningForecastModal: PlanningForecastModalComponent
 
     @ViewChild('confirmTargetDeleteModal') deleteModal;
     @ViewChild('confirmTargetDeleteAllModal') deleteAllModal;
@@ -62,22 +62,23 @@ export class CreateComponent implements OnInit {
     isLoading: boolean;
     scrollHeight: string;
     showOrigin: boolean;
-
     searchKey: string = "";
 
-    constructor(public planService: PlanService
-        , public reportService: ReportService
-        , public targetService: TargetService
-        , public timeService: TimeService
-        , public yearService: YearService
-        , public originService: OriginService
-        , public unitService: UnitService
-        , public planForecastService: PlanForecastService
+    listToDelete: TargetModel[] = [];
 
-        , public toast: ToastrService
+    constructor(private planService: PlanService
+        , private reportService: ReportService
+        , private targetService: TargetService
+        , private valueTargetService: ValueTargetService
+        , private yearService: YearService
+        , private originService: OriginService
+        , private unitService: UnitService
+        , private planForecastService: PlanForecastService
+
+        , private toast: ToastrService
         , private routerService: Router
-        , public activatedRoute: ActivatedRoute
-        , public translate: TranslateService) {
+        , private activatedRoute: ActivatedRoute
+        , private translate: TranslateService) {
         this.activatedRoute.params.subscribe(params => {
             this.planId = params.id;
         })
@@ -117,8 +118,7 @@ export class CreateComponent implements OnInit {
         this.planningForecastModal.passEntry.subscribe(() => {
             this.closeForecastModal();
         })
-
-        //this.scrollHeight = (window.innerHeight - 505).toString() + "px";
+        
         this.scrollHeight = (window.innerHeight - 520).toString() + "px"; 
     }
 
@@ -269,38 +269,34 @@ export class CreateComponent implements OnInit {
         }
     }
 
-    loadData() {
+    async loadData() {
         this.isLoading = true;
         try {
-            this.planService.getDetail(this.planId).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.planDetail = result.data;
+            const result = <ApiReturnModel>await this.planService.getDetail(this.planId).toPromise();
+            if (result.code == 0) {
+                this.planDetail = result.data;
 
-                    this.actionFormGroup.setValue({
-                        "id": this.planDetail.id,
-                        "name": this.planDetail.name,
-                        "reportId": this.planDetail.reportId,
-                        "year": this.planDetail.year,
-                        "origin": this.planDetail.origin,
-                        "forecast": this.planDetail.forecast ? this.planDetail.forecast : null,
-                        "forecastUnitId": this.planDetail.forecastUnitId ? this.planDetail.forecastUnitId : null,
-                        "growthRate": this.planDetail.growthRate ? this.planDetail.growthRate : null,
-                        "growthRateUnitId": this.planDetail.growthRateUnitId ? this.planDetail.growthRateUnitId : null
-                    });
+                this.actionFormGroup.setValue({
+                    "id": this.planDetail.id,
+                    "name": this.planDetail.name,
+                    "reportId": this.planDetail.reportId,
+                    "year": this.planDetail.year,
+                    "origin": this.planDetail.origin,
+                    "forecast": this.planDetail.forecast ? this.planDetail.forecast.value : null,
+                    "forecastUnitId": this.planDetail.forecast && this.planDetail.forecast.unit ? this.planDetail.forecast.unit.id : null,
+                    "growthRate": this.planDetail.growthRate ? this.planDetail.growthRate : null,
+                    "growthRateUnitId": this.planDetail.growthRateUnitId ? this.planDetail.growthRateUnitId : null
+                });
 
-                    if(this.planDetail.report.reportType == "1") this.showOrigin = true; else this.showOrigin = false;
-                    this.reportId.disable();
-                    this.targetCreateModal.report = this.planDetail.report;
-                    this.targetCreateModal.loadIcon();
-                } else {
-                    this.toast.error(result.message);
-                }
-                this.isLoading = false;
-            }, error => {
-                this.toast.error(error.statusText);
-                this.isLoading = false;
-            })
+                if(this.planDetail.report.reportType == "1") this.showOrigin = true; else this.showOrigin = false;
+                this.reportId.disable();
+                this.targetCreateModal.report = this.planDetail.report;
+                this.targetCreateModal.loadIcon();
+            } else {
+                this.toast.error(result.message);
+            }
+
+            this.isLoading = false;
         } catch (error) {
             this.toast.error(error.statusText);
             this.isLoading = false;
@@ -312,17 +308,37 @@ export class CreateComponent implements OnInit {
     }
 
     async submit() {
-        let hasError = false;
+        this.isLoading = true;
+
         const form = this.actionFormGroup.value;
         let data = form as PlanModel;
         data.name = data.name.trim().replace(/ +(?= )/g,'');
-        data.forecast = (data.forecast == "") ? null : data.forecast;
-        data.forecastUnitId = (data.forecastUnitId == '' ? null : data.forecastUnitId);
+        data.forecast = undefined;
+        data.forecastId = undefined;
         data.growthRateUnitId = (data.growthRateUnitId == '' ? null : data.growthRateUnitId);
+
+        let forecast = this.forecast.value;
+        let forecastUnitId  = this.forecastUnitId.value;
         
         if (data.id.toString() === '') {
             // Tạo mới
             try {
+                // Tạo dự báo
+                if (forecast) {
+                    const reqObjectForecast = {
+                        "planId": this.planId,
+                        "value": forecast,
+                        "unitId": forecastUnitId,
+                    }
+                    const resultForecast = <ApiReturnModel>await this.planForecastService.create(reqObjectForecast).toPromise();
+                    if (resultForecast.code == 0) { 
+                        data.forecastId = resultForecast.data.id;
+                    } else {
+                        this.toast.error(resultForecast.message);
+                        return;
+                    }
+                }
+
                 let r = this.reports.find(x => x.reportId == data.reportId);
 
                 const reqObjectData = {
@@ -330,78 +346,62 @@ export class CreateComponent implements OnInit {
                     "reportId": data.reportId,
                     "year": data.year.toString(),
                     "origin": r.reportType == '1' ? data.origin.toString() : '',
-                    "forecast": data.forecast,
-                    "forecastUnitId": data.forecastUnitId,
+                    "forecastId": data.forecastId,
                     "growthRate": data.growthRate,
                     "growthRateUnitId": data.growthRateUnitId,
                 }
                 
                 this.isLoading = true;
 
-                const result1 = <ApiReturnModel>await this.planService.create(reqObjectData).toPromise();
-                if (result1.code == 0) {
-                    this.planId = result1.data.id;
-
-                    // Forecast
-                    const reqObjectData2 = {
-                        "planId": this.planId,
-                        "forecast": data.forecast,
-                        "forecastUnitId": data.forecastUnitId,
-                    }
-                    const result2 = <ApiReturnModel>await this.planForecastService.create(reqObjectData2).toPromise();
-                    if (result2.code == 0) { } else {
-                        hasError = true;
-                        this.toast.error(result2.message);
-                    }
-                } else {
-                    hasError = true;
-                    this.toast.error(result1.message);
-                }
-
-                if (!hasError) {
+                const result = <ApiReturnModel>await this.planService.create(reqObjectData).toPromise();
+                if (result.code == 0) {
+                    this.planId = result.data.id;
                     this.toast.success(this.translate.instant("create-success"));
                     this.routerService.navigate(['indicators/planning/update', this.planId], { queryParams: {} });
+                } else {
+                    this.toast.error(result.message);
                 }
 
                 this.isLoading = false;
             } catch (error) {
+                this.isLoading = false;
                 this.toast.error(error.statusText);
             }
         } else {
             // Cập nhật
             try {
-                this.isLoading = true;
+                // Tạo dự báo
+                data.forecastId = this.planDetail.forecastId;   
+                if((forecast && forecastUnitId && !this.planDetail.forecast) 
+                    || (forecast && forecastUnitId && (forecast != this.planDetail.forecast.value || forecastUnitId != this.planDetail.forecast.unit.id))) {
+                    
+                        const reqObjectForecast = {
+                        "planId": this.planId,
+                        "value": forecast,
+                        "unitId": forecastUnitId,
+                    }
+                    const resultForecast = <ApiReturnModel>await this.planForecastService.create(reqObjectForecast).toPromise();
+                    if (resultForecast.code == 0) {
+                        data.forecastId = resultForecast.data.id;
+                    } else {
+                        this.toast.error(resultForecast.message);
+                        return;
+                    }
+                }
 
                 data.reportId = null;
                 
-                const result1 = <ApiReturnModel>await this.planService.update(data).toPromise();
-                if (result1.code == 0) {
-                    if (data.forecast != this.planDetail.forecast || data.forecastUnitId != this.planDetail.forecastUnitId) {
-                        const reqObjectData2 = {
-                            "planId": this.planId,
-                            "forecast": data.forecast,
-                            "forecastUnitId": data.forecastUnitId,
-                        }
-
-                        // Forecast
-                        const result2 = <ApiReturnModel>await this.planForecastService.create(reqObjectData2).toPromise();
-                        if (result2.code == 0) { } else {
-                            hasError = true;
-                            this.toast.error(result2.message);
-                        }
-                    }
-                } else {
-                    hasError = true;
-                    this.toast.error(result1.message);
-                }
-
-                if (!hasError) {
+                const result = <ApiReturnModel>await this.planService.update(data).toPromise();
+                if (result.code == 0) {
                     this.toast.success(this.translate.instant("update-success"));
                     this.routerService.navigate(['/indicators/planning'], {});
+                } else {
+                    this.toast.error(result.message);
                 }
 
                 this.isLoading = false;
             } catch (error) {
+                this.isLoading = false;
                 this.toast.error(error.statusText);
             }
         }
@@ -421,12 +421,12 @@ export class CreateComponent implements OnInit {
                 description: jsonNode.description,
 
                 valueUnitId: jsonNode.valueUnitId,
-                valueUnitName: jsonNode.valueUnitName,
+                valueUnitName: jsonNode.valueUnit ? jsonNode.valueUnit.name : "",
                 valueTarget: jsonNode.valueTarget,
                 valueForecast: jsonNode.valueForecast,
 
                 amountUnitId: jsonNode.amountUnitId,
-                amountUnitName: jsonNode.amountUnitName,
+                amountUnitName: jsonNode.amountUnit ? jsonNode.amountUnit.name : "",
                 amountTarget: jsonNode.amountTarget,
                 amountForecast: jsonNode.amountForecast,
 
@@ -442,7 +442,7 @@ export class CreateComponent implements OnInit {
         try {
             if(showLoading) { this.isLoading = true; }
             
-            this.targetService.search("", "", this.searchKey, "", this.planId).subscribe(rs => {
+            this.targetService.search("", "asc", this.searchKey, "", this.planId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.targets = result.data;
@@ -506,25 +506,64 @@ export class CreateComponent implements OnInit {
         this.deleteModal.open(id);
     }
 
-    submitTargetDelete($event) {
+    async submitTargetDelete(targetId) {
         try {
-            this.targetService.delete($event).subscribe(rs => {
-                let result = rs as ApiReturnModel;
+            // Tìm tất cả node con cần xóa
+            this.listToDelete = [];
+            this.listToDelete.push(this.targets.find(x => x.id == targetId));
+            this.submitTargetDelete_search(targetId);
+
+            // Kiễm tra xem có node con nào đã nhập dữ liệu hay không
+            for (let i = 0; i < this.listToDelete.length; ++i) {
+                const result = <ApiReturnModel>await this.valueTargetService.search("","", "", this.planId, this.listToDelete[i].id, "", "").toPromise();
                 if (result.code == 0) {
-                    this.toast.success(this.translate.instant("delete-success"));
-                    this.loadNodes(true);
+                    if(result.data.length > 0) {
+                        //this.toast.error("Chỉ tiêu: \"" + this.listToDelete[i].name + "\" đã nhập dữ liệu báo cáo. Không thể xóa.");
+                        this.toast.error("Đã nhập dữ liệu báo cáo cho chỉ tiêu. Không thể xóa.");
+                        this.deleteModal.close();
+                        return;
+                    }
                 } else {
                     this.toast.error(result.message);
+                    this.deleteModal.close();
+                    return;
                 }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
+            }
+
+            // Tiến hành xóa
+            let hasError: boolean = false;
+            for(let i = 0 ; i< this.listToDelete.length; ++i) {
+                const target: TargetModel = this.listToDelete[i];
+                const result = <ApiReturnModel>await this.targetService.delete(target.id).toPromise();
+                if (result.code == 0) {
+                    
+                } else {
+                    hasError = true;
+                    this.toast.error(result.message);
+                }
+            }
+
+            if(!hasError) {
+                this.toast.success(this.translate.instant("delete-success"));
+            }
+
+            this.loadNodes(true);
         } catch (error) {
             this.toast.error(error.statusText);
         }
 
         this.deleteModal.close();
     }
+
+    submitTargetDelete_search(targetid: string) {
+        this.targets.forEach(x => {
+            if(x.parentId == targetid) {
+                this.listToDelete.push(x);
+                this.submitTargetDelete_search(x.id);
+            }
+        });
+    }
+
 
     openPlanModal() {
         this.planningSelectModal.planId = this.planId;
@@ -554,6 +593,7 @@ export class CreateComponent implements OnInit {
                 let targets: TargetModel[] = result.data;
 
                 let map: string[] = [];
+                // Tạo cấp 1 làm gốc
                 for (let i = 0; i < targets.length; ++i) {
                     const target = targets[i];
                     if (!target.parentId) {
@@ -570,6 +610,7 @@ export class CreateComponent implements OnInit {
                     }
                 }
 
+                // Tạp cấp 2
                 for (let i = 0; i < targets.length; ++i) {
                     const target = targets[i];
                     if (target.parentId) {
@@ -610,6 +651,24 @@ export class CreateComponent implements OnInit {
         this.isLoading = true;
 
         try {
+            // Kiễm tra xem có target nào đã nhập liệu chưa
+            for (let i = 0; i < this.targets.length; ++i) {
+                const result = <ApiReturnModel>await this.valueTargetService.search("","", "", this.planId, this.targets[i].id, "", "").toPromise();
+                if (result.code == 0) {
+                    if(result.data.length > 0) {
+                        //this.toast.error("Chỉ tiêu: \"" + this.targets[i].name + "\" đã nhập dữ liệu báo cáo. Không thể xóa.");
+                        this.toast.error("Đã nhập dữ liệu báo cáo cho chỉ tiêu. Không thể xóa.");
+                        this.isLoading = false;
+                        return;
+                    }
+                } else {
+                    this.toast.error(result.message);
+                    this.isLoading = false;
+                    return;
+                }
+            }
+
+            // Tiến hành xóa Target
             let hasError: boolean = false;
             for (let i = 0; i < this.targets.length; ++i) {
                 const result = <ApiReturnModel>await this.targetService.delete(this.targets[i].id).toPromise();

@@ -1,0 +1,61 @@
+<div class="card full-height">
+    <div class="card-body">
+        <div class="detail-page">
+            <div class="title">
+                <span>{{'busi-proc-permission-permission_title' | translate}}</span>
+                <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
+            </div> 
+            <div class="content" *ngIf="selectedBaseStep.id">
+                <p><span>{{'busi-proc-config-procstep_base_step_name' | translate}}:</span> {{selectedBaseStep.name}}</p>
+                <p><span>{{'busi-proc-config-procstep_base_step_code' | translate}}:</span> {{selectedBaseStep.code}}</p>
+                <p><span>{{'busi-proc-permission-permission_user_title' | translate}}:</span> {{totalUserBPPermissions}} {{'busi-proc-permission-user' | translate}}</p>
+            </div> 
+            <div class="row">
+                <div class="col-12 pt-0">
+                    <div class="group-right-items row">
+                        <button class="btn btn-primary" (click)="openCreateModal()"><i class="mdi mdi-plus"></i> {{"busi-proc-permission-user_adding" | translate}}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover fixed-width">
+                    <thead class="table-light">
+                        <tr>
+                            <th></th>
+                            <th>{{'user-fullname' | translate}}</th>                            
+                            <th>{{'user-username' | translate}}</th>                              
+                            <th>{{'user-mail' | translate}}</th>                              
+                            <th class="text-center" style="width: 100px;">{{'global_action' | translate}}</th>
+                        </tr>
+                    </thead>
+                    <tbody *ngIf="totalUserBPPermissions > 0">
+                        <tr *ngFor="let userPerm of selectedUserBPPermission">
+                            <td >
+                                <img *ngIf="checkAvatarUrl(userPerm.user.avatarUrl)" src="{{userPerm.user.avatarUrl}}" class="img-fluid userlist-img" alt="">
+                                <span *ngIf="!checkAvatarUrl(userPerm.user.avatarUrl) && userPerm.user.firstName && userPerm.user.lastName" class="avatar-title bg-primary">{{userPerm.user.firstName.charAt(0)}}{{userPerm.user.lastName.charAt(0)}}</span>
+                            </td>
+                            <td>{{userPerm.user.firstName}} {{userPerm.user.lastName}}</td>
+                            <td>{{userPerm.user.username}}</td>
+                            <td>{{userPerm.user.email}}</td>
+                            <td class="text-center">
+                                <!-- <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="openEditModal(userPerm)"><span class="mdi mdi-pencil text-primary"></span></button> -->
+                                <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="openDeleteModal(userPerm)"><span class="mdi mdi-delete text-danger"></span></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="mt-2" *ngIf="totalUserBPPermissions == 0">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer" *ngIf="totalUserBPPermissions > 0">
+        <ngb-pagination 
+        [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize" [collectionSize]="totalUserBPPermissions" 
+        [boundaryLinks]="true" [maxSize]="3" [rotate]="true" [ellipses]="false"
+        aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"></ngb-pagination>
+    </div>
+</div>
+<config-modal (onClick)="submit($event)"></config-modal>
+<confirm-modal #deleteModal (onClick)="delete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

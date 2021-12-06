@@ -115,6 +115,16 @@ export class CategoryService {
       name: "Sản phẩm công nghiệp",
       url: "category/industry-and-trade",
       category: ""
+    },{
+      id: 21,
+      name: "Cơ quan ban hành văn bản",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 22,
+      name: "Văn bản quy phạm pháp luật",
+      url: "category/industry-and-trade",
+      category: ""
     }];
 
     this.dataSharedCategoryMenu = [{
@@ -149,7 +159,7 @@ export class CategoryService {
       category: ""
     },{
       id: 7,
-      name: "Phòng ban",
+      name: "Phòng ban, đơn vị trực thuộc",
       url: "category/shared",
       category: ""
     },{
@@ -190,11 +200,6 @@ export class CategoryService {
     },{
       id: 15,
       name: "Ngành nghề kinh doanh",
-      url: "category/shared",
-      category: ""
-    },{
-      id: 16,
-      name: "Văn bản quy phạm pháp luật",
       url: "category/shared",
       category: ""
     }];

@@ -135,6 +135,7 @@ export class ReportService {
         return this.http.get<any>(url, { headers: headers })
     }
     callExcel(data: any) {
+        // console.log(data)
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
@@ -233,8 +234,8 @@ export class ReportService {
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
         });
-        let a = this.reportAPI.concat(ConstantReport.STATISTIC_GET_SAMPLE_ID).replace("{path}", id);
-        return a
+        let urlExample = this.reportAPI.concat(ConstantReport.STATISTIC_GET_SAMPLE_ID).replace("{path}", id);
+        return urlExample
     }
     getDataTable(layer: string, subCode: string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
         const headers = new HttpHeaders({
@@ -461,7 +462,6 @@ export class ReportService {
         })
     }
     checkDataCallApiRecord(data) {
-        // debugger
         var url = "";
         if (data.wardCode != null && data.wardCode != 'all') {
             url = `wardCode=${data.wardCode}`;
@@ -483,7 +483,6 @@ export class ReportService {
         return _url
     }
     checkDataCallApiRecordPBDoc(data,code) {
-        // debugger
         var url = "";
         if(data.departmentCode != null){
             url = `departmentCode=${data.departmentCode}`;
@@ -498,7 +497,6 @@ export class ReportService {
         return url
     }
     checkDataCallApiRecordPBCert(data,code) {
-        // debugger
         var url = "";
         if(data.departmentCode != null){
             url = `departmentCode=${data.departmentCode}`;

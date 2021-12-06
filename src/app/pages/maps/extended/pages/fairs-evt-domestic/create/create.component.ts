@@ -103,7 +103,8 @@ export class CreateComponent implements OnInit {
   }
   
   back(){
-    this.routerService.navigate([`data-management/extended/${this.extendedCode}`], {queryParams: {}});
+    // this.routerService.navigate([`data-management/extended/${this.extendedCode}`], {queryParams: {}});
+    this.basicService.backToPreviousPage(`data-management/extended/${this.extendedCode}`);
   }
   //#region Auto Form
   checkType(value){
@@ -121,12 +122,18 @@ export class CreateComponent implements OnInit {
   filterNotInputFields() {
     this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreatePage, this.currentObjFields, this._notShowingEditorFields);
   }
+
+  checkFirstInputKey(key: string){
+    return AutoFormProcess.checkFirstInputKey(key, this._returnData);
+  }
   //#endregion
 
   //#region submit data
   submit(){
     let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-    data["status"] = "1";
+    data["status"] = {
+      code: "1"
+    };
     data["NumOfEntParticipate"] = data["EntParticipates"] ? data["EntParticipates"].length + "" : "0";
 
     if (this.isCreatePage) this.create(data)

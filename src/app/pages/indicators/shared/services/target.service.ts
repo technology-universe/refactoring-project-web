@@ -61,7 +61,7 @@ export class TargetService {
           });
       
           const url = this.apiUrl.concat(Constant.INDICATOR_TARGET_CREATE);
-          return this.http.post(url, data, {headers: headers});  
+          return this.http.post(url, this.notMapped(data), {headers: headers});  
     }
     
     update(data: TargetModel) {
@@ -71,7 +71,7 @@ export class TargetService {
           });
           
           const url = this.apiUrl.concat(Constant.INDICATOR_TARGET_UPDATE).replace('{id}', data.id);
-          return this.http.put(url, data, {headers: headers});
+          return this.http.put(url, this.notMapped(data), {headers: headers});
     }
 
     delete(id: string) {
@@ -82,5 +82,17 @@ export class TargetService {
   
         const url = this.apiUrl.concat(Constant.INDICATOR_TARGET_DELETE).replace('{id}', id)
         return this.http.delete(url, {headers: headers})
+    }
+
+    notMapped(model: TargetModel){
+
+        model.valueUnit = undefined;
+        model.amountUnit = undefined;
+        model.parent = undefined;
+        model.plan = undefined;
+        model.icon = undefined;
+        model.childCount = undefined;
+        
+        return model;
     }
 }

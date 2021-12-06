@@ -1,3 +1,6 @@
+import { UserDataModel } from './auth.model';
+import { BaseStepModel } from '@app/pages/system-management/business-process-config/shared/models/bp.model';
+
 export class UserPermisisonModel {
     constructor() {
     }
@@ -37,4 +40,19 @@ export class ObjClassModel {
     nameEn: string;  ​​
     shapeType: string;  ​​
     subCode: string;
+}
+
+export class UserBPPermissionModel {
+    user: UserDataModel;
+    baseStep: BaseStepModel;
+    id: string;
+}
+
+export class CreateUserBPPermissionModel {
+    user: {
+        id: string;
+    };
+    baseStep: {
+        id: string
+    };
 }

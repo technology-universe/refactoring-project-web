@@ -38,7 +38,6 @@ export class TabsRecordLicenseComponent implements OnInit {
   get dataRecord(): any { return this._dataRecord; }
   set dataRecord(dataRecord: any) {
     if (dataRecord != null) {
-      // debugger
       this.show = true;
       this.cri = dataRecord.cri;
       this.type = dataRecord.type;
@@ -109,7 +108,6 @@ export class TabsRecordLicenseComponent implements OnInit {
       .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
   }
   genderDataHeader(cri, data) {
-    // debugger
     for (let i = 0; i < data.length; i++) {
       let item = cri.filter(item => item.code === data[i].code);
       if (item.length > 0) {
@@ -117,10 +115,10 @@ export class TabsRecordLicenseComponent implements OnInit {
       }
     }
     this.titleStatictis = data;
+    // console.log(data)
   }
   selectItem(item, id) {
     this.page = 1;
-    // debugger
     this.itemClicked = -1;
     if (this.type == 'GP') {
       this.getdataPBCert(item);
@@ -135,12 +133,13 @@ export class TabsRecordLicenseComponent implements OnInit {
   }
   async getdataPBCert(item) {
     let url = await this.statistictService.checkDataCallApiRecordPBCert(this.static, item.code);
+    // console.log(url)
     try {
       this.statistictService.createStatisticPBCertRecord("code", "asc", "", url).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.allDataTable = result.data;
-          console.log(this.allDataTable);
+          // console.log(this.allDataTable);
           this.getData();
 
           return
@@ -160,7 +159,6 @@ export class TabsRecordLicenseComponent implements OnInit {
     }
   }
   async getdataPBDoc(item) {
-    // debugger
     let url = await this.statistictService.checkDataCallApiRecordPBDoc(this.static, item.code);
     try {
       this.statistictService.createStatisticPBDocRecord("code", "asc", "", url).subscribe(rs => {
@@ -211,11 +209,11 @@ export class TabsRecordLicenseComponent implements OnInit {
   getData() {
     this.newData = [];
     this.dataTableFilter = [];
-
+    this.objectData=[];
     if (this.allDataTable.length > 0) {
       // this.objectData = Object.keys(this.allDataTable[0]);
       const valueToRemove = ["shape", "objectId", "status", "id"];
-      const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate"]
+      const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate","ReceivedDate","ReturnedDate"]
       for (let a = 0; a < valueToRemove.length; a++) {
         this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
       }
@@ -230,7 +228,7 @@ export class TabsRecordLicenseComponent implements OnInit {
           let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
           const obj = this.allDataTable[i][key];
           // key= b[0].name;
-          let a = dateFormat.filter(item => item == key)
+          let a = dateFormat.filter(item => item.toLowerCase() == key.toLowerCase())
           if (a.length > 0) {
             this.allDataTable[i][key] = this.FormatDateToDDMMYYY(this.allDataTable[i][key])
           }
@@ -248,7 +246,7 @@ export class TabsRecordLicenseComponent implements OnInit {
         }
         this.newData.push(_dataDetail);
       }
-      console.log(this.newData)
+      // console.log(this.newData)
       this.dataTableFilter = this.newData;
       // this.objectData = Object.keys(this.dataTableFilter[0]);
 

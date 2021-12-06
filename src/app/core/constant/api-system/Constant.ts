@@ -4,6 +4,11 @@ export const Constant = {
     AUTH_LOGOUT: 'logout?uid={user_id}&deid={device_id}',
     AUTH_TOKEN_VALIDATE: 'validateToken',
     AUTH_USER_PERMISSION: 'permission/byUserId',
+    //BP PERMISSION FOR USER
+    GET_BP_PERMISSON: 'PBBaseStepUser?sortBy=seqNum&sortOrder=asc&userId={userId}',
+    GET_BP_PERMISSON_BY_BASE_STEP: 'PBBaseStepUser?sortBy=seqNum&sortOrder=asc&baseStepId={baseStepId}',
+    GET_LIST_PAGING_BP_PERMISSON: 'PBBaseStepUser/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&userId={userId}&baseStepId={baseStepId}',
+    CRUD_BP_PERMISSON: 'PBBaseStepUser/{id}',
     //PROFILE USER
     USER_DETAIL: 'user/{user_id}',
     USER_UPDATE: 'user/{user_id}',

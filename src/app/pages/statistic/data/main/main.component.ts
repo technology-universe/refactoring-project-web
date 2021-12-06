@@ -239,7 +239,6 @@ export class MainComponent implements OnInit {
   }
 
   saveStatistic(e) {
-    // debugger
     let name = e.trim();
     name = name.replace(/\s+/g, ' ')
     let data = {

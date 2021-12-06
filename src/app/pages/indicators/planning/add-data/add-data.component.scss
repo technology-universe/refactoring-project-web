@@ -1,3 +1,7 @@
+.detail-page .title {
+    margin-bottom: 0.4rem !important;
+}
+
 p-treeTable {
     
     th, td {
@@ -54,6 +58,10 @@ p-treeTable {
     } */
     .p-treetable-frozen-view .p-treetable-scrollable-body {
         overflow-x: scroll;
+        > div {
+            // Fix lỗi lệch dòng khi: data ít dẫn đến không hiện scrollbar
+            height: 0px !important;
+        }
     }
 
     .p-treetable-frozen-view .p-treetable-scrollable-header .p-treetable-scrollable-header-table {

@@ -14,7 +14,7 @@ export const BusiProcConstant = {
     CRUD_PROC: 'PBProcess/{id}',
     // Bước cơ bản trong quy trình nghiệp vụ
     LIST_BASE_STEP: 'PBBaseStep?searchKey={searchKey}',
-    LIST_PAGING_BASE_STEP: '​PBBaseStep​/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    LIST_PAGING_BASE_STEP: 'PBBaseStep/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_BASE_STEP: 'PBBaseStep/{id}',
     // Bước tổng hợp trong quy trình nghiệp vụ
     LIST_PROC_STEP: 'PBProcStep?admstrProcedSectorId={admstrProcedSectorId}&admstrProcedId={admstrProcedId}&searchKey={searchKey}&sortOrder=asc&sortBy=seqNum',
@@ -45,14 +45,30 @@ export const BusiProcConstant = {
     LIST_PAGING_DOC_CRITERIA: 'PBDocCriteria/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_DOC_CRITERIA: 'PBDocCriteria/{id}',
     // Hồ sơ
+    LIST_PROC_STEP_DOCID: 'PBDocProcStep?documentId={documentId}&sortBy=assignedAt&sortOrder=desc',
+    LIST_BUTTON_DOC: 'PBDocProcStep?documentId={documentId}&sortBy=assignedAt&sortOrder=desc&isLatest=true',
     LIST_DOCUMENT: 'PBDocument?searchKey={searchKey}',
+    LIST_DOCUMENT_PROC_STEP: 'PBDocProcStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy=code&sortOrder=desc&isLatest=true&searchKey={searchKey}',
+
     LIST_PAGING_DOCUMENT: 'PBDocument/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    GET_LIST_APPRAISAL_RESULT: 'ObjType/byObjClass/PBAppraisalResult',
     LIST_PAGING_DOCUMENT_SIZE: 'PBDocument/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_DOCUMENT: 'PBDocument/{id}',
     GET_PROC_STEP_BY_ID: 'PBProcStep?admstrProcedId={admstrProcedId}&admstrProcedSectorId={admstrProcedSectorId}',
     GET_PROC_STEP_LINK_BY_ID: 'PBProcStepLink?admstrProcedId={admstrProcedId}&admstrProcedSectorId={admstrProcedSectorId}',
-    GET_OBJTYPE_BY_OBJCLASS:'ObjType/byObjClass/PBActType',
+    GET_LIST_ASSIGNEE: 'PBDocProcStep/getAssignees',
+    ASSIGN_DOCUMENT: 'PBDocProcStep/assign',
+    POST_APPRAISAL_DOCUMENT: 'PBDocCriteria',
+    PUT_APPRAISAL_DOCUMENT: 'PBDocCriteria/{id}',
+    UPDATE_DOCUMENT: 'PBDocument/{id}',
+    GET_INFO_BY_BUSINESSCODE: '{layer}/byCode/{code}',
+
+    
+    GET_LIST_CRITERIA_FILE: 'PBAdmstrProcedCriteria?sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&admstrProcedId={admstrProcedId}',
+    GET_OBJTYPE_BY_OBJCLASS: 'ObjType/byObjClass/PBActType',
     GET_APPLICANT_BY_ID: 'PBDocApplicant?documentId={id}',
+    GET_ATTACHMENT_BY_ID: 'PBDocAttachment/listPaging?documentId={id}&pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    GET_LIST_CRITERIA_DOCUMENT: 'PBDocCriteria?documentId={documentId}',
     OBJTYPE_BY_OBJCLASS: 'ObjType/byObjClass/{objClass}',
     GET_FORM_OF_SUBM: 'ObjType/byObjClass/PBFormOfSubm',
     GET_ADMSTR_PROCEDSECTOR_ID: 'AdmstrProcedSector/{id}',

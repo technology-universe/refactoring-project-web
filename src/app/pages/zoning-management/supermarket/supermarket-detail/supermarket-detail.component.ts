@@ -79,12 +79,12 @@ export class SupermarketDetailComponent implements OnInit {
   searchData(sortBy: string, sortOrder: string, searchKey: string, type?: string) {
     try {
       // lấy danh sách phân bổ quy hoạch ở đây
-      this.supermarketDetailService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
+      this.supermarketDetailService.getList(sortBy, sortOrder, searchKey, '', '').subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listSupermarketDetail = result.data;
           this.listSupermarketDetail = this.listSupermarketDetail.filter(item => item.typeDetail.code === type
-                                               && item.superMarketCode == this.supermarketCode);
+            && item.superMarketCode == this.supermarketCode);
         } else {
           this.toast.error(result.message);
         }
@@ -203,7 +203,7 @@ export class SupermarketDetailComponent implements OnInit {
     this._detailComponent.supermarketDetailId = id
     this._detailComponent.supermarketCode = this.supermarketCode
     this._detailComponent.typeSupermarket = this.typeSupermarket;
-    this._detailComponent.open()    
+    this._detailComponent.open()
   }
 
   closeDetailComponent() {

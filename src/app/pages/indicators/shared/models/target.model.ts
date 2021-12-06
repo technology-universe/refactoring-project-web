@@ -13,6 +13,7 @@ export class TargetModel {
     parentId: string 
     sourceId: string
     iconId: string
+    order: string
     
     valueUnitId: string
     valueTarget: string

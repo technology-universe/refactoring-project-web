@@ -7,12 +7,9 @@ import { ReportService } from '../../shared/services/report.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { getAllJSDocTags } from 'typescript';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
-import { Basic } from '@app/core/lib/basic';
-import { PopupConfig } from '@app/reused/shared/config/popup.config';
-import { data } from 'jquery';
+
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({
@@ -54,9 +51,9 @@ export class TabsRecordComponent implements OnInit {
   @Input()
   get statistic(): any { return this._statistic; }
   set statistic(data: any) {
-    // debugger
     if (data != null) {
       this.newData = [];
+      this.objectData = [];
       this.url = this.reported.checkDataCallApiRecord(data);
       this.objClassCode = data.objClassCode;
       this.objClassSubCode = '';
@@ -235,6 +232,7 @@ export class TabsRecordComponent implements OnInit {
   }
   getData() {
     // console.log(data)
+    this.objectData=[];
     // this.allDataTable = [];
     // if (res.data.modelCode == 1 || res.data.modelCode == 2) {
     // this.allDataTable = data;

@@ -1,5 +1,4 @@
 import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
-import { backGroundColor } from '@app/pages/statistic/tabs/tabs-chart/tabs-chart.component';
 import * as Chart from 'chart.js';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
@@ -10,6 +9,33 @@ import { jsPDF } from 'jspdf';
 import { jsPdfTable } from '@app/pages/statistic/shared/sharemodles/font';
 import * as moment from 'moment';
 import * as fs from 'file-saver';
+
+
+export const backGroundColor = [
+  '#33a90c',
+  '#ff9f40',
+  '#ff6384',
+  '#4bc0c0',
+  '#007CC3',
+  '#F47A1F',
+  '#F44747',
+  '#a70ca9',
+  'rgba(255, 99, 132, 0.8)',
+  'rgba(54, 162, 235, 0.8)',
+  'rgba(255, 206, 86, 0.8)',
+  'rgba(75, 192, 192, 0.8)',
+  'rgba(153, 102, 255, 0.8)',
+  'rgba(255, 159, 64, 0.8)',
+  'rgb(169, 157, 12 , 0.8)',
+  'rgb(167, 12 ,169 , 0.8)',
+  'rgb(12, 162, 169 , 0.8)',
+  'rgb(51, 169, 12 , 0.8)',
+  'rgb(109, 96 ,7 , 0.8)',
+  'rgb(93, 128, 25 , 0.8)',
+  'rgb(57, 150, 142 , 0.8)',
+  'rgb(26, 146, 74 , 0.8)',
+  'rgb(38, 169, 208 , 0.8)'
+]
 
 @Component({
   selector: 'app-tabs-chart-license',
@@ -61,7 +87,6 @@ export class TabsChartLicenseComponent implements OnInit {
       }
     }
     if (dataChart == null) {
-      // debugger
       this.myCharts.destroy();     
       this.title = '';
       this.titleStatictis = [];

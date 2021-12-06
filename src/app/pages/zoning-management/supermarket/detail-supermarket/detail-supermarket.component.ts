@@ -128,7 +128,7 @@ export class DetailSupermarketComponent implements OnInit {
     else if (type == 'SIEUTHI_NANGCAP') {
       this._supermarketDetailComponent.numOfSupermarketDetail = this.supermarketDetail.numOfUpgSupMark
     }
-    else if (type == 'SIEUTHI_DUAKHOIQH') {
+    else if (type == 'SIEUTHI_RAKHOIQUYHOACH') {
       this._supermarketDetailComponent.numOfSupermarketDetail = this.supermarketDetail.numOfSupMarkCanPln
     }
     else { }

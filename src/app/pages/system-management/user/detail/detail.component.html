@@ -150,9 +150,9 @@
                                 <div class="row mb-1">
                                     <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-gender' | translate}}:</p>
                                     <div class="col-lg-9 col-md-8 col-8">
-                                        <span *ngIf="userDetail.gender === 'M'">{{'user-gender_m' | translate}}</span>
-                                        <span *ngIf="userDetail.gender === 'F'">{{'user-gender_f' | translate}}</span>
-                                        <span *ngIf="!userDetail.gender" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                        <span *ngIf="userDetail.gender && userDetail.gender.code === '1'">{{'user-gender_m' | translate}}</span>
+                                        <span *ngIf="userDetail.gender && userDetail.gender.code === '2'">{{'user-gender_f' | translate}}</span>
+                                        <span *ngIf="!userDetail.gender || (userDetail.gender && userDetail.gender.code === '0')" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
                                     </div>
                                 </div> 
                                 <div class="row mb-1">
@@ -168,17 +168,17 @@
                                         <p class="mb-3" title="{{'user-address' | translate}}">
                                             <span class="mdi mdi-home-map-marker text-primary"></span> 
                                             <span class="pl-2" *ngIf="userDetail.address">{{userDetail.address}}</span>
-                                            <span class="pl-2" *ngIf="!userDetail.address" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                            <span *ngIf="!userDetail.address" class="not-found-content pl-2"><i>{{'global_no-infor' | translate}}</i></span>
                                         </p>
                                         <p class="mb-3" title="{{'user-mail' | translate}}">
                                             <span class="mdi mdi-email-outline text-warning"></span> 
                                             <span class="pl-2" *ngIf="userDetail.email">{{userDetail.email}}</span>
-                                            <span class="pl-2" *ngIf="!userDetail.email" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                            <span *ngIf="!userDetail.email" class="not-found-content pl-2"><i>{{'global_no-infor' | translate}}</i></span>
                                         </p>
                                         <p class="mb-3" title="{{'user-phone' | translate}}">
                                             <span class="mdi mdi-phone text-success"></span> 
                                             <span class="pl-2" *ngIf="userDetail.phone">{{userDetail.phone}}</span>
-                                            <span class="pl-2" *ngIf="!userDetail.phone" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                            <span *ngIf="!userDetail.phone" class="not-found-content pl-2"><i>{{'global_no-infor' | translate}}</i></span>
                                         </p>
                                         <p class="mb-3" *ngIf="userDetail.secondPhone" title="{{'user-secondphone' | translate}}">
                                             <span class="mdi mdi-phone-plus-outline text-info"></span> 
@@ -228,8 +228,8 @@
                                 <div class="row mb-1">
                                     <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-status' | translate}}:</p>
                                     <div class="col-lg-9 col-md-8 col-8">                           
-                                        <span *ngIf="userDetail.status === 0" class="badge badge-bg-danger">{{'user-inactive' | translate}}</span>
-                                        <span *ngIf="userDetail.status === 1" class="badge badge-bg-success">{{'user-active' | translate}}</span>                                              
+                                        <span *ngIf="userDetail.status && userDetail.status.code === '0'" class="badge badge-bg-danger">{{'user-inactive' | translate}}</span>
+                                        <span *ngIf="userDetail.status && userDetail.status.code === '1'" class="badge badge-bg-success">{{'user-active' | translate}}</span>                                              
                                     </div>
                                 </div>
                             </div>

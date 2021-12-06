@@ -145,7 +145,6 @@ export class DocumentManagementComponent implements OnInit {
     this.basicService.replaceUrlParams(currentUrl, data);
   }
   submitSearch(e) {
-    // debugger
     // console.log(e)
     let url = this.documentService.checkDataCallApiRecordPBDoc(e);
     this.url = url;
@@ -161,7 +160,6 @@ export class DocumentManagementComponent implements OnInit {
         this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // debugger
           let data = result.data as ListPagingModel;
           // console.log(rs)
           this.changeUrl();
@@ -210,7 +208,7 @@ export class DocumentManagementComponent implements OnInit {
     // this._objectData = [];
     this.objectData = [];
     if (this._listDocs.length > 0) {
-      const valueToRemove = ["id", "objectId", "currProcStep", "admstrProced", "code", "reprName", "email", "createdAt", "statusUpdAt", "updatedAt", "district", "ward", "name"];
+      const valueToRemove = ["id", "objectId", "currProcStep", "admstrProced", "code", "reprName", "email", "createdAt", "statusUpdAt", "updatedAt", "district", "ward", "name","DocApplicantId","CurrDocProcStepId"];
       const dateFormat = ["receivedDate", , "returnedDate", "completedDate"]
       for (let a = 0; a < valueToRemove.length; a++) {
         this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
@@ -222,7 +220,6 @@ export class DocumentManagementComponent implements OnInit {
         // let _data=[];
         let _dataDetail = {};
         for (let key of objectData) {
-          // debugger
           let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
           const obj = this._listDocs[i][key];
           // key= b[0].name;

@@ -8,6 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { Basic } from '@app/core/lib/basic';
+import { BasicService } from '@app/core/services/basic/basic.service';
 
 @Component({
   selector: 'app-detail',
@@ -23,7 +24,7 @@ export class DetailComponent implements OnInit {
   mailId: string;
   mailDetail: MailModel = this.mailService.sampleMail;
   constructor(public authService: AuthService, private mailService: MailService, private routerService: Router, public toast: ToastrService, 
-    public translate: TranslateService, private activatedRoute: ActivatedRoute) {
+    public translate: TranslateService, private activatedRoute: ActivatedRoute, public basicService: BasicService) {
     this.activatedRoute.params.subscribe(params => {
       this.mailId = params.id;
     })
@@ -83,7 +84,7 @@ export class DetailComponent implements OnInit {
   }
 
   back() {
-    this.routerService.navigate(['system-management/mail'], {queryParams: {}});
+    this.basicService.backToPreviousPage('system-management/mail');
   }
 
   checkMailProtocol(host: string){

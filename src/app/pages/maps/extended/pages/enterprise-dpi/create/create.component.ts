@@ -105,7 +105,8 @@ export class CreateComponent implements OnInit {
   }
   
   back(){
-    this.routerService.navigate([`data-management/extended/${this.extendedCode}`], {queryParams: {}});
+    // this.routerService.navigate([`data-management/extended/${this.extendedCode}`], {queryParams: {}});
+    this.basicService.backToPreviousPage(`data-management/extended/${this.extendedCode}`);
   }
   //#region Auto Form
   checkType(value){
@@ -132,6 +133,10 @@ export class CreateComponent implements OnInit {
       note: data["Note"],
       group: data["Group"]
     }
+  }
+
+  checkFirstInputKey(key: string){
+    return AutoFormProcess.checkFirstInputKey(key, this._returnData);
   }
   //#endregion
 

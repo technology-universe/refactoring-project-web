@@ -11,7 +11,7 @@ import { TreeNode } from 'primeng/api';
 import { TreeNodeItem } from '@core/services/tree/tree-node-item';
 import { TreeService } from '@core/services/tree/tree.service';
 
-import { PlanningForecastComponent } from '../../planning-forecast/planning-forecast.component';
+import { PlanningForecastModalComponent } from '../../planning-forecast-modal/planning-forecast-modal.component';
 
 import { PlanModel } from '../../../shared/models/plan.model';
 import { PlanService } from '../../../shared/services/plan.service';
@@ -21,216 +21,223 @@ import { ValueTargetService } from '../../../shared/services/value-target.servic
 import { ValueTargetListTargetModel } from '../../../shared/models/value-target-listtarget.model';
 
 @Component({
-  selector: 'app-report1',
-  templateUrl: './report1.component.html',
-  styleUrls: ['./report1.component.scss']
+	selector: 'app-report1',
+	templateUrl: './report1.component.html',
+	styleUrls: ['./report1.component.scss']
 })
 export class Report1Component implements OnInit {
 	apiUrl = environment.MAIN_API_URL;
 	folder = Constant.INDICATOR_ICON_DOWNLOAD.replace("{id}", "");
 
-  @ViewChild('PlanningForecastModal') private planningForecastModal: PlanningForecastComponent
+	@ViewChild('PlanningForecastModal') private planningForecastModal: PlanningForecastModalComponent
 
-  planId: string;
-  planDetail: PlanModel;
+	planId: string;
+	planDetail: PlanModel;
 
-  timeId: string;
-  timeDetail: TimeModel;
-  times: TimeModel[] = [];
-  currentValueModel: ValueTargetListTargetModel[];
-  month: number;
-  year: number;
+	timeId: string;
+	timeDetail: TimeModel;
+	times: TimeModel[] = [];
+	currentValueModel: ValueTargetListTargetModel[];
+	month: number;
+	year: number;
 
-  data: any[] = [];
+	data: any[] = [];
 
-  module: string;
+	module: string;
 
-  loading: boolean;
-  treeNodes: TreeNode[] = [];
-  treeService: TreeService;
+	loading: boolean;
+	treeNodes: TreeNode[] = [];
+	treeService: TreeService;
 
-  scrollHeight: string;
-  
-  constructor(private service: TimeService
-    , private valueTargetService: ValueTargetService
-    , private planService: PlanService
-    , private timeService: TimeService
+	scrollHeight: string;
 
-    , public toast: ToastrService
-    , public translate: TranslateService
-    , private routerService: Router
-    , public activatedRoute: ActivatedRoute) {
-    this.activatedRoute.queryParams.subscribe(params => {
-      this.planId = params['PlanId'];
-      this.timeId = params['TimeId'];
-      this.module = params['Module'];
-    });
-  }
+	constructor(private service: TimeService
+		, private valueTargetService: ValueTargetService
+		, private planService: PlanService
+		, private timeService: TimeService
 
-  ngOnInit(): void {
-    this.loadData();
-  }
+		, public toast: ToastrService
+		, public translate: TranslateService
+		, private router: Router
+		, public activatedRoute: ActivatedRoute) {
+		this.activatedRoute.queryParams.subscribe(params => {
+			this.planId = params['PlanId'];
+			this.timeId = params['TimeId'];
+		});
 
-  loadData() {
-    this.loadData_plan();
-    this.loadData_times();
-  }
+		if (this.router.url.includes('/indicators/planning')) {
+			this.module = 'planning';
+		} else if (this.router.url.includes('/indicators/value-target')) {
+			this.module = 'value-target';
+		} else {
+			this.module = 'report';
+		}
+	}
 
-  loadData_plan() {
-    try {
-      this.planService.getDetail(this.planId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.planDetail = result.data;
+	ngOnInit(): void {
+		this.loadData();
+	}
 
-          this.scrollHeight = (window.innerHeight - 250).toString() + "px";
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
+	loadData() {
+		this.loadData_plan();
+		this.loadData_times();
+	}
 
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
+	loadData_plan() {
+		try {
+			this.planService.getDetail(this.planId).subscribe(rs => {
+				let result = rs as ApiReturnModel;
+				if (result.code == 0) {
+					this.planDetail = result.data;
 
-  async loadData_times() {
-    try {
-      const resultTime = <ApiReturnModel>await this.timeService.getDetail(this.timeId).toPromise();
-      if (resultTime.code == 0) {
-        this.timeDetail = resultTime.data;
-        let t = new Date(this.timeDetail.startDate);
-        this.month = t.getMonth() + 1;
-        this.year = t.getFullYear();
-      } else { this.toast.error(resultTime.message); }
+					this.scrollHeight = (window.innerHeight - 250).toString() + "px";
+				} else {
+					this.toast.error(result.message);
+				}
+			}, error => {
+				this.toast.error(error.statusText);
+			})
 
-      this.valueTargetService.getTimeList(this.planId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+	}
 
-          // Chỉ lấy số liệu chỉ tiêu đến thời điểm được chọn
-          for (let i = 0; i < result.data.length; ++i) {
-            if (result.data[i].order > this.timeDetail.order) {
-              continue;
-            }
-            this.times.push(result.data[i]);
-          }
+	async loadData_times() {
+		try {
+			const resultTime = <ApiReturnModel>await this.timeService.getDetail(this.timeId).toPromise();
+			if (resultTime.code == 0) {
+				this.timeDetail = resultTime.data;
+				let t = new Date(this.timeDetail.startDate);
+				this.month = t.getMonth() + 1;
+				this.year = t.getFullYear();
+			} else { this.toast.error(resultTime.message); }
 
-          this.loadData_report();
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
+			this.valueTargetService.getTimeList(this.planId).subscribe(rs => {
+				let result = rs as ApiReturnModel;
+				if (result.code == 0) {
 
-  async loadData_report() {
-    try {
-      for (let i = 0; i < this.times.length; ++i) {
-        const time = this.times[i];
-        const result = <ApiReturnModel>await this.valueTargetService.getTargetList(this.planId, time.id).toPromise();
-        if (result.code == 0) {
-          let valueTargetListTargets: ValueTargetListTargetModel[];
-          valueTargetListTargets = result.data;
+					// Chỉ lấy số liệu chỉ tiêu đến thời điểm được chọn
+					for (let i = 0; i < result.data.length; ++i) {
+						if (result.data[i].order > this.timeDetail.order) {
+							continue;
+						}
+						this.times.push(result.data[i]);
+					}
 
-          this.data.push(valueTargetListTargets);
+					this.loadData_report();
+				} else {
+					this.toast.error(result.message);
+				}
+			}, error => {
+				this.toast.error(error.statusText);
+			})
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+	}
 
-          if (time.id == this.timeId) {
-            this.currentValueModel = valueTargetListTargets;
-          }
+	async loadData_report() {
+		try {
+			for (let i = 0; i < this.times.length; ++i) {
+				const time = this.times[i];
+				const result = <ApiReturnModel>await this.valueTargetService.getTargetList(this.planId, time.id).toPromise();
+				if (result.code == 0) {
+					let valueTargetListTargets: ValueTargetListTargetModel[];
+					valueTargetListTargets = result.data;
 
-        } else {
-          this.toast.error(result.message);
-        }
-      }
+					this.data.push(valueTargetListTargets);
 
-      this.buildTree();
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
+					if (time.id == this.timeId) {
+						this.currentValueModel = valueTargetListTargets;
+					}
 
-  buildTree() {
-    this.treeService = new TreeService();
-    this.treeService.expandAll = true;
+				} else {
+					this.toast.error(result.message);
+				}
+			}
 
-    for (let i = 0; i < this.currentValueModel.length; ++i) {
-      const x = this.currentValueModel[i];
-      let treeNode = this.json2TreeNode(x);
+			this.buildTree();
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+	}
 
-      for (let t = 0; t < this.times.length; ++t) {
-        treeNode.data[this.times[t].id] = this.data[t][i].value;
-      }
+	buildTree() {
+		this.treeService = new TreeService();
+		this.treeService.expandAll = true;
 
-      let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
-      this.treeService.nodeArray.push(treeNodeItem);
-    }
+		for (let i = 0; i < this.currentValueModel.length; ++i) {
+			const x = this.currentValueModel[i];
+			let treeNode = this.json2TreeNode(x);
 
-    this.treeService.buildTree();
+			for (let t = 0; t < this.times.length; ++t) {
+				treeNode.data[this.times[t].id] = this.data[t][i].value;
+			}
 
-    this.treeNodes = this.treeService.treeNodes;
-  }
+			let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
+			this.treeService.nodeArray.push(treeNodeItem);
+		}
 
-  json2TreeNode(jsonNode: any): TreeNode {
-    let newNode: TreeNode = {
-      key: jsonNode.id,
-      label: jsonNode.name,
+		this.treeService.buildTree();
 
-      leaf: jsonNode.childCount == 0,
-      data: {
-        id: jsonNode.id,
-        name: jsonNode.name,
-        description: jsonNode.description,
-        iconId: jsonNode.iconId,
+		this.treeNodes = this.treeService.treeNodes;
+	}
 
-        value: jsonNode.value,
+	json2TreeNode(jsonNode: any): TreeNode {
+		let newNode: TreeNode = {
+			key: jsonNode.id,
+			label: jsonNode.name,
 
-        compare1: jsonNode.compare1,
-        compare2: jsonNode.compare2,
-        compare3: jsonNode.compare3,
-      }
-    }
-    return newNode;
-  }
+			leaf: jsonNode.childCount == 0,
+			data: {
+				id: jsonNode.id,
+				name: jsonNode.name,
+				description: jsonNode.description,
+				iconId: jsonNode.iconId,
 
-  exportExcel() {
-    try {
-      this.valueTargetService.exportReport(this.planId, this.timeId).subscribe(rs => {
-        Basic.exportExcel(rs, "ValueTargetListTarget");
-      })
+				value: jsonNode.value,
 
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
+				compare1: jsonNode.compare1,
+				compare2: jsonNode.compare2,
+				compare3: jsonNode.compare3,
+			}
+		}
+		return newNode;
+	}
 
-  exportExcelFull() {
-    try {
-      this.valueTargetService.exportReportFull(this.planId, this.timeId).subscribe(rs => {
-        Basic.exportExcel(rs, "ValueTargetListTarget");
-      })
+	exportExcel() {
+		try {
+			this.valueTargetService.exportReport(this.planId, this.timeId).subscribe(rs => {
+				Basic.exportExcel(rs, "ValueTargetListTarget");
+			})
 
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+	}
 
-  back() {
-    this.routerService.navigate(['indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
-  }
+	exportExcelFull() {
+		try {
+			this.valueTargetService.exportReportFull(this.planId, this.timeId).subscribe(rs => {
+				Basic.exportExcel(rs, "ValueTargetListTarget");
+			})
 
-  openForecastModal() {
-    this.planningForecastModal.planId = this.planId;
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+	}
 
-    this.planningForecastModal.loadData();
-    this.planningForecastModal.open();
-  }
+	back() {
+		this.router.navigate(['indicators/' + this.module + '/time', this.planId], { queryParams: { } });
+	}
+
+	openForecastModal() {
+		this.planningForecastModal.planId = this.planId;
+
+		this.planningForecastModal.loadData();
+		this.planningForecastModal.open();
+	}
 
 
 }

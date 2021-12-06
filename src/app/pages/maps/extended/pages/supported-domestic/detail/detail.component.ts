@@ -179,7 +179,8 @@ export class DetailComponent implements OnInit {
   }
 
   back(){
-    this.routerService.navigate([`data-management/extended/${this.extendedCode}`], {queryParams: {}});
+    // this.routerService.navigate([`data-management/extended/${this.extendedCode}`], {queryParams: {}});
+    this.basicService.backToPreviousPage(`data-management/extended/${this.extendedCode}`);
   }
 
   //link table
@@ -188,6 +189,8 @@ export class DetailComponent implements OnInit {
       this.extendedDataService.getListLinkDataByCode(linkCode, code, "desc", "year").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          this.selectionLinkData = new CapacityManagDomesticModel;
+          this.selectionLinkYear = null;
           this.listLinkData = result.data;
           if (this.listLinkData[0]) {
             this.selectionLinkData = this.listLinkData[0];
@@ -233,6 +236,7 @@ export class DetailComponent implements OnInit {
   }
 
   reloadLinkData(){
+    this.loadData(this.extendedCode, this.dataId);
     this.getListLinkDataByCode(this.linkCode, this.showingData.code);
   }
 
