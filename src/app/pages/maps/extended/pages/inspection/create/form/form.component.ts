@@ -248,7 +248,9 @@ export class FormComponent implements OnInit {
         obj["shape"] = _value;
       }
     }
-    obj["status"] = "1";
+    obj["status"] = {
+      code: "1"
+    };
     return obj;
   }
   //#endregion

@@ -35,6 +35,7 @@
                                 <thead class="table-light">
                                     <tr >
                                         <th class="text-left middle-vertical" style="width: 150px">{{renderTableNameByCode('Code')}}</th>                            
+                                        <th class="text-left middle-vertical" style="width: 150px">{{renderTableNameByCode('Name')}}</th>                            
                                         <th class="text-left middle-vertical">{{renderTableNameByCode('Product')}}</th>
                                         <th class="text-center middle-vertical">{{renderTableNameByCode('BusinessType')}}</th>
                                         <th class="text-center middle-vertical">{{renderTableNameByCode('DistSystem')}}</th>                  
@@ -47,6 +48,8 @@
                                     <tr *ngFor="let data of showingData">
                                         <td *ngIf="data.code" class="text-left pl-3">{{data.code}}</td>
                                         <td *ngIf="!data.code" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.name" class="text-left pl-3">{{data.name}}</td>
+                                        <td *ngIf="!data.name" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td *ngIf="data.product" class="text-left pl-3">{{data.product.name}}</td>
                                         <td *ngIf="!data.product" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td *ngIf="data.businessType" class="text-center">{{data.businessType.name}}</td>

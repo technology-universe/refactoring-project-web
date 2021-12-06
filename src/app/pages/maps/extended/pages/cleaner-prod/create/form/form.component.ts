@@ -220,7 +220,9 @@ export class FormComponent implements OnInit {
         obj["shape"] = _value;
       }
     }
-    obj["status"] =  "1";
+    obj["status"] =  {
+      code: "1"
+    };
     return obj;
   }
   //#endregion
@@ -233,6 +235,7 @@ export class FormComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.allFields = result.data as LayerFieldsModel[];
+          console.log(this.allFields)
           this.getCodeField();
           this.filterNotInputFields();
         } else {
