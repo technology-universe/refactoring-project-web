@@ -184,10 +184,12 @@ export class ResultAppraisalComponent implements OnInit {
           let layerFilter = this.listLayers.filter(item => item.code == layerCode && item.subCode == layerSubCode)
           // console.log(this.listLayers)
           let layerEditor: LayerEditorModel = layerFilter[0];
+          debugger
           if (this.actType != 'LIC_NEW' || this.buisinessCode) {
-            console.log('API')
             this._isCreateNew = false;
-
+            if(this.buisinessCode){
+              this.getdataObj(layerEditor.code);
+            }
           }
           if (this.actType == 'LIC_NEW' && !this.buisinessCode) {
             this.open(layerEditor);
@@ -386,9 +388,9 @@ export class ResultAppraisalComponent implements OnInit {
 
   // get data layer by code
   // chua co api
-  getdataObj() {
+  getdataObj(layer) {
     try {
-      this.documentService.getDateObj(this.selectedLayer.code, this.buisinessCode).subscribe(rs => {
+      this.documentService.getInfoLayerById(layer, this.buisinessCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           console.log(result)
