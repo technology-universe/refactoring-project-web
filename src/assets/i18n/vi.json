@@ -1120,6 +1120,7 @@
     "category-economic-sector-code_require": "Vui lòng nhập vào mã ngành kinh tế",
     "category-economic-sector-name_require": "Vui lòng nhập vào tên ngành kinh tế",
     "category-economic-sector-hide-title": "Ẩn danh mục ngành kinh tế",
+    "category-economic-sector-delete-invalid": "Ngành kinh tế đang tồn tại ngành kinh tế con. Không thể xóa!",
 
     "category-admstrproced_category_title": "Thủ tục hành chính",
     "category-admstrproced": "Thủ tục hành chính",
@@ -1148,6 +1149,8 @@
     "hide-show": "Ẩn/Hiện",
     "show": "Hiện",
     "hide": "Ẩn",
+    "create-failed": "Tạo mới thất bại",
+    "update-failed": "Cập nhật thất bại",
 
     "category-nationality_category_title": "Quốc gia, quốc tịch",
     "category-nationality-id" : "Id quốc tịch",
@@ -1175,7 +1178,6 @@
     "category-legal-document-type_title": "Danh mục loại văn bản quy phạm pháp luật",
     "category-legal-document-type-id" : "Id loại văn bản quy phạm pháp luật",
     "category-legal-document-type-code" : "Mã",
-    "category-legal-document-type-name" : "Tên",
 
     "category-administrative-document-type_title": "Danh mục loại văn bản hành chính",
     "category-administrative-document-type-id" : "Id loại văn bản hành chính",
@@ -1199,6 +1201,7 @@
     "category-product-sector-code_require": "Vui lòng nhập vào mã ngành sản phẩm",
     "category-product-sector-name_require": "Vui lòng nhập vào tên ngành sản phẩm",
     "category-product-sector-hide-title": "Ẩn danh mục ngành sản phẩm",
+    "category-product-sector-delete-invalid": "Ngành sản phẩm đang tồn tại ngành sản phẩm con. Không thể xóa!",
 
     "category-exim-good_category_title": "Hàng hóa xuất nhập khẩu",
     "category-exim-good-name": "Tên hàng hóa",
@@ -1214,6 +1217,7 @@
     "category-exim-good-code_require": "Vui lòng nhập vào mã hàng hóa xuất nhập khẩu",
     "category-exim-good-name_require": "Vui lòng nhập vào tên hàng hóa xuất nhập khẩu",
     "category-exim-good-hide-title": "Ẩn danh mục hàng hóa xuất nhập khẩu",
+    "category-exim-good-delete-invalid": "Hàng hóa xuất nhập khẩu đang tồn tài hàng hóa con. Không thể xóa",
 
     "category-business-admstr-unit-type_category_title": "Đơn vị kinh tế, HCSN",
     "category-business-admstr-unit-type-name": "Tên",
@@ -1249,6 +1253,7 @@
     "category-ins-trade-target-code_require": "Vui lòng nhập vào mã chỉ tiêu công thương",
     "category-ins-trade-target-name_require": "Vui lòng nhập vào tên chỉ tiêu công thương",
     "category-ins-trade-target-hide-title": "Ẩn danh mục chỉ tiêu công thương",
+    "category-ins-trade-target-delete-invalid": "Chỉ tiêu công thương đang tồn tại chỉ tiêu con. Không thể xóa",
 
     "category-product-of-industry_category_title": "Sản phẩm công nghiệp",
     "category-product-of-industry-name": "Tên sản phẩm công nghiệp",
@@ -1266,6 +1271,7 @@
     "category-product-of-industry-code_require": "Vui lòng nhập vào mã sản phẩm công nghiệp",
     "category-product-of-industry-name_require": "Vui lòng nhập vào tên sản phẩm công nghiệp",
     "category-product-of-industry-hide-title": "Ẩn danh mục sản phẩm công nghiệp",
+    "category-product-of-industry-delete-invalid": "Sản phẩm công nghiệp đang tồn tại sản phẩm con. Không thể xóa!",
 
     "category-exim-service_category_title": "Dịch vụ xuất nhập khẩu",
     "category-exim-service-name": "Tên dịch vụ",
@@ -1281,6 +1287,7 @@
     "category-exim-service-code_require": "Vui lòng nhập vào mã dịch vụ xuất nhập khẩu",
     "category-exim-service-name_require": "Vui lòng nhập vào tên dịch vụ xuất nhập khẩu",
     "category-exim-service-hide-title": "Ẩn danh mục dịch vụ xuất nhập khẩu",
+    "category-exim-service-delete-invalid": "Dịch vụ xuất nhập khẩu đang tồn tại dịch vụ con. Không thể xóa!",
 
     "category-price-stabilized-good_category_title": "Hàng hóa, dịch vụ bình ổn giá",
     "category-price-stabilized-good-name": "Tên",
@@ -1453,20 +1460,20 @@
     "category-file-status-update-success": "Cập nhật tình trạng hồ sơ thành công",
     "category-file-status-update-failed": "Cập nhật tình trạng hồ sơ thất bại",
 
-    "category-department_category_title": "Phòng ban",
-    "category-department-title": "Phòng ban",
+    "category-department_category_title": "Phòng ban, đơn vị trực thuộc",
+    "category-department-title": "Phòng ban, đơn vị trực thuộc",
     "category-department-name": "Tên phòng ban",
     "category-department-code": "Mã phòng ban",
     "category-department-code_label": "Mã",
     "category-department-name_label": "Tên",
     "category-department-parent": "Phòng ban trực thuộc",
-    "category-department-create": "Tạo mới phòng ban",
-    "category-department-update": "Cập nhật phòng ban",
+    "category-department-create": "Tạo mới phòng ban, đơn vị trực thuộc",
+    "category-department-update": "Cập nhật phòng ban, đơn vị trực thuộc",
     "category-department-confirmdelete_title": "Chắc chắn xóa phòng ban này?",
     "category-department-confirmdelete_subtitle": "Sau khi xóa thành công, phòng ban này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "category-department-name_require": "Vui lòng nhập tên phòng ban",
     "category-department-code_require": "Vui lòng nhập mã phòng ban",
-    "category-department-hide-title": "Ẩn danh mục phòng ban",
+    "category-department-hide-title": "Ẩn danh mục phòng ban, đơn vị trực thuộc",
 
     "category-position_category_title": "Chức vụ",
     "category-position-title": "Chức vụ",
