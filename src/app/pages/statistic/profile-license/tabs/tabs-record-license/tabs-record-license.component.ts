@@ -38,7 +38,6 @@ export class TabsRecordLicenseComponent implements OnInit {
   get dataRecord(): any { return this._dataRecord; }
   set dataRecord(dataRecord: any) {
     if (dataRecord != null) {
-      // debugger
       this.show = true;
       this.cri = dataRecord.cri;
       this.type = dataRecord.type;
@@ -109,7 +108,6 @@ export class TabsRecordLicenseComponent implements OnInit {
       .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
   }
   genderDataHeader(cri, data) {
-    // debugger
     for (let i = 0; i < data.length; i++) {
       let item = cri.filter(item => item.code === data[i].code);
       if (item.length > 0) {
@@ -121,7 +119,6 @@ export class TabsRecordLicenseComponent implements OnInit {
   }
   selectItem(item, id) {
     this.page = 1;
-    // debugger
     this.itemClicked = -1;
     if (this.type == 'GP') {
       this.getdataPBCert(item);
@@ -162,7 +159,6 @@ export class TabsRecordLicenseComponent implements OnInit {
     }
   }
   async getdataPBDoc(item) {
-    // debugger
     let url = await this.statistictService.checkDataCallApiRecordPBDoc(this.static, item.code);
     try {
       this.statistictService.createStatisticPBDocRecord("code", "asc", "", url).subscribe(rs => {

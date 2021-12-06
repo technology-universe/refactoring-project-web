@@ -556,6 +556,8 @@
     "document-file-name":"Tên hồ sơ",
     "document-type-file-attachment":"Kiểu hố sơ",
     "document-file-attachment":"File đính kèm",
+    "document-upload-license":"Tải lên",
+    "document-download-license":"Tải xuống",
 
     "applicant-name":"Họ tên người nộp",
     "type-doc":"Loại giấy tờ",

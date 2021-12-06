@@ -25,7 +25,6 @@ function padNumber(value: number | null) {
 export class NgbDateCustomParserFormatter extends NgbDateParserFormatter {
   parse(value: string): NgbDateStruct | null {
     if (value) {
-      // debugger
       const dateParts = value.trim().split('-');
 
       let dateObj: NgbDateStruct = { day: <any>null, month: <any>null, year: <any>null }
@@ -176,7 +175,6 @@ export class MainComponent implements OnInit {
     }
   }
   onModelChangeForm($event) {
-    // debugger
     if (!moment($event, 'YYYY-MM-DD', true).isValid()) {
       this.validFrom.format = true;
     }
@@ -515,7 +513,6 @@ export class MainComponent implements OnInit {
 
   }
   onChangeCriterion(e) {
-    // debugger
     this.selectionCriterionId = e.target.value;
     // console.log(this.selectionCriterionId)
     if (this.selectionCriterionId == 'null') this.selectionCriterionId = null;
@@ -556,7 +553,6 @@ export class MainComponent implements OnInit {
       this.statistictService.getListTypeObjCert(code).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // debugger
           let newArr = result.data;
           let dataNull = {
             name: "--- Chọn đối tượng cấp phép ---",
@@ -599,7 +595,6 @@ export class MainComponent implements OnInit {
         this.statistictService.getListCriterion("PBCertificate").subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
-            // debugger
             this.listCriterion = result.data;
             // console.log(this.listCriterion)
           } else {

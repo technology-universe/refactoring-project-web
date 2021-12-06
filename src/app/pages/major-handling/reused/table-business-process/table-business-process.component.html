@@ -26,6 +26,9 @@
                         <tr>
                             <!-- <th class="text-center" scope="col"><input type="checkbox" [(ngModel)]="isCheckAll" (change)="onCheckAll()" name="docAllCheckbox"/></th> -->
                             <th class="text-center">
+                                {{'doc-management-code' | translate}}
+                            </th>
+                            <th class="text-center">
                                 {{'receipt-number' | translate}}
                             </th>
                             <th class="text-center">{{'name-of-person-submit'| translate}}</th>
@@ -47,6 +50,15 @@
                     <tbody *ngIf="totalDocs > 0">
                         <tr *ngFor="let row of _listDocs; let i=index;">
                             <!-- <th scope="col"><input type="checkbox" [checked]="checkBox(row)" #checkRow  (change)="onCheck(row, checkRow.checked)"  name="docCheckbox"/></th> -->
+                            <td class="pl-3 text-center">
+                                <p *ngIf="row?.document?.code">
+                                    {{row?.document?.code}}
+                                </p>
+                                <p *ngIf="!row?.document?.code" class="not-found-content mb-1">
+                                    <i>{{'global_no-infor' |
+                                        translate}}</i>
+                                </p>
+                            </td>
                             <td class="pl-3 text-center">
                                 <p *ngIf="row?.document?.receiptNumber">
                                     {{row?.document?.receiptNumber}}

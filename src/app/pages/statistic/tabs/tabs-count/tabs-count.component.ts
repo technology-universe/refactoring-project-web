@@ -49,7 +49,6 @@ export class TabsCountComponent implements OnInit {
   @Input()
   get data(): any { return this._data; }
   set data(data: any) {
-    // debugger
     if (data != null) {
       // this.selectItem(data.item, data.id);
       this.currentSelect = data.id;
@@ -570,7 +569,6 @@ export class TabsCountComponent implements OnInit {
 
 
         setTimeout(() => {
-          // debugger
           window.URL.revokeObjectURL(url);
           link.remove();
 

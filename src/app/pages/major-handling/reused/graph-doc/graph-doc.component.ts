@@ -17,7 +17,6 @@ export class GraphDocComponent implements OnInit {
   // @Input()
   // get node(): any { return this._node; }
   // set node(node: any) {
-  //   // debugger
   //   if (node != null) {
   //     let nodeInput = node.data;
   //     for (let i = 0; i < nodeInput.length; i++) {
@@ -103,7 +102,6 @@ export class GraphDocComponent implements OnInit {
   set data(data: any) {
     if (data != null) {
       // console.log(data)
-      // debugger
       let nodeInput = data.node;
       let linkInput = data.link;
       // let prevProcStep = data.prevProcStep;
@@ -114,7 +112,6 @@ export class GraphDocComponent implements OnInit {
       //link tranfer
       for (let i = 0; i < linkInput.length; i++) {
         let color = '';
-        // debugger
         let a = linkInput[i].styleUI;
         var b = JSON.parse(a)
         // var keys = Object.keys(b);

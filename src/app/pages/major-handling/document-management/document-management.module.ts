@@ -18,11 +18,16 @@ import { AppraisalComponent } from './detail-document/modal/appraisal/appraisal.
 import { SelecboxMultiChoiceDocComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/selecbox-multi-choice/selecbox-multi-choice.component';
 import { SelecboxSingleChoiceDocComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/selecbox-single-choice/selecbox-single-choice.component';
 import { MapAppraisalComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/map/map.component';
+import { MapModalForDocComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/link-table-mng/map-modal/map-modal.component';
+import { LinkTableMngForDocComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/link-table-mng/link-table-mng.component';
+import { SelectionOnMapForDocComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/link-table-mng/create/selection-on-map/selection-on-map.component';
+import { CreateForDocComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/link-table-mng/create/create.component';
+import { ModalLicenseComponent } from './detail-document/modal/modal-license/modal-license.component';
 
 @NgModule({
   declarations: [
-    DocumentManagementComponent, 
-    UpdateComponent, 
+    DocumentManagementComponent,
+    UpdateComponent,
     InfoGeneralComponent,
     InfoSubmittedComponent,
     DetailDocumentComponent,
@@ -35,6 +40,11 @@ import { MapAppraisalComponent } from './detail-document/tabs/tab-handle/tabs-ch
     SelecboxMultiChoiceDocComponent,
     SelecboxSingleChoiceDocComponent,
     MapAppraisalComponent,
+    MapModalForDocComponent,
+    LinkTableMngForDocComponent,
+    CreateForDocComponent,
+    SelectionOnMapForDocComponent,
+    ModalLicenseComponent
   ],
   imports: [
     CommonModule,

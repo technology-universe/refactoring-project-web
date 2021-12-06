@@ -8,10 +8,12 @@ import { docDetail, ShapeModel } from '@app/pages/major-handling/shared/models/d
 import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
 import { PopupConfig } from '@app/reused/shared/config/popup.config';
 import { ApiReturnModel } from '@app/shared/models/global.model';
-import { LayerEditorModel, LayerFieldsModel, LayerListModel } from '@app/shared/models/layerlist.model';
+import { ChildTableModel, LayerEditorModel, LayerFieldsModel, LayerListModel } from '@app/shared/models/layerlist.model';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
+import { ModalLicenseComponent } from '../../../../modal/modal-license/modal-license.component';
+import { LinkTableMngForDocComponent } from './link-table-mng/link-table-mng.component';
 import { MapAppraisalComponent } from './map/map.component';
 
 @Component({
@@ -29,7 +31,9 @@ export class ResultAppraisalComponent implements OnInit {
   refes: string;
   businessCode: string;
   actType: string;
-  buisinessCode:string; 
+  buisinessCode: string;
+  linkTable: ChildTableModel[] = [];
+  appliedFields: string[] = [];
 
   _returnData: any;
   _basicInforData: object;
@@ -42,6 +46,7 @@ export class ResultAppraisalComponent implements OnInit {
   _isShowBasicInfor: boolean = true;
   _isShowDetailInfor: boolean = true;
   _layerData: LayerEditorModel;
+  _editdata: boolean =false;
 
   editedLongitude: string = "";
   editedLatitude: string = "";
@@ -54,6 +59,8 @@ export class ResultAppraisalComponent implements OnInit {
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @ViewChild(MapAppraisalComponent) _mapAparaisal
+  @ViewChild(LinkTableMngForDocComponent) _linkTableModal: LinkTableMngForDocComponent;
+  @ViewChild(ModalLicenseComponent) _modalLicense: ModalLicenseComponent;
 
   constructor(
     private layerListService: LayerListService,
@@ -86,7 +93,7 @@ export class ResultAppraisalComponent implements OnInit {
           this.layerFields = result.data as LayerFieldsModel[];
           // console.log(this.layerFields)
           this.filterNotInputFields();
-          // this.appliedFields = this.renderAppliedFields(this.layerFields);
+          this.appliedFields = this.renderAppliedFields(this.layerFields);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -127,7 +134,6 @@ export class ResultAppraisalComponent implements OnInit {
 
   }
   open(layerEditor: LayerEditorModel, data?: object) {
-    // debugger
     if (data) this._isCreateNew = false;
     else this._isCreateNew = true;
 
@@ -148,10 +154,18 @@ export class ResultAppraisalComponent implements OnInit {
       //   });
       // }
     }
+    this.linkTable = [];
+    if (Basic.checkValidJSONString(this.selectedLayer.extra)) {
+      let extraData = JSON.parse(this.selectedLayer.extra)
+      if (extraData.childs) {
+        for (let item of extraData.childs) {
+          this.linkTable.push(this.processAndRenderColorAndIcon(item))
+        }
+      }
+    }
     this.getLayerFields(layerEditor.code, layerEditor.subCode)
   }
   getSelectedLayerToEdit(code: string, subCode: string): LayerListModel {
-    // debugger
     for (let item of this.listLayers) {
       if (subCode) {
         if (item.code === code && item.subCode === subCode) return item;
@@ -170,9 +184,12 @@ export class ResultAppraisalComponent implements OnInit {
           let layerFilter = this.listLayers.filter(item => item.code == layerCode && item.subCode == layerSubCode)
           // console.log(this.listLayers)
           let layerEditor: LayerEditorModel = layerFilter[0];
+          debugger
           if (this.actType != 'LIC_NEW' || this.buisinessCode) {
-            // this.getdataObj();
             this._isCreateNew = false;
+            if(this.buisinessCode){
+              this.getdataObj(layerEditor.code);
+            }
           }
           if (this.actType == 'LIC_NEW' && !this.buisinessCode) {
             this.open(layerEditor);
@@ -211,15 +228,14 @@ export class ResultAppraisalComponent implements OnInit {
     else return true;
   }
   getCoor(shap: ShapeModel) {
-    // debugger
     this.editedLongitude = shap.coord[0];
     this.editedLatitude = shap.coord[1];
     this.addingFeatureDistWard = shap.distWard;
     this.addingFeatureData = shap.coord
   }
-  refreshAdd() {
-    this._mapAparaisal.refes();
-  }
+  // refreshAdd() {
+  //   this._mapAparaisal.refes();
+  // }
 
   editedLongitudeChange($event) {
     if ($event) {
@@ -372,9 +388,9 @@ export class ResultAppraisalComponent implements OnInit {
 
   // get data layer by code
   // chua co api
-  getdataObj(){
+  getdataObj(layer) {
     try {
-      this.documentService.getDateObj(this.selectedLayer.code,this.buisinessCode).subscribe(rs => {
+      this.documentService.getInfoLayerById(layer, this.buisinessCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           console.log(result)
@@ -392,4 +408,132 @@ export class ResultAppraisalComponent implements OnInit {
     }
   }
 
+  //link table
+  processAndRenderColorAndIcon(child: ChildTableModel) {
+    let icon = "mdi mdi-file-table-box";
+    let color = "success";
+
+    if (child.name.toLowerCase().includes("sự cố")) {
+      icon = "mdi mdi-alert-outline";
+      color = "warning";
+    }
+
+    if (child.name.toLowerCase().includes("sản lượng")) {
+      icon = "mdi mdi-weight-kilogram";
+      color = "primary";
+    }
+
+    if (child.name.toLowerCase().includes("thiết bị") && child.name.toLowerCase().includes("sự cố")) {
+      icon = "mdi mdi-fire-extinguisher";
+      color = "danger";
+    }
+
+    if (child.name.toLowerCase().includes("chi tiết")) {
+      icon = "mdi mdi-order-alphabetical-ascending";//mdi-information-outline
+      color = "info";
+    }
+
+    if (child.name.toLowerCase().includes("doanh thu")) {
+      icon = "mdi mdi-currency-usd";
+      color = "warning";
+    }
+
+    child["iconCode"] = icon;
+    child["btnColor"] = color;
+
+    return child;
+  }
+
+  openLinkTableModal(child: ChildTableModel) {
+    this._linkTableModal.open(child, this._data, this.selectedLayer);
+  }
+
+  // edit data
+  submitEdit() {
+    this._editdata = false;
+
+  }
+  editData() {
+    this._editdata = true;
+  }
+
+  saveUpdate() {
+    let editResult = { ...this._basicInforData, ...this._detailInforData };
+    editResult["appliedFields"] = this.appliedFields;
+    //delete fields code when update
+    delete editResult["Code"];
+    Object.keys(editResult).map(function (key, index) {
+      editResult[key].value = editResult[key].value ? editResult[key].value : null;
+    });
+    if (this._data.shape.type === "Point" && this.editedLongitude != this._data.shape.coordinates[0] && this.editedLatitude != this._data.shape.coordinates[1]) {
+      let coord = [parseFloat(this.editedLongitude), parseFloat(this.editedLatitude)];
+      //edit coordinates
+      editResult['shape'] = {
+        type: this._data.shape.type,
+        coordinates: coord
+      }
+      //auto gen district & ward
+      let geom = this.mapService.getGeometryFromCoordinates(coord);
+      this.mapService.spatialQueryGetWardDistrict(geom, (e) => {
+        editResult = { ...editResult, ...e };
+        let returnData = {
+          data: editResult,
+          id: this._data.id
+        }
+        this.onSavePopupUpdate(returnData);
+      })
+    } else { // edit Polygon or not change coordinates Point
+      let returnData = {
+        data: editResult,
+        id: this._data.id
+      }
+      this.onSavePopupUpdate(returnData);
+    }
+  }
+
+  renderAppliedFields(objFields: LayerFieldsModel[]) {
+    let applyFields = [];
+    for (let field of objFields) {
+      if (field.required != 1 && field.required != 3) applyFields.push(field.code);
+    }
+    return applyFields;
+  }
+  onSavePopupUpdate($event) {
+    this.updateFeature(this.selectedLayer.code, this.selectedLayer.subCode, $event.id, $event.data)
+  }
+
+  updateFeature(layerCode: string, layerSubCode: string, featureId: string, data: object) {
+    let obj = this.dataProcessingForActionObj(data) as any;
+    try {
+      this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          // this.mapService.removeDragGraphic();
+          // this.isUpdatingFeature = false;
+          this.toast.success(this.translate.instant("editor-widget-update_success") + this.selectedLayer.name);
+          //refresh popup and load layer
+          // if (obj.shape) {
+          //   this.mapImageLayers.refresh();
+          //   this.getClickData({ Id: featureId });
+          // } else {
+          //   this.mapImageLayers.refresh();
+          //   this.getClickData({ Id: featureId })
+          //   this._popupEditor.closeAndRemoveGraphic();
+          // }
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(this.translate.instant("global_system_error"));
+    }
+  }
+
+  // lincense
+  openLicense() {
+    // this._modalLicense.open();
+  }
 }

@@ -462,7 +462,6 @@ export class ReportService {
         })
     }
     checkDataCallApiRecord(data) {
-        // debugger
         var url = "";
         if (data.wardCode != null && data.wardCode != 'all') {
             url = `wardCode=${data.wardCode}`;
@@ -484,7 +483,6 @@ export class ReportService {
         return _url
     }
     checkDataCallApiRecordPBDoc(data,code) {
-        debugger
         var url = "";
         if(data.departmentCode != null){
             url = `departmentCode=${data.departmentCode}`;
@@ -499,7 +497,6 @@ export class ReportService {
         return url
     }
     checkDataCallApiRecordPBCert(data,code) {
-        // debugger
         var url = "";
         if(data.departmentCode != null){
             url = `departmentCode=${data.departmentCode}`;

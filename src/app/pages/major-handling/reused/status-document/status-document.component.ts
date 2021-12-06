@@ -16,7 +16,6 @@ export class StatusDocumentComponent implements OnInit {
   // @Input()
   // get dataHeader(): any { return this._dataHeader; }
   // set dataHeader(dataHeader: any) {
-  //   // debugger
   //   if (dataHeader != null) {
   //     this.header = dataHeader;
   //     this.selectStatus(this.header[0]);

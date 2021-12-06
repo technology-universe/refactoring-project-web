@@ -50,8 +50,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <!-- *ngIf="!_isCreateNew && _data && _data.shape.type === 'Point'" -->
-                            <div>
+
+                            <div *ngIf="_isCreateNew || _data && _data.shape.type === 'Point'">
                                 <div class="row popup-row align-items-center">
                                     <div class="col-5 p-1">
                                         <span class="popup-content-title">{{"popup-editor-coordinates_lon" |
@@ -87,9 +87,9 @@
                                         </div>
                                     </div>
                                 </div>
-                                <button class="btn btn-primary poisition" (click)="refreshAdd()"
+                                <!-- <button class="btn btn-primary poisition" (click)="refreshAdd()"
                                     title="{{'document-appraisal-refes-coordinate' | translate}}"><i
-                                        class="mdi mdi-refresh mdi-18x"></i></button>
+                                        class="mdi mdi-refresh mdi-18x"></i></button> -->
 
                                 <p class="popup-content-noti text-primary p-1">{{'popup-editor-coordinates_recommend1' |
                                     translate}}</p>
@@ -149,9 +149,14 @@
                 </div>
             </div>
         </div>
-        <!-- <div class="row">
-            thoong tin ddinhs kefm
-        </div> -->
+
+        <div class="text-center" *ngIf="!_isCreateNew">
+            <ng-container *ngFor="let child of linkTable">
+                <button class="btn btn-{{child.btnColor}} p-1" title="Xem liên kết {{child.name}}"
+                    (click)="openLinkTableModal(child)"><span class="{{child.iconCode}}"></span></button>
+            </ng-container>
+        </div>
+        <!-- [lat]="editedLatitude" [long]="editedLongitude" -->
         <div class="mapview mt-4">
             <data-apprasal-maps class="map" (onMapClicked)="getCoor($event)"></data-apprasal-maps>
         </div>
@@ -161,11 +166,15 @@
             <button *ngIf="_isCreateNew" class="btn btn-success mr-2 p-2" (click)="submitCreate()"
                 title="{{'global_submit' | translate}}"
                 [disabled]="checkDisabledSaveUpdateBtn(editedLongitude, editedLatitude)"><i
-                    class="mdi mdi-check"></i>{{'global_submit' | translate}}</button>
-            <button *ngIf="!_isCreateNew" class="btn btn-success mr-2 p-2" title="{{'global_edit' | translate}}"><i
-                    class="mdi mdi-check"></i>{{'global_edit' | translate}}</button>
-            <button *ngIf="!_isCreateNew" class="btn btn-success mr-2 p-2" title="{{'document-license' | translate}}"><i
-                    class="mdi mdi-check"></i>{{'document-license' | translate}}</button>
+                    class="mdi mdi-check mr-2"></i>{{'global_submit' | translate}}</button>
+            <button *ngIf="_editdata && !_isCreateNew" class="btn btn-success mr-2 p-2" (click)="submitEdit()"
+                title="{{'global_submit' | translate}}"
+                [disabled]="checkDisabledSaveUpdateBtn(editedLongitude, editedLatitude)"><i
+                    class="mdi mdi-check mr-2"></i>{{'global_submit' | translate}}</button>
+            <button *ngIf="!_editdata && !_isCreateNew" class="btn btn-primary mr-2 p-2" title="{{'global_edit' | translate}}" (click)="editData()"><i
+                    class="mdi mdi-pencil mr-2"></i>{{'global_edit' | translate}}</button>
+            <button *ngIf="!_isCreateNew" class="btn btn-warning mr-2 p-2" title="{{'document-license' | translate}}" (click)="openLicense()"><i
+                    class="mdi mdi-file-check mr-2"></i>{{'document-license' | translate}}</button>
             <!-- <button *ngIf="!_isCreateNew" [disabled]="checkDisabledSaveUpdateBtn(editedLongitude, editedLatitude)"
                 class="btn-action-popup text-success" title="{{'global_submit-changes' | translate}}"><i
                     class="mdi mdi-content-save"></i></button> -->
@@ -173,3 +182,5 @@
         </div>
     </div>
 </div>
+<link-table-mng-for-doc></link-table-mng-for-doc>
+<modal-license></modal-license>
