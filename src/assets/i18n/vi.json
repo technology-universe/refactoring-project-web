@@ -198,11 +198,12 @@
 
     "sidebar-menu-zoning": "Quản lý Quy hoạch",
     "sidebar-menu-indicators": "Quản lý chỉ tiêu",
-    "sidebar-menu-indicators_planning": "Quản lý kế hoạch chỉ tiêu",
+    "sidebar-menu-indicators_planning": "Quản lý kế hoạch",
     "sidebar-menu-indicators_valuetarget": "Cập nhật dữ liệu chỉ tiêu",
     "sidebar-menu-indicators_report": "Xem báo cáo",
     "sidebar-menu-indicators_year": "Cấu hình năm báo cáo",
     "sidebar-menu-indicators_icon": "Cấu hình biểu tượng",
+    "sidebar-menu-indicators_target": "Quản lý chỉ tiêu",
     "sidebar-menu-statistic": "Báo cáo thống kê",
     "sidebar-menu-statistic_data": "Dữ liệu",
     "sidebar-menu-statistic_profile_license": "Hồ sơ - Giấy phép",
@@ -1636,6 +1637,7 @@
     "indicator-plan-forecast": "Dự báo",
     "indicator-plan-forecastUnitId": "Đơn vị của Dự báo",
     "indicator-plan-growthRate": "Tốc độ tăng trưởng",
+    "indicator-plan-growthRate_label": "Kế hoạch",
     "indicator-plan-growthRateUnitId": "Đơn vị của Tốc độ tăng trưởng",
     "indicator-plan-unit_label": "ĐVT",
     

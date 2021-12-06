@@ -8,17 +8,6 @@ p-treeTable {
         width: 120px !important;
     }
 
-    .SubHeader th {
-        font-weight: initial !important;
-        font-size: 0.8em !important;
-    }
-
-    .YearHeader {
-        padding-top: 0px !important;
-        padding-bottom: 0px !important;
-        height: 30px !important;
-    }
-
     input {
         padding: 12px !important;
     }
@@ -32,19 +21,6 @@ p-treeTable {
     .card-body {
         padding-bottom: 0px !important;
     }
-}
-
-.MainTable_RowData {
-    text-align: center !important;
-    border-left: 1px solid #e9ecef !important;
-    width: 10% !important;
-}
-
-.MainTable_RowHeader {
-    text-align: center !important;
-    border-left: 1px solid #e9ecef !important;
-    border-bottom: 1px solid #e9ecef !important;
-    width: 10% !important;
 }
 
 :host ::ng-deep {

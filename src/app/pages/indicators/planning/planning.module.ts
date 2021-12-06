@@ -5,38 +5,40 @@ import { ReusedModule } from '@reused/reused.module';
 import { TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
 import { TreeNode } from 'primeng/api';
+import { UtilsModule } from '../shared/utils/utils.module';
+
 import { PlanningRoutingModule } from './planning-routing.module';
+
 import { PlanningComponent } from './planning.component';
 import { CreateComponent } from './create/create.component';
 import { AddDataComponent } from './add-data/add-data.component';
 import { TargetCreateModalComponent } from './target-create-modal/target-create-modal.component';
+import { PlanningSelectModalComponent } from './planning-select-modal/planning-select-modal.component';
+import { PlanningForecastModalComponent } from './planning-forecast-modal/planning-forecast-modal.component';
 import { PlanningTimeComponent } from './planning-time/planning-time.component';
 import { Report1Component } from './view-report/report1/report1.component';
 import { Report2Component } from './view-report/report2/report2.component';
 import { Report3Component } from './view-report/report3/report3.component';
-import { PlanningSelectModalComponent } from './planning-select-modal/planning-select-modal.component';
 import { Report1FullComponent } from './view-report/report1/report1-full.component';
 import { Report2FullComponent } from './view-report/report2/report2-full.component';
 import { Report3FullComponent } from './view-report/report3/report3-full.component';
 
-import { OnlyNumber } from '../shared/utils/only-number.directive';
-import { PlanningForecastComponent } from './planning-forecast/planning-forecast.component';
 
 @NgModule({
   declarations: [PlanningComponent,
     CreateComponent,
     AddDataComponent,
     TargetCreateModalComponent,
+    PlanningSelectModalComponent,
+    PlanningForecastModalComponent,
     PlanningTimeComponent,
     Report1Component,
     Report2Component,
     Report3Component,
-    PlanningSelectModalComponent,
     Report1FullComponent,
     Report2FullComponent,
-    Report3FullComponent,
-    OnlyNumber,
-    PlanningForecastComponent
+    Report3FullComponent
+    
   ],
   imports: [
     CommonModule,
@@ -45,7 +47,8 @@ import { PlanningForecastComponent } from './planning-forecast/planning-forecast
     ReusedModule,
 
     TreeModule,
-    TreeTableModule
+    TreeTableModule,
+    UtilsModule
   ]
 })
 export class PlanningModule { }

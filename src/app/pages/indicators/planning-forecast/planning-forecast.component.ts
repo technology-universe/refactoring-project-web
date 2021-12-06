@@ -1,9 +1,11 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { TranslateService } from '@ngx-translate/core';
+
+import { PlanningForecastModalComponent } from './planning-forecast-modal/planning-forecast-modal.component';
 
 import { PlanModel } from '../shared/models/plan.model';
 import { PlanService } from '../shared/services/plan.service';
@@ -28,6 +30,8 @@ export class PlanningForecastComponent implements OnInit {
 	year: string;
 	years: YearModel[] = [];
 
+	@ViewChild('PlanningForecastModal') private planningForecastModal: PlanningForecastModalComponent
+
 	//delete modal
 	@ViewChild(ConfirmModalComponent) deleteModal;
 	title: string;
@@ -35,7 +39,9 @@ export class PlanningForecastComponent implements OnInit {
 	modalType: string;
 
 	isLoading: boolean;
-	module: string;
+
+	isShowMenu: boolean;
+	@ViewChild('planningDropDownMenu') planningDropDownMenu: ElementRef;
 
 	constructor(private service: PlanService
 		, private yearService: YearService
@@ -43,22 +49,27 @@ export class PlanningForecastComponent implements OnInit {
 		, private router: Router
 		, public toast: ToastrService
 		, public translate: TranslateService) {
-		if (this.router.url.includes('/indicators/planning')) {
-			this.module = 'planning';
-		} else if (this.router.url.includes('/indicators/value-target')) {
-			this.module = 'value-target';
-		} else {
-			this.module = 'report';
-		}
+
 	}
 
 	ngOnInit() {
+		this.isShowMenu = false;
+
 		this.year = (new Date()).getFullYear().toString();
 		this.sortBy = "name";
 		this.sortOrder = "asc";
 
 		this.loadYear();	
 	}
+
+	showMenu() {
+		if(this.isShowMenu) {
+			this.planningDropDownMenu.nativeElement.classList.remove('planningDropDownMenu');
+		} else {
+			this.planningDropDownMenu.nativeElement.classList.add('planningDropDownMenu');
+		}
+		this.isShowMenu = !this.isShowMenu;
+    }
 
 	async loadYear(){
 		try{
@@ -106,26 +117,14 @@ export class PlanningForecastComponent implements OnInit {
 		this.loadData(false);
 	}
 
-	create() {
-		if (this.router.url.includes('/indicators/planning-forecast')) {
-			this.router.navigate(['indicators/planning-forecast/create'], { queryParams: {} });
-		} else {
-			this.router.navigate(['indicators/planning/create'], { queryParams: {} });
-		}
+	create(type: number) {
+		this.router.navigate(['indicators/planning-forecast/create'], { queryParams: { "type": type } });
 	}
 
 	edit(id: string) {
-		if (this.router.url.includes('/indicators/planning-forecast')) {
-			this.router.navigate(['indicators/planning-forecast/update', id], { queryParams: {} });
-		} else {
-			this.router.navigate(['indicators/planning/update', id], { queryParams: {} });
-		}
+		this.router.navigate(['indicators/planning-forecast/update', id], { queryParams: {} });
 	}
-
-	addTime(id: string) {
-		this.router.navigate(['indicators/' + this.module + '/time', id], { queryParams: {} });
-	}
-
+	
 	delete(id: string) {
 		this.title = "indicator-plan-confirmdelete_title";
 		this.subTitle = "indicator-plan-confirmdelete_subtitle";
@@ -153,4 +152,12 @@ export class PlanningForecastComponent implements OnInit {
 
 		this.deleteModal.close();
 	}
+
+	openForecastModal(planId: string) {      
+		if(this.plans.find(x => x.id == planId).forecast) {
+			this.planningForecastModal.planId = planId;
+			this.planningForecastModal.loadData();
+			this.planningForecastModal.open();
+		}
+    }
 }
