@@ -126,7 +126,6 @@ export class ListComponent implements OnInit {
       this.statistictService.createReportCtrol(stats.data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // debugger
           this.dataStatisticIn = {
             dataStatistic: result.data,
             dataAPI: stats.data

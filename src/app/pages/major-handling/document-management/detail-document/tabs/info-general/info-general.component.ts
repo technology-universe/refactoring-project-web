@@ -82,6 +82,9 @@ export class InfoGeneralComponent implements OnInit {
     this.getDocumentID(this.selectedDocumentId);
     this.getListDocStep();
   }
+  suscribe(){
+    this.getListDocStep();
+  }
   // get dateFinish() {
   //   return this.actionFormGroup.get('dateFinish');
   // }
@@ -186,7 +189,6 @@ export class InfoGeneralComponent implements OnInit {
       this.documentService.getDocsStepByID(this.selectedDocumentId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // debugger 
           this.listStepDocLog =result.data;
           // console.log(result.data);
 

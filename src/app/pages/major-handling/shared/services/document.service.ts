@@ -346,7 +346,6 @@ export class DocumentService {
     return this.http.get<any>(url, { headers: headers })
   }
   checkDataCallApiRecordPBDoc(data) {
-    // debugger
     var url = "";
     if (data.deparmant != '' && data.deparmant != undefined) {
       url = `&departmentCode=${data.deparmant}`;

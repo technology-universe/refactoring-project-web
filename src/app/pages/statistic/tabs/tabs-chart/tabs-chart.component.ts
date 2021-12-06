@@ -89,7 +89,6 @@ export class TabsChartComponent implements OnInit {
   @Input()
   get data(): any { return this._data; }
   set data(data: any) {
-    // debugger
     if (data != null) {
       this.cri = data.dataStatistic.structure.criteria;
       this.location = data.dataStatistic.structure.districts;
@@ -152,7 +151,6 @@ export class TabsChartComponent implements OnInit {
         this.loadChartData1();
       }
       this.generateTitle();
-      // debugger
 
     }
     if (data == null) {
@@ -340,7 +338,6 @@ export class TabsChartComponent implements OnInit {
     }
   }
   loadDataChart(index) {
-    // debugger
     var countCri = this.cri.values.length;
 
     let dataTableGenerate = [];

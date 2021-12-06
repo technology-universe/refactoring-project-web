@@ -22,6 +22,7 @@ import { MapModalForDocComponent } from './detail-document/tabs/tab-handle/tabs-
 import { LinkTableMngForDocComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/link-table-mng/link-table-mng.component';
 import { SelectionOnMapForDocComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/link-table-mng/create/selection-on-map/selection-on-map.component';
 import { CreateForDocComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/link-table-mng/create/create.component';
+import { ModalLicenseComponent } from './detail-document/modal/modal-license/modal-license.component';
 
 @NgModule({
   declarations: [
@@ -42,7 +43,8 @@ import { CreateForDocComponent } from './detail-document/tabs/tab-handle/tabs-ch
     MapModalForDocComponent,
     LinkTableMngForDocComponent,
     CreateForDocComponent,
-    SelectionOnMapForDocComponent
+    SelectionOnMapForDocComponent,
+    ModalLicenseComponent
   ],
   imports: [
     CommonModule,

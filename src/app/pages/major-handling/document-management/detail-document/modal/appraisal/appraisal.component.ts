@@ -71,7 +71,6 @@ export class AppraisalComponent implements OnInit {
     console.log(this.selectResultAppraisal)
   }
   onModelChangeForm(e) {
-    // debugger
     let pattern = new RegExp(/^[0-9a-zA-Z_ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂẾưăạảấầẩẫậắằẳẵặẹẻẽềềểếỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵýỷỹ&\s;,.\/\-_'\()]+$/);
     if (e != "") {
       let valid = pattern.test(e);
@@ -82,7 +81,6 @@ export class AppraisalComponent implements OnInit {
     }
   }
   clickLink() {
-    debugger
     let pattern = new RegExp(/^[0-9a-zA-Z_ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂẾưăạảấầẩẫậắằẳẵặẹẻẽềềểếỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵýỷỹ&\s;,.\/\-_'\()]+$/);
     if (this.content != "") {
       let valid = pattern.test(this.content);
@@ -103,7 +101,6 @@ export class AppraisalComponent implements OnInit {
   }
 
   open(data: admstrProcedCriteria) {
-    // debugger
     if (data.mapDoc != null) {
       this.content = data.mapDoc.note;
       this.selectResultAppraisal = data.mapDoc.result.code;

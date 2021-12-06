@@ -68,7 +68,6 @@ export class ModalAssignComponent implements OnInit {
 
   }
   getAssignee() {
-    // debugger
     try {
       this.documentService.getListAssignee().subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -161,13 +160,11 @@ export class ModalAssignComponent implements OnInit {
 
 
   open(name, docID, item) {
-    // debugger
     this.title = name;
     this.documentId = docID;
     this.nextProcStepLinkId = item.id;
     this.note = "";
     // this.actionFormGroup.reset();
-    // debugger
 
     // code cu
     // if (type == 'Return') {

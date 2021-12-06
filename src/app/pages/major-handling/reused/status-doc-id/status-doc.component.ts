@@ -60,7 +60,7 @@ export class StatusDocIdComponent implements OnInit {
         if (result.code == 0) {
           this.dataStatistic = result.data;
           this.genderDataHeader(this.dataStatistic);
-          console.log(this.dataStatistic)
+          // console.log(this.dataStatistic)
           // this.data = result.data;
           // this.getStatusDoc();
         } else {

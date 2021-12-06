@@ -9,6 +9,7 @@ import { ModalAssignComponent } from '../../reused/modal-assign/modal-assign.com
 import { admstrProced, admstrProcedCriteria, admstrProcedSector, docDetail, listStepDoc } from '../../shared/models/document.model';
 import { DocumentService } from '../../shared/services/document.service';
 import { ModalGraphComponent } from './modal/modal-graph/modal-graph.component';
+import { InfoGeneralComponent } from './tabs/info-general/info-general.component';
 
 @Component({
   selector: 'app-detail-document',
@@ -39,7 +40,7 @@ export class DetailDocumentComponent implements OnInit {
 
   @ViewChild(ModalGraphComponent) ViewGraphModal;
   @ViewChild(ModalAssignComponent) ModalAssign;
-
+  @ViewChild(InfoGeneralComponent) infoGeneral;
   constructor(
     private routerService: Router,
     public activatedRoute: ActivatedRoute,
@@ -62,8 +63,32 @@ export class DetailDocumentComponent implements OnInit {
   changeTab($event) {
     this.activeTab = $event.nextId;
   }
-  saveAssign(e) {
-
+  saveAssign(data) {
+    try {
+      this.documentService.AssignDoc(data).subscribe(rs => {
+        // this.isShowLoading = false;
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          if(result.data.totalElements ==1){
+            this.toast.success(result.data.data[0].message);
+          }
+          else this.toast.success(result.message);
+          this.ModalAssign.close();
+          this.back();
+          // this.unassigned();
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      },
+        error => {
+          if (error.statusText && error.statusText == "Unknown Error") {
+            this.toast.error(this.translate.instant("globle_system_error"))
+          }
+          else this.toast.error(error.statusText);
+        })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
   getDocumentID(id) {
     try {
@@ -194,7 +219,6 @@ export class DetailDocumentComponent implements OnInit {
       this.documentService.getProcStepByID(this.admstrProced.id, this.admstrProcedSectorId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // debugger
           // console.log(result);
           this.listStepDoc = result.data;
           // console.log(this.listStepDoc);

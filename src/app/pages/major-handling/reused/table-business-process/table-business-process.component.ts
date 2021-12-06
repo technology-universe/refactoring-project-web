@@ -63,7 +63,6 @@ export class TableBusinessProcessComponent implements OnInit {
 
   }
   checkUrl() {
-    // debugger
     let url = this.routerService.parseUrl(this.routerService.url);
     url.queryParams = {};
     let arrData = url.toString();
@@ -81,7 +80,6 @@ export class TableBusinessProcessComponent implements OnInit {
     // console.log(this.baseStepCode)
   }
   checkTab() {
-    // debugger
     if (this.baseStepCode == 'DOC_ASSIGN') {
       this.nameTab1 = 'document-assignee';
       this.nameTab2 = 'document-assigner';
@@ -126,7 +124,6 @@ export class TableBusinessProcessComponent implements OnInit {
   }
   loadData(page: number, searchKey: string, pageSize: number, currBaseStepCode: string) {
     this.isShowLoading = true;
-    // debugger
     try {
       this.docAssignServie.listPagingAdmstrDocsByBaseStep(page, searchKey, pageSize, currBaseStepCode).subscribe(rs => {
         this.isShowLoading = false;
@@ -191,7 +188,6 @@ export class TableBusinessProcessComponent implements OnInit {
   }
 
   search($event) {
-    // debugger
     this.page = 1;
     this.searchKey = $event.search_string;
     this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
@@ -243,7 +239,12 @@ export class TableBusinessProcessComponent implements OnInit {
         this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(result.message);
+          // console.log(result)
+          if(result.data.totalElements ==1){
+            this.toast.success(result.data.data[0].message);
+          }
+          else this.toast.success(result.message);
+          
           this.ModalAssign.close();
           this.unassigned();
         } else {

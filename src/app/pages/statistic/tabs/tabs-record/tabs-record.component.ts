@@ -51,7 +51,6 @@ export class TabsRecordComponent implements OnInit {
   @Input()
   get statistic(): any { return this._statistic; }
   set statistic(data: any) {
-    // debugger
     if (data != null) {
       this.newData = [];
       this.objectData = [];

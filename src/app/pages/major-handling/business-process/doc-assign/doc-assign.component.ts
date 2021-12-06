@@ -83,7 +83,6 @@ export class DocAssignComponent implements OnInit {
   //#endregion
 
   onCheckAll() {
-    // debugger
     if (this.isCheckAll) {
       this.selectDoc = []
       for (let doc of this.listDocs) {
@@ -107,14 +106,12 @@ export class DocAssignComponent implements OnInit {
     }
   }
   checkBox(data: AdmstrDocModel) {
-    // debugger
     if (this.isCheckAll) return this.isCheckAll;
     else {
       return Basic.isArrayIncludesObject(this.selectDoc, data);
     }
   }
   onCheck(data: AdmstrDocModel, $event: boolean) {
-    // debugger
     if ($event) {
       this.selectDoc = Basic.pushData(this.selectDoc, data.id);
     } else {
@@ -187,7 +184,6 @@ export class DocAssignComponent implements OnInit {
 
   loadData(page: number, searchKey: string, pageSize: number, currBaseStepCode: string) {
     this.isShowLoading = true;
-    // debugger
     try {
       this.docAssignServie.listPagingAdmstrDocsByBaseStep(page, searchKey, pageSize, currBaseStepCode).subscribe(rs => {
         this.isShowLoading = false;
@@ -348,7 +344,6 @@ export class DocAssignComponent implements OnInit {
         if (result.code == 0) {
           // console.log(result)
           for (let step of result.data) {
-            // debugger
             if (step.code === this.baseStepCode) {
               this.url = `&currProcStepId=${step.id}`;
             }

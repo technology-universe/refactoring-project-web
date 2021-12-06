@@ -130,7 +130,6 @@ export class FileAppraisalComponent implements OnInit {
     if (this.admstrProcedId) this.getListCriteria();
   }
   mapCriteriaAndDoc(data) {
-    // debugger
     for (let cri of this.listCriteria) {
       let dataMap = data.filter(item => item.criteria.id == cri.criteria.id)
       if(dataMap.length ==1){

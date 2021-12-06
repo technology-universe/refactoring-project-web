@@ -27,7 +27,6 @@ export class ProfileLicenseDetailComponent implements OnInit {
   @Input()
   get data(): dataPBDoc { return this._data; }
   set data(data: dataPBDoc) {
-    // debugger
     if (data != null) {
       this.criteria = data.data.structure.criteria.values;
       this.time = data.data.structure.times;
