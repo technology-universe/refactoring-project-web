@@ -7,8 +7,8 @@ export class LegalDocModel {
     id: string;
     code: string
     abstract: string
-    promugateAgency: PromugateAgencyModel
-    promugateDate: string
+    promulgateAgency: PromulgateAgencyModel
+    promulgateDate: string
     effectDate: string
     legalDocType: LegalDocumentTypeModel
     attachedFile: string
@@ -17,10 +17,12 @@ export class LegalDocModel {
     note: string
     scope: ObjTypeModel
     kindMission: ObjTypeModel
+    docFormType: ObjTypeModel
 }
 
-export class PromugateAgencyModel {
+export class PromulgateAgencyModel {
     id: string
+    code: string
     name: string
 }
 

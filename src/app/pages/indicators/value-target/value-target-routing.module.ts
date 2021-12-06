@@ -5,7 +5,8 @@ import { AuthGuard } from '@core/guard/auth.guard';
 import { ValueTargetComponent } from './value-target.component';
 
 const routes: Routes = [
-  { path: '', canActivate: [AuthGuard], component: ValueTargetComponent }
+  { path: '', canActivate: [AuthGuard], component: ValueTargetComponent },
+  { path: ':id', canActivate: [AuthGuard], component: ValueTargetComponent },
 ];
 
 @NgModule({

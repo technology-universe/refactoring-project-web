@@ -6,19 +6,19 @@
       <div class="mx-auto">
 
         <div class="table-responsive">
-          <table class="table table-hover">
+          <table class="table table-hover MainTable">
             <thead>
               <tr>
-                <th>{{'indicator-plan-forecast' | translate}}</th>
-                <th>{{'indicator-target-forecastUnit' | translate}}</th>
-                <th>{{'global_last-updated' | translate}}</th>
+                <th style="padding-left: 0.8rem;">{{'indicator-plan-forecast' | translate}}</th>
+                <th class="text-center">{{'indicator-plan-unit_label' | translate}}</th>
+                <th class="text-center">{{'global_last-updated' | translate}}</th>
               </tr>
             </thead>
             <tbody>
               <tr *ngFor="let planForecastModel of planForecastModels | slice: (page-1) * pageSize : page * pageSize">
-                <td>{{planForecastModel.forecast}}</td>
-                <td>{{planForecastModel.unit ? planForecastModel.unit.name : ""}}</td>
-                <td>{{planForecastModel.createdAt}}</td>
+                <td style="padding-left: 0.8rem;">{{planForecastModel.forecast}}</td>
+                <td class="text-center">{{planForecastModel.unit ? planForecastModel.unit.name : ""}}</td>
+                <td class="text-center">{{planForecastModel.createdAt}}</td>
               </tr>
             </tbody>
           </table>

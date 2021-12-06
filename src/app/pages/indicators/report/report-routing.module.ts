@@ -5,7 +5,8 @@ import { AuthGuard } from '@core/guard/auth.guard';
 import { ReportComponent } from './report.component';
 
 const routes: Routes = [
-  { path: '', canActivate: [AuthGuard], component: ReportComponent }
+  { path: '', canActivate: [AuthGuard], component: ReportComponent },
+  { path: ':id', canActivate: [AuthGuard], component: ReportComponent },
 ];
 
 @NgModule({

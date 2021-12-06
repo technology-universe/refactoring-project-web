@@ -15,12 +15,12 @@ export class ViewSampleComponent implements OnInit {
 
   @Output() onClick = new EventEmitter<object>();
   @Input() size: string;
-  
+
 
   @ViewChild('viewSample') modal: any;
   closeResult: string;
   modalReference: NgbModalRef;
-
+  isLoading: boolean = true;
   title: string = "";
   content: any;
   srcUrl: any;
@@ -31,7 +31,7 @@ export class ViewSampleComponent implements OnInit {
 
   constructor(public toast: ToastrService, public translate: TranslateService,
     private reported: ReportService, private modalService: NgbModal,
- ) {
+  ) {
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'create';
 
@@ -49,18 +49,20 @@ export class ViewSampleComponent implements OnInit {
 
     this.modalReference.close();
   }
-
+  contentLoaded() {
+    this.isLoading = false;
+  }
 
   open(code, name) {
     this.title = name;
+    this.srcUrl = this.reported.getSampleByID(code);
+
+
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,
       size: this.size
     });
-
-    
-    this.srcUrl = this.reported.getSampleByID(code);
     this.modalReference.result.then((result) => {
       this.closeResult = `Closed with: ${result}`;
     }, (reason) => {

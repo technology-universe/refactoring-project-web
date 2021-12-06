@@ -20,3 +20,26 @@ export class FormatDatePipe implements PipeTransform {
 
   }
 }
+
+@Pipe({ name: 'limit40' })
+export class LimitText40 implements PipeTransform {
+  transform(text: string, limit: number = 40) {
+    if (text != null) {
+      if (text.length <= limit)
+        return text;
+      return text.substring(0, limit) + '...';
+    }
+
+  }
+}
+@Pipe({ name: 'limit35' })
+export class LimitText35 implements PipeTransform {
+  transform(text: string, limit: number = 35) {
+    if (text != null) {
+      if (text.length <= limit)
+        return text;
+      return text.substring(0, limit) + '...';
+    }
+
+  }
+}

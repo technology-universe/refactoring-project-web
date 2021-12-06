@@ -35,17 +35,24 @@
                                 </div>
                             </div>
                             <div class="row mb-1">
-                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-promugate-agency' | translate}}:</p>
+                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-form-type' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
-                                    <span *ngIf="legalDocDetail.promugateAgency">{{legalDocDetail.promugateAgency.name}}</span>
-                                    <span *ngIf="!legalDocDetail.promugateAgency"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="legalDocDetail.docFormType">{{legalDocDetail.docFormType.name}}</span>
+                                    <span *ngIf="!legalDocDetail.docFormType"><i>{{'global_no-infor' | translate}}</i></span>
+                                </div>
+                            </div>
+                            <div class="row mb-1">
+                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-promulgate-agency' | translate}}:</p>
+                                <div class="col-lg-9 col-md-8">
+                                    <span *ngIf="legalDocDetail.promulgateAgency">{{legalDocDetail.promulgateAgency.name}}</span>
+                                    <span *ngIf="!legalDocDetail.promulgateAgency"><i>{{'global_no-infor' | translate}}</i></span>
                                 </div>
                             </div>
                             <div class="row mb-1">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-promugate-date' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
-                                    <span *ngIf="legalDocDetail.promugateDate">{{legalDocDetail.promugateDate}}</span>
-                                    <span *ngIf="!legalDocDetail.promugateDate"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="legalDocDetail.promulgateDate">{{legalDocDetail.promulgateDate}}</span>
+                                    <span *ngIf="!legalDocDetail.promulgateDate"><i>{{'global_no-infor' | translate}}</i></span>
                                 </div>
                             </div>
                             <div class="row mb-1">

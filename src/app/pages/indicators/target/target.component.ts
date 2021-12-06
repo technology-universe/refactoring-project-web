@@ -15,6 +15,7 @@ import { TargetModel } from '../shared/models/target.model';
 import { TargetService } from '../shared/services/target.service';
 import { ReportModel } from '../shared/models/report.model';
 import { ReportService } from '../shared/services/report.service';
+import { ValueTargetService } from '../shared/services/value-target.service';
 
 @Component({
 	selector: 'app-target',
@@ -22,18 +23,9 @@ import { ReportService } from '../shared/services/report.service';
 	styleUrls: ['./target.component.scss']
 })
 export class TargetComponent implements OnInit {
-	targets: TargetModel[] = [];
+
 	planTargets: PlanTargetModel[] = [];
 
-	page: number = 1;
-	pageSize: number = 10;
-
-	searchKey: string = "";
-	sortBy: string = '';
-	sortOrder: string = '';
-
-	loading: boolean;
-	
 	reportId: string;
 	reports: ReportModel[] = [];
 
@@ -42,25 +34,30 @@ export class TargetComponent implements OnInit {
     treeServicePlanTarget: TreeService;
 	treeServiceTarget: TreeService;
 
-	@ViewChild('confirmPlanTargetDeleteModal') confirmPlanTargetDeleteModal;
-	@ViewChild('confirmTargetDeleteModal') confirmTargetDeleteModal;
+	@ViewChild('confirmDeleteModal') confirmDeleteModal;
 	title: string;
 	subTitle: string;
 	modalType: string;
 
 	@ViewChild(PlanTargetCreateComponent) private planTargetCreateComponent: PlanTargetCreateComponent
 
-	active: string;
 	isLoading: boolean;
+	page: number = 1;
+	pageSize: number = 10;
+	searchKey: string = "";
+	sortBy: string = "";
+	sortOrder: string = "asc";
+	scrollHeight: string;
+
+	listToDelete: PlanTargetModel[] = [];
 
 	constructor(private planTargetService: PlanTargetService
 		, private targetService: TargetService
 		, private reportService: ReportService
+		, private valueTargetService: ValueTargetService
 
-		, private router: Router		
-		, public toast: ToastrService
-		, private routerService: Router
-		, public translate: TranslateService) {	
+		, private toast: ToastrService
+		, private translate: TranslateService) {	
 			this.treeServicePlanTarget = new TreeService();
 			this.treeServicePlanTarget.expandAll = true;
 			this.treeServiceTarget = new TreeService();
@@ -69,28 +66,25 @@ export class TargetComponent implements OnInit {
 
 	async ngOnInit() {
 		await this.loadReport();
-		//await this.loadPlanTarget();
-		//this.loadTargets();
 	}
 
 	ngAfterViewInit() {
 		this.planTargetCreateComponent.passEntry.subscribe(() => {
 			this.closePlanTarget();
 		})
-	}
 
-	changeTab($event) {
-		this.active = $event.nextId;
+		this.scrollHeight = (window.innerHeight - 210).toString() + "px"; 
 	}
 
 	search($event) {
-		this.page = 1
-		this.searchKey = $event['search_string']
+		this.page = 1;
+		this.searchKey = $event['search_string'];
+		this.loadNodes(false);
 	}
 
 	onReportIdChange(id: string) {
 		this.reportId = id;
-		this.loadPlanTarget();
+		this.loadNodes(true);
 	}
 
 	async loadReport() {
@@ -100,7 +94,7 @@ export class TargetComponent implements OnInit {
 				this.reports = result.data;
 				this.reportId = this.reports[0].reportId;
 
-				this.loadPlanTarget();
+				this.loadNodes(true);
             } else {
                 this.toast.error(result.message);
             }
@@ -108,48 +102,8 @@ export class TargetComponent implements OnInit {
 			this.toast.error(error.statusText);
 		}
 	}
-
+	
 	json2TreeNode(jsonNode: any): TreeNode {
-		let newNode: TreeNode = {
-			leaf: jsonNode.childCount == 0,
-			data: {
-				id: jsonNode.id,
-				name: jsonNode.name,
-				description: jsonNode.description,
-				show: jsonNode.show,
-			}
-		}
-		return newNode;
-	}
-
-	loadTargets() {
-		this.loading = true;
-
-		try {
-			this.targetService.search("", "", "", "", "").subscribe(rs => {
-				let result = rs as ApiReturnModel;
-				if (result.code == 0) {
-					let treeNodes: TreeNode[] = [];
-					let targets: TargetComponent[] = result.data;
-
-					for (let target of targets) {
-						treeNodes.push(this.json2TreeNode(target));
-					}
-
-				} else {
-					this.toast.error(result.message);
-				}
-			}, error => {
-				this.toast.error(error.statusText);
-			})
-
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
-		this.loading = false;
-	}
-
-	json2TreeNodePlanTarget(jsonNode: any): TreeNode {
         let newNode: TreeNode = {
             leaf: jsonNode.childCount == 0,
             data: {
@@ -163,16 +117,20 @@ export class TargetComponent implements OnInit {
         return newNode;
 	}
 
-	async loadPlanTarget() {
-        try {           
-			const result = <ApiReturnModel>await this.planTargetService.search("", "", "", (!this.reportId || this.reportId == "0" ? "" : this.reportId), "").toPromise();
+	async loadNodes(showLoading: boolean) {
+        try {
+			if(showLoading) { this.isLoading = true; }
+
+			let report = (!this.reportId || this.reportId == "0" ? "" : this.reportId);
+
+			const result = <ApiReturnModel>await this.planTargetService.search(this.sortBy, this.sortOrder, this.searchKey, report).toPromise();
             if (result.code == 0) {
 				this.planTargets = result.data;
 
 				this.treeServicePlanTarget = new TreeService();
 				this.treeServicePlanTarget.expandAll = true;
 				this.planTargets.forEach(x => {
-					let treeNode = this.json2TreeNodePlanTarget(x);
+					let treeNode = this.json2TreeNode(x);
 					let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
 					this.treeServicePlanTarget.nodeArray.push(treeNodeItem);
 				});
@@ -185,53 +143,35 @@ export class TargetComponent implements OnInit {
         } catch (error) {
             this.toast.error(error.statusText);
         }
+
+		if(showLoading) { this.isLoading = false; }
     }
 
-	onPageChange() {
-		//this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
-	}
-
-	onNodeExpand(event) {
-		this.loading = true;
-		const node = event.node;
-		let ParentId = node.data.id;
-
-		try {
-			this.targetService.search("", "", "", ParentId, "").subscribe(rs => {
-				let result = rs as ApiReturnModel;
-				if (result.code == 0) {
-					node.children = [];
-					let departments: TargetModel[] = result.data;
-
-					for (let department of departments) {
-						node.children.push(this.json2TreeNode(department));
-					}
-
-				} else {
-					this.toast.error(result.message);
-				}
-			}, error => {
-				this.toast.error(error.statusText);
-			})
-
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
-		this.loading = false;
-	}
-
 	closePlanTarget() {
-		this.loadPlanTarget();
+		this.loadNodes(true);
+	}
+	
+	createPlanTarget(){
+        this.planTargetCreateComponent.isCreatePage = true;
+        this.planTargetCreateComponent.planTargetId = undefined;
+        this.planTargetCreateComponent.report = this.reports.find(x => x.id = this.reportId);
+
+        this.planTargetCreateComponent.resetForm();
+        this.planTargetCreateComponent.resetView();
+		this.planTargetCreateComponent.loadIcon();
+        this.planTargetCreateComponent.loadNodes();
+        this.planTargetCreateComponent.open();
 	}
 
 	editPlanTarget(id: string) {
 		this.planTargetCreateComponent.isCreatePage = false;
 		this.planTargetCreateComponent.planTargetId = id;
-		this.planTargetCreateComponent.reportId = this.reportId;
+		this.planTargetCreateComponent.report = this.reports.find(x => x.id = this.reportId);
 
 		this.planTargetCreateComponent.resetView();
-		this.planTargetCreateComponent.loadNodes();
-		this.planTargetCreateComponent.loadData();		
+		this.planTargetCreateComponent.loadIcon();
+		this.planTargetCreateComponent.loadData();
+		this.planTargetCreateComponent.loadNodes();			
 		this.planTargetCreateComponent.open();
 	}
 
@@ -239,62 +179,66 @@ export class TargetComponent implements OnInit {
 		this.title = "indicator-target-confirmdelete_title";
 		this.subTitle = "indicator-target-confirmdelete_subtitle";
 		this.modalType = "delete";
-		this.confirmPlanTargetDeleteModal.open(id);
+		this.confirmDeleteModal.open(id);
 	}
 
-	submitDeletePlanTarget($event) {
+	async submitDelete(planTargetId) {
 		try {
-            this.planTargetService.delete($event).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.toast.success(this.translate.instant("delete-success"));
-                    this.loadPlanTarget();
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
+			// Tìm tất cả node con cần xóa
+			this.listToDelete = [];
+			this.listToDelete.push(this.planTargets.find(x => x.id == planTargetId));
+			this.submitDelete_search(planTargetId);
+
+			// Kiễm tra xem có node con nào đã nhập dữ liệu hay không
+			for (let i = 0; i < this.listToDelete.length; ++i) {
+				const result = <ApiReturnModel>await this.valueTargetService.search("","", "", "", "", this.listToDelete[i].id, "").toPromise();
+				if (result.code == 0) {
+					if(result.data.length > 0) {
+						//this.toast.error("Chỉ tiêu: \"" + this.listToDelete[i].name + "\" đã nhập dữ liệu báo cáo. Không thể xóa.");
+						this.toast.error("Đã nhập dữ liệu báo cáo cho chỉ tiêu. Không thể xóa.");
+						this.confirmDeleteModal.close();
+						return;
+					}
+				} else {
+					this.toast.error(result.message);
+					this.confirmDeleteModal.close();
+					return;
+				}
+			}
+
+			// Tiến hành xóa
+			let hasError: boolean = false;
+			for(let i = 0 ; i< this.listToDelete.length; ++i) {
+				const planTarget: PlanTargetModel = this.listToDelete[i];
+				const result = <ApiReturnModel>await this.planTargetService.delete(planTarget.id).toPromise();
+				if (result.code == 0) {
+					
+				} else {
+					hasError = true;
+					this.toast.error(result.message);
+				}
+			}
+
+			if(!hasError) {
+                this.toast.success(this.translate.instant("delete-success"));
+            }
+
+            this.loadNodes(true);
+
         } catch (error) {
             this.toast.error(error.statusText);
         }
 
-        this.confirmPlanTargetDeleteModal.close();
+        this.confirmDeleteModal.close();
 	}
 
-	createTarget() {
-		this.routerService.navigate(['indicators/target/create'], { queryParams: {} });
-	}
+	submitDelete_search(targetid: string) {
+        this.planTargets.forEach(x => {
+            if(x.parentId == targetid) {
+                this.listToDelete.push(x);
+                this.submitDelete_search(x.id);
+            }
+        });
+    }
 
-	editTarget(id: string) {
-		this.routerService.navigate(['indicators/target/update', id], { queryParams: {} });
-	}
-
-	deleteTarget(id: string) {
-		this.title = "indicator-target-confirmdelete_title";
-		this.subTitle = "indicator-target-confirmdelete_subtitle";
-		this.modalType = "delete";
-		this.confirmTargetDeleteModal.open(id);
-	}
-
-	submitDeleteTarget($event) {
-		try {
-			this.targetService.delete($event).subscribe(rs => {
-				let result = rs as ApiReturnModel;
-				if (result.code == 0) {
-					this.toast.success(this.translate.instant("delete-success"));
-
-					this.loadTargets();
-				} else {
-					this.toast.error(result.message);
-				}
-			}, error => {
-				this.toast.error(error.statusText);
-			})
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
-
-		this.confirmTargetDeleteModal.close();
-	}
 }

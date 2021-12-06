@@ -1,3 +1,5 @@
+import { Tracing } from "trace_events";
+
 export interface statisticPBDoc {
   timeType: string,
   year: number,
@@ -31,8 +33,9 @@ export class docDetail {
   constructor() {
 
   }
+  id: string;
   code: string;
-  admstrProced: any;
+  admstrProced: admstrProced;
   receivedDate: string;
   returnedDate: string;
   completedDate: string;
@@ -46,6 +49,10 @@ export class docDetail {
   currProcStep: any;
   name: string;
   dataLog: any;
+  email: string;
+  phoneNumber: string;
+  result: { code: string, name: string }
+  businessCode: string;
 }
 export class department {
   code: string;
@@ -87,7 +94,7 @@ export class listStepDocLog {
   updatedAt: string
   currProcStep: any;
 }
-export class CriteriaDoc {
+export class Criteria {
   admstrProcedSector: any;
   appraisalType: any;
   id: string;
@@ -96,18 +103,9 @@ export class CriteriaDoc {
 }
 export class admstrProcedCriteria {
   admstrProced: { code: string, name: string, admstrProcedSectorId: string, id: string }
-  criteria: {
-    name: string,
-    appraisalType: {
-      code: string,
-      id: string,
-      name: string,
-      objClass: string,
-    },
-    id: string,
-    parent: { name: string, id: string }
-  }
-  id: string;;
+  criteria: Criteria;
+  id: string;
+  mapDoc: DocCriteria;
 }
 export class Assignee {
   avatarUrl: string;
@@ -123,6 +121,8 @@ export class Assignee {
     id: string,
     name: string,
   }
+  sub1: string;
+  sub2: string;
 }
 
 export class Assign {
@@ -135,4 +135,37 @@ export class Assign {
   assigneeId: string;
   assignedAt: string;
   assignedNote: string
+}
+export class DocCriteria {
+  value: string;
+  result: { code: string, name: string };
+  note: string;
+  document: { id: string };
+  criteria: { id: string };
+  id: string;
+}
+export class AppraisalResult {
+  code: string;
+  id: string;
+  name: string;
+  objClass: string;
+}
+export class admstrProced {
+  admstrProcedSectorId: string;
+  code: string;
+  id: string;
+  name: string;
+  objClassCodeITD: string;
+  objClassSubCodeITD: string;
+}
+export class ShapeModel {
+  constructor() {
+  }
+  type: string;
+  distWard: any;
+  coord: any
+}
+export class statisticProcStep {
+  statistic:{ code: string, value: number }[]
+  structure:{statuses: { code: string, name: string,value:number }[]}
 }

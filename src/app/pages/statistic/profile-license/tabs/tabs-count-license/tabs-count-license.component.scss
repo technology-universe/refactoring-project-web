@@ -88,8 +88,21 @@ perfect-scrollbar{
     height: 95%;
 }
 table{
-    font-size: 0.875rem !important;
+    // font-size: 0.875rem !important;
     width: 80%;
     margin: auto;
 
+}
+table{
+    font-size: 0.9rem !important;
+    vertical-align: middle !important;
+    p,td {
+        font-size: 0.9rem !important;
+        margin: 0;
+    }
+    th {
+        font-size: 0.8rem !important;
+        margin: 0;
+        // font-weight: unset;
+    }
 }

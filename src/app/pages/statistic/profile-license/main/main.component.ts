@@ -154,7 +154,7 @@ export class MainComponent implements OnInit {
             name: "--- Chọn thủ tục ---",
             code: null
           }
-          let dataAll= {
+          let dataAll = {
             name: "Tất cả thủ tục",
             code: "all"
           }
@@ -165,11 +165,11 @@ export class MainComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
+        if (error.statusText && error.statusText == "Unknown Error") {
           this.toast.error(this.translate.instant("globle_system_error"))
         }
         else this.toast.error(error.statusText);
-        
+
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -241,11 +241,11 @@ export class MainComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
+        if (error.statusText && error.statusText == "Unknown Error") {
           this.toast.error(this.translate.instant("globle_system_error"))
         }
         else this.toast.error(error.statusText);
-        
+
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -376,11 +376,11 @@ export class MainComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
+        if (error.statusText && error.statusText == "Unknown Error") {
           this.toast.error(this.translate.instant("globle_system_error"))
         }
         else this.toast.error(error.statusText);
-        
+
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -393,7 +393,7 @@ export class MainComponent implements OnInit {
     if (this.typeLicense == 'GP') {
       this.title = this.title + ' giấy phép';
     }
-    if (this.selectionDepartmantName != null) {
+    if (this.selectionDepartmantName != null && this.selectionDepartmantName != '--- Chọn phòng ban ---') {
       this.title = this.title + ' thuộc ' + this.selectionDepartmantName.toLowerCase();
       this.checkTitleTime();
     }
@@ -481,11 +481,11 @@ export class MainComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
+        if (error.statusText && error.statusText == "Unknown Error") {
           this.toast.error(this.translate.instant("globle_system_error"))
         }
         else this.toast.error(error.statusText);
-        
+
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -521,6 +521,7 @@ export class MainComponent implements OnInit {
     if (this.selectionCriterionId == 'null') this.selectionCriterionId = null;
   }
   onChangeProcedure(e) {
+    // console.log(e.data.code)
     this.selectionProcedureId = e.data.code;
   }
   openSaveStatisticModal() {
@@ -532,8 +533,12 @@ export class MainComponent implements OnInit {
   onChangeDepartment($event) {
     this.selectionDepartmant = $event.data.code;
     this.selectionDepartmantName = $event.data.name;
-    if (this._selectboxProcedure != undefined) { this._selectboxProcedure.refresh(); }
-    if (this._selectboxTypeObjCert != undefined) { this._selectboxTypeObjCert.refresh(); }
+    if (this._selectboxProcedure != undefined) { this._selectboxProcedure.refresh(); this.selectionProcedureId = null }
+    if (this._selectboxTypeObjCert != undefined) {
+      this._selectboxTypeObjCert.refresh(); 
+      this.selectObjClassCode = null;
+      this.selectObjClassSubCode = null;
+    }
 
     if (this.typeLicense == 'GP') {
       this.getTypeObjCert($event.data.code);
@@ -557,7 +562,7 @@ export class MainComponent implements OnInit {
             name: "--- Chọn đối tượng cấp phép ---",
             code: null
           }
-          let dataAll= {
+          let dataAll = {
             name: "Tất cả đối tượng cấp phép",
             code: "all"
           }
@@ -565,16 +570,16 @@ export class MainComponent implements OnInit {
           newArr.unshift(dataNull);
           this.typeObjCert = newArr;
 
-          console.log(this.typeObjCert)
+          // console.log(this.typeObjCert)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
+        if (error.statusText && error.statusText == "Unknown Error") {
           this.toast.error(this.translate.instant("globle_system_error"))
         }
         else this.toast.error(error.statusText);
-        
+
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -601,11 +606,11 @@ export class MainComponent implements OnInit {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
-          if(error.statusText && error.statusText =="Unknown Error"){
+          if (error.statusText && error.statusText == "Unknown Error") {
             this.toast.error(this.translate.instant("globle_system_error"))
           }
           else this.toast.error(error.statusText);
-          
+
         })
       } catch (error) {
         this.toast.error(error.statusText);

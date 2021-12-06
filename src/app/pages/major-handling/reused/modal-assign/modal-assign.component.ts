@@ -36,7 +36,7 @@ export class ModalAssignComponent implements OnInit {
   @Input() size: string;
 
 
-
+  // @ViewChild(selectbox)
   @ViewChild('ModalAssign') modal: any;
   closeResult: string;
   modalReference: NgbModalRef;
@@ -91,7 +91,8 @@ export class ModalAssignComponent implements OnInit {
     }
   }
   onChangeAssignee(event) {
-    this.assigneeId = event.target.value;
+    this.assigneeId = event.id;
+    // console.log(this.assigneeId)
   }
   // checkUrl() {
   //   let url = this.routerService.parseUrl(this.routerService.url);

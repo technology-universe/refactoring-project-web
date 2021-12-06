@@ -117,6 +117,11 @@ export class CategoryService {
       category: ""
     },{
       id: 21,
+      name: "Cơ quan ban hành văn bản",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 22,
       name: "Văn bản quy phạm pháp luật",
       url: "category/industry-and-trade",
       category: ""

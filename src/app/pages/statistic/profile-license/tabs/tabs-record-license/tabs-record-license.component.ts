@@ -117,6 +117,7 @@ export class TabsRecordLicenseComponent implements OnInit {
       }
     }
     this.titleStatictis = data;
+    // console.log(data)
   }
   selectItem(item, id) {
     this.page = 1;
@@ -135,12 +136,13 @@ export class TabsRecordLicenseComponent implements OnInit {
   }
   async getdataPBCert(item) {
     let url = await this.statistictService.checkDataCallApiRecordPBCert(this.static, item.code);
+    // console.log(url)
     try {
       this.statistictService.createStatisticPBCertRecord("code", "asc", "", url).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.allDataTable = result.data;
-          console.log(this.allDataTable);
+          // console.log(this.allDataTable);
           this.getData();
 
           return
@@ -215,7 +217,7 @@ export class TabsRecordLicenseComponent implements OnInit {
     if (this.allDataTable.length > 0) {
       // this.objectData = Object.keys(this.allDataTable[0]);
       const valueToRemove = ["shape", "objectId", "status", "id"];
-      const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate"]
+      const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate","ReceivedDate","ReturnedDate"]
       for (let a = 0; a < valueToRemove.length; a++) {
         this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
       }
@@ -230,7 +232,7 @@ export class TabsRecordLicenseComponent implements OnInit {
           let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
           const obj = this.allDataTable[i][key];
           // key= b[0].name;
-          let a = dateFormat.filter(item => item == key)
+          let a = dateFormat.filter(item => item.toLowerCase() == key.toLowerCase())
           if (a.length > 0) {
             this.allDataTable[i][key] = this.FormatDateToDDMMYYY(this.allDataTable[i][key])
           }
@@ -248,7 +250,7 @@ export class TabsRecordLicenseComponent implements OnInit {
         }
         this.newData.push(_dataDetail);
       }
-      console.log(this.newData)
+      // console.log(this.newData)
       this.dataTableFilter = this.newData;
       // this.objectData = Object.keys(this.dataTableFilter[0]);
 

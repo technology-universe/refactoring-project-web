@@ -86,3 +86,15 @@ table{
 perfect-scrollbar{
     height: 95%;
 }
+table{
+    font-size: 0.9rem !important;
+    vertical-align: middle !important;
+    p,td {
+        font-size: 0.9rem !important;
+        margin: 0;
+    }
+    th {
+        font-size: 0.8rem !important;
+        margin: 0;
+    }
+}
