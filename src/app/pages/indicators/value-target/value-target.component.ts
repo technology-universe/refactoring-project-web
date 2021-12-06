@@ -167,55 +167,50 @@ export class ValueTargetComponent implements OnInit {
 
     async createTarget() {
         try{
-            const result = <ApiReturnModel>await this.targetService.search("","","","",this.planDetail.id).toPromise();
-            if (result.code == 0) {
-                if(result.data.length == 0) {
-                    const result2 = <ApiReturnModel>await this.planTargetService.search("","","", this.planDetail.reportId).toPromise();
-                    let planTargets: PlanTargetModel[] = result2.data;
+            const result = <ApiReturnModel>await this.planTargetService.search("","","", this.planDetail.reportId).toPromise();
+            let planTargets: PlanTargetModel[] = result.data;
 
-                    let map: string[] = [];
-                    // Tạo cấp 1 làm gốc
-                    for (let i = 0; i < planTargets.length; ++i) {
-                        const planTarget = planTargets[i];
-                        if (!planTarget.parentId) {
-                            planTarget.report  =  undefined;
-                            let reqObjectData: TargetModel = <TargetModel><unknown>planTarget;
-                            
-                            const oldId = planTarget.id;
-                            reqObjectData.id = undefined;
-                            reqObjectData.planId = this.planDetail.id;
-                            reqObjectData.planTargetId = oldId;
+            let map: string[] = [];
+            // Tạo cấp 1 làm gốc
+            for (let i = 0; i < planTargets.length; ++i) {
+                const planTarget = planTargets[i];
+                if (!planTarget.parentId) {
+                    planTarget.report  =  undefined;
+                    let reqObjectData: TargetModel = <TargetModel><unknown>planTarget;
+                    
+                    const oldId = planTarget.id;
+                    reqObjectData.id = undefined;
+                    reqObjectData.planId = this.planDetail.id;
+                    reqObjectData.planTargetId = oldId;
 
-                            const result2 = <ApiReturnModel>await this.targetService.create(reqObjectData).toPromise();
-                            if (result2.code == 0) {
-                                map[oldId] = result2.data.id;
-                            }
-                        }
-                    }
-
-                    // Tạp cấp 2
-                    for (let i = 0; i < planTargets.length; ++i) {
-                        const planTarget = planTargets[i];
-                        if (planTarget.parentId) {
-                            planTarget.report  =  undefined;
-                            let reqObjectData: TargetModel = <TargetModel><unknown>planTarget;
-
-                            const oldId = planTarget.id;
-                            reqObjectData.id = undefined;
-                            reqObjectData.planId = this.planDetail.id;
-                            reqObjectData.planTargetId = oldId;
-                            reqObjectData.parentId = map[planTarget.parentId];
-
-                            const result2 = <ApiReturnModel>await this.targetService.create(reqObjectData).toPromise();
-                            if (result2.code == 0) {
-                                map[oldId] = result2.data.id;
-                            }
-                        }
+                    const result2 = <ApiReturnModel>await this.targetService.create(reqObjectData).toPromise();
+                    if (result2.code == 0) {
+                        map[oldId] = result2.data.id;
                     }
                 }
-
-                this.loadNodes();
             }
+
+            // Tạp cấp 2
+            for (let i = 0; i < planTargets.length; ++i) {
+                const planTarget = planTargets[i];
+                if (planTarget.parentId) {
+                    planTarget.report  =  undefined;
+                    let reqObjectData: TargetModel = <TargetModel><unknown>planTarget;
+
+                    const oldId = planTarget.id;
+                    reqObjectData.id = undefined;
+                    reqObjectData.planId = this.planDetail.id;
+                    reqObjectData.planTargetId = oldId;
+                    reqObjectData.parentId = map[planTarget.parentId];
+
+                    const result3 = <ApiReturnModel>await this.targetService.create(reqObjectData).toPromise();
+                    if (result3.code == 0) {
+                        map[oldId] = result3.data.id;
+                    }
+                }
+            }
+
+            this.loadNodes();
         } catch (error) {
             this.toast.error(error.statusText);
         }
@@ -445,15 +440,7 @@ export class ValueTargetComponent implements OnInit {
                 this.toast.error("Chưa khởi tạo chỉ tiêu.");
             } else {
                 await this.saveData();
-
                 this.toast.success(this.translate.instant("update-success"));
-                
-                /* if(isRedirect) {
-                    this.router.navigate(['/indicators/planning-forecast'], { queryParams: { } });
-                } else {
-                    this.router.navigated = false;
-                    this.router.navigate(['indicators/add-data'], { queryParams: { } });  
-                }  */               
             }
             this.isLoading = false;
         } catch (error) {

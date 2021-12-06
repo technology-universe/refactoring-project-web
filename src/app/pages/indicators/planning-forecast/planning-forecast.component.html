@@ -35,7 +35,13 @@
                         <searchbox [id]='"searchPlan"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </div>
                 </form>
-                <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                <div class="dropdown show">
+                    <button class="btn btn-primary" (click)="showMenu()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                    <div class="dropdown-menu" #planningDropDownMenu aria-labelledby="dropdownMenuLink">
+                      <button class="dropdown-item" (click)="create(1)" href="#">Giai đoạn</button>
+                      <button class="dropdown-item" (click)="create(2)" href="#">Kế hoạch năm</button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

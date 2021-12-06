@@ -56,11 +56,8 @@ export class CreateComponent implements OnInit {
     modalType: string;
 
     isLoading: boolean;
-    scrollHeight: string;
     showOrigin: boolean;
     searchKey: string = "";
-
-    listToDelete: TargetModel[] = [];
 
     constructor(private planService: PlanService
         , private reportService: ReportService
@@ -103,12 +100,9 @@ export class CreateComponent implements OnInit {
     }
 
     ngAfterViewInit() {
-
         this.planningForecastModal.passEntry.subscribe(() => {
             this.closeForecastModal();
         })
-
-        this.scrollHeight = (window.innerHeight - 520).toString() + "px"; 
     }
 
     checkUrl(){
@@ -295,7 +289,7 @@ export class CreateComponent implements OnInit {
     }
 
     back() {
-        this.routerService.navigate(['indicators/planning'], { queryParams: {} });
+        this.routerService.navigate(['indicators/planning-forecast'], { queryParams: {} });
     }
 
     async submit() {

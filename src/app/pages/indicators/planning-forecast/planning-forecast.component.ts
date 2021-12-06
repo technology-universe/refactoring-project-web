@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
@@ -40,6 +40,9 @@ export class PlanningForecastComponent implements OnInit {
 
 	isLoading: boolean;
 
+	isShowMenu: boolean;
+	@ViewChild('planningDropDownMenu') planningDropDownMenu: ElementRef;
+
 	constructor(private service: PlanService
 		, private yearService: YearService
 
@@ -50,12 +53,23 @@ export class PlanningForecastComponent implements OnInit {
 	}
 
 	ngOnInit() {
+		this.isShowMenu = false;
+
 		this.year = (new Date()).getFullYear().toString();
 		this.sortBy = "name";
 		this.sortOrder = "asc";
 
 		this.loadYear();	
 	}
+
+	showMenu() {
+		if(this.isShowMenu) {
+			this.planningDropDownMenu.nativeElement.classList.remove('planningDropDownMenu');
+		} else {
+			this.planningDropDownMenu.nativeElement.classList.add('planningDropDownMenu');
+		}
+		this.isShowMenu = !this.isShowMenu;
+    }
 
 	async loadYear(){
 		try{
@@ -103,8 +117,8 @@ export class PlanningForecastComponent implements OnInit {
 		this.loadData(false);
 	}
 
-	create() {
-		this.router.navigate(['indicators/planning-forecast/create'], { queryParams: {} });
+	create(type: number) {
+		this.router.navigate(['indicators/planning-forecast/create'], { queryParams: { "type": type } });
 	}
 
 	edit(id: string) {
