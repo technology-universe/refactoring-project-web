@@ -1,21 +1,22 @@
 <div class="card">
     <div class="card-body pr-0">
         <div class="row">
-            <div class="left col-lg-4 col-md-4">
-                <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-                    <div *ngIf="layerFields" class="popup-content">
-                        <p class="title-group-data bg-title-basic p-2">{{'popup-data-title_basic' | translate}}
-                            <button class="btn btn-action" (click)="toggleBasicInfor()">
+            <div class="left col-lg-6 col-md-6 mb-2">
+                <div *ngIf="layerFields" class="popup-content">
+                    <p class="title-group-data bg-title-basic p-2">{{'popup-data-title_basic' | translate}}
+                        <!-- <button class="btn btn-action" (click)="toggleBasicInfor()">
                                 <i *ngIf="_isShowBasicInfor" class="mdi mdi-chevron-down"></i>
                                 <i *ngIf="!_isShowBasicInfor" class="mdi mdi-chevron-left"></i>
-                            </button>
-                            <!-- <span class="text-right">
+                            </button> -->
+                        <!-- <span class="text-right">
                                 <button *ngIf="_isEnt" (click)="syncDataFromEnterpriseDPI()" class="btn btn-primary btn-rounded float-right p-1" title="{{'popup-editor-sync_enterprise_DPI' | translate}}"><i class="mdi mdi-sync"></i></button>
                             </span> -->
-                        </p>
+                    </p>
+                    <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+
                         <div [hidden]="!_isShowBasicInfor">
                             <div *ngFor="let item of _basicInforData | keyvalue: orderBySeqNumber; let i = index">
-                                <div *ngIf="_isCreatePopup || (!_isCreatePopup && item.key != 'Code')"
+                                <div *ngIf="_isCreateNew || (!_isCreateNew && item.key != 'Code')"
                                     class="row popup-row align-items-center">
                                     <div class="col-5 p-1">
                                         <span class="popup-content-title">{{item.value.name}}</span><span
@@ -24,7 +25,7 @@
                                     </div>
                                     <div class="col-7 p-1">
                                         <input
-                                            [autofocus]="(_isCreatePopup && item.key == 'Code') || (!_isCreatePopup && item.key == 'Name')"
+                                            [autofocus]="(_isCreateNew && item.key == 'Code') || (!_isCreateNew && item.key == 'Name')"
                                             *ngIf="item.value.type == 'string'" type="text"
                                             [(ngModel)]="item.value.value" class="form-control mb-2">
                                         <input
@@ -35,56 +36,79 @@
                                         <input *ngIf="item.value.type == 'DateTime'" [(ngModel)]="item.value.value"
                                             type="datetime-local" class="form-control mb-2">
                                         <div *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'">
-                                            <selecbox-single-choice-doc [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" (onSelect)="item.value.value = $event"></selecbox-single-choice-doc>
+                                            <selecbox-single-choice-doc [apiUrl]="item.value.apiUrl"
+                                                [currentValue]="item.value.value"
+                                                (onSelect)="item.value.value = $event"></selecbox-single-choice-doc>
                                         </div>
                                         <div *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'">
-                                            <selecbox-multi-choice-doc 
-                                                [searchId]="'searchForSelectMultiChoiceBasicData'" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
+                                            <selecbox-multi-choice-doc
+                                                [searchId]="'searchForSelectMultiChoiceBasicData'"
+                                                [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value"
                                                 (onSelect)="item.value.value = $event">
                                             </selecbox-multi-choice-doc>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div *ngIf="!_isCreatePopup && _data && _data.shape.type === 'Point'">
+                            <!-- *ngIf="!_isCreateNew && _data && _data.shape.type === 'Point'" -->
+                            <div>
                                 <div class="row popup-row align-items-center">
                                     <div class="col-5 p-1">
-                                        <span class="popup-content-title">{{"popup-editor-coordinates_lon" | translate}}</span><span class="text-danger"> *</span>:
+                                        <span class="popup-content-title">{{"popup-editor-coordinates_lon" |
+                                            translate}}</span><span class="text-danger"> *</span>:
                                     </div>
                                     <div class="col-7 p-1">
-                                        <input type="text" [(ngModel)]="editedLongitude" class="form-control mb-2">
-                                        <div *ngIf="!editedLongitude" class="error-status ml-0">
+                                        <input type="text" [(ngModel)]="editedLongitude" class="form-control mb-2"
+                                            (ngModelChange)="editedLongitudeChange($event)">
+                                        <div *ngIf="validLongitude" class="error-status ml-0">
                                             {{'validate-longitude_require' | translate}}
                                         </div>
-                                        <div *ngIf="editedLongitude && !isValidCoordinates(editedLongitude)" class="error-status ml-0">
+                                        <div *ngIf="editedLongitude && !isValidCoordinates(editedLongitude)"
+                                            class="error-status ml-0">
                                             {{'validate-longitude_invalid' | translate}}
                                         </div>
                                     </div>
                                 </div>
-                                
+
                                 <div class="row popup-row align-items-center">
                                     <div class="col-5 p-1">
-                                        <span class="popup-content-title">{{"popup-editor-coordinates_lat" | translate}}</span><span class="text-danger"> *</span>:
+                                        <span class="popup-content-title">{{"popup-editor-coordinates_lat" |
+                                            translate}}</span><span class="text-danger"> *</span>:
                                     </div>
                                     <div class="col-7 p-1">
-                                        <input type="text" [(ngModel)]="editedLatitude" class="form-control mb-2">
-                                        <div *ngIf="!editedLatitude" class="error-status ml-0">
+                                        <input type="text" [(ngModel)]="editedLatitude" class="form-control mb-2"
+                                            (ngModelChange)="editedLatitudeChange($event)">
+                                        <div *ngIf="validLatitude" class="error-status ml-0">
                                             {{'validate-latitude_require' | translate}}
                                         </div>
-                                        <div *ngIf="editedLatitude && !isValidCoordinates(editedLatitude)" class="error-status ml-0">
+                                        <div *ngIf="editedLatitude && !isValidCoordinates(editedLatitude)"
+                                            class="error-status ml-0">
                                             {{'validate-latitude_invalid' | translate}}
                                         </div>
                                     </div>
                                 </div>
-                                <p class="popup-content-noti text-primary p-1">{{'popup-editor-coordinates_recommend' | translate}}</p>
+                                <button class="btn btn-primary poisition" (click)="refreshAdd()"
+                                    title="{{'document-appraisal-refes-coordinate' | translate}}"><i
+                                        class="mdi mdi-refresh mdi-18x"></i></button>
+
+                                <p class="popup-content-noti text-primary p-1">{{'popup-editor-coordinates_recommend1' |
+                                    translate}}</p>
                             </div>
                         </div>
-                        <p class="title-group-data bg-title-detail p-2">{{'popup-data-title_detail' | translate}}
-                            <button class="btn btn-action" (click)="toggleDetailInfor()">
+                    </perfect-scrollbar>
+
+                </div>
+            </div>
+            <div class="right col-lg-6 col-md-6 mb-2">
+
+                <div *ngIf="layerFields" class="popup-content">
+                    <p class="title-group-data bg-title-detail p-2">{{'popup-data-title_detail' | translate}}
+                        <!-- <button class="btn btn-action" (click)="toggleDetailInfor()">
                                 <i *ngIf="_isShowDetailInfor" class="mdi mdi-chevron-down"></i>
                                 <i *ngIf="!_isShowDetailInfor" class="mdi mdi-chevron-left"></i>
-                            </button>
-                        </p>
+                            </button> -->
+                    </p>
+                    <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
                         <div [hidden]="!_isShowDetailInfor">
                             <div *ngFor="let item of _detailInforData | keyvalue: orderBySeqNumber">
                                 <div class="row popup-row align-items-center">
@@ -103,12 +127,16 @@
                                             type="date" class="form-control mb-2">
                                         <input *ngIf="item.value.type == 'DateTime'" [(ngModel)]="item.value.value"
                                             type="datetime-local" class="form-control mb-2">
-                                        <div *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'"> 
-                                            <selecbox-single-choice-doc [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" (onSelect)="item.value.value = $event"></selecbox-single-choice-doc>
+                                        <div *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'">
+                                            <selecbox-single-choice-doc [apiUrl]="item.value.apiUrl"
+                                                [currentValue]="item.value.value"
+                                                (onSelect)="item.value.value = $event">
+                                            </selecbox-single-choice-doc>
                                         </div>
-                                        <div *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'"> 
-                                            <selecbox-multi-choice-doc 
-                                                [searchId]="'searchForSelectMultiChoiceDetailData'" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
+                                        <div *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'">
+                                            <selecbox-multi-choice-doc
+                                                [searchId]="'searchForSelectMultiChoiceDetailData'"
+                                                [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value"
                                                 (onSelect)="item.value.value = $event">
                                             </selecbox-multi-choice-doc>
                                         </div>
@@ -116,15 +144,32 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </perfect-scrollbar>
+                    </perfect-scrollbar>
+
+                </div>
             </div>
-            <div class="right col-lg-8 col-md-8">
-                <data-apprasal-maps></data-apprasal-maps>
-            </div>
+        </div>
+        <!-- <div class="row">
+            thoong tin ddinhs kefm
+        </div> -->
+        <div class="mapview mt-4">
+            <data-apprasal-maps class="map" (onMapClicked)="getCoor($event)"></data-apprasal-maps>
+        </div>
+    </div>
+    <div class="card-footer text-center mt-2">
+        <div class="btn-action-group">
+            <button *ngIf="_isCreateNew" class="btn btn-success mr-2 p-2" (click)="submitCreate()"
+                title="{{'global_submit' | translate}}"
+                [disabled]="checkDisabledSaveUpdateBtn(editedLongitude, editedLatitude)"><i
+                    class="mdi mdi-check"></i>{{'global_submit' | translate}}</button>
+            <button *ngIf="!_isCreateNew" class="btn btn-success mr-2 p-2" title="{{'global_edit' | translate}}"><i
+                    class="mdi mdi-check"></i>{{'global_edit' | translate}}</button>
+            <button *ngIf="!_isCreateNew" class="btn btn-success mr-2 p-2" title="{{'document-license' | translate}}"><i
+                    class="mdi mdi-check"></i>{{'document-license' | translate}}</button>
+            <!-- <button *ngIf="!_isCreateNew" [disabled]="checkDisabledSaveUpdateBtn(editedLongitude, editedLatitude)"
+                class="btn-action-popup text-success" title="{{'global_submit-changes' | translate}}"><i
+                    class="mdi mdi-content-save"></i></button> -->
 
         </div>
-
     </div>
-
 </div>

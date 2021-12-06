@@ -1,9 +1,9 @@
 <div class="row">
-    <div class="col-12">
+    <div class="col-md-10 col-xs-12 col-12 stretch-card">
         <div class="card">
             <div class="card-body">
                 <div class="row">
-                    <div class="col-md-7 col-12">
+                    <div class="col-md-8 col-8">
                         <div class="d-flex">
                             <div class="flex-shrink-0 mr-3 my-auto">
                                 <img src="assets/images/icons/config.png" alt="" class="avatar-md rounded-circle img-thumbnail">
@@ -31,7 +31,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-3 col-8 align-self-center">
+                    <!-- <div class="col-md-3 col-8 align-self-center">
                         <div class="text-lg-center mt-4 mt-lg-0" *ngIf="!selectedAdmstrProcedSector.name">
                             <div class="row">
                                 <div class="col-6">
@@ -48,12 +48,28 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-md-2 col-4 text-right my-auto">
+                    </div> -->
+                    <div class="col-md-4 col-4 text-right my-auto">
                         <button class="btn btn-primary" (click)="openSelectionModal()" title="{{'busi-proc-config-selection_modal-title' | translate}}"><i class="mdi mdi-cog mdi-24px"></i></button>
                     </div>
                 </div>
             </div>
+        </div>
+    </div>
+    <div class="col-md-1 d-none d-md-flex pl-2 stretch-card">
+        <div class="card">
+            <div class="card-body text-center">
+                <p class="text-muted text-truncate font-weight-bold font-size-normal mb-2" title="{{'busi-proc-config-admstr_proced_sector' | translate}}">{{'busi-proc-config-admstr_proced_sector' | translate}}</p>
+                <label class="badge badge-pill font-size-normal badge-bg-success">{{_totalAdmstrProcedSectors.length}}</label>
+            </div>        
+        </div>
+    </div>
+    <div class="col-md-1 d-none d-md-flex pl-2 stretch-card">
+        <div class="card">
+            <div class="card-body text-center">
+                <p class="text-muted text-truncate font-weight-bold font-size-normal mb-2" title="{{'busi-proc-config-admstr_proced' | translate}}">{{'busi-proc-config-admstr_proced' | translate}}</p>
+                <label class="badge badge-pill font-size-normal badge-bg-success">{{_totalAdmstrProceds.length}}</label>
+            </div>        
         </div>
     </div>
 </div>

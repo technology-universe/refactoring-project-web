@@ -36,6 +36,8 @@ export class SelectionHeaderComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this._totalAdmstrProcedSectors = result.data;
+          this.selectedAdmstrProcedSector = this._totalAdmstrProcedSectors[0];
+          this.getListAdmstrProcedsByAPSId(this.selectedAdmstrProcedSector.id)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -55,6 +57,28 @@ export class SelectionHeaderComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this._totalAdmstrProceds = result.data;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  getListAdmstrProcedsByAPSId(admstrProcedSectorId: string){
+    try {
+      this.bpService.listAdmstrProcedsByAdmstrProcedSectorId(admstrProcedSectorId).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.selectedAdmstrProced = result.data[0];
+          if (this.selectedAdmstrProcedSector.id && this.selectedAdmstrProced.id) this.onSelection.emit({
+            admstrProcedSector: this.selectedAdmstrProcedSector,
+            admstrProced: this.selectedAdmstrProced
+          })
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

@@ -63,6 +63,8 @@ export class CreateComponent implements OnInit {
     scrollHeight: string;
     showOrigin: boolean;
     searchKey: string = "";
+    isShowTarget: boolean;
+    module: string;
 
     listToDelete: TargetModel[] = [];
 
@@ -83,6 +85,14 @@ export class CreateComponent implements OnInit {
             this.planId = params.id;
         })
 
+        if (this.routerService.url.includes('/planning-forecast/')) {
+            this.module = "planning-forecast";
+			this.isShowTarget = false;
+		} else {
+            this.module = "planning";
+			this.isShowTarget = true;
+		}
+        
         this.checkUrl();
         this.treeService = new TreeService();
         this.treeService.expandAll = true;
@@ -309,7 +319,7 @@ export class CreateComponent implements OnInit {
     }
 
     back() {
-        this.routerService.navigate(['indicators/planning'], { queryParams: {} });
+        this.routerService.navigate(['indicators/' + this.module], { queryParams: {} });
     }
 
     async submit() {
@@ -361,7 +371,7 @@ export class CreateComponent implements OnInit {
 
                 if (!hasError) {
                     this.toast.success(this.translate.instant("create-success"));
-                    this.routerService.navigate(['indicators/planning/update', this.planId], { queryParams: {} });
+                    this.routerService.navigate(['indicators/' +  this.module + '/update', this.planId], { queryParams: {} });
                 }
 
                 this.isLoading = false;
@@ -398,7 +408,7 @@ export class CreateComponent implements OnInit {
 
                 if (!hasError) {
                     this.toast.success(this.translate.instant("update-success"));
-                    this.routerService.navigate(['/indicators/planning'], {});
+                    this.routerService.navigate(['/indicators/' + this.module], {});
                 }
 
                 this.isLoading = false;
@@ -594,6 +604,7 @@ export class CreateComponent implements OnInit {
                 let targets: TargetModel[] = result.data;
 
                 let map: string[] = [];
+                // Tạo cấp 1 làm gốc
                 for (let i = 0; i < targets.length; ++i) {
                     const target = targets[i];
                     if (!target.parentId) {
@@ -610,6 +621,7 @@ export class CreateComponent implements OnInit {
                     }
                 }
 
+                // Tạp cấp 2
                 for (let i = 0; i < targets.length; ++i) {
                     const target = targets[i];
                     if (target.parentId) {

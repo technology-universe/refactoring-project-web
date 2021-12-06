@@ -34,7 +34,7 @@ import { MapAppraisalComponent } from './detail-document/tabs/tab-handle/tabs-ch
     AppraisalComponent,
     SelecboxMultiChoiceDocComponent,
     SelecboxSingleChoiceDocComponent,
-    MapAppraisalComponent
+    MapAppraisalComponent,
   ],
   imports: [
     CommonModule,
