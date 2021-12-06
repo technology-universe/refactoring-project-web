@@ -300,11 +300,11 @@ export class SidebarComponent implements OnInit {
             name: this.translate.instant("sidebar-menu-indicators_report"),
             routerLink: "/indicators/view-report",
           },
-          {
+          /*{
             name: this.translate.instant("sidebar-menu-indicators_target"),
             routerLink: "/indicators/target",
           },
-          /* {
+          {
             name: this.translate.instant("sidebar-menu-indicators_year"),
             routerLink: "/indicators/year",
           }, */
