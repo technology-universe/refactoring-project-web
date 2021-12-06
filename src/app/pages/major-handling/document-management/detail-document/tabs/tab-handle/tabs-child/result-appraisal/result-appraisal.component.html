@@ -158,7 +158,7 @@
         </div>
         <!-- [lat]="editedLatitude" [long]="editedLongitude" -->
         <div class="mapview mt-4">
-            <data-apprasal-maps class="map" (onMapClicked)="getCoor($event)"></data-apprasal-maps>
+            <data-apprasal-maps class="map" (onMapClicked)="getCoor($event)" [coord]="coord" [isEdit]="isEditCoor"></data-apprasal-maps>
         </div>
     </div>
     <div class="card-footer text-center mt-2">

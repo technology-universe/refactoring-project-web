@@ -36,19 +36,34 @@ export class MapAppraisalComponent implements AfterViewInit {
   selectedLayersObjClass: LayerEditorModel[] = [];
   clickData: object = {};
   clickLayerName: string = "";
-
+  isEditing: boolean = false;
   addingFeatureDistWard: any;
   addingFeatureData: any;
   @Output() onMapClicked = new EventEmitter<ShapeModel>();
-  // @Input()
-  // get getvalue(): any { return this._lat }
-  // set setValue(lat) {
-  //   if (lat != null) {
+  @Input()
+  get coord(): any { return this._coord }
+  set coord(coord) {
+    if (coord != null) {
+      // debugger
+      let shape = {
+        type: "Point",
+        coordinates: coord
+      } as ShapeModelPoint;
+      this.mapService.addPointMarker(shape);
 
-  //   }
-  // }
-  // private _lat = null;
-  // @Input() long;
+    }
+  }
+  private _coord = null;
+
+  @Input()
+  get isEdit(): any { return this._isEdit }
+  set isEdit(data) {
+    if (data != null) {
+      debugger
+      this.isEditing = data;
+    }
+  }
+  private _isEdit: any = null;
   constructor(public authService: AuthService, readonly mapService: MapService, public layerListService: LayerListService, private toast: ToastrService, public translate: TranslateService) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG();
   }
@@ -71,7 +86,10 @@ export class MapAppraisalComponent implements AfterViewInit {
 
 
     this.mapService.onClickGetCoord(coord => {
-      this.tranferData(coord)
+      debugger
+      if (this.isEditing) {
+        this.tranferData(coord)
+      }
     });
 
   }
@@ -86,7 +104,7 @@ export class MapAppraisalComponent implements AfterViewInit {
       let shape = {
         type: "Point",
         coordinates: coor
-      } as ShapeModelPoint
+      } as ShapeModelPoint;
       this.mapService.addPointMarker(shape);
       this.onMapClicked.emit(result);
     })
