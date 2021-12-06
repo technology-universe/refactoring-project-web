@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PlanningForecastComponent } from './planning-forecast.component';
+import { PlanningForecastModalComponent } from './planning-forecast-modal.component';
 
 describe('PlanningForecastComponent', () => {
-  let component: PlanningForecastComponent;
-  let fixture: ComponentFixture<PlanningForecastComponent>;
+  let component: PlanningForecastModalComponent;
+  let fixture: ComponentFixture<PlanningForecastModalComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PlanningForecastComponent ]
+      declarations: [ PlanningForecastModalComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(PlanningForecastComponent);
+    fixture = TestBed.createComponent(PlanningForecastModalComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

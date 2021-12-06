@@ -11,7 +11,7 @@ import { TreeNode } from 'primeng/api';
 import { TreeNodeItem } from '@core/services/tree/tree-node-item';
 import { TreeService } from '@core/services/tree/tree.service';
 
-import { PlanningForecastComponent } from '../../planning-forecast/planning-forecast.component';
+import { PlanningForecastModalComponent } from '../../planning-forecast-modal/planning-forecast-modal.component';
 
 import { PlanModel } from '../../../shared/models/plan.model';
 import { PlanService } from '../../../shared/services/plan.service';
@@ -29,7 +29,7 @@ export class Report3Component implements OnInit {
 	apiUrl = environment.MAIN_API_URL;
 	folder = Constant.INDICATOR_ICON_DOWNLOAD.replace("{id}", "");
 
-	@ViewChild('PlanningForecastModal') private planningForecastModal: PlanningForecastComponent
+	@ViewChild('PlanningForecastModal') private planningForecastModal: PlanningForecastModalComponent
 
 	planId: string;
 	planDetail: PlanModel;

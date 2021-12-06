@@ -8,13 +8,13 @@ import { PlanForecastModel } from '../../shared/models/plan-forecast.model';
 import { PlanForecastService } from '../../shared/services/plan-forecast.service';
 
 @Component({
-	selector: 'app-planning-forecast',
-	templateUrl: './planning-forecast.component.html',
-	styleUrls: ['./planning-forecast.component.scss']
+	selector: 'app-planning-forecast-modal',
+	templateUrl: './planning-forecast-modal.component.html',
+	styleUrls: ['./planning-forecast-modal.component.scss']
 })
-export class PlanningForecastComponent implements OnInit {
+export class PlanningForecastModalComponent implements OnInit {
 
-	@ViewChild('modalPlanForecast') private modalContent: TemplateRef<PlanningForecastComponent>
+	@ViewChild('modalPlanForecast') private modalContent: TemplateRef<PlanningForecastModalComponent>
 	private modalRef: NgbModalRef
 	@Output() passEntry: EventEmitter<any> = new EventEmitter();
 

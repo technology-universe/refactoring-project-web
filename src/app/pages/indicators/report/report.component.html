@@ -7,13 +7,7 @@
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-indicators' | translate}}</a></li>
-
-                <!--  <li *ngIf="module == 'planning'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/planning">{{'sidebar-menu-indicators_planning' | translate}}</a></li>
-                <li *ngIf="module == 'value'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/value-target">{{'sidebar-menu-indicators_valuetarget' | translate}}</a></li> -->
-                <li class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/report">{{'sidebar-menu-indicators_report' | translate}}</a></li>
-
-                <li class="breadcrumb-item" aria-current="page"><a routerLink="/">{{'indicator-time' | translate}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">{{'indicator-plan_buttonViewData' | translate}}</li>
+                <li class="breadcrumb-item" aria-current="page">{{'sidebar-menu-indicators_report' | translate}}</li>
             </ol>
         </nav>
     </div>
@@ -22,72 +16,74 @@
             <div class="card">
                 <div class="card-body">
                     <div class="detail-page">
-                        <div class="title">
-                            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
-                            <span>{{'indicator-valuetarget' | translate}}</span>
-
-                            <div class="group-right-items row">
-                                <button class="btn btn-primary" ><i class="mdi mdi-chart-line"></i> Dự báo năm</button>
-
-                                <button class="btn btn-primary" ><i class="mdi mdi-file-excel"></i> {{"indicator-report-export" | translate}}</button>
-                                <button class="btn btn-primary" ><i class="mdi mdi-file-excel"></i> {{"indicator-report-exportFull" | translate}}</button>
-                            </div>
-                        </div>
-                        
                         <div class="pr-5 pl-5">
 
                             <div class="row">
-                                <label for="report" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">{{'indicator-plan-report' | translate}}: <span style="color: red;">*</span></label>
+                                <label for="report" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">{{'indicator-plan-report' | translate}}:</label>
                                 <div class="col-lg-8 col-md-8">
-                                    <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;">
-                                        <option></option>
+                                    <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" [value]="reportId">
+                                        <option *ngFor="let report of reports" [value]="report.reportId">{{report.name}}</option>
                                     </select>
                                 </div>
                             </div>
 
                             <div class="row">
-                                <!-- Forecast -->
-                                <label for="year" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Từ tháng:</label>
-                                <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="text" class="form-control" id="forecast" formControlName="forecast"></div>
+                                <label class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Tháng báo cáo:</label>
+                                <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="number" class="form-control" min="1" max="12" [(ngModel)]="toMonth"></div>
                                 
-                                <!-- Forecast UnitId -->
+                                <div class="col-lg-1 col-md-1"><label for="year" class="align-self-center col-form-p font-weight-bold pt-2 text-right DateTimeInput">Năm: </label></div>
+                                <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="number" class="form-control" min="1970" max="3000" [(ngModel)]="toYear"></div>
                                 
-                                <div class="col-lg-2 col-md-2">
-                                    <table style="width: 100%;" class="TableForecast">
-                                        <tr>
-                                            <td>
-                                                <label for="year" class="align-self-center col-form-p font-weight-bold pt-2 text-right" style="padding-right: 0.75rem !important; padding-left: 0.75rem !important;">Năm: </label>
-                                            </td>
-                                            <td style="width: 100%">
-                                                <select class="form-control custom-select" style="padding-left: 0.75rem !important;">
-                                                    <option></option>
-                                                </select>
-                                            </td>
-                                            <td>
-                                                <!-- <button type="button" style="height: 33px; margin: 0px; margin-left: 3px;" class="btn btn-primary" ><span class="mdi mdi-history"></span></button> -->
-                                            </td>
-                                        </tr>
-                                    </table>
-                                </div>
+                                <!-- <div class="col-lg-1 col-md-1"></div> -->
     
-                                <div class="col-lg-1 col-md-1"></div>
-    
-                                <!-- Growth Rate -->
-                                <label for="growthRate" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2">Đến tháng:</label>
-                                <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="text" class="form-control" id="growthRate"></div>
-                                
-                                <!-- Growth Rate UnitId -->
-                                <label for="growthRateUnitId" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2 text-right" style="padding-right: 0.75rem !important">Năm: </label>
-                                <div class="col-lg-1 col-md-1">
-                                    <select class="form-control custom-select" style="padding-right: 0.75rem !important; padding-left: 0.75rem !important;">
-                                        <option></option>
-                                    </select>
-                                </div>
+                                <div class="col-lg-2 col-md-2"><label for="year" class="align-self-center col-form-p font-weight-bold pt-2 text-right DateTimeInput" style="float: right;">Tính Lũy kế từ tháng: </label></div>
+                                <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="number" class="form-control" min="1" max="12" [(ngModel)]="fromMonth"></div>
+
+                                <div class="col-lg-1 col-md-1"><label for="year" class="align-self-center col-form-p font-weight-bold pt-2 text-right DateTimeInput">Năm: </label></div>
+                                <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="number" class="form-control" min="1970" max="3000" [(ngModel)]="fromYear"></div>
                             </div>
 
+                            <div class="row">
+                                <label class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2"></label>
 
+                                <button class="btn btn-primary" (click)="viewReport()"><i class="mdi mdi-table"></i> Xem báo cáo</button>
+                                <button class="btn btn-primary" (click)="exportExcel()"><i class="mdi mdi-file-excel"></i> {{"indicator-report-export" | translate}}</button>
+                                <button class="btn btn-primary" (click)="exportExcelFull()"><i class="mdi mdi-file-excel"></i> {{"indicator-report-exportFull" | translate}}</button>
+                            </div>
                         </div>
 
+                        <br />
+
+                        <p-treeTable [scrollable]="true" [scrollHeight]="'calc(100vh - 370px)'" [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th style="text-align: center; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
+
+                                    <th class="MainTable_RowHeader">Số lượng</th>
+                                    <th class="MainTable_RowHeader">Trị giá</th>
+                                    
+                                    <th class="MainTable_RowHeader" *ngIf="toMonth != 1">Tháng {{this.toMonth}} so với tháng {{this.toMonth - 1}} của năm báo cáo</th> 
+                                    <th class="MainTable_RowHeader">Tháng {{this.toMonth}} so với tháng cùng kỳ năm trước</th> 
+                                    <th class="MainTable_RowHeader">Lũy kế đến tháng {{this.toMonth}} so với lũy kế cùng kỳ năm trước</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                                <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+                                    <td>
+                                        <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                        <img *ngIf="rowData.iconId" class="targetIcon" src="{{apiUrl + folder + rowData.iconId}}">
+                                        <img *ngIf="!rowData.iconId" class="targetIcon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+                                        {{rowData.name}}
+                                    </td>
+                                    <td class="MainTable_RowData">{{rowData.amount}}</td>
+                                    <td class="MainTable_RowData">{{rowData.value}}</td>
+
+                                    <td class="MainTable_RowData" *ngIf="toMonth != 1">{{rowData.compare1}}</td>
+                                    <td class="MainTable_RowData">{{rowData.compare2}}</td>
+                                    <td class="MainTable_RowData">{{rowData.compare3}}</td>
+                                </tr>
+                            </ng-template>
+                        </p-treeTable>
 
                     </div>
                 </div>
