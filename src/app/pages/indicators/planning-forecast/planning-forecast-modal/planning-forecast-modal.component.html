@@ -16,7 +16,7 @@
             </thead>
             <tbody>
               <tr *ngFor="let planForecastModel of planForecastModels | slice: (page-1) * pageSize : page * pageSize">
-                <td style="padding-left: 0.8rem;">{{planForecastModel.forecast}}</td>
+                <td style="padding-left: 0.8rem;">{{planForecastModel.value}}</td>
                 <td class="text-center">{{planForecastModel.unit ? planForecastModel.unit.name : ""}}</td>
                 <td class="text-center">{{planForecastModel.createdAt}}</td>
               </tr>

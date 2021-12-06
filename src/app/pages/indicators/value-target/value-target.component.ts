@@ -10,6 +10,8 @@ import { TreeNode } from 'primeng/api';
 import { TreeNodeItem } from '@core/services/tree/tree-node-item';
 import { TreeService } from '@core/services/tree/tree.service';
 
+import { ReportModel } from '..//shared/models/report.model';
+import { ReportService } from '../shared/services/report.service';
 import { TimeModel } from '../shared/models/time.model';
 import { TimeService } from '../shared/services/time.service';
 import { ValueTargetModel } from '../shared/models/value-target.model';
@@ -32,84 +34,140 @@ import { PlanTargetService } from '../shared/services/plan-target.service';
 })
 export class ValueTargetComponent implements OnInit {
 
-    planId: string;
+    reports: ReportModel[] = [];
+    units: UnitModel[] = [];
+    times: TimeModel[] = [];
     planDetail: PlanModel;
-    timeId: string;
+    timeDetail: TimeModel;
     planForecastId: string;
-
+    
     actionFormGroup: FormGroup;
 
     treeNodes: TreeNode[] = [];
     treeService: TreeService;
 
-    times: TimeModel[] = [];
-    currentTimeId: string;
-
     valueTargetListTargets: ValueTargetListTargetModel[];
-
-    units: UnitModel[] = [];
-
     valueUnitName: string = "";
     amountUnitName: string = "";
 
     isLoading: boolean;
-    scrollHeight: string;
-    isCreateData: boolean = false;
-
-    constructor(public planService: PlanService, public toast: ToastrService
+    isLoaded: boolean;
+    
+    constructor(public planService: PlanService
         , private valueTargetService: ValueTargetService
+        , private timeService: TimeService
         , private unitService: UnitService
         , private planForecastService: PlanForecastService
-        
+        , private reportService: ReportService
         , private targetService: TargetService
         , private planTargetService: PlanTargetService
 
         , private router: Router
         , public activatedRoute: ActivatedRoute
         , public translate: TranslateService
-        , public timeService: TimeService) {
-        this.activatedRoute.params.subscribe(params => {
-            this.planId = params.id;
-        });
-
+        , public toast: ToastrService) {
         this.treeService = new TreeService();
         this.treeService.expandAll = true;
+
+        this.isLoaded = false;
     }
 
     async ngOnInit(): Promise<void> {
         this.actionFormGroup = new FormGroup({
-            id: new FormControl(''),
-            name: new FormControl({ value: '', disabled: true }, [Validators.required]),
+            reportId: new FormControl('', [Validators.required]),
             year: new FormControl('', [Validators.required]),
             month: new FormControl('', [Validators.required])
         });
 
+        await this.loadReport();
         await this.loadTime();
         await this.loadUnit();
-        await this.loadData();
-        
+
         this.router.routeReuseStrategy.shouldReuseRoute = () => false;
     }
 
-    async loadButton() {
-        for(let i = 0 ; i < this.times.length; ++i) {
-            let timeModel = this.times[i];
-            let curTime = new Date(timeModel.startDate);
-            let curMonth = curTime.getMonth() + 1;
-            let curYear = curTime.getFullYear();
-            //let curYear = this.planDetail.year;
-            if(timeModel.type == 1 && this.actionFormGroup.get('month').value == curMonth && this.actionFormGroup.get('year').value == curYear) {
-                this.timeId = timeModel.id;
-                this.actionFormGroup.get('year').disable();
-                this.actionFormGroup.get('month').disable();
-                await this.createTarget();
+    async loadReport() {
+        try {
+            const result = <ApiReturnModel>await this.reportService.getList().toPromise();
+            if (result.code == 0) {
+                this.reports = result.data;
+                this.actionFormGroup.patchValue({
+                    "reportId": this.reports[0].reportId
+                });
+            } else {
+                this.toast.error(result.message);
             }
-        }       
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
     }
+
+    async loadTime() {
+        try {
+            const result = <ApiReturnModel>await this.timeService.getList().toPromise();
+            if (result.code == 0) {
+                this.times = result.data.filter(x => x.show == "1");
+                let date = new Date();
+                this.actionFormGroup.patchValue({
+                    "month": date.getMonth() + 1,
+                    "year": date.getFullYear()
+                });
+
+            } else {
+                this.toast.error(result.message);
+            }
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    async loadUnit() {
+        try {
+            const result = <ApiReturnModel>await this.unitService.getList().toPromise();
+            if (result.code == 0) {
+                this.units = result.data;
+            } else {
+                this.toast.error(result.message);
+            }
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    async loadData() {
+        await this.getTimeDetail();
+        await this.getPlanDetail();
+        await this.createTarget();
+        this.isLoaded = true;
+    }
+
+    async getTimeDetail() {
+		const result = <ApiReturnModel>await this.timeService.search("", "", "", "1", this.year.value.toString(), this.month.value.toString()).toPromise();
+		if (result.code == 0) {
+			if(result.data.length > 0) {
+				this.timeDetail = result.data[0];
+			} else {
+				this.toast.error("Tháng báo cáo không đứng");
+				throw new Error("Tháng báo cáo không đứng");
+			}			
+		}
+	}
+
+	async getPlanDetail() {
+		const resultPlanModel = <ApiReturnModel>await this.planService.search("", "", "", this.reportId.value.toString(), this.year.value.toString()).toPromise();
+		if (resultPlanModel.code == 0) {
+			if(resultPlanModel.data.length > 0) {
+				this.planDetail = resultPlanModel.data[0];
+			} else {
+				this.toast.error("Kế hoạch của báo cáo không đúng");
+				throw new Error("Kế hoạch của báo cáo không đúng");
+			}	
+		}
+	}
 
     async createTarget() {
         try{
-            const result = <ApiReturnModel>await this.targetService.search("","","","",this.planId).toPromise();
+            const result = <ApiReturnModel>await this.targetService.search("","","","",this.planDetail.id).toPromise();
             if (result.code == 0) {
                 if(result.data.length == 0) {
                     const result2 = <ApiReturnModel>await this.planTargetService.search("","","", this.planDetail.reportId).toPromise();
@@ -125,7 +183,7 @@ export class ValueTargetComponent implements OnInit {
                             
                             const oldId = planTarget.id;
                             reqObjectData.id = undefined;
-                            reqObjectData.planId = this.planId;
+                            reqObjectData.planId = this.planDetail.id;
                             reqObjectData.planTargetId = oldId;
 
                             const result2 = <ApiReturnModel>await this.targetService.create(reqObjectData).toPromise();
@@ -144,7 +202,7 @@ export class ValueTargetComponent implements OnInit {
 
                             const oldId = planTarget.id;
                             reqObjectData.id = undefined;
-                            reqObjectData.planId = this.planId;
+                            reqObjectData.planId = this.planDetail.id;
                             reqObjectData.planTargetId = oldId;
                             reqObjectData.parentId = map[planTarget.parentId];
 
@@ -164,12 +222,12 @@ export class ValueTargetComponent implements OnInit {
     }
 
     createFormGroup() {
+        let reportId = this.reportId.value;
         let year = this.year.value;
         let month = this.month.value;
 
         this.actionFormGroup = new FormGroup({
-            id: new FormControl(this.planDetail.id),
-            name: new FormControl({ value: this.planDetail.name, disabled: true }, [Validators.required]),
+            reportId: new FormControl(reportId, [Validators.required]),
             year: new FormControl(year, [Validators.required]),
             month: new FormControl(month, [Validators.required])
         });
@@ -212,8 +270,8 @@ export class ValueTargetComponent implements OnInit {
         return this.actionFormGroup.get('id');
     }
 
-    get name() {
-        return this.actionFormGroup.get('name');
+    get reportId() {
+        return this.actionFormGroup.get('reportId');
     }
 
     get year() {
@@ -227,71 +285,6 @@ export class ValueTargetComponent implements OnInit {
     get actionFormGroupComtrol() {
         return this.actionFormGroup.controls;
     }
-
-    async loadData() {
-        try {
-            const result = <ApiReturnModel>await this.planService.getDetail(this.planId).toPromise();
-            if (result.code == 0) {
-                this.planDetail = result.data;
-                let curTime = new Date();
-               
-                this.actionFormGroup.setValue({
-                    "id": this.planDetail.id,
-                    "name": this.planDetail.name,
-                    "month": curTime.getMonth() + 1,
-                    "year": curTime.getFullYear()
-                });
-                this.planDetail = result.data;
-
-                // PlanForecast
-                const result2 = <ApiReturnModel>await this.planForecastService.search("", "" , "", this.planId).toPromise();
-                if(result2.code == 0) {
-                    let planForecastModels: PlanForecastModel[] = result2.data;
-                    if(planForecastModels.length > 0) {
-                        this.planForecastId = planForecastModels[planForecastModels.length - 1].id;
-                    }
-                }
-
-                this.scrollHeight = (window.innerHeight - 350).toString() + "px";
-            } else {
-                this.toast.error(result.message);
-            }
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
-    }
-
-    async loadTime() {
-        try {
-            const result = <ApiReturnModel>await this.timeService.getList().toPromise();
-            if (result.code == 0) {
-                this.times = result.data.filter(x => x.show == "1");
-
-                let date = new Date();
-                let firstDay = (new Date(date.getFullYear(), date.getMonth(), 1)).getTime();
-                const t = this.times.find(x => (new Date(x.startDate)).getTime() == firstDay);
-                this.currentTimeId = t ? t.id : null;
-            } else {
-                this.toast.error(result.message);
-            }
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
-    }
-
-    async loadUnit() {
-        try {
-            const result = <ApiReturnModel>await this.unitService.getList().toPromise();
-            if (result.code == 0) {
-                this.units = result.data;
-            } else {
-                this.toast.error(result.message);
-            }
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
-    }
-
 
     // DropDown Tree
     json2TreeNode(jsonNode: any): TreeNode {
@@ -337,7 +330,7 @@ export class ValueTargetComponent implements OnInit {
         try {
             this.isLoading = true;
 
-            const result = <ApiReturnModel>await this.valueTargetService.getTargetList(this.planId, this.timeId == undefined ? '0' : this.timeId).toPromise();
+            const result = <ApiReturnModel>await this.valueTargetService.getTargetList(this.planDetail.id, this.timeDetail.id == undefined ? '0' : this.timeDetail.id).toPromise();
             if (result.code == 0) {
                 this.valueTargetListTargets = result.data;
                 
@@ -410,7 +403,7 @@ export class ValueTargetComponent implements OnInit {
             const reqObjectData = {
                 "planId": this.planDetail.id,
                 "targetId": valueTarget.id,
-                "timeId": this.timeId,
+                "timeId": this.timeDetail.id,
                 "planForecastId": this.planForecastId,
 
                 "amountUnitId": amountUnitId,
@@ -455,28 +448,17 @@ export class ValueTargetComponent implements OnInit {
 
                 this.toast.success(this.translate.instant("update-success"));
                 
-                if(isRedirect) {
+                /* if(isRedirect) {
                     this.router.navigate(['/indicators/planning-forecast'], { queryParams: { } });
                 } else {
                     this.router.navigated = false;
-                    this.router.navigate(['indicators/add-data', this.planId], { queryParams: { } });  
-                }                
+                    this.router.navigate(['indicators/add-data'], { queryParams: { } });  
+                }  */               
             }
             this.isLoading = false;
         } catch (error) {
             this.toast.error(error);
             this.isLoading = false;
         }    
-    }
-
-    async onTimeIdChange(id: string) {
-        this.isCreateData = true;
-
-        let selTime = this.times.find(x => x.id == id);
-        if(selTime && (selTime.type == 2 || selTime.type == 3)) {
-            this.isCreateData = true;
-        } else {
-            this.isCreateData = false;
-        }
     }
 }

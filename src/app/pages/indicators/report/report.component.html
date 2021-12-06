@@ -41,18 +41,18 @@
 
                             <div class="row">
                                 <label class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Từ tháng:</label>
-                                <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="number" class="form-control" [(ngModel)]="fromMonth"></div>
+                                <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="number" class="form-control" min="1" max="12" [(ngModel)]="fromMonth"></div>
                                 
                                 <div class="col-lg-1 col-md-1"><label for="year" class="align-self-center col-form-p font-weight-bold pt-2 text-right DateTimeInput">Năm: </label></div>
-                                <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="number" class="form-control" [(ngModel)]="fromYear"></div>
+                                <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="number" class="form-control" min="1970" max="3000" [(ngModel)]="fromYear"></div>
     
                                 <div class="col-lg-1 col-md-1"></div>
     
                                 <div class="col-lg-1 col-md-1"><label for="year" class="align-self-center col-form-p font-weight-bold pt-2 text-right DateTimeInput">Đến tháng: </label></div>
-                                <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="number" class="form-control" [(ngModel)]="toMonth"></div>
+                                <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="number" class="form-control" min="1" max="12" [(ngModel)]="toMonth"></div>
 
                                 <div class="col-lg-1 col-md-1"><label for="year" class="align-self-center col-form-p font-weight-bold pt-2 text-right DateTimeInput">Năm: </label></div>
-                                <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="number" class="form-control" [(ngModel)]="toYear"></div>
+                                <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="number" class="form-control" min="1970" max="3000" [(ngModel)]="toYear"></div>
                             </div>
 
                             <div class="row">

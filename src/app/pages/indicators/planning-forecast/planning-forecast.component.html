@@ -35,7 +35,7 @@
                         <searchbox [id]='"searchPlan"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </div>
                 </form>
-                <button *ngIf="module == 'planning'" class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
             </div>
         </div>
     </div>
@@ -50,7 +50,7 @@
                     <tr>
                         <th>{{'indicator-plan-name' | translate}}</th>
                         <th style="width: 10%" class="text-center">{{'indicator-plan-forecast' | translate}}</th>
-                        <th style="width: 10%" class="text-center">{{'indicator-plan-unit_label' | translate}}</th>
+                        <th style="width: 10%" class="text-center">{{'indicator-plan-growthRate_label' | translate}}</th>
                         <th style="width: 10%" class="text-center">{{'indicator-plan-year_label' | translate}}</th>
                         <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
                     </tr>
@@ -58,16 +58,13 @@
                 <tbody>
                     <tr *ngFor="let plan of plans | slice: (page-1) * pageSize : page * pageSize">
                         <td>{{plan.name}}</td>
-                        <td class="text-center">{{plan.forecast}}</td>
-                        <td class="text-center">{{plan.forecastUnit ? plan.forecastUnit.name : ""}}</td>
+                        <td class="text-center" [class.ForecastRow]="plan.forecast" (click)="openForecastModal(plan.id)">{{plan.forecast ? plan.forecast.value : "" }} {{ plan.forecast && plan.forecast.unit ? plan.forecast.unit.name : "" }}</td>
+                        <td class="text-center">{{plan.growthRate}} {{plan.growthRate ? plan.growthRateUnit.name : "" }}</td>
                         <td class="text-center">{{plan.year}}</td>
                         <td class="text-center">
-                            <button class="btn btn-action" title="{{'indicator-plan_buttonAddTime' | translate}}"
-                                (click)="addTime(plan.id)"><span class="mdi mdi-chart-timeline text-primary"></span></button>
-
-                            <button *ngIf="module == 'planning'" class="btn btn-action" title="{{'global_edit' | translate}}"
+                            <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                 (click)="edit(plan.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                            <button *ngIf="module == 'planning'" class="btn btn-action" title="{{'global_delete' | translate}}"
+                            <button class="btn btn-action" title="{{'global_delete' | translate}}"
                                 (click)="delete(plan.id)"><span class="mdi mdi-delete text-danger"></span></button>
                         </td>
                         <td class="text-center"></td>
@@ -97,3 +94,4 @@
 </div>
 
 <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<app-planning-forecast-modal #PlanningForecastModal></app-planning-forecast-modal>
