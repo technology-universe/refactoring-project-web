@@ -10,7 +10,6 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { LayerFieldsModel } from '@shared/models/layerlist.model';
 import { PopupConfig } from '@app/pages/zoning-management/reused/popup-data/poup-data.config';
 import { Basic } from '@core/lib/basic';
-import { LayerFormDetailService } from '@app/pages/zoning-management/shared/services/layer-form-detail.service';
 
 
 @Component({
@@ -48,7 +47,7 @@ export class DetailLayerFormComponent implements OnInit {
 
     constructor(public toast: ToastrService,
         public activatedRoute: ActivatedRoute, public translate: TranslateService,
-        private authService: AuthService, private layerFormDetailService: LayerFormDetailService) {
+        private authService: AuthService) {
     }
     ngOnInit(): void {
     }
@@ -212,7 +211,6 @@ export class DetailLayerFormComponent implements OnInit {
 
     //#region planning detail form
     openPlanningDetail(type: string) {
-        console.log({codeSelect: type});
         // if (type == 'CHO_MOI') {
         //     this._detailList.numOfdataDetail = this.dataDetail.numOfEtlMark;
         // }

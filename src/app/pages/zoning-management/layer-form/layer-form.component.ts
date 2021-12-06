@@ -65,7 +65,6 @@ export class LayerFormComponent implements OnInit {
     subTitleDelete: string;
     notifyDeteleSuccess: string;
     modalType: string;
-    marketId: string;
     modeView: string;
     title: string;
     titleDetail: string;
@@ -193,25 +192,30 @@ export class LayerFormComponent implements OnInit {
     //#endregion event emitter
 
     //#region create component
-    openCreateComponent(modeView: string, id?: string) {
+    openCreateComponent(modeView: string, planning?: any) {
         if (!this.isShowCreate) {
             if (modeView === "create") {
-                this.marketId = "";
                 this._create.modeView = "create";
-                this._create.marketId = this.marketId;
             } else if (modeView === "edit") {
-                this.marketId = id;
                 this._create.modeView = "edit";
-                this._create.marketId = this.marketId;
             } else if (modeView === "view") {
-                this.marketId = "";
                 this._create.modeView = "view";
-                this._create.isHidden = this.marketId;
             }
             this.passStageCode = this.stage
-            this._create.passStageCode = this.passStageCode
-            this.layerFormService.marketId = id
-            this._create.open();
+            this._create.passStageCode = this.passStageCode;
+            this.layerFormService.marketId = planning.id;
+            let data = {
+                service: this.services,
+                layerFields: this.layerFields,
+                titleDetele: this.titleDetele,
+                subTitleDelete: this.subTitleDelete,
+                objType: this.objType,
+                layerCode: this.layerDetailCode,
+                titleDetail: this.titleDetail,
+                planningId: planning.id,
+                planningCode: planning.code
+            }
+            this._create.open(data);
             this.isShowCreate = !this.isShowCreate;
         }
         else this._create.close();
@@ -221,7 +225,7 @@ export class LayerFormComponent implements OnInit {
         this.isShowCreate = false;
         this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.layerCode);
     }
-    //#endregion create component
+    //#endregion create componentgetStage
 
     //#region stage
     getStage() {
@@ -250,8 +254,6 @@ export class LayerFormComponent implements OnInit {
     //#region detail component
     openDetailComponent(planning: any) {
         if (!this.isShowDetail) {
-            this._detailComponent.marketId = planning.id;
-            this.layerFormService.marketId = planning.id;
             let data = {
                 service: this.services,
                 layerFields: this.layerFields,

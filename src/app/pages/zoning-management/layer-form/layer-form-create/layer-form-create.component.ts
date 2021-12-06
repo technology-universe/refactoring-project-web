@@ -2,20 +2,22 @@ import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angu
 import { ActivatedRoute } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, FormArray, FormControl, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
 import { LayerFormDetailComponent } from '../layer-form-detail/layer-form-detail.component';
 import { StageModel } from '../../shared/models/stage.model';
 import { StageService } from '../../shared/services/stage.service';
-import { MarketModel } from '../../shared/models/market.model';
-import { MarketService } from '../../shared/services/market.service';
 import { FileUploadComponent } from '@app/reused/file-upload/file-upload.component';
 import { TargetPlanningComponent } from '../../widgets/target-planning/target-planning.component';
 import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-planning.component';
 import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
 import { TargetPlanningService } from '../../shared/services/target-planning.service';
 import { AuthService } from '@core/services/auth/auth.service';
+import { LayerFieldsModel } from '@shared/models/layerlist.model';
+import { ControlBase, ControlDescriptor } from '@app/pages/zoning-management/shared/utils/control-base';
+import * as moment from 'moment';
+
 
 @Component({
   selector: 'layer-form-create',
@@ -32,7 +34,6 @@ export class LayerFormCreateComponent implements OnInit {
   @ViewChild(TargetPlanningComponent) _targetPlanningComponent;
   @ViewChild(DiaryPlanningComponent) _diaryPlanningComponent;
 
-  @Input() marketId: string;
   @Input() passStageCode: string;
   @Input() modeView: string;
   @Output() onClose = new EventEmitter<object>();
@@ -42,14 +43,22 @@ export class LayerFormCreateComponent implements OnInit {
   activeUrl: string = "";
   isCreatePage: boolean;
   actionFormGroup: FormGroup;
-  marketDetail: MarketModel;
+  form: FormGroup;
+  dataForm: any = [];
+  controls: ControlBase<any>[];
+  planningDetail: any;
   isHidden: boolean = true;
   isShowMarketDetail: boolean = false;
-  marketCode: string = "";
-  typeMarket: string = "";
-
+  planningCode: string;
+  planningType: string;
+  planningId: string;
+  service: any;
+  layerFields: LayerFieldsModel[] = [];
+  objType: any;
+  layerCode: string;
+  submitted: boolean = false;
   liststageCodes: StageModel[] = []
-  isDisabledButton: boolean = false
+  isDisabledButton: boolean = false;
 
   //#endregion
 
@@ -57,13 +66,13 @@ export class LayerFormCreateComponent implements OnInit {
   numberOfTarget: string;
   diary: string;
 
-  constructor(public service: MarketService, public targetPlanningService: TargetPlanningService, public diaryPlanningService: DiaryPlanningService,
+  constructor(public targetPlanningService: TargetPlanningService, public diaryPlanningService: DiaryPlanningService,
     private authService: AuthService, public toast: ToastrService, public activatedRoute: ActivatedRoute, public translate: TranslateService,
-    private stageService: StageService) {
+    private stageService: StageService, private formBuilder: FormBuilder) {
   }
 
   ngOnInit(): void {
-    this.initFormGroup();
+    // this.initFormGroup();
   }
 
   ngAfterViewInit() {
@@ -86,7 +95,7 @@ export class LayerFormCreateComponent implements OnInit {
   }
 
   get stageCode() {
-    return this.actionFormGroup.get('stageCode')
+    return this.actionFormGroup.get('stageCode');
   }
 
   get attachedFile() {
@@ -133,25 +142,25 @@ export class LayerFormCreateComponent implements OnInit {
   //#region load data & crud data
   loadData() {
     try {
-      this.service.getDetail(this.marketId).subscribe(rs => {
+      this.service.getDetail(this.planningId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.marketDetail = result.data;
+          this.planningDetail = result.data;
 
-          this.actionFormGroup.setValue({
-            id: this.marketDetail.id,
-            code: this.marketDetail.code,
-            stageCode: this.marketDetail.stageCode,
-            attachedFile: this.marketDetail.attachedFile == null ? '' : this.marketDetail.attachedFile,
-            numOfEtlMark: this.marketDetail.numOfEtlMark,
-            numOfDslMark: this.marketDetail.numOfDslMark,
-            numOfUpgMark: this.marketDetail.numOfUpgMark,
-            numOfMarkCanPln: this.marketDetail.numOfMarkCanPln,
-            requiredArea: this.marketDetail.requiredArea,
-            costPlanning: this.marketDetail.costPlanning,
-            totalMarkPln: this.marketDetail.totalMarkPln,
-            isActive: this.marketDetail.isActive == '1' ? true : false,
-          });
+          // this.actionFormGroup.setValue({
+          //   id: this.marketDetail.id,
+          //   code: this.marketDetail.code,
+          //   stageCode: this.marketDetail.stageCode,
+          //   attachedFile: this.marketDetail.attachedFile == null ? '' : this.marketDetail.attachedFile,
+          //   numOfEtlMark: this.marketDetail.numOfEtlMark,
+          //   numOfDslMark: this.marketDetail.numOfDslMark,
+          //   numOfUpgMark: this.marketDetail.numOfUpgMark,
+          //   numOfMarkCanPln: this.marketDetail.numOfMarkCanPln,
+          //   requiredArea: this.marketDetail.requiredArea,
+          //   costPlanning: this.marketDetail.costPlanning,
+          //   totalMarkPln: this.marketDetail.totalMarkPln,
+          //   isActive: this.marketDetail.isActive == '1' ? true : false,
+          // });
 
           this.loadTarget();
           this.loadDiary();
@@ -166,33 +175,68 @@ export class LayerFormCreateComponent implements OnInit {
     }
   }
 
-  initFormGroup() {
+  initFormGroup(data: any) {
     let defautlActive = false;
     if (this.isCreatePage) defautlActive = true;
     else defautlActive = false;
-    this.actionFormGroup = new FormGroup({
-      id: new FormControl(''),
-      code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
-      stageCode: new FormControl('', [Validators.required]),
-      attachedFile: new FormControl('', [Validator.FloatValidator]),
-      numOfEtlMark: new FormControl('0', [Validator.IntegerValidator]),
-      numOfDslMark: new FormControl('0', [Validator.IntegerValidator]),
-      numOfUpgMark: new FormControl('0', [Validator.IntegerValidator]),
-      numOfMarkCanPln: new FormControl('0', [Validator.IntegerValidator]),
-      requiredArea: new FormControl('', [Validator.FloatValidator]),
-      costPlanning: new FormControl('', [Validator.FloatValidator]),
-      totalMarkPln: new FormControl('', [Validator.IntegerValidator]),
-      isActive: new FormControl(defautlActive),
+    // this.actionFormGroup = new FormGroup({
+    //   id: new FormControl(''),
+    //   code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
+    //   stageCode: new FormControl('', [Validators.required]),
+    //   attachedFile: new FormControl('', [Validator.FloatValidator]),
+    //   numOfEtlMark: new FormControl('0', [Validator.IntegerValidator]),
+    //   numOfDslMark: new FormControl('0', [Validator.IntegerValidator]),
+    //   numOfUpgMark: new FormControl('0', [Validator.IntegerValidator]),
+    //   numOfMarkCanPln: new FormControl('0', [Validator.IntegerValidator]),
+    //   requiredArea: new FormControl('', [Validator.FloatValidator]),
+    //   costPlanning: new FormControl('', [Validator.FloatValidator]),
+    //   totalMarkPln: new FormControl('', [Validator.IntegerValidator]),
+    //   isActive: new FormControl(defautlActive),
+    // });
+
+    this.actionFormGroup = this.formBuilder.group({
+      //numberOfTickets: ['', Validators.required],
+      //tickets: new FormArray([])
     });
+
+    // init dyamic form
+    for (let i = 0; i < data.length; i++) {
+      const object = {
+        $id: data[i].id,
+        name: data[i].name,
+        nameen: data[i].nameEn,
+        type: data[i].dataType,
+        required: data[i].required,
+        display: 'selected',
+        selected: 'true',
+        title: '',
+        accept: data[i].allowShare,
+        controlTypeID: data[i].componentUI,
+        parameters: '',
+        objclasscode: data[i].objClassCode,
+        command: '',
+        related: [],
+        value: null,
+        format: '',
+        options: [],
+        order: data[i].seqNum,
+        disabled: false
+      };
+
+      // thêm sự kiện lấy dữ liệu của combobox
+      this.dataForm.push(object);
+    }
+    this.getDataControl(this.dataForm);
+
   }
 
   back() {
-    this.close()
+    this.close();
   }
 
   submit() {
     const form = this.actionFormGroup.value;
-    let data = form as MarketModel;
+    let data = form;
 
     const reqObjectData = {
       'id': data.id ? data.id : null,
@@ -216,10 +260,10 @@ export class LayerFormCreateComponent implements OnInit {
           if (result.code == 0) {
             this.toast.success(this.translate.instant("create-success"));
 
-            this.marketId = result.data.id;
+            this.planningId = result.data.id;
             this.modeView = "edit";
             this.isDisabledButton = false;
-            this.open();            
+            // this.open();            
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
@@ -252,27 +296,35 @@ export class LayerFormCreateComponent implements OnInit {
   //#endregion
 
   //#region event emitter
-  open() {
+  open(data: any) {
     this.isHidden = false;
     this.getStage();
-    if (this.marketId !== "") {
+    this.layerFields = data.layerFields;
+    this.service = data.service;
+    this.objType = data.objType;
+    this.planningId = data.planningId;
+    this.planningCode = data.planningCode;
+    console.log(data);
+
+    if (this.planningId !== "") {
       this.isCreatePage = false;
-      this.initFormGroup();
+      this.initFormGroup(this.layerFields);
       this.loadData();
     } else {
       this.isCreatePage = true;
-      this.initFormGroup();
+      this.initFormGroup(this.layerFields);
       this.isDisabledButton = true;
       this.actionFormGroup.patchValue({
         stageCode: this.passStageCode
       })
     }
+
   }
 
   close() {
     this.isHidden = true;
     // reset value
-    this.marketDetail = null
+    this.planningDetail = null
     this.liststageCodes = []
     this.isDisabledButton = false;
     //
@@ -291,7 +343,7 @@ export class LayerFormCreateComponent implements OnInit {
   //#endregion
 
   //#region market detail
-  openMarketDetail(type: string) {
+  openPlanningDetail(type: string) {
     if (!this.isShowMarketDetail) {
       if (type == 'CHO_MOI') {
         this._marketDetailComponent.numOfMarketDetail = this.actionFormGroup.controls.numOfEtlMark.value
@@ -305,8 +357,8 @@ export class LayerFormCreateComponent implements OnInit {
       else if (type == 'CHO_RAKHOIQUYHOACH') {
         this._marketDetailComponent.numOfMarketDetail = this.actionFormGroup.controls.numOfMarkCanPln.value
       }
-      this.marketCode = this.marketDetail.code;
-      this._marketDetailComponent.marketCode = this.marketCode;
+      this.planningCode = this.planningDetail.code;
+      this._marketDetailComponent.marketCode = this.planningCode;
       this._marketDetailComponent.typeMarket = type;
       this._marketDetailComponent.open();
       this.isShowMarketDetail = !this.isShowMarketDetail;
@@ -320,6 +372,7 @@ export class LayerFormCreateComponent implements OnInit {
   }
   //#endregion
 
+  //#region stage, file, target
   getStage() {
     try {
       this.stageService.getList('fromDate', 'desc', '').subscribe(rs => {
@@ -359,22 +412,21 @@ export class LayerFormCreateComponent implements OnInit {
     }
   }
 
-
   openTargetPlanning() {
-    this._targetPlanningComponent.planId = this.marketDetail.id;
+    this._targetPlanningComponent.planId = this.planningDetail.id;
     this._targetPlanningComponent.classCode = "ITPMarketDetail";
     this._targetPlanningComponent.open();
   }
 
   openDiaryPlanning() {
-    this._diaryPlanningComponent.planId = this.marketDetail.id;
+    this._diaryPlanningComponent.planId = this.planningDetail.id;
     this._diaryPlanningComponent.classCode = "ITPMarketDetail";
     this._diaryPlanningComponent.open();
   }
 
   loadTarget() {
     try {
-      this.targetPlanningService.getListByPlan(this.marketDetail.id, "ITPMarketDetail").subscribe(rs => {
+      this.targetPlanningService.getListByPlan(this.planningDetail.id, "ITPMarketDetail").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.numberOfTarget = result.data.length;
@@ -387,7 +439,7 @@ export class LayerFormCreateComponent implements OnInit {
 
   loadDiary() {
     try {
-      this.diaryPlanningService.getListByPlan(this.marketDetail.id, "ITPMarketDetail").subscribe(rs => {
+      this.diaryPlanningService.getListByPlan(this.planningDetail.id, "ITPMarketDetail").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           //this.diary = result.data.length;
@@ -400,4 +452,62 @@ export class LayerFormCreateComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+  //#endregion stage, file, target
+
+  //#region dynamic form
+  toFormGroup(formGroup: FormGroup, controls: ControlBase<any>[]) {
+    formGroup = formGroup || new FormGroup({});
+    controls.forEach(control => {
+      const formControl = control.required
+        ? new FormControl(control.value || '', Validators.required)
+        : new FormControl(control.value || '');
+      formGroup.addControl(control.key, formControl);
+    });
+    return formGroup;
+  }
+
+  getControls(descriptors: ControlDescriptor[]) {
+    const controls = descriptors.map((descriptor, index) => {
+      const options = {
+        ...descriptor,
+        controlType: descriptor.type,
+        key: descriptor.name,
+        label: descriptor.title,
+        value: descriptor.value,
+        required: descriptor.required,
+        format: descriptor.format,
+        changed: descriptor.changed,
+        options: descriptor.options,
+        related: descriptor.related,
+        command: descriptor.command,
+        parameters: descriptor.parameters,
+        order: descriptor.order,
+        accept: descriptor.accept,
+        controlTypeID: descriptor.controlTypeID,
+        disabled: descriptor.disabled
+      };
+      if (descriptor.type === 'datetime') {
+        options.value = moment().format('YYYY-MM-DD');
+      }
+      return new ControlBase(options);
+    });
+
+    return controls.filter(x => !!x).sort((a, b) => a.order - b.order);
+  }
+
+  // lấy giá trị đổ vào trong control
+  getDataControl(any) {
+
+    this.controls = this.getControls(this.dataForm);
+    this.form = this.toFormGroup(this.form, this.controls);
+    console.log({form: this.form});
+    //this.disabledField();
+
+    // setTimeout(() => {
+    //   this.selectMacDinh();
+    // }, 100);
+  }
+
+
+  //#endregion dynamic form
 }

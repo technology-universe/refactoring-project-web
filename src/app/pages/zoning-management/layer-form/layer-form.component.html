@@ -1,5 +1,5 @@
 <div class="card stretch-card zoning" [hidden]="isHidden">
-    <layer-form-create [marketId]="marketId" [passStageCode]="passStageCode" [modeView]="modeView"
+    <layer-form-create [passStageCode]="passStageCode" [modeView]="modeView"
         (onClose)="closeCreateComponent()" (choseLocationIndCltCre)="choseLocation()"></layer-form-create>
     <detail-layer-form (onClose)="closeDetailComponent()" (choseLocationIndCltDet)="choseLocation()">
     </detail-layer-form>
@@ -63,10 +63,10 @@
                                                 <span class="mdi mdi-eye text-success"></span>
                                             </button>
                                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
-                                                (click)="openCreateComponent('edit', item.id)"><span
+                                                (click)="openCreateComponent('edit', item)"><span
                                                     class="mdi mdi-pencil text-primary"></span></button>
                                             <button class="btn btn-action" title="{{'global_delete' | translate}}"
-                                                (click)="delete(item.id)"><span
+                                                (click)="delete(item)"><span
                                                     class="mdi mdi-delete text-danger"></span></button>
                                         </td>
                                     </tr>

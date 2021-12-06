@@ -34,10 +34,13 @@ export class LayerFormDetailDetailComponent implements OnInit {
   listRight: any[] = [];
   _notShowingFields: string[] = PopupConfig.notShowingFields;
   _showDetailPlanning: any[] = PopupConfig.showPlanning;
+  layerCode: any;
 
-  title: string;
+  titleDetail: string;
   titleDelete: string;
+  titleUpdate: string;
   subTitleDelete: string;
+  notifyDeteleSuccess: string;
   modalType: string;
   listCareer: string;
 
@@ -60,6 +63,12 @@ export class LayerFormDetailDetailComponent implements OnInit {
     this.isHidden = false;
     this.planningDetailId = data.planningDetailId;
     this.service = data.service;
+    this.titleDetail = data.titleDetail;
+    this.titleUpdate = data.titleUpdate;
+    this.subTitleDelete = data.subTitleDelete;
+    this.layerFields = data.layerFields;
+    this.notifyDeteleSuccess = data.notifyDeteleSuccess;
+    this.separateFields();
     this.getDetail(this.planningDetailId);
   }
 
@@ -75,6 +84,18 @@ export class LayerFormDetailDetailComponent implements OnInit {
         if (result.code == 0) {
           this.planningDetailList = result.data;
           console.log({ planningDetailList: this.planningDetailList });
+          for (const [key, value] of Object.entries(this.planningDetailList)) {
+            for (let field of this.listLeft) {
+                if (key.toLowerCase() == field.code.toLowerCase()) {
+                    field.value = value;
+                }
+            }
+            for (let field of this.listRight) {
+                if (key.toLowerCase() == field.code.toLowerCase()) {
+                    field.value = value;
+                }
+            }
+        }
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -99,8 +120,8 @@ export class LayerFormDetailDetailComponent implements OnInit {
   }
 
   delete() {
-    this.title = "zoning-management-market-det-confirmdelete_title";
-    this.subTitleDelete = "zoning-management-market-det-confirmdelete_subtitle";
+    // this.title = "zoning-management-market-det-confirmdelete_title";
+    // this.subTitleDelete = "zoning-management-market-det-confirmdelete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open();
   }
@@ -154,6 +175,7 @@ export class LayerFormDetailDetailComponent implements OnInit {
       this.listRight.push(this.layerFields[i]);
     }
 
+    console.log({listLeft: this.listLeft, listRight: this.listRight});
   }
 
   checkNotShowingField(field: string) {
