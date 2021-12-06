@@ -159,7 +159,7 @@ export class CategoryService {
       category: ""
     },{
       id: 7,
-      name: "Phòng ban",
+      name: "Phòng ban, đơn vị trực thuộc",
       url: "category/shared",
       category: ""
     },{

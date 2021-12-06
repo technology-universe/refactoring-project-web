@@ -232,7 +232,7 @@ export class AttachedFileTypeComponent implements OnInit {
                 let data = {
                     'code': lgsp.MaLoaiHoSoDinhKem.toString(),
                     'name': lgsp.TenLoaiHoSoDinhKem.toString(),
-                    'admstrProcedCode': listItem.admstrProcedCode,
+                    'admstrProcedCode': listItem.admstrProcedCode.toString(),
                     'lgspId': lgsp.MaLoaiHoSoDinhKem.toString(),
                     'syncStatus': '1',
                     'syncDate': formatDate(new Date(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
@@ -287,19 +287,19 @@ export class AttachedFileTypeComponent implements OnInit {
         }
         if (this.createCheck > 0) {
             if (createMes == 0) {
-                this.toast.success(this.translate.instant("category-admstrproced-sector-create-success"));
+                this.toast.success(this.translate.instant("create-success"));
             }
             else {
-                this.toast.error(this.translate.instant("category-admstrproced-sector-create-failed"));
+                this.toast.error(this.translate.instant("create-failed"));
             }
         }
 
         if (this.updateCheck > 0) {
             if (updateMes == 0 && this.updateCount > 0) {
-                this.toast.success(this.translate.instant("category-admstrproced-sector-update-success"));
+                this.toast.success(this.translate.instant("update-success"));
             }
             else {
-                this.toast.error(this.translate.instant("category-admstrproced-sector-update-failed"))
+                this.toast.error(this.translate.instant("update-failed"))
             }
         }
 

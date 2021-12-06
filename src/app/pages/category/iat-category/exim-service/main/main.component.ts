@@ -168,7 +168,7 @@ export class MainComponent implements OnInit {
         let children = [];
         this.treeService.findChildrenNode(node.node, node.node, children);
         if (children.length > 0) {
-            return this.toast.error(this.translate.instant('category-error-delete'))
+            return this.toast.error(this.translate.instant('category-exim-service-delete-invalid'))
         }
         else {
             this.title = "category-exim-service-confirmdelete_title";
