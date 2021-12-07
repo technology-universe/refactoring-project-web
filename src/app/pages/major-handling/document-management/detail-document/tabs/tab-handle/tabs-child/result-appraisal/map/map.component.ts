@@ -44,7 +44,6 @@ export class MapAppraisalComponent implements AfterViewInit {
   get coord(): any { return this._coord }
   set coord(coord) {
     if (coord != null) {
-      // debugger
       let shape = {
         type: "Point",
         coordinates: coord
@@ -59,7 +58,6 @@ export class MapAppraisalComponent implements AfterViewInit {
   get isEdit(): any { return this._isEdit }
   set isEdit(data) {
     if (data != null) {
-      // debugger
       this.isEditing = data;
     }
   }
@@ -82,7 +80,7 @@ export class MapAppraisalComponent implements AfterViewInit {
     this.mapService.addAllMapWidgets();
     this._map = this.mapService.map;
     this._view = this.mapService.mapView;
-    //this._basemapImage = this.mapService.initDistrictBasemapImage();
+    this._basemapImage = this.mapService.initDistrictBasemapImage();
 
 
     this.mapService.onClickGetCoord(coord => {

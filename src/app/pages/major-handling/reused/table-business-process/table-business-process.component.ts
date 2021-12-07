@@ -63,6 +63,7 @@ export class TableBusinessProcessComponent implements OnInit {
 
   }
   checkUrl() {
+    // debugger
     let url = this.routerService.parseUrl(this.routerService.url);
     url.queryParams = {};
     let arrData = url.toString();
@@ -226,7 +227,7 @@ export class TableBusinessProcessComponent implements OnInit {
   }
   detail(id) {
     // console.log(this.pageDetail);
-    this.routerService.navigate([`major-handling/${this.pageDetail}`, id], { queryParams: {} });
+    this.routerService.navigate([`major-handling/${this.pageDetail}`, id,'general-information'], { queryParams: {} });
   }
   unassigned() {
     this.page = 1;

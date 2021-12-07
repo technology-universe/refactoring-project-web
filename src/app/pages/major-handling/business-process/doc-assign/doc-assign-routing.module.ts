@@ -6,7 +6,7 @@ import { DocAssignComponent } from './doc-assign.component';
 
 const routes: Routes = [
   { path: '', canActivate: [AuthGuard], component: DocAssignComponent },
-  { path: ':id', canActivate: [AuthGuard], component: DetailDocumentComponent},
+  { path: ':id/:id2', canActivate: [AuthGuard], component: DetailDocumentComponent},
 
 ];
 

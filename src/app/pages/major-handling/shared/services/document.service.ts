@@ -349,11 +349,15 @@ export class DocumentService {
   }
   upLoadLicense(data) {
     const headers = new HttpHeaders({
+      'accept': 'application/json',
       'Content-Type': 'application/json',
+      // 'Content-Type': 'multipart/form-data',
       'Authorization': 'Bearer ' + this.token,
     });
     const url = `${this.reportAPI}${Constant.UPLOAD_LICENSE}`
-    return this.http.post(url,data, { headers: headers });
+    // const formData = new FormData();
+    // formData.append('File', data);
+    return this.http.post(url, data, { headers: headers });
   }
   getStatisticId(data) {
     const headers = new HttpHeaders({

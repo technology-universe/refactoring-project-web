@@ -18,6 +18,7 @@ import { InfoGeneralComponent } from './tabs/info-general/info-general.component
 })
 export class DetailDocumentComponent implements OnInit {
   activeTab: string;
+  baseUrl: string;
   selectedDocumentId: string;
   documentDetail: docDetail;
   admstrProcedSectorId: string;
@@ -54,7 +55,9 @@ export class DetailDocumentComponent implements OnInit {
     this.activatedRoute.params.subscribe(params => {
 
       this.selectedDocumentId = params.id;
-      console.log(params)
+      this.activeTab = params.id2;
+
+      // console.log(params)
     })
   }
 
@@ -67,19 +70,17 @@ export class DetailDocumentComponent implements OnInit {
   ngAfterViewInit(): void {
     if (!this.activeTab) {
       this.activeTab = "general-information";
-      let url = this.routerService.url;
-      let urlNew = url.replace(this.selectedDocumentId,"");
-      this.location.replaceState(urlNew + this.activeTab + `/${this.selectedDocumentId}`);
+      // let url = this.routerService.url;
+      // let urlNew = url.replace(this.selectedDocumentId,"");
+      // this.location.replaceState(urlNew + this.activeTab + `/${this.selectedDocumentId}`);
     }
-    this.tabset.select(this.activeTab); 
+    this.tabset.select(this.activeTab);
   }
   changeTab($event) {
     // debugger
     this.activeTab = $event.nextId;
-    let url = this.routerService.url;
-    let urlNew = url.replace(this.selectedDocumentId,"");
-    this.location.replaceState(urlNew + this.activeTab + `/${this.selectedDocumentId}`);
-    // this.location.replaceState("major-handling/document-management/" + this.activeTab + `/${this.selectedDocumentId}`);
+    this.routerService.navigate([this.baseUrl, this.selectedDocumentId, this.activeTab],{queryParams: {}});
+
 
   }
   saveAssign(data) {
@@ -294,15 +295,19 @@ export class DetailDocumentComponent implements OnInit {
     this.ViewGraphModal.open(this.data)
   }
   checkUrl() {
-    // debugger
-    let url = this.routerService.url;
-    // console.log(url)
 
-    url = url.replace('/major-handling/', "");
+    // let url = this.routerService.url;
+    let url = this.routerService.parseUrl(this.routerService.url);
+    url.queryParams = {};
+    let arrData = url.toString();
+
+    // let arr = arrData.replace('/major-handling/', "");
     // url = url.replace('/', "_");
 
-    let arr = url.split('/');
-    if (arr[0] == 'document-management') {
+    let arr = arrData.split('/');
+    this.baseUrl = `/${arr[1]}/${arr[2]}`
+
+    if (arr[2] == 'document-management') {
       this.showTab = false;
     }
     else {
