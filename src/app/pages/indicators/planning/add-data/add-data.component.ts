@@ -30,7 +30,6 @@ export class AddDataComponent implements OnInit {
     planId: string;
     planDetail: PlanModel;
     timeId: string;
-    planForecastId: string;
 
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
@@ -174,13 +173,13 @@ export class AddDataComponent implements OnInit {
                 this.planDetail = result.data;
 
                 // PlanForecast
-                const result2 = <ApiReturnModel>await this.planForecastService.search("", "" , "", this.planId).toPromise();
+                /* const result2 = <ApiReturnModel>await this.planForecastService.search("", "" , "", this.planId).toPromise();
                 if(result2.code == 0) {
                     let planForecastModels: PlanForecastModel[] = result2.data;
                     if(planForecastModels.length > 0) {
                         this.planForecastId = planForecastModels[planForecastModels.length - 1].id;
                     }
-                }
+                } */
 
                 if(this.planDetail.report.reportType == "1") {
                     this.scrollHeight = (window.innerHeight - 350).toString() + "px";
@@ -351,7 +350,7 @@ export class AddDataComponent implements OnInit {
                 "planId": this.planDetail.id,
                 "targetId": valueTarget.id,
                 "timeId": this.isCreatePage ? this.actionFormGroup.value["timeId"] : this.timeId,
-                "planForecastId": this.planForecastId,
+                "planForecastId": this.planDetail.forecastId,
 
                 "amountUnitId": amountUnitId,
                 "valueUnitId": valueUnitId,

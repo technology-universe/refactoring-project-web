@@ -40,10 +40,11 @@ export class PlanService {
         return this.http.get(url, {headers: headers});
     }
 
-    search(sortBy: string, sortOrder: string, searchKey: string, reportId: string, year: string) {
+    search(sortBy: string, sortOrder: string, searchKey: string, type: string, reportId: string, year: string) {
         const url = this.apiUrl.concat(Constant.INDICATOR_PLAN_SEARCH).replace("{sortBy}", sortBy)
                                                         .replace("{sortOrder}", sortOrder)
                                                         .replace("{searchKey}", searchKey)
+                                                        .replace("{type}", type)
                                                         .replace("{reportId}", reportId)
                                                         .replace("{year}", year)
         const headers = new HttpHeaders({

@@ -9,14 +9,22 @@
           <table class="table table-hover MainTable">
             <thead>
               <tr>
-                <th style="padding-left: 0.8rem;">{{'indicator-plan-forecast' | translate}}</th>
+                <!-- <th style="padding-left: 0.8rem;">{{'indicator-plan-forecast' | translate}}</th> -->
+				<th class="text-center">Quý 1</th>
+				<th class="text-center">Quý 2</th>
+				<th class="text-center">Quý 3</th>
+				<th class="text-center">Quý 4</th>
                 <th class="text-center">{{'indicator-plan-unit_label' | translate}}</th>
                 <th class="text-center">{{'global_last-updated' | translate}}</th>
               </tr>
             </thead>
             <tbody>
               <tr *ngFor="let planForecastModel of planForecastModels | slice: (page-1) * pageSize : page * pageSize">
-                <td style="padding-left: 0.8rem;">{{planForecastModel.value}}</td>
+                <!-- <td style="padding-left: 0.8rem;">{{planForecastModel.value}}</td> -->
+				<td class="text-center">{{planForecastModel.q1}}</td>
+				<td class="text-center">{{planForecastModel.q2}}</td>
+				<td class="text-center">{{planForecastModel.q3}}</td>
+				<td class="text-center">{{planForecastModel.q4}}</td>
                 <td class="text-center">{{planForecastModel.unit ? planForecastModel.unit.name : ""}}</td>
                 <td class="text-center">{{planForecastModel.createdAt}}</td>
               </tr>

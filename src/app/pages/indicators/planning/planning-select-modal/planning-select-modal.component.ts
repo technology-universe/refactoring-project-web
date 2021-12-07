@@ -89,7 +89,7 @@ export class PlanningSelectModalComponent implements OnInit {
 
   loadAll_all() {
     try {
-      this.service.search(this.sortBy, this.sortOrder, this.searchKey, "", "").subscribe(rs => {
+      this.service.search(this.sortBy, this.sortOrder, this.searchKey, "", "", "").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           // Loại bỏ Plan hiện tại ra khỏi danh sách chọn
@@ -113,7 +113,7 @@ export class PlanningSelectModalComponent implements OnInit {
 
   loadData_byYear() {
     try {
-      this.service.search(this.sortBy, this.sortOrder, this.searchKey, "", this.year).subscribe(rs => {
+      this.service.search(this.sortBy, this.sortOrder, this.searchKey, "", "", this.year).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           // Loại bỏ Plan hiện tại ra khỏi danh sách chọn

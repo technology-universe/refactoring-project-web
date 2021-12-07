@@ -39,8 +39,7 @@ export class ValueTargetComponent implements OnInit {
     times: TimeModel[] = [];
     planDetail: PlanModel;
     timeDetail: TimeModel;
-    planForecastId: string;
-    
+        
     actionFormGroup: FormGroup;
 
     treeNodes: TreeNode[] = [];
@@ -154,7 +153,7 @@ export class ValueTargetComponent implements OnInit {
 	}
 
 	async getPlanDetail() {
-		const resultPlanModel = <ApiReturnModel>await this.planService.search("", "", "", this.reportId.value.toString(), this.year.value.toString()).toPromise();
+		const resultPlanModel = <ApiReturnModel>await this.planService.search("", "", "", "", this.reportId.value.toString(), this.year.value.toString()).toPromise();
 		if (resultPlanModel.code == 0) {
 			if(resultPlanModel.data.length > 0) {
 				this.planDetail = resultPlanModel.data[0];
@@ -399,7 +398,7 @@ export class ValueTargetComponent implements OnInit {
                 "planId": this.planDetail.id,
                 "targetId": valueTarget.id,
                 "timeId": this.timeDetail.id,
-                "planForecastId": this.planForecastId,
+                "planForecastId": this.planDetail.forecastId,
 
                 "amountUnitId": amountUnitId,
                 "valueUnitId": valueUnitId,

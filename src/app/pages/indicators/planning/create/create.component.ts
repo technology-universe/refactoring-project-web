@@ -92,6 +92,7 @@ export class CreateComponent implements OnInit {
     ngOnInit() {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
+            type: new FormControl("2", [Validators.required]),
             name: new FormControl('', [Validators.required]),
             reportId: new FormControl('', [Validators.required]),
             year: new FormControl('', [Validators.required]),
@@ -164,7 +165,6 @@ export class CreateComponent implements OnInit {
 
     search($event) {
         this.searchKey = $event['search_string'];
-        //this.searchKey = decodeURIComponent($event['search_string']);
         this.loadNodes(false);
     }
 
@@ -278,11 +278,12 @@ export class CreateComponent implements OnInit {
 
                 this.actionFormGroup.setValue({
                     "id": this.planDetail.id,
+                    "type": this.planDetail.type,
                     "name": this.planDetail.name,
                     "reportId": this.planDetail.reportId,
                     "year": this.planDetail.year,
                     "origin": this.planDetail.origin,
-                    "forecast": this.planDetail.forecast ? this.planDetail.forecast.value : null,
+                    "forecast": this.planDetail.forecast && this.planDetail.forecast.value ? this.planDetail.forecast.value : null,
                     "forecastUnitId": this.planDetail.forecast && this.planDetail.forecast.unit ? this.planDetail.forecast.unit.id : null,
                     "growthRate": this.planDetail.growthRate ? this.planDetail.growthRate : null,
                     "growthRateUnitId": this.planDetail.growthRateUnitId ? this.planDetail.growthRateUnitId : null
@@ -312,6 +313,7 @@ export class CreateComponent implements OnInit {
 
         const form = this.actionFormGroup.value;
         let data = form as PlanModel;
+        data.type = "2";
         data.name = data.name.trim().replace(/ +(?= )/g,'');
         data.forecast = undefined;
         data.forecastId = undefined;
@@ -342,6 +344,7 @@ export class CreateComponent implements OnInit {
                 let r = this.reports.find(x => x.reportId == data.reportId);
 
                 const reqObjectData = {
+                    "type": data.type,
                     "name": data.name,
                     "reportId": data.reportId,
                     "year": data.year.toString(),
