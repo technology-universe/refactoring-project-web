@@ -43,6 +43,10 @@ export class PlanningForecastComponent implements OnInit {
 	isShowMenu: boolean;
 	@ViewChild('planningDropDownMenu') planningDropDownMenu: ElementRef;
 
+	fromToYear = [];
+	fromToYearSel: number;
+	type: string;
+
 	constructor(private service: PlanService
 		, private yearService: YearService
 
@@ -55,11 +59,15 @@ export class PlanningForecastComponent implements OnInit {
 	ngOnInit() {
 		this.isShowMenu = false;
 
-		this.year = (new Date()).getFullYear().toString();
+		//this.year = (new Date()).getFullYear().toString();
+		this.year = '0';
 		this.sortBy = "name";
 		this.sortOrder = "asc";
 
-		this.loadYear();	
+		this.type = "1";
+
+		this.loadFromToyear();
+		//this.loadYear();	
 	}
 
 	showMenu() {
@@ -71,22 +79,43 @@ export class PlanningForecastComponent implements OnInit {
 		this.isShowMenu = !this.isShowMenu;
     }
 
-	async loadYear(){
-		try{
-			const result = <ApiReturnModel>await this.yearService.search("", "desc", "").toPromise();
-			if (result.code == 0) {
-				this.years = result.data.filter(x => x.show == '1');
+	async loadFromToyear() {
+		const result = <ApiReturnModel>await this.service.search("year", "desc", this.searchKey, "1", "", "").toPromise();
+		for(let i = 0; i < result.data.length; ++i) {
+			let plan = result.data[i];
+			let newItem = { "id": i, "fromYear": plan.fromYear, "toYear": plan.toYear };
 
-				let currentYearString = (new Date()).getFullYear().toString();
-				let currentYearModel: YearModel = this.years.find(x => x.year == currentYearString)
-				this.year = currentYearModel ? currentYearModel.year : '0';
-
-				this.loadData(true);
-			} else {
-				this.toast.error(result.message);
+			let check = this.fromToYear.find(x => x.fromYear == newItem.fromYear && x.toYear == newItem.toYear)
+			if(!check) {
+				this.fromToYear.push(newItem);
 			}
-		} catch (error) {
+		}
 
+		if(this.fromToYear.length > 0) {
+			this.fromToYearSel = this.fromToYear[0].id;
+			this.createYear();
+			this.loadData(true);
+		}
+	}
+
+	async changeFormToYear() {
+		this.type = "1";
+		this.year = "0";
+		await this.createYear();
+		await this.loadData(true);
+	}
+
+	async createYear() {
+		this.years = [];
+		let sel = this.fromToYear.find(x => x.id == this.fromToYearSel);
+		for(let i = sel.fromYear; i < sel.toYear; ++i) {
+			let yearModel: YearModel =
+			{
+				"id": i,
+				"year": i,
+				"show": "1",
+			};
+			this.years.push(yearModel);
 		}
 	}
 
@@ -96,7 +125,16 @@ export class PlanningForecastComponent implements OnInit {
 		}
 		
 		try {
-			const result = <ApiReturnModel>await this.service.search(this.sortBy, this.sortOrder, this.searchKey, "", (!this.year || this.year == "0") ? "" : this.year).toPromise();
+			let year = (!this.year || this.year == "0") ? "" : this.year;
+
+			if(year == "") {
+				this.type = "1";
+				year = this.fromToYear.find(x => x.id == this.fromToYearSel).fromYear;
+			} else {
+				this.type = "2";
+			}
+
+			const result = <ApiReturnModel>await this.service.search(this.sortBy, this.sortOrder, this.searchKey, this.type, "", year).toPromise();
 			if (result.code == 0) {
 				this.plans = result.data;
 			} else {

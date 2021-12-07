@@ -42,9 +42,8 @@ export class CreateComponent implements OnInit {
 
     titleAdmstrProcedSector = 'category-legal-document-admstr-proced-sector-select'
     titleLegalDocType = 'category-legal-document-legal-doc-type-select'
-    //titlePromugateAgency = 'category-legal-document-promulgate-agency-select'
     titleDocumentScope = 'category-legal-document-scope-select'
-    titleDocFormType = 'category-legal-document-form-type-select'
+    //titleDocFormType = 'category-legal-document-form-type-select'
     selectedLegalDocType: any = ""
     selectedPromulgateAgency: any = ""
     selectedAdmstrProcedSector: any
@@ -55,6 +54,9 @@ export class CreateComponent implements OnInit {
     listDocumentScope: ObjTypeModel[] = []
     listDocFormTypes: ObjTypeModel[] = []
     // 
+    listJoinAdmstrProcedSector: any
+    listAdmstrProcedSector: any
+    listMission: any
 
     constructor(public authService: AuthService, public service: LegalDocService, public toast: ToastrService
         , private routerService: Router
@@ -79,7 +81,8 @@ export class CreateComponent implements OnInit {
         this.getLegalDocTypes()
         this.getPromugateAgencys()
         this.getDocumentScopeList()
-        this.getDocumentFormTypeList()
+        this.getAdmstrProcedSectors()
+        //this.getDocumentFormTypeList()
         this.checkUrl();
         if (!this.isCreatePage && this._id) {
             this.loadData();
@@ -88,8 +91,7 @@ export class CreateComponent implements OnInit {
             this.defaultEffect = true
             this.titleAdmstrProcedSector = 'category-legal-document-admstr-proced-sector-select'
             this.titleLegalDocType = 'category-legal-document-legal-doc-type-select'
-            //this.titlePromugateAgency = 'category-legal-document-promulgate-agency-select'
-            this.titleDocFormType = 'category-legal-document-form-type-select'
+            //this.titleDocFormType = 'category-legal-document-form-type-select'
         }
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
@@ -98,7 +100,7 @@ export class CreateComponent implements OnInit {
             legalDocType: new FormControl('', [Validators.required]),
             promulgateAgency: new FormControl('', [Validators.required]),
             promulgateDate: new FormControl('', [Validators.required]),
-            effectDate: new FormControl('', [Validators.required]),
+            effectDate: new FormControl(''),
             effect: new FormControl(this.defaultEffect, [Validators.required]),
             attachedFile: new FormControl({value: '', disabled: true}),
             note: new FormControl('')
@@ -169,7 +171,7 @@ export class CreateComponent implements OnInit {
                         "promulgateAgency": this._detail.promulgateAgency.code,
                         "promulgateDate": this.formatDate(this._detail.promulgateDate),
                         "legalDocType": this._detail.legalDocType.code,
-                        "effectDate": this.formatDate(this._detail.effectDate),
+                        "effectDate": this._detail.effectDate ? this.formatDate(this._detail.effectDate) : null,
                         "effect": (this._detail.effect == "1") ? true : false,
                         "attachedFile": this._detail.attachedFile ? this._detail.attachedFile : "",
                         "note": this._detail.note ? this._detail.note : "",
@@ -181,7 +183,7 @@ export class CreateComponent implements OnInit {
                     else {
                         this.titleAdmstrProcedSector = this._detail.kindMission.name
                     }
-                    this.titleDocFormType = this._detail.docFormType.name
+                    //this.titleDocFormType = this._detail.docFormType.name
                     //this.titleLegalDocType = this._detail.legalDocType.name
                     //this.titlePromugateAgency = this._detail.promulgateAgency.name
                 } else {
@@ -228,9 +230,9 @@ export class CreateComponent implements OnInit {
                         // id: this.selectedLegalDocType.id
                         id: legalDocType.id
                     },
-                    "docFormType": {
-                        code: this.selectedDocFormType.data.code
-                    },
+                    // "docFormType": {
+                    //     code: this.selectedDocFormType.data.code
+                    // },
                     "attachedFile": data.attachedFile ? Basic.trimAndRemoveDoubleSpace(data.attachedFile) : null,
                     "effect": form.effect == true ? '1' : '0',
                     "note": data.note ? Basic.trimAndRemoveDoubleSpace(data.note) : null,
@@ -257,7 +259,6 @@ export class CreateComponent implements OnInit {
                     "code": data.code ? Basic.trimAndRemoveDoubleSpace(data.code) : null,
                     "abstract": data.abstract ? Basic.trimAndRemoveDoubleSpace(data.abstract) : null,
                     "promulgateAgency": {
-                        // id: this.selectedPromulgateAgency ? this.selectedPromulgateAgency.id : null
                         id: agency.id ? agency.id : null
                     },
                     "promulgateDate": data.promulgateDate ? data.promulgateDate : null,
@@ -272,12 +273,11 @@ export class CreateComponent implements OnInit {
                         id: (this.selectedAdmstrProcedSector && this.selectedDocumentScope.data.code == "ADMSTRPROCED") ? this.selectedAdmstrProcedSector.id : null
                     },
                     "legalDocType": {
-                        // id: this.selectedLegalDocType ? this.selectedLegalDocType.id : null
                         id: legalDocType ? legalDocType.id : null
                     },
-                    "docFormType": {
-                        code: this.selectedDocFormType ? this.selectedDocFormType.data.code : null
-                    },
+                    // "docFormType": {
+                    //     code: this.selectedDocFormType ? this.selectedDocFormType.data.code : null
+                    // },
                     "attachedFile": data.attachedFile ? Basic.trimAndRemoveDoubleSpace(data.attachedFile) : null,
                     "effect": form.effect == true ? '1' : '0',
                     "note": data.note ? Basic.trimAndRemoveDoubleSpace(data.note) : null,
@@ -321,7 +321,26 @@ export class CreateComponent implements OnInit {
             this.admstrProcedSectorSvc.getAdmstrProcedSector("name", "asc", "").subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.listAdmstrProcedSectors = result.data;
+                    this.listAdmstrProcedSector = result.data;
+                    this.getMissionList()
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+    
+    getMissionList() {
+        try {
+            this.service.objType_list_by_objClass("KindMission").subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.listMission = result.data;
+                    this.listJoinAdmstrProcedSector = [ ...this.listAdmstrProcedSector, ...this.listMission];
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
@@ -373,23 +392,6 @@ export class CreateComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listDocFormTypes = result.data;
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
-    }
-
-    getMissionList() {
-        try {
-            this.service.objType_list_by_objClass("KindMission").subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listAdmstrProcedSectors = result.data;
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
