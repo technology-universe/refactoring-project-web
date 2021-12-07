@@ -18,27 +18,76 @@
     <div class="card-body">
         <div class="detail-page">
             <br>
-            <!-- <form *ngIf="actionFormGroupControl" class="form" [formGroup]='actionFormGroup'>
-                <div class="row">
+            <form *ngIf="controls" class="form" [formGroup]="form">
+                <div class="row" *ngFor="let control of controls">
                     <div class="col-lg-6 col-md-12">
+                        <div class="row" *ngIf="control.controlType === 'string'">
+                            <div class="input-group input-group-sm mb-1" style="align-items: center;">
+                                <div class="col-form-label font-weight-bold fixprepend" style="width: 185px">
+                                    <span class="prependwidth">{{control.label}}
+                                    </span>
+                                </div>
+                                <input type="{{control.type}}" [formControlName]="control.key" [id]="control.key"
+                                    class="form-control form-control-lg" style="color: blue;">
+                            </div>
+                        </div>
 
-                    </div>
-
-                    <div class="col-lg-6 col-md-12">
-
-
-                    </div>
-
-                    <div class="col-12 text-right" style="padding-right: 50px">
-                        <button class="btn btn-success p-2" (click)="submit()"><span
-                                class="mdi mdi-content-save"></span> {{'global_submit' |
-                            translate}}</button>
-                        <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span>
-                            {{'global_cancel' | translate}}</button>
+                        <div class="row" *ngIf="control.controlType === 'int' || control.controlType === 'double'">
+                            <div class="input-group input-group-sm mb-1" style="align-items: center">
+                                <div class="col-form-label font-weight-bold fixprepend" style="width: 185px">
+                                    <span class="prependwidth">{{control.label}}
+                                    </span>
+                                </div>
+                                <input type="{{control.type}}" [formControlName]="control.key" [id]="control.key"
+                                    class="form-control" style="color: blue;">
+                            </div>
+                        </div>
+                        <div class="row" *ngIf="control.controlType === 'DateTime'">
+                            <div class="input-group input-group-sm mb-1" style="align-items: center;">
+                                <div class="col-form-label font-weight-bold fixprepend" style="width: 185px">
+                                    <span class="prependwidth">{{control.label}}
+                                    </span>
+                                </div>
+                                <input type="date" [formControlName]="control.key" [id]="control.key"
+                                    class="form-control" style="color: blue;">
+                            </div>
+                        </div>
+                        <div class="row" *ngIf="control.controlType === 'textarea'">
+                            <div class="input-group input-group-sm mb-1" style="align-items: center;">
+                                <div class="col-form-label font-weight-bold fixprepend" style="width: 185px">
+                                    <span class="prependwidth">{{control.label}}
+                                    </span>
+                                </div>
+                                <input type="{{control.type}}" [formControlName]="control.key" [id]="control.key"
+                                    class="form-control" style="color: blue;">
+                            </div>
+                        </div>
+                        <div class="row" *ngIf="control.controlType === 'select'">
+                            <div class="input-group input-group-sm mb-1" style="align-items: center;">
+                                <div class="col-form-label font-weight-bold fixprepend" style="width: 185px">
+                                    <span class="prependwidth">{{control.label}}
+                                    </span>
+                                </div>
+                                <select *ngIf="control.controlType === 'select'" [formControlName]="control.key"
+                                    [id]="control.key" class="form-control"
+                                    (change)="onChange($event,control.key,control)" style="color: blue;">
+                                    <option *ngFor="let option of control.options" [value]="option.key"
+                                        style="color: blue;">
+                                        {{option.label}}</option>
+                                </select>
+                            </div>
+                        </div>
                     </div>
 
                 </div>
-            </form> -->
+                <div class="col-12 text-right" style="padding-right: 50px">
+                    <button class="btn btn-success p-2" (click)="submit()"><span class="mdi mdi-content-save"></span>
+                        {{'global_submit' |
+                        translate}}</button>
+                    <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span>
+                        {{'global_cancel' | translate}}</button>
+                </div>
+            </form>
         </div>
     </div>
 </div>

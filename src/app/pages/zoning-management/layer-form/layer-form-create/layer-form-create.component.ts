@@ -17,6 +17,8 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { LayerFieldsModel } from '@shared/models/layerlist.model';
 import { ControlBase, ControlDescriptor } from '@app/pages/zoning-management/shared/utils/control-base';
 import * as moment from 'moment';
+import { PopupConfig } from '@app/pages/zoning-management/reused/popup-data/poup-data.config';
+import { Basic } from '@core/lib/basic';
 
 
 @Component({
@@ -59,6 +61,9 @@ export class LayerFormCreateComponent implements OnInit {
   submitted: boolean = false;
   liststageCodes: StageModel[] = []
   isDisabledButton: boolean = false;
+  _notShowingFields: string[] = PopupConfig.notShowingFields;
+  listLeft: any[] = [];
+  listRight: any[] = [];
 
   //#endregion
 
@@ -86,52 +91,8 @@ export class LayerFormCreateComponent implements OnInit {
   }
 
   //#region validate form group
-  get id() {
-    return this.actionFormGroup.get('id');
-  }
-
   get code() {
     return this.actionFormGroup.get('code');
-  }
-
-  get stageCode() {
-    return this.actionFormGroup.get('stageCode');
-  }
-
-  get attachedFile() {
-    return this.actionFormGroup.get('attachedFile');
-  }
-
-  get numOfEtlMark() {
-    return this.actionFormGroup.get('numOfEtlMark');
-  }
-
-  get numOfMarkCanPln() {
-    return this.actionFormGroup.get('numOfMarkCanPln');
-  }
-
-  get numOfUpgMark() {
-    return this.actionFormGroup.get('numOfUpgMark');
-  }
-
-  get numOfDslMark() {
-    return this.actionFormGroup.get('numOfDslMark');
-  }
-
-  get requiredArea() {
-    return this.actionFormGroup.get('requiredArea');
-  }
-
-  get costPlanning() {
-    return this.actionFormGroup.get('costPlanning');
-  }
-
-  get totalMarkPln() {
-    return this.actionFormGroup.get('totalMarkPln');
-  }
-
-  get isActive() {
-    return this.actionFormGroup.get('isActive');
   }
 
   get actionFormGroupControl() {
@@ -194,33 +155,36 @@ export class LayerFormCreateComponent implements OnInit {
     //   isActive: new FormControl(defautlActive),
     // });
 
-    this.actionFormGroup = this.formBuilder.group({
-      //numberOfTickets: ['', Validators.required],
-      //tickets: new FormArray([])
-    });
-
     // init dyamic form
+    this.dataForm = [];
     for (let i = 0; i < data.length; i++) {
       const object = {
-        $id: data[i].id,
-        name: data[i].name,
-        nameen: data[i].nameEn,
         type: data[i].dataType,
-        required: data[i].required,
+        isValidate: data[i].required,
         display: 'selected',
         selected: 'true',
         title: '',
         accept: data[i].allowShare,
-        controlTypeID: data[i].componentUI,
         parameters: '',
         objclasscode: data[i].objClassCode,
-        command: '',
         related: [],
         value: null,
         format: '',
         options: [],
         order: data[i].seqNum,
-        disabled: false
+        disabled: false,
+        allowShare: data[i].allowShare,
+        allowStatistic: data[i].allowStatistic,
+        code: data[i].code,
+        codeOnDb: data[i].codeOnDb,
+        componentUI: data[i].componentUI,
+        dataType: data[i].dataType,
+        id: data[i].id,
+        name: data[i].name,
+        nameEn: data[i].nameEn,
+        objClassCode: data[i].objClassCode,
+        required: data[i].required,
+        seqNum: data[i].seqNum
       };
 
       // thêm sự kiện lấy dữ liệu của combobox
@@ -235,63 +199,58 @@ export class LayerFormCreateComponent implements OnInit {
   }
 
   submit() {
-    const form = this.actionFormGroup.value;
-    let data = form;
-
-    const reqObjectData = {
-      'id': data.id ? data.id : null,
-      'code': data.code,
-      'stageCode': data.stageCode,
-      'attachedFile': data.attachedFile ? data.attachedFile : null,
-      'numOfEtlMark': data.numOfEtlMark ? data.numOfEtlMark : null,
-      'numOfDslMark': data.numOfDslMark ? data.numOfDslMark : null,
-      'numOfUpgMark': data.numOfUpgMark ? data.numOfUpgMark : null,
-      'numOfMarkCanPln': data.numOfMarkCanPln ? data.numOfMarkCanPln : null,
-      'totalMarkPln': data.totalMarkPln ? data.totalMarkPln.toString() : null,
-      'requiredArea': data.requiredArea ? data.requiredArea.toString() : null,
-      'costPlanning': data.costPlanning ? data.costPlanning.toString() : null,
-      'isActive': data.isActive ? '1' : '0',
-    }
-    if (data.id.toString() === '') {
-      // Tạo mới
-      try {
-        this.service.create(reqObjectData).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.toast.success(this.translate.instant("create-success"));
-
-            this.planningId = result.data.id;
-            this.modeView = "edit";
-            this.isDisabledButton = false;
-            // this.open();            
-          } else {
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.statusText);
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
-    } else {
-      // Cập nhật
-      try {
-        this.service.update(reqObjectData).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.toast.success(this.translate.instant("update-success"));
-
-            this.close();
-          } else {
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.statusText);
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
+    const reqObjectData: any = {};
+    for (const key in this.form.value) {
+      if (key === 'IsActive') {
+        reqObjectData[key] = this.form.value[key] ? 1 : 0;
+      } else if (key === 'Id') {
+        reqObjectData[key] = this.planningId;
+      } else {
+        reqObjectData[key] = this.form.value[key] ? this.form.value[key] : null;
       }
     }
+
+    console.log({reqObjectData: reqObjectData});
+    // if (data.id.toString() === '') {
+    //   // Tạo mới
+    //   try {
+    //     this.service.create(reqObjectData).subscribe(rs => {
+    //       let result = rs as ApiReturnModel;
+    //       if (result.code == 0) {
+    //         this.toast.success(this.translate.instant("create-success"));
+
+    //         this.planningId = result.data.id;
+    //         this.modeView = "edit";
+    //         this.isDisabledButton = false;
+    //         // this.open();            
+    //       } else {
+    //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    //       }
+    //     }, error => {
+    //       this.toast.error(error.statusText);
+    //     })
+    //   } catch (error) {
+    //     this.toast.error(error.statusText);
+    //   }
+    // } else {
+    //   // Cập nhật
+    //   try {
+    //     this.service.update(reqObjectData).subscribe(rs => {
+    //       let result = rs as ApiReturnModel;
+    //       if (result.code == 0) {
+    //         this.toast.success(this.translate.instant("update-success"));
+
+    //         this.close();
+    //       } else {
+    //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    //       }
+    //     }, error => {
+    //       this.toast.error(error.statusText);
+    //     })
+    //   } catch (error) {
+    //     this.toast.error(error.statusText);
+    //   }
+    // }
   }
   //#endregion
 
@@ -344,26 +303,26 @@ export class LayerFormCreateComponent implements OnInit {
 
   //#region market detail
   openPlanningDetail(type: string) {
-    if (!this.isShowMarketDetail) {
-      if (type == 'CHO_MOI') {
-        this._marketDetailComponent.numOfMarketDetail = this.actionFormGroup.controls.numOfEtlMark.value
-      }
-      else if (type == 'CHO_GIAITOA') {
-        this._marketDetailComponent.numOfMarketDetail = this.actionFormGroup.controls.numOfDslMark.value
-      }
-      else if (type == 'CHO_NANGCAP') {
-        this._marketDetailComponent.numOfMarketDetail = this.actionFormGroup.controls.numOfUpgMark.value
-      }
-      else if (type == 'CHO_RAKHOIQUYHOACH') {
-        this._marketDetailComponent.numOfMarketDetail = this.actionFormGroup.controls.numOfMarkCanPln.value
-      }
-      this.planningCode = this.planningDetail.code;
-      this._marketDetailComponent.marketCode = this.planningCode;
-      this._marketDetailComponent.typeMarket = type;
-      this._marketDetailComponent.open();
-      this.isShowMarketDetail = !this.isShowMarketDetail;
-    }
-    else this._marketDetailComponent.close();
+    // if (!this.isShowMarketDetail) {
+    //   if (type == 'CHO_MOI') {
+    //     this._marketDetailComponent.numOfMarketDetail = this.actionFormGroup.controls.numOfEtlMark.value
+    //   }
+    //   else if (type == 'CHO_GIAITOA') {
+    //     this._marketDetailComponent.numOfMarketDetail = this.actionFormGroup.controls.numOfDslMark.value
+    //   }
+    //   else if (type == 'CHO_NANGCAP') {
+    //     this._marketDetailComponent.numOfMarketDetail = this.actionFormGroup.controls.numOfUpgMark.value
+    //   }
+    //   else if (type == 'CHO_RAKHOIQUYHOACH') {
+    //     this._marketDetailComponent.numOfMarketDetail = this.actionFormGroup.controls.numOfMarkCanPln.value
+    //   }
+    //   this.planningCode = this.planningDetail.code;
+    //   this._marketDetailComponent.marketCode = this.planningCode;
+    //   this._marketDetailComponent.typeMarket = type;
+    //   this._marketDetailComponent.open();
+    //   this.isShowMarketDetail = !this.isShowMarketDetail;
+    // }
+    // else this._marketDetailComponent.close();
   }
 
   closeMarketDetail() {
@@ -374,6 +333,7 @@ export class LayerFormCreateComponent implements OnInit {
 
   //#region stage, file, target
   getStage() {
+    this.liststageCodes = [];
     try {
       this.stageService.getList('fromDate', 'desc', '').subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -471,20 +431,30 @@ export class LayerFormCreateComponent implements OnInit {
       const options = {
         ...descriptor,
         controlType: descriptor.type,
-        key: descriptor.name,
-        label: descriptor.title,
+        key: descriptor.code,
+        label: descriptor.name,
         value: descriptor.value,
-        required: descriptor.required,
+        isValidate: descriptor.isValidate,
         format: descriptor.format,
         changed: descriptor.changed,
         options: descriptor.options,
         related: descriptor.related,
-        command: descriptor.command,
         parameters: descriptor.parameters,
         order: descriptor.order,
         accept: descriptor.accept,
-        controlTypeID: descriptor.controlTypeID,
-        disabled: descriptor.disabled
+        disabled: descriptor.disabled,
+        allowShare: descriptor.allowShare,
+        allowStatistic: descriptor.allowStatistic,
+        code: descriptor.code,
+        codeOnDb: descriptor.codeOnDb,
+        componentUI: descriptor.componentUI,
+        dataType: descriptor.dataType,
+        id: descriptor.id,
+        name: descriptor.name,
+        nameEn: descriptor.nameEn,
+        objClassCode: descriptor.objClassCode,
+        required: descriptor.required,
+        seqNum: descriptor.seqNum
       };
       if (descriptor.type === 'datetime') {
         options.value = moment().format('YYYY-MM-DD');
@@ -500,12 +470,53 @@ export class LayerFormCreateComponent implements OnInit {
 
     this.controls = this.getControls(this.dataForm);
     this.form = this.toFormGroup(this.form, this.controls);
-    console.log({form: this.form});
+    console.log({ controls: this.controls, form: this.form });
+    this.separateField();
     //this.disabledField();
 
     // setTimeout(() => {
     //   this.selectMacDinh();
     // }, 100);
+  }
+
+  separateField() {
+    let numSeparate = (this.controls.length - this.controls.length % 2) / 2;
+    // remove field not show
+    for (let i = 0; i < this.controls.length; i++) {
+      if (!this.checkNotShowingField(this.controls[i].code)) {
+        this.controls.splice(i, 1);
+      }
+    }
+
+    for (let i = 0; i < numSeparate; i++) {
+      this.listLeft.push(this.controls[i]);
+    }
+    for (let i = numSeparate; i < this.controls.length; i++) {
+      this.listRight.push(this.controls[i]);
+    }
+
+    console.log({listLeft: this.listLeft, listRight: this.listRight});
+  }
+
+  checkNotShowingField(field: string) {
+    if (this._notShowingFields.includes(Basic.lowercaseFirstLetter(field))) return false;
+    else return true;
+  }
+
+  onChange($event, key, control) {
+    let item;
+    this.controls.forEach(element => {
+
+      if (element.key === key) {
+
+        element.value = $event.target.value;
+        item = element;
+      }
+    });
+
+    for (let index = 0; index < item.related.length; index++) {
+      // this.loadDuLieuCombobox(item.related[index].ten_thamso, control.value);
+    }
   }
 
 
