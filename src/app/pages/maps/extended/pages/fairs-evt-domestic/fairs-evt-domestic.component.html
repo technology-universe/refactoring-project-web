@@ -58,8 +58,8 @@
                                         <td *ngIf="!data.product" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td *ngIf="data.entParticipates && data.entParticipates.length > 0" class="text-left">
                                             <ng-container *ngFor="let ent of data.entParticipates; let i = index;">
-                                                <p *ngIf="i < 9" style="font-size: .7rem; margin-bottom: 0;">- {{ent.name}}</p>
-                                                <p title="{{'extended-management-goto_detail_to_view_all' | translate}}" *ngIf="i == 9" style="font-size: .7rem; margin-bottom: 0;">- {{ent.name}}...</p>
+                                                <p *ngIf="i < 10" style="font-size: .7rem; margin-bottom: 0;">- {{ent.name}}</p>
+                                                <p title="{{'extended-management-goto_detail_to_view_all' | translate}}" *ngIf="i == 10" style="font-size: .7rem; margin-bottom: 0;">- ...</p>
                                             </ng-container>
                                         </td>
                                         <td *ngIf="!data.entParticipates || (data.entParticipates && data.entParticipates.length == 0)" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
