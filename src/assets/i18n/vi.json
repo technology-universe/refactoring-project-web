@@ -684,6 +684,7 @@
     "extended-management-enterprise-title": "Doanh nghiệp/Cơ sở",
     "extended-management-enterprise-placeholder": "--- Doanh nghiệp/Cơ sở ---",
     "extended-management-time-inspection-placeholder": "--- Thời gian thanh tra kiểm tra ---",
+    "extended-management-cleaner_ent-placeholder": "--- Loại hình đánh giá ---",
     "extended-management-selection_recommend": "Vui lòng chọn Loại và Tên Doanh nghiệp/Cơ sở để xem thông tin",
     "extended-management-view_on_map-title": "Xem trực quan trên bản đồ",
     "extended-management-back_to_form-title": "Trở về trang nhập liệu",
@@ -1182,6 +1183,7 @@
     "category-legal-document-type_title": "Danh mục loại văn bản quy phạm pháp luật",
     "category-legal-document-type-id" : "Id loại văn bản quy phạm pháp luật",
     "category-legal-document-type-code" : "Mã",
+    "category-legal-document-type-name" : "Tên",
 
     "category-administrative-document-type_title": "Danh mục loại văn bản hành chính",
     "category-administrative-document-type-id" : "Id loại văn bản hành chính",
@@ -1544,6 +1546,7 @@
     "category-legal-document-attached-file-invalid-size": "Tệp tải lên không được quá 15MB",
     "category-legal-document-assign-admstr-proced": "Gán thủ tục hành chính",
     "category-legal-document-admstr-proced": "Thủ tục hành chính",
+    "category-legal-document-admstr-proced-select": "--- Chọn thủ tục hành chính ---",
     "category-legal-document-assign-update-success": "Cập nhật gán thủ tục hành chính thành công",
     "category-legal-document-scope": "Phạm vi văn bản",
     "category-legal-document-scope-select": "--- Chọn phạm vi văn bản ---",
