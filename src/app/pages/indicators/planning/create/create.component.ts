@@ -92,6 +92,7 @@ export class CreateComponent implements OnInit {
     ngOnInit() {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
+            type: new FormControl("2", [Validators.required]),
             name: new FormControl('', [Validators.required]),
             reportId: new FormControl('', [Validators.required]),
             year: new FormControl('', [Validators.required]),
@@ -278,6 +279,7 @@ export class CreateComponent implements OnInit {
 
                 this.actionFormGroup.setValue({
                     "id": this.planDetail.id,
+                    "type": this.planDetail.type,
                     "name": this.planDetail.name,
                     "reportId": this.planDetail.reportId,
                     "year": this.planDetail.year,
@@ -312,6 +314,7 @@ export class CreateComponent implements OnInit {
 
         const form = this.actionFormGroup.value;
         let data = form as PlanModel;
+        data.type = "2";
         data.name = data.name.trim().replace(/ +(?= )/g,'');
         data.forecast = undefined;
         data.forecastId = undefined;
@@ -342,6 +345,7 @@ export class CreateComponent implements OnInit {
                 let r = this.reports.find(x => x.reportId == data.reportId);
 
                 const reqObjectData = {
+                    "type": data.type,
                     "name": data.name,
                     "reportId": data.reportId,
                     "year": data.year.toString(),

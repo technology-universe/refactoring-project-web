@@ -89,7 +89,7 @@ export class PlanningComponent implements OnInit {
 		}
 		
 		try {
-			const result = <ApiReturnModel>await this.service.search(this.sortBy, this.sortOrder, this.searchKey, "", (!this.year || this.year == "0") ? "" : this.year).toPromise();
+			const result = <ApiReturnModel>await this.service.search(this.sortBy, this.sortOrder, this.searchKey, "", "", (!this.year || this.year == "0") ? "" : this.year).toPromise();
 			if (result.code == 0) {
 				this.plans = result.data;
 			} else {

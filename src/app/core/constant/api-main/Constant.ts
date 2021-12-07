@@ -461,7 +461,7 @@ export const Constant = {
 
     INDICATOR_PLAN_LIST: 'IndicatorPlan',
     INDICATOR_PLAN_DETAIL: 'IndicatorPlan/{id}',
-    INDICATOR_PLAN_SEARCH: "IndicatorPlan?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&year={year}&reportId={reportId}",
+    INDICATOR_PLAN_SEARCH: "IndicatorPlan?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&type={type}&&year={year}&reportId={reportId}",
     INDICATOR_PLAN_CREATE: 'IndicatorPlan',
     INDICATOR_PLAN_UPDATE: 'IndicatorPlan/{id}',
     INDICATOR_PLAN_DELETE: "IndicatorPlan/{id}",

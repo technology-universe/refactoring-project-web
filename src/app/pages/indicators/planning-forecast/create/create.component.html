@@ -89,7 +89,7 @@
                             </div>
                         </div>
 
-                        <div class="row">
+                        <div *ngIf="type == '2'" class="row">
                             <label for="year" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">{{'indicator-plan-year' | translate}}: <span style="color: red;">*</span></label>
                             <div class="col-lg-3 col-md-3">
                                 <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" formControlName="year">
@@ -108,14 +108,24 @@
                             </div>
                             </ng-container>
                         </div>
-                    </div>
-                    
-                    <div class="{{planDetail && planDetail.report.reportType == '2' ? 'pl-5 pr-0' : 'pl-5 pr-5'}}" *ngIf="planId">
-                        <div class="row mb-3">
-                            
+
+                        <div *ngIf="type == '1'" class="row">
+                            <label for="year" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Giai đoạn từ năm: <span style="color: red;">*</span></label>
+                            <div class="col-lg-3 col-md-3">
+                                <input type="text" OnlyNumber="true" class="form-control" formControlName="fromYear">
+
+
+                            </div>
+
+                            <div class="col-lg-1 col-md-1"></div>
+
+                            <label for="origin" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2">Đến năm: <span style="color: red;">*</span></label>
+                            <div class="col-lg-3 col-md-3">
+                                <input type="text" OnlyNumber="true" class="form-control" formControlName="toYear">
+                            </div>
                         </div>
                     </div>
-
+                    
                     <div class="pl-5 pr-5">
                         <div class="row mb-3" style="margin-top: 0px !important; margin-bottom: 0px !important;">
                             <p class="col-form-p col-lg-2 col-md-3 font-weight-bold pt-2"></p>

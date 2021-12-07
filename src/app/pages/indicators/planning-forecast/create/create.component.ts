@@ -32,6 +32,7 @@ import { PlanForecastService } from '../../shared/services/plan-forecast.service
 })
 export class CreateComponent implements OnInit {
 
+    type: string;
     planId: string;
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
@@ -76,6 +77,10 @@ export class CreateComponent implements OnInit {
             this.planId = params.id;
         })
 
+        this.activatedRoute.queryParams.subscribe(params => {
+            this.type = params['type'];
+        });
+
         this.checkUrl();
         this.treeService = new TreeService();
         this.treeService.expandAll = true;
@@ -83,11 +88,16 @@ export class CreateComponent implements OnInit {
     }
 
     ngOnInit() {
+        let year = (new Date()).getFullYear().toString();
+
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
+            type: new FormControl(this.type, [Validators.required]),
             name: new FormControl('', [Validators.required]),
             reportId: new FormControl('', [Validators.required]),
-            year: new FormControl('', [Validators.required]),
+            year: new FormControl(''),
+            fromYear: new FormControl(year),
+            toYear: new FormControl(year),
             origin: new FormControl(''),
             forecast: new FormControl(''),
             forecastUnitId: new FormControl(''),
@@ -259,12 +269,16 @@ export class CreateComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.planDetail = result.data;
+                    this.type = this.planDetail.type;
 
                     this.actionFormGroup.setValue({
                         "id": this.planDetail.id,
+                        "type": this.planDetail.type,
                         "name": this.planDetail.name,
                         "reportId": this.planDetail.reportId,
                         "year": this.planDetail.year,
+                        "fromYear": this.planDetail.fromYear,
+                        "toYear": this.planDetail.toYear,
                         "origin": this.planDetail.origin,
                         "forecast": this.planDetail.forecast ? this.planDetail.forecast.value : null,
                         "forecastUnitId": this.planDetail.forecast && this.planDetail.forecast.unit ? this.planDetail.forecast.unit.id : null,
@@ -293,100 +307,113 @@ export class CreateComponent implements OnInit {
     }
 
     async submit() {
-        /* let hasError = false;
+        this.isLoading = true;
+
         const form = this.actionFormGroup.value;
         let data = form as PlanModel;
         data.name = data.name.trim().replace(/ +(?= )/g,'');
-        data.forecast = (data.forecast == "") ? null : data.forecast;
-        data.forecastUnitId = (data.forecastUnitId == '' ? null : data.forecastUnitId);
+        data.forecast = undefined;
+        data.forecastId = undefined;
         data.growthRateUnitId = (data.growthRateUnitId == '' ? null : data.growthRateUnitId);
+
+        let forecast = this.forecast.value;
+        let forecastUnitId  = this.forecastUnitId.value;
+
+        if(data.type == '1') {
+            data.year = undefined;
+        } else {
+            data.fromYear = undefined;
+            data.toYear = undefined;
+        }
         
         if (data.id.toString() === '') {
             // Tạo mới
             try {
+                // Tạo dự báo
+                if (forecast) {
+                    const reqObjectForecast = {
+                        "planId": this.planId,
+                        "value": forecast,
+                        "unitId": forecastUnitId,
+                    }
+                    const resultForecast = <ApiReturnModel>await this.planForecastService.create(reqObjectForecast).toPromise();
+                    if (resultForecast.code == 0) { 
+                        data.forecastId = resultForecast.data.id;
+                    } else {
+                        this.toast.error(resultForecast.message);
+                        return;
+                    }
+                }
+
                 let r = this.reports.find(x => x.reportId == data.reportId);
 
                 const reqObjectData = {
+                    "type": data.type,
                     "name": data.name,
                     "reportId": data.reportId,
-                    "year": data.year.toString(),
-                    "origin": r.reportType == '1' ? data.origin.toString() : '',
-                    "forecast": data.forecast,
-                    "forecastUnitId": data.forecastUnitId,
+                    "year": data.year,
+                    "fromYear": data.fromYear,
+                    "toYear": data.toYear,
+                    "origin": r.reportType == '1' && data.type == '2' ? data.origin : '',
+                    "forecastId": data.forecastId,
                     "growthRate": data.growthRate,
                     "growthRateUnitId": data.growthRateUnitId,
                 }
                 
                 this.isLoading = true;
 
-                const result1 = <ApiReturnModel>await this.planService.create(reqObjectData).toPromise();
-                if (result1.code == 0) {
-                    this.planId = result1.data.id;
-
-                    // Forecast
-                    const reqObjectData2 = {
-                        "planId": this.planId,
-                        "forecast": data.forecast,
-                        "forecastUnitId": data.forecastUnitId,
-                    }
-                    const result2 = <ApiReturnModel>await this.planForecastService.create(reqObjectData2).toPromise();
-                    if (result2.code == 0) { } else {
-                        hasError = true;
-                        this.toast.error(result2.message);
-                    }
-                } else {
-                    hasError = true;
-                    this.toast.error(result1.message);
-                }
-
-                if (!hasError) {
+                const result = <ApiReturnModel>await this.planService.create(reqObjectData).toPromise();
+                if (result.code == 0) {
+                    this.planId = result.data.id;
                     this.toast.success(this.translate.instant("create-success"));
-                    this.routerService.navigate(['indicators/planning/update', this.planId], { queryParams: {} });
+                    this.routerService.navigate(['indicators/planning-forecast/update', this.planId], { queryParams: {} });
+                } else {
+                    this.toast.error(result.message);
                 }
 
                 this.isLoading = false;
             } catch (error) {
+                this.isLoading = false;
                 this.toast.error(error.statusText);
             }
         } else {
             // Cập nhật
             try {
-                this.isLoading = true;
+                // Tạo dự báo
+                data.forecastId = this.planDetail.forecastId;   
+                if((forecast && forecastUnitId && !this.planDetail.forecast) 
+                    || (forecast && forecastUnitId && (forecast != this.planDetail.forecast.value || forecastUnitId != this.planDetail.forecast.unit.id))) {
+                    
+                        const reqObjectForecast = {
+                        "planId": this.planId,
+                        "value": forecast,
+                        "unitId": forecastUnitId,
+                    }
+                    const resultForecast = <ApiReturnModel>await this.planForecastService.create(reqObjectForecast).toPromise();
+                    if (resultForecast.code == 0) {
+                        data.forecastId = resultForecast.data.id;
+                    } else {
+                        this.toast.error(resultForecast.message);
+                        return;
+                    }
+                }
 
                 data.reportId = null;
                 
-                const result1 = <ApiReturnModel>await this.planService.update(data).toPromise();
-                if (result1.code == 0) {
-                    if (data.forecast != this.planDetail.forecast || data.forecastUnitId != this.planDetail.forecastUnitId) {
-                        const reqObjectData2 = {
-                            "planId": this.planId,
-                            "forecast": data.forecast,
-                            "forecastUnitId": data.forecastUnitId,
-                        }
-
-                        // Forecast
-                        const result2 = <ApiReturnModel>await this.planForecastService.create(reqObjectData2).toPromise();
-                        if (result2.code == 0) { } else {
-                            hasError = true;
-                            this.toast.error(result2.message);
-                        }
-                    }
-                } else {
-                    hasError = true;
-                    this.toast.error(result1.message);
-                }
-
-                if (!hasError) {
+                const result = <ApiReturnModel>await this.planService.update(data).toPromise();
+                if (result.code == 0) {
                     this.toast.success(this.translate.instant("update-success"));
-                    this.routerService.navigate(['/indicators/planning'], {});
+                    this.routerService.navigate(['/indicators/planning-forecast'], {});
+                } else {
+                    this.toast.error(result.message);
                 }
 
                 this.isLoading = false;
             } catch (error) {
+                this.isLoading = false;
                 this.toast.error(error.statusText);
             }
         }
-        */
     }
 
 

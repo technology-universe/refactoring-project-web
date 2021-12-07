@@ -21,9 +21,14 @@
 
 <div class="row">
     <div class="col" style="display: flex">
-        <label style="white-space: nowrap; padding: 7px; margin-left: 20px; margin-right: 10px;">{{'indicator-plan-year' | translate}}</label>
+        <label style="white-space: nowrap; padding: 7px; margin-left: 20px; margin-right: 10px;">Giai đoạn</label>
+        <select style="width: 40%;" [(ngModel)]="fromToYearSel" class="form-control custom-select edit-form" (change)="changeFormToYear()">
+            <option *ngFor="let itemYear of fromToYear" value="{{itemYear.id}}">{{itemYear.fromYear}} - {{itemYear.toYear}}</option>
+        </select>
+
+        <label style="white-space: nowrap; padding: 7px; margin-left: 20px; margin-right: 10px;">Năm</label>
         <select style="width: 40%;" [(ngModel)]="year" class="form-control custom-select edit-form" (change)="loadData(true)">
-            <option value="0">(Tất cả)</option>
+            <option value="0">(Chọn năm)</option>
             <option *ngFor="let itemYear of years">{{itemYear.year}}</option>
         </select>
     </div>
@@ -48,13 +53,13 @@
 
 </div> 
 
-<div class="row mt-4">
+<div class="row mt-2">
     <div class="col-12">
         <div class="table-responsive">   
             <table class="table table-hover fixed-width">
                 <thead>
                     <tr>
-                        <th>{{'indicator-plan-name' | translate}}</th>
+                        <th>{{type == "1" ? "Tên giai đoạn" : "Tên kế hoạch"}}</th>
                         <th style="width: 10%" class="text-center">{{'indicator-plan-forecast' | translate}}</th>
                         <th style="width: 10%" class="text-center">{{'indicator-plan-growthRate_label' | translate}}</th>
                         <th style="width: 10%" class="text-center">{{'indicator-plan-year_label' | translate}}</th>
