@@ -93,7 +93,7 @@ export class PlanningForecastComponent implements OnInit {
 
 		if(this.fromToYear.length > 0) {
 			this.fromToYearSel = this.fromToYear[0].id;
-			this.creaetYear();
+			this.createYear();
 			this.loadData(true);
 		}
 	}
@@ -101,17 +101,17 @@ export class PlanningForecastComponent implements OnInit {
 	async changeFormToYear() {
 		this.type = "1";
 		this.year = "0";
-		await this.creaetYear();
+		await this.createYear();
 		await this.loadData(true);
 	}
 
-	async creaetYear() {
+	async createYear() {
 		this.years = [];
-		let sel = this.fromToYear[this.fromToYearSel];
+		let sel = this.fromToYear.find(x => x.id == this.fromToYearSel);
 		for(let i = sel.fromYear; i < sel.toYear; ++i) {
 			let yearModel: YearModel =
 			{
-				"id": sel.id,
+				"id": i,
 				"year": i,
 				"show": "1",
 			};
@@ -129,7 +129,7 @@ export class PlanningForecastComponent implements OnInit {
 
 			if(year == "") {
 				this.type = "1";
-				year = this.fromToYear[this.fromToYearSel].fromYear;
+				year = this.fromToYear.find(x => x.id == this.fromToYearSel).fromYear;
 			} else {
 				this.type = "2";
 			}
