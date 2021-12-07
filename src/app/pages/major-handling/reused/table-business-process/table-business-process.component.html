@@ -1,13 +1,13 @@
 <div class="card full-height">
     <div class="card-body">
         <div class="row">
-            <div class="d-flex flex-wrap mt-3">
+            <div class="d-flex flex-wrap">
                 <h4 class="mt-2 tab" [ngClass]="{'activeTab': currentTab=='unassigned'}" (click)="unassigned()">
                     {{ nameTab1 | translate}}</h4>
                 <h4 class="mt-2 ml-3 tab" [ngClass]="{'activeTab': currentTab=='assigned'}" (click)="assigned()">
                     {{ nameTab2 | translate}}</h4>
             </div>
-            <form class="app-search mr-2 mt-3 ml-auto">
+            <form class="app-search mr-2 ml-auto">
                 <div class="row">
                     <!-- <button class="btn btn-primary mr-2 mt-1" (click)="returnDocAll()"><i class="mdi mdi-chevron-double-left"></i> {{"document_return_1" | translate}}</button> -->
                     <!-- <button class="btn btn-primary mr-2 mt-1" (click)="assignDocAll()"><i class="mdi mdi-chevron-double-right" ></i> {{"document_assign_1" | translate}}</button> -->
@@ -21,9 +21,10 @@
             <!-- <div class="table-responsive"> -->
             <perfect-scrollbar [config]="scrollbarConfig">
 
-                <table class="table table-hover fixed-width" *ngIf="totalDocs>0">
+                <table class="table table-hover" *ngIf="totalDocs>0">
                     <thead class="table-light">
                         <tr>
+                            <th class="text-center row-w-100">{{'doc-management-index' | translate}}</th>
                             <!-- <th class="text-center" scope="col"><input type="checkbox" [(ngModel)]="isCheckAll" (change)="onCheckAll()" name="docAllCheckbox"/></th> -->
                             <th class="text-center">
                                 {{'doc-management-code' | translate}}
@@ -31,14 +32,19 @@
                             <th class="text-center">
                                 {{'receipt-number' | translate}}
                             </th>
-                            <th class="text-center">{{'name-of-person-submit'| translate}}</th>
-                            <th class="text-center">{{'name-organization-unit'| translate}}</th>
-                            <th class="text-center">{{'date-receipt-document'| translate}}</th>
-                            <th class="text-center">{{'date-return-document'| translate}}</th>
-                            <th class="text-center">{{'document-type'| translate}}</th>
-                            <th class="text-center">{{'document-processing-process-status'| translate}}</th>
-                            <th class="text-center">{{'document-status-pay'| translate}}</th>
-                            <th class="text-center">{{'document-remaining-hour'| translate}}</th>
+                            <th class="text-center" style="min-width: 100px;">{{'name-of-person-submit'| translate}}
+                            </th>
+                            <th class="text-center" style="min-width: 150px;">{{'name-organization-unit'| translate}}
+                            </th>
+                            <th class="text-center" style="min-width: 100px;">{{'date-receipt-document'| translate}}
+                            </th>
+                            <th class="text-center" style="min-width: 100px;">{{'date-return-document'| translate}}</th>
+                            <th class="text-center" style="min-width: 250px;">{{'document-type'| translate}}</th>
+                            <th class="text-center" style="min-width: 100px;">{{'document-processing-process-status'|
+                                translate}}</th>
+                            <th class="text-center" style="min-width: 100px;">{{'document-status-pay'| translate}}</th>
+                            <th class="text-center" style="min-width: 100px;">{{'document-remaining-hour'| translate}}
+                            </th>
                             <th *ngIf="currentTab=='assigned' && assignee!=''" class="text-center">{{ assignee|
                                 translate}}</th>
 
@@ -49,6 +55,9 @@
                     </thead>
                     <tbody *ngIf="totalDocs > 0">
                         <tr *ngFor="let row of _listDocs; let i=index;">
+                            <td class="text-center">
+                                <p class="mb-1">{{indexDoc+i}}</p>
+                            </td>
                             <!-- <th scope="col"><input type="checkbox" [checked]="checkBox(row)" #checkRow  (change)="onCheck(row, checkRow.checked)"  name="docCheckbox"/></th> -->
                             <td class="pl-3 text-center">
                                 <p *ngIf="row?.document?.code">

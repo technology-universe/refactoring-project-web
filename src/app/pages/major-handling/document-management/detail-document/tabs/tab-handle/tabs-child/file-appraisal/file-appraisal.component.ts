@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { admstrProcedCriteria, DocCriteria } from '@app/pages/major-handling/shared/models/document.model';
@@ -38,7 +38,7 @@ export class FileAppraisalComponent implements OnInit {
 
   @Input() appraisalTypeCode: string;
   constructor(
-    // private routerService: Router,
+    private routerService: Router,
     public activatedRoute: ActivatedRoute,
     public authService: AuthService,
     public toast: ToastrService,
@@ -211,5 +211,9 @@ export class FileAppraisalComponent implements OnInit {
   openModal(data) {
     // console.log(data)
     this.appraisal.open(data);
+  }
+  viewLegalDoc(){
+    debugger
+    this.routerService.navigate(['category/industry-and-trade/22'])
   }
 }

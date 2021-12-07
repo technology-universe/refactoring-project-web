@@ -510,7 +510,9 @@
     "busi-proc-criteria-move_selection": "Chuyển tiêu chí đã chọn",
     "busi-proc-criteria-move_all": "Chuyển tất cả tiêu chí",
 
+    "appraisal_license_choosing_file":"Chọn file word để tải lên",
     "doc-management-name": "Tên hồ sơ",
+    "doc-management-index": "Số thứ tự",
     "doc-management-code": "Mã hồ sơ",
     "document-management-title": "Quản lý hồ sơ",
     "doc-management-search-box":"Tra cứu hồ sơ",

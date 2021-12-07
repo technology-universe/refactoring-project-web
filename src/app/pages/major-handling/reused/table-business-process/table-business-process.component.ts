@@ -7,7 +7,6 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ApiReturnModel, ChangeURLModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
-import { getStyle } from 'highcharts';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { DocAssignService } from '../../business-process/doc-assign/reused/service/service-doc-assign.service';
@@ -29,6 +28,7 @@ export class TableBusinessProcessComponent implements OnInit {
   page: number;
   pageSize: number = 5;
   searchKey: string = "";
+  indexDoc:number=1;
   //sort
   sort: string = "asc";
   sortBy: string = "code";
@@ -119,6 +119,7 @@ export class TableBusinessProcessComponent implements OnInit {
       this.stepCode = `&currBaseStepCode=${this.baseStepCode}&&assigneeId=${this.userId}`;
 
       this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
+      this.changeIndex();
     } else {
     }
   }
@@ -182,9 +183,18 @@ export class TableBusinessProcessComponent implements OnInit {
     }] as ChangeURLModel[];
     this.basicService.replaceUrlParams(currentUrl, data);
   }
+  changeIndex(){
+    if (this.page != 1) {
+      this.indexDoc = (this.pageSize * (this.page - 1)) + 1;
+    }
+    else {
+      this.indexDoc = 1;
+    }
+  }
   changePage($event) {
     this.page = $event as number;
     this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
+    this.changeIndex();
   }
 
   search($event) {
@@ -216,7 +226,7 @@ export class TableBusinessProcessComponent implements OnInit {
   }
   detail(id) {
     // console.log(this.pageDetail);
-    this.routerService.navigate([`major-handling/${this.pageDetail}/detail`, id], { queryParams: {} });
+    this.routerService.navigate([`major-handling/${this.pageDetail}`, id], { queryParams: {} });
   }
   unassigned() {
     this.page = 1;
