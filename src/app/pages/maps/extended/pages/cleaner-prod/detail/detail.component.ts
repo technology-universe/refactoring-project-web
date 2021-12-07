@@ -63,14 +63,14 @@ export class DetailComponent implements OnInit, OnDestroy {
   public enterpriseCode: string = "";
   public enterpriseInfo: any = {};
   public dictExtendInfoData: any = {};
-  public listTime: any = [];
+  public listEvalType: any = [];
   public _returnData: object = {};
   public allFields: LayerFieldsModel[] = [];
   public baseEntData: BaseEntModel = new BaseEntModel;
   public codeField: LayerFieldsModel = new LayerFieldsModel;
   public curId: string = "";
-  public curTime: string = "";
-  public selectionLinkTime: boolean = false;
+  public curEvalType: string = "";
+  public selectionEvalType: boolean = false;
   public cleanerProdEntInfo: any;
   private _notShowingExtendedFields: string[] = PopupConfig.notShowingExtendedFields;
   private _notShowingEditorFields: string[] = PopupConfig.notShowingEditorFields;
@@ -85,9 +85,9 @@ export class DetailComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.activatedRoute.queryParams.subscribe(params => {
       this.curId = params.id ? params.id : null;
-      if (this.curTime != null && Object.keys(this.dictExtendInfoData).length != 0) {
-        this.selectionLinkTime = true;
-        this.curTime = this.dictExtendInfoData[this.curId]['time'];
+      if (this.curEvalType != null && Object.keys(this.dictExtendInfoData).length != 0) {
+        this.selectionEvalType = true;
+        this.curEvalType = this.dictExtendInfoData[this.curId]['time'];
         this._returnData = this.filterNotInputFields(this.allFields, this.dictExtendInfoData[this.curId]);
       }
     })
@@ -106,7 +106,7 @@ export class DetailComponent implements OnInit, OnDestroy {
         this.layerListService.getLayerFields(this.layerCode, this.layerSubCode),
         this.extMgntService.getListEnterprisesGroupCode(this.layerCode, this.layerSubCode, "", enterpriseCode)
       ).subscribe(values => {
-        const listTime: any = [];
+        const listEvalType: any = [];
         const dictExtendInfoData: any = {};
         const cleanerProdList = values[1] as ApiReturnModel;
         if (cleanerProdList.code == 0) {
@@ -114,10 +114,10 @@ export class DetailComponent implements OnInit, OnDestroy {
             this.basicService.backToPreviousPage(`data-management/extended/${this.layerSubCode}`);
           }
           for (let item of cleanerProdList.data) {
-            listTime.push({ id: item.id, name: this.formatDate(item.time) });
+            listEvalType.push({ id: item.id, name: item.evaluationType.name });
             dictExtendInfoData[`${item.id}`] = item;
           }
-          this.listTime = listTime;
+          this.listEvalType = listEvalType;
           this.dictExtendInfoData = dictExtendInfoData;
         } else {
           if (!this.authService.checkInvalidResponse(cleanerProdList)) this.toast.error(cleanerProdList.message);
@@ -142,10 +142,10 @@ export class DetailComponent implements OnInit, OnDestroy {
         if(values[0].id in dictExtendInfoData) currentId = values[0].id;
 
         if (currentId != null) {
-          this.selectionLinkTime = true;
+          this.selectionEvalType = true;
           this.curId = currentId;
           this._returnData = this.filterNotInputFields(cleanerProdFields.data, dictExtendInfoData[currentId]);
-          this.curTime = dictExtendInfoData[currentId]['time'];
+          this.curEvalType = dictExtendInfoData[currentId]['evaluationType']['name'];
         }
       }), error => {
         if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
@@ -157,15 +157,15 @@ export class DetailComponent implements OnInit, OnDestroy {
     }
   }
   back() {
-    // this.router.navigate([`data-management/extended/${this.layerCode}`]);
-    this.basicService.backToPreviousPage(`data-management/extended/${this.layerCode}`);
+    this.router.navigate([`data-management/extended/${this.layerCode}`]);
+    // this.basicService.backToPreviousPage(`data-management/extended/${this.layerCode}`);
   }
   //#region Function UI
   onSelectTime($event) {
     let selctionItem = $event.data;
-    this.selectionLinkTime = true;
+    this.selectionEvalType = true;
     this.curId = selctionItem.id;
-    this.curTime = this.dictExtendInfoData[selctionItem.id]['time'];
+    this.curEvalType = this.dictExtendInfoData[selctionItem.id]['evaluationType']['name'];
     this.changeUrl()
     this._returnData = this.filterNotInputFields(this.allFields, this.dictExtendInfoData[selctionItem.id]);
   }
@@ -180,11 +180,11 @@ export class DetailComponent implements OnInit, OnDestroy {
     this.router.navigate([`data-management/extended/${this.layerCode}/createByCode/${this.enterpriseCode}`]);
   }
   updateLink() {
-    if(this.listTime.length == 0) return;
+    if(this.listEvalType.length == 0) return;
     this.router.navigate([`data-management/extended/${this.layerCode}/update/${this.curId}`]);
   }
   deleteLink() {
-    if(this.listTime.length == 0) return;
+    if(this.listEvalType.length == 0) return;
     this.title = "extended-management-delete-title";
     this.subTitle = "extended-management-delete-confirm";
     this.modalType = "delete";
@@ -197,7 +197,7 @@ export class DetailComponent implements OnInit, OnDestroy {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant('extended-management-delete-success'));
-          this.curTime = "";
+          this.curEvalType = "";
           this.getListData(this.layerCode, this.layerSubCode, "", this.enterpriseCode);
           this.getExtendLayerByCode(this.layerCode, this.layerSubCode, this.enterpriseCode);
         } else {
@@ -248,7 +248,7 @@ export class DetailComponent implements OnInit, OnDestroy {
     }
   }
   getExtendLayerByCode(layerCode: string, layerSubCode: string, code: string) {
-    this.listTime = [];
+    this.listEvalType = [];
     this.dictExtendInfoData = {};
     try {
       this.extMgntService.getExtendLayerByCode(layerCode, layerSubCode, code).subscribe(rs => {
@@ -259,7 +259,7 @@ export class DetailComponent implements OnInit, OnDestroy {
             this.basicService.backToPreviousPage(`data-management/extended/${this.layerSubCode}`);
           }
           for (let item of result.data) {
-            this.listTime.push({ id: item.id, name: this.formatDate(item.time) });
+            this.listEvalType.push({ id: item.id, name: item.evaluationType.name });
             this.dictExtendInfoData[`${item.id}`] = item;
             this.getLayerFields(this.layerCode, this.layerSubCode, true);
           }
@@ -287,9 +287,9 @@ export class DetailComponent implements OnInit, OnDestroy {
             this.allFields = result.data as LayerFieldsModel[];
             this.getCodeField();
             if (this.curId != null) {
-              this.selectionLinkTime = true;
+              this.selectionEvalType = true;
               this._returnData = this.filterNotInputFields(this.allFields, this.dictExtendInfoData[this.curId]);
-              this.curTime = this.dictExtendInfoData[this.curId]['time'];
+              this.curEvalType = this.dictExtendInfoData[this.curId]['time'];
             }
           } else {
           }
