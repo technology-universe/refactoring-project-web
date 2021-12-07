@@ -466,6 +466,14 @@ export class MapService {
       return basemapImage;
     }
 
+    public initQHPKSDDBasemapImage(){
+      let basemapImage = new MapImageLayer({
+        url: MapDefaultConfig.basemapSettings.QHPK_SDD
+      });
+      this.map.add(basemapImage); 
+      return basemapImage;
+    }
+
     public initWardBasemapImage(){
       let basemapImage = new MapImageLayer({
         url: MapDefaultConfig.arcgisServerSettings.administrativeUrl + "/ward/MapServer"
