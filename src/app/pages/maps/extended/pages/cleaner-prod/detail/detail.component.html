@@ -85,7 +85,7 @@
                             </div> -->
                             <div class="row">
                                 <div class="col-3">
-                                    <label class="title">{{"extended-management-supported_foreign_type" |
+                                    <label class="title">{{"extended-management-data_layer-title" |
                                         translate}}:</label>
                                 </div>
                                 <div class="col-9">
@@ -95,9 +95,22 @@
                                             class="not-found-content">{{'global_no-infor' | translate}}</i></div>
                                 </div>
                             </div>
+                            <div class="row" *ngIf="cleanerProdEntInfo">
+                                <div class="col-3">
+                                    <label class="title">{{"extended-management-latestTime_cleaner_prod" |
+                                        translate}}:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="content" *ngIf="cleanerProdEntInfo.latestTime">
+                                        {{formatDate(cleanerProdEntInfo.latestTime)}}
+                                    </div>
+                                    <div class="content" *ngIf="!cleanerProdEntInfo.latestTime"><i
+                                            class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="group-infor mt-3">
+                    <!-- <div class="group-infor mt-3">
                         <label class="group-label">{{"extended-management-info_cleaner_prod" | translate}}</label>
                         <div class="group-content" *ngIf="cleanerProdEntInfo">
                             <div class="row">
@@ -127,7 +140,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div> -->
                 </div>
                 <div class="col-md-6 col-12 pl-2 pr-2">
                     <div class="group-infor">
@@ -138,17 +151,17 @@
                             </div>
                             <div class="col-3 pt-0 pb-0">
                                 <selectbox-w-search #selectboxTimeId [searchId]="'searchSelectboxTime'"
-                                    [title]="formatDate(curTime)" [data]="listTime"
-                                    [title]="'extended-management-time-inspection-placeholder'"
+                                    [title]="curEvalType" [data]="listEvalType"
+                                    [title]="'extended-management-cleaner_ent-placeholder'"
                                     (onSelect)="onSelectTime($event)"></selectbox-w-search>
                             </div>
                         </div>
                         <div class="text-right mt-2">
                             <button class="btn btn-success p-2" *ngIf="checkPermission(currentLayer, _permissionCreateType)" (click)="createLink()"
                                 title="{{'global_create' | translate}}"><span class="mdi mdi-plus"></span></button>
-                            <button class="btn btn-warning p-2" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" (click)="updateLink()" [disabled]="!selectionLinkTime"
+                            <button class="btn btn-warning p-2" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" (click)="updateLink()" [disabled]="!selectionEvalType"
                                 title="{{'global_edit' | translate}}"><span class="mdi mdi-pencil"></span></button>
-                            <button class="btn btn-danger p-2" *ngIf="checkPermission(currentLayer, _permissionDeleteType)" (click)="deleteLink()" [disabled]="!selectionLinkTime"
+                            <button class="btn btn-danger p-2" *ngIf="checkPermission(currentLayer, _permissionDeleteType)" (click)="deleteLink()" [disabled]="!selectionEvalType"
                                 title="{{'global_delete' | translate}}"><span class="mdi mdi-delete"></span></button>
                         </div>
                         <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem - 7rem);"
@@ -166,7 +179,7 @@
                                                 *ngIf="item.value.type == 'double' || item.value.type == 'int'"
                                                 type="number">{{item.value.value}}</div>
                                             <div class="content" *ngIf="item.value.type == 'Date'" type="date">
-                                                {{item.value.value}}
+                                                {{formatDate(item.value.value)}}
                                             </div>
                                             <div class="content" *ngIf="item.value.type == 'DateTime'" type="datetime">
                                                 {{formatDate(item.value.value)}}</div>
