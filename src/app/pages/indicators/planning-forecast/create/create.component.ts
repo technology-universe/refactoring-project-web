@@ -100,7 +100,6 @@ export class CreateComponent implements OnInit {
             toYear: new FormControl(year),
             origin: new FormControl(''),
 
-            forecast: new FormControl(''), 
             forecastUnitId: new FormControl(''),
             q1: new FormControl(''),
             q2: new FormControl(''),
@@ -163,7 +162,6 @@ export class CreateComponent implements OnInit {
 
     search($event) {
         this.searchKey = $event['search_string'];
-        //this.searchKey = decodeURIComponent($event['search_string']);
         this.loadNodes(false);
     }
 
@@ -185,14 +183,6 @@ export class CreateComponent implements OnInit {
 
     get origin() {
         return this.actionFormGroup.get('origin');
-    }
-
-    get forecast() {
-        return this.actionFormGroup.get('forecast');
-    }
-
-    get forecastUnitId() {
-        return this.actionFormGroup.get('forecastUnitId');
     }
 
     get growthRate() {
@@ -287,12 +277,11 @@ export class CreateComponent implements OnInit {
                         "toYear": this.planDetail.toYear,
                         "origin": this.planDetail.origin,
                         
-                        "forecast": this.planDetail.forecast ? this.planDetail.forecast.value : null,
                         "forecastUnitId": this.planDetail.forecast && this.planDetail.forecast.unit ? this.planDetail.forecast.unit.id : null,
-                        "q1": this.planDetail.forecast ? this.planDetail.forecast.q1 : null,
-                        "q2": this.planDetail.forecast ? this.planDetail.forecast.q2 : null,
-                        "q3": this.planDetail.forecast ? this.planDetail.forecast.q3 : null,
-                        "q4": this.planDetail.forecast ? this.planDetail.forecast.q4 : null,
+                        "q1": this.planDetail.forecast && this.planDetail.forecast.q1 ? this.planDetail.forecast.q1 : null,
+                        "q2": this.planDetail.forecast && this.planDetail.forecast.q2 ? this.planDetail.forecast.q2 : null,
+                        "q3": this.planDetail.forecast && this.planDetail.forecast.q3 ? this.planDetail.forecast.q3 : null,
+                        "q4": this.planDetail.forecast && this.planDetail.forecast.q4 ? this.planDetail.forecast.q4 : null,
 
                         "growthRate": this.planDetail.growthRate ? this.planDetail.growthRate : null,
                         "growthRateUnitId": this.planDetail.growthRateUnitId ? this.planDetail.growthRateUnitId : null
@@ -328,8 +317,11 @@ export class CreateComponent implements OnInit {
         data.forecastId = undefined;
         data.growthRateUnitId = (data.growthRateUnitId == '' ? null : data.growthRateUnitId);
 
-        let forecast = this.forecast.value;
-        let forecastUnitId  = this.forecastUnitId.value;
+        let forecastUnitId  = this.actionFormGroup.get('forecastUnitId').value;
+        let q1 = this.actionFormGroup.get('q1').value;
+        let q2 = this.actionFormGroup.get('q2').value;
+        let q3 = this.actionFormGroup.get('q3').value;
+        let q4 = this.actionFormGroup.get('q4').value;
 
         if(data.type == '1') {
             data.year = undefined;
@@ -342,10 +334,14 @@ export class CreateComponent implements OnInit {
             // Tạo mới
             try {
                 // Tạo dự báo
-                if (forecast) {
+                if (q1 || q2 || q3 || q4) {
                     const reqObjectForecast = {
                         "planId": this.planId,
-                        "value": forecast,
+                        "value": null,
+                        "q1": q1,
+                        "q2": q2,
+                        "q3": q3,
+                        "q4": q4,
                         "unitId": forecastUnitId,
                     }
                     const resultForecast = <ApiReturnModel>await this.planForecastService.create(reqObjectForecast).toPromise();
@@ -392,14 +388,30 @@ export class CreateComponent implements OnInit {
             // Cập nhật
             try {
                 // Tạo dự báo
-                data.forecastId = this.planDetail.forecastId;   
-                /* if((forecast && forecastUnitId && !this.planDetail.forecast) 
-                    || (forecast && forecastUnitId && (forecast != this.planDetail.forecast.value || forecastUnitId != this.planDetail.forecast.unit.id))) {
-                     */
-                if(true) {
+                //data.forecastId = this.planDetail.forecastId;
+                let isCreateForecast: boolean = false;
+                if(!this.planDetail.forecastId) {
+                    if (q1 || q2 || q3 || q4) {
+                        isCreateForecast = true;
+                    }
+                } else {
+                    if (this.planDetail.forecast.unitId != forecastUnitId ||
+                            this.planDetail.forecast.q1 != q1 || 
+                            this.planDetail.forecast.q2 != q2 || 
+                            this.planDetail.forecast.q3 != q3 || 
+                            this.planDetail.forecast.q4 != q4) {
+                        isCreateForecast = true;
+                    }
+                }
+
+                if(isCreateForecast) {
                         const reqObjectForecast = {
                         "planId": this.planId,
-                        "value": forecast,
+                        "value": null,
+                        "q1": q1,
+                        "q2": q2,
+                        "q3": q3,
+                        "q4": q4,
                         "unitId": forecastUnitId,
                     }
                     const resultForecast = <ApiReturnModel>await this.planForecastService.create(reqObjectForecast).toPromise();

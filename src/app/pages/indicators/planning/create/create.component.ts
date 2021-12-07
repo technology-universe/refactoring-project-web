@@ -165,7 +165,6 @@ export class CreateComponent implements OnInit {
 
     search($event) {
         this.searchKey = $event['search_string'];
-        //this.searchKey = decodeURIComponent($event['search_string']);
         this.loadNodes(false);
     }
 
@@ -284,7 +283,7 @@ export class CreateComponent implements OnInit {
                     "reportId": this.planDetail.reportId,
                     "year": this.planDetail.year,
                     "origin": this.planDetail.origin,
-                    "forecast": this.planDetail.forecast ? this.planDetail.forecast.value : null,
+                    "forecast": this.planDetail.forecast && this.planDetail.forecast.value ? this.planDetail.forecast.value : null,
                     "forecastUnitId": this.planDetail.forecast && this.planDetail.forecast.unit ? this.planDetail.forecast.unit.id : null,
                     "growthRate": this.planDetail.growthRate ? this.planDetail.growthRate : null,
                     "growthRateUnitId": this.planDetail.growthRateUnitId ? this.planDetail.growthRateUnitId : null

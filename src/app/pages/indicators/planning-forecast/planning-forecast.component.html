@@ -16,7 +16,7 @@
     <div class="row">
         <div class="col-12 stretch-card">
             <div class="card">
-                <div class="card-body">
+                <div class="card-body" style="padding-bottom: 0px !important;">
 
 
     <div class="row">
@@ -53,16 +53,16 @@
 
     </div> 
 
-    <div class="row mt-2">
+    <div class="row mt-1">
         <div class="col-12">
             <div class="table-responsive">   
                 <table class="table table-hover fixed-width">
                     <thead>
                         <tr>
-                            <th>{{type == "1" ? "Tên giai đoạn" : "Tên kế hoạch"}}</th>
+                            <th>{{type == "1" ? "Giai đoạn" : "Chỉ tiêu"}}</th>
                             <!-- <th style="width: 10%" class="text-center">{{'indicator-plan-forecast' | translate}}</th> -->
                             <th style="width: 10%" class="text-center">{{'indicator-plan-growthRate_label' | translate}}</th>
-                            <th style="width: 10%" class="text-center">{{'indicator-plan-year_label' | translate}}</th>
+                            <th *ngIf="year != '0' && year != ''" style="width: 10%" class="text-center">{{'indicator-plan-year_label' | translate}}</th>
                             <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
                         </tr>
                     </thead>
@@ -71,7 +71,7 @@
                             <td>{{plan.name}}</td>
                             <!-- <td class="text-center" [class.ForecastRow]="plan.forecast" (click)="openForecastModal(plan.id)">{{plan.forecast ? plan.forecast.value : "" }} {{ plan.forecast && plan.forecast.unit ? plan.forecast.unit.name : "" }}</td> -->
                             <td class="text-center">{{plan.growthRate}} {{plan.growthRate ? plan.growthRateUnit.name : "" }}</td>
-                            <td class="text-center">{{plan.year}}</td>
+                            <td *ngIf="year != '0' && year != ''" class="text-center">{{plan.year}}</td>
                             <td class="text-center">
                                 <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                     (click)="edit(plan.id)"><span class="mdi mdi-pencil text-primary"></span></button>
@@ -106,10 +106,10 @@
 
     <!--  Table 2-->
 
-    <div *ngIf="year != '0' && year != ''" class="row">
+    <div *ngIf="year != '0' && year != ''" class="row" style="padding-top: 0px !important;">
         <div class="col-12 stretch-card">
             <div class="card">
-                <div class="card-body">
+                <div class="card-body" style="padding-top: 0px !important; padding-bottom: 0px !important;">
 
     <div class="row">
         <div class="col-12">
@@ -117,7 +117,7 @@
                 <table class="table table-hover fixed-width Table2">
                     <thead>
                         <tr>
-                            <th>Tên dự báo</th>
+                            <th>Dự báo</th>
                             <!-- <th style="width: 10%" class="text-center">{{'indicator-plan-forecast' | translate}}</th> -->
                             <th class="text-center">Quý 1</th>
                             <th class="text-center">Quý 2</th>

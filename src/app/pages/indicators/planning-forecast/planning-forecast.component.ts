@@ -80,7 +80,7 @@ export class PlanningForecastComponent implements OnInit {
     }
 
 	async loadFromToyear() {
-		const result = <ApiReturnModel>await this.service.search("", "desc", this.searchKey, "1", "", "").toPromise();
+		const result = <ApiReturnModel>await this.service.search("year", "desc", this.searchKey, "1", "", "").toPromise();
 		for(let i = 0; i < result.data.length; ++i) {
 			let plan = result.data[i];
 			let newItem = { "id": i, "fromYear": plan.fromYear, "toYear": plan.toYear };

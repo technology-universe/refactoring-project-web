@@ -97,6 +97,18 @@ export class ValueTargetService {
         const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_GETTARGETLIST).replace('{planId}', planId).replace('{timeId}', timeId);
         return this.http.get(url, { headers: headers });
     }
+
+    getTargetListFromTo(planId: string, fromTimeId: string, toTimeId: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_GETTARGETLISTFROMTO).replace('{planId}', planId)
+                                                                                    .replace('{fromTimeId}', fromTimeId)
+                                                                                    .replace('{toTimeId}', toTimeId);
+        return this.http.get(url, { headers: headers });
+    }
     
     exportReport(planId: string, timeId: string) {
         const headers = new HttpHeaders({
