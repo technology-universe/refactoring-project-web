@@ -308,7 +308,7 @@ export class DocAssignComponent implements OnInit {
   //   this.ModalAssign.open(type);
   // }
   detail(id) {
-    this.routerService.navigate(['major-handling/doc-assign/detail', id], { queryParams: {} });
+    this.routerService.navigate(['major-handling/doc-assign', id], { queryParams: {} });
   }
   unassigned() {
     this.page = 1;

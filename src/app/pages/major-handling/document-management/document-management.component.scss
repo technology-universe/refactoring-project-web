@@ -8,11 +8,13 @@
 
 //     }
 // }
-table.table thead th {
-    font-size: 0.8rem;
-    vertical-align: middle !important;
-    p {
+table.table {
+    th {
+        vertical-align: middle !important;
         font-size: 0.8rem;
+    }
+    p {
+        font-size: 0.9rem;
     }
 }
 @mixin color($i) {
@@ -39,7 +41,7 @@ table.table thead th {
         color: #fff;
         border-radius: 10px;
         @include color($i);
-        font-size: 0.7rem;
+        font-size: 0.7rem !important;
         font-weight: initial;
         line-height: 1;
         padding: 0.275rem 0.4625rem;

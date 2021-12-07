@@ -35,7 +35,8 @@ export class ResultAppraisalComponent implements OnInit {
   linkTable: ChildTableModel[] = [];
   appliedFields: string[] = [];
   coord: any;
-  isEditCoor: boolean ;
+  isEditCoor: boolean;
+  layerEditor: LayerEditorModel;
 
   _returnData: any;
   _basicInforData: object;
@@ -76,6 +77,7 @@ export class ResultAppraisalComponent implements OnInit {
   ngOnInit(): void {
     this.documentService.admstrProcedSectorObservable.subscribe(res => {
       if (res != null) {
+
         this.layerCode = res.admstrProced.objClassCodeITD;
         this.layerSubCode = res.admstrProced.objClassSubCodeITD;
         this.documentDetail = res;
@@ -140,7 +142,7 @@ export class ResultAppraisalComponent implements OnInit {
     else this._isCreateNew = true;
 
     this._layerData = layerEditor;
-    this._data = data;
+    // this._data = data;
 
     this.selectedLayer = this.getSelectedLayerToEdit(layerEditor.code, layerEditor.subCode);
     let isEnt = Basic.checkValidJSONString(this.selectedLayer.extra) ? JSON.parse(this.selectedLayer.extra) : { isEnt: false };
@@ -149,7 +151,7 @@ export class ResultAppraisalComponent implements OnInit {
     if (this._data) {
       this.editedLatitude = this._data.shape.coordinates[1];
       this.editedLongitude = this._data.shape.coordinates[0];
-      this.coord = [ this.editedLongitude, this.editedLatitude]
+      this.coord = [this.editedLongitude, this.editedLatitude]
       // if (this._data.shape.type == "Point"){
       //   this.mapService.dragPoint(this._data.shape, this.selectedLayer.iconUrl ,(e) => {
       //     this.editedLongitude = e[0];
@@ -186,18 +188,20 @@ export class ResultAppraisalComponent implements OnInit {
           this.listLayers = result.data as LayerListModel[];
           let layerFilter = this.listLayers.filter(item => item.code == layerCode && item.subCode == layerSubCode)
           // console.log(this.listLayers)
-          let layerEditor: LayerEditorModel = layerFilter[0];
+          this.layerEditor = layerFilter[0];
           // debugger
           if (this.actType != 'LIC_NEW' || this.buisinessCode) {
             this._isCreateNew = false;
             if (this.buisinessCode) {
-              this.getdataObj(layerEditor);
+              this.getdataObj(this.layerEditor);
               this.isEditCoor = false;
             }
           }
           if (this.actType == 'LIC_NEW' && !this.buisinessCode) {
-            this.open(layerEditor);
+            this.open(this.layerEditor);
             this.isEditCoor = true;
+            this._editdata = true;
+
           }
 
         } else {
@@ -274,6 +278,7 @@ export class ResultAppraisalComponent implements OnInit {
       this.validLatitude = true;
       return
     }
+    this._editdata = false;
     this.businessCode = this._returnData?.Code?.value;
     this.addFeature(this._returnData);
     // console.log(this._returnData)
@@ -398,6 +403,7 @@ export class ResultAppraisalComponent implements OnInit {
       this.documentService.getInfoLayerById(layerEditor.code, this.buisinessCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          this._data = result.data;
           this.open(layerEditor, result.data);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -455,14 +461,18 @@ export class ResultAppraisalComponent implements OnInit {
   submitEdit() {
     this._editdata = false;
     this.isEditCoor = false;
-
+    this.saveUpdate();
   }
   editData() {
     this._editdata = true;
     this.isEditCoor = true;
 
   }
-
+  cancel() {
+    this.isEditCoor = false;
+    this._editdata = false;
+    this.open(this.layerEditor, this._data)
+  }
   saveUpdate() {
     let editResult = { ...this._basicInforData, ...this._detailInforData };
     editResult["appliedFields"] = this.appliedFields;

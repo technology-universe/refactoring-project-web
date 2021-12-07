@@ -3,7 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
-
+import { Location } from '@angular/common';
 import { ToastrService } from 'ngx-toastr';
 import { ModalAssignComponent } from '../../reused/modal-assign/modal-assign.component';
 import { admstrProced, admstrProcedCriteria, admstrProcedSector, docDetail, listStepDoc } from '../../shared/models/document.model';
@@ -36,12 +36,14 @@ export class DetailDocumentComponent implements OnInit {
   listStepDoc: listStepDoc[] = [];
   resultDoc: any = null;
   listCriteria: admstrProcedCriteria[] = [];
+  @ViewChild('tabset') tabset;
 
 
   @ViewChild(ModalGraphComponent) ViewGraphModal;
   @ViewChild(ModalAssignComponent) ModalAssign;
   @ViewChild(InfoGeneralComponent) infoGeneral;
   constructor(
+    private location: Location,
     private routerService: Router,
     public activatedRoute: ActivatedRoute,
     public authService: AuthService,
@@ -50,7 +52,9 @@ export class DetailDocumentComponent implements OnInit {
     public translate: TranslateService,
   ) {
     this.activatedRoute.params.subscribe(params => {
+
       this.selectedDocumentId = params.id;
+      console.log(params)
     })
   }
 
@@ -60,8 +64,23 @@ export class DetailDocumentComponent implements OnInit {
     this.getListButton();
     this.getListDocStep();
   }
+  ngAfterViewInit(): void {
+    if (!this.activeTab) {
+      this.activeTab = "general-information";
+      let url = this.routerService.url;
+      let urlNew = url.replace(this.selectedDocumentId,"");
+      this.location.replaceState(urlNew + this.activeTab + `/${this.selectedDocumentId}`);
+    }
+    this.tabset.select(this.activeTab); 
+  }
   changeTab($event) {
+    // debugger
     this.activeTab = $event.nextId;
+    let url = this.routerService.url;
+    let urlNew = url.replace(this.selectedDocumentId,"");
+    this.location.replaceState(urlNew + this.activeTab + `/${this.selectedDocumentId}`);
+    // this.location.replaceState("major-handling/document-management/" + this.activeTab + `/${this.selectedDocumentId}`);
+
   }
   saveAssign(data) {
     try {
@@ -69,7 +88,7 @@ export class DetailDocumentComponent implements OnInit {
         // this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          if(result.data.totalElements ==1){
+          if (result.data.totalElements == 1) {
             this.toast.success(result.data.data[0].message);
           }
           else this.toast.success(result.message);
@@ -275,6 +294,7 @@ export class DetailDocumentComponent implements OnInit {
     this.ViewGraphModal.open(this.data)
   }
   checkUrl() {
+    // debugger
     let url = this.routerService.url;
     // console.log(url)
 
@@ -287,9 +307,6 @@ export class DetailDocumentComponent implements OnInit {
     }
     else {
       this.showTab = true;
-
     }
-
   }
-
 }

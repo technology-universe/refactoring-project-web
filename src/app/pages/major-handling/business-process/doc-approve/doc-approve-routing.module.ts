@@ -6,7 +6,7 @@ import { DocApproveComponent } from './doc-approve.component';
 
 const routes: Routes = [
   { path: '', canActivate: [AuthGuard], component: DocApproveComponent },
-  { path: 'detail/:id', canActivate: [AuthGuard], component: DetailDocumentComponent},
+  { path: ':id', canActivate: [AuthGuard], component: DetailDocumentComponent},
 
 ];
 

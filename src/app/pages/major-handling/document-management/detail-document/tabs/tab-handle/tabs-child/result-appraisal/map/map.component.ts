@@ -59,7 +59,7 @@ export class MapAppraisalComponent implements AfterViewInit {
   get isEdit(): any { return this._isEdit }
   set isEdit(data) {
     if (data != null) {
-      debugger
+      // debugger
       this.isEditing = data;
     }
   }
@@ -86,7 +86,6 @@ export class MapAppraisalComponent implements AfterViewInit {
 
 
     this.mapService.onClickGetCoord(coord => {
-      debugger
       if (this.isEditing) {
         this.tranferData(coord)
       }

@@ -5,8 +5,12 @@ import { DetailDocumentComponent } from './detail-document/detail-document.compo
 import { DocumentManagementComponent } from './document-management.component';
 
 const routes: Routes = [
+
   { path: '', canActivate: [AuthGuard], component: DocumentManagementComponent },
-  { path: 'detail/:id', canActivate: [AuthGuard], component: DetailDocumentComponent},
+  { path: ':id', canActivate: [AuthGuard], component: DetailDocumentComponent},
+
+
+  
 
 ];
 

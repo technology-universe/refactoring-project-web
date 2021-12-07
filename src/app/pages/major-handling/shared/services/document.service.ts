@@ -338,7 +338,23 @@ export class DocumentService {
       .replace('{layer}', layer)
     return this.http.get(url, { headers: headers });
   }
-
+  downLoadLicense(id) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token,
+    });
+    const url = `${this.reportAPI}${Constant.DOWNLOAD_LICENSE}`
+      .replace('{id}', id)
+    return this.http.get(url, { headers: headers, responseType: 'blob' });
+  }
+  upLoadLicense(data) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token,
+    });
+    const url = `${this.reportAPI}${Constant.UPLOAD_LICENSE}`
+    return this.http.post(url,data, { headers: headers });
+  }
   getStatisticId(data) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',

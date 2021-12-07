@@ -23,6 +23,7 @@ import { LinkTableMngForDocComponent } from './detail-document/tabs/tab-handle/t
 import { SelectionOnMapForDocComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/link-table-mng/create/selection-on-map/selection-on-map.component';
 import { CreateForDocComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/link-table-mng/create/create.component';
 import { ModalLicenseComponent } from './detail-document/modal/modal-license/modal-license.component';
+import { NgxDocViewerModule } from 'ngx-doc-viewer';
 
 @NgModule({
   declarations: [
@@ -51,7 +52,8 @@ import { ModalLicenseComponent } from './detail-document/modal/modal-license/mod
     DocumentManagementRoutingModule,
     SharedModule,
     ReusedModule,
-    MajorHandlingModule
+    MajorHandlingModule,
+    NgxDocViewerModule
   ],
   exports: [
     InfoGeneralComponent,
