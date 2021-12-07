@@ -1183,6 +1183,7 @@
     "category-legal-document-type_title": "Danh mục loại văn bản quy phạm pháp luật",
     "category-legal-document-type-id" : "Id loại văn bản quy phạm pháp luật",
     "category-legal-document-type-code" : "Mã",
+    "category-legal-document-type-name" : "Tên",
 
     "category-administrative-document-type_title": "Danh mục loại văn bản hành chính",
     "category-administrative-document-type-id" : "Id loại văn bản hành chính",
@@ -1545,6 +1546,7 @@
     "category-legal-document-attached-file-invalid-size": "Tệp tải lên không được quá 15MB",
     "category-legal-document-assign-admstr-proced": "Gán thủ tục hành chính",
     "category-legal-document-admstr-proced": "Thủ tục hành chính",
+    "category-legal-document-admstr-proced-select": "--- Chọn thủ tục hành chính ---",
     "category-legal-document-assign-update-success": "Cập nhật gán thủ tục hành chính thành công",
     "category-legal-document-scope": "Phạm vi văn bản",
     "category-legal-document-scope-select": "--- Chọn phạm vi văn bản ---",
