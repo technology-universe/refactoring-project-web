@@ -95,6 +95,19 @@
                                             class="not-found-content">{{'global_no-infor' | translate}}</i></div>
                                 </div>
                             </div>
+                            <div class="row"  *ngIf="cleanerProdEntInfo">
+                                <div class="col-3">
+                                    <label class="title">{{"extended-management-numEvaluate_cleaner_prod" |
+                                        translate}}:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="content" *ngIf="cleanerProdEntInfo.count">
+                                        {{cleanerProdEntInfo.count}}
+                                    </div>
+                                    <div class="content" *ngIf="!cleanerProdEntInfo.count"><i
+                                            class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                </div>
+                            </div>
                             <div class="row" *ngIf="cleanerProdEntInfo">
                                 <div class="col-3">
                                     <label class="title">{{"extended-management-latestTime_cleaner_prod" |
