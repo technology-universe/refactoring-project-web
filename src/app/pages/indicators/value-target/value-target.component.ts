@@ -39,8 +39,7 @@ export class ValueTargetComponent implements OnInit {
     times: TimeModel[] = [];
     planDetail: PlanModel;
     timeDetail: TimeModel;
-    planForecastId: string;
-    
+        
     actionFormGroup: FormGroup;
 
     treeNodes: TreeNode[] = [];
@@ -399,7 +398,7 @@ export class ValueTargetComponent implements OnInit {
                 "planId": this.planDetail.id,
                 "targetId": valueTarget.id,
                 "timeId": this.timeDetail.id,
-                "planForecastId": this.planForecastId,
+                "planForecastId": this.planDetail.forecastId,
 
                 "amountUnitId": amountUnitId,
                 "valueUnitId": valueUnitId,
