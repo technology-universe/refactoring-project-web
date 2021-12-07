@@ -50,12 +50,24 @@
                         </div>
 
                         <div class="row">
+                            <label for="year" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Kế hoạch:</label>
+                            <!-- Growth Rate -->
+                            <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="text" class="form-control" id="growthRate" formControlName="growthRate"></div>
+                            
+                            <!-- Growth Rate UnitId -->
+                            <label for="growthRateUnitId" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2 text-right" style="padding-right: 0.75rem !important">{{'indicator-plan-unit_label' | translate}}: </label>
+                            <div class="col-lg-1 col-md-1">
+                                <select class="form-control custom-select" style="padding-right: 0.75rem !important; padding-left: 0.75rem !important;" formControlName="growthRateUnitId" disabled>
+                                    <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
+                                </select>
+                            </div>
+
+                            <div class="col-lg-1 col-md-1"></div>
+
+                            <ng-container *ngIf="type == '1'">
                             <!-- Forecast -->
-                            <label for="year" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">{{'indicator-plan-forecast' | translate}}:</label>
+                            <label for="growthRate" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2">Dự báo:</label>
                             <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="text" class="form-control" id="forecast" formControlName="forecast"></div>
-                            
-                            <!-- Forecast UnitId -->
-                            
                             <div class="col-lg-2 col-md-2">
                                 <table style="width: 100%;" class="TableForecast">
                                     <tr>
@@ -73,20 +85,7 @@
                                     </tr>
                                 </table>
                             </div>
-
-                            <div class="col-lg-1 col-md-1"></div>
-
-                            <!-- Growth Rate -->
-                            <label for="growthRate" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2">Kế hoạch:</label>
-                            <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="text" class="form-control" id="growthRate" formControlName="growthRate"></div>
-                            
-                            <!-- Growth Rate UnitId -->
-                            <label for="growthRateUnitId" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2 text-right" style="padding-right: 0.75rem !important">{{'indicator-plan-unit_label' | translate}}: </label>
-                            <div class="col-lg-1 col-md-1">
-                                <select class="form-control custom-select" style="padding-right: 0.75rem !important; padding-left: 0.75rem !important;" formControlName="growthRateUnitId" disabled>
-                                    <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
-                                </select>
-                            </div>
+                            </ng-container>
                         </div>
 
                         <div *ngIf="type == '2'" class="row">
@@ -113,8 +112,6 @@
                             <label for="year" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Giai đoạn từ năm: <span style="color: red;">*</span></label>
                             <div class="col-lg-3 col-md-3">
                                 <input type="text" OnlyNumber="true" class="form-control" formControlName="fromYear">
-
-
                             </div>
 
                             <div class="col-lg-1 col-md-1"></div>
@@ -124,8 +121,60 @@
                                 <input type="text" OnlyNumber="true" class="form-control" formControlName="toYear">
                             </div>
                         </div>
+
+                        <ng-container *ngIf="type == '2'">
+                            <br>
+                            <div class="row">
+                                <label style="height: 0px !important;" class="col-form-p col-lg-2 col-md-3 font-weight-bold pt-3"></label>
+                                <div style="position: relative; padding: 0px !important;" class="col-lg-8 col-md-8">
+                                    <hr style="border-top: 1px solid #8c8b8b">
+                                    <span style="position: absolute; background: white; padding: 10px; top: 0px; left: 40%;" class="mb-2">Dự báo</span>
+                                </div>                
+                            </div>
+
+                            <div class="row">
+                                <label for="year" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Đơn vị tính:</label>
+                                <div class="col-lg-3 col-md-3">
+                                    <select class="form-control custom-select" formControlName="forecastUnitId" style="padding-left: 0.75rem !important;">
+                                        <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <label for="year" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Dự báo Quý 1:</label>
+                                <div class="col-lg-1 col-md-1">
+                                    <input OnlyNumber="true" type="text" class="form-control" formControlName="q1">
+                                </div>
+
+                                <label for="year" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2 text-right" style="padding-right: 0.75rem !important">Quý 2:</label>
+                                <div class="col-lg-1 col-md-1">
+                                    <input OnlyNumber="true" type="text" class="form-control" formControlName="q2">
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <label for="year" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Dự báo Quý 3:</label>
+                                <div class="col-lg-1 col-md-1">
+                                    <input OnlyNumber="true" type="text" class="form-control" formControlName="q3">
+                                </div>
+
+                                <label for="year" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2 text-right" style="padding-right: 0.75rem !important">Quý 4:</label>
+                                <div class="col-lg-1 col-md-1">
+                                    <input OnlyNumber="true" type="text" class="form-control" formControlName="q4">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <label for="year" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Nhật ký:</label>
+                                <div class="col-lg-3 col-md-3">
+                                    <button type="button" style="height: 33px; margin: 0px; margin-left: 3px;" class="btn btn-primary" (click)="openForecastModal()"><span class="mdi mdi-history"></span></button>
+                                </div>
+                            </div>
+                        </ng-container>
                     </div>
-                    
+
                     <div class="pl-5 pr-5">
                         <div class="row mb-3" style="margin-top: 0px !important; margin-bottom: 0px !important;">
                             <p class="col-form-p col-lg-2 col-md-3 font-weight-bold pt-2"></p>

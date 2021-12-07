@@ -99,8 +99,14 @@ export class CreateComponent implements OnInit {
             fromYear: new FormControl(year),
             toYear: new FormControl(year),
             origin: new FormControl(''),
-            forecast: new FormControl(''),
+
+            forecast: new FormControl(''), 
             forecastUnitId: new FormControl(''),
+            q1: new FormControl(''),
+            q2: new FormControl(''),
+            q3: new FormControl(''),
+            q4: new FormControl(''),
+
             growthRate: new FormControl(''),
             growthRateUnitId: new FormControl('')
         });
@@ -280,8 +286,14 @@ export class CreateComponent implements OnInit {
                         "fromYear": this.planDetail.fromYear,
                         "toYear": this.planDetail.toYear,
                         "origin": this.planDetail.origin,
+                        
                         "forecast": this.planDetail.forecast ? this.planDetail.forecast.value : null,
                         "forecastUnitId": this.planDetail.forecast && this.planDetail.forecast.unit ? this.planDetail.forecast.unit.id : null,
+                        "q1": this.planDetail.forecast ? this.planDetail.forecast.q1 : null,
+                        "q2": this.planDetail.forecast ? this.planDetail.forecast.q2 : null,
+                        "q3": this.planDetail.forecast ? this.planDetail.forecast.q3 : null,
+                        "q4": this.planDetail.forecast ? this.planDetail.forecast.q4 : null,
+
                         "growthRate": this.planDetail.growthRate ? this.planDetail.growthRate : null,
                         "growthRateUnitId": this.planDetail.growthRateUnitId ? this.planDetail.growthRateUnitId : null
                     });
@@ -381,9 +393,10 @@ export class CreateComponent implements OnInit {
             try {
                 // Tạo dự báo
                 data.forecastId = this.planDetail.forecastId;   
-                if((forecast && forecastUnitId && !this.planDetail.forecast) 
+                /* if((forecast && forecastUnitId && !this.planDetail.forecast) 
                     || (forecast && forecastUnitId && (forecast != this.planDetail.forecast.value || forecastUnitId != this.planDetail.forecast.unit.id))) {
-                    
+                     */
+                if(true) {
                         const reqObjectForecast = {
                         "planId": this.planId,
                         "value": forecast,

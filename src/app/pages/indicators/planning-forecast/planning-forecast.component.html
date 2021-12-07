@@ -19,79 +19,79 @@
                 <div class="card-body">
 
 
-<div class="row">
-    <div class="col" style="display: flex">
-        <label style="white-space: nowrap; padding: 7px; margin-left: 20px; margin-right: 10px;">Giai đoạn</label>
-        <select style="width: 40%;" [(ngModel)]="fromToYearSel" class="form-control custom-select edit-form" (change)="changeFormToYear()">
-            <option *ngFor="let itemYear of fromToYear" value="{{itemYear.id}}">{{itemYear.fromYear}} - {{itemYear.toYear}}</option>
-        </select>
+    <div class="row">
+        <div class="col" style="display: flex">
+            <label style="white-space: nowrap; padding: 7px; margin-left: 20px; margin-right: 10px;">Giai đoạn</label>
+            <select style="width: 40%;" [(ngModel)]="fromToYearSel" class="form-control custom-select edit-form" (change)="changeFormToYear()">
+                <option *ngFor="let itemYear of fromToYear" value="{{itemYear.id}}">{{itemYear.fromYear}} - {{itemYear.toYear}}</option>
+            </select>
 
-        <label style="white-space: nowrap; padding: 7px; margin-left: 20px; margin-right: 10px;">Năm</label>
-        <select style="width: 40%;" [(ngModel)]="year" class="form-control custom-select edit-form" (change)="loadData(true)">
-            <option value="0">(Chọn năm)</option>
-            <option *ngFor="let itemYear of years">{{itemYear.year}}</option>
-        </select>
-    </div>
-    <div class="col">
+            <label style="white-space: nowrap; padding: 7px; margin-left: 20px; margin-right: 10px;">Năm</label>
+            <select style="width: 40%;" [(ngModel)]="year" class="form-control custom-select edit-form" (change)="loadData(true)">
+                <option value="0">(Chọn năm)</option>
+                <option *ngFor="let itemYear of years">{{itemYear.year}}</option>
+            </select>
+        </div>
+        <div class="col">
+            <div class="col-12">
+                <div class="group-right-items row">
+                    <form class="app-search mr-2">
+                        <div class="position-relative">
+                            <searchbox [id]='"searchPlan"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                        </div>
+                    </form>
+                    <div class="dropdown show">
+                        <button class="btn btn-primary" (click)="showMenu()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                        <div class="dropdown-menu" #planningDropDownMenu aria-labelledby="dropdownMenuLink">
+                        <button class="dropdown-item" (click)="create(1)" href="#">Giai đoạn</button>
+                        <button class="dropdown-item" (click)="create(2)" href="#">Kế hoạch năm</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div> 
+
+    <div class="row mt-2">
         <div class="col-12">
-            <div class="group-right-items row">
-                <form class="app-search mr-2">
-                    <div class="position-relative">
-                        <searchbox [id]='"searchPlan"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
-                    </div>
-                </form>
-                <div class="dropdown show">
-                    <button class="btn btn-primary" (click)="showMenu()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
-                    <div class="dropdown-menu" #planningDropDownMenu aria-labelledby="dropdownMenuLink">
-                      <button class="dropdown-item" (click)="create(1)" href="#">Giai đoạn</button>
-                      <button class="dropdown-item" (click)="create(2)" href="#">Kế hoạch năm</button>
-                    </div>
+            <div class="table-responsive">   
+                <table class="table table-hover fixed-width">
+                    <thead>
+                        <tr>
+                            <th>{{type == "1" ? "Tên giai đoạn" : "Tên kế hoạch"}}</th>
+                            <!-- <th style="width: 10%" class="text-center">{{'indicator-plan-forecast' | translate}}</th> -->
+                            <th style="width: 10%" class="text-center">{{'indicator-plan-growthRate_label' | translate}}</th>
+                            <th style="width: 10%" class="text-center">{{'indicator-plan-year_label' | translate}}</th>
+                            <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let plan of plans | slice: (page-1) * pageSize : page * pageSize">
+                            <td>{{plan.name}}</td>
+                            <!-- <td class="text-center" [class.ForecastRow]="plan.forecast" (click)="openForecastModal(plan.id)">{{plan.forecast ? plan.forecast.value : "" }} {{ plan.forecast && plan.forecast.unit ? plan.forecast.unit.name : "" }}</td> -->
+                            <td class="text-center">{{plan.growthRate}} {{plan.growthRate ? plan.growthRateUnit.name : "" }}</td>
+                            <td class="text-center">{{plan.year}}</td>
+                            <td class="text-center">
+                                <button class="btn btn-action" title="{{'global_edit' | translate}}"
+                                    (click)="edit(plan.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                <button class="btn btn-action" title="{{'global_delete' | translate}}"
+                                    (click)="delete(plan.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                            </td>
+                            <td class="text-center"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="mt-2" *ngIf="plans.length == 0">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
+                <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="plans.length"
+                    [boundaryLinks]="true" aria-label="Default pagination"
+                    class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
+                    [ellipses]="false"></ngb-pagination>
             </div>
         </div>
     </div>
-
-</div> 
-
-<div class="row mt-2">
-    <div class="col-12">
-        <div class="table-responsive">   
-            <table class="table table-hover fixed-width">
-                <thead>
-                    <tr>
-                        <th>{{type == "1" ? "Tên giai đoạn" : "Tên kế hoạch"}}</th>
-                        <th style="width: 10%" class="text-center">{{'indicator-plan-forecast' | translate}}</th>
-                        <th style="width: 10%" class="text-center">{{'indicator-plan-growthRate_label' | translate}}</th>
-                        <th style="width: 10%" class="text-center">{{'indicator-plan-year_label' | translate}}</th>
-                        <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr *ngFor="let plan of plans | slice: (page-1) * pageSize : page * pageSize">
-                        <td>{{plan.name}}</td>
-                        <td class="text-center" [class.ForecastRow]="plan.forecast" (click)="openForecastModal(plan.id)">{{plan.forecast ? plan.forecast.value : "" }} {{ plan.forecast && plan.forecast.unit ? plan.forecast.unit.name : "" }}</td>
-                        <td class="text-center">{{plan.growthRate}} {{plan.growthRate ? plan.growthRateUnit.name : "" }}</td>
-                        <td class="text-center">{{plan.year}}</td>
-                        <td class="text-center">
-                            <button class="btn btn-action" title="{{'global_edit' | translate}}"
-                                (click)="edit(plan.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                            <button class="btn btn-action" title="{{'global_delete' | translate}}"
-                                (click)="delete(plan.id)"><span class="mdi mdi-delete text-danger"></span></button>
-                        </td>
-                        <td class="text-center"></td>
-                    </tr>
-                </tbody>
-            </table>
-            <div class="mt-2" *ngIf="plans.length == 0">
-                <i class="not-found-content">{{'global_not-found' | translate}}</i>
-            </div>
-            <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="plans.length"
-                [boundaryLinks]="true" aria-label="Default pagination"
-                class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
-                [ellipses]="false"></ngb-pagination>
-        </div>
-    </div>
-</div>
 
 
 
@@ -102,7 +102,70 @@
             </div>
         </div>
     </div>
+
+
+    <!--  Table 2-->
+
+    <div *ngIf="year != '0' && year != ''" class="row">
+        <div class="col-12 stretch-card">
+            <div class="card">
+                <div class="card-body">
+
+    <div class="row">
+        <div class="col-12">
+            <div class="table-responsive">   
+                <table class="table table-hover fixed-width Table2">
+                    <thead>
+                        <tr>
+                            <th>Tên dự báo</th>
+                            <!-- <th style="width: 10%" class="text-center">{{'indicator-plan-forecast' | translate}}</th> -->
+                            <th class="text-center">Quý 1</th>
+                            <th class="text-center">Quý 2</th>
+                            <th class="text-center">Quý 3</th>
+                            <th class="text-center">Quý 4</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let plan of plans | slice: (page-1) * pageSize : page * pageSize">
+                            <td>{{plan.name}}</td>
+                            <!-- <td class="text-center" [class.ForecastRow]="plan.forecast" (click)="openForecastModal(plan.id)">{{plan.forecast ? plan.forecast.value : "" }} {{ plan.forecast && plan.forecast.unit ? plan.forecast.unit.name : "" }}</td> -->
+                            <td class="text-center" [class.ForecastRow]="plan.forecast" (click)="openForecastModal(plan.id)">{{plan.forecast ? plan.forecast.q1 : "" }} {{ plan.forecast && plan.forecast.unit ? plan.forecast.unit.name : "" }}</td>
+                            <td class="text-center" [class.ForecastRow]="plan.forecast" (click)="openForecastModal(plan.id)">{{plan.forecast ? plan.forecast.q2 : "" }} {{ plan.forecast && plan.forecast.unit ? plan.forecast.unit.name : "" }}</td>
+                            <td class="text-center" [class.ForecastRow]="plan.forecast" (click)="openForecastModal(plan.id)">{{plan.forecast ? plan.forecast.q3 : "" }} {{ plan.forecast && plan.forecast.unit ? plan.forecast.unit.name : "" }}</td>
+                            <td class="text-center" [class.ForecastRow]="plan.forecast" (click)="openForecastModal(plan.id)">{{plan.forecast ? plan.forecast.q4 : "" }} {{ plan.forecast && plan.forecast.unit ? plan.forecast.unit.name : "" }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="mt-2" *ngIf="plans.length == 0">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                </div>
+                <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="plans.length"
+                    [boundaryLinks]="true" aria-label="Default pagination"
+                    class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
+                    [ellipses]="false"></ngb-pagination>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
 </div>
+
+
+
+
+
+
+
+
 
 <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
 <app-planning-forecast-modal #PlanningForecastModal></app-planning-forecast-modal>
