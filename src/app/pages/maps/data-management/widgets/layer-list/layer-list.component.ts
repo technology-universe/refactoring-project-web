@@ -49,7 +49,7 @@ export class LayerListComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    //this.loadData();
+    this.loadData();
     this.loadDataByGroup();
   }
 
