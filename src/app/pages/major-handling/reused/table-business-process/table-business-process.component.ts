@@ -7,7 +7,6 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ApiReturnModel, ChangeURLModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
-import { getStyle } from 'highcharts';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { DocAssignService } from '../../business-process/doc-assign/reused/service/service-doc-assign.service';
@@ -29,6 +28,7 @@ export class TableBusinessProcessComponent implements OnInit {
   page: number;
   pageSize: number = 5;
   searchKey: string = "";
+  indexDoc:number=1;
   //sort
   sort: string = "asc";
   sortBy: string = "code";
@@ -63,7 +63,6 @@ export class TableBusinessProcessComponent implements OnInit {
 
   }
   checkUrl() {
-    // debugger
     let url = this.routerService.parseUrl(this.routerService.url);
     url.queryParams = {};
     let arrData = url.toString();
@@ -81,7 +80,6 @@ export class TableBusinessProcessComponent implements OnInit {
     // console.log(this.baseStepCode)
   }
   checkTab() {
-    // debugger
     if (this.baseStepCode == 'DOC_ASSIGN') {
       this.nameTab1 = 'document-assignee';
       this.nameTab2 = 'document-assigner';
@@ -105,8 +103,8 @@ export class TableBusinessProcessComponent implements OnInit {
       this.assignee = '';
     }
     if (this.baseStepCode == 'DOC_RETURN') {
-      this.nameTab1 = 'document-have-return';
-      this.nameTab2 = 'document-not-return';
+      this.nameTab1 = 'document-not-return';
+      this.nameTab2 = 'document-have-return';
       this.assignee = '';
     }
 
@@ -121,12 +119,12 @@ export class TableBusinessProcessComponent implements OnInit {
       this.stepCode = `&currBaseStepCode=${this.baseStepCode}&&assigneeId=${this.userId}`;
 
       this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
+      this.changeIndex();
     } else {
     }
   }
   loadData(page: number, searchKey: string, pageSize: number, currBaseStepCode: string) {
     this.isShowLoading = true;
-    // debugger
     try {
       this.docAssignServie.listPagingAdmstrDocsByBaseStep(page, searchKey, pageSize, currBaseStepCode).subscribe(rs => {
         this.isShowLoading = false;
@@ -185,13 +183,21 @@ export class TableBusinessProcessComponent implements OnInit {
     }] as ChangeURLModel[];
     this.basicService.replaceUrlParams(currentUrl, data);
   }
+  changeIndex(){
+    if (this.page != 1) {
+      this.indexDoc = (this.pageSize * (this.page - 1)) + 1;
+    }
+    else {
+      this.indexDoc = 1;
+    }
+  }
   changePage($event) {
     this.page = $event as number;
     this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
+    this.changeIndex();
   }
 
   search($event) {
-    // debugger
     this.page = 1;
     this.searchKey = $event.search_string;
     this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
@@ -220,7 +226,7 @@ export class TableBusinessProcessComponent implements OnInit {
   }
   detail(id) {
     // console.log(this.pageDetail);
-    this.routerService.navigate([`major-handling/${this.pageDetail}/detail`, id], { queryParams: {} });
+    this.routerService.navigate([`major-handling/${this.pageDetail}`, id,'general-information'], { queryParams: {} });
   }
   unassigned() {
     this.page = 1;
@@ -243,7 +249,12 @@ export class TableBusinessProcessComponent implements OnInit {
         this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(result.message);
+          // console.log(result)
+          if(result.data.totalElements ==1){
+            this.toast.success(result.data.data[0].message);
+          }
+          else this.toast.success(result.message);
+          
           this.ModalAssign.close();
           this.unassigned();
         } else {

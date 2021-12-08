@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { admstrProcedCriteria, DocCriteria } from '@app/pages/major-handling/shared/models/document.model';
@@ -38,7 +38,7 @@ export class FileAppraisalComponent implements OnInit {
 
   @Input() appraisalTypeCode: string;
   constructor(
-    // private routerService: Router,
+    private routerService: Router,
     public activatedRoute: ActivatedRoute,
     public authService: AuthService,
     public toast: ToastrService,
@@ -56,7 +56,7 @@ export class FileAppraisalComponent implements OnInit {
   ngOnInit(): void {
     this.documentService.admstrProcedSectorObservable.subscribe(res => {
       if (res != null) {
-        this.admstrProcedId = res.id;
+        this.admstrProcedId = res.admstrProced.id;
         this.getListCriteria();
       }
     })
@@ -68,7 +68,6 @@ export class FileAppraisalComponent implements OnInit {
   // }
 
   viewChildCriteria(id) {
-    // console.log(id)
     let dataChild = this.admstrProcedCriteria.filter(item => item.criteria?.parent?.id == id)
     let data = this.admstrProcedCriteria.filter(item => item.criteria?.id == id)
     this.viewChildCri.open(data, dataChild);
@@ -81,7 +80,6 @@ export class FileAppraisalComponent implements OnInit {
         if (result.code == 0) {
           let data = result.data as ListPagingModel;
           this.admstrProcedCriteria = result.data;
-          // console.log(result.data)
           this.checkData(result.data);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -99,7 +97,6 @@ export class FileAppraisalComponent implements OnInit {
   }
   checkData(data: admstrProcedCriteria[]) {
     this.listCriteria = data.filter(item => item.criteria.appraisalType.code == this.appraisalTypeCode && item.criteria.parent == null);
-    // console.log(this.admstrProcedCriteria)
     this.getListDocCriteria();
   }
   getListDocCriteria() {
@@ -107,7 +104,6 @@ export class FileAppraisalComponent implements OnInit {
       this.documentService.getListDocCriteriaFile(this.selectedDocumentId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result.data)
           this.mapCriteriaAndDoc(result.data);
 
         } else {
@@ -130,7 +126,6 @@ export class FileAppraisalComponent implements OnInit {
     if (this.admstrProcedId) this.getListCriteria();
   }
   mapCriteriaAndDoc(data) {
-    // debugger
     for (let cri of this.listCriteria) {
       let dataMap = data.filter(item => item.criteria.id == cri.criteria.id)
       if(dataMap.length ==1){
@@ -168,7 +163,6 @@ export class FileAppraisalComponent implements OnInit {
       this.documentService.updateAppraisal(data,id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result.data)
           this.toast.success(result.message);
           this.appraisal.close();
           this.getListDocCriteria();
@@ -191,7 +185,6 @@ export class FileAppraisalComponent implements OnInit {
       this.documentService.createAppraisal(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result.data)
           this.toast.success(result.message);
           this.appraisal.close();
           this.getListDocCriteria();
@@ -210,7 +203,9 @@ export class FileAppraisalComponent implements OnInit {
     }
   }
   openModal(data) {
-    console.log(data)
     this.appraisal.open(data);
+  }
+  viewLegalDoc(){
+    this.routerService.navigate(['category/industry-and-trade/22'])
   }
 }

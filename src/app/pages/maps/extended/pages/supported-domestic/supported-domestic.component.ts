@@ -139,7 +139,8 @@ export class SupportedDomesticComponent implements OnInit {
         break;
       }
     }
-    return objField.name;
+    if (objField.name) return objField.name;
+    else return code;
   }
 
   changeUrl(){

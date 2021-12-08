@@ -99,7 +99,6 @@ export class SearchBoxDocumentComponent implements OnInit {
     }
   }
   onModelChangeForm($event) {
-    // debugger
     if ( !moment($event, 'YYYY-MM-DD', true).isValid()) {
       this.validFrom.format = true;
     }
@@ -195,7 +194,6 @@ export class SearchBoxDocumentComponent implements OnInit {
   clickLink() {
     let form = this.actionFormGroup.value;
     // console.log(form)
-    // debugger
     if (form.fromDate != '' && form.toDate == '') {
       this.validTo.require = true;
       return
@@ -226,7 +224,6 @@ export class SearchBoxDocumentComponent implements OnInit {
       this.documentService.getListDepartment().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // debugger
           let newArr = result.data;
           let dataNull = {
             name: "--- Chọn phòng ban ---",

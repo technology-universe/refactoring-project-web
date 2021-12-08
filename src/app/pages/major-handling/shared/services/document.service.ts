@@ -7,7 +7,7 @@ import { ConstantReport } from '@app/core/constant/api-report/Constant';
 import { CacheAll } from '@app/core/lib/cache';
 import { environment } from '@env/environment';
 import { TranslateService } from '@ngx-translate/core';
-import { admstrProced, statisticPBDoc } from '../models/document.model';
+import { docDetail, statisticPBDoc } from '../models/document.model';
 import { Constant as ContantDepartment } from '@app/core/constant/api-main/Constant';
 import { Constant } from '@core/constant/api-map/Constant';
 import { BehaviorSubject } from 'rxjs';
@@ -18,7 +18,7 @@ import { BehaviorSubject } from 'rxjs';
 export class DocumentService {
   token: string;
 
-  private admstrProcedSector = new BehaviorSubject<admstrProced>(null);
+  private admstrProcedSector = new BehaviorSubject<docDetail>(null);
   admstrProcedSectorObservable = this.admstrProcedSector.asObservable();
 
   constructor(private http: HttpClient,
@@ -30,7 +30,7 @@ export class DocumentService {
   mainApiUrl = environment.MAIN_API_URL;
   reportAPI = environment.REPORT_API_URL;
 
-  shareadmstrProcedSectorId(data) {
+  sharedocumentDetail(data) {
     this.admstrProcedSector.next(data);
   }
 
@@ -163,16 +163,16 @@ export class DocumentService {
     // console.log(url)
     return this.http.get(url, { headers: headers });
   }
-  updateAppraisal(data,id){
+  updateAppraisal(data, id) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
 
-    const url = this.mainApiUrl.concat(BusiProcConstant.PUT_APPRAISAL_DOCUMENT).replace("{id}",id);
+    const url = this.mainApiUrl.concat(BusiProcConstant.PUT_APPRAISAL_DOCUMENT).replace("{id}", id);
     return this.http.put(url, data, { headers: headers });
   }
-  createAppraisal(data){
+  createAppraisal(data) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
@@ -200,7 +200,7 @@ export class DocumentService {
     const url = this.mainApiUrl.concat(BusiProcConstant.ASSIGN_DOCUMENT);
     return this.http.post(url, data, { headers: headers });
   }
-  getListCriteriaFile(sort:string,sortBy:string, searchKey:string, admstrProcedId: string) {
+  getListCriteriaFile(sort: string, sortBy: string, searchKey: string, admstrProcedId: string) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
@@ -212,11 +212,11 @@ export class DocumentService {
       .replace("{sort}", sort)
       .replace("{sortBy}", sortBy)
       .replace("{searchKey}", searchKey)
-      // .replace("{parentId}", "" + parentId)
+    // .replace("{parentId}", "" + parentId)
     // console.log(url)
     return this.http.get(url, { headers: headers });
   }
-  getListDocCriteriaFile(id:string) {
+  getListDocCriteriaFile(id: string) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
@@ -320,8 +320,63 @@ export class DocumentService {
 
     return this.http.get<any>(url, { headers: headers })
   }
+  updateDocumentId(id, body) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = `${this.mainApiUrl}${BusiProcConstant.UPDATE_DOCUMENT}`.replace('{id}', id)
+    return this.http.put(url, body, { headers: headers });
+  }
+  getInfoLayerById(layer, id) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = `${this.mainApiUrl}${BusiProcConstant.GET_INFO_BY_BUSINESSCODE}`
+      .replace('{code}', id)
+      .replace('{layer}', layer)
+    return this.http.get(url, { headers: headers });
+  }
+  downLoadLicense(id) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token,
+    });
+    const url = `${this.reportAPI}${Constant.DOWNLOAD_LICENSE}`
+      .replace('{id}', id)
+    return this.http.get(url, { headers: headers, responseType: 'blob' });
+  }
+  upLoadLicense(data) {
+    const headers = new HttpHeaders({
+      'accept': 'application/json',
+      'Content-Type': 'application/json',
+      // 'Content-Type': 'multipart/form-data',
+      'Authorization': 'Bearer ' + this.token,
+    });
+    const url = `${this.reportAPI}${Constant.UPLOAD_LICENSE}`
+    // const formData = new FormData();
+    // formData.append('File', data);
+    return this.http.post(url, data, { headers: headers });
+  }
+  getStatisticId(data) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token,
+    });
+    const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_DOCPROCSTEP);
+
+    return this.http.post(url, data, { headers: headers });
+  }
+  // getDateObj(layer, code) {
+  //   const headers = new HttpHeaders({
+  //     'Content-Type': 'application/json',
+  //     'Authorization': 'Bearer ' + this.token
+  //   });
+  //   const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_ADMPROCEDSECTOR}`
+  //   return this.http.get<any>(url, { headers: headers })
+  // }
   checkDataCallApiRecordPBDoc(data) {
-    // debugger
     var url = "";
     if (data.deparmant != '' && data.deparmant != undefined) {
       url = `&departmentCode=${data.deparmant}`;

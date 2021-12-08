@@ -189,6 +189,8 @@ export class DetailComponent implements OnInit {
       this.extendedDataService.getListLinkDataByCode(linkCode, code, "desc", "year").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          this.selectionLinkData = new CapacityManagDomesticModel;
+          this.selectionLinkYear = null;
           this.listLinkData = result.data;
           if (this.listLinkData[0]) {
             this.selectionLinkData = this.listLinkData[0];

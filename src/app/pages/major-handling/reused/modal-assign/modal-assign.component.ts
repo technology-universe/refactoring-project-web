@@ -23,20 +23,16 @@ export class ModalAssignComponent implements OnInit {
   moverName: string;
   dateAssign: string;
   note: string = '';
-  // baseStep: BaseStepModel[] = [];
   title: string = "";
   listAssignee: Assignee[] = [];
-  // baseStepCode: string;
   selectAssignee: Assignee;
   assigneeId: string = '';
   documentId: string;
   nextProcStepLinkId: string;
-  // isDisabledProcess:boolean =false;
   @Output() onClick = new EventEmitter<object>();
   @Input() size: string;
 
 
-  // @ViewChild(selectbox)
   @ViewChild('ModalAssign') modal: any;
   closeResult: string;
   modalReference: NgbModalRef;
@@ -68,12 +64,10 @@ export class ModalAssignComponent implements OnInit {
 
   }
   getAssignee() {
-    // debugger
     try {
       this.documentService.getListAssignee().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result.data)
           this.listAssignee = result.data;
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -92,7 +86,6 @@ export class ModalAssignComponent implements OnInit {
   }
   onChangeAssignee(event) {
     this.assigneeId = event.id;
-    // console.log(this.assigneeId)
   }
   // checkUrl() {
   //   let url = this.routerService.parseUrl(this.routerService.url);
@@ -128,7 +121,6 @@ export class ModalAssignComponent implements OnInit {
   //     this.bpService.listBaseSteps("").subscribe(rs => {
   //       let result = rs as ApiReturnModel;
   //       if (result.code == 0) {
-  //         // console.log(result.data)
   //         this.baseStep = result.data;
   //         this.checkStep();
 
@@ -161,13 +153,11 @@ export class ModalAssignComponent implements OnInit {
 
 
   open(name, docID, item) {
-    // debugger
     this.title = name;
     this.documentId = docID;
     this.nextProcStepLinkId = item.id;
     this.note = "";
     // this.actionFormGroup.reset();
-    // debugger
 
     // code cu
     // if (type == 'Return') {

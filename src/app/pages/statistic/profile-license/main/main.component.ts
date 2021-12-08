@@ -25,7 +25,6 @@ function padNumber(value: number | null) {
 export class NgbDateCustomParserFormatter extends NgbDateParserFormatter {
   parse(value: string): NgbDateStruct | null {
     if (value) {
-      // debugger
       const dateParts = value.trim().split('-');
 
       let dateObj: NgbDateStruct = { day: <any>null, month: <any>null, year: <any>null }
@@ -154,7 +153,7 @@ export class MainComponent implements OnInit {
             name: "--- Chọn thủ tục ---",
             code: null
           }
-          let dataAll= {
+          let dataAll = {
             name: "Tất cả thủ tục",
             code: "all"
           }
@@ -165,18 +164,17 @@ export class MainComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
+        if (error.statusText && error.statusText == "Unknown Error") {
           this.toast.error(this.translate.instant("globle_system_error"))
         }
         else this.toast.error(error.statusText);
-        
+
       })
     } catch (error) {
       this.toast.error(error.statusText);
     }
   }
   onModelChangeForm($event) {
-    // debugger
     if (!moment($event, 'YYYY-MM-DD', true).isValid()) {
       this.validFrom.format = true;
     }
@@ -241,11 +239,11 @@ export class MainComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
+        if (error.statusText && error.statusText == "Unknown Error") {
           this.toast.error(this.translate.instant("globle_system_error"))
         }
         else this.toast.error(error.statusText);
-        
+
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -313,7 +311,6 @@ export class MainComponent implements OnInit {
     }
     this.checkTime();
 
-    // console.log(data)
 
     if (this.typeLicense == 'GP') {
       let data: statisticPBCert = {
@@ -328,7 +325,6 @@ export class MainComponent implements OnInit {
         objClassCode: this.selectObjClassCode,
         objClassSubCode: this.selectObjClassSubCode
       }
-      // console.log(data);
       this.getAPICert(data);
       return
     }
@@ -344,7 +340,6 @@ export class MainComponent implements OnInit {
         criteriaCode: "status",
         admstrProcedCode: this.selectionProcedureId
       }
-      // console.log(data);
 
       this.getAPIDoc(data);
       return
@@ -369,18 +364,17 @@ export class MainComponent implements OnInit {
             data: result.data
           }
           // this.data.title = this.title
-          // console.log(result)
           this.toast.success(result.message);
 
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
+        if (error.statusText && error.statusText == "Unknown Error") {
           this.toast.error(this.translate.instant("globle_system_error"))
         }
         else this.toast.error(error.statusText);
-        
+
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -453,7 +447,6 @@ export class MainComponent implements OnInit {
     return newDate
   }
   getAPIDoc(data) {
-    // console.log(data)
     try {
       this.statistictService.createStatisticPBDoc(data).subscribe(async rs => {
         let result = rs as ApiReturnModel;
@@ -472,20 +465,17 @@ export class MainComponent implements OnInit {
             type: "HS",
             data: result.data
           }
-          // this.data.title = this.title
-          // let url = this.statistictService.checkDataCallApiRecordPBDoc(data, result.data.structure.criteria.values);
 
-          // console.log(result);
           this.toast.success(result.message);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
+        if (error.statusText && error.statusText == "Unknown Error") {
           this.toast.error(this.translate.instant("globle_system_error"))
         }
         else this.toast.error(error.statusText);
-        
+
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -515,9 +505,7 @@ export class MainComponent implements OnInit {
 
   }
   onChangeCriterion(e) {
-    // debugger
     this.selectionCriterionId = e.target.value;
-    // console.log(this.selectionCriterionId)
     if (this.selectionCriterionId == 'null') this.selectionCriterionId = null;
   }
   onChangeProcedure(e) {
@@ -532,8 +520,12 @@ export class MainComponent implements OnInit {
   onChangeDepartment($event) {
     this.selectionDepartmant = $event.data.code;
     this.selectionDepartmantName = $event.data.name;
-    if (this._selectboxProcedure != undefined) { this._selectboxProcedure.refresh(); }
-    if (this._selectboxTypeObjCert != undefined) { this._selectboxTypeObjCert.refresh(); }
+    if (this._selectboxProcedure != undefined) { this._selectboxProcedure.refresh(); this.selectionProcedureId = null }
+    if (this._selectboxTypeObjCert != undefined) {
+      this._selectboxTypeObjCert.refresh(); 
+      this.selectObjClassCode = null;
+      this.selectObjClassSubCode = null;
+    }
 
     if (this.typeLicense == 'GP') {
       this.getTypeObjCert($event.data.code);
@@ -544,20 +536,18 @@ export class MainComponent implements OnInit {
     }
 
 
-    // console.log($event.target.value)
   }
   getTypeObjCert(code) {
     try {
       this.statistictService.getListTypeObjCert(code).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // debugger
           let newArr = result.data;
           let dataNull = {
             name: "--- Chọn đối tượng cấp phép ---",
             code: null
           }
-          let dataAll= {
+          let dataAll = {
             name: "Tất cả đối tượng cấp phép",
             code: "all"
           }
@@ -565,16 +555,15 @@ export class MainComponent implements OnInit {
           newArr.unshift(dataNull);
           this.typeObjCert = newArr;
 
-          // console.log(this.typeObjCert)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
+        if (error.statusText && error.statusText == "Unknown Error") {
           this.toast.error(this.translate.instant("globle_system_error"))
         }
         else this.toast.error(error.statusText);
-        
+
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -587,25 +576,22 @@ export class MainComponent implements OnInit {
     return false;
   }
   onChangeProfileLicense($event) {
-    // console.log($event.target.value)
     this.typeLicense = $event.target.value;
     if (this.typeLicense == 'GP') {
       try {
         this.statistictService.getListCriterion("PBCertificate").subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
-            // debugger
             this.listCriterion = result.data;
-            // console.log(this.listCriterion)
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
-          if(error.statusText && error.statusText =="Unknown Error"){
+          if (error.statusText && error.statusText == "Unknown Error") {
             this.toast.error(this.translate.instant("globle_system_error"))
           }
           else this.toast.error(error.statusText);
-          
+
         })
       } catch (error) {
         this.toast.error(error.statusText);
@@ -634,7 +620,6 @@ export class MainComponent implements OnInit {
   }
   changeTypeOrStituation(e) {
     this.selectionTyprOrStituation = e.target.value;
-    // console.log(this.selectionTyprOrStituation);
   }
   isDisabledTypeObjCert() {
     if (this.selectionDepartmant != null) {

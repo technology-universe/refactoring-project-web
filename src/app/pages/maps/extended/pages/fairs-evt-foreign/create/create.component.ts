@@ -131,7 +131,9 @@ export class CreateComponent implements OnInit {
   //#region submit data
   submit(){
     let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-    data["status"] = "1";
+    data["status"] = {
+      code: "1"
+    };
     data["NumOfEntParticipate"] = data["participatebusinesses"] ? data["participatebusinesses"].length + "" : "0";
 
     if (this.isCreatePage) this.create(data)

@@ -16,7 +16,7 @@ import { animate, style, transition, trigger } from '@angular/animations';
   selector: 'app-document-management',
   templateUrl: './document-management.component.html',
   styleUrls: ['./document-management.component.scss'],
-  animations:[
+  animations: [
     trigger('enterExitRight', [
       transition(':enter', [
         style({ opacity: 0, transform: 'translateX(200px)' }),
@@ -42,7 +42,7 @@ import { animate, style, transition, trigger } from '@angular/animations';
     //   ]),
     // ]),
   ]
-  
+
 })
 export class DocumentManagementComponent implements OnInit {
   isShowLoading: boolean = false;
@@ -55,7 +55,7 @@ export class DocumentManagementComponent implements OnInit {
   totalDocs: number = 0;
   objectData = [];
   //pagination
-  page: number;
+  page: number = 1;
   pageSize: number = 5;
   layerFields: any[] = [];
   //search
@@ -64,6 +64,8 @@ export class DocumentManagementComponent implements OnInit {
   //sort
   sort: string = "asc";
   sortBy: string = "code";
+
+  indexDoc: number = 1;
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   showOrHiden: boolean = false;
   dataHeader: any;
@@ -101,10 +103,10 @@ export class DocumentManagementComponent implements OnInit {
       this.documentService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+
           this.layerFields = result.data as LayerFieldsModel[];
           this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
 
-          // console.log(this.layerFields)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -121,12 +123,18 @@ export class DocumentManagementComponent implements OnInit {
   }
   // statusCert(e) {
 
-  //   console.log(e);
   //   this.titleStatus = 'Danh sách hồ sơ ' + e.name.toLowerCase();
   //   this.selectStatus = e.code;
 
   // }
-
+  changeIndex(){
+    if (this.page != 1) {
+      this.indexDoc = (this.pageSize * (this.page - 1)) + 1;
+    }
+    else {
+      this.indexDoc = 1;
+    }
+  }
   changeUrl() {
     let currentUrl = window.location.pathname;
     let data = [{
@@ -145,11 +153,9 @@ export class DocumentManagementComponent implements OnInit {
     this.basicService.replaceUrlParams(currentUrl, data);
   }
   submitSearch(e) {
-    // debugger
-    // console.log(e)
     let url = this.documentService.checkDataCallApiRecordPBDoc(e);
     this.url = url;
-    // console.log(url)
+    this.page = 1;
     this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
 
 
@@ -161,14 +167,12 @@ export class DocumentManagementComponent implements OnInit {
         this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // debugger
           let data = result.data as ListPagingModel;
-          // console.log(rs)
           this.changeUrl();
           if (data.content) { this._listDocs = data.content as AdmstrDocModel[]; }
           this.totalDocs = data.totalElements;
           this.getData();
-
+          this.changeIndex();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -189,6 +193,7 @@ export class DocumentManagementComponent implements OnInit {
 
   changePage($event) {
     this.page = $event as number;
+    this.changeIndex();
     this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
   }
 
@@ -201,8 +206,7 @@ export class DocumentManagementComponent implements OnInit {
 
 
   selectCert(id, idx) {
-    // console.log(id)
-    this.routerService.navigate(['major-handling/document-management/detail', id], { queryParams: {} });
+    this.routerService.navigate(['major-handling/document-management', id,'general-information']);
   }
 
   getData() {
@@ -210,7 +214,7 @@ export class DocumentManagementComponent implements OnInit {
     // this._objectData = [];
     this.objectData = [];
     if (this._listDocs.length > 0) {
-      const valueToRemove = ["id", "objectId", "currProcStep", "admstrProced", "code", "reprName", "email", "createdAt", "statusUpdAt", "updatedAt", "district", "ward", "name","DocApplicantId","CurrDocProcStepId"];
+      const valueToRemove = ["id", "objectId", "currProcStep", "admstrProced", "code", "reprName", "email", "createdAt", "statusUpdAt", "updatedAt", "district", "ward", "name", "DocApplicantId", "CurrDocProcStepId"];
       const dateFormat = ["receivedDate", , "returnedDate", "completedDate"]
       for (let a = 0; a < valueToRemove.length; a++) {
         this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
@@ -222,7 +226,6 @@ export class DocumentManagementComponent implements OnInit {
         // let _data=[];
         let _dataDetail = {};
         for (let key of objectData) {
-          // debugger
           let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
           const obj = this._listDocs[i][key];
           // key= b[0].name;
@@ -249,7 +252,6 @@ export class DocumentManagementComponent implements OnInit {
         this.newData.push(_dataDetail);
 
       }
-      // console.log(this.newData)
 
       this.listDocs = this.newData;
     }

@@ -3,7 +3,7 @@ export const ConstantReport = {
   STATISTIC_GET_CREATEREPORTPBCERT: "StatisticPBCert",
   STATISTIC_GET_CREATEREPORTPBDOC: "StatisticPBDoc",
 
-
+  STATISTIC_GET_DOCPROCSTEP: "PBDocProcStep",
   
   STATISTIC_GET_CREATEEXCEL: "statistic/exportExcel",
   STATISTIC_GET_CREATEEXCEL_PB: "{type}/exportExcel",

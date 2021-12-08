@@ -1,6 +1,4 @@
-<app-spinner *ngIf="isLoading"></app-spinner>
-
-<div *ngIf="!isLoading" class="content-wrapper">
+<div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-gauge mdi-18px"></i></span>
@@ -9,7 +7,7 @@
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-indicators' | translate}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">{{'sidebar-menu-indicators_report' | translate}}</li>
+                <li class="breadcrumb-item" aria-current="page">{{'sidebar-menu-indicators_report' | translate}}</li>
             </ol>
         </nav>
     </div>
@@ -17,72 +15,79 @@
         <div class="col-12 stretch-card">
             <div class="card">
                 <div class="card-body">
+                    <div class="detail-page">
+                        <div class="pr-5 pl-5">
 
+                            <div class="row">
+                                <label for="report" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">{{'indicator-plan-report' | translate}}:</label>
+                                <div class="col-lg-8 col-md-8">
+                                    <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" [value]="reportId">
+                                        <option *ngFor="let report of reports" [value]="report.reportId">{{report.name}}</option>
+                                    </select>
+                                </div>
+                            </div>
 
-<div class="row">
-    <div class="col" style="display: flex">
-        <label style="white-space: nowrap; padding: 7px; margin-left: 20px; margin-right: 10px;">{{'indicator-plan-year' | translate}}</label>
-        <select style="width: 40%;" [(ngModel)]="year" class="form-control custom-select edit-form" (change)="loadData(true)">
-            <option value="0">(Tất cả)</option>
-            <option *ngFor="let year of years">{{year.year}}</option>
-        </select>
-    </div>
-    <div class="col">
-        <div class="col-12">
-            <div class="group-right-items row">
-                <form class="app-search mr-2">
-                    <div class="position-relative">
-                        <searchbox [id]='"searchReport"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                            <div class="row">
+                                <label class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Tháng báo cáo:</label>
+                                <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="number" class="form-control" min="1" max="12" [(ngModel)]="toMonth"></div>
+                                
+                                <div class="col-lg-1 col-md-1"><label for="year" class="align-self-center col-form-p font-weight-bold pt-2 text-right DateTimeInput">Năm: </label></div>
+                                <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="number" class="form-control" min="1970" max="3000" [(ngModel)]="toYear"></div>
+                                
+                                <!-- <div class="col-lg-1 col-md-1"></div> -->
+    
+                                <div class="col-lg-2 col-md-2"><label for="year" class="align-self-center col-form-p font-weight-bold pt-2 text-right DateTimeInput" style="float: right;">Tính Lũy kế từ tháng: </label></div>
+                                <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="number" class="form-control" min="1" max="12" [(ngModel)]="fromMonth"></div>
+
+                                <div class="col-lg-1 col-md-1"><label for="year" class="align-self-center col-form-p font-weight-bold pt-2 text-right DateTimeInput">Năm: </label></div>
+                                <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="number" class="form-control" min="1970" max="3000" [(ngModel)]="fromYear"></div>
+                            </div>
+
+                            <div class="row">
+                                <label class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2"></label>
+
+                                <button class="btn btn-primary" (click)="viewReport()"><i class="mdi mdi-table"></i> Xem báo cáo</button>
+                                <button class="btn btn-primary" (click)="exportExcel()"><i class="mdi mdi-file-excel"></i> {{"indicator-report-export" | translate}}</button>
+                                <button class="btn btn-primary" (click)="exportExcelFull()"><i class="mdi mdi-file-excel"></i> {{"indicator-report-exportFull" | translate}}</button>
+                            </div>
+                        </div>
+
+                        <br />
+
+                        <p-treeTable [scrollable]="true" [scrollHeight]="'calc(100vh - 370px)'" [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th style="text-align: center; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
+
+                                    <!-- <th class="MainTable_RowHeader">Số lượng</th> -->
+                                    <th class="MainTable_RowHeader">Trị giá</th>
+                                    
+                                    <th class="MainTable_RowHeader" *ngIf="toMonth != 1">Tháng {{this.toMonth}} so với tháng {{this.toMonth - 1}} của năm báo cáo</th> 
+                                    <th class="MainTable_RowHeader">Tháng {{this.toMonth}} so với tháng cùng kỳ năm trước</th> 
+                                    <th class="MainTable_RowHeader">Lũy kế đến tháng {{this.toMonth}} so với lũy kế cùng kỳ năm trước</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                                <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+                                    <td>
+                                        <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                        <img *ngIf="rowData.iconId" class="targetIcon" src="{{apiUrl + folder + rowData.iconId}}">
+                                        <img *ngIf="!rowData.iconId" class="targetIcon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+                                        {{rowData.name}}
+                                    </td>
+                                    <!-- <td class="MainTable_RowData">{{rowData.amount}}</td> -->
+                                    <td class="MainTable_RowData">{{rowData.value}}</td>
+
+                                    <td class="MainTable_RowData" *ngIf="toMonth != 1">{{rowData.compare1}}</td>
+                                    <td class="MainTable_RowData">{{rowData.compare2}}</td>
+                                    <td class="MainTable_RowData">{{rowData.compare3}}</td>
+                                </tr>
+                            </ng-template>
+                        </p-treeTable>
+
                     </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-</div> 
-
-<div class="row mt-4">
-    <div class="col-12">
-        <div class="table-responsive">
-            <table class="table table-hover fixed-width">
-                <thead>
-                    <tr>
-                        <th>{{'indicator-plan-name' | translate}}</th>
-                        <th class="text-center">{{'indicator-plan-year_label' | translate}}</th>
-                        <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr *ngFor="let plan of plans | slice: (page-1) * pageSize : page * pageSize">
-                        <td>{{plan.name}}</td>
-                        <td class="text-center">{{plan.year}}</td>
-                        <td class="text-center">
-                            <button class="btn btn-action" title="{{'indicator-plan_buttonTime' | translate}}"
-                                (click)="addTime(plan.id)"><span class="mdi mdi-chart-timeline text-primary"></span></button>
-                        </td>
-                        <td class="text-center"></td>
-                    </tr>
-                </tbody>
-            </table>
-            <div class="mt-2" *ngIf="plans.length == 0">
-                <i class="not-found-content">{{'global_not-found' | translate}}</i>
-            </div>
-            <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="plans.length"
-                [boundaryLinks]="true" aria-label="Default pagination"
-                class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
-                [ellipses]="false"></ngb-pagination>
-        </div>
-    </div>
-</div>
-
-
-
-
-
                 </div>
             </div>
         </div>
     </div>
 </div>
-
-

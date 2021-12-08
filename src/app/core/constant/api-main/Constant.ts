@@ -461,7 +461,7 @@ export const Constant = {
 
     INDICATOR_PLAN_LIST: 'IndicatorPlan',
     INDICATOR_PLAN_DETAIL: 'IndicatorPlan/{id}',
-    INDICATOR_PLAN_SEARCH: "IndicatorPlan?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&year={year}&reportId={reportId}",
+    INDICATOR_PLAN_SEARCH: "IndicatorPlan?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&type={type}&&year={year}&reportId={reportId}",
     INDICATOR_PLAN_CREATE: 'IndicatorPlan',
     INDICATOR_PLAN_UPDATE: 'IndicatorPlan/{id}',
     INDICATOR_PLAN_DELETE: "IndicatorPlan/{id}",
@@ -488,6 +488,7 @@ export const Constant = {
 
     INDICATOR_TIME_LIST: 'IndicatorTime',
     INDICATOR_TIME_DETAIL: 'IndicatorTime/{id}',
+    INDICATOR_TIME_SEARCH: "IndicatorTime?sortBy={sortBy}&sortOrder={sortOrder}&type={type}&year={year}&month={month}",
     INDICATOR_TIME_CREATEDATA: 'IndicatorTime/CreateData?year={year}',
     INDICATOR_TIME_UPDATE: 'IndicatorTime/{id}',
 
@@ -521,6 +522,7 @@ export const Constant = {
     INDICATOR_VALUETARGET_DELETERANGE: "IndicatorValueTarget/DeleteRange?planId={planId}&timeId={timeId}",
     INDICATOR_VALUETARGET_GETTIMELIST: "IndicatorValueTarget/TimeList?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}",
     INDICATOR_VALUETARGET_GETTARGETLIST: "IndicatorValueTarget/TargetList?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}&timeId={timeId}",
+    INDICATOR_VALUETARGET_GETTARGETLISTFROMTO: "IndicatorValueTarget/TargetListFromTo?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}&fromTimeId={fromTimeId}&toTimeId={toTimeId}",
     INDICATOR_VALUETARGET_EXPORTREPORT: "IndicatorValueTarget/ExportReport?planId={planId}&timeId={timeId}",
     INDICATOR_VALUETARGET_EXPORTREPORTFULL: "IndicatorValueTarget/ExportReportFull?planId={planId}&timeId={timeId}",
 

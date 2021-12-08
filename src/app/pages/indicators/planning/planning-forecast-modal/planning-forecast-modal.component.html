@@ -10,13 +10,13 @@
             <thead>
               <tr>
                 <th style="padding-left: 0.8rem;">{{'indicator-plan-forecast' | translate}}</th>
-                <th class="text-center">{{'indicator-target-forecastUnit' | translate}}</th>
+                <th class="text-center">{{'indicator-plan-unit_label' | translate}}</th>
                 <th class="text-center">{{'global_last-updated' | translate}}</th>
               </tr>
             </thead>
             <tbody>
               <tr *ngFor="let planForecastModel of planForecastModels | slice: (page-1) * pageSize : page * pageSize">
-                <td style="padding-left: 0.8rem;">{{planForecastModel.forecast}}</td>
+                <td style="padding-left: 0.8rem;">{{planForecastModel.value}}</td>
                 <td class="text-center">{{planForecastModel.unit ? planForecastModel.unit.name : ""}}</td>
                 <td class="text-center">{{planForecastModel.createdAt}}</td>
               </tr>

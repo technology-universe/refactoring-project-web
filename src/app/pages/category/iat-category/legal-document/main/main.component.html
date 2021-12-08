@@ -60,7 +60,7 @@
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
                 <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
-                    [collectionSize]="listLegalDocs.length" [boundaryLinks]="true" aria-label="Default pagination"
+                    [collectionSize]="totalLegalDocs" [boundaryLinks]="true" aria-label="Default pagination"
                     class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
                     [ellipses]="false"></ngb-pagination>
             </div>

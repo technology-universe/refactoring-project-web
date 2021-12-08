@@ -49,7 +49,6 @@ export class TabsCountComponent implements OnInit {
   @Input()
   get data(): any { return this._data; }
   set data(data: any) {
-    // debugger
     if (data != null) {
       // this.selectItem(data.item, data.id);
       this.currentSelect = data.id;
@@ -63,7 +62,6 @@ export class TabsCountComponent implements OnInit {
       this.times = data.dataStatistic.structure.times;
       this.objectClass = data.dataStatistic.structure.objClass.name;
       this.show = true;
-      // console.log(res);
 
       if (this.cri != null && this.location != null && this.times != null) {
         // this.show = true;
@@ -162,7 +160,6 @@ export class TabsCountComponent implements OnInit {
     //     this.times = res.data.structure.times;
     //     this.objectClass = res.data.structure.objClass.name;
     //     this.show = true;
-    //     // console.log(res);
 
     //     if (this.cri != null && this.location != null && this.times != null) {
     //       // this.show = true;
@@ -570,7 +567,6 @@ export class TabsCountComponent implements OnInit {
 
 
         setTimeout(() => {
-          // debugger
           window.URL.revokeObjectURL(url);
           link.remove();
 
@@ -595,7 +591,6 @@ export class TabsCountComponent implements OnInit {
   // search(event) {
   //   let a = event.search_string;
   //   let sear = a.trim().toLowerCase();
-  //   console.log(a);
   //   if (a == '') {
   //     this.dataTableFilter = this.allDataTable;
 

@@ -249,7 +249,6 @@ export class ReportService {
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
         url=url.replace(/&+/g, '&');
-        // console.log(url);
 
         return this.http.get<any>(url, { headers: headers })
     }
@@ -297,7 +296,6 @@ export class ReportService {
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
         url=url.replace(/&+/g, '&')
-        // console.log(url);
         return this.http.get<any>(url, { headers: headers })
     }
     createStatisticPBDocRecord(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
@@ -310,7 +308,6 @@ export class ReportService {
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
         url=url.replace(/&+/g, '&')
-        // console.log(url);
         return this.http.get<any>(url, { headers: headers })
     }
 
@@ -462,7 +459,6 @@ export class ReportService {
         })
     }
     checkDataCallApiRecord(data) {
-        // debugger
         var url = "";
         if (data.wardCode != null && data.wardCode != 'all') {
             url = `wardCode=${data.wardCode}`;
@@ -484,7 +480,6 @@ export class ReportService {
         return _url
     }
     checkDataCallApiRecordPBDoc(data,code) {
-        // debugger
         var url = "";
         if(data.departmentCode != null){
             url = `departmentCode=${data.departmentCode}`;
@@ -499,7 +494,6 @@ export class ReportService {
         return url
     }
     checkDataCallApiRecordPBCert(data,code) {
-        // debugger
         var url = "";
         if(data.departmentCode != null){
             url = `departmentCode=${data.departmentCode}`;
