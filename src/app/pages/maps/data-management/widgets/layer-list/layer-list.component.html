@@ -36,7 +36,7 @@
                             </div>
                         </div>
                     </div>
-                    <div *ngFor="let layer of listLayers" class="p-0">
+                    <!-- <div *ngFor="let layer of listLayers" class="p-0">
                         <div *ngIf="layer.layerUrl" class="row align-items-center">
                             <div class="col-1 mx-auto">
                                 <input type="checkbox" class="form-group form-check-input" title="{{layer.name}}" [checked]="initCheckbox(layer)" (change)="toggleLayer(layer, checkboxLayer.checked)" #checkboxLayer id="{{layer.id}}">
@@ -53,6 +53,39 @@
                                 </button> 
                             </div>
                         </div>
+                    </div> -->
+                    <div *ngFor="let group of layerGroupData">
+                        <div *ngIf="group.childrend && group.childrend.length > 0">
+                            <div class="row cursor-pointer" (click)="group.isOpen = !group.isOpen;">
+                                <!-- <div class="col-1">
+                                    <input type="checkbox" class="form-group form-check-input" title="{{group.layerName}}" [checked]="isCheckAll" id="checkboxAllLayer" (change)="toggleAllLayer(listLayers, checkboxAllLayer.checked)" #checkboxAllLayer>
+                                </div> -->
+                                <div class="col-1">
+                                    <i *ngIf="group.isOpen" title="{{'global_minimize' | translate}}" class="mdi mdi-folder-open text-primary"></i> 
+                                    <i *ngIf="!group.isOpen" title="{{'global_maximize' | translate}}" class="mdi mdi-folder text-primary"></i> 
+                                </div>
+                                <div class="col-10 pl-3">
+                                    <label class="pl-2" class="layer-list-content"> <b>{{group.layerName}}</b></label>
+                                </div>
+                            </div>
+                            <div *ngFor="let layer of group.childrend" class="row align-items-center ml-4" [hidden]="!group.isOpen">
+                                <div class="col-1 mx-auto">
+                                    <input type="checkbox" class="form-group form-check-input" title="{{layer.name}}" [checked]="initCheckbox(layer)" (change)="toggleLayer(layer, checkboxLayer.checked)" #checkboxLayer id="{{layer.id}}">
+                                </div>
+                                <div class="col-1 text-center">
+                                    <img src="{{layer.iconUrl}}" class="layer-list-img" alt=""> 
+                                </div>
+                                <div class="col-9 pl-3">
+                                    <label class="pl-2" class="layer-list-content" for="{{layer.id}}"> {{layer.name}}</label>
+                                </div>
+                                <div class="col-1">
+                                    <button class="btn btn-action" title="{{'layer-list-zoom_to_layer' | translate}}" [disabled]="!checkboxLayer.checked" (click)="zoomToLayer(layer.layerUrl)">
+                                        <span class="mdi mdi-layers-search-outline" [ngClass]="{ 'text-primary' : checkboxLayer.checked }"></span>
+                                    </button> 
+                                </div>
+                            </div>
+                        </div>
+                        
                     </div>
                 </div>
             </div>

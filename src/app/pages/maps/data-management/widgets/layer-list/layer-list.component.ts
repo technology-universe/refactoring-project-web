@@ -3,7 +3,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { LayerListModel } from '@shared/models/layerlist.model';
+import { LayerListModel, LayerGroupModel } from '@shared/models/layerlist.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { Basic } from '@core/lib/basic';
 import { ToastrService } from 'ngx-toastr';
@@ -37,6 +37,7 @@ export class LayerListComponent implements OnInit {
   isCollapseDataLayer: boolean = false;
   isCollapseZoningLayer: boolean = false;
   currentUri: string = window.location.origin;
+  layerGroupData: LayerGroupModel[] = [];
   
   constructor(public authService: AuthService, public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
     private toast:ToastrService, private userPermService: UserPermissionService) { 
@@ -48,7 +49,8 @@ export class LayerListComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.loadData();
+    //this.loadData();
+    this.loadDataByGroup();
   }
 
   loadData(){
@@ -59,6 +61,30 @@ export class LayerListComponent implements OnInit {
           this.listLayers = result.data as LayerListModel[];
           for (let layer of this.listLayers) {
             if (!this.checkPermission(layer, this._permissionViewType)) this.listLayers = Basic.removeObj(this.listLayers, layer);
+          }
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  loadDataByGroup(){
+    try {
+      this.layerListService.getListByGroup("").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.layerGroupData = result.data as LayerGroupModel[];
+          for (let group of this.layerGroupData) {
+            group.isOpen = true;
+            for (let child of group.childrend) {
+              if (!this.checkPermission(child, this._permissionViewType)) group.childrend = Basic.removeObj(group.childrend, child);
+            }
           }
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
