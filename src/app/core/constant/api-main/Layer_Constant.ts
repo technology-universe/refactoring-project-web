@@ -29,6 +29,7 @@ export const LayerConstant = {
     LAYER_LIST_GET_DETAIL: 'objClass/{layer_id}',
     LAYER_LIST_UPDATE: 'objClass/{layer_id}',
     LAYER_LIST_EXPORT_EXCEL: 'objClass/exportExcel',
+    LAYER_LIST_BY_GROUP: 'objClass/layerGroup?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder=asc&sortBy=Code',
 
     LAYER_ONCLICK_GET_DATA: "indTradeData/search",
     LAYER_SEARCH_SPATIAL: "indTradeData/getByIds",

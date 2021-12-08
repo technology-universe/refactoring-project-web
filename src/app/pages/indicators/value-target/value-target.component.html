@@ -77,8 +77,7 @@
                     <div *ngIf="isLoaded" class="row mb-3">
                         <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
                         <div class="col-lg-8 col-md-7">
-                            <button class="btn btn-success p-2" (click)="submit(true)"><span class="mdi mdi-content-save"></span> Lưu</button>
-                            <button class="btn btn-success p-2" (click)="submit(false)"><span class="mdi mdi-content-save"></span> Lưu  & Thêm mới </button>
+                            <button class="btn btn-success p-2" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_save' | translate}}</button>
                             <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
                         </div>
                     </div>

@@ -50,6 +50,7 @@ export class MainComponent implements AfterViewInit {
   _crs_BDG: any;
   _districtBasemapImage: any;
   _wardBasemapImage: any;
+  _qhpksddBasemapImage: any;
   _nextBasemap: string = "streets";
 
   isShowLayerList: boolean = false;
@@ -132,6 +133,7 @@ export class MainComponent implements AfterViewInit {
     this._view = this.mapService.mapView;
     this._wardBasemapImage = this.mapService.initWardBasemapImage();
     this._districtBasemapImage = this.mapService.initDistrictBasemapImage();
+    // this._qhpksddBasemapImage = this.mapService.initQHPKSDDBasemapImage();
   }
 
   addAllLayersToMap(){

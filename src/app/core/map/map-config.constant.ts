@@ -9,6 +9,9 @@ const arcgisServerDataManagementFolder = 'DataManagement';
 const arcgisServerZoningManagementFolder = 'ZoningManagement';
 const arcgisServerAdministrativeFolder = 'Administrative';
 const arcgisServerUrl = environment.ARCGIS_SERVER_URL;
+const arcgisServerSXDUrl = environment.ARCGIS_SXD_URL;
+const arcgisServerSXDToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InZucHRhcGkiLCJ1c2VySWQiOiI5MzU1ODMxNy1GNjQ1LUVDMTEtODBCRi0wMDUwNTZBMkNDNzUiLCJkaXNwbGF5TmFtZSI6IlZOUFQgQVBJIiwiaWF0IjoxNjM4ODA4NzU1LCJleHAiOjE2Mzk0MTM1NTV9.ISVnM2-jR_T6CpavFrAeGdNbPv4s_12oi1We-CVgXHU';
+
 
 export const MapDefaultConfig = { 
     arcgisJsApiSettings: {
@@ -21,6 +24,9 @@ export const MapDefaultConfig = {
         zoningLayerUrl: `${arcgisServerUrl}/${arcgisServerZoningManagementFolder}`,
         fields: ["*"], 
         imageLayerUrl: `${arcgisServerUrl}/${arcgisServerDataManagementFolder}/AllDataLayers_v1/MapServer`
+    },
+    basemapSettings: {
+        QHPK_SDD: `${arcgisServerSXDUrl}/QuyHoachPhanKhu/MapServer/0?f=json&token=${arcgisServerSXDToken}`,
     },
     assetsPath: {
         dev: "/assets",
