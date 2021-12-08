@@ -16,7 +16,6 @@ export class GraphComponent implements OnInit {
   @Input()
   get node(): any { return this._node; }
   set node(node: any) {
-    // debugger
     if (node != null) {
       let nodeInput = node;
       for (let i = 0; i < nodeInput.length; i++) {
@@ -58,7 +57,6 @@ export class GraphComponent implements OnInit {
   get link(): any { return this._link; }
   set link(link: any) {
     if (link != null) {
-      // console.log(link)
 
       for (let i = 0; i < link.length; i++) {
 
@@ -90,14 +88,11 @@ export class GraphComponent implements OnInit {
   }
 
   showGraph() {
-    // console.log(this.nodeProc, this.linkProc);
     this.hierarchialGraph.nodes = this.nodeProc;
-    // console.log(this.hierarchialGraph.nodes)
     this.hierarchialGraph.links = this.linkProc;
   }
 
   onNodeClick(node) {
-    console.log(node)
   }
 
 }

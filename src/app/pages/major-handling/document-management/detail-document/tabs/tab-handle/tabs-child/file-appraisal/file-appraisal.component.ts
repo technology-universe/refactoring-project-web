@@ -68,7 +68,6 @@ export class FileAppraisalComponent implements OnInit {
   // }
 
   viewChildCriteria(id) {
-    // console.log(id)
     let dataChild = this.admstrProcedCriteria.filter(item => item.criteria?.parent?.id == id)
     let data = this.admstrProcedCriteria.filter(item => item.criteria?.id == id)
     this.viewChildCri.open(data, dataChild);
@@ -81,7 +80,6 @@ export class FileAppraisalComponent implements OnInit {
         if (result.code == 0) {
           let data = result.data as ListPagingModel;
           this.admstrProcedCriteria = result.data;
-          // console.log(result.data)
           this.checkData(result.data);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -99,7 +97,6 @@ export class FileAppraisalComponent implements OnInit {
   }
   checkData(data: admstrProcedCriteria[]) {
     this.listCriteria = data.filter(item => item.criteria.appraisalType.code == this.appraisalTypeCode && item.criteria.parent == null);
-    // console.log(this.admstrProcedCriteria)
     this.getListDocCriteria();
   }
   getListDocCriteria() {
@@ -107,7 +104,6 @@ export class FileAppraisalComponent implements OnInit {
       this.documentService.getListDocCriteriaFile(this.selectedDocumentId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result.data)
           this.mapCriteriaAndDoc(result.data);
 
         } else {
@@ -167,7 +163,6 @@ export class FileAppraisalComponent implements OnInit {
       this.documentService.updateAppraisal(data,id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result.data)
           this.toast.success(result.message);
           this.appraisal.close();
           this.getListDocCriteria();
@@ -190,7 +185,6 @@ export class FileAppraisalComponent implements OnInit {
       this.documentService.createAppraisal(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result.data)
           this.toast.success(result.message);
           this.appraisal.close();
           this.getListDocCriteria();
@@ -209,11 +203,9 @@ export class FileAppraisalComponent implements OnInit {
     }
   }
   openModal(data) {
-    // console.log(data)
     this.appraisal.open(data);
   }
   viewLegalDoc(){
-    debugger
     this.routerService.navigate(['category/industry-and-trade/22'])
   }
 }

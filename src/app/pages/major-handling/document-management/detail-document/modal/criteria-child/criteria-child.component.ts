@@ -46,7 +46,6 @@ export class CriteriaChildComponent implements OnInit {
   }
 
   open(data, dataChild) {
-    // console.log(data)
     this.admstrProcedCriteria = data;
     this.admstrProcedCriteriaChild = dataChild;
     this.modalReference = this.modalService.open(this.criteriaChild, {
@@ -81,7 +80,6 @@ export class CriteriaChildComponent implements OnInit {
       this.documentService.getProcStepLinkByID("a", "b").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result);
           // this.toast.success(result.message);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

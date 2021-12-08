@@ -6,7 +6,7 @@ import { DocHandleComponent } from './doc-handle.component';
 
 const routes: Routes = [
   { path: '', canActivate: [AuthGuard], component: DocHandleComponent },
-  { path: ':id', canActivate: [AuthGuard], component: DetailDocumentComponent},
+  { path: ':id/:id2', canActivate: [AuthGuard], component: DetailDocumentComponent},
 
 ];
 

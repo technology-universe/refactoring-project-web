@@ -311,7 +311,6 @@ export class MainComponent implements OnInit {
     }
     this.checkTime();
 
-    // console.log(data)
 
     if (this.typeLicense == 'GP') {
       let data: statisticPBCert = {
@@ -326,7 +325,6 @@ export class MainComponent implements OnInit {
         objClassCode: this.selectObjClassCode,
         objClassSubCode: this.selectObjClassSubCode
       }
-      // console.log(data);
       this.getAPICert(data);
       return
     }
@@ -342,7 +340,6 @@ export class MainComponent implements OnInit {
         criteriaCode: "status",
         admstrProcedCode: this.selectionProcedureId
       }
-      // console.log(data);
 
       this.getAPIDoc(data);
       return
@@ -367,7 +364,6 @@ export class MainComponent implements OnInit {
             data: result.data
           }
           // this.data.title = this.title
-          // console.log(result)
           this.toast.success(result.message);
 
         } else {
@@ -451,7 +447,6 @@ export class MainComponent implements OnInit {
     return newDate
   }
   getAPIDoc(data) {
-    // console.log(data)
     try {
       this.statistictService.createStatisticPBDoc(data).subscribe(async rs => {
         let result = rs as ApiReturnModel;
@@ -470,10 +465,7 @@ export class MainComponent implements OnInit {
             type: "HS",
             data: result.data
           }
-          // this.data.title = this.title
-          // let url = this.statistictService.checkDataCallApiRecordPBDoc(data, result.data.structure.criteria.values);
 
-          // console.log(result);
           this.toast.success(result.message);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -514,11 +506,9 @@ export class MainComponent implements OnInit {
   }
   onChangeCriterion(e) {
     this.selectionCriterionId = e.target.value;
-    // console.log(this.selectionCriterionId)
     if (this.selectionCriterionId == 'null') this.selectionCriterionId = null;
   }
   onChangeProcedure(e) {
-    // console.log(e.data.code)
     this.selectionProcedureId = e.data.code;
   }
   openSaveStatisticModal() {
@@ -546,7 +536,6 @@ export class MainComponent implements OnInit {
     }
 
 
-    // console.log($event.target.value)
   }
   getTypeObjCert(code) {
     try {
@@ -566,7 +555,6 @@ export class MainComponent implements OnInit {
           newArr.unshift(dataNull);
           this.typeObjCert = newArr;
 
-          // console.log(this.typeObjCert)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -588,7 +576,6 @@ export class MainComponent implements OnInit {
     return false;
   }
   onChangeProfileLicense($event) {
-    // console.log($event.target.value)
     this.typeLicense = $event.target.value;
     if (this.typeLicense == 'GP') {
       try {
@@ -596,7 +583,6 @@ export class MainComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.listCriterion = result.data;
-            // console.log(this.listCriterion)
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
@@ -634,7 +620,6 @@ export class MainComponent implements OnInit {
   }
   changeTypeOrStituation(e) {
     this.selectionTyprOrStituation = e.target.value;
-    // console.log(this.selectionTyprOrStituation);
   }
   isDisabledTypeObjCert() {
     if (this.selectionDepartmant != null) {

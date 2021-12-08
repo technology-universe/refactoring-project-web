@@ -897,7 +897,9 @@
     "statistic-license" : "Giấy phép",
     "statistic-profile-type" : "Loại giấy phép",
     "statistic-profile-stituation" : "Tình trạng",
-
+    "statistic_save_report_success": "Lưu báo cáo thành công",
+    "statistic_delete_report_success": "Xóa báo cáo thành công",
+    "statistic_success": "Thống kê thành công",
     "statistic-range_profile-license" : "--- Loại hồ sơ ---",
     "statistic-range_by_zone-ward": "--- Chọn Phường/Xã ---",
     "statistic-range_by_zone-ward-all": "--- Tất cả Phường/Xã ---",

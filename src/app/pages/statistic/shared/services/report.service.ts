@@ -249,7 +249,6 @@ export class ReportService {
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
         url=url.replace(/&+/g, '&');
-        // console.log(url);
 
         return this.http.get<any>(url, { headers: headers })
     }
@@ -297,7 +296,6 @@ export class ReportService {
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
         url=url.replace(/&+/g, '&')
-        // console.log(url);
         return this.http.get<any>(url, { headers: headers })
     }
     createStatisticPBDocRecord(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
@@ -310,7 +308,6 @@ export class ReportService {
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
         url=url.replace(/&+/g, '&')
-        // console.log(url);
         return this.http.get<any>(url, { headers: headers })
     }
 

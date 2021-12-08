@@ -7,7 +7,7 @@ import { DocumentManagementComponent } from './document-management.component';
 const routes: Routes = [
 
   { path: '', canActivate: [AuthGuard], component: DocumentManagementComponent },
-  { path: ':id', canActivate: [AuthGuard], component: DetailDocumentComponent},
+  { path: ':id/:id2', canActivate: [AuthGuard], component: DetailDocumentComponent},
 
 
   

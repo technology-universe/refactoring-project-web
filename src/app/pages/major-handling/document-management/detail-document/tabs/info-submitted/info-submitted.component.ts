@@ -71,9 +71,7 @@ export class InfoSubmittedComponent implements OnInit {
       this.documentService.getApplicantByID(id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result);
           this.applicantDetail = result.data[0];
-          // console.log(this.applicantDetail)
 
           this.actionFormGroup.setValue({
             "fullName": this.applicantDetail?.fullName ? this.applicantDetail?.fullName : "",
@@ -109,10 +107,7 @@ export class InfoSubmittedComponent implements OnInit {
       this.documentService.getAttachmentByID(id, page, pageSize, sort, sortBy, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result);
           let data = result.data as ListPagingModel;
-          // console.log(rs)
-          // this.changeUrl();
           if (data.content) { this._listAttachment = data.content as Attachment[]; }
           this.totalAttachment = data.totalElements;
         
