@@ -66,7 +66,8 @@ export class ReportDetailComponent implements OnInit {
           item: this.currentSelect,
           id: this.currentSelect,
           dataStatistic: this._statisticData,
-          statistic: this.statisticAPI
+          statistic: this.statisticAPI,
+          title: this.title
         }
       }
     }
@@ -105,8 +106,8 @@ export class ReportDetailComponent implements OnInit {
       item: time,
       id: idx,
       dataStatistic: this._statisticData,
-      statistic: this.statisticAPI
-
+      statistic: this.statisticAPI,
+      title: this.title
     }
     if (this.itemClicked === idx) { this.itemClicked = -1; }
     else { this.itemClicked = idx; }

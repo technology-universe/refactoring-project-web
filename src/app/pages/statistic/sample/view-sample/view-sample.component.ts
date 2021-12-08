@@ -56,7 +56,7 @@ export class ViewSampleComponent implements OnInit {
   open(code, name) {
     this.title = name;
     this.srcUrl = this.reported.getSampleByID(code);
-
+    this.isLoading=true;
 
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',

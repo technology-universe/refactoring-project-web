@@ -66,10 +66,8 @@ export class TabsRecordComponent implements OnInit {
         this.reported.getDataTable(data.objClassCode, this.objClassSubCode, "code", "asc", "", this.url).subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
-            // console.log(result.data);
             this.page=1;
             this.allDataTable = [];
-            // if (res.data.modelCode == 1 || res.data.modelCode == 2) {
             this.allDataTable = result.data;
             this.dataTableFilter = result.data;
             this.getLayerFields(data.objClassCode, subCode);
@@ -155,7 +153,6 @@ export class TabsRecordComponent implements OnInit {
 
     // this.reported.dataTableOb.subscribe((res: any) => {
     //   if (res != '') {
-    //     console.log(res);
 
     //     this.allDataTable = [];
     //     // if (res.data.modelCode == 1 || res.data.modelCode == 2) {
@@ -168,15 +165,12 @@ export class TabsRecordComponent implements OnInit {
 
     //       for (let a = 0; a < valueToRemove.length; a++) {
     //         this.objectData = this.objectData.filter(item => item !== valueToRemove[a]);
-    //         // console.log(this.objectData)
     //       }
     //       for (let i = 0; i < this.allDataTable.length; i++) {
     //         for (let key of this.objectData) {
     //           const obj = this.allDataTable[i][key];
-    //           // console.log(obj);
     //           if (obj instanceof Object) {
     //             this.allDataTable[i][key] = obj.name;
-    //             // console.log(this.allDataTable[i][key]);
     //           }
     //         }
     //       }
@@ -196,7 +190,6 @@ export class TabsRecordComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
-          // console.log(this.layerFields);
           this.getData()
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -231,7 +224,6 @@ export class TabsRecordComponent implements OnInit {
     return newDate
   }
   getData() {
-    // console.log(data)
     this.objectData=[];
     // this.allDataTable = [];
     // if (res.data.modelCode == 1 || res.data.modelCode == 2) {
@@ -259,7 +251,6 @@ export class TabsRecordComponent implements OnInit {
           }
           if (obj instanceof Object) {
             this.allDataTable[i][key] = obj.name;
-            // console.log(this.allDataTable[i][key]);
           }
           // let _dataDetail ={
           //   field: b[0].name,
@@ -277,7 +268,6 @@ export class TabsRecordComponent implements OnInit {
         }
         this.newData.push(_dataDetail);
       }
-      // console.log(this.newData)
       this.dataTableFilter = this.newData;
     }
 

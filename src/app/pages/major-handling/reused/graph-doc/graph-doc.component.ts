@@ -59,7 +59,6 @@ export class GraphDocComponent implements OnInit {
   // get link(): any { return this._link; }
   // set link(link: any) {
   //   if (link != null) {
-  //     // console.log(link)
 
   //     for (let i = 0; i < link.length; i++) {
   //       let stringLinks = link[i].name;
@@ -101,7 +100,6 @@ export class GraphDocComponent implements OnInit {
   get data(): any { return this._data; }
   set data(data: any) {
     if (data != null) {
-      // console.log(data)
       let nodeInput = data.node;
       let linkInput = data.link;
       // let prevProcStep = data.prevProcStep;
@@ -116,7 +114,6 @@ export class GraphDocComponent implements OnInit {
         var b = JSON.parse(a)
         // var keys = Object.keys(b);
         // for (let i = 0; i < keys.length; i++) {
-        //   console.log(b[keys[i]])
         // }
         // if (linkInput[i].id == procStepLink.id) {
         //   if (procStepLink.name == 'Trả về' || procStepLink.name == 'Từ chối') {
@@ -183,9 +180,7 @@ export class GraphDocComponent implements OnInit {
       }
 
 
-      // console.log(this.nodeProc)
-      // console.log(this.linkProc)
-      // console.log(data)
+
 
       this.showGraph();
 
@@ -205,14 +200,11 @@ export class GraphDocComponent implements OnInit {
   }
 
   showGraph() {
-    // console.log(this.nodeProc, this.linkProc);
     this.hierarchialGraph.nodes = this.nodeProc;
-    // console.log(this.hierarchialGraph.nodes)
     this.hierarchialGraph.links = this.linkProc;
   }
 
   onNodeClick(node) {
-    // console.log(node)
   }
 
 }

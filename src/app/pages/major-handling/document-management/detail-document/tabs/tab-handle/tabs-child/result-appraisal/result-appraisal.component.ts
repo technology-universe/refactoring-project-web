@@ -95,7 +95,6 @@ export class ResultAppraisalComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
-          // console.log(this.layerFields)
           this.filterNotInputFields();
           this.appliedFields = this.renderAppliedFields(this.layerFields);
         } else {
@@ -113,14 +112,9 @@ export class ResultAppraisalComponent implements OnInit {
     this._returnData = AutoFormProcess.FormatToShowing(this._data, this._isCreateNew, this.layerFields, this._notShowingEditorFields);
     this._basicInforData = Basic.sortObjectByArray(this._returnData, this._basicInforFields);
     this._detailInforData = Basic.diffenceBetweenObjects(this._returnData, this._basicInforData);
-    // console.log(this._returnData)
     if (this._isCreateNew) {
       this.insertData();
     }
-
-    // console.log(this._returnData)
-    // console.log(this._basicInforData)
-    // console.log(this._detailInforData)
   }
   insertData() {
     if (this._returnData.Address) {
@@ -187,9 +181,7 @@ export class ResultAppraisalComponent implements OnInit {
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];
           let layerFilter = this.listLayers.filter(item => item.code == layerCode && item.subCode == layerSubCode)
-          // console.log(this.listLayers)
           this.layerEditor = layerFilter[0];
-          // debugger
           if (this.actType != 'LIC_NEW' || this.buisinessCode) {
             this._isCreateNew = false;
             if (this.buisinessCode) {
@@ -281,7 +273,6 @@ export class ResultAppraisalComponent implements OnInit {
     this._editdata = false;
     this.businessCode = this._returnData?.Code?.value;
     this.addFeature(this._returnData);
-    // console.log(this._returnData)
   }
 
   addFeature(data: object) {
@@ -381,7 +372,6 @@ export class ResultAppraisalComponent implements OnInit {
       this.documentService.updateDocumentId(this.documentDetail.id, data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result)
           // publish add success to Editor Widget
           // this.publishAddingSuccess(); 
         } else {

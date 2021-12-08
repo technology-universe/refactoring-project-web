@@ -1,8 +1,8 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import {  FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { dataCreateApi, dataexample, dataexample1, layer } from '../../shared/sharemodles/models';
+import { dataCreateApi, layer } from '../../shared/sharemodles/models';
 import * as _moment from 'moment';
 import { ReportService } from '../../shared/services/report.service';
 import { Location } from '@angular/common';

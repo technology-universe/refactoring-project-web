@@ -63,7 +63,6 @@ export class TableBusinessProcessComponent implements OnInit {
 
   }
   checkUrl() {
-    // debugger
     let url = this.routerService.parseUrl(this.routerService.url);
     url.queryParams = {};
     let arrData = url.toString();

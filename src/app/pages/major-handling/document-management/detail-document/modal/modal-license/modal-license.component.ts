@@ -69,8 +69,7 @@ export class ModalLicenseComponent implements OnInit {
   }
 
   open() {
-
-
+    this.isLoading = true;
     this.modalReference = this.modalService.open(this.modalLicense, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,
@@ -104,14 +103,10 @@ export class ModalLicenseComponent implements OnInit {
       this.documentService.downLoadLicense(this.admstrProcedId).subscribe(res => {
         var file = new File([res], 'data.docx', { type: res.type });
         const url = window.URL.createObjectURL(file);
-
         var link = document.createElement('a');
         link.href = url;
         link.download = this.nameDocx;
-
         link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
-
-
         setTimeout(() => {
           window.URL.revokeObjectURL(url);
           link.remove();
@@ -124,7 +119,6 @@ export class ModalLicenseComponent implements OnInit {
     }
   }
   upload() {
-    // debugger
     const formData = new FormData();
     formData.append('file', this.fileUpload);
     formData.append('code', this.code);
@@ -162,7 +156,6 @@ export class ModalLicenseComponent implements OnInit {
     //get and check file
     this.fileUpload = $event.target.files[0];
     // this.fileUpload = $event.target.files.item(0);
-    // console.log(this.fileUpload);
     if (this.fileUpload.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document") this.isDisabledSubmitImport = false;
     else {
       this.toast.error(this.translate.instant("editor-widget-import_invalid_file"));
@@ -173,18 +166,6 @@ export class ModalLicenseComponent implements OnInit {
     var fileName = this.fileUpload.name;
     var nextSibling = $event.target.nextElementSibling;
     nextSibling.innerText = fileName;
-
-    //read excel  with file reader & xlsx
-    // const reader: FileReader = new FileReader();
-    // reader.readAsBinaryString(this.fileUpload);
-    // reader.onload = (e: any) => {
-    //   const binarystr: string = e.target.result;
-    //   const wb: XLSX.WorkBook = XLSX.read(binarystr, { type: 'binary' });
-    //   const wsname: string = wb.SheetNames[0];
-    //   const ws: XLSX.WorkSheet = wb.Sheets[wsname];
-    //   const data = XLSX.utils.sheet_to_json(ws);
-    //   this.excelFileData = data;
-    // };
 
   }
   // this.srcUrl = this.reported.getSampleByID(code);
