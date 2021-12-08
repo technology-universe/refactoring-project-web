@@ -432,7 +432,7 @@ export class ValueTargetComponent implements OnInit {
         }
     }
 
-    async submit(isRedirect: boolean) {
+    async submit() {
         try{
             this.isLoading = true;
             if(this.valueTargetListTargets.length == 0) {
