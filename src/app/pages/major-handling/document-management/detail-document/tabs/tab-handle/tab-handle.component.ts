@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BasicService } from '@app/core/services/basic/basic.service';
 
@@ -17,6 +17,7 @@ export class TabHandleComponent implements OnInit {
     public activatedRoute: ActivatedRoute,
     private routerService: Router,
     public basicService: BasicService,
+    private cd: ChangeDetectorRef
   ) {
 
     this.activatedRoute.params.subscribe(params => {
@@ -36,10 +37,11 @@ export class TabHandleComponent implements OnInit {
     this.checkUrl();
   }
   ngAfterViewInit(): void {
-    setTimeout(() => {
-      if (!this.activeTab) this.activeTab = "document-file-appraisal";
-      this.tabset.select(this.activeTab);
-    }, 200)
+    // setTimeout(() => {
+    if (!this.activeTab) this.activeTab = "document-file-appraisal";
+    this.tabset.select(this.activeTab);
+    this.cd.detectChanges();
+    // }, 200)
 
   }
   changeTab($event) {

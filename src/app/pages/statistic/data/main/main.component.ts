@@ -250,7 +250,7 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
 
-          this.toast.success(result.message);
+          this.toast.success(this.translate.instant("statistic_save_report_success"));
           this.saveReportModal.close();
 
         } else {
@@ -310,29 +310,21 @@ export class MainComponent implements OnInit {
 
     this.callApi(data);
 
-    // this.test(this.data);
-    // console.log(this.data)
   }
-  // test(data) {
-  //   var a = this.statistictService.checkDataCallApiRecord(data);
-  //   this.statistictService.getDataTable(this.data.objClassCode,"code","asc","", a).subscribe(res=>{console.log(res)})
-  // }
+
   callApi(data) {
     try {
       this.statistictService.createReportCtrol(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.data = data;
-          // console.log(result)
-          // this.dataStatistic = result.data;
+
           this.dataStatistic = {
             dataStatistic: result.data,
             dataAPI: data
           }
-          // this.statistictService.shreData(result);
-          this.toast.success(result.message);
+          this.toast.success(this.translate.instant("statistic_success"));
           this.showOrHiden = true;
-          // this.statistictService.shreStatistic(this.data);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
 
