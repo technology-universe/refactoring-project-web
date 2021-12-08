@@ -60,12 +60,12 @@
                                 <!-- <div class="col-1">
                                     <input type="checkbox" class="form-group form-check-input" title="{{group.layerName}}" [checked]="isCheckAll" id="checkboxAllLayer" (change)="toggleAllLayer(listLayers, checkboxAllLayer.checked)" #checkboxAllLayer>
                                 </div> -->
-                                <div class="col-1">
+                                <div class="col-1 p-0">
                                     <i *ngIf="group.isOpen" title="{{'global_minimize' | translate}}" class="mdi mdi-folder-open text-success"></i> 
-                                    <i *ngIf="!group.isOpen" title="{{'global_maximize' | translate}}" class="mdi mdi-folder text-dark"></i> 
+                                    <i *ngIf="!group.isOpen" title="{{'global_maximize' | translate}}" class="mdi mdi-folder text-success"></i> 
                                 </div>
-                                <div class="col-10 pl-3">
-                                    <label class="layer-list-content pl-2"> <b>{{group.layerName}}</b></label>
+                                <div class="col-10 p-0">
+                                    <label class="layer-list-content"> <b>{{group.layerName}}</b></label>
                                 </div>
                             </div>
                             <div *ngFor="let layer of group.childrend" class="row align-items-center ml-4" [hidden]="!group.isOpen">
