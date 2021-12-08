@@ -37,6 +37,7 @@ export class ResultAppraisalComponent implements OnInit {
   coord: any;
   isEditCoor: boolean;
   layerEditor: LayerEditorModel;
+  title: string;
 
   _returnData: any;
   _basicInforData: object;
@@ -77,7 +78,7 @@ export class ResultAppraisalComponent implements OnInit {
   ngOnInit(): void {
     this.documentService.admstrProcedSectorObservable.subscribe(res => {
       if (res != null) {
-
+        this.title = res.admstrProced.name;
         this.layerCode = res.admstrProced.objClassCodeITD;
         this.layerSubCode = res.admstrProced.objClassSubCodeITD;
         this.documentDetail = res;

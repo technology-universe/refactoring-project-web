@@ -103,8 +103,8 @@ export class TableBusinessProcessComponent implements OnInit {
       this.assignee = '';
     }
     if (this.baseStepCode == 'DOC_RETURN') {
-      this.nameTab1 = 'document-have-return';
-      this.nameTab2 = 'document-not-return';
+      this.nameTab1 = 'document-not-return';
+      this.nameTab2 = 'document-have-return';
       this.assignee = '';
     }
 

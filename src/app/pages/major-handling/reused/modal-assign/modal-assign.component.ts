@@ -23,20 +23,16 @@ export class ModalAssignComponent implements OnInit {
   moverName: string;
   dateAssign: string;
   note: string = '';
-  // baseStep: BaseStepModel[] = [];
   title: string = "";
   listAssignee: Assignee[] = [];
-  // baseStepCode: string;
   selectAssignee: Assignee;
   assigneeId: string = '';
   documentId: string;
   nextProcStepLinkId: string;
-  // isDisabledProcess:boolean =false;
   @Output() onClick = new EventEmitter<object>();
   @Input() size: string;
 
 
-  // @ViewChild(selectbox)
   @ViewChild('ModalAssign') modal: any;
   closeResult: string;
   modalReference: NgbModalRef;

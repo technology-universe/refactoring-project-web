@@ -11,6 +11,9 @@ import { DocumentService } from '../../shared/services/document.service';
 import { ModalGraphComponent } from './modal/modal-graph/modal-graph.component';
 import { InfoGeneralComponent } from './tabs/info-general/info-general.component';
 import { BasicService } from '@app/core/services/basic/basic.service';
+import { CacheAll } from '@app/core/lib/cache';
+import { CacheConst } from '@app/core/constant/AnyConstant';
+import { Base64 } from '@app/core/lib/encode';
 
 @Component({
   selector: 'app-detail-document',
@@ -44,6 +47,7 @@ export class DetailDocumentComponent implements OnInit {
   @ViewChild(ModalGraphComponent) ViewGraphModal;
   @ViewChild(ModalAssignComponent) ModalAssign;
   @ViewChild(InfoGeneralComponent) infoGeneral;
+  moverName: string;
   constructor(
     private location: Location,
     private routerService: Router,
@@ -68,11 +72,21 @@ export class DetailDocumentComponent implements OnInit {
 
   ngOnInit(): void {
     // this.changeUrl();
-
+    this.getUsername();
     this.checkUrl();
     this.getDocumentID(this.selectedDocumentId);
     this.getListButton();
     this.getListDocStep();
+  }
+  getUsername() {
+    let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
+    if (json) {
+      let userDetail = JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
+
+      this.moverName = userDetail.firstName + ' ' + userDetail.lastName;
+
+    } else {
+    }
   }
   changeUrl() {
 
