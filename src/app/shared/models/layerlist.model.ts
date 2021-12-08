@@ -16,6 +16,14 @@ export class LayerListModel {
     extra: string;
 }
 
+export class LayerGroupModel {
+    layerName?: string;
+    code?: string;
+    isFolder: boolean;
+    isOpen?: boolean;
+    childrend: LayerListModel[];
+} 
+
 export class LayerFieldsModel {
     allowShare: number; ​​
     allowStatistic?: number;
