@@ -615,6 +615,18 @@ export class TabsChartComponent implements OnInit {
         },
         animation: {
           duration: 100
+        },
+        plugins: {
+          labels: [
+            {
+              render: 'value',
+              // position: 'outside',
+              fontColor: '#black',
+              precision: 2,
+              textMargin: 4,
+              fontStyle: 'bold',
+            }],
+
         }
       },
       data: {
