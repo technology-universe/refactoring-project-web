@@ -8,5 +8,4 @@ export const PopupConfig = {
     basicInforFields: ["name", "abbrname", "code", "address", "email", "phonenumber", "contact", "establishyear", "ward", "district", "area", "updatedat", "createdat", "note", "economicsectors"],
     position: ["top-right", "top-left"],
     inputType: ["Combobox(SingleChoice)", "Combobox(MultiChoice)", "InputText", "TextView"],
-    disableFields: ["NumOfEtlMalls", "NumOfDslMalls", "NumOfUpgMalls"]
 }

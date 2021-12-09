@@ -18,8 +18,7 @@ import { LayerFieldsModel } from '@shared/models/layerlist.model';
 import { ControlBase, ControlDescriptor } from '@app/pages/zoning-management/shared/utils/control-base';
 import * as moment from 'moment';
 import { PopupConfig } from '@app/pages/zoning-management/reused/popup-data/poup-data.config';
-import { Basic } from '@core/lib/basic';
-
+// import { Basic } from '@core/lib/basic';
 
 @Component({
   selector: 'layer-form-create',
@@ -61,7 +60,9 @@ export class LayerFormCreateComponent implements OnInit {
   submitted: boolean = false;
   liststageCodes: StageModel[] = []
   isDisabledButton: boolean = false;
-  _notShowingFields: string[] = PopupConfig.notShowingFields;
+  _notShowingFields: string[] = PopupConfig.notShowingEditorFields;
+  _disableFields: string[] = PopupConfig.disableFields;
+  _showPlanning: any = PopupConfig.showPlanning;
   listLeft: any[] = [];
   listRight: any[] = [];
 
@@ -90,15 +91,10 @@ export class LayerFormCreateComponent implements OnInit {
     })
   }
 
-  //#region validate form group
-  get code() {
-    return this.actionFormGroup.get('code');
+  get formGroupControl() {
+    return this.form.controls;
   }
 
-  get actionFormGroupControl() {
-    return this.actionFormGroup.controls;
-  }
-  //#endregion
 
   //#region load data & crud data
   loadData() {
@@ -137,27 +133,14 @@ export class LayerFormCreateComponent implements OnInit {
   }
 
   initFormGroup(data: any) {
-    let defautlActive = false;
-    if (this.isCreatePage) defautlActive = true;
-    else defautlActive = false;
-    // this.actionFormGroup = new FormGroup({
-    //   id: new FormControl(''),
-    //   code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
-    //   stageCode: new FormControl('', [Validators.required]),
-    //   attachedFile: new FormControl('', [Validator.FloatValidator]),
-    //   numOfEtlMark: new FormControl('0', [Validator.IntegerValidator]),
-    //   numOfDslMark: new FormControl('0', [Validator.IntegerValidator]),
-    //   numOfUpgMark: new FormControl('0', [Validator.IntegerValidator]),
-    //   numOfMarkCanPln: new FormControl('0', [Validator.IntegerValidator]),
-    //   requiredArea: new FormControl('', [Validator.FloatValidator]),
-    //   costPlanning: new FormControl('', [Validator.FloatValidator]),
-    //   totalMarkPln: new FormControl('', [Validator.IntegerValidator]),
-    //   isActive: new FormControl(defautlActive),
-    // });
-
     // init dyamic form
     this.dataForm = [];
     for (let i = 0; i < data.length; i++) {
+      let controlType = '';
+      if (data[i].dataType === 'int' || data[i].dataType === 'double') controlType = 'number';
+      else if (data[i].dataType === 'string') controlType = 'text';
+      else if (data[i].dataType === 'DateTime') controlType = 'date';
+      if (data[i].code === 'IsActive') controlType = 'checkbox';
       const object = {
         type: data[i].dataType,
         isValidate: data[i].required,
@@ -166,13 +149,13 @@ export class LayerFormCreateComponent implements OnInit {
         title: '',
         accept: data[i].allowShare,
         parameters: '',
-        objclasscode: data[i].objClassCode,
         related: [],
         value: null,
         format: '',
         options: [],
         order: data[i].seqNum,
         disabled: false,
+        controlType: controlType,
         allowShare: data[i].allowShare,
         allowStatistic: data[i].allowStatistic,
         code: data[i].code,
@@ -190,8 +173,7 @@ export class LayerFormCreateComponent implements OnInit {
       // thêm sự kiện lấy dữ liệu của combobox
       this.dataForm.push(object);
     }
-    this.getDataControl(this.dataForm);
-
+    this.getDataControl();
   }
 
   back() {
@@ -210,7 +192,7 @@ export class LayerFormCreateComponent implements OnInit {
       }
     }
 
-    console.log({reqObjectData: reqObjectData});
+    console.log({ reqObjectData: reqObjectData });
     // if (data.id.toString() === '') {
     //   // Tạo mới
     //   try {
@@ -263,7 +245,7 @@ export class LayerFormCreateComponent implements OnInit {
     this.objType = data.objType;
     this.planningId = data.planningId;
     this.planningCode = data.planningCode;
-    console.log(data);
+    ///console.log(data);
 
     if (this.planningId !== "") {
       this.isCreatePage = false;
@@ -284,9 +266,9 @@ export class LayerFormCreateComponent implements OnInit {
     this.isHidden = true;
     // reset value
     this.planningDetail = null
-    this.liststageCodes = []
+    this.liststageCodes = [];
     this.isDisabledButton = false;
-    //
+    this.form.reset();
     this.onClose.emit();
   }
 
@@ -332,13 +314,21 @@ export class LayerFormCreateComponent implements OnInit {
   //#endregion
 
   //#region stage, file, target
-  getStage() {
+  async getStage() {
     this.liststageCodes = [];
     try {
-      this.stageService.getList('fromDate', 'desc', '').subscribe(rs => {
+      await this.stageService.getList('fromDate', 'desc', '').subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.liststageCodes = result.data;
+          // const stage = new StageModel();
+          // stage.name = this.translate.instant('zoning-management-ind-cluster-stage-select');
+          // this.liststageCodes.unshift(stage);
+          for (let i = 0; i < this.controls.length; i++) {
+            if (this.controls[i].code === "Stage") {
+              this.controls[i].options = this.liststageCodes;
+            }
+          }
         }
         else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -416,11 +406,28 @@ export class LayerFormCreateComponent implements OnInit {
 
   //#region dynamic form
   toFormGroup(formGroup: FormGroup, controls: ControlBase<any>[]) {
+    let defautlActive = false;
+    if (this.isCreatePage) defautlActive = true;
+    else defautlActive = false;
+    // this.actionFormGroup = new FormGroup({
+    //   id: new FormControl(''),
+    //   code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
+    //   stageCode: new FormControl('', [Validators.required]),
+    //   isActive: new FormControl(defautlActive),
+    // });
     formGroup = formGroup || new FormGroup({});
     controls.forEach(control => {
-      const formControl = control.required
-        ? new FormControl(control.value || '', Validators.required)
-        : new FormControl(control.value || '');
+      let formControl: any;
+      if (control.key === 'Code')
+        formControl = new FormControl(control.value || '', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]);
+      else if (control.key === 'IsActive')
+        formControl = new FormControl(defautlActive);
+      else if (control.dataType === 'int')
+        formControl = new FormControl(control.value || 0, Validator.IntegerValidator);
+      else if (control.dataType === 'double')
+        formControl = new FormControl(control.value || 0, Validator.FloatValidator);
+      else
+        formControl = new FormControl(control.value || '');
       formGroup.addControl(control.key, formControl);
     });
     return formGroup;
@@ -430,7 +437,7 @@ export class LayerFormCreateComponent implements OnInit {
     const controls = descriptors.map((descriptor, index) => {
       const options = {
         ...descriptor,
-        controlType: descriptor.type,
+        controlType: descriptor.controlType,
         key: descriptor.code,
         label: descriptor.name,
         value: descriptor.value,
@@ -466,13 +473,11 @@ export class LayerFormCreateComponent implements OnInit {
   }
 
   // lấy giá trị đổ vào trong control
-  getDataControl(any) {
-
+  getDataControl() {
     this.controls = this.getControls(this.dataForm);
     this.form = this.toFormGroup(this.form, this.controls);
-    console.log({ controls: this.controls, form: this.form });
     this.separateField();
-    //this.disabledField();
+    console.log({ controls: this.controls, form: this.form });
 
     // setTimeout(() => {
     //   this.selectMacDinh();
@@ -480,27 +485,67 @@ export class LayerFormCreateComponent implements OnInit {
   }
 
   separateField() {
+    this.listLeft = [];
+    this.listRight = [];
     let numSeparate = (this.controls.length - this.controls.length % 2) / 2;
     // remove field not show
     for (let i = 0; i < this.controls.length; i++) {
       if (!this.checkNotShowingField(this.controls[i].code)) {
         this.controls.splice(i, 1);
+        i--;
       }
     }
-
+    // disable & add parameters planning
+    for (let i = 0; i < this.controls.length; i++) {
+      if (this.disableField(this.controls[i].code)) {
+        let control = this.form.get(this.controls[i].code);
+        control.disable();
+      }
+      let objCheck = this.showDetailPlan(this.controls[i].code)
+      if (objCheck.check) {
+        this.controls[i].parameters = objCheck.value;
+      }
+      // if (this.controls[i].code === "Stage") {
+      //   this.controls[i].options = this.liststageCodes;
+      // }
+    }
+    
     for (let i = 0; i < numSeparate; i++) {
       this.listLeft.push(this.controls[i]);
     }
     for (let i = numSeparate; i < this.controls.length; i++) {
       this.listRight.push(this.controls[i]);
     }
-
-    console.log({listLeft: this.listLeft, listRight: this.listRight});
+    
+    // console.log({ listLeft: this.listLeft, listRight: this.listRight });
   }
 
   checkNotShowingField(field: string) {
-    if (this._notShowingFields.includes(Basic.lowercaseFirstLetter(field))) return false;
+    if (this._notShowingFields.includes(field.toLowerCase())) return false;
     else return true;
+  }
+
+  disableField(field: string) {
+    if (this._disableFields.includes(field)) return true;
+    else return false;
+  }
+
+  showPlanning() {
+
+  }
+
+  showDetailPlan(field) {
+    let res = false;
+    let obj = { check: false, value: ''}
+    for (let check of this._showPlanning) {
+      if (check.field.toLowerCase() == field.toLowerCase()) {
+        //res = true;
+        obj.check = true;
+        obj.value = check.value;
+        break;
+      }
+    }
+    return obj;
   }
 
   onChange($event, key, control) {

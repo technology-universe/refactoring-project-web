@@ -107,6 +107,7 @@ export class ControlDescriptor {
   minlength: any;
   maxlength: any;
   placeholder: any;
+  controlType: string;
   allowShare: number;
   allowStatistic: number;
   code: any;

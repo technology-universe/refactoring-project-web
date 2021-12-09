@@ -2589,7 +2589,7 @@
 	"zoning-management-chemistry-explosives-det": "Thông tin chi tiết  hóa chất, vật liệu nổ công nghiệp",
 	"zoning-management-criteria-list": "Danh sách tiêu chí của quy hoạch",
     "zoning-management-chose-location": "Chọn địa điểm",
-    "zoning-management-code-length-invalid": "Mã dự án quy hoạch phải có độ dài từ 1 đến 50!",
+    "zoning-management-code-length-invalid": "Mã quy hoạch phải có độ dài từ 1 đến 50!",
 
     "zoning-management-layer-title": "Danh sách lớp dữ liệu quy hoạch",
     "zoning-management-selection_recommend": "Vui lòng chọn Giai đoạn và Mã dự án quy hoạch để xem thông tin",
