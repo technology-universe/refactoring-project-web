@@ -2317,7 +2317,7 @@
     "zoning-management-target-code_require": "Mã tiêu chí là bắt buộc",
     "zoning-management-target-name_require": "Tên tiêu chí là bắt buộc",
     "zoning-management-target-confirmdelete_title": "Xác nhận xóa tiêu chí",
-    "zoning-management-target-confirmdelete_subtitle": "Bạn có chắc chắn muốn xóa tiêu chí này?",
+    "zoning-management-target-confirmdelete_subtitle": "Bạn có chắc chắn muốn xóa tiêu chí này và toàn bộ tiêu chí trực thuộc?",
 
     "zoning-management-stage-date-invalid": "Ngày bắt đầu phải nhỏ hơn ngày kết thúc",
     "zoning-management-detail-button": "Chi tiết quy hoạch",
