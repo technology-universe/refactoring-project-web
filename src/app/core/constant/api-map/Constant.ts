@@ -10,7 +10,7 @@ export const Constant = {
     EXPORT_RECORD_BY_PBDOC:'{type}/exportExcel',
 
     UPLOAD_LICENSE:'ManagementFileReport',
-    DOWNLOAD_LICENSE:'ManagementFileReport/load/{id}',
+    DOWNLOAD_LICENSE:'ManagementFileReport/load/{code}/{id}',
 
 
 
