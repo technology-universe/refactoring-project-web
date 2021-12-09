@@ -78,10 +78,24 @@ export class CreateComponent implements OnInit {
     }
 
     ngOnInit(): void {
+        this.actionFormGroup = new FormGroup({
+            id: new FormControl(''),
+            code: new FormControl('', [Validators.required]),
+            abstract: new FormControl('', [Validators.required]),
+            legalDocType: new FormControl('', [Validators.required]),
+            promulgateAgency: new FormControl('', [Validators.required]),
+            promulgateDate: new FormControl('', [Validators.required]),
+            effectDate: new FormControl(''),
+            effect: new FormControl('1', [Validators.required]),
+            attachedFile: new FormControl({value: '', disabled: true}),
+            note: new FormControl(''),
+        });
+        // this.loadLegalDocAdmstrProced(this._id)
+        this.getAdmstrProcedSectors()
         this.getLegalDocTypes()
         this.getPromugateAgencys()
         this.getDocumentScopeList()
-        this.getAdmstrProcedSectors()
+        
         //this.getDocumentFormTypeList()
         this.checkUrl();
         if (!this.isCreatePage && this._id) {
@@ -93,18 +107,6 @@ export class CreateComponent implements OnInit {
             this.titleLegalDocType = 'category-legal-document-legal-doc-type-select'
             //this.titleDocFormType = 'category-legal-document-form-type-select'
         }
-        this.actionFormGroup = new FormGroup({
-            id: new FormControl(''),
-            code: new FormControl('', [Validators.required]),
-            abstract: new FormControl('', [Validators.required]),
-            legalDocType: new FormControl('', [Validators.required]),
-            promulgateAgency: new FormControl('', [Validators.required]),
-            promulgateDate: new FormControl('', [Validators.required]),
-            effectDate: new FormControl(''),
-            effect: new FormControl(this.defaultEffect, [Validators.required]),
-            attachedFile: new FormControl({value: '', disabled: true}),
-            note: new FormControl('')
-        });
     }
 
     get id() {
@@ -172,7 +174,7 @@ export class CreateComponent implements OnInit {
                         "promulgateDate": this.formatDate(this._detail.promulgateDate),
                         "legalDocType": this._detail.legalDocType.code,
                         "effectDate": this._detail.effectDate ? this.formatDate(this._detail.effectDate) : null,
-                        "effect": (this._detail.effect == "1") ? true : false,
+                        "effect": this._detail.effect,
                         "attachedFile": this._detail.attachedFile ? this._detail.attachedFile : "",
                         "note": this._detail.note ? this._detail.note : "",
                     });
@@ -204,6 +206,7 @@ export class CreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as LegalDocModel;
+        let file = this.actionFormGroup.controls.attachedFile.value
         let agency = this.listPromugateAgencys.find(s => s.code == this.selectedPromulgateAgency)
         let legalDocType = this.listLegalDocTypes.find(s => s.code == this.selectedLegalDocType)
         if (data.id.toString() === '') {
@@ -216,7 +219,7 @@ export class CreateComponent implements OnInit {
                         id: agency.id,
                     },
                     "promulgateDate": data.promulgateDate,
-                    "effectDate": data.effectDate,
+                    "effectDate": data.effectDate ? data.effectDate : null,
                     "scope": {
                         code: this.selectedDocumentScope.data.code
                     },
@@ -233,8 +236,8 @@ export class CreateComponent implements OnInit {
                     // "docFormType": {
                     //     code: this.selectedDocFormType.data.code
                     // },
-                    "attachedFile": data.attachedFile ? Basic.trimAndRemoveDoubleSpace(data.attachedFile) : null,
-                    "effect": form.effect == true ? '1' : '0',
+                    "attachedFile": file ? file : null,
+                    "effect": form.effect ? form.effect : null,
                     "note": data.note ? Basic.trimAndRemoveDoubleSpace(data.note) : null,
                 }
                 this.service.create(reqObjectData).subscribe(rs => {
@@ -278,8 +281,8 @@ export class CreateComponent implements OnInit {
                     // "docFormType": {
                     //     code: this.selectedDocFormType ? this.selectedDocFormType.data.code : null
                     // },
-                    "attachedFile": data.attachedFile ? Basic.trimAndRemoveDoubleSpace(data.attachedFile) : null,
-                    "effect": form.effect == true ? '1' : '0',
+                    "attachedFile": file ? file : null,
+                    "effect": form.effect ? form.effect : null,
                     "note": data.note ? Basic.trimAndRemoveDoubleSpace(data.note) : null,
                 }
                 this.service.update(reqObjectData).subscribe(rs => {
@@ -497,7 +500,7 @@ export class CreateComponent implements OnInit {
             return true;
         }
         if (this.isCreatePage) {
-            if (!this.selectedDocFormType) return true;
+            // if (!this.selectedDocFormType) return true;
             if (!this.selectedDocumentScope) return true;
             if (!this.selectedAdmstrProcedSector) return true;
         }
