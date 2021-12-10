@@ -1671,7 +1671,7 @@
     "indicator-target-unit_short": "ĐVT",
     "indicator-target-parent": "Nhóm chỉ tiêu cha",
     "indicator-target-parent_label": "Nhóm cha",
-    "indicator-target-confirmdelete_title": "Chắc chắn xóa chỉ tiêu này và tất cả các chỉ tiêu con?",
+    "indicator-target-confirmdelete_title": "Chắc chắn xóa chỉ tiêu này và tất cả các chỉ tiêu bên trong?",
     "indicator-target-confirmdelete_subtitle": "Sau khi xóa thành công, chỉ tiêu này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
  
     "indicator-time": "Tháng báo cáo",
