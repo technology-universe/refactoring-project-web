@@ -9,6 +9,7 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-notification/Constant';
+import { DateLib } from '@app/core/lib/date';
 
 @Injectable({
   providedIn: 'root'
@@ -81,8 +82,24 @@ export class NotificationService {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
-    
+
     const url = this.notificationApiUrl.concat(Constant.NOTIFICATION_LOG_OFMINE_LIST_PAGING).replace('{page}', page+"");
+    return this.http.get(url, {headers: headers});
+  }
+
+  getListPagingAllNotificationLogWithin(numberOfDays: number, page: number){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    let toDate = DateLib.toDate("YYYYMMDD");
+    let fromDate = DateLib.beforeToDate(numberOfDays, "YYYYMMDD");
+    let time = DateLib.timeNow();
+    
+    const url = this.notificationApiUrl.concat(Constant.NOTIFICATION_LOG_OFMINE_LIST_PAGING_W_DATE)
+                                        .replace('{page}', page+"")
+                                        .replace('{fromDate}', fromDate + " " + time)
+                                        .replace('{toDate}', toDate + " " + time);
     return this.http.get(url, {headers: headers});
   }
 
