@@ -134,11 +134,9 @@ export class TableBusinessProcessComponent implements OnInit {
           let data = result.data;
           // console.log(result.data.content[0].document.receiptNumber);
           this.changeUrl();
-          // as AdmstrDocModel[];
           if (data.content) this._listDocs = data.content
-          // console.log(data.content)
+          console.log(data.content)
           this.totalDocs = data.totalElements;
-          // this.getData();
           this.getStyle(this._listDocs);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

@@ -523,6 +523,7 @@
     "unit": "Đơn vị",
     "economic-sectors": "Lĩnh vực",
     "document-type": "Loại hồ sơ",
+    "document-type_license": "Loại cấp phép",
     "document-no-result": "Chưa có",
     "document-pass-result": "Đạt",
     "document-fail-result": "Không đạt",

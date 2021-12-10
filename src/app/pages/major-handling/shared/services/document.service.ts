@@ -181,13 +181,14 @@ export class DocumentService {
     const url = this.mainApiUrl.concat(BusiProcConstant.POST_APPRAISAL_DOCUMENT);
     return this.http.post(url, data, { headers: headers });
   }
-  getListAssignee() {
+  getListAssignee(nextProcStepLinkId) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
 
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_ASSIGNEE}`
+      .replace('{nextProcStepLinkId}', nextProcStepLinkId)
     // console.log(url)
     return this.http.get(url, { headers: headers });
   }
@@ -338,7 +339,7 @@ export class DocumentService {
       .replace('{layer}', layer)
     return this.http.get(url, { headers: headers });
   }
-  downLoadLicense(id,bussinessCode) {
+  downLoadLicense(id, bussinessCode) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token,
