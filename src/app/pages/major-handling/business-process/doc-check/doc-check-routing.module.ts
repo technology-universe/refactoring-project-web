@@ -6,7 +6,7 @@ import { DocCheckComponent } from './doc-check.component';
 
 const routes: Routes = [
   { path: '', canActivate: [AuthGuard], component: DocCheckComponent },
-  { path: ':id', canActivate: [AuthGuard], component: DetailDocumentComponent},
+  { path: ':id/:id2', canActivate: [AuthGuard], component: DetailDocumentComponent},
 
 ];
 

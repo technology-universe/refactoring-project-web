@@ -85,11 +85,9 @@ export class ListComponent implements OnInit {
         this.statistictService.deleteStatistic($event.id).subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
-            this.toast.success(result.message);
+            this.toast.success(this.translate.instant("statistic_delete_report_success"));
             this.loadData();
             this.dataStatisticIn = null;
-            // this.statistictService.shreData('change');
-            // this.statistictService.shreStatistic('');
             this.deleteModal.close();
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -156,8 +154,9 @@ export class ListComponent implements OnInit {
       .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
   }
 
-  search(event) {
-    let a = event.search_string;
+  onModelChangeForm(event) {
+    // debugger
+    let a = event;
     let sear = a.trim().toLowerCase();
 
     if (a == '') {

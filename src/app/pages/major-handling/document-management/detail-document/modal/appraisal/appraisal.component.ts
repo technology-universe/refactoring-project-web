@@ -48,7 +48,6 @@ export class AppraisalComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.resultAppraisal = result.data;
-          // console.log(result);
           // this.toast.success(result.message);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -66,9 +65,7 @@ export class AppraisalComponent implements OnInit {
   }
 
   onChangeResult(e) {
-    // console.log(e)
     this.selectResultAppraisal = e.target.value;
-    console.log(this.selectResultAppraisal)
   }
   onModelChangeForm(e) {
     let pattern = new RegExp(/^[0-9a-zA-Z_ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂẾưăạảấầẩẫậắằẳẵặẹẻẽềềểếỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵýỷỹ&\s;,.\/\-_'\()]+$/);
@@ -113,7 +110,6 @@ export class AppraisalComponent implements OnInit {
       this.selectResultAppraisal = "";
       this.cri = data.criteria;
     }
-    // console.log(data)
 
 
 

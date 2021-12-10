@@ -1,6 +1,6 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { Location } from '@angular/common';
+import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { BasicService } from '@app/core/services/basic/basic.service';
 
 @Component({
   selector: 'tab-handle',
@@ -8,36 +8,53 @@ import { ActivatedRoute, Router } from '@angular/router';
   styleUrls: ['./tab-handle.component.scss']
 })
 export class TabHandleComponent implements OnInit {
-  activeTab: string ;
+  activeTab: string;
   selectedDocumentId: string;
+  id2: string;
+  baseUrl: string;
   @ViewChild('tabset') tabset;
   constructor(
-    private location: Location,
     public activatedRoute: ActivatedRoute,
     private routerService: Router,
-
+    public basicService: BasicService,
+    private cd: ChangeDetectorRef
   ) {
+
     this.activatedRoute.params.subscribe(params => {
       this.selectedDocumentId = params.id;
-      let url = this.routerService.url;
-      let urlNew = url.replace(this.selectedDocumentId, "");
-      this.location.replaceState(urlNew + 'document-handle/' + this.activeTab + `/${this.selectedDocumentId}`);
-      // this.location.replaceState("major-handling/document-management/" + this.activeTab + `/${this.selectedDocumentId}`);
-
-    })
+      this.id2 = params.id2;
+    });
+    this.activatedRoute.queryParams.subscribe(data => {
+      this.activeTab = data.currentTab;
+    });
   }
+
+
+
 
   ngOnInit(): void {
+    // this.changeUrl();
+    this.checkUrl();
   }
   ngAfterViewInit(): void {
+    // setTimeout(() => {
     if (!this.activeTab) this.activeTab = "document-file-appraisal";
-    this.tabset.select(this.activeTab); 
+    this.tabset.select(this.activeTab);
+    this.cd.detectChanges();
+    // }, 200)
+
   }
   changeTab($event) {
     this.activeTab = $event.nextId;
-    // this.location.replaceState("major-handling/document-management/document-handle" + this.activeTab + `/${this.selectedDocumentId}`);
-    let url = this.routerService.url;
-    let urlNew = url.replace(this.selectedDocumentId, "");
-    this.location.replaceState(urlNew + 'document-handle/' + this.activeTab + `/${this.selectedDocumentId}`);
+    this.routerService.navigate([this.baseUrl], { queryParams: { 'currentTab': this.activeTab } });
   }
+  checkUrl() {
+    // let url = this.routerService.url;
+    let url = this.routerService.parseUrl(this.routerService.url);
+    url.queryParams = {};
+    let arrData = url.toString();
+    let arr = arrData.split('/');
+    this.baseUrl = arrData;
+  }
+
 }

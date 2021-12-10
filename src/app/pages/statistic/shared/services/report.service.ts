@@ -224,7 +224,6 @@ export class ReportService {
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
         });
-
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_SAMPLE_REPORT);
         return this.http.post(url, data, { headers: headers, responseType: 'blob' });
     }
@@ -249,7 +248,6 @@ export class ReportService {
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
         url=url.replace(/&+/g, '&');
-        // console.log(url);
 
         return this.http.get<any>(url, { headers: headers })
     }
@@ -297,7 +295,6 @@ export class ReportService {
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
         url=url.replace(/&+/g, '&')
-        // console.log(url);
         return this.http.get<any>(url, { headers: headers })
     }
     createStatisticPBDocRecord(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
@@ -310,7 +307,6 @@ export class ReportService {
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
         url=url.replace(/&+/g, '&')
-        // console.log(url);
         return this.http.get<any>(url, { headers: headers })
     }
 

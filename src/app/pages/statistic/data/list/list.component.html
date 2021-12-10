@@ -19,7 +19,7 @@
         </nav>
     </div>
 
-    <div class="row">
+    <div class="row bodystatistic">
         <div class="col-xl-3 col-lg-3 col-md-4 col-xs-6 col-12 stretch-card pl-2">
             <perfect-scrollbar style="max-height: calc(100vh - 6rem);" [config]="scrollbarConfig">
                 <div class="card full-height">
@@ -28,10 +28,20 @@
                             <div class="title">
                                 <span>{{'statistic-list' | translate}}</span>
                             </div>
+                            <!-- class="col-lg-6 col-md-6 col-sm-6 p-0 mr-2" -->
                             <div class="mb-2">
+                                <div class="search">
+                                    <div class="">
+                                        <div class=""><i class="mdi mdi-magnify"></i></div>
+                                    </div>
+                                    <input class="searchInput" type="text" name="search" [(ngModel)]="searchKey" autocomplete="off"
+                                        placeholder="Tìm kiếm..." (ngModelChange)="onModelChangeForm($event)" >
+                                </div>
+                            </div>
+                            <!-- <div class="mb-2">
                                 <searchbox [id]='"statsSearchId"' [value]="searchKey" (onSearch)="search($event)">
                                 </searchbox>
-                            </div>
+                            </div> -->
 
                             <table class="table table-borderless table-hover">
                                 <tbody *ngIf="dataStatistic.length > 0">

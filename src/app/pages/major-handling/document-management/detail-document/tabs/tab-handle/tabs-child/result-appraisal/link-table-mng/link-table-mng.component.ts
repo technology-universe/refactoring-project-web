@@ -115,7 +115,6 @@ export class LinkTableMngForDocComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.childFields = result.data as LayerFieldsModel[];
-          // console.log(this.childFields)
           for (let field of this.childFields){
             if (field.code.toLowerCase() === "shape") this.isShowMap = true;
             if (this.notShowingFields.includes(field.code.toLowerCase())) this.childFields = Basic.removeObj(this.childFields, field);
@@ -165,7 +164,6 @@ export class LinkTableMngForDocComponent implements OnInit {
         this.isShowLoading = false;
         if (result.code == 0) {
           this.showingData = result.data;
-          console.log(this.showingData)
           this.getLayerFields(this.childData.code, this.childData.subCode);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

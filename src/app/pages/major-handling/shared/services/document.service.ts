@@ -338,22 +338,28 @@ export class DocumentService {
       .replace('{layer}', layer)
     return this.http.get(url, { headers: headers });
   }
-  downLoadLicense(id) {
+  downLoadLicense(id,bussinessCode) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token,
     });
     const url = `${this.reportAPI}${Constant.DOWNLOAD_LICENSE}`
       .replace('{id}', id)
+      .replace('{code}', bussinessCode)
+
     return this.http.get(url, { headers: headers, responseType: 'blob' });
   }
   upLoadLicense(data) {
     const headers = new HttpHeaders({
+      'accept': 'application/json',
       'Content-Type': 'application/json',
+      // 'Content-Type': 'multipart/form-data',
       'Authorization': 'Bearer ' + this.token,
     });
     const url = `${this.reportAPI}${Constant.UPLOAD_LICENSE}`
-    return this.http.post(url,data, { headers: headers });
+    // const formData = new FormData();
+    // formData.append('File', data);
+    return this.http.post(url, data, { headers: headers });
   }
   getStatisticId(data) {
     const headers = new HttpHeaders({

@@ -107,7 +107,6 @@ export class DocumentManagementComponent implements OnInit {
           this.layerFields = result.data as LayerFieldsModel[];
           this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
 
-          // console.log(this.layerFields)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -124,7 +123,6 @@ export class DocumentManagementComponent implements OnInit {
   }
   // statusCert(e) {
 
-  //   console.log(e);
   //   this.titleStatus = 'Danh sách hồ sơ ' + e.name.toLowerCase();
   //   this.selectStatus = e.code;
 
@@ -155,10 +153,8 @@ export class DocumentManagementComponent implements OnInit {
     this.basicService.replaceUrlParams(currentUrl, data);
   }
   submitSearch(e) {
-    // console.log(e)
     let url = this.documentService.checkDataCallApiRecordPBDoc(e);
     this.url = url;
-    // console.log(url)
     this.page = 1;
     this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
 
@@ -172,7 +168,6 @@ export class DocumentManagementComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let data = result.data as ListPagingModel;
-          // console.log(rs)
           this.changeUrl();
           if (data.content) { this._listDocs = data.content as AdmstrDocModel[]; }
           this.totalDocs = data.totalElements;
@@ -211,8 +206,7 @@ export class DocumentManagementComponent implements OnInit {
 
 
   selectCert(id, idx) {
-    // console.log(id)
-    this.routerService.navigate(['major-handling/document-management', id], { queryParams: {} });
+    this.routerService.navigate(['major-handling/document-management', id,'general-information']);
   }
 
   getData() {
@@ -258,7 +252,6 @@ export class DocumentManagementComponent implements OnInit {
         this.newData.push(_dataDetail);
 
       }
-      // console.log(this.newData)
 
       this.listDocs = this.newData;
     }

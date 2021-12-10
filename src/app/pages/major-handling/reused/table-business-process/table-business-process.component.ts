@@ -103,8 +103,8 @@ export class TableBusinessProcessComponent implements OnInit {
       this.assignee = '';
     }
     if (this.baseStepCode == 'DOC_RETURN') {
-      this.nameTab1 = 'document-have-return';
-      this.nameTab2 = 'document-not-return';
+      this.nameTab1 = 'document-not-return';
+      this.nameTab2 = 'document-have-return';
       this.assignee = '';
     }
 
@@ -226,7 +226,7 @@ export class TableBusinessProcessComponent implements OnInit {
   }
   detail(id) {
     // console.log(this.pageDetail);
-    this.routerService.navigate([`major-handling/${this.pageDetail}`, id], { queryParams: {} });
+    this.routerService.navigate([`major-handling/${this.pageDetail}`, id,'general-information'], { queryParams: {} });
   }
   unassigned() {
     this.page = 1;

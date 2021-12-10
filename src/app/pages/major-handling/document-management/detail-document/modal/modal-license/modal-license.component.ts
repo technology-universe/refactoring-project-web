@@ -5,6 +5,7 @@ import { DocumentService } from '@app/pages/major-handling/shared/services/docum
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { ModalDismissReasons, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
+import { debug } from 'console';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
@@ -19,27 +20,33 @@ export class ModalLicenseComponent implements OnInit {
 
 
   @Input() size: string;
+  isLoading: boolean=true;
   fileUpload: any;
   actionType: string;
   modalReference: NgbModalRef;
   closeResult: string;
-  admstrProcedId:string;
-  code:string;
-  name:string;
-  ObjClassCode:string;
-  ObjClasSubCode:string;
+  admstrProcedId: string;
+  code: string;
+  name: string;
+  nameDocx: string;
+  ObjClassCode: string;
+  ObjClasSubCode: string;
   isDisabledSubmitImport: boolean = true;
-  srcUrl:string="http://113.161.160.168:9979/ManagementFileReport/load/62DA993E-C7E9-445E-C586-08D9558B89BA"
+  srcUrl: string ;
   @Input()
-  get documentDetail() :docDetail {return this._documentDetail}
-  set documentDetail(data){
-    if(data!=null){
-      this.admstrProcedId = data.admstrProced?.id
-      this.ObjClassCode = data?.admstrProced?.objClassCodeITD,
-      this.ObjClasSubCode = data?.admstrProced?.objClassSubCodeITD
+  get documentDetail(): docDetail { return this._documentDetail }
+  set documentDetail(data) {
+    if (data != null) {
+      this.admstrProcedId = data?.admstrProced?.id;
+      this.ObjClassCode = data?.admstrProced?.objClassCodeITD;
+      this.ObjClasSubCode = data?.admstrProced?.objClassSubCodeITD;
+      this.nameDocx = data?.admstrProced.name;
+      this.code = data?.businessCode;
+      this.name = data?.orgName;
+      this.srcUrl =`http://113.161.160.168:9979/ManagementFileReport/load/${this.code}62DA993E-C7E9-445E-C586-08D9558B89BA`;
     }
   }
-  private _documentDetail:docDetail =null
+  private _documentDetail: docDetail = null
   constructor(
     public toast: ToastrService,
     public translate: TranslateService,
@@ -51,7 +58,7 @@ export class ModalLicenseComponent implements OnInit {
     if (!this.actionType) this.actionType = 'create';
   }
 
-  ngOnInit(){
+  ngOnInit() {
 
   }
 
@@ -63,8 +70,7 @@ export class ModalLicenseComponent implements OnInit {
   }
 
   open() {
-
-
+    this.isLoading = true;
     this.modalReference = this.modalService.open(this.modalLicense, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,
@@ -92,21 +98,17 @@ export class ModalLicenseComponent implements OnInit {
     this.isDisabledSubmitImport = true;
     this.modalReference.close();
   }
-  download(){
-    
-    // this.admstrProcedId
+  download() {
+    // "62DA993E-C7E9-445E-C586-08D9558B89BA"
     try {
-      this.documentService.downLoadLicense("62DA993E-C7E9-445E-C586-08D9558B89BA").subscribe(res => {
+      this.documentService.downLoadLicense("62DA993E-C7E9-445E-C586-08D9558B89BA",this.code).subscribe(res => {
+        // console.log(res)
         var file = new File([res], 'data.docx', { type: res.type });
         const url = window.URL.createObjectURL(file);
-
         var link = document.createElement('a');
         link.href = url;
-        link.download = "test";
-
+        link.download = this.nameDocx;
         link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
-
-
         setTimeout(() => {
           window.URL.revokeObjectURL(url);
           link.remove();
@@ -119,22 +121,20 @@ export class ModalLicenseComponent implements OnInit {
     }
   }
   upload() {
-    debugger
-    let data ={
-      file: this.fileUpload,
-      code: this.code,
-      name:this.name,
-      admstrProcedId: this.admstrProcedId,
-      ObjClassCode : this.ObjClassCode,
-      ObjClasSubCode : this.ObjClasSubCode,
-      Decription:""
-    }
-    console.log(data)
+    const formData = new FormData();
+    formData.append('file', this.fileUpload);
+    formData.append('code', this.code);
+    formData.append('name', this.name);
+    formData.append('admstrProcedId', this.admstrProcedId);
+    formData.append('objClassCode', this.ObjClassCode);
+    formData.append('objClasSubCode', this.ObjClasSubCode);
+    formData.append('decription', "");
+
     try {
-      this.documentService.upLoadLicense(data).subscribe(rs => {
+      this.documentService.upLoadLicense(formData).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result.data)
+          // console.log(result.data)
 
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -147,13 +147,17 @@ export class ModalLicenseComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+
+  contentLoaded() {
+    this.isLoading = false;
+  }
+
   onFileSelected($event) {
     if (this.fileUpload) this.fileUpload = null;
 
     //get and check file
-    let a = $event.target.files[0];
-    this.fileUpload = $event.target.files.item(0);
-    console.log(a);
+    this.fileUpload = $event.target.files[0];
+    // this.fileUpload = $event.target.files.item(0);
     if (this.fileUpload.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document") this.isDisabledSubmitImport = false;
     else {
       this.toast.error(this.translate.instant("editor-widget-import_invalid_file"));
@@ -165,18 +169,6 @@ export class ModalLicenseComponent implements OnInit {
     var nextSibling = $event.target.nextElementSibling;
     nextSibling.innerText = fileName;
 
-    //read excel  with file reader & xlsx
-    // const reader: FileReader = new FileReader();
-    // reader.readAsBinaryString(this.fileUpload);
-    // reader.onload = (e: any) => {
-    //   const binarystr: string = e.target.result;
-    //   const wb: XLSX.WorkBook = XLSX.read(binarystr, { type: 'binary' });
-    //   const wsname: string = wb.SheetNames[0];
-    //   const ws: XLSX.WorkSheet = wb.Sheets[wsname];
-    //   const data = XLSX.utils.sheet_to_json(ws);
-    //   this.excelFileData = data;
-    // };
-    
   }
   // this.srcUrl = this.reported.getSampleByID(code);
 }
