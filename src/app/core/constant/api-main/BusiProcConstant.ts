@@ -56,7 +56,7 @@ export const BusiProcConstant = {
     CRUD_DOCUMENT: 'PBDocument/{id}',
     GET_PROC_STEP_BY_ID: 'PBProcStep?admstrProcedId={admstrProcedId}&admstrProcedSectorId={admstrProcedSectorId}',
     GET_PROC_STEP_LINK_BY_ID: 'PBProcStepLink?admstrProcedId={admstrProcedId}&admstrProcedSectorId={admstrProcedSectorId}',
-    GET_LIST_ASSIGNEE: 'PBDocProcStep/getAssignees',
+    GET_LIST_ASSIGNEE: 'PBDocProcStep/getAssignees?nextProcStepLinkId={nextProcStepLinkId}',
     ASSIGN_DOCUMENT: 'PBDocProcStep/assign',
     POST_APPRAISAL_DOCUMENT: 'PBDocCriteria',
     PUT_APPRAISAL_DOCUMENT: 'PBDocCriteria/{id}',

@@ -43,7 +43,7 @@
                             <th class="text-center" style="min-width: 100px;">{{'document-processing-process-status'|
                                 translate}}</th>
                             <th class="text-center" style="min-width: 100px;">{{'document-status-pay'| translate}}</th>
-                            <th class="text-center" style="min-width: 100px;">{{'document-remaining-hour'| translate}}
+                            <th class="text-center" style="min-width: 100px;" *ngIf="currentTab=='unassigned'">{{'document-remaining-hour'| translate}}
                             </th>
                             <th *ngIf="currentTab=='assigned' && assignee!=''" class="text-center">{{ assignee|
                                 translate}}</th>
@@ -143,12 +143,14 @@
                                         translate}}</i>
                                 </p>
                             </td>
-                            <td class="pl-3 text-center">
-                                <p>
-                                    chưa có
-
+                            <td class="pl-3 text-center" *ngIf="currentTab=='unassigned'">
+                                <p *ngIf="row?.remainingTime">
+                                    {{row?.remainingTime}}
                                 </p>
-
+                                <p *ngIf="!row?.remainingTime" class="not-found-content mb-1">
+                                    <i>{{'global_no-infor' |
+                                        translate}}</i>
+                                </p>
                             </td>
                             <td class="pl-3 text-center" *ngIf="currentTab=='assigned'&& assignee!=''">
                                 <p *ngIf="row?.assignee?.firstName || row?.assignee?.lastName">

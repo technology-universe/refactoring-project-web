@@ -6,9 +6,11 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { docDetail, ShapeModel } from '@app/pages/major-handling/shared/models/document.model';
 import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
+import { ConfirmInputModalComponent } from '@app/reused/confirm-input-modal/confirm-input-modal.component';
+import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { PopupConfig } from '@app/reused/shared/config/popup.config';
 import { ApiReturnModel } from '@app/shared/models/global.model';
-import { ChildTableModel, LayerEditorModel, LayerFieldsModel, LayerListModel } from '@app/shared/models/layerlist.model';
+import { ChildTableModel, EnterpriseDpiModel, LayerEditorModel, LayerFieldsModel, LayerListModel } from '@app/shared/models/layerlist.model';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
@@ -31,13 +33,16 @@ export class ResultAppraisalComponent implements OnInit {
   refes: string;
   businessCode: string;
   actType: string;
-  buisinessCode: string;
   linkTable: ChildTableModel[] = [];
   appliedFields: string[] = [];
   coord: any;
   isEditCoor: boolean;
   layerEditor: LayerEditorModel;
   title: string;
+  actTypeName: string;
+  createContent: string = "popup-editor-sync_enterprise_DPI_confirm_input";
+  updateContent: string = "popup-editor-sync_enterprise_DPI_confirm";
+  enterpriseDpiData: EnterpriseDpiModel = new EnterpriseDpiModel;
 
   _returnData: any;
   _basicInforData: object;
@@ -51,6 +56,7 @@ export class ResultAppraisalComponent implements OnInit {
   _isShowDetailInfor: boolean = true;
   _layerData: LayerEditorModel;
   _editdata: boolean = false;
+  _isShowConfirmInputModal: boolean = false;
 
   editedLongitude: string = "";
   editedLatitude: string = "";
@@ -61,10 +67,14 @@ export class ResultAppraisalComponent implements OnInit {
   layerCode: string;
   layerSubCode: string;
 
+  type: string = "update";
+
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @ViewChild(MapAppraisalComponent) _mapAparaisal
   @ViewChild(LinkTableMngForDocComponent) _linkTableModal: LinkTableMngForDocComponent;
   @ViewChild(ModalLicenseComponent) _modalLicense: ModalLicenseComponent;
+  @ViewChild(ConfirmInputModalComponent) _confirmInputSync: ConfirmInputModalComponent;
+  @ViewChild(ConfirmModalComponent) _confirmSync: ConfirmModalComponent;
 
   constructor(
     private layerListService: LayerListService,
@@ -82,10 +92,10 @@ export class ResultAppraisalComponent implements OnInit {
         this.layerCode = res.admstrProced.objClassCodeITD;
         this.layerSubCode = res.admstrProced.objClassSubCodeITD;
         this.documentDetail = res;
-        this.buisinessCode = this.documentDetail?.businessCode;
+        this.businessCode = this.documentDetail?.businessCode;
         this.actType = res.actType.code;
         this.getListObjClasses(this.layerCode, this.layerSubCode);
-
+        this.actTypeName = res.actType.name;
 
       }
     })
@@ -183,14 +193,14 @@ export class ResultAppraisalComponent implements OnInit {
           this.listLayers = result.data as LayerListModel[];
           let layerFilter = this.listLayers.filter(item => item.code == layerCode && item.subCode == layerSubCode)
           this.layerEditor = layerFilter[0];
-          if (this.actType != 'LIC_NEW' || this.buisinessCode) {
+          if (this.actType != 'LIC_NEW' || this.businessCode) {
             this._isCreateNew = false;
-            if (this.buisinessCode) {
+            if (this.businessCode) {
               this.getdataObj(this.layerEditor);
               this.isEditCoor = false;
             }
           }
-          if (this.actType == 'LIC_NEW' && !this.buisinessCode) {
+          if (this.actType == 'LIC_NEW' && !this.businessCode) {
             this.open(this.layerEditor);
             this.isEditCoor = true;
             this._editdata = true;
@@ -271,7 +281,6 @@ export class ResultAppraisalComponent implements OnInit {
       this.validLatitude = true;
       return
     }
-    this._editdata = false;
     this.businessCode = this._returnData?.Code?.value;
     this.addFeature(this._returnData);
   }
@@ -299,6 +308,8 @@ export class ResultAppraisalComponent implements OnInit {
         if (result.code == 0) {
           this.toast.success(this.translate.instant("editor-widget-create_success") + this.selectedLayer.name);
           this.updateDocument();
+          this._editdata = false;
+          this._isCreateNew = false;
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -391,7 +402,7 @@ export class ResultAppraisalComponent implements OnInit {
 
   getdataObj(layerEditor) {
     try {
-      this.documentService.getInfoLayerById(layerEditor.code, this.buisinessCode).subscribe(rs => {
+      this.documentService.getInfoLayerById(layerEditor.code, this.businessCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this._data = result.data;
@@ -462,6 +473,7 @@ export class ResultAppraisalComponent implements OnInit {
   cancel() {
     this.isEditCoor = false;
     this._editdata = false;
+    this._isCreateNew = false;
     this.open(this.layerEditor, this._data)
   }
   saveUpdate() {
@@ -542,5 +554,71 @@ export class ResultAppraisalComponent implements OnInit {
   // lincense
   openLicense() {
     this._modalLicense.open();
+  }
+  // sync data
+  syncDataFromEnterpriseDPI() {
+    let code = this._basicInforData["Code"].value;
+    if (this._isCreateNew && !code) {
+      this._confirmInputSync.open("");
+      this._isShowConfirmInputModal = true;
+    }
+    if (this._isCreateNew && code) {
+      this.updateContent = this.translate.instant("popup-editor-sync_enterprise_DPI_confirm").replace("{code}", code);
+      this._confirmSync.open(code);
+      this._isShowConfirmInputModal = false;
+    }
+    if (!this._isCreateNew) {
+      this.updateContent = this.translate.instant("popup-editor-sync_enterprise_DPI_confirm").replace("{code}", this._data.code);
+      this._confirmSync.open(this._data.code);
+      this._isShowConfirmInputModal = false;
+    };
+  }
+  submitSync($event) {
+    let code = "";
+    if (this._isShowConfirmInputModal) code = $event.inputValue;
+    else code = $event;
+    this.getEnterpriseDpi(code);
+    this.closeModal();
+  }
+  closeModal() {
+    if (this._isShowConfirmInputModal) this._confirmInputSync.close();
+    else this._confirmSync.close();
+  }
+  getEnterpriseDpi(code: string) {
+    try {
+      this.mapService.getEnterpriseDpiByCode(code).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.enterpriseDpiData = result.data as EnterpriseDpiModel;
+          if (this.enterpriseDpiData.id) this.syncData();
+          else this.toast.error(this.translate.instant("popup-editor-sync_enterprise_DPI_not_found"));
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  syncData() {
+    for (const [key, value] of Object.entries(this._basicInforData)) {
+      Object.keys(this.enterpriseDpiData).map(function (keyObj, index) {
+        if (key.toLowerCase() === keyObj.toLowerCase()) value.value = this.enterpriseDpiData[keyObj];
+        if (key.toLowerCase() === keyObj.toLowerCase() && keyObj.toLowerCase() === "economicsectors") {
+          let ecoSecs = [];
+          for (let item of this.enterpriseDpiData[keyObj]) {
+            ecoSecs.push(item.code)
+          }
+          ecoSecs = ecoSecs.filter(function (item, pos) {
+            return ecoSecs.indexOf(item) == pos;
+          })
+          value.value = ecoSecs;
+        }
+      }.bind(this));
+    }
+    this.toast.success(this.translate.instant("popup-editor-sync_enterprise_DPI_success"));
   }
 }

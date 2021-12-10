@@ -45,7 +45,7 @@ import { NgxDocViewerModule } from 'ngx-doc-viewer';
     LinkTableMngForDocComponent,
     CreateForDocComponent,
     SelectionOnMapForDocComponent,
-    ModalLicenseComponent
+    ModalLicenseComponent,
   ],
   imports: [
     CommonModule,

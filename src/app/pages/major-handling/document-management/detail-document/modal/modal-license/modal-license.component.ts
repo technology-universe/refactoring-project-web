@@ -18,9 +18,9 @@ export class ModalLicenseComponent implements OnInit {
   @ViewChild('modalLicense') modalLicense: any;
 
 
-
+  inputFile:any;
   @Input() size: string;
-  isLoading: boolean=true;
+  isLoading: boolean = true;
   fileUpload: any;
   actionType: string;
   modalReference: NgbModalRef;
@@ -32,7 +32,7 @@ export class ModalLicenseComponent implements OnInit {
   ObjClassCode: string;
   ObjClasSubCode: string;
   isDisabledSubmitImport: boolean = true;
-  srcUrl: string ;
+  srcUrl: string;
   @Input()
   get documentDetail(): docDetail { return this._documentDetail }
   set documentDetail(data) {
@@ -43,7 +43,7 @@ export class ModalLicenseComponent implements OnInit {
       this.nameDocx = data?.admstrProced.name;
       this.code = data?.businessCode;
       this.name = data?.orgName;
-      this.srcUrl =`http://113.161.160.168:9979/ManagementFileReport/load/${this.code}62DA993E-C7E9-445E-C586-08D9558B89BA`;
+      this.srcUrl = `http://113.161.160.168:9979/ManagementFileReport/load/${this.code}62DA993E-C7E9-445E-C586-08D9558B89BA`;
     }
   }
   private _documentDetail: docDetail = null
@@ -101,7 +101,7 @@ export class ModalLicenseComponent implements OnInit {
   download() {
     // "62DA993E-C7E9-445E-C586-08D9558B89BA"
     try {
-      this.documentService.downLoadLicense("62DA993E-C7E9-445E-C586-08D9558B89BA",this.code).subscribe(res => {
+      this.documentService.downLoadLicense("62DA993E-C7E9-445E-C586-08D9558B89BA", this.code).subscribe(res => {
         // console.log(res)
         var file = new File([res], 'data.docx', { type: res.type });
         const url = window.URL.createObjectURL(file);
@@ -153,6 +153,14 @@ export class ModalLicenseComponent implements OnInit {
   }
 
   onFileSelected($event) {
+    // debugger
+    // if($event){
+    //   const reader = new FileReader();
+    //   reader.readAsDataURL($event);
+    //   reader.onload = (_event) => {
+    //     this.inputFile.filePath = reader.result;
+    //   }
+    // }
     if (this.fileUpload) this.fileUpload = null;
 
     //get and check file
