@@ -56,6 +56,7 @@ export class ResultAppraisalComponent implements OnInit {
   _isShowDetailInfor: boolean = true;
   _layerData: LayerEditorModel;
   _editdata: boolean = false;
+  _isDisableInput: boolean = false;
   _isShowConfirmInputModal: boolean = false;
 
   editedLongitude: string = "";
@@ -88,6 +89,7 @@ export class ResultAppraisalComponent implements OnInit {
   ngOnInit(): void {
     this.documentService.admstrProcedSectorObservable.subscribe(res => {
       if (res != null) {
+        // debugger
         this.title = res.admstrProced.name;
         this.layerCode = res.admstrProced.objClassCodeITD;
         this.layerSubCode = res.admstrProced.objClassSubCodeITD;
@@ -143,9 +145,17 @@ export class ResultAppraisalComponent implements OnInit {
 
   }
   open(layerEditor: LayerEditorModel, data?: object) {
-    if (data) this._isCreateNew = false;
-    else this._isCreateNew = true;
 
+    if (data) {
+      this._isCreateNew = false;
+      this.isEditCoor = false;
+      this._isDisableInput = false;
+    }
+    else {
+      this._isCreateNew = true;
+      this.isEditCoor = true;
+      this._isDisableInput = true;
+    }
     this._layerData = layerEditor;
     // this._data = data;
 
@@ -194,16 +204,15 @@ export class ResultAppraisalComponent implements OnInit {
           let layerFilter = this.listLayers.filter(item => item.code == layerCode && item.subCode == layerSubCode)
           this.layerEditor = layerFilter[0];
           if (this.actType != 'LIC_NEW' || this.businessCode) {
-            this._isCreateNew = false;
+            // this._editdata = false;
             if (this.businessCode) {
               this.getdataObj(this.layerEditor);
-              this.isEditCoor = false;
             }
           }
           if (this.actType == 'LIC_NEW' && !this.businessCode) {
             this.open(this.layerEditor);
-            this.isEditCoor = true;
-            this._editdata = true;
+
+            // this._editdata = false;
 
           }
 
@@ -310,6 +319,8 @@ export class ResultAppraisalComponent implements OnInit {
           this.updateDocument();
           this._editdata = false;
           this._isCreateNew = false;
+          this._isDisableInput = false;
+          this.getdataObj(this.layerEditor);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -463,18 +474,23 @@ export class ResultAppraisalComponent implements OnInit {
   submitEdit() {
     this._editdata = false;
     this.isEditCoor = false;
+    this._isDisableInput = false;
+    this._isCreateNew = false;
     this.saveUpdate();
   }
   editData() {
+    this._isDisableInput = true;
     this._editdata = true;
     this.isEditCoor = true;
+    this._isCreateNew = false;
 
   }
   cancel() {
+    this.open(this.layerEditor, this._data);
     this.isEditCoor = false;
     this._editdata = false;
+    this._isDisableInput = false;
     this._isCreateNew = false;
-    this.open(this.layerEditor, this._data)
   }
   saveUpdate() {
     let editResult = { ...this._basicInforData, ...this._detailInforData };
@@ -557,6 +573,7 @@ export class ResultAppraisalComponent implements OnInit {
   }
   // sync data
   syncDataFromEnterpriseDPI() {
+    // debugger
     let code = this._basicInforData["Code"].value;
     if (this._isCreateNew && !code) {
       this._confirmInputSync.open("");
