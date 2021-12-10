@@ -81,7 +81,6 @@ export class LayerListComponent implements OnInit {
         if (result.code == 0) {
           this.layerGroupData = result.data as LayerGroupModel[];
           for (let group of this.layerGroupData) {
-            group.isOpen = true;
             for (let child of group.childrend) {
               if (!this.checkPermission(child, this._permissionViewType)) group.childrend = Basic.removeObj(group.childrend, child);
             }

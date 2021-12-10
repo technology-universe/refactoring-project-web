@@ -20,6 +20,7 @@ import { NotificationMessageModel } from '@shared/models/global.model';
 import { NotifyModalComponent } from '@reused/notify-modal/notify-modal.component';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { UserBPPermissionModel } from '@shared/models/user-permission.model';
+import { NotificationCenterComponent } from '../notification-center/notification-center.component';
 
 @Component({
   selector: 'app-sidebar',
@@ -51,6 +52,10 @@ export class SidebarComponent implements OnInit {
   title: string = "";
   @ViewChild(NotifyModalComponent) _notiModal: NotifyModalComponent;
 
+  @ViewChild(NotificationCenterComponent) _notificationCenter: NotificationCenterComponent;
+  totalNotifications: number = null;
+  notificationInterval: any;
+
   userBPPermissionData: UserBPPermissionModel[] = [];
 
   constructor(private routerService: Router, public translate: TranslateService, private pubSubService: PubSubService,
@@ -81,8 +86,12 @@ export class SidebarComponent implements OnInit {
     this.getUsername();
     this.initSidebarData();
     this.initSearchMenu("searchMenuInput");
-    this.subscribeToTopic();
+    // this.subscribeToTopic();
     this.getUserPBPermission();
+    this.getNotificationLog();
+    this.notificationInterval = setInterval(() => {
+      this.getNotificationLog();
+    }, 15000);
   }
 
   ngAfterViewInit() {
@@ -103,10 +112,11 @@ export class SidebarComponent implements OnInit {
   }
 
   ngOnDestroy() {
-    this.subscription.unsubscribe();
+    // this.subscription.unsubscribe();
     this.subsFromConnectionSuccess.unsubscribe();
     this.subsFromAvatarChange.unsubscribe();
     this.subsFromCollapseMenu.unsubscribe();
+    if (this.notificationInterval) clearInterval(this.notificationInterval);
   }
 
   checkAdmin(user: UserDataModel): boolean {
@@ -463,5 +473,31 @@ export class SidebarComponent implements OnInit {
         }
       });
     });
+  }
+
+  getNotificationLog(){
+    try {
+      this.notificationService.getCurrentUserNotificationLog().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.totalNotifications = result.data.length;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  openNotificationCenter(){
+    this._notificationCenter.open();
+  }
+
+  onReadNotification(){
+    this.getNotificationLog();
   }
 }

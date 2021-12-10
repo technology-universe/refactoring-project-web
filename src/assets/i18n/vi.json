@@ -121,6 +121,7 @@
     "auth_user-settings": "Cập nhật thông tin",
     "auth_user-change_pass": "Đổi mật khẩu",
     "auth_user-schedule": "Lịch công tác",
+    "auth_user-notification": "Thông báo",
     "auth_login": "Đăng nhập",
     "auth_username": "Tên đăng nhập",
     "auth_username_placeholder": "Tên đăng nhập, Số điện thoại, Email",
@@ -218,6 +219,9 @@
     "sidebar-menu-zoning-management-stage-update": "Cập nhật giai đoạn",
     "sidebar-menu-zoning-management-stage-create": "Tạo mới giai đoạn",
     "sidebar-menu-zoning-management-planning-results": "Kết quả thực hiện quy hoạch",
+
+    "notification-center-title": "Trung tâm thông báo",
+    "notification-center-have_read": "Đã đọc",
     
     "user-title": "Quản trị người dùng",
     "user-firstname": "Họ",
