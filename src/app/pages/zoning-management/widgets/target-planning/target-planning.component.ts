@@ -9,6 +9,8 @@ import { TreeService } from '@core/services/tree/tree.service';
 
 import { TargetPlanningModel } from '../../shared/models/target-planning.model';
 import { TargetPlanningService } from '../../shared/services/target-planning.service';
+import { DiaryTargetPlanningModel } from '../../shared/models/diary-target-planning.mode';
+import { DiaryTargetPlanningService } from '../../shared/services/diary-target-planning.service';
 import { TargetPlanningCreateComponent } from '../../widgets/target-planning-create/target-planning-create.component';
 import { DiaryTargetPlanningComponent } from '../../widgets/diary-target-planning/diary-target-planning.component';
 
@@ -42,9 +44,11 @@ export class TargetPlanningComponent implements OnInit {
 
 	listToDelete: TargetPlanningModel[] = [];
 
-	constructor(public targetPlanningService: TargetPlanningService
-		, public toast: ToastrService
-		, public translate: TranslateService) {
+	constructor(private targetPlanningService: TargetPlanningService
+		, private diaryTargetPlanningService : DiaryTargetPlanningService
+
+		, private toast: ToastrService
+		, private translate: TranslateService) {
 	}
 
 	ngOnInit(): void {
@@ -162,6 +166,22 @@ export class TargetPlanningComponent implements OnInit {
 			this.listToDelete = [];
 			this.listToDelete.push(this.targetPlannings.find(x => x.id == $event));
 			this.submitDelete_search($event);
+
+			// Kiễm tra xem có node con nào đã nhập dữ liệu hay không
+			for (let i = 0; i < this.listToDelete.length; ++i) {
+				const result = <ApiReturnModel>await this.diaryTargetPlanningService.search("","", "", this.listToDelete[i].id).toPromise();
+				if (result.code == 0) {
+					if(result.data.length > 0) {
+						this.toast.error("Tiêu chí \"" + this.listToDelete[i].name + "\" đã nhập dữ liệu nhật ký. Không thể xóa.");
+						this.deleteModal.close();
+						return;
+					}
+				} else {
+					this.toast.error(result.message);
+					this.deleteModal.close();
+					return;
+				}
+			}
 
 			// Tiến hành xóa
 			let hasError: boolean = false;
