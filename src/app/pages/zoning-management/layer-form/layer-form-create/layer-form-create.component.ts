@@ -261,6 +261,7 @@ export class LayerFormCreateComponent implements OnInit {
     this.isHidden = false;
     this.getStage();
     this.layerFields = data.layerFields;
+    this.layerCode = data.layerCode;
     this.service = data.service;
     this.objType = data.objType;
     this.planningId = data.planningId;
@@ -270,6 +271,7 @@ export class LayerFormCreateComponent implements OnInit {
     this.titleCreate = data.titleCreate;
     this.titleDetele = data.titleDelete;
     this.subTitleDelete = data.subTitleDelete;
+    
     console.log(data);
 
     if (this.modeView == 'edit') {
@@ -392,14 +394,14 @@ export class LayerFormCreateComponent implements OnInit {
 
   openTargetPlanning() {
     this._targetPlanningComponent.planId = this.planningDetail.id;
-    this._targetPlanningComponent.classCode = "ITPMarketDetail";
-    this._targetPlanningComponent.open();
+    // this._targetPlanningComponent.classCode = this.layerCode;
+    this._targetPlanningComponent.open(this.layerCode);
   }
 
   openDiaryPlanning() {
     this._diaryPlanningComponent.planId = this.planningDetail.id;
-    this._diaryPlanningComponent.classCode = "ITPMarketDetail";
-    this._diaryPlanningComponent.open();
+    // this._diaryPlanningComponent.classCode = this.layerCode;
+    this._diaryPlanningComponent.open(this.layerCode);
   }
 
   loadTarget() {
