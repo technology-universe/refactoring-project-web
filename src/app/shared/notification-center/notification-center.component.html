@@ -9,15 +9,22 @@
         <div class="mt-1" *ngIf="totalNotifications > 0">
             <ng-container *ngFor="let item of showingNotification">
                 <div class="row mb-2 border-row">
-                    <div class="col-2 p-0 my-auto">
+                    <div class="col-1 p-0 my-auto">
                         <i class="mdi mdi-bell-ring mdi-24px text-warning"></i>
                     </div>
-                    <div class="col-10 p-0">
-                        <p class="title">{{item.title}}</p>
-                        <p class="message">{{item.message}}</p>
-                        <div class="text-right">
-                            <button class="btn btn-primary btn-read" (click)="submitRead(item)"><i class="mdi mdi-check"></i > {{'notification-center-have_read' | translate}}</button>
+                    <div class="col-11 p-0">
+                        <div class="row pt-0 pb-0">
+                            <div class="col-10 p-0">
+                                <p class="title">{{item.title}}</p>
+                            </div>
+                            <div class="col-2 p-0">
+                                <button class="btn btn-primary btn-read" (click)="submitRead(item)"><i class="mdi mdi-check"></i > {{'notification-center-have_read' | translate}}</button>
+                            </div>
                         </div>
+                        <p class="message">{{item.message}}</p>
+                        <!-- <div class="text-right">
+                            <button class="btn btn-primary btn-read" (click)="submitRead(item)"><i class="mdi mdi-check"></i > {{'notification-center-have_read' | translate}}</button>
+                        </div> -->
                     </div>
                 </div>
             </ng-container>

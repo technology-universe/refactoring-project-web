@@ -224,7 +224,6 @@ export class ReportService {
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
         });
-
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_SAMPLE_REPORT);
         return this.http.post(url, data, { headers: headers, responseType: 'blob' });
     }

@@ -338,13 +338,15 @@ export class DocumentService {
       .replace('{layer}', layer)
     return this.http.get(url, { headers: headers });
   }
-  downLoadLicense(id) {
+  downLoadLicense(id,bussinessCode) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token,
     });
     const url = `${this.reportAPI}${Constant.DOWNLOAD_LICENSE}`
       .replace('{id}', id)
+      .replace('{code}', bussinessCode)
+
     return this.http.get(url, { headers: headers, responseType: 'blob' });
   }
   upLoadLicense(data) {
