@@ -61,7 +61,8 @@ export class TargetPlanningComponent implements OnInit {
 		});
 	}
 
-	open() {
+	open(layerCode: string) {
+		this.classCode = layerCode;
 		this.isHidden = false;
 		this.loadNodes();
 	}
