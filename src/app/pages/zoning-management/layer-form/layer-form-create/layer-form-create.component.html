@@ -10,8 +10,8 @@
                         class="mdi mdi-keyboard-backspace"></i></button>
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
-                <span *ngIf="isCreatePage">{{'zoning-management-market-create' | translate}}</span>
-                <span *ngIf="!isCreatePage">{{'zoning-management-market-update' | translate}}</span>
+                <span *ngIf="isCreatePage">{{titleCreate}}</span>
+                <span *ngIf="!isCreatePage">{{titleUpdate}}</span>
             </h4>
         </div>
     </div>
@@ -22,7 +22,7 @@
                 <div class="row">
                     <div class="col-lg-6 col-md-12 pr-5">
                         <div *ngFor="let control of listLeft">
-                            <div *ngIf="control.key !== 'IsActive' && control.key !== 'Stage'" class="row">
+                            <div *ngIf="control.key !== 'IsActive' && control.key !== 'StageCode'" class="row">
                                 <label [for]="control.key"
                                     class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-2">{{control.label}}:
                                     <span *ngIf="control.required === 1" style="color:red;">*</span></label>
@@ -35,6 +35,17 @@
                                             <button class="btn btn-success ml-2" title="Danh sách tiêu chí"
                                                 (click)="openTargetPlanning()" [hidden]="isDisabledButton"><i
                                                     class="mdi mdi-dots-horizontal"></i></button>
+                                        </div>
+                                        <div *ngIf="control.key === 'AttachedFile'" class="input-group-append">
+                                            <button *ngIf="isCreatePage" class="btn btn-success ml-2" title="{{'upload-file-title' | translate}}"
+                                                (click)="openUploadFileModal()">
+                                                <i class="mdi mdi-upload"></i></button>
+                                            <button *ngIf="!isCreatePage" class="btn btn-success ml-2" title="{{'upload-file-title' | translate}}"
+                                                (click)="openUploadFileModal()">
+                                                <i class="mdi mdi-upload"></i></button>
+                                            <button *ngIf="!isCreatePage" class="btn btn-warning ml-2" title="{{'file-download-title' | translate}}"
+                                                (click)="downloadFile()">
+                                                <i class="mdi mdi-download"></i></button>
                                         </div>
                                     </div>
                                     <div *ngIf="formGroupControl[control.key].invalid && (formGroupControl[control.key].dirty || formGroupControl[control.key].touched)"
@@ -50,7 +61,7 @@
                                 </div>
                             </div>
 
-                            <div class="row" *ngIf="control.key === 'Stage'">
+                            <div class="row" *ngIf="control.key === 'StageCode'">
                                 <div class="input-group input-group-sm mb-1" style="align-items: center;">
                                     <label [for]="control.key"
                                         class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-2">{{control.label}}:
@@ -58,7 +69,7 @@
                                     <div class="col-lg-7 col-md-6">
                                         <div class="input-group">
                                             <select [formControlName]="control.key" [id]="control.key"
-                                                class="form-control" (change)="onChange($event,control.key,control)">
+                                                class="form-control custom-select edit-form" (change)="onChange($event,control.key,control)">
                                                 <option value="">{{'zoning-management-ind-cluster-stage-select' | translate}}
                                                 </option>
                                                 <option *ngFor="let option of control.options" [value]="option.code">

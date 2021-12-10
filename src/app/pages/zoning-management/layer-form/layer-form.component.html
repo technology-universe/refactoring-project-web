@@ -1,5 +1,5 @@
 <div class="card stretch-card zoning" [hidden]="isHidden">
-    <layer-form-create [passStageCode]="passStageCode" [modeView]="modeView"
+    <layer-form-create [modeView]="modeView"
         (onClose)="closeCreateComponent()" (choseLocationIndCltCre)="choseLocation()"></layer-form-create>
     <detail-layer-form (onClose)="closeDetailComponent()" (choseLocationIndCltDet)="choseLocation()">
     </detail-layer-form>

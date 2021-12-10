@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angu
 import { ActivatedRoute } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
-import { FormBuilder, FormGroup, FormArray, FormControl, Validators } from '@angular/forms';
+import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
 import { LayerFormDetailComponent } from '../layer-form-detail/layer-form-detail.component';
@@ -18,7 +18,7 @@ import { LayerFieldsModel } from '@shared/models/layerlist.model';
 import { ControlBase, ControlDescriptor } from '@app/pages/zoning-management/shared/utils/control-base';
 import * as moment from 'moment';
 import { PopupConfig } from '@app/pages/zoning-management/reused/popup-data/poup-data.config';
-// import { Basic } from '@core/lib/basic';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'layer-form-create',
@@ -35,7 +35,6 @@ export class LayerFormCreateComponent implements OnInit {
   @ViewChild(TargetPlanningComponent) _targetPlanningComponent;
   @ViewChild(DiaryPlanningComponent) _diaryPlanningComponent;
 
-  @Input() passStageCode: string;
   @Input() modeView: string;
   @Output() onClose = new EventEmitter<object>();
   @Output() choseLocationIndCltCre = new EventEmitter<object>();
@@ -43,13 +42,18 @@ export class LayerFormCreateComponent implements OnInit {
   //#region variable constant
   activeUrl: string = "";
   isCreatePage: boolean;
-  actionFormGroup: FormGroup;
+  // actionFormGroup: FormGroup;
   form: FormGroup;
   dataForm: any = [];
   controls: ControlBase<any>[];
   planningDetail: any;
+  titleUpdate: string;
+  titleCreate: string;
+  titleDetele: string;
+  subTitleDelete: string;
   isHidden: boolean = true;
   isShowMarketDetail: boolean = false;
+  stageCode: string;
   planningCode: string;
   planningType: string;
   planningId: string;
@@ -74,7 +78,7 @@ export class LayerFormCreateComponent implements OnInit {
 
   constructor(public targetPlanningService: TargetPlanningService, public diaryPlanningService: DiaryPlanningService,
     private authService: AuthService, public toast: ToastrService, public activatedRoute: ActivatedRoute, public translate: TranslateService,
-    private stageService: StageService, private formBuilder: FormBuilder) {
+    private stageService: StageService) {
   }
 
   ngOnInit(): void {
@@ -103,7 +107,7 @@ export class LayerFormCreateComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.planningDetail = result.data;
-
+          console.log({planningDetail: this.planningDetail});
           // this.actionFormGroup.setValue({
           //   id: this.marketDetail.id,
           //   code: this.marketDetail.code,
@@ -118,7 +122,23 @@ export class LayerFormCreateComponent implements OnInit {
           //   totalMarkPln: this.marketDetail.totalMarkPln,
           //   isActive: this.marketDetail.isActive == '1' ? true : false,
           // });
-
+          this.controls.forEach(control => {
+            for (const [key, value] of Object.entries(this.planningDetail)) {
+              if (control.code.toLowerCase() === key.toLocaleLowerCase()) {
+                // this.form.patchValue({
+                //   [control.code]: value
+                // });
+                this.form.controls[control.code].setValue(value);
+                if (control.controlType === "checkbox") this.form.controls[control.code].setValue(Number(value));
+              }
+              if (control.code === "StageCode") {
+                this.form.controls["StageCode"].setValue(this.planningDetail.stageCode);
+              }
+            }
+          });
+          // this.form.controls.StageCode.setValue('20112020'); //patchValue
+          console.log({form: this.form});
+          
           this.loadTarget();
           this.loadDiary();
         } else {
@@ -184,55 +204,55 @@ export class LayerFormCreateComponent implements OnInit {
     const reqObjectData: any = {};
     for (const key in this.form.value) {
       if (key === 'IsActive') {
-        reqObjectData[key] = this.form.value[key] ? 1 : 0;
+        reqObjectData[Basic.lowercaseFirstLetter(key)] = this.form.value[key] ? "1" : "0";
       } else if (key === 'Id') {
-        reqObjectData[key] = this.planningId;
+        reqObjectData[Basic.lowercaseFirstLetter(key)] = this.planningId;
       } else {
-        reqObjectData[key] = this.form.value[key] ? this.form.value[key] : null;
+        reqObjectData[Basic.lowercaseFirstLetter(key)] = this.form.value[key] ? Basic.lowercaseFirstLetter(this.form.value[key]) : null;
       }
     }
 
     console.log({ reqObjectData: reqObjectData });
-    // if (data.id.toString() === '') {
-    //   // Tạo mới
-    //   try {
-    //     this.service.create(reqObjectData).subscribe(rs => {
-    //       let result = rs as ApiReturnModel;
-    //       if (result.code == 0) {
-    //         this.toast.success(this.translate.instant("create-success"));
+    if (this.isCreatePage) {
+      // Tạo mới
+      try {
+        this.service.create(reqObjectData).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.toast.success(this.translate.instant("create-success"));
 
-    //         this.planningId = result.data.id;
-    //         this.modeView = "edit";
-    //         this.isDisabledButton = false;
-    //         // this.open();            
-    //       } else {
-    //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-    //       }
-    //     }, error => {
-    //       this.toast.error(error.statusText);
-    //     })
-    //   } catch (error) {
-    //     this.toast.error(error.statusText);
-    //   }
-    // } else {
-    //   // Cập nhật
-    //   try {
-    //     this.service.update(reqObjectData).subscribe(rs => {
-    //       let result = rs as ApiReturnModel;
-    //       if (result.code == 0) {
-    //         this.toast.success(this.translate.instant("update-success"));
+            this.planningId = result.data.id;
+            this.modeView = "edit";
+            this.isDisabledButton = false;
+            // this.open();            
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.statusText);
+        })
+      } catch (error) {
+        this.toast.error(error.statusText);
+      }
+    } else {
+      // Cập nhật
+      try {
+        this.service.update(reqObjectData).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.toast.success(this.translate.instant("update-success"));
 
-    //         this.close();
-    //       } else {
-    //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-    //       }
-    //     }, error => {
-    //       this.toast.error(error.statusText);
-    //     })
-    //   } catch (error) {
-    //     this.toast.error(error.statusText);
-    //   }
-    // }
+            this.close();
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.statusText);
+        })
+      } catch (error) {
+        this.toast.error(error.statusText);
+      }
+    }
   }
   //#endregion
 
@@ -245,19 +265,27 @@ export class LayerFormCreateComponent implements OnInit {
     this.objType = data.objType;
     this.planningId = data.planningId;
     this.planningCode = data.planningCode;
-    ///console.log(data);
+    this.stageCode = data.stageCode;
+    this.titleUpdate = data.titleUpdate;
+    this.titleCreate = data.titleCreate;
+    this.titleDetele = data.titleDelete;
+    this.subTitleDelete = data.subTitleDelete;
+    console.log(data);
 
-    if (this.planningId !== "") {
+    if (this.modeView == 'edit') {
+      console.log('sửa');
       this.isCreatePage = false;
       this.initFormGroup(this.layerFields);
       this.loadData();
     } else {
+      console.log('tạo mới');
       this.isCreatePage = true;
       this.initFormGroup(this.layerFields);
       this.isDisabledButton = true;
-      this.actionFormGroup.patchValue({
-        stageCode: this.passStageCode
-      })
+      this.form.patchValue({
+        StageCode: this.stageCode,
+        IsActive: 1
+      });
     }
 
   }
@@ -325,7 +353,7 @@ export class LayerFormCreateComponent implements OnInit {
           // stage.name = this.translate.instant('zoning-management-ind-cluster-stage-select');
           // this.liststageCodes.unshift(stage);
           for (let i = 0; i < this.controls.length; i++) {
-            if (this.controls[i].code === "Stage") {
+            if (this.controls[i].code === "StageCode") {
               this.controls[i].options = this.liststageCodes;
             }
           }
@@ -343,7 +371,7 @@ export class LayerFormCreateComponent implements OnInit {
 
   submitUploadFile($event) {
     if ($event) {
-      this.actionFormGroup.controls.attachedFile.setValue($event);
+      this.form.controls.attachedFile.setValue($event);
     }
     this.uploadFileModal.close();
   }
@@ -353,12 +381,12 @@ export class LayerFormCreateComponent implements OnInit {
   }
 
   downloadFile() {
-    if (this.actionFormGroup.controls.attachedFile.value == '' || this.actionFormGroup.controls.attachedFile.value == null) {
+    if (this.form.controls.attachedFile.value == '' || this.form.controls.attachedFile.value == null) {
       this.toast.error(this.translate.instant('file-download-invalid'))
     }
     else {
       // window.location.href = this.actionFormGroup.controls.attachedFile.value
-      window.open(this.actionFormGroup.controls.attachedFile.value)
+      window.open(this.form.controls.attachedFile.value)
     }
   }
 

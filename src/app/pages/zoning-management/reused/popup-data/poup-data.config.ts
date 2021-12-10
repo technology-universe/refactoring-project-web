@@ -1,7 +1,7 @@
 
 export const PopupConfig = {
     notShowingFields: ["objectid", "id", "shape", "status", "statusUpdAt", "districtcode", "wardcode", "stagecode"],
-    notShowingEditorFields: ["objectid", "id", "shape", "status", "district", "districtcode", "ward", "wardcode", "stagecode", "updatedat", "createdat", "typedetail", "mallcode",
+    notShowingEditorFields: ["objectid", "id", "shape", "status", "district", "districtcode", "ward", "wardcode", "stage", "updatedat", "createdat", "typedetail", "mallcode",
         "supermarketcode", "marketscode", "industrialclusterscode", "industrialparkscode", "businesslpgcode", "petrolscode", "tradesectorcode"],
     basicInforFields: ["name", "abbrname", "code", "address", "email", "phonenumber", "contact", "establishyear", "ward", "district", "area", "updatedat", "createdat", "note"],
     position: ["top-right", "top-left"],
