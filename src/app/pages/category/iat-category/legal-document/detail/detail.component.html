@@ -1,15 +1,15 @@
 <div class="content-wrapper">
     <div class="page-header">
-        <h3 class="page-title text-uppercase">
-             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+        <h3 class="page-title font-weight-bold">
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                    class="mdi mdi-keyboard-backspace"></i></button>
+            <span>{{'category-legal-document-detail' | translate}}</span>
         </h3>
     </div>
     <div class="card">
         <div class="card-body">
             <div class="detail-page">
-                <div class="title">
-                    <span>{{'category-legal-document-detail' | translate}}</span>
-                </div> 
+                
                 <div *ngIf="legalDocDetail" class="pr-5 pl-5">
                     <div class="row">
                         <div class="col-12">
@@ -34,13 +34,13 @@
                                     <span *ngIf="!legalDocDetail.legalDocType"><i>{{'global_no-infor' | translate}}</i></span>
                                 </div>
                             </div>
-                            <div class="row mb-1">
+                            <!-- <div class="row mb-1">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-form-type' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="legalDocDetail.docFormType">{{legalDocDetail.docFormType.name}}</span>
                                     <span *ngIf="!legalDocDetail.docFormType"><i>{{'global_no-infor' | translate}}</i></span>
                                 </div>
-                            </div>
+                            </div> -->
                             <div class="row mb-1">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-promulgate-agency' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">

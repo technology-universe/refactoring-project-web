@@ -45,6 +45,7 @@ export class NotificationCenterComponent implements OnInit {
     }, (reason) => {
       this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
     });
+    this.page = 1;
     this.loadData(this.page);
   }
 
