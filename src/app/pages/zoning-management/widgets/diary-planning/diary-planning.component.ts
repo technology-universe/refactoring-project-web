@@ -85,8 +85,8 @@ export class DiaryPlanningComponent implements OnInit {
   }
 
   delete(id: string) {
-    this.title = "Xóa tiêu chí";
-    this.subTitle = "Bạn có chắc chắn muốn xóa tiêu chí";
+    this.title = "Nhật ký thực hiện";
+    this.subTitle = "Bạn có chắc chắn muốn xóa Nhật ký thực hiện của tiêu chí?";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }

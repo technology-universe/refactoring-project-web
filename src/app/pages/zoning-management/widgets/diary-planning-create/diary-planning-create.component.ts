@@ -81,7 +81,7 @@ export class DiaryPlanningCreateComponent implements OnInit {
         this.actionFormGroup.setValue({
           "id": this.diaryDetail.id,
           "content": this.diaryDetail.content,
-          "updateAt": this.diaryDetail.updateAt,
+          "updatedAt": this.diaryDetail.updatedAt,
           
           "planningId": this.diaryDetail.planningId,
           "classCode": this.diaryDetail.classCode,

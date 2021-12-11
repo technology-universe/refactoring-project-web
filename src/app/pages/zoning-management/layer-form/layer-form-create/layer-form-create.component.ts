@@ -406,7 +406,7 @@ export class LayerFormCreateComponent implements OnInit {
 
   loadTarget() {
     try {
-      this.targetPlanningService.getListByPlan(this.planningDetail.id, "ITPMarketDetail").subscribe(rs => {
+      this.targetPlanningService.search("" ,"", "", this.planningDetail.id, this.layerCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.numberOfTarget = result.data.length;
@@ -419,10 +419,9 @@ export class LayerFormCreateComponent implements OnInit {
 
   loadDiary() {
     try {
-      this.diaryPlanningService.getListByPlan(this.planningDetail.id, "ITPMarketDetail").subscribe(rs => {
+      this.diaryPlanningService.search("", "", "", this.planningDetail.id, this.layerCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          //this.diary = result.data.length;
           if (result.data.length > 0) {
             this.diary = result.data[result.data.length - 1].updateAt;
           }
