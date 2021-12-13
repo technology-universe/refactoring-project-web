@@ -33,7 +33,7 @@
                                             [placeholder]="control.label">
                                         <div *ngIf="control.parameters !== ''" class="input-group-append">
                                             <button class="btn btn-success ml-2" title="Danh sách tiêu chí"
-                                                (click)="openTargetPlanning()" [hidden]="isDisabledButton"><i
+                                                (click)="openPlanningDetail(control.parameters)" [hidden]="isDisabledButton"><i
                                                     class="mdi mdi-dots-horizontal"></i></button>
                                         </div>
                                         <div *ngIf="control.key === 'AttachedFile'" class="input-group-append">

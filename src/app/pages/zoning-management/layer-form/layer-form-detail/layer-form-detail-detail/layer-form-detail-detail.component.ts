@@ -83,7 +83,7 @@ export class LayerFormDetailDetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.planningDetailList = result.data;
-          console.log({ planningDetailList: this.planningDetailList });
+          // console.log({ planningDetailList: this.planningDetailList });
           for (const [key, value] of Object.entries(this.planningDetailList)) {
             for (let field of this.listLeft) {
                 if (key.toLowerCase() == field.code.toLowerCase()) {

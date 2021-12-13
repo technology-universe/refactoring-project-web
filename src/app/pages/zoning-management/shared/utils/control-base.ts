@@ -27,6 +27,7 @@ export class ControlBase<T> {
   objClassCode: string;
   required: number;
   seqNum: number;
+  apiURL: string;
 
   constructor(options: {
     value?: T,
@@ -56,6 +57,7 @@ export class ControlBase<T> {
     objClassCode?: string;
     required?: number;
     seqNum?: number;
+    apiURL?: string;
 
   } = {}) {
     this.value = options.value;
@@ -86,6 +88,7 @@ export class ControlBase<T> {
     this.objClassCode = options.objClassCode;
     this.required = options.required;
     this.seqNum = options.seqNum;
+    this.apiURL = options.apiURL;
   }
 }
 
@@ -120,4 +123,5 @@ export class ControlDescriptor {
   objClassCode: string;
   required: number;
   seqNum: number;
+  apiURL: string;
 }

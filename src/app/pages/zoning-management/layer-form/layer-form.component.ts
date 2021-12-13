@@ -22,8 +22,8 @@ import { SupermarketService } from '@app/pages/zoning-management/shared/services
 import { TradeSectorService } from '@app/pages/zoning-management/shared/services/trade-sector.service';
 import { LayerFormCreateComponent } from './layer-form-create/layer-form-create.component';
 import { StageModel } from '../shared/models/stage.model';
-import { LayerFormService } from '../shared/services/layer-form.service';
 import { DetailLayerFormComponent } from './detail-layer-form/detail-layer-form.component';
+import { LayerFormDetailComponent } from './layer-form-detail/layer-form-detail.component';
 import { LayerListService } from '../shared/services/layerlist.service';
 import { LayerFieldsModel } from '@shared/models/layerlist.model';
 import { AuthService } from '@core/services/auth/auth.service';
@@ -41,6 +41,7 @@ export class LayerFormComponent implements OnInit {
     @ViewChild(LayerFormCreateComponent) _create;
     @ViewChild(ConfirmModalComponent) deleteModal;
     @ViewChild(DetailLayerFormComponent) _detailComponent;
+    @ViewChild(LayerFormDetailComponent) _detailList;
 
     @Input() stageCodeValue: string;
     @Output() onClose = new EventEmitter<object>();
@@ -84,8 +85,7 @@ export class LayerFormComponent implements OnInit {
     //#endregion
 
     constructor(public toast: ToastrService,
-        public translate: TranslateService, public stageService: StageService,
-        private layerFormService: LayerFormService, public activatedRoute: ActivatedRoute,
+        public translate: TranslateService, public stageService: StageService, public activatedRoute: ActivatedRoute,
         private layerListService: LayerListService, private authService: AuthService,
         private chemistryExplosiveService: ChemistryExplosiveService, private elecEnergyService: ElecEnergyService,
         private foodService: FoodService, private industrialClustersService: IndustrialClustersService,
@@ -194,7 +194,7 @@ export class LayerFormComponent implements OnInit {
     //#endregion event emitter
 
     //#region create component
-    openCreateComponent(modeView: string, planning?: any) {
+    openCreateComponent(modeView: string, formCall, planning?: any) {
         if (!this.isShowCreate) {
             if (modeView === "create") {
                 this._create.modeView = "create";
@@ -215,7 +215,8 @@ export class LayerFormComponent implements OnInit {
                 planningId: planning ? planning.id : null,
                 planningCode: planning ? planning.code : null,
                 stageCode: this.stage,
-                modeView: modeView
+                modeView: modeView,
+                formCall: formCall
             }
             this._create.open(data);
             this.isShowCreate = !this.isShowCreate;
@@ -223,9 +224,17 @@ export class LayerFormComponent implements OnInit {
         else this._create.close();
     }
 
-    closeCreateComponent() {
+    closeCreateComponent($event) {
         this.isShowCreate = false;
         this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.layerCode);
+        if ($event.formCall === 'LayerFormCreate') {
+            let planning = {
+                id: $event.planningId,
+                code: $event.planningCode
+            }
+            this.isShowDetail = false;
+            this.openDetailComponent(planning, 'LayerForm');
+        }
     }
     //#endregion create componentgetStage
 
@@ -254,7 +263,7 @@ export class LayerFormComponent implements OnInit {
     //#endregion stage
 
     //#region detail component
-    openDetailComponent(planning: any) {
+    openDetailComponent(planning: any, formCall: string) {
         if (!this.isShowDetail) {
             let data = {
                 service: this.services,
@@ -265,21 +274,41 @@ export class LayerFormComponent implements OnInit {
                 layerCode: this.layerDetailCode,
                 titleDetail: this.titleDetail,
                 planningId: planning.id,
-                planningCode: planning.code
+                planningCode: planning.code,
+                formCall: formCall
             }
             this._detailComponent.open(data);
             this.isShowDetail = !this.isShowDetail;
         }
         else {
-            this._detailComponent.close()
+            this._detailComponent.close();
         }
     }
 
-    closeDetailComponent() {
+    closeDetail($event) {
+        // console.log($event);
         this.isShowDetail = false
         this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.layerCode);
     }
+
+    onActionDetail($event) {
+        if ($event.action === 'LayerFormCreate') {
+            let planning = {
+                id: $event.planningId,
+                code: $event.planningCode
+            }
+            this.openCreateComponent('edit', $event.action, planning);
+        } else if ($event.action === 'LayerFormDetail') {
+            this._detailList.open($event.planningType, $event.planningCode, this.layerDetailCode);
+        }
+    }
     //#endregion detail component
+
+    //#region detail list
+    closeDetailList() {
+
+    }
+    //#endregion
 
     //#region layer field and set service & title
     getLayerFields(layerCode, layerSubCode) {
@@ -292,7 +321,7 @@ export class LayerFormComponent implements OnInit {
                     this.layerFields = result.data as LayerFieldsModel[];
                     this.layerFields = result.data.filter(item => item.allowShare === 1);
                     this.listHeader = this.layerFields.filter(item => item.required === 3);
-                    console.log({listHeader: this.listHeader});
+                    // console.log({listHeader: this.listHeader});
                     for (let i = 0; i < this.listHeader.length; i++) {
                         let code = Basic.lowercaseFirstLetter(this.listHeader[i].code);
                         this.listDataShow.push(code);
