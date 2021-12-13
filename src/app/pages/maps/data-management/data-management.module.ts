@@ -21,6 +21,8 @@ import { CreateComponent } from './reused/popup-data/link-table-mng/create/creat
 import { SelectionOnMapComponent } from './reused/popup-data/link-table-mng/create/selection-on-map/selection-on-map.component';
 import { MapModalComponent } from './reused/popup-data/link-table-mng/map-modal/map-modal.component';
 import { ExportResultModalComponent } from './widgets/editor-widget/export-result-modal/export-result-modal.component';
+import { DangerChemiscalMngComponent } from './reused/popup-data/link-table-mng/childs/danger-chemiscal-mng/danger-chemiscal-mng.component';
+import { CreateDcComponent } from './reused/popup-data/link-table-mng/childs/danger-chemiscal-mng/create-dc/create-dc.component';
 
 @NgModule({
   declarations: [
@@ -34,7 +36,7 @@ import { ExportResultModalComponent } from './widgets/editor-widget/export-resul
     PopupExtendComponent, 
     PopupEditorComponent, 
     SelecboxSingleChoiceComponent, 
-    SelecboxMultiChoiceComponent, LinkTableMngComponent, CreateComponent, SelectionOnMapComponent, MapModalComponent, ExportResultModalComponent, 
+    SelecboxMultiChoiceComponent, LinkTableMngComponent, CreateComponent, SelectionOnMapComponent, MapModalComponent, ExportResultModalComponent, DangerChemiscalMngComponent, CreateDcComponent, 
   ],
   imports: [
     CommonModule,

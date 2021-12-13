@@ -63,7 +63,9 @@ export class MainComponent implements OnInit {
 
     //search box
     showOrHidden: boolean = false;
+    totalLegalDocs: number = 0;
 
+    fileAppraisalUrl: string
     constructor(public authService: AuthService, private router: Router, private service: LegalDocService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
         public translate: TranslateService, private userPermService: UserPermissionService) {
@@ -76,6 +78,7 @@ export class MainComponent implements OnInit {
     }
 
     ngOnInit(): void {
+        this.fileAppraisalUrl = localStorage.getItem('fileAppraisalUrl');
         this.getDocumentScopeList()
         this.getListLegalDocs(this.page, this.sortBy, this.sortOrder, this.searchKey, this.url);
         this.getCurrentObjClass();
@@ -117,6 +120,7 @@ export class MainComponent implements OnInit {
                 let data = result.data
                 if (data.content) {
                     this.listLegalDocs = data.content
+                    this.totalLegalDocs = data.totalElements;
                 }
             }
             else {
@@ -133,6 +137,7 @@ export class MainComponent implements OnInit {
 
     changePage($event) {
         this.page = $event as number;
+        this.getListLegalDocs(this.page, this.sortBy, this.sortOrder, this.searchKey, this.url);
     }
 
     create() {
@@ -216,5 +221,9 @@ export class MainComponent implements OnInit {
         let url = this.service.checkQueryParamFromApi(event);
         this.url = url;
         this.getListLegalDocs(this.page, this.sortBy, this.sortOrder, this.searchKey, this.url);
+    }
+
+    back(){
+        this.router.navigate([this.fileAppraisalUrl])
     }
 }

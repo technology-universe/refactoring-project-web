@@ -1,18 +1,17 @@
-
-.MainTable_RowHeader {
-    text-align: center !important;
-    border-left: 1px solid #e9ecef !important;
-    border-bottom: 1px solid #e9ecef !important;
-    width: 10% !important;
-}
-
-.MainTable_RowData {
-    text-align: center !important;
-    border-left: 1px solid #e9ecef !important;
-    width: 10% !important;
+.DateTimeInput {
+    float: right !important;
+    padding-right: 0.75rem !important;
 }
 
 img.targetIcon {
     height: 38px;
     width: 38px;
+}
+
+.MainTable_RowHeader {
+    width: 10%;
+}
+
+.MainTable_RowData {
+    width: 10%;
 }

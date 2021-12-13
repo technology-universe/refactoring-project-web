@@ -5,7 +5,7 @@ import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { SidebarParent } from '../models/sidebar.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { AuthService } from '@core/services/auth/auth.service';
-import { ApiReturnModel } from '@shared/models/global.model';
+import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { CacheAll } from '@core/lib/cache';
 import { TTL, CacheConst } from '@app/core/constant/AnyConstant';
@@ -20,6 +20,7 @@ import { NotificationMessageModel } from '@shared/models/global.model';
 import { NotifyModalComponent } from '@reused/notify-modal/notify-modal.component';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { UserBPPermissionModel } from '@shared/models/user-permission.model';
+import { NotificationCenterComponent } from '../notification-center/notification-center.component';
 
 @Component({
   selector: 'app-sidebar',
@@ -51,6 +52,10 @@ export class SidebarComponent implements OnInit {
   title: string = "";
   @ViewChild(NotifyModalComponent) _notiModal: NotifyModalComponent;
 
+  @ViewChild(NotificationCenterComponent) _notificationCenter: NotificationCenterComponent;
+  totalNotifications: number = null;
+  notificationInterval: any;
+
   userBPPermissionData: UserBPPermissionModel[] = [];
 
   constructor(private routerService: Router, public translate: TranslateService, private pubSubService: PubSubService,
@@ -81,8 +86,13 @@ export class SidebarComponent implements OnInit {
     this.getUsername();
     this.initSidebarData();
     this.initSearchMenu("searchMenuInput");
-    this.subscribeToTopic();
+    // this.subscribeToTopic();
     this.getUserPBPermission();
+    this.totalNotifications = 0;
+    this.getNotificationLog();
+    this.notificationInterval = setInterval(() => {
+      this.getNotificationLog();
+    }, 15000);
   }
 
   ngAfterViewInit() {
@@ -103,10 +113,11 @@ export class SidebarComponent implements OnInit {
   }
 
   ngOnDestroy() {
-    this.subscription.unsubscribe();
-    this.subsFromConnectionSuccess.unsubscribe();
+    // this.subscription.unsubscribe();
+    // this.subsFromConnectionSuccess.unsubscribe();
     this.subsFromAvatarChange.unsubscribe();
     this.subsFromCollapseMenu.unsubscribe();
+    if (this.notificationInterval) clearInterval(this.notificationInterval);
   }
 
   checkAdmin(user: UserDataModel): boolean {
@@ -130,8 +141,8 @@ export class SidebarComponent implements OnInit {
       this.userLastname = userDetail.lastName;
       this.userFirstname = userDetail.firstName;
     } else {
-      this.userLastname = "T";
-      this.userFirstname = "H";
+      this.userLastname = "H";
+      this.userFirstname = "T";
     }
   }
 
@@ -276,7 +287,7 @@ export class SidebarComponent implements OnInit {
         isExpand: false,
         isAdmin: false,
         child: [
-          {
+          /* {
             name: this.translate.instant("sidebar-menu-indicators_planning"),
             routerLink: "/indicators/planning",
           },
@@ -287,15 +298,31 @@ export class SidebarComponent implements OnInit {
           {
             name: this.translate.instant("sidebar-menu-indicators_report"),
             routerLink: "/indicators/report",
+          }, */
+          {
+            name: this.translate.instant("sidebar-menu-indicators_planning"),
+            routerLink: "/indicators/planning-forecast",
+          },
+          {
+            name: this.translate.instant("sidebar-menu-indicators_valuetarget"),
+            routerLink: "/indicators/add-data",
+          },
+          {
+            name: this.translate.instant("sidebar-menu-indicators_report"),
+            routerLink: "/indicators/view-report",
+          },
+          /*{
+            name: this.translate.instant("sidebar-menu-indicators_target"),
+            routerLink: "/indicators/target",
           },
           {
             name: this.translate.instant("sidebar-menu-indicators_year"),
             routerLink: "/indicators/year",
-          },
+          }, */
           {
             name: this.translate.instant("sidebar-menu-indicators_icon"),
             routerLink: "/indicators/icon",
-          }
+          },
         ]
       }, {
         name: "Xử lý nghiệp vụ", //"sidebar-menu-major_handling",
@@ -434,18 +461,45 @@ export class SidebarComponent implements OnInit {
   }
 
   //mqtt
-  subscribeToTopic() {
-    this.subsFromConnectionSuccess = this.notificationService.onConnectSuccessfullEvent.subscribe(() => {
-      this.subscription = this.notificationService.addTopic().subscribe((data: IMqttMessage) => {
-        let item;
-        if (Basic.checkValidJSONString(data.payload.toString())) {
-          item = JSON.parse(data.payload.toString()) as NotificationMessageModel;
-          //show notification
-          this.title = item.Title;
-          this.content = item.Message;
-          this._notiModal.open();
+  // subscribeToTopic() {
+  //   this.subsFromConnectionSuccess = this.notificationService.onConnectSuccessfullEvent.subscribe(() => {
+  //     this.subscription = this.notificationService.addTopic().subscribe((data: IMqttMessage) => {
+  //       let item;
+  //       if (Basic.checkValidJSONString(data.payload.toString())) {
+  //         item = JSON.parse(data.payload.toString()) as NotificationMessageModel;
+  //         //show notification
+  //         this.title = item.Title;
+  //         this.content = item.Message;
+  //         this._notiModal.open();
+  //       }
+  //     });
+  //   });
+  // }
+
+  getNotificationLog(){
+    try {
+      this.notificationService.getListPagingCurrentUserNotificationLog(1).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let data = result.data as ListPagingModel;
+          this.totalNotifications = data.totalElements;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
-      });
-    });
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  openNotificationCenter(){
+    this._notificationCenter.open();
+  }
+
+  onReadNotification(){
+    this.getNotificationLog();
   }
 }

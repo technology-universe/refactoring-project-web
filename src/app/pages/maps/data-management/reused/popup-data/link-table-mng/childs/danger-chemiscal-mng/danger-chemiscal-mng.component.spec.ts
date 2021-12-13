@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PlanningForecastComponent } from './planning-forecast.component';
+import { DangerChemiscalMngComponent } from './danger-chemiscal-mng.component';
 
-describe('PlanningForecastComponent', () => {
-  let component: PlanningForecastComponent;
-  let fixture: ComponentFixture<PlanningForecastComponent>;
+describe('DangerChemiscalMngComponent', () => {
+  let component: DangerChemiscalMngComponent;
+  let fixture: ComponentFixture<DangerChemiscalMngComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PlanningForecastComponent ]
+      declarations: [ DangerChemiscalMngComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(PlanningForecastComponent);
+    fixture = TestBed.createComponent(DangerChemiscalMngComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

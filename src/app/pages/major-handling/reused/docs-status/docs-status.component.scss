@@ -1,29 +1,38 @@
 @mixin color($i) {
     @if $i == 0 {
-        background-color: rgba(21, 58, 221, 0.8);
+        background-color: #33a90c;
+        opacity:0.7
     }
     @else if $i == 1 {
-        background-color: #d6ba1a;
+        background-color: #ff9f40;
+        opacity:0.7
     }
     @else if $i == 2 {
-        background-color: #ff9f40cc;
+        background-color: #ff6384;
+        opacity:0.7
     }
     @else if $i == 3 {
-        background-color: #00bdd6;
+        background-color: #4bc0c0;
+        opacity:0.7
     }
     @else if $i == 4 {
-        background-color: #08cc08;
+        background-color: #007CC3;
+        opacity:0.7
     }
     @else if $i == 5 {
-        background-color: #d91f1fcc;
+        background-color: #F47A1F;
+        opacity:0.7
     }
     @else if $i == 6 {
-        background-color: #817778;
+        background-color: #F44747;
+        opacity:0.7
     }
     @else{
-        background-color: #b9afb0;
+        background-color: #a70ca9;
+        opacity:0.7
     }
 }
+
 .border {
     border-radius: 15px;
     width: 12%;
@@ -32,7 +41,7 @@
     text-align: center;
     font-size: .8rem;
     padding: .3rem .1rem;
-    box-shadow: 3px 3px 5px #aaaaaa;
+    // box-shadow: 3px 3px 5px #aaaaaa;
     opacity: .9;
     background-color: #dcedfc;
     border: 1px solid #cbe4fb !important;
@@ -43,7 +52,7 @@
         color: #306391;
         font-size: 0.8rem;
         margin-bottom: 0;
-        font-weight: bold;
+        font-weight: normal;
     }
     label {
         color: #fff;

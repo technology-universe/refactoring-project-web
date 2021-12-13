@@ -114,7 +114,7 @@
 
                         <!-- <div class="" *ngIf="showTab && buttonRender"> -->
                         <div *ngFor="let item of buttonRender">
-                            <button *ngIf="showTab" class="btn btn-primary mb-2 butRender"
+                            <button *ngIf="showTab && moverName == assignee" class="btn btn-primary mb-2 butRender"
                                 (click)="actionDoc(item?.id,item)"
                                 [style.background-color]="item?.styleUI?.backgroundColor">
                                 <i class="{{item?.styleUI?.icon}}"> </i> {{item?.name}}</button>
@@ -141,7 +141,7 @@
             </div>
             <div class="mt-4">
                 <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
-                    <ngb-tab id="general-information">
+                    <ngb-tab id="general-information" >
                         <ng-template ngbTabTitle>
                             {{"general-information" | translate}}
                             <i class="mdi mdi-information-outline

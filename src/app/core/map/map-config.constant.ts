@@ -9,6 +9,8 @@ const arcgisServerDataManagementFolder = 'DataManagement';
 const arcgisServerZoningManagementFolder = 'ZoningManagement';
 const arcgisServerAdministrativeFolder = 'Administrative';
 const arcgisServerUrl = environment.ARCGIS_SERVER_URL;
+const arcgisServerSXDUrl = environment.ARCGIS_SXD_URL;
+const arcgisServerSXDPath = "arcgisproxy/rest/services/BinhDuong_SoCongThuong";
 
 export const MapDefaultConfig = { 
     arcgisJsApiSettings: {
@@ -21,6 +23,11 @@ export const MapDefaultConfig = {
         zoningLayerUrl: `${arcgisServerUrl}/${arcgisServerZoningManagementFolder}`,
         fields: ["*"], 
         imageLayerUrl: `${arcgisServerUrl}/${arcgisServerDataManagementFolder}/AllDataLayers_v1/MapServer`
+    },
+    basemapSettings: {
+        username: "vnptapi",
+        password: "8YPQJV6gSn!2",
+        QHPK_SDD: `${arcgisServerSXDUrl}/${arcgisServerSXDPath}/QuyHoachPhanKhu/MapServer`,
     },
     assetsPath: {
         dev: "/assets",

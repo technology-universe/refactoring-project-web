@@ -59,6 +59,16 @@ export class LayerListService {
     return this.http.get(url, {headers: headers});
   }
 
+  getListByGroup(searchKey:string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_BY_GROUP).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA");
+    return this.http.get(url, {headers: headers});
+  }
+
   getListDetail(layerId: string){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',

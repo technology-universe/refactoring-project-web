@@ -87,8 +87,7 @@ export class TabsChartLicenseComponent implements OnInit {
       }
     }
     if (dataChart == null) {
-      // debugger
-      this.myCharts.destroy();     
+      this.myCharts.destroy();
       this.title = '';
       this.titleStatictis = [];
       this.dataTableAll = [];
@@ -141,12 +140,23 @@ export class TabsChartLicenseComponent implements OnInit {
           duration: 100
         },
         plugins: {
-          labels: {
-            render: 'percentage',
-            fontColor: '#fff',
-            precision: 2
-          }
-        },
+          labels: [
+            // {
+            //   render: 'percentage',
+            //   fontColor: '#fff',
+            //   precision: 2,
+
+            // },
+            {
+              render: 'percentage',
+              position: 'outside',
+              fontColor: '#black',
+              precision: 2,
+              textMargin: 4,
+              fontStyle: 'bold',
+            }],
+
+        }
       },
       data: {
         labels: this.label,

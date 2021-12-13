@@ -5,9 +5,11 @@ import { ReusedModule } from '@reused/reused.module';
 import { TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
 import { TreeNode } from 'primeng/api';
+import { UtilsModule } from '../shared/utils/utils.module';
 
 import { ValueTargetRoutingModule } from './value-target-routing.module';
 import { ValueTargetComponent } from './value-target.component';
+
 
 @NgModule({
   declarations: [ValueTargetComponent],
@@ -18,7 +20,9 @@ import { ValueTargetComponent } from './value-target.component';
     ValueTargetRoutingModule,
 
     TreeModule,
-    TreeTableModule
+    TreeTableModule,
+
+    UtilsModule
   ]
 })
 export class ValueTargetModule { }

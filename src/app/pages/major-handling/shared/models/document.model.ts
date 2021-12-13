@@ -1,4 +1,3 @@
-import { Tracing } from "trace_events";
 
 export interface statisticPBDoc {
   timeType: string,
@@ -164,6 +163,12 @@ export class ShapeModel {
   type: string;
   distWard: any;
   coord: any
+}
+export class ShapeModelPoint {
+  constructor() {
+  }
+  type: string;
+  coordinates: any;
 }
 export class statisticProcStep {
   statistic:{ code: string, value: number }[]

@@ -8,7 +8,7 @@ import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ShapeModel } from '@app/pages/major-handling/shared/models/document.model';
+import { ShapeModel, ShapeModelPoint } from '@app/pages/major-handling/shared/models/document.model';
 import { AdvancedPieChartComponent } from '@swimlane/ngx-charts';
 
 @Component({
@@ -36,11 +36,32 @@ export class MapAppraisalComponent implements AfterViewInit {
   selectedLayersObjClass: LayerEditorModel[] = [];
   clickData: object = {};
   clickLayerName: string = "";
-
+  isEditing: boolean = false;
   addingFeatureDistWard: any;
   addingFeatureData: any;
   @Output() onMapClicked = new EventEmitter<ShapeModel>();
+  @Input()
+  get coord(): any { return this._coord }
+  set coord(coord) {
+    if (coord != null) {
+      let shape = {
+        type: "Point",
+        coordinates: coord
+      } as ShapeModelPoint;
+      this.mapService.addPointMarker(shape);
 
+    }
+  }
+  private _coord = null;
+
+  @Input()
+  get isEdit(): any { return this._isEdit }
+  set isEdit(data) {
+    if (data != null) {
+      this.isEditing = data;
+    }
+  }
+  private _isEdit: any = null;
   constructor(public authService: AuthService, readonly mapService: MapService, public layerListService: LayerListService, private toast: ToastrService, public translate: TranslateService) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG();
   }
@@ -55,48 +76,64 @@ export class MapAppraisalComponent implements AfterViewInit {
     this.mapService.initDefaultMap(this.mapElementRef, {
       showZoom: false
     });
-    this.addPoint();
+    // this.addPoint();
     this.mapService.addAllMapWidgets();
     this._map = this.mapService.map;
     this._view = this.mapService.mapView;
-    //this._basemapImage = this.mapService.initDistrictBasemapImage();
+    this._basemapImage = this.mapService.initDistrictBasemapImage();
 
 
-    // this.mapService.onClickGetCoord(coord => {
-    //   let shape = {
-    //     type: "Point",
-    //     coordinates: coord
-    //   } as ShapeModel;
-    //   this.mapService.addPointMarker(shape);
-    //   this.onMapClicked.emit(shape);
-    // });
-    // this.mapService.onClick((e) => {
-    //   if (e) {
-    //     this.getClickData(e);
-    //   }
-    //   else {
-    //     this._popup.close();
-    //   }
-    // })
+    this.mapService.onClickGetCoord(coord => {
+      if (this.isEditing) {
+        this.tranferData(coord)
+      }
+    });
+
   }
-  addPoint() {
-    this.mapService.drawPoint((coord, geometry) => {
-      // debugger
-      this.addingFeatureData = coord;
-      this.mapService.spatialQueryGetWardDistrict(geometry, (e) => {
-        this.addingFeatureDistWard = e;
-        let result = {
-          type: "Point",
-          distWard: this.addingFeatureDistWard,
-          coord: this.addingFeatureData
-        }
-        this.onMapClicked.emit(result);
-      })
+  tranferData(coor) {
+    let geom = this.mapService.getGeometryFromCoordinates(coor);
+    this.mapService.spatialQueryGetWardDistrict(geom, (e) => {
+      let result = {
+        distWard: e,
+        coord: coor,
+        type: "Point",
+      } as ShapeModel;
+      let shape = {
+        type: "Point",
+        coordinates: coor
+      } as ShapeModelPoint;
+      this.mapService.addPointMarker(shape);
+      this.onMapClicked.emit(result);
     })
   }
+
+  // let data = [parseFloat(coord.longitude), parseFloat(coord.latitude)];
+  // let geom = this.mapService.getGeometryFromCoordinates(data);
+  // this.mapService.spatialQueryGetWardDistrict(geom, (e) => {
+  //   let result = {
+  //     distWard: e,
+  //     coord: data
+  //   }
+  //   this.onAddingFeature(result);
+  // })
+
+  // addPoint() {
+  //   this.mapService.drawPoint((coord, geometry) => {
+  //     this.addingFeatureData = coord;
+  //     this.mapService.spatialQueryGetWardDistrict(geometry, (e) => {
+  //       this.addingFeatureDistWard = e;
+  //       let result = {
+  //         type: "Point",
+  //         distWard: this.addingFeatureDistWard,
+  //         coord: this.addingFeatureData
+  //       }
+  //       this.onMapClicked.emit(result);
+  //     })
+  //   })
+  // }
   refes() {
     this.mapService.resetDraw();
-    this.addPoint();
+    // this.addPoint();
     // this.onSelectLayerEditor({
     //   mode: EditorWidgetConfig.mode.handmade,
     //   data: this.selectedLayerToEditor

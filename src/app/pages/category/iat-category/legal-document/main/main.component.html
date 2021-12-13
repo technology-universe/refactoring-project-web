@@ -1,6 +1,10 @@
 <div class="detail-page">
     <div class="row">
-        <div class="col-12">
+        <div class="col-2">
+            <button *ngIf="fileAppraisalUrl" class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                class="mdi mdi-keyboard-backspace"></i></button>
+        </div>
+        <div class="col-10">
             <div class="group-right-items row">
                 <form class="app-search mr-2">
                     <div class="position-relative">
@@ -60,7 +64,7 @@
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
                 <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
-                    [collectionSize]="listLegalDocs.length" [boundaryLinks]="true" aria-label="Default pagination"
+                    [collectionSize]="totalLegalDocs" [boundaryLinks]="true" aria-label="Default pagination"
                     class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
                     [ellipses]="false"></ngb-pagination>
             </div>

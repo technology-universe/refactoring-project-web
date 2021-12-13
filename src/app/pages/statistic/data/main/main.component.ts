@@ -1,8 +1,8 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import {  FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { dataCreateApi, dataexample, dataexample1, layer } from '../../shared/sharemodles/models';
+import { dataCreateApi, layer } from '../../shared/sharemodles/models';
 import * as _moment from 'moment';
 import { ReportService } from '../../shared/services/report.service';
 import { Location } from '@angular/common';
@@ -239,7 +239,6 @@ export class MainComponent implements OnInit {
   }
 
   saveStatistic(e) {
-    // debugger
     let name = e.trim();
     name = name.replace(/\s+/g, ' ')
     let data = {
@@ -251,7 +250,7 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
 
-          this.toast.success(result.message);
+          this.toast.success(this.translate.instant("statistic_save_report_success"));
           this.saveReportModal.close();
 
         } else {
@@ -311,29 +310,21 @@ export class MainComponent implements OnInit {
 
     this.callApi(data);
 
-    // this.test(this.data);
-    // console.log(this.data)
   }
-  // test(data) {
-  //   var a = this.statistictService.checkDataCallApiRecord(data);
-  //   this.statistictService.getDataTable(this.data.objClassCode,"code","asc","", a).subscribe(res=>{console.log(res)})
-  // }
+
   callApi(data) {
     try {
       this.statistictService.createReportCtrol(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.data = data;
-          // console.log(result)
-          // this.dataStatistic = result.data;
+
           this.dataStatistic = {
             dataStatistic: result.data,
             dataAPI: data
           }
-          // this.statistictService.shreData(result);
-          this.toast.success(result.message);
+          this.toast.success(this.translate.instant("statistic_success"));
           this.showOrHiden = true;
-          // this.statistictService.shreStatistic(this.data);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
 
