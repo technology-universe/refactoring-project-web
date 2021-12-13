@@ -43,7 +43,7 @@ export class DiaryPlanningCreateComponent implements OnInit {
     this.actionFormGroup = new FormGroup({
       id: new FormControl(''),
       content: new FormControl('', [Validators.required]),
-      updateAt: new FormControl(''),
+      updatedAt: new FormControl(''),
       
       planningId: new FormControl(''),
       classCode: new FormControl(''),
@@ -81,7 +81,7 @@ export class DiaryPlanningCreateComponent implements OnInit {
         this.actionFormGroup.setValue({
           "id": this.diaryDetail.id,
           "content": this.diaryDetail.content,
-          "updateAt": this.diaryDetail.updateAt,
+          "updatedAt": this.diaryDetail.updatedAt,
           
           "planningId": this.diaryDetail.planningId,
           "classCode": this.diaryDetail.classCode,

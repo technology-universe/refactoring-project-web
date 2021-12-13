@@ -411,7 +411,7 @@ export const Constant = {
         // ITP TARGET PLANNING
     ITP_TARGET_PLANNING_LIST: 'ITPTargetPlanning',
     ITP_TARGET_PLANNING_GETBYPLAN: 'ITPTargetPlanning/GetByPlan?planId={planId}&classCode={classCode}',
-    ITP_TARGET_PLANNING_SEARCH: "ITPTargetPlanning?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_TARGET_PLANNING_SEARCH: "ITPTargetPlanning?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningId={planningId}&classCode={classCode}",
     ITP_TARGET_PLANNING_DETAIL: 'ITPTargetPlanning/{id}',
     ITP_TARGET_PLANNING_CREATE: "ITPTargetPlanning",
     ITP_TARGET_PLANNING_UPDATE: "ITPTargetPlanning/{id}",
@@ -420,7 +420,7 @@ export const Constant = {
     // ITP DIARY PLANNING
     ITP_DIARY_PLANNING_LIST: 'ITPDiaryPlanning',
     ITP_DIARY_PLANNING_GETBYPLAN: 'ITPDiaryPlanning/GetByPlan?planId={planId}&classCode={classCode}&sortBy={sortBy}&sortOrder={sortOrder}',
-    ITP_DIARY_PLANNING_SEARCH: "ITPDiaryPlanning?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_DIARY_PLANNING_SEARCH: "ITPDiaryPlanning?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningId={planningId}",
     ITP_DIARY_PLANNING_DETAIL: 'ITPDiaryPlanning/{id}',
     ITP_DIARY_PLANNING_CREATE: "ITPDiaryPlanning",
     ITP_DIARY_PLANNING_UPDATE: "ITPDiaryPlanning/{id}",
@@ -428,8 +428,7 @@ export const Constant = {
 
     // ITP DIARY TARGET PLANNING
     ITP_DIARY_TARGET_PLANNING_LIST: 'ITPDiaryTargetPlanning',
-    ITP_DIARY_TARGET_PLANNING_GETBYTARGETID: 'ITPDiaryTargetPlanning/GetByTargetId?targetId={targetId}&sortBy={sortBy}&sortOrder={sortOrder}',
-    ITP_DIARY_TARGET_PLANNING_SEARCH: "ITPDiaryTargetPlanning?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_DIARY_TARGET_PLANNING_SEARCH: "ITPDiaryTargetPlanning?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&targetId={targetId}",
     ITP_DIARY_TARGET_PLANNING_DETAIL: 'ITPDiaryTargetPlanning/{id}',
     ITP_DIARY_TARGET_PLANNING_CREATE: "ITPDiaryTargetPlanning",
     ITP_DIARY_TARGET_PLANNING_UPDATE: "ITPDiaryTargetPlanning/{id}",

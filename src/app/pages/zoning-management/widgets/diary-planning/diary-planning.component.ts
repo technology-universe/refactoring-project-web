@@ -48,7 +48,8 @@ export class DiaryPlanningComponent implements OnInit {
     });
   }
 
-  open() {
+  open(layerCode: string) {
+    this.classCode = layerCode;
     this.isHidden = false;
     this.loadData();
   }
@@ -64,7 +65,7 @@ export class DiaryPlanningComponent implements OnInit {
 
   loadData() {
     try {
-      this.diaryPlanningService.getListByPlan(this.planId, this.classCode).subscribe(rs => {
+      this.diaryPlanningService.search("", "", "", this.planId, this.classCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.diaryPlannings = result.data;
@@ -84,8 +85,8 @@ export class DiaryPlanningComponent implements OnInit {
   }
 
   delete(id: string) {
-    this.title = "Xóa tiêu chí";
-    this.subTitle = "Bạn có chắc chắn muốn xóa tiêu chí";
+    this.title = "Nhật ký thực hiện";
+    this.subTitle = "Bạn có chắc chắn muốn xóa Nhật ký thực hiện của tiêu chí?";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }
