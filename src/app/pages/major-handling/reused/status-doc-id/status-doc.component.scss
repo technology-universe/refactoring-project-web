@@ -55,8 +55,6 @@ a{
 @for $i from 0 through 7 {
     #item-#{$i} {
         @include color($i);
-        // padding: .2rem 1rem;
-        // border-radius: 15px;
-        // font-size: .8rem;
+
     }
 }
