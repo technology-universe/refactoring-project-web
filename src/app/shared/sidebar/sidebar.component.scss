@@ -657,6 +657,7 @@
   background-color: rgb(252, 23, 23);
   display: block!important;
   color: white!important;
+  z-index: 1001;
   &.header-badge {
     position: absolute; top: 8px; left: 30px;
   }
