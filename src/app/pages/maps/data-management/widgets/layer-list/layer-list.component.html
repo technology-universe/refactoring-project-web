@@ -13,6 +13,21 @@
                         {{'layer-list-zoning_layer' | translate}}
                     </a>
                 </div>
+                <div class="detail" [hidden]="isCollapseZoningLayer">
+                    <div class="p-0">
+                        <div class="row">
+                            <div class="col-1">
+                                <input type="checkbox" [disabled]="currentZoom < 16" class="form-group form-check-input" title="{{'layer-list-qhpksdd_layer' | translate}}" [checked]="isShowQHPKSDD" id="checkboxQHPKSDDId" (change)="toggleQHPKSDD()">
+                            </div>
+                            <div class="col-1 text-center">
+                                <img src="{{currentUri}}/assets/icon-layer/zoning/qhpksdd.png" height="25" width="25" alt=""> 
+                            </div>
+                            <div class="col-9 pl-3">
+                                <label class="pl-2" class="layer-list-content" for="checkboxQHPKSDDId">{{'layer-list-qhpksdd_layer' | translate}}</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="group-layers">
                 <div class="title">

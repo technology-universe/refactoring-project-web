@@ -6,7 +6,7 @@ export const environment = {
   API_LGSP: 'https://api.binhduong.gov.vn:8687/',
   REPORT_API_URL: 'http://113.161.160.168:9979/',
   ARCGIS_SERVER_URL: 'https://vnptbinhduong.vn:6444/arcgis/rest/services',
-  ARCGIS_SXD_URL: 'http://gisxd.binhduong.gov.vn:81/arcgisproxy/rest/services/BinhDuong_SoCongThuong',
+  ARCGIS_SXD_URL: 'http://gisxd.binhduong.gov.vn:81',
   MQTT: {
 		SERVER: '113.161.160.168',
 		PROTOCOL: 'ws',

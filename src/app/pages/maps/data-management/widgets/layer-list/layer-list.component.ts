@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
@@ -22,8 +22,10 @@ export class LayerListComponent implements OnInit {
    **giao diện của layerlist*****
    ******************************/ 
   @Output() onChecked = new EventEmitter<object>();
+  @Output() onToggleQHPKSDD = new EventEmitter<boolean>();
   @Output() onZoomToLayer = new EventEmitter<string>();
   @Output() onClose = new EventEmitter<object>();
+  @Input() currentZoom: number;
   //permission
   _permissionViewType: PermissionType = PermissionType.view;
 
@@ -35,9 +37,11 @@ export class LayerListComponent implements OnInit {
   listLayers: LayerListModel[] = [];
   selectedLayers: string[] = [];
   isCollapseDataLayer: boolean = false;
-  isCollapseZoningLayer: boolean = false;
   currentUri: string = window.location.origin;
   layerGroupData: LayerGroupModel[] = [];
+
+  isCollapseZoningLayer: boolean = false;
+  isShowQHPKSDD: boolean = false;
   
   constructor(public authService: AuthService, public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
     private toast:ToastrService, private userPermService: UserPermissionService) { 
@@ -112,6 +116,11 @@ export class LayerListComponent implements OnInit {
 
   initCheckbox(item){
     return Basic.isArrayIncludesObject(this.selectedLayers, item)
+  }
+
+  toggleQHPKSDD(){
+    this.isShowQHPKSDD = !this.isShowQHPKSDD;
+    this.onToggleQHPKSDD.emit(this.isShowQHPKSDD)
   }
 
   toggleAllLayer(data: LayerListModel[], isVisible: boolean){

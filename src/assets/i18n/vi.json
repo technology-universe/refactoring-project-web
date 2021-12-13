@@ -183,7 +183,7 @@
     "sidebar-menu-category": "Danh mục",
     "sidebar-menu-category_shared": "Dùng chung",
     "sidebar-menu-category_iat": "Công thương",
-    "sidebar-menu-data_management": "Quản lý dữ liệu",
+    "sidebar-menu-layer-list-all_layers": "Quản lý dữ liệu",
     "sidebar-menu-data_management_maps": "Khai thác dữ liệu",
     "sidebar-menu-data_management_extended": "Quản lý dữ liệu mở rộng",
     "sidebar-menu-data_management_extended-inspection": "Thanh tra - kiểm tra",
@@ -983,6 +983,8 @@
     "layer-list-zoning_layer": "Lớp dữ liệu Quy hoạch",
     "layer-list-all_layers": "Tất cả các lớp",
     "layer-list-zoom_to_layer": "Phóng tới lớp dữ liệu",
+    "layer-list-qhpksdd_layer": "Quy hoạch phân khu - Sử dụng đất",
+
 
     "search-widget-attributes": "Thuộc tính",
     "search-widget-spatial": "Không gian",
@@ -1073,6 +1075,7 @@
     "map-infor_investor_office": "Văn phòng Sở: ",
     "map-infor_investor_representative_infor": "Ông Nguyễn Thanh Toàn - 0903 647 188",
     "map-infor_investor_representative": "Giám đốc Sở: ",
+    "map-zoning_token_error": "Xảy ra lỗi trong quá trình lấy thông tin bản đồ Quy hoạch phân khu - Sử dụng đất",
 
     "category-shared_category_title": "Danh mục dùng chung",
     "category-iat_category_title": "Danh mục công thương",
