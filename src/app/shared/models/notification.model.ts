@@ -5,4 +5,6 @@ export class NotificationLogModel {
     title: string;
     web: string;
     id: string;
+    read: number;
+    createdAt: string;
 }

@@ -84,6 +84,10 @@ export class MainComponent implements OnInit {
     this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
   }
 
+  checkType(value){
+    return typeof value;
+  }
+
   toggleSort(){
 
   }

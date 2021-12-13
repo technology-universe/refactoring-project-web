@@ -31,10 +31,10 @@
                                 </td>
                                 <td >
                                     <img *ngIf="checkAvatarUrl(user.avatarUrl)" src="{{user.avatarUrl}}" class="img-fluid userlist-img" alt="">
-                                    <span *ngIf="!checkAvatarUrl(user.avatarUrl) && user.firstName && user.lastName" class="avatar-title bg-primary">{{user.firstName.charAt(0)}}{{user.lastName.charAt(0)}}</span>
+                                    <span *ngIf="!checkAvatarUrl(user.avatarUrl) && user.firstName && user.lastName" class="avatar-title bg-primary">{{user.lastName.charAt(0)}}{{user.firstName.charAt(0)}}</span>
                                 </td>
                                 <td style="height: 40px;">
-                                    <p class="title mb-0">{{user.firstName}} {{user.lastName}}</p>
+                                    <p class="title mb-0">{{user.lastName}} {{user.firstName}}</p>
                                     <p class="subtitle mb-0"><i class="mdi mdi-email-outline text-warning"></i> {{user.email}}</p>
                                 </td>
                                 <td *ngIf="user.role.code === 'ADMIN'"><label class="badge badge-pill badge-bg-warning">{{user.role.code}}</label></td>

@@ -1,6 +1,10 @@
 <div class="detail-page">
     <div class="row">
-        <div class="col-12">
+        <div class="col-2">
+            <button *ngIf="fileAppraisalUrl" class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                class="mdi mdi-keyboard-backspace"></i></button>
+        </div>
+        <div class="col-10">
             <div class="group-right-items row">
                 <form class="app-search mr-2">
                     <div class="position-relative">

@@ -141,8 +141,8 @@ export class SidebarComponent implements OnInit {
       this.userLastname = userDetail.lastName;
       this.userFirstname = userDetail.firstName;
     } else {
-      this.userLastname = "T";
-      this.userFirstname = "H";
+      this.userLastname = "H";
+      this.userFirstname = "T";
     }
   }
 

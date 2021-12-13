@@ -17,10 +17,10 @@
                             <td class="row">
                                 <div class="col-2">
                                     <img *ngIf="checkAvatarUrl(user.avatarUrl)" src="{{user.avatarUrl}}" class="img-fluid userlist-img" alt="">
-                                    <span *ngIf="!checkAvatarUrl(user.avatarUrl)" class="avatar-title bg-primary">{{user.firstName.charAt(0)}}{{user.lastName.charAt(0)}}</span>
+                                    <span *ngIf="!checkAvatarUrl(user.avatarUrl)" class="avatar-title bg-primary">{{user.lastName.charAt(0)}}{{user.firstName.charAt(0)}}</span>
                                 </div>
                                 <div class="col-10">
-                                    <p class="title text-overflow" title="{{user.firstName}} {{user.lastName}}">{{user.firstName}} {{user.lastName}}</p>
+                                    <p class="title text-overflow" title="{{user.lastName}} {{user.firstName}}">{{user.lastName}} {{user.firstName}}</p>
                                     <p *ngIf="user.department" class="sub-title text-overflow" title="{{user.department.name}}">{{user.department.name}}</p>
                                 </div>
                             </td>                                     

@@ -51,10 +51,12 @@ export class DiaryPlanningService {
         return this.http.get(url, {headers: headers});
     }
 
-    search(sortBy: string, sortOrder: string, searchKey: string) {
+    search(sortBy: string, sortOrder: string, searchKey: string, planningId: string, classCode: string) {
         const url = this.apiUrl.concat(Constant.ITP_DIARY_PLANNING_SEARCH).replace("{sortBy}", sortBy)
                                                         .replace("{sortOrder}", sortOrder)
                                                         .replace("{searchKey}", searchKey)
+                                                        .replace("{planningId}", planningId)
+                                                        .replace("{classCode}", classCode)
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token

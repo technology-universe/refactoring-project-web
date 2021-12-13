@@ -123,11 +123,26 @@
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-admstr-proced-sector'
                                 | translate}}: <required-notify></required-notify></label>
                             <div class="col-lg-8 col-md-7">
-                                <selectbox-w-search [data]="listJoinAdmstrProcedSector"
-                                    [searchId]="'selectedAdmstrProcedSectorId'" [title]="titleAdmstrProcedSector"
-                                    (onSelect)="onSelectAdmstrProcedSector($event)"></selectbox-w-search>
+                                <!-- <selectbox-w-search [data]="listJoinAdmstrProcedSector" [searchId]="'selectedAdmstrProcedSectorId'"
+                                    [title]="titleAdmstrProcedSector" (onSelect)="onSelectAdmstrProcedSector($event)"></selectbox-w-search> -->
+                                
+                                <app-selectbox-multi-choice #admstrProcedSector [title]="'category-legal-document-admstr-proced-sector-select'"
+                                    (onSelect)="onSelectAdmstrProcedSector($event)">
+                                </app-selectbox-multi-choice>
                             </div>
                         </div>
+
+                        <div class="row mb-3">
+                            <label for="admstrProceds"
+                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-admstr-proced'
+                                | translate}}: </label>
+                            <div class="col-lg-8 col-md-7">
+                                <app-selectbox-multi-choice #admstrProced [title]="'category-legal-document-admstr-proced-select'" 
+                                    (onSelect)="selectedAdmstrProced = $event">
+                                </app-selectbox-multi-choice>
+                            </div>
+                        </div>
+
                         <div class="row mb-3">
                             <label for="effect"
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-effect'
@@ -148,7 +163,7 @@
                                 <div class="input-group">
                                     <input type="text" class="form-control form-control-lg" id="attachedFile"
                                         formControlName="attachedFile"
-                                        placeholder="{{'category-legal-document-attached-file' | translate}}">
+                                        placeholder="{{'category-legal-document-attached-file' | translate}}" disabled>
                                     <div class="input-group-append">
                                         <button *ngIf="isCreatePage" class="btn btn-success ml-2"
                                             title="{{'upload-file-title' | translate}}" (click)="openUploadFileModal()">
