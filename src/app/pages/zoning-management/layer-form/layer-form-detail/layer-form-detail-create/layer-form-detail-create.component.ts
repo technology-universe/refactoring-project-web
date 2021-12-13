@@ -125,9 +125,9 @@ export class LayerFormDetailCreateComponent implements OnInit {
       else if (data[i].dataType === 'string') controlType = 'text';
       else if (data[i].dataType === 'DateTime') controlType = 'date';
       if (data[i].code === 'IsActive') controlType = 'checkbox';
-      // if (data[i].componentUI === "Combobox(SingleChoice)") {
-      //   await this.getOptions(data[i].apiURL ? data[i].apiURL: '', data[i]);
-      // }
+      if (data[i].componentUI === "Combobox(SingleChoice)") {
+        option = await this.getOptions(data[i].apiURL ? data[i].apiURL: '');
+      }
       const object = {
         type: data[i].dataType,
         isValidate: data[i].required,
@@ -177,30 +177,9 @@ export class LayerFormDetailCreateComponent implements OnInit {
           this.planningDetail = result.data;
 
 
-          if (this.planningDetail['district'] != null) {
-            this.getWard(this.planningDetail['district']['code'])
-          }
-          // this.actionFormGroup.setValue({
-          //   id: this.planningDetail.id,
-          //   code: this.planningDetail.code,
-          //   name: this.planningDetail.name,
-          //   districtCode: this.planningDetail['district'] != null ? this.planningDetail['district']['code'] : '',
-          //   wardCode: this.planningDetail['ward'] != null ? this.planningDetail['ward']['code'] : '',
-          //   address: this.planningDetail.address == null ? '' : this.planningDetail.address,
-          //   area: this.planningDetail.area,
-          //   kiot: this.planningDetail.kiot,
-          //   kind: this.planningDetail.kind == null ? '' : this.planningDetail.kind.code,
-          //   type: this.planningDetail.type == null ? '' : this.planningDetail.type.code,
-          //   managementRole: this.planningDetail.managementRoles == null ? '' : this.planningDetail.managementRoles,
-          //   investor: this.planningDetail.investor == null ? null : this.planningDetail.investor,
-          //   certificate: this.planningDetail.certificateLand == null ? null : this.planningDetail.certificateLand,
-          //   purpose: this.planningDetail.purposeLand == null ? null : this.planningDetail.purposeLand,
-          //   note: this.planningDetail.note == null ? '' : this.planningDetail.note,
-          //   createdAt: this.planningDetail.createdAt == null ? '' : this.planningDetail.createdAt,
-          //   updatedAt: this.planningDetail.updatedAt == null ? '' : this.planningDetail.updatedAt,
-          //   marketPlanningCode: this.marketCode,
-          //   marketDetailType: this.planningDetail.typeDetail != null ? this.planningDetail.typeDetail.name : null
-          // });
+          // if (this.planningDetail['district'] != null) {
+          //   this.getWard(this.planningDetail['district']['code'])
+          // }
           // if (result.data.shape && result.data.shape.type == "Point") {
           //   this.districtWardModel = new DistrictWardModel();
           //   this.districtWardModel.district = result.data.district;
@@ -363,12 +342,10 @@ export class LayerFormDetailCreateComponent implements OnInit {
     this.formCall = data.formCall;
     this.initFormGroup(this.layerFields);
     console.log({ data: data });
-    // Quận/huyện
-    this.getDistrict()
     // Loại chợ
     this.getMarketDetailType();
-    this.loadData(this.planningId);
-    this.getObjTypeByObjClass("MarketTypeDetail", 'CHO_MOI')
+    // this.loadData(this.planningId);
+    // this.getObjTypeByObjClass("MarketTypeDetail", 'CHO_MOI')
   }
 
   close() {
@@ -444,10 +421,10 @@ export class LayerFormDetailCreateComponent implements OnInit {
   }
 
   // LẤY PHƯỜNG/XÃ
-  async getWard(districtCode: any, wardCode?: any) {
+  getWard(districtCode: any, wardCode?: any) {
     if (districtCode) {
       try {
-        await this.marketDetailService.getWard(districtCode).toPromise().then(rs => {
+        this.marketDetailService.getWard(districtCode).toPromise().then(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.listWardCodes = result.data
@@ -528,12 +505,6 @@ export class LayerFormDetailCreateComponent implements OnInit {
     let defautlActive = false;
     if (this.isCreatePage) defautlActive = true;
     else defautlActive = false;
-    // this.actionFormGroup = new FormGroup({
-    //   id: new FormControl(''),
-    //   code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
-    //   stageCode: new FormControl('', [Validators.required]),
-    //   isActive: new FormControl(defautlActive),
-    // });
     formGroup = formGroup || new FormGroup({});
     controls.forEach(control => {
       let formControl: any;
@@ -593,18 +564,11 @@ export class LayerFormDetailCreateComponent implements OnInit {
 
   // lấy giá trị đổ vào trong control
   async getDataControl() {
-    // this.dataForm.forEach(async control => {
-    //   await this.getOptions(control.apiURL ? control.apiURL: '', control);
-    // });
     this.controls = this.getControls(this.dataForm);
-    
     this.form = this.toFormGroup(this.form, this.controls);
     this.separateField();
-    console.log({ controls: this.controls, form: this.form });
-
-    // setTimeout(() => {
-    //   this.selectMacDinh();
-    // }, 100);
+    // console.log({ controls: this.controls, form: this.form });
+    this.loadData(this.planningId);
   }
 
   separateField() {
@@ -628,9 +592,6 @@ export class LayerFormDetailCreateComponent implements OnInit {
       if (objCheck.check) {
         this.controls[i].parameters = objCheck.value;
       }
-      // if (this.controls[i].code === "Stage") {
-      //   this.controls[i].options = this.liststageCodes;
-      // }
     }
 
     for (let i = 0; i < numSeparate; i++) {
@@ -639,8 +600,6 @@ export class LayerFormDetailCreateComponent implements OnInit {
     for (let i = numSeparate; i < this.controls.length; i++) {
       this.listRight.push(this.controls[i]);
     }
-
-    // console.log({ listLeft: this.listLeft, listRight: this.listRight });
   }
 
   checkNotShowingField(field: string) {
@@ -674,38 +633,43 @@ export class LayerFormDetailCreateComponent implements OnInit {
   onChange($event, key, control) {
     this.controls.forEach(element => {
       if (element.key === key) { 
-        this.form.controls[control.code].setValue($event);
+        this.form.controls[control.code].setValue($event.target.value);
       }
     });
+    // for (let i = 0 ; i < this.listLeft.length; i++) {
+    //   if ($event.target.value !== '' && control.code === 'District' && control.code === this.listLeft[i].) {
+    //     this.listLeft[i].options = await this.getOptions('{MainApiURL}/Ward/of/' + $event.target.value);
+    //   }
+    // }
+    this.listLeft.forEach(async control1 => {
+      if (control1.code === "Ward") control1.options = await this.getOptions('{MainApiURL}/Ward/of/' + $event.target.value);
+    });
+
+    //this.listLeft["Ward"].options = await this.getOptions('{MainApiURL}/Ward/of/' + $event.target.value);
   }
 
-  // async getOptions(apiUrl: string, control: any) {
-  //   let url = apiUrl;
-  //   let res = [];
-  //   //console.log(control);
-  //   try {
-  //     if (apiUrl == "{MainApiURL}/ObjType/byObjClass/PlanningStatus?sortBy=code&sortOrder=asc&searchKey=" && this.planningType) {
-  //       url = url + this.planningType;
-  //     }
-  //     await this.fieldsService.getSelectboxForPopupEditor(url).subscribe(async rs => {
-  //       let result = rs as ApiReturnModel;
-  //       if (result.code == 0) {
-  //          res = result.data;
-  //          console.log({datares: res});
-  //         // for (let i = 0; i < this.dataForm.lenght; i++) {
-
-  //         // }
-  //       } else {
-  //         console.error(result.message);
-  //       }
-  //     }, error => {
-  //       console.error(error.statusText);
-  //     })
-  //   } catch (error) {
-  //     console.error(error.statusText);
-  //   }
-  //   return res;
-  // }
+  async getOptions(apiUrl: string) {
+    let url = apiUrl;
+    let res = [];
+    try {
+      if (apiUrl == "{MainApiURL}/ObjType/byObjClass/PlanningStatus?sortBy=code&sortOrder=asc&searchKey=" && this.planningType) {
+        url = url + this.planningType;
+      }
+      await this.fieldsService.getSelectboxForPopupEditor(url).toPromise().then(async rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+           res = result.data;
+        } else {
+          console.error(result.message);
+        }
+      }, error => {
+        console.error(error.statusText);
+      })
+    } catch (error) {
+      console.error(error.statusText);
+    }
+    return res;
+  }
   //#endregion dynamic form
 
 }
