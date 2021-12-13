@@ -101,7 +101,7 @@ export class ModalAssignComponent implements OnInit {
     if (json) {
       let userDetail = JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
 
-      this.moverName = userDetail.firstName + ' ' + userDetail.lastName;
+      this.moverName =userDetail.lastName + ' ' + userDetail.firstName  ;
       this.dateAssign = formatDate(new Date(), 'YYYY-MM-dd HH:mm:ss', 'en');
 
     } else {

@@ -66,12 +66,13 @@ export class TableBusinessProcessComponent implements OnInit {
     let url = this.routerService.parseUrl(this.routerService.url);
     url.queryParams = {};
     let arrData = url.toString();
+    // console.log(arrData)
 
     // let url = this.routerService.url;
     arrData = arrData.replace('/major-handling/', "");
     this.pageDetail = arrData;
     arrData = arrData.replace('-', "_");
-
+    
     let arr = arrData.split('/');
 
     this.baseStepCode = arr[0].toUpperCase();
@@ -135,7 +136,7 @@ export class TableBusinessProcessComponent implements OnInit {
           // console.log(result.data.content[0].document.receiptNumber);
           this.changeUrl();
           if (data.content) this._listDocs = data.content
-          console.log(data.content)
+          // console.log(data.content)
           this.totalDocs = data.totalElements;
           this.getStyle(this._listDocs);
         } else {
@@ -198,6 +199,7 @@ export class TableBusinessProcessComponent implements OnInit {
   search($event) {
     this.page = 1;
     this.searchKey = $event.search_string;
+    console.log( this.searchKey )
     this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
 
   }

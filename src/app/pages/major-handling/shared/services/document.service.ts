@@ -33,22 +33,11 @@ export class DocumentService {
   sharedocumentDetail(data) {
     this.admstrProcedSector.next(data);
   }
-
   createStatisticPBDoc(data: statisticPBDoc) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token,
-    });
     const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEREPORTPBDOC);
-
-    return this.http.post(url, data, { headers: headers });
+    return this.http.post(url, data);
   }
   listPagingAdmstrDocs(pageSize: number, page: number, sort: string, sortBy: string, searchKey: string, urlJoint: string) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-
     var url = `${this.mainApiUrl}${BusiProcConstant.LIST_PAGING_DOCUMENT_SIZE}${urlJoint}`
       .replace("{page}", "" + page)
       .replace("{sort}", sort)
@@ -57,67 +46,37 @@ export class DocumentService {
       .replace("{pageSize}", "" + pageSize);
     url = url.replace(/&+/g, '&')
     // console.log(url);
-    return this.http.get(url, { headers: headers });
+    return this.http.get(url);
   }
   // &statuses=${statusCode}
   getDocsByID(id: string) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-
     const url = `${this.mainApiUrl}${BusiProcConstant.CRUD_DOCUMENT}`
       .replace("{id}", id);
-    return this.http.get(url, { headers: headers });
+    return this.http.get(url);
   }
 
   getDocsStepByID(id: string) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-
     const url = `${this.mainApiUrl}${BusiProcConstant.LIST_PROC_STEP_DOCID}`
       .replace("{documentId}", id);
-    return this.http.get(url, { headers: headers });
+    return this.http.get(url);
   }
   getButtonDocs(id: string) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-
     const url = `${this.mainApiUrl}${BusiProcConstant.LIST_BUTTON_DOC}`
       .replace("{documentId}", id);
-    return this.http.get(url, { headers: headers });
+    return this.http.get(url);
   }
   listBaseSteps(searchKey: string) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-
     const url = this.mainApiUrl.concat(BusiProcConstant.LIST_BASE_STEP).replace("{searchKey}", searchKey);
-    return this.http.get(url, { headers: headers });
+    return this.http.get(url);
   }
   getAdmstrProcedSectorById(id: string) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_ADMSTR_PROCEDSECTOR_ID}`
       .replace("{id}", id);
-    return this.http.get(url, { headers: headers });
+    return this.http.get(url);
   }
   getFormOfSubm() {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_FORM_OF_SUBM}`;
-    return this.http.get(url, { headers: headers });
+    return this.http.get(url);
   }
   // getProcStep() {
   //   const headers = new HttpHeaders({
@@ -127,86 +86,46 @@ export class DocumentService {
 
   //   const url = `${this.mainApiUrl}${BusiProcConstant.GET_PROC_STEP}`
   //   // console.log(url)
-  //   return this.http.get(url, { headers: headers });
+  //   return this.http.get(url);
   // }
   getProcStepByID(idAdmstrProced: string, admstrProcedSectorId: string) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_PROC_STEP_BY_ID}`
       .replace("{admstrProcedId}", idAdmstrProced)
       .replace("{admstrProcedSectorId}", admstrProcedSectorId);
     // console.log(url)
-    return this.http.get(url, { headers: headers });
+    return this.http.get(url);
   }
   getProcStepLinkByID(idAdmstrProced: string, admstrProcedSectorId: string) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_PROC_STEP_LINK_BY_ID}`
       .replace("{admstrProcedId}", idAdmstrProced)
       .replace("{admstrProcedSectorId}", admstrProcedSectorId);
     // console.log(url)
-    return this.http.get(url, { headers: headers });
+    return this.http.get(url);
   }
   getListAppraisalResult() {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_APPRAISAL_RESULT}`
     // console.log(url)
-    return this.http.get(url, { headers: headers });
+    return this.http.get(url);
   }
   updateAppraisal(data, id) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-
     const url = this.mainApiUrl.concat(BusiProcConstant.PUT_APPRAISAL_DOCUMENT).replace("{id}", id);
-    return this.http.put(url, data, { headers: headers });
+    return this.http.put(url, data);
   }
   createAppraisal(data) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-
     const url = this.mainApiUrl.concat(BusiProcConstant.POST_APPRAISAL_DOCUMENT);
-    return this.http.post(url, data, { headers: headers });
+    return this.http.post(url, data);
   }
   getListAssignee(nextProcStepLinkId) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_ASSIGNEE}`
       .replace('{nextProcStepLinkId}', nextProcStepLinkId)
     // console.log(url)
-    return this.http.get(url, { headers: headers });
+    return this.http.get(url);
   }
   AssignDoc(data) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-
     const url = this.mainApiUrl.concat(BusiProcConstant.ASSIGN_DOCUMENT);
-    return this.http.post(url, data, { headers: headers });
+    return this.http.post(url, data);
   }
   getListCriteriaFile(sort: string, sortBy: string, searchKey: string, admstrProcedId: string) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_CRITERIA_FILE}`
       // .replace("{appraisalTypeCode}", appraisalTypeCode)
       .replace("{admstrProcedId}", admstrProcedId)
@@ -215,46 +134,31 @@ export class DocumentService {
       .replace("{searchKey}", searchKey)
     // .replace("{parentId}", "" + parentId)
     // console.log(url)
-    return this.http.get(url, { headers: headers });
+    return this.http.get(url);
   }
   getListDocCriteriaFile(id: string) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_CRITERIA_DOCUMENT}`
       .replace("{documentId}", id)
-
     // console.log(url)
-    return this.http.get(url, { headers: headers });
+    return this.http.get(url);
   }
   getLayerFields(layerCode, layerSubCode) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
+
     if (!layerSubCode) layerSubCode = ""
 
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS).replace("{layer_code}", layerCode)
       .replace("{layer_subCode}", layerSubCode);
-    return this.http.get(url, { headers: headers });
+    return this.http.get(url);
   }
   getApplicantByID(id: string) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
+
 
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_APPLICANT_BY_ID}`
       .replace("{id}", id);
-    return this.http.get(url, { headers: headers });
+    return this.http.get(url);
   }
   getAttachmentByID(id: string, page: number, pageSize: number, sort: string, sortBy: string, searchKey: string) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
+
     // /PBDocAttachment/listPaging?documentId={id}&pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_ATTACHMENT_BY_ID}`
       .replace("{id}", id)
@@ -265,111 +169,78 @@ export class DocumentService {
       .replace("{pageSize}", "" + pageSize)
 
 
-    return this.http.get(url, { headers: headers });
+    return this.http.get(url);
   }
   getListDepartment(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
+
     const url = this.mainApiUrl.concat(ContantDepartment.DEPARTMENT_LIST)
       .replace("{sortBy}", sortBy)
       .replace("{sortOrder}", sortOrder)
       .replace("{searchKey}", searchKey);
-    return this.http.get(url, { headers: headers });
+    return this.http.get(url);
   }
   getListDistrict(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
+
     const url = `${this.mainApiUrl}${Constant.GET_LIST_DISTRICT}`
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder)
       .replace('{searchKey}', searchKey)
 
-    return this.http.get<any>(url, { headers: headers })
+    return this.http.get<any>(url)
   }
   getListWardOfDistrictCode(districtCode: string = 'districtCode', sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
+
     const url = `${this.mainApiUrl}${ConstantReport.GET_LIST_WARD_OF_DISTRICT}`
       .replace('{districtCode}', districtCode)
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder)
       .replace('{searchKey}', searchKey)
 
-    return this.http.get<any>(url, { headers: headers })
+    return this.http.get<any>(url)
   }
   getListAdmProcedSector() {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
+
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_ADMPROCEDSECTOR}`
-    return this.http.get<any>(url, { headers: headers })
+    return this.http.get<any>(url)
   }
 
   getListObjType() {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
+
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_OBJTYPE_BY_OBJCLASS}`
 
-    return this.http.get<any>(url, { headers: headers })
+    return this.http.get<any>(url)
   }
   updateDocumentId(id, body) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
+
     const url = `${this.mainApiUrl}${BusiProcConstant.UPDATE_DOCUMENT}`.replace('{id}', id)
-    return this.http.put(url, body, { headers: headers });
+    return this.http.put(url, body);
   }
   getInfoLayerById(layer, id) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
+
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_INFO_BY_BUSINESSCODE}`
       .replace('{code}', id)
       .replace('{layer}', layer)
-    return this.http.get(url, { headers: headers });
+    return this.http.get(url);
   }
   downLoadLicense(id, bussinessCode) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token,
-    });
+
     const url = `${this.reportAPI}${Constant.DOWNLOAD_LICENSE}`
       .replace('{id}', id)
       .replace('{code}', bussinessCode)
 
-    return this.http.get(url, { headers: headers, responseType: 'blob' });
+    return this.http.get(url, { responseType: 'blob' });
   }
   upLoadLicense(data) {
-    const headers = new HttpHeaders({
-      'accept': 'application/json',
-      'Content-Type': 'application/json',
-      // 'Content-Type': 'multipart/form-data',
-      'Authorization': 'Bearer ' + this.token,
-    });
+
     const url = `${this.reportAPI}${Constant.UPLOAD_LICENSE}`
-    // const formData = new FormData();
-    // formData.append('File', data);
-    return this.http.post(url, data, { headers: headers });
+
+    return this.http.post(url, data);
   }
   getStatisticId(data) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token,
-    });
+
     const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_DOCPROCSTEP);
 
-    return this.http.post(url, data, { headers: headers });
+    return this.http.post(url, data);
   }
   // getDateObj(layer, code) {
   //   const headers = new HttpHeaders({
@@ -377,7 +248,7 @@ export class DocumentService {
   //     'Authorization': 'Bearer ' + this.token
   //   });
   //   const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_ADMPROCEDSECTOR}`
-  //   return this.http.get<any>(url, { headers: headers })
+  //   return this.http.get<any>(url)
   // }
   checkDataCallApiRecordPBDoc(data) {
     var url = "";

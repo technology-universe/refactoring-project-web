@@ -154,7 +154,7 @@
                             </td>
                             <td class="pl-3 text-center" *ngIf="currentTab=='assigned'&& assignee!=''">
                                 <p *ngIf="row?.assignee?.firstName || row?.assignee?.lastName">
-                                    {{row?.assignee?.firstName}} {{row?.assignee?.lastName}}
+                                    {{row?.assignee?.lastName}} {{row?.assignee?.firstName}}
                                 </p>
                                 <p *ngIf="!row?.assignee?.firstName && !row?.assignee?.lastName"
                                     class="not-found-content mb-1">
