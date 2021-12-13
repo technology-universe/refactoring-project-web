@@ -309,6 +309,7 @@ export class Basic {
 
     public static trimAndRemoveDoubleSpace(str: string) :string{
         if (str)  {
+            str = str + "";
             str = str.trim();
             str = str.replace(/\s+/g, ' ');
         }

@@ -21,7 +21,7 @@
                             </td> 
                         </tr>
                         <tr *ngFor="let user of showingData | slice: (page-1) * pageSize : page * pageSize">           
-                            <td style="height: 45px;">{{user.user.firstName}} {{user.user.lastName}}</td>                                     
+                            <td style="height: 45px;">{{user.user.lastName}} {{user.user.firstName}}</td>                                     
                             <td class="row" style="height: 45px!important; float: right;">
                                 <button class="btn btn-action mr-3 hover-show" title="{{'global_delete' | translate}}" (click)="openDeleteModal('user', user.user.id)"><span class="mdi mdi-delete text-danger"></span></button>
                                 <input type="checkbox" class="form-check-input my-auto" [checked]="checkBox(user)" #checkUser (change)="onCheck(user, checkUser.checked)" name="userCheckbox">
