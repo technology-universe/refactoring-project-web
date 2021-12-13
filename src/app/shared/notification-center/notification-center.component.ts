@@ -71,7 +71,6 @@ export class NotificationCenterComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let data = result.data as ListPagingModel;
-          console.log(data)
           this.totalNotifications = data.totalElements;
           this.showingNotification = data.content;
           if (this.totalNotifications > 0 && this.showingNotification.length == 0) {
