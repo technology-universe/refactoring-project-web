@@ -57,7 +57,7 @@
                                         <td class="pl-3 text-center" *ngFor="let col of objectData"
                                             [ngClass]="col === 'id' ? 'hiden' : ''" style="min-width: 10px;">
                                             <p *ngIf="row[col]"
-                                                [ngClass]="{'backColor0': row[col]=='Đang xử lý' || row[col]=='Đã thanh toán' || row[col]=='Đạt','backColor1':row[col]=='Đang chờ bổ sung','backColor2':row[col]=='Chưa xử lý quá hạn','backColor3':row[col]=='Đã xử lý trước hạn','backColor4':row[col]=='Đã xử lý đúng hạn','backColor5':row[col]=='Đã xử lý trễ hạn' || row[col]=='Chưa thanh toán' || row[col]=='Không đạt','backColor6':row[col]=='Hủy','backColor7':row[col]=='Tồn'}"
+                                                [ngClass]="{'backColor0': row[col]=='Đang xử lý' || row[col]=='Đã thanh toán' || row[col]=='Đạt','backColor1':row[col]=='Đang chờ bổ sung','backColor2':row[col]=='Chưa xử lý quá hạn','backColor3':row[col]=='Đã xử lý trước hạn','backColor4':row[col]=='Đã xử lý đúng hạn','backColor5':row[col]=='Đã xử lý trễ hạn' ,'backColor6':row[col]=='Hủy' || row[col]=='Chưa thanh toán' || row[col]=='Không đạt','backColor7':row[col]=='Tồn'}"
                                                 class="mb-1">{{row[col]}}</p>
                                             <p *ngIf="!row[col]" class="not-found-content mb-1"><i>{{'global_no-infor' |
                                                     translate}}</i></p>

@@ -120,13 +120,13 @@
                                     translate}}</i>
                             </li>
                             <li *ngIf="item?.assignedAt && item?.assigner?.firstName && item?.assignee?.firstName">
-                                {{item?.assignedAt | formatDate}} {{item?.assigner?.firstName}}
-                                {{item?.assigner?.lastName}} {{'document_assign_2' | translate}}
-                                {{item?.assignee?.firstName}} {{item?.assignee?.lastName}}</li>
+                                {{item?.assignedAt | formatDate}} 
+                                {{item?.assigner?.lastName}} {{item?.assigner?.firstName}} {{'document_assign_2' | translate}}
+                                {{item?.assignee?.lastName}} {{item?.assignee?.firstName}} </li>
 
                             <li *ngIf="item?.completedAt && item?.assignee?.firstName">
-                                {{item?.completedAt | formatDate}} {{item?.assignee?.firstName}}
-                                {{item?.assignee?.lastName}} {{'document_confirm-complete' | translate}}</li>
+                                {{item?.completedAt | formatDate}} 
+                                {{item?.assignee?.lastName}} {{item?.assignee?.firstName}} {{'document_confirm-complete' | translate}}</li>
                             <li *ngIf="!item?.completedAt && !item?.assignee?.firstName" class="not-found-content mb-1">
                                 <i>{{'global_no-infor' |
                                     translate}}</i>

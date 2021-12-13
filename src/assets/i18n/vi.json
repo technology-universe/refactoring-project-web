@@ -528,6 +528,8 @@
     "document-no-result": "Chưa có",
     "document-pass-result": "Đạt",
     "document-fail-result": "Không đạt",
+    "document-result-appraisal-not-business-code": "Mã số doanh nghiệp từ hồ sơ không tồn tại trên cơ sở dữ liệu",
+
 
     "deparmant": "Phòng ban",
     "receipt-number": "Số biên nhận",

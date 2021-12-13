@@ -1,6 +1,5 @@
 import { DatePipe } from '@angular/common';
 import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
-// import { ChartDataSets, ChartOptions, ChartType } from 'chart.js';
 import { Workbook } from 'exceljs';
 import { jsPDF } from 'jspdf';
 import { jsPdfTable } from '../../shared/sharemodles/font';
@@ -11,7 +10,6 @@ import * as Chart from 'chart.js';
 import { criteria } from '../../shared/sharemodles/models';
 import * as moment from 'moment';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-// import Chart from 'chart.js/auto';
 
 export const backGroundColor = [
   'rgba(255, 99, 132, 0.8)',
@@ -570,9 +568,18 @@ export class TabsChartComponent implements OnInit {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          title: {
-            display: true,
-          },
+          // title: {
+          //   display: true,
+          // },
+          labels: [
+            {
+              render: 'value',
+              position: 'outside',
+              fontColor: '#black',
+              precision: 2,
+              // textMargin: 4,
+              // fontStyle: 'bold',
+            }],
         },
         scales: {
           yAxes: [{
@@ -617,14 +624,17 @@ export class TabsChartComponent implements OnInit {
           duration: 100
         },
         plugins: {
+          // title: {
+          //   display: true,
+          // },
           labels: [
             {
               render: 'value',
-              // position: 'outside',
+              position: 'outside',
               fontColor: '#black',
               precision: 2,
-              textMargin: 4,
-              fontStyle: 'bold',
+              // textMargin: 4,
+              // fontStyle: 'bold',
             }],
 
         }

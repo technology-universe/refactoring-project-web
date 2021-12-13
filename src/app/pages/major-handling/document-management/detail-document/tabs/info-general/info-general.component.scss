@@ -106,30 +106,41 @@ div {
 #item-0 {
     display: none;
 }
-@mixin color($i) {
+$a: 0.3;
+$b: 1;
+
+@mixin color($i, $opa) {
     @if $i == 0 {
-        background-color: #49cc90;
+        background-color: hsla(105, 87%, 35%, $opa);
+        // color: #33a90c;
     } @else if $i == 1 {
-        background-color: rgba(255, 206, 86, 0.8);
+        background-color: hsla(30, 100%, 63%, $opa);
+        // color: #ff9f40;
     } @else if $i == 2 {
-        background-color: #ff9f40cc;
+        background-color: hsla(347, 100%, 69%, $opa);
+        // color: #ff6384;
     } @else if $i == 3 {
-        background-color: #cca349;
+        background-color: hsla(180, 48%, 52%, $opa);
+        // color: #4bc0c0;
     } @else if $i == 4 {
-        background-color: #6492ef;
+        background-color: hsla(202, 100%, 38%, $opa);
+        // color: #007cc3;
     } @else if $i == 5 {
-        background-color: #d91f1fcc;
+        background-color: hsla(26, 91%, 54%, $opa);
+        // color: #f47a1f;
     } @else if $i == 6 {
-        background-color: #817778;
+        background-color: hsla(0, 89%, 62%, $opa);
+        // color: #f44747;
     } @else {
-        background-color: #b9afb0;
+        background-color: hsla(299, 87%, 35%, $opa);
+        // color: #a70ca9;
     }
 }
 @for $i from 0 through 7 {
     .backColor#{$i} {
         color: #fff;
         border-radius: 10px;
-        @include color($i);
+        @include color($i,$b);
         font-size: 0.7rem;
         font-weight: initial;
         line-height: 1;

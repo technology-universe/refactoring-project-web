@@ -29,7 +29,7 @@
                         </td>
                         <td class="pl-3 text-center" style="width: 10%">
                             <p *ngIf="!item?.mapDoc?.result?.name" class="backColor8" > {{'document-unfulfilled' | translate}}</p>
-                            <p *ngIf="item?.mapDoc?.result?.name" [ngClass]="{'backColor0': item?.mapDoc?.result?.code =='PASS','backColor5': item?.mapDoc?.result?.code =='FAIL','backColor1': item?.mapDoc?.result?.code =='ADD','backColor2': item?.mapDoc?.result?.code =='SUITABLE','backColor6': item?.mapDoc?.result?.code =='NOT_SUITABLE','backColor4': item?.mapDoc?.result?.code =='EDIT'}" >{{item?.mapDoc?.result?.name}}</p>
+                            <p *ngIf="item?.mapDoc?.result?.name" [ngClass]="{'backColor0': item?.mapDoc?.result?.code =='PASS','backColor6': item?.mapDoc?.result?.code =='FAIL','backColor1': item?.mapDoc?.result?.code =='ADD','backColor2': item?.mapDoc?.result?.code =='SUITABLE','backColor3': item?.mapDoc?.result?.code =='NOT_SUITABLE','backColor4': item?.mapDoc?.result?.code =='EDIT'}" >{{item?.mapDoc?.result?.name}}</p>
                         </td>
                         <td class="pl-3 text-center" style="width: 30%">
                             <p *ngIf="item?.mapDoc?.content" >{{item?.mapDoc?.content}}</p>

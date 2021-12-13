@@ -45,8 +45,6 @@ export class FileAppraisalComponent implements OnInit {
     private documentService: DocumentService,
     public translate: TranslateService,
     public basicService: BasicService,
-
-
   ) {
     this.activatedRoute.params.subscribe(params => {
       this.selectedDocumentId = params.id;
