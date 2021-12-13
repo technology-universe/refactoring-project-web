@@ -522,9 +522,11 @@ export const Constant = {
     INDICATOR_VALUETARGET_DELETERANGE: "IndicatorValueTarget/DeleteRange?planId={planId}&timeId={timeId}",
     INDICATOR_VALUETARGET_GETTIMELIST: "IndicatorValueTarget/TimeList?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}",
     INDICATOR_VALUETARGET_GETTARGETLIST: "IndicatorValueTarget/TargetList?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}&timeId={timeId}",
-    INDICATOR_VALUETARGET_GETTARGETLISTFROMTO: "IndicatorValueTarget/TargetListFromTo?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}&fromTimeId={fromTimeId}&toTimeId={toTimeId}",
+    INDICATOR_VALUETARGET_GETTARGETLIST_FROMTO: "IndicatorValueTarget/TargetListFromTo?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}&fromTimeId={fromTimeId}&toTimeId={toTimeId}",
     INDICATOR_VALUETARGET_EXPORTREPORT: "IndicatorValueTarget/ExportReport?planId={planId}&timeId={timeId}",
+    INDICATOR_VALUETARGET_EXPORTREPORT_FROMTO: "IndicatorValueTarget/ExportReportFromTo?planId={planId}&fromTimeId={fromTimeId}&toTimeId={toTimeId}",
     INDICATOR_VALUETARGET_EXPORTREPORTFULL: "IndicatorValueTarget/ExportReportFull?planId={planId}&timeId={timeId}",
+    INDICATOR_VALUETARGET_EXPORTREPORTFULL_FROMTO: "IndicatorValueTarget/ExportReportFullFromTo?planId={planId}&fromTimeId={fromTimeId}&toTimeId={toTimeId}",
 
     // ITP_STAGE
     STAGE_LIST: 'Stage?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',

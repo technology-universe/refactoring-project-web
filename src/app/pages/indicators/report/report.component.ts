@@ -285,7 +285,7 @@ export class ReportComponent implements OnInit {
 			await this.getTimeDetail();
 			await this.getPlanDetail();
 
-			this.valueTargetService.exportReport(this.planDetail.id, this.timeDetail.id).subscribe(rs => {
+			this.valueTargetService.exportReportFromTo(this.planDetail.id, this.timeFromDetail.id, this.timeDetail.id).subscribe(rs => {
 				Basic.exportExcel(rs, "ValueTargetListTarget");
 			})
 
@@ -299,7 +299,7 @@ export class ReportComponent implements OnInit {
 			await this.getTimeDetail();
 			await this.getPlanDetail();
 
-			this.valueTargetService.exportReportFull(this.planDetail.id, this.timeDetail.id).subscribe(rs => {
+			this.valueTargetService.exportReportFullFromTo(this.planDetail.id, this.timeFromDetail.id, this.timeDetail.id).subscribe(rs => {
 				Basic.exportExcel(rs, "ValueTargetListTarget");
 			})
 

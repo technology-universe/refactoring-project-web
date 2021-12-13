@@ -222,6 +222,7 @@
 
     "notification-center-title": "Trung tâm thông báo",
     "notification-center-have_read": "Đã đọc",
+    "notification-center-have_not_read": "Chưa đọc",
     
     "user-title": "Quản trị người dùng",
     "user-firstname": "Họ",
@@ -523,6 +524,7 @@
     "unit": "Đơn vị",
     "economic-sectors": "Lĩnh vực",
     "document-type": "Loại hồ sơ",
+    "document-type_license": "Loại cấp phép",
     "document-no-result": "Chưa có",
     "document-pass-result": "Đạt",
     "document-fail-result": "Không đạt",
@@ -1671,7 +1673,7 @@
     "indicator-target-unit_short": "ĐVT",
     "indicator-target-parent": "Nhóm chỉ tiêu cha",
     "indicator-target-parent_label": "Nhóm cha",
-    "indicator-target-confirmdelete_title": "Chắc chắn xóa chỉ tiêu này và tất cả các chỉ tiêu con?",
+    "indicator-target-confirmdelete_title": "Chắc chắn xóa chỉ tiêu này và tất cả các chỉ tiêu bên trong?",
     "indicator-target-confirmdelete_subtitle": "Sau khi xóa thành công, chỉ tiêu này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
  
     "indicator-time": "Tháng báo cáo",
