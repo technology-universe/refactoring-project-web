@@ -196,7 +196,7 @@ export class TargetPlanningCreateComponent implements OnInit {
 
 	async loadNodes() {
 		try {
-			const result = <ApiReturnModel>await this.targetPlanningService.getListByPlan(this.planningId, this.classCode).toPromise();
+			const result = <ApiReturnModel>await this.targetPlanningService.search("", "", "", this.planningId, this.classCode).toPromise();
 			if (result.code == 0) {
 				this.targetPlannings = result.data;
 

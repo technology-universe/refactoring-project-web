@@ -65,7 +65,7 @@ export class DiaryPlanningComponent implements OnInit {
 
   loadData() {
     try {
-      this.diaryPlanningService.getListByPlan(this.planId, this.classCode).subscribe(rs => {
+      this.diaryPlanningService.search("", "", "", this.planId, this.classCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.diaryPlannings = result.data;

@@ -102,7 +102,7 @@ export class TargetPlanningComponent implements OnInit {
 
 	loadNodes() {
 		try {
-			this.targetPlanningService.getListByPlan(this.planId, this.classCode).subscribe(rs => {
+			this.targetPlanningService.search("", "", "", this.planId, this.classCode).subscribe(rs => {
 				let result = rs as ApiReturnModel;
 				if (result.code == 0) {
 					this.targetPlannings = result.data;
