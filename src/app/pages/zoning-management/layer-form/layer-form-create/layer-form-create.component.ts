@@ -38,6 +38,7 @@ export class LayerFormCreateComponent implements OnInit {
   @Input() modeView: string;
   @Output() onClose = new EventEmitter<object>();
   @Output() choseLocationIndCltCre = new EventEmitter<object>();
+  @Output() onAction = new EventEmitter<object>();
 
   //#region variable constant
   activeUrl: string = "";
@@ -69,6 +70,7 @@ export class LayerFormCreateComponent implements OnInit {
   _showPlanning: any = PopupConfig.showPlanning;
   listLeft: any[] = [];
   listRight: any[] = [];
+  formCall: string;
 
   //#endregion
 
@@ -107,7 +109,7 @@ export class LayerFormCreateComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.planningDetail = result.data;
-          console.log({planningDetail: this.planningDetail});
+          // console.log({planningDetail: this.planningDetail});
           // this.actionFormGroup.setValue({
           //   id: this.marketDetail.id,
           //   code: this.marketDetail.code,
@@ -137,7 +139,7 @@ export class LayerFormCreateComponent implements OnInit {
             }
           });
           // this.form.controls.StageCode.setValue('20112020'); //patchValue
-          console.log({form: this.form});
+          console.log({form: this.form, controls: this.controls});
           
           this.loadTarget();
           this.loadDiary();
@@ -271,16 +273,17 @@ export class LayerFormCreateComponent implements OnInit {
     this.titleCreate = data.titleCreate;
     this.titleDetele = data.titleDelete;
     this.subTitleDelete = data.subTitleDelete;
+    this.formCall = data.formCall;
     
-    console.log(data);
+    // console.log(data);
 
     if (this.modeView == 'edit') {
-      console.log('sửa');
+      // console.log('sửa');
       this.isCreatePage = false;
       this.initFormGroup(this.layerFields);
       this.loadData();
     } else {
-      console.log('tạo mới');
+      // console.log('tạo mới');
       this.isCreatePage = true;
       this.initFormGroup(this.layerFields);
       this.isDisabledButton = true;
@@ -299,7 +302,11 @@ export class LayerFormCreateComponent implements OnInit {
     this.liststageCodes = [];
     this.isDisabledButton = false;
     this.form.reset();
-    this.onClose.emit();
+    this.onClose.emit({
+      formCall: this.formCall,
+      planningCode: this.planningCode,
+      planningId: this.planningId
+    });
   }
 
   choseLocation() {
@@ -335,6 +342,14 @@ export class LayerFormCreateComponent implements OnInit {
     //   this.isShowMarketDetail = !this.isShowMarketDetail;
     // }
     // else this._marketDetailComponent.close();
+    this.planningType = type;
+    this.onAction.emit({
+      action: 'LayerFormDetail',
+      planningType: this.planningType,
+      planningCode: this.planningCode,
+      planningId: this.planningId,
+      layerCode: this.layerCode
+  });
   }
 
   closeMarketDetail() {
@@ -507,7 +522,7 @@ export class LayerFormCreateComponent implements OnInit {
     this.controls = this.getControls(this.dataForm);
     this.form = this.toFormGroup(this.form, this.controls);
     this.separateField();
-    console.log({ controls: this.controls, form: this.form });
+    // console.log({ controls: this.controls, form: this.form });
 
     // setTimeout(() => {
     //   this.selectMacDinh();

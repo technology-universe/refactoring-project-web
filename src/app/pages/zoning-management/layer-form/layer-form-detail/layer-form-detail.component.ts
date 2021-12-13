@@ -182,6 +182,11 @@ export class LayerFormDetailComponent implements OnInit {
     this.isHidden = true;
     this.listDataShow = [];
     this.onClose.emit();
+    // this.onClose.emit({
+    //   formCall: this.formCall,
+    //   planningCode: this.planningCode,
+    //   planningId: this.planningId
+    // });
   }
 
   back() {
@@ -200,36 +205,48 @@ export class LayerFormDetailComponent implements OnInit {
   //#endregion
 
   //#region planning detail create
-  openMarketDetailCreate(marketDetId: string, isEdit: number) {
-    if (marketDetId == '' && isEdit == 1) {
-      let parent = this.numOfMarketDetail;
-      let child = this.listPlanningDetail.length;
-      if (parent == null || parent == '') {
-        // DO NOTHING
-      }
-      else {
-        let numParent = Number(parent)
-        if (child < numParent) {
-          // DO NOTHING
-        }
-        else {
-          return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'));
-        }
-      }
-    }
+  openDetailCreate(planning: any, isEdit: number) {
+    // if (marketDetId == '' && isEdit == 1) {
+    //   let parent = this.numOfMarketDetail;
+    //   let child = this.listPlanningDetail.length;
+    //   if (parent == null || parent == '') {
+    //     // DO NOTHING
+    //   }
+    //   else {
+    //     let numParent = Number(parent)
+    //     if (child < numParent) {
+    //       // DO NOTHING
+    //     }
+    //     else {
+    //       return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'));
+    //     }
+    //   }
+    // }
     if (!this.isShowIndCltDetailCreate) {
       this._detailCreate.planningCode = this.planningCode;
       this._detailCreate.planningType = this.planningType;
 
-      this.marketId = marketDetId;
-      this._detailCreate.marketId = this.marketId;
-      this._detailCreate.open();
+      // this.marketId = marketDetId;
+      // this._detailCreate.marketId = this.marketId;
+      let data = {
+        service: this.services,
+        layerFields: this.layerFields,
+        //titleDetele: this.titleDetele,
+        subTitleDelete: this.subTitleDelete,
+        objType: this.objType,
+        layerCode: this.layerCode,
+        titleDetail: this.titleDetail,
+        planningId: planning.id,
+        planningCode: planning.code,
+        // formCall: formCall
+    }
+      this._detailCreate.open(data);
       this.isShowIndCltDetailCreate = !this.isShowIndCltDetailCreate;
     }
     else this._detailCreate.close();
   }
 
-  closeMarketDetailCreate() {
+  closeDetailCreate() {
     this.planningType = this._detailCreate.planningType;
     this.planningCode = this._detailCreate.planningCode;
     this.searchData(this.sortBy, this.sortOrder, this.searchKey);
@@ -404,7 +421,7 @@ export class LayerFormDetailComponent implements OnInit {
     switch (layerCode) {
       case "ITPIndustrialClusterDetail":
         this.services = this.industrialClustersDetailService;
-        this.titleDelete = "zoning-managementind-ind-cluster-confirmdelete_title";
+        this.titleDelete = "zoning-management-ind-cluster-confirmdelete_title";
         this.subTitleDelete = "zoning-management-ind-cluster-confirmdelete_subtitle";
         this.notifyDeteleSuccess = this.translate.instant('zoning-management-ind-cluster-delete-success');
         this.objType = 'IndustrialClustersType';

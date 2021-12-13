@@ -1,8 +1,10 @@
 <div class="card stretch-card zoning" [hidden]="isHidden">
     <layer-form-create [modeView]="modeView"
-        (onClose)="closeCreateComponent()" (choseLocationIndCltCre)="choseLocation()"></layer-form-create>
-    <detail-layer-form (onClose)="closeDetailComponent()" (choseLocationIndCltDet)="choseLocation()">
+        (onClose)="closeCreateComponent($event)" (choseLocationIndCltCre)="choseLocation()" (onAction)="onActionDetail($event)"></layer-form-create>
+    <detail-layer-form (onClose)="closeDetail($event)" (choseLocationIndCltDet)="choseLocation()" (onAction)="onActionDetail($event)">
     </detail-layer-form>
+    <layer-form-detail (onClose)="closeDetailList()" (choseLocationIndCltDet)="choseLocation()">
+    </layer-form-detail>
 
     <div class="card-header">
         <div class="row">
@@ -38,7 +40,7 @@
                                     </searchbox>
                                 </div>
                             </form>
-                            <button class="btn btn-primary btnHeader" (click)="openCreateComponent('create')"><i
+                            <button class="btn btn-primary btnHeader" (click)="openCreateComponent('create', 'LayerForm')"><i
                                     class="mdi mdi-plus"></i>
                                 {{"global_create" | translate}}</button>
                         </div>
@@ -59,11 +61,11 @@
                                         <td *ngFor="let data of listDataShow" class="text-center">{{item[data]}}</td>
                                         <td class="text-center">
                                             <button class="btn btn-action" title="{{'global_view-detail' | translate}}"
-                                                (click)="openDetailComponent(item)">
+                                                (click)="openDetailComponent(item, 'LayerForm')">
                                                 <span class="mdi mdi-eye text-success"></span>
                                             </button>
                                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
-                                                (click)="openCreateComponent('edit', item)"><span
+                                                (click)="openCreateComponent('edit', 'LayerForm', item)"><span
                                                     class="mdi mdi-pencil text-primary"></span></button>
                                             <button class="btn btn-action" title="{{'global_delete' | translate}}"
                                                 (click)="delete(item)"><span

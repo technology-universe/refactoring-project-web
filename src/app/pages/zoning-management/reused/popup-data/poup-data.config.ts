@@ -1,7 +1,7 @@
 
 export const PopupConfig = {
     notShowingFields: ["objectid", "id", "shape", "status", "statusUpdAt", "districtcode", "wardcode", "stagecode"],
-    notShowingEditorFields: ["objectid", "id", "shape", "status", "district", "districtcode", "ward", "wardcode", "stage", "updatedat", "createdat", "typedetail", "mallcode",
+    notShowingEditorFields: ["objectid", "id", "shape", "status", "stage", "updatedat", "createdat", "typedetail", "mallcode",
         "supermarketcode", "marketscode", "industrialclusterscode", "industrialparkscode", "businesslpgcode", "petrolscode", "tradesectorcode"],
     basicInforFields: ["name", "abbrname", "code", "address", "email", "phonenumber", "contact", "establishyear", "ward", "district", "area", "updatedat", "createdat", "note"],
     position: ["top-right", "top-left"],
@@ -36,5 +36,5 @@ export const PopupConfig = {
     ],
     disableFields: ["NumOfEtlMalls", "NumOfDslMalls", "NumOfUpgMalls", "NumOfMallsCanPln", "NumOfEtlSupMark", "NumOfDslSupMark", "NumOfUpgSupMark", "NumOfSupMarkCanPln",
         "NumOfEtlMark", "NumOfDslMark", "NumOfUpgMark", "NumOfMarkCanPln", "NumOfNewIndClt", "NumOfUpgIndClt", "NumOfNewIndCltExp", "NumOfNewIndPark", "NumOfUpgIndPark",
-        "NumOfNewIndParkExp", "WhNumOfNew", "FsNumOfNew", "BfNumOfNew", "PfNumOfNew", "GsNumOfNew", "NumOfNewStore", "NumOfNewStorage"]
+        "NumOfNewIndParkExp", "WhNumOfNew", "FsNumOfNew", "BfNumOfNew", "PfNumOfNew", "GsNumOfNew", "NumOfNewStore", "NumOfNewStorage", "AttachedFile"]
 }
