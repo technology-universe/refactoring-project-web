@@ -139,7 +139,7 @@ export class LayerFormCreateComponent implements OnInit {
             }
           });
           // this.form.controls.StageCode.setValue('20112020'); //patchValue
-          console.log({form: this.form, controls: this.controls});
+          // console.log({form: this.form, controls: this.controls});
           
           this.loadTarget();
           this.loadDiary();
