@@ -5,11 +5,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { Base64 } from '@app/core/lib/encode';
-import { BPService } from '@app/pages/major-handling/shared/services/bp.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { ActivatedRoute, Router } from '@angular/router';
-import { BaseStepModel } from '../../business-process/doc-assign/reused/model/model';
 import { DocumentService } from '../../shared/services/document.service';
 import { Assign, Assignee } from '../../shared/models/document.model';
 import { formatDate } from '@angular/common';
@@ -58,14 +55,14 @@ export class ModalAssignComponent implements OnInit {
   ngOnInit(): void {
 
     this.getUsername();
-    this.getAssignee();
+    
     // this.getListBaseStep();
     // this.checkUrl();
 
   }
   getAssignee() {
     try {
-      this.documentService.getListAssignee().subscribe(rs => {
+      this.documentService.getListAssignee(this.nextProcStepLinkId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listAssignee = result.data;
@@ -104,7 +101,7 @@ export class ModalAssignComponent implements OnInit {
     if (json) {
       let userDetail = JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
 
-      this.moverName = userDetail.firstName + ' ' + userDetail.lastName;
+      this.moverName =userDetail.lastName + ' ' + userDetail.firstName  ;
       this.dateAssign = formatDate(new Date(), 'YYYY-MM-dd HH:mm:ss', 'en');
 
     } else {
@@ -157,6 +154,7 @@ export class ModalAssignComponent implements OnInit {
     this.documentId = docID;
     this.nextProcStepLinkId = item.id;
     this.note = "";
+    this.getAssignee();
     // this.actionFormGroup.reset();
 
     // code cu

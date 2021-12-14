@@ -67,6 +67,9 @@ export class LayerFormDetailComponent implements OnInit {
   titleDelete: string;
   subTitleDelete: string;
   notifyDeteleSuccess: string;
+  titleDetail: string;
+  titleUpdate: string;
+  notifyUpđateSuccess: string;
   modalType: string;
   objType: string;
   services: any;
@@ -179,6 +182,11 @@ export class LayerFormDetailComponent implements OnInit {
     this.isHidden = true;
     this.listDataShow = [];
     this.onClose.emit();
+    // this.onClose.emit({
+    //   formCall: this.formCall,
+    //   planningCode: this.planningCode,
+    //   planningId: this.planningId
+    // });
   }
 
   back() {
@@ -197,36 +205,48 @@ export class LayerFormDetailComponent implements OnInit {
   //#endregion
 
   //#region planning detail create
-  openMarketDetailCreate(marketDetId: string, isEdit: number) {
-    if (marketDetId == '' && isEdit == 1) {
-      let parent = this.numOfMarketDetail;
-      let child = this.listPlanningDetail.length;
-      if (parent == null || parent == '') {
-        // DO NOTHING
-      }
-      else {
-        let numParent = Number(parent)
-        if (child < numParent) {
-          // DO NOTHING
-        }
-        else {
-          return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'));
-        }
-      }
-    }
+  openDetailCreate(planning: any, isEdit: number) {
+    // if (marketDetId == '' && isEdit == 1) {
+    //   let parent = this.numOfMarketDetail;
+    //   let child = this.listPlanningDetail.length;
+    //   if (parent == null || parent == '') {
+    //     // DO NOTHING
+    //   }
+    //   else {
+    //     let numParent = Number(parent)
+    //     if (child < numParent) {
+    //       // DO NOTHING
+    //     }
+    //     else {
+    //       return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'));
+    //     }
+    //   }
+    // }
     if (!this.isShowIndCltDetailCreate) {
       this._detailCreate.planningCode = this.planningCode;
       this._detailCreate.planningType = this.planningType;
 
-      this.marketId = marketDetId;
-      this._detailCreate.marketId = this.marketId;
-      this._detailCreate.open();
+      // this.marketId = marketDetId;
+      // this._detailCreate.marketId = this.marketId;
+      let data = {
+        service: this.services,
+        layerFields: this.layerFields,
+        //titleDetele: this.titleDetele,
+        subTitleDelete: this.subTitleDelete,
+        objType: this.objType,
+        layerCode: this.layerCode,
+        titleDetail: this.titleDetail,
+        planningId: planning.id,
+        planningCode: planning.code,
+        // formCall: formCall
+    }
+      this._detailCreate.open(data);
       this.isShowIndCltDetailCreate = !this.isShowIndCltDetailCreate;
     }
     else this._detailCreate.close();
   }
 
-  closeMarketDetailCreate() {
+  closeDetailCreate() {
     this.planningType = this._detailCreate.planningType;
     this.planningCode = this._detailCreate.planningCode;
     this.searchData(this.sortBy, this.sortOrder, this.searchKey);
@@ -241,8 +261,16 @@ export class LayerFormDetailComponent implements OnInit {
     const data = {
       planningDetailId: id,
       service: this.services,
+      titleDetail: this.titleDetail,
+      titleUpdate: this.titleUpdate,
+      titleDelete: this.titleDelete,
+      subTitleDelete: this.subTitleDelete,
+      notifyDeteleSuccess: this.notifyDeteleSuccess,
+      layerDetailCode: this.layerCode,
+      layerFields: this.layerFields
     }
     this._detailComponent.open(data);
+    // console.log({ layerFields: this.layerFields });
 
 
   }
@@ -265,7 +293,7 @@ export class LayerFormDetailComponent implements OnInit {
             let code = Basic.lowercaseFirstLetter(this.listHeader[i].code);
             this.listDataShow.push(code);
           }
-          //console.log({ layerFields: this.layerFields, listHeader: this.listHeader, listDataShow: this.listDataShow });
+          console.log({ layerFields: this.layerFields, listHeader: this.listHeader, listDataShow: this.listDataShow });
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -284,81 +312,107 @@ export class LayerFormDetailComponent implements OnInit {
     switch (this.planningType) {
       case "CHO_MOI":
         this.title = this.translate.instant('zoning-management-market-det-est');
+        this.titleDetail = this.translate.instant('zoning-management-market-detail-new');
         break;
       case "CHO_GIAITOA":
         this.title = this.translate.instant('zoning-management-market-det-dis');
+        this.titleDetail = this.translate.instant('zoning-management-market-detail-dis');
         break;
       case "CHO_NANGCAP":
         this.title = this.translate.instant('zoning-management-market-det-upg');
+        this.titleDetail = this.translate.instant('zoning-management-market-detail-upg');
         break;
       case "CHO_RAKHOIQUYHOACH":
         this.title = this.translate.instant('zoning-management-market-det-can');
+        this.titleDetail = this.translate.instant('zoning-management-market-detail-can');
         break;
       case "CCN_MOI":
         this.title = this.translate.instant('zoning-management-ind-clt-det-new');
+        this.titleDetail = this.translate.instant('zoning-management-ind-clt-det-detail-new');
         break;
       case "CCN_CHINHTRANG":
         this.title = this.translate.instant('zoning-management-ind-clt-det-upgrade');
+        this.titleDetail = this.translate.instant('zoning-management-ind-clt-det-detail-upgrade');
         break;
       case "CCN_MORONG":
         this.title = this.translate.instant('zoning-management-ind-clt-det-expand');
+        this.titleDetail = this.translate.instant('zoning-management-ind-clt-det-detail-expand');
         break;
       case "KCN_MOI":
         this.title = this.translate.instant('zoning-management-ind-park-det-new');
+        this.titleDetail = this.translate.instant('zoning-management-ind-park-det-detail-new');
         break;
       case "KCN_CHINHTRANG":
         this.title = this.translate.instant('zoning-management-ind-park-det-upgrade');
+        this.titleDetail = this.translate.instant('zoning-management-ind-park-det-detail-upgrade');
         break;
       case "KCN_MORONG":
         this.title = this.translate.instant('zoning-management-ind-park-det-expand');
+        this.titleDetail = this.translate.instant('zoning-management-ind-park-det-detail-expand');
         break;
       case "LPG_KHOMOI":
         this.title = this.translate.instant('zoning-management-lpg-det-warehouse');
+        this.titleDetail = this.translate.instant('zoning-management-lpg-detail-warehouse');
         break;
       case "LPG_TRAMCHIETNAPMOI":
         this.title = this.translate.instant('zoning-management-lpg-det-filling');
+        this.titleDetail = this.translate.instant('zoning-management-lpg-detail-filling');
         break;
       case "LPG_KHOTHANHPHAMMOI":
         this.title = this.translate.instant('zoning-management-lpg-det-finish-product');
+        this.titleDetail = this.translate.instant('zoning-management-lpg-detail-finish-product');
         break;
       case "LPG_TRAMDUONGONGMOI":
         this.title = this.translate.instant('zoning-management-lpg-det-pipeline');
+        this.titleDetail = this.translate.instant('zoning-management-lpg-detail-pipeline');
         break;
       case "LPG_TRAMOTOMOI":
         this.title = this.translate.instant('zoning-management-lpg-det-car-station');
+        this.titleDetail = this.translate.instant('zoning-management-lpg-detail-car-station');
         break;
       case "LPG_CUAHANGMOI":
         this.title = this.translate.instant('zoning-management-lpg-det-gas-station');
+        this.titleDetail = this.translate.instant('zoning-management-lpg-detail-gas-station');
         break;
       case "TTTM_MOI":
         this.title = this.translate.instant('zoning-management-mall-det-est');
+        this.titleDetail = this.translate.instant('zoning-management-mall-detail-new');
         break;
       case "TTTM_GIAITOA":
         this.title = this.translate.instant('zoning-management-mall-det-dis');
+        this.titleDetail = this.translate.instant('zoning-management-mall-detail-dis');
         break;
       case "TTTM_NANGCAP":
         this.title = this.translate.instant('zoning-management-mall-det-upg');
+        this.titleDetail = this.translate.instant('zoning-management-mall-detail-upg');
         break;
       case "TTTM_RAKHOIQUYHOACH":
         this.title = this.translate.instant('zoning-management-mall-det-can');
+        this.titleDetail = this.translate.instant('zoning-management-mall-detail-can');
         break;
       case "PETROL_CUAHANGMOI":
         this.title = this.translate.instant('zoning-management-petrol-det-store');
+        this.titleDetail = this.translate.instant('zoning-management-petrol-det-detail-store');
         break;
       case "PETROL_KHOMOI":
         this.title = this.translate.instant('zoning-management-petrol-det-storage');
+        this.titleDetail = this.translate.instant('zoning-management-petrol-det-detail-storage');
         break;
       case "SIEUTHI_MOI":
         this.title = this.translate.instant('zoning-management-supermarket-det-est');
+        this.titleDetail = this.translate.instant('zoning-management-supermarket-detail-new');
         break;
       case "SIEUTHI_GIAITOA":
         this.title = this.translate.instant('zoning-management-supermarket-det-dis');
+        this.titleDetail = this.translate.instant('zoning-management-supermarket-detail-dis');
         break;
       case "SIEUTHI_NANGCAP":
         this.title = this.translate.instant('zoning-management-supermarket-det-upg');
+        this.titleDetail = this.translate.instant('zoning-management-supermarket-detail-upg');
         break;
       case "SIEUTHI_RAKHOIQUYHOACH":
         this.title = this.translate.instant('zoning-management-supermarket-det-can');
+        this.titleDetail = this.translate.instant('zoning-management-supermarket-detail-can');
         break;
 
       default:
@@ -367,7 +421,7 @@ export class LayerFormDetailComponent implements OnInit {
     switch (layerCode) {
       case "ITPIndustrialClusterDetail":
         this.services = this.industrialClustersDetailService;
-        this.titleDelete = "zoning-managementind-ind-cluster-confirmdelete_title";
+        this.titleDelete = "zoning-management-ind-cluster-confirmdelete_title";
         this.subTitleDelete = "zoning-management-ind-cluster-confirmdelete_subtitle";
         this.notifyDeteleSuccess = this.translate.instant('zoning-management-ind-cluster-delete-success');
         this.objType = 'IndustrialClustersType';
@@ -416,6 +470,7 @@ export class LayerFormDetailComponent implements OnInit {
         break;
       case "ITPTradeSectorDetail":
         this.title = this.translate.instant('zoning-management-trade-sector-planning');
+        this.titleDetail = this.translate.instant('zoning-management-trade-sector-det');
         this.services = this.tradeSectorDetailService;
         this.titleDelete = "zoning-management-trade-sector-confirm-delete_title";
         this.subTitleDelete = "zoning-management-trade-sector-confirm_delete_subtitle";
@@ -424,6 +479,7 @@ export class LayerFormDetailComponent implements OnInit {
         break;
       case "ITPElectricityEnergyDetail":
         this.title = this.translate.instant('zoning-management-electricity-energy-planning');
+        this.titleDetail = this.translate.instant('zoning-management-electricity-energy-det');
         this.services = this.elecEnergyDetailService;
         this.titleDelete = "zoning-management-electricity-energ-confirm-delete_title";
         this.subTitleDelete = "zoning-management-electricity-energ-confirm_delete_subtitle";
@@ -432,6 +488,7 @@ export class LayerFormDetailComponent implements OnInit {
         break;
       case "ITPLogisticsServiceDetail":
         this.title = this.translate.instant('zoning-management-logistics-service-planning');
+        this.titleDetail = this.translate.instant('zoning-management-logistics-service-det');
         this.services = this.logisticDetailService;
         this.titleDelete = "zoning-management-logistics-service-confirm-delete_title";
         this.subTitleDelete = "zoning-management-logistics-service-confirm_delete_subtitle";
@@ -440,6 +497,7 @@ export class LayerFormDetailComponent implements OnInit {
         break;
       case "ITPMechMetalDetail":
         this.title = this.translate.instant('zoning-management-mechanical-metallurgical-planning');
+        this.titleDetail = this.translate.instant('zoning-management-mechanical-metallurgical-det');
         this.services = this.mechMetalDetailService;
         this.titleDelete = "zoning-management-logistics-service-confirm-delete_title";
         this.subTitleDelete = "zoning-management-logistics-service-confirm_delete_subtitle";
@@ -448,6 +506,7 @@ export class LayerFormDetailComponent implements OnInit {
         break;
       case "ITPFoodDetail":
         this.title = this.translate.instant('zoning-management-food-planning');
+        this.titleDetail = this.translate.instant('zoning-management-food-det');
         this.services = this.foodDetailService;
         this.titleDelete = "zoning-management-food-confirm-delete_title";
         this.subTitleDelete = "zoning-management-food-confirm_delete_subtitle";
@@ -456,6 +515,7 @@ export class LayerFormDetailComponent implements OnInit {
         break;
       case "ITPMiningMineralDetail":
         this.title = this.translate.instant('zoning-management-mining-mineral-planning');
+        this.titleDetail = this.translate.instant('zoning-management-mining-mineral-det');
         this.services = this.miningMineralDetailService;
         this.titleDelete = "zoning-management-mining-mineral-confirm-delete_title";
         this.subTitleDelete = "zoning-management-mining-mineral-confirm_delete_subtitle";
@@ -464,6 +524,7 @@ export class LayerFormDetailComponent implements OnInit {
         break;
       case "ITPChemistryExplosivesDetail":
         this.title = this.translate.instant('zoning-management-chemistry-explosives-planning');
+        this.titleDetail = this.translate.instant('zoning-management-chemistry-explosives-det');
         this.services = this.chemistryExplosiveDetailService;
         this.titleDelete = "zoning-management-chemistry-explosives-confirm-delete_title";
         this.subTitleDelete = "zoning-management-chemistry-explosives-confirm_delete_subtitle";

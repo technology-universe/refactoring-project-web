@@ -9,172 +9,218 @@ import { TreeService } from '@core/services/tree/tree.service';
 
 import { TargetPlanningModel } from '../../shared/models/target-planning.model';
 import { TargetPlanningService } from '../../shared/services/target-planning.service';
+import { DiaryTargetPlanningModel } from '../../shared/models/diary-target-planning.mode';
+import { DiaryTargetPlanningService } from '../../shared/services/diary-target-planning.service';
 import { TargetPlanningCreateComponent } from '../../widgets/target-planning-create/target-planning-create.component';
 import { DiaryTargetPlanningComponent } from '../../widgets/diary-target-planning/diary-target-planning.component';
 
 @Component({
-  selector: 'app-target-planning',
-  templateUrl: './target-planning.component.html',
-  styleUrls: ['./target-planning.component.scss']
+	selector: 'app-target-planning',
+	templateUrl: './target-planning.component.html',
+	styleUrls: ['./target-planning.component.scss']
 })
 export class TargetPlanningComponent implements OnInit {
 
-  @ViewChild(TargetPlanningCreateComponent) private targetCreateModal: TargetPlanningCreateComponent;
-  @ViewChild(DiaryTargetPlanningComponent) private diaryTargetModal: DiaryTargetPlanningComponent;
-  @Output() passEntry: EventEmitter<any> = new EventEmitter();
+	@ViewChild(TargetPlanningCreateComponent) private targetCreateModal: TargetPlanningCreateComponent;
+	@ViewChild(DiaryTargetPlanningComponent) private diaryTargetModal: DiaryTargetPlanningComponent;
+	@Output() passEntry: EventEmitter<any> = new EventEmitter();
 
-  planId: string
-  classCode: string
-  
-  isHidden: boolean = true;
+	planId: string
+	classCode: string
 
-  scrollHeight: string = "290px";
-  targetTreeNodes: TreeNode[] = [];
-  treeService: TreeService;
-  
-  // Model xác nhận xóa
-  @ViewChild('confirmTargetDeleteModal') deleteModal;
-  title: string;
-  subTitle: string;
-  modalType: string;
+	isHidden: boolean = true;
 
-  constructor(public targetPlanningService: TargetPlanningService
-    , public toast: ToastrService
-    , public translate: TranslateService) {
-  }
+	scrollHeight: string = "290px";
+	targetTreeNodes: TreeNode[] = [];
+	treeService: TreeService;
 
-  ngOnInit(): void {
-    
-  }
+	// Model xác nhận xóa
+	@ViewChild('confirmTargetDeleteModal') deleteModal;
+	title: string;
+	subTitle: string;
+	modalType: string;
 
-  ngAfterViewInit() {
-    this.targetCreateModal.passEntry.subscribe(() => {
-      this.closeTargetModal();
-    });
-  }
+	targetPlannings: TargetPlanningModel[];
 
-  open() {
-    this.isHidden = false;
-    this.loadNodes();
-  }
+	listToDelete: TargetPlanningModel[] = [];
 
-  back() {
-    this.close();
-  }
+	constructor(private targetPlanningService: TargetPlanningService
+		, private diaryTargetPlanningService : DiaryTargetPlanningService
 
-  close() {
-    this.isHidden = true;
-    this.passEntry.emit();
-  }
+		, private toast: ToastrService
+		, private translate: TranslateService) {
+	}
 
-  create() {
-    this.openTargetModal();
-  }
+	ngOnInit(): void {
 
-  // Chỉ tiêu
-  json2TreeNode(jsonNode: any): TreeNode {
-    let newNode: TreeNode = {
-      key: jsonNode.id,
-      label: jsonNode.name,
+	}
 
-      leaf: jsonNode.childCount == 0,
-      data: {
-        id: jsonNode.id,
-        code: jsonNode.code,
-        name: jsonNode.name,
-        description: jsonNode.description,
-        note: jsonNode.note,
+	ngAfterViewInit() {
+		this.targetCreateModal.passEntry.subscribe(() => {
+			this.closeTargetModal();
+		});
+	}
 
-        parentId: jsonNode.parentId,
-      }
+	open(layerCode: string) {
+		this.classCode = layerCode;
+		this.isHidden = false;
+		this.loadNodes();
+	}
+
+	back() {
+		this.close();
+	}
+
+	close() {
+		this.isHidden = true;
+		this.passEntry.emit();
+	}
+
+	create() {
+		this.openTargetModal();
+	}
+
+	// Chỉ tiêu
+	json2TreeNode(jsonNode: any): TreeNode {
+		let newNode: TreeNode = {
+			key: jsonNode.id,
+			label: jsonNode.name,
+
+			leaf: jsonNode.childCount == 0,
+			data: {
+				id: jsonNode.id,
+				code: jsonNode.code,
+				name: jsonNode.name,
+				description: jsonNode.description,
+				note: jsonNode.note,
+
+				parentId: jsonNode.parentId,
+			}
+		}
+		return newNode;
+	}
+
+	loadNodes() {
+		try {
+			this.targetPlanningService.search("", "", "", this.planId, this.classCode).subscribe(rs => {
+				let result = rs as ApiReturnModel;
+				if (result.code == 0) {
+					this.targetPlannings = result.data;
+
+					this.treeService = new TreeService();
+					this.treeService.expandAll = true;
+					this.targetPlannings.forEach(x => {
+						let treeNode = this.json2TreeNode(x);
+						let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
+						this.treeService.nodeArray.push(treeNodeItem);
+					});
+					this.treeService.buildTree();
+
+					this.targetTreeNodes = this.treeService.treeNodes;
+				} else {
+					this.toast.error(result.message);
+				}
+			}, error => {
+				this.toast.error(error.statusText);
+			})
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+	}
+
+	openTargetModal() {
+		this.targetCreateModal.isCreatePage = true;
+		this.targetCreateModal.targetId = undefined;
+		this.targetCreateModal.planningId = this.planId;
+		this.targetCreateModal.classCode = this.classCode;
+
+		this.targetCreateModal.resetForm();
+		this.targetCreateModal.loadNodes();
+		this.targetCreateModal.open();
+	}
+
+	closeTargetModal() {
+		this.loadNodes();
+	}
+
+	async edit(id: string) {
+		this.targetCreateModal.isCreatePage = false;
+		this.targetCreateModal.targetId = id;
+		this.targetCreateModal.planningId = this.planId;
+		this.targetCreateModal.classCode = this.classCode;
+
+		await this.targetCreateModal.loadData();
+		await this.targetCreateModal.loadNodes();
+		this.targetCreateModal.open();
+	}
+
+	delete(id: string) {
+		this.title = "zoning-management-target-confirmdelete_title";
+		this.subTitle = "zoning-management-target-confirmdelete_subtitle";
+		this.modalType = "delete";
+		this.deleteModal.open(id);
+	}
+
+	async submit($event) {
+		try {
+			// Tìm tất cả node con cần xóa
+			this.listToDelete = [];
+			this.listToDelete.push(this.targetPlannings.find(x => x.id == $event));
+			this.submitDelete_search($event);
+
+			// Kiễm tra xem có node con nào đã nhập dữ liệu hay không
+			for (let i = 0; i < this.listToDelete.length; ++i) {
+				const result = <ApiReturnModel>await this.diaryTargetPlanningService.search("","", "", this.listToDelete[i].id).toPromise();
+				if (result.code == 0) {
+					if(result.data.length > 0) {
+						this.toast.error("Tiêu chí \"" + this.listToDelete[i].name + "\" đã nhập dữ liệu nhật ký. Không thể xóa.");
+						this.deleteModal.close();
+						return;
+					}
+				} else {
+					this.toast.error(result.message);
+					this.deleteModal.close();
+					return;
+				}
+			}
+
+			// Tiến hành xóa
+			let hasError: boolean = false;
+            for(let i = 0 ; i< this.listToDelete.length; ++i) {
+                const target: TargetPlanningModel = this.listToDelete[i];
+                const result = <ApiReturnModel>await this.targetPlanningService.delete(target.id).toPromise();
+                if (result.code == 0) {
+                    
+                } else {
+                    hasError = true;
+                    this.toast.error(result.message);
+                }
+            }
+
+			if(!hasError) {
+                this.toast.success(this.translate.instant("delete-success"));
+            }
+
+			this.loadNodes();
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+
+		this.deleteModal.close();
+	}
+
+	submitDelete_search(targetid: string) {
+        this.targetPlannings.forEach(x => {
+            if(x.parentId == targetid) {
+                this.listToDelete.push(x);
+                this.submitDelete_search(x.id);
+            }
+        });
     }
-    return newNode;
-  }
 
-  loadNodes() {
-    try {
-      this.targetPlanningService.getListByPlan(this.planId, this.classCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let targets: TargetPlanningModel[] = result.data;
-
-          this.treeService = new TreeService();
-          this.treeService.expandAll = true;
-          targets.forEach(x => {
-            let treeNode = this.json2TreeNode(x);
-            let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
-            this.treeService.nodeArray.push(treeNodeItem);
-          });
-          this.treeService.buildTree();
-
-          this.targetTreeNodes = this.treeService.treeNodes;
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-
-  openTargetModal() {
-    this.targetCreateModal.isCreatePage = true;
-    this.targetCreateModal.targetId = undefined;
-    this.targetCreateModal.planningId = this.planId;
-    this.targetCreateModal.classCode = this.classCode;
-
-    this.targetCreateModal.resetForm();
-    this.targetCreateModal.loadNodes();
-    this.targetCreateModal.open();
-  }
-
-  closeTargetModal() {
-    this.loadNodes();
-  }
-
-  async edit(id: string) {
-    this.targetCreateModal.isCreatePage = false;
-    this.targetCreateModal.targetId = id;
-    this.targetCreateModal.planningId = this.planId;
-    this.targetCreateModal.classCode = this.classCode;
-
-    await this.targetCreateModal.loadData();
-    await this.targetCreateModal.loadNodes();
-    this.targetCreateModal.open();
-  }
-
-  delete(id: string) {
-    this.title = "zoning-management-target-confirmdelete_title";
-    this.subTitle = "zoning-management-target-confirmdelete_subtitle";
-    this.modalType = "delete";
-    this.deleteModal.open(id);
-  }
-
-  submit($event) {
-    try {
-      this.targetPlanningService.delete($event).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("delete-success"));
-          this.loadNodes();
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-
-    this.deleteModal.close();
-  }
-
-  diary(id: string) {
-    this.diaryTargetModal.targetId = id;
-    this.diaryTargetModal.open();
-  }
+	diary(id: string) {
+		this.diaryTargetModal.targetId = id;
+		this.diaryTargetModal.open();
+	}
 
 }

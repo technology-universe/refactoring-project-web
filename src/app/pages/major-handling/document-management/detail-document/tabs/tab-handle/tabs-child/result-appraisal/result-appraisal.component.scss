@@ -47,6 +47,9 @@ p.title-group-data {
     .scrollView {
         height: 400px;
     }
+    .scrollViewnone{
+        height: 0;
+    }
     .right{
         padding: 10px;
     }
@@ -66,4 +69,7 @@ h4 {
     font-size: 1rem;
     font-weight: bold;
     text-align: center;
+}
+.pad{
+    padding-top: 10px;
 }

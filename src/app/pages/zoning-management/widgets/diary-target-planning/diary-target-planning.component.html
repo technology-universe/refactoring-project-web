@@ -32,7 +32,7 @@
                             </thead>
                             <tbody>
                                 <tr *ngFor="let diary of diaryTargetPlannings | slice: (page-1) * pageSize : page * pageSize">
-                                    <td>{{diary.updateAt}}</td>
+                                    <td>{{diary.updatedAt}}</td>
                                     <td>{{diary.content}}</td>
                                     <td class="text-center">
                                         <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="edit(diary.id)"><span class="mdi mdi-pencil text-primary"></span></button>

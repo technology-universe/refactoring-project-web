@@ -118,7 +118,6 @@
                                 (click)="actionDoc(item?.id,item)"
                                 [style.background-color]="item?.styleUI?.backgroundColor">
                                 <i class="{{item?.styleUI?.icon}}"> </i> {{item?.name}}</button>
-
                         </div>
                         <!-- </div> -->
 
@@ -134,7 +133,7 @@
                             translate}}</p>
                         <p class="col-form-p mt-3 ml-2 backColor0" *ngIf="resultDoc?.code == 'PASS'"> {{resultDoc?.name}}
                         </p>
-                        <p class="col-form-p mt-3 ml-2 backColor5" *ngIf="resultDoc?.code == 'FAIL'">
+                        <p class="col-form-p mt-3 ml-2 backColor6" *ngIf="resultDoc?.code == 'FAIL'">
                             {{resultDoc?.name}} </p>
                     </div>
                 </div>

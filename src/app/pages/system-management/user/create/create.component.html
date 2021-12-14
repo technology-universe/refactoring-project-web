@@ -58,6 +58,20 @@
                                     </div>
                                 </div>  
                                 <div class="row mb-3">
+                                    <label for="lastName" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-lastname' | translate}} <span style="color:red;">*</span></label>
+                                    <div class="col-lg-8 col-md-6">
+                                        <input type="text" class="form-control form-control-lg" id="lastName" formControlName="lastName" placeholder="{{'user-lastname' | translate}}">
+                                        <div *ngIf="lastName.invalid && (lastName.dirty || lastName.touched)" class="error-status">
+                                            <div *ngIf="lastName.errors.required">
+                                                {{'validate-lastname_require' | translate}}
+                                            </div>
+                                            <div *ngIf="!lastName.errors.required && lastName.invalid">
+                                                {{'validate-lastname_invalid' | translate}}
+                                            </div>
+                                        </div> 
+                                    </div>
+                                  </div> 
+                                <div class="row mb-3">
                                     <label for="firstName" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-firstname' | translate}} <span style="color:red;">*</span></label>
                                     <div class="col-lg-8 col-md-6">
                                         <input type="text" class="form-control form-control-lg" id="firstName" formControlName="firstName" placeholder="{{'user-firstname' | translate}}">
@@ -70,20 +84,6 @@
                                               </div>
                                         </div> 
                                     </div>
-                                </div>  
-                                <div class="row mb-3">
-                                  <label for="lastName" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-lastname' | translate}} <span style="color:red;">*</span></label>
-                                  <div class="col-lg-8 col-md-6">
-                                      <input type="text" class="form-control form-control-lg" id="lastName" formControlName="lastName" placeholder="{{'user-lastname' | translate}}">
-                                      <div *ngIf="lastName.invalid && (lastName.dirty || lastName.touched)" class="error-status">
-                                          <div *ngIf="lastName.errors.required">
-                                              {{'validate-lastname_require' | translate}}
-                                          </div>
-                                          <div *ngIf="!lastName.errors.required && lastName.invalid">
-                                              {{'validate-lastname_invalid' | translate}}
-                                          </div>
-                                      </div> 
-                                  </div>
                                 </div>  
                                 <div class="row mb-3">
                                     <label for="email" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-mail' | translate}} <span style="color:red;">*</span></label>

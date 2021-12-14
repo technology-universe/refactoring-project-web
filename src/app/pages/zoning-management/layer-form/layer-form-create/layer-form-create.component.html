@@ -10,254 +10,129 @@
                         class="mdi mdi-keyboard-backspace"></i></button>
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
-                <span *ngIf="isCreatePage">{{'zoning-management-market-create' | translate}}</span>
-                <span *ngIf="!isCreatePage">{{'zoning-management-market-update' | translate}}</span>
+                <span *ngIf="isCreatePage">{{titleCreate}}</span>
+                <span *ngIf="!isCreatePage">{{titleUpdate}}</span>
             </h4>
         </div>
     </div>
     <div class="card-body">
         <div class="detail-page">
             <br>
-            <form *ngIf="actionFormGroupControl" class="form" [formGroup]='actionFormGroup'>
+            <form *ngIf="controls" class="form" [formGroup]="form">
                 <div class="row">
-                    <div class="col-lg-6 col-md-12">
-                        <!-- Mã thông tin CCN -->
-                        <input type="hidden" formControlName="id">
-                        <div class="row">
-                            <label for="code"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-market-code'
-                                | translate}}: <span style="color:red;">*</span></label>
-                            <div class="col-lg-6 col-md-6">
-                                <input type="text" class="form-control form-control-lg" id="code" formControlName="code"
-                                    placeholder="{{'zoning-management-market-code' | translate}}">
-                                <div *ngIf="actionFormGroupControl.code.invalid && (actionFormGroupControl.code.dirty || actionFormGroupControl.code.touched)"
-                                    class="error-status">
-                                    <div *ngIf="actionFormGroupControl.code.errors.required">
-                                        {{'zoning-management-market-code-required' | translate}}
+                    <div class="col-lg-6 col-md-12 pr-5">
+                        <div *ngFor="let control of listLeft">
+                            <div *ngIf="control.key !== 'IsActive' && control.key !== 'StageCode'" class="row">
+                                <label [for]="control.key"
+                                    class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-2">{{control.label}}:
+                                    <span *ngIf="control.required === 1" style="color:red;">*</span></label>
+                                <div class="col-lg-7 col-md-6">
+                                    <div class="input-group">
+                                        <input [type]="control.controlType" class="form-control form-control-lg"
+                                            [formControlName]="control.key" [id]="control.key"
+                                            [placeholder]="control.label">
+                                        <div *ngIf="control.parameters !== ''" class="input-group-append">
+                                            <button class="btn btn-success ml-2" title="Danh sách tiêu chí"
+                                                (click)="openPlanningDetail(control.parameters)" [hidden]="isDisabledButton"><i
+                                                    class="mdi mdi-dots-horizontal"></i></button>
+                                        </div>
+                                        <div *ngIf="control.key === 'AttachedFile'" class="input-group-append">
+                                            <button *ngIf="isCreatePage" class="btn btn-success ml-2" title="{{'upload-file-title' | translate}}"
+                                                (click)="openUploadFileModal()">
+                                                <i class="mdi mdi-upload"></i></button>
+                                            <button *ngIf="!isCreatePage" class="btn btn-success ml-2" title="{{'upload-file-title' | translate}}"
+                                                (click)="openUploadFileModal()">
+                                                <i class="mdi mdi-upload"></i></button>
+                                            <button *ngIf="!isCreatePage" class="btn btn-warning ml-2" title="{{'file-download-title' | translate}}"
+                                                (click)="downloadFile()">
+                                                <i class="mdi mdi-download"></i></button>
+                                        </div>
                                     </div>
-                                    <div
-                                        *ngIf="actionFormGroupControl.code.errors?.minlength || actionFormGroupControl.code.errors?.maxlength">
-                                        {{'zoning-management-code-length-invalid' | translate}}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Mã giai đoạn -->
-                        <div class="row">
-                            <label for="stageCode"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-market-stage-code'
-                                | translate}}: <span style="color:red;">*</span></label>
-                            <div class="col-lg-6 col-md-6">
-                                <select formControlName="stageCode" class="form-control custom-select edit-form"
-                                    name="stageCode">
-                                    <option value="">{{'zoning-management-ind-cluster-stage-select' | translate}}
-                                    </option>
-                                    <option *ngFor="let stage of liststageCodes" [value]="stage.code">
-                                        {{stage.name}}
-                                    </option>
-                                </select>
-                                <div *ngIf="actionFormGroupControl.stageCode.invalid && (actionFormGroupControl.stageCode.dirty || actionFormGroupControl.stageCode.touched)"
-                                    class="error-status">
-                                    <div *ngIf="actionFormGroupControl.stageCode.errors.required">
-                                        {{'zoning-management-market-stage-required' | translate}}
+                                    <div *ngIf="formGroupControl[control.key].invalid && (formGroupControl[control.key].dirty || formGroupControl[control.key].touched)"
+                                        class="error-status">
+                                        <div *ngIf="formGroupControl[control.key].errors.required">
+                                            {{'zoning-management-mall-code-required' | translate}}
+                                        </div>
+                                        <div
+                                            *ngIf="formGroupControl[control.key].errors?.minlength || formGroupControl[control.key].errors?.maxlength">
+                                            {{'zoning-management-code-length-invalid' | translate}}
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Đính kèm -->
-                        <div class="row">
-                            <label for="attachedFile"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-market-attached-file'
-                                | translate}}:</label>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="attachedFile"
-                                        formControlName="attachedFile"
-                                        placeholder="{{'zoning-management-market-attached-file' | translate}}" disabled
-                                        style="background-color: white">
-                                    <div class="input-group-append">
-                                        <button *ngIf="isCreatePage" class="btn btn-success ml-2"
-                                            title="{{'upload-file-title' | translate}}" (click)="openUploadFileModal()">
-                                            <i class="mdi mdi-upload"></i></button>
-                                        <button *ngIf="!isCreatePage" class="btn btn-success ml-2"
-                                            title="{{'upload-file-title' | translate}}" (click)="openUploadFileModal()">
-                                            <i class="mdi mdi-upload"></i></button>
-                                        <button *ngIf="!isCreatePage" class="btn btn-warning ml-2"
-                                            title="{{'file-download-title' | translate}}" (click)="downloadFile()">
-                                            <i class="mdi mdi-download"></i></button>
+                            <div class="row" *ngIf="control.key === 'StageCode'">
+                                <div class="input-group input-group-sm mb-1" style="align-items: center;">
+                                    <label [for]="control.key"
+                                        class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-2">{{control.label}}:
+                                        <span *ngIf="control.required === 1" style="color:red;">*</span></label>
+                                    <div class="col-lg-7 col-md-6">
+                                        <div class="input-group">
+                                            <select [formControlName]="control.key" [id]="control.key"
+                                                class="form-control custom-select edit-form" (change)="onChange($event,control.key,control)">
+                                                <option value="">{{'zoning-management-ind-cluster-stage-select' | translate}}
+                                                </option>
+                                                <option *ngFor="let option of control.options" [value]="option.code">
+                                                    {{option.name}}</option>
+                                            </select>
+                                        </div>
+                                        <div *ngIf="formGroupControl[control.key].invalid && (formGroupControl[control.key].dirty || formGroupControl[control.key].touched)"
+                                            class="error-status">
+                                            <div *ngIf="formGroupControl[control.key].errors.required">
+                                                {{'zoning-management-mall-stage-required' | translate}}
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
-                            </div>
-                        </div>
 
-                        <!-- Số chợ mới -->
-                        <div class="row">
-                            <label for="numOfEtlMark"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-market-num-established'
-                                | translate}}:</label>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="numOfEtlMark"
-                                        formControlName="numOfEtlMark"
-                                        placeholder="{{'zoning-management-market-num-established' | translate}}">
-                                    <div class="input-group-append">
-                                        <button class="btn btn-success ml-2"
-                                            title="{{'global_view-detail' | translate}}"
-                                            (click)="openMarketDetail('CHO_MOI')" [hidden]="isDisabledButton">
-                                            <i class="mdi mdi-dots-horizontal"></i></button>
-                                    </div>
-                                </div>
-                                <div *ngIf="numOfEtlMark.value && numOfEtlMark.invalid" class="error-status">
-                                    {{'zoning-management-market-num-established-invalid' |
-                                    translate}}
-                                </div>
-
-                            </div>
-                        </div>
-
-                        <!-- Số chợ giải tỏa -->
-                        <div class="row">
-                            <label for="numOfDslMark"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-market-num-dissolution'
-                                | translate}}:</label>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="numOfDslMark"
-                                        formControlName="numOfDslMark"
-                                        placeholder="{{'zoning-management-market-num-dissolution' | translate}}">
-                                    <div class="input-group-append">
-                                        <button class="btn btn-success ml-2"
-                                            title="{{'global_view-detail' | translate}}"
-                                            (click)="openMarketDetail('CHO_GIAITOA')" [hidden]="isDisabledButton"><i
-                                                class="mdi mdi-dots-horizontal"></i></button>
-                                    </div>
-                                </div>
-
-                                <div *ngIf="numOfDslMark.value && numOfDslMark.invalid" class="error-status">
-                                    {{'zoning-management-market-num-dissolution-invalid' |
-                                    translate}}
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Số chợ mở rộng -->
-                        <div class="row">
-                            <label for="numOfUpgMark"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-market-num-upgraded'
-                                | translate}}:</label>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="numOfUpgMark"
-                                        formControlName="numOfUpgMark"
-                                        placeholder="{{'zoning-management-market-num-upgraded' | translate}}">
-                                    <div class="input-group-append">
-                                        <button class="btn btn-success ml-2"
-                                            title="{{'global_view-detail' | translate}}"
-                                            (click)="openMarketDetail('CHO_NANGCAP')" [hidden]="isDisabledButton"><i
-                                                class="mdi mdi-dots-horizontal"></i></button>
-                                    </div>
-                                </div>
-                                <div *ngIf="numOfUpgMark.value && numOfUpgMark.invalid" class="error-status">
-                                    {{'zoning-management-market-num-upgraded-invalid' |
-                                    translate}}
                                 </div>
                             </div>
                         </div>
 
                     </div>
 
-                    <div class="col-lg-6 col-md-12">
-
-                        <!-- Số chợ đưa ra khỏi quy hoạch -->
-                        <div class="row">
-                            <label for="numOfMarkCanPln"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-market-num-cancel'
-                                | translate}}:</label>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="numOfMarkCanPln"
-                                        formControlName="numOfMarkCanPln"
-                                        placeholder="{{'zoning-management-market-num-cancel' | translate}}">
-                                    <div class="input-group-append">
-                                        <button class="btn btn-success ml-2"
-                                            title="{{'global_view-detail' | translate}}"
-                                            (click)="openMarketDetail('CHO_RAKHOIQUYHOACH')" [hidden]="isDisabledButton"><i
-                                                class="mdi mdi-dots-horizontal"></i></button>
+                    <div class="col-lg-6 col-md-12 pr-5">
+                        <div *ngFor="let control of listRight">
+                            <div *ngIf="control.key !== 'IsActive'" class="row">
+                                <label [for]="control.key"
+                                    class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-2">{{control.label}}:
+                                    <span *ngIf="control.required === 1" style="color:red;">*</span></label>
+                                <div class="col-lg-7 col-md-6">
+                                    <input [type]="control.controlType" class="form-control form-control-lg"
+                                        [formControlName]="control.key" [id]="control.key"
+                                        [placeholder]="control.label">
+                                    <div *ngIf="formGroupControl[control.key].invalid && (formGroupControl[control.key].dirty || formGroupControl[control.key].touched)"
+                                        class="error-status">
+                                        <div *ngIf="formGroupControl[control.key].errors.required">
+                                            {{'zoning-management-mall-code-required' | translate}}
+                                        </div>
+                                        <div
+                                            *ngIf="formGroupControl[control.key].errors?.minlength || formGroupControl[control.key].errors?.maxlength">
+                                            {{'zoning-management-code-length-invalid' | translate}}
+                                        </div>
                                     </div>
                                 </div>
-                                <div *ngIf="numOfMarkCanPln.value && numOfMarkCanPln.invalid" class="error-status">
-                                    {{'zoning-management-market-num-cancel-invalid' |
-                                    translate}}
-                                </div>
                             </div>
-                        </div>
-
-
-                        <!-- Tổng chợ dự kiến -->
-                        <div class="row">
-                            <label for="totalMarkPln"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-market-total-planning'
-                                | translate}}:</label>
-                            <div class="col-lg-6 col-md-6">
-                                <input type="number" class="form-control form-control-lg" id="totalMarkPln"
-                                    formControlName="totalMarkPln"
-                                    placeholder="{{'zoning-management-market-total-planning' | translate}}">
-                                <div *ngIf="totalMarkPln.value && totalMarkPln.invalid" class="error-status">
-                                    {{'zoning-management-market-total-planning-invalid' |
-                                    translate}}
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Diện tích đất dự kiến -->
-                        <div class="row">
-                            <label for="requiredArea"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-market-required-area'
-                                | translate}}:</label>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="input-group">
-                                    <input type="number" class="form-control form-control-lg" id="requiredArea"
-                                        formControlName="requiredArea"
-                                        placeholder="{{'zoning-management-market-required-area' | translate}}">
-                                    <div class="input-group-append align-items-center ml-1" style="color: black">
-                                        <span>(ha)</span>
+                            <div class="row" *ngIf="control.dataType === 'select'">
+                                <div class="input-group input-group-sm mb-1" style="align-items: center;">
+                                    <div class="col-form-label font-weight-bold fixprepend" style="width: 185px">
+                                        <span class="prependwidth">{{control.label}}
+                                        </span>
                                     </div>
-                                </div>
-                                <div *ngIf="requiredArea.value && requiredArea.invalid" class="error-status">
-                                    {{'zoning-management-market-required-area-invalid' |
-                                    translate}}
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Vốn khái toán -->
-                        <div class="row">
-                            <label for="costPlanning"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-market-cost-planning'
-                                | translate}}:</label>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="input-group">
-                                    <input type="number" class="form-control form-control-lg" id="costPlanning"
-                                        formControlName="costPlanning"
-                                        placeholder="{{'zoning-management-market-cost-planning' | translate}}">
-                                    <div class="input-group-append align-items-center ml-1" style="color: black">
-                                        <span>(Tỷ đồng)</span>
-                                    </div>
-                                </div>
-                                <div *ngIf="costPlanning.value && costPlanning.invalid" class="error-status">
-                                    {{'zoning-management-market-cost-planning-invalid' |
-                                    translate}}
+                                    <select *ngIf="control.dataType === 'select'" [formControlName]="control.key"
+                                        [id]="control.key" class="form-control"
+                                        (change)="onChange($event,control.key,control)" style="color: blue;">
+                                        <option *ngFor="let option of control.options" [value]="option.key"
+                                            style="color: blue;">
+                                            {{option.label}}</option>
+                                    </select>
                                 </div>
                             </div>
                         </div>
-
                         <!-- Tiêu chí -->
                         <div class="row" *ngIf="!isCreatePage">
                             <label for="targetPlanning"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">Tiêu chí: </label>
-                            <div class="col-lg-6 col-md-6">
+                            <div class="col-lg-7 col-md-7">
                                 <div class="input-group">
                                     <input type="text" class="form-control form-control-lg" value="{{ numberOfTarget }}"
                                         disabled>
@@ -274,7 +149,7 @@
                         <div class="row" *ngIf="!isCreatePage">
                             <label for="diaryPlanning"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">Nhật ký: </label>
-                            <div class="col-lg-6 col-md-6">
+                            <div class="col-lg-7 col-md-7">
                                 <div class="input-group">
                                     <input type="text" class="form-control form-control-lg"
                                         placeholder="(Chưa có nhật ký quy hoạch nào)" value="{{ diary }}" disabled>
@@ -286,28 +161,24 @@
                                 </div>
                             </div>
                         </div>
-
-                        <!-- Quy hoạch được áp dụng -->
                         <div class="row">
-                            <label for="isActive"
+                            <label for="IsActive"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-isActive'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <input type="checkbox" class="form-check-input my-auto" id="isActive"
-                                    formControlName="isActive">
+                                <input type="checkbox" class="form-check-input my-auto" id="IsActive"
+                                    formControlName="IsActive">
 
                             </div>
                         </div>
                     </div>
-
-                    <div class="col-12 text-right" style="padding-right: 50px">
-                        <button class="btn btn-success p-2" (click)="submit()"><span
-                                class="mdi mdi-content-save"></span> {{'global_submit' |
-                            translate}}</button>
-                        <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span>
-                            {{'global_cancel' | translate}}</button>
-                    </div>
-
+                </div>
+                <div class="col-12 text-right" style="padding-right: 50px">
+                    <button class="btn btn-success p-2" (click)="submit()"><span class="mdi mdi-content-save"></span>
+                        {{'global_submit' |
+                        translate}}</button>
+                    <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span>
+                        {{'global_cancel' | translate}}</button>
                 </div>
             </form>
         </div>

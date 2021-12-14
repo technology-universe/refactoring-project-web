@@ -45,8 +45,6 @@ export class FileAppraisalComponent implements OnInit {
     private documentService: DocumentService,
     public translate: TranslateService,
     public basicService: BasicService,
-
-
   ) {
     this.activatedRoute.params.subscribe(params => {
       this.selectedDocumentId = params.id;
@@ -206,6 +204,7 @@ export class FileAppraisalComponent implements OnInit {
     this.appraisal.open(data);
   }
   viewLegalDoc(){
+    localStorage.setItem('fileAppraisalUrl', window.location.href);
     this.routerService.navigate(['category/industry-and-trade/22'])
   }
 }

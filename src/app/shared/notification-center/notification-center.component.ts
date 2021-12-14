@@ -6,6 +6,7 @@ import { NotificationLogModel } from '../models/notification.model';
 import { AuthService } from '@core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'notification-center',
@@ -16,6 +17,7 @@ export class NotificationCenterComponent implements OnInit {
   @Output() onRead = new EventEmitter<object>();
   @Input() centerPage:boolean;
   @Input() size: string;
+  scrollbarConfig: PerfectScrollbarConfigInterface = {};
 
   showingNotification: NotificationLogModel[] = [];
   totalNotifications: number = null;
@@ -45,6 +47,7 @@ export class NotificationCenterComponent implements OnInit {
     }, (reason) => {
       this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
     });
+    this.page = 1;
     this.loadData(this.page);
   }
 
@@ -64,7 +67,7 @@ export class NotificationCenterComponent implements OnInit {
 
   loadData(page: number){
     try {
-      this.notificationService.getListPagingCurrentUserNotificationLog(page).subscribe(rs => {
+      this.notificationService.getListPagingAllNotificationLogWithin(30, page).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let data = result.data as ListPagingModel;

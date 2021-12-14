@@ -37,7 +37,7 @@ export class DetailDocumentComponent implements OnInit {
   buttonRender: any;
   title: string;
   linkProcStep: any = null;
-  currentTab:string;
+  currentTab: string;
   listStepDoc: listStepDoc[] = [];
   resultDoc: any = null;
   listCriteria: admstrProcedCriteria[] = [];
@@ -83,7 +83,7 @@ export class DetailDocumentComponent implements OnInit {
     if (json) {
       let userDetail = JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
 
-      this.moverName = userDetail.firstName + ' ' + userDetail.lastName;
+      this.moverName = userDetail.lastName + ' ' + userDetail.firstName  ;
 
     } else {
     }
@@ -100,19 +100,21 @@ export class DetailDocumentComponent implements OnInit {
   ngAfterViewInit(): void {
     if (!this.activeTab) {
       this.activeTab = "general-information";
-      
+
     }
     this.tabset.select(this.activeTab);
   }
   changeTab($event) {
     this.activeTab = $event.nextId;
-    if(this.activeTab != 'document-handle'){
-      this.currentTab ='';
+    if (this.activeTab != 'document-handle') {
+      this.currentTab = '';
       this.changeUrl();
     }
-    this.routerService.navigate([this.baseUrl, this.selectedDocumentId, this.activeTab],{queryParams: {
-      "currentTab": this.currentTab
-    }});
+    this.routerService.navigate([this.baseUrl, this.selectedDocumentId, this.activeTab], {
+      queryParams: {
+        "currentTab": this.currentTab
+      }
+    });
   }
   saveAssign(data) {
     try {
@@ -125,7 +127,7 @@ export class DetailDocumentComponent implements OnInit {
           }
           else this.toast.success(result.message);
           this.ModalAssign.close();
-          this.back();
+          this.backParent();
           // this.unassigned();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -140,6 +142,14 @@ export class DetailDocumentComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+  backParent() {
+    let url = this.routerService.parseUrl(this.routerService.url);
+    url.queryParams = {};
+    let arrData = url.toString();
+    let arr = arrData.split('/');
+    let urlNew = `/${arr[1]}/${arr[2]}`
+    this.routerService.navigate([urlNew],{});
   }
   getDocumentID(id) {
     try {
@@ -198,7 +208,7 @@ export class DetailDocumentComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           if (result?.data[0]?.assignee?.firstName) {
-            this.assignee = result?.data[0]?.assignee?.firstName + ' ' + result?.data[0]?.assignee?.lastName;
+            this.assignee = result?.data[0]?.assignee?.lastName + ' ' + result?.data[0]?.assignee?.firstName  ;
           }
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -270,9 +280,6 @@ export class DetailDocumentComponent implements OnInit {
             return a?.baseStep?.seqNum - b?.baseStep?.seqNum;
           });
           this.getProcStepDocumentLinkID();
-
-          // this.getListDocStep();
-          // this.toast.success(result.message);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -317,18 +324,11 @@ export class DetailDocumentComponent implements OnInit {
     this.ViewGraphModal.open(this.data)
   }
   checkUrl() {
-
-    // let url = this.routerService.url;
     let url = this.routerService.parseUrl(this.routerService.url);
     url.queryParams = {};
     let arrData = url.toString();
-
-    // let arr = arrData.replace('/major-handling/', "");
-    // url = url.replace('/', "_");
-
     let arr = arrData.split('/');
     this.baseUrl = `/${arr[1]}/${arr[2]}`
-
     if (arr[2] == 'document-management') {
       this.showTab = false;
     }

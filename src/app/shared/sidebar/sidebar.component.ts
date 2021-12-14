@@ -5,7 +5,7 @@ import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { SidebarParent } from '../models/sidebar.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { AuthService } from '@core/services/auth/auth.service';
-import { ApiReturnModel } from '@shared/models/global.model';
+import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { CacheAll } from '@core/lib/cache';
 import { TTL, CacheConst } from '@app/core/constant/AnyConstant';
@@ -88,6 +88,7 @@ export class SidebarComponent implements OnInit {
     this.initSearchMenu("searchMenuInput");
     // this.subscribeToTopic();
     this.getUserPBPermission();
+    this.totalNotifications = 0;
     this.getNotificationLog();
     this.notificationInterval = setInterval(() => {
       this.getNotificationLog();
@@ -113,7 +114,7 @@ export class SidebarComponent implements OnInit {
 
   ngOnDestroy() {
     // this.subscription.unsubscribe();
-    this.subsFromConnectionSuccess.unsubscribe();
+    // this.subsFromConnectionSuccess.unsubscribe();
     this.subsFromAvatarChange.unsubscribe();
     this.subsFromCollapseMenu.unsubscribe();
     if (this.notificationInterval) clearInterval(this.notificationInterval);
@@ -140,8 +141,8 @@ export class SidebarComponent implements OnInit {
       this.userLastname = userDetail.lastName;
       this.userFirstname = userDetail.firstName;
     } else {
-      this.userLastname = "T";
-      this.userFirstname = "H";
+      this.userLastname = "H";
+      this.userFirstname = "T";
     }
   }
 
@@ -460,27 +461,28 @@ export class SidebarComponent implements OnInit {
   }
 
   //mqtt
-  subscribeToTopic() {
-    this.subsFromConnectionSuccess = this.notificationService.onConnectSuccessfullEvent.subscribe(() => {
-      this.subscription = this.notificationService.addTopic().subscribe((data: IMqttMessage) => {
-        let item;
-        if (Basic.checkValidJSONString(data.payload.toString())) {
-          item = JSON.parse(data.payload.toString()) as NotificationMessageModel;
-          //show notification
-          this.title = item.Title;
-          this.content = item.Message;
-          this._notiModal.open();
-        }
-      });
-    });
-  }
+  // subscribeToTopic() {
+  //   this.subsFromConnectionSuccess = this.notificationService.onConnectSuccessfullEvent.subscribe(() => {
+  //     this.subscription = this.notificationService.addTopic().subscribe((data: IMqttMessage) => {
+  //       let item;
+  //       if (Basic.checkValidJSONString(data.payload.toString())) {
+  //         item = JSON.parse(data.payload.toString()) as NotificationMessageModel;
+  //         //show notification
+  //         this.title = item.Title;
+  //         this.content = item.Message;
+  //         this._notiModal.open();
+  //       }
+  //     });
+  //   });
+  // }
 
   getNotificationLog(){
     try {
-      this.notificationService.getCurrentUserNotificationLog().subscribe(rs => {
+      this.notificationService.getListPagingCurrentUserNotificationLog(1).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.totalNotifications = result.data.length;
+          let data = result.data as ListPagingModel;
+          this.totalNotifications = data.totalElements;
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

@@ -10,7 +10,6 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { LayerFieldsModel } from '@shared/models/layerlist.model';
 import { PopupConfig } from '@app/pages/zoning-management/reused/popup-data/poup-data.config';
 import { Basic } from '@core/lib/basic';
-import { LayerFormDetailService } from '@app/pages/zoning-management/shared/services/layer-form-detail.service';
 
 
 @Component({
@@ -24,6 +23,7 @@ export class DetailLayerFormComponent implements OnInit {
     @ViewChild(ConfirmModalComponent) _deleteModal;
     @ViewChild(LayerFormDetailComponent) _detailList;
     @Output() choseLocationIndCltDet = new EventEmitter<object>();
+    @Output() onAction = new EventEmitter<object>();
 
     dataDetail: any; // = this.service.sample;
     isHidden: boolean = true;
@@ -45,10 +45,11 @@ export class DetailLayerFormComponent implements OnInit {
     listRight: any[] = [];
     _notShowingFields: string[] = PopupConfig.notShowingFields;
     _showDetailPlanning: any[] = PopupConfig.showPlanning;
+    formCall: string;
 
     constructor(public toast: ToastrService,
         public activatedRoute: ActivatedRoute, public translate: TranslateService,
-        private authService: AuthService, private layerFormDetailService: LayerFormDetailService) {
+        private authService: AuthService) {
     }
     ngOnInit(): void {
     }
@@ -74,6 +75,7 @@ export class DetailLayerFormComponent implements OnInit {
         this.title = data.titleDetail;
         this.objType = data.objType;
         this.layerCode = data.layerCode;
+        this.formCall = data.formCall;
         this.separateFields();
         this.getDetail();
         // this.getObjTypeByObjClass(this.objType);
@@ -81,7 +83,7 @@ export class DetailLayerFormComponent implements OnInit {
 
     close() {
         this.isHidden = true;
-        this.onClose.emit();
+        this.onClose.emit({formCall: this.formCall});
     }
 
     separateFields() {
@@ -166,8 +168,15 @@ export class DetailLayerFormComponent implements OnInit {
     }
 
     edit() {
-        this._create.marketId = this.planningId;
-        this._create.open();
+        // this._create.open();
+        this.onAction.emit({
+            action: 'LayerFormCreate',
+            planningType: '',
+            planningCode: this.planningCode,
+            planningId: this.planningId,
+            layerCode: this.layerCode
+        });
+        this.isHidden = true;
     }
 
     closeCreateComponent() {
@@ -212,7 +221,6 @@ export class DetailLayerFormComponent implements OnInit {
 
     //#region planning detail form
     openPlanningDetail(type: string) {
-        console.log({codeSelect: type});
         // if (type == 'CHO_MOI') {
         //     this._detailList.numOfdataDetail = this.dataDetail.numOfEtlMark;
         // }
@@ -228,8 +236,15 @@ export class DetailLayerFormComponent implements OnInit {
         // else { }
         // this._detailList.marketCode = this.dataDetail.code;
         // this._detailList.typeMarket = type;
-        this._detailList.open(type, this.planningCode, this.layerCode);
-
+        // this._detailList.open(type, this.planningCode, this.layerCode);
+        this.onAction.emit({
+            action: 'LayerFormDetail',
+            planningType: type,
+            planningId: this.planningId,
+            planningCode: this.planningCode,
+            layerCode: this.layerCode
+        });
+        this.isHidden = true;
     }
 
     closeDetail() {

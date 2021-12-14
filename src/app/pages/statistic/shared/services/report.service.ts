@@ -1,12 +1,10 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { ElementRef, Injectable, ViewChild } from '@angular/core';
 import { environment } from '@env/environment';
-import { BehaviorSubject } from 'rxjs';
 import { CacheAll } from '@core/lib/cache';
 import { ConstantReport } from '@core/constant/api-report/Constant';
 import { Constant } from '@core/constant/api-map/Constant';
 import { Constant as ContantDepartment } from '@app/core/constant/api-main/Constant';
-import { DatePipe } from '@angular/common';
 import { Workbook } from 'exceljs';
 import * as fs from 'file-saver';
 import { TranslateService } from '@ngx-translate/core';
@@ -38,8 +36,7 @@ export class ReportService {
     token: string;
 
     constructor(private http: HttpClient,
-        private datePipe: DatePipe,
-        public translate: TranslateService
+        public translate: TranslateService,
     ) {
         this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
     }
@@ -62,201 +59,115 @@ export class ReportService {
     reportAPI = environment.REPORT_API_URL;
     systemApiUrl = environment.SYSTEM_API_URL;
 
-    
-    getListDepartment(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
 
+    getListDepartment(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
         const url = this.mainApiUrl.concat(ContantDepartment.DEPARTMENT_LIST)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey);
 
-        return this.http.get(url, { headers: headers });
+        return this.http.get(url);
     }
-    getListProcedure(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '',code) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
+    getListProcedure(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', code) {
         const url = `${this.mainApiUrl}${ContantDepartment.AF_GET_LIST}&departmentCode=${code}`
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey);
-        // console.log(url)
-        return this.http.get(url, { headers: headers });
+        return this.http.get(url);
     }
     getListCriterion(code: string, subCode: string = '') {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CRITERION)
             .replace("{code}", code)
             .replace("{subCode}", subCode)
-        return this.http.get(url, { headers: headers });
+        return this.http.get(url);
     }
     getListTypeObjCert(code: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.mainApiUrl.concat(ContantDepartment.DEPART_OBJECT_CLASS_GET_LIST)
             .replace("{code}", code)
-        return this.http.get(url, { headers: headers });
+        return this.http.get(url);
     }
     getListDistrict(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
         const url = `${this.mainApiUrl}${Constant.GET_LIST_DISTRICT}`
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
 
-        return this.http.get<any>(url, { headers: headers })
+        return this.http.get<any>(url)
     }
     getListWardOfDistrictCode(districtCode: string = 'districtCode', sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
         const url = `${this.mainApiUrl}${ConstantReport.GET_LIST_WARD_OF_DISTRICT}`
             .replace('{districtCode}', districtCode)
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
 
-        return this.http.get<any>(url, { headers: headers })
+        return this.http.get<any>(url)
     }
     callExcel(data: any) {
         // console.log(data)
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token,
-        });
-
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEEXCEL);
-        return this.http.post(url, data, { headers: headers, responseType: 'blob' });
+        return this.http.post(url, data, { responseType: 'blob' });
     }
-    exportExcelPBRecord(urlj,type) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token,
-        });
+    exportExcelPBRecord(urlj, type) {
         const url = `${this.mainApiUrl}${(Constant.EXPORT_RECORD_BY_PBDOC)}/?${urlj}`
-            .replace('{type}',type);
-        return this.http.get(url, { headers: headers, responseType: 'blob' });
+            .replace('{type}', type);
+        return this.http.get(url, { responseType: 'blob' });
     }
     exportExcelPB(data: any, type) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token,
-        });
-
-        const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEEXCEL_PB).replace('{type}',type);
-        return this.http.post(url, data, { headers: headers, responseType: 'blob' });
+        const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEEXCEL_PB).replace('{type}', type);
+        return this.http.post(url, data, { responseType: 'blob' });
     }
     createReportCtrol(data: any) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token,
-        });
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEREPORT);
-
-        return this.http.post(url, data, { headers: headers });
+        return this.http.post(url, data);
     }
-    getList(searchKey:string){
-        const headers = new HttpHeaders({
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + this.token
-        });
-        
+    getList(searchKey: string) {
         const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_ALL).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA,FMITDE");
-        return this.http.get(url, {headers: headers});
-      }
+        return this.http.get(url);
+    }
     saveReportCtrol(data: any) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token,
-        });
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_REPORT);
-
-        return this.http.post(url, data, { headers: headers });
+        return this.http.post(url, data);
     }
 
 
     getListStatistic() {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_REPORT);
-        return this.http.get(url, { headers: headers });
+        return this.http.get(url);
     }
 
     deleteStatistic(id: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_DELETE_REPORT).replace("{id}", id);
-
-        return this.http.delete(url, { headers: headers });
+        return this.http.delete(url);
     }
     getListSample() {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_LIST_SAMPLE);
-        return this.http.get(url, { headers: headers });
+        return this.http.get(url);
     }
 
     getReportSample(data) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token,
-        });
-
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_SAMPLE_REPORT);
-        return this.http.post(url, data, { headers: headers, responseType: 'blob' });
+        return this.http.post(url, data, { responseType: 'blob' });
     }
 
     getSampleByID(id) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token,
-        });
         let urlExample = this.reportAPI.concat(ConstantReport.STATISTIC_GET_SAMPLE_ID).replace("{path}", id);
+        return this.http.get<any>(urlExample)
+
         return urlExample
     }
     getDataTable(layer: string, subCode: string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token,
-        });
         var url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_LAYER}${urlj}`
             .replace('{layer}', layer)
             .replace('{subCode}', subCode)
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
-        url=url.replace(/&+/g, '&');
-
-        return this.http.get<any>(url, { headers: headers })
+        url = url.replace(/&+/g, '&');
+        return this.http.get<any>(url)
     }
     getDataExcel(layer: string, subCode: string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token,
-        });
+
         const url = `${this.mainApiUrl}${Constant.GET_EXCELL_BY_LAYER}${urlj}`
             .replace('{layer}', layer)
             .replace('{subCode}', subCode)
@@ -264,61 +175,35 @@ export class ReportService {
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
         // const url = this.mainApiUrl.concat(Constant.GET_EXCELL_BY_LAYER);
-        return this.http.get(url, { headers: headers, responseType: 'blob' });
+        return this.http.get(url, { responseType: 'blob' });
     }
-    // getSampleByID(id) {
-    //     const headers = new HttpHeaders({
-    //         'Content-Type': 'application/json',
-    //         'Authorization': 'Bearer ' + this.token,
-    //     });
-    //     const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_SAMPLE_ID).replace("{id}", id);
-    //     return this.http.get(url, { headers: headers, responseType:'blob'});
-    // }
+
     ////////////////////////////////
     createStatisticPB(data: statisticPBCert) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token,
-        });
-
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEREPORTPBCERT);
-
-        return this.http.post(url, data, { headers: headers });
+        return this.http.post(url, data);
     }
 
     createStatisticPBCertRecord(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token,
-        });
         var url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_PBCERT}${urlj}`
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
-        url=url.replace(/&+/g, '&')
-        return this.http.get<any>(url, { headers: headers })
+        url = url.replace(/&+/g, '&')
+        return this.http.get<any>(url)
     }
     createStatisticPBDocRecord(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token,
-        });
         var url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_PBDOC}${urlj}`
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
-        url=url.replace(/&+/g, '&')
-        return this.http.get<any>(url, { headers: headers })
+        url = url.replace(/&+/g, '&')
+        return this.http.get<any>(url)
     }
 
     createStatisticPBDoc(data: statisticPBDoc) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token,
-        });
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEREPORTPBDOC);
-
-        return this.http.post(url, data, { headers: headers });
+        return this.http.post(url, data);
     }
 
     generatePdf(table) {
@@ -428,7 +313,7 @@ export class ReportService {
             }
             cell.border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } }
             cell.alignment = { wrapText: true }
-            cell.font= { name: 'Times New Roman', family: 4, size: 13, bold: true };
+            cell.font = { name: 'Times New Roman', family: 4, size: 13, bold: true };
         })
 
         // worksheet.addRows(dataExport);
@@ -467,41 +352,41 @@ export class ReportService {
             url = url + `&districtCode=${data.districtCode}`;
         }
 
-        url = this.checkTime(data,url)
+        url = this.checkTime(data, url)
 
         return url
     }
-    CheckListCri(cri){
-        let _url="";
-        for(let i=0;i<cri.length;i++){
-            _url = _url + ','+ cri[i].code
+    CheckListCri(cri) {
+        let _url = "";
+        for (let i = 0; i < cri.length; i++) {
+            _url = _url + ',' + cri[i].code
         }
-        _url = _url.replace(/^\,+/g ,'')
+        _url = _url.replace(/^\,+/g, '')
         return _url
     }
-    checkDataCallApiRecordPBDoc(data,code) {
+    checkDataCallApiRecordPBDoc(data, code) {
         var url = "";
-        if(data.departmentCode != null){
+        if (data.departmentCode != null) {
             url = `departmentCode=${data.departmentCode}`;
         }
-        if(data.admstrProcedCode != null){
-            url = url +`&admstrProcedCode=${data.admstrProcedCode}`;
+        if (data.admstrProcedCode != null) {
+            url = url + `&admstrProcedCode=${data.admstrProcedCode}`;
         }
         if (data.criteriaCode != null) {
             url = url + `&statuses=${code}`;
         }
-        url = this.checkTime(data,url)
+        url = this.checkTime(data, url)
         return url
     }
-    checkDataCallApiRecordPBCert(data,code) {
+    checkDataCallApiRecordPBCert(data, code) {
         var url = "";
-        if(data.departmentCode != null){
+        if (data.departmentCode != null) {
             url = `departmentCode=${data.departmentCode}`;
         }
-        if(data.objClassCode != null){
-            url = url+ `&objClassCode=${data.objClassCode}`;
+        if (data.objClassCode != null) {
+            url = url + `&objClassCode=${data.objClassCode}`;
         }
-        if(data.objClassSubCode != null){
+        if (data.objClassSubCode != null) {
             url = `&objClassSubCode=${data.objClassSubCode}`;
         }
         if (data.criteriaCode == 'Status') {
@@ -514,10 +399,10 @@ export class ReportService {
             // let checkValue = this.CheckListCri(listCri);
             // url=url+checkValue;
         }
-        url = this.checkTime(data,url)
+        url = this.checkTime(data, url)
         return url
     }
-    checkTime(data,url){
+    checkTime(data, url) {
         if (data.year != null) {
             url = url + `&year=${data.year}`;
         }
