@@ -566,10 +566,10 @@ export class MainComponent implements AfterViewInit {
     //create dist/ward
     if (this.selectedLayerToEditor.shapeType === "Point"){
       obj['district'] = {
-        code: this.addingFeatureDistWard.district.code,
+        code: this.addingFeatureDistWard ? this.addingFeatureDistWard.district.code : ""
       }
       obj['ward'] = {
-        code: this.addingFeatureDistWard.ward.code,
+        code: this.addingFeatureDistWard ? this.addingFeatureDistWard.ward.code : ""
       }
     }
 
