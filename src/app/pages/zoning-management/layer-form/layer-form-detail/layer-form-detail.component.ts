@@ -238,6 +238,7 @@ export class LayerFormDetailComponent implements OnInit {
         titleDetail: this.titleDetail,
         planningId: planning.id,
         planningCode: planning.code,
+        planningType: this.planningType
         // formCall: formCall
     }
       this._detailCreate.open(data);

@@ -28,26 +28,28 @@
                                             *ngIf="control.componentUI !== 'Combobox(SingleChoice)' && control.componentUI !== 'Combobox(MultiChoice)'"
                                             class="form-control form-control-lg" [formControlName]="control.key"
                                             [id]="control.key" [placeholder]="control.label">
-                                        <!-- <select [formControlName]="control.key" [id]="control.key" *ngIf="control.componentUI == 'Combobox(SingleChoice)'"
+                                        <select [formControlName]="control.key" [id]="control.key"
+                                            *ngIf="control.componentUI == 'Combobox(SingleChoice)'"
                                             class="form-control custom-select edit-form"
                                             (change)="onChange($event,control.key,control)">
-                                            <option value="">{{control.label}}
+                                            <option value="">-- Chọn {{control.label}} --
                                             </option>
                                             <option *ngFor="let option of control.options" [value]="option.code">
                                                 {{option.name}}</option>
-                                        </select> -->
-                                        <selecbox-single-choice [formControlName]="control.key" [id]="control.key" *ngIf="control.componentUI == 'Combobox(SingleChoice)'"
+                                        </select>
+                                        <!-- <selecbox-single-choice [formControlName]="control.key" [id]="control.key" *ngIf="control.componentUI == 'Combobox(SingleChoice)'"
                                             [apiUrl]="control.apiURL" [currentValue]="control.value" style="width: 100%;"
                                             (onSelect)="onChange($event,control.key,control)">
-                                        </selecbox-single-choice>
+                                        </selecbox-single-choice> -->
                                         <!-- <p-multiSelect *ngIf="control.componentUI == 'Combobox(MultiChoice)'"
                                             formControlName="control.key" placeholder="control.label"
                                             [options]="control.value" [(ngModel)]="control.value" optionLabel="name"
                                             [style]="{'width': '100%'}">
                                         </p-multiSelect> -->
-                                        <selecbox-multi-choice [formControlName]="control.key" [id]="control.key" *ngIf="control.componentUI == 'Combobox(MultiChoice)'"
-                                            [apiUrl]="control.apiURL" [currentValue]="control.value" style="width: 100%;"
-                                            (onSelect)="control.value = $event">
+                                        <selecbox-multi-choice [formControlName]="control.key" [id]="control.key"
+                                            *ngIf="control.componentUI == 'Combobox(MultiChoice)'"
+                                            [apiUrl]="control.apiURL" [currentValue]="control.value"
+                                            style="width: 100%;" (onSelect)="control.value = $event">
                                         </selecbox-multi-choice>
                                     </div>
                                     <div *ngIf="formGroupControl[control.key].invalid && (formGroupControl[control.key].dirty || formGroupControl[control.key].touched)"
@@ -60,51 +62,48 @@
                                             {{'zoning-management-code-length-invalid' | translate}}
                                         </div>
                                     </div>
-
                                 </div>
                             </div>
-
-                            <!-- <div class="row" *ngIf="control.key === 'StageCode'">
-                                <div class="input-group input-group-sm mb-1" style="align-items: center;">
-                                    <label [for]="control.key"
-                                        class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-2">{{control.label}}:
-                                        <span *ngIf="control.required === 1" style="color:red;">*</span></label>
-                                    <div class="col-lg-7 col-md-6">
-                                        <div class="input-group">
-                                            <select [formControlName]="control.key" [id]="control.key"
-                                                class="form-control custom-select edit-form" (change)="onChange($event,control.key,control)">
-                                                <option value="">{{'zoning-management-ind-cluster-stage-select' | translate}}
-                                                </option>
-                                                <option *ngFor="let option of control.options" [value]="option.code">
-                                                    {{option.name}}</option>
-                                            </select>
-                                        </div>
-                                        <div *ngIf="formGroupControl[control.key].invalid && (formGroupControl[control.key].dirty || formGroupControl[control.key].touched)"
-                                            class="error-status">
-                                            <div *ngIf="formGroupControl[control.key].errors.required">
-                                                {{'zoning-management-mall-stage-required' | translate}}
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                </div>
-                            </div> -->
-
-
                         </div>
 
                     </div>
 
                     <div class="col-lg-6 col-md-12 pr-5">
                         <div *ngFor="let control of listRight">
-                            <div class="row">
+                            <div *ngIf="control.key !== 'IsActive' && control.key !== 'StageCode'" class="row">
                                 <label [for]="control.key"
                                     class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-2">{{control.label}}:
                                     <span *ngIf="control.required === 1" style="color:red;">*</span></label>
                                 <div class="col-lg-7 col-md-6">
-                                    <input [type]="control.controlType" class="form-control form-control-lg"
-                                        [formControlName]="control.key" [id]="control.key"
-                                        [placeholder]="control.label">
+                                    <div class="input-group">
+                                        <input [type]="control.controlType"
+                                            *ngIf="control.componentUI !== 'Combobox(SingleChoice)' && control.componentUI !== 'Combobox(MultiChoice)'"
+                                            class="form-control form-control-lg" [formControlName]="control.key"
+                                            [id]="control.key" [placeholder]="control.label">
+                                        <select [formControlName]="control.key" [id]="control.key"
+                                            *ngIf="control.componentUI == 'Combobox(SingleChoice)'"
+                                            class="form-control custom-select edit-form"
+                                            (change)="onChange($event,control.key,control)">
+                                            <option value="">-- Chọn {{control.label}} --
+                                            </option>
+                                            <option *ngFor="let option of control.options" [value]="option.code">
+                                                {{option.name}}</option>
+                                        </select>
+                                        <!-- <selecbox-single-choice [formControlName]="control.key" [id]="control.key" *ngIf="control.componentUI == 'Combobox(SingleChoice)'"
+                                            [apiUrl]="control.apiURL" [currentValue]="control.value" style="width: 100%;"
+                                            (onSelect)="onChange($event,control.key,control)">
+                                        </selecbox-single-choice> -->
+                                        <!-- <p-multiSelect *ngIf="control.componentUI == 'Combobox(MultiChoice)'"
+                                            formControlName="control.key" placeholder="control.label"
+                                            [options]="control.value" [(ngModel)]="control.value" optionLabel="name"
+                                            [style]="{'width': '100%'}">
+                                        </p-multiSelect> -->
+                                        <selecbox-multi-choice [formControlName]="control.key" [id]="control.key"
+                                            *ngIf="control.componentUI == 'Combobox(MultiChoice)'"
+                                            [apiUrl]="control.apiURL" [currentValue]="control.value"
+                                            style="width: 100%;" (onSelect)="control.value = $event">
+                                        </selecbox-multi-choice>
+                                    </div>
                                     <div *ngIf="formGroupControl[control.key].invalid && (formGroupControl[control.key].dirty || formGroupControl[control.key].touched)"
                                         class="error-status">
                                         <div *ngIf="formGroupControl[control.key].errors.required">
@@ -115,21 +114,6 @@
                                             {{'zoning-management-code-length-invalid' | translate}}
                                         </div>
                                     </div>
-                                </div>
-                            </div>
-                            <div class="row" *ngIf="control.dataType === 'select'">
-                                <div class="input-group input-group-sm mb-1" style="align-items: center;">
-                                    <div class="col-form-label font-weight-bold fixprepend" style="width: 185px">
-                                        <span class="prependwidth">{{control.label}}
-                                        </span>
-                                    </div>
-                                    <select *ngIf="control.dataType === 'select'" [formControlName]="control.key"
-                                        [id]="control.key" class="form-control"
-                                        (change)="onChange($event,control.key,control)" style="color: blue;">
-                                        <option *ngFor="let option of control.options" [value]="option.key"
-                                            style="color: blue;">
-                                            {{option.label}}</option>
-                                    </select>
                                 </div>
                             </div>
                         </div>
