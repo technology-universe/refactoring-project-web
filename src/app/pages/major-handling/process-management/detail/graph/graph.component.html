@@ -1,46 +1,50 @@
-<!-- <ngx-graph class="chart-container" [links]="hierarchialGraph.links" [nodes]="hierarchialGraph.nodes" [legend]="true"
-  [curve]="curve" [draggingEnabled]=false [panningEnabled]=false [enableZoom]=false [showMiniMap]=false> -->
-<perfect-scrollbar [config]="scrollbarConfig" class="scroll">
-  <div style="width: 200%; height:400px; padding-top: 20px;" >
-    <ngx-graph class="chart-container" [links]="hierarchialGraph.links" [nodes]="hierarchialGraph.nodes" [legend]="true" [draggingEnabled]=false [panningEnabled]=true [enableZoom]=false [showMiniMap]=false [view]="undefined" [curve]="curve"  [autoCenter]="true" >
-      <ng-template #defsTemplate>
-        <svg:marker id="arrow" viewBox="0 -5 10 10" refX="8" refY="0" markerWidth="4" markerHeight="4" orient="auto">
-          <svg:path d="M0,-5L10,0L0,5" class="arrow-head" />
-        </svg:marker>
-      </ng-template>
+<div style=" height:300px">
 
-      <ng-template #clusterTemplate let-cluster>
-        <svg:g class="node cluster">
-          <svg:rect rx="5" ry="5" [attr.width]="cluster.dimension.width" [attr.height]="cluster.dimension.height"
-            [attr.fill]="cluster.data.color" />
-        </svg:g>
-      </ng-template>
+  <perfect-scrollbar [config]="scrollbarConfig" class="scroll">
+    <div style="height:300px; padding-top: 20px;">
+      <ngx-graph class="chart-container" [links]="hierarchialGraph.links" [nodes]="hierarchialGraph.nodes"
+        [legend]="false" [draggingEnabled]=false [panningEnabled]=true [enableZoom]=false [showMiniMap]=false
+        [view]="undefined" [curve]="curve" [autoCenter]=true>
+        <ng-template #defsTemplate>
+          <svg:marker id="arrow" viewBox="0 -5 10 10" refX="8" refY="0" markerWidth="4" markerHeight="4" orient="auto">
+            <svg:path d="M0,-5L10,0L0,5" class="arrow-head" />
+          </svg:marker>
+        </ng-template>
 
-      <ng-template #nodeTemplate let-node>
-        <svg:g (click)="onNodeClick($event)" class="node" >
-          <svg:rect [attr.width]="node.dimension.width" [attr.height]="node.dimension.height"
-            [attr.fill]="node.data.color" rx="5" ry="5" />
-          <svg:text alignment-baseline="central">
-            <svg:tspan x="10" dy="1.2em" class="text" *ngFor="let line of node.label">
-              {{line}}
-            </svg:tspan>
-          </svg:text>
-        </svg:g>
-      </ng-template>
+        <ng-template #clusterTemplate let-cluster>
+          <svg:g class="node cluster">
+            <svg:rect rx="5" ry="5" [attr.width]="cluster.dimension.width" [attr.height]="cluster.dimension.height"
+              [attr.fill]="cluster.data.color" />
+          </svg:g>
+        </ng-template>
+
+        <ng-template #nodeTemplate let-node>
+          <svg:g (click)="onNodeClick($event)" class="node">
+            <svg:rect [attr.width]="node.dimension.width" [attr.height]="node.dimension.height"
+              [attr.fill]="node.data.color" rx="5" ry="5" />
+            <svg:text alignment-baseline="central">
+              <svg:tspan x="10" dy="1.2em" class="text" *ngFor="let line of node.label">
+                {{line}}
+              </svg:tspan>
+            </svg:text>
+          </svg:g>
+        </ng-template>
 
 
-      <ng-template #linkTemplate let-link>
-        <svg:g class="edge">
-          <svg:path class="line" stroke-width="2" width="20px" marker-end="url(#arrow)"></svg:path>
-          <svg:text class="edge-label" text-anchor="middle">
-            <textPath [attr.x]="10" class="text-path" [attr.href]="'#' + link.id" [style.dominant-baseline]="link.dominantBaseline"
-              startOffset="50%">
-              {{link.label}}
-            </textPath>
-          </svg:text>
-        </svg:g>
-      </ng-template>
+        <ng-template #linkTemplate let-link>
+          <svg:g class="edge">
+            <svg:path class="line" stroke-width="2" width="20px" marker-end="url(#arrow)"></svg:path>
+            <svg:text class="edge-label" text-anchor="middle">
+              <textPath [attr.x]="10" class="text-path" [attr.href]="'#' + link.id"
+                [style.dominant-baseline]="link.dominantBaseline" startOffset="50%">
+                {{link.label}}
+              </textPath>
+            </svg:text>
+          </svg:g>
+        </ng-template>
 
-    </ngx-graph>
-  </div>
-</perfect-scrollbar>
+      </ngx-graph>
+    </div>
+
+  </perfect-scrollbar>
+</div>
