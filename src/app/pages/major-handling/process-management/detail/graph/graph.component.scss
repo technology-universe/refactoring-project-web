@@ -48,13 +48,52 @@
     stroke: #666 !important;
   }
 }
-.scroll{
+.scroll {
   height: 100%;
 }
-.line{
+.line {
   width: 5px;
 }
-.text{
+.text {
   fill: #fff;
   font-size: 1rem;
+}
+
+@mixin color($i) {
+  @if $i == 0 {
+    background-color: hsla(105, 87%, 35%, 1);
+  } @else if $i == 1 {
+    background-color: hsla(30, 100%, 63%, 1);
+  } @else if $i == 2 {
+    background-color: hsla(347, 100%, 69%, 1);
+  } @else if $i == 3 {
+    background-color: hsla(180, 48%, 52%, 1);
+  } @else if $i == 4 {
+    background-color: hsla(202, 100%, 38%, 1);
+  } @else if $i == 5 {
+    background-color: hsla(26, 91%, 54%, 1);
+  } @else if $i == 6 {
+    background-color: hsla(0, 89%, 62%, 1);
+  } @else if $i == 7 {
+    background-color: hsla(0, 89%, 62%, 1);
+  } @else if $i == 8 {
+    background-color: hsla(0, 89%, 62%, 1);
+  } @else if $i == 9 {
+    background-color: hsla(0, 89%, 62%, 1);
+  } @else {
+    background-color: hsla(299, 87%, 35%, 1);
+  }
+}
+@for $i from 0 through 10 {
+  .backColor#{$i} {
+    color: #fff;
+    border-radius: 10px;
+    @include color($i);
+    font-size: 0.7rem !important;
+    font-weight: initial;
+    line-height: 1;
+    padding: 0.275rem 0.4625rem;
+    font-family: "ubuntu-medium", sans-serif;
+    display: inline-block;
+  }
 }

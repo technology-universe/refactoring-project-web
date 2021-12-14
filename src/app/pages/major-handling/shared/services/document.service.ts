@@ -18,8 +18,8 @@ import { BehaviorSubject } from 'rxjs';
 export class DocumentService {
   token: string;
 
-  private admstrProcedSector = new BehaviorSubject<docDetail>(null);
-  admstrProcedSectorObservable = this.admstrProcedSector.asObservable();
+  private documentDetail = new BehaviorSubject<docDetail>(null);
+  documentDetailObservable = this.documentDetail.asObservable();
 
   constructor(private http: HttpClient,
     public translate: TranslateService
@@ -31,7 +31,7 @@ export class DocumentService {
   reportAPI = environment.REPORT_API_URL;
 
   sharedocumentDetail(data) {
-    this.admstrProcedSector.next(data);
+    this.documentDetail.next(data);
   }
   createStatisticPBDoc(data: statisticPBDoc) {
     const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEREPORTPBDOC);

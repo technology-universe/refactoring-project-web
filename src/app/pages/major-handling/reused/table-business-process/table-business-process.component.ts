@@ -136,7 +136,7 @@ export class TableBusinessProcessComponent implements OnInit {
           // console.log(result.data.content[0].document.receiptNumber);
           this.changeUrl();
           if (data.content) this._listDocs = data.content
-          // console.log(data.content)
+          console.log(data.content)
           this.totalDocs = data.totalElements;
           this.getStyle(this._listDocs);
         } else {

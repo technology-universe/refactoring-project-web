@@ -89,7 +89,7 @@ export class ResultAppraisalComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.documentService.admstrProcedSectorObservable.subscribe(res => {
+    this.documentService.documentDetailObservable.subscribe(res => {
       if (res != null) {
         this.title = res.admstrProced.name;
         this.layerCode = res.admstrProced.objClassCodeITD;
