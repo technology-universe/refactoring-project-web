@@ -420,7 +420,7 @@ export const Constant = {
     // ITP DIARY PLANNING
     ITP_DIARY_PLANNING_LIST: 'ITPDiaryPlanning',
     ITP_DIARY_PLANNING_GETBYPLAN: 'ITPDiaryPlanning/GetByPlan?planId={planId}&classCode={classCode}&sortBy={sortBy}&sortOrder={sortOrder}',
-    ITP_DIARY_PLANNING_SEARCH: "ITPDiaryPlanning?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningId={planningId}",
+    ITP_DIARY_PLANNING_SEARCH: "ITPDiaryPlanning?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningId={planningId}&classCode={classCode}",
     ITP_DIARY_PLANNING_DETAIL: 'ITPDiaryPlanning/{id}',
     ITP_DIARY_PLANNING_CREATE: "ITPDiaryPlanning",
     ITP_DIARY_PLANNING_UPDATE: "ITPDiaryPlanning/{id}",

@@ -9,7 +9,7 @@
         <div class="group-right-items row pt-0">
             <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
             <!-- <form class="app-search mr-2">
-                <searchbox [id]='"searchForLinkTableMng"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                <searchbox [id]='"searchForDangerChemicalMng"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
             </form> -->
             <button class="btn btn-primary" *ngIf="checkPermission(parentLayer, _permissionCreateType)" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
         </div>

@@ -439,6 +439,8 @@ export class LayerFormCreateComponent implements OnInit {
         if (result.code == 0) {
           if (result.data.length > 0) {
             this.diary = result.data[result.data.length - 1].updatedAt;
+          } else {
+            this.diary = "";
           }
         }
       })
