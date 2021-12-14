@@ -97,7 +97,6 @@ export class MainComponent implements AfterViewInit {
 
   ngAfterViewInit(): void {
     this.initMap();
-    this.addAllLayersToMap();
     this._view.on("click", function(event){ 
       let currentZoom = this._view.zoom as Number;
       if (currentZoom >= 13){
@@ -133,10 +132,10 @@ export class MainComponent implements AfterViewInit {
     this.mapService.addAllMapWidgets();
     this._map = this.mapService.map;
     this._view = this.mapService.mapView;
-    this.getTokenAndAddQhpksdd();
+    this.getTokenAndAddLayers();
   }
 
-  getTokenAndAddQhpksdd(){
+  getTokenAndAddLayers(){
     try {
       this.mapService.loginToGetToken().subscribe(rs => {
         let result = rs as any;
@@ -146,21 +145,20 @@ export class MainComponent implements AfterViewInit {
           this._qhpksddBasemapImage.visible = false;
         }
         else this.toast.error(this.translate.instant("map-zoning_token_error"));
-        this._wardBasemapImage = this.mapService.initWardBasemapImage();
-        this._districtBasemapImage = this.mapService.initDistrictBasemapImage();
+        this.addAllLayersToMap();
       }, error => {
         this.toast.error(this.translate.instant("map-zoning_token_error"));
-        this._wardBasemapImage = this.mapService.initWardBasemapImage();
-        this._districtBasemapImage = this.mapService.initDistrictBasemapImage();
+        this.addAllLayersToMap();
       })
     } catch (error) {
+      this.addAllLayersToMap();
       this.toast.error(error.statusText);
-      this._wardBasemapImage = this.mapService.initWardBasemapImage();
-      this._districtBasemapImage = this.mapService.initDistrictBasemapImage();
     }
   }
 
   addAllLayersToMap(){
+    this._wardBasemapImage = this.mapService.initWardBasemapImage();
+    this._districtBasemapImage = this.mapService.initDistrictBasemapImage();
     try {
       this.layerListService.getList("").subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -508,6 +506,7 @@ export class MainComponent implements AfterViewInit {
   onActionEditor($event){
     if ($event.type == "submit") {
       this.addingFeatureData = $event.data;
+      this.addingFeatureDistWard = $event.distWard;
       this.openPopupCreateFeature(this.selectedLayerToEditor);
     }
     if ($event.type == "refresh") {
@@ -567,10 +566,10 @@ export class MainComponent implements AfterViewInit {
     //create dist/ward
     if (this.selectedLayerToEditor.shapeType === "Point"){
       obj['district'] = {
-        code: this.addingFeatureDistWard.district.code,
+        code: this.addingFeatureDistWard ? this.addingFeatureDistWard.district.code : ""
       }
       obj['ward'] = {
-        code: this.addingFeatureDistWard.ward.code,
+        code: this.addingFeatureDistWard ? this.addingFeatureDistWard.ward.code : ""
       }
     }
 
