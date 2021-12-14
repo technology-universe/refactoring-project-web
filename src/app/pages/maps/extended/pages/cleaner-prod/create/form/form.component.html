@@ -75,7 +75,7 @@
                                 [(ngModel)]="item.value.value" type="number" class="form-control mb-2">
                             <input *ngIf="item.value.type == 'Date'" [(ngModel)]="item.value.value" type="date"
                                 class="form-control mb-2">
-                            <input *ngIf="item.value.type == 'DateTime'" [(ngModel)]="item.value.value" type="datetime"
+                            <input *ngIf="item.value.type == 'DateTime'" [(ngModel)]="item.value.value" type="datetime-local"
                                 class="form-control mb-2">
                             <div *ngIf="item.value.type == 'ObjType' && item.value.componentUi == 'Combobox(SingleChoice)'"
                                 class="mb-2">

@@ -3,7 +3,7 @@
         <popup-data [position]="'top-right'" (onClose)="closePopupData()" (onDeleteFeature)="deleteFeature($event)" (onUpdateFeature)="openPopupUpdateFeature($event)"></popup-data>
         <popup-editor [position]="'top-right'" (onSubmit)="onSubmitPopupCreate($event)" (onSave)="onSavePopupUpdate($event)" (onClose)="onClosePopupUpdate()"></popup-editor>
         <add-on-widget></add-on-widget>
-        <layer-list (onChecked)="toggleLayer($event)" (onClose)="closeLayerlist()" (onZoomToLayer)="zoomToSublayerBound($event)"></layer-list>
+        <layer-list [currentZoom]="_currentZoom" (onChecked)="toggleLayer($event)" (onClose)="closeLayerlist()" (onZoomToLayer)="zoomToSublayerBound($event)" (onToggleQHPKSDD)="toggleQhpksdd($event)"></layer-list>
         <search-widget (onClickSearchRow)="zoomToFeature($event)" (onSpatialSearch)="querySpatial($event)" (onClose)="closeSearchWidget()"></search-widget>
         <editor-widget (onSelectLayer)="onSelectLayerEditor($event)" (onAction)="onActionEditor($event)" (onClose)="closeEditorWidget()"></editor-widget>
         <div class="group-btn">

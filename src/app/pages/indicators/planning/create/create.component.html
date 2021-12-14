@@ -109,7 +109,7 @@
                             </ng-container>
                         </div>
 
-                        <div class="row" *ngIf="planId && isShowTarget">
+                        <div class="row" *ngIf="planId">
                             <label class="col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">{{'indicator-plan-target' | translate}}</label>
                             <div class="col-lg-8 col-md-8">
 
@@ -131,7 +131,7 @@
                     </div>
 
 
-                    <div class="{{planDetail && planDetail.report.reportType == '2' ? 'pl-5 pr-0' : 'pl-5 pr-5'}}" *ngIf="planId && isShowTarget">
+                    <div class="{{planDetail && planDetail.report.reportType == '2' ? 'pl-5 pr-0' : 'pl-5 pr-5'}}" *ngIf="planId">
                         <div class="row mb-3">
                             <p-treeTable [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
                                 selectionMode="checkbox" [(selection)]="treeService.selectedNode"
@@ -217,4 +217,4 @@
 
 <app-target-create-modal #targetCreateModal></app-target-create-modal>
 <app-planning-select-modal #PlanningSelectModal></app-planning-select-modal>
-<app-planning-forecast #PlanningForecastModal></app-planning-forecast>
+<app-planning-forecast-modal #PlanningForecastModal></app-planning-forecast-modal>

@@ -82,6 +82,9 @@ export class InfoGeneralComponent implements OnInit {
     this.getDocumentID(this.selectedDocumentId);
     this.getListDocStep();
   }
+  suscribe(){
+    this.getListDocStep();
+  }
   // get dateFinish() {
   //   return this.actionFormGroup.get('dateFinish');
   // }
@@ -121,12 +124,10 @@ export class InfoGeneralComponent implements OnInit {
           this.documentDetail = result.data;
           this.admstrProcedSectorId = this.documentDetail.admstrProced.admstrProcedSectorId;
           this.admstrProced = this.documentDetail.admstrProced.id;
-          // console.log(result);
           // if (this.documentDetail.currProcStep) {
           //   this.currentStep = this.documentDetail.currProcStep.name;
           // }
 
-          // console.log(this.documentDetail)
           this.actionFormGroup.setValue({
             "receiptNumber": this.documentDetail.receiptNumber ? this.documentDetail.receiptNumber : "",
             "fullName": this.documentDetail.applicantName ? this.documentDetail.applicantName : "",
@@ -162,13 +163,11 @@ export class InfoGeneralComponent implements OnInit {
   //       if (result.code == 0) {
 
   //         // this.listBaseStepCode = result.data;
-  //         // console.log(result);
 
   //         for (let step of result.data) {
   //           if (step.name === this.currentStep) this.indexStep = step.seqNum;
   //         }
   //         this.listBaseStepCode = result.data.filter(item => item.seqNum <= this.indexStep);
-  //         console.log(this.listBaseStepCode);
 
   //       } else {
   //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -186,9 +185,7 @@ export class InfoGeneralComponent implements OnInit {
       this.documentService.getDocsStepByID(this.selectedDocumentId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // debugger 
           this.listStepDocLog =result.data;
-          // console.log(result.data);
 
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

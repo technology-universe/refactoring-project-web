@@ -8,10 +8,11 @@ import { TreeNode } from 'primeng/api';
 import { PlanningForecastRoutingModule } from './planning-forecast-routing.module';
 import { PlanningForecastComponent } from './planning-forecast.component';
 import { CreateComponent } from './create/create.component';
+import { PlanningForecastModalComponent } from './planning-forecast-modal/planning-forecast-modal.component';
 
 
 @NgModule({
-  declarations: [PlanningForecastComponent, CreateComponent],
+  declarations: [PlanningForecastComponent, CreateComponent, PlanningForecastModalComponent],
   imports: [
     CommonModule,
     PlanningForecastRoutingModule,

@@ -40,6 +40,7 @@ import { MapLib } from '@app/core/lib/map';
 export class MapService {
   token: string = "";
   mainApiUrl = environment.MAIN_API_URL;
+  ditagisApiUrl = environment.ARCGIS_SXD_URL;
 
   map?: Map;
   mapView?: MapView;
@@ -461,6 +462,17 @@ export class MapService {
     public initDistrictBasemapImage(){
       let basemapImage = new MapImageLayer({
         url: MapDefaultConfig.arcgisServerSettings.administrativeUrl + "/district/MapServer"
+      });
+      this.map.add(basemapImage); 
+      return basemapImage;
+    }
+
+    public initQHPKSDDBasemapImage(token: string){
+      let basemapImage = new MapImageLayer({
+        url: MapDefaultConfig.basemapSettings.QHPK_SDD,
+        customParameters: {
+          "token": token
+        }
       });
       this.map.add(basemapImage); 
       return basemapImage;
@@ -1368,5 +1380,15 @@ export class MapService {
 
       return this.http.get(url, {headers: headers});
     }
+  //#endregion
+  //#region Ditagis Basemap
+  public loginToGetToken(){
+    const url = this.ditagisApiUrl.concat("/auth/login");
+    const data = {
+      username: MapDefaultConfig.basemapSettings.username,
+      password: MapDefaultConfig.basemapSettings.password
+    }
+    return this.http.post(url, data);
+  }
   //#endregion
 }

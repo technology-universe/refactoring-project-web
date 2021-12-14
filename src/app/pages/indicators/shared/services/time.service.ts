@@ -37,8 +37,19 @@ export class TimeService {
           return this.http.get(url, {headers: headers});
     }
 
-    search(sortBy: string, sortOrder: string, searchKey: string) {
-        
+    search(sortBy: string, sortOrder: string, searchKey: string,type: string, year: string, month: string) {
+        const url = this.apiUrl.concat(Constant.INDICATOR_TIME_SEARCH).replace("{sortBy}", sortBy)
+                                                        .replace("{sortOrder}", sortOrder)
+                                                        .replace("{searchKey}", searchKey)
+                                                        .replace("{type}", type)
+                                                        .replace("{year}", year)
+                                                        .replace("{month}", month)
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+    
+        return this.http.get(url, {headers: headers})
     }
 
     create(data: any) {

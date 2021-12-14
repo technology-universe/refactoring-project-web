@@ -33,11 +33,11 @@
                         </div>
                         <div class="row mb-3">
                             <label for="name"
-                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-promulgate-agency-code'
+                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-promulgate-agency-name'
                                 | translate}}<required-notify></required-notify></label>
                             <div class="col-lg-8 col-md-7">
                                 <input type="text" class="form-control form-control-lg" id="name" formControlName="name"
-                                    placeholder="{{'category-promulgate-agency-code' | translate}}">
+                                    placeholder="{{'category-promulgate-agency-name' | translate}}">
                                 <div *ngIf="actionFormGroupControl.name.invalid && (actionFormGroupControl.name.dirty || actionFormGroupControl.name.touched)"
                                     class="error-status">
                                     <div *ngIf="actionFormGroupControl.name.errors.required">

@@ -8,6 +8,7 @@ import { CreateComponent } from './create/create.component';
 const routes: Routes = [
     { path: '', canActivate: [AuthGuard], component: PlanningForecastComponent },
     { path: 'create', canActivate: [AuthGuard], component: CreateComponent },
+    { path: 'update/:id', canActivate: [AuthGuard], component: CreateComponent },
   ];
   
   @NgModule({

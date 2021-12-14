@@ -83,7 +83,6 @@ export class DocAssignComponent implements OnInit {
   //#endregion
 
   onCheckAll() {
-    // debugger
     if (this.isCheckAll) {
       this.selectDoc = []
       for (let doc of this.listDocs) {
@@ -101,20 +100,17 @@ export class DocAssignComponent implements OnInit {
       let id = userDetail.id;
       this.userId = id;
       this.stepCode = this.stepCode + `&assigneeId=${this.userId}`;
-      // console.log(userDetail);
       this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
     } else {
     }
   }
   checkBox(data: AdmstrDocModel) {
-    // debugger
     if (this.isCheckAll) return this.isCheckAll;
     else {
       return Basic.isArrayIncludesObject(this.selectDoc, data);
     }
   }
   onCheck(data: AdmstrDocModel, $event: boolean) {
-    // debugger
     if ($event) {
       this.selectDoc = Basic.pushData(this.selectDoc, data.id);
     } else {
@@ -129,12 +125,10 @@ export class DocAssignComponent implements OnInit {
   //     this.bpService.listBaseSteps("").subscribe(rs => {
   //       let result = rs as ApiReturnModel;
   //       if (result.code == 0) {
-  //         console.log(result.data)
 
   //         for (let step of result.data) {
   //           if (step.code === this.baseStepCode) this.currentBaseStep = step;
   //         }
-  //         console.log(this.currentBaseStep)
   //       } else {
   //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
   //       }
@@ -152,7 +146,6 @@ export class DocAssignComponent implements OnInit {
   //       let result = rs as ApiReturnModel;
   //       if (result.code == 0) {
   //         this.layerFields = result.data as LayerFieldsModel[];
-  //         // console.log(this.layerFields)
   //       } else {
   //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
   //       }
@@ -187,7 +180,6 @@ export class DocAssignComponent implements OnInit {
 
   loadData(page: number, searchKey: string, pageSize: number, currBaseStepCode: string) {
     this.isShowLoading = true;
-    // debugger
     try {
       this.docAssignServie.listPagingAdmstrDocsByBaseStep(page, searchKey, pageSize, currBaseStepCode).subscribe(rs => {
         this.isShowLoading = false;
@@ -195,11 +187,9 @@ export class DocAssignComponent implements OnInit {
         if (result.code == 0) {
           // as ListPagingModel
           let data = result.data ;
-          // console.log(result.data.content[0].document.receiptNumber);
           this.changeUrl();
           // as AdmstrDocModel[];
           if (data.content) this._listDocs = data.content 
-          // console.log(data.content)
           this.totalDocs = data.totalElements;
           // this.getData();
 
@@ -312,7 +302,7 @@ export class DocAssignComponent implements OnInit {
   //   this.ModalAssign.open(type);
   // }
   detail(id) {
-    this.routerService.navigate(['major-handling/doc-assign/detail', id], { queryParams: {} });
+    this.routerService.navigate(['major-handling/doc-assign', id ,'general-information',''], { queryParams: {} });
   }
   unassigned() {
     this.page = 1;
@@ -339,16 +329,13 @@ export class DocAssignComponent implements OnInit {
   //   let arr = url.split('?');
 
   //   this.baseStepCode = arr[0].toUpperCase();
-  //   console.log(this.baseStepCode)
   // }
   getListBaseStep() {
     try {
       this.bpService.listBaseSteps("").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result)
           for (let step of result.data) {
-            // debugger
             if (step.code === this.baseStepCode) {
               this.url = `&currProcStepId=${step.id}`;
             }

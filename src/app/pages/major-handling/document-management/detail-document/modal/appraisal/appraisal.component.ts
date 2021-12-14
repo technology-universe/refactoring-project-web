@@ -48,7 +48,6 @@ export class AppraisalComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.resultAppraisal = result.data;
-          // console.log(result);
           // this.toast.success(result.message);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -66,12 +65,9 @@ export class AppraisalComponent implements OnInit {
   }
 
   onChangeResult(e) {
-    // console.log(e)
     this.selectResultAppraisal = e.target.value;
-    console.log(this.selectResultAppraisal)
   }
   onModelChangeForm(e) {
-    // debugger
     let pattern = new RegExp(/^[0-9a-zA-Z_ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂẾưăạảấầẩẫậắằẳẵặẹẻẽềềểếỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵýỷỹ&\s;,.\/\-_'\()]+$/);
     if (e != "") {
       let valid = pattern.test(e);
@@ -82,7 +78,6 @@ export class AppraisalComponent implements OnInit {
     }
   }
   clickLink() {
-    debugger
     let pattern = new RegExp(/^[0-9a-zA-Z_ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂẾưăạảấầẩẫậắằẳẵặẹẻẽềềểếỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵýỷỹ&\s;,.\/\-_'\()]+$/);
     if (this.content != "") {
       let valid = pattern.test(this.content);
@@ -103,7 +98,6 @@ export class AppraisalComponent implements OnInit {
   }
 
   open(data: admstrProcedCriteria) {
-    // debugger
     if (data.mapDoc != null) {
       this.content = data.mapDoc.note;
       this.selectResultAppraisal = data.mapDoc.result.code;
@@ -116,7 +110,6 @@ export class AppraisalComponent implements OnInit {
       this.selectResultAppraisal = "";
       this.cri = data.criteria;
     }
-    // console.log(data)
 
 
 

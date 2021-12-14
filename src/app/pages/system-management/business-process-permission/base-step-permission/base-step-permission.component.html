@@ -6,7 +6,7 @@
                 <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
             </div> 
             <div class="content" *ngIf="selectedUser.id">
-                <p><span>{{'user-permission_user' | translate}}:</span> {{selectedUser.firstName}} {{selectedUser.lastName}}</p>
+                <p><span>{{'user-permission_user' | translate}}:</span>{{selectedUser.lastName}} {{selectedUser.firstName}}</p>
                 <p><span>{{'user-organization' | translate}}:</span> {{selectedUser.department ? selectedUser.department.name : 'global_no-infor'  | translate}}</p>
                 <p><span>{{'user-position' | translate}}:</span>  {{selectedUser.position ? selectedUser.position.name : 'global_no-infor'  | translate}}</p>
                 <p><span>{{'user-role' | translate}}:</span> 

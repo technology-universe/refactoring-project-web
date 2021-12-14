@@ -89,7 +89,6 @@ export class TabsChartComponent implements OnInit {
   @Input()
   get data(): any { return this._data; }
   set data(data: any) {
-    // debugger
     if (data != null) {
       this.cri = data.dataStatistic.structure.criteria;
       this.location = data.dataStatistic.structure.districts;
@@ -97,7 +96,7 @@ export class TabsChartComponent implements OnInit {
       this.time = data.dataStatistic.structure.times;
       this.objectClass = data.dataStatistic.structure.objClass.name
       this.typeLocation = '';
-      this.title = '';
+      this.title = data.title;
       this.titleStatictis = [];
       this.barChartData = [];
       this.barChartLabels = [];
@@ -151,8 +150,7 @@ export class TabsChartComponent implements OnInit {
         this.getBarChartLabel();
         this.loadChartData1();
       }
-      this.generateTitle();
-      // debugger
+      // this.generateTitle();
 
     }
     if (data == null) {
@@ -243,69 +241,69 @@ export class TabsChartComponent implements OnInit {
     // })
 
   }
-  generateTitle() {
-    this.title = "Thống kê số lượng";
-    if (this.cri != null) {
-      let cri = this.cri.name;
-      this.title = this.title + ' theo ' + cri.toLowerCase();
-      this.checkTitleClass();
-    }
-    else { this.checkTitleClass(); }
-  }
-  checkTitleClass() {
-    this.title = this.title + ' của ' + this.objectClass;
-    this.checkTitleArea();
-  }
-  checkTitleArea() {
-    if (this.typeLocation == 'district') {
-      this.title = this.title + ' thuộc địa bàn tỉnh Bình Dương';
-      this.checkTitleTime();
-    }
-    if (this.typeLocation == 'ward') {
-      let Ward = this.location[0].wards;
-      if (this.location.length == 1) {
-        if (Ward.length == 1) {
-          this.title = this.title + ' thuộc ' + Ward[0].name + ' ' + this.location[0].name;
-          this.checkTitleTime();
-        }
-        else {
-          this.title = this.title + ' thuộc ' + this.location[0].name;
-          this.checkTitleTime();
-        }
-      }
-    }
-    if (this.typeLocation == '') {
-      this.checkTitleTime();
-    }
-  }
-  checkTitleTime() {
+  // generateTitle() {
+  //   this.title = "Thống kê số lượng";
+  //   if (this.cri != null) {
+  //     let cri = this.cri.name;
+  //     this.title = this.title + ' theo ' + cri.toLowerCase();
+  //     this.checkTitleClass();
+  //   }
+  //   else { this.checkTitleClass(); }
+  // }
+  // checkTitleClass() {
+  //   this.title = this.title + ' của ' + this.objectClass;
+  //   this.checkTitleArea();
+  // }
+  // checkTitleArea() {
+  //   if (this.typeLocation == 'district') {
+  //     this.title = this.title + ' thuộc địa bàn tỉnh Bình Dương';
+  //     this.checkTitleTime();
+  //   }
+  //   if (this.typeLocation == 'ward') {
+  //     let Ward = this.location[0].wards;
+  //     if (this.location.length == 1) {
+  //       if (Ward.length == 1) {
+  //         this.title = this.title + ' thuộc ' + Ward[0].name + ' ' + this.location[0].name;
+  //         this.checkTitleTime();
+  //       }
+  //       else {
+  //         this.title = this.title + ' thuộc ' + this.location[0].name;
+  //         this.checkTitleTime();
+  //       }
+  //     }
+  //   }
+  //   if (this.typeLocation == '') {
+  //     this.checkTitleTime();
+  //   }
+  // }
+  // checkTitleTime() {
 
-    if (this.time != null) {
-      let time = this.time[0].name;
-      if (this.time.length == 1) {
-        this.title = this.title + ' ' + this.time[0].name.toLowerCase();
+  //   if (this.time != null) {
+  //     let time = this.time[0].name;
+  //     if (this.time.length == 1) {
+  //       this.title = this.title + ' ' + this.time[0].name.toLowerCase();
 
-      }
-      else {
-        if (time.includes('Năm')) {
-          this.title = this.title + ' tất cả các năm.';
-        }
-        if (time.includes('Tháng')) {
-          let index = time.indexOf("/");
-          let length = time.length;
-          let year = time.slice(index + 1, length)
-          this.title = this.title + ' tất cả các tháng năm ' + year;
-        }
-        if (time.includes('Quý')) {
-          let index = time.indexOf("/");
-          let length = time.length;
-          let year = time.slice(index + 1, length)
-          this.title = this.title + ' tất cả các quý năm ' + year;
-        }
-      }
-    }
+  //     }
+  //     else {
+  //       if (time.includes('Năm')) {
+  //         this.title = this.title + ' tất cả các năm.';
+  //       }
+  //       if (time.includes('Tháng')) {
+  //         let index = time.indexOf("/");
+  //         let length = time.length;
+  //         let year = time.slice(index + 1, length)
+  //         this.title = this.title + ' tất cả các tháng năm ' + year;
+  //       }
+  //       if (time.includes('Quý')) {
+  //         let index = time.indexOf("/");
+  //         let length = time.length;
+  //         let year = time.slice(index + 1, length)
+  //         this.title = this.title + ' tất cả các quý năm ' + year;
+  //       }
+  //     }
+  //   }
 
-  }
+  // }
   getBarChartLabel() {
     if (this.location == null && this.time != null) {
       for (let i = 0; i < this.time.length; i++) {
@@ -340,7 +338,6 @@ export class TabsChartComponent implements OnInit {
     }
   }
   loadDataChart(index) {
-    // debugger
     var countCri = this.cri.values.length;
 
     let dataTableGenerate = [];
@@ -618,6 +615,18 @@ export class TabsChartComponent implements OnInit {
         },
         animation: {
           duration: 100
+        },
+        plugins: {
+          labels: [
+            {
+              render: 'value',
+              // position: 'outside',
+              fontColor: '#black',
+              precision: 2,
+              textMargin: 4,
+              fontStyle: 'bold',
+            }],
+
         }
       },
       data: {
@@ -819,7 +828,6 @@ export class TabsChartComponent implements OnInit {
       worksheet.addImage(logo, currentCell);
       // cellEnd = currentCell;  
     }
-    // console.log(cellEnd)
     // worksheet.getCell(`B${currentCellRows + 2}`).value = "Phụ trách bộ phận";
     // worksheet.getCell(`B${currentCellRows + 2}`).font = {name: 'Times New Roman', family: 4, size: 12, bold: true };
     // worksheet.getCell(`B${currentCellRows + 2}`).alignment = { horizontal: 'center', wrapText: true };

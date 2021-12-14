@@ -97,6 +97,18 @@ export class ValueTargetService {
         const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_GETTARGETLIST).replace('{planId}', planId).replace('{timeId}', timeId);
         return this.http.get(url, { headers: headers });
     }
+
+    getTargetListFromTo(planId: string, fromTimeId: string, toTimeId: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_GETTARGETLIST_FROMTO).replace('{planId}', planId)
+                                                                                    .replace('{fromTimeId}', fromTimeId)
+                                                                                    .replace('{toTimeId}', toTimeId);
+        return this.http.get(url, { headers: headers });
+    }
     
     exportReport(planId: string, timeId: string) {
         const headers = new HttpHeaders({
@@ -108,6 +120,16 @@ export class ValueTargetService {
         return this.http.get(url, { headers: headers, responseType: 'blob' });
     }
 
+    exportReportFromTo(planId: string, fromTimeId: string, toTimeId: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_EXPORTREPORT_FROMTO).replace('{planId}', planId).replace('{fromTimeId}', fromTimeId).replace('{toTimeId}', toTimeId);
+        return this.http.get(url, { headers: headers, responseType: 'blob' });
+    }
+
     exportReportFull(planId: string, timeId: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
@@ -115,6 +137,16 @@ export class ValueTargetService {
         });
 
         const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_EXPORTREPORTFULL).replace('{planId}', planId).replace('{timeId}', timeId);
+        return this.http.get(url, { headers: headers, responseType: 'blob' });
+    }
+
+    exportReportFullFromTo(planId: string, fromTimeId: string, toTimeId: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_EXPORTREPORTFULL_FROMTO).replace('{planId}', planId).replace('{fromTimeId}', fromTimeId).replace('{toTimeId}', toTimeId);
         return this.http.get(url, { headers: headers, responseType: 'blob' });
     }
 
