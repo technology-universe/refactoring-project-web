@@ -506,6 +506,7 @@ export class MainComponent implements AfterViewInit {
   onActionEditor($event){
     if ($event.type == "submit") {
       this.addingFeatureData = $event.data;
+      this.addingFeatureDistWard = $event.distWard;
       this.openPopupCreateFeature(this.selectedLayerToEditor);
     }
     if ($event.type == "refresh") {
