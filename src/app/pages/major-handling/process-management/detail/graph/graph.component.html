@@ -1,9 +1,8 @@
 <!-- <ngx-graph class="chart-container" [links]="hierarchialGraph.links" [nodes]="hierarchialGraph.nodes" [legend]="true"
   [curve]="curve" [draggingEnabled]=false [panningEnabled]=false [enableZoom]=false [showMiniMap]=false> -->
 <perfect-scrollbar [config]="scrollbarConfig" class="scroll">
-  <div style="width: 200%; height:70%; padding-top: 20px;" >
-    <ngx-graph class="chart-container" [links]="hierarchialGraph.links" [nodes]="hierarchialGraph.nodes" [legend]="true"
-      [curve]="curve" [draggingEnabled]="false" [enableZoom]=false [view]="undefined" >
+  <div style="width: 200%; height:400px; padding-top: 20px;" >
+    <ngx-graph class="chart-container" [links]="hierarchialGraph.links" [nodes]="hierarchialGraph.nodes" [legend]="true" [draggingEnabled]=false [panningEnabled]=true [enableZoom]=false [showMiniMap]=false [view]="undefined" [curve]="curve"  [autoCenter]="true" >
       <ng-template #defsTemplate>
         <svg:marker id="arrow" viewBox="0 -5 10 10" refX="8" refY="0" markerWidth="4" markerHeight="4" orient="auto">
           <svg:path d="M0,-5L10,0L0,5" class="arrow-head" />
