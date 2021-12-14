@@ -64,8 +64,8 @@
 
                             <div class="col-lg-1 col-md-1"></div>
 
-                            <ng-container *ngIf="type == '1'">
                             <!-- Forecast -->
+                            <!-- <ng-container *ngIf="type == '1'">
                             <label for="growthRate" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2">Dự báo:</label>
                             <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="text" class="form-control" id="forecast" formControlName="forecast"></div>
                             <div class="col-lg-2 col-md-2">
@@ -85,15 +85,16 @@
                                     </tr>
                                 </table>
                             </div>
-                            </ng-container>
+                            </ng-container> -->
                         </div>
 
                         <div *ngIf="type == '2'" class="row">
                             <label for="year" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">{{'indicator-plan-year' | translate}}: <span style="color: red;">*</span></label>
                             <div class="col-lg-3 col-md-3">
-                                <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" formControlName="year">
+                                <!-- <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" formControlName="year">
                                     <option *ngFor="let year of years" [value]="year.year">{{year.year}}</option>
-                                </select>
+                                </select> -->
+                                <input type="number" OnlyNumber="true" class="form-control" formControlName="year">
                             </div>
 
                             <ng-container *ngIf="showOrigin">
@@ -101,9 +102,10 @@
 
                             <label for="origin" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2">{{'indicator-plan-origin' | translate}}: <span style="color: red;">*</span></label>
                             <div class="col-lg-3 col-md-3">
-                                <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" formControlName="origin">
+                                <!-- <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" formControlName="origin">
                                     <option *ngFor="let origin of origins" [value]="origin.origin">{{origin.origin}}</option>
-                                </select>
+                                </select> -->
+                                <input type="number" OnlyNumber="true" class="form-control" formControlName="origin">
                             </div>
                             </ng-container>
                         </div>
@@ -111,14 +113,14 @@
                         <div *ngIf="type == '1'" class="row">
                             <label for="year" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Giai đoạn từ năm: <span style="color: red;">*</span></label>
                             <div class="col-lg-3 col-md-3">
-                                <input type="text" OnlyNumber="true" class="form-control" formControlName="fromYear">
+                                <input type="number" OnlyNumber="true" class="form-control" formControlName="fromYear">
                             </div>
 
                             <div class="col-lg-1 col-md-1"></div>
 
                             <label for="origin" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2">Đến năm: <span style="color: red;">*</span></label>
                             <div class="col-lg-3 col-md-3">
-                                <input type="text" OnlyNumber="true" class="form-control" formControlName="toYear">
+                                <input type="number" OnlyNumber="true" class="form-control" formControlName="toYear">
                             </div>
                         </div>
 
@@ -133,7 +135,7 @@
                             </div>
 
                             <div class="row">
-                                <label for="year" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Đơn vị tính:</label>
+                                <label class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Đơn vị tính:</label>
                                 <div class="col-lg-3 col-md-3">
                                     <select class="form-control custom-select" formControlName="forecastUnitId" style="padding-left: 0.75rem !important;">
                                         <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
@@ -142,12 +144,12 @@
                             </div>
 
                             <div class="row">
-                                <label for="year" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Dự báo Quý 1:</label>
+                                <label class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Dự báo Quý 1:</label>
                                 <div class="col-lg-1 col-md-1">
                                     <input OnlyNumber="true" type="text" class="form-control" formControlName="q1">
                                 </div>
 
-                                <label for="year" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2 text-right" style="padding-right: 0.75rem !important">Quý 2:</label>
+                                <label class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2 text-right" style="padding-right: 0.75rem !important">Quý 2:</label>
                                 <div class="col-lg-1 col-md-1">
                                     <input OnlyNumber="true" type="text" class="form-control" formControlName="q2">
                                 </div>
@@ -155,19 +157,19 @@
 
 
                             <div class="row">
-                                <label for="year" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Dự báo Quý 3:</label>
+                                <label class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Dự báo Quý 3:</label>
                                 <div class="col-lg-1 col-md-1">
                                     <input OnlyNumber="true" type="text" class="form-control" formControlName="q3">
                                 </div>
 
-                                <label for="year" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2 text-right" style="padding-right: 0.75rem !important">Quý 4:</label>
+                                <label class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2 text-right" style="padding-right: 0.75rem !important">Quý 4:</label>
                                 <div class="col-lg-1 col-md-1">
                                     <input OnlyNumber="true" type="text" class="form-control" formControlName="q4">
                                 </div>
                             </div>
 
                             <div class="row">
-                                <label for="year" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Nhật ký:</label>
+                                <label class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Nhật ký:</label>
                                 <div class="col-lg-3 col-md-3">
                                     <button type="button" style="height: 33px; margin: 0px; margin-left: 3px;" class="btn btn-primary" (click)="openForecastModal()"><span class="mdi mdi-history"></span></button>
                                 </div>

@@ -49,6 +49,9 @@ export class SubCriteriaListComponent implements OnInit {
   }
 
   subscribeOnChangeCriteria(data: CriteriaEvent){
+    if (data == null) {
+      this.listCriteriaChildren = []
+    }
     this.parentCriteria = data;
     if (this.parentCriteria) this.loadData(this.parentCriteria, this.searchKey)
   }

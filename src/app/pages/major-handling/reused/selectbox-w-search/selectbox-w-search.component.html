@@ -12,8 +12,8 @@
             <div *ngFor="let item of showingData">
                 <div ngbDropdownItem class="row ml-2 mr-2 dropdown-items" (click)="selectedRow(item)">
                     <div class="item" >
-                        <div class="col-12 text-overflow title" title="{{item?.firstName}} {{item?.lastName}}">
-                            {{item?.firstName}} {{item?.lastName}}
+                        <div class="col-12 text-overflow title" title="{{item?.lastName}} {{item?.firstName}} ">
+                            {{item?.lastName}} {{item?.firstName}} 
                         </div>
                         <div class="subtitle">
                             <p title="{{item?.sub1}}">{{item?.sub1 | limit35}}</p>

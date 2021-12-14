@@ -17,7 +17,7 @@
     </div>
     <div class="card full-height">
         <div class="card-header text-center mt-2">
-            <h3 class="page-title text-uppercase">
+            <h3 class="page-title text-uppercase font-weight-bold">
                 {{'schedule-work_by_shift' | translate}}
             </h3>
         </div>
@@ -46,7 +46,7 @@
                                             <input type="checkbox" class="form-group form-check-input" (change)="updatingEvent()" [(ngModel)]="data.shiftM.active" title="{{'schedule-on_off_shift' | translate}}">
                                         </td>
                                         <td class="center-row">
-                                            <input type="time" [disabled]="data.shiftM.active == 0" (change)="updatingEvent()" [(ngModel)]="data.shiftM.startTime"/>
+                                            <input type="time" step="1" [disabled]="data.shiftM.active == 0" (change)="updatingEvent()" [(ngModel)]="data.shiftM.startTime"/>
                                         </td>
                                     </ng-container>
                                 </tr>
@@ -55,7 +55,7 @@
                                         <span>{{'global-to' | translate}}</span>
                                     </td>
                                     <td *ngFor="let data of allData" class="center-row">
-                                        <input type="time" [disabled]="data.shiftM.active == 0" (change)="updatingEvent()" [(ngModel)]="data.shiftM.endTime"/>
+                                        <input type="time" step="1" [disabled]="data.shiftM.active == 0" (change)="updatingEvent()" [(ngModel)]="data.shiftM.endTime"/>
                                     </td>
                                 </tr>
                                 <tr>
@@ -70,7 +70,7 @@
                                             <input type="checkbox" title="{{'schedule-on_off_shift' | translate}}" class="form-group form-check-input" (change)="updatingEvent()" [(ngModel)]="data.shiftA.active">
                                         </td>
                                         <td class="center-row">
-                                            <input type="time" [disabled]="data.shiftA.active == 0" (change)="updatingEvent()" [(ngModel)]="data.shiftA.startTime"/>
+                                            <input type="time" step="1" [disabled]="data.shiftA.active == 0" (change)="updatingEvent()" [(ngModel)]="data.shiftA.startTime"/>
                                         </td>
                                     </ng-container>
                                 </tr>
@@ -79,7 +79,7 @@
                                         <span>{{'global-to' | translate}}</span>
                                     </td>
                                     <td *ngFor="let data of allData" class="center-row">
-                                        <input type="time" [disabled]="data.shiftA.active == 0" (change)="updatingEvent()" [(ngModel)]="data.shiftA.endTime"/>
+                                        <input type="time" step="1" [disabled]="data.shiftA.active == 0" (change)="updatingEvent()" [(ngModel)]="data.shiftA.endTime"/>
                                     </td>
                                 </tr>
                                 <tr>
@@ -94,7 +94,7 @@
                                             <input type="checkbox" title="{{'schedule-on_off_shift' | translate}}" class="form-group form-check-input" (change)="updatingEvent()" [(ngModel)]="data.shiftE.active">
                                         </td>
                                         <td class="center-row">
-                                            <input type="time" [disabled]="data.shiftE.active == 0" (change)="updatingEvent()" [(ngModel)]="data.shiftE.startTime"/>
+                                            <input type="time" step="1" [disabled]="data.shiftE.active == 0" (change)="updatingEvent()" [(ngModel)]="data.shiftE.startTime"/>
                                         </td>
                                     </ng-container>
                                 </tr>
@@ -103,7 +103,7 @@
                                         <span>{{'global-to' | translate}}</span>
                                     </td>
                                     <td *ngFor="let data of allData" class="center-row">
-                                        <input type="time" [disabled]="data.shiftE.active == 0" (change)="updatingEvent()" [(ngModel)]="data.shiftE.endTime"/>
+                                        <input type="time" step="1" [disabled]="data.shiftE.active == 0" (change)="updatingEvent()" [(ngModel)]="data.shiftE.endTime"/>
                                     </td>
                                 </tr>
                             </tbody>

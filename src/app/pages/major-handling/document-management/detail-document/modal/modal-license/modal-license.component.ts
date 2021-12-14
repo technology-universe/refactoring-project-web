@@ -153,7 +153,6 @@ export class ModalLicenseComponent implements OnInit {
   }
 
   onFileSelected($event) {
-    // debugger
     // if($event){
     //   const reader = new FileReader();
     //   reader.readAsDataURL($event);

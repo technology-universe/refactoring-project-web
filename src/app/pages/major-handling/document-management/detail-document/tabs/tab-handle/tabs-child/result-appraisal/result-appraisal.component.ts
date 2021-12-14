@@ -43,6 +43,8 @@ export class ResultAppraisalComponent implements OnInit {
   createContent: string = "popup-editor-sync_enterprise_DPI_confirm_input";
   updateContent: string = "popup-editor-sync_enterprise_DPI_confirm";
   enterpriseDpiData: EnterpriseDpiModel = new EnterpriseDpiModel;
+  notBussinessCode: string;
+  hidenAll: boolean = true;
 
   _returnData: any;
   _basicInforData: object;
@@ -89,7 +91,6 @@ export class ResultAppraisalComponent implements OnInit {
   ngOnInit(): void {
     this.documentService.admstrProcedSectorObservable.subscribe(res => {
       if (res != null) {
-        // debugger
         this.title = res.admstrProced.name;
         this.layerCode = res.admstrProced.objClassCodeITD;
         this.layerSubCode = res.admstrProced.objClassSubCodeITD;
@@ -167,12 +168,6 @@ export class ResultAppraisalComponent implements OnInit {
       this.editedLatitude = this._data.shape.coordinates[1];
       this.editedLongitude = this._data.shape.coordinates[0];
       this.coord = [this.editedLongitude, this.editedLatitude]
-      // if (this._data.shape.type == "Point"){
-      //   this.mapService.dragPoint(this._data.shape, this.selectedLayer.iconUrl ,(e) => {
-      //     this.editedLongitude = e[0];
-      //     this.editedLatitude = e[1];
-      //   });
-      // }
     }
     this.linkTable = [];
     if (Basic.checkValidJSONString(this.selectedLayer.extra)) {
@@ -207,6 +202,10 @@ export class ResultAppraisalComponent implements OnInit {
             // this._editdata = false;
             if (this.businessCode) {
               this.getdataObj(this.layerEditor);
+            }
+            else {
+              this.hidenAll = true;
+              this.notBussinessCode = this.translate.instant("document-result-appraisal-not-business-code")
             }
           }
           if (this.actType == 'LIC_NEW' && !this.businessCode) {
@@ -573,7 +572,6 @@ export class ResultAppraisalComponent implements OnInit {
   }
   // sync data
   syncDataFromEnterpriseDPI() {
-    // debugger
     let code = this._basicInforData["Code"].value;
     if (this._isCreateNew && !code) {
       this._confirmInputSync.open("");

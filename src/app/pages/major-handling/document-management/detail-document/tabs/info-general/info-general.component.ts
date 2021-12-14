@@ -186,7 +186,7 @@ export class InfoGeneralComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listStepDocLog =result.data;
-
+          console.log(this.listStepDocLog)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

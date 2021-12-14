@@ -155,7 +155,6 @@ export class ListComponent implements OnInit {
   }
 
   onModelChangeForm(event) {
-    // debugger
     let a = event;
     let sear = a.trim().toLowerCase();
 

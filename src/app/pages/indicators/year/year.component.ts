@@ -47,11 +47,8 @@ export class YearComponent implements OnInit {
 		, private originService: OriginService
 		, private timeService: TimeService
 
-		, private location: Location
-		, private router: Router
-		, public toast: ToastrService
-		, private routerService: Router
-		, public translate: TranslateService) { }
+		, private toast: ToastrService
+		, private translate: TranslateService) { }
 
 	ngOnInit(): void {
 		this.loadData();

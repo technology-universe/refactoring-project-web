@@ -26,7 +26,6 @@ export class ViewSampleComponent implements OnInit {
   srcUrl: any;
   isCreateModal: boolean = true;
   actionType: string;
-
   permissionObjId: string;
 
   constructor(public toast: ToastrService, public translate: TranslateService,
@@ -57,7 +56,6 @@ export class ViewSampleComponent implements OnInit {
     this.title = name;
     this.srcUrl = this.reported.getSampleByID(code);
     this.isLoading=true;
-
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,

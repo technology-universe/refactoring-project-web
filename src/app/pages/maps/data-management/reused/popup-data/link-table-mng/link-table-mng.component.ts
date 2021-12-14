@@ -81,6 +81,7 @@ export class LinkTableMngComponent implements OnInit {
     this.childLayer = new LayerListModel;
     this.childFields = [];
     this.parentData = null;
+    this.showingData = [];
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title', 
       centered: this.centerPage,
@@ -96,6 +97,7 @@ export class LinkTableMngComponent implements OnInit {
     this.childData = data;
     this.loadData(this.childData.code, this.parentData.code);
     this.getCurrentObjClass(this.childData.code, this.childData.subCode);
+    this.getLayerFields(this.childData.code, this.childData.subCode);
   }
 
   private getDismissReason(reason: any): string {
@@ -167,9 +169,7 @@ export class LinkTableMngComponent implements OnInit {
         let result = rs as ApiReturnModel;
         this.isShowLoading = false;
         if (result.code == 0) {
-          this.showingData = result.data;
-          console.log(this.showingData)
-          this.getLayerFields(this.childData.code, this.childData.subCode);
+          this.showingData = result.data;          
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

@@ -136,7 +136,6 @@ export class CreateDcComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.childFields = result.data as LayerFieldsModel[];
-          console.log(this.childFields)
           this.openModal();
           this.filterNotInputFields();
         } else {

@@ -66,7 +66,7 @@ export class SelectboxWSearchForDocComponent implements OnInit {
   }
 
   selectedRow(data: Assignee) {
-    this.title = data.firstName + ' ' + data.lastName;
+    this.title = data.lastName + ' ' + data.firstName  ;
     this.onSelect.emit({
       id: data.id,
       data: data
@@ -82,7 +82,7 @@ export class SelectboxWSearchForDocComponent implements OnInit {
   searchData(key: string) {
     this.showingData = [];
     for (let item of this.dataBox) {
-      let name = item?.firstName + ' ' + item?.lastName as string;
+      let name =  item?.lastName + ' ' + item?.firstName  as string;
       if (name.toLowerCase().includes(key.toLowerCase())) this.showingData.push(item);
     }
   }
