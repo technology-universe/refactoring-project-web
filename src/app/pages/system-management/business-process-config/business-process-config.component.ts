@@ -29,7 +29,6 @@ export class BusinessProcessConfigComponent implements OnInit {
   onSelectionDataToConfig(data: SelectionModel) {
     this.selectedAdmstrProced = data.admstrProced;
     this.selectedAdmstrProcedSector = data.admstrProcedSector;
-    // this._configProcStepComponent.subcribeOnSelectedToProcess(data);
   }
 
   changeTab($event) {
@@ -38,7 +37,7 @@ export class BusinessProcessConfigComponent implements OnInit {
       admstrProced: this.selectedAdmstrProced,
       admstrProcedSector: this.selectedAdmstrProcedSector
     } as SelectionModel;
-    if (this.active === "config") if (this._configProcStepComponent) this._configProcStepComponent.subcribeOnSelectedToProcess(data);
-    // this.onSelectionDataToConfig(data);
+    // if (this.active === "config") if (this._configProcStepComponent) this._configProcStepComponent.subcribeOnSelectedToProcess(data);
+    this.onSelectionDataToConfig(data);
   }
 }
