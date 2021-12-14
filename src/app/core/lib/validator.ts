@@ -293,7 +293,7 @@ export class Validator{
 
   public static FloatValidator: ValidatorFn = (control: AbstractControl) => {
     let char = control.value;
-    let pattern = new RegExp(/^[0-9]*[.]?[0-9]+$/);
+    let pattern = new RegExp(/^[0-9]*[.]?[0-9]+$/);///^[+-]?\d+(\.\d+)?$/
     let valid =  pattern.test(char);
     if (!valid) {
       return  {
