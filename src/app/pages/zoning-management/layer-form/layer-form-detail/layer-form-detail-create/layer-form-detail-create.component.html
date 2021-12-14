@@ -32,7 +32,7 @@
                                             *ngIf="control.componentUI == 'Combobox(SingleChoice)'"
                                             class="form-control custom-select edit-form"
                                             (change)="onChange($event,control.key,control)">
-                                            <option value="">{{control.label}}
+                                            <option value="">-- Chọn {{control.label}} --
                                             </option>
                                             <option *ngFor="let option of control.options" [value]="option.code">
                                                 {{option.name}}</option>
@@ -84,7 +84,7 @@
                                             *ngIf="control.componentUI == 'Combobox(SingleChoice)'"
                                             class="form-control custom-select edit-form"
                                             (change)="onChange($event,control.key,control)">
-                                            <option value="">{{control.label}}
+                                            <option value="">-- Chọn {{control.label}} --
                                             </option>
                                             <option *ngFor="let option of control.options" [value]="option.code">
                                                 {{option.name}}</option>
