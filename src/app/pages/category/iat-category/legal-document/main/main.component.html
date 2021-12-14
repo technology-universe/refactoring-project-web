@@ -1,7 +1,7 @@
 <div class="detail-page">
     <div class="row">
         <div class="col-2">
-            <button *ngIf="fileAppraisalUrl" class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+            <button *ngIf="fileAppraisalUrl" class="btn btn-exit" title="{{'back-to-major-handling' | translate}}" (click)="back()"><i
                 class="mdi mdi-keyboard-backspace"></i></button>
         </div>
         <div class="col-10">
@@ -52,10 +52,6 @@
                                 <button *ngIf="checkPermission(currentObjClass, _permissionDeleteType)"
                                     class="btn btn-action" title="{{'global_delete' | translate}}"
                                     (click)="delete(doc.id)"><span class="mdi mdi-delete text-danger"></span></button>
-                                <button *ngIf="doc.scope.code != 'MISSION'" class="btn btn-action"
-                                    title="{{'category-legal-document-assign-admstr-proced' | translate}}"
-                                    (click)="assign(doc.id)"><span
-                                        class="mdi mdi-link-variant text-info"></span></button>
                             </td>
                         </tr>
                     </tbody>
