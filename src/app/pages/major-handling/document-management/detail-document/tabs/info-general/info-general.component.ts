@@ -22,8 +22,6 @@ export class InfoGeneralComponent implements OnInit {
   documentDetail: docDetail;
   admstrProcedSectorId: string;
   admstrProced: string;
-  // node: any = null;
-  // link: any = null;
   indexStep: number;
   listStepDoc: listStepDoc[] = [];
   listStepDocLog: listStepDocLog[] = [];
@@ -33,25 +31,6 @@ export class InfoGeneralComponent implements OnInit {
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
-  // @Input()
-  // get data() { return this._data }
-  // set data(data: any) {
-  //   if (data != null) {
-  //     let dataStep = data.node;
-  //     dataStep.sort(function (a, b) {
-  //       return a.baseStep.seqNum - b.baseStep.seqNum;
-  //     });
-  //     this.currentStep = data.currentStep;
-  //     let current = data.currentStep;
-  //     for (let step of dataStep) {
-  //       if (step.id === current) this.indexStep = step.baseStep.seqNum;
-  //     }
-  //     this.listStepDoc = dataStep.filter(item => item.baseStep.seqNum <= this.indexStep);
-      
-  //   }
-  // }
-
-  private _data = null;
   constructor(
     public activatedRoute: ActivatedRoute,
     private documentService: DocumentService,
@@ -79,114 +58,37 @@ export class InfoGeneralComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.getDocumentID(this.selectedDocumentId);
+    this.documentService.documentDetailObservable.subscribe(res =>{
+      if(res!=null){
+        console.log(res)
+        this.documentDetail =res;
+        this.admstrProcedSectorId = this.documentDetail?.admstrProced?.admstrProcedSectorId;
+        this.admstrProced = this.documentDetail?.admstrProced?.id;
+        this.actionFormGroup.setValue({
+          "receiptNumber": this.documentDetail.receiptNumber ? this.documentDetail.receiptNumber : "",
+          "fullName": this.documentDetail.applicantName ? this.documentDetail.applicantName : "",
+          "organization": this.documentDetail.orgName ? this.documentDetail.orgName : "",
+          "type": this.documentDetail.actType.name ? this.documentDetail.actType.name : "",
+          "address": this.documentDetail.address ? this.documentDetail.address : "",
+          "status": this.documentDetail.status.name ? this.documentDetail.status.name : "",
+          "otherContent": "",
+          "dateReceipt": this.documentDetail.receivedDate ? this.pipeDate.transform(this.documentDetail.receivedDate) : "",
+          "dateReturn": this.documentDetail.returnedDate ? this.pipeDate.transform(this.documentDetail.returnedDate) : "",
+          "dateFinish": this.documentDetail.completedDate ? this.pipeDate.transform(this.documentDetail.completedDate) : "",
+        });
+      }
+    })
     this.getListDocStep();
   }
   suscribe(){
     this.getListDocStep();
   }
-  // get dateFinish() {
-  //   return this.actionFormGroup.get('dateFinish');
-  // }
-  // get dateReceipt() {
-  //   return this.actionFormGroup.get('dateReceipt');
-  // }
-  // get dateReturn() {
-  //   return this.actionFormGroup.get('dateReturn');
-  // }
-  // get receiptNumber() {
-  //   return this.actionFormGroup.get('receiptNumber');
-  // }
-  // get fullName() {
-  //   return this.actionFormGroup.get('fullName');
-  // }
-  // get organization() {
-  //   return this.actionFormGroup.get('organization');
-  // }
-  // get type() {
-  //   return this.actionFormGroup.get('type');
-  // }
-  // get address() {
-  //   return this.actionFormGroup.get('address');
-  // }
-  // get status() {
-  //   return this.actionFormGroup.get('status');
-  // }
-  // get otherContent() {
-  //   return this.actionFormGroup.get('otherContent');
-  // }
-  getDocumentID(id) {
-    try {
-      this.documentService.getDocsByID(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-
-          this.documentDetail = result.data;
-          this.admstrProcedSectorId = this.documentDetail.admstrProced.admstrProcedSectorId;
-          this.admstrProced = this.documentDetail.admstrProced.id;
-          // if (this.documentDetail.currProcStep) {
-          //   this.currentStep = this.documentDetail.currProcStep.name;
-          // }
-
-          this.actionFormGroup.setValue({
-            "receiptNumber": this.documentDetail.receiptNumber ? this.documentDetail.receiptNumber : "",
-            "fullName": this.documentDetail.applicantName ? this.documentDetail.applicantName : "",
-            "organization": this.documentDetail.orgName ? this.documentDetail.orgName : "",
-            "type": this.documentDetail.actType.name ? this.documentDetail.actType.name : "",
-            "address": this.documentDetail.address ? this.documentDetail.address : "",
-            "status": this.documentDetail.status.name ? this.documentDetail.status.name : "",
-            "otherContent": "",
-            "dateReceipt": this.documentDetail.receivedDate ? this.pipeDate.transform(this.documentDetail.receivedDate) : "",
-            "dateReturn": this.documentDetail.returnedDate ? this.pipeDate.transform(this.documentDetail.returnedDate) : "",
-            "dateFinish": this.documentDetail.completedDate ? this.pipeDate.transform(this.documentDetail.completedDate) : "",
-          });
-          
-          // this.toast.success(result.message);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-  // getListBaseStep() {
-  //   try {
-  //     this.documentService.listBaseSteps("").subscribe(rs => {
-  //       let result = rs as ApiReturnModel;
-  //       if (result.code == 0) {
-
-  //         // this.listBaseStepCode = result.data;
-
-  //         for (let step of result.data) {
-  //           if (step.name === this.currentStep) this.indexStep = step.seqNum;
-  //         }
-  //         this.listBaseStepCode = result.data.filter(item => item.seqNum <= this.indexStep);
-
-  //       } else {
-  //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-  //       }
-  //     }, error => {
-  //       if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-  //       else this.toast.error(error.statusText);
-  //     })
-  //   } catch (error) {
-  //     this.toast.error(error.statusText);
-  //   }
-  // }
   getListDocStep() {
     try {
       this.documentService.getDocsStepByID(this.selectedDocumentId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listStepDocLog =result.data;
-          console.log(this.listStepDocLog)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -198,17 +100,6 @@ export class InfoGeneralComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  // checkLog(data) {
-  //   // let i=0;i<this.listStepDoc.length; i++
-  //   for (let stepDoc of this.listStepDoc) {
-  //     for (let i = 0; i < data.length; i++) {
-  //       if (data[i]?.currProcStep) {
-  //         if (data[i].currProcStep.id == stepDoc.id) {
-  //           stepDoc.dataLog = data[i];
-  //         }
-  //       }
-  //     }
-  //   }
-  // }
+
 
 }
