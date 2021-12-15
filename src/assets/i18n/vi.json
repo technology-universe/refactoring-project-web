@@ -2643,6 +2643,8 @@
     "zoning-management-count-extending": "Đang thực hiện mở rộng",
     "zoning-management-count-extended": "Đã mở rộng",
     "zoning-management-count-repairing": "Đang thực hiện chỉnh trang",
-    "zoning-management-count-repaired": "Đã chỉnh trang"
+    "zoning-management-count-repaired": "Đã chỉnh trang",
+
+    "zoning-management-required": "Vui lòng nhập "
     
 }

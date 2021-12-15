@@ -9,6 +9,7 @@ import { LayerFormDetailCreateComponent } from '../layer-form-detail-create/laye
 import { LayerFieldsModel } from '@shared/models/layerlist.model';
 import { PopupConfig } from '@app/pages/zoning-management/reused/popup-data/poup-data.config';
 import { Basic } from '@core/lib/basic';
+import { LayerFormService } from '@app/pages/zoning-management/shared/services/layer-form.service';
 
 @Component({
   selector: 'layer-form-detail-detail',
@@ -46,9 +47,12 @@ export class LayerFormDetailDetailComponent implements OnInit {
 
   constructor(public toast: ToastrService,
     public activatedRoute: ActivatedRoute, public translate: TranslateService,
-    private authService: AuthService) {
+    private authService: AuthService, private layerFormService: LayerFormService) {
   }
   ngOnInit(): void {
+    this.layerFormService.childEventListner().subscribe(data => {
+      this.isHidden = true;
+    });
   }
 
   //#region event form
@@ -86,16 +90,16 @@ export class LayerFormDetailDetailComponent implements OnInit {
           // console.log({ planningDetailList: this.planningDetailList });
           for (const [key, value] of Object.entries(this.planningDetailList)) {
             for (let field of this.listLeft) {
-                if (key.toLowerCase() == field.code.toLowerCase()) {
-                    field.value = value;
-                }
+              if (key.toLowerCase() == field.code.toLowerCase()) {
+                field.value = value;
+              }
             }
             for (let field of this.listRight) {
-                if (key.toLowerCase() == field.code.toLowerCase()) {
-                    field.value = value;
-                }
+              if (key.toLowerCase() == field.code.toLowerCase()) {
+                field.value = value;
+              }
             }
-        }
+          }
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -175,7 +179,7 @@ export class LayerFormDetailDetailComponent implements OnInit {
       this.listRight.push(this.layerFields[i]);
     }
 
-    console.log({listLeft: this.listLeft, listRight: this.listRight});
+    console.log({ listLeft: this.listLeft, listRight: this.listRight });
   }
 
   checkNotShowingField(field: string) {
