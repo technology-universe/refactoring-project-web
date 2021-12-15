@@ -1016,7 +1016,7 @@
     "editor-widget-note_infor": "Vui lòng thao tác trên bản đồ để thêm mới dữ liệu cho lớp",
     "editor-widget-note_infor_vn2000": "*Lưu ý: Hệ thống sử dụng tọa độ VN2000 lấy kinh tuyến gốc tại Bình Dương.",
     "editor-widget-add_feature_1": "Bạn đã thêm mới dữ liệu cho lớp ",
-    "editor-widget-add_feature_2": " tại vị trí có tọa độ là ",
+    "editor-widget-add_feature_2": " tại vị trí có tọa độ VN2000 là ",
     "editor-widget-add_feature_3": " thuộc địa phận phường (xã) ",
     "editor-widget-note_continue_adding": "Tiếp tục thêm mới dữ liệu cho lớp",
     "editor-widget-cancel_add": "Hủy thao tác",
@@ -1037,6 +1037,8 @@
     "editor-widget-import_excel_result": "Kết quả tải lên tệp Excel",
     "editor-widget-import_excel_num_of_success": "Số lượng tải lên thành công",
     "editor-widget-import_excel_num_of_fail": "Số lượng tải lên thất bại",
+    "editor-widget-srid_vn2000": "Hệ tọa độ VN2000",
+    "editor-widget-srid_wgs84": "Hệ tọa độ WGS84 (Google)",
 
     "map-layer_changetype": "Quản lý quy hoạch dạng danh sách",
     "map-layer_list": "Danh sách lớp bản đồ",
