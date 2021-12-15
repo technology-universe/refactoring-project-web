@@ -33,6 +33,7 @@ import PictureMarkerSymbol  from '@arcgis/core/symbols/PictureMarkerSymbol';
 import * as watchUtils  from '@arcgis/core/core/watchUtils'
 import * as geometryEngine from "@arcgis/core/geometry/geometryEngine";
 import { MapLib } from '@app/core/lib/map';
+import Measurement from '@arcgis/core/widgets/Measurement';
 
 @Injectable({
   providedIn: 'root'
@@ -121,6 +122,13 @@ export class MapService {
         minZoom: 10,
         maxZoom: 19
       };
+    }
+
+    public initMeasurement(): Measurement {
+      var measure = new Measurement({
+        view: this.mapView
+      });
+      return measure;
     }
 
     public initBasemapByUrl(url:string, imgUrl:string, basemapName: string): Basemap {

@@ -106,6 +106,11 @@
     "global_delete_subtitle": "Sau khi xóa thành công, dữ liệu sẽ mất vĩnh viễn và không thể phục hồi lại được!",
     "global_success": "Thành công",
     "global_fail": "Thất bại",
+    "global_measure": "Đo đạc",
+    "global_measure-cancel": "Dừng đo đạc",
+    "global_measure-refresh": "Đo lại",
+    "global_measure-distance": "Đo khoảng cách",
+    "global_measure-area": "Đo diện tích",
 
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
