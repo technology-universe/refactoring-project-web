@@ -43,7 +43,6 @@ export class CreateComponent implements OnInit {
     titleAdmstrProcedSector = 'category-legal-document-admstr-proced-sector-select'
     titleLegalDocType = 'category-legal-document-legal-doc-type-select'
     titleDocumentScope = 'category-legal-document-scope-select'
-    //titleDocFormType = 'category-legal-document-form-type-select'
     selectedLegalDocType: any = ""
     selectedPromulgateAgency: any = ""
     selectedAdmstrProcedSector: any
@@ -83,7 +82,6 @@ export class CreateComponent implements OnInit {
     }
 
     ngOnInit():void {
-        // this.loadLegalDocAdmstrProced(this._id)
         this.getAdmstrProcedSectors()
         this.getLegalDocTypes()
         this.getPromugateAgencys()
@@ -102,7 +100,6 @@ export class CreateComponent implements OnInit {
             effect: new FormControl('1', [Validators.required]),
             attachedFile: new FormControl(''),
             note: new FormControl(''),
-            // admstrProceds: new FormControl('')
         });
         this.selectedAdmstrProced = [];
         this.selectedAdmstrProcedSector = []
@@ -112,7 +109,6 @@ export class CreateComponent implements OnInit {
         else {
             this.titleAdmstrProcedSector = 'category-legal-document-admstr-proced-sector-select'
             this.titleLegalDocType = 'category-legal-document-legal-doc-type-select'
-            //this.titleDocFormType = 'category-legal-document-form-type-select'
         }
     }
 
@@ -156,10 +152,6 @@ export class CreateComponent implements OnInit {
         return this.actionFormGroup.get('note');
     }
 
-    // get admstrProceds() {
-    //     return this.actionFormGroup.get('admstrProceds');
-    // }
-
     get actionFormGroupControl() {
         return this.actionFormGroup.controls;
     }
@@ -175,24 +167,14 @@ export class CreateComponent implements OnInit {
             this.service.read(this._id).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this._detail = result.data;
-                    // this.selectedAdmstrProcedSector = {
-                    //     id: this._detail.admstrProcedSector.id,
-                    //     data: this._detail.admstrProcedSector
-                    // }
-                    
+                    this._detail = result.data;                    
                     let admstrProcedSectors = this._detail.admstrProcedSectors.length > 0 ? this._detail.admstrProcedSectors : null
                     if (admstrProcedSectors != null) {
                         admstrProcedSectors = this.removeDuplicated(admstrProcedSectors)
-                        // let ids1 = admstrProcedSectors.map(o => o.id)
-                        // admstrProcedSectors = admstrProcedSectors.filter(({id}, index) => !ids1.includes(id, index + 1))    
                     }
-
                     let kindMissions = this._detail.kindMissions.length > 0 ? this._detail.kindMissions : null
                     if (kindMissions != null) {
                         kindMissions = this.removeDuplicated(kindMissions)
-                        // let ids2 = kindMissions.map(o => o.id)
-                        // kindMissions = kindMissions.filter(({id}, index) => !ids2.includes(id, index + 1))
                     }
                     let listJoin;
                     if (admstrProcedSectors != null && kindMissions != null) {
@@ -282,12 +264,6 @@ export class CreateComponent implements OnInit {
                     "scope": {
                         code: this.selectedDocumentScope.data.code
                     },
-                    // "kindMission": {
-                    //     code: (this.selectedAdmstrProcedSector && this.selectedDocumentScope.data.code == "MISSION") ? this.selectedAdmstrProcedSector.data.code : null
-                    // },
-                    // "admstrProcedSector": {
-                    //     id: (this.selectedAdmstrProcedSector && this.selectedDocumentScope.data.code == "ADMSTRPROCED") ? this.selectedAdmstrProcedSector.id : null
-                    // },
                     "legalDocType": {
                         id: legalDocType.id
                     },
@@ -330,12 +306,6 @@ export class CreateComponent implements OnInit {
                     "scope": {
                         code: this.selectedDocumentScope ? this.selectedDocumentScope.data.code : null
                     },
-                    // "kindMission": {
-                    //     code: (this.selectedAdmstrProcedSector && this.selectedDocumentScope.data.code == "MISSION") ? this.selectedAdmstrProcedSector.data.code : null
-                    // },
-                    // "admstrProcedSector": {
-                    //     id: (this.selectedAdmstrProcedSector && this.selectedDocumentScope.data.code == "ADMSTRPROCED") ? this.selectedAdmstrProcedSector.id : null
-                    // },
                     "legalDocType": {
                         id: legalDocType ? legalDocType.id : null
                     },
@@ -490,26 +460,6 @@ export class CreateComponent implements OnInit {
         }
     }
 
-    // loadLegalDocAdmstrProced(legalDocId: string) {
-    //     try {
-    //         this.service.assign_list(legalDocId).subscribe(rs => {
-    //             let result = rs as ApiReturnModel;
-    //             if (result.code == 0) {
-    //                 this.listLegalDocAdmstrProced = result.data;
-    //                 this.actionFormGroup.patchValue({
-    //                     "admstrProced": this.listLegalDocAdmstrProced.admstrProced
-    //                 });
-    //             } else {
-    //                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-    //             }
-    //         }, error => {
-    //             this.toast.error(error.statusText);
-    //         })
-    //     } catch (error) {
-    //         this.toast.error(error.statusText);
-    //     }
-    // }
-
     onSelectType(event) {
         this.selectedLegalDocType = event
     }
@@ -565,16 +515,7 @@ export class CreateComponent implements OnInit {
     }
 
     onSelectDocumentScope(event) {
-        // this.titleAdmstrProcedSector = 'category-legal-document-admstr-proced-sector-select'
         this.selectedDocumentScope = event
-        // if (this.selectedDocumentScope.data.code == "ADMSTRPROCED") {
-        //     this.getAdmstrProcedSectors()
-        // }
-        // else {
-        //     this.listAdmstrProcedSectors = []
-        //     this.getMissionList()
-        //     // TO DO
-        // }
     }
 
     autofill() {
