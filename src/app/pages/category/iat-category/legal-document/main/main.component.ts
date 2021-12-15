@@ -203,6 +203,7 @@ export class MainComponent implements OnInit {
     }
 
     back(){
+        localStorage.clear();
         this.router.navigateByUrl(this.fileAppraisalUrl)
     }
 }
