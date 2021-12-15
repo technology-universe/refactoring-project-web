@@ -51,7 +51,7 @@
                                     <div *ngIf="formGroupControl[control.key].invalid && (formGroupControl[control.key].dirty || formGroupControl[control.key].touched)"
                                         class="error-status">
                                         <div *ngIf="formGroupControl[control.key].errors.required">
-                                            {{'zoning-management-mall-code-required' | translate}}
+                                            {{'zoning-management-required' | translate}} {{ control.label}}
                                         </div>
                                         <div
                                             *ngIf="formGroupControl[control.key].errors?.minlength || formGroupControl[control.key].errors?.maxlength">
@@ -103,7 +103,7 @@
                                     <div *ngIf="formGroupControl[control.key].invalid && (formGroupControl[control.key].dirty || formGroupControl[control.key].touched)"
                                         class="error-status">
                                         <div *ngIf="formGroupControl[control.key].errors.required">
-                                            {{'zoning-management-mall-code-required' | translate}}
+                                            {{'zoning-management-required' | translate}} {{ control.label}}
                                         </div>
                                         <div
                                             *ngIf="formGroupControl[control.key].errors?.minlength || formGroupControl[control.key].errors?.maxlength">

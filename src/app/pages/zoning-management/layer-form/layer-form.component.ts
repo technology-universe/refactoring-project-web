@@ -28,6 +28,7 @@ import { LayerListService } from '../shared/services/layerlist.service';
 import { LayerFieldsModel } from '@shared/models/layerlist.model';
 import { AuthService } from '@core/services/auth/auth.service';
 import { Basic } from '@core/lib/basic';
+import { LayerFormService } from '@app/pages/zoning-management/shared/services/layer-form.service';
 
 @Component({
     selector: 'layer-form',
@@ -93,7 +94,8 @@ export class LayerFormComponent implements OnInit {
         private lpgService: LpgService, private mallService: MallService,
         private marketService: MarketService, private mechMetalService: MechMetalService,
         private petrolService: PetrolService, private miningMineralService: MiningMineralService,
-        private supermarketService: SupermarketService, private tradeSectorService: TradeSectorService) {
+        private supermarketService: SupermarketService, private tradeSectorService: TradeSectorService,
+        private layerFormService: LayerFormService) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
             this.searchKey = data.searchKey ? data.searchKey : '';
@@ -103,6 +105,16 @@ export class LayerFormComponent implements OnInit {
     }
 
     ngOnInit(): void {
+        this.layerFormService.childEventListner().subscribe(data => {
+            if (data.isCall) {
+                this.isHidden = true;
+            }
+        });
+        this.layerFormService.parentEventListner().subscribe(data => {
+            if (data.isCall) {
+                this.isHidden = false;
+            }
+        });
     }
 
     //#region load data & crud data

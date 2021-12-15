@@ -4,6 +4,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-main/Constant';
 import { CacheAll } from '@core/lib/cache';
 import { MarketModel } from '../models/market.model';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
     providedIn: 'root'
@@ -35,7 +36,21 @@ export class LayerFormService {
     }
     marketId: string
     apiUrl = environment.MAIN_API_URL;
-    token: string
+    token: string;
+    childClickedEvent = new BehaviorSubject<any>({
+        layerCode: '',
+        planningId: '',
+        planningType: '',
+        planningCode: '',
+        isCall: false
+    });
+    parentClickedEvent = new BehaviorSubject<any>({
+        districtWardCoord: [],
+        distWard: {},
+        districtCode: '',
+        wardCode: '',
+        isCall: false
+    });
 
     constructor(private http: HttpClient) {
         this.token = CacheAll.getCookie("token")
@@ -94,8 +109,20 @@ export class LayerFormService {
         return this.http.get(url, { headers: headers });
     }
 
+    emitChildEvent(data: any) {
+        this.childClickedEvent.next(data)
+    }
 
+    childEventListner() {
+        return this.childClickedEvent.asObservable();
+    }
 
-    
+    emitParentEvent(data: any) {
+        this.parentClickedEvent.next(data)
+    }
+
+    parentEventListner() {
+        return this.parentClickedEvent.asObservable();
+    }
 
 }
