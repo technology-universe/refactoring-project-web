@@ -26,10 +26,12 @@ export class AddLayerModalComponent implements OnInit {
   pageSize: number = 5;
   searchKey: string = "";
 
-  groupLayerId: string;
+  groupLayer: LayerGroupModel = new LayerGroupModel;
 
   showingLayers: LayerListModel[] = [];
   selectionLayers: LayerListModel[] = [];
+
+  isShowLoading: boolean = false;
 
   constructor(public authService: AuthService, private layerListService: LayerListService, public toast: ToastrService, 
     public translate: TranslateService, private modalService: NgbModal) { 
@@ -41,13 +43,14 @@ export class AddLayerModalComponent implements OnInit {
 
   clickLink(){
     let data = {
-      groupLayerId: this.groupLayerId,
+      groupLayer: this.groupLayer,
       selectionLayers: this.selectionLayers
     }
+    this.isShowLoading = true;
     this.onSubmit.emit(data);
   }
 
-  open(groupLayerId: string) {
+  open(groupLayer: LayerGroupModel) {
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title', 
       centered: false,
@@ -58,11 +61,12 @@ export class AddLayerModalComponent implements OnInit {
     }, (reason) => {
       this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
     });
-    this.groupLayerId = groupLayerId;
+    this.groupLayer = groupLayer;
     this.page = 1;
     this.searchKey = "";
     this.selectionLayers = [];
     this.showingLayers = [];
+    this.isShowLoading = false;
     this.loadGroupData("");
   }
 
@@ -77,6 +81,7 @@ export class AddLayerModalComponent implements OnInit {
   }
 
   close(){
+    this.isShowLoading = false;
     this.modalReference.close();
   }
 
@@ -108,12 +113,6 @@ export class AddLayerModalComponent implements OnInit {
       this.selectionLayers = Basic.removeData(this.selectionLayers, layer);
     }
   }
-
-  // search($event){
-  //   this.page = 1;
-  //   this.searchKey = $event.search_string;
-  //   this.loadData(this.searchKey, this.groupPermissionId);
-  // }
 
   checkBox(layer: LayerListModel){
     return this.selectionLayers.some(function(el) {

@@ -331,6 +331,7 @@
     "group_layer-group_config_list": "Danh sách lớp dữ liệu thuộc nhóm",
     "group_layer-group_config_list-unit": " lớp dữ liệu",
     "group_layer-group_config_add_layer": "Thêm lớp dữ liệu",
+    "group_layer-group_config_add_layer_success": "Thêm lớp dữ liệu vào nhóm thành công",
     "group_layer-group_config_layer_name": "Tên lớp",
     "group_layer-group_config_layer_code": "Mã lớp",
     "group_layer-group_config_delete_title": "Chắc chắn lớp dữ liệu khỏi nhóm?",

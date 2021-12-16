@@ -54,6 +54,12 @@ export class SelectionGroupComponent implements OnInit {
     this.loadData(this.searchKey);
   }
 
+  subscribeOnAddLayersSuccess(group: LayerGroupModel){
+    this.selectedGroup = group;
+    this.selectedGroupId = group.id;
+    this.loadData(this.searchKey);
+  }
+
   changeUrl(){
     let currentUrl = window.location.pathname;
     let data = [{

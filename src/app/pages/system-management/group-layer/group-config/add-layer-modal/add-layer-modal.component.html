@@ -18,21 +18,26 @@
                     <table class="table table-borderless table-hover">
                         <thead class="table-light">
                             <tr>
-                                <th style="width: 80px;"></th> 
+                                <th style="width: 30px;"></th> 
+                                <th style="width: 50px;"></th>                           
                                 <th>{{'group_layer-group_config_layer_name' | translate}}</th>                            
                                 <th style="width: 30%;">{{'group_layer-group_config_layer_code' | translate}}</th> 
                             </tr>
                         </thead>
                         <tbody *ngIf="showingLayers.length > 0">
                             <tr *ngFor="let layer of showingLayers | slice: (page-1) * pageSize : page * pageSize">
-                                <td style="height: 50px;" class="my-auto"> 
-                                    <input type="checkbox" class="form-check-input" #checkLayer [checked]="checkBox(layer)" (change)="onCheck(layer, checkLayer.checked)">
+                                <td style="height: 50px;"> 
+                                    <input type="checkbox" class="form-check-input my-auto" id="{{layer.id}}" #checkLayer [checked]="checkBox(layer)" (change)="onCheck(layer, checkLayer.checked)">
+                                </td>
+                                <td >
                                     <img src="{{layer.iconUrl}}" class="img-fluid userlist-img" alt="">
                                 </td>
-                                <td>{{layer.name}}</td>
+                                <td><label for="{{layer.id}}">{{layer.name}}</label></td>
                                 <td>
-                                    <p class="code">{{layer.code}}</p>
-                                    <p *ngIf="layer.subCode" class="subcode">{{layer.subCode}}</p>
+                                    <label for="{{layer.id}}">
+                                        <p class="code">{{layer.code}}</p>
+                                        <p *ngIf="layer.subCode" class="subcode">{{layer.subCode}}</p>
+                                    </label>
                                 </td>
                             </tr>
                         </tbody> 
@@ -55,7 +60,8 @@
         
     </div>
     <div class="modal-footer bg-white">
-        <button type="button" class="btn btn-success mr-2 p-2" [disabled]="showingLayers.length === 0" (click)="clickLink()">{{'global_submit' | translate}}</button>
+        <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
+        <button type="button" class="btn btn-success mr-2 p-2" [disabled]="selectionLayers.length === 0" (click)="clickLink()">{{'global_submit' | translate}}</button>
         <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_cancel' | translate}}</button>
     </div>
 </ng-template>

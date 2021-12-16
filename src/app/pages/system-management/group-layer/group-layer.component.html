@@ -16,7 +16,7 @@
             <selection-group class="w-100" (onSelectedGroup)="onSelectedGroup($event)"></selection-group>
         </div>
         <div class="col-lg-9 col-md-6 col-12 p-1 stretch-card">
-            <group-config class="w-100"></group-config>
+            <group-config (onAddLayersSuccess)="onAddLayersSuccess($event)" class="w-100"></group-config>
         </div> 
     </div>
 </div>

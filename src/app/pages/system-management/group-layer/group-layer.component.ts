@@ -1,6 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { LayerGroupModel } from '@app/shared/models/layerlist.model';
 import { GroupConfigComponent } from './group-config/group-config.component';
+import { SelectionGroupComponent } from './selection-group/selection-group.component';
 
 @Component({
   selector: 'app-group-layer',
@@ -9,6 +10,7 @@ import { GroupConfigComponent } from './group-config/group-config.component';
 })
 export class GroupLayerComponent implements OnInit {
   @ViewChild(GroupConfigComponent) _groupConfig: GroupConfigComponent;
+  @ViewChild(SelectionGroupComponent) _selectionGroup: SelectionGroupComponent;
 
   constructor() { }
 
@@ -17,6 +19,10 @@ export class GroupLayerComponent implements OnInit {
 
   onSelectedGroup(group: LayerGroupModel){
     this._groupConfig.subscribeForSelectionGroup(group);
+  }
+
+  onAddLayersSuccess(group: LayerGroupModel){
+    this._selectionGroup.subscribeOnAddLayersSuccess(group)
   }
 
 }

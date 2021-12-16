@@ -200,5 +200,18 @@ export class LayerListService {
     const url = this.mainApiUrl.concat(LayerConstant.GROUP_LAYER_CRUD).replace("{id}", id);
     return this.http.delete(url, {headers: headers});
   }
+
+  addLayerToGroupLayer(groupCode: string, objClassId: string){
+    let data = {
+      code: groupCode
+    }
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(LayerConstant.GROUP_LAYER_ADD_LAYER).replace("{id}", objClassId);
+    return this.http.put(url, data, {headers: headers});
+  }
   //#endregion
 }
