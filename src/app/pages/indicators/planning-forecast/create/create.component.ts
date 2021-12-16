@@ -325,7 +325,10 @@ export class CreateComponent implements OnInit {
 
         if(data.type == '1') {
             data.year = undefined;
+            data.fromYear = data.fromYear ? data.fromYear.toString() : undefined;
+            data.toYear = data.toYear ? data.toYear.toString() : undefined;
         } else {
+            data.year = data.year ? data.year.toString() : undefined;
             data.fromYear = undefined;
             data.toYear = undefined;
         }
