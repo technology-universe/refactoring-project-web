@@ -83,7 +83,7 @@ export class MapService {
     //#region Initmap and Widgets
     public initDefaultMap(mapElementRef?: ElementRef, options?: any): void {
       // IMPORTANT: the directory path may be different between your product app and your dev app
-      // config.assetsPath = MapDefaultConfig.assetsPath.dev;
+      config.assetsPath = MapDefaultConfig.assetsPath.dev;
       // let basemap = this.initBasemapByUrl(MapDefaultConfig.basemapConfig.mapbox, MapDefaultConfig.basemapConfig.iconUrl, MapDefaultConfig.basemapConfig.name)
 
       this.map = new Map({

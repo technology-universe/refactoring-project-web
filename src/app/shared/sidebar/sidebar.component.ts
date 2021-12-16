@@ -194,6 +194,10 @@ export class SidebarComponent implements OnInit {
             routerLink: "/system-management/permission",
           },
           {
+            name: "Cấu hình nhóm dữ liệu",
+            routerLink: "/system-management/group-layer",
+          },
+          {
             name: "Cấu hình quy trình nghiệp vụ",
             routerLink: "/system-management/business-process-config",
           },

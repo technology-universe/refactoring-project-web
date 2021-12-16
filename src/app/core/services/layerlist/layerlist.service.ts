@@ -3,7 +3,7 @@ import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { CacheAll } from '@core/lib/cache';
 import { CacheConst } from '@core/constant/AnyConstant';
-import { UpdateObjFieldModel, LayerFieldsModel } from '@shared/models/layerlist.model';
+import { UpdateObjFieldModel, LayerFieldsModel, CreateLayerGroupModel } from '@shared/models/layerlist.model';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 import { Constant } from '@core/constant/api-system/Constant';
 
@@ -56,16 +56,6 @@ export class LayerListService {
     });
     
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_ALL).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA");
-    return this.http.get(url, {headers: headers});
-  }
-
-  getListByGroup(searchKey:string){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
-    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_BY_GROUP).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA");
     return this.http.get(url, {headers: headers});
   }
 
@@ -169,4 +159,59 @@ export class LayerListService {
     
     return this.http.get(url, {headers: headers});
   }
+
+  //#region Group Layer
+  getListByGroup(searchKey:string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_BY_GROUP).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA");
+    return this.http.get(url, {headers: headers});
+  }
+
+  createGroupLayer(data: CreateLayerGroupModel){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.mainApiUrl.concat(LayerConstant.GROUP_LAYER_CRUD).replace("/{id}", "");
+    return this.http.post(url, data, {headers: headers});
+  }
+
+  updateGroupLayer(id: string, data: CreateLayerGroupModel){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.mainApiUrl.concat(LayerConstant.GROUP_LAYER_CRUD).replace("{id}", id);
+    return this.http.put(url, data, {headers: headers});
+  }
+
+  deleteGroupLayer(id: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.mainApiUrl.concat(LayerConstant.GROUP_LAYER_CRUD).replace("{id}", id);
+    return this.http.delete(url, {headers: headers});
+  }
+
+  addLayerToGroupLayer(groupCode: string, objClassId: string){
+    let data = {
+      code: groupCode
+    }
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(LayerConstant.GROUP_LAYER_ADD_LAYER).replace("{id}", objClassId);
+    return this.http.put(url, data, {headers: headers});
+  }
+  //#endregion
 }

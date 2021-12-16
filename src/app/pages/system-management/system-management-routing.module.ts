@@ -15,6 +15,7 @@ const routes: Routes = [
   { path: 'criteria-config', canLoad:[AuthGuard], loadChildren: () => import('./criteria-config/criteria-config.module').then(m => m.CriteriaConfigModule) },
   { path: 'field-config', canLoad:[AuthGuard], loadChildren: () => import('./field-config/field-config.module').then(m => m.FieldConfigModule) },
   { path: 'schedule', canLoad:[AuthGuard], loadChildren: () => import('./schedule/schedule.module').then(m => m.ScheduleModule) },
+  { path: 'group-layer', canLoad:[AuthGuard], loadChildren: () => import('./group-layer/group-layer.module').then(m => m.GroupLayerModule) },
 ];
 
 @NgModule({
