@@ -19,6 +19,9 @@ import { PopupConfig } from '@app/pages/zoning-management/reused/popup-data/poup
 import { Basic } from '@app/core/lib/basic';
 import { FieldsService } from '@core/services/fields/fields.service';
 import { LayerFormService } from '@app/pages/zoning-management/shared/services/layer-form.service';
+import { ObjClassModel } from '@app/core/services/permission/models/permission.model';
+import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
+import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 
 @Component({
   selector: 'layer-form-detail-create',
@@ -80,16 +83,21 @@ export class LayerFormDetailCreateComponent implements OnInit {
   districtCode: string;
   wardCode: string;
   distWard: any = {};
-
   // PrimeNG TreeTable trong combobox
   hideTree: boolean;
   loading: boolean;
+  // check permission
+  objClass: string = '';
+  currentObjClass: ObjClassModel = new ObjClassModel;
+  _permissionUpdateType: PermissionType = PermissionType.update;
+  _permissionDeleteType: PermissionType = PermissionType.delete;
+  _permissionCreateType: PermissionType = PermissionType.create;
   //#endregion
   constructor(public toast: ToastrService,
     public translate: TranslateService,
     public marketDetailService: MarketDetailService,
     private authService: AuthService, private layerFormService: LayerFormService,
-    private mapService: MapService, private fieldsService: FieldsService) {
+    private fieldsService: FieldsService, private userPermService: UserPermissionService) {
   }
 
   ngOnInit(): void {
@@ -115,7 +123,6 @@ export class LayerFormDetailCreateComponent implements OnInit {
     //   marketDetailType: new FormControl('')
     // });
     this.layerFormService.parentEventListner().subscribe((data) => {
-      console.log({ dataCallCreate: data });
       if (data.isCall) {
         this.isHidden = false;
         this.districtWardCoord = data.districtWardCoord;
@@ -126,6 +133,35 @@ export class LayerFormDetailCreateComponent implements OnInit {
         this.form.controls["Address"].setValue(address);
       }
     });
+  }
+
+  checkPermission(objClass: ObjClassModel, type: PermissionType) {
+    if (!objClass.id) return false;
+    return this.userPermService.checkPermission(objClass, type)
+  }
+
+  getCurrentObjClass() {
+    try {
+      this.userPermService.getObjClassByCode(this.objClass, "").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let data = result.data as ObjClassModel[];
+          for (let oc of data) {
+            if (oc.code.toLowerCase() === this.objClass.toLowerCase()) {
+              this.currentObjClass = oc;
+              break;
+            }
+          }
+          if (!this.currentObjClass.code) this.toast.error(this.translate.instant("permission-user_perm_obj_class_fail"));
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   async initFormGroup(data: any) {
@@ -188,25 +224,9 @@ export class LayerFormDetailCreateComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.planningDetail = result.data;
-
-
-          // if (this.planningDetail['district'] != null) {
-          //   this.getWard(this.planningDetail['district']['code'])
-          // }
-          // if (result.data.shape && result.data.shape.type == "Point") {
-          //   this.districtWardModel = new DistrictWardModel();
-          //   this.districtWardModel.district = result.data.district;
-          //   this.districtWardModel.ward = result.data.ward;
-          //   this.districtWardModel.shape = result.data.shape;s
-          // }
-
           this.controls.forEach(control => {
             for (const [key, value] of Object.entries(this.planningDetail)) {
               if (control.code.toLowerCase() === key.toLocaleLowerCase()) {
-                // this.form.patchValue({
-                //   [control.code]: value
-                // });
-                // console.log(control.code);
                 this.form.controls[control.code].setValue(value);
                 if (control.controlType === "checkbox") this.form.controls[control.code].setValue(Number(value));
                 if (control.componentUI === "Combobox(SingleChoice)") {
@@ -271,7 +291,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
       for (const [key, value] of Object.entries(reqObjectData)) {
         if (control.code.toLowerCase() === key.toLocaleLowerCase()) {
           if (control.componentUI === "Combobox(SingleChoice)") {
-            reqObjectData[key] = { code: reqObjectData[key]};
+            reqObjectData[key] = { code: reqObjectData[key] };
           }
         }
       }
@@ -285,42 +305,42 @@ export class LayerFormDetailCreateComponent implements OnInit {
       reqObjectData["shape"] = shape;
     } else shape = null;
     console.log({ reqObjectData: reqObjectData });
-    if (this.isCreatePage) {
-      // Tạo mới
-      try {
-        this.service.create(reqObjectData).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.toast.success(this.translate.instant("create-success"));
-            this.close();
-          } else {
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.statusText);
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
-    } else {
-      // Cập nhật
-      try {
-        this.service.update(reqObjectData).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.toast.success(this.translate.instant("update-success"));
+    // if (this.isCreatePage) {
+    //   // Tạo mới
+    //   try {
+    //     this.service.create(reqObjectData).subscribe(rs => {
+    //       let result = rs as ApiReturnModel;
+    //       if (result.code == 0) {
+    //         this.toast.success(this.translate.instant("create-success"));
+    //         this.close();
+    //       } else {
+    //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    //       }
+    //     }, error => {
+    //       this.toast.error(error.statusText);
+    //     })
+    //   } catch (error) {
+    //     this.toast.error(error.statusText);
+    //   }
+    // } else {
+    //   // Cập nhật
+    //   try {
+    //     this.service.update(reqObjectData).subscribe(rs => {
+    //       let result = rs as ApiReturnModel;
+    //       if (result.code == 0) {
+    //         this.toast.success(this.translate.instant("update-success"));
 
-            this.close();
-          } else {
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.statusText);
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
-    }
+    //         this.close();
+    //       } else {
+    //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    //       }
+    //     }, error => {
+    //       this.toast.error(error.statusText);
+    //     })
+    //   } catch (error) {
+    //     this.toast.error(error.statusText);
+    //   }
+    // }
   }
 
   back() {
@@ -348,9 +368,11 @@ export class LayerFormDetailCreateComponent implements OnInit {
     this.formCall = data.formCall;
     this.initFormGroup(this.layerFields);
     this.isCreatePage = data.isCreatePage === 1 ? true : false;
-    // console.log({ data: data });
+    this.objClass = data.layerCode;
+    this.currentObjClass = data.currentObjClass;
+    console.log({ dataCreate: data });
     // Loại chợ
-    this.getMarketDetailType();
+    // this.getMarketDetailType();
     // this.loadData(this.planningId);
     // this.getObjTypeByObjClass("MarketTypeDetail", 'CHO_MOI')
   }
@@ -550,7 +572,12 @@ export class LayerFormDetailCreateComponent implements OnInit {
     this.form = this.toFormGroup(this.form, this.controls);
     this.separateField();
     // console.log({ controls: this.controls, form: this.form });
-    this.loadData(this.planningId);
+    if (this.isCreatePage) {
+      this.setDefaultValue();
+    } else {
+      this.loadData(this.planningId);
+    }
+
   }
 
   separateField() {
@@ -657,6 +684,14 @@ export class LayerFormDetailCreateComponent implements OnInit {
       console.error(error.statusText);
     }
     return res;
+  }
+
+  setDefaultValue() {
+    this.controls.forEach(control => {
+      if (control.componentUI === "Combobox(SingleChoice)") {
+        this.form.controls[control.code].setValue('');
+      }
+    });
   }
   //#endregion dynamic form
 

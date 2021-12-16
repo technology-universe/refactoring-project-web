@@ -29,6 +29,9 @@ import { LayerFieldsModel } from '@shared/models/layerlist.model';
 import { AuthService } from '@core/services/auth/auth.service';
 import { Basic } from '@core/lib/basic';
 import { LayerFormService } from '@app/pages/zoning-management/shared/services/layer-form.service';
+import { ObjClassModel } from '@app/core/services/permission/models/permission.model';
+import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
+import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 
 @Component({
     selector: 'layer-form',
@@ -83,6 +86,13 @@ export class LayerFormComponent implements OnInit {
     layerFields: LayerFieldsModel[] = [];
     listHeader: any;
     listDataShow: any[] = [];
+    //check permission
+    objClass: string = '';
+    currentObjClass: ObjClassModel = new ObjClassModel;
+    _permissionUpdateType: PermissionType = PermissionType.update;
+    _permissionDeleteType: PermissionType = PermissionType.delete;
+    _permissionCreateType: PermissionType = PermissionType.create;
+    _permissionViewType: PermissionType = PermissionType.view;
     //#endregion
 
     constructor(public toast: ToastrService,
@@ -95,7 +105,7 @@ export class LayerFormComponent implements OnInit {
         private marketService: MarketService, private mechMetalService: MechMetalService,
         private petrolService: PetrolService, private miningMineralService: MiningMineralService,
         private supermarketService: SupermarketService, private tradeSectorService: TradeSectorService,
-        private layerFormService: LayerFormService) {
+        private layerFormService: LayerFormService, private userPermService: UserPermissionService) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
             this.searchKey = data.searchKey ? data.searchKey : '';
@@ -115,6 +125,35 @@ export class LayerFormComponent implements OnInit {
                 this.isHidden = false;
             }
         });
+    }
+
+    checkPermission(objClass: ObjClassModel, type: PermissionType) {
+        if (!objClass.id) return false;
+        return this.userPermService.checkPermission(objClass, type)
+    }
+
+    async getCurrentObjClass() {
+        try {
+            await this.userPermService.getObjClassByCode(this.objClass, "").toPromise().then(async rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    let data = result.data as ObjClassModel[];
+                    for (let oc of data) {
+                        if (oc.code.toLowerCase() === this.objClass.toLowerCase()) {
+                            this.currentObjClass = oc;
+                            break;
+                        }
+                    }
+                    if (!this.currentObjClass.code) this.toast.error(this.translate.instant("permission-user_perm_obj_class_fail"));
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
     }
 
     //#region load data & crud data
@@ -172,7 +211,9 @@ export class LayerFormComponent implements OnInit {
     //#endregion
 
     //#region event emitter
-    open(layerCode: string) {
+    async open(layerCode: string) {
+        this.objClass = layerCode;
+        await this.getCurrentObjClass();
         this.layerDetailCode = layerCode;
         this.layerCode = layerCode.replace("Detail", "");
         this.isHidden = false;
@@ -228,7 +269,8 @@ export class LayerFormComponent implements OnInit {
                 planningCode: planning ? planning.code : null,
                 stageCode: this.stage,
                 modeView: modeView,
-                formCall: formCall
+                formCall: formCall,
+                currentObjClass: this.currentObjClass
             }
             this._create.open(data);
             this.isShowCreate = !this.isShowCreate;
@@ -287,7 +329,8 @@ export class LayerFormComponent implements OnInit {
                 titleDetail: this.titleDetail,
                 planningId: planning.id,
                 planningCode: planning.code,
-                formCall: formCall
+                formCall: formCall,
+                currentObjClass: this.currentObjClass
             }
             this._detailComponent.open(data);
             this.isShowDetail = !this.isShowDetail;
@@ -311,7 +354,7 @@ export class LayerFormComponent implements OnInit {
             }
             this.openCreateComponent('edit', $event.action, planning);
         } else if ($event.action === 'LayerFormDetail') {
-            this._detailList.open($event.planningType, $event.planningCode, this.layerDetailCode);
+            this._detailList.open($event.planningType, $event.planningCode, this.layerDetailCode, this.currentObjClass);
         }
     }
     //#endregion detail component

@@ -180,7 +180,6 @@ export class MainComponent implements AfterViewInit {
   ngOnInit(): void {
     this.loadDataStage();
     this.layerFormService.childEventListner().subscribe(data => {
-      console.log({ dataCall: data });
       if (data.isCall) {
         this.choseLocation(data.layerCode);
       }

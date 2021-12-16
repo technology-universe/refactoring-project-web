@@ -20,6 +20,9 @@ import * as moment from 'moment';
 import { PopupConfig } from '@app/pages/zoning-management/reused/popup-data/poup-data.config';
 import { Basic } from '@app/core/lib/basic';
 import { LayerFormService } from '@app/pages/zoning-management/shared/services/layer-form.service';
+import { ObjClassModel } from '@app/core/services/permission/models/permission.model';
+import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
+import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 
 @Component({
   selector: 'layer-form-create',
@@ -72,7 +75,12 @@ export class LayerFormCreateComponent implements OnInit {
   listLeft: any[] = [];
   listRight: any[] = [];
   formCall: string;
-
+  // check permission
+  objClass: string = '';
+  currentObjClass: ObjClassModel = new ObjClassModel;
+  _permissionUpdateType: PermissionType = PermissionType.update;
+  _permissionDeleteType: PermissionType = PermissionType.delete;
+  _permissionCreateType: PermissionType = PermissionType.create;
   //#endregion
 
   // Target && Diary
@@ -81,7 +89,7 @@ export class LayerFormCreateComponent implements OnInit {
 
   constructor(public targetPlanningService: TargetPlanningService, public diaryPlanningService: DiaryPlanningService,
     private authService: AuthService, public toast: ToastrService, public activatedRoute: ActivatedRoute, public translate: TranslateService,
-    private stageService: StageService, private layerFormService: LayerFormService) {
+    private stageService: StageService, private layerFormService: LayerFormService, private userPermService: UserPermissionService) {
   }
 
   ngOnInit(): void {
@@ -89,6 +97,35 @@ export class LayerFormCreateComponent implements OnInit {
     this.layerFormService.childEventListner().subscribe(data => {
       this.isHidden = true;
     });
+  }
+
+  checkPermission(objClass: ObjClassModel, type: PermissionType) {
+    if (!objClass.id) return false;
+    return this.userPermService.checkPermission(objClass, type)
+  }
+
+  getCurrentObjClass() {
+    try {
+      this.userPermService.getObjClassByCode(this.objClass, "").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let data = result.data as ObjClassModel[];
+          for (let oc of data) {
+            if (oc.code.toLowerCase() === this.objClass.toLowerCase()) {
+              this.currentObjClass = oc;
+              break;
+            }
+          }
+          if (!this.currentObjClass.code) this.toast.error(this.translate.instant("permission-user_perm_obj_class_fail"));
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   ngAfterViewInit() {
@@ -105,7 +142,6 @@ export class LayerFormCreateComponent implements OnInit {
     return this.form.controls;
   }
 
-
   //#region load data & crud data
   loadData() {
     try {
@@ -113,27 +149,9 @@ export class LayerFormCreateComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.planningDetail = result.data;
-          // console.log({planningDetail: this.planningDetail});
-          // this.actionFormGroup.setValue({
-          //   id: this.marketDetail.id,
-          //   code: this.marketDetail.code,
-          //   stageCode: this.marketDetail.stageCode,
-          //   attachedFile: this.marketDetail.attachedFile == null ? '' : this.marketDetail.attachedFile,
-          //   numOfEtlMark: this.marketDetail.numOfEtlMark,
-          //   numOfDslMark: this.marketDetail.numOfDslMark,
-          //   numOfUpgMark: this.marketDetail.numOfUpgMark,
-          //   numOfMarkCanPln: this.marketDetail.numOfMarkCanPln,
-          //   requiredArea: this.marketDetail.requiredArea,
-          //   costPlanning: this.marketDetail.costPlanning,
-          //   totalMarkPln: this.marketDetail.totalMarkPln,
-          //   isActive: this.marketDetail.isActive == '1' ? true : false,
-          // });
           this.controls.forEach(control => {
             for (const [key, value] of Object.entries(this.planningDetail)) {
               if (control.code.toLowerCase() === key.toLocaleLowerCase()) {
-                // this.form.patchValue({
-                //   [control.code]: value
-                // });
                 this.form.controls[control.code].setValue(value);
                 if (control.controlType === "checkbox") this.form.controls[control.code].setValue(Number(value));
               }
@@ -142,9 +160,6 @@ export class LayerFormCreateComponent implements OnInit {
               }
             }
           });
-          // this.form.controls.StageCode.setValue('20112020'); //patchValue
-          // console.log({form: this.form, controls: this.controls});
-
           this.loadTarget();
           this.loadDiary();
         } else {
@@ -217,8 +232,6 @@ export class LayerFormCreateComponent implements OnInit {
         reqObjectData[Basic.lowercaseFirstLetter(key)] = this.form.value[key] ? Basic.lowercaseFirstLetter(this.form.value[key]) : null;
       }
     }
-
-    console.log({ reqObjectData: reqObjectData });
     if (this.isCreatePage) {
       // Tạo mới
       try {
@@ -278,16 +291,13 @@ export class LayerFormCreateComponent implements OnInit {
     this.titleDetele = data.titleDelete;
     this.subTitleDelete = data.subTitleDelete;
     this.formCall = data.formCall;
-
-    // console.log(data);
-
+    this.objClass = data.layerCode;
+    this.currentObjClass = data.currentObjClass;
     if (this.modeView == 'edit') {
-      // console.log('sửa');
       this.isCreatePage = false;
       this.initFormGroup(this.layerFields);
       this.loadData();
     } else {
-      // console.log('tạo mới');
       this.isCreatePage = true;
       this.initFormGroup(this.layerFields);
       this.isDisabledButton = true;
@@ -370,9 +380,6 @@ export class LayerFormCreateComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.liststageCodes = result.data;
-          // const stage = new StageModel();
-          // stage.name = this.translate.instant('zoning-management-ind-cluster-stage-select');
-          // this.liststageCodes.unshift(stage);
           for (let i = 0; i < this.controls.length; i++) {
             if (this.controls[i].code === "StageCode") {
               this.controls[i].options = this.liststageCodes;
@@ -527,11 +534,6 @@ export class LayerFormCreateComponent implements OnInit {
     this.controls = this.getControls(this.dataForm);
     this.form = this.toFormGroup(this.form, this.controls);
     this.separateField();
-    // console.log({ controls: this.controls, form: this.form });
-
-    // setTimeout(() => {
-    //   this.selectMacDinh();
-    // }, 100);
   }
 
   separateField() {
@@ -555,9 +557,6 @@ export class LayerFormCreateComponent implements OnInit {
       if (objCheck.check) {
         this.controls[i].parameters = objCheck.value;
       }
-      // if (this.controls[i].code === "Stage") {
-      //   this.controls[i].options = this.liststageCodes;
-      // }
     }
 
     for (let i = 0; i < numSeparate; i++) {
@@ -566,8 +565,6 @@ export class LayerFormCreateComponent implements OnInit {
     for (let i = numSeparate; i < this.controls.length; i++) {
       this.listRight.push(this.controls[i]);
     }
-
-    // console.log({ listLeft: this.listLeft, listRight: this.listRight });
   }
 
   checkNotShowingField(field: string) {
@@ -580,16 +577,10 @@ export class LayerFormCreateComponent implements OnInit {
     else return false;
   }
 
-  showPlanning() {
-
-  }
-
   showDetailPlan(field) {
-    let res = false;
     let obj = { check: false, value: '' }
     for (let check of this._showPlanning) {
       if (check.field.toLowerCase() == field.toLowerCase()) {
-        //res = true;
         obj.check = true;
         obj.value = check.value;
         break;
@@ -608,10 +599,9 @@ export class LayerFormCreateComponent implements OnInit {
         item = element;
       }
     });
-
-    for (let index = 0; index < item.related.length; index++) {
-      // this.loadDuLieuCombobox(item.related[index].ten_thamso, control.value);
-    }
+    // for (let index = 0; index < item.related.length; index++) {
+    //   this.loadDuLieuCombobox(item.related[index].ten_thamso, control.value);
+    // }
   }
 
 
