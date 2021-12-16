@@ -31,6 +31,9 @@ export const LayerConstant = {
     LAYER_LIST_EXPORT_EXCEL: 'objClass/exportExcel',
     LAYER_LIST_BY_GROUP: 'objClass/layerGroup?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder=asc&sortBy=Code',
 
+    GROUP_LAYER_CRUD: 'ObjType/LayerGroup/{id}',
+    GROUP_LAYER_ADD_LAYER: 'objClass/layerGroup/{id}',
+
     LAYER_ONCLICK_GET_DATA: "indTradeData/search",
     LAYER_SEARCH_SPATIAL: "indTradeData/getByIds",
     LAYER_SEARCH_SPATIAL_EXPORT_DATA: "indTradeData/exportExcelByIds",
