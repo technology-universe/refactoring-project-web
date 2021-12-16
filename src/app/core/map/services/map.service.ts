@@ -965,6 +965,21 @@ export class MapService {
     //#endregion
 
     //#region Spatial Query and Transform Project
+    public transformPointWGS84ToVN2000(coord, callback){
+      let fromProj = SpatialReference.WGS84;
+      let toProj =  this.spatialReferenceVn2000BDG();
+      var point = new Point({
+        longitude: coord[0],
+        latitude: coord[1],
+        spatialReference: fromProj
+      });
+  
+      projection.load().then(function() {
+        let coordinates = projection.project(point, toProj);
+        callback([coordinates['x'], coordinates['y']]);
+      }.bind(this))
+    }
+
     public transformProjectionPoint(coord, fromProj, toProj, callback){
       var point = new Point({
         longitude: coord[0],
