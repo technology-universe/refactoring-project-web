@@ -27,15 +27,17 @@
                         <tbody *ngIf="showingUsers.length > 0">
                             <tr *ngFor="let user of showingUsers | slice: (page-1) * pageSize : page * pageSize">
                                 <td style="height: 40px;"> 
-                                    <input type="checkbox" class="form-check-input my-auto" #checkUser [checked]="checkBox(user)" (change)="onCheck(user, checkUser.checked)">
+                                    <input type="checkbox" id="{{user.id}}" class="form-check-input my-auto" #checkUser [checked]="checkBox(user)" (change)="onCheck(user, checkUser.checked)">
                                 </td>
                                 <td >
                                     <img *ngIf="checkAvatarUrl(user.avatarUrl)" src="{{user.avatarUrl}}" class="img-fluid userlist-img" alt="">
                                     <span *ngIf="!checkAvatarUrl(user.avatarUrl) && user.firstName && user.lastName" class="avatar-title bg-primary">{{user.lastName.charAt(0)}}{{user.firstName.charAt(0)}}</span>
                                 </td>
                                 <td style="height: 40px;">
-                                    <p class="title mb-0">{{user.lastName}} {{user.firstName}}</p>
-                                    <p class="subtitle mb-0"><i class="mdi mdi-email-outline text-warning"></i> {{user.email}}</p>
+                                    <label for="{{user.id}}">
+                                        <p class="title mb-0">{{user.lastName}} {{user.firstName}}</p>
+                                        <p class="subtitle mb-0"><i class="mdi mdi-email-outline text-warning"></i> {{user.email}}</p>
+                                    </label>
                                 </td>
                                 <td *ngIf="user.role.code === 'ADMIN'"><label class="badge badge-pill badge-bg-warning">{{user.role.code}}</label></td>
                                 <td *ngIf="user.role.code === 'OPERATOR'"><label class="badge badge-pill badge-bg-primary">{{user.role.code}}</label></td>

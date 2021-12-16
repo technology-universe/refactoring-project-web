@@ -33,6 +33,29 @@
             </button>
         </div>
     </div>
+    
+    <div class="widget">
+        <div class="p-0">
+            <button  class="btn btn-light between-button" (click)="toggleMeasurementWidget()">
+                <i *ngIf="isShowMeasureTool" class="mdi mdi-menu-right-outline mdi-18px" title="{{'global_measure-cancel' | translate}}" aria-hidden="true"></i>
+                <i *ngIf="!isShowMeasureTool" class="mdi mdi-ruler-square mdi-18px" title="{{'global_measure' | translate}}" aria-hidden="true"></i>
+            </button>
+            <div class="measure-tool" [hidden]="!isShowMeasureTool">
+                <button  class="btn btn-light between-button" [ngClass]="{'active': currentMeasureAction == 'distance'}" (click)="actionMeasure('distance')" title="{{'global_measure-distance' | translate}}">
+                    <i class="mdi mdi-ruler mdi-18px" aria-hidden="true"></i>
+                </button>
+                <button  class="btn btn-light between-button" [ngClass]="{'active': currentMeasureAction == 'area'}" (click)="actionMeasure('area')" title="{{'global_measure-area' | translate}}">
+                    <i class="mdi mdi-set-square mdi-18px" aria-hidden="true"></i>
+                </button>
+                <button  class="btn btn-light between-button" [hidden]="currentMeasureAction != 'distance' && currentMeasureAction != 'area'" (click)="actionMeasure('refresh')" title="{{'global_measure-refresh' | translate}}">
+                    <i class="mdi mdi-refresh mdi-18px" aria-hidden="true"></i>
+                </button>
+                <button  class="btn btn-light between-button" (click)="actionMeasure('delete')" title="{{'global_delete' | translate}}">
+                    <i class="mdi mdi-delete mdi-18px" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </div>
 </div>
 <ng-template #productInfoModal let-modal >
     <div class="modal-body bg-white project-infor">

@@ -152,4 +152,9 @@ export class CreateUserPermissionComponent implements OnInit {
       return el.id === user.id;
     }); 
   }
+
+  checkAvatarUrl(str: string){
+    if (str) return true;
+    else return false;
+  }
 }

@@ -19,6 +19,7 @@ import { ControlBase, ControlDescriptor } from '@app/pages/zoning-management/sha
 import * as moment from 'moment';
 import { PopupConfig } from '@app/pages/zoning-management/reused/popup-data/poup-data.config';
 import { Basic } from '@app/core/lib/basic';
+import { LayerFormService } from '@app/pages/zoning-management/shared/services/layer-form.service';
 
 @Component({
   selector: 'layer-form-create',
@@ -80,11 +81,14 @@ export class LayerFormCreateComponent implements OnInit {
 
   constructor(public targetPlanningService: TargetPlanningService, public diaryPlanningService: DiaryPlanningService,
     private authService: AuthService, public toast: ToastrService, public activatedRoute: ActivatedRoute, public translate: TranslateService,
-    private stageService: StageService) {
+    private stageService: StageService, private layerFormService: LayerFormService) {
   }
 
   ngOnInit(): void {
     // this.initFormGroup();
+    this.layerFormService.childEventListner().subscribe(data => {
+      this.isHidden = true;
+    });
   }
 
   ngAfterViewInit() {
@@ -140,7 +144,7 @@ export class LayerFormCreateComponent implements OnInit {
           });
           // this.form.controls.StageCode.setValue('20112020'); //patchValue
           // console.log({form: this.form, controls: this.controls});
-          
+
           this.loadTarget();
           this.loadDiary();
         } else {
@@ -274,7 +278,7 @@ export class LayerFormCreateComponent implements OnInit {
     this.titleDetele = data.titleDelete;
     this.subTitleDelete = data.subTitleDelete;
     this.formCall = data.formCall;
-    
+
     // console.log(data);
 
     if (this.modeView == 'edit') {
@@ -349,7 +353,7 @@ export class LayerFormCreateComponent implements OnInit {
       planningCode: this.planningCode,
       planningId: this.planningId,
       layerCode: this.layerCode
-  });
+    });
   }
 
   closeMarketDetail() {
@@ -421,7 +425,7 @@ export class LayerFormCreateComponent implements OnInit {
 
   loadTarget() {
     try {
-      this.targetPlanningService.search("" ,"", "", this.planningDetail.id, this.layerCode).subscribe(rs => {
+      this.targetPlanningService.search("", "", "", this.planningDetail.id, this.layerCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.numberOfTarget = result.data.length;
@@ -439,6 +443,8 @@ export class LayerFormCreateComponent implements OnInit {
         if (result.code == 0) {
           if (result.data.length > 0) {
             this.diary = result.data[result.data.length - 1].updatedAt;
+          } else {
+            this.diary = "";
           }
         }
       })
@@ -553,14 +559,14 @@ export class LayerFormCreateComponent implements OnInit {
       //   this.controls[i].options = this.liststageCodes;
       // }
     }
-    
+
     for (let i = 0; i < numSeparate; i++) {
       this.listLeft.push(this.controls[i]);
     }
     for (let i = numSeparate; i < this.controls.length; i++) {
       this.listRight.push(this.controls[i]);
     }
-    
+
     // console.log({ listLeft: this.listLeft, listRight: this.listRight });
   }
 
@@ -580,7 +586,7 @@ export class LayerFormCreateComponent implements OnInit {
 
   showDetailPlan(field) {
     let res = false;
-    let obj = { check: false, value: ''}
+    let obj = { check: false, value: '' }
     for (let check of this._showPlanning) {
       if (check.field.toLowerCase() == field.toLowerCase()) {
         //res = true;

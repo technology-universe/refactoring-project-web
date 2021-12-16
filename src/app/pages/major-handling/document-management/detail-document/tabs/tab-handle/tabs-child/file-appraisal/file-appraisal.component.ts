@@ -52,7 +52,7 @@ export class FileAppraisalComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.documentService.admstrProcedSectorObservable.subscribe(res => {
+    this.documentService.documentDetailObservable.subscribe(res => {
       if (res != null) {
         this.admstrProcedId = res.admstrProced.id;
         this.getListCriteria();
@@ -76,7 +76,8 @@ export class FileAppraisalComponent implements OnInit {
       this.documentService.getListCriteriaFile(this.sortOrder, this.sortBy, this.searchKey, this.admstrProcedId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          let data = result.data as ListPagingModel;
+          // let data = result.data as ListPagingModel;
+          console.log(result.data)
           this.admstrProcedCriteria = result.data;
           this.checkData(result.data);
         } else {
@@ -204,7 +205,7 @@ export class FileAppraisalComponent implements OnInit {
     this.appraisal.open(data);
   }
   viewLegalDoc(){
-    localStorage.setItem('fileAppraisalUrl', window.location.href);
+    localStorage.setItem('fileAppraisalUrl', this.routerService.url);
     this.routerService.navigate(['category/industry-and-trade/22'])
   }
 }

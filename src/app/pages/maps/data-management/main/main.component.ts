@@ -59,6 +59,8 @@ export class MainComponent implements AfterViewInit {
   isShowEditorWidget: boolean = false;
   isUpdatingFeature: boolean = false;
 
+  /** Measurement widgets */
+  measurementWidget;
   listLayers: LayerListModel[] = [];
   listFeatureLayers: ListFeatureLayersModal[] = [];
   /**to query spatial get click data*/
@@ -130,6 +132,7 @@ export class MainComponent implements AfterViewInit {
       showBasemapToggle: false
     });
     this.mapService.addAllMapWidgets();
+    this.measurementWidget = this.mapService.initMeasurement();
     this._map = this.mapService.map;
     this._view = this.mapService.mapView;
     this.getTokenAndAddLayers();
@@ -506,6 +509,7 @@ export class MainComponent implements AfterViewInit {
   onActionEditor($event){
     if ($event.type == "submit") {
       this.addingFeatureData = $event.data;
+      this.addingFeatureDistWard = $event.distWard;
       this.openPopupCreateFeature(this.selectedLayerToEditor);
     }
     if ($event.type == "refresh") {
@@ -565,10 +569,10 @@ export class MainComponent implements AfterViewInit {
     //create dist/ward
     if (this.selectedLayerToEditor.shapeType === "Point"){
       obj['district'] = {
-        code: this.addingFeatureDistWard.district.code,
+        code: this.addingFeatureDistWard ? this.addingFeatureDistWard.district.code : ""
       }
       obj['ward'] = {
-        code: this.addingFeatureDistWard.ward.code,
+        code: this.addingFeatureDistWard ? this.addingFeatureDistWard.ward.code : ""
       }
     }
 
@@ -706,6 +710,27 @@ export class MainComponent implements AfterViewInit {
   deleteFeature($event){
     // reload layer
     this.mapImageLayers.refresh();
+  }
+  //#endregion
+
+  //#region Measurement 
+  onMeasure($event){
+    switch ($event) {
+      case 'area':
+        this.measurementWidget.activeTool = 'area';
+        break;
+      case 'distance':
+        this.measurementWidget.activeTool = 'distance';
+        break;
+      case 'refresh':
+        this.measurementWidget.startMeasurement();
+        break;
+      case 'delete':
+        this.measurementWidget.clear();
+        break;
+      default:
+        break;
+    }
   }
   //#endregion
 }

@@ -27,6 +27,7 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { LayerFieldsModel } from '@shared/models/layerlist.model';
 import { LayerListService } from '@app/pages/zoning-management/shared/services/layerlist.service';
 import { Basic } from '@core/lib/basic';
+import { LayerFormService } from '@app/pages/zoning-management/shared/services/layer-form.service';
 
 @Component({
   selector: 'layer-form-detail',
@@ -75,7 +76,6 @@ export class LayerFormDetailComponent implements OnInit {
   services: any;
   layerCode: string;
 
-  marketId: string;
   isCreatePage: boolean;
   layerFields: LayerFieldsModel[] = [];
   listHeader: any;
@@ -98,7 +98,8 @@ export class LayerFormDetailComponent implements OnInit {
     private petrolDetailService: PetrolDetailService,
     private supermarketDetailService: SupermarketDetailService,
     private tradeSectorDetailService: TradeSectorDetailService,
-    private layerListService: LayerListService
+    private layerListService: LayerListService,
+    private layerFormService: LayerFormService,
   ) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
@@ -109,6 +110,16 @@ export class LayerFormDetailComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.layerFormService.childEventListner().subscribe(data => {
+      if (data.isCall) {
+        this.isHidden = true;
+      }
+    });
+    this.layerFormService.parentEventListner().subscribe(data => {
+      if (data.isCall) {
+        this.isHidden = false;
+      }
+    });
   }
 
   //#region load data & crud data
@@ -205,8 +216,8 @@ export class LayerFormDetailComponent implements OnInit {
   //#endregion
 
   //#region planning detail create
-  openDetailCreate(planning: any, isEdit: number) {
-    // if (marketDetId == '' && isEdit == 1) {
+  openDetailCreate(planning: any, isCreatePage: number) {
+    // if (marketDetId == '' && isCreatePage == 1) {
     //   let parent = this.numOfMarketDetail;
     //   let child = this.listPlanningDetail.length;
     //   if (parent == null || parent == '') {
@@ -238,8 +249,10 @@ export class LayerFormDetailComponent implements OnInit {
         titleDetail: this.titleDetail,
         planningId: planning.id,
         planningCode: planning.code,
+        planningType: this.planningType,
+        isCreatePage: isCreatePage
         // formCall: formCall
-    }
+      }
       this._detailCreate.open(data);
       this.isShowIndCltDetailCreate = !this.isShowIndCltDetailCreate;
     }
@@ -254,7 +267,7 @@ export class LayerFormDetailComponent implements OnInit {
   }
 
   openDetailComponent(id: string) {
-    
+
     this._detailComponent.marketDetailId = id;
     this._detailComponent.planningCode = this.planningCode;
     this._detailComponent.planningType = this.planningType;

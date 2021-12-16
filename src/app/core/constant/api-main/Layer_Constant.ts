@@ -2,7 +2,7 @@ export const LayerConstant = {
     LAYER_GET_LIST_DATA: '{layer_code}/{layer_subCode}?searchKey={searchKey}',
     LAYER_GET_LIST_DATA_BY_CODE: '{layer_code}/{layer_subCode}?code={code}',
     LAYER_GET_LIST_DATA_BY_GROUP_CODE: '{layer_code}/{layer_subCode}/groupByCode?code={code}&searchKey={searchKey}',
-    LAYER_GET_LIST_PAGING_DATA: '{layer_code}/{layer_subCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    LAYER_GET_LIST_PAGING_DATA: '{layer_code}/{layer_subCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&es=99',
     LAYER_DETAIL_DATA: '{layer_code}/{layer_subCode}/{data_id}',
     LAYER_CREATE_DATA: '{layer_code}/{layer_subCode}',
     LAYER_UPDATE_DATA: '{layer_code}/{layer_subCode}/{data_id}',
@@ -30,6 +30,9 @@ export const LayerConstant = {
     LAYER_LIST_UPDATE: 'objClass/{layer_id}',
     LAYER_LIST_EXPORT_EXCEL: 'objClass/exportExcel',
     LAYER_LIST_BY_GROUP: 'objClass/layerGroup?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder=asc&sortBy=Code',
+
+    GROUP_LAYER_CRUD: 'ObjType/LayerGroup/{id}',
+    GROUP_LAYER_ADD_LAYER: 'objClass/layerGroup/{id}',
 
     LAYER_ONCLICK_GET_DATA: "indTradeData/search",
     LAYER_SEARCH_SPATIAL: "indTradeData/getByIds",

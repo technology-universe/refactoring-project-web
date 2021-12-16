@@ -113,6 +113,8 @@ export class UserPermissionService {
               } else {
                 isHavePerm = false;
               }
+              //--- Specialized for "LGSP" Role --- 
+              if (this._currentRole == "LGSP" && type != PermissionType.view) isHavePerm = false;
               return isHavePerm;
             } else {
               console.error(result.message);
@@ -140,6 +142,8 @@ export class UserPermissionService {
         } else {
           isHavePerm = false;
         }
+        //--- Specialized for "LGSP" Role --- 
+        if (this._currentRole == "LGSP" && type != PermissionType.view) isHavePerm = false;
         return isHavePerm;
       }
     }

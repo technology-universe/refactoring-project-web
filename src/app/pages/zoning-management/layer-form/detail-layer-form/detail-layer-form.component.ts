@@ -10,7 +10,7 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { LayerFieldsModel } from '@shared/models/layerlist.model';
 import { PopupConfig } from '@app/pages/zoning-management/reused/popup-data/poup-data.config';
 import { Basic } from '@core/lib/basic';
-
+import { LayerFormService } from '@app/pages/zoning-management/shared/services/layer-form.service';
 
 @Component({
     selector: 'detail-layer-form',
@@ -49,9 +49,12 @@ export class DetailLayerFormComponent implements OnInit {
 
     constructor(public toast: ToastrService,
         public activatedRoute: ActivatedRoute, public translate: TranslateService,
-        private authService: AuthService) {
+        private authService: AuthService, private layerFormService: LayerFormService) {
     }
     ngOnInit(): void {
+        this.layerFormService.childEventListner().subscribe(data => {
+            this.isHidden = true;
+        });
     }
 
     //#region event form
@@ -83,7 +86,7 @@ export class DetailLayerFormComponent implements OnInit {
 
     close() {
         this.isHidden = true;
-        this.onClose.emit({formCall: this.formCall});
+        this.onClose.emit({ formCall: this.formCall });
     }
 
     separateFields() {

@@ -12,10 +12,10 @@ import { TTL, CacheConst } from '@app/core/constant/AnyConstant';
 import { Base64 } from '@core/lib/encode';
 import { environment } from '@env/environment';
 import { UserDataModel } from '../models/auth.model';
-import { IMqttMessage } from "ngx-mqtt";
 import { NotificationService } from "@core/services/notification/notification.service";
 import { Subscription } from 'rxjs';
 import { Basic } from '@app/core/lib/basic';
+import { IMqttMessage } from "ngx-mqtt";
 import { NotificationMessageModel } from '@shared/models/global.model';
 import { NotifyModalComponent } from '@reused/notify-modal/notify-modal.component';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
@@ -37,8 +37,8 @@ export class SidebarComponent implements OnInit {
   scrollbarConfigSidebar: PerfectScrollbarConfigInterface = {};
   avatarUrl: string;
   isAdmin: boolean;
-  userLastname: string = "T";
-  userFirstname: string = "H";
+  userLastname: string = "H";
+  userFirstname: string = "T";
   isCollapsedSidebar: boolean = false;
   currentUser: UserDataModel = new UserDataModel;
 
@@ -192,6 +192,10 @@ export class SidebarComponent implements OnInit {
           {
             name: "Phân quyền",
             routerLink: "/system-management/permission",
+          },
+          {
+            name: "Cấu hình nhóm dữ liệu",
+            routerLink: "/system-management/group-layer",
           },
           {
             name: "Cấu hình quy trình nghiệp vụ",
@@ -493,6 +497,13 @@ export class SidebarComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+
+  formatNumberOfNotification(numberOfNotifications: number) :string{
+    let showNum = "";
+    if (numberOfNotifications <= 100) showNum = numberOfNotifications + "";
+    else showNum = "100+";
+    return showNum;
   }
 
   openNotificationCenter(){

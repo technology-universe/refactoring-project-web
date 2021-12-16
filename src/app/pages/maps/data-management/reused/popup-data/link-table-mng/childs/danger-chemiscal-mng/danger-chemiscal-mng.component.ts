@@ -52,7 +52,6 @@ export class DangerChemiscalMngComponent implements OnInit {
   searchKey: string = "";
 
   isShowLoading: boolean = false;
-  isShowMap: boolean = false;
 
   _permissionCreateType: PermissionType = PermissionType.create;
   _permissionUpdateType: PermissionType = PermissionType.update;
@@ -116,9 +115,7 @@ export class DangerChemiscalMngComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.childFields = result.data as LayerFieldsModel[];
-          console.log(this.childFields)
           for (let field of this.childFields){
-            if (field.code.toLowerCase() === "shape") this.isShowMap = true;
             if (this.notShowingFields.includes(field.code.toLowerCase())) this.childFields = Basic.removeObj(this.childFields, field);
           }
         } else {

@@ -10,6 +10,7 @@ import * as Chart from 'chart.js';
 import { criteria } from '../../shared/sharemodles/models';
 import * as moment from 'moment';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import 'chartjs-plugin-labels';
 
 export const backGroundColor = [
   'rgba(255, 99, 132, 0.8)',
@@ -568,17 +569,12 @@ export class TabsChartComponent implements OnInit {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          // title: {
-          //   display: true,
-          // },
           labels: [
             {
               render: 'value',
               position: 'outside',
               fontColor: '#black',
-              precision: 2,
-              // textMargin: 4,
-              // fontStyle: 'bold',
+              // precision: 2,
             }],
         },
         scales: {
@@ -632,7 +628,7 @@ export class TabsChartComponent implements OnInit {
               render: 'value',
               position: 'outside',
               fontColor: '#black',
-              precision: 2,
+              // precision: 2,
               // textMargin: 4,
               // fontStyle: 'bold',
             }],

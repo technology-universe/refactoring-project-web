@@ -12,7 +12,7 @@
                     <div class="nav-profile-image pl-2" ngbDropdownToggle>
                         <img *ngIf="checkImg()" src="{{avatarUrl}}" alt="profile">
                         <span *ngIf="!checkImg()" style="height: 44px; width: 44px;" class="avatar-title bg-primary">{{userFirstname.charAt(0)}}{{userLastname.charAt(0)}}</span>
-                        <span *ngIf="totalNotifications && totalNotifications > 0" class="badge notify-badge header-badge rounded-pill ml-2">{{totalNotifications}}</span>
+                        <span *ngIf="totalNotifications && totalNotifications > 0" title="{{totalNotifications}}{{'notification-center-new_footer' | translate}}" class="badge notify-badge header-badge rounded-pill ml-2">{{formatNumberOfNotification(totalNotifications)}}</span>
                     </div>
                     <form class="app-search nav-profile-text">
                         <div class="position-relative">
@@ -45,7 +45,7 @@
                         <i *ngIf="totalNotifications && totalNotifications > 0" class="mdi mdi-bell-ring mr-2 text-warning"></i>
                         <i *ngIf="totalNotifications == 0" class="mdi mdi-bell mr-2 text-secondary"></i>
                         {{'auth_user-notification' | translate}}
-                        <span *ngIf="totalNotifications && totalNotifications > 0" class="badge notify-badge rounded-pill ml-2">{{totalNotifications}}</span>
+                        <span *ngIf="totalNotifications && totalNotifications > 0" title="{{totalNotifications}}{{'notification-center-new_footer' | translate}}" class="badge notify-badge rounded-pill ml-2">{{formatNumberOfNotification(totalNotifications)}}</span>
                     </a>
                     <div class="dropdown-divider"></div>
                     <a class="dropdown-item" (click)="submitLogout()">

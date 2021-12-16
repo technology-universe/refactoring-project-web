@@ -11,6 +11,8 @@ import { PlanModel } from '../shared/models/plan.model';
 import { PlanService } from '../shared/services/plan.service';
 import { YearService } from '../shared/services/year.service';
 import { YearModel } from '../shared/models/year.model';
+import { TimeModel } from '../shared/models/time.model';
+import { TimeService } from '../shared/services/time.service';
 
 @Component({
   selector: 'app-planning-forecast',
@@ -49,10 +51,11 @@ export class PlanningForecastComponent implements OnInit {
 
 	constructor(private service: PlanService
 		, private yearService: YearService
+		, private timeService: TimeService
 
 		, private router: Router
-		, public toast: ToastrService
-		, public translate: TranslateService) {
+		, private toast: ToastrService
+		, private translate: TranslateService) {
 
 	}
 
@@ -68,6 +71,10 @@ export class PlanningForecastComponent implements OnInit {
 
 		this.loadFromToyear();
 		//this.loadYear();	
+	}
+
+	ngAfterViewInit() {
+		this.createTimeData();
 	}
 
 	showMenu() {
@@ -198,4 +205,23 @@ export class PlanningForecastComponent implements OnInit {
 			this.planningForecastModal.open();
 		}
     }
+
+	createTimeData() {
+		try {
+			let year: number = new Date().getFullYear();
+
+			this.timeService.createData(year).subscribe(rs => {
+				let result = rs as ApiReturnModel;
+				if (result.code == 0) {
+					
+				} else {
+					this.toast.error(result.message);
+				}
+			}, error => {
+				this.toast.error(error.statusText);
+			})
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+	}
 }

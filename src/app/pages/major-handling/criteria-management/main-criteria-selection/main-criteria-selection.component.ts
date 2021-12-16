@@ -7,6 +7,7 @@ import { BPService } from '../../shared/services/bp.service';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { CreateComponent } from '../create/create.component';
+import { SubCriteriaListComponent } from '../sub-criteria-list/sub-criteria-list.component';
 
 @Component({
   selector: 'main-criteria-selection',
@@ -16,6 +17,7 @@ import { CreateComponent } from '../create/create.component';
 export class MainCriteriaSelectionComponent implements OnInit {
 
   @Output() onSelectedCriteria = new EventEmitter<CriteriaEvent>();
+  @ViewChild(SubCriteriaListComponent) _subCriteriaComponent;
   selectedProcedSector: AdmstrProcedSectorModel;
   listCriterias: CriteriaModel[] = [];
   selectedCriteria: CriteriaModel;
@@ -123,6 +125,7 @@ export class MainCriteriaSelectionComponent implements OnInit {
           this.toast.success(this.translate.instant("busi-proc-criteria-delete-success"));
           this.deleteModal.close();
           this.loadData(this.searchKey, this.selectedProcedSector.id, "")
+          this.onSelectedCriteria.emit(null);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

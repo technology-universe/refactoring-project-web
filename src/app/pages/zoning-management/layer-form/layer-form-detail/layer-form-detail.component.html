@@ -1,6 +1,6 @@
 <div class="card stretch-card zoning" [hidden]="isHidden">
-    <layer-form-detail-create [marketId]="marketId" [marketCode]="planningCode" [typeMarket]="planningType"
-        (onClose)="closeDetailCreate()" (choseLocationIndCltDetCre)="choseLocation()">
+    <layer-form-detail-create
+        (onClose)="closeDetailCreate()" (choseLocation)="choseLocation()">
     </layer-form-detail-create>
 
     <layer-form-detail-detail (onClose)="closeDetailComponent()" (choseLocationIndCltDetCre)="choseLocation()">
