@@ -2312,6 +2312,21 @@
     "zoning-management-lpg-det-pipeline": "Trạm cấp bằng đường ống mới",
     "zoning-management-lpg-det-car-station": "Trạm nạp vào ô tô mới",
     "zoning-management-lpg-det-gas-station": "Cửa hàng bán lẻ mới",
+    
+    "zoning-management-lpg-det-warehouse_create": "Tạo mới kho",
+    "zoning-management-lpg-det-filling_create": "Tạo mới trạm chiết nạp",
+    "zoning-management-lpg-det-finish-product_create": "Tạo mới kho thành phẩm",
+    "zoning-management-lpg-det-pipeline_create": "Tạo mới trạm cấp bằng đường ống",
+    "zoning-management-lpg-det-car-station_create": "Tạo mới trạm nạp vào ô tô",
+    "zoning-management-lpg-det-gas-station_create": "Tạo mới cửa hàng bán lẻ",
+
+    "zoning-management-lpg-det-warehouse_update": "Cập nhật kho",
+    "zoning-management-lpg-det-filling_update": "Cập nhật trạm chiết nạp",
+    "zoning-management-lpg-det-finish-product_update": "Cập nhật kho thành phẩm",
+    "zoning-management-lpg-det-pipeline_update": "Cập nhật trạm cấp bằng đường ống",
+    "zoning-management-lpg-det-car-station_update": "Cập nhật trạm nạp vào ô tô",
+    "zoning-management-lpg-det-gas-station_update": "Cập nhật cửa hàng bán lẻ",
+
     "zoning-management-lpg-detail-warehouse": "Thông tin chi tiết kho mới",
     "zoning-management-lpg-detail-filling": "Thông tin chi tiết tram chiết nạp mới",
     "zoning-management-lpg-detail-finish-product": "Thông tin chi tiết kho thành phẩm mới",

@@ -174,7 +174,7 @@
                     </div>
                 </div>
                 <div class="col-12 text-right" style="padding-right: 50px">
-                    <button class="btn btn-success p-2" (click)="submit()"><span class="mdi mdi-content-save"></span>
+                    <button class="btn btn-success p-2" *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionCreateType)" (click)="submit()"><span class="mdi mdi-content-save"></span>
                         {{'global_submit' |
                         translate}}</button>
                     <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span>

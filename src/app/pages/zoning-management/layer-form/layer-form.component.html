@@ -40,7 +40,7 @@
                                     </searchbox>
                                 </div>
                             </form>
-                            <button class="btn btn-primary btnHeader" (click)="openCreateComponent('create', 'LayerForm')"><i
+                            <button class="btn btn-primary btnHeader" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="openCreateComponent('create', 'LayerForm')"><i
                                     class="mdi mdi-plus"></i>
                                 {{"global_create" | translate}}</button>
                         </div>
@@ -60,14 +60,14 @@
                                     <tr *ngFor="let item of listPlanning | slice: (page-1) * pageSize : page * pageSize">
                                         <td *ngFor="let data of listDataShow" class="text-center">{{item[data]}}</td>
                                         <td class="text-center">
-                                            <button class="btn btn-action" title="{{'global_view-detail' | translate}}"
+                                            <button class="btn btn-action" title="{{'global_view-detail' | translate}}" *ngIf="checkPermission(currentObjClass, _permissionViewType)"
                                                 (click)="openDetailComponent(item, 'LayerForm')">
                                                 <span class="mdi mdi-eye text-success"></span>
                                             </button>
-                                            <button class="btn btn-action" title="{{'global_edit' | translate}}"
+                                            <button class="btn btn-action" title="{{'global_edit' | translate}}" *ngIf="checkPermission(currentObjClass, _permissionUpdateType)"
                                                 (click)="openCreateComponent('edit', 'LayerForm', item)"><span
                                                     class="mdi mdi-pencil text-primary"></span></button>
-                                            <button class="btn btn-action" title="{{'global_delete' | translate}}"
+                                            <button class="btn btn-action" title="{{'global_delete' | translate}}" *ngIf="checkPermission(currentObjClass, _permissionDeleteType)"
                                                 (click)="delete(item)"><span
                                                     class="mdi mdi-delete text-danger"></span></button>
                                         </td>
