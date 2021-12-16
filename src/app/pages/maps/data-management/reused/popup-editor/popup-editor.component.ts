@@ -129,7 +129,8 @@ export class PopupEditorComponent implements OnInit {
     let editResult = {...this._basicInforData, ...this._detailInforData};
     editResult["appliedFields"] = this.appliedFields;
     //delete fields code when update
-    delete editResult["Code"]; 
+    //fix edit code fix html & ts
+    //--------- delete editResult["Code"]; 
     Object.keys(editResult).map(function(key, index) {
       editResult[key].value = editResult[key].value ? editResult[key].value : null;
     });

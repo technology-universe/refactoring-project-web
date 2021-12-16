@@ -51,11 +51,16 @@
                                             [apiUrl]="control.apiURL" [currentValue]="control.value"
                                             style="width: 100%;" (onSelect)="control.value = $event">
                                         </selecbox-multi-choice>
+                                        <div class="input-group-append">
+                                            <button class="btn btn-success ml-2" *ngIf="control.code == 'Address'"
+                                                title="{{'zoning-management-chose-location' | translate}}"
+                                                (click)="openChoseLocation()"><i class="mdi mdi-map-marker"></i></button>
+                                        </div>
                                     </div>
                                     <div *ngIf="formGroupControl[control.key].invalid && (formGroupControl[control.key].dirty || formGroupControl[control.key].touched)"
                                         class="error-status">
                                         <div *ngIf="formGroupControl[control.key].errors.required">
-                                            {{'zoning-management-mall-code-required' | translate}}
+                                            {{'zoning-management-required' | translate}} {{ control.label}}
                                         </div>
                                         <div
                                             *ngIf="formGroupControl[control.key].errors?.minlength || formGroupControl[control.key].errors?.maxlength">
@@ -103,11 +108,16 @@
                                             [apiUrl]="control.apiURL" [currentValue]="control.value"
                                             style="width: 100%;" (onSelect)="control.value = $event">
                                         </selecbox-multi-choice>
+                                        <div class="input-group-append">
+                                            <button class="btn btn-success ml-2" *ngIf="control.code == 'Address'"
+                                                title="{{'zoning-management-chose-location' | translate}}"
+                                                (click)="openChoseLocation()"><i class="mdi mdi-map-marker"></i></button>
+                                        </div>
                                     </div>
                                     <div *ngIf="formGroupControl[control.key].invalid && (formGroupControl[control.key].dirty || formGroupControl[control.key].touched)"
                                         class="error-status">
                                         <div *ngIf="formGroupControl[control.key].errors.required">
-                                            {{'zoning-management-mall-code-required' | translate}}
+                                            {{'zoning-management-required' | translate}} {{ control.label}}
                                         </div>
                                         <div
                                             *ngIf="formGroupControl[control.key].errors?.minlength || formGroupControl[control.key].errors?.maxlength">
