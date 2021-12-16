@@ -125,6 +125,11 @@ export class CategoryService {
       name: "Văn bản quy phạm pháp luật",
       url: "category/industry-and-trade",
       category: ""
+    },{
+      id: 23,
+      name: "Ngành công nghiệp hỗ trợ",
+      url: "category/industry-and-trade",
+      category: ""
     }];
 
     this.dataSharedCategoryMenu = [{
