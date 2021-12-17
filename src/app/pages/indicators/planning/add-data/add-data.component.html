@@ -150,6 +150,9 @@
                             </ng-template>
                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                                 <tr>
+                                    <td><input OnlyNumber="true" [formControlName]="'valueTarget-value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td><input OnlyNumber="true" [formControlName]="'valueTarget-amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+
                                     <td><input OnlyNumber="true" [formControlName]="'valueTarget-data1Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     <td><input OnlyNumber="true" [formControlName]="'valueTarget-data1Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-data2Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
@@ -161,12 +164,12 @@
                                     <td><input OnlyNumber="true" [formControlName]="'valueTarget-data5Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     <td><input OnlyNumber="true" [formControlName]="'valueTarget-data5Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     
-                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare1Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                    <td><input OnlyNumber="true" [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     <td><input OnlyNumber="true" [formControlName]="'valueTarget-compare2Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td><input OnlyNumber="true" [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare3Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                 </tr>
                             </ng-template>
                         </p-treeTable>
