@@ -59,7 +59,7 @@ export class TaskCreateComponent implements OnInit {
     ngOnInit() {
         this.getListJob()
         this.actionFormGroup = new FormGroup({
-            name: new FormControl('', [Validators.required]),
+            name: new FormControl('', [Validators.required, Validator.TextValidator]),
             description: new FormControl(''),
             syncJob: new FormControl(''),
             syncStatus: new FormControl(''),

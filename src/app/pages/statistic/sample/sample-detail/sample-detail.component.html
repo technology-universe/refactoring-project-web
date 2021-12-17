@@ -29,12 +29,9 @@
                     <table class="table table-hover" id="exportTable" #exportTable>
                         <thead class="table-light">
                             <tr *ngIf="dataTable.length > 0">
-                                <th class="text-center" style="min-width: 150px;" scope="col">{{'statistic-name-sample'
-                                    | translate}}</th>
-                                <th class="text-center" style="min-width: 150px;" scope="col">{{'statistic-decription'
-                                    | translate}}</th>
-                                <th class="text-center" style="min-width: 150px;" scope="col">{{'global_action'
-                                    | translate}}</th>
+                                <th style="min-width: 150px;" scope="col">{{'statistic-name-sample' | translate}}</th>
+                                <th class="text-center" style="min-width: 150px;" scope="col">{{'statistic-decription' | translate}}</th>
+                                <th class="text-center" style="width: 100px;" scope="col">{{'global_action' | translate}}</th>
                             </tr>
                         </thead>
                         <tbody *ngIf="dataTable.length > 0">
@@ -52,7 +49,7 @@
                                 </td>
                                 <td class="text-center" style="max-width: 100px;" height="30">
                                     <button class="btn btn-action" title="{{'global_detail' | translate}}"
-                                        (click)="detailSample(row.url,row.name)"><span
+                                        (click)="detailSample(row)"><span
                                             class="mdi mdi-eye text-success"></span></button>
                                     <button class="btn btn-action" title="{{'statistic-export' | translate}}"
                                         (click)="openModal(row.code,row.name)"><span
@@ -81,5 +78,5 @@
 </div>
 <sample-save-modal (onClick)="saveModalSample($event)"></sample-save-modal>
 
-<view-sample [size]="size" (onClick)="viewModalSample($event)"></view-sample>
+<view-sample [size]="size"></view-sample>
 

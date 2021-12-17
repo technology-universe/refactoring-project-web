@@ -10,6 +10,9 @@ import { LayerFieldsModel } from '@shared/models/layerlist.model';
 import { PopupConfig } from '@app/pages/zoning-management/reused/popup-data/poup-data.config';
 import { Basic } from '@core/lib/basic';
 import { LayerFormService } from '@app/pages/zoning-management/shared/services/layer-form.service';
+import { ObjClassModel } from '@app/core/services/permission/models/permission.model';
+import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
+import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 
 @Component({
   selector: 'layer-form-detail-detail',
@@ -44,15 +47,52 @@ export class LayerFormDetailDetailComponent implements OnInit {
   notifyDeteleSuccess: string;
   modalType: string;
   listCareer: string;
+  //check permission
+  objClass: string = '';
+  currentObjClass: ObjClassModel = new ObjClassModel;
+  _permissionUpdateType: PermissionType = PermissionType.update;
+  _permissionDeleteType: PermissionType = PermissionType.delete;
+  _permissionCreateType: PermissionType = PermissionType.create;
 
   constructor(public toast: ToastrService,
     public activatedRoute: ActivatedRoute, public translate: TranslateService,
-    private authService: AuthService, private layerFormService: LayerFormService) {
+    private authService: AuthService, private layerFormService: LayerFormService,
+    private userPermService: UserPermissionService) {
   }
+
   ngOnInit(): void {
     this.layerFormService.childEventListner().subscribe(data => {
       this.isHidden = true;
     });
+  }
+
+  checkPermission(objClass: ObjClassModel, type: PermissionType) {
+    if (!objClass.id) return false;
+    return this.userPermService.checkPermission(objClass, type)
+  }
+
+  getCurrentObjClass() {
+    try {
+      this.userPermService.getObjClassByCode(this.objClass, "").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let data = result.data as ObjClassModel[];
+          for (let oc of data) {
+            if (oc.code.toLowerCase() === this.objClass.toLowerCase()) {
+              this.currentObjClass = oc;
+              break;
+            }
+          }
+          if (!this.currentObjClass.code) this.toast.error(this.translate.instant("permission-user_perm_obj_class_fail"));
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   //#region event form
@@ -72,6 +112,8 @@ export class LayerFormDetailDetailComponent implements OnInit {
     this.subTitleDelete = data.subTitleDelete;
     this.layerFields = data.layerFields;
     this.notifyDeteleSuccess = data.notifyDeteleSuccess;
+    this.objClass = data.layerCode;
+    this.currentObjClass = data.currentObjClass;
     this.separateFields();
     this.getDetail(this.planningDetailId);
   }
@@ -87,7 +129,6 @@ export class LayerFormDetailDetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.planningDetailList = result.data;
-          // console.log({ planningDetailList: this.planningDetailList });
           for (const [key, value] of Object.entries(this.planningDetailList)) {
             for (let field of this.listLeft) {
               if (key.toLowerCase() == field.code.toLowerCase()) {
@@ -171,15 +212,12 @@ export class LayerFormDetailDetailComponent implements OnInit {
         this.layerFields.splice(i, 1);
       }
     }
-
     for (let i = 0; i < numSeparate; i++) {
       this.listLeft.push(this.layerFields[i]);
     }
     for (let i = numSeparate; i < this.layerFields.length; i++) {
       this.listRight.push(this.layerFields[i]);
     }
-
-    console.log({ listLeft: this.listLeft, listRight: this.listRight });
   }
 
   checkNotShowingField(field: string) {

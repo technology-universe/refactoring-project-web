@@ -11,6 +11,9 @@ import { LayerFieldsModel } from '@shared/models/layerlist.model';
 import { PopupConfig } from '@app/pages/zoning-management/reused/popup-data/poup-data.config';
 import { Basic } from '@core/lib/basic';
 import { LayerFormService } from '@app/pages/zoning-management/shared/services/layer-form.service';
+import { ObjClassModel } from '@app/core/services/permission/models/permission.model';
+import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
+import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 
 @Component({
     selector: 'detail-layer-form',
@@ -46,15 +49,51 @@ export class DetailLayerFormComponent implements OnInit {
     _notShowingFields: string[] = PopupConfig.notShowingFields;
     _showDetailPlanning: any[] = PopupConfig.showPlanning;
     formCall: string;
+    // check permission
+    objClass: string = '';
+    currentObjClass: ObjClassModel = new ObjClassModel;
+    _permissionUpdateType: PermissionType = PermissionType.update;
+    _permissionDeleteType: PermissionType = PermissionType.delete;
+    _permissionCreateType: PermissionType = PermissionType.create;
 
     constructor(public toast: ToastrService,
         public activatedRoute: ActivatedRoute, public translate: TranslateService,
-        private authService: AuthService, private layerFormService: LayerFormService) {
+        private authService: AuthService, private layerFormService: LayerFormService,
+        private userPermService: UserPermissionService) {
     }
     ngOnInit(): void {
         this.layerFormService.childEventListner().subscribe(data => {
             this.isHidden = true;
         });
+    }
+
+    checkPermission(objClass: ObjClassModel, type: PermissionType) {
+        if (!objClass.id) return false;
+        return this.userPermService.checkPermission(objClass, type)
+    }
+
+    getCurrentObjClass() {
+        try {
+            this.userPermService.getObjClassByCode(this.objClass, "").subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    let data = result.data as ObjClassModel[];
+                    for (let oc of data) {
+                        if (oc.code.toLowerCase() === this.objClass.toLowerCase()) {
+                            this.currentObjClass = oc;
+                            break;
+                        }
+                    }
+                    if (!this.currentObjClass.code) this.toast.error(this.translate.instant("permission-user_perm_obj_class_fail"));
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
     }
 
     //#region event form
@@ -81,6 +120,8 @@ export class DetailLayerFormComponent implements OnInit {
         this.formCall = data.formCall;
         this.separateFields();
         this.getDetail();
+        this.objClass = data.layerCode;
+        this.currentObjClass = data.currentObjClass;
         // this.getObjTypeByObjClass(this.objType);
     }
 
@@ -264,38 +305,6 @@ export class DetailLayerFormComponent implements OnInit {
         this.isHidden = false;
         this._detailList.unHide();
     }
-
-    // getObjTypeByObjClass(type: string) {
-    //     try {
-    //         this.layerFormDetailService.getDetailTypeByObjClass(type).subscribe(rs => {
-    //             let result = rs as ApiReturnModel;
-    //             if (result.code == 0) {
-    //                 this.listTypes = result.data;
-    //                 let type1 = Object.assign({}, ...this.listTypes).name;
-
-    //                 // console.log(type1);
-
-    //                 //   if (this.marketId == "" || this.marketId === undefined) {
-    //                 //     this.actionFormGroup.patchValue({
-    //                 //       foodCode: this.marketCode,
-    //                 //       marketDetailType: type1
-    //                 //     })
-    //                 //     this.isCreatePage = true
-    //                 //   }
-    //                 //   else {
-    //                 //     // this.loadData(this.marketId);
-    //                 //     // this.isCreatePage = false;
-    //                 //   }
-    //             } else {
-    //                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-    //             }
-    //         }, error => {
-    //             this.toast.error(error.statusText);
-    //         })
-    //     } catch (error) {
-    //         this.toast.error(error.statusText);
-    //     }
-    // }
     //#endregion planning detail form
 
 

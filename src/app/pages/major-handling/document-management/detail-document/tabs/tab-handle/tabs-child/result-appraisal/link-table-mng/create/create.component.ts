@@ -30,7 +30,7 @@ export class CreateForDocComponent implements OnInit {
   childLayer: LayerListModel = new LayerListModel;
   childFields: LayerFieldsModel[] = [];
   parentCode: string = "";
-  notShowingFields: string[] = ["id", "createdat", "code", "updatedat", "statusupdat", "shape"];
+  notShowingFields: string[] = ["id", "createdat", "code", "updatedat", "statusupdat", "shape", "district", "ward"];
 
   showingData: any;
   parentLayer: LayerListModel = new LayerListModel;
@@ -194,7 +194,7 @@ export class CreateForDocComponent implements OnInit {
     data["Code"] = this.parentCode;
     if (this.coords) {
       let lnglatArr = this.coords.split(",");
-      if (this.mapShape.coordinates && (parseFloat(lnglatArr[0]) != this.mapShape.coordinates[0]) && (parseFloat(lnglatArr[1]) != this.mapShape.coordinates[1])) {
+      if (this.isCreateModal || (!this.isCreateModal && this.mapShape.coordinates && (parseFloat(lnglatArr[0]) != this.mapShape.coordinates[0]) && (parseFloat(lnglatArr[1]) != this.mapShape.coordinates[1]))) {
         data["Shape"] = {
           type: "Point",
           coordinates: [parseFloat(lnglatArr[0]), parseFloat(lnglatArr[1])]
