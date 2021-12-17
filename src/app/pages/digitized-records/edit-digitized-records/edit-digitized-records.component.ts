@@ -19,7 +19,10 @@ export class EditDigitizedRecordsComponent implements OnInit {
   totalDocs: number = 5;
   page: number = 1;
   pageSize: number = 8;
-
+  textNumber: string;
+  issuedDate: Date;
+  expiredDate: Date;
+  issuedAgency: string;
   idDoc: string
   businessCode: string;
   businessName: string;
@@ -102,8 +105,12 @@ export class EditDigitizedRecordsComponent implements OnInit {
           this.fileAttach = this.data?.fileName
           this.deparmantId = this.data?.department?.code
           this.fileUrl = this.data.fileURL;
-          this.name = this.data?.name
-          this.type = this.data?.docType
+          this.name = this.data?.name;
+          this.type = this.data?.docType;
+          this.issuedAgency = this.data?.issuedAgency;
+          this.textNumber = this.data?.textNumber;
+          this.expiredDate = this.data?.expiredDate;
+          this.issuedDate = this.data?.issuedDate
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -130,7 +137,11 @@ export class EditDigitizedRecordsComponent implements OnInit {
       fileURL: this.fileUrl,
       department: { code: this.deparmantId },
       docType: this.type,
-      fileName: this.fileAttach
+      fileName: this.fileAttach,
+      textNumber: this.textNumber,
+      issuedDate: this.issuedDate,
+      expiredDate: this.expiredDate,
+      issuedAgency: this.issuedAgency
     }
     try {
       this.service.updateDataDetail(this.id, data).subscribe(rs => {

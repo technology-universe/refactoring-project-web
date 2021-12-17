@@ -44,8 +44,12 @@
                                         <th class="text-center">{{'digitized-records-file-attach' | translate}}</th>
                                         <th class="text-center">{{'digitized-records-name' | translate}}</th>
                                         <th class="text-center">{{'digitized-records-type' | translate}}</th>
-                                        <!-- <th class="text-center" >{{'digitized-records-url' | translate}}</th> -->
-
+                                        <th class="text-center" >{{'digitized-records-text-number' | translate}}</th>
+                                       
+                                        <th class="text-center" >{{'digitized-records-issued-date' | translate}}</th>
+                                        <th class="text-center" >{{'digitized-records-expired-date' | translate}}</th>
+                                        <th class="text-center" >{{'digitized-records-issued-agency' | translate}}</th>
+                                        
                                         <th class="text-center row-w-100">{{'global_action' | translate}}</th>
                                     </tr>
                                 </thead>
@@ -89,13 +93,24 @@
                                             <p *ngIf="!row?.docType" class="not-found-content mb-1">
                                                 <i>{{'global_no-infor' | translate}}</i></p>
                                         </td>
-                                        <!-- <td class="pl-3 text-center" >
-                                            <p *ngIf="row?.fileURL" class="mb-1">{{row?.fileURL}}</p>
-                                            <p *ngIf="!row?.fileURL" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i></p>
-                                        </td> -->
+                                        <td class="pl-3 text-center" >
+                                            <p *ngIf="row?.textNumber" class="mb-1">{{row?.textNumber}}</p>
+                                            <p *ngIf="!row?.textNumber" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center" >
+                                            <p *ngIf="row?.issuedDate" class="mb-1">{{row?.issuedDate}}</p>
+                                            <p *ngIf="!row?.issuedDate" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center" >
+                                            <p *ngIf="row?.expiredDate" class="mb-1">{{row?.expiredDate}}</p>
+                                            <p *ngIf="!row?.expiredDate" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center" >
+                                            <p *ngIf="row?.issuedAgency" class="mb-1">{{row?.issuedAgency}}</p>
+                                            <p *ngIf="!row?.issuedAgency" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
                                         <td class="text-center">
-                                            <!-- <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="viewDetail(row)"><span
-                                                    class="mdi mdi-eye text-success"></span></button> -->
+
                                             <button (click)="delete(row)" class="btn btn-action"
                                                 title="{{'global_delete' | translate}}"><span
                                                     class="mdi mdi-delete text-danger"></span></button>
