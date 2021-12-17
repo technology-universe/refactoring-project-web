@@ -145,6 +145,7 @@ export class CreateForDocComponent implements OnInit {
           this.childFields = result.data as LayerFieldsModel[];
           for (let field of this.childFields){
             if (field.code.toLowerCase() === "shape") {
+              debugger
               this.isShowMap = true;
               break;
             }
