@@ -40,7 +40,8 @@ export class AppComponent implements OnInit{
           (!event['url'].includes('/indicators')) &&
           (!event['url'].includes('/statistic')) &&
           (!event['url'].includes('/business-report')) &&
-          (!event['url'].includes('/data-sharing')) 
+          (!event['url'].includes('/data-sharing')) &&
+          (!event['url'].includes('/digitized-records'))
         )
         {
           this.showSidebar = false;

@@ -8,14 +8,6 @@ const routes: Routes = [
     redirectTo:'data',
     pathMatch: 'full',
   },
-  // {
-  //   path: 'example',
-  //   canLoad:[AuthGuard], loadChildren: () => import('./statistic/tab-report-example.module').then(m => m.TabReportExampleModule)
-  // },
-  // {
-  //   path: 'create',
-  //   canLoad:[AuthGuard], loadChildren: () => import('./creat-statistic/tab-report.module').then(m => m.TabReportModule)
-  // },
   {
     path: 'data',
     canLoad:[AuthGuard], loadChildren: () => import('./data/data.module').then(m => m.DataModule)

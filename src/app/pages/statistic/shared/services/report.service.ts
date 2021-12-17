@@ -152,7 +152,6 @@ export class ReportService {
 
     getSampleByID(id) {
         let urlExample = this.reportAPI.concat(ConstantReport.STATISTIC_GET_SAMPLE_ID).replace("{path}", id);
-        return this.http.get<any>(urlExample)
 
         return urlExample
     }
