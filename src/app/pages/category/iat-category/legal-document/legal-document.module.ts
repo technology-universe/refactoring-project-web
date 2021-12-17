@@ -9,10 +9,9 @@ import { DetailComponent } from './detail/detail.component';
 import { ViewFileComponent } from './view-file/view-file.component';
 import { NgxDocViewerModule } from 'ngx-doc-viewer';
 import { SearchBoxComponent } from './search-box/search-box.component';
-import { SelectboxMultiChoiceComponent } from './selectbox-multi-choice/selectbox-multi-choice.component';
 
 @NgModule({
-  declarations: [MainComponent, CreateComponent, DetailComponent, ViewFileComponent, SearchBoxComponent, SelectboxMultiChoiceComponent],
+  declarations: [MainComponent, CreateComponent, DetailComponent, ViewFileComponent, SearchBoxComponent],
   imports: [
     CommonModule,
     SharedModule,
