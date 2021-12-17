@@ -22,6 +22,19 @@ export class LayerGroupModel {
     isFolder: boolean;
     isOpen?: boolean;
     childrend: LayerListModel[];
+    id: string;
+} 
+
+export class ActionLayerGroupModel {
+    data: LayerGroupModel;
+    id: string;
+    action: string;
+} 
+
+export class CreateLayerGroupModel {
+    name: string;
+    code: string;
+    objClass: string;
 } 
 
 export class LayerFieldsModel {

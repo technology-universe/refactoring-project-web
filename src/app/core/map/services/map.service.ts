@@ -33,6 +33,7 @@ import PictureMarkerSymbol  from '@arcgis/core/symbols/PictureMarkerSymbol';
 import * as watchUtils  from '@arcgis/core/core/watchUtils'
 import * as geometryEngine from "@arcgis/core/geometry/geometryEngine";
 import { MapLib } from '@app/core/lib/map';
+import Measurement from '@arcgis/core/widgets/Measurement';
 
 @Injectable({
   providedIn: 'root'
@@ -82,7 +83,7 @@ export class MapService {
     //#region Initmap and Widgets
     public initDefaultMap(mapElementRef?: ElementRef, options?: any): void {
       // IMPORTANT: the directory path may be different between your product app and your dev app
-      // config.assetsPath = MapDefaultConfig.assetsPath.dev;
+      config.assetsPath = MapDefaultConfig.assetsPath.dev;
       // let basemap = this.initBasemapByUrl(MapDefaultConfig.basemapConfig.mapbox, MapDefaultConfig.basemapConfig.iconUrl, MapDefaultConfig.basemapConfig.name)
 
       this.map = new Map({
@@ -121,6 +122,13 @@ export class MapService {
         minZoom: 10,
         maxZoom: 19
       };
+    }
+
+    public initMeasurement(): Measurement {
+      var measure = new Measurement({
+        view: this.mapView
+      });
+      return measure;
     }
 
     public initBasemapByUrl(url:string, imgUrl:string, basemapName: string): Basemap {
@@ -957,6 +965,21 @@ export class MapService {
     //#endregion
 
     //#region Spatial Query and Transform Project
+    public transformPointWGS84ToVN2000(coord, callback){
+      let fromProj = SpatialReference.WGS84;
+      let toProj =  this.spatialReferenceVn2000BDG();
+      var point = new Point({
+        longitude: coord[0],
+        latitude: coord[1],
+        spatialReference: fromProj
+      });
+  
+      projection.load().then(function() {
+        let coordinates = projection.project(point, toProj);
+        callback([coordinates['x'], coordinates['y']]);
+      }.bind(this))
+    }
+
     public transformProjectionPoint(coord, fromProj, toProj, callback){
       var point = new Point({
         longitude: coord[0],

@@ -51,7 +51,7 @@
                                     <div *ngIf="formGroupControl[control.key].invalid && (formGroupControl[control.key].dirty || formGroupControl[control.key].touched)"
                                         class="error-status">
                                         <div *ngIf="formGroupControl[control.key].errors.required">
-                                            {{'zoning-management-mall-code-required' | translate}}
+                                            {{'zoning-management-required' | translate}} {{ control.label}}
                                         </div>
                                         <div
                                             *ngIf="formGroupControl[control.key].errors?.minlength || formGroupControl[control.key].errors?.maxlength">
@@ -103,7 +103,7 @@
                                     <div *ngIf="formGroupControl[control.key].invalid && (formGroupControl[control.key].dirty || formGroupControl[control.key].touched)"
                                         class="error-status">
                                         <div *ngIf="formGroupControl[control.key].errors.required">
-                                            {{'zoning-management-mall-code-required' | translate}}
+                                            {{'zoning-management-required' | translate}} {{ control.label}}
                                         </div>
                                         <div
                                             *ngIf="formGroupControl[control.key].errors?.minlength || formGroupControl[control.key].errors?.maxlength">
@@ -174,7 +174,7 @@
                     </div>
                 </div>
                 <div class="col-12 text-right" style="padding-right: 50px">
-                    <button class="btn btn-success p-2" (click)="submit()"><span class="mdi mdi-content-save"></span>
+                    <button class="btn btn-success p-2" *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionCreateType)" (click)="submit()"><span class="mdi mdi-content-save"></span>
                         {{'global_submit' |
                         translate}}</button>
                     <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span>

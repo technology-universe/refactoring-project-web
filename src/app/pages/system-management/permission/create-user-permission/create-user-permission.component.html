@@ -18,17 +18,27 @@
                     <table class="table table-borderless table-hover">
                         <thead class="table-light">
                             <tr>
-                                <th style="width: 10%;">#</th>                            
-                                <th style="width: 60%;">{{'user-fullname' | translate}}</th>
-                                <th style="width: 30%;">{{'user-role' | translate}}</th>
+                                <th style="width: 5%;"></th>                            
+                                <th style="width: 20%;"></th>                           
+                                <th style="width: 60%; padding: 1rem 0;">{{'user-fullname' | translate}}</th>
+                                <th style="width: 15%; padding: 1rem 0;">{{'user-role' | translate}}</th>
                             </tr>
                         </thead>
                         <tbody *ngIf="showingUsers.length > 0">
                             <tr *ngFor="let user of showingUsers | slice: (page-1) * pageSize : page * pageSize">
                                 <td style="height: 40px;"> 
-                                    <input type="checkbox" class="form-check-input my-auto" #checkUser [checked]="checkBox(user)" (change)="onCheck(user, checkUser.checked)">
+                                    <input type="checkbox" id="{{user.id}}" class="form-check-input my-auto" #checkUser [checked]="checkBox(user)" (change)="onCheck(user, checkUser.checked)">
                                 </td>
-                                <td>{{user.lastName}} {{user.firstName}}</td>
+                                <td> 
+                                    <img *ngIf="checkAvatarUrl(user.avatarUrl)" src="{{user.avatarUrl}}" class="img-fluid userlist-img" alt="">
+                                    <span *ngIf="!checkAvatarUrl(user.avatarUrl) && user.firstName && user.lastName" class="avatar-title bg-primary">{{user.lastName.charAt(0)}}{{user.firstName.charAt(0)}}</span>
+                                </td>
+                                <td>
+                                    <label for="{{user.id}}">
+                                        <p class="title mb-0">{{user.lastName}} {{user.firstName}}</p>
+                                        <p class="subtitle mb-0"><i class="mdi mdi-email-outline text-warning"></i> {{user.email}}</p>
+                                    </label>
+                                </td>
                                 <td *ngIf="user.role.code === 'ADMIN'"><label class="badge badge-pill badge-bg-warning">{{user.role.code}}</label></td>
                                 <td *ngIf="user.role.code === 'OPERATOR'"><label class="badge badge-pill badge-bg-primary">{{user.role.code}}</label></td>
                                 <td *ngIf="user.role.code === 'LGSP'"><label class="badge badge-pill badge-bg-info">{{user.role.code}}</label></td>

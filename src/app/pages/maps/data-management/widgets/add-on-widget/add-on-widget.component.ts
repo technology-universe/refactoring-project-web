@@ -1,5 +1,4 @@
-import { Component, AfterViewInit, Input, ViewChild } from '@angular/core';
-import { MapDefaultConfig } from '@core/map/map-config.constant';
+import { Component, AfterViewInit, Output, EventEmitter, ViewChild } from '@angular/core';
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { MapService } from '@core/map/services/map.service';
 
@@ -15,11 +14,15 @@ export class AddOnWidgetComponent implements AfterViewInit {
    **********************************/ 
   constructor(private mapService: MapService, private modalService: NgbModal) { }
 
+  @Output() onMeasure = new EventEmitter<string>();
+
   @ViewChild('productInfoModal') modal: any;
   closeResult: string;
   modalReference: NgbModalRef;
 
   isLocate: boolean = false;
+  isShowMeasureTool: boolean = false;
+  currentMeasureAction: string = "";
 
   ngAfterViewInit(): void { }
 
@@ -68,5 +71,18 @@ export class AddOnWidgetComponent implements AfterViewInit {
     } else {
       return  `with: ${reason}`;
     }
+  }
+
+  toggleMeasurementWidget(){
+    this.isShowMeasureTool = !this.isShowMeasureTool;
+    if (!this.isShowMeasureTool) {
+      this.currentMeasureAction = "";
+      this.onMeasure.emit("delete");
+    }
+  }
+
+  actionMeasure(action: string) {
+    if (action != 'refresh') this.currentMeasureAction = action;
+    this.onMeasure.emit(action); //"delete", "distance", "area"
   }
 }

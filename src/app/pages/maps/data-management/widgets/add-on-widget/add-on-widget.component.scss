@@ -21,6 +21,9 @@
             border-radius:  0 0 5px 5px;
             padding: 0.25rem;
             opacity: .8;
+            &.active {
+                background-color: #ccc;
+            }
         }
     }
 }
@@ -54,4 +57,13 @@
             padding-left: 2rem;
         }
     }
+}
+
+.measure-tool {
+    position: relative;
+    float: left;
+    margin: 0;
+    background-color: white;
+    opacity: .8;
+    border-right: 1px solid #ccc;
 }
