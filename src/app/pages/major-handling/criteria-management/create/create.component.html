@@ -16,7 +16,7 @@
         <div class="col-lg-8 col-md-7">
           <textarea [autofocus] class="form-control form-control-lg pt-0" id="name" formControlName="name"
             placeholder="{{'busi-proc-criteria-name' | translate}}" rows="5"></textarea>
-          <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
+          <div *ngIf="name.invalid && name.dirty" class="error-status">
             <div *ngIf="name.errors.required">
               {{'busi-proc-criteria-name-required' | translate}}
             </div>
