@@ -17,9 +17,14 @@ export const ConstantReport = {
   STATISTIC_GET_SAMPLE_ID: "ManagementFileReport/download?path={path}",
   STATISTIC_SAMPLE_REPORT: "SampleReport",
 
-
-  
   GET_LIST_WARD_OF_DISTRICT: 'ward/of/{districtCode}?sortBy={sortBy}&sortOrder={sortOrder}&&searchKey={searchKey}',
 
+  SAMPLE_REPORT_GET_DETAIL: 'managementFileReport/{id}',
+  SAMPLE_REPORT_VIEW_FILE: 'managementFileReport/download?path={path}',
+
+  CERTIFICATE_GET_LIST: 'manageCertificate',
+  CERTIFICATE_GET_FILE_TO_VIEW: 'manageCertificate/load/{code}/{id}',
+  CERTIFICATE_VIEW_FILE: 'manageCertificate/download?path={path}',
+  CERTIFICATE_DELETE_FILE_AFTER_VIEW: 'manageCertificate/delete/file?path={path}'
 
 }

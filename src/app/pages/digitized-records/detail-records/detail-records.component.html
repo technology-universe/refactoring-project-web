@@ -1,0 +1,80 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                    class="mdi mdi-keyboard-backspace"></i> </button> {{'sidebar-menu-digitized-records' |
+            translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-p="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;"
+                        class="cursor-disabled">{{'sidebar-menu-digitized-records' | translate}}</a></li>
+                <li class="breadcrumb-item active">{{'sidebar-menu-digitized-records-file' |
+                    translate}}
+                </li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card full-height">
+        <div class="card-body">
+            <div class="row">
+                <form class="app-search mr-2 ml-auto col-lg-3 lbdep">
+                    <searchbox [id]='"searchPermissionId"' [value]="searchKey" (onSearch)="search($event)">
+                    </searchbox>
+                </form>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="table-responsive">
+                        <perfect-scrollbar [config]="scrollbarConfig">
+                            <table class="table table-hover fixed-width" *ngIf="totalDocs > 0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="text-center" *ngFor="let item of objectData">
+                                            {{item}}
+                                        </th>
+                                        <th class="text-center row-w-100">{{'global_action' | translate}}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+                                    <tr *ngFor="let row of listData; let i=index;">
+
+                                        <td *ngFor="let col of objectData" class="pl-3 text-center">
+
+                                            <p *ngIf="row[col]" class="mb-1">{{row[col]}}</p>
+                                            <p *ngIf="!row[col]" class="not-found-content mb-1"><i>{{'global_no-infor' |
+                                                    translate}}</i></p>
+                                        </td>
+                                        <td class="text-center">
+                                            <!-- <button class="btn btn-action" title="{{'global_detail' | translate}}"
+                                                ><span
+                                                    class="mdi mdi-eye text-success"></span></button> -->
+                                            <button class="btn btn-action" title="{{'global_edit' | translate}}"><span
+                                                    class="mdi mdi-pencil text-primary"></span></button>
+                                            <button  (click)="viewFile(row)" class="btn btn-action"
+                                                title="{{'document-view-legal-doc' | translate}}"><span
+                                                    class="mdi mdi-file-document text-warning"></span></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </perfect-scrollbar>
+                        <div class="mt-2" *ngIf="totalDocs == 0">
+                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <div class="mt-2" *ngIf="totalDocs > 0">
+                <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
+                    [collectionSize]="totalDocs" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                    aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                </ngb-pagination>
+            </div>
+        </div>
+    </div>
+</div>
+<app-view-record></app-view-record>

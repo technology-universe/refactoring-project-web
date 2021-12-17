@@ -466,6 +466,15 @@ export class CategoryComponent implements OnInit {
         this.categorySubTitle = "category-support-industry-create"
         this.activeUrl = "/category/industry-and-trade/23"
         break;
+      case "/category/industry-and-trade/24":
+        this.categoryTitle = "category-commodity-market-title";
+        this.categorySubTitle = "";
+        break;
+      case "/category/industry-and-trade/24/create":
+        this.categoryTitle = "category-commodity-market-title";
+        this.categorySubTitle = "category-commodity-market-create"
+        this.activeUrl = "/category/industry-and-trade/24"
+        break;
     }
 
     if (this.activeUrl.includes("/category/shared/7/update/")) {
@@ -487,26 +496,6 @@ export class CategoryComponent implements OnInit {
       this.categoryTitle = "category-career_title";
       this.categorySubTitle = "category-career-update"
       this.activeUrl = "/category/shared/8"
-    }
-    else if (this.activeUrl.includes("/category/industry-and-trade/21/update/")) {
-      this.categoryTitle = "category-promulgate-agency-title";
-      this.categorySubTitle = "category-promulgate-agency-update-title"
-      this.activeUrl = "/category/industry-and-trade/21"
-    }
-    else if (this.activeUrl.includes("/category/industry-and-trade/22/update/")) {
-      this.categoryTitle = "category-legal-document-title";
-      this.categorySubTitle = "category-legal-document-update"
-      this.activeUrl = "/category/industry-and-trade/22"
-    }
-    else if (this.activeUrl.includes("/category/industry-and-trade/22/detail/")) {
-      this.categoryTitle = "category-legal-document-title";
-      this.categorySubTitle = "category-legal-document-detail"
-      this.activeUrl = "/category/industry-and-trade/22"
-    }
-    else if (this.activeUrl.includes("/category/industry-and-trade/22/assign/")) {
-      this.categoryTitle = "category-legal-document-title";
-      this.categorySubTitle = "category-legal-document-assign-admstr-proced"
-      this.activeUrl = "/category/industry-and-trade/22"
     }
     else if (this.activeUrl.includes("/category/industry-and-trade/1/update/")) {
       this.categoryTitle = "category-economic-sector_category_title";
@@ -608,10 +597,35 @@ export class CategoryComponent implements OnInit {
       this.categorySubTitle = "category-product-of-industry-update"
       this.activeUrl = "/category/industry-and-trade/20"
     }
+    else if (this.activeUrl.includes("/category/industry-and-trade/21/update/")) {
+      this.categoryTitle = "category-promulgate-agency-title";
+      this.categorySubTitle = "category-promulgate-agency-update-title"
+      this.activeUrl = "/category/industry-and-trade/21"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/22/update/")) {
+      this.categoryTitle = "category-legal-document-title";
+      this.categorySubTitle = "category-legal-document-update"
+      this.activeUrl = "/category/industry-and-trade/22"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/22/detail/")) {
+      this.categoryTitle = "category-legal-document-title";
+      this.categorySubTitle = "category-legal-document-detail"
+      this.activeUrl = "/category/industry-and-trade/22"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/22/assign/")) {
+      this.categoryTitle = "category-legal-document-title";
+      this.categorySubTitle = "category-legal-document-assign-admstr-proced"
+      this.activeUrl = "/category/industry-and-trade/22"
+    }
     else if (this.activeUrl.includes("/category/industry-and-trade/23/update/")) {
       this.categoryTitle = "category-support-industry-title";
       this.categorySubTitle = "category-support-industry-update"
       this.activeUrl = "/category/industry-and-trade/23"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/24/update/")) {
+      this.categoryTitle = "category-commodity-market-title";
+      this.categorySubTitle = "category-commodity-market-update"
+      this.activeUrl = "/category/industry-and-trade/24"
     }
   }
 }

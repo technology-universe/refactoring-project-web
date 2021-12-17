@@ -25,7 +25,7 @@
                             <label for="address" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'mail-systemMail' | translate}}<required-notify></required-notify>:</label>
                             <div class="col-lg-8 col-md-7">
                                 <input [autofocus] type="text" class="form-control form-control-lg" id="address" formControlName="address" placeholder="{{'mail-systemMail' | translate}}">
-                                <div *ngIf="address.invalid && (address.dirty || address.touched)" class="error-status">
+                                <div *ngIf="address.invalid && address.dirty" class="error-status">
                                     <div *ngIf="address.errors.required">
                                         {{'validate-mail_require' | translate}}
                                     </div>

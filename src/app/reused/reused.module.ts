@@ -18,6 +18,7 @@ import { SpinnerComponent } from '@app/shared/spinner/spinner.component';
 import { FileUploadComponent } from './file-upload/file-upload.component';
 import { RequiredNotifyComponent } from './required-notify/required-notify.component';
 import { AttachedFileModalComponent } from './attached-file-modal/attached-file-modal.component';
+import { SelectboxMultiChoiceComponent } from './selectbox-multi-choice/selectbox-multi-choice.component';
 
 @NgModule({
   declarations: [
@@ -34,7 +35,8 @@ import { AttachedFileModalComponent } from './attached-file-modal/attached-file-
     SpinnerComponent,
     FileUploadComponent,
     RequiredNotifyComponent,
-    AttachedFileModalComponent
+    AttachedFileModalComponent,
+    SelectboxMultiChoiceComponent
   ],
   imports: [
     CommonModule,
@@ -54,7 +56,8 @@ import { AttachedFileModalComponent } from './attached-file-modal/attached-file-
     SpinnerComponent,
     FileUploadComponent,
     RequiredNotifyComponent,
-    AttachedFileModalComponent
+    AttachedFileModalComponent,
+    SelectboxMultiChoiceComponent
   ]
 })
 export class ReusedModule { }
