@@ -1,4 +1,14 @@
 export class department {
     code: string;
     name: string;
-  }
+}
+export class DataOld {
+    code:string;
+    name:string;
+    businessName:string;
+    businessCode:string;
+    fileURL:string;
+    department:{name:string;code:string}
+    docType:string;
+    fileName:string
+}

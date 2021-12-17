@@ -1,8 +1,8 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from '@app/core/guard/auth.guard';
-import { DetailRecordsComponent } from './detail-records/detail-records.component';
 import { DigitizedRecordsComponent } from './digitized-records.component';
+import { EditDigitizedRecordsComponent } from './edit-digitized-records/edit-digitized-records.component';
 
 const routes: Routes = [
   {
@@ -11,7 +11,7 @@ const routes: Routes = [
   },
   {
     path: ':id',
-    canActivate: [AuthGuard], component: DetailRecordsComponent 
+    canActivate: [AuthGuard], component: EditDigitizedRecordsComponent 
   },
 ];
 

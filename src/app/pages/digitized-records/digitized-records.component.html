@@ -15,13 +15,14 @@
         <div class="card-body">
             <div class="row">
                 <div class="row col-lg-7 col-md-7 lbdep">
-                    <label for="deparmant" class="col-form-p col-lg-3  font-weight-bold ">{{'deparmant'| translate}}
+                    <label for="deparmant" class="col-form-p col-lg-3 col-md-3 font-weight-bold ">{{'deparmant'|
+                        translate}}
                         :</label>
-                    <selectbox-w-search class="col-lg-8 boxwidth" [searchId]="'searchWidgetAttributesId'"
+                    <selectbox-w-search class="col-lg-8 col-md-8 boxwidth" [searchId]="'searchWidgetAttributesId'"
                         [data]="department" [title]="selectboxTitle" (onSelect)="onChangeDepartment($event)">
                     </selectbox-w-search>
                 </div>
-                <form class="app-search mr-2 ml-auto col-lg-3 lbdep">
+                <form class="app-search mr-2 ml-auto col-lg-3 col-md-3 lbdep">
                     <!-- <div class="row"> -->
                     <searchbox [id]='"searchPermissionId"' [value]="searchKey" (onSearch)="search($event)">
                     </searchbox>
@@ -36,30 +37,74 @@
                                 <thead class="table-light">
                                     <tr>
                                         <!-- style="min-width: 150px;" -->
-                                        <th class="text-center" *ngFor="let item of objectData"
-                                            >
-                                            {{item}}
-                                        </th>
+                                        <th class="text-center">{{'digitized-records-id' | translate}}</th>
+                                        <th class="text-center">{{'digitized-records-deparment' | translate}}</th>
+                                        <th class="text-center">{{'digitized-records-business-code' | translate}}</th>
+                                        <th class="text-center">{{'digitized-records-business-name' | translate}}</th>
+                                        <th class="text-center">{{'digitized-records-file-attach' | translate}}</th>
+                                        <th class="text-center">{{'digitized-records-name' | translate}}</th>
+                                        <th class="text-center">{{'digitized-records-type' | translate}}</th>
+                                        <!-- <th class="text-center" >{{'digitized-records-url' | translate}}</th> -->
+
                                         <th class="text-center row-w-100">{{'global_action' | translate}}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    
+
                                     <tr *ngFor="let row of listData; let i=index;">
-                                        
-                                        <td *ngFor="let col of objectData" class="pl-3 text-center" >
-                                            
-                                            <p *ngIf="row[col]" class="mb-1">{{row[col]}}</p>
-                                            <p *ngIf="!row[col]" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i></p>
+
+                                        <td class="pl-3 text-center">
+                                            <p *ngIf="row?.code" class="mb-1">{{row?.code}}</p>
+                                            <p *ngIf="!row?.code" class="not-found-content mb-1"><i>{{'global_no-infor'
+                                                    | translate}}</i></p>
                                         </td>
+
+                                        <td class="pl-3 text-center">
+                                            <p *ngIf="row?.department?.name" class="mb-1">{{row?.department?.name}}</p>
+                                            <p *ngIf="!row?.department?.name" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center">
+                                            <p *ngIf="row?.businessCode" class="mb-1">{{row?.businessCode}}</p>
+                                            <p *ngIf="!row?.businessCode" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center">
+                                            <p *ngIf="row?.businessName" class="mb-1">{{row?.businessName}}</p>
+                                            <p *ngIf="!row?.businessName" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center">
+                                            <p *ngIf="row?.fileName" class="mb-1">{{row?.fileName}}</p>
+                                            <p *ngIf="!row?.fileName" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center">
+                                            <p *ngIf="row?.name" class="mb-1">{{row?.name}}</p>
+                                            <p *ngIf="!row?.name" class="not-found-content mb-1"><i>{{'global_no-infor'
+                                                    | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center">
+                                            <p *ngIf="row?.docType" class="mb-1">{{row?.docType}}</p>
+                                            <p *ngIf="!row?.docType" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <!-- <td class="pl-3 text-center" >
+                                            <p *ngIf="row?.fileURL" class="mb-1">{{row?.fileURL}}</p>
+                                            <p *ngIf="!row?.fileURL" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i></p>
+                                        </td> -->
                                         <td class="text-center">
-                                            <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="viewDetail(row)"><span
-                                                    class="mdi mdi-eye text-success"></span></button>
-                                            <button class="btn btn-action" title="{{'global_edit' | translate}}"><span
+                                            <!-- <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="viewDetail(row)"><span
+                                                    class="mdi mdi-eye text-success"></span></button> -->
+                                            <button (click)="delete(row)" class="btn btn-action"
+                                                title="{{'global_delete' | translate}}"><span
+                                                    class="mdi mdi-delete text-danger"></span></button>
+                                            <button class="btn btn-action" (click)="edit(row)"
+                                                title="{{'global_edit' | translate}}"><span
                                                     class="mdi mdi-pencil text-primary"></span></button>
-                                            <!-- <button  class="btn btn-action"
-                                                title="{{'document-view-legal-doc' | translate}}"><span
-                                                    class="mdi mdi-file-document text-warning"></span></button> -->
+                                            <button (click)="viewFile(row)" class="btn btn-action"
+                                                title="{{'digitized-records-view-file' | translate}}"><span
+                                                    class="mdi mdi-file-document text-warning"></span></button>
                                         </td>
                                     </tr>
                                 </tbody>
@@ -82,3 +127,4 @@
         </div>
     </div>
 </div>
+<app-view-record></app-view-record>
