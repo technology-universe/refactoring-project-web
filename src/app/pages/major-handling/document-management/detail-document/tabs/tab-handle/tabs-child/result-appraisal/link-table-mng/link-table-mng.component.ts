@@ -14,6 +14,7 @@ import { CreateForDocComponent } from './create/create.component';
 import { MapModalForDocComponent } from './map-modal/map-modal.component';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
+import { DangerChemiscalMngForDocComponent } from './childs/danger-chemiscal-mng/danger-chemiscal-mng.component';
 
 @Component({
   selector: 'link-table-mng-for-doc',
@@ -32,6 +33,7 @@ export class LinkTableMngForDocComponent implements OnInit {
   @ViewChild(CreateForDocComponent) _actionModal: CreateForDocComponent;
   @ViewChild(MapModalForDocComponent) _mapModal: MapModalForDocComponent;
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
+  @ViewChild(DangerChemiscalMngForDocComponent) _dangerChemicalMngModal: DangerChemiscalMngForDocComponent;
   title: string = "global_delete_title";
   subTitle: string = "global_delete_subtitle";
   modalType: string = "delete";
@@ -256,4 +258,10 @@ export class LinkTableMngForDocComponent implements OnInit {
   viewMap(data){
     this._mapModal.open(data.shape, this.childData, data);
   }
+  viewDangerChemicalMng(data){
+    let tradeCode = data.tradeCode;
+    if (tradeCode) this._dangerChemicalMngModal.open(tradeCode, this.childData, this.parentData, this.parentLayer);
+    else this.toast.error(this.translate.instant("extended-management-danger_chemical-error"));
+  }
+
 }
