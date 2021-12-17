@@ -419,5 +419,19 @@ export class ReportService {
         }
         return url
     }
+    //#region Sample
+    getSampleDetail(id: string){
+        const url = this.reportAPI.concat(ConstantReport.SAMPLE_REPORT_GET_DETAIL)
+                                    .replace("{id}", id);
+      
+        return this.http.get(url);
+    }
 
+    returnSampleReportUrl(path: string){
+        let encodePath = encodeURIComponent(path);
+        const url = this.reportAPI.concat(ConstantReport.SAMPLE_REPORT_VIEW_FILE)
+                                  .replace("{path}", encodePath);
+        return url;
+      }
+    //#endregion
 }

@@ -84,9 +84,6 @@ export class SampleDetailComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  viewModalSample(id) {
-    // this.ViewSampleModal.open(id);
-  }
   saveModalSample(e) {
     try {
       this.reported.getReportSample(e).subscribe(res => {
@@ -106,8 +103,8 @@ export class SampleDetailComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  detailSample(id,name) {
-    this.ViewSampleModal.open(id,name);
+  detailSample(data) {
+    this.ViewSampleModal.open(data);
   }
   changePage() {
     this.collectionSize = this.dataTableFilter.length;
