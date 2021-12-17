@@ -35,9 +35,12 @@
                             <div class="col-lg-8 col-md-7">
                                 <input [autofocus] type="text" class="form-control form-control-lg" id="name" formControlName="name"
                                     placeholder="{{'sync-config-task-name-detail' | translate}}">
-                                <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
+                                <div *ngIf="name.invalid && name.dirty" class="error-status">
                                     <div *ngIf="name.errors.required">
                                         {{'sync-config-task_name_require' | translate}}
+                                    </div>
+                                    <div *ngIf="!name.errors.required && name.invalid">
+                                        {{'sync-config-task_name_invalid' | translate}}
                                     </div>
                                 </div>
                             </div>
@@ -51,7 +54,7 @@
                             <div class="col-lg-8 col-md-7">
                                 <input type="text" class="form-control form-control-lg" id="description" formControlName="description"
                                     placeholder="{{'sync-config-task-description-detail' | translate}}">
-                                <div *ngIf="description.invalid && (description.dirty || description.touched)" class="error-status">
+                                <div *ngIf="description.invalid && description.dirty" class="error-status">
                                     <div *ngIf="description.errors.required">
                                         {{'sync-config-task_description_require' | translate}}
                                     </div>
