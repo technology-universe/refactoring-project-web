@@ -82,7 +82,6 @@ export class ModalLicenseComponent implements OnInit {
       this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
     });
     this.getFileToView();
-    //this.getListCerts(); //khi nào có dữ liệu thì bỏ hàm này, gọi hàm getFileToView();
   }
 
   private getDismissReason(reason: any): string {
@@ -98,6 +97,22 @@ export class ModalLicenseComponent implements OnInit {
   close() {
     this.isDisabledSubmitImport = true;
     this.modalReference.close();
+    this.deleteTempFile();
+  }
+
+  deleteTempFile(){
+    try {
+      this.certService.deleteCertificateFileAfterView(this.currentCertificate.url).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code != 0) {
+          console.error(result.message);
+        }
+      }, error => {
+        console.error(error.statusText);
+      })
+    } catch (error) {
+      console.error(error.statusText);
+    }
   }
 
   getFileToView(){

@@ -25,6 +25,6 @@ export const ConstantReport = {
   CERTIFICATE_GET_LIST: 'manageCertificate',
   CERTIFICATE_GET_FILE_TO_VIEW: 'manageCertificate/load/{code}/{id}',
   CERTIFICATE_VIEW_FILE: 'manageCertificate/download?path={path}',
-  CERTIFICATE_DELETE_FILE_AFTER_VIEW: 'manageCertificate/file?path={path}'
+  CERTIFICATE_DELETE_FILE_AFTER_VIEW: 'manageCertificate/delete/file?path={path}'
 
 }
