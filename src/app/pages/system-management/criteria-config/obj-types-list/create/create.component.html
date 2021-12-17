@@ -12,7 +12,7 @@
                 <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'criteria_config-objtype_name_of_category' | translate}}<required-notify></required-notify>:</label>
                 <div class="col-lg-8 col-md-7">
                     <input [autofocus] type="text" class="form-control form-control-lg" id="name" formControlName="name" placeholder="{{'criteria_config-objtype_name_of_category' | translate}}">
-                    <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
+                    <div *ngIf="name.invalid && name.dirty" class="error-status">
                         <div *ngIf="name.errors.required">
                             {{'validate-category_name_require' | translate}}
                         </div>

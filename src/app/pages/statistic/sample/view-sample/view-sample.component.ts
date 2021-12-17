@@ -1,10 +1,10 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
-import { environment } from '@env/environment';
+import { ApiReturnModel } from '@app/shared/models/global.model';
 import { ModalDismissReasons, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
+import { SampleModel } from '../../shared/sharemodles/sample.model';
 
 @Component({
   selector: 'view-sample',
@@ -12,10 +12,7 @@ import { ReportService } from '../../shared/services/report.service';
   styleUrls: ['./view-sample.component.scss']
 })
 export class ViewSampleComponent implements OnInit {
-
-  @Output() onClick = new EventEmitter<object>();
   @Input() size: string;
-
 
   @ViewChild('viewSample') modal: any;
   closeResult: string;
@@ -23,13 +20,15 @@ export class ViewSampleComponent implements OnInit {
   isLoading: boolean = true;
   title: string = "";
   content: any;
-  srcUrl: any;
+  srcUrl: string = "";
   isCreateModal: boolean = true;
   actionType: string;
   permissionObjId: string;
 
+  sampleData: SampleModel = new SampleModel;
+
   constructor(public toast: ToastrService, public translate: TranslateService,
-    private reported: ReportService, private modalService: NgbModal,
+    private reportService: ReportService, private modalService: NgbModal,
   ) {
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'create';
@@ -40,21 +39,11 @@ export class ViewSampleComponent implements OnInit {
   ngOnInit(): void {
   }
 
-
-  clickLink() {
-    // let form = this.actionFormGroup.value;
-
-    this.onClick.emit();
-
-    this.modalReference.close();
-  }
   contentLoaded() {
     this.isLoading = false;
   }
 
-  open(code, name) {
-    this.title = name;
-    this.srcUrl = this.reported.getSampleByID(code);
+  open(sample: SampleModel) {
     this.isLoading=true;
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
@@ -66,6 +55,9 @@ export class ViewSampleComponent implements OnInit {
     }, (reason) => {
       this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
     });
+    this.sampleData = sample;
+    this.title = sample.name;
+    this.srcUrl = this.reportService.returnSampleReportUrl(this.sampleData.url)
   }
 
   private getDismissReason(reason: any): string {
@@ -80,6 +72,6 @@ export class ViewSampleComponent implements OnInit {
 
   close() {
     this.modalReference.close();
+    this.isLoading=false;
   }
-
 }

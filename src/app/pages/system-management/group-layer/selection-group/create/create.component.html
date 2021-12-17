@@ -12,7 +12,7 @@
                 <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'group_layer-group_config_name' | translate}}<required-notify></required-notify>:</label>
                 <div class="col-lg-8 col-md-7">
                     <input type="text" [autofocus] class="form-control form-control-lg" id="name" formControlName="name" placeholder="{{'group_layer-group_config_name' | translate}}">
-                    <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
+                    <div *ngIf="name.invalid && name.dirty" class="error-status">
                         <div *ngIf="name.errors.required">
                             {{'validate-name_require' | translate}}
                         </div>
