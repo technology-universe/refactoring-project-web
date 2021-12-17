@@ -15,7 +15,7 @@
                     <input type="text" [autofocus] class="form-control form-control-lg" id="name" formControlName="name"
                         [(ngModel)]="nameReport" placeholder="{{'statistic-name' | translate}}"
                         [ngClass]="valid ? 'red' : ''">
-                    <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
+                    <div *ngIf="name.invalid && name.dirty" class="error-status">
                         <div *ngIf="name.errors.required">
                             {{'validate-name_require' | translate}}
                         </div>
