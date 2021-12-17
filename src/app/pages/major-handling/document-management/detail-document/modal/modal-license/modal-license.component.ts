@@ -1,12 +1,14 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { docDetail } from '@app/pages/major-handling/shared/models/document.model';
+import { CertificateModel } from '@app/pages/major-handling/shared/models/certificate.model';
 import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
+import { CertificateService } from '@app/pages/major-handling/shared/services/certificate.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { ModalDismissReasons, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { debug } from 'console';
 import { ToastrService } from 'ngx-toastr';
+import { saveAs } from 'file-saver';
 
 @Component({
   selector: 'modal-license',
@@ -14,9 +16,7 @@ import { ToastrService } from 'ngx-toastr';
   styleUrls: ['./modal-license.component.scss']
 })
 export class ModalLicenseComponent implements OnInit {
-
   @ViewChild('modalLicense') modalLicense: any;
-
 
   inputFile:any;
   @Input() size: string;
@@ -33,6 +33,9 @@ export class ModalLicenseComponent implements OnInit {
   ObjClasSubCode: string;
   isDisabledSubmitImport: boolean = true;
   srcUrl: string;
+
+  currentCertificate: CertificateModel = new CertificateModel;
+
   @Input()
   get documentDetail(): docDetail { return this._documentDetail }
   set documentDetail(data) {
@@ -43,7 +46,6 @@ export class ModalLicenseComponent implements OnInit {
       this.nameDocx = data?.admstrProced.name;
       this.code = data?.businessCode;
       this.name = data?.orgName;
-      this.srcUrl = `http://113.161.160.168:9979/ManagementFileReport/load/${this.code}62DA993E-C7E9-445E-C586-08D9558B89BA`;
     }
   }
   private _documentDetail: docDetail = null
@@ -52,18 +54,15 @@ export class ModalLicenseComponent implements OnInit {
     public translate: TranslateService,
     private modalService: NgbModal,
     private documentService: DocumentService,
-    private authService: AuthService
+    private authService: AuthService,
+    private certService: CertificateService
   ) {
     if (!this.size) this.size = 'lg'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'create';
   }
 
   ngOnInit() {
-
   }
-
-
-
 
   clickLink() {
     this.modalReference.close();
@@ -82,6 +81,8 @@ export class ModalLicenseComponent implements OnInit {
     }, (reason) => {
       this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
     });
+    this.getFileToView();
+    //this.getListCerts(); //khi nào có dữ liệu thì bỏ hàm này, gọi hàm getFileToView();
   }
 
   private getDismissReason(reason: any): string {
@@ -98,28 +99,52 @@ export class ModalLicenseComponent implements OnInit {
     this.isDisabledSubmitImport = true;
     this.modalReference.close();
   }
-  download() {
-    // "62DA993E-C7E9-445E-C586-08D9558B89BA"
-    try {
-      this.documentService.downLoadLicense("62DA993E-C7E9-445E-C586-08D9558B89BA", this.code).subscribe(res => {
-        // console.log(res)
-        var file = new File([res], 'data.docx', { type: res.type });
-        const url = window.URL.createObjectURL(file);
-        var link = document.createElement('a');
-        link.href = url;
-        link.download = this.nameDocx;
-        link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
-        setTimeout(() => {
-          window.URL.revokeObjectURL(url);
-          link.remove();
 
-        }, 100
-        )
-      });
+  getFileToView(){
+    try {
+      this.certService.getCertificateFileToView(this.admstrProcedId, this.code).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        this.contentLoaded();
+        if (result.code == 0) {
+          this.currentCertificate = result.data
+          if (this.currentCertificate.url) this.srcUrl = this.certService.viewCertificates(this.currentCertificate.url);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.contentLoaded();
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.contentLoaded();
+      this.toast.error(error.statusText);
+    }
+  }
+
+  getListCerts(){
+    try {
+      this.certService.getListCertificates().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          if (result.data[0]) this.currentCertificate = result.data[3]; 
+          if (this.currentCertificate.url) this.srcUrl = this.certService.viewCertificates(this.currentCertificate.url);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
+      })
     } catch (error) {
       this.toast.error(error.statusText);
     }
   }
+
+  download() {
+    saveAs(this.srcUrl, this.nameDocx);
+  }
+
   upload() {
     const formData = new FormData();
     formData.append('file', this.fileUpload);
@@ -177,5 +202,4 @@ export class ModalLicenseComponent implements OnInit {
     nextSibling.innerText = fileName;
 
   }
-  // this.srcUrl = this.reported.getSampleByID(code);
 }
