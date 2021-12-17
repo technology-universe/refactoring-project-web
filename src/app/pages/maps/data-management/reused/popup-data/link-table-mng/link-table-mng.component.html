@@ -13,7 +13,7 @@
             </form> -->
             <button class="btn btn-primary" *ngIf="checkPermission(parentLayer, _permissionCreateType)" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
         </div>
-        <perfect-scrollbar class="scrollView" style="width: 100%; min-width: 60rem; height: calc(100vh - 20rem);" [config]="scrollbarConfig">
+        <perfect-scrollbar class="scrollView" style="width: 100%; height: calc(100vh - 20rem);" [config]="scrollbarConfig">
             <div class="table-responsive mt-2">
                 <table class="table table-borderless table-hover">
                      <thead class="table-light">
