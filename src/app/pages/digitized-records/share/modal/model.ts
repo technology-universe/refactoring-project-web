@@ -10,5 +10,9 @@ export class DataOld {
     fileURL:string;
     department:{name:string;code:string}
     docType:string;
-    fileName:string
+    fileName: string;
+    issuedAgency: string;
+    expiredDate: Date;
+    issuedDate: Date;
+    textNumber:string
 }

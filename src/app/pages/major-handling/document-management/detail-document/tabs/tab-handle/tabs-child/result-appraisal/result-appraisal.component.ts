@@ -341,7 +341,6 @@ export class ResultAppraisalComponent implements OnInit {
       this.documentService.getDocsByID(id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          debugger
           this.documentDetail = result.data;
           this.documentService.sharedocumentDetail(this.documentDetail);
           console.log(this.documentDetail)
