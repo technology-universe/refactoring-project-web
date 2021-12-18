@@ -1,6 +1,5 @@
 <ng-template #viewSample let-modal>
     <div class="modal-header bg-white">
-        <!-- <h5 class="modal-title">{{'statistic-save-sample' | translate}}</h5> -->
         <h5 class="modal-title">{{title}}</h5>
 
         <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
@@ -11,14 +10,9 @@
         <div *ngIf="isLoading" class="backSpin">
             <div class="spinner-border spiner text-primary"></div>
         </div>
-        <ngx-doc-viewer [url]="srcUrl" viewer="google" style="width:100%;height:50vh;" (loaded)="contentLoaded()">
-        </ngx-doc-viewer>
-
+        <ngx-doc-viewer *ngIf="srcUrl" [url]="srcUrl" viewer="google" style="width:100%;height:50vh;" (loaded)="contentLoaded()"></ngx-doc-viewer>
     </div>
     <div class="modal-footer bg-white">
-        <!-- <button type="button" class="btn btn-success mr-2 p-2" 
-            (click)="clickLink()">{{'global_submit' | translate}}</button> -->
-        <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_cancel' |
-            translate}}</button>
+        <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_cancel' | translate}}</button>
     </div>
 </ng-template>

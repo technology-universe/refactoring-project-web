@@ -389,6 +389,14 @@ export class SidebarComponent implements OnInit {
         isExpand: false,
         isAdmin: true,
         child: []
+      },
+      {
+        name: "Hồ sơ số hóa",
+        routerLink: "/digitized-records",
+        icon: "mdi-file-multiple",
+        isExpand: false,
+        isAdmin: true,
+        child: []
       }
     ];
     this.showMenuData = this.sidebarData;

@@ -1,0 +1,26 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ReusedModule } from '@app/reused/reused.module';
+import { DigitizedRecordsRoutingModule } from './digitized-records-routing.module';
+import { TranslateModule } from '@ngx-translate/core';
+import { DigitizedRecordsComponent } from './digitized-records.component';
+import { DetailRecordsComponent } from './detail-records/detail-records.component';
+import { ViewRecordComponent } from './reused/view-record/view-record.component';
+import { SharedModule } from '@app/shared/shared.module';
+import { NgxDocViewerModule } from 'ngx-doc-viewer';
+
+
+
+@NgModule({
+  declarations: [DigitizedRecordsComponent, DetailRecordsComponent, ViewRecordComponent],
+  imports: [
+    CommonModule,
+    SharedModule,
+    ReusedModule,
+    DigitizedRecordsRoutingModule,
+    TranslateModule.forChild(),
+    NgxDocViewerModule
+
+  ]
+})
+export class DigitizedRecordsModule { }

@@ -41,12 +41,12 @@
             </div>
         </perfect-scrollbar>
     </div>
-    <div class="modal-footer bg-white">
+    <div class="modal-footer bg-white pt-0 pb-0">
         <div *ngIf="showingData.length">
             <ngb-pagination 
                 [(page)]="page" 
                 [pageSize]="pageSize" [collectionSize]="showingData.length" [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
-                aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  
+                aria-label="Default pagination" class="mt-2 pagination-rounded d-flex justify-content-end"  
             ></ngb-pagination>
         </div> 
     </div>

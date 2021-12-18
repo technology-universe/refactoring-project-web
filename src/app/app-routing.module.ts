@@ -19,6 +19,7 @@ const routes: Routes = [
   { path: 'major-handling', canLoad:[AuthGuard], loadChildren: () => import('./pages/major-handling/major-handling.module').then(m => m.MajorHandlingModule) },
   { path: 'indicators', canLoad:[AuthGuard], loadChildren: () => import('./pages/indicators/indicators.module').then(m => m.IndicatorsModule) },
   { path: 'business-report', canLoad:[AuthGuard], loadChildren: () => import('./pages/business-report/business-report.module').then(m => m.BusinessReportModule) },
+  { path: 'digitized-records', canLoad:[AuthGuard], loadChildren: () => import('./pages/digitized-records/digitized-records.module').then(m => m.DigitizedRecordsModule) },
   { path: '**', redirectTo: 'error'},
 ];
 

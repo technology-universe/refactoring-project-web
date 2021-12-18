@@ -726,7 +726,7 @@
     "extended-management-cleaner_ent-placeholder": "--- Loại hình đánh giá ---",
     "extended-management-selection_recommend": "Vui lòng chọn Loại và Tên Doanh nghiệp/Cơ sở để xem thông tin",
     "extended-management-view_on_map-title": "Xem trực quan trên bản đồ",
-    "extended-management-danger_chemical-title": "Danh sách hóa chất nguy hiểm",
+    "extended-management-danger_chemical-title": "Danh sách thành phần hóa chất",
     "extended-management-danger_chemical-error": "Dữ liệu không tồn tại Mã thương mại",
     "extended-management-back_to_form-title": "Trở về trang nhập liệu",
     "extended-management-action_success": "Cập nhật thành công dữ liệu ",
@@ -1686,6 +1686,7 @@
     "sync-config-task-confirmdelete_title": "Chắc chắn xóa tác vụ này?",
     "sync-config-task-confirmdelete_subtitle": "Sau khi xóa thành công, tác vụ này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "sync-config-task_name_require": "Vui lòng nhập tên tác vụ",
+    "sync-config-task_name_invalid": "Tên tác vụ không hợp lệ (Gợi ý: Tên tác vụ chỉ chứa chữ (bao gồm in hoa và thường), số và các ký tự '_', '-', '(', ')', '.', ',', ';', '/')",
     "sync-config-task_description_require": "Vui lòng nhập mô tả tác vụ",
     "sync-config-task_jobName_require": "Vui lòng nhập tên công việc",
     "sync-config-task_statusName_require": "Vui lòng nhập trạng thái",
@@ -2722,6 +2723,8 @@
     "zoning-management-count-repairing": "Đang thực hiện chỉnh trang",
     "zoning-management-count-repaired": "Đã chỉnh trang",
 
-    "zoning-management-required": "Vui lòng nhập "
+    "zoning-management-required": "Vui lòng nhập ",
+
+    "sidebar-menu-digitized-records":"Hồ sơ số hóa"
     
 }
