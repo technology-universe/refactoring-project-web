@@ -14,6 +14,7 @@ import { ChildTableModel, EnterpriseDpiModel, LayerEditorModel, LayerFieldsModel
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
+import { DetailDocumentComponent } from '../../../../detail-document.component';
 import { ModalLicenseComponent } from '../../../../modal/modal-license/modal-license.component';
 import { LinkTableMngForDocComponent } from './link-table-mng/link-table-mng.component';
 import { MapAppraisalComponent } from './map/map.component';
@@ -45,6 +46,7 @@ export class ResultAppraisalComponent implements OnInit {
   enterpriseDpiData: EnterpriseDpiModel = new EnterpriseDpiModel;
   notBussinessCode: string;
   hidenAll: boolean = true;
+  documentId: string;
 
   _returnData: any;
   _basicInforData: object;
@@ -78,7 +80,7 @@ export class ResultAppraisalComponent implements OnInit {
   @ViewChild(ModalLicenseComponent) _modalLicense: ModalLicenseComponent;
   @ViewChild(ConfirmInputModalComponent) _confirmInputSync: ConfirmInputModalComponent;
   @ViewChild(ConfirmModalComponent) _confirmSync: ConfirmModalComponent;
-
+  
   constructor(
     private layerListService: LayerListService,
     public translate: TranslateService,
@@ -95,6 +97,7 @@ export class ResultAppraisalComponent implements OnInit {
         this.layerCode = res.admstrProced.objClassCodeITD;
         this.layerSubCode = res.admstrProced.objClassSubCodeITD;
         this.documentDetail = res;
+        this.documentId = res.id;
         this.businessCode = this.documentDetail?.businessCode;
         this.actType = res.actType.code;
         this.getListObjClasses(this.layerCode, this.layerSubCode);
@@ -319,7 +322,9 @@ export class ResultAppraisalComponent implements OnInit {
           this._editdata = false;
           this._isCreateNew = false;
           this._isDisableInput = false;
-          this.getdataObj(this.layerEditor);
+          this.getDocumentID(this.documentId);
+          // console.log(this.documentDetail)
+          // this.getdataObj(this.layerEditor);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -329,6 +334,28 @@ export class ResultAppraisalComponent implements OnInit {
       })
     } catch (error) {
       this.toast.error(this.translate.instant("global_system_error"));
+    }
+  }
+  getDocumentID(id) {
+    try {
+      this.documentService.getDocsByID(id).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.documentDetail = result.data;
+          this.documentService.sharedocumentDetail(this.documentDetail);
+          console.log(this.documentDetail)
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") {
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
     }
   }
   dataProcessingForActionObj(data) {

@@ -744,4 +744,8 @@ export const Constant = {
     COMMODITY_MARKET_CRUD: 'CommodityMarket/{id}',
     COMMODITY_MARKET_GET_CHILDREN: 'CommodityMarket/children/{parentId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
+    //doc old
+    GET_LIST_DOC_FILE_OLD:'PBOldDocFile/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}&departmentCode={departmentCode}',
+    GET_DOC_By_ID_OLD:'PBOldDocFile/{id}',
+
 }

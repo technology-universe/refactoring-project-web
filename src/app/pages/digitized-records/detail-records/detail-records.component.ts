@@ -1,7 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
@@ -58,27 +57,24 @@ export class DetailRecordsComponent implements OnInit {
 
 
   loadData() {
-    try {
-      this.service.getData().subscribe(rs => {
-        console.log(rs)
-        this.objectData = Object.keys(rs[0])
-        this.listData = rs
-        // let result = rs as ApiReturnModel;
-        // if (result.code == 0) {
+    // try {
+    //   this.service.getData().subscribe(rs => {
+    //     let result = rs as ApiReturnModel;
+    //     if (result.code == 0) {
 
-        // } else {
-        //   if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        // }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
+    //     } else {
+    //       if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    //     }
+    //   }, error => {
+    //     if (error.statusText && error.statusText == "Unknown Error") {
+    //       this.toast.error(this.translate.instant("globle_system_error"))
+    //     }
+    //     else this.toast.error(error.statusText);
 
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    //   })
+    // } catch (error) {
+    //   this.toast.error(error.statusText);
+    // }
   }
   back() {
     this.routerService.navigate(['/digitized-records'])

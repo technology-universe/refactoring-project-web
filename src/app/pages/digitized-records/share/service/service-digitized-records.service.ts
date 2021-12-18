@@ -10,7 +10,7 @@ import { Constant as ContantDepartment } from '@app/core/constant/api-main/Const
   providedIn: 'root'
 })
 export class ServiceDigitizedRecordsService {
-  token:string;
+  token: string;
   constructor(private http: HttpClient,
     public translate: TranslateService
   ) {
@@ -28,16 +28,24 @@ export class ServiceDigitizedRecordsService {
       .replace("{searchKey}", searchKey);
     return this.http.get(url);
   }
-  getData() {
-    const url = 'http://localhost:3000/users'
+  getData(page, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', departmentCode) {
 
-    // const url = this.mainApiUrl.concat(ContantDepartment.DEPARTMENT_LIST)
+    let url = this.mainApiUrl.concat(ContantDepartment.GET_LIST_DOC_FILE_OLD)
+      .replace("{page}", page)
+      .replace("{sortBy}", sortBy)
+      .replace("{sort}", sortOrder)
+      .replace("{searchKey}", searchKey)
+      .replace("{departmentCode}", encodeURIComponent(departmentCode))
+
     return this.http.get(url);
   }
   getDataDetail(id) {
-    const url = 'http://localhost:3000/users/{id}'.replace("{id}",id)
 
-    // const url = this.mainApiUrl.concat(ContantDepartment.DEPARTMENT_LIST)
+    const url = this.mainApiUrl.concat(ContantDepartment.GET_DOC_By_ID_OLD).replace("{id}", id)
     return this.http.get(url);
+  }
+  updateDataDetail(id,data) {
+    const url = this.mainApiUrl.concat(ContantDepartment.GET_DOC_By_ID_OLD).replace("{id}", id)
+    return this.http.put(url,data);
   }
 }

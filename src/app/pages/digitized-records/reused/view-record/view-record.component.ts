@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angu
 import { ModalDismissReasons, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
+import { DataOld } from '../../share/modal/model';
 
 @Component({
   selector: 'app-view-record',
@@ -35,7 +36,8 @@ export class ViewRecordComponent implements OnInit {
   contentLoaded() {
     this.isLoading = false;
   }
-  open(data) {
+  open(data:DataOld) {
+    this.srcUrl = data.fileURL;
     this.modalReference = this.modalService.open(this.modal,{
       ariaLabelledBy: 'modal-basic-title',
       centered: false,

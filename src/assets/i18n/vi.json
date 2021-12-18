@@ -2725,6 +2725,19 @@
 
     "zoning-management-required": "Vui lòng nhập ",
 
-    "sidebar-menu-digitized-records":"Hồ sơ số hóa"
-    
+    "sidebar-menu-digitized-records":"Hồ sơ số hóa",
+    "digitized-records-id":"Mã file đính kèm",
+    "digitized-records-deparment":"Phòng ban",
+    "digitized-records-business-name":"Tên doanh nghiệp",
+    "digitized-records-file-attach":"Tên file đính kèm",
+    "digitized-records-name":"Tên",
+    "digitized-records-type":"Loại",
+    "digitized-records-url":"URL",
+    "digitized-records-business-code":"Mã doanh nghiệp",
+    "digitized-records-view-file":"Xem file đính kèm",
+    "digitized-records-update":"Cập nhập thông tin file đính kèm",
+    "digitized-records-text-number":"Số hiệu văn bản",
+    "digitized-records-issued-date":"Ngày ban hành",
+    "digitized-records-expired-date":"Thời hạn hiệu lực",
+    "digitized-records-issued-agency":"Cơ quan ban hành"
 }

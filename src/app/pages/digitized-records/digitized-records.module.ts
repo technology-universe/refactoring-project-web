@@ -8,11 +8,12 @@ import { DetailRecordsComponent } from './detail-records/detail-records.componen
 import { ViewRecordComponent } from './reused/view-record/view-record.component';
 import { SharedModule } from '@app/shared/shared.module';
 import { NgxDocViewerModule } from 'ngx-doc-viewer';
+import { EditDigitizedRecordsComponent } from './edit-digitized-records/edit-digitized-records.component';
 
 
 
 @NgModule({
-  declarations: [DigitizedRecordsComponent, DetailRecordsComponent, ViewRecordComponent],
+  declarations: [DigitizedRecordsComponent, DetailRecordsComponent, ViewRecordComponent, EditDigitizedRecordsComponent],
   imports: [
     CommonModule,
     SharedModule,
