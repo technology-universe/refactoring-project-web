@@ -3,16 +3,21 @@ export class department {
     name: string;
 }
 export class DataOld {
-    code:string;
-    name:string;
-    businessName:string;
-    businessCode:string;
-    fileURL:string;
-    department:{name:string;code:string}
-    docType:string;
+    code: string;
+    name: string;
+    businessName: string;
+    businessCode: string;
+    fileURL: string;
+    department: { name: string; code: string }
+    docType: string;
     fileName: string;
     issuedAgency: string;
     expiredDate: Date;
     issuedDate: Date;
-    textNumber:string
+    textNumber: string
+}
+export class fileUpload {
+    downloadFileURI: string;
+    fileName: string
+    fileSize: number
 }

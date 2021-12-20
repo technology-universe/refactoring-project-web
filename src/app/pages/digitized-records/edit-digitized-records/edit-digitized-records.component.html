@@ -22,7 +22,7 @@
                 <div class="col-lg-6 col-md-12">
                     <div class="row mt-0">
                         <label for="unit" class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-id' |
-                            translate}}</label>
+                            translate}} <span class="obligatory ml-2"> *</span></label>
                         <div class="col-lg-7 col-md-7 boxInput">
                             <input type="text" class="" id="idDoc" [(ngModel)]="idDoc"
                                 placeholder="{{'digitized-records-id' | translate}}">
@@ -31,7 +31,7 @@
                     <div class="row mt-0">
                         <label for="deparmant"
                             class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-deparment' |
-                            translate}}</label>
+                            translate}} <span class="obligatory ml-2"> *</span></label>
                         <select class="custom-select col-lg-7 col-md-7 boxwidth" (change)="onChangeDepartment($event)"
                             [(ngModel)]="deparmantId">
                             <option *ngFor="let item of departmentList" value="{{item.code}}">
@@ -72,7 +72,15 @@
                                 placeholder="{{'digitized-records-text-number' | translate}}">
                         </div>
                     </div>
-
+                    <div class="row mt-0">
+                        <label for="sectors" class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-agency' |
+                            translate}}
+                        </label>
+                        <div class="col-lg-7 col-md-7 boxInput">
+                            <input type="text" class="" id="type" [(ngModel)]="issuedAgency"
+                                placeholder="{{'digitized-records-issued-agency' | translate}}">
+                        </div>
+                    </div>
                 </div>
                 <div class="col-lg-6 col-md-12">
                     <div class="row mt-0">
@@ -87,7 +95,7 @@
                     </div>
                     <div class="row mt-0">
                         <label for="sectors" class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-name' |
-                            translate}}
+                            translate}} <span class="obligatory ml-2"> *</span>
                         </label>
                         <div class="col-lg-7 col-md-7 boxInput">
                             <input type="text" class="" id="name" [(ngModel)]="name"
@@ -125,16 +133,39 @@
                         <label for="sectors" class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-agency' |
                             translate}}
                         </label>
-                        <div class="col-lg-7 col-md-7 boxInput">
-                            <input type="text" class="" id="type" [(ngModel)]="issuedAgency"
-                                placeholder="{{'digitized-records-issued-agency' | translate}}">
+                        <div class="mb-2 custom-file col-lg-6 col-md-6">
+                            <input type="text" class="" id="type" [(ngModel)]="fileUrl" placeholder="{{'digitized-records_choosing_file' | translate}}">
                         </div>
+                        <div class="col-lg-1 col-md-1">
+                            <button (click)="openModal()"  class="btn btn-icon text-info" title=
+                            "{{'digitized-records_upload_file' | translate}}"><i class="mdi mdi-upload"></i></button>
+                        </div>
+
+                        <!-- <ng-container *ngIf="fileUrl; else elseTemplate">
+                            <div class="mb-2 custom-file col-lg-6 col-md-6">
+                                <input type="text" class="" id="type" [(ngModel)]="fileUrl">
+
+                            </div>
+                            <div class="col-lg-1 col-md-1">
+                                <button (click)="openModal()"  class="btn btn-icon text-info" title=
+                                "{{'digitized-records_upload_file' | translate}}"><i class="mdi mdi-upload"></i></button>
+                            </div>
+                        </ng-container>
+                        <ng-template #elseTemplate>
+                            <div class="mb-2 custom-file col-lg-7 col-md-7">
+                                <input type="file" class="form-control mb-2 custom-file-input" id="fileInput" (change)="onFileSelected($event)" accept="application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+                                <label class="custom-file-label" for="fileInput">{{"digitized-records_choosing_file" | translate}}</label>
+                            </div>
+                        </ng-template> -->
+                        
+
+
                     </div>
                 </div>
             </div>
         </div>
         <div class="pt-3 d-flex justify-content-end mr-2">
-            <button class="btn btn-success mr-2 p-2" (click)="submit()" title="{{'global_submit' | translate}}"><i
+            <button class="btn btn-success mr-2 p-2" (click)="submit()" [disabled]="disabled()" title="{{'global_submit' | translate}}"><i
                     class="mdi mdi-check mr-2"></i>{{'global_submit' | translate}}</button>
 
             <button class="btn btn-danger mr-2 p-2" title="{{'global_cancel' | translate}}" (click)="cancel()"><i
@@ -145,3 +176,4 @@
         </div>
     </div>
 </div>
+<modal-change-url (submit)="updateURL($event)"></modal-change-url>

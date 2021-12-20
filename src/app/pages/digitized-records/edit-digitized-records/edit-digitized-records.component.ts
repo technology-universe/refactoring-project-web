@@ -1,10 +1,11 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
-import { DataOld, department } from '../share/modal/model';
+import { ModalChangeUrlComponent } from '../modal-change-url/modal-change-url.component';
+import { DataOld, department, fileUpload } from '../share/modal/model';
 import { ServiceDigitizedRecordsService } from '../share/service/service-digitized-records.service';
 
 @Component({
@@ -16,6 +17,7 @@ export class EditDigitizedRecordsComponent implements OnInit {
   departmentList: department[] = [];
   data: DataOld;
   id: string;
+  fileUpload: any;
   totalDocs: number = 5;
   page: number = 1;
   pageSize: number = 8;
@@ -32,12 +34,14 @@ export class EditDigitizedRecordsComponent implements OnInit {
   name: string;
   type: string;
   fileUrl: string;
-
+  isDisabledSubmitImport: boolean = true;
   searchKey: string = "";
-
+  modalTitle: string = 'digitized-records_upload_file';
+  title: string = "digitized-records_change_file_url";
+  subTitle: string = "digitized-records_upload_file_url_new";
   // scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   selectboxTitle: string = "search-widget-selectbox_title-department";
-  // @ViewChild(ViewRecordComponent) modal: ViewRecordComponent;
+  @ViewChild(ModalChangeUrlComponent) modal: ModalChangeUrlComponent;
 
   listData: any;
   objectData: any;
@@ -125,6 +129,7 @@ export class EditDigitizedRecordsComponent implements OnInit {
     }
   }
   cancel() {
+    this.routerService.navigate(['/digitized-records'])
 
   }
   submit() {
@@ -142,11 +147,16 @@ export class EditDigitizedRecordsComponent implements OnInit {
       expiredDate: this.expiredDate,
       issuedAgency: this.issuedAgency
     }
+    this.updateData(data);
+  }
+  updateData(data) {
     try {
       this.service.updateDataDetail(this.id, data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(result.message);
+          this.routerService.navigate(['/digitized-records'])
+
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -160,5 +170,55 @@ export class EditDigitizedRecordsComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+  // onFileSelected($event) {
+  //   if (this.fileUpload) this.fileUpload = null;
+  //   this.fileUpload = $event.target.files[0];
+  //   if (this.fileUpload.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document") {
+  //     this.isDisabledSubmitImport = false;
+  //   }
+  //   else {
+  //     this.toast.error(this.translate.instant("editor-widget-import_invalid_file"));
+  //     this.isDisabledSubmitImport = true;
+  //   }
+
+  //   var fileName = this.fileUpload.name;
+  //   var nextSibling = $event.target.nextElementSibling;
+  //   nextSibling.innerText = fileName;
+
+  // }
+  // upload() {
+  //   try {
+  //     this.service.uploadFile(this.fileUpload).subscribe(rs => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         let data: fileUpload = result.data[0];
+  //         // console.log(result.data);
+
+  //         this.fileUrl = data.downloadFileURI;
+  //         this.updateData()
+  //       } else {
+  //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  //       }
+  //     }, error => {
+  //       if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+  //       else this.toast.error(error.statusText);
+  //     })
+  //   } catch (error) {
+  //     this.toast.error(error.statusText);
+  //   }
+  // }
+  updateURL(e) {
+    this.fileUrl = e;
+  }
+  openModal() {
+
+    this.modal.open(this.modalTitle, this.title, this.subTitle)
+  }
+  disabled(){
+    if(this.idDoc && this.name && this.deparmantId){
+      return false
+    }
+    return true
   }
 }

@@ -4,10 +4,11 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { admstrProcedCriteria, DocCriteria } from '@app/pages/major-handling/shared/models/document.model';
 import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
-import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@app/shared/models/global.model';
+import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
+import { DetailDocumentComponent } from '../../../../detail-document.component';
 import { AppraisalComponent } from '../../../../modal/appraisal/appraisal.component';
 import { CriteriaChildComponent } from '../../../../modal/criteria-child/criteria-child.component';
 
@@ -35,6 +36,7 @@ export class FileAppraisalComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @ViewChild(CriteriaChildComponent) viewChildCri: any
   @ViewChild(AppraisalComponent) appraisal
+  // @ViewChild(DetailDocumentComponent) detailDocument;
 
   @Input() appraisalTypeCode: string;
   constructor(
@@ -104,7 +106,7 @@ export class FileAppraisalComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.mapCriteriaAndDoc(result.data);
-
+          // this.detailDocument.getDocumentID(this.selectedDocumentId);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

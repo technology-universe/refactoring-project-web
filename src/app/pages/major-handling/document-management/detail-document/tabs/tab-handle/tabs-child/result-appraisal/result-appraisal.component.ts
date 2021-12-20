@@ -14,7 +14,6 @@ import { ChildTableModel, EnterpriseDpiModel, LayerEditorModel, LayerFieldsModel
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
-import { DetailDocumentComponent } from '../../../../detail-document.component';
 import { ModalLicenseComponent } from '../../../../modal/modal-license/modal-license.component';
 import { LinkTableMngForDocComponent } from './link-table-mng/link-table-mng.component';
 import { MapAppraisalComponent } from './map/map.component';
@@ -149,16 +148,18 @@ export class ResultAppraisalComponent implements OnInit {
 
   }
   open(layerEditor: LayerEditorModel, data?: object) {
-
     if (data) {
       this._isCreateNew = false;
       this.isEditCoor = false;
       this._isDisableInput = false;
+      this._editdata = false;
+
     }
     else {
       this._isCreateNew = true;
       this.isEditCoor = true;
       this._isDisableInput = true;
+      this._editdata = true;
     }
     this._layerData = layerEditor;
     // this._data = data;
@@ -201,8 +202,8 @@ export class ResultAppraisalComponent implements OnInit {
           this.listLayers = result.data as LayerListModel[];
           let layerFilter = this.listLayers.filter(item => item.code == layerCode && item.subCode == layerSubCode)
           this.layerEditor = layerFilter[0];
-          if (this.actType != 'LIC_NEW' || this.businessCode) {
-            // this._editdata = false;
+          if (this.actType != 'LIC_NEW') {
+            
             if (this.businessCode) {
               this.getdataObj(this.layerEditor);
             }
@@ -213,9 +214,9 @@ export class ResultAppraisalComponent implements OnInit {
           }
           if (this.actType == 'LIC_NEW' && !this.businessCode) {
             this.open(this.layerEditor);
-
-            // this._editdata = false;
-
+          }
+          if (this.actType == 'LIC_NEW' && this.businessCode) {
+            this.getdataObj(this.layerEditor);
           }
 
         } else {
@@ -319,9 +320,9 @@ export class ResultAppraisalComponent implements OnInit {
         if (result.code == 0) {
           this.toast.success(this.translate.instant("editor-widget-create_success") + this.selectedLayer.name);
           this.updateDocument();
-          this._editdata = false;
-          this._isCreateNew = false;
-          this._isDisableInput = false;
+          // this._editdata = false;
+          // this._isCreateNew = false;
+          // this._isDisableInput = false;
           this.getDocumentID(this.documentId);
           // console.log(this.documentDetail)
           // this.getdataObj(this.layerEditor);
@@ -343,7 +344,7 @@ export class ResultAppraisalComponent implements OnInit {
         if (result.code == 0) {
           this.documentDetail = result.data;
           this.documentService.sharedocumentDetail(this.documentDetail);
-          console.log(this.documentDetail)
+          // console.log(this.documentDetail)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -505,6 +506,7 @@ export class ResultAppraisalComponent implements OnInit {
     this.saveUpdate();
   }
   editData() {
+
     this._isDisableInput = true;
     this._editdata = true;
     this.isEditCoor = true;
@@ -572,6 +574,8 @@ export class ResultAppraisalComponent implements OnInit {
           // this.mapService.removeDragGraphic();
           // this.isUpdatingFeature = false;
           this.toast.success(this.translate.instant("editor-widget-update_success") + this.selectedLayer.name);
+          this.updateDocument();
+          this.getDocumentID(this.documentId);
           //refresh popup and load layer
           // if (obj.shape) {
           //   this.mapImageLayers.refresh();

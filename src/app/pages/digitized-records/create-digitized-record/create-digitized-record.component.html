@@ -22,7 +22,7 @@
                 <div class="col-lg-6 col-md-12">
                     <div class="row mt-0">
                         <label for="unit" class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-id' |
-                            translate}}</label>
+                            translate}} <span class="obligatory ml-2"> *</span></label>
                         <div class="col-lg-7 col-md-7 boxInput">
                             <input type="text" class="" id="idDoc" [(ngModel)]="idDoc"
                                 placeholder="{{'digitized-records-id' | translate}}">
@@ -31,15 +31,11 @@
                     <div class="row mt-0">
                         <label for="deparmant"
                             class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-deparment' |
-                            translate}}</label>
-                        <!-- <select class="custom-select col-lg-7 col-md-7 boxwidth" (change)="onChangeDepartment($event)"
-                            [(ngModel)]="deparmantId">
-                            <option *ngFor="let item of departmentList" value="{{item.code}}">
-                                {{item.name}}</option>
-                        </select> -->
-                        <selectbox-w-search id="deparmant" 
-                            class="selectbox col-lg-7 col-md-7 boxwidth" [searchId]="'searchWidgetAttributesId'"
-                            [data]="departmentList" [title]="selectboxTitle" (onSelect)="onChangeDepartment($event)">
+                            translate}}<span class="obligatory ml-2"> *</span></label>
+
+                        <selectbox-w-search id="deparmant" class="selectbox col-lg-7 col-md-7 boxwidth"
+                            [searchId]="'searchWidgetAttributesId'" [data]="departmentList" [title]="selectboxTitle"
+                            (onSelect)="onChangeDepartment($event)">
                         </selectbox-w-search>
                     </div>
                     <div class="row mt-0">
@@ -73,7 +69,8 @@
                         </div>
                     </div>
                     <div class="row mt-0">
-                        <label for="sectors" class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-agency' |
+                        <label for="sectors"
+                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-agency' |
                             translate}}
                         </label>
                         <div class="col-lg-7 col-md-7 boxInput">
@@ -96,7 +93,7 @@
                     <div class="row mt-0">
                         <label for="sectors" class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-name' |
                             translate}}
-                        </label>
+                            <span class="obligatory ml-2"> *</span></label>
                         <div class="col-lg-7 col-md-7 boxInput">
                             <input type="text" class="" id="name" [(ngModel)]="name"
                                 placeholder="{{'digitized-records-name' | translate}}">
@@ -112,7 +109,8 @@
                         </div>
                     </div>
                     <div class="row mt-0">
-                        <label for="sectors" class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-date' |
+                        <label for="sectors"
+                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-date' |
                             translate}}
                         </label>
                         <div class="col-lg-7 col-md-7 boxInput">
@@ -121,7 +119,8 @@
                         </div>
                     </div>
                     <div class="row mt-0">
-                        <label for="sectors" class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-expired-date' |
+                        <label for="sectors"
+                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-expired-date' |
                             translate}}
                         </label>
                         <div class="col-lg-7 col-md-7 boxInput">
@@ -131,24 +130,29 @@
                     </div>
                     <!-- upload file -->
                     <div class="row mt-0">
-                        <label for="sectors" class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-agency' |
+                        <label for="sectors"
+                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-agency' |
                             translate}}
                         </label>
-                        <div class="mb-2 custom-file col-lg-7 col-md-7">
+                        <div class="mb-2 custom-file col-lg-6 col-md-6">
+                            <input type="text" class="" id="type" [(ngModel)]="fileUrl"
+                                placeholder="{{'digitized-records_choosing_file' | translate}}">
+                        </div>
+                        <div class="col-lg-1 col-md-1">
+                            <button (click)="openModal()" class="btn btn-icon text-info"
+                                title="{{'digitized-records_upload_file' | translate}}"><i
+                                    class="mdi mdi-upload"></i></button>
+                        </div>
+                        <!-- <div class="mb-2 custom-file col-lg-7 col-md-7">
                             <input type="file" class="form-control mb-2 custom-file-input" id="fileInput" (change)="onFileSelected($event)" accept="application/vnd.openxmlformats-officedocument.wordprocessingml.document">
                             <label class="custom-file-label" for="fileInput">{{"digitized-records_choosing_file" | translate}}</label>
-                        </div>
-                        <!-- accept="application/vnd.openxmlformats-officedocument.wordprocessingml.document" -->
-                        <!-- <div class="col-lg-7 col-md-7 boxInput">
-                            <input type="file" class="" id="fileInput" (change)="onFileSelected($event)" accept="application/vnd.openxmlformats-officedocument.wordprocessingml.document" >
-
                         </div> -->
                     </div>
                 </div>
             </div>
         </div>
         <div class="pt-3 d-flex justify-content-end mr-2">
-            <button class="btn btn-success mr-2 p-2" (click)="submit()" title="{{'global_submit' | translate}}"><i
+            <button [disabled]="disabled()" class="btn btn-success mr-2 p-2" (click)="submit()" title="{{'global_submit' | translate}}"><i
                     class="mdi mdi-check mr-2"></i>{{'global_submit' | translate}}</button>
 
             <button class="btn btn-danger mr-2 p-2" title="{{'global_cancel' | translate}}" (click)="cancel()"><i
@@ -159,3 +163,4 @@
         </div>
     </div>
 </div>
+<modal-change-url (submit)="updateURL($event)"></modal-change-url>

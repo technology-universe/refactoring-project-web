@@ -3,7 +3,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel, ChangeURLModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
-import { Location } from '@angular/common';
 import { ToastrService } from 'ngx-toastr';
 import { ModalAssignComponent } from '../../reused/modal-assign/modal-assign.component';
 import { admstrProced, admstrProcedCriteria, admstrProcedSector, docDetail, listStepDoc } from '../../shared/models/document.model';
@@ -49,7 +48,6 @@ export class DetailDocumentComponent implements OnInit {
   @ViewChild(InfoGeneralComponent) infoGeneral;
   moverName: string;
   constructor(
-    private location: Location,
     private routerService: Router,
     public activatedRoute: ActivatedRoute,
     public authService: AuthService,
