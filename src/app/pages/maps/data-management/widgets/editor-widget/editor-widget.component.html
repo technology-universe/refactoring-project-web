@@ -11,10 +11,10 @@
             <div class="mb-2 text-center">
                 <div class="btn-action-group">
                     <button [disabled]="!selectedLayer" class="btn-action-popup" [ngClass]="{'active': selectedAddingMode === addingMode.handmade}" (click)="onSelectAddingType(addingMode.handmade)"  title="{{'editor-widget-create_by_handmade' | translate}}">
-                        <i class="mdi mdi-hand-pointing-up"></i>
+                        <i class="mdi mdi-hand-pointing-up"></i> <span class="btn-title">{{"editor-widget-add_by_hand" | translate}}</span>
                     </button>
                     <button [disabled]="!selectedLayer" class="btn-action-popup" [ngClass]="{'active': selectedAddingMode === addingMode.import}" (click)="onSelectAddingType(addingMode.import)" title="{{'editor-widget-create_by_import' | translate}}">
-                        <i class="mdi mdi-microsoft-excel"></i>
+                        <i class="mdi mdi-microsoft-excel"></i> <span class="btn-title">{{"editor-widget-add_by_excel" | translate}}</span>
                     </button>
                 </div>
             </div>

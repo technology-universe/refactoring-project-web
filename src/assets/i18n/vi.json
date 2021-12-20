@@ -26,7 +26,7 @@
     "global_more": "Khác",
     "global_save": "Lưu",
     "global_delete": "Xóa",
-    "global_delete-all": "Xóa tất cả lựa chọn",
+    "global_delete-all": "Xóa tất cả ",
     "global_toogle-select-all": "Chọn/Bỏ chọn tất cả",
     "global_lock": "Khóa",
     "global_unlock": "Mở khóa",
@@ -1065,6 +1065,8 @@
     "editor-widget-import_excel_num_of_fail": "Số lượng tải lên thất bại",
     "editor-widget-srid_vn2000": "Hệ tọa độ VN2000",
     "editor-widget-srid_wgs84": "Hệ tọa độ WGS84 (Google)",
+    "editor-widget-add_by_hand": "Nhập tay",
+    "editor-widget-add_by_excel": "Nhập excel",
 
     "map-layer_changetype": "Quản lý quy hoạch dạng danh sách",
     "map-layer_list": "Danh sách lớp bản đồ",
