@@ -1790,6 +1790,7 @@
     "file-download-title": "Tải xuống tệp đính kèm",
     "file-download-success": "Tải xuống tệp đính kèm thành công",
     "file-download-invalid": "Không tìm thấy đường dẫn đính kèm",
+    "file-view-invalid": "Không xem được tệp đính kèm. Chỉ xem được tệp có dạng .doc, .docx, .pdf.",
     "upload-file-title": "Tải lên tệp đính kèm",
     "view-file-title": "Xem tệp đính kèm",
 

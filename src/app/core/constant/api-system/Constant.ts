@@ -15,6 +15,7 @@ export const Constant = {
     USER_CHANGE_PASS: 'user/changePassword/{user_id}',
     //UPLOAD
     UPLOAD: 'file/upload',
+    UPLOAD_NEW: 'File/uploadNew',
     //ROLE
     ROLE_GET_LIST: "role",
     //DEPARTMENT
