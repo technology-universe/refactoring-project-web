@@ -28,7 +28,7 @@ export class ViewFileComponent implements OnInit {
 
     constructor(public toast: ToastrService, public translate: TranslateService,
         private modalService: NgbModal) {
-        if (!this.size) this.size = 'md'; //size: sm, md, lg
+        if (!this.size) this.size = 'lg'; //size: sm, md, lg
         if (!this.actionType) this.actionType = 'create';
     }
 

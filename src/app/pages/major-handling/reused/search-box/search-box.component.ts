@@ -49,7 +49,6 @@ export class SearchBoxDocumentComponent implements OnInit {
 
   constructor(
     public authService: AuthService,
-    // private bpService: BPService,
     public toast: ToastrService,
     private documentService: DocumentService,
     public translate: TranslateService, 

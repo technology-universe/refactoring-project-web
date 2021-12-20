@@ -1,0 +1,145 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><i
+                    class="mdi mdi-checkbox-multiple-marked-outline mdi-18px"></i></span>
+            {{'sidebar-menu-digitized-records' | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item active">{{'sidebar-menu-digitized-records' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card full-height">
+        <div class="card-body">
+            <div class="row">
+                <div class="row col-lg-7 col-md-7 lbdep">
+                    <label for="deparmant" class="col-form-p col-lg-3 col-md-3 font-weight-bold ">{{'deparmant'|
+                        translate}}
+                        :</label>
+                    <selectbox-w-search class="col-lg-8 col-md-8 boxwidth" [searchId]="'searchWidgetAttributesId'"
+                        [data]="department" [title]="selectboxTitle" (onSelect)="onChangeDepartment($event)">
+                    </selectbox-w-search>
+                </div>
+                <form class="app-search mr-2 ml-auto col-lg-3 col-md-3 lbdep">
+                    <!-- <div class="row"> -->
+                    <searchbox [id]='"searchPermissionId"' [value]="searchKey" (onSearch)="search($event)">
+                    </searchbox>
+                    <!-- </div> -->
+                </form>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="table-responsive">
+                        <perfect-scrollbar [config]="scrollbarConfig">
+                            <table class="table table-hover fixed-width" *ngIf="totalDocs > 0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <!-- style="min-width: 150px;" -->
+                                        <th class="text-center">{{'digitized-records-id' | translate}}</th>
+                                        <th class="text-center">{{'digitized-records-deparment' | translate}}</th>
+                                        <th class="text-center">{{'digitized-records-business-code' | translate}}</th>
+                                        <th class="text-center">{{'digitized-records-business-name' | translate}}</th>
+                                        <th class="text-center">{{'digitized-records-file-attach' | translate}}</th>
+                                        <th class="text-center">{{'digitized-records-name' | translate}}</th>
+                                        <th class="text-center">{{'digitized-records-type' | translate}}</th>
+                                        <th class="text-center" >{{'digitized-records-text-number' | translate}}</th>
+                                       
+                                        <th class="text-center" >{{'digitized-records-issued-date' | translate}}</th>
+                                        <th class="text-center" >{{'digitized-records-expired-date' | translate}}</th>
+                                        <th class="text-center" >{{'digitized-records-issued-agency' | translate}}</th>
+                                        
+                                        <th class="text-center row-w-100">{{'global_action' | translate}}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+                                    <tr *ngFor="let row of listData; let i=index;">
+
+                                        <td class="pl-3 text-center">
+                                            <p *ngIf="row?.code" class="mb-1">{{row?.code}}</p>
+                                            <p *ngIf="!row?.code" class="not-found-content mb-1"><i>{{'global_no-infor'
+                                                    | translate}}</i></p>
+                                        </td>
+
+                                        <td class="pl-3 text-center">
+                                            <p *ngIf="row?.department?.name" class="mb-1">{{row?.department?.name}}</p>
+                                            <p *ngIf="!row?.department?.name" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center">
+                                            <p *ngIf="row?.businessCode" class="mb-1">{{row?.businessCode}}</p>
+                                            <p *ngIf="!row?.businessCode" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center">
+                                            <p *ngIf="row?.businessName" class="mb-1">{{row?.businessName}}</p>
+                                            <p *ngIf="!row?.businessName" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center">
+                                            <p *ngIf="row?.fileName" class="mb-1">{{row?.fileName}}</p>
+                                            <p *ngIf="!row?.fileName" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center">
+                                            <p *ngIf="row?.name" class="mb-1">{{row?.name}}</p>
+                                            <p *ngIf="!row?.name" class="not-found-content mb-1"><i>{{'global_no-infor'
+                                                    | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center">
+                                            <p *ngIf="row?.docType" class="mb-1">{{row?.docType}}</p>
+                                            <p *ngIf="!row?.docType" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center" >
+                                            <p *ngIf="row?.textNumber" class="mb-1">{{row?.textNumber}}</p>
+                                            <p *ngIf="!row?.textNumber" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center" >
+                                            <p *ngIf="row?.issuedDate" class="mb-1">{{row?.issuedDate}}</p>
+                                            <p *ngIf="!row?.issuedDate" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center" >
+                                            <p *ngIf="row?.expiredDate" class="mb-1">{{row?.expiredDate}}</p>
+                                            <p *ngIf="!row?.expiredDate" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center" >
+                                            <p *ngIf="row?.issuedAgency" class="mb-1">{{row?.issuedAgency}}</p>
+                                            <p *ngIf="!row?.issuedAgency" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td class="text-center">
+
+                                            <button (click)="delete(row)" class="btn btn-action"
+                                                title="{{'global_delete' | translate}}"><span
+                                                    class="mdi mdi-delete text-danger"></span></button>
+                                            <button class="btn btn-action" (click)="edit(row)"
+                                                title="{{'global_edit' | translate}}"><span
+                                                    class="mdi mdi-pencil text-primary"></span></button>
+                                            <button (click)="viewFile(row)" class="btn btn-action"
+                                                title="{{'digitized-records-view-file' | translate}}"><span
+                                                    class="mdi mdi-file-document text-warning"></span></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </perfect-scrollbar>
+                        <div class="mt-2" *ngIf="totalDocs == 0">
+                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <div class="mt-2" *ngIf="totalDocs > 0">
+                <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
+                    [collectionSize]="totalDocs" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                    aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                </ngb-pagination>
+            </div>
+        </div>
+    </div>
+</div>
+<app-view-record></app-view-record>

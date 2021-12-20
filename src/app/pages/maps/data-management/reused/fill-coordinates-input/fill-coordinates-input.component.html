@@ -15,7 +15,7 @@
                         <input [autofocus] type="text" class="form-control" id="longitude" formControlName="longitude" required="required" placeholder="VD: {{placeholderLong}}"/>
                         <label>{{'global_longitude' | translate}}</label>		
                     </div>
-                    <div *ngIf="longitude.invalid && (longitude.dirty || longitude.touched)" class="error-status">
+                    <div *ngIf="longitude.invalid && longitude.dirty" class="error-status">
                         <div *ngIf="longitude.errors.required">
                         {{'validate-longitude_require' | translate}}
                         </div>
@@ -31,7 +31,7 @@
                         <input  type="text" class="form-control" id="latitude" formControlName="latitude" required="required" placeholder="VD: {{placeholderLat}}"/>
                         <label>{{'global_latitude' | translate}}</label>		
                     </div>
-                    <div *ngIf="latitude.invalid && (latitude.dirty || latitude.touched)" class="error-status">
+                    <div *ngIf="latitude.invalid && latitude.dirty" class="error-status">
                         <div *ngIf="latitude.errors.required">
                         {{'validate-latitude_require' | translate}}
                         </div>

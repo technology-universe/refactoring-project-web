@@ -739,4 +739,13 @@ export const Constant = {
     SUPPORT_INDUSTRY_LIST: 'SupportIndustry?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     SUPPORT_INDUSTRY_CRUD: 'SupportIndustry/{id}',
     SUPPORT_INDUSTRY_GET_CHILDREN: 'SupportIndustry/children/{parentId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+
+    COMMODITY_MARKET_LIST: 'CommodityMarket?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    COMMODITY_MARKET_CRUD: 'CommodityMarket/{id}',
+    COMMODITY_MARKET_GET_CHILDREN: 'CommodityMarket/children/{parentId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+
+    //doc old
+    GET_LIST_DOC_FILE_OLD:'PBOldDocFile/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}&departmentCode={departmentCode}',
+    GET_DOC_By_ID_OLD:'PBOldDocFile/{id}',
+
 }

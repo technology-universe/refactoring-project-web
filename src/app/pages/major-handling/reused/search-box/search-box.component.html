@@ -31,14 +31,10 @@
                     formControlName="type">
                     <option class="title" value="">---{{'document-type_license' | translate}}---
                     </option>
-                    <!-- <option value="all">{{'statistic-range-all' | translate}}</option> -->
                     <option *ngFor="let item of actTypeCode " value="{{item.code}}">{{item.name}}
                     </option>
                 </select>
-                <!-- <div class="col-lg-8 col-md-7 boxInput">
-                    <input type="text" class="form-control form-control-lg" id="type" formControlName="type"
-                        placeholder="{{'document-type' | translate}}">
-                </div> -->
+
             </div>
             <div class="row ">
                 <label for="deparmant" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'deparmant'
@@ -47,10 +43,6 @@
                 <selectbox-w-search class="selectbox col-lg-8 col-md-7 boxwidth" [searchId]="'searchWidgetAttributesId'"
                     [data]="department" [title]="selectboxTitle" (onSelect)="onChangeDepartment($event)">
                 </selectbox-w-search>
-                <!-- <div class="col-lg-8 col-md-7 boxInput">
-                    <input type = "text" class="form-control form-control-lg" id="deparmant" formControlName="deparmant"
-                        placeholder="{{'deparmant' | translate}}">
-                </div> -->
             </div>
             <div class="row ">
                 <label for="receiptNumber" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'receipt-number' |

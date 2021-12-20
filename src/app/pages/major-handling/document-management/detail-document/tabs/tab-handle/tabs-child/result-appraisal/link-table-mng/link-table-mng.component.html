@@ -30,6 +30,7 @@
                             </td>
                             <td class="text-center">
                                 <button class="btn btn-action" *ngIf="childData.code ==='ChemicalDepot'" title="{{'extended-management-view_on_map-title' | translate}}" (click)="viewMap(data)"><span class="mdi mdi-earth text-info"></span></button>
+                                <button class="btn btn-action" *ngIf="childData.code ==='ChemicalOfEnt'" title="{{'extended-management-danger_chemical-title' | translate}}" (click)="viewDangerChemicalMng(data)"><span class="mdi mdi-bottle-tonic-skull text-warning"></span></button>
                                 <button class="btn btn-action" *ngIf="checkPermission(parentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="update(data)"><span class="mdi mdi-pencil text-primary"></span></button>
                                 <button class="btn btn-action" *ngIf="checkPermission(parentLayer, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data)"><span class="mdi mdi-delete text-danger"></span></button>    
                             </td>
@@ -56,3 +57,5 @@
   <action-link-table-for-doc (onActionSuccess)="onActionSuccess()"></action-link-table-for-doc>
   <confirm-modal (onClick)="deleteData($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
   <map-modal-for-doc></map-modal-for-doc>
+  <danger-chemiscal-mng-modal-for-doc></danger-chemiscal-mng-modal-for-doc>
+

@@ -1,0 +1,33 @@
+.lbdep{
+    display: flex;
+    align-items: center;
+    // text-align: center;
+    justify-content: center;
+}
+:host ::ng-deep .boxwidth {
+    padding-top: 0px !important;
+    span.text-overflow {
+        padding-left: 0.5rem !important;
+        padding-top: 5px !important;
+        line-height: 0.9rem !important;
+    }
+    i{
+        padding-left: 0.5rem !important;
+        padding-top: 4px !important;
+        line-height: 0.9rem !important;
+    }
+    button{
+        height: 30px !important;
+        padding: 0 8px !important;
+        line-height: 0.9rem;
+    }
+}
+table.table {
+    th {
+        vertical-align: middle !important;
+        font-size: 0.8rem;
+    }
+    p {
+        font-size: 0.9rem;
+    }
+}

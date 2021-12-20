@@ -17,7 +17,7 @@
                         <input type="hidden" formControlName="id">
                         <div class="row mb-3">
                             <label for="code"
-                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-product-sector-code'
+                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-support-industry-code'
                                 | translate}}: <required-notify></required-notify></label>
                             <div class="col-lg-8 col-md-7">
                                 <input type="text" class="form-control form-control-lg" id="code" formControlName="code"
@@ -41,8 +41,7 @@
                                         class="form-control form-control-lg dropdownTree_placeholder"
                                         placeholder="{{'category-support-industry-name' | translate}}"
                                         formControlName="name" autocomplete="off" 
-                                        (click)="hideTreeEconomicSector = !hideTreeEconomicSector"
-                                        [readonly] = "disabledSelected">
+                                        (click)="hideTreeEconomicSector = !hideTreeEconomicSector">
                                     <div class="dropdownTree_delete" (click)="deleteNodeSelectEconomicSector()">
                                         <span class="mdi mdi-close text-primary"></span>
                                     </div>

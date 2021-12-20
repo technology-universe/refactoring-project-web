@@ -1,53 +1,4 @@
-.graph {
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-}
-.graph .edge {
-  stroke: #666;
-  fill: none;
-}
-.graph .edge .edge-label {
-  stroke: none;
-  font-size: 12px;
-  fill: #666;
-}
-.graph .panning-rect {
-  fill: transparent;
-  cursor: move;
-}
-.graph .node-group .node:focus {
-  outline: none;
-}
-.graph {
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-}
-.graph .edge {
-  stroke: #666;
-  fill: none;
-}
-.graph .edge .edge-label {
-  stroke: none;
-  font-size: 12px;
-  fill: #666;
-}
-.graph .panning-rect {
-  fill: transparent;
-  cursor: move;
-}
-.graph .node-group .node:focus {
-  outline: none;
-}
 
-.edge {
-  path {
-    stroke: #666 !important;
-  }
-}
 .scroll {
   height: 100%;
 }
@@ -96,4 +47,34 @@
     font-family: "ubuntu-medium", sans-serif;
     display: inline-block;
   }
+}
+.page {
+  width:100%;
+  height: 300px;
+  overflow: hidden;
+}
+.backSpin {
+  z-index: 9999;
+  position: absolute;
+  width: 96%;
+  height: 93%;
+  background-color: rgb(121, 121, 121);
+  opacity: 0.4;
+  // margin: 1rem;
+}
+.backSpin {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.spinner-border {
+  display: inline-block;
+  width: 4rem;
+  height: 4rem;
+  vertical-align: text-bottom;
+  border: 0.5em solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  -webkit-animation: spinner-border 0.75s linear infinite;
+  animation: spinner-border 0.75s linear infinite;
 }

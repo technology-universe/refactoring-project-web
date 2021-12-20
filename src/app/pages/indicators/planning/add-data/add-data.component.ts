@@ -350,7 +350,7 @@ export class AddDataComponent implements OnInit {
                 "planId": this.planDetail.id,
                 "targetId": valueTarget.id,
                 "timeId": this.isCreatePage ? this.actionFormGroup.value["timeId"] : this.timeId,
-                "planForecastId": this.planDetail.forecastId,
+                "planForecastId": this.planDetail.forecastId ? this.planDetail.forecastId : null,
 
                 "amountUnitId": amountUnitId,
                 "valueUnitId": valueUnitId,

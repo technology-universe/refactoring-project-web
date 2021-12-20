@@ -47,9 +47,8 @@ export class CreateComponent implements OnInit {
     parentId: string = ''
     // selected node
     economicNodeSelected: any
-    supportIndustrySelected: any
+    supportIndustrySelected: any    
 
-    disabledSelected: boolean = true
     constructor(public authService: AuthService, public economicSvc: EconomicSectorService
         , public supportIndustrySvc: SupportIndustryService
         , public toast: ToastrService
@@ -253,7 +252,6 @@ export class CreateComponent implements OnInit {
 
     onNodeSelectEconomicSector(event) {
         if (event.node.data.level == '4') {
-            this.disabledSelected = false;
             this.actionFormGroup.patchValue({
                 "name": event.node.data.name
             });

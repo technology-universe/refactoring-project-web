@@ -19,7 +19,7 @@
                      <thead class="table-light">
                         <tr>
                             <th *ngFor="let field of childFields" class="text-center">{{field.name}}</th>
-                            <th class="text-center" style="width: 100px">{{'global_action' | translate}}</th>
+                            <th class="text-center" style="width: 100px!important">{{'global_action' | translate}}</th>
                         </tr>
                     </thead>
                     <tbody *ngIf="showingData.length > 0">
@@ -43,13 +43,13 @@
             </div>
         </perfect-scrollbar>
     </div>
-    <div class="modal-footer bg-white">
+    <div class="modal-footer bg-white pt-0 pb-0">
         <!-- <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_cancel' | translate}}</button> -->
         <div *ngIf="showingData.length">
             <ngb-pagination 
                 [(page)]="page" 
                 [pageSize]="pageSize" [collectionSize]="showingData.length" [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
-                aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  
+                aria-label="Default pagination" class="mt-2 pagination-rounded d-flex justify-content-end"  
             ></ngb-pagination>
         </div> 
     </div>
