@@ -75,7 +75,7 @@ export class ObjClassSelectionComponent implements OnInit {
 
   loadData(searchKey){
     try {
-      this.layerListService.getListByFuncCode("FMITDE,FMITDA", "asc", "funcModuleCode", searchKey).subscribe(rs => {
+      this.layerListService.getListByFuncCode("FMITDE,FMITDA,FMITDL", "asc", "funcModuleCode", searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];
@@ -136,6 +136,11 @@ export class ObjClassSelectionComponent implements OnInit {
 
   publishEvent(data: LayerListModel){
 
+  }
+
+  checkAvatarUrl(str: string){
+    if (str) return true;
+    else return false;
   }
 
 }
