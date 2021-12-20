@@ -26,7 +26,8 @@ export class FormComponent implements OnInit {
   }
 
   subscribedFromSelectionEnterprise(data: any) {
-    this.resultList = data.data.data;    
+    this.resultList = data.data.data;
+    this.getLayerFields(data.layer.code.replace("Detail", ""), '');
   }
   getLayerFields(layerCode, layerSubCode) {
     try {
