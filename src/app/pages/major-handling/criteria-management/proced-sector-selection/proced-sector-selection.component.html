@@ -3,6 +3,10 @@
         <div class="detail-page">
             <div class="title">
                 <span>{{'busi-proc-criteria-proced-sector-title' | translate}}</span>
+                <div class="group-right-items">
+                    <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary"></span>
+                    <button [disabled]="!selectedProcedSector" class="btn btn-primary" (click)="onSelectionConfigModal()" title="{{'global_config' | translate}}"><i class="mdi mdi-cog"></i> {{'global_config' | translate}}</button>
+                </div>
             </div> 
             <div class="mb-2">
                 <searchbox [id]='"CriteriaObjClassSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
@@ -18,9 +22,9 @@
                                 <p class="title text-overflow" title="{{procedSector.name}}">{{procedSector.name}}</p>
                                 <p class="sub-title">{{procedSector.code}}</p>
                             </td>
-                            <td class="middle-right" style="width: 50px;">
+                            <!-- <td class="middle-right" style="width: 50px;">
                                 <button class="btn btn-action hover-show" (click)="openSelectionModal(procedSector)" title="{{'busi-proc-criteria-selection-modal-admstr-proced-tips' | translate}}"><i class="mdi mdi-cog mdi-24px"></i></button>    
-                            </td>
+                            </td> -->
                         </tr>
                     </tbody> 
                 </table>
