@@ -33,6 +33,8 @@ export class ProcedSectorSelectionComponent implements OnInit {
   sort: string = "asc";
   sortBy: string = "name";
 
+  isShowLoading: boolean = false;
+
   constructor(private authService: AuthService, public activatedRoute: ActivatedRoute, 
     public toast: ToastrService, private basicService: BasicService, 
     private bpService: BPService, private translate: TranslateService) {
@@ -66,19 +68,23 @@ export class ProcedSectorSelectionComponent implements OnInit {
   }
 
   loadData(searchKey: string){
+    this.isShowLoading = true;
     try {
       this.bpService.listAdmstrProcedSectors(searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
+        this.isShowLoading = false;
         if (result.code == 0) {
           this.listProcedSectors = result.data as AdmstrProcedSectorModel[];
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
+        this.isShowLoading = false;
         if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
         else this.toast.error(error.statusText);
       })
     } catch (error) {
+      this.isShowLoading = false;
       this.toast.error(error.statusText);
     }
     this.changeUrl();
@@ -97,6 +103,12 @@ export class ProcedSectorSelectionComponent implements OnInit {
       procedSector: this.selectedProcedSector
     } as ProcedSectorEvent;
     this.onSelectedProcedSector.emit(data);
+  }
+
+  onSelectionConfigModal(){
+    this._selectionModal.open({
+      admstrProcedSector: this.selectedProcedSector
+    })
   }
 
   search($event){
