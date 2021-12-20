@@ -36,7 +36,7 @@ export class OnlyNumber {
   }
 
   @HostListener('paste', ['$event']) onPaste(event: ClipboardEvent) {
-    let dataToPaste = event.clipboardData.getData('text');
+    let dataToPaste = event.clipboardData.getData('text').trim();
     if(dataToPaste.match(/^[0-9.,]+$/) == null) {
       event.preventDefault();
     }
