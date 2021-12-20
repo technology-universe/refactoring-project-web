@@ -5,6 +5,7 @@ import { ReusedModule } from '@reused/reused.module';
 import { DocReturnRoutingModule } from './doc-return-routing.module';
 import { DocReturnComponent } from './doc-return.component';
 import { MajorHandlingModule } from '../../major-handling.module';
+import { DocumentManagementModule } from '../../document-management/document-management.module';
 
 @NgModule({
   declarations: [DocReturnComponent],
@@ -13,7 +14,8 @@ import { MajorHandlingModule } from '../../major-handling.module';
     SharedModule,
     ReusedModule,
     DocReturnRoutingModule,
-    MajorHandlingModule
+    MajorHandlingModule,
+    DocumentManagementModule
   ]
 })
 export class DocReturnModule { }
