@@ -67,7 +67,7 @@ export class SelectionExtendedZoningComponent implements OnInit {
 
   loadData(searchKey){
     try {
-      this.layerListService.getListByFuncCode("FMITP", "asc", "name", searchKey).subscribe(rs => {
+      this.layerListService.getListByFuncCode("FMITDP", "asc", "name", searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];
