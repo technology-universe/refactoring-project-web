@@ -1779,7 +1779,7 @@
 
     "file-upload-title": "Đính kèm tệp tin",
     "file-upload-choose-file": "Chọn tệp tải lên",
-    "file-upload_avatar-invalid-size": "Tệp tải lên không được quá 10MB",
+    "file-upload_avatar-invalid-size": "Tệp tải lên không được quá 50MB",
     "file-upload-fail": "Có lỗi xảy ra trong quá trình tải lên tệp tin. Vui lòng thử lại hoặc tải lên tệp khác!",
     "file-download-title": "Tải xuống tệp đính kèm",
     "file-download-success": "Tải xuống tệp đính kèm thành công",
