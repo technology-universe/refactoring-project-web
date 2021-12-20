@@ -281,13 +281,13 @@ export class LayerFormDetailCreateComponent implements OnInit {
     // }
     const reqObjectData: any = {};
     // console.log({ form: this.form.value });
-    for (const key in this.form.value) {
+    for (const [key, value] of Object.entries(this.form.controls)) {
       if (key === 'IsActive') {
-        reqObjectData[Basic.lowercaseFirstLetter(key)] = this.form.value[key] ? "1" : "0";
+        reqObjectData[Basic.lowercaseFirstLetter(key)] = value.value ? "1" : "0";
       } else if (key === 'Id') {
         reqObjectData[Basic.lowercaseFirstLetter(key)] = this.planningId;
       } else {
-        reqObjectData[Basic.lowercaseFirstLetter(key)] = this.form.value[key] ? this.form.value[key] : null;
+        reqObjectData[Basic.lowercaseFirstLetter(key)] = value.value ? value.value: null;
       }
     }
     // add value combobox type
