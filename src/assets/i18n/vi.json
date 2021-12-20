@@ -2689,6 +2689,8 @@
     "zoning-management-count-repairing": "Đang thực hiện chỉnh trang",
     "zoning-management-count-repaired": "Đã chỉnh trang",
 
-    "zoning-management-required": "Vui lòng nhập "
+    "zoning-management-required": "Vui lòng nhập ",
+    "zoning-management-statistical": "Loại thống kê",
+    "zoning-management-done": "Tổng hợp thực hiện quy hoạch"
     
 }
