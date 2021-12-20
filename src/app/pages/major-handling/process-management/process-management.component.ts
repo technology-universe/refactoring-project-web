@@ -104,6 +104,10 @@ export class ProcessManagementComponent implements OnInit {
     this.routerService.navigate(['major-handling/process-management/detail', proc.id], {queryParams: {}});
   }
 
+  criteriaDetail(proc: AdmstrProcedModel){
+    this.routerService.navigate(['major-handling/process-management/criteria-detail', proc.id], {queryParams: {}});
+  }
+
   edit(proc: AdmstrProcedModel){
     //open modal edit name
     this._updateModal.open(proc);

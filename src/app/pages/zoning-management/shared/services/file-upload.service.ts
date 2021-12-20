@@ -19,14 +19,15 @@ export class FileUploadService {
     this.userId = CacheAll.getCookie(CacheConst.USER_ID)
   }
 
-  uploadFile(file: any){
+  uploadFile(file: any, fileTypeCode: string){
     const headers = new HttpHeaders({
       'Authorization': 'Bearer ' + this.token
     });
     const formData = new FormData();
-    formData.append('files', file);
+    formData.append('Files', file);
+    formData.append('FileType', fileTypeCode);
     
-    const url = this.systemApiUrl.concat(Constant.UPLOAD);
+    const url = this.systemApiUrl.concat(Constant.UPLOAD_NEW);
     return this.http.post(url, formData, {headers: headers});
   }
 }

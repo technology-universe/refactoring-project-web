@@ -15,6 +15,7 @@ export const Constant = {
     USER_CHANGE_PASS: 'user/changePassword/{user_id}',
     //UPLOAD
     UPLOAD: 'file/upload',
+    UPLOAD_NEW: 'File/uploadNew',
     //ROLE
     ROLE_GET_LIST: "role",
     //DEPARTMENT
@@ -96,6 +97,14 @@ export const Constant = {
     OBJECT_TYPE_UPDATE: 'objType/{id}',
     OBJECT_TYPE_DELETE: 'objType/{id}',
     OBJECT_TYPE_CREATE: 'objType',
+    //SYSTEM LOG
+    SM_LOG_GET_LIST: 'SysUserLog?searchKey={searchKey}',
+    SM_LOG_LIST_PAGING: 'SysUserLog/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    SM_LOG_RD: 'SysUserLog/{id}',
+    SM_LOG_EXPORT_EXCEL: 'SysUserLog/exportExcel',
+    SM_LOG_GET_LIST_OFMINE: 'SysUserLog/ofMine?searchKey={searchKey}',
+    SM_LOG_LIST_PAGING_OFMINE: 'SysUserLog/ofMine/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    SM_LOG_EXPORT_EXCEL_OFMINE: 'SysUserLog/ofMine/exportExcel',
     //DOCUMENT
     GET_STATUS_OF_DOC:'SysStatus/byObjClass/PBDocument',
 }
