@@ -130,8 +130,15 @@ export class DetailComponent implements OnInit {
 
     viewFile() {
         if (this.legalDocDetail.attachedFile) {
-            this.downloadFileURI = this.legalDocDetail.attachedFile
-            this.viewFileModal.open(this.legalDocDetail.code)
+            let value = this.legalDocDetail.attachedFile
+            let extension = value.substr(value.lastIndexOf('.') + 1).toLowerCase()
+            if (extension == 'rar' || extension == 'zip') {
+                return this.toast.error(this.translate.instant('file-view-invalid'));
+            }
+            else {
+                this.downloadFileURI = this.legalDocDetail.attachedFile
+                this.viewFileModal.open(this.legalDocDetail.code)    
+            }
         }
     }
 }
