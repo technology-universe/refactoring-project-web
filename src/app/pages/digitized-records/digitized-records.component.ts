@@ -10,6 +10,7 @@ import { EditDigitizedRecordsComponent } from './edit-digitized-records/edit-dig
 import { ViewRecordComponent } from './reused/view-record/view-record.component';
 import { DataOld, department } from './share/modal/model';
 import { ServiceDigitizedRecordsService } from './share/service/service-digitized-records.service';
+import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 
 @Component({
   selector: 'app-digitized-records',
@@ -17,6 +18,7 @@ import { ServiceDigitizedRecordsService } from './share/service/service-digitize
   styleUrls: ['./digitized-records.component.scss']
 })
 export class DigitizedRecordsComponent implements OnInit {
+  type:string;
   department: department[] = [];
   totalDocs: number = 0;
   page: number = 1;
@@ -28,9 +30,11 @@ export class DigitizedRecordsComponent implements OnInit {
   sortBy: string = "id";
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   selectboxTitle: string = "search-widget-selectbox_title-department";
+  title: string = "global_delete_title";
+  subTitle: string = "global_delete_subtitle";
   @ViewChild(ViewRecordComponent) modal: ViewRecordComponent;
   @ViewChild(EditDigitizedRecordsComponent) modalEdit: EditDigitizedRecordsComponent;
-
+  @ViewChild(ConfirmModalComponent) confirmModal: ConfirmModalComponent;
 
   listData: DataOld[]=[];
   constructor(
@@ -152,6 +156,32 @@ export class DigitizedRecordsComponent implements OnInit {
     this.routerService.navigate(['/digitized-records', row.id])
   }
   delete(row){
+    this.confirmModal.open(row.id)
+  }
+  deleteData(id){
+    try {
+      this.service.delete(id).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(result.message);
+          this.confirmModal.close();
+          this.loadData();
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") {
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  create(){
+    this.routerService.navigate(['/digitized-records/create'])
 
   }
 }

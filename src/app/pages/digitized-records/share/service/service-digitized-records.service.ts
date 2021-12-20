@@ -48,4 +48,21 @@ export class ServiceDigitizedRecordsService {
     const url = this.mainApiUrl.concat(ContantDepartment.GET_DOC_By_ID_OLD).replace("{id}", id)
     return this.http.put(url,data);
   }
+  createOldFile(data) {
+    const url = this.mainApiUrl.concat(ContantDepartment.CREATE_DOC_FILE_OLD)
+    return this.http.post(url,data);
+  }
+  delete(id) {
+    const url = this.mainApiUrl.concat(ContantDepartment.GET_DOC_By_ID_OLD).replace("{id}", id)
+    return this.http.delete(url);
+  }
+  // upload ???
+  uploadFile(file) {
+    const formData = new FormData();
+    formData.append('Files', file);
+    formData.append('FileType', 'PBOldDocFile');
+
+    const url = this.systemApiUrl.concat(ContantDepartment.UPLOAD_DOC_FILE_OLD)
+    return this.http.post(url,formData);
+  }
 }

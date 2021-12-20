@@ -36,9 +36,12 @@ export class ViewRecordComponent implements OnInit {
   contentLoaded() {
     this.isLoading = false;
   }
-  open(data:DataOld) {
+  open(data: DataOld) {
     this.srcUrl = data.fileURL;
-    this.modalReference = this.modalService.open(this.modal,{
+    if (!this.srcUrl) {
+      this.isLoading = false;
+    }
+    this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,
       size: this.size

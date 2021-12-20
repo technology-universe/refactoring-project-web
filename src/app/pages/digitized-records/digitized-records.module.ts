@@ -9,11 +9,13 @@ import { ViewRecordComponent } from './reused/view-record/view-record.component'
 import { SharedModule } from '@app/shared/shared.module';
 import { NgxDocViewerModule } from 'ngx-doc-viewer';
 import { EditDigitizedRecordsComponent } from './edit-digitized-records/edit-digitized-records.component';
+import { CreateDigitizedRecordComponent } from './create-digitized-record/create-digitized-record.component';
+import { ModalChangeUrlComponent } from './modal-change-url/modal-change-url.component';
 
 
 
 @NgModule({
-  declarations: [DigitizedRecordsComponent, DetailRecordsComponent, ViewRecordComponent, EditDigitizedRecordsComponent],
+  declarations: [DigitizedRecordsComponent, DetailRecordsComponent, ViewRecordComponent, EditDigitizedRecordsComponent, CreateDigitizedRecordComponent, ModalChangeUrlComponent],
   imports: [
     CommonModule,
     SharedModule,
