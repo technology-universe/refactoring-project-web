@@ -55,6 +55,10 @@
     }
 }
 
+.btn-title {
+    font-size: .7rem;
+}
+
 /*when a value is selected, this class removes the content */
 .custom-file-input.selected:lang(en)::after {
     content: "" !important;
