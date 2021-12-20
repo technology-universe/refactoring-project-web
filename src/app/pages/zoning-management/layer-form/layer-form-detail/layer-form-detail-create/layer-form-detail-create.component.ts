@@ -11,7 +11,7 @@ import { ObjTypeModel } from '@app/pages/zoning-management/shared/models/market.
 import { MarketDetailService } from '@app/pages/zoning-management/shared/services/market-detail.service';
 import { AuthService } from '@core/services/auth/auth.service';
 // import { DistrictWardModel } from '@app/pages/zoning-management/shared/models/district-ward.model';
-import { MapService } from '@app/pages/zoning-management/shared/services/map.service';
+// import { MapService } from '@app/pages/zoning-management/shared/services/map.service';
 import { ControlBase, ControlDescriptor } from '@app/pages/zoning-management/shared/utils/control-base';
 import * as moment from 'moment';
 import { LayerFieldsModel } from '@shared/models/layerlist.model';
@@ -57,6 +57,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
   subTitleDelete: string;
   // isShowMarketDetail: boolean = false;
   stageCode: string;
+  planningCodeDetail: string;
   planningCode: string;
   planningType: string;
   planningId: string;
@@ -128,9 +129,12 @@ export class LayerFormDetailCreateComponent implements OnInit {
         this.districtWardCoord = data.districtWardCoord;
         this.districtCode = data.districtCode;
         this.wardCode = data.wardCode;
+        this.districtCode = data.districtCode;
         this.distWard = data.distWard;
         let address = this.distWard.ward.name + ', ' + this.distWard.district.type + ' ' + this.distWard.district.name;
         this.form.controls["Address"].setValue(address);
+        this.form.controls["District"].setValue(this.districtCode);
+        this.form.controls["Ward"].setValue(this.wardCode);
       }
     });
   }
@@ -305,42 +309,86 @@ export class LayerFormDetailCreateComponent implements OnInit {
       reqObjectData["shape"] = shape;
     } else shape = null;
     console.log({ reqObjectData: reqObjectData });
-    // if (this.isCreatePage) {
-    //   // Tạo mới
-    //   try {
-    //     this.service.create(reqObjectData).subscribe(rs => {
-    //       let result = rs as ApiReturnModel;
-    //       if (result.code == 0) {
-    //         this.toast.success(this.translate.instant("create-success"));
-    //         this.close();
-    //       } else {
-    //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-    //       }
-    //     }, error => {
-    //       this.toast.error(error.statusText);
-    //     })
-    //   } catch (error) {
-    //     this.toast.error(error.statusText);
-    //   }
-    // } else {
-    //   // Cập nhật
-    //   try {
-    //     this.service.update(reqObjectData).subscribe(rs => {
-    //       let result = rs as ApiReturnModel;
-    //       if (result.code == 0) {
-    //         this.toast.success(this.translate.instant("update-success"));
+    if (this.isCreatePage) {
+      // Tạo mới
+      try {
+        if (this.layerCode === 'ITPMallDetail') {
+          reqObjectData['mallCode'] = this.planningCode;
+          reqObjectData['typeDetail'] = { code: this.planningType };
+        } else if (this.layerCode === 'ITPSuperMarketDetail') {
+          reqObjectData['superMarketCode'] = this.planningCode;
+          reqObjectData['typeDetail'] = { code: this.planningType };
+        } else if (this.layerCode === 'ITPMechMetalDetail') {
+          reqObjectData['mechanicalAndMetallurgicalCode'] = this.planningCode;
+          // reqObjectData['typeDetail'] = { code: this.planningType };
+        } else if (this.layerCode === 'ITPIndustrialParkDetail') {
+          reqObjectData['industrialParksCode'] = this.planningCode;
+          reqObjectData['type'] = { code: this.planningType };
+        } else if (this.layerCode === 'ITPChemistryExplosiveDetail') {
+          reqObjectData['chemistryAndExplosivesCode'] = this.planningCode;
+          // reqObjectData['type'] = { code: this.planningType };
+        } else if (this.layerCode === 'ITPIndustrialClusterDetail') {
+          reqObjectData['industrialClustersCode'] = this.planningCode;
+          reqObjectData['type'] = { code: this.planningType };
+        } else if (this.layerCode === 'ITPMarketDetail') {
+          reqObjectData['marketsCode'] = this.planningCode;
+          reqObjectData['typeDetail'] = { code: this.planningType };
+        } else if (this.layerCode === 'ITPBusinessLPGDetail') {
+          reqObjectData['businessLPGCode'] = this.planningCode;
+          reqObjectData['typeDetail'] = { code: this.planningType };
+        } else if (this.layerCode === 'ITPPetrolDetail') {
+          reqObjectData['petrolsCode'] = this.planningCode;
+          reqObjectData['typeDetail'] = { code: this.planningType };
+        } else if (this.layerCode === 'ITPTradeSectorDetail') {
+          reqObjectData['tradeSectorCode'] = this.planningCode;
+          // reqObjectData['typeDetail'] = { code: this.planningType };
+        } else if (this.layerCode === 'ITPFoodDetail') {
+          reqObjectData['foodCode'] = this.planningCode;
+          // reqObjectData['typeDetail'] = { code: this.planningType };
+        } else if (this.layerCode === 'ITPMiningMineralDetail') {
+          reqObjectData['miningAndMineralCode'] = this.planningCode;
+          // reqObjectData['typeDetail'] = { code: this.planningType };
+        } else if (this.layerCode === 'ITPElectricityEnergyDetail') {
+          reqObjectData['electricityAndEnergyCode'] = this.planningCode;
+          // reqObjectData['typeDetail'] = { code: this.planningType };
+        } else if (this.layerCode === 'ITPLogisticDetail') {
+          reqObjectData['logisticsServiceCode'] = this.planningCode;
+          // reqObjectData['typeDetail'] = { code: this.planningType };
+        } 
 
-    //         this.close();
-    //       } else {
-    //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-    //       }
-    //     }, error => {
-    //       this.toast.error(error.statusText);
-    //     })
-    //   } catch (error) {
-    //     this.toast.error(error.statusText);
-    //   }
-    // }
+        this.service.create(reqObjectData).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.toast.success(this.translate.instant("create-success"));
+            this.close();
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.statusText);
+        })
+      } catch (error) {
+        this.toast.error(error.statusText);
+      }
+    } else {
+      // Cập nhật
+      try {
+        this.service.update(reqObjectData).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.toast.success(this.translate.instant("update-success"));
+
+            this.close();
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.statusText);
+        })
+      } catch (error) {
+        this.toast.error(error.statusText);
+      }
+    }
   }
 
   back() {
@@ -359,6 +407,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
     this.objType = data.objType;
     this.planningId = data.planningId;
     this.planningCode = data.planningCode;
+    this.planningCodeDetail = data.planningCodeDetail;
     this.planningType = data.planningType;
     this.stageCode = data.stageCode;
     this.titleUpdate = data.titleUpdate;
@@ -499,7 +548,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
       layerCode: this.layerCode,
       planningId: this.planningId,
       planningType: this.planningType,
-      planningCode: this.planningCode,
+      planningCode: this.planningCodeDetail,
       isCall: true
     });
   }

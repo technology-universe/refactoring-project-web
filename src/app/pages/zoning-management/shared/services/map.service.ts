@@ -1038,6 +1038,21 @@ export class MapService {
     const url = this.mainApiUrl.concat(LayerConstant.LAYER_SEARCH_SPATIAL_ZONING_GET_RESULT);
     return this.http.post(url, data, { headers: headers });
   }
+
+  public getResultCurrentData(planningCode: number, layersCode: LayerEditorModel[]) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    let data = {
+      planningCode: planningCode,
+      objClasses: layersCode
+    }
+    const url = this.mainApiUrl.concat(LayerConstant.LAYER_SEARCH_SPATIAL_ZONING_GET_CURRENT_DATA);
+    return this.http.post(url, data, { headers: headers });
+  }
+
   //#endregion
 
   public drawCircleByCenterAndRadius(geometry, radius: number, callback) {

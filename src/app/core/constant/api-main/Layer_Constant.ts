@@ -2,7 +2,7 @@ export const LayerConstant = {
     LAYER_GET_LIST_DATA: '{layer_code}/{layer_subCode}?searchKey={searchKey}',
     LAYER_GET_LIST_DATA_BY_CODE: '{layer_code}/{layer_subCode}?code={code}',
     LAYER_GET_LIST_DATA_BY_GROUP_CODE: '{layer_code}/{layer_subCode}/groupByCode?code={code}&searchKey={searchKey}',
-    LAYER_GET_LIST_PAGING_DATA: '{layer_code}/{layer_subCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&es=99',
+    LAYER_GET_LIST_PAGING_DATA: '{layer_code}/{layer_subCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&es=0',
     LAYER_DETAIL_DATA: '{layer_code}/{layer_subCode}/{data_id}',
     LAYER_CREATE_DATA: '{layer_code}/{layer_subCode}',
     LAYER_UPDATE_DATA: '{layer_code}/{layer_subCode}/{data_id}',
@@ -41,6 +41,7 @@ export const LayerConstant = {
     LAYER_SEARCH_SPATIAL_ZONING: "indTradePlan/getByIds",
     LAYER_SEARCH_SPATIAL_EXPORT_DATA_ZONING: "indTradePlan/exportExcelByIds",
     LAYER_SEARCH_SPATIAL_ZONING_GET_RESULT: "indTradePlan/getResult",
+    LAYER_SEARCH_SPATIAL_ZONING_GET_CURRENT_DATA: "indTradePlan/getCurrentData",
 
     BASE_ENT_GET_LIST: "baseEnt?objClassCode={layer_code}&objClassSubCode={layer_subCode}&sortOrder=asc&sortBy=name",
     BASE_ENT_GET_LIST_PAGING: "baseEnt/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}",

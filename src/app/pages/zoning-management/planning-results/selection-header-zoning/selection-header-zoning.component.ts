@@ -50,6 +50,8 @@ export class SelectionHeaderZoningComponent implements OnInit {
   listEnterprises: any = [];
   listStage: StageModel[] = [];
   listPlanning: any[] = [];
+  listStatistical: any[] = [];
+  statisticType: number = 1;
 
   constructor(public authService: AuthService, readonly mapService: MapService, public layerListService: LayerListService, private toast: ToastrService,
     private stageService: StageService, private mallService: MallService,
@@ -63,6 +65,7 @@ export class SelectionHeaderZoningComponent implements OnInit {
 
   ngOnInit(): void {
     this.getStageList();
+    this.initStatis();
   }
 
   //#region main func
@@ -81,6 +84,13 @@ export class SelectionHeaderZoningComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+
+  initStatis() {
+    this.listStatistical = [{ code: 1, name: "Tổng hợp thực hiện quy hoạch" },
+    { code: 2, name: "Số lượng quy hoạch đã có trên hiện trạng" },
+    { code: 3, name: "Số lượng quy hoạch chưa đưa vào sử dụng" }
+    ]
   }
 
   showMap(data: FormSubscribedModel) {
@@ -131,25 +141,55 @@ export class SelectionHeaderZoningComponent implements OnInit {
     let layerObjClass = new LayerEditorModel();
     layerObjClass.code = this.selectionLayer.code;
     layerObjClass.name = this.selectionLayer.name;
-    this.mapService.getResultPlanning(this.selectionPlanning.code, [layerObjClass]).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        let data = result.data;
-        if (data.data) {
-          let result = {
-            layer: this.selectionLayer,
-            stage: this.selectionStage,
-            planning: this.selectionPlanning,
-            data: data
+    // Số lượng quy hoạch có trên hiện trạng
+    // Số lượng quy hoạch chưa đưa vào sử dụng
+    if (this.statisticType == 1) {
+      this.mapService.getResultPlanning(this.selectionPlanning.code, [layerObjClass]).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let data = result.data;
+          if (data.data) {
+            let result = {
+              layer: this.selectionLayer,
+              stage: this.selectionStage,
+              planning: this.selectionPlanning,
+              data: data,
+              statisticType: this.statisticType
+            }
+            this.backToForm(result);
           }
-          this.backToForm(result);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.statusText);
-    });
+      }, error => {
+        this.toast.error(error.statusText);
+      });
+    } else if (this.statisticType == 2) {
+      this.mapService.getResultCurrentData(this.selectionPlanning.code, [layerObjClass]).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let data = result.data;
+          console.log({data2: data});
+          if (data.data) {
+            let result = {
+              layer: this.selectionLayer,
+              stage: this.selectionStage,
+              planning: this.selectionPlanning,
+              data: data,
+              statisticType: this.statisticType
+            }
+            this.backToForm(result);
+          }
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      });
+    } else if (this.statisticType == 3) {
+
+    }
+
   }
   //#endregion
 
@@ -204,6 +244,7 @@ export class SelectionHeaderZoningComponent implements OnInit {
           service = this.marketService;
           break;
       }
+      this.listPlanning = [];
       service.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -217,6 +258,10 @@ export class SelectionHeaderZoningComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+
+  onSelectStatistical($event) {
+    this.statisticType = $event.data.code;
   }
   //#endregion
 }
