@@ -559,7 +559,6 @@
     "document-fail-result": "Không đạt",
     "document-result-appraisal-not-business-code": "Mã số doanh nghiệp từ hồ sơ không tồn tại trên cơ sở dữ liệu",
 
-
     "deparmant": "Phòng ban",
     "receipt-number": "Số biên nhận",
     "from-date": "Từ ngày",
@@ -702,11 +701,8 @@
     "extended-management-ent_participate": "Doanh nghiệp tham gia",
     "extended-management-obj_class": "Loại hình doanh nghiệp",
     "extended-management-goto_detail_to_view_all": "Chọn xem chi tiết để xem toàn bộ doanh nghiệp tham gia",
-
     "extended-management-field_inspection": "Lĩnh vực thanh tra kiểm tra",
-
     "extended-management-product_cleaner_ent": "Sản phẩm ngành hàng",
-
     "extended-management-supported_foreign_name": "Tên doanh nghiệp - cơ sở",
     "extended-management-supported_foreign_type": "Loại hình",
     "extended-management-supported_foreign_year": "Năm",
@@ -714,7 +710,6 @@
     "extended-management-supported_foreign_export_turnover": "Kinh ngạch xuất khẩu",
     "extended-management-fairs_evt_code": "Mã số DN - MST",
     "extended-management-fairs_evt_name": "Tên doanh nghiệp/cơ sở",
-
     "extended-management-title": "Quản lý dữ liệu mở rộng",
     "extended-management-extended_layer-title": "Danh sách quản lý mở rộng",
     "extended-management-extended_layer-title-inspection": "Danh sách: Thanh tra - Kiểm tra",
@@ -873,13 +868,9 @@
     "validate-url_invalid": "Đường dẫn không hợp lệ",
     "validate-start_date_require": "Vui lòng chọn ngày bắt đầu",
     "validate-format-start_date_require": "Ngày bắt đầu không hợp lệ",
-
     "validate-end_date_require": "Vui lòng chọn ngày kết thúc",
     "validate-format-end_date_require": "Ngày kết thúc không hợp lệ",
     "validate-start-end_date": "Vui lòng chọn ngày bắt đầu nhỏ hơn ngày kết thúc!",
-
-
-
     "validate-day_off_name_require": "Vui lòng nhập vào Nội dung lịch nghỉ",
     "validate-day_off_name_invalid": "Nội dung lịch nghỉ không hợp lệ (Gợi ý: Nội dung lịch nghỉ chứa tối đa 255 ký tự, chỉ chứa chữ (bao gồm in hoa và thường), số và các ký tự '_', '-', '(', ')', '.', ',', ';', '/')",
     "validate-base_step_require": "Vui lòng chọn Bước cơ bản",
@@ -893,7 +884,6 @@
     "error_401-title": "401 - Không có quyền",
     "error_401-desc": "Tài khoản của bạn không có quyền truy cập vào đường dẫn này.",
     "error_back-to-home": "Trở về trang chủ",
-
 
     "statistic-confirmdelete_title":"Chắc chắn xóa mẫu báo cáo này?",
     "statistic-confirmdelete_subtitle":"Sau khi xóa thành công, mẫu báo cáo này sẽ không còn trên hệ thống nữa.",
@@ -948,13 +938,6 @@
     "statistic-save":"Lưu báo cáo",
     "statistic-save-sample":"Lưu báo cáo theo mẫu",
 
-
-
-
-
-
-    
-    
     "statistic-list_saving_data":"Danh sách báo cáo",
     "statistic-list_saving_data-title":"Xem danh sách báo cáo đã lưu",
     "statistic-chart":"Biểu đồ",
@@ -971,8 +954,6 @@
     "statistic-select-quarter-4":"Quý 4",
     "statistic-select-this-year":"Năm hiện tại",
     "statistic-data-sum":"Số lượng",
-
-
     "statistic-range-all":"Tất cả",
     "statistic-data-year":"Năm",
     "statistic-data-month":"Tháng",
@@ -980,11 +961,25 @@
     "statistic-data-nameEn":"Tên tiếng anh",
     "statistic-data-time":"Thời gian",
     "statistic-data-local": "Tên khu vực",
-
     "statistic-license-department": "Phòng ban",
     "statistic-select-statusPB": "Tình trạng",
     "statistic-select-typePB": "Loại giấy phép",
     
+    "sidebar-menu-digitized-records":"Hồ sơ số hóa",
+    "digitized-records-id":"Mã file đính kèm",
+    "digitized-records-deparment":"Phòng ban",
+    "digitized-records-business-name":"Tên doanh nghiệp",
+    "digitized-records-file-attach":"Tên file đính kèm",
+    "digitized-records-name":"Tên",
+    "digitized-records-type":"Loại",
+    "digitized-records-url":"URL",
+    "digitized-records-business-code":"Mã doanh nghiệp",
+    "digitized-records-view-file":"Xem file đính kèm",
+    "digitized-records-update":"Cập nhập thông tin file đính kèm",
+    "digitized-records-text-number":"Số hiệu văn bản",
+    "digitized-records-issued-date":"Ngày ban hành",
+    "digitized-records-expired-date":"Thời hạn hiệu lực",
+    "digitized-records-issued-agency":"Cơ quan ban hành",
     
     "popup-data-title": "Thông tin dữ liệu",
     "popup-data-title_basic": "Thông tin Cơ bản",
@@ -2724,20 +2719,7 @@
     "zoning-management-count-repaired": "Đã chỉnh trang",
 
     "zoning-management-required": "Vui lòng nhập ",
-
-    "sidebar-menu-digitized-records":"Hồ sơ số hóa",
-    "digitized-records-id":"Mã file đính kèm",
-    "digitized-records-deparment":"Phòng ban",
-    "digitized-records-business-name":"Tên doanh nghiệp",
-    "digitized-records-file-attach":"Tên file đính kèm",
-    "digitized-records-name":"Tên",
-    "digitized-records-type":"Loại",
-    "digitized-records-url":"URL",
-    "digitized-records-business-code":"Mã doanh nghiệp",
-    "digitized-records-view-file":"Xem file đính kèm",
-    "digitized-records-update":"Cập nhập thông tin file đính kèm",
-    "digitized-records-text-number":"Số hiệu văn bản",
-    "digitized-records-issued-date":"Ngày ban hành",
-    "digitized-records-expired-date":"Thời hạn hiệu lực",
-    "digitized-records-issued-agency":"Cơ quan ban hành"
+    "zoning-management-statistical": "Loại thống kê",
+    "zoning-management-done": "Tổng hợp thực hiện quy hoạch"
+    
 }

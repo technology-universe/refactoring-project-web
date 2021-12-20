@@ -26,10 +26,8 @@ export class FormComponent implements OnInit {
   }
 
   subscribedFromSelectionEnterprise(data: any) {
-    this.getLayerFields(data.layer.code.replace("Detail", ""), "");
-    this.resultList = data.data.data;
+    this.resultList = data.data.data;    
   }
-
   getLayerFields(layerCode, layerSubCode) {
     try {
       this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
@@ -53,7 +51,6 @@ export class FormComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-
   viewInMap() {
     this.onMapView.emit();
   }

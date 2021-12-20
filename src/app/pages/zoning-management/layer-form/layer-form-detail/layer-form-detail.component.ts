@@ -197,7 +197,7 @@ export class LayerFormDetailComponent implements OnInit {
   submit($event) {
     this.deleteModal.close();
     try {
-      this.marketDetailService.delete($event).subscribe(rs => {
+      this.services.delete($event).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.notifyDeteleSuccess);
@@ -286,7 +286,8 @@ export class LayerFormDetailComponent implements OnInit {
         layerCode: this.layerCode,
         titleDetail: this.titleDetail,
         planningId: planning.id,
-        planningCode: planning.code,
+        planningCodeDetail: planning.code,
+        planningCode: this.planningCode,
         planningType: this.planningType,
         titleCreate: this.titleCreate,
         titleUpdate: this.titleUpdate,
@@ -306,9 +307,6 @@ export class LayerFormDetailComponent implements OnInit {
   }
 
   openDetailComponent(id: string) {
-    this._detailComponent.marketDetailId = id;
-    this._detailComponent.planningCode = this.planningCode;
-    this._detailComponent.planningType = this.planningType;
     const data = {
       planningDetailId: id,
       service: this.services,
