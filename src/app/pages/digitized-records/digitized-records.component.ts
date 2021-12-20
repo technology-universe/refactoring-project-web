@@ -17,6 +17,7 @@ import { ServiceDigitizedRecordsService } from './share/service/service-digitize
   styleUrls: ['./digitized-records.component.scss']
 })
 export class DigitizedRecordsComponent implements OnInit {
+  type:string;
   department: department[] = [];
   totalDocs: number = 0;
   page: number = 1;
@@ -152,6 +153,10 @@ export class DigitizedRecordsComponent implements OnInit {
     this.routerService.navigate(['/digitized-records', row.id])
   }
   delete(row){
+
+  }
+  create(){
+    this.routerService.navigate(['/digitized-records/create'])
 
   }
 }

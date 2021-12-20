@@ -57,7 +57,6 @@ export class EditDigitizedRecordsComponent implements OnInit {
 
   ngOnInit(): void {
     this.getListDepartment();
-
   }
 
   getListDepartment() {
