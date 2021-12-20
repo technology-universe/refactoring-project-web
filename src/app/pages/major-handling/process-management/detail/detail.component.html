@@ -24,7 +24,7 @@
                 <div *ngIf="listProcSteps.length > 0">
                     <div class="group-infor">
                         <p class="group-title">{{'process-management-detail_graph-title' | translate}}</p>
-                        <detail-graph [node]="listProcSteps" [link]="link"></detail-graph>
+                        <detail-graph [data]="data" ></detail-graph>
                     </div>
                     <!-- <div class="group-infor">
                         <p class="group-title">{{'process-management-detail_step-title' | translate}}</p>
