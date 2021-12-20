@@ -4,12 +4,15 @@ import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import {Constant} from '@core/constant/api-system/Constant';
 import { ApiReturnModel } from '@shared/models/global.model';
+import { CacheAll } from '@core/lib/cache';
+import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Injectable({
   providedIn: 'root'
 })
 export class LogService {
   //auth
+  systemApiUrl = environment.SYSTEM_API_URL;
   token: string;
   
   listSystemLog: SystemLogModel[] = [];
@@ -20,6 +23,7 @@ export class LogService {
 
   //truyền thêm token xác thực khi gọi api ở comp
   constructor( private http: HttpClient) {
+    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
     for (let i = 1; i < 500; i = i + 2){
       //system
       this.listSystemLog.push({
@@ -88,6 +92,38 @@ export class LogService {
         last_upload : "2021/03/15",
       })
     }
+  }
+
+  getListPagingSystemLogs(page: number, sort: string, sortBy:string, searchKey: string, fromDate: string, toDate: string, objClassCode: string, objClassSubCode: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    let url = this.systemApiUrl.concat(Constant.SM_LOG_LIST_PAGING)
+                                .replace("{page}", "" + page)
+                                .replace("{sort}", sort)
+                                .replace("{sortBy}", sortBy)
+                                .replace("{searchKey}", searchKey);
+    //sort time
+    if (fromDate) url = url.concat("&fromDate=" + fromDate);
+    if (toDate) url = url.concat("&toDate=" + toDate);
+    //sort obj class
+    if (objClassCode) url = url.concat("&objClassCode=" + objClassCode);
+    if (objClassCode && objClassSubCode) url = url.concat("&objClassSubCode=" + objClassSubCode);
+
+    return this.http.get(url, {headers: headers});
+  }
+
+  getSystemLogDetail(id: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(Constant.SM_LOG_RD).replace("{id}", "" + id);
+
+    return this.http.get(url, {headers: headers});
   }
 
   getSystemLog(){

@@ -20,6 +20,7 @@ export class DetailComponent implements OnInit {
   selectedProcess: AdmstrProcedModel = new AdmstrProcedModel;
   selectedProcessId: string = "";
   link: any;
+  data: any;
   listProcSteps: ProcStepModel[] = [];
   isShowLoading: boolean = false;
   history: string[] = [];
@@ -52,7 +53,6 @@ export class DetailComponent implements OnInit {
         if (result.code == 0) {
           this.selectedProcess = result.data as AdmstrProcedModel;
           this.getProcStep(this.selectedProcess);
-          this.getProcStepDocumentLinkID(this.selectedProcess);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -71,6 +71,8 @@ export class DetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listProcSteps = result.data as ProcStepModel[];
+          this.getProcStepDocumentLinkID(this.selectedProcess);
+
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -96,6 +98,7 @@ export class DetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.link = result.data;
+          this.data = { node: this.listProcSteps,  link: this.link };
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

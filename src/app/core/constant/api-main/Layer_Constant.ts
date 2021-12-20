@@ -41,6 +41,7 @@ export const LayerConstant = {
     LAYER_SEARCH_SPATIAL_ZONING: "indTradePlan/getByIds",
     LAYER_SEARCH_SPATIAL_EXPORT_DATA_ZONING: "indTradePlan/exportExcelByIds",
     LAYER_SEARCH_SPATIAL_ZONING_GET_RESULT: "indTradePlan/getResult",
+    LAYER_SEARCH_SPATIAL_ZONING_GET_CURRENT_DATA: "indTradePlan/getCurrentData",
 
     BASE_ENT_GET_LIST: "baseEnt?objClassCode={layer_code}&objClassSubCode={layer_subCode}&sortOrder=asc&sortBy=name",
     BASE_ENT_GET_LIST_PAGING: "baseEnt/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}",
