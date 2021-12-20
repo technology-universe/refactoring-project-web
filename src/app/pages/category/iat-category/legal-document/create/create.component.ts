@@ -486,7 +486,12 @@ export class CreateComponent implements OnInit {
     }
 
     openUploadFileModal() {
-        this.uploadFileModal.type = "application/pdf"
+        let pdf = 'application/pdf, '
+        let doc = 'application/msword, '
+        let docx = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document, '
+        let zip = 'application/zip, '
+        let rar = '.rar'
+        this.uploadFileModal.type = pdf + doc + docx + zip + rar
         this.uploadFileModal.open();
     }
 
@@ -498,7 +503,8 @@ export class CreateComponent implements OnInit {
     }
 
     downloadFile() {
-        if (this.actionFormGroupControl.attachedFile.value == '' || this.actionFormGroupControl.attachedFile.value == null) {
+        let value = this.actionFormGroupControl.attachedFile.value
+        if (value == '' || value == null) {
             this.toast.error(this.translate.instant('file-download-invalid'));
         }
         else {
@@ -507,11 +513,16 @@ export class CreateComponent implements OnInit {
     }
 
     viewFile() {
-        if (this.actionFormGroupControl.attachedFile.value == '' || this.actionFormGroupControl.attachedFile.value == null) {
-            this.toast.error(this.translate.instant('file-download-invalid'));
+        let value = this.actionFormGroupControl.attachedFile.value
+        let extension = value.substr(value.lastIndexOf('.') + 1).toLowerCase()
+        if (value == '' || value == null) {
+            return this.toast.error(this.translate.instant('file-download-invalid'));
+        }
+        else if (extension == 'rar' || extension == 'zip') {
+            return this.toast.error(this.translate.instant('file-view-invalid'));
         }
         else {
-            this.downloadFileURI = this.actionFormGroupControl.attachedFile.value
+            this.downloadFileURI = value
             this.viewFileModal.open(this._detail.code)
         }
     }
