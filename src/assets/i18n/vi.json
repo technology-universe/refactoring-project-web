@@ -512,6 +512,7 @@
     "process-management-detail_not_found": "Chưa tồn tại các bước quy trình nghiệp vụ",
     "process-management-detail_step-title": "Thứ tự bước quy trình nghiệp vụ",
     "process-management-detail_graph-title": "Sơ đồ mô tả quy trình nghiệp vụ",
+    "process-management-detail_criteria_btn": "Chi tiết tiêu chí thẩm định",
 
     "busi-proc-criteria-mng_title": "Quản lý tiêu chí thẩm định",
     "busi-proc-criteria-config_title": "Cấu hình tiêu chí thẩm định",
