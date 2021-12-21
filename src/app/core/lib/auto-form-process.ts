@@ -14,7 +14,9 @@ export class AutoFormProcess {
                 value: isCreateForm ? null : data[Basic.lowercaseFirstLetter(field.code)],
                 apiUrl: field.apiURL ? field.apiURL : "",
                 componentUi: field.componentUI ? field.componentUI : "",
-                required: field.required ? field.required : 0
+                required: field.required ? field.required : 0,
+                parentCode: field.parentCode ? field.parentCode : "",
+                parentCondition: field.parentCondition ? field.parentCondition : "" 
               } as PopupEditorInputModel;
       
               if (field.componentUI == "Combobox(SingleChoice)") {
@@ -29,7 +31,9 @@ export class AutoFormProcess {
                   value: value,
                   apiUrl: field.apiURL ? field.apiURL : "",
                   componentUi: field.componentUI ? field.componentUI : "",
-                  required: field.required ? field.required : 0
+                  required: field.required ? field.required : 0,
+                  parentCode: field.parentCode ? field.parentCode : "",
+                  parentCondition: field.parentCondition ? field.parentCondition : "" 
                 } as PopupEditorInputModel;
               }
       
@@ -55,7 +59,9 @@ export class AutoFormProcess {
                   value: isCreateForm ? null : value,//dạng string[]
                   apiUrl: field.apiURL ? field.apiURL : "",
                   componentUi: field.componentUI ? field.componentUI : "",
-                  required: field.required ? field.required : 0
+                  required: field.required ? field.required : 0,
+                  parentCode: field.parentCode ? field.parentCode : "",
+                  parentCondition: field.parentCondition ? field.parentCondition : "" 
                 } as PopupEditorInputModel;
               }
               
@@ -66,7 +72,9 @@ export class AutoFormProcess {
                 value:  isCreateForm ? null : data[Basic.lowercaseFirstLetter(field.code)],
                 apiUrl: field.apiURL ? field.apiURL : "",
                 componentUi: field.componentUI ? field.componentUI : "",
-                required: field.required ? field.required : 0
+                required: field.required ? field.required : 0,
+                parentCode: field.parentCode ? field.parentCode : "",
+                parentCondition: field.parentCondition ? field.parentCondition : "" 
               } as PopupEditorInputModel; 
       
               if (field.dataType === "Date") returnData[field.code] = {
@@ -76,7 +84,9 @@ export class AutoFormProcess {
                 value:  isCreateForm ? null : data[Basic.lowercaseFirstLetter(field.code)],
                 apiUrl: field.apiURL ? field.apiURL : "",
                 componentUi: field.componentUI ? field.componentUI : "",
-                required: field.required ? field.required : 0
+                required: field.required ? field.required : 0,
+                parentCode: field.parentCode ? field.parentCode : "",
+                parentCondition: field.parentCondition ? field.parentCondition : "" 
               } as PopupEditorInputModel; 
 
               if (field.dataType === "DateTime") returnData[field.code] = {
@@ -86,7 +96,9 @@ export class AutoFormProcess {
                 value:  isCreateForm ? null : Basic.DateTimeToDateTimeLocal(data[Basic.lowercaseFirstLetter(field.code)]),
                 apiUrl: field.apiURL ? field.apiURL : "",
                 componentUi: field.componentUI ? field.componentUI : "",
-                required: field.required ? field.required : 0
+                required: field.required ? field.required : 0,
+                parentCode: field.parentCode ? field.parentCode : "",
+                parentCondition: field.parentCondition ? field.parentCondition : "" 
               } as PopupEditorInputModel; 
             }
         }

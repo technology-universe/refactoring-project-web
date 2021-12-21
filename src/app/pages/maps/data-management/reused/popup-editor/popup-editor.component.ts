@@ -201,10 +201,11 @@ export class PopupEditorComponent implements OnInit {
   //#endregion
  
   //#region Animation Layout
-  open(layerEditor: LayerEditorModel, data?: object){
+  open(layerEditor: LayerEditorModel, size: string, data?: object){
     this.isHiddenPopup = false;
     this._isMinimizePopup = false;
     this.resetPopup();
+    this._popupSize = size;
     
     if (data) this._isCreatePopup = false;
     else this._isCreatePopup = true;
@@ -272,6 +273,7 @@ export class PopupEditorComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
+          console.log(this.layerFields)
           this.filterNotInputFields();
           this.appliedFields = this.renderAppliedFields(this.layerFields);
         } else {
@@ -286,6 +288,25 @@ export class PopupEditorComponent implements OnInit {
     }
   }
 
+  checkConstraintFieldByAnother(parent: string, condition: string) :boolean{
+    if (!parent) return true;
+    else {
+      let checkValueArr = []
+      if (Basic.checkValidJSONString(condition)) checkValueArr = JSON.parse(condition);
+      if (!checkValueArr.length) return true
+      else {
+        let bool = false;
+        for (let val of checkValueArr) {
+          if (this._returnData[parent].value === val) {
+            bool = true;
+            break;
+          }
+        }
+        return bool;
+      }
+    }
+  }
+
   resetPopup() {
     this._data = null;
     this._title = "";
@@ -296,6 +317,7 @@ export class PopupEditorComponent implements OnInit {
 
   filterNotInputFields() {
     this._returnData = AutoFormProcess.FormatToShowing(this._data, this._isCreatePopup, this.layerFields, this._notShowingEditorFields);
+    console.log(this._returnData)
     this._basicInforData = Basic.sortObjectByArray(this._returnData, this._basicInforFields);
     this._detailInforData = Basic.diffenceBetweenObjects(this._returnData, this._basicInforData);
   }

@@ -6,10 +6,10 @@
 >
     <div class="card-header">
         <div class="row p-0 pl-3">
-            <div class="col-11 pt-1" (click)="headerClick()">
-                <p *ngIf='_isCreatePopup' class="mb-0 pb-0 text-success text-center"><b>{{'popup-editor-create_title' | translate}}</b></p> 
-                <p *ngIf='!_isCreatePopup' class="mb-0 pb-0 text-warning text-center"><b>{{'popup-editor-update_title' | translate}}</b></p> 
-                <span title="{{_title}}" class="popup-subtitle text-overflow text-center">{{_title}}</span>
+            <div class="col-11 pt-1 text-center" (click)="headerClick()">
+                <p *ngIf='_isCreatePopup' class="mb-0 pb-0 text-success"><b>{{'popup-editor-create_title' | translate}}</b></p> 
+                <p *ngIf='!_isCreatePopup' class="mb-0 pb-0 text-warning"><b>{{'popup-editor-update_title' | translate}}</b></p> 
+                <span title="{{_title}}" class="popup-subtitle text-overflow">{{_title}}</span>
             </div>
             <div class="col-1">
                 <button *ngIf="!_isMinimizePopup" class="btn-minimize" title="{{'global_minimize' | translate}}" (click)="togglePopupMinimize()"><i class="mdi mdi-window-minimize mdi-18px"></i></button>
@@ -34,7 +34,7 @@
                 </p>
                 <div [hidden]="!_isShowBasicInfor">
                     <div *ngFor="let item of _basicInforData | keyvalue: orderBySeqNumber; let i = index">
-                        <div class="row popup-row align-items-center">
+                        <div class="row popup-row align-items-center" [hidden]="!checkConstraintFieldByAnother(item.value.parentCode, item.value.parentCondition)">
                         <!-- fix edit code html & ts -->
                         <!-- <div *ngIf="_isCreatePopup || (!_isCreatePopup && item.key != 'Code')" class="row popup-row align-items-center"> -->
                             <div class="col-5 p-1">
@@ -98,7 +98,7 @@
                 </p>
                 <div [hidden]="!_isShowDetailInfor"> 
                     <div *ngFor="let item of _detailInforData | keyvalue: orderBySeqNumber">
-                        <div class="row popup-row align-items-center">
+                        <div class="row popup-row align-items-center" [hidden]="!checkConstraintFieldByAnother(item.value.parentCode, item.value.parentCondition)">
                             <div class="col-5 p-1">
                                 <span class="popup-content-title">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>:
                             </div>
