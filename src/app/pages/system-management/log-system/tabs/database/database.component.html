@@ -7,7 +7,7 @@
                     <form class="app-search mr-2">
                         <searchbox [id]='"logDbSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </form>
-                    <button class="btn btn-primary" [disabled]=true (click)="openFilterAdv()"><i class="mdi mdi-filter-outline"></i> {{"global_filter" | translate}}</button>
+                    <button class="btn btn-primary" (click)="openFilterAdv()"><i class="mdi mdi-filter-outline"></i> {{"global_filter" | translate}}</button>
                 </div>
             </div>
         </div>
@@ -18,9 +18,9 @@
                         <th>{{'log_system-user' | translate}}</th>
                         <th>{{'user-mail' | translate}}</th>
                         <th>{{'user-username' | translate}}</th>
-                        <th>{{'global_action' | translate}}</th>
+                        <th class="text-center">{{'global_action' | translate}}</th>
                         <th>{{'log_system-layer' | translate}}</th>
-                        <th>{{'log_system-last_update' | translate}}</th>
+                        <th class="text-center">{{'log_system-last_update' | translate}}</th>
                         <th style="width: 100px;">{{'global_action' | translate}}</th>
                     </tr>
                 </thead>
@@ -32,7 +32,7 @@
                         <td *ngIf="!item.user" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                         <td *ngIf="item.user">{{item.user.username}}</td>
                         <td *ngIf="!item.user" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                        <td *ngIf="item.action && actionMethod.includes(item.action.code)">
+                        <td class="text-center" *ngIf="item.action && actionMethod.includes(item.action.code)">
                             <label class="badge badge-pill" 
                                     [ngClass]="{'badge-bg-success': item.action.code === 'CREATE', 'badge-bg-warning' : item.action.code === 'UPDATE', 'badge-bg-danger' : item.action.code === 'DELETE' }">
                                     {{item.action.name}}
@@ -42,8 +42,8 @@
                         <td *ngIf="!item.action" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                         <td *ngIf="item.objClass">{{item.objClass.name}}</td>
                         <td *ngIf="!item.objClass" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>   
-                        <td *ngIf="item.timestamp">{{formatDateTime(item.timestamp)}}</td>                                                                              
-                        <td *ngIf="!item.timestamp" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>       
+                        <td *ngIf="item.timestamp" class="text-center">{{formatDateTime(item.timestamp)}}</td>                                                                              
+                        <td *ngIf="!item.timestamp" class="not-found-content text-center"><i>{{'global_no-infor' | translate}}</i></td>       
                         <td class="text-center">
                             <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(item.id)"><span class="mdi mdi-eye text-success"></span></button>
                         </td>                                                                       
@@ -65,3 +65,4 @@
         </div>
     </div>
 </div>
+<log-filter-modal (onFilter)="submitFilter($event)"></log-filter-modal>

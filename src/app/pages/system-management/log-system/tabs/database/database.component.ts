@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { LogService } from '../../../shared/services/log.service';
 import { DatabaseLogModel, ObjClassLogModel, SysUserLogModel } from '../../../shared/models/log.model';
 import { Router } from '@angular/router';
@@ -7,6 +7,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { Basic } from '@app/core/lib/basic';
+import { SortModalComponent } from '../../sort-modal/sort-modal.component';
+import { FilterTypeModel } from '../../../shared/models/log.model';
 
 @Component({
   selector: 'tabs-database',
@@ -33,17 +35,19 @@ export class DatabaseComponent implements OnInit {
   
   //search advance
   searchTimeAdvMode: string[] = ["week", "month", "date2date"];
-  currentSearchTimeMode: string = "week";
+  filterMode: string = "week";
   fromDate: string = "";
   toDate: string = "";
   listObjClasses: ObjClassLogModel[] = [];//FMPB + FMITDA
-  currentSearchObjClass: ObjClassLogModel = new ObjClassLogModel;
+  selectionObjClassToFilter: ObjClassLogModel = new ObjClassLogModel;
+
+  @ViewChild(SortModalComponent) _filterModal: SortModalComponent;
 
   constructor(public logService: LogService, public toast: ToastrService, public translate: TranslateService, private authService: AuthService, 
     private routerService: Router) { }
 
   ngOnInit(): void {
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.fromDate, this.toDate, this.currentSearchObjClass.code, this.currentSearchObjClass.subCode);
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.fromDate, this.toDate, this.selectionObjClassToFilter.code, this.selectionObjClassToFilter.subCode);
   }
 
   loadData(page: number, sort: string, sortBy:string, searchKey: string, fromDate: string, toDate: string, objClassCode: string, objClassSubCode: string){
@@ -76,20 +80,35 @@ export class DatabaseComponent implements OnInit {
 
   changePage($event) {
     this.page = $event as number;
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.fromDate, this.toDate, this.currentSearchObjClass.code, this.currentSearchObjClass.subCode);
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.fromDate, this.toDate, this.selectionObjClassToFilter.code, this.selectionObjClassToFilter.subCode);
   }
 
   search($event){
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.fromDate, this.toDate, this.currentSearchObjClass.code, this.currentSearchObjClass.subCode);
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.fromDate, this.toDate, this.selectionObjClassToFilter.code, this.selectionObjClassToFilter.subCode);
   }
 
   detail(id: string) {
     this.routerService.navigate(['system-management/log/database/detail', id], {queryParams: {}});
   }
 
+  //#region Filter
   openFilterAdv(){
+    let type = {
+      type: "ObjClass",
+      currentSelect: this.selectionObjClassToFilter
+    } as FilterTypeModel;
+    this._filterModal.open(this.filterMode, this.fromDate, this.toDate, type);
+  }
 
+  submitFilter($event){
+    this.filterMode = $event.mode;
+    this.fromDate = $event.fromDate;
+    this.toDate = $event.toDate;
+    this.selectionObjClassToFilter = $event.type.currentSelect;
+    this._filterModal.close();
+    this.page = 1;
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.fromDate, this.toDate, this.selectionObjClassToFilter.code, this.selectionObjClassToFilter.subCode);
   }
 }

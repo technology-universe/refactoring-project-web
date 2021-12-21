@@ -105,6 +105,8 @@ export const Constant = {
     SM_LOG_GET_LIST_OFMINE: 'SysUserLog/ofMine?searchKey={searchKey}',
     SM_LOG_LIST_PAGING_OFMINE: 'SysUserLog/ofMine/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     SM_LOG_EXPORT_EXCEL_OFMINE: 'SysUserLog/ofMine/exportExcel',
+    //ACCESS LOG
+    SM_ACCESS_LOG_GET_LIST: 'accessLog',
     //DOCUMENT
     GET_STATUS_OF_DOC:'SysStatus/byObjClass/PBDocument',
 }
