@@ -78,14 +78,15 @@ div.location {
 }
 
 .chartBox{
-    position: relative;
-    width: 90%;
-    height: 300px;
+    // position: relative;
+    // width: 90%;
+    // height: 100%;
     margin: auto;
 }
-div.chartBox canvas#myChart{
-    position: absolute;
-}
+// div.chartBox canvas#myChart{
+//     height: 95%;
+//     position: relative;
+// }
 perfect-scrollbar{
     height: 95%;
 }
