@@ -78,6 +78,7 @@ export class TabsChartComponent implements OnInit {
   indexSelectTab: number;
   show: boolean = false;
   isLoading: boolean = false;
+  maxValue: number = 0;
   @ViewChild('mychart') mychart: ElementRef;
 
   //chart export pdf
@@ -92,6 +93,10 @@ export class TabsChartComponent implements OnInit {
       this.cri = data.dataStatistic.structure.criteria;
       this.location = data.dataStatistic.structure.districts;
       this.statistic = data.dataStatistic.statistic;
+      this.maxValue = 0;
+      this.checkMaxValue(this.statistic)
+
+
       this.time = data.dataStatistic.structure.times;
       this.objectClass = data.dataStatistic.structure.objClass.name
       this.typeLocation = '';
@@ -580,7 +585,10 @@ export class TabsChartComponent implements OnInit {
         scales: {
           yAxes: [{
             ticks: {
-              beginAtZero: true
+              beginAtZero: true,
+              stepSize: 5,
+              max: this.maxValue + 5
+              // max:100
             }
           }]
         },
@@ -611,8 +619,12 @@ export class TabsChartComponent implements OnInit {
         },
         scales: {
           yAxes: [{
+
             ticks: {
-              beginAtZero: true
+              beginAtZero: true,
+              stepSize: 5,
+              max: this.maxValue + 5
+              // max:100
             }
           }]
         },
@@ -628,9 +640,7 @@ export class TabsChartComponent implements OnInit {
               render: 'value',
               position: 'outside',
               fontColor: '#black',
-              // precision: 2,
-              // textMargin: 4,
-              // fontStyle: 'bold',
+
             }],
 
         }
@@ -858,6 +868,13 @@ export class TabsChartComponent implements OnInit {
         this.isLoading = false;
       })
     }, timeout);
+  }
+  checkMaxValue(data) {
+    for (let i of data) {
+      if (i.value > this.maxValue) {
+        this.maxValue = i.value
+      }
+    }
   }
 }
 

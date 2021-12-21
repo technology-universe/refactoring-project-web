@@ -131,8 +131,6 @@ export class ListComponent implements OnInit {
           // this.statistictService.shreData(result);
           // this.reportService.shreStatistic(stats.data);
 
-          // console.log(stats.data);
-          // console.log(result)
           // this.toast.success(result.message);
           // this.showOrHiden = true;
         } else {

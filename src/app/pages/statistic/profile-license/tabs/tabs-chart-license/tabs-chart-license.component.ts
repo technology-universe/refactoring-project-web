@@ -141,18 +141,12 @@ export class TabsChartLicenseComponent implements OnInit {
         },
         plugins: {
           labels: [
-            // {
-            //   render: 'percentage',
-            //   fontColor: '#fff',
-            //   precision: 2,
-
-            // },
             {
               render: 'percentage',
               position: 'outside',
               fontColor: '#black',
-              precision: 2,
-              textMargin: 4,
+              // precision: 0,
+              textMargin: 2,
               fontStyle: 'bold',
             }],
 
