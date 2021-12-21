@@ -11,6 +11,7 @@ import { docDetail, statisticPBDoc } from '../models/document.model';
 import { Constant as ContantDepartment } from '@app/core/constant/api-main/Constant';
 import { Constant } from '@core/constant/api-map/Constant';
 import { BehaviorSubject } from 'rxjs';
+import { data } from 'jquery';
 
 @Injectable({
   providedIn: 'root'
@@ -20,6 +21,9 @@ export class DocumentService {
 
   private documentDetail = new BehaviorSubject<docDetail>(null);
   documentDetailObservable = this.documentDetail.asObservable();
+
+  private refesDocumentDetail = new BehaviorSubject<boolean>(false)
+  refesDocumentDetailObservable = this.refesDocumentDetail.asObservable();
 
   constructor(private http: HttpClient,
     public translate: TranslateService
@@ -33,6 +37,12 @@ export class DocumentService {
   sharedocumentDetail(data) {
     this.documentDetail.next(data);
   }
+
+  shareRefesDocumentDetail(boolean){
+    this.refesDocumentDetail.next(boolean)
+  }
+
+
   createStatisticPBDoc(data: statisticPBDoc) {
     const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEREPORTPBDOC);
     return this.http.post(url, data);

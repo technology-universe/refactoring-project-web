@@ -181,7 +181,6 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layer = result.data;
-          // console.log(this.layer)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -529,7 +528,6 @@ export class MainComponent implements OnInit {
 
   onChangeWard(event) {
     this.selectionWard = event.target.value;
-    console.log(this.selectionWard)
     if (this.selectionWard == 'null') {
       this.selectionWard = null;
     }

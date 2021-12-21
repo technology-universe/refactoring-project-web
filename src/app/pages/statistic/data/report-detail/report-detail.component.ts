@@ -58,7 +58,6 @@ export class ReportDetailComponent implements OnInit {
         this.titleStatictis = this.times;
         this.genderStatisticTitle();
 
-        // console.log(this.titleStatictis);
         this.selectItem(this.titleStatictis[this.currentSelect], this.currentSelect)
       } 
       else {
@@ -87,7 +86,6 @@ export class ReportDetailComponent implements OnInit {
   ngOnInit(): void {
   }
   genderStatisticTitle() {
-    console.log(this.titleStatictis);
     for (let i = 0; i < this.titleStatictis.length; i++) {
       let arr = this.titleStatictis[i].name.split('/');
       this.titleStatictis[i].name=arr[0];

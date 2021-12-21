@@ -3,12 +3,13 @@ import * as Chart from 'chart.js';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../../shared/services/report.service';
-import 'chartjs-plugin-labels';
+// import 'chartjs-plugin-labels';
 import { Workbook } from 'exceljs';
 import { jsPDF } from 'jspdf';
 import { jsPdfTable } from '@app/pages/statistic/shared/sharemodles/font';
 import * as moment from 'moment';
 import * as fs from 'file-saver';
+import 'chartjs-plugin-datalabels';
 
 
 export const backGroundColor = [
@@ -140,21 +141,20 @@ export class TabsChartLicenseComponent implements OnInit {
           duration: 100
         },
         plugins: {
-          labels: [
-            // {
-            //   render: 'percentage',
-            //   fontColor: '#fff',
-            //   precision: 2,
-
-            // },
-            {
-              render: 'percentage',
-              position: 'outside',
-              fontColor: '#black',
-              precision: 2,
-              textMargin: 4,
-              fontStyle: 'bold',
-            }],
+          datalabels: {
+            formatter: (value, ctx) => {
+              let dataArr = ctx.chart.data.datasets[0].data;
+              let total = this.sum(dataArr);     // sum from lodash        
+              let percentage = (value * 100 / total).toFixed(2) + "%";
+              return percentage;
+            },
+            color: 'black',
+            display: function (context) {
+              return context.dataset.data[context.dataIndex] !== 0; // or >= 1 or ...
+            },
+            align: 'top',
+            anchor: 'end',
+          }
 
         }
       },
@@ -168,6 +168,14 @@ export class TabsChartLicenseComponent implements OnInit {
 
       },
     });
+  }
+  sum(data): number {
+    let total: number = 0;
+    for (let i of data) {
+      total = total + i
+    }
+    // console.log(data)
+    return total
   }
   SavePDF() {
     this.isLoading = true;
