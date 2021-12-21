@@ -39,6 +39,8 @@ export class SearchWidgetComponent implements OnInit {
   _currentRole: string = "";
   _permissionType: PermissionType = PermissionType.view;
 
+  _widgetSize: string = "md";
+
    scrollbarBody: PerfectScrollbarConfigInterface =  {};
    scrollbarConfig: PerfectScrollbarConfigInterface =  { suppressScrollX: false };
 
@@ -149,6 +151,7 @@ export class SearchWidgetComponent implements OnInit {
  
   open(){
     this.loadData();
+    this._widgetSize = 'md';
     this._selectbox.refresh();
     this.isHiddenSearchWidget = false;
   }
@@ -159,6 +162,10 @@ export class SearchWidgetComponent implements OnInit {
      this.clearAttributesSearch()   
      this.clearSpatialSearch();
      this.onClose.emit();
+  }
+
+  toggleWidgetSize(size: string) {
+    this._widgetSize = size;
   }
 
   checkType(value){

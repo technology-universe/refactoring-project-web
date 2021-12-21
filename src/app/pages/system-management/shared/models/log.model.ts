@@ -57,4 +57,12 @@ export class SysUserLogModel {
   };
   "timestamp": string;
   "id": string;
+  dataAfter?: string;
+  dataBefore?: string;
 }
+
+export class FilterTypeModel {
+  type: string;
+  currentSelect: any;
+}
+

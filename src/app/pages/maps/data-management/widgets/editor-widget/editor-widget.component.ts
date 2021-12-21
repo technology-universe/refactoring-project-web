@@ -35,6 +35,8 @@ export class EditorWidgetComponent implements OnInit {
    //permission
   _permissionCreateType: PermissionType = PermissionType.create;
 
+  _widgetSize: string = "md";
+
    scrollbarConfig: PerfectScrollbarConfigInterface = {};
    isHiddenEditorWidget: boolean = true;
 
@@ -134,6 +136,7 @@ export class EditorWidgetComponent implements OnInit {
 
   open(){
     this._selectbox.refresh();
+    this._widgetSize = 'md';
     this.isHiddenEditorWidget = false;
   }
  
@@ -144,6 +147,10 @@ export class EditorWidgetComponent implements OnInit {
     this.onClose.emit();
   }
 
+  toggleWidgetSize(size: string) {
+    this._widgetSize = size;
+  }
+  
   onAddingFeature(data){
     this.isFillInputAddingMode = false;
     this.isAddingFeature = true;

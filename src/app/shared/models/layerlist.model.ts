@@ -53,6 +53,8 @@ export class LayerFieldsModel {
     componentUI: string;
     seqNum: number;
     required: number;
+    parentCode: string;
+    parentCondition: string;
 }
 
 export class LayerEditorModel {

@@ -8,4 +8,6 @@ export class PopupEditorInputModel {
     apiUrl: string;
     seqNumber: number;
     required: number;
+    parentCode: string;
+    parentCondition: string;
 }

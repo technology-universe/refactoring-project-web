@@ -126,6 +126,18 @@ export class LogService {
     return this.http.get(url, {headers: headers});
   }
 
+  getListAccessLog(data){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(Constant.SM_ACCESS_LOG_GET_LIST);
+
+    return this.http.post(url, data, {headers: headers});
+  }
+
+  //
   getSystemLog(){
     let data = this.listSystemLog as SystemLogModel[];
     return data;

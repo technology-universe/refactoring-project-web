@@ -31,6 +31,8 @@ export class PopupExtendComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   isShowingTime: boolean = false;
 
+  _popupPosition: string = "md";
+
   constructor(private mapService: MapService) { 
   }
 
@@ -39,8 +41,9 @@ export class PopupExtendComponent implements OnInit {
   }
 
 
-  open(title:string, data: any) {
+  open(title:string, postion: string, data: any) {
     this.page = 1;
+    this._popupPosition = postion;
     this.title = title;
     this.showingData = data;
     this.isShowingTime = false;
