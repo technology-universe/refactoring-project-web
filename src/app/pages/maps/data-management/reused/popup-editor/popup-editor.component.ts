@@ -273,7 +273,6 @@ export class PopupEditorComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
-          console.log(this.layerFields)
           this.filterNotInputFields();
           this.appliedFields = this.renderAppliedFields(this.layerFields);
         } else {
@@ -317,7 +316,6 @@ export class PopupEditorComponent implements OnInit {
 
   filterNotInputFields() {
     this._returnData = AutoFormProcess.FormatToShowing(this._data, this._isCreatePopup, this.layerFields, this._notShowingEditorFields);
-    console.log(this._returnData)
     this._basicInforData = Basic.sortObjectByArray(this._returnData, this._basicInforFields);
     this._detailInforData = Basic.diffenceBetweenObjects(this._returnData, this._basicInforData);
   }

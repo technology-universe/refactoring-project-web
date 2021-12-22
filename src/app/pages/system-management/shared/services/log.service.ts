@@ -126,15 +126,25 @@ export class LogService {
     return this.http.get(url, {headers: headers});
   }
 
-  getListAccessLog(data){
+  getListPagingAccessLogs(page: number, sort: string, sortBy:string, searchKey: string, fromDate: string, toDate: string, action: string, result: string){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.systemApiUrl.concat(Constant.SM_ACCESS_LOG_GET_LIST);
+    let url = this.systemApiUrl.concat(Constant.SM_ACCESS_LOG_LIST_PAGING)
+                                .replace("{page}", "" + page)
+                                .replace("{sort}", sort)
+                                .replace("{sortBy}", sortBy)
+                                .replace("{searchKey}", searchKey);
+    //sort time
+    if (fromDate) url = url.concat("&fromDate=" + fromDate);
+    if (toDate) url = url.concat("&toDate=" + toDate);
+    //sort action & result
+    if (action) url = url.concat("&actionCode=" + action);
+    if (result) url = url.concat("&resultCode=" + result);
 
-    return this.http.post(url, data, {headers: headers});
+    return this.http.get(url, {headers: headers});
   }
 
   //

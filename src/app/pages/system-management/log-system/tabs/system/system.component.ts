@@ -1,12 +1,16 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { LogService } from '../../../shared/services/log.service';
-import { SystemLogModel } from '../../../shared/models/log.model';
+import { DatabaseLogModel, ObjClassLogModel, AccessLogModel } from '../../../shared/models/log.model';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
-import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
+import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { Basic } from '@app/core/lib/basic';
+import { SortModalComponent } from '../../sort-modal/sort-modal.component';
+import { FilterTypeModel } from '../../../shared/models/log.model';
 import { DateLib } from '@core/lib/date';
+import { BasicService } from '@core/services/basic/basic.service';
 
 @Component({
   selector: 'tabs-system',
@@ -15,46 +19,152 @@ import { DateLib } from '@core/lib/date';
 })
 export class SystemComponent implements OnInit {
 
-  data: SystemLogModel[];
+  data: DatabaseLogModel[] = [];
 
-  showingData: any = [];
+  showingAccessLogs: AccessLogModel[] = [];
+  totalAccessLogs: number = 0;
+
+  actionMethod: string[] = ["LOGIN", "LOGOUT"];
+  resultMethod: string[] = ["SUCCESS", "FAILURE"];
+
   isShowLoading: boolean = false;
+
   //pagination
   page: number = 1;
   pageSize: number = 10;
+  searchKey: string = "";
+  sort: string = "desc";
+  sortBy: string = "createdAt";
+  
+  //search advance
+  searchTimeAdvMode: string[] = ["week", "month", "date2date"];
+  filterMode: string = "week";
+  fromDate: string = DateLib.beforeToDate(7, "YYYYMMDD");
+  toDate: string = DateLib.afterToDate(1, "YYYYMMDD");
 
-  constructor(public logService: LogService, public toast: ToastrService, public translate: TranslateService, private authService: AuthService) { }
+  action: string = "";
+  accessResult: string = "";
+
+  @ViewChild(SortModalComponent) _filterModal: SortModalComponent;
+
+  constructor(public logService: LogService, public toast: ToastrService, public translate: TranslateService, private authService: AuthService, 
+    private routerService: Router, public basicService: BasicService, public activatedRoute: ActivatedRoute) { 
+      
+      this.activatedRoute.queryParams.subscribe(data => {
+        this.page = data.page ? parseInt(data.page) : 1;
+        this.searchKey = data.searchKey ? data.searchKey : "";
+        this.sort = data.sort ? data.sort : "desc";
+        this.sortBy = data.sortBy ? data.sortBy : "createdAt";
+        this.fromDate = data.fromDate ? data.fromDate : DateLib.beforeToDate(7, "YYYYMMDD");
+        this.toDate = data.toDate ? data.toDate : DateLib.afterToDate(1, "YYYYMMDD");
+        this.filterMode = data.filter ? data.filter : "week";
+        this.action = data.action ? data.action : "";
+        this.accessResult =  data.result ? data.result : "";
+      })
+    }
 
   ngOnInit(): void {
-    this.loadData();
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.fromDate, this.toDate, this.action, this.accessResult);
   }
 
-  loadData(){
-    this.data = this.logService.getSystemLog();
-    // this.isShowLoading = true;
-    // let time = DateLib.timeNow();
-    // let postData={
-    //   toDateTime: DateLib.toDate("YYYYMMDD") + ' ' + time,
-    //   fromDateTime: DateLib.beforeToDate(7, "YYYYMMDD") + ' ' + time
-    // }
-    // try {
-    //   this.logService.getListAccessLog(postData).subscribe(rs => {
-    //     let result = rs as ApiReturnModel;
-    //     this.isShowLoading = false;
-    //     if (result.code == 0) {
-    //       console.log(result)
-    //     } else {
-    //       if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-    //     }
-    //   }, error => {
-    //     this.isShowLoading = false;
-    //     if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-    //     else this.toast.error(error.statusText);
-    //   })
-    // } catch (error) {
-    //   this.isShowLoading = false;
-    //   this.toast.error(error.statusText);
-    // }
+  loadData(page: number, sort: string, sortBy:string, searchKey: string, fromDate: string, toDate: string, action: string, result: string){
+    this.isShowLoading = true;
+    try {
+      this.logService.getListPagingAccessLogs(page, sort, sortBy, searchKey, fromDate, toDate, action, result).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        this.isShowLoading = false;
+        if (result.code == 0) {
+          let data = result.data as ListPagingModel;
+          this.showingAccessLogs = data.content;
+          this.totalAccessLogs = data.totalElements;
+          this.changeUrl();
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.isShowLoading = false;
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.isShowLoading = false;
+      this.toast.error(error.statusText);
+    }
   }
 
+  changeUrl(){
+    let currentUrl = window.location.pathname;
+    let data = [{
+      key: "page",
+      value: this.page
+    },{
+      key: "sort",
+      value: this.sort
+    },{
+      key: "sortBy",
+      value: this.sortBy
+    },{
+      key: "searchKey",
+      value: this.searchKey
+    },{
+      key: "filter",
+      value: this.filterMode
+    },{
+      key: "fromDate",
+      value: this.fromDate
+    },{
+      key: "toDate",
+      value: this.toDate
+    },{
+      key: "action",
+      value: this.action
+    },{
+      key: "result",
+      value: this.accessResult
+    }] as ChangeURLModel[];
+    this.basicService.replaceUrlParams(currentUrl, data);
+  }
+
+
+  formatDateTime(datetime: string) {
+    return Basic.formatDateTime(datetime);
+  }
+
+  changePage($event) {
+    this.page = $event as number;
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.fromDate, this.toDate, this.action, this.accessResult);
+  }
+
+  search($event){
+    this.page = 1;
+    this.searchKey = $event.search_string;
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.fromDate, this.toDate, this.action, this.accessResult);
+  }
+
+  detail(id: string) {
+    this.routerService.navigate(['system-management/log/database/detail', id], {queryParams: {}});
+  }
+
+  //#region Filter
+  openFilterAdv(){
+    let type = {
+      type: "AccessLog",
+      currentSelect: {
+        action: this.action,
+        result: this.accessResult
+      }
+    } as FilterTypeModel;
+    this._filterModal.open(this.filterMode, this.fromDate, this.toDate, type);
+  }
+
+  submitFilter($event){
+    this.filterMode = $event.mode;
+    this.fromDate = $event.fromDate;
+    this.toDate = $event.toDate;
+    this.action = $event.type.currentSelect ? $event.type.currentSelect.action : "";
+    this.accessResult = $event.type.currentSelect ? $event.type.currentSelect.result : "";
+    this._filterModal.close();
+    this.page = 1;
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.fromDate, this.toDate, this.action, this.accessResult);
+  }
 }

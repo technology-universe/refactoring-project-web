@@ -458,6 +458,16 @@ export class PopupDataComponent implements OnInit {
       color = "warning";
     }
 
+    if (child.name.toLowerCase().includes("doanh nghiệp thuộc cụm")) {
+      icon = "mdi mdi-office-building";
+      color = "danger";
+    }
+
+    if (child.name.toLowerCase().includes("quản lý theo năm")) {
+      icon = "mdi mdi-av-timer";
+      color = "warning";
+    }
+
     child["iconCode"] = icon;
     child["btnColor"] = color;
 
