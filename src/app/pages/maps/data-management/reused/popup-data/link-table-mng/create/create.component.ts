@@ -30,6 +30,7 @@ export class CreateComponent implements OnInit {
   childLayer: LayerListModel = new LayerListModel;
   childFields: LayerFieldsModel[] = [];
   parentCode: string = "";
+  parentBusinessCode: string = "";
   notShowingFields: string[] = ["id", "createdat", "code", "updatedat", "statusupdat", "shape", "district", "ward"];
 
   showingData: any;
@@ -55,7 +56,7 @@ export class CreateComponent implements OnInit {
     if (!this.size) this.size = 'lg'; //size: sm, md, lg
   }
 
-  open(data: ChildTableModel, actionType: string, actionData: any, parentCode: string, parentLayer: LayerListModel) {
+  open(data: ChildTableModel, actionType: string, actionData: any, parentCode: string, parentBusinessCode: string, parentLayer: LayerListModel) {
     //reset data
     this.childData = new ChildTableModel;
     this.childLayer = new LayerListModel;
@@ -68,6 +69,7 @@ export class CreateComponent implements OnInit {
     this.childData = data;
     this.actionType = actionType;
     this.parentCode = parentCode;
+    this.parentBusinessCode = parentBusinessCode;
     this.parentLayer = parentLayer;
     this.checkActionType(this.actionType);
   }
@@ -192,6 +194,7 @@ export class CreateComponent implements OnInit {
   submit(){
     let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
     data["Code"] = this.parentCode;
+    if (this.parentBusinessCode) data["BusinessCode"] = this.parentBusinessCode;
     if (this.coords) {
       let lnglatArr = this.coords.split(",");
       if (this.isCreateModal || (!this.isCreateModal && this.mapShape.coordinates && (parseFloat(lnglatArr[0]) != this.mapShape.coordinates[0]) && (parseFloat(lnglatArr[1]) != this.mapShape.coordinates[1]))) {
