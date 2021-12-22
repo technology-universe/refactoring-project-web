@@ -1,15 +1,13 @@
 import { Component, AfterViewInit, ViewChild, ElementRef, Input, Output, EventEmitter } from '@angular/core';
 import { MapService } from '@core/map/services/map.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { LayerListModel, LayerEditorModel, ClickResultModel } from '@shared/models/layerlist.model';
-// import { PopupComponent } from '../popup/popup.component';
+import { LayerListModel, LayerEditorModel } from '@shared/models/layerlist.model';
 import { ToastrService } from 'ngx-toastr';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ShapeModel, ShapeModelPoint } from '@app/pages/major-handling/shared/models/document.model';
-import { AdvancedPieChartComponent } from '@swimlane/ngx-charts';
 
 @Component({
   selector: 'data-apprasal-maps',

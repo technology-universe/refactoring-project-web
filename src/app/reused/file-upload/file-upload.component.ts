@@ -22,6 +22,7 @@ export class FileUploadComponent implements OnInit {
   @Input() centerPage:boolean;
   @Input() size: string;
   @Input() type: string = ""
+  @Input() fileTypeCode: string;
   @ViewChild('uploadFileModal') modal: any;
   
   closeResult: string;
@@ -57,7 +58,7 @@ export class FileUploadComponent implements OnInit {
       let nextSibling = $event.target.nextElementSibling;
           nextSibling.innerText = fileName;
       let sizeInMB = Basic.formatFileSize(size, FileSizeType.mb);
-      if (sizeInMB <= 15) {
+      if (sizeInMB <= 50) {
         this.isDisabled = false;
         //convert new file
         let blob = file.slice(0, size, type);
@@ -69,7 +70,7 @@ export class FileUploadComponent implements OnInit {
 
   clickLink(){
     try {
-      this.fileUploadService.uploadFile(this.fileUpload).subscribe(rs => {
+      this.fileUploadService.uploadFile(this.fileUpload, this.fileTypeCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let avtUrl = result.data[0].downloadFileURI;

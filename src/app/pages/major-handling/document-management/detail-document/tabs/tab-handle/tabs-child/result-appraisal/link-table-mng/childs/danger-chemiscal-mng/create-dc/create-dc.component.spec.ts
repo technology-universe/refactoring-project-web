@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SyncComponent } from './sync.component';
+import { CreateDcForDocComponent } from './create-dc.component';
 
-describe('SyncComponent', () => {
-  let component: SyncComponent;
-  let fixture: ComponentFixture<SyncComponent>;
+describe('CreateDcComponent', () => {
+  let component: CreateDcForDocComponent;
+  let fixture: ComponentFixture<CreateDcForDocComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ SyncComponent ]
+      declarations: [ CreateDcForDocComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(SyncComponent);
+    fixture = TestBed.createComponent(CreateDcForDocComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

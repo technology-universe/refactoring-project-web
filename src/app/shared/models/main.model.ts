@@ -32,6 +32,8 @@ export class ObjectFieldModel {
     componentUI: string;
     seqNum: number;
     required: number;
+    parentCode: string;
+    parentCondition: string;
 }
 
 export class ObjTypeModel {

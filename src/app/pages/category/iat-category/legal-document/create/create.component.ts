@@ -3,6 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { BasicService } from '@app/core/services/basic/basic.service';
 import { AdmstrProcedSectorModel } from '@app/pages/category/shared/models/admstr-proced-sector.model';
 import { AdmstrProcedModel } from '@app/pages/category/shared/models/admstr-proced.model';
 import { LegalDocModel, PromulgateAgencyModel } from '@app/pages/category/shared/models/legal-doc.model';
@@ -17,7 +18,6 @@ import { ApiReturnModel } from '@app/shared/models/global.model';
 import { ObjTypeModel } from '@app/shared/models/main.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
-import { SelectboxMultiChoiceComponent } from '../selectbox-multi-choice/selectbox-multi-choice.component';
 import { ViewFileComponent } from '../view-file/view-file.component';
 
 @Component({
@@ -68,7 +68,8 @@ export class CreateComponent implements OnInit {
         , private legalDocTypeSvc: LegalDocumentTypeService
         , private admstrProcedSectorSvc: AdmstrProcedSectorService
         , private promulgateAgencySvc: PromulgateAgencyService
-        , private admstrProcedSvc: AdmstrProcedService) {
+        , private admstrProcedSvc: AdmstrProcedService
+        , public basicService: BasicService) {
         this.activatedRoute.params.subscribe(params => {
             this._id = params.id;
         })
@@ -226,7 +227,8 @@ export class CreateComponent implements OnInit {
     }
 
     back() {
-        this.routerService.navigate(['category/industry-and-trade/22/'], { queryParams: {} });
+        this.basicService.backToPreviousPage('category/industry-and-trade/22');
+        //this.routerService.navigate(['category/industry-and-trade/22/'], { queryParams: {} });
     }
 
     submit() {
@@ -484,7 +486,12 @@ export class CreateComponent implements OnInit {
     }
 
     openUploadFileModal() {
-        this.uploadFileModal.type = "application/pdf"
+        let pdf = 'application/pdf, '
+        let doc = 'application/msword, '
+        let docx = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document, '
+        let zip = 'application/zip, '
+        let rar = '.rar'
+        this.uploadFileModal.type = pdf + doc + docx + zip + rar
         this.uploadFileModal.open();
     }
 
@@ -496,7 +503,8 @@ export class CreateComponent implements OnInit {
     }
 
     downloadFile() {
-        if (this.actionFormGroupControl.attachedFile.value == '' || this.actionFormGroupControl.attachedFile.value == null) {
+        let value = this.actionFormGroupControl.attachedFile.value
+        if (value == '' || value == null) {
             this.toast.error(this.translate.instant('file-download-invalid'));
         }
         else {
@@ -505,11 +513,16 @@ export class CreateComponent implements OnInit {
     }
 
     viewFile() {
-        if (this.actionFormGroupControl.attachedFile.value == '' || this.actionFormGroupControl.attachedFile.value == null) {
-            this.toast.error(this.translate.instant('file-download-invalid'));
+        let value = this.actionFormGroupControl.attachedFile.value
+        let extension = value.substr(value.lastIndexOf('.') + 1).toLowerCase()
+        if (value == '' || value == null) {
+            return this.toast.error(this.translate.instant('file-download-invalid'));
+        }
+        else if (extension == 'rar' || extension == 'zip') {
+            return this.toast.error(this.translate.instant('file-view-invalid'));
         }
         else {
-            this.downloadFileURI = this.actionFormGroupControl.attachedFile.value
+            this.downloadFileURI = value
             this.viewFileModal.open(this._detail.code)
         }
     }

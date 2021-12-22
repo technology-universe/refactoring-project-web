@@ -1,10 +1,10 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
-import { admstrProcedCriteria, DocCriteria } from '@app/pages/major-handling/shared/models/document.model';
+import { admstrProcedCriteria, DocCriteria, docDetail } from '@app/pages/major-handling/shared/models/document.model';
 import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
-import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@app/shared/models/global.model';
+import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
@@ -31,12 +31,14 @@ export class FileAppraisalComponent implements OnInit {
   admstrProcedCriteria: admstrProcedCriteria[] = [];
   listCriteria: admstrProcedCriteria[] = [];
   listDocCriteria: DocCriteria[] = [];
-
+  documentDetail:docDetail;
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @ViewChild(CriteriaChildComponent) viewChildCri: any
   @ViewChild(AppraisalComponent) appraisal
 
   @Input() appraisalTypeCode: string;
+  // @Output() refesDocument = new EventEmitter<string>();
+
   constructor(
     private routerService: Router,
     public activatedRoute: ActivatedRoute,
@@ -52,19 +54,41 @@ export class FileAppraisalComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.documentService.documentDetailObservable.subscribe(res => {
-      if (res != null) {
-        this.admstrProcedId = res.admstrProced.id;
-        this.getListCriteria();
-      }
-    })
+    this.getDocumentID(this.selectedDocumentId)
+    // this.documentService.documentDetailObservable.subscribe(res => {
+    //   if (res != null) {
+    //     this.admstrProcedId = res.admstrProced.id;
+    //     this.getListCriteria();
+    //   }
+    // })
     // this.getListDocCriteria();
   }
   // changePage($event) {
   //   this.page = $event as number;
   //   this.getListCriteriaFile();
   // }
+  getDocumentID(id) {
+    try {
+      this.documentService.getDocsByID(id).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.documentDetail = result.data;
+          this.admstrProcedId = this.documentDetail.admstrProced.id;
+          this.getListCriteria();
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") {
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
 
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
   viewChildCriteria(id) {
     let dataChild = this.admstrProcedCriteria.filter(item => item.criteria?.parent?.id == id)
     let data = this.admstrProcedCriteria.filter(item => item.criteria?.id == id)
@@ -104,7 +128,8 @@ export class FileAppraisalComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.mapCriteriaAndDoc(result.data);
-
+          this.documentService.shareRefesDocumentDetail(true);
+          // this.refesDocument.emit('a')
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

@@ -29,6 +29,8 @@ export class LayerListService {
     componentUI: "",
     seqNum: 0,
     required: 0,
+    parentCode: "",
+    parentCondition: ""
   }
 
   constructor(private http: HttpClient) { 

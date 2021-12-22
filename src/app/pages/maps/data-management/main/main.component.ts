@@ -543,7 +543,8 @@ export class MainComponent implements AfterViewInit {
   openPopupUpdateFeature($event){
     this.selectedLayerToUpdate = $event.layer as LayerEditorModel;
     let data = $event.data;
-    this._popupEditor.open(this.selectedLayerToUpdate, data);
+    let size = $event.size; 
+    this._popupEditor.open(this.selectedLayerToUpdate, size, data);
     this.isUpdatingFeature = true;
   }
 

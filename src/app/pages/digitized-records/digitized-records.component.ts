@@ -1,12 +1,16 @@
-import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { ApiReturnModel } from '@app/shared/models/global.model';
+import { BasicService } from '@app/core/services/basic/basic.service';
+import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
-import { department } from './share/modal/model';
+import { EditDigitizedRecordsComponent } from './edit-digitized-records/edit-digitized-records.component';
+import { ViewRecordComponent } from './reused/view-record/view-record.component';
+import { DataOld, department } from './share/modal/model';
 import { ServiceDigitizedRecordsService } from './share/service/service-digitized-records.service';
+import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 
 @Component({
   selector: 'app-digitized-records',
@@ -14,34 +18,42 @@ import { ServiceDigitizedRecordsService } from './share/service/service-digitize
   styleUrls: ['./digitized-records.component.scss']
 })
 export class DigitizedRecordsComponent implements OnInit {
+  type:string;
   department: department[] = [];
-  // newData: any[] = [];
-  // _objectData = [];
-  totalDocs: number = 5;
-  // objectData = [];
-  //pagination
+  totalDocs: number = 0;
   page: number = 1;
-  pageSize: number = 8;
-  // layerFields: any[] = [];
-  //search
+  pageSize: number = 10;
   searchKey: string = "";
-  // url: string = "";
-  //sort
-  // sort: string = "asc";
-  // sortBy: string = "code";
+  departmentID: string = '';
+  queryParam:string;
+  sort: string = "asc";
+  sortBy: string = "id";
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   selectboxTitle: string = "search-widget-selectbox_title-department";
+  title: string = "global_delete_title";
+  subTitle: string = "global_delete_subtitle";
+  @ViewChild(ViewRecordComponent) modal: ViewRecordComponent;
+  @ViewChild(EditDigitizedRecordsComponent) modalEdit: EditDigitizedRecordsComponent;
+  @ViewChild(ConfirmModalComponent) confirmModal: ConfirmModalComponent;
 
-
-  listData: any;
-  objectData: any;
+  listData: DataOld[]=[];
   constructor(
     public authService: AuthService,
     public toast: ToastrService,
     private service: ServiceDigitizedRecordsService,
     public translate: TranslateService,
-    public routerService: Router
-  ) { }
+    public routerService: Router,
+    public activatedRoute: ActivatedRoute,
+    public BasicService:BasicService
+  ) {
+    this.activatedRoute.queryParams.subscribe(data => {
+      this.page = data.page ? parseInt(data.page) : 1;
+      this.searchKey = data.searchKey ? data.searchKey : "";
+      this.sort = data.sortOrder ? data.sortOrder : "asc";
+      this.sortBy = data.sortBy ? data.sortBy : "id";
+      this.departmentID =data.departmentCode ? data.departmentCode : '';
+    })
+   }
 
   ngOnInit(): void {
     this.getListDepartment();
@@ -50,12 +62,12 @@ export class DigitizedRecordsComponent implements OnInit {
   changePage($event) {
     this.page = $event as number;
     // this.changeIndex();
-    // this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
+    this.loadData();
   }
   search($event) {
     this.page = 1;
     this.searchKey = $event.search_string;
-    // this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
+    this.loadData();
   }
   getListDepartment() {
     try {
@@ -84,24 +96,27 @@ export class DigitizedRecordsComponent implements OnInit {
     }
   }
   onChangeDepartment(e) {
-    let a = e.data.code;
+    this.departmentID = e.data.code;
+    this.loadData();
   }
-  viewDetail(row) {
-    this.routerService.navigate(['/digitized-records', row.id])
-
-  }
+  // viewDetail(row) {
+  //   this.routerService.navigate(['/digitized-records', row.id])
+  // }
   loadData() {
     try {
-      this.service.getData().subscribe(rs => {
-        console.log(rs)
-        this.objectData = Object.keys(rs[0])
-        this.listData = rs
-        // let result = rs as ApiReturnModel;
-        // if (result.code == 0) {
-
-        // } else {
-        //   if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        // }
+      this.service.getData(this.page, this.sortBy, this.sort, this.searchKey, this.departmentID).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let data = result.data as ListPagingModel;
+          this.changeUrl();
+          if (data.content) { 
+            console.log(data.content)
+            this.listData = data.content as DataOld[]; 
+          }
+          this.totalDocs = data.totalElements;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
       }, error => {
         if (error.statusText && error.statusText == "Unknown Error") {
           this.toast.error(this.translate.instant("globle_system_error"))
@@ -112,5 +127,61 @@ export class DigitizedRecordsComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+  changeUrl() {
+    let currentUrl = window.location.pathname;
+    let data = [{
+      key: "page",
+      value: this.page
+    }, {
+      key: "sortOrder",
+      value: this.sort
+    }, {
+      key: "sortBy",
+      value: this.sortBy
+    }, {
+      key: "searchKey",
+      value: this.searchKey
+    }, {
+      key: "departmentCode",
+      value: this.departmentID
+    }] as ChangeURLModel[];
+    this.BasicService.replaceUrlParams(currentUrl, data);
+    
+  }
+  viewFile(row) {
+    this.modal.open(row);
+  }
+  edit(row){
+    this.routerService.navigate(['/digitized-records', row.id])
+  }
+  delete(row){
+    this.confirmModal.open(row.id)
+  }
+  deleteData(id){
+    try {
+      this.service.delete(id).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(result.message);
+          this.confirmModal.close();
+          this.loadData();
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") {
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  create(){
+    this.routerService.navigate(['/digitized-records/create'])
+
   }
 }

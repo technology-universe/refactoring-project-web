@@ -26,6 +26,21 @@ export class ShapeModel {
     coordinates: any;
 }
 
+export class MapClickedModel {
+    constructor() {
+    }
+    shape: ShapeModel;
+    district: {
+        code: string;
+        name: string;
+        type: string;
+    };
+    ward: {
+        code: string;
+        name: string;
+    };
+}
+
 export class ChangeURLModel {
     constructor() {
     }

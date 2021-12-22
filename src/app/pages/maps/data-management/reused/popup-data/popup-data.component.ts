@@ -56,10 +56,13 @@ export class PopupDataComponent implements OnInit {
   _notShowingFields: string[] = PopupConfig.notShowingFields;
   _basicInforData: object = {};
   _detailInforData: object = {};
+  _currentLayerFields: LayerFieldsModel[] = [];
   
   _isShowBasicInfor: boolean = true;
   _isShowDetailInfor: boolean = true;
   _isMinimizePopup: boolean = false;
+
+  _popupSize: string = 'md';
 
   @Input() position:string;
 
@@ -143,6 +146,7 @@ export class PopupDataComponent implements OnInit {
     this._popupExtend.close();
     this.isHiddenPopup = false;
     this._isMinimizePopup = false;
+    this._currentLayerFields = [];
 
     this._title = "" + title;
     this._data = data;
@@ -173,7 +177,7 @@ export class PopupDataComponent implements OnInit {
   }
   
   openInfoModal(title: string, data: any){
-    this._popupExtend.open(title, data);
+    this._popupExtend.open(title, this._popupSize, data);
   }
 
   toggleBasicInfor(){
@@ -184,8 +188,13 @@ export class PopupDataComponent implements OnInit {
     this._isShowDetailInfor = !this._isShowDetailInfor;
   }
 
-  tooglePopupSize(){
+  togglePopupMinimize(){
     this._isMinimizePopup = !this._isMinimizePopup;
+    this._popupExtend.close();
+  }
+
+  togglePopupSize(size: string){
+    this._popupSize = size;
   }
 
   headerClick(){
@@ -199,8 +208,8 @@ export class PopupDataComponent implements OnInit {
       this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          let layerFields = result.data as LayerFieldsModel[];
-          this.checkNotSharingFields(layerFields);
+          this._currentLayerFields = result.data as LayerFieldsModel[];
+          this.checkNotSharingFields(this._currentLayerFields);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -223,7 +232,9 @@ export class PopupDataComponent implements OnInit {
           value: this._data[Basic.lowercaseFirstLetter(field.code)],
           name: field.name,
           seqNumber: field.seqNum,
-          dataType: field.dataType
+          dataType: field.dataType,
+          parentCode: field.parentCode ? field.parentCode : "",
+          parentCondition: field.parentCondition ? field.parentCondition : ""
         }
         if (field.allowShare === 0 && this._currentRole === "LGSP") delete this._basicInforData[Basic.lowercaseFirstLetter(field.code)];
       }
@@ -232,7 +243,9 @@ export class PopupDataComponent implements OnInit {
           value: this._data[Basic.lowercaseFirstLetter(field.code)],
           name: field.name,
           seqNumber: field.seqNum,
-          dataType: field.dataType
+          dataType: field.dataType,
+          parentCode: field.parentCode ? field.parentCode : "",
+          parentCondition: field.parentCondition ? field.parentCondition : ""
         }
         if (field.allowShare === 0 && this._currentRole === "LGSP") delete this._detailInforData[Basic.lowercaseFirstLetter(field.code)];
       }
@@ -275,6 +288,26 @@ export class PopupDataComponent implements OnInit {
     //   }
     // }
   } 
+
+  checkConstraintFieldByAnother(parent: string, condition: string) :boolean{
+    if (!parent) return true;
+    else {
+      let checkValueArr = [];
+      if (Basic.checkValidJSONString(condition)) checkValueArr = JSON.parse(condition);
+      if (!checkValueArr.length) return true;
+      else {
+        let bool = false;
+        for (let val of checkValueArr) {
+          if (this._data[Basic.lowercaseFirstLetter(parent)] && this._data[Basic.lowercaseFirstLetter(parent)].code === val) {
+            bool = true;
+            break;
+          }
+        }
+        return bool;
+      }
+    }
+  }
+
 
   checkAndFormatValue(data: PopupDataModel, value: string){
     if (data.dataType == "Date"){
@@ -349,10 +382,12 @@ export class PopupDataComponent implements OnInit {
       code: this._layerCode,
       subCode: this._layerSubCode
     } as LayerEditorModel;
+    this._popupExtend.close();
     
     this.onUpdateFeature.emit({
       layer: layer,
-      data: this._data
+      data: this._data,
+      size: this._popupSize
     });
   }
 
@@ -420,6 +455,16 @@ export class PopupDataComponent implements OnInit {
 
     if (child.name.toLowerCase().includes("doanh thu")) {
       icon = "mdi mdi-currency-usd";
+      color = "warning";
+    }
+
+    if (child.name.toLowerCase().includes("doanh nghiệp thuộc cụm")) {
+      icon = "mdi mdi-office-building";
+      color = "danger";
+    }
+
+    if (child.name.toLowerCase().includes("quản lý theo năm")) {
+      icon = "mdi mdi-av-timer";
       color = "warning";
     }
 

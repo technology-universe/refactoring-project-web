@@ -18,6 +18,9 @@
             left: 0;
             height: 100%!important;
         }
+        &.expand{
+            width: 40rem!important;
+        }
     }
 
     &.top-right{
@@ -32,6 +35,9 @@
             right: 4rem;
             top: 70px;
             height: calc(100% - 140px)!important;
+        }
+        &.expand{
+            width: 40rem!important;
         }
     }
 
@@ -105,5 +111,5 @@
 }
 
 .text-overflow{
-    width: 280px!important;
+    width: 90%!important;
   }

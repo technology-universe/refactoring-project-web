@@ -28,6 +28,8 @@ export class LayerListComponent implements OnInit {
   @Input() currentZoom: number;
   //permission
   _permissionViewType: PermissionType = PermissionType.view;
+  
+  _widgetSize: string = "md";
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   content: string = "";
@@ -103,11 +105,16 @@ export class LayerListComponent implements OnInit {
 
   open(){
     this.isHiddenLayerList = false;
+    this._widgetSize = 'md';
   }
 
   close(){
     this.isHiddenLayerList = true;
     this.onClose.emit();
+  }
+
+  toggleWidgetSize(size: string) {
+    this._widgetSize = size;
   }
 
   checkPermission(objClass: LayerListModel, type: PermissionType){

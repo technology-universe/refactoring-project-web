@@ -1,0 +1,122 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { ApiReturnModel } from '@app/shared/models/global.model';
+import { ModalDismissReasons, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { ToastrService } from 'ngx-toastr';
+import { fileUpload } from '../../share/modal/model';
+import { ServiceDigitizedRecordsService } from '../../share/service/service-digitized-records.service';
+
+@Component({
+  selector: 'modal-change-url',
+  templateUrl: './modal-change-url.component.html',
+  styleUrls: ['./modal-change-url.component.scss']
+})
+export class ModalChangeUrlComponent implements OnInit {
+
+  @ViewChild('modalLicense') modalLicense: any;
+  @Output() submit= new EventEmitter<string>()
+  @Input() size: string;
+  fileUpload: any;
+  actionType: string;
+  modalReference: NgbModalRef;
+  closeResult: string;
+  file:fileUpload;
+  isDisabledSubmitImport: boolean = true;
+
+  modalTitle:string;
+  title:string;
+  subTitle:string;
+
+  constructor(
+    public toast: ToastrService,
+    public translate: TranslateService,
+    private modalService: NgbModal,
+    private service: ServiceDigitizedRecordsService,
+    private authService: AuthService,
+  ) {
+    if (!this.size) this.size = 'md'; //size: sm, md, lg
+    if (!this.actionType) this.actionType = 'create';
+  }
+
+  ngOnInit() {
+  }
+
+  clickLink() {
+    this.upload();
+  }
+
+  open(modalTitle,title,subTitle) {
+    this.modalTitle = modalTitle;
+    this.title=title;
+    this.subTitle=subTitle
+    this.modalReference = this.modalService.open(this.modalLicense, {
+      ariaLabelledBy: 'modal-basic-title',
+      centered: false,
+      size: this.size
+    });
+    this.modalReference.result.then((result) => {
+      this.isDisabledSubmitImport = true;
+      this.closeResult = `Closed with: ${result}`;
+    }, (reason) => {
+      this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
+    });
+  }
+
+  private getDismissReason(reason: any): string {
+    if (reason === ModalDismissReasons.ESC) {
+      return 'by pressing ESC';
+    } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
+      return 'by clicking on a backdrop';
+    } else {
+      return `with: ${reason}`;
+    }
+  }
+
+  close() {
+    this.isDisabledSubmitImport = true;
+    this.modalReference.close();
+  }
+
+
+  upload() {
+    try {
+      this.service.uploadFile(this.fileUpload).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.file = result.data[0];
+          this.submit.emit(this.file.downloadFileURI);
+          this.modalReference.close();
+
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+
+  onFileSelected($event) {
+
+    if (this.fileUpload) this.fileUpload = null;
+
+    this.fileUpload = $event.target.files[0];
+    if (this.fileUpload.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document") {
+      this.isDisabledSubmitImport = false;
+    }
+    else {
+      this.toast.error(this.translate.instant("editor-widget-import_invalid_file"));
+      this.isDisabledSubmitImport = true;
+    }
+
+    var fileName = this.fileUpload.name;
+    var nextSibling = $event.target.nextElementSibling;
+    nextSibling.innerText = fileName;
+
+  }
+}

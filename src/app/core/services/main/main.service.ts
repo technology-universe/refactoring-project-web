@@ -20,17 +20,18 @@ export class MainService {
   }
 
   //#region Object Class
-  getListObjClass(funcCode: string, sort: string, sortBy: string, searchKey:string){
+  getListObjClass(funcCode: string, sort: string, sortBy: string, searchKey:string, hasPerm?: number){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_LIST)
+    let url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_LIST)
                                   .replace("{searchKey}", searchKey)
                                   .replace("{sort}", sort)
                                   .replace("{sortBy}", sortBy)
                                   .replace("{funcCode}", funcCode);
+    if (typeof hasPerm == "number" && (hasPerm == 0 || hasPerm == 1))  url = url.concat("&hasPerms=" + hasPerm)
     return this.http.get(url, {headers: headers});
   }
 

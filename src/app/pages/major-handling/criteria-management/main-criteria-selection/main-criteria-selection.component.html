@@ -5,7 +5,7 @@
                 <span>{{'busi-proc-criteria-parent-title' | translate}}</span>
                 <div class="group-right-items">
                     <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary"></span>
-                    <button [disabled]="!selectedProcedSector" class="btn btn-primary" (click)="openCreateModal()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button>
+                    <button [disabled]="!selectedProcedSector" class="btn btn-primary" (click)="openCreateModal()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i> {{'global_create' | translate}}</button>
                 </div>
             </div> 
             <div class="mb-2">

@@ -1,5 +1,5 @@
 <div class="card popup-extend" [@popupAnimations]="isHiddenPopup ? 'close' : 'open'"
-    [ngClass]="{'top-right': position === 'top-right', 'top-left': position === 'top-left'}" 
+    [ngClass]="{'top-right': position === 'top-right', 'top-left': position === 'top-left', 'lg-position': _popupPosition === 'lg'}" 
     *ngIf="!isHiddenPopup"
 >
     <div class="card-header">

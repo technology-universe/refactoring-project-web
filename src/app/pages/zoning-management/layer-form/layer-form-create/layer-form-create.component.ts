@@ -223,13 +223,13 @@ export class LayerFormCreateComponent implements OnInit {
 
   submit() {
     const reqObjectData: any = {};
-    for (const key in this.form.value) {
+    for (const [key, value] of Object.entries(this.form.controls)) {
       if (key === 'IsActive') {
-        reqObjectData[Basic.lowercaseFirstLetter(key)] = this.form.value[key] ? "1" : "0";
+        reqObjectData[Basic.lowercaseFirstLetter(key)] = value.value ? "1" : "0";
       } else if (key === 'Id') {
         reqObjectData[Basic.lowercaseFirstLetter(key)] = this.planningId;
       } else {
-        reqObjectData[Basic.lowercaseFirstLetter(key)] = this.form.value[key] ? Basic.lowercaseFirstLetter(this.form.value[key]) : null;
+        reqObjectData[Basic.lowercaseFirstLetter(key)] = value.value ? value.value: null;
       }
     }
     if (this.isCreatePage) {
@@ -399,7 +399,8 @@ export class LayerFormCreateComponent implements OnInit {
 
   submitUploadFile($event) {
     if ($event) {
-      this.form.controls.attachedFile.setValue($event);
+      this.form.controls["AttachedFile"].setValue($event);
+      this.controls
     }
     this.uploadFileModal.close();
   }
@@ -409,12 +410,12 @@ export class LayerFormCreateComponent implements OnInit {
   }
 
   downloadFile() {
-    if (this.form.controls.attachedFile.value == '' || this.form.controls.attachedFile.value == null) {
+    if (this.form.controls["AttachedFile"].value == '' || this.form.controls["AttachedFile"].value == null) {
       this.toast.error(this.translate.instant('file-download-invalid'))
     }
     else {
       // window.location.href = this.actionFormGroup.controls.attachedFile.value
-      window.open(this.form.controls.attachedFile.value)
+      window.open(this.form.controls["AttachedFile"].value)
     }
   }
 

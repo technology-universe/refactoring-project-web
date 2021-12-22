@@ -10,6 +10,7 @@ import { CacheAll } from '@core/lib/cache';
 import { Basic } from '@core/lib/basic';
 import { TTL, CacheConst } from '@app/core/constant/AnyConstant';
 import { Base64 } from '@core/lib/encode';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-login',
@@ -27,7 +28,8 @@ export class LoginComponent implements OnInit {
   redirectUrl: string = "";
   isShowLoading: boolean = false;
 
-  constructor(public authService: AuthService, public toast: ToastrService, public routerService: Router, public translate: TranslateService, public activatedRoute: ActivatedRoute) { 
+  constructor(public authService: AuthService, public toast: ToastrService, public routerService: Router, public translate: TranslateService, 
+    public activatedRoute: ActivatedRoute, private modalService: NgbModal) { 
     this.activatedRoute.queryParams.subscribe(params => {
       this.redirectUrl = params.redirectUrl;
     });
@@ -41,6 +43,7 @@ export class LoginComponent implements OnInit {
     });
     this.checkDeviceId();
     this.checkLoginUser();
+    this.closeAllModals();
   }
 
   get Username() {
@@ -144,5 +147,9 @@ export class LoginComponent implements OnInit {
     if (this.token) this.routerService.navigate(['data-management'], {}).then(() => {
       window.location.reload();
     });
+  }
+
+  closeAllModals() {
+    this.modalService.dismissAll();
   }
 }

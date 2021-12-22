@@ -201,10 +201,11 @@ export class PopupEditorComponent implements OnInit {
   //#endregion
  
   //#region Animation Layout
-  open(layerEditor: LayerEditorModel, data?: object){
+  open(layerEditor: LayerEditorModel, size: string, data?: object){
     this.isHiddenPopup = false;
     this._isMinimizePopup = false;
     this.resetPopup();
+    this._popupSize = size;
     
     if (data) this._isCreatePopup = false;
     else this._isCreatePopup = true;
@@ -283,6 +284,25 @@ export class PopupEditorComponent implements OnInit {
       })
     } catch (error) {
       this.toast.error(error.statusText);
+    }
+  }
+
+  checkConstraintFieldByAnother(parent: string, condition: string) :boolean{
+    if (!parent) return true;
+    else {
+      let checkValueArr = []
+      if (Basic.checkValidJSONString(condition)) checkValueArr = JSON.parse(condition);
+      if (!checkValueArr.length) return true
+      else {
+        let bool = false;
+        for (let val of checkValueArr) {
+          if (this._returnData[parent].value === val) {
+            bool = true;
+            break;
+          }
+        }
+        return bool;
+      }
     }
   }
 

@@ -1,35 +1,68 @@
-<div class="card">
+<div class="card full-height-tabs">
     <div class="card-body">
+        <div class="row">
+            <div class="col-12">
+                <div class="group-right-items row">
+                    <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
+                    <form class="app-search mr-2">
+                        <searchbox [id]='"logDbSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                    </form>
+                    <button class="btn btn-primary" (click)="openFilterAdv()"><i class="mdi mdi-filter-outline"></i> {{"global_filter" | translate}}</button>
+                </div>
+            </div>
+        </div>
         <div class="table-responsive">
-            <table class="table table-hover fixed-width">
+            <table class="table table-hover">
                 <thead class="table-light">
                     <tr >
-                        <th>#</th>                            
-                        <th>{{'global_name' | translate}}</th>
-                        <th>{{'global_authorize' | translate}}</th>
-                        <th>{{'global_action' | translate}}</th>
+                        <th>{{'log_system-user' | translate}}</th>
+                        <th>{{'user-mail' | translate}}</th>
+                        <th>{{'user-username' | translate}}</th>
+                        <th class="text-center">{{'global_action' | translate}}</th>
                         <th>{{'log_system-layer' | translate}}</th>
-                        <th>{{'log_system-last_update' | translate}}</th>
+                        <th class="text-center">{{'log_system-last_update' | translate}}</th>
+                        <th style="width: 100px;">{{'global_action' | translate}}</th>
                     </tr>
                 </thead>
-                <tbody *ngIf="data.length > 0">
-                    <tr class="pt-2" *ngFor="let item of data | slice: (page-1) * pageSize : page * pageSize">
-                        <td style="height: 45px;">{{item.id}}</td>
-                        <td>{{item.name}}</td>
-                        <td *ngIf="item.authorize === 1"><label class="badge badge-pill badge-bg-warning">{{'user-permission_admin' | translate}}</label></td>
-                        <td *ngIf="item.authorize === 0"><label class="badge badge-pill badge-bg-primary">{{'user-permission_user' | translate}}</label></td>
-                        <td>{{item.action}}</td>
-                        <td>{{item.layer}}</td>    
-                        <td>{{item.last_update}}</td>                                                                              
+                <tbody *ngIf="totalSystemLogs > 0">
+                    <tr class="pt-2" *ngFor="let item of showingSysUserLogs">
+                        <td *ngIf="item.user" class="font-weight-bold">{{item.user.lastName}} {{item.user.firstName}}</td>
+                        <td *ngIf="!item.user" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                        <td *ngIf="item.user">{{item.user.email}}</td>
+                        <td *ngIf="!item.user" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                        <td *ngIf="item.user">{{item.user.username}}</td>
+                        <td *ngIf="!item.user" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                        <td class="text-center" *ngIf="item.action && actionMethod.includes(item.action.code)">
+                            <label class="badge badge-pill" 
+                                    [ngClass]="{'badge-bg-success': item.action.code === 'CREATE', 'badge-bg-warning' : item.action.code === 'UPDATE', 'badge-bg-danger' : item.action.code === 'DELETE' }">
+                                    {{item.action.name}}
+                            </label>
+                        </td>
+                        <td *ngIf="item.action && !actionMethod.includes(item.action.code)"><label class="badge badge-pill badge-bg-info">{{item.action.name}}</label></td>
+                        <td *ngIf="!item.action" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                        <td *ngIf="item.objClass">{{item.objClass.name}}</td>
+                        <td *ngIf="!item.objClass" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>   
+                        <td *ngIf="item.timestamp" class="text-center">{{formatDateTime(item.timestamp)}}</td>                                                                              
+                        <td *ngIf="!item.timestamp" class="not-found-content text-center"><i>{{'global_no-infor' | translate}}</i></td>       
+                        <td class="text-center">
+                            <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(item.id)"><span class="mdi mdi-eye text-success"></span></button>
+                        </td>                                                                       
                     </tr>
                 </tbody> 
             </table>
-            <div class="mt-2" *ngIf="data.length == 0">
+            <div class="mt-2" *ngIf="totalSystemLogs == 0">
                 <i class="not-found-content">{{'global_not-found' | translate}}</i>
             </div>
         </div>
     </div>
     <div class="card-footer">
-        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="data.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="5" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+        <div class="mt-2" *ngIf="totalSystemLogs > 0">
+            <ngb-pagination 
+                [(page)]="page" (pageChange)="changePage($event)"
+                [pageSize]="pageSize" [collectionSize]="totalSystemLogs" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+            </ngb-pagination> 
+        </div>
     </div>
 </div>
+<log-filter-modal (onFilter)="submitFilter($event)"></log-filter-modal>

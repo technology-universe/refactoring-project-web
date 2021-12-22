@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BasicService } from '@app/core/services/basic/basic.service';
 
@@ -31,7 +31,6 @@ export class TabHandleComponent implements OnInit {
 
 
 
-
   ngOnInit(): void {
     // this.changeUrl();
     this.checkUrl();
@@ -44,6 +43,7 @@ export class TabHandleComponent implements OnInit {
     // }, 200)
 
   }
+
   changeTab($event) {
     this.activeTab = $event.nextId;
     this.routerService.navigate([this.baseUrl], { queryParams: { 'currentTab': this.activeTab } });

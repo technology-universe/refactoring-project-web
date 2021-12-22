@@ -3,7 +3,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel, ChangeURLModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
-import { Location } from '@angular/common';
 import { ToastrService } from 'ngx-toastr';
 import { ModalAssignComponent } from '../../reused/modal-assign/modal-assign.component';
 import { admstrProced, admstrProcedCriteria, admstrProcedSector, docDetail, listStepDoc } from '../../shared/models/document.model';
@@ -41,15 +40,13 @@ export class DetailDocumentComponent implements OnInit {
   listStepDoc: listStepDoc[] = [];
   resultDoc: any = null;
   listCriteria: admstrProcedCriteria[] = [];
+
   @ViewChild('tabset') tabset;
-
-
   @ViewChild(ModalGraphComponent) ViewGraphModal;
   @ViewChild(ModalAssignComponent) ModalAssign;
   @ViewChild(InfoGeneralComponent) infoGeneral;
   moverName: string;
   constructor(
-    private location: Location,
     private routerService: Router,
     public activatedRoute: ActivatedRoute,
     public authService: AuthService,
@@ -76,8 +73,14 @@ export class DetailDocumentComponent implements OnInit {
     this.checkUrl();
     this.getDocumentID(this.selectedDocumentId);
     this.getListButton();
-    this.getListDocStep();
+    // this.getListDocStep();
+    this.documentService.refesDocumentDetailObservable.subscribe(res=>{
+      if (res == true){
+        this.getDocumentID(this.selectedDocumentId);
+      }
+    })
   }
+
   getUsername() {
     let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
     if (json) {
@@ -202,7 +205,26 @@ export class DetailDocumentComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  getListDocStep() {
+  // getListDocStep() {
+  //   try {
+  //     this.documentService.getButtonDocs(this.selectedDocumentId).subscribe(rs => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         if (result?.data[0]?.assignee?.firstName) {
+  //           this.assignee = result?.data[0]?.assignee?.lastName + ' ' + result?.data[0]?.assignee?.firstName  ;
+  //         }
+  //       } else {
+  //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  //       }
+  //     }, error => {
+  //       if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+  //       else this.toast.error(error.statusText);
+  //     })
+  //   } catch (error) {
+  //     this.toast.error(error.statusText);
+  //   }
+  // }
+  getListButton() {
     try {
       this.documentService.getButtonDocs(this.selectedDocumentId).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -210,22 +232,6 @@ export class DetailDocumentComponent implements OnInit {
           if (result?.data[0]?.assignee?.firstName) {
             this.assignee = result?.data[0]?.assignee?.lastName + ' ' + result?.data[0]?.assignee?.firstName  ;
           }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-        else this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-  getListButton() {
-    try {
-      this.documentService.getButtonDocs(this.selectedDocumentId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
           if (result.data[0]?.nextProcStepLinks) {
             this.buttonRender = result.data[0]?.nextProcStepLinks;
             this.getStyle(this.buttonRender)
@@ -336,4 +342,5 @@ export class DetailDocumentComponent implements OnInit {
       this.showTab = true;
     }
   }
+
 }
