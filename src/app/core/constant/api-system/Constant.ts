@@ -106,7 +106,13 @@ export const Constant = {
     SM_LOG_LIST_PAGING_OFMINE: 'SysUserLog/ofMine/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     SM_LOG_EXPORT_EXCEL_OFMINE: 'SysUserLog/ofMine/exportExcel',
     //ACCESS LOG
-    SM_ACCESS_LOG_GET_LIST: 'accessLog',
+    SM_ACCESS_LOG_GET_LIST: 'accessLog?searchKey={searchKey}',
+    SM_ACCESS_LOG_LIST_PAGING: 'accessLog/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    SM_ACCESS_LOG_DETAIL: 'accessLog/{id}',
+    SM_ACCESS_LOG_EXPORT_EXCEL: 'accessLog/exportExcel',
+    SM_ACCESS_LOG_GET_LIST_OFMINE: 'accessLog/ofMine?searchKey={searchKey}',
+    SM_ACCESS_LOG_LIST_PAGING_OFMINE: 'accessLog/ofMine/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    SM_ACCESS_LOG_EXPORT_EXCEL_OFMINE: 'accessLog/ofMine/exportExcel',
     //DOCUMENT
     GET_STATUS_OF_DOC:'SysStatus/byObjClass/PBDocument',
 }

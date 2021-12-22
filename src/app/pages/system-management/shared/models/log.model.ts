@@ -61,6 +61,30 @@ export class SysUserLogModel {
   dataBefore?: string;
 }
 
+export class AccessLogModel {
+  "user": {
+    "firstName": string;
+    "lastName": string;
+    "username": string;
+    "email": string;
+    "id": string;
+  };
+  "action": {
+    "code":string;
+    "name": string;
+    "objClass": string;
+    "id": string;
+  };
+  "result": {
+    "code":string;
+    "name": string;
+    "objClass": string;
+    "id": string;
+  };
+  "createdAt": string;
+  "id": string;
+}
+
 export class FilterTypeModel {
   type: string;
   currentSelect: any;

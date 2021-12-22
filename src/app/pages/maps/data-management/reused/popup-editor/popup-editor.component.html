@@ -34,28 +34,30 @@
                 </p>
                 <div [hidden]="!_isShowBasicInfor">
                     <div *ngFor="let item of _basicInforData | keyvalue: orderBySeqNumber; let i = index">
-                        <div class="row popup-row align-items-center" [hidden]="!checkConstraintFieldByAnother(item.value.parentCode, item.value.parentCondition)">
-                        <!-- fix edit code html & ts -->
-                        <!-- <div *ngIf="_isCreatePopup || (!_isCreatePopup && item.key != 'Code')" class="row popup-row align-items-center"> -->
-                            <div class="col-5 p-1">
-                                <span class="popup-content-title">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>:
-                            </div>
-                            <div class="col-7 p-1">
-                                <input [autofocus]="(_isCreatePopup && item.key == 'Code') || (!_isCreatePopup && item.key == 'Name')" *ngIf="item.value.type == 'string'" type="text" [(ngModel)]="item.value.value" class="form-control mb-2">
-                                <input *ngIf="item.value.type == 'double' || item.value.type == 'int' || item.value.type == 'float'" [(ngModel)]="item.value.value" type="number" class="form-control mb-2">
-                                <input *ngIf="item.value.type == 'Date'" [(ngModel)]="item.value.value" type="date" class="form-control mb-2">
-                                <input *ngIf="item.value.type == 'DateTime'" [(ngModel)]="item.value.value" type="datetime-local" class="form-control mb-2">
-                                <div *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'"> 
-                                    <selecbox-single-choice [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" (onSelect)="item.value.value = $event"></selecbox-single-choice>
-                                </div>
-                                <div *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'"> 
-                                    <selecbox-multi-choice 
-                                        [searchId]="'searchForSelectMultiChoiceBasicData'" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
-                                        (onSelect)="item.value.value = $event">
-                                    </selecbox-multi-choice>
-                                </div>
-                            </div>
-                        </div> 
+                        <div *ngIf="item.value.componentUi != 'TextView'">
+                            <div class="row popup-row align-items-center" [hidden]="!checkConstraintFieldByAnother(item.value.parentCode, item.value.parentCondition)">
+                                <!-- fix edit code html & ts -->
+                                <!-- <div *ngIf="_isCreatePopup || (!_isCreatePopup && item.key != 'Code')" class="row popup-row align-items-center"> -->
+                                    <div class="col-5 p-1">
+                                        <span class="popup-content-title">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>:
+                                    </div>
+                                    <div class="col-7 p-1">
+                                        <input [autofocus]="item.key == 'Name'" *ngIf="item.value.type == 'string'" type="text" [(ngModel)]="item.value.value" class="form-control mb-2">
+                                        <input *ngIf="item.value.type == 'double' || item.value.type == 'int' || item.value.type == 'float'" [(ngModel)]="item.value.value" type="number" class="form-control mb-2">
+                                        <input *ngIf="item.value.type == 'Date'" [(ngModel)]="item.value.value" type="date" class="form-control mb-2">
+                                        <input *ngIf="item.value.type == 'DateTime'" [(ngModel)]="item.value.value" type="datetime-local" class="form-control mb-2">
+                                        <div *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'"> 
+                                            <selecbox-single-choice [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" (onSelect)="item.value.value = $event"></selecbox-single-choice>
+                                        </div>
+                                        <div *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'"> 
+                                            <selecbox-multi-choice 
+                                                [searchId]="'searchForSelectMultiChoiceBasicData'" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
+                                                (onSelect)="item.value.value = $event">
+                                            </selecbox-multi-choice>
+                                        </div>
+                                    </div>
+                                </div> 
+                        </div>
                     </div>
                     <div *ngIf="!_isCreatePopup && _data && _data.shape.type === 'Point'"> <!-- Check thêm type approve only Point -->
                         <div class="row popup-row align-items-center">
@@ -98,25 +100,27 @@
                 </p>
                 <div [hidden]="!_isShowDetailInfor"> 
                     <div *ngFor="let item of _detailInforData | keyvalue: orderBySeqNumber">
-                        <div class="row popup-row align-items-center" [hidden]="!checkConstraintFieldByAnother(item.value.parentCode, item.value.parentCondition)">
-                            <div class="col-5 p-1">
-                                <span class="popup-content-title">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>:
+                        <div *ngIf="item.value.componentUi != 'TextView'">
+                            <div class="row popup-row align-items-center" [hidden]="!checkConstraintFieldByAnother(item.value.parentCode, item.value.parentCondition)">
+                                <div class="col-5 p-1">
+                                    <span class="popup-content-title">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>:
+                                </div>
+                                <div class="col-7 p-1">
+                                    <input *ngIf="item.value.type == 'string'" type="text" [(ngModel)]="item.value.value" class="form-control mb-2">
+                                    <input *ngIf="item.value.type == 'double' || item.value.type == 'int' || item.value.type == 'float'" [(ngModel)]="item.value.value" type="number" class="form-control mb-2">
+                                    <input *ngIf="item.value.type == 'Date'" [(ngModel)]="item.value.value" type="date" class="form-control mb-2">
+                                    <input *ngIf="item.value.type == 'DateTime'" [(ngModel)]="item.value.value" type="datetime-local" class="form-control mb-2">
+                                    <div *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'"> 
+                                        <selecbox-single-choice [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" (onSelect)="item.value.value = $event"></selecbox-single-choice>
+                                    </div>
+                                    <div *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'"> 
+                                        <selecbox-multi-choice 
+                                            [searchId]="'searchForSelectMultiChoiceDetailData'" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
+                                            (onSelect)="item.value.value = $event">
+                                        </selecbox-multi-choice>
+                                    </div>
+                                </div>                        
                             </div>
-                            <div class="col-7 p-1">
-                                <input *ngIf="item.value.type == 'string'" type="text" [(ngModel)]="item.value.value" class="form-control mb-2">
-                                <input *ngIf="item.value.type == 'double' || item.value.type == 'int' || item.value.type == 'float'" [(ngModel)]="item.value.value" type="number" class="form-control mb-2">
-                                <input *ngIf="item.value.type == 'Date'" [(ngModel)]="item.value.value" type="date" class="form-control mb-2">
-                                <input *ngIf="item.value.type == 'DateTime'" [(ngModel)]="item.value.value" type="datetime-local" class="form-control mb-2">
-                                <div *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'"> 
-                                    <selecbox-single-choice [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" (onSelect)="item.value.value = $event"></selecbox-single-choice>
-                                </div>
-                                <div *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'"> 
-                                    <selecbox-multi-choice 
-                                        [searchId]="'searchForSelectMultiChoiceDetailData'" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
-                                        (onSelect)="item.value.value = $event">
-                                    </selecbox-multi-choice>
-                                </div>
-                            </div>                        
                         </div>
                     </div>
                 </div>    

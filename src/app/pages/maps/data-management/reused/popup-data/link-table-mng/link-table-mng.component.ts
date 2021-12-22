@@ -46,10 +46,12 @@ export class LinkTableMngComponent implements OnInit {
   confirmData: any;
 
   parentData: any;
+  usedCode: string = "";
+
   childData: ChildTableModel = new ChildTableModel;
   childLayer: LayerListModel = new LayerListModel;
   childFields: LayerFieldsModel[] = [];
-  notShowingFields: string[] = ["id", "createdat", "updatedat", "statusupdat", "shape", "district", "ward"]
+  notShowingFields: string[] = ["code", "businesscode", "id", "createdat", "updatedat", "statusupdat", "shape"];
 
   parentLayer: LayerListModel = new LayerListModel;
   showingData: any = [];
@@ -95,7 +97,9 @@ export class LinkTableMngComponent implements OnInit {
     this.parentData = parentData;
     this.parentLayer = parentLayer;
     this.childData = data;
-    this.loadData(this.childData.code, this.parentData.code);
+    if (this.parentData.businessCode) this.usedCode = this.parentData.businessCode;
+    else this.usedCode = this.parentData.code;
+    this.loadData(this.childData.code, this.usedCode);
     this.getCurrentObjClass(this.childData.code, this.childData.subCode);
     this.getLayerFields(this.childData.code, this.childData.subCode);
   }
@@ -120,7 +124,6 @@ export class LinkTableMngComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.childFields = result.data as LayerFieldsModel[];
-          // console.log(this.childFields)
           for (let field of this.childFields){
             if (field.code.toLowerCase() === "shape") this.isShowMap = true;
             if (this.notShowingFields.includes(field.code.toLowerCase())) this.childFields = Basic.removeObj(this.childFields, field);
@@ -205,7 +208,6 @@ export class LinkTableMngComponent implements OnInit {
       } 
       if (objField.dataType === "Date") returnVal = Basic.formatDate(returnData);
       if (objField.dataType === "DateTime") returnVal = Basic.formatDateTime(returnData);
-
       if (returnVal) return returnVal;
       else return null;  
     } else {
@@ -220,11 +222,11 @@ export class LinkTableMngComponent implements OnInit {
   }
 
   create() {
-    this._actionModal.open(this.childData, "create", null, this.parentData.code, this.parentLayer);
+    this._actionModal.open(this.childData, "create", null, this.parentData.code, this.parentData.businessCode, this.parentLayer);
   }
 
   update(data){
-    this._actionModal.open(this.childData, "update", data, this.parentData.code, this.parentLayer);
+    this._actionModal.open(this.childData, "update", data, this.parentData.code,  this.parentData.businessCode, this.parentLayer);
   }
 
   delete(data){

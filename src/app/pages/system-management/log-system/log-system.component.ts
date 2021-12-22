@@ -3,8 +3,6 @@ import {Location} from '@angular/common';
 import { ActivatedRoute, Router, NavigationEnd } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { Basic } from '@core/lib/basic';
 
 @Component({
   selector: 'app-log-system',
