@@ -8,6 +8,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { FilterTypeModel } from '../../shared/models/log.model';
 import { MainService } from '@core/services/main/main.service';
 import { ObjClassModel } from '@app/shared/models/main.model';
+import { DateLib } from '@core/lib/date';
 
 @Component({
   selector: 'log-filter-modal',
@@ -32,7 +33,10 @@ export class SortModalComponent implements OnInit {
   sortBy: string = "layerGroup";
   sort: string = "asc";
   listObjClasses: ObjClassModel[] = [];
-  selectboxTitle: string = "search-widget-selectbox_title";
+  selectboxTitle: string = "log_system-selectbox_all_data";
+
+  selectActionAccessLog: string = "";
+  selectResultAccessLog: string = "";
 
   constructor(public authService: AuthService, public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal,
     private mainService: MainService) { 
@@ -45,13 +49,35 @@ export class SortModalComponent implements OnInit {
 
   clickLink(){
     //check mode -> set from & toDate -> return
-    let returnData = {
-      mode: this.currentFilterMode,
-      fromDate: this.fromDate,
-      toDate: this.toDate,
-      type: this.type
-    };
-    this.onFilter.emit(returnData);
+    if (this.toDate < this.fromDate) {
+      this.toast.error(this.translate.instant("log_system-filter_date2date_error"))
+    } else {
+      if (this.type.type == "ObjClass") {
+        let returnData = {
+          mode: this.currentFilterMode,
+          fromDate: this.fromDate,
+          toDate: this.toDate,
+          type: this.type
+        };
+        this.onFilter.emit(returnData);
+      }
+  
+      if (this.type.type == "AccessLog") {
+        let returnData = {
+          mode: this.currentFilterMode,
+          fromDate: this.fromDate,
+          toDate: this.toDate,
+          type: {
+            type: "AccessLog",
+            currentSelect: {
+              action: this.selectActionAccessLog,
+              result: this.selectResultAccessLog
+            }
+          }
+        };
+        this.onFilter.emit(returnData);
+      }
+    }
   }
 
   open(currentMode: string, fromDate: string, toDate: string, type: FilterTypeModel ) {
@@ -72,7 +98,11 @@ export class SortModalComponent implements OnInit {
     if (this.type.type == "ObjClass") {
       this.loadData();
       if (this.type.currentSelect && this.type.currentSelect.name) this.selectboxTitle = this.type.currentSelect.name
-      else this.selectboxTitle = "search-widget-selectbox_title";
+      else this.selectboxTitle = "log_system-selectbox_all_data";
+    }
+    if (this.type.type == "AccessLog") {
+      this.selectActionAccessLog = this.type.currentSelect.action;
+      this.selectResultAccessLog = this.type.currentSelect.result;
     }
   }
 
@@ -97,6 +127,14 @@ export class SortModalComponent implements OnInit {
 
   onChangeMode(mode: string){
     this.currentFilterMode = mode;
+    if (this.currentFilterMode === "week") {
+      this.fromDate = DateLib.beforeToDate(7, "YYYYMMDD");
+      this.toDate = DateLib.afterToDate(1, "YYYYMMDD");
+    }
+    if (this.currentFilterMode === "month") {
+      this.fromDate = DateLib.beforeToDate(30, "YYYYMMDD");
+      this.toDate =  DateLib.afterToDate(1, "YYYYMMDD");
+    }
   }
 
   loadData(){
@@ -105,7 +143,22 @@ export class SortModalComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listObjClasses = result.data as ObjClassModel[];
-          console.log(this.listObjClasses)
+          let objClassCancel = {
+            code: "",
+            createdAt: "",
+            funcModuleCode: "",
+            hasPerm: 1,
+            hasShape: 1, 
+            iconUrl: "",
+            id: "",
+            layerUrl: "",  
+            name: this.translate.instant("log_system-selectbox_all_data"),
+            nameEn: "", 
+            shapeType: "",  
+            subCode: "",
+            extra: "",
+          } as ObjClassModel;
+          this.listObjClasses.unshift(objClassCancel);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -119,7 +172,7 @@ export class SortModalComponent implements OnInit {
   }
 
   onSelectObjClass($event){
-    console.log($event)
     this.type.currentSelect = $event.data;
   }
+
 }

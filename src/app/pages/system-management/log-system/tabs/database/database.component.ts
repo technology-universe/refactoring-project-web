@@ -1,14 +1,16 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { LogService } from '../../../shared/services/log.service';
 import { DatabaseLogModel, ObjClassLogModel, SysUserLogModel } from '../../../shared/models/log.model';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
-import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
+import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { Basic } from '@app/core/lib/basic';
 import { SortModalComponent } from '../../sort-modal/sort-modal.component';
 import { FilterTypeModel } from '../../../shared/models/log.model';
+import { DateLib } from '@core/lib/date';
+import { BasicService } from '@core/services/basic/basic.service';
 
 @Component({
   selector: 'tabs-database',
@@ -36,15 +38,27 @@ export class DatabaseComponent implements OnInit {
   //search advance
   searchTimeAdvMode: string[] = ["week", "month", "date2date"];
   filterMode: string = "week";
-  fromDate: string = "";
-  toDate: string = "";
-  listObjClasses: ObjClassLogModel[] = [];//FMPB + FMITDA
+  fromDate: string = DateLib.beforeToDate(7, "YYYYMMDD");
+  toDate: string =  DateLib.afterToDate(1, "YYYYMMDD");
   selectionObjClassToFilter: ObjClassLogModel = new ObjClassLogModel;
 
   @ViewChild(SortModalComponent) _filterModal: SortModalComponent;
 
   constructor(public logService: LogService, public toast: ToastrService, public translate: TranslateService, private authService: AuthService, 
-    private routerService: Router) { }
+    private routerService: Router, public basicService: BasicService, public activatedRoute: ActivatedRoute) { 
+      this.activatedRoute.queryParams.subscribe(data => {
+        this.page = data.page ? parseInt(data.page) : 1;
+        this.searchKey = data.searchKey ? data.searchKey : "";
+        this.sort = data.sort ? data.sort : "desc";
+        this.sortBy = data.sortBy ? data.sortBy : "createdAt";
+        this.fromDate = data.fromDate ? data.fromDate : DateLib.beforeToDate(7, "YYYYMMDD");
+        this.toDate = data.toDate ? data.toDate :   DateLib.afterToDate(1, "YYYYMMDD");;
+        this.filterMode = data.filter ? data.filter : "week";
+        this.selectionObjClassToFilter.code = data.code ? data.code : "";
+        this.selectionObjClassToFilter.subCode = data.subCode ? data.subCode : "";
+        this.selectionObjClassToFilter.name = data.name ? data.name : "";
+      })
+    }
 
   ngOnInit(): void {
     this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.fromDate, this.toDate, this.selectionObjClassToFilter.code, this.selectionObjClassToFilter.subCode);
@@ -60,6 +74,7 @@ export class DatabaseComponent implements OnInit {
           let data = result.data as ListPagingModel;
           this.showingSysUserLogs = data.content;
           this.totalSystemLogs = data.totalElements;
+          this.changeUrl();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -73,6 +88,43 @@ export class DatabaseComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+
+  changeUrl(){
+    let currentUrl = window.location.pathname;
+    let data = [{
+      key: "page",
+      value: this.page
+    },{
+      key: "sort",
+      value: this.sort
+    },{
+      key: "sortBy",
+      value: this.sortBy
+    },{
+      key: "searchKey",
+      value: this.searchKey
+    },{
+      key: "filter",
+      value: this.filterMode
+    },{
+      key: "fromDate",
+      value: this.fromDate
+    },{
+      key: "toDate",
+      value: this.toDate
+    },{
+      key: "code",
+      value: this.selectionObjClassToFilter.code ? this.selectionObjClassToFilter.code : ""
+    },{
+      key: "subCode",
+      value: this.selectionObjClassToFilter.subCode ? this.selectionObjClassToFilter.subCode : ""
+    },{
+      key: "className",
+      value: this.selectionObjClassToFilter.name ? this.selectionObjClassToFilter.name : ""
+    }] as ChangeURLModel[];
+    this.basicService.replaceUrlParams(currentUrl, data);
+  }
+
 
   formatDateTime(datetime: string) {
     return Basic.formatDateTime(datetime);

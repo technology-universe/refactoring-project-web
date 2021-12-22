@@ -20,18 +20,18 @@
                 <label for="date_to_date"><span>{{'log_system-filter_date2date' | translate}}</span></label>
             </div>
         </div>
-        <div class="row" *ngIf="currentFilterMode == 'date2date'">
+        <div class="row">
             <div class="col-3">
                 <label class="date-label">{{'statistic-range_by_time-d2d_from' | translate}}</label>
             </div>
             <div class="col-9">
-                <input type="date" class="form-control p-1 pl-3" [ngModel]="fromDate | date:'yyyy-MM-dd'" (ngModelChange)="fromDate = $event" placeholder="{{'statistic-range_by_time-d2d_from' | translate}}">
+                <input type="date" [disabled]="currentFilterMode === 'week' || currentFilterMode === 'month'" class="form-control p-1 pl-3" [ngModel]="fromDate | date:'yyyy-MM-dd'" (ngModelChange)="fromDate = $event" placeholder="{{'statistic-range_by_time-d2d_from' | translate}}">
             </div>
             <div class="col-3">
                 <label class="date-label">{{'statistic-range_by_time-d2d_to' | translate}}</label>
             </div>
             <div class="col-9">
-                <input type="date" class="form-control p-1 pl-3" [ngModel]="toDate | date:'yyyy-MM-dd'" (ngModelChange)="toDate = $event" placeholder="{{'statistic-range_by_time-d2d_to' | translate}}">
+                <input type="date" [disabled]="currentFilterMode === 'week' || currentFilterMode === 'month'" class="form-control p-1 pl-3" [ngModel]="toDate | date:'yyyy-MM-dd'" (ngModelChange)="toDate = $event" placeholder="{{'statistic-range_by_time-d2d_to' | translate}}">
             </div>
         </div>
         <div class="row" *ngIf="type.type == 'ObjClass'">
@@ -40,6 +40,28 @@
             </div>
             <div class="col-9">
                 <selectbox-w-search [searchId]="'searchObjClassFilterId'" [data]="listObjClasses" [title]="selectboxTitle" (onSelect)="onSelectObjClass($event)"></selectbox-w-search>
+            </div>
+        </div>
+        <div class="row" *ngIf="type.type == 'AccessLog'">
+            <div class="col-3">
+                <label class="date-label">{{'global_action' | translate}}</label>
+            </div>
+            <div class="col-9">
+                <select [(ngModel)]="selectActionAccessLog" class="form-control custom-select edit-form">
+                    <option value="">{{'global_all' | translate}}</option> 
+                    <option value="LOGIN">{{'auth_login' | translate}}</option>
+                    <option value="LOGOUT">{{'auth_logout' | translate}}</option>             
+                </select> 
+            </div>
+            <div class="col-3">
+                <label class="date-label">{{'global_status' | translate}}</label>
+            </div>
+            <div class="col-9">
+                <select [(ngModel)]="selectResultAccessLog" class="form-control custom-select edit-form">
+                    <option value="">{{'global_all' | translate}}</option> 
+                    <option value="SUCCESS">{{'global_success' | translate}}</option>
+                    <option value="FAILURE">{{'global_fail' | translate}}</option>             
+                </select> 
             </div>
         </div>
     </div>
