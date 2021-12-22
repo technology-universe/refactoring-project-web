@@ -83,12 +83,12 @@
                                                     <label class="title">{{item.value.label}}:</label>
                                                 </div>
                                                 <div class="col-9 p-0">
-                                                    <div class="content" *ngIf="item.value.componentUi == 'InputText'">{{item.value.value}}</div>
+                                                    <div class="content" *ngIf="item.value.componentUi == 'InputText' || item.value.componentUi == 'Time'">{{item.value.value}}</div>
                                                     <div class="content" *ngIf="item.value.componentUi == 'TextView'">{{checkToShowTextView(item.value.value)}}</div>
                                                     <div class="content" *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'">{{checkToShowCombobox(item.value.value)}}</div>
                                                     <div class="content" *ngIf="item.value.componentUi == 'Calendar(Date)'">{{formatDate(item.value.value)}}</div>
                                                     <div class="content" *ngIf="item.value.componentUi == 'Calendar(DateTime)'">{{formatDateTime(item.value.value)}}</div>
-                                                    <div class="content" *ngIf="item.value.componentUi == 'GeoPoint'">{{checkToShowShape(item.value.value)}}</div>
+                                                    <div class="content" *ngIf="item.value.componentUi == 'GeoPoint' || item.value.componentUi == 'GeoPolygon'">{{checkToShowShape(item.value.value)}}</div>
                                                     <div class="content" *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'">
                                                         <div *ngIf="!item.value.value || (item.value.value && item.value.value.length == 0)">
                                                             <div class="content">{{'global_no-infor' | translate}}</div>
@@ -114,12 +114,12 @@
                                                     <label class="title">{{item.value.label}}:</label>
                                                 </div>
                                                 <div class="col-9 p-0">
-                                                    <div class="content" *ngIf="item.value.componentUi == 'InputText'">{{item.value.value}}</div>
+                                                    <div class="content" *ngIf="item.value.componentUi == 'InputText' || item.value.componentUi == 'Calendar(Time)'">{{item.value.value}}</div>
                                                     <div class="content" *ngIf="item.value.componentUi == 'TextView'">{{checkToShowTextView(item.value.value)}}</div>
                                                     <div class="content" *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'">{{checkToShowCombobox(item.value.value)}}</div>
                                                     <div class="content" *ngIf="item.value.componentUi == 'Calendar(Date)'">{{formatDate(item.value.value)}}</div>
                                                     <div class="content" *ngIf="item.value.componentUi == 'Calendar(DateTime)'">{{formatDateTime(item.value.value)}}</div>
-                                                    <div class="content" *ngIf="item.value.componentUi == 'GeoPoint'">{{checkToShowShape(item.value.value)}}</div>
+                                                    <div class="content" *ngIf="item.value.componentUi == 'GeoPoint' || item.value.componentUi == 'GeoPolygon'">{{checkToShowShape(item.value.value)}}</div>
                                                     <div class="content" *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'">
                                                         <div *ngIf="!item.value.value || (item.value.value && item.value.value.length == 0)">
                                                             <div class="content">{{'global_no-infor' | translate}}</div>

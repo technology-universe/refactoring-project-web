@@ -40,7 +40,8 @@
               "js-sha256",
               "dagre",
               "webcola",
-              "clone-deep"
+              "clone-deep",
+              "chartjs-plugin-datalabels"
             ],
             "assets": [
               {
