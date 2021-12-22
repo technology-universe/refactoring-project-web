@@ -344,10 +344,13 @@ export class ReportService {
     }
     checkDataCallApiRecord(data) {
         var url = "";
-        if (data.wardCode != null && data.wardCode != 'all') {
+        // debugger
+        // && data.wardCode != 'all'
+        if (data.wardCode != null ) {
             url = `wardCode=${data.wardCode}`;
         }
-        if (data.districtCode != null && data.districtCode != 'all') {
+        // && data.districtCode != 'all'
+        if (data.districtCode != null ) {
             url = url + `&districtCode=${data.districtCode}`;
         }
 
