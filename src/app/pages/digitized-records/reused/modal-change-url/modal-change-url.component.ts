@@ -106,11 +106,11 @@ export class ModalChangeUrlComponent implements OnInit {
     if (this.fileUpload) this.fileUpload = null;
 
     this.fileUpload = $event.target.files[0];
-    if (this.fileUpload.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document") {
+    if (this.fileUpload.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || this.fileUpload.type ==='application/pdf') {
       this.isDisabledSubmitImport = false;
     }
     else {
-      this.toast.error(this.translate.instant("editor-widget-import_invalid_file"));
+      this.toast.error(this.translate.instant("digitized-records-import_invalid_file"));
       this.isDisabledSubmitImport = true;
     }
 

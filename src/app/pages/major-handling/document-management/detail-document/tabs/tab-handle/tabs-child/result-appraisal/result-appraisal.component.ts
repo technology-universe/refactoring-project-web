@@ -599,7 +599,7 @@ export class ResultAppraisalComponent implements OnInit {
 
   // lincense
   openLicense() {
-    this._modalLicense.open();
+    this._modalLicense.open('LICENSE',this.documentDetail);
   }
   // sync data
   syncDataFromEnterpriseDPI() {
@@ -666,5 +666,23 @@ export class ResultAppraisalComponent implements OnInit {
       }.bind(this));
     }
     this.toast.success(this.translate.instant("popup-editor-sync_enterprise_DPI_success"));
+  }
+  checkConstraintFieldByAnother(parent: string, condition: string) :boolean{
+    if (!parent) return true;
+    else {
+      let checkValueArr = []
+      if (Basic.checkValidJSONString(condition)) checkValueArr = JSON.parse(condition);
+      if (!checkValueArr.length) return true
+      else {
+        let bool = false;
+        for (let val of checkValueArr) {
+          if (this._returnData[parent].value === val) {
+            bool = true;
+            break;
+          }
+        }
+        return bool;
+      }
+    }
   }
 }
