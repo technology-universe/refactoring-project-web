@@ -52,7 +52,13 @@ export class SelectionOnMapComponent implements AfterViewInit {
           coordinates: coord
         } as ShapeModel;
         this.mapService.addPointMarker(shape);
-        this.onMapClicked.emit(shape);
+        let geom = this.mapService.getGeometryFromCoordinates(coord);
+        this.mapService.spatialQueryGetWardDistrict(geom, (e) => {
+          let returnData = {
+            shape: shape, ...e
+          }
+          this.onMapClicked.emit(returnData);
+        })
       });
     }
   

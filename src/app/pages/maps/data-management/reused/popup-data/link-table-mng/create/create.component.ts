@@ -6,7 +6,7 @@ import { MapService } from '@core/map/services/map.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { ApiReturnModel, ShapeModel } from '@shared/models/global.model';
+import { ApiReturnModel, ShapeModel, MapClickedModel } from '@shared/models/global.model';
 import { AuthService } from '@core/services/auth/auth.service';
 import { AutoFormProcess } from "@core/lib/auto-form-process";
 
@@ -45,6 +45,7 @@ export class CreateComponent implements OnInit {
 
   coords: string = "";
   mapClickedShape: ShapeModel = new ShapeModel;
+  mapClicked: MapClickedModel = new MapClickedModel;
   _returnData: object = {};
   basicDataType: string[] = ["string", "double", "int", "float", "Date", "DateTime", "ArrayObjType"];
 
@@ -201,6 +202,12 @@ export class CreateComponent implements OnInit {
         data["Shape"] = {
           type: "Point",
           coordinates: [parseFloat(lnglatArr[0]), parseFloat(lnglatArr[1])]
+        };
+        data["District"] = {
+          code: this.mapClicked.district ? this.mapClicked.district.code : ""
+        }
+        data["Ward"] = {
+          code: this.mapClicked.ward ? this.mapClicked.ward.code : ""
         }
       }
     }
@@ -260,8 +267,9 @@ export class CreateComponent implements OnInit {
   }
   //#endregion
 
-  onMapClicked($event: ShapeModel){
-    this.mapClickedShape = $event;
+  onMapClicked($event: MapClickedModel){
+    this.mapClickedShape = $event.shape;
+    this.mapClicked = $event;
     this.coords = this.mapClickedShape.coordinates[0] + "," + this.mapClickedShape.coordinates[1];
   }
 
