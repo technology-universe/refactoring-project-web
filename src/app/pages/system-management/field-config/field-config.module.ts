@@ -7,9 +7,10 @@ import { FieldConfigComponent } from './field-config.component';
 import { ObjClassSelectionComponent } from './obj-class-selection/obj-class-selection.component';
 import { ObjFieldConfigComponent } from './obj-field-config/obj-field-config.component';
 import { UpdateComponent } from './obj-field-config/update/update.component';
+import { ConstraintConfigComponent } from './obj-field-config/constraint-config/constraint-config.component';
 
 @NgModule({
-  declarations: [FieldConfigComponent, ObjClassSelectionComponent, ObjFieldConfigComponent, UpdateComponent],
+  declarations: [FieldConfigComponent, ObjClassSelectionComponent, ObjFieldConfigComponent, UpdateComponent, ConstraintConfigComponent],
   imports: [
     CommonModule,
     FieldConfigRoutingModule,

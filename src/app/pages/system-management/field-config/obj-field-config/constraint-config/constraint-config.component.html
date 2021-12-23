@@ -1,0 +1,35 @@
+<ng-template #constraintConfigModal let-modal>
+    <div class="modal-header bg-white">
+        <h5 class="modal-title">{{'field_config-field_constraint' | translate}}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body bg-white">
+        <div class="row mb-1 pt-0 pb-0">
+            <label for="SelectedParentField" class="col-lg-4 col-md-5">{{'field_config-field_constraint_field' | translate}}:</label>
+            <div class="col-lg-8 col-md-7">
+                <select class="form-control custom-select" (change)="onSelectParentField($event)" id="SelectedParentField">
+                    <option [value]="''">{{'field_config-field_constraint_selectbox_title' | translate}}</option>
+                    <option *ngFor="let field of listParentFields" [value]="field.code" [selected]="selectedParentFieldCode == field.code">{{field.name}}</option>
+                </select>
+            </div>
+        </div>
+        <div class="row mb-1 pt-0 pb-0" *ngIf="listParentValues.length > 0">
+            <label for="SelectedParentValue" class="col-lg-4 col-md-5">{{'field_config-field_constraint_value' | translate}}:</label>
+            <div class="col-lg-8 col-md-7">
+                <div class="mb-2" *ngFor="let val of listParentValues">
+                    <input type="checkbox" id="{{val.code}}" class="form-group" 
+                        #checkedValue (change)="onCheckValue(val, checkedValue.checked)" 
+                        [checked]="isCheckValue(val)" title="{{val.name}}">
+                    <label for="{{val.code}}">{{val.name}}</label>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    <div class="modal-footer bg-white">
+        <button type="button" class="btn btn-success mr-2 p-2" [disabled]="isDisabledSubmitBtn()" (click)="clickLink()">{{'global_submit' | translate}}</button>
+        <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_cancel' | translate}}</button>
+    </div>
+</ng-template>
