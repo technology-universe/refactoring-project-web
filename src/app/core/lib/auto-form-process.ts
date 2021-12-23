@@ -1,6 +1,6 @@
 import { Basic } from '@core/lib/basic';
 import { PopupEditorInputModel } from "@reused/shared/models/popup.model";
-import { LayerFieldsModel } from '@shared/models/layerlist.model';
+import { LayerFieldsModel, DataRequirementResultModel } from '@shared/models/layerlist.model';
 
 export class AutoFormProcess {
     public static FormatToShowing (data: any, isCreateForm: boolean, objFields: LayerFieldsModel[], notShowingFields: string[]) {
@@ -157,6 +157,23 @@ export class AutoFormProcess {
       }
       if (focusFieldKey == key) return true;
       else return false;
+    }
+
+    public static checkDataRequirement(data: object){ 
+      let isValidData = true;
+      let invalidFields = [];
+      for (const [key, value] of Object.entries(data)) {
+        let _value = value as any;
+        if ((_value.required == 1 || _value.required == 3) && ((typeof _value.value != 'number' && !_value.value) || (typeof _value.value == 'number' && _value.value == null))) { 
+          isValidData = false;
+          invalidFields.push(_value.name)
+        }
+      }
+      let returnData = {
+        isValid: isValidData,
+        invalidFields: invalidFields
+      } as DataRequirementResultModel;
+      return returnData;
     }
 }
 

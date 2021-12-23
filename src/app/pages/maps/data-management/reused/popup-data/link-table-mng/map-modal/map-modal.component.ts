@@ -26,7 +26,7 @@ export class MapModalComponent implements OnInit {
 
   childData: ChildTableModel = new ChildTableModel;
   childFields: LayerFieldsModel[] = [];
-  notShowingFields: string[] = ["id", "createdat", "updatedat", "statusupdat", "shape", "district", "ward"];
+  notShowingFields: string[] = ["id", "createdat", "updatedat", "statusupdat", "shape"];
   showingData: any;
 
   constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
