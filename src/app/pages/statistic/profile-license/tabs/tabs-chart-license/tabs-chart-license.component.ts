@@ -143,6 +143,7 @@ export class TabsChartLicenseComponent implements OnInit {
         plugins: {
           datalabels: {
             formatter: (value, ctx) => {
+              // debugger
               let dataArr = ctx.chart.data.datasets[0].data;
               let total = this.sum(dataArr);     // sum from lodash        
               let percentage = (value * 100 / total).toFixed(2) + "%";
@@ -150,10 +151,26 @@ export class TabsChartLicenseComponent implements OnInit {
             },
             color: 'black',
             display: function (context) {
-              return context.dataset.data[context.dataIndex] !== 0; // or >= 1 or ...
+              return context.dataset.data[context.dataIndex] !== 0;
             },
             align: 'top',
-            anchor: 'end',
+            anchor: function (context) {
+              let dataArr = context.dataset.data;
+              let total:any = 0;
+              for (let i = 0; i < dataArr.length; i++) {
+                console.log(dataArr[i])
+                let b =dataArr[i]
+                total = total + b;
+              }
+              let a:any =context.dataset.data[context.dataIndex]
+              let percentage = ((a * 100) / total);
+
+              if (percentage > 5) {
+                return 'center'
+              }
+              else return 'end'
+              
+            }
           }
 
         }
@@ -174,7 +191,6 @@ export class TabsChartLicenseComponent implements OnInit {
     for (let i of data) {
       total = total + i
     }
-    // console.log(data)
     return total
   }
   SavePDF() {

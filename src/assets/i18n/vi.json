@@ -549,7 +549,7 @@
     "busi-proc-criteria-move_selection": "Chuyển tiêu chí đã chọn",
     "busi-proc-criteria-move_all": "Chuyển tất cả tiêu chí",
 
-    "appraisal_license_choosing_file":"Chọn file word để tải lên",
+    "appraisal_license_choosing_file":"Chọn file để tải lên",
     "doc-management-name": "Tên hồ sơ",
     "doc-management-index": "Số thứ tự",
     "doc-management-code": "Mã hồ sơ",
@@ -1005,6 +1005,7 @@
     "digitized-records_change_file_url":"Đổi file đính kèm",
     "digitized-records_upload_file_url_new":"Tải lên file đính kèm thay thế file đính kèm hiện tại",
     "digitized-records_choice_upload_file":"Chọn file đính kèm upload",
+    "digitized-records-import_invalid_file": "Tệp tải lên không hợp lệ. Gợi ý: Định dạng tệp tải lên phải là docx,pdf",
 
     "popup-data-title": "Thông tin dữ liệu",
     "popup-data-title_basic": "Thông tin Cơ bản",

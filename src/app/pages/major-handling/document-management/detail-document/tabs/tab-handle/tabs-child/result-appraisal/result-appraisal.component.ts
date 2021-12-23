@@ -1,4 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { Basic } from '@app/core/lib/basic';
 import { MapService } from '@app/core/map/services/map.service';
@@ -31,7 +32,7 @@ export class ResultAppraisalComponent implements OnInit {
   addingFeatureDistWard: any;
   documentDetail: docDetail;
   refes: string;
-  businessCode: string;
+  businessCode: string = '';
   actType: string;
   linkTable: ChildTableModel[] = [];
   appliedFields: string[] = [];
@@ -79,31 +80,65 @@ export class ResultAppraisalComponent implements OnInit {
   @ViewChild(ModalLicenseComponent) _modalLicense: ModalLicenseComponent;
   @ViewChild(ConfirmInputModalComponent) _confirmInputSync: ConfirmInputModalComponent;
   @ViewChild(ConfirmModalComponent) _confirmSync: ConfirmModalComponent;
-  
+
   constructor(
     private layerListService: LayerListService,
     public translate: TranslateService,
     public toast: ToastrService,
     public authService: AuthService,
     private documentService: DocumentService,
-    readonly mapService: MapService
-  ) { }
+    readonly mapService: MapService,
+    public activatedRoute: ActivatedRoute,
+
+  ) {
+    this.activatedRoute.params.subscribe(params => {
+
+      this.documentId = params.id;
+      // this.activeTab = params.id2;
+
+    })
+  }
 
   ngOnInit(): void {
-    this.documentService.documentDetailObservable.subscribe(res => {
-      if (res != null) {
-        this.title = res.admstrProced.name;
-        this.layerCode = res.admstrProced.objClassCodeITD;
-        this.layerSubCode = res.admstrProced.objClassSubCodeITD;
-        this.documentDetail = res;
-        this.documentId = res.id;
-        this.businessCode = this.documentDetail?.businessCode;
-        this.actType = res.actType.code;
-        this.getListObjClasses(this.layerCode, this.layerSubCode);
-        this.actTypeName = res.actType.name;
-
-      }
-    })
+    this.getDocumentID(this.documentId);
+    // this.documentService.documentDetailObservable.subscribe(res => {
+    //   debugger
+    //   if (res != null) {
+    //     this.businessCode = '';
+    //     this.layerCode = '';
+    //     this.layerSubCode = '';
+    //     this.documentDetail = null;
+    //     this.actType = '';
+    //     this.actTypeName = '';
+    //     this._returnData = null;
+    //     this._basicInforData = {};
+    //     this._detailInforData = {};
+    //     this._data = null;
+    //     this.loadData(res)
+    //   } if (res == null) {
+    //     this.businessCode = '';
+    //     this.layerCode = '';
+    //     this.layerSubCode = '';
+    //     this.documentDetail = null;
+    //     this.actType = '';
+    //     this.actTypeName = '';
+    //     this._returnData = null;
+    //     this._basicInforData = {};
+    //     this._detailInforData = {};
+    //     this._data = null;
+    //   }
+    // })
+  }
+  loadData(res) {
+    this.title = res.admstrProced.name;
+    this.layerCode = res.admstrProced.objClassCodeITD;
+    this.layerSubCode = res.admstrProced.objClassSubCodeITD;
+    this.documentDetail = res;
+    // this.documentId = res.id;
+    this.businessCode = this.documentDetail?.businessCode;
+    this.actType = res.actType.code;
+    this.getListObjClasses(this.layerCode, this.layerSubCode);
+    this.actTypeName = res.actType.name;
   }
   getLayerFields(layerCode, layerSubCode) {
     try {
@@ -203,7 +238,7 @@ export class ResultAppraisalComponent implements OnInit {
           let layerFilter = this.listLayers.filter(item => item.code == layerCode && item.subCode == layerSubCode)
           this.layerEditor = layerFilter[0];
           if (this.actType != 'LIC_NEW') {
-            
+
             if (this.businessCode) {
               this.getdataObj(this.layerEditor);
             }
@@ -293,7 +328,6 @@ export class ResultAppraisalComponent implements OnInit {
       this.validLatitude = true;
       return
     }
-    this.businessCode = this._returnData?.Code?.value;
     this.addFeature(this._returnData);
   }
 
@@ -319,6 +353,8 @@ export class ResultAppraisalComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("editor-widget-create_success") + this.selectedLayer.name);
+          this.businessCode = this._returnData?.Code?.value;
+
           this.updateDocument();
           // this._editdata = false;
           // this._isCreateNew = false;
@@ -343,7 +379,8 @@ export class ResultAppraisalComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.documentDetail = result.data;
-          this.documentService.sharedocumentDetail(this.documentDetail);
+          this.loadData(this.documentDetail)
+          // this.documentService.shareRefesDocumentDetail(true);
           // console.log(this.documentDetail)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -599,7 +636,7 @@ export class ResultAppraisalComponent implements OnInit {
 
   // lincense
   openLicense() {
-    this._modalLicense.open();
+    this._modalLicense.open('LICENSE', this.documentDetail);
   }
   // sync data
   syncDataFromEnterpriseDPI() {
@@ -666,5 +703,23 @@ export class ResultAppraisalComponent implements OnInit {
       }.bind(this));
     }
     this.toast.success(this.translate.instant("popup-editor-sync_enterprise_DPI_success"));
+  }
+  checkConstraintFieldByAnother(parent: string, condition: string): boolean {
+    if (!parent) return true;
+    else {
+      let checkValueArr = []
+      if (Basic.checkValidJSONString(condition)) checkValueArr = JSON.parse(condition);
+      if (!checkValueArr.length) return true
+      else {
+        let bool = false;
+        for (let val of checkValueArr) {
+          if (this._returnData[parent].value === val) {
+            bool = true;
+            break;
+          }
+        }
+        return bool;
+      }
+    }
   }
 }
