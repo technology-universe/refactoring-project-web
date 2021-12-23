@@ -67,7 +67,7 @@ export class DetailDocumentComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.documentService.sharedocumentDetail(null);
+    // this.documentService.sharedocumentDetail(null);
     // this.changeUrl();
     this.getUsername();
     this.checkUrl();
@@ -77,6 +77,7 @@ export class DetailDocumentComponent implements OnInit {
     this.documentService.refesDocumentDetailObservable.subscribe(res=>{
       if (res == true){
         this.getDocumentID(this.selectedDocumentId);
+        // alert('ads')
       }
     })
   }
@@ -163,7 +164,8 @@ export class DetailDocumentComponent implements OnInit {
           this.admstrProcedSectorId = this.documentDetail.admstrProced.admstrProcedSectorId;
           this.admstrProced = this.documentDetail.admstrProced;
           this.title = this.documentDetail?.code + ' - ' + this.documentDetail?.name;
-          this.documentService.sharedocumentDetail(this.documentDetail);
+          // debugger
+          // this.documentService.sharedocumentDetail(this.documentDetail);
           this.resultDoc = this.documentDetail?.result;
           this.getAdmstrProcedSectorById(this.admstrProcedSectorId);
           if (this.documentDetail.currProcStep) {

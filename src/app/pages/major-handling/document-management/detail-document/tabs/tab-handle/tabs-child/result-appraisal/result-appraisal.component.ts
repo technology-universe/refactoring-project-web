@@ -328,7 +328,6 @@ export class ResultAppraisalComponent implements OnInit {
       this.validLatitude = true;
       return
     }
-    this.businessCode = this._returnData?.Code?.value;
     this.addFeature(this._returnData);
   }
 
@@ -354,6 +353,8 @@ export class ResultAppraisalComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("editor-widget-create_success") + this.selectedLayer.name);
+          this.businessCode = this._returnData?.Code?.value;
+
           this.updateDocument();
           // this._editdata = false;
           // this._isCreateNew = false;
