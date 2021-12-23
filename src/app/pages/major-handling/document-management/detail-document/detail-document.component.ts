@@ -57,7 +57,6 @@ export class DetailDocumentComponent implements OnInit {
 
   ) {
     this.activatedRoute.params.subscribe(params => {
-
       this.selectedDocumentId = params.id;
       this.activeTab = params.id2;
 
@@ -68,6 +67,7 @@ export class DetailDocumentComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.documentService.sharedocumentDetail(null);
     // this.changeUrl();
     this.getUsername();
     this.checkUrl();
