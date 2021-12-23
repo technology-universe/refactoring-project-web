@@ -31,6 +31,7 @@ import { LayerFormService } from '@app/pages/zoning-management/shared/services/l
 import { ObjClassModel } from '@app/core/services/permission/models/permission.model';
 import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
+import { PopupConfig } from '@app/pages/zoning-management/reused/popup-data/poup-data.config';
 
 @Component({
   selector: 'layer-form-detail',
@@ -82,8 +83,9 @@ export class LayerFormDetailComponent implements OnInit {
 
   isCreatePage: boolean;
   layerFields: LayerFieldsModel[] = [];
-  listHeader: any;
+  listHeader: any[] = [];
   listDataShow: any[] = [];
+  _listShow: any[] = PopupConfig.showList;
   //check permission
   objClass: string = '';
   currentObjClass: ObjClassModel = new ObjClassModel;
@@ -335,7 +337,13 @@ export class LayerFormDetailComponent implements OnInit {
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
           this.layerFields = result.data.filter(item => item.allowShare === 1);
-          this.listHeader = this.layerFields.filter(item => item.required === 3);
+          for (let i = 0; i < this.layerFields.length; i++) {
+            for (let j = 0; j < this._listShow.length; j++) {
+              if (layerCode.toLowerCase() == this._listShow[j].layer.toLowerCase() && this.layerFields[i].code.toLowerCase() == this._listShow[j].col.toLowerCase()) {
+                this.listHeader.push(this.layerFields[i]);
+              }
+            }
+          }
           for (let i = 0; i < this.listHeader.length; i++) {
             let code = Basic.lowercaseFirstLetter(this.listHeader[i].code);
             this.listDataShow.push(code);
@@ -579,7 +587,7 @@ export class LayerFormDetailComponent implements OnInit {
         this.titleCreate = this.translate.instant('zoning-management-electricity-energy-create');
         this.titleUpdate = this.translate.instant('zoning-management-electricity-energy-update');
         break;
-      case "ITPLogisticsServiceDetail":
+      case "ITPLogisticDetail":
         this.title = this.translate.instant('zoning-management-logistics-service-planning');
         this.titleDetail = this.translate.instant('zoning-management-logistics-service-det');
         this.services = this.logisticDetailService;

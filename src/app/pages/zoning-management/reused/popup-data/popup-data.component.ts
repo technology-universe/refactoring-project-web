@@ -583,7 +583,7 @@ export class PopupDataComponent implements OnInit {
           let res: any;
           res = result.data.filter(item => item.code === code);
           this._zoningInfoData = res[0];
-          this.getLayerFields('ITPLogisticsService', this._layerSubCode, 1);
+          this.getLayerFields('ITPLogistic', this._layerSubCode, 1);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
