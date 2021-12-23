@@ -44,16 +44,6 @@ export class ConstraintConfigComponent implements OnInit {
 
   
   clickLink(){
-    // let form = this.actionFormGroup.value;
-    // let updateData = {
-    //   name: Basic.trimAndRemoveDoubleSpace(form.name),
-    //   nameEn: Basic.trimAndRemoveDoubleSpace(form.nameEn),
-    //   seqNum: parseFloat(form.seqNum),
-    //   required: (this.data.required == 2 || this.data.required == 3) ? this.data.required : parseFloat(form.required)
-    // } as UpdateObjFieldModel;
-    // let allowStatsNum = parseFloat(form.allowStatistic);
-    // if (allowStatsNum === 0 || allowStatsNum === 1) updateData.allowStatistic = allowStatsNum;
-    // this.submit(this.id, updateData);
     let data = {
       "appliedFields": ["parentCode", "parentCondition"],
       "parentCode": this.selectedParentFieldCode,

@@ -79,6 +79,14 @@ export class ObjClassSelectionComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];
+          if (this.listLayers[0]) {
+            this.selectedLayer = this.listLayers[0];
+            this.selectedLayerId = this.selectedLayer.id;
+            let data = {
+              objClass: this.selectedLayer
+            } as ObjClassEvent;
+            this.onSelectedObjClass.emit(data);
+          }
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

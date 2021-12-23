@@ -1,6 +1,10 @@
 <ng-template #constraintConfigModal let-modal>
     <div class="modal-header bg-white">
-        <h5 class="modal-title">{{'field_config-field_constraint' | translate}}</h5>
+        <div>
+            <h5 class="modal-title">{{'field_config-field_constraint' | translate}}</h5>
+            <p class="modal-subtitle">{{data.name}}</p>
+        </div>
+        
         <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
           <span aria-hidden="true">&times;</span>
         </button>
