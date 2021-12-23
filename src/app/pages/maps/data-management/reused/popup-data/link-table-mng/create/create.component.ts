@@ -31,7 +31,7 @@ export class CreateComponent implements OnInit {
   childFields: LayerFieldsModel[] = [];
   parentCode: string = "";
   parentBusinessCode: string = "";
-  notShowingFields: string[] = ["id", "createdat", "code", "updatedat", "statusupdat", "shape", "district", "ward"];
+  notShowingFields: string[] = ["id", "createdat", "code", "businesscode", "updatedat", "statusupdat", "shape", "district", "ward"];
 
   showingData: any;
   parentLayer: LayerListModel = new LayerListModel;
@@ -193,32 +193,38 @@ export class CreateComponent implements OnInit {
 
   //#region submit data
   submit(){
-    let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-    data["Code"] = this.parentCode;
-    if (this.parentBusinessCode) data["BusinessCode"] = this.parentBusinessCode;
-    if (this.coords) {
-      let lnglatArr = this.coords.split(",");
-      if (this.isCreateModal || (!this.isCreateModal && this.mapShape.coordinates && (parseFloat(lnglatArr[0]) != this.mapShape.coordinates[0]) && (parseFloat(lnglatArr[1]) != this.mapShape.coordinates[1]))) {
-        data["Shape"] = {
-          type: "Point",
-          coordinates: [parseFloat(lnglatArr[0]), parseFloat(lnglatArr[1])]
-        };
-        data["District"] = {
-          code: this.mapClicked.district ? this.mapClicked.district.code : ""
-        }
-        data["Ward"] = {
-          code: this.mapClicked.ward ? this.mapClicked.ward.code : ""
+    let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
+    if (requirementData.isValid) {
+      let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+      data["Code"] = this.parentCode;
+      if (this.parentBusinessCode) data["BusinessCode"] = this.parentBusinessCode;
+      if (this.coords) {
+        let lnglatArr = this.coords.split(",");
+        if (this.isCreateModal || (!this.isCreateModal && this.mapShape.coordinates && (parseFloat(lnglatArr[0]) != this.mapShape.coordinates[0]) && (parseFloat(lnglatArr[1]) != this.mapShape.coordinates[1]))) {
+          data["Shape"] = {
+            type: "Point",
+            coordinates: [parseFloat(lnglatArr[0]), parseFloat(lnglatArr[1])]
+          };
+          data["District"] = {
+            code: this.mapClicked.district ? this.mapClicked.district.code : ""
+          }
+          data["Ward"] = {
+            code: this.mapClicked.ward ? this.mapClicked.ward.code : ""
+          }
         }
       }
-    }
-    if (this.isCreateModal) {
-      this.create(data)
-    }
-    else {
-      if (data["Year"] && (data["Year"] == this.showingData.year)) {
-        delete data["Year"];
+      if (this.isCreateModal) {
+        this.create(data)
       }
-      this.update(this.updateDataId, data);
+      else {
+        if (data["Year"] && (data["Year"] == this.showingData.year)) {
+          delete data["Year"];
+        }
+        this.update(this.updateDataId, data);
+      }
+    } else {
+      let fields = requirementData.invalidFields.join(", ");
+      this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
     }
   }
 

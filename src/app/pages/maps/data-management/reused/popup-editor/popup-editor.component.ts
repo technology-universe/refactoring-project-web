@@ -53,6 +53,7 @@ export class PopupEditorComponent implements OnInit {
 
   _isCreatePopup: boolean = false;
   _isEnt: boolean = false;
+  _isShowLoading: boolean = false;
   layerFields: LayerFieldsModel[] = [];
   listLayers: LayerListModel[] = [];
   selectedLayer: LayerListModel;
@@ -122,41 +123,57 @@ export class PopupEditorComponent implements OnInit {
   }
 
   submitCreate(){
-    this.onSubmit.emit(this._returnData);
+    let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
+    if (requirementData.isValid) {
+      this.onSubmit.emit(this._returnData);
+    } else {
+      let fields = requirementData.invalidFields.join(", ");
+      this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
+    }
   }
 
   saveUpdate(){
+    this._isShowLoading = true;
     let editResult = {...this._basicInforData, ...this._detailInforData};
     editResult["appliedFields"] = this.appliedFields;
     //delete fields code when update
     //fix edit code fix html & ts
     //--------- delete editResult["Code"]; 
-    Object.keys(editResult).map(function(key, index) {
-      editResult[key].value = editResult[key].value ? editResult[key].value : null;
-    });
-    if (this._data.shape.type === "Point" && this.editedLongitude != this._data.shape.coordinates[0] && this.editedLatitude != this._data.shape.coordinates[1]) {
-      let coord = [parseFloat(this.editedLongitude), parseFloat(this.editedLatitude)];
-      //edit coordinates
-      editResult['shape'] = {
-        type: this._data.shape.type,
-        coordinates: coord
-      }
-      //auto gen district & ward
-      let geom = this.mapService.getGeometryFromCoordinates(coord);
-      this.mapService.spatialQueryGetWardDistrict(geom, (e) => {
-        editResult = {...editResult, ...e};
+    let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
+
+    if (requirementData.isValid) {
+      Object.keys(editResult).map(function(key, index) {
+        editResult[key].value = editResult[key].value ? editResult[key].value : null;
+      });
+      if (this._data.shape.type === "Point" && this.editedLongitude != this._data.shape.coordinates[0] && this.editedLatitude != this._data.shape.coordinates[1]) {
+        let coord = [parseFloat(this.editedLongitude), parseFloat(this.editedLatitude)];
+        //edit coordinates
+        editResult['shape'] = {
+          type: this._data.shape.type,
+          coordinates: coord
+        }
+        //auto gen district & ward
+        let geom = this.mapService.getGeometryFromCoordinates(coord);
+        this.mapService.spatialQueryGetWardDistrict(geom, (e) => {
+          editResult = {...editResult, ...e};
+          let returnData = {
+            data: editResult,
+            id: this._data.id
+          }
+          this.onSave.emit(returnData);
+        })
+      } else { // edit Polygon or not change coordinates Point
         let returnData = {
           data: editResult,
           id: this._data.id
         }
         this.onSave.emit(returnData);
-      })
-    } else { // edit Polygon or not change coordinates Point
-      let returnData = {
-        data: editResult,
-        id: this._data.id
       }
-      this.onSave.emit(returnData);
+      this._isShowLoading = false;
+    } else {
+      let fields = requirementData.invalidFields.join(", ");
+      this._isShowLoading = false;
+      this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
     }
   }
  

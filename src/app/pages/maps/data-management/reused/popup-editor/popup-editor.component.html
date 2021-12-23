@@ -129,6 +129,7 @@
     </div>
     <div class="card-footer text-right" [hidden]="_isMinimizePopup">
         <div class="btn-action-group">
+            <span *ngIf="_isShowLoading" class="spinner-border spinner-border-sm text-primary"></span>
             <button *ngIf="_isCreatePopup" class="btn-action-popup text-primary" (click)="submitCreate()" title="{{'global_submit' | translate}}"><i class="mdi mdi-check"></i></button>
             <button *ngIf="!_isCreatePopup" [disabled]="checkDisabledSaveUpdateBtn(editedLongitude, editedLatitude)" class="btn-action-popup text-success" (click)="saveUpdate()" title="{{'global_submit-changes' | translate}}"><i class="mdi mdi-content-save"></i></button>
             <button type="button" class="btn-action-popup text-dark" (click)="closeAndRemoveGraphic()" title="{{'global_close' | translate}}"><i class="mdi mdi-cancel"></i></button>

@@ -620,6 +620,11 @@ export class MapService {
       }.bind(this));
     }
 
+    public xyToLnglat(x, y){
+      let lnglatArr = webMercatorUtils.xyToLngLat(x, y);
+      return lnglatArr;
+    }
+
     public drawPolygon(type, callback){
       if (!this._drawTool) {
         this._drawTool = new Draw({

@@ -12,6 +12,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'obj-class-permission',
@@ -43,6 +44,7 @@ export class PermissionComponent implements OnInit {
   // func modules
   listFuncModules: FuncModuleModel[] = [];
   categoryFuncModules: string[] = ["FMCCA", "FMITCA"];
+  allFuncModules: string[] = [];
   selectedFuncModuleCode: string = "";
   selectboxFuncModuleTitle: string = "permission-perm_obj_select-funcmodulecode_all";
 
@@ -50,7 +52,6 @@ export class PermissionComponent implements OnInit {
     public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { }
 
   ngOnInit(): void {
-    this.loadObjClass(this.searchKey, this.selectedFuncModuleCode);
     this.loadFuncModuleList();
     this.loadAllPermission();
   }
@@ -94,6 +95,13 @@ export class PermissionComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listFuncModules = result.data;
+          this.allFuncModules = [];
+          for (let fm of this.listFuncModules) {
+            if (fm.code == "FMITDL") this.listFuncModules = Basic.removeObj(this.listFuncModules, fm);
+            else this.allFuncModules.push(fm.code)
+          }
+          this.selectedFuncModuleCode = this.allFuncModules.join(",");
+          this.loadObjClass(this.searchKey, this.selectedFuncModuleCode);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -252,10 +260,10 @@ export class PermissionComponent implements OnInit {
     let data = {
       allowCreate: checkCreate ? 1 : 0,
       allowDelete: checkDelete ? 1 : 0,
-      ​​​allowUpdate: checkUpdate ? 1 : 0,
-      ​​​allowView: checkView ? 1 : 0,
+      allowUpdate: checkUpdate ? 1 : 0,
+      allowView: checkView ? 1 : 0,
       objClass: objClass,
-      ​​​permissionGroup: this.selectedGroupPermission
+      permissionGroup: this.selectedGroupPermission
     } as PermissionActionModel;
 
     this.Perm_submitSaveChanges(data);
@@ -336,12 +344,12 @@ export class PermissionComponent implements OnInit {
     for (let obj of this.showingData){
       let data = {
         objClass: obj,
-        ​​​permissionGroup: this.selectedGroupPermission
+        permissionGroup: this.selectedGroupPermission
       } as PermissionActionModel;
-      if (action == "view") data​​.allowView = isCheck ? 1 : 0;
-      if (action == "create") data​​.allowCreate = isCheck ? 1 : 0;
-      if (action == "update") data​​.​​​allowUpdate = isCheck ? 1 : 0;
-      if (action == "delete") data​​.allowDelete = isCheck ? 1 : 0;
+      if (action == "view") data.allowView = isCheck ? 1 : 0;
+      if (action == "create") data.allowCreate = isCheck ? 1 : 0;
+      if (action == "update") data.allowUpdate = isCheck ? 1 : 0;
+      if (action == "delete") data.allowDelete = isCheck ? 1 : 0;
       this.Perm_submitSaveChanges(data);
     }
   }
