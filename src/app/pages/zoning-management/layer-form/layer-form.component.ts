@@ -32,6 +32,7 @@ import { LayerFormService } from '@app/pages/zoning-management/shared/services/l
 import { ObjClassModel } from '@app/core/services/permission/models/permission.model';
 import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
+import { PopupConfig } from '@app/pages/zoning-management/reused/popup-data/poup-data.config';
 
 @Component({
     selector: 'layer-form',
@@ -84,8 +85,9 @@ export class LayerFormComponent implements OnInit {
     stage: string = ''
     passStageCode: string = '';
     layerFields: LayerFieldsModel[] = [];
-    listHeader: any;
+    listHeader: any[] = [];
     listDataShow: any[] = [];
+    _listShow: any[] = PopupConfig.showList;
     //check permission
     objClass: string = '';
     currentObjClass: ObjClassModel = new ObjClassModel;
@@ -226,6 +228,7 @@ export class LayerFormComponent implements OnInit {
     close() {
         this.isHidden = true;
         this.listDataShow = [];
+        this.listHeader = [];
         this.onClose.emit();
     }
 
@@ -369,19 +372,24 @@ export class LayerFormComponent implements OnInit {
     getLayerFields(layerCode, layerSubCode) {
         this.listDataShow = [];
         this.layerFields = [];
+        this.listHeader = [];
         try {
             this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.layerFields = result.data as LayerFieldsModel[];
                     this.layerFields = result.data.filter(item => item.allowShare === 1);
-                    this.listHeader = this.layerFields.filter(item => item.required === 3);
-                    // console.log({listHeader: this.listHeader});
+                    for (let i = 0; i < this.layerFields.length; i++) {
+                        for (let j = 0; j < this._listShow.length; j++) {
+                            if (layerCode.toLowerCase() == this._listShow[j].layer.toLowerCase() && this.layerFields[i].code.toLowerCase() == this._listShow[j].col.toLowerCase()) {
+                                this.listHeader.push(this.layerFields[i]);
+                            }
+                        }
+                    }
                     for (let i = 0; i < this.listHeader.length; i++) {
                         let code = Basic.lowercaseFirstLetter(this.listHeader[i].code);
                         this.listDataShow.push(code);
                     }
-                    //console.log({ layerFields: this.layerFields, listHeader: this.listHeader, listDataShow: this.listDataShow });
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
@@ -495,7 +503,7 @@ export class LayerFormComponent implements OnInit {
                 this.notifyDeteleSuccess = this.translate.instant('zoning-management-electricity-energy-delete-success');
                 this.objType = '';
                 break;
-            case "ITPLogisticsService":
+            case "ITPLogistic":
                 this.title = this.translate.instant('zoning-management-logistics-service');
                 this.titleDetail = this.translate.instant('zoning-management-logistics-service-detail');
                 this.titleCreate = this.translate.instant('zoning-management-logistics-service-create');
@@ -512,8 +520,8 @@ export class LayerFormComponent implements OnInit {
                 this.titleCreate = this.translate.instant('zoning-management-mechanical-metallurgical-create');
                 this.titleUpdate = this.translate.instant('zoning-management-mechanical-metallurgical-update');
                 this.services = this.mechMetalService;
-                this.titleDetele = "zoning-management-logistics-service-confirm-delete_title";
-                this.subTitleDelete = "zoning-management-logistics-service-confirm_delete_subtitle";
+                this.titleDetele = "zoning-management-mechanical-metallurgical-confirm-delete_title";
+                this.subTitleDelete = "zoning-management-mechanical-metallurgical-confirm_delete_subtitle";
                 this.notifyDeteleSuccess = this.translate.instant('zoning-management-mechanical-metallurgical-delete-success');
                 this.objType = '';
                 break;
@@ -540,7 +548,7 @@ export class LayerFormComponent implements OnInit {
                 this.objType = '';
                 break;
             case "ITPChemistryExplosives":
-                this.title = this.translate.instant('zoning-management-chemistry-explosivess');
+                this.title = this.translate.instant('zoning-management-chemistry-explosives');
                 this.titleDetail = this.translate.instant('zoning-management-chemistry-explosives-detail');
                 this.titleCreate = this.translate.instant('zoning-management-chemistry-explosives-create');
                 this.titleUpdate = this.translate.instant('zoning-management-chemistry-explosives-update');

@@ -240,7 +240,7 @@ export class LayerFormCreateComponent implements OnInit {
           if (result.code == 0) {
             this.toast.success(this.translate.instant("create-success"));
 
-            this.planningId = result.data.id;
+            // this.planningId = result.data.id;
             this.modeView = "edit";
             this.isDisabledButton = false;
             // this.open();            
