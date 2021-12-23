@@ -10,6 +10,7 @@ import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model
 import { UpdateComponent } from './update/update.component';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { SearchboxComponent } from '@reused/searchbox/searchbox.component';
+import { ConstraintConfigComponent } from './constraint-config/constraint-config.component';
 
 @Component({
   selector: 'obj-field-config',
@@ -19,6 +20,7 @@ import { SearchboxComponent } from '@reused/searchbox/searchbox.component';
 export class ObjFieldConfigComponent implements OnInit {
   @ViewChild(SearchboxComponent) _searchbox: SearchboxComponent;
   @ViewChild(UpdateComponent) _updateModal: UpdateComponent;
+  @ViewChild(ConstraintConfigComponent) _constraintConfigModal: ConstraintConfigComponent;
   scrollbarConfig: PerfectScrollbarConfigInterface =  { suppressScrollX: false };
   //url
   sort: string = "desc";
@@ -76,7 +78,11 @@ export class ObjFieldConfigComponent implements OnInit {
     this._updateModal.open(objField);
   }
 
-  onUpdateFieldNameSuccess(){
+  openConstraintConfigModal(objField: LayerFieldsModel){
+    this._constraintConfigModal.open(this.selectedLayer, objField);
+  }
+
+  onUpdateSuccess(){
     this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey);
   }
   //#endregion

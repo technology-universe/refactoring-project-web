@@ -808,6 +808,12 @@
     "field_config-field_type": "Loại dữ liệu",
     "field_config-field_allow_statistic": "Thống kê",
     "field_config-field_required": "Ràng buộc dữ liệu",
+    "field_config-field_constraint": "Ràng buộc thuộc tính",
+    "field_config-field_constraint_title": "Cấu hình ràng buộc",
+    "field_config-field_constraint_selectbox_title": "--- Lựa chọn thuộc tính ràng buộc ---",
+    "field_config-field_constraint_field": "Ràng buộc bởi",
+    "field_config-field_constraint_value": "Giá trị ràng buộc",
+    "field_config-field_constraint_success": "Cấu hình ràng buộc thuộc tính thành công",
     "field_config-notify_select_layer": "Vui lòng chọn Lớp dữ liệu để cấu hình thuộc tính",
 
     "validate-system_mail_require": "Vui lòng nhập vào hệ thống Mail",
