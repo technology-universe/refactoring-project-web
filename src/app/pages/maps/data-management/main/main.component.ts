@@ -537,7 +537,8 @@ export class MainComponent implements AfterViewInit {
       code: layer.code,
       subCode: layer.subCode
     } as LayerEditorModel;
-    this._popupEditor.open(layerEditor);
+    let size = "md";
+    this._popupEditor.open(layerEditor, size);
   }
   
   openPopupUpdateFeature($event){

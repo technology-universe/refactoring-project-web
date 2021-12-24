@@ -12,8 +12,14 @@ export interface statisticPBDoc {
 }
 export class Attachment {
   document: { name: string };
-  fileURL: string;
   type: { name: string }
+  id: string;
+  name: string;
+  numberOfOriginal: string;
+  numberOfNotarize: string;
+  numberOfPhotocopy: string;
+  fileName: string;
+  fileURL: string;
 }
 export class AdmstrDocModel {
   code: string;
@@ -181,5 +187,7 @@ export class fileAttach{
   type: {
     name: string
   };
+  id: string;
+  fileName: string;
   fileURL: string;
 }
