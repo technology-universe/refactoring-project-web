@@ -41,6 +41,7 @@ export class AppComponent implements OnInit{
           (!event['url'].includes('/statistic')) &&
           (!event['url'].includes('/business-report')) &&
           (!event['url'].includes('/data-sharing')) &&
+          (!event['url'].includes('/inspection')) &&
           (!event['url'].includes('/digitized-records'))
         )
         {
