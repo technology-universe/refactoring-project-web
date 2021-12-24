@@ -84,25 +84,25 @@ export class SampleDetailComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  saveModalSample(e) {
-    try {
-      this.reported.getReportSample(e).subscribe(res => {
-        var file = new File([res], e.fileName, { type: res.type });
-        const url = window.URL.createObjectURL(file);
-        var link = document.createElement('a');
-        link.href = url;
-        link.download = e.fileName;
-        link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
-        setTimeout(() => {
-          window.URL.revokeObjectURL(url);
-          link.remove();
-        }, 100
-        )
-      });
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
+  // saveModalSample(e) {
+  //   try {
+  //     this.reported.getReportSample(e).subscribe(res => {
+  //       var file = new File([res], e.fileName, { type: res.type });
+  //       const url = window.URL.createObjectURL(file);
+  //       var link = document.createElement('a');
+  //       link.href = url;
+  //       link.download = e.fileName;
+  //       link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+  //       setTimeout(() => {
+  //         window.URL.revokeObjectURL(url);
+  //         link.remove();
+  //       }, 100
+  //       )
+  //     });
+  //   } catch (error) {
+  //     this.toast.error(error.statusText);
+  //   }
+  // }
   detailSample(data) {
     this.ViewSampleModal.open(data);
   }
