@@ -151,3 +151,8 @@ export class ChildTableModel {
     iconCode?: string;
     btnColor?: string;
 }
+
+export class DataRequirementResultModel {
+    isValid: boolean;
+    invalidFields: string[];
+}

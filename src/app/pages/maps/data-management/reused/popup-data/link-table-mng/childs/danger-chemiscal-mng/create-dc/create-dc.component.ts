@@ -170,10 +170,16 @@ export class CreateDcComponent implements OnInit {
 
   //#region submit data
   submit(){
-    let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-    data["TradeCode"] = this.tradeCode;
-    if (this.isCreateModal) this.create(data);
-    else this.update(this.updateDataId, data);
+    let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
+    if (requirementData.isValid) { 
+      let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+      data["TradeCode"] = this.tradeCode;
+      if (this.isCreateModal) this.create(data);
+      else this.update(this.updateDataId, data);
+    } else {
+      let fields = requirementData.invalidFields.join(", ");
+      this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
+    }
   }
 
   create(data){

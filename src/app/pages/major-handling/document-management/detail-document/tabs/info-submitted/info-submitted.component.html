@@ -127,6 +127,9 @@
                                 <th class="text-center" style="min-width: 100px;">
                                     {{'document-file-attachment' | translate}}
                                 </th>
+                                <th class="text-center" style="min-width: 100px;">
+                                    {{'global_action' | translate}}
+                                </th>
                             </tr>
                         </thead>
                         <tbody>
@@ -148,11 +151,20 @@
 
                                 </td>
                                 <td class="text-center">
-                                    <a href="{{row?.fileURL}}" target="_blank" rel="noopener noreferrer" *ngIf="row?.fileURL">{{row?.fileURL | limit35}}</a>
+                                    <p *ngIf="row?.fileURL">{{row?.fileURL | limit35}}</p>
+                                    <!-- <a href="{{row?.fileURL}}" target="_blank" rel="noopener noreferrer" *ngIf="row?.fileURL"></a> -->
                                     <p *ngIf="!row?.fileURL" class="not-found-content mb-1">
                                         <i>{{'global_no-infor' |
                                             translate}}</i>
                                     </p>
+
+                                </td>
+                                <td class="text-center">
+                                    <button class="btn btn-action" title="{{'global_detail' | translate}}"
+                                        (click)="view(row)"><span class="mdi mdi-eye text-success"></span></button>
+                                    <button class="btn btn-action" title="{{'global_download' | translate}}"
+                                        (click)="downLoad(row)"><span
+                                            class="mdi mdi-arrow-down-bold-circle text-primary"></span></button>
 
                                 </td>
                             </tr>
@@ -174,3 +186,4 @@
         </ngb-pagination>
     </div>
 </div>
+<modal-license></modal-license>

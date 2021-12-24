@@ -549,7 +549,7 @@
     "busi-proc-criteria-move_selection": "Chuyển tiêu chí đã chọn",
     "busi-proc-criteria-move_all": "Chuyển tất cả tiêu chí",
 
-    "appraisal_license_choosing_file":"Chọn file word để tải lên",
+    "appraisal_license_choosing_file":"Chọn file để tải lên",
     "doc-management-name": "Tên hồ sơ",
     "doc-management-index": "Số thứ tự",
     "doc-management-code": "Mã hồ sơ",
@@ -808,6 +808,12 @@
     "field_config-field_type": "Loại dữ liệu",
     "field_config-field_allow_statistic": "Thống kê",
     "field_config-field_required": "Ràng buộc dữ liệu",
+    "field_config-field_constraint": "Ràng buộc thuộc tính",
+    "field_config-field_constraint_title": "Cấu hình ràng buộc",
+    "field_config-field_constraint_selectbox_title": "--- Lựa chọn thuộc tính ràng buộc ---",
+    "field_config-field_constraint_field": "Ràng buộc bởi",
+    "field_config-field_constraint_value": "Giá trị ràng buộc",
+    "field_config-field_constraint_success": "Cấu hình ràng buộc thuộc tính thành công",
     "field_config-notify_select_layer": "Vui lòng chọn Lớp dữ liệu để cấu hình thuộc tính",
 
     "validate-system_mail_require": "Vui lòng nhập vào hệ thống Mail",
@@ -1005,6 +1011,7 @@
     "digitized-records_change_file_url":"Đổi file đính kèm",
     "digitized-records_upload_file_url_new":"Tải lên file đính kèm thay thế file đính kèm hiện tại",
     "digitized-records_choice_upload_file":"Chọn file đính kèm upload",
+    "digitized-records-import_invalid_file": "Tệp tải lên không hợp lệ. Gợi ý: Định dạng tệp tải lên phải là docx,pdf",
 
     "popup-data-title": "Thông tin dữ liệu",
     "popup-data-title_basic": "Thông tin Cơ bản",
@@ -1020,6 +1027,7 @@
     "popup-editor-create_title": "Thêm mới dữ liệu",
     "popup-editor-update_title": "Cập nhật dữ liệu",
     "popup-editor-multi_select_title": " dữ liệu đang được chọn",
+    "popup-editor-error_required": "Thông tin {fields} là bắt buộc!",
     "popup-editor-coordinates_lon": "Kinh độ",
     "popup-editor-coordinates_lat": "Vĩ độ",
     "popup-editor-coordinates_recommend": "(Có thể kéo/thả điểm trên bản đồ đến vị trí mong muốn)",

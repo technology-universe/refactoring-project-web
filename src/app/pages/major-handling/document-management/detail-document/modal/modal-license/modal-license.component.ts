@@ -1,6 +1,6 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { docDetail } from '@app/pages/major-handling/shared/models/document.model';
+import { docDetail, fileAttach } from '@app/pages/major-handling/shared/models/document.model';
 import { CertificateModel } from '@app/pages/major-handling/shared/models/certificate.model';
 import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
 import { CertificateService } from '@app/pages/major-handling/shared/services/certificate.service';
@@ -18,7 +18,7 @@ import { saveAs } from 'file-saver';
 export class ModalLicenseComponent implements OnInit {
   @ViewChild('modalLicense') modalLicense: any;
 
-  inputFile:any;
+  inputFile: any;
   @Input() size: string;
   isLoading: boolean = true;
   fileUpload: any;
@@ -33,22 +33,23 @@ export class ModalLicenseComponent implements OnInit {
   ObjClasSubCode: string;
   isDisabledSubmitImport: boolean = true;
   srcUrl: string;
-
+  title: string;
+  isShow: boolean = false;
   currentCertificate: CertificateModel = new CertificateModel;
 
-  @Input()
-  get documentDetail(): docDetail { return this._documentDetail }
-  set documentDetail(data) {
-    if (data != null) {
-      this.admstrProcedId = data?.admstrProced?.id;
-      this.ObjClassCode = data?.admstrProced?.objClassCodeITD;
-      this.ObjClasSubCode = data?.admstrProced?.objClassSubCodeITD;
-      this.nameDocx = data?.admstrProced.name;
-      this.code = data?.businessCode;
-      this.name = data?.orgName;
-    }
-  }
-  private _documentDetail: docDetail = null
+  // @Input()
+  // get documentDetail(): docDetail { return this._documentDetail }
+  // set documentDetail(data) {
+  //   if (data != null) {
+  //     this.admstrProcedId = data?.admstrProced?.id;
+  //     this.ObjClassCode = data?.admstrProced?.objClassCodeITD;
+  //     this.ObjClasSubCode = data?.admstrProced?.objClassSubCodeITD;
+  //     this.nameDocx = data?.admstrProced.name;
+  //     this.code = data?.businessCode;
+  //     this.name = data?.orgName;
+  //   }
+  // }
+  // private _documentDetail: docDetail = null
   constructor(
     public toast: ToastrService,
     public translate: TranslateService,
@@ -68,8 +69,37 @@ export class ModalLicenseComponent implements OnInit {
     this.modalReference.close();
   }
 
-  open() {
+  open(type, data) {
     this.isLoading = true;
+
+    if (type == 'LICENSE') {
+      this.isShow = true;
+      this.title = 'document-license';
+      this.admstrProcedId = data?.admstrProced?.id;
+      this.ObjClassCode = data?.admstrProced?.objClassCodeITD;
+      this.ObjClasSubCode = data?.admstrProced?.objClassSubCodeITD;
+      this.nameDocx = data?.admstrProced.name;
+      this.code = data?.businessCode;
+      this.name = data?.orgName;
+      this.getFileToView();
+    }
+    if (type == 'ATTACH') {
+      this.isShow = false;
+      let fileAttach: fileAttach = data;
+
+      this.title = fileAttach.document.name;
+      // this.admstrProcedId = data?.admstrProced?.id;
+      // this.ObjClassCode = data?.admstrProced?.objClassCodeITD;
+      // this.ObjClasSubCode = data?.admstrProced?.objClassSubCodeITD;
+      this.nameDocx = fileAttach.document.name;
+      this.srcUrl = fileAttach.fileURL;
+      // this.code = data?.businessCode;
+      // this.name = data?.orgName;
+      // this.getFileToView();
+
+    }
+
+
     this.modalReference = this.modalService.open(this.modalLicense, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,
@@ -81,7 +111,6 @@ export class ModalLicenseComponent implements OnInit {
     }, (reason) => {
       this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
     });
-    this.getFileToView();
   }
 
   private getDismissReason(reason: any): string {
@@ -100,7 +129,7 @@ export class ModalLicenseComponent implements OnInit {
     this.deleteTempFile();
   }
 
-  deleteTempFile(){
+  deleteTempFile() {
     try {
       this.certService.deleteCertificateFileAfterView(this.currentCertificate.url).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -115,11 +144,11 @@ export class ModalLicenseComponent implements OnInit {
     }
   }
 
-  getFileToView(){
+  getFileToView() {
     try {
       this.certService.getCertificateFileToView(this.admstrProcedId, this.code).subscribe(rs => {
         let result = rs as ApiReturnModel;
-        this.contentLoaded();
+        // this.contentLoaded();
         if (result.code == 0) {
           this.currentCertificate = result.data
           if (this.currentCertificate.url) this.srcUrl = this.certService.viewCertificates(this.currentCertificate.url);
@@ -127,22 +156,22 @@ export class ModalLicenseComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.contentLoaded();
+        // this.contentLoaded();
         if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
         else this.toast.error(error.statusText);
       })
     } catch (error) {
-      this.contentLoaded();
+      // this.contentLoaded();
       this.toast.error(error.statusText);
     }
   }
 
-  getListCerts(){
+  getListCerts() {
     try {
       this.certService.getListCertificates().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          if (result.data[0]) this.currentCertificate = result.data[3]; 
+          if (result.data[0]) this.currentCertificate = result.data[3];
           if (this.currentCertificate.url) this.srcUrl = this.certService.viewCertificates(this.currentCertificate.url);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
@@ -8,7 +8,8 @@ import { DocumentService } from '@app/pages/major-handling/shared/services/docum
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FormatDatePipe } from '@app/pages/major-handling/shared/services/format-date.pipe';
-import { AdmstrDocModel, Attachment } from '@app/pages/major-handling/shared/models/document.model';
+import { AdmstrDocModel, Attachment, fileAttach } from '@app/pages/major-handling/shared/models/document.model';
+import { ModalLicenseComponent } from '../../modal/modal-license/modal-license.component';
 
 @Component({
   selector: 'info-submitted',
@@ -30,6 +31,7 @@ export class InfoSubmittedComponent implements OnInit {
   page: number=1;
   pageSize: number = 5;
 
+  @ViewChild(ModalLicenseComponent) _modalView: ModalLicenseComponent
   constructor(
     public activatedRoute: ActivatedRoute,
     private documentService: DocumentService,
@@ -124,5 +126,12 @@ export class InfoSubmittedComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+  // view
+  view(row) {
+    this._modalView.open('ATTACH',row)
+  }
+  downLoad(row:fileAttach) {
+    saveAs(row.fileURL, row.document.name);
   }
 }

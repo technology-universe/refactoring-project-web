@@ -174,3 +174,12 @@ export class statisticProcStep {
   statistic:{ code: string, value: number }[]
   structure:{statuses: { code: string, name: string,value:number }[]}
 }
+export class fileAttach{
+  document: {
+    name: string
+  };
+  type: {
+    name: string
+  };
+  fileURL: string;
+}

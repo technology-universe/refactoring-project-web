@@ -38,7 +38,7 @@ export class InfoGeneralComponent implements OnInit {
     public toast: ToastrService,
     public translate: TranslateService,
     private pipeDate: FormatDatePipe,
-    
+
   ) {
     this.actionFormGroup = new FormGroup({
       receiptNumber: new FormControl({ value: '', disabled: true }),
@@ -58,29 +58,36 @@ export class InfoGeneralComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.documentService.documentDetailObservable.subscribe(res =>{
-      if(res!=null){
-        console.log(res)
-        this.documentDetail =res;
-        this.admstrProcedSectorId = this.documentDetail?.admstrProced?.admstrProcedSectorId;
-        this.admstrProced = this.documentDetail?.admstrProced?.id;
-        this.actionFormGroup.setValue({
-          "receiptNumber": this.documentDetail.receiptNumber ? this.documentDetail.receiptNumber : "",
-          "fullName": this.documentDetail.applicantName ? this.documentDetail.applicantName : "",
-          "organization": this.documentDetail.orgName ? this.documentDetail.orgName : "",
-          "type": this.documentDetail.actType.name ? this.documentDetail.actType.name : "",
-          "address": this.documentDetail.address ? this.documentDetail.address : "",
-          "status": this.documentDetail.status.name ? this.documentDetail.status.name : "",
-          "otherContent": "",
-          "dateReceipt": this.documentDetail.receivedDate ? this.pipeDate.transform(this.documentDetail.receivedDate) : "",
-          "dateReturn": this.documentDetail.returnedDate ? this.pipeDate.transform(this.documentDetail.returnedDate) : "",
-          "dateFinish": this.documentDetail.completedDate ? this.pipeDate.transform(this.documentDetail.completedDate) : "",
-        });
-      }
-    })
+    this.getDocumentID(this.selectedDocumentId);
+
+    // this.documentService.documentDetailObservable.subscribe(res => {
+    //   if (res != null) {
+    //     console.log(res)
+    //     this.documentDetail = res;
+    //     this.admstrProcedSectorId = this.documentDetail?.admstrProced?.admstrProcedSectorId;
+    //     this.admstrProced = this.documentDetail?.admstrProced?.id;
+    //     this.actionFormGroup.setValue({
+    //       "receiptNumber": this.documentDetail.receiptNumber ? this.documentDetail.receiptNumber : "",
+    //       "fullName": this.documentDetail.applicantName ? this.documentDetail.applicantName : "",
+    //       "organization": this.documentDetail.orgName ? this.documentDetail.orgName : "",
+    //       "type": this.documentDetail.actType.name ? this.documentDetail.actType.name : "",
+    //       "address": this.documentDetail.address ? this.documentDetail.address : "",
+    //       "status": this.documentDetail.status.name ? this.documentDetail.status.name : "",
+    //       "otherContent": "",
+    //       "dateReceipt": this.documentDetail.receivedDate ? this.pipeDate.transform(this.documentDetail.receivedDate) : "",
+    //       "dateReturn": this.documentDetail.returnedDate ? this.pipeDate.transform(this.documentDetail.returnedDate) : "",
+    //       "dateFinish": this.documentDetail.completedDate ? this.pipeDate.transform(this.documentDetail.completedDate) : "",
+    //     });
+    //   }
+    //   if(res==null){
+    //     this.documentDetail = null;
+    //     this.admstrProcedSectorId = null;
+    //     this.admstrProced = null;
+    //   }
+    // })
     this.getListDocStep();
   }
-  suscribe(){
+  suscribe() {
     this.getListDocStep();
   }
   getListDocStep() {
@@ -88,7 +95,7 @@ export class InfoGeneralComponent implements OnInit {
       this.documentService.getDocsStepByID(this.selectedDocumentId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.listStepDocLog =result.data;
+          this.listStepDocLog = result.data;
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -100,6 +107,42 @@ export class InfoGeneralComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+  getDocumentID(id) {
+    try {
+      this.documentService.getDocsByID(id).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.documentDetail = result.data;
+          this.admstrProcedSectorId = this.documentDetail?.admstrProced?.admstrProcedSectorId;
+          this.admstrProced = this.documentDetail?.admstrProced?.id;
+          this.actionFormGroup.setValue({
+            "receiptNumber": this.documentDetail.receiptNumber ? this.documentDetail.receiptNumber : "",
+            "fullName": this.documentDetail.applicantName ? this.documentDetail.applicantName : "",
+            "organization": this.documentDetail.orgName ? this.documentDetail.orgName : "",
+            "type": this.documentDetail.actType.name ? this.documentDetail.actType.name : "",
+            "address": this.documentDetail.address ? this.documentDetail.address : "",
+            "status": this.documentDetail.status.name ? this.documentDetail.status.name : "",
+            "otherContent": "",
+            "dateReceipt": this.documentDetail.receivedDate ? this.pipeDate.transform(this.documentDetail.receivedDate) : "",
+            "dateReturn": this.documentDetail.returnedDate ? this.pipeDate.transform(this.documentDetail.returnedDate) : "",
+            "dateFinish": this.documentDetail.completedDate ? this.pipeDate.transform(this.documentDetail.completedDate) : "",
+          });
+          // this.loadData(this.documentDetail)
+          // this.documentService.shareRefesDocumentDetail(true);
+          // console.log(this.documentDetail)
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") {
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
 
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
 
 }

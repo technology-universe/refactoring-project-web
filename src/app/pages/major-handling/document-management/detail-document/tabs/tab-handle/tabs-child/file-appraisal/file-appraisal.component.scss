@@ -81,11 +81,11 @@ $b: 1;
         background-color: hsla(0, 89%, 62%, $opa);
         // color: #f44747;
     } @else {
-        background-color: hsla(299, 87%, 35%, $opa);
+        background-color: hsla(220, 100%, 59%, $opa);;
         // color: #a70ca9;
     }
 }
-@for $i from 0 through 7 {
+@for $i from 0 through 8 {
     .backColor#{$i} {
         color: #fff;
         border-radius: 10px;
