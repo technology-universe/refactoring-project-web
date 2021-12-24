@@ -87,7 +87,8 @@ export class MapComponent implements AfterViewInit {
   }
 
   back(){
-    this.routerService.navigate([`data-management/extended/${this.extendedCode}`], {queryParams: {page: this.returnPage, searchKey: this.returnSearch}});
+    this.basicService.backToPreviousPage(`data-management/extended/${this.extendedCode}`)
+    // this.routerService.navigate([`data-management/extended/${this.extendedCode}`], {queryParams: {page: this.returnPage, searchKey: this.returnSearch}});
   }
 
   closePopupData(){
