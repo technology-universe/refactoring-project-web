@@ -181,18 +181,11 @@ export class DocumentService {
 
     return this.http.get(url);
   }
-  downloadAttachmentByID(id: string, fileName: string){
+  downloadAttachmentByID(id: string){
     const url = `${this.mainApiUrl}${BusiProcConstant.DOWNLOAD_ATTACHMENT_BY_ID}`
       .replace("{id}", id);
-
-    this.http.get(url, {responseType: 'blob'}).subscribe((res: Blob)=>{
-      saveAs(res, fileName);
-    });
-
-    /* this.http.get(url, {observe: 'response', responseType: 'blob'}).subscribe((res)=>{
-      saveAs(res.body, fileName);
-    }); */
-
+      
+    return this.http.get(url, {observe: 'response', responseType: 'blob'});
   }
   getListDepartment(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
 

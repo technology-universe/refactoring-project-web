@@ -10,6 +10,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FormatDatePipe } from '@app/pages/major-handling/shared/services/format-date.pipe';
 import { AdmstrDocModel, Attachment, fileAttach } from '@app/pages/major-handling/shared/models/document.model';
 import { ModalLicenseComponent } from '../../modal/modal-license/modal-license.component';
+import { HttpResponse } from '@angular/common/http';
 
 @Component({
   selector: 'info-submitted',
@@ -128,11 +129,17 @@ export class InfoSubmittedComponent implements OnInit {
     }
   }
   // view
-  view(row) {
-    this._modalView.open('ATTACH',row)
+  async view(row) {
+    //this._modalView.open('ATTACH',row)
+
+    let res = <HttpResponse<Blob>>await this.documentService.downloadAttachmentByID(row.id).toPromise();
+    var blobURL = URL.createObjectURL(res.body);
+    window.open(blobURL);
   }
-  downLoad(row:fileAttach) {
+  async downLoad(row:fileAttach) {
     //saveAs(row.fileURL, row.document.name);
-    this.documentService.downloadAttachmentByID(row.id, row.fileName);
+    
+    let res = <HttpResponse<Blob>>await this.documentService.downloadAttachmentByID(row.id).toPromise();
+    saveAs(res.body, row.fileName);
   }
 }
