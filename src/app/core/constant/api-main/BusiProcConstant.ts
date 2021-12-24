@@ -68,6 +68,7 @@ export const BusiProcConstant = {
     GET_OBJTYPE_BY_OBJCLASS: 'ObjType/byObjClass/PBActType',
     GET_APPLICANT_BY_ID: 'PBDocApplicant?documentId={id}',
     GET_ATTACHMENT_BY_ID: 'PBDocAttachment/listPaging?documentId={id}&pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    DOWNLOAD_ATTACHMENT_BY_ID: 'PBDocAttachment/download/{id}',
     GET_LIST_CRITERIA_DOCUMENT: 'PBDocCriteria?documentId={documentId}',
     OBJTYPE_BY_OBJCLASS: 'ObjType/byObjClass/{objClass}',
     GET_FORM_OF_SUBM: 'ObjType/byObjClass/PBFormOfSubm',

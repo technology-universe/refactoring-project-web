@@ -603,6 +603,9 @@
     "document-file-name":"Tên hồ sơ",
     "document-type-file-attachment":"Kiểu hố sơ",
     "document-file-attachment":"File đính kèm",
+    "document-number-of-original":"Số bản chính",
+    "document-number-of-notarize":"Số bản sao",
+    "document-number-of-photocopy":"Số bản photocopy",
     "document-upload-license":"Tải lên",
     "document-download-license":"Tải xuống",
 
