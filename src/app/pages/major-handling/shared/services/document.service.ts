@@ -1,4 +1,4 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { BusiProcConstant } from '@app/core/constant/api-main/BusiProcConstant';
@@ -180,6 +180,19 @@ export class DocumentService {
 
 
     return this.http.get(url);
+  }
+  downloadAttachmentByID(id: string, fileName: string){
+    const url = `${this.mainApiUrl}${BusiProcConstant.DOWNLOAD_ATTACHMENT_BY_ID}`
+      .replace("{id}", id);
+
+    this.http.get(url, {responseType: 'blob'}).subscribe((res: Blob)=>{
+      saveAs(res, fileName);
+    });
+
+    /* this.http.get(url, {observe: 'response', responseType: 'blob'}).subscribe((res)=>{
+      saveAs(res.body, fileName);
+    }); */
+
   }
   getListDepartment(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
 

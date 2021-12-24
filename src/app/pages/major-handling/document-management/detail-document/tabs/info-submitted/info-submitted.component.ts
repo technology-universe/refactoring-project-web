@@ -132,6 +132,7 @@ export class InfoSubmittedComponent implements OnInit {
     this._modalView.open('ATTACH',row)
   }
   downLoad(row:fileAttach) {
-    saveAs(row.fileURL, row.document.name);
+    //saveAs(row.fileURL, row.document.name);
+    this.documentService.downloadAttachmentByID(row.id, row.fileName);
   }
 }
