@@ -41,6 +41,7 @@
                                 <td class="text-center" *ngIf="attr.required === 1 || attr.required === 3"><label class="badge badge-pill badge-bg-danger">{{'global_required' | translate}}</label></td>
                                 <td class="text-center" *ngIf="attr.required === 0 || attr.required === 2"><label class="badge badge-pill badge-bg-success">{{'global_optional' | translate}}</label></td>
                                 <td class="text-center">
+                                    <button class="btn btn-action" title="{{'field_config-field_constraint_title' | translate}}" (click)="openConstraintConfigModal(attr)"><span class="mdi mdi-cog-transfer text-warning"></span></button>
                                     <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="openUpdateFieldName(attr)"><span class="mdi mdi-pencil text-primary"></span></button>
                                 </td>        
                             </tr>
@@ -60,4 +61,5 @@
         <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="layerAttributes.length" [boundaryLinks]="false" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="3" [rotate]="true" [ellipses]="false"></ngb-pagination> 
     </div>
 </div>
-<update (onUpdateSuccess)="onUpdateFieldNameSuccess()"></update>
+<update (onUpdateSuccess)="onUpdateSuccess()"></update>
+<constraint-config (onUpdateSuccess)="onUpdateSuccess()"></constraint-config>

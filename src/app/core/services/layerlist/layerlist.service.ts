@@ -129,6 +129,16 @@ export class LayerListService {
     return this.http.put(url, data, {headers: headers});
   }
 
+  updateObjField(id: string, data){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_UPDATE_FIELDS).replace("{field_id}", id);
+    return this.http.put(url, data, {headers: headers});
+  }
+
   getListFuncModule(){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
