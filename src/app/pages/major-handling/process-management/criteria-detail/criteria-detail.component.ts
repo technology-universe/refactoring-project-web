@@ -25,8 +25,8 @@ export class CriteriaDetailComponent implements OnInit {
     treeAppraisalActual: TreeNode[] = []
     isLoading: boolean = false
     // sort
-    sortBy: string = ""
-    sortOrder: string = ""
+    sortBy: string = "criteriaName"
+    sortOrder: string = "asc"
     searchKey: string = ""
     // list item
     listAppraisalDoc: any[] = []
@@ -65,7 +65,8 @@ export class CriteriaDetailComponent implements OnInit {
                     id: id,
                     name: jsonNode.name,
                     parentId: '',
-                    appraisalType: jsonNode.appraisalType
+                    appraisalType: jsonNode.appraisalType,
+                    parent: jsonNode.parent
                 }
             }
             return newNode;
@@ -76,7 +77,8 @@ export class CriteriaDetailComponent implements OnInit {
                     id: id,
                     name: jsonNode.name,
                     parentId: jsonNode.parent.id,
-                    appraisalType: jsonNode.appraisalType
+                    appraisalType: jsonNode.appraisalType,
+                    parent: jsonNode.parent
                 }
             }
             return newNode;

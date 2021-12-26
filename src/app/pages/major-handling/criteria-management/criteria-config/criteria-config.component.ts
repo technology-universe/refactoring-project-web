@@ -157,7 +157,8 @@ export class CriteriaConfigComponent implements OnInit {
                     id: id,
                     name: jsonNode.name,
                     parentId: '',
-                    appraisalType: jsonNode.appraisalType
+                    appraisalType: jsonNode.appraisalType,
+                    parent: jsonNode.parent
                 }
             }
             return newNode;
@@ -168,7 +169,8 @@ export class CriteriaConfigComponent implements OnInit {
                     id: id,
                     name: jsonNode.name,
                     parentId: jsonNode.parent.id,
-                    appraisalType: jsonNode.appraisalType
+                    appraisalType: jsonNode.appraisalType,
+                    parent: jsonNode.parent
                 }
             }
             return newNode;

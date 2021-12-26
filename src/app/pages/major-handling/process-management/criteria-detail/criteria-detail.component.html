@@ -36,10 +36,10 @@
                                                         <div class="col-1">
                                                             <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                                                         </div>
-                                                        <div *ngIf="rowNode.node.children" class="col-11">
+                                                        <div *ngIf="!rowNode.node.parent" class="col-11">
                                                             <span>{{rowData.name}}</span>
                                                         </div>
-                                                        <div *ngIf="!rowNode.node.children" class="col-11 pl-4">
+                                                        <div *ngIf="rowNode.node.parent" class="col-11 pl-4">
                                                             <span>{{rowData.name}}</span>
                                                         </div>
                                                     </div>
@@ -75,10 +75,10 @@
                                                         <div class="col-1">
                                                             <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                                                         </div>
-                                                        <div *ngIf="rowNode.node.children" class="col-11">
+                                                        <div *ngIf="!rowNode.node.parent" class="col-11">
                                                             <span>{{rowData.name}}</span>
                                                         </div>
-                                                        <div *ngIf="!rowNode.node.children" class="col-11 pl-4">
+                                                        <div *ngIf="rowNode.node.parent" class="col-11 pl-4">
                                                             <span>{{rowData.name}}</span>
                                                         </div>
                                                     </div>
