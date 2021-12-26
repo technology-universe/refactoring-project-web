@@ -10,16 +10,19 @@ import { ProcessManagementComponent } from './process-management.component';
 import { UpdateComponent } from './update/update.component';
 import { DetailComponent } from './detail/detail.component';
 import { GraphComponent } from './detail/graph/graph.component';
+import { CriteriaDetailComponent } from './criteria-detail/criteria-detail.component';
+import { TreeTableModule } from 'primeng/treetable';
 
 @NgModule({
-  declarations: [ProcessManagementComponent, UpdateComponent, DetailComponent, GraphComponent],
+  declarations: [ProcessManagementComponent, UpdateComponent, DetailComponent, GraphComponent, CriteriaDetailComponent],
   imports: [
     CommonModule,
     ProcessManagementRoutingModule,
     SharedModule,
     ReusedModule,
     NgxGraphModule,
-    NgxChartsModule
+    NgxChartsModule,
+    TreeTableModule
   ]
 })
 export class ProcessManagementModule { }
