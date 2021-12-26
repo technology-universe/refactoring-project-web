@@ -65,8 +65,8 @@ export class CriteriaConfigComponent implements OnInit {
             admstrProcedSectorId: this.admstrProcedSectorId,
             admstrProcedSectorName: this.admstrProcedSectorName
         }
-        await this.loadGeneralCriterias()
         await this.loadAdmstrProcedCriterias()
+        await this.loadGeneralCriterias()
     }
 
     back() {
@@ -84,6 +84,12 @@ export class CriteriaConfigComponent implements OnInit {
                 let result = data as ApiReturnModel;
                 if (result.code == 0) {
                     this.listCriterias = result.data;
+                    // tiêu chi thẩm định
+                    let listAdmstrProcedCriterias = this.listAdmstrProcedCriterias
+                    for (let k = 0; k < listAdmstrProcedCriterias.length; k++) {
+                        this.listCriterias = this.listCriterias.filter(s => s.id != listAdmstrProcedCriterias[k].criteria.id)
+                    }
+
                     for (let i = 0; i < this.listCriterias.length; ++i) {
                         const value = this.listCriterias[i];
                         let treeNode = this.json2TreeNode(value, value.id);
@@ -150,7 +156,9 @@ export class CriteriaConfigComponent implements OnInit {
                 data: {
                     id: id,
                     name: jsonNode.name,
-                    parentId: ''
+                    parentId: '',
+                    appraisalType: jsonNode.appraisalType,
+                    parent: jsonNode.parent
                 }
             }
             return newNode;
@@ -160,7 +168,9 @@ export class CriteriaConfigComponent implements OnInit {
                 data: {
                     id: id,
                     name: jsonNode.name,
-                    parentId: jsonNode.parent.id
+                    parentId: jsonNode.parent.id,
+                    appraisalType: jsonNode.appraisalType,
+                    parent: jsonNode.parent
                 }
             }
             return newNode;
@@ -182,6 +192,7 @@ export class CriteriaConfigComponent implements OnInit {
                 await this.create(data)
             }
             await this.loadAdmstrProcedCriterias()
+            await this.loadGeneralCriterias()
         }
     }
 
@@ -229,6 +240,7 @@ export class CriteriaConfigComponent implements OnInit {
                 }
             }
             await this.loadAdmstrProcedCriterias()
+            await this.loadGeneralCriterias()
         }
     }
 
@@ -238,6 +250,7 @@ export class CriteriaConfigComponent implements OnInit {
                 await this.delete(this.selectedAdmstrProcedCriterias[i].data.id);
             }
             await this.loadAdmstrProcedCriterias()
+            await this.loadGeneralCriterias()
             this.selectedAdmstrProcedCriterias = []
         }
     }
@@ -259,6 +272,7 @@ export class CriteriaConfigComponent implements OnInit {
                 }
             }
             await this.loadAdmstrProcedCriterias()
+            await this.loadGeneralCriterias()
         }
     }
 

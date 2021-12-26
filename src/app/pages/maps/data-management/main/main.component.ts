@@ -28,8 +28,7 @@ import { environment } from '@env/environment';
 })
 export class MainComponent implements AfterViewInit {
   arcgisServerUrl: string = environment.ARCGIS_SERVER_URL;
-  @ViewChild('map', { static: false })
-  mapElementRef?: ElementRef;
+  @ViewChild('map') mapElementRef?: ElementRef;
   @ViewChild(PopupDataComponent) _popup;
   @ViewChild(LayerListComponent) _layerlist;
   @ViewChild(SearchWidgetComponent) _searchWidget;
@@ -712,6 +711,7 @@ export class MainComponent implements AfterViewInit {
   deleteFeature($event){
     // reload layer
     this.mapImageLayers.refresh();
+    this.mapService.removeDragGraphic();
   }
   //#endregion
 

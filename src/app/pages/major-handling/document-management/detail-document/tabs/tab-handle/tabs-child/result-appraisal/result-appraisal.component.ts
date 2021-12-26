@@ -102,7 +102,6 @@ export class ResultAppraisalComponent implements OnInit {
   ngOnInit(): void {
     this.getDocumentID(this.documentId);
     // this.documentService.documentDetailObservable.subscribe(res => {
-    //   debugger
     //   if (res != null) {
     //     this.businessCode = '';
     //     this.layerCode = '';
@@ -130,6 +129,7 @@ export class ResultAppraisalComponent implements OnInit {
     // })
   }
   loadData(res) {
+    // debugger
     this.title = res.admstrProced.name;
     this.layerCode = res.admstrProced.objClassCodeITD;
     this.layerSubCode = res.admstrProced.objClassSubCodeITD;
@@ -237,8 +237,8 @@ export class ResultAppraisalComponent implements OnInit {
           this.listLayers = result.data as LayerListModel[];
           let layerFilter = this.listLayers.filter(item => item.code == layerCode && item.subCode == layerSubCode)
           this.layerEditor = layerFilter[0];
+          // debugger
           if (this.actType != 'LIC_NEW') {
-
             if (this.businessCode) {
               this.getdataObj(this.layerEditor);
             }
@@ -354,14 +354,13 @@ export class ResultAppraisalComponent implements OnInit {
         if (result.code == 0) {
           this.toast.success(this.translate.instant("editor-widget-create_success") + this.selectedLayer.name);
           this.businessCode = this._returnData?.Code?.value;
-
           this.updateDocument();
           // this._editdata = false;
           // this._isCreateNew = false;
           // this._isDisableInput = false;
-          this.getDocumentID(this.documentId);
+          
           // console.log(this.documentDetail)
-          // this.getdataObj(this.layerEditor);
+          this.getdataObj(this.layerEditor);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -459,6 +458,7 @@ export class ResultAppraisalComponent implements OnInit {
       this.documentService.updateDocumentId(this.documentDetail.id, data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          // this.getDocumentID(this.documentId);
           // publish add success to Editor Widget
           // this.publishAddingSuccess(); 
         } else {

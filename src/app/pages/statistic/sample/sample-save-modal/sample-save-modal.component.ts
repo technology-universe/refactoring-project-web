@@ -1,7 +1,10 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { ApiReturnModel } from '@app/shared/models/global.model';
 import { ModalDismissReasons, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
+import { ReportService } from '../../shared/services/report.service';
 
 @Component({
   selector: 'sample-save-modal',
@@ -10,12 +13,16 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class SampleSaveModalComponent implements OnInit {
 
-  @Output() onClick = new EventEmitter<object>();
+  // @Output() onClick = new EventEmitter<object>();
   @Input() size: string;
+  isLoading: boolean = false;
+  srcUrl: string = '';
+  urlDelete: string;
 
   fileCode: string;
   fileName: string;
   yearReport: number;
+
 
   @ViewChild('saveSampleModal') modal: any;
   closeResult: string;
@@ -28,8 +35,11 @@ export class SampleSaveModalComponent implements OnInit {
   permissionObjId: string;
   selectionYear: number = null;
   years: any[] = [];
-  constructor(public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) {
-    if (!this.size) this.size = 'md'; //size: sm, md, lg
+  constructor(public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal,
+    private reported: ReportService,
+    private authService: AuthService,
+  ) {
+    if (!this.size) this.size = 'lg'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'create';
   }
 
@@ -68,12 +78,15 @@ export class SampleSaveModalComponent implements OnInit {
       fileName: this.fileName,
       yearReport: this.yearReport
     }
-    this.onClick.emit(data);
+    // this.onClick.emit(data);
 
     this.modalReference.close();
   }
 
   open(code, name) {
+    this.srcUrl = '';
+    this.urlDelete = '';
+
     this.isDisabled = true;
     this.fileCode = code;
     this.fileName = name;
@@ -83,12 +96,39 @@ export class SampleSaveModalComponent implements OnInit {
       size: this.size
     });
     this.modalReference.result.then((result) => {
+      if (this.urlDelete) {
+        this.delete();
+
+      }
       this.closeResult = `Closed with: ${result}`;
     }, (reason) => {
+      if (this.urlDelete) {
+        this.delete();
+      }
       this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
     });
   }
+  delete() {
+    try {
+      this.reported.deleteReport(this.urlDelete).subscribe(res => {
+        let result = res as ApiReturnModel;
+        if (result.code == 0) {
+        }
+        else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") {
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
 
+      })
+    }
+    catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
   private getDismissReason(reason: any): string {
     if (reason === ModalDismissReasons.ESC) {
       return 'by pressing ESC';
@@ -101,6 +141,63 @@ export class SampleSaveModalComponent implements OnInit {
 
   close() {
     this.modalReference.close();
+  }
+  download() {
+    // try {
+    //   this.reported.getFile(this.srcUrl).subscribe(res => {
+    //     debugger
+    //     var file = new File([res], this.fileName, { type: res.type });
+    //     const url = window.URL.createObjectURL(file);
+    //     var link = document.createElement('a');
+    //     link.href = url;
+    //     link.download = this.fileName;
+    //     link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+    //     setTimeout(() => {
+    //       window.URL.revokeObjectURL(url);
+    //       link.remove();
+    //     }, 100
+    //     )
+    //   });
+    // } catch (error) {
+    //   this.toast.error(error.statusText);
+    // }
+    saveAs(this.srcUrl, this.fileName);
+  }
+  view() {
+    let data = {
+      fileCode: this.fileCode,
+      fileName: this.fileName,
+      yearReport: this.yearReport
+    }
+    try {
+      this.reported.getReportSample(data).subscribe(res => {
+        let result = res as ApiReturnModel;
+        if (result.code == 0) {
+          if (result.data.url) {
+            this.isLoading = true;
+            let url = result.data.url;
+            this.urlDelete = result.data.url;
+            this.srcUrl = this.reported.viewReport(url);
+          }
+        }
+        else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") {
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+
+      })
+    }
+    catch (error) {
+      this.toast.error(error.statusText);
+    }
+
+  }
+  contentLoaded() {
+    this.isLoading = false;
   }
 
 }

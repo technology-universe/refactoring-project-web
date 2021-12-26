@@ -519,6 +519,9 @@
     "process-management-detail_step-title": "Thứ tự bước quy trình nghiệp vụ",
     "process-management-detail_graph-title": "Sơ đồ mô tả quy trình nghiệp vụ",
     "process-management-detail_criteria_btn": "Chi tiết tiêu chí thẩm định",
+    "process-management-detail_criteria-appraisal-doc": "Tiêu chí thẩm định hồ sơ, giấy tờ",
+    "process-management-detail_criteria-appraisal-actual": "Tiêu chí thẩm định thực tế",
+    "process-management-detail_criteria_title": "Chi tiết tiêu chí thẩm định",
 
     "busi-proc-criteria-mng_title": "Quản lý tiêu chí thẩm định",
     "busi-proc-criteria-config_title": "Cấu hình tiêu chí thẩm định",
@@ -603,6 +606,9 @@
     "document-file-name":"Tên hồ sơ",
     "document-type-file-attachment":"Kiểu hố sơ",
     "document-file-attachment":"File đính kèm",
+    "document-number-of-original":"Số bản chính",
+    "document-number-of-notarize":"Số bản sao",
+    "document-number-of-photocopy":"Số bản photocopy",
     "document-upload-license":"Tải lên",
     "document-download-license":"Tải xuống",
 
@@ -974,7 +980,7 @@
     "statistic-report": "BÁO CÁO THỐNG KÊ",
     "statistic-save":"Lưu báo cáo",
     "statistic-save-sample":"Lưu báo cáo theo mẫu",
-
+    "statistic-view-sample-report":"Xem trước báo cáo",
     "statistic-list_saving_data":"Danh sách báo cáo",
     "statistic-list_saving_data-title":"Xem danh sách báo cáo đã lưu",
     "statistic-chart":"Biểu đồ",

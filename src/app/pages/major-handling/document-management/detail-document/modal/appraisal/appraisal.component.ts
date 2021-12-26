@@ -75,6 +75,10 @@ export class AppraisalComponent implements OnInit {
         this.validText = true;
         return
       }
+      if (valid) {
+        this.validText = false;
+        return
+      }
     }
   }
   clickLink() {
