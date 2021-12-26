@@ -1,0 +1,103 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                    class="mdi mdi-keyboard-backspace"></i></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;"
+                        class="cursor-disabled">{{'sidebar-menu-major_handling' | translate}}</a></li>
+                <li class="breadcrumb-item" aria-current="page"><a
+                        routerLink="/major-handling/process-management">{{'sidebar-menu-major_handling_process_management'
+                        | translate}}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{'process-management-detail_criteria_title' |
+                    translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 col-12 pl-2 pr-2">
+                    <div class="group-infor mt-3">
+                        <label class="group-label">{{"process-management-detail_criteria-appraisal-doc" |
+                            translate}}</label>
+                        <div class="group-content">
+                            <div class="row">
+                                <div class="col-12 pl-2 pr-2">
+                                    <p-treeTable [scrollable]="true" [value]="treeAppraisalDoc" [loading]="isLoading"
+                                        [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
+                                        selectionMode="checkbox" styleClass="p-treetable-sm">
+                                        <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                                            <tr>
+                                                <td>
+                                                    <div class="row">
+                                                        <div class="col-1">
+                                                            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                                        </div>
+                                                        <div *ngIf="rowNode.node.children" class="col-11">
+                                                            <span>{{rowData.name}}</span>
+                                                        </div>
+                                                        <div *ngIf="!rowNode.node.children" class="col-11 pl-4">
+                                                            <span>{{rowData.name}}</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </ng-template>
+                                        <ng-template pTemplate="emptymessage">
+                                            <tr>
+                                                <td><i class="not-found-content">{{'global_not-found' | translate}}</i>
+                                                </td>
+                                            </tr>
+                                        </ng-template>
+                                    </p-treeTable>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-12 pl-2 pr-2">
+                    <div class="group-infor mt-3">
+                        <label class="group-label">{{'process-management-detail_criteria-appraisal-actual' |
+                            translate}}</label>
+                        <div class="group-content">
+                            <div class="row">
+                                <div class="col-12 pl-2 pr-2">
+                                    <p-treeTable [scrollable]="true" [value]="treeAppraisalActual" [loading]="isLoading"
+                                        [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
+                                        selectionMode="checkbox" styleClass="p-treetable-sm">
+                                        <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                                            <tr>
+                                                <td>
+                                                    <div class="row">
+                                                        <div class="col-1">
+                                                            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                                        </div>
+                                                        <div *ngIf="rowNode.node.children" class="col-11">
+                                                            <span>{{rowData.name}}</span>
+                                                        </div>
+                                                        <div *ngIf="!rowNode.node.children" class="col-11 pl-4">
+                                                            <span>{{rowData.name}}</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </ng-template>
+                                        <ng-template pTemplate="emptymessage">
+                                            <tr>
+                                                <td><i class="not-found-content">{{'global_not-found' | translate}}</i>
+                                                </td>
+                                            </tr>
+                                        </ng-template>
+                                    </p-treeTable>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

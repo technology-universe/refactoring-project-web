@@ -39,7 +39,22 @@
                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                                 <tr>
                                     <td style="width: 90% !important">
-                                        <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>{{rowData.name}}
+                                        <!-- <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                                <span class="tree-content">{{rowData.name}}</span> <br>
+                                                <span class="tree-sub-content">{{rowData.appraisalType.name}}</span>     -->
+                                        <div class="row">
+                                            <div class="col-2">
+                                                <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                            </div>
+                                            <div *ngIf="rowNode.node.children" class="col-10">
+                                                <span class="tree-content">{{rowData.name}}</span> <br>
+                                                <span class="tree-sub-content">{{rowData.appraisalType.name}}</span>
+                                            </div>
+                                            <div *ngIf="!rowNode.node.children" class="col-10 pl-4">
+                                                <span class="tree-content">{{rowData.name}}</span> <br>
+                                                <span class="tree-sub-content">{{rowData.appraisalType.name}}</span>
+                                            </div>
+                                        </div>
                                     </td>
                                     <td class="text-center">
                                         <p-treeTableCheckbox [value]="rowNode" (click)="chooseNodeLeft(rowNode)"></p-treeTableCheckbox>
@@ -97,7 +112,19 @@
                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                                 <tr>
                                     <td style="width: 90% !important">
-                                        <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>{{rowData.name}}
+                                        <div class="row">
+                                            <div class="col-2">
+                                                <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                            </div>
+                                            <div *ngIf="rowNode.node.children" class="col-10">
+                                                <span class="tree-content">{{rowData.name}}</span> <br>
+                                                <span class="tree-sub-content">{{rowData.appraisalType.name}}</span>
+                                            </div>
+                                            <div *ngIf="!rowNode.node.children" class="col-10 pl-4">
+                                                <span class="tree-content">{{rowData.name}}</span> <br>
+                                                <span class="tree-sub-content">{{rowData.appraisalType.name}}</span>
+                                            </div>
+                                        </div>
                                     </td>
                                     <td class="text-center">
                                         <p-treeTableCheckbox [value]="rowNode" (click)="chooseNodeRight(rowNode)"></p-treeTableCheckbox>
