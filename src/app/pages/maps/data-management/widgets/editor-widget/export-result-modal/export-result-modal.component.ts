@@ -42,10 +42,10 @@ export class ExportResultModalComponent implements OnInit {
 
   processData(excelData: any, resultData: ImportExcelResultModel){
     this.showingData = []
-    for (let i = 1; i < excelData.length; i++) {
+    for (let i = 0; i < excelData.length; i++) {
       this.showingData.push({
         name: excelData[i]["Name"] ? excelData[i]["Name"] : "global_no-infor",
-        result: resultData.data[i-1]
+        result: resultData.data[i]
       })
     }
   }

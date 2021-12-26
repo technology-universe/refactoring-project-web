@@ -265,6 +265,7 @@ export class EditorWidgetComponent implements OnInit {
       const ws: XLSX.WorkSheet = wb.Sheets[wsname];
       const data = XLSX.utils.sheet_to_json(ws);
       this.excelFileData = data;
+      this.excelFileData.shift();
     };
   }
 
@@ -277,8 +278,6 @@ export class EditorWidgetComponent implements OnInit {
     else {
       let check : boolean = true;
       let isHaveCoordFields : boolean = true;
-      //remove title before review
-      this.excelFileData.shift();
       this.excelFileData.map(e => {
         if (!e.ShapeCoords) {
           isHaveCoordFields = false;
