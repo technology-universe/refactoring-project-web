@@ -91,7 +91,8 @@ export class EditDigitizedRecordsComponent implements OnInit {
     }
   }
   back() {
-    this.routerService.navigate(['/digitized-records'])
+    window.history.back();
+    // this.routerService.navigate(['/digitized-records'])
   }
   onChangeDepartment(e) {
 
@@ -129,7 +130,8 @@ export class EditDigitizedRecordsComponent implements OnInit {
     }
   }
   cancel() {
-    this.routerService.navigate(['/digitized-records'])
+    window.history.back();
+    // this.routerService.navigate(['/digitized-records'])
 
   }
   submit() {
@@ -155,7 +157,9 @@ export class EditDigitizedRecordsComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(result.message);
-          this.routerService.navigate(['/digitized-records'])
+          // this.service.shareData({id :this.id,...data})
+          // this.routerService.navigate(['/digitized-records'])
+          window.history.back();
 
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -221,4 +225,5 @@ export class EditDigitizedRecordsComponent implements OnInit {
     }
     return true
   }
+
 }

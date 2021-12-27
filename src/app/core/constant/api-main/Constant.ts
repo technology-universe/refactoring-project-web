@@ -745,6 +745,8 @@ export const Constant = {
     COMMODITY_MARKET_GET_CHILDREN: 'CommodityMarket/children/{parentId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     //doc old
+    GET_LIST_DOC_FILE_OLD_NOT_PAG:'PBOldDocFile?departmentCode={departmentCode}',
+
     GET_LIST_DOC_FILE_OLD:'PBOldDocFile/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}&departmentCode={departmentCode}',
     GET_DOC_By_ID_OLD:'PBOldDocFile/{id}',
     UPLOAD_DOC_FILE_OLD:'File/uploadNew',
