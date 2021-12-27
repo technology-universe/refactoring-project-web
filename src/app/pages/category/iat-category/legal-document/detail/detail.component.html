@@ -9,7 +9,6 @@
     <div class="card">
         <div class="card-body">
             <div class="detail-page">
-                
                 <div *ngIf="legalDocDetail" class="pr-5 pl-5">
                     <div class="row">
                         <div class="col-12">
@@ -34,13 +33,7 @@
                                     <span *ngIf="!legalDocDetail.legalDocType"><i>{{'global_no-infor' | translate}}</i></span>
                                 </div>
                             </div>
-                            <!-- <div class="row mb-1">
-                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-form-type' | translate}}:</p>
-                                <div class="col-lg-9 col-md-8">
-                                    <span *ngIf="legalDocDetail.docFormType">{{legalDocDetail.docFormType.name}}</span>
-                                    <span *ngIf="!legalDocDetail.docFormType"><i>{{'global_no-infor' | translate}}</i></span>
-                                </div>
-                            </div> -->
+                            
                             <div class="row mb-1">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-promulgate-agency' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
@@ -62,6 +55,32 @@
                                     <span *ngIf="!legalDocDetail.effectDate"><i>{{'global_no-infor' | translate}}</i></span>
                                 </div>
                             </div>
+
+                            <div class="row mb-1">
+                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-scope' | translate}}:</p>
+                                <div class="col-lg-9 col-md-8">
+                                    <span *ngIf="legalDocDetail.scope">{{legalDocDetail.scope.name}}</span>
+                                    <span *ngIf="!legalDocDetail.scope"><i>{{'global_no-infor' | translate}}</i></span>
+                                </div>
+                            </div>
+
+                            <div class="row mb-1">
+                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-form-type' | translate}}:</p>
+                                <div class="col-lg-9 col-md-8">
+                                    <span *ngIf="legalDocDetail.docFormType">{{legalDocDetail.docFormType.name}}</span>
+                                    <span *ngIf="!legalDocDetail.docFormType"><i>{{'global_no-infor' | translate}}</i></span>
+                                </div>
+                            </div>
+
+                            <div class="row mb-1">
+                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-effect' | translate}}:</p>
+                                <div class="col-lg-9 col-md-8">
+                                    <span *ngIf="legalDocDetail.effect == '1'">{{'category-legal-document-effect-1' | translate}}</span>
+                                    <span *ngIf="legalDocDetail.effect == '0'">{{'category-legal-document-effect-0' | translate}}</span>
+                                    <span *ngIf="!legalDocDetail.effect"><i>{{'global_no-infor' | translate}}</i></span>
+                                </div>
+                            </div>
+                           
                             <div class="row mb-1">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-attached-file' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
@@ -73,29 +92,15 @@
                                     <span *ngIf="!legalDocDetail.attachedFile"><i>{{'global_no-infor' | translate}}</i></span>
                                 </div>
                             </div>
+                            
                             <div class="row mb-1">
-                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-effect' | translate}}:</p>
+                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-replace-doc' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
-                                    <span *ngIf="legalDocDetail.effect == '1'">{{'category-legal-document-effect-1' | translate}}</span>
-                                    <span *ngIf="legalDocDetail.effect == '0'">{{'category-legal-document-effect-0' | translate}}</span>
-                                    <span *ngIf="!legalDocDetail.effect"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="legalDocDetail.replaceDoc">{{legalDocDetail.replaceDoc}}</span>
+                                    <span *ngIf="!legalDocDetail.replaceDoc"><i>{{'global_no-infor' | translate}}</i></span>
                                 </div>
                             </div>
-                            <div class="row mb-1">
-                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-scope' | translate}}:</p>
-                                <div class="col-lg-9 col-md-8">
-                                    <span *ngIf="legalDocDetail.scope">{{legalDocDetail.scope.name}}</span>
-                                    <span *ngIf="!legalDocDetail.scope"><i>{{'global_no-infor' | translate}}</i></span>
-                                </div>
-                            </div>
-                            <!-- <div class="row mb-1">
-                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-admstr-proced-sector' | translate}}:</p>
-                                <div class="col-lg-9 col-md-8">
-                                    <span *ngIf="(legalDocDetail.admstrProcedSector && legalDocDetail.scope && legalDocDetail.scope.code == 'ADMSTRPROCED')">{{legalDocDetail.admstrProcedSector.name}}</span>
-                                    <span *ngIf="(legalDocDetail.kindMission && legalDocDetail.scope && legalDocDetail.scope.code == 'MISSION')">{{legalDocDetail.kindMission.name}}</span>
-                                    <span *ngIf="!(legalDocDetail.admstrProcedSector || legalDocDetail.kindMission)"><i>{{'global_no-infor' | translate}}</i></span>
-                                </div>
-                            </div> -->
+
                             <div class="row mb-1">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-note' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">

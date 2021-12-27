@@ -76,16 +76,6 @@
                                 </select>
                             </div>
                         </div>
-                        <!-- <div class="row mb-3">
-                            <label for="docFormType"
-                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-form-type'
-                                | translate}}:</label>
-                            <div class="col-lg-8 col-md-7">
-                                <selectbox-w-search #select [data]="listDocFormTypes"
-                                    [searchId]="'selectedDocFormTypeId'" [title]="titleDocFormType"
-                                    (onSelect)="onSelectFormType($event)"></selectbox-w-search>
-                            </div>
-                        </div> -->
                         
                         <div class="row mb-3">
                             <label for="promulgateDate"
@@ -123,9 +113,6 @@
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-admstr-proced-sector'
                                 | translate}}: <required-notify></required-notify></label>
                             <div class="col-lg-8 col-md-7">
-                                <!-- <selectbox-w-search [data]="listJoinAdmstrProcedSector" [searchId]="'selectedAdmstrProcedSectorId'"
-                                    [title]="titleAdmstrProcedSector" (onSelect)="onSelectAdmstrProcedSector($event)"></selectbox-w-search> -->
-                                
                                 <app-selectbox-multi-choice #admstrProcedSector [title]="'category-legal-document-admstr-proced-sector-select'"
                                     (onSelect)="onSelectAdmstrProcedSector($event)">
                                 </app-selectbox-multi-choice>
@@ -140,6 +127,22 @@
                                 <app-selectbox-multi-choice #admstrProced [title]="'category-legal-document-admstr-proced-select'" 
                                     (onSelect)="selectedAdmstrProced = $event">
                                 </app-selectbox-multi-choice>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <label for="docFormType"
+                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-form-type'
+                                | translate}}:</label>
+                            <div class="col-lg-8 col-md-7">
+                                    <select [(ngModel)]="selectedDocFormType" formControlName="docFormType"
+                                        class="form-control custom-select edit-form" name="promulgateAgency">
+                                        <option value="" selected>{{'category-legal-document-form-type-select' | translate}}
+                                        </option>
+                                        <option *ngFor="let item of listDocFormTypes" [value]="item.code">
+                                            {{item.name}}
+                                        </option>
+                                    </select>
                             </div>
                         </div>
 
@@ -181,6 +184,17 @@
                                 </div>
                             </div>
                         </div>
+
+                        <div class="row mb-3">
+                            <label for="replaceDoc"
+                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-replace-doc'
+                                | translate}}: </label>
+                            <div class="col-lg-8 col-md-7">
+                                <textarea class="form-control form-control-lg" id="note" formControlName="replaceDoc"
+                                    placeholder="{{'category-legal-document-replace-doc' | translate}}"></textarea>
+                            </div>
+                        </div>
+
                         <div class="row mb-3">
                             <label for="note"
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-note'
