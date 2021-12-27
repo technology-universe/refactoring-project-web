@@ -19,7 +19,6 @@ import { ViewFileComponent } from '../view-file/view-file.component';
 })
 export class DetailComponent implements OnInit {
     @ViewChild(ViewFileComponent) viewFileModal;
-
     //delete modal
     @ViewChild(ConfirmModalComponent) deleteModal;
     title: string;
