@@ -328,6 +328,10 @@ export class SidebarComponent implements OnInit {
             routerLink: "/indicators/planning-forecast",
           },
           {
+            name: this.translate.instant("sidebar-menu-indicators"),
+            routerLink: "/indicators/planning",
+          },
+          {
             name: this.translate.instant("sidebar-menu-indicators_valuetarget"),
             routerLink: "/indicators/add-data",
           },
