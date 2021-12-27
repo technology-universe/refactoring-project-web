@@ -38,16 +38,16 @@ export class CreateLayerGroupModel {
 } 
 
 export class LayerFieldsModel {
-    allowShare: number; ​​
+    allowShare: number;
     allowStatistic?: number;
     value?: any;
-    ​​​code: string;
+    code: string;
     createdAt: string;
-    dataType: string;​​
-    id: string;​​
-    name: string; ​​
-    nameEn: string;  ​​
-    objClassCode: string;  ​​
+    dataType: string;
+    id: string;
+    name: string;
+    nameEn: string;
+    objClassCode: string;
     objClassSubCode: string;
     apiURL: string;
     componentUI: string;
@@ -55,11 +55,17 @@ export class LayerFieldsModel {
     required: number;
     parentCode: string;
     parentCondition: string;
+    preventEdit?: number;
+    minSize?: number;
+    maxSize?: number;
+    minValue?: string;
+    maxValue?: string;
+    validateRegex?: string;
 }
 
 export class LayerEditorModel {
-    ​​​code: string;
-    subCode: string;​​
+    code: string;
+    subCode: string;
     name: string;
 }
 

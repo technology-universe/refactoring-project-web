@@ -42,16 +42,30 @@
                                         <span class="popup-content-title">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>:
                                     </div>
                                     <div class="col-7 p-1">
-                                        <input [autofocus]="item.key == 'Name'" *ngIf="item.value.type == 'string'" type="text" [(ngModel)]="item.value.value" class="form-control mb-2">
-                                        <input *ngIf="item.value.type == 'double' || item.value.type == 'int' || item.value.type == 'float'" [(ngModel)]="item.value.value" type="number" class="form-control mb-2">
-                                        <input *ngIf="item.value.type == 'Date'" [(ngModel)]="item.value.value" type="date" class="form-control mb-2">
-                                        <input *ngIf="item.value.type == 'DateTime'" [(ngModel)]="item.value.value" type="datetime-local" class="form-control mb-2">
+                                        <input *ngIf="item.value.componentUi == 'InputText' && item.value.type == 'string'" 
+                                                [autofocus]="item.key == 'Name'" [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [(ngModel)]="item.value.value" 
+                                                type="text" class="form-control mb-2">
+                                        <input *ngIf="item.value.componentUi == 'InputText' && (item.value.type == 'double' || item.value.type == 'int' || item.value.type == 'float')" 
+                                                [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [(ngModel)]="item.value.value" 
+                                                type="number" class="form-control mb-2">
+                                        <input *ngIf="item.value.componentUi == 'Calendar(Date)'" 
+                                                [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [(ngModel)]="item.value.value" 
+                                                type="date" class="form-control mb-2 pt-0 pb-0">
+                                        <input *ngIf="item.value.componentUi == 'Calendar(Time)'" 
+                                                [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [(ngModel)]="item.value.value" 
+                                                type="time" class="form-control mb-2 pt-0 pb-0">
+                                        <input *ngIf="item.value.componentUi == 'Calendar(DateTime)'" 
+                                                [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [(ngModel)]="item.value.value" 
+                                                type="datetime-local" class="form-control mb-2 pt-0 pb-0">
                                         <div *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'"> 
-                                            <selecbox-single-choice [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" (onSelect)="item.value.value = $event"></selecbox-single-choice>
+                                            <selecbox-single-choice 
+                                                [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
+                                                (onSelect)="item.value.value = $event">
+                                            </selecbox-single-choice>
                                         </div>
                                         <div *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'"> 
                                             <selecbox-multi-choice 
-                                                [searchId]="'searchForSelectMultiChoiceBasicData'" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
+                                                [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [searchId]="'searchForSelectMultiChoiceBasicData'" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
                                                 (onSelect)="item.value.value = $event">
                                             </selecbox-multi-choice>
                                         </div>
@@ -106,15 +120,30 @@
                                     <span class="popup-content-title">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>:
                                 </div>
                                 <div class="col-7 p-1">
-                                    <input *ngIf="item.value.type == 'string'" type="text" [(ngModel)]="item.value.value" class="form-control mb-2">
-                                    <input *ngIf="item.value.type == 'double' || item.value.type == 'int' || item.value.type == 'float'" [(ngModel)]="item.value.value" type="number" class="form-control mb-2">
-                                    <input *ngIf="item.value.type == 'Date'" [(ngModel)]="item.value.value" type="date" class="form-control mb-2">
-                                    <input *ngIf="item.value.type == 'DateTime'" [(ngModel)]="item.value.value" type="datetime-local" class="form-control mb-2">
+                                    <input *ngIf="item.value.componentUi == 'InputText' && item.value.type == 'string'" 
+                                            [autofocus]="item.key == 'Name'" [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [(ngModel)]="item.value.value" 
+                                            type="text" class="form-control mb-2">
+                                    <input *ngIf="item.value.componentUi == 'InputText' && (item.value.type == 'double' || item.value.type == 'int' || item.value.type == 'float')" 
+                                            [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [(ngModel)]="item.value.value" 
+                                            type="number" class="form-control mb-2">
+                                    <input *ngIf="item.value.componentUi == 'Calendar(Date)'" 
+                                            [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [(ngModel)]="item.value.value" 
+                                            type="date" class="form-control mb-2 pt-0 pb-0">
+                                    <input *ngIf="item.value.componentUi == 'Calendar(Time)'" 
+                                            [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [(ngModel)]="item.value.value" 
+                                            type="time" class="form-control mb-2 pt-0 pb-0">
+                                    <input *ngIf="item.value.componentUi == 'Calendar(DateTime)'" 
+                                            [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [(ngModel)]="item.value.value" 
+                                            type="datetime-local" class="form-control mb-2 pt-0 pb-0">
                                     <div *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'"> 
-                                        <selecbox-single-choice [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" (onSelect)="item.value.value = $event"></selecbox-single-choice>
+                                        <selecbox-single-choice  
+                                            [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
+                                            (onSelect)="item.value.value = $event">
+                                        </selecbox-single-choice>
                                     </div>
                                     <div *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'"> 
                                         <selecbox-multi-choice 
+                                            [disabled]="!_isCreatePopup && item.value.preventEdit == 1"
                                             [searchId]="'searchForSelectMultiChoiceDetailData'" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
                                             (onSelect)="item.value.value = $event">
                                         </selecbox-multi-choice>
