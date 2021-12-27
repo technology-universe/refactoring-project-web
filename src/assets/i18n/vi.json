@@ -762,6 +762,7 @@
     "inspection-team-delete_title": "Chắc chắn xóa Đoàn thanh tra?",
     "inspection-team-delete_subtitle": "Sau khi xóa thành công, Đoàn thanh tra sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được!",
     "inspection-team-delete_success": "Xóa Đoàn thanh tra thành công",
+    "inspection-plan-selectbox_year_title": "Tất cả các năm",
     
     "log_system-system": "Truy cập hệ thống",
     "log_system-user": "Người thực hiện",
