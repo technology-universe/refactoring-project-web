@@ -5,9 +5,11 @@ import { PlanRoutingModule } from './plan-routing.module';
 import { PlanComponent } from './plan.component';
 import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
+import { DetailComponent } from './detail/detail.component';
+import { CreateComponent } from './create/create.component';
 
 @NgModule({
-  declarations: [PlanComponent],
+  declarations: [PlanComponent, DetailComponent, CreateComponent],
   imports: [
     CommonModule,
     PlanRoutingModule,

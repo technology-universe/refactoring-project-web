@@ -10,4 +10,5 @@ export class PopupEditorInputModel {
     required: number;
     parentCode: string;
     parentCondition: string;
+    preventEdit: number;
 }
