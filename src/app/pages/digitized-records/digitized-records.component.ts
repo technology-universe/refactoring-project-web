@@ -20,6 +20,7 @@ import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.compo
 export class DigitizedRecordsComponent implements OnInit {
   type: string;
   department: department[] = [];
+  // departmentSelect:string;
   totalDocs: number = 0;
   page: number = 1;
   pageSize: number = 10;
@@ -49,12 +50,13 @@ export class DigitizedRecordsComponent implements OnInit {
     public BasicService: BasicService
   ) {
     this.activatedRoute.queryParams.subscribe(data => {
-      this.page = data.page ? parseInt(data.page) : 1;
-      this.searchKey = data.searchKey ? data.searchKey : "";
-      this.sort = data.sortOrder ? data.sortOrder : "asc";
-      this.sortBy = data.sortBy ? data.sortBy : "id";
+      // this.page = data.page ? parseInt(data.page) : 1;
+      // this.searchKey = data.searchKey ? data.searchKey : "";
+      // this.sort = data.sortOrder ? data.sortOrder : "asc";
+      // this.sortBy = data.sortBy ? data.sortBy : "id";
       this.departmentID = data.departmentCode ? data.departmentCode : '';
       this.service.sharedepartmentCode(this.departmentID);
+      // this.departmentSelect =this.departmentID;
     })
   }
 
@@ -113,6 +115,7 @@ export class DigitizedRecordsComponent implements OnInit {
           }
           newArr.unshift(dataNull);
           this.department = newArr;
+          console.log(this.department)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -128,7 +131,8 @@ export class DigitizedRecordsComponent implements OnInit {
     }
   }
   onChangeDepartment(e) {
-    this.departmentID = e.data.code;
+    debugger
+    this.departmentID = e.target.value;
     // this.loadData();
     this.loadDataNotPag();
     this.service.sharedepartmentCode(this.departmentID)
@@ -231,24 +235,24 @@ export class DigitizedRecordsComponent implements OnInit {
 
   changeUrl() {
     let currentUrl = window.location.pathname;
-    let data = [{
-      key: "page",
-      value: this.page
-    }, {
-      key: "sortOrder",
-      value: this.sort
-    }, {
-      key: "sortBy",
-      value: this.sortBy
-    }, {
-      key: "searchKey",
-      value: this.searchKey
-    }, {
+    // {
+    //   key: "page",
+    //   value: this.page
+    // }, {
+    //   key: "sortOrder",
+    //   value: this.sort
+    // }, {
+    //   key: "sortBy",
+    //   value: this.sortBy
+    // }, {
+    //   key: "searchKey",
+    //   value: this.searchKey
+    // },
+    let data = [ {
       key: "departmentCode",
       value: this.departmentID
     }] as ChangeURLModel[];
     this.BasicService.replaceUrlParams(currentUrl, data);
-
   }
   viewFile(row) {
     this.modal.open(row);

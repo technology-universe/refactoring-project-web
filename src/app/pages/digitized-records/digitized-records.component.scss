@@ -4,24 +4,24 @@
     // text-align: center;
     justify-content: center;
 }
-:host ::ng-deep .boxwidth {
-    padding-top: 0px !important;
-    span.text-overflow {
-        padding-left: 0.5rem !important;
-        padding-top: 5px !important;
-        line-height: 0.9rem !important;
-    }
-    i{
-        padding-left: 0.5rem !important;
-        padding-top: 4px !important;
-        line-height: 0.9rem !important;
-    }
-    button{
-        height: 30px !important;
-        padding: 0 8px !important;
-        line-height: 0.9rem;
-    }
-}
+// :host ::ng-deep .boxwidth {
+//     padding-top: 0px !important;
+//     span.text-overflow {
+//         padding-left: 0.5rem !important;
+//         padding-top: 5px !important;
+//         line-height: 0.9rem !important;
+//     }
+//     i{
+//         padding-left: 0.5rem !important;
+//         padding-top: 4px !important;
+//         line-height: 0.9rem !important;
+//     }
+//     button{
+//         height: 30px !important;
+//         padding: 0 8px !important;
+//         line-height: 0.9rem;
+//     }
+// }
 table.table {
     th {
         vertical-align: middle !important;
@@ -29,6 +29,7 @@ table.table {
     }
     p {
         font-size: 0.9rem;
+        margin: 0 !important;
     }
 }
 .groupheader{
@@ -36,6 +37,17 @@ table.table {
 }
 button{
     height: 30px;
+}
+.boxwidth{
+    height: 30px;
+    font-size: 0.8rem;
+
+}
+select{
+    border-radius: 5px;
+    border: #838383 solid 1px;
+    color: #838383;
+    padding: 0 !important;
 }
 .search{
     padding: 0;
@@ -56,4 +68,7 @@ div.search input.searchInput{
     border-bottom-right-radius: 20px;
     border-top-right-radius: 20px;
     font-size: 0.8rem;
+}
+label{
+    margin: 0;
 }
