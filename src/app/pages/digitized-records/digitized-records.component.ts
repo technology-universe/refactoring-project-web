@@ -131,7 +131,7 @@ export class DigitizedRecordsComponent implements OnInit {
     }
   }
   onChangeDepartment(e) {
-    debugger
+    // debugger
     this.departmentID = e.target.value;
     // this.loadData();
     this.loadDataNotPag();
