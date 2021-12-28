@@ -163,7 +163,7 @@ export class DetailRecordsComponent implements OnInit {
   search($event) {
     let a = $event;
     let sear = a.trim().toLowerCase();
-    let objectKey = ['businessCode','code','docType','fileName','issuedAgency','name']
+    let objectKey = ['businessCode','code','docType','fileName','issuedAgency','name','expiredDate','issuedDate','textNumber']
     if (a == '') {
       this.dataTableFilter = this.listData;
     }
@@ -182,7 +182,7 @@ export class DetailRecordsComponent implements OnInit {
         }
       });
       this.dataTableFilter = filterData;
-      // console.log(this.dataTableFilter)
+      console.log(this.dataTableFilter)
     }
     this.page = 1;
     this.changePage();
