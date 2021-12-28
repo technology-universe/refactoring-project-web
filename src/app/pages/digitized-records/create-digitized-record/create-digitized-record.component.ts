@@ -91,7 +91,9 @@ export class CreateDigitizedRecordComponent implements OnInit {
     }
   }
   back() {
-    this.routerService.navigate(['/digitized-records'])
+    window.history.back();
+
+    // this.routerService.navigate(['/digitized-records'])
   }
   onChangeDepartment(e) {
     // console.log(e)
@@ -100,7 +102,9 @@ export class CreateDigitizedRecordComponent implements OnInit {
 
 
   cancel() {
-    this.routerService.navigate(['/digitized-records'])
+    window.history.back();
+    
+    // this.routerService.navigate(['/digitized-records'])
 
   }
 
@@ -167,7 +171,9 @@ export class CreateDigitizedRecordComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(result.message);
-          this.routerService.navigate(['/digitized-records'])
+          window.history.back();
+
+          // this.routerService.navigate(['/digitized-records'])
 
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

@@ -18,14 +18,14 @@ import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.compo
   styleUrls: ['./digitized-records.component.scss']
 })
 export class DigitizedRecordsComponent implements OnInit {
-  type:string;
+  type: string;
   department: department[] = [];
   totalDocs: number = 0;
   page: number = 1;
   pageSize: number = 10;
   searchKey: string = "";
   departmentID: string = '';
-  queryParam:string;
+  queryParam: string;
   sort: string = "asc";
   sortBy: string = "id";
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -36,7 +36,9 @@ export class DigitizedRecordsComponent implements OnInit {
   @ViewChild(EditDigitizedRecordsComponent) modalEdit: EditDigitizedRecordsComponent;
   @ViewChild(ConfirmModalComponent) confirmModal: ConfirmModalComponent;
 
-  listData: DataOld[]=[];
+  listData: DataOld[] = [];
+  dataTableFilter: DataOld[] = [];
+  dataTable: DataOld[] = [];
   constructor(
     public authService: AuthService,
     public toast: ToastrService,
@@ -44,30 +46,33 @@ export class DigitizedRecordsComponent implements OnInit {
     public translate: TranslateService,
     public routerService: Router,
     public activatedRoute: ActivatedRoute,
-    public BasicService:BasicService
+    public BasicService: BasicService
   ) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
       this.searchKey = data.searchKey ? data.searchKey : "";
       this.sort = data.sortOrder ? data.sortOrder : "asc";
       this.sortBy = data.sortBy ? data.sortBy : "id";
-      this.departmentID =data.departmentCode ? data.departmentCode : '';
+      this.departmentID = data.departmentCode ? data.departmentCode : '';
+      this.service.sharedepartmentCode(this.departmentID);
     })
-   }
+  }
 
   ngOnInit(): void {
     this.getListDepartment();
-    this.loadData();
+    // this.loadData();
+    this.loadDataNotPag();
+
   }
-  changePage($event) {
-    this.page = $event as number;
-    // this.changeIndex();
-    this.loadData();
-  }
+  // changePage($event) {
+  //   this.page = $event as number;
+  //   // this.changeIndex();
+  //   // this.loadData();
+  // }
   search($event) {
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData();
+    // this.loadData();
   }
   getListDepartment() {
     try {
@@ -97,11 +102,16 @@ export class DigitizedRecordsComponent implements OnInit {
   }
   onChangeDepartment(e) {
     this.departmentID = e.data.code;
-    this.loadData();
+    // this.loadData();
+    this.loadDataNotPag();
+    this.service.sharedepartmentCode(this.departmentID)
   }
   // viewDetail(row) {
   //   this.routerService.navigate(['/digitized-records', row.id])
   // }
+
+  //
+
   loadData() {
     try {
       this.service.getData(this.page, this.sortBy, this.sort, this.searchKey, this.departmentID).subscribe(rs => {
@@ -109,9 +119,9 @@ export class DigitizedRecordsComponent implements OnInit {
         if (result.code == 0) {
           let data = result.data as ListPagingModel;
           this.changeUrl();
-          if (data.content) { 
+          if (data.content) {
             console.log(data.content)
-            this.listData = data.content as DataOld[]; 
+            this.listData = data.content as DataOld[];
           }
           this.totalDocs = data.totalElements;
         } else {
@@ -128,6 +138,70 @@ export class DigitizedRecordsComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+
+  loadDataNotPag() {
+    if (this.departmentID == '') return;
+    try {
+      this.service.getDataNotPag(this.departmentID).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let data = result.data;
+          // console.log(data)
+          // this.service.shareCompany(data)
+
+          // const grouped = this.groupBy(data, pet => pet.businessCode);
+          // console.log(grouped)
+          this.checkData(data);
+          this.changeUrl();
+          // this.totalDocs = data.totalElements;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") {
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  // groupBy(list, keyGetter) {
+  //   const map = new Map();
+  //   list.forEach((item) => {
+  //     const key = keyGetter(item);
+  //     const collection = map.get(key);
+  //     if (!collection) {
+  //       map.set(key, [item]);
+  //     } else {
+  //       collection.push(item);
+  //     }
+  //   });
+  //   return map;
+  // }
+  checkData(data) {
+    let dataFilter = data.filter(res => {
+      if (res.businessCode && res.businessName) {
+        return res
+      }
+    })
+    // console.log(dataFilter)
+    this.listData = dataFilter;
+    this.totalDocs = this.listData.length;
+    this.dataTableFilter = dataFilter;
+    this.changePage()
+  }
+
+  changePage() {
+    // debugger
+    this.totalDocs = this.listData.length;
+    this.dataTable = this.dataTableFilter.map((row, i) => ({ id: i + 1, ...row }))
+      .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
+  }
+
+
   changeUrl() {
     let currentUrl = window.location.pathname;
     let data = [{
@@ -147,18 +221,18 @@ export class DigitizedRecordsComponent implements OnInit {
       value: this.departmentID
     }] as ChangeURLModel[];
     this.BasicService.replaceUrlParams(currentUrl, data);
-    
+
   }
   viewFile(row) {
     this.modal.open(row);
   }
-  edit(row){
-    this.routerService.navigate(['/digitized-records', row.id])
+  edit(row) {
+    this.routerService.navigate(['/digitized-records/edit', row.id])
   }
-  delete(row){
+  delete(row) {
     this.confirmModal.open(row.id)
   }
-  deleteData(id){
+  deleteData(id) {
     try {
       this.service.delete(id).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -180,8 +254,15 @@ export class DigitizedRecordsComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  create(){
+  create() {
     this.routerService.navigate(['/digitized-records/create'])
+
+  }
+
+  selectCompany(row) {
+    // let company = this.listData.filter(res => res.businessCode === row.businessCode)
+    this.service.shareBusinessCode(row.businessCode)
+    this.routerService.navigate(['/digitized-records/detail', row.id])
 
   }
 }
