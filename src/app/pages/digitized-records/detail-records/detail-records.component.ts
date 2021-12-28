@@ -51,9 +51,9 @@ export class DetailRecordsComponent implements OnInit {
     this.router.params.subscribe(data => {
       this.id = data.id;
     })
-    // this.activatedRoute.queryParams.subscribe(data => {
-    //   this.departmentID = data.departmentCode ? data.departmentCode : "";
-    // })
+    this.activatedRoute.queryParams.subscribe(data => {
+      this.departmentID = data.departmentCode ? data.departmentCode : "";
+    })
   }
 
   ngOnInit(): void {
@@ -148,20 +148,49 @@ export class DetailRecordsComponent implements OnInit {
   // }
   loadDataTable() {
     // debugger
-    this.listData = this.companyDoc.filter(res2 => res2.businessCode === this.businessCode);;
+    this.listData = this.companyDoc.filter(res2 => res2.businessCode === this.businessCode);
+    this.listData = this.listData.filter(item => !item.businessName)
+
     this.totalDocs = this.listData.length;
     this.dataTableFilter = this.listData;
+
     this.changePage()
   }
   changePage() {
     // debugger
-    this.totalDocs = this.listData.length;
+    this.totalDocs = this.dataTableFilter.length;
     this.dataTable = this.dataTableFilter.map((row, i) => ({ id: i + 1, ...row }))
       .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
   }
   search($event) {
+    let a = $event;
+    let sear = a.trim().toLowerCase();
+    let objectKey = ['businessCode','code','docType','fileName','issuedAgency','name']
+    if (a == '') {
+      this.dataTableFilter = this.listData;
+    }
+    else {
+      let filterData = this.listData.filter(x => {
+        let row = x;
+        
+        for (let key of objectKey) {
+          let cell = row[key];
+          if (cell != null) {
+            let cell = row[key].toString().toLowerCase()
+            if (cell.includes(sear)) {
+              return row
+            }
+          }
+        }
+      });
+      this.dataTableFilter = filterData;
+      // console.log(this.dataTableFilter)
+    }
     this.page = 1;
-    this.searchKey = $event.search_string;
+    this.changePage();
+
+    // this.searchKey = $event.search_string;
+    // console.log(this.searchKey)
     // this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
   }
 

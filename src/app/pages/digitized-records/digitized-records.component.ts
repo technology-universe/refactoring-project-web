@@ -70,8 +70,35 @@ export class DigitizedRecordsComponent implements OnInit {
   //   // this.loadData();
   // }
   search($event) {
+    let a = $event;
+    console.log(a)
+    let sear = a.trim().toLowerCase();
+    let objectKey = ['businessCode','businessName']
+    if (a == '') {
+      this.dataTableFilter = this.listData;
+    }
+    else {
+      let filterData = this.listData.filter(x => {
+        let row = x;
+        
+        for (let key of objectKey) {
+          let cell = row[key];
+          if (cell != null) {
+            let cell = row[key].toString().toLowerCase()
+            if (cell.includes(sear)) {
+              return row
+            }
+          }
+        }
+      });
+      this.dataTableFilter = filterData;
+      // console.log(this.dataTableFilter)
+    }
     this.page = 1;
-    this.searchKey = $event.search_string;
+    this.changePage();
+
+    // this.page = 1;
+    // this.searchKey = $event.search_string;
     // this.loadData();
   }
   getListDepartment() {
@@ -196,7 +223,7 @@ export class DigitizedRecordsComponent implements OnInit {
 
   changePage() {
     // debugger
-    this.totalDocs = this.listData.length;
+    this.totalDocs = this.dataTableFilter.length;
     this.dataTable = this.dataTableFilter.map((row, i) => ({ id: i + 1, ...row }))
       .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
   }
