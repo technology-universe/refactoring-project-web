@@ -11,7 +11,7 @@
             <div class="spinner-border spiner text-primary"></div>
         </div>
         <ng-container *ngIf="srcUrl; else elseTemplate">
-            <ngx-doc-viewer [url]="srcUrl" viewer="google" style="width:100%;height:50vh;" (loaded)="contentLoaded()">
+            <ngx-doc-viewer [url]="srcUrl" viewer="google" style="width:100%;height:65vh;" (loaded)="contentLoaded()">
             </ngx-doc-viewer>
         </ng-container>
         <ng-template #elseTemplate>
