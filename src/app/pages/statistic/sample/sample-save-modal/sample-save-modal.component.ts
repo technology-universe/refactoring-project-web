@@ -145,7 +145,6 @@ export class SampleSaveModalComponent implements OnInit {
   download() {
     // try {
     //   this.reported.getFile(this.srcUrl).subscribe(res => {
-    //     debugger
     //     var file = new File([res], this.fileName, { type: res.type });
     //     const url = window.URL.createObjectURL(file);
     //     var link = document.createElement('a');

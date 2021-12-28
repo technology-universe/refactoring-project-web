@@ -43,8 +43,8 @@ export class EditDigitizedRecordsComponent implements OnInit {
   selectboxTitle: string = "search-widget-selectbox_title-department";
   @ViewChild(ModalChangeUrlComponent) modal: ModalChangeUrlComponent;
 
-  listData: any;
-  objectData: any;
+  // listData: DataOld[]=[];
+  // objectData: any;
   constructor(
     public authService: AuthService,
     public toast: ToastrService,

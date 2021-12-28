@@ -147,7 +147,6 @@ export class DetailRecordsComponent implements OnInit {
   //   // this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
   // }
   loadDataTable() {
-    // debugger
     this.listData = this.companyDoc.filter(res2 => res2.businessCode === this.businessCode);
     this.listData = this.listData.filter(item => !item.businessName)
 
@@ -157,7 +156,6 @@ export class DetailRecordsComponent implements OnInit {
     this.changePage()
   }
   changePage() {
-    // debugger
     this.totalDocs = this.dataTableFilter.length;
     this.dataTable = this.dataTableFilter.map((row, i) => ({ id: i + 1, ...row }))
       .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
@@ -165,7 +163,7 @@ export class DetailRecordsComponent implements OnInit {
   search($event) {
     let a = $event;
     let sear = a.trim().toLowerCase();
-    let objectKey = ['businessCode','code','docType','fileName','issuedAgency','name']
+    let objectKey = ['businessCode','code','docType','fileName','issuedAgency','name','expiredDate','issuedDate','textNumber']
     if (a == '') {
       this.dataTableFilter = this.listData;
     }
@@ -184,7 +182,7 @@ export class DetailRecordsComponent implements OnInit {
         }
       });
       this.dataTableFilter = filterData;
-      // console.log(this.dataTableFilter)
+      console.log(this.dataTableFilter)
     }
     this.page = 1;
     this.changePage();

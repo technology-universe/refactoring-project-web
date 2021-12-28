@@ -30,7 +30,7 @@ export class DigitizedRecordsComponent implements OnInit {
   sort: string = "asc";
   sortBy: string = "id";
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
-  selectboxTitle: string = "search-widget-selectbox_title-department";
+  // selectboxTitle: string = "search-widget-selectbox_title-department";
   title: string = "global_delete_title";
   subTitle: string = "global_delete_subtitle";
   @ViewChild(ViewRecordComponent) modal: ViewRecordComponent;
@@ -54,7 +54,7 @@ export class DigitizedRecordsComponent implements OnInit {
       // this.searchKey = data.searchKey ? data.searchKey : "";
       // this.sort = data.sortOrder ? data.sortOrder : "asc";
       // this.sortBy = data.sortBy ? data.sortBy : "id";
-      this.departmentID = data.departmentCode ? data.departmentCode : '';
+      this.departmentID = data.departmentCode ? data.departmentCode : 'QLCN';
       this.service.sharedepartmentCode(this.departmentID);
       // this.departmentSelect =this.departmentID;
     })
@@ -131,7 +131,6 @@ export class DigitizedRecordsComponent implements OnInit {
     }
   }
   onChangeDepartment(e) {
-    // debugger
     this.departmentID = e.target.value;
     // this.loadData();
     this.loadDataNotPag();
@@ -140,8 +139,6 @@ export class DigitizedRecordsComponent implements OnInit {
   // viewDetail(row) {
   //   this.routerService.navigate(['/digitized-records', row.id])
   // }
-
-  //
 
   loadData() {
     try {
@@ -226,7 +223,6 @@ export class DigitizedRecordsComponent implements OnInit {
   }
 
   changePage() {
-    // debugger
     this.totalDocs = this.dataTableFilter.length;
     this.dataTable = this.dataTableFilter.map((row, i) => ({ id: i + 1, ...row }))
       .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);

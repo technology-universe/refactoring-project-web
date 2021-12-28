@@ -41,8 +41,8 @@ export class CreateDigitizedRecordComponent implements OnInit {
   modalTitle:string = 'digitized-records_upload_file';
   title:string = "digitized-records_upload_file";
   subTitle:string ="digitized-records_choice_upload_file";
-  listData: any;
-  objectData: any;
+  // listData: any;
+  // objectData: any;
 
   @ViewChild(ModalChangeUrlComponent) modal: ModalChangeUrlComponent;
   

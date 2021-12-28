@@ -129,7 +129,6 @@ export class ResultAppraisalComponent implements OnInit {
     // })
   }
   loadData(res) {
-    // debugger
     this.title = res.admstrProced.name;
     this.layerCode = res.admstrProced.objClassCodeITD;
     this.layerSubCode = res.admstrProced.objClassSubCodeITD;
@@ -237,7 +236,6 @@ export class ResultAppraisalComponent implements OnInit {
           this.listLayers = result.data as LayerListModel[];
           let layerFilter = this.listLayers.filter(item => item.code == layerCode && item.subCode == layerSubCode)
           this.layerEditor = layerFilter[0];
-          // debugger
           if (this.actType != 'LIC_NEW') {
             if (this.businessCode) {
               this.getdataObj(this.layerEditor);

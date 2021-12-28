@@ -92,7 +92,6 @@ export class GraphComponent implements OnInit {
         // console.log(nodes)
         this.nodeProc.push(nodes);
       }
-      // debugger
       this.showGraph();
 
     }
