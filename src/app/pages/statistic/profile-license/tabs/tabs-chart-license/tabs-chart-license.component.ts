@@ -143,7 +143,6 @@ export class TabsChartLicenseComponent implements OnInit {
         plugins: {
           datalabels: {
             formatter: (value, ctx) => {
-              // debugger
               let dataArr = ctx.chart.data.datasets[0].data;
               let total = this.sum(dataArr);     // sum from lodash        
               let percentage = (value * 100 / total).toFixed(2) + "%";
