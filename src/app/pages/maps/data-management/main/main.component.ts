@@ -77,7 +77,7 @@ export class MainComponent implements AfterViewInit {
   addingFeatureData: any;
   addingFeatureDistWard: any;
 
-  selectedLayerToUpdate: LayerEditorModel;
+  selectedLayerToUpdate: LayerListModel;
 
   selectedLayerToSearchSpatial: LayerListModel;
   selectedFeatureLayerToSearchSpatial: FeatureLayer;
@@ -310,7 +310,7 @@ export class MainComponent implements AfterViewInit {
           if (data) {
             this.clickData = data;
             this.clickLayerName = layer.name;
-            this.openPopupData(this.clickLayerName, layer.code, layer.subCode, this.clickData)
+            this.openPopupDataAndHighlight(this.clickLayerName, layer.code, layer.subCode, this.clickData)
           }
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -437,9 +437,12 @@ export class MainComponent implements AfterViewInit {
   }
 
   zoomToFeature($event){
-    if ($event.shape) {
-      let shape = $event.shape.value as ShapeModel;
-      this.getClickData({Id: $event.id.value})
+    let data = $event.data;
+    let layer = $event.layer as LayerListModel;
+    this.getFeatureDataOfLayer(data.id.value, layer);
+    if (data.shape) {
+      let shape = data.shape.value as ShapeModel;
+      // this.getClickData({Id: $event.id.value})
       if (shape.type === "Point"){
         this.mapService.zoomToPoint(shape, 17);
       } else if (shape.type === "Polygon") {
@@ -541,7 +544,7 @@ export class MainComponent implements AfterViewInit {
   }
   
   openPopupUpdateFeature($event){
-    this.selectedLayerToUpdate = $event.layer as LayerEditorModel;
+    this.selectedLayerToUpdate = $event.layer as LayerListModel;
     let data = $event.data;
     let size = $event.size; 
     this._popupEditor.open(this.selectedLayerToUpdate, size, data);
@@ -557,7 +560,7 @@ export class MainComponent implements AfterViewInit {
   }
 
   onSavePopupUpdate($event){
-    this.updateFeature(this.selectedLayerToUpdate.code, this.selectedLayerToUpdate.subCode, $event.id, $event.data)
+    this.updateFeature(this.selectedLayerToUpdate, $event.id, $event.data)
   }
 
   addFeature(data: object){
@@ -596,10 +599,11 @@ export class MainComponent implements AfterViewInit {
     }
   }
 
-  updateFeature(layerCode:string, layerSubCode: string, featureId: string, data: object){
+  updateFeature(layer: LayerListModel, featureId: string, data: object){
     let obj = this.dataProcessingForActionObj(data) as any;
+    console.log(obj)
     try {
-      this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
+      this.mapService.updateFeatureToLayer(layer.code, layer.subCode, featureId, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           // this.mapService.removeDragGraphic();
@@ -608,10 +612,10 @@ export class MainComponent implements AfterViewInit {
           //refresh popup and load layer
           if (obj.shape){
             this.mapImageLayers.refresh();
-            this.getClickData({Id: featureId});
+            this.getFeatureDataOfLayer(featureId, layer);
           } else {
             this.mapImageLayers.refresh();
-            this.getClickData({Id: featureId})
+            this.getFeatureDataOfLayer(featureId, layer);
             this._popupEditor.closeAndRemoveGraphic();
           }
         } else {

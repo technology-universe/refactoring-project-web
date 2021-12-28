@@ -14,6 +14,7 @@ export class SelecboxMultiChoiceComponent implements OnInit {
   @Input() searchId: string;
   @Input() currentValue: any;
   @Input() title: string;
+  @Input() disabled: boolean;
   @Output() onSelect = new EventEmitter<any>();
 
   scrollbarConfig: PerfectScrollbarConfigInterface =  {};
@@ -28,6 +29,7 @@ export class SelecboxMultiChoiceComponent implements OnInit {
 
   ngOnInit(): void {
     if (!this.title) this.title = "global_selectbox-multichoice-title";
+    if (typeof this.disabled != "boolean") this.disabled = false;
     this.returnData = this.currentValue ? this.currentValue : [];
   }
 

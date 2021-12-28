@@ -236,6 +236,7 @@ export class LayerFormDetailComponent implements OnInit {
   close() {
     this.isHidden = true;
     this.listDataShow = [];
+    this.listHeader = [];
     this.onClose.emit();
     // this.onClose.emit({
     //   formCall: this.formCall,
@@ -331,6 +332,7 @@ export class LayerFormDetailComponent implements OnInit {
   getLayerFields(layerCode, layerSubCode) {
     this.listDataShow = [];
     this.layerFields = [];
+    this.listHeader = [];
     try {
       this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;

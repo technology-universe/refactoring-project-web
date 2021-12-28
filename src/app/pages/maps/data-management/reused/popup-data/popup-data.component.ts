@@ -385,15 +385,9 @@ export class PopupDataComponent implements OnInit {
   }
 
   updateFeature(){
-    let layer = {
-      name: this._title,
-      code: this._layerCode,
-      subCode: this._layerSubCode
-    } as LayerEditorModel;
     this._popupExtend.close();
-    
     this.onUpdateFeature.emit({
-      layer: layer,
+      layer: this.currentLayer,
       data: this._data,
       size: this._popupSize
     });

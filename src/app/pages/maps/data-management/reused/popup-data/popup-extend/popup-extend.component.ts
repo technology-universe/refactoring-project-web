@@ -53,7 +53,7 @@ export class PopupExtendComponent implements OnInit {
   openByUrl(title:string, tableCode: string, layerCode: string) {
     this.page = 1;
     this.title = title;
-    this.mapService.getLinkTableByCode(tableCode, layerCode).subscribe(rs => {
+    this.mapService.getLinkTableByCode(tableCode, layerCode, "").subscribe(rs => {
       let result = rs as ApiReturnModel;
       this.showingData = result.data;
       if (this.showingData[0]) {
