@@ -18,16 +18,30 @@
                     <label for="deparmant" class="col-form-p col-lg-3 col-md-3 font-weight-bold ">{{'deparmant'|
                         translate}}
                         :</label>
-                    <selectbox-w-search class="col-lg-8 col-md-8 boxwidth" [searchId]="'searchWidgetAttributesId'"
+
+                        <select class="col-lg-8 col-md-8 boxwidth" (change)="onChangeDepartment($event)" [(ngModel)]="departmentID">
+                            <option *ngFor="let item of department" value="{{item.code}}">{{item.name}}</option>
+                        </select>
+
+                    <!-- <selectbox-w-search class="col-lg-8 col-md-8 boxwidth" [searchId]="'searchWidgetAttributesId'"
                         [data]="department" [title]="selectboxTitle" (onSelect)="onChangeDepartment($event)">
-                    </selectbox-w-search>
+                    </selectbox-w-search> -->
                 </div>
                 <!-- mr-2 ml-auto col-lg-3 col-md-3 lbdep -->
                 <div class="row">
-                    <form class="app-search ">
+                    <div class=" p-0 mr-2 ml-auto">
+                        <div class="search">
+                            <div class="iconsearch">
+                                <div class=""><i class="mdi mdi-magnify"></i></div>
+                            </div>
+                            <input class="searchInput" type="text" name="search" [(ngModel)]="searchKey" autocomplete="off"
+                                placeholder="Tìm kiếm..." (ngModelChange)="search($event)" >
+                        </div>
+                    </div>
+                    <!-- <form class="app-search ">
                         <searchbox [id]='"searchPermissionId"' [value]="searchKey" (onSearch)="search($event)">
                         </searchbox>
-                    </form>
+                    </form> -->
                     <button class="btn btn-primary ml-2" (click)="create()"><i class="mdi mdi-plus"></i>
                         {{"global_create" | translate}}</button>
                 </div>

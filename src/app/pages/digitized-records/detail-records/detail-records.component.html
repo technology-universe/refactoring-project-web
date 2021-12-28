@@ -18,10 +18,20 @@
     <div class="card full-height">
         <div class="card-body">
             <div class="row">
-                <form class="app-search mr-2 ml-auto col-lg-3 lbdep">
+                <div class=" p-0 mr-2 ml-auto col-lg-3 lbdep">
+                    <div class="search">
+                        <div class="iconsearch">
+                            <div class=""><i class="mdi mdi-magnify"></i></div>
+                        </div>
+                        <input class="searchInput" type="text" name="search" [(ngModel)]="searchKey" autocomplete="off"
+                            placeholder="Tìm kiếm..." (ngModelChange)="search($event)" >
+                    </div>
+                </div>
+                <!-- check -->
+                <!-- <form class="app-search mr-2 ml-auto col-lg-3 lbdep">
                     <searchbox [id]='"searchPermissionId"' [value]="searchKey" (onSearch)="search($event)">
                     </searchbox>
-                </form>
+                </form> -->
             </div>
             <div class="row mt-4">
                 <div class="col-12">
@@ -33,7 +43,7 @@
                                         <th class="text-center">{{'digitized-records-id' | translate}}</th>
                                         <th class="text-center">{{'digitized-records-deparment' | translate}}</th>
                                         <th class="text-center">{{'digitized-records-business-code' | translate}}</th>
-                                        <th class="text-center">{{'digitized-records-business-name' | translate}}</th>
+                                        <!-- <th class="text-center">{{'digitized-records-business-name' | translate}}</th> -->
                                         <th class="text-center">{{'digitized-records-file-attach' | translate}}</th>
                                         <th class="text-center">{{'digitized-records-name' | translate}}</th>
                                         <th class="text-center">{{'digitized-records-type' | translate}}</th>
@@ -66,11 +76,11 @@
                                             <p *ngIf="!row?.businessCode" class="not-found-content mb-1">
                                                 <i>{{'global_no-infor' | translate}}</i></p>
                                         </td>
-                                        <td class="pl-3 text-center">
+                                        <!-- <td class="pl-3 text-center">
                                             <p *ngIf="row?.businessName" class="mb-1">{{row?.businessName}}</p>
                                             <p *ngIf="!row?.businessName" class="not-found-content mb-1">
                                                 <i>{{'global_no-infor' | translate}}</i></p>
-                                        </td>
+                                        </td> -->
                                         <td class="pl-3 text-center">
                                             <p *ngIf="row?.fileName" class="mb-1">{{row?.fileName}}</p>
                                             <p *ngIf="!row?.fileName" class="not-found-content mb-1">

@@ -16,7 +16,8 @@ import { DetailRecordsComponent } from './detail-records/detail-records.componen
 
 
 @NgModule({
-  declarations: [DigitizedRecordsComponent, 
+  declarations: [
+    DigitizedRecordsComponent, 
     DetailRecordsComponent, 
     ViewRecordComponent, 
     EditDigitizedRecordsComponent, 
