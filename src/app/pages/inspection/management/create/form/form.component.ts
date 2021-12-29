@@ -339,8 +339,7 @@ export class FormComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("extended-management-action_create_success"));
-          if (this._iscreateByCode) this.basicService.backToPreviousPage(`data-management/extended/${this.selectionExtendedLayer.code}/detail/${data["Code"]}`);
-          else if (this._isCreateExtened) this.basicService.backToPreviousPage(`data-management/extended/${this.selectionExtendedLayer.code}`);
+          this.back();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -359,6 +358,7 @@ export class FormComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("extended-management-action_success"));
+          this.back();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -372,10 +372,7 @@ export class FormComponent implements OnInit {
   }
 
   back() {
-    if (this._iscreateByCode) this.router.navigate([`data-management/extended/${this.selectionExtendedLayer.code}/detail`, this.baseEntData.code]);
-    else if (this._isCreateExtened) this.router.navigate([`data-management/extended/${this.selectionExtendedLayer.code}`]);
-    else this.router.navigate([`data-management/extended/${this.selectionExtendedLayer.code}/detail`, this.baseEntData.code],
-      { queryParams: { id: this._data.id } });
+    this.basicService.backToPreviousPage("inspection/management");
   }
 
   checkFirstInputKey(key: string){

@@ -5,12 +5,24 @@ import { CacheAll } from '@app/core/lib/cache';
 import { environment } from '@env/environment';
 import { TranslateService } from '@ngx-translate/core';
 import { Constant as ContantDepartment } from '@app/core/constant/api-main/Constant';
+import { BehaviorSubject } from 'rxjs';
+import { componentFactoryName } from '@angular/compiler';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ServiceDigitizedRecordsService {
   token: string;
+
+  private departmentCode = new BehaviorSubject<any>('');
+  departmentCodeOs = this.departmentCode.asObservable();
+
+  private businessCode = new BehaviorSubject<any>('');
+  businessCodeOs = this.businessCode.asObservable();
+
+  private data = new BehaviorSubject<any>('');
+  dataOs = this.data.asObservable();
+
   constructor(private http: HttpClient,
     public translate: TranslateService
   ) {
@@ -19,6 +31,16 @@ export class ServiceDigitizedRecordsService {
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
   reportAPI = environment.REPORT_API_URL;
+
+  sharedepartmentCode(data){
+    this.departmentCode.next(data);
+  }
+  shareBusinessCode(data){
+    this.businessCode.next(data);
+  }
+  shareData(data){
+    this.data.next(data);
+  }
 
   getListDepartment(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
 
@@ -35,6 +57,13 @@ export class ServiceDigitizedRecordsService {
       .replace("{sortBy}", sortBy)
       .replace("{sort}", sortOrder)
       .replace("{searchKey}", searchKey)
+      .replace("{departmentCode}", encodeURIComponent(departmentCode))
+
+    return this.http.get(url);
+  }
+  getDataNotPag(departmentCode) {
+
+    let url = this.mainApiUrl.concat(ContantDepartment.GET_LIST_DOC_FILE_OLD_NOT_PAG)
       .replace("{departmentCode}", encodeURIComponent(departmentCode))
 
     return this.http.get(url);
