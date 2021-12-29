@@ -39,8 +39,8 @@ export class MainComponent implements OnInit {
   _permissionCreateType: PermissionType = PermissionType.create;
 
   constructor(public authService: AuthService, private router: Router, private unitService: UnitService, public toast: ToastrService,
-     private routerService: Router, public translate: TranslateService, private hideCateSvc: HideCategoryService,
-     private userPermService: UserPermissionService) { }
+    private routerService: Router, public translate: TranslateService, private hideCateSvc: HideCategoryService,
+    private userPermService: UserPermissionService) { }
 
   ngOnInit(): void {
     this.searchData(this.sortBy, this.sortOrder, this.searchKey);
@@ -69,13 +69,14 @@ export class MainComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
     }
   }
-  
+
   searchData(sortBy: string, sortOrder: string, searchKey: string) {
     try {
       this.unitService.getListShow(this.unitService.userId, sortBy, sortOrder, searchKey).subscribe(rs => {
@@ -87,7 +88,8 @@ export class MainComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -97,7 +99,7 @@ export class MainComponent implements OnInit {
   search($event) {
     this.page = 1
     this.searchKey = $event['search_string']
-    
+
     this.searchData(this.sortBy, this.sortOrder, this.searchKey)
   }
 
@@ -109,34 +111,35 @@ export class MainComponent implements OnInit {
     this.routerService.navigate(['category/industry-and-trade/9/update', id], { queryParams: {} });
   }
 
-  delete(id: string){
+  delete(id: string) {
     this.title = "category-unit-confirmdelete_title";
     this.subTitle = "category-unit-confirmdelete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }
 
-  submit($event){
+  submit($event) {
     try {
       this.unitService.delete($event).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-              this.toast.success(this.translate.instant("delete-success"));
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("delete-success"));
 
-              this.searchData(this.sortBy, this.sortOrder, this.searchKey)
-          } else {
-              if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
+          this.searchData(this.sortBy, this.sortOrder, this.searchKey)
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
       }, error => {
-          this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
-  } catch (error) {
+    } catch (error) {
       this.toast.error(error.statusText);
+    }
+
+    this.deleteModal.close();
   }
 
-  this.deleteModal.close();
-  }
-  
   hide() {
     this.routerService.navigate(['category/industry-and-trade/9/hide'], { queryParams: {} });
   }
