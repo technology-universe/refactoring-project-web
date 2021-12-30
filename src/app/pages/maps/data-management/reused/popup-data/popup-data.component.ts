@@ -57,6 +57,7 @@ export class PopupDataComponent implements OnInit {
   _basicInforData: object = {};
   _detailInforData: object = {};
   _currentLayerFields: LayerFieldsModel[] = [];
+  _currentPopupInfoCode: string = "";
   
   _isShowBasicInfor: boolean = true;
   _isShowDetailInfor: boolean = true;
@@ -147,6 +148,7 @@ export class PopupDataComponent implements OnInit {
     this.isHiddenPopup = false;
     this._isMinimizePopup = false;
     this._currentLayerFields = [];
+    this._currentPopupInfoCode = "";
 
     this._title = "" + title;
     this._data = data;
@@ -176,8 +178,14 @@ export class PopupDataComponent implements OnInit {
     this.onClose.emit();
   }
   
-  openInfoModal(title: string, data: any){
-    this._popupExtend.open(title, this._popupSize, data);
+  openInfoModal(key: string, title: string, data: any){
+    if (this._currentPopupInfoCode != key) {
+      this._currentPopupInfoCode = key;
+      this._popupExtend.open(title, this._popupSize, data);
+    } else {
+      this._currentPopupInfoCode = "";
+      this._popupExtend.close();
+    }
   }
 
   toggleBasicInfor(){
@@ -377,15 +385,9 @@ export class PopupDataComponent implements OnInit {
   }
 
   updateFeature(){
-    let layer = {
-      name: this._title,
-      code: this._layerCode,
-      subCode: this._layerSubCode
-    } as LayerEditorModel;
     this._popupExtend.close();
-    
     this.onUpdateFeature.emit({
-      layer: layer,
+      layer: this.currentLayer,
       data: this._data,
       size: this._popupSize
     });

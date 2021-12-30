@@ -211,7 +211,7 @@ export class PopupEditorComponent implements OnInit {
   renderAppliedFields(objFields: LayerFieldsModel[]) {
     let applyFields = [];
     for (let field of objFields) {
-      if (field.required != 1 && field.required != 3) applyFields.push(field.code);
+      if (field.required != 1 && field.required != 3 && field.code != "Ward" && field.code != "District") applyFields.push(field.code);
     }
     return applyFields;
   }

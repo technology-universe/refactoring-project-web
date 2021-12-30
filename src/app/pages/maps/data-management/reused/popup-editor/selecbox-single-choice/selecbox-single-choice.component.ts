@@ -12,6 +12,7 @@ export class SelecboxSingleChoiceComponent implements OnInit {
   @Input() title: string;
   @Input() apiUrl: string;
   @Input() currentValue: string;
+  @Input() disabled: boolean;
   @Output() onSelect = new EventEmitter<any>();
 
   dropdownData: any = [];
@@ -20,6 +21,7 @@ export class SelecboxSingleChoiceComponent implements OnInit {
 
   ngOnInit(): void {
     if (!this.title) this.title = "global_selectbox-title";
+    if (typeof this.disabled != "boolean") this.disabled = false;
     if (!this.currentValue) this.currentValue = "";
     this.loadData();
   }

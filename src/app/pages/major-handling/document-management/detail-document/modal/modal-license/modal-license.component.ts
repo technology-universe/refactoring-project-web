@@ -107,9 +107,13 @@ export class ModalLicenseComponent implements OnInit {
     });
     this.modalReference.result.then((result) => {
       this.isDisabledSubmitImport = true;
+      this.deleteTempFile();
+
       this.closeResult = `Closed with: ${result}`;
     }, (reason) => {
       this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
+      this.deleteTempFile();
+
     });
   }
 

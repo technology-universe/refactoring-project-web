@@ -144,12 +144,26 @@ export class ReportService {
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_LIST_SAMPLE);
         return this.http.get(url);
     }
-
+    // getFile(path) {
+    //     return this.http.get(path);
+    // }
     getReportSample(data) {
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_SAMPLE_REPORT);
-        return this.http.post(url, data, { responseType: 'blob' });
+        return this.http.post(url, data);
     }
+    viewReport(path: string) {
+        let encodePath = encodeURIComponent(path);
+        const url = this.reportAPI.concat(ConstantReport.REPORT_SAMPLE_VIEW_FILE)
+            .replace("{path}", encodePath);
+        return url;
+    }
+    deleteReport(path: string){
+        let encodePath = encodeURIComponent(path);
 
+        const url = this.reportAPI.concat(ConstantReport.REPORT_DELETE_SAMPLE_VIEW_FILE)
+                                  .replace("{path}", encodePath);
+        return this.http.delete(url);
+      }
     getSampleByID(id) {
         let urlExample = this.reportAPI.concat(ConstantReport.STATISTIC_GET_SAMPLE_ID).replace("{path}", id);
 
@@ -344,13 +358,12 @@ export class ReportService {
     }
     checkDataCallApiRecord(data) {
         var url = "";
-        // debugger
         // && data.wardCode != 'all'
-        if (data.wardCode != null ) {
+        if (data.wardCode != null) {
             url = `wardCode=${data.wardCode}`;
         }
         // && data.districtCode != 'all'
-        if (data.districtCode != null ) {
+        if (data.districtCode != null) {
             url = url + `&districtCode=${data.districtCode}`;
         }
 
@@ -423,18 +436,18 @@ export class ReportService {
         return url
     }
     //#region Sample
-    getSampleDetail(id: string){
+    getSampleDetail(id: string) {
         const url = this.reportAPI.concat(ConstantReport.SAMPLE_REPORT_GET_DETAIL)
-                                    .replace("{id}", id);
-      
+            .replace("{id}", id);
+
         return this.http.get(url);
     }
 
-    returnSampleReportUrl(path: string){
+    returnSampleReportUrl(path: string) {
         let encodePath = encodeURIComponent(path);
         const url = this.reportAPI.concat(ConstantReport.SAMPLE_REPORT_VIEW_FILE)
-                                  .replace("{path}", encodePath);
+            .replace("{path}", encodePath);
         return url;
-      }
+    }
     //#endregion
 }

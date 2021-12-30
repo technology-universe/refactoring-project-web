@@ -8,6 +8,7 @@ import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angu
 export class SelectboxComponent implements OnInit {
   @Input() data: any;
   @Input() title: string;
+  @Input() selectedId: string;
   @Output() onSelect = new EventEmitter<any>();
 
   constructor() { }

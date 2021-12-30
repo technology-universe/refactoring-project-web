@@ -41,8 +41,8 @@ export class SelectboxMultiChoiceComponent implements OnInit {
       this.returnData.push(data)
     } else {
       this.returnData = this.returnData.filter(i => i.code != data.code);
-      this.currentValue = this.returnData
     }
+    this.currentValue = this.returnData
     this.onSelect.emit(this.returnData);
   }
 

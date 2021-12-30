@@ -16,21 +16,27 @@ export class LayerListService {
   mainApiUrl = environment.MAIN_API_URL;
   token: string;
   sampleLayerField: LayerFieldsModel = {
-    allowShare: 0, ​​
-    ​​​code: "",
+    allowShare: 0,
+    code: "",
     createdAt: "",
-    dataType: "",​​
-    id: "",​​
-    name: "", ​​
-    nameEn: "",  ​​
-    objClassCode: "",  ​​
+    dataType: "",
+    id: "",
+    name: "",
+    nameEn: "",
+    objClassCode: "",
     objClassSubCode: "",
     apiURL: "",
     componentUI: "",
     seqNum: 0,
     required: 0,
     parentCode: "",
-    parentCondition: ""
+    parentCondition: "",
+    preventEdit: 0,
+    minSize: 0,
+    maxSize: 0,
+    minValue: "",
+    maxValue: "",
+    validateRegex: ""
   }
 
   constructor(private http: HttpClient) { 

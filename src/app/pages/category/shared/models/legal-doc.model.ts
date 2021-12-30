@@ -16,11 +16,11 @@ export class LegalDocModel {
     admstrProcedSector: AdmstrProcedSectorModel
     note: string
     scope: ObjTypeModel
-    // kindMission: ObjTypeModel
     docFormType: ObjTypeModel
     admstrProceds: AdmstrProcedModel[]
     admstrProcedSectors: AdmstrProcedSectorModel[]
     kindMissions: ObjTypeModel[]
+    replaceDoc: string
 }
 
 export class PromulgateAgencyModel {

@@ -1,32 +1,32 @@
 import { ShapeModel } from "./global.model";
 
 export class ObjClassModel {
-    ​​​code: string;
+    code: string;
     createdAt: string;
     funcModuleCode: string;
-    hasPerm: number; ​​
-    hasShape: number;  ​​
-    iconUrl: string;  ​​
-    id: string;​​
-    layerUrl: string;  ​​
-    name: string; ​​
-    nameEn: string;  ​​
-    shapeType: string;  ​​
+    hasPerm: number;
+    hasShape: number;
+    iconUrl: string;
+    id: string;
+    layerUrl: string;
+    name: string;
+    nameEn: string;
+    shapeType: string;
     subCode: string;
     extra: string;
 }
 
 export class ObjectFieldModel {
-    allowShare: number; ​​
+    allowShare: number;
     allowStatistic?: number;
     value?: any;
-    ​​​code: string;
+    code: string;
     createdAt: string;
-    dataType: string;​​
-    id: string;​​
-    name: string; ​​
-    nameEn: string;  ​​
-    objClassCode: string;  ​​
+    dataType: string;
+    id: string;
+    name: string;
+    nameEn: string;
+    objClassCode: string;
     objClassSubCode: string;
     apiURL: string;
     componentUI: string;
@@ -34,12 +34,18 @@ export class ObjectFieldModel {
     required: number;
     parentCode: string;
     parentCondition: string;
+    preventEdit: number;
+    minSize: number;
+    maxSize: number;
+    minValue: string;
+    maxValue: string;
+    validateRegex: string;
 }
 
 export class ObjTypeModel {
     id:	string;
-    createdAt: string;
-    updatedAt: string;
+    createdAt?: string;
+    updatedAt?: string;
     code: string;
     name: string;
     objClass: string;

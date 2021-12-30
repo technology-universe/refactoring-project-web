@@ -12,7 +12,7 @@
                     <thead class="table-light">
                         <tr>
                             <th class="p-0">
-                                <selectbox [data]="listFuncModules" [title]="selectboxFuncModuleTitle" (onSelect)="onSelectFuncModule($event)"></selectbox>
+                                <selectbox [selectedId]="''" [data]="listFuncModules" [title]="selectboxFuncModuleTitle" (onSelect)="onSelectFuncModule($event)"></selectbox>
                             </th>
                             <th class="w-20px pl-0 pr-0"></th>
                             <th class="w-50px">{{'global_view_min' | translate}}</th>

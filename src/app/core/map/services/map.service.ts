@@ -1375,14 +1375,15 @@ export class MapService {
       return this.http.get(url, {headers: headers});
     }
 
-    public getLinkTableByCode(tableCode: string, code: string) {
+    public getLinkTableByCode(tableCode: string, code: string, searchKey: string) {
       const headers = new HttpHeaders({
         'Content-Type': 'application/json',
         'Authorization': 'Bearer ' + this.token
       });
       const url = this.mainApiUrl.concat(LayerConstant.LINK_TABLE_GET_LIST_BY_CODE)
                                .replace("{table_code}", tableCode)
-                               .replace("{code}", code);
+                               .replace("{code}", code)
+                               .replace("{searchKey}", searchKey);
 
       return this.http.get(url, {headers: headers});
     }

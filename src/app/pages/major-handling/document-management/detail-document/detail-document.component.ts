@@ -164,7 +164,6 @@ export class DetailDocumentComponent implements OnInit {
           this.admstrProcedSectorId = this.documentDetail.admstrProced.admstrProcedSectorId;
           this.admstrProced = this.documentDetail.admstrProced;
           this.title = this.documentDetail?.code + ' - ' + this.documentDetail?.name;
-          // debugger
           // this.documentService.sharedocumentDetail(this.documentDetail);
           this.resultDoc = this.documentDetail?.result;
           this.getAdmstrProcedSectorById(this.admstrProcedSectorId);

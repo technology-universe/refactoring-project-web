@@ -80,6 +80,7 @@ export class LinkTableMngForDocComponent implements OnInit {
     this.childLayer = new LayerListModel;
     this.childFields = [];
     this.parentData = null;
+    this.searchKey = "";
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title', 
       centered: this.centerPage,
@@ -93,7 +94,7 @@ export class LinkTableMngForDocComponent implements OnInit {
     this.parentData = parentData;
     this.parentLayer = parentLayer;
     this.childData = data;
-    this.loadData(this.childData.code, this.parentData.code);
+    this.loadData(this.childData.code, this.parentData.code, this.searchKey);
     this.getCurrentObjClass(this.childData.code, this.childData.subCode);
   }
 
@@ -157,11 +158,11 @@ export class LinkTableMngForDocComponent implements OnInit {
     }
   }
 
-  loadData(childCode, parentCode) {
+  loadData(childCode, parentCode, searchKey) {
     this.isShowLoading = true;
     if (this.parentLayer.subCode) childCode = childCode + "/" + this.parentLayer.subCode;
     try {
-      this.mapService.getLinkTableByCode(childCode, parentCode).subscribe(rs => {
+      this.mapService.getLinkTableByCode(childCode, parentCode, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         this.isShowLoading = false;
         if (result.code == 0) {
@@ -213,7 +214,7 @@ export class LinkTableMngForDocComponent implements OnInit {
   search($event){
     this.page = 1;
     this.searchKey = $event.search_string;
-    //this.loadData(this.childData.code, this.parentData.code, this.searchKey);
+    this.loadData(this.childData.code, this.parentData.code, this.searchKey);
   }
 
   create() {
@@ -229,7 +230,7 @@ export class LinkTableMngForDocComponent implements OnInit {
   }
 
   onActionSuccess(){
-    this.loadData(this.childData.code, this.parentData.code);
+    this.loadData(this.childData.code, this.parentData.code, this.searchKey);
   }
 
   deleteData($event){
@@ -242,7 +243,7 @@ export class LinkTableMngForDocComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("global_delete_success"));
-          this.loadData(this.childData.code, this.parentData.code);
+          this.loadData(this.childData.code, this.parentData.code, this.searchKey);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

@@ -1,0 +1,53 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-inspection" | translate}}</a></li>
+            <li class="breadcrumb-item" aria-current="page"><a routerLink="/inspection/team">{{"sidebar-menu-inspection_team" | translate}}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{"global_detail" | translate}}</li>
+          </ol>
+        </nav>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="row" *ngIf="showingData.id">
+                <div class="col-12 pl-2 pr-2">
+                    <div class="group-infor">
+                        <label class="group-label">{{"global-infor_detail" | translate}}</label>
+                        <div class="group-content">
+                            <!-- <div class="row" *ngFor="let item of showingData | keyvalue">
+                                <ng-container *ngIf="item.key != 'id'">
+                                    <div class="col-3">
+                                        <label class="title">{{renderTableNameByCode(item.key)}}:</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <div class="content" *ngIf="item.value && checkType(item.value) === 'string'">{{item.value}}</div>
+                                        <div class="content" *ngIf="item.value && checkType(item.value) === 'object'">{{item.value.name}}</div>
+                                        <div class="content" *ngIf="!item.value"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                    </div>  
+                                </ng-container>
+                            </div> -->
+                            <div class="row" *ngFor="let item of objFields">
+                                <ng-container *ngIf="item.code != 'Id'">
+                                    <div class="col-3">
+                                        <label class="title">{{item.name}}:</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <div class="content" *ngIf="item.value && item.componentUI === 'InputText'">{{item.value}}</div>
+                                        <div class="content" *ngIf="item.value && (item.componentUI === 'Calendar(Date)' || item.componentUI === 'Calendar(DateTime)' || item.code === 'CreatedAt' || item.code === 'UpdatedAt')">{{formatDateTime(item.value)}}</div>
+                                        <div class="content" *ngIf="item.value && item.componentUI === 'Combobox(SingleChoice)'">{{item.value.name}}</div>
+                                        <div class="content" *ngIf="!item.value"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                    </div>  
+                                </ng-container>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

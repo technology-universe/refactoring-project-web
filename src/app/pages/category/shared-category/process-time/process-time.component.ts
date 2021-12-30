@@ -1,4 +1,4 @@
-import { Component, OnInit, Input} from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { Router, ActivatedRoute } from '@angular/router'
 import { ProcessTimeModel } from '../../shared/models/process-time.model';
@@ -8,6 +8,7 @@ import { ToastrService } from 'ngx-toastr';
 import { BasicService } from '@core/services/basic/basic.service';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-process-time',
@@ -26,7 +27,7 @@ export class ProcessTimeComponent implements OnInit {
   differ: any
 
   constructor(public authService: AuthService, private router: Router, private service: ProcessTimeService, public toast: ToastrService,
-    private basicService: BasicService, public activatedRoute: ActivatedRoute,
+    private basicService: BasicService, public activatedRoute: ActivatedRoute, public translate: TranslateService,
     private userPermService: UserPermissionService) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
@@ -53,6 +54,9 @@ export class ProcessTimeComponent implements OnInit {
       else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
+    }, error => {
+      if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+      else this.toast.error(error.statusText);
     })
   }
 
@@ -67,7 +71,7 @@ export class ProcessTimeComponent implements OnInit {
   search($event) {
     this.page = 1
     this.searchKey = $event['search_string']
-    
+
     this.loadData(this.sortOrder, this.sortBy, this.searchKey);
   }
 }

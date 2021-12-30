@@ -267,6 +267,26 @@ export class SidebarComponent implements OnInit {
           }
         ]
       }, {
+        name: "Thanh tra - kiểm tra",
+        routerLink: "/inspection",
+        icon: "mdi-account-check-outline",
+        isExpand: false,
+        isAdmin: false,
+        child: [
+          {
+            name: "Quản lý thanh tra - kiểm tra",
+            routerLink: "/inspection/management",
+          },
+          {
+            name: "Kế hoạch",
+            routerLink: "/inspection/plan",
+          },
+          {
+            name: "Đoàn thanh tra",
+            routerLink: "/inspection/team",
+          }
+        ]
+      }, {
         name: "Quản lý quy hoạch",
         routerLink: "/zoning-management",
         icon: "mdi-map",
@@ -306,6 +326,10 @@ export class SidebarComponent implements OnInit {
           {
             name: this.translate.instant("sidebar-menu-indicators_planning"),
             routerLink: "/indicators/planning-forecast",
+          },
+          {
+            name: this.translate.instant("sidebar-menu-indicators"),
+            routerLink: "/indicators/planning",
           },
           {
             name: this.translate.instant("sidebar-menu-indicators_valuetarget"),

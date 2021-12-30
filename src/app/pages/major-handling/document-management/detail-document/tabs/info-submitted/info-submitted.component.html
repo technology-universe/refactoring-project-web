@@ -122,7 +122,13 @@
                                     {{'document-file-name' | translate}}
                                 </th>
                                 <th class="text-center" style="min-width: 100px;">
-                                    {{'document-type-file-attachment' | translate}}
+                                    {{'document-number-of-original' | translate}}
+                                </th>
+                                <th class="text-center" style="min-width: 100px;">
+                                    {{'document-number-of-notarize' | translate}}
+                                </th>
+                                <th class="text-center" style="min-width: 100px;">
+                                    {{'document-number-of-photocopy' | translate}}
                                 </th>
                                 <th class="text-center" style="min-width: 100px;">
                                     {{'document-file-attachment' | translate}}
@@ -134,26 +140,37 @@
                         </thead>
                         <tbody>
                             <tr *ngFor="let row of _listAttachment; let i=index;">
-                                <td class="text-center">
-                                    <p *ngIf="row?.document?.name">{{row?.document?.name}}</p>
-                                    <p *ngIf="!row?.document?.name" class="not-found-content mb-1">
+                                <td>
+                                    <p *ngIf="row?.name">{{row?.name}}</p>
+                                    <p *ngIf="!row?.name" class="not-found-content mb-1">
                                         <i>{{'global_no-infor' |
                                             translate}}</i>
                                     </p>
                                 </td>
                                 <td class="text-center">
-                                    <p *ngIf="row?.type?.name">{{row?.type?.name}}</p>
-                                    <p *ngIf="!row?.type?.name" class="not-found-content mb-1">
+                                    <p *ngIf="row?.numberOfOriginal">{{row?.numberOfOriginal}}</p>
+                                    <p *ngIf="!row?.numberOfOriginal" class="not-found-content mb-1">
                                         <i>{{'global_no-infor' |
                                             translate}}</i>
                                     </p>
-
-
                                 </td>
                                 <td class="text-center">
-                                    <p *ngIf="row?.fileURL">{{row?.fileURL | limit35}}</p>
-                                    <!-- <a href="{{row?.fileURL}}" target="_blank" rel="noopener noreferrer" *ngIf="row?.fileURL"></a> -->
-                                    <p *ngIf="!row?.fileURL" class="not-found-content mb-1">
+                                    <p *ngIf="row?.numberOfNotarize">{{row?.numberOfNotarize}}</p>
+                                    <p *ngIf="!row?.numberOfNotarize" class="not-found-content mb-1">
+                                        <i>{{'global_no-infor' |
+                                            translate}}</i>
+                                    </p>
+                                </td>
+                                <td class="text-center">
+                                    <p *ngIf="row?.numberOfPhotocopy">{{row?.numberOfPhotocopy}}</p>
+                                    <p *ngIf="!row?.numberOfPhotocopy" class="not-found-content mb-1">
+                                        <i>{{'global_no-infor' |
+                                            translate}}</i>
+                                    </p>
+                                </td>
+                                <td class="text-center">
+                                    <p *ngIf="row?.fileName">{{row?.fileName | limit35}}</p>
+                                    <p *ngIf="!row?.fileName" class="not-found-content mb-1">
                                         <i>{{'global_no-infor' |
                                             translate}}</i>
                                     </p>
