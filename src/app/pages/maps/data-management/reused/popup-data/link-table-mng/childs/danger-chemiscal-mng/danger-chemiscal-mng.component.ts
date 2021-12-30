@@ -75,6 +75,7 @@ export class DangerChemiscalMngComponent implements OnInit {
     this.childFields = [];
     this.parentData = null;
     this.tradeCode = "";
+    this.searchKey = "";
     this.showingData = [];
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title', 
@@ -90,7 +91,7 @@ export class DangerChemiscalMngComponent implements OnInit {
     this.parentLayer = parentLayer;
     this.childData = data;
     this.tradeCode = tradeCode;
-    this.loadData(this.tradeCode);
+    this.loadData(this.tradeCode, this.searchKey);
     this.getLayerFields(this.dangerChemicalCode, "");
     this.getCurrentObjClass(this.dangerChemicalCode, "");
   }
@@ -154,10 +155,10 @@ export class DangerChemiscalMngComponent implements OnInit {
     }
   }
 
-  loadData(tradeCode: string) {
+  loadData(tradeCode: string, searchKey: string) {
     this.isShowLoading = true;
     try {
-      this.mapService.getLinkTableByCode(this.dangerChemicalCode, tradeCode).subscribe(rs => {
+      this.mapService.getLinkTableByCode(this.dangerChemicalCode, tradeCode, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         this.isShowLoading = false;
         if (result.code == 0) {
@@ -210,7 +211,7 @@ export class DangerChemiscalMngComponent implements OnInit {
   search($event){
     this.page = 1;
     this.searchKey = $event.search_string;
-    //this.loadData(this.childData.code, this.parentData.code, this.searchKey);
+    this.loadData(this.tradeCode, this.searchKey);
   }
 
   create() {
@@ -226,7 +227,7 @@ export class DangerChemiscalMngComponent implements OnInit {
   }
 
   onActionSuccess(){
-    this.loadData(this.tradeCode);
+    this.loadData(this.tradeCode, this.searchKey);
   }
 
   deleteData($event){
@@ -237,7 +238,7 @@ export class DangerChemiscalMngComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("global_delete_success"));
-          this.loadData(this.tradeCode);
+          this.loadData(this.tradeCode, this.searchKey);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

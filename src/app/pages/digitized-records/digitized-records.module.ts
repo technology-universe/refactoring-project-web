@@ -11,12 +11,14 @@ import { NgxDocViewerModule } from 'ngx-doc-viewer';
 import { EditDigitizedRecordsComponent } from './edit-digitized-records/edit-digitized-records.component';
 import { CreateDigitizedRecordComponent } from './create-digitized-record/create-digitized-record.component';
 import { ModalChangeUrlComponent } from './reused/modal-change-url/modal-change-url.component';
+import { DetailRecordsComponent } from './detail-records/detail-records.component';
 
 
 
 @NgModule({
-  declarations: [DigitizedRecordsComponent, 
-    // DetailRecordsComponent, 
+  declarations: [
+    DigitizedRecordsComponent, 
+    DetailRecordsComponent, 
     ViewRecordComponent, 
     EditDigitizedRecordsComponent, 
     CreateDigitizedRecordComponent, 

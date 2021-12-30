@@ -116,7 +116,6 @@ export class CreateComponent implements OnInit {
   }
   
   back(){
-    // this.routerService.navigate([`data-management/extended/${this.extendedCode}`], {queryParams: {}});
     this.basicService.backToPreviousPage(`data-management/extended/${this.extendedCode}`);
   }
   //#region baseEnt
@@ -207,6 +206,7 @@ export class CreateComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("global_update_success"));
+          this.back();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

@@ -41,8 +41,8 @@ export class CreateDigitizedRecordComponent implements OnInit {
   modalTitle:string = 'digitized-records_upload_file';
   title:string = "digitized-records_upload_file";
   subTitle:string ="digitized-records_choice_upload_file";
-  listData: any;
-  objectData: any;
+  // listData: any;
+  // objectData: any;
 
   @ViewChild(ModalChangeUrlComponent) modal: ModalChangeUrlComponent;
   
@@ -91,7 +91,9 @@ export class CreateDigitizedRecordComponent implements OnInit {
     }
   }
   back() {
-    this.routerService.navigate(['/digitized-records'])
+    window.history.back();
+
+    // this.routerService.navigate(['/digitized-records'])
   }
   onChangeDepartment(e) {
     // console.log(e)
@@ -100,7 +102,9 @@ export class CreateDigitizedRecordComponent implements OnInit {
 
 
   cancel() {
-    this.routerService.navigate(['/digitized-records'])
+    window.history.back();
+    
+    // this.routerService.navigate(['/digitized-records'])
 
   }
 
@@ -167,7 +171,9 @@ export class CreateDigitizedRecordComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(result.message);
-          this.routerService.navigate(['/digitized-records'])
+          window.history.back();
+
+          // this.routerService.navigate(['/digitized-records'])
 
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

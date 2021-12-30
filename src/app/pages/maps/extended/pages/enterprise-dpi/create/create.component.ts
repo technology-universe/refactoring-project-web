@@ -171,6 +171,7 @@ export class CreateComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("global_update_success"));
+          this.back();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

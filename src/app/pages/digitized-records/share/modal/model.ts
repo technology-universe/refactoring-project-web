@@ -3,6 +3,7 @@ export class department {
     name: string;
 }
 export class DataOld {
+    id:string;
     code: string;
     name: string;
     businessName: string;
