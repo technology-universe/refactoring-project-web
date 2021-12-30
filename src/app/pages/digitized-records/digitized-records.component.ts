@@ -115,7 +115,7 @@ export class DigitizedRecordsComponent implements OnInit {
           }
           newArr.unshift(dataNull);
           this.department = newArr;
-          console.log(this.department)
+          // console.log(this.department)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -148,7 +148,7 @@ export class DigitizedRecordsComponent implements OnInit {
           let data = result.data as ListPagingModel;
           this.changeUrl();
           if (data.content) {
-            console.log(data.content)
+            // console.log(data.content)
             this.listData = data.content as DataOld[];
           }
           this.totalDocs = data.totalElements;

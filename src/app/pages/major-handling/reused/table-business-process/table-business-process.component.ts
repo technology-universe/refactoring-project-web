@@ -136,7 +136,7 @@ export class TableBusinessProcessComponent implements OnInit {
           // console.log(result.data.content[0].document.receiptNumber);
           this.changeUrl();
           if (data.content) this._listDocs = data.content
-          console.log(data.content)
+          // console.log(data.content)
           this.totalDocs = data.totalElements;
           this.getStyle(this._listDocs);
         } else {
@@ -199,7 +199,7 @@ export class TableBusinessProcessComponent implements OnInit {
   search($event) {
     this.page = 1;
     this.searchKey = $event.search_string;
-    console.log( this.searchKey )
+    // console.log( this.searchKey )
     this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
 
   }
