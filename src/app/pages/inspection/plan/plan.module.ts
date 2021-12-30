@@ -7,6 +7,7 @@ import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
 import { DetailComponent } from './detail/detail.component';
 import { CreateComponent } from './create/create.component';
+import { ExtendedModule } from '@app/pages/maps/extended/extended.module';
 
 @NgModule({
   declarations: [PlanComponent, DetailComponent, CreateComponent],
@@ -14,7 +15,8 @@ import { CreateComponent } from './create/create.component';
     CommonModule,
     PlanRoutingModule,
     SharedModule,
-    ReusedModule
+    ReusedModule,
+    ExtendedModule
   ]
 })
 export class PlanModule { }
