@@ -41,9 +41,11 @@ export class PlanComponent implements OnInit {
   sort: string = "desc";
   sortBy: string = "createdAt";
 
-  currentYear: number = 0;
+  currentYear: number = null;
   yearsList: SelectionYearModel[] = [];
   selectionYear: string = "";
+  fromDate: string = "";
+  toDate: string = "";
 
   //delete modal
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
@@ -58,13 +60,14 @@ export class PlanComponent implements OnInit {
         this.searchKey = data.searchKey ? data.searchKey : "";
         this.sort = data.sort ? data.sort : "desc";
         this.sortBy = data.sortBy ? data.sortBy : "createdAt";
+        this.selectionYear = data.year ? data.year : "";
+        this.setYearAndLoadData();
       })
     }
 
   ngOnInit(): void {
     this.getCurrentYear();
     this.loadObjFields();
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
   }
 
   changeUrl(){
@@ -81,23 +84,39 @@ export class PlanComponent implements OnInit {
     },{
       key: "searchKey",
       value: this.searchKey
+    },{
+      key: "year",
+      value: this.selectionYear
     }] as ChangeURLModel[];
     this.basicService.replaceUrlParams(currentUrl, data);
   }
 
   changePage($event) {
     this.page = $event as number;
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.fromDate, this.toDate);
   }
 
-  changeYear($event){
-    console.log($event)
+  onChangeYear($event){
+    this.page = 1;
+    this.selectionYear = $event.id;
+    this.setYearAndLoadData();
+  }
+
+  setYearAndLoadData(){
+    if (this.selectionYear) {
+      this.fromDate = `${this.selectionYear}-01-01`;
+      this.toDate = `${this.selectionYear}-12-31`;
+    } else {
+      this.fromDate = "";
+      this.toDate = "";
+    }
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.fromDate, this.toDate);
   }
 
   search($event){
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.fromDate, this.toDate);
   }
 
   getCurrentYear(){
@@ -114,10 +133,10 @@ export class PlanComponent implements OnInit {
     }
   }
 
-  loadData(page: number, sort: string, sortBy:string, searchKey: string){
+  loadData(page: number, sort: string, sortBy:string, searchKey: string, fromDate:string, toDate: string){
     this.isShowLoading = true;
     try {
-      this.planService.getListPagingInspectionPlans(page, sort, sortBy, searchKey).subscribe(rs => {
+      this.planService.getListPagingInspectionPlans(page, sort, sortBy, searchKey, fromDate, toDate).subscribe(rs => {
         this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -125,7 +144,6 @@ export class PlanComponent implements OnInit {
           let data = result.data as ListPagingModel;
           this.totalData = data.totalElements;
           this.showingData = data.content as InspectionPlanModel[];
-          console.log(data)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -201,7 +219,7 @@ export class PlanComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("inspection-team-delete_success"));
-          this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+          this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.fromDate, this.toDate);
           this._deleteModal.close();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

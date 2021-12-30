@@ -277,10 +277,10 @@ export class SidebarComponent implements OnInit {
             name: "Quản lý thanh tra - kiểm tra",
             routerLink: "/inspection/management",
           },
-          // {
-          //   name: "Kế hoạch",
-          //   routerLink: "/inspection/plan",
-          // },
+          {
+            name: "Kế hoạch",
+            routerLink: "/inspection/plan",
+          },
           {
             name: "Đoàn thanh tra",
             routerLink: "/inspection/team",
