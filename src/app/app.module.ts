@@ -20,6 +20,8 @@ import { SharedModule } from '@shared/shared.module';
 
 import { AuthService } from '@core/services/auth/auth.service';
 import { AppInterceptor } from './pages/statistic/shared/services/http-Interceptor';
+import { ErrorInterceptorProvider } from './core/interceptor/handle-error.intercept';
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -53,7 +55,8 @@ import { AppInterceptor } from './pages/statistic/shared/services/http-Intercept
   ],
   providers: [
     AuthService,
-    { provide: HTTP_INTERCEPTORS, useClass: AppInterceptor, multi: true }
+    { provide: HTTP_INTERCEPTORS, useClass: AppInterceptor, multi: true },
+    ErrorInterceptorProvider
   ],
   bootstrap: [AppComponent]
 })
