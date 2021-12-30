@@ -1666,8 +1666,8 @@
     "category-promulgate-agency-delete-success": "Xóa thông tin cơ quan ban hành văn bản thành công.",
 
     "category-support-industry-title": "Ngành công nghiệp hỗ trợ",
-    "category-support-industry-create": "Tạo mới ngành công nghiệp hổ trợ",
-    "category-support-industry-update": "Cập nhật ngành công nghiệp hổ trợ",
+    "category-support-industry-create": "Tạo mới ngành công nghiệp hỗ trợ",
+    "category-support-industry-update": "Cập nhật ngành công nghiệp hỗ trợ",
     "category-support-industry-code": "Mã ngành",
     "category-support-industry-name": "Tên ngành",
     "category-support-industry-parent": "Ngành cha",
@@ -1753,6 +1753,7 @@
     "sync-config-log-result": "Kết quả",
     "sync-config-log-created-at": "Thời gian tạo",
     "sync-task-datetime-invalid": "Vui lòng điền đầy đủ thông tin thời gian đồng bộ định kỳ trước khi lưu tác vụ.",
+    "sync-config-task-periodic": "Định kỳ",
 
     "warning-conflict-data": "Cảnh báo đồng bộ dữ liệu",
     "sync-data-from-lgsp": "Có {1} dữ liệu cần cập nhật và {0} dữ liệu cần thêm mới",

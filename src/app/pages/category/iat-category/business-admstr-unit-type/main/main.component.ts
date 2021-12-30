@@ -39,8 +39,8 @@ export class MainComponent implements OnInit {
   _permissionCreateType: PermissionType = PermissionType.create;
 
   selectedNodes: any = []
-  constructor(public authService: AuthService, private router: Router, private businessAdmstrUnitTypeService: BusinessAdmstrUnitTypeService, 
-    public toast: ToastrService, private routerService: Router, 
+  constructor(public authService: AuthService, private router: Router, private businessAdmstrUnitTypeService: BusinessAdmstrUnitTypeService,
+    public toast: ToastrService, private routerService: Router,
     public translate: TranslateService, private hideCateSvc: HideCategoryService,
     private userPermService: UserPermissionService) { }
 
@@ -49,19 +49,19 @@ export class MainComponent implements OnInit {
     // this.getCurrentObjClass();
   }
 
-  checkPermission(objClass: ObjClassModel, type: PermissionType){
+  checkPermission(objClass: ObjClassModel, type: PermissionType) {
     if (!objClass.id) return false;
     return this.userPermService.checkPermission(objClass, type)
   }
 
-  getCurrentObjClass(){
+  getCurrentObjClass() {
     try {
       this.userPermService.getObjClassByCode(this.objClass, "").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let data = result.data as ObjClassModel[];
           for (let oc of data) {
-            if (oc.code.toLowerCase() === this.objClass.toLowerCase())  {
+            if (oc.code.toLowerCase() === this.objClass.toLowerCase()) {
               this.currentObjClass = oc;
               break;
             }
@@ -71,7 +71,8 @@ export class MainComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -89,7 +90,8 @@ export class MainComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -99,7 +101,7 @@ export class MainComponent implements OnInit {
   search($event) {
     this.page = 1
     this.searchKey = $event['search_string']
-    
+
     this.loadData(this.sortBy, this.sortOrder, this.searchKey);
   }
 
@@ -130,7 +132,8 @@ export class MainComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -162,6 +165,9 @@ export class MainComponent implements OnInit {
       else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
+    }, error => {
+      if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+      else this.toast.error(error.statusText);
     })
   }
 }

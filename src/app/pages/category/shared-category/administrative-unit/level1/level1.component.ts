@@ -83,6 +83,9 @@ export class Level1Component implements OnInit {
             else {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
+        }, error => {
+            if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+            else this.toast.error(error.statusText);
         })
     }
 
@@ -289,8 +292,8 @@ export class Level1Component implements OnInit {
         this.updateCount = 0
     }
 
-    async syncConfig() {
+    syncConfig() {
         this.isLoading = true
-        await this.getListFromLgspDVC()
+        this.getListFromLgspDVC()
     }
 }
