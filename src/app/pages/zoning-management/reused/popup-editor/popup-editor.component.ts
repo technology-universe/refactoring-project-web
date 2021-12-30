@@ -358,7 +358,9 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
     // console.log({data_editor: data});
     this.popupExtend.open('', data, apiURL, item);
     // this.getLayerFields('ITPMall', '');
-
+    if (this._popupSize == 'lg') {
+      this.popupExtend.position = 'top-right-extend';
+    } else this.popupExtend.position = 'top-right';
   }
 
   actionPopupExtend($event) {
