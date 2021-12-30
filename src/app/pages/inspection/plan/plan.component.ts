@@ -206,8 +206,8 @@ export class PlanComponent implements OnInit {
   }
 
   delete(data: InspectionPlanModel){
-    this.title = "inspection-team-delete_title";
-    this.subTitle = "inspection-team-delete_subtitle";
+    this.title = "inspection-plan-delete_title";
+    this.subTitle = "inspection-plan-delete_subtitle";
     this.modalType = "delete";
     this._deleteModal.open(data.id);
   }
@@ -218,7 +218,7 @@ export class PlanComponent implements OnInit {
       this.planService.deleteInspectionPlan(id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant("inspection-team-delete_success"));
+          this.toast.success(this.translate.instant("inspection-plan-delete_success"));
           this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.fromDate, this.toDate);
           this._deleteModal.close();
         } else {
