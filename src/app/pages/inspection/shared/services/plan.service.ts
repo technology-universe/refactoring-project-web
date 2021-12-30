@@ -17,7 +17,7 @@ import { InspectionConstant } from '@core/constant/api-main/inspection.const';
       this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
     }
   
-    getListPagingInspectionPlans(page: number, sort: string, sortBy:string, searchKey: string){
+    getListPagingInspectionPlans(page: number, sort: string, sortBy:string, searchKey: string, fromDate: string, toDate: string){
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
@@ -27,7 +27,9 @@ import { InspectionConstant } from '@core/constant/api-main/inspection.const';
                                               .replace("{page}", "" + page)
                                               .replace("{sort}", sort)
                                               .replace("{sortBy}", sortBy)
-                                              .replace("{searchKey}", searchKey);    
+                                              .replace("{searchKey}", searchKey)
+                                              .replace("{fromDate}", fromDate)
+                                              .replace("{toDate}", toDate);    
         return this.http.get(url, {headers: headers});
     }
 

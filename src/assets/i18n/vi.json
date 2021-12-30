@@ -763,6 +763,13 @@
     "inspection-team-delete_subtitle": "Sau khi xóa thành công, Đoàn thanh tra sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được!",
     "inspection-team-delete_success": "Xóa Đoàn thanh tra thành công",
     "inspection-plan-selectbox_year_title": "Tất cả các năm",
+    "inspection-plan-create_title": "Tạo mới Kế hoạch thanh tra",
+    "inspection-plan-create_success": "Tạo mới Kế hoạch thanh tra thành công",
+    "inspection-plan-update_title": "Chỉnh sửa Kế hoạch thanh tra",
+    "inspection-plan-update_success": "Chỉnh sửa Kế hoạch thanh tra thành công",
+    "inspection-plan-delete_title": "Chắc chắn xóa Kế hoạch thanh tra?",
+    "inspection-plan-delete_subtitle": "Sau khi xóa thành công, Kế hoạch thanh tra sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được!",
+    "inspection-plan-delete_success": "Xóa Kế hoạch thanh tra thành công",
     
     "log_system-system": "Truy cập hệ thống",
     "log_system-user": "Người thực hiện",
