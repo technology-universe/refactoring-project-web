@@ -29,14 +29,14 @@ export class EnterpriseComponent implements OnInit {
   isLoading: boolean = false;
 
   constructor(public authService: AuthService, private router: Router, private service: EnterpriseService, public toast: ToastrService,
-      private basicService: BasicService, public activatedRoute: ActivatedRoute, private routerService: Router,
-      public translate: TranslateService, private userPermService: UserPermissionService) {
-      this.activatedRoute.queryParams.subscribe(data => {
-          this.page = data.page ? parseInt(data.page) : 1;
-          this.searchKey = data.searchKey ? data.searchKey : "";
-          this.sortOrder = data.sortBy ? data.sortBy : "asc";
-          this.sortBy = data.sortBy ? data.sortBy : "code";
-      })
+    private basicService: BasicService, public activatedRoute: ActivatedRoute, private routerService: Router,
+    public translate: TranslateService, private userPermService: UserPermissionService) {
+    this.activatedRoute.queryParams.subscribe(data => {
+      this.page = data.page ? parseInt(data.page) : 1;
+      this.searchKey = data.searchKey ? data.searchKey : "";
+      this.sortOrder = data.sortBy ? data.sortBy : "asc";
+      this.sortBy = data.sortBy ? data.sortBy : "code";
+    })
   }
 
   ngOnInit(): void {
@@ -58,6 +58,8 @@ export class EnterpriseComponent implements OnInit {
         else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
+      }, error => {
+        this.toast.error(error.message);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -65,10 +67,10 @@ export class EnterpriseComponent implements OnInit {
   }
 
   search($event) {
-      this.page = 1
-      this.isSearch = true
-      this.searchKey = $event['search_string']
-      this.getEnterprise(this.page, this.sortBy, this.sortOrder, this.searchKey);
+    this.page = 1
+    this.isSearch = true
+    this.searchKey = $event['search_string']
+    this.getEnterprise(this.page, this.sortBy, this.sortOrder, this.searchKey);
   }
 
   changePage($event) {
@@ -80,5 +82,5 @@ export class EnterpriseComponent implements OnInit {
     this.routerService.navigate(['category/shared/9/detail', id], { queryParams: {} });
   }
 
-  syncConfig(){}
+  syncConfig() { }
 }

@@ -4,14 +4,12 @@ import { StateAgencyService } from '../../shared/services/state-agency.service';
 import { StateAgencyModel } from '../../shared/models/state-agency';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
-
-import { Tree, TreeModule } from 'primeng/tree';
-import { TreeTableModule } from 'primeng/treetable';
 import { TreeNode } from 'primeng/api';
 import { TreeService } from '@app/core/services/tree/tree.service';
 import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-state-agency',
@@ -34,7 +32,7 @@ export class StateAgencyComponent implements OnInit {
 
     constructor(public authService: AuthService, private router: Router, private stateAgencyService: StateAgencyService,
         public toast: ToastrService, private treeService: TreeService,
-        private userPermService: UserPermissionService) { }
+        private userPermService: UserPermissionService, public translate: TranslateService) { }
 
     ngOnInit(): void {
         this.loadTreeTable();
@@ -91,7 +89,8 @@ export class StateAgencyComponent implements OnInit {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
-                this.toast.error(error.statusText);
+                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+                else this.toast.error(error.statusText);
             })
 
         } catch (error) {

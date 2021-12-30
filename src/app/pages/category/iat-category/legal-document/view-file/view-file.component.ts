@@ -25,7 +25,7 @@ export class ViewFileComponent implements OnInit {
     actionType: string;
 
     permissionObjId: string;
-
+    isLoading: boolean = true;
     constructor(public toast: ToastrService, public translate: TranslateService,
         private modalService: NgbModal) {
         if (!this.size) this.size = 'lg'; //size: sm, md, lg
@@ -70,5 +70,7 @@ export class ViewFileComponent implements OnInit {
         this.modalReference.close();
     }
 
-
+    contentLoaded() {
+        this.isLoading = false;
+    }
 }

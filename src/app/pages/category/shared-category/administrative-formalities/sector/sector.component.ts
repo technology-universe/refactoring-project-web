@@ -76,12 +76,15 @@ export class SectorComponent implements OnInit {
             if (result.code === 0) {
                 this.listSector = result['data']
                 if (this.isSearch == false) {
-                    this.listSectorSync  = this.listSector
+                    this.listSectorSync = this.listSector
                 }
             }
             else {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
+        }, error => {
+            if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+            else this.toast.error(error.statusText);
         })
     }
 
@@ -117,7 +120,7 @@ export class SectorComponent implements OnInit {
         this.page = 1
         this.isSearch = true
         this.searchKey = $event['search_string'];
-        
+
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
     }
 
@@ -136,7 +139,7 @@ export class SectorComponent implements OnInit {
 
                     this.notify()
                     this.notifyModal.open();
-                    this.isLoading = false;   
+                    this.isLoading = false;
                 })
             }
             else {
@@ -156,14 +159,14 @@ export class SectorComponent implements OnInit {
 
     async submit() {
         this.notifyModal.isLoading = true
-        if (this.createCheck == 0 && this.updateCheck == 0){
+        if (this.createCheck == 0 && this.updateCheck == 0) {
             this.notifyModal.close();
             return this.toast.info(this.translate.instant("no-data-need-sync"));
         }
 
         let createMes = 0
         let updateMes = 0
-        for (let lgsp of this.lgspList){
+        for (let lgsp of this.lgspList) {
             let data = {
                 'code': lgsp.MaLinhVuc.toString(),
                 'name': lgsp.TenLinhVuc.toString(),
@@ -171,9 +174,9 @@ export class SectorComponent implements OnInit {
                 'syncStatus': '1',
                 'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
             } as AdmstrProcedSectorModel
-            if (this.listSectorSync.length == 0){
-                await this.service.create(data).then(rs =>{
-                    if (rs['code'] == 0){
+            if (this.listSectorSync.length == 0) {
+                await this.service.create(data).then(rs => {
+                    if (rs['code'] == 0) {
                         createMes = 0
                     }
                     else {
@@ -183,12 +186,12 @@ export class SectorComponent implements OnInit {
             }
             else {
                 let exist = 0
-                for (let sector of this.listSectorSync){
-                    if (sector.lgspId == lgsp.LinhVucID){
+                for (let sector of this.listSectorSync) {
+                    if (sector.lgspId == lgsp.LinhVucID) {
                         exist = 1;
-                        if (!(sector.code == lgsp.MaLinhVuc && sector.name == lgsp.TenLinhVuc)){
-                            await this.service.update(data, sector.id).then(rs =>  {
-                                if (rs['code'] == 0){
+                        if (!(sector.code == lgsp.MaLinhVuc && sector.name == lgsp.TenLinhVuc)) {
+                            await this.service.update(data, sector.id).then(rs => {
+                                if (rs['code'] == 0) {
                                     updateMes = 0
                                 }
                                 else {
@@ -202,10 +205,10 @@ export class SectorComponent implements OnInit {
                         exist = 0
                     }
                 }
-                
-                if (exist == 0){
+
+                if (exist == 0) {
                     await this.service.create(data).then(rs => {
-                        if (rs['code'] == 0){
+                        if (rs['code'] == 0) {
                             createMes = 0
                         }
                         else {
@@ -215,22 +218,22 @@ export class SectorComponent implements OnInit {
                 }
             }
         }
-        if (this.createCheck > 0){
-            if (createMes == 0){
+        if (this.createCheck > 0) {
+            if (createMes == 0) {
                 this.toast.success(this.translate.instant("category-admstrproced-sector-create-success"));
             }
             else {
                 this.toast.error(this.translate.instant("category-admstrproced-sector-create-failed"));
-            }    
+            }
         }
-        
+
         if (this.updateCheck > 0) {
             if (updateMes == 0 && this.updateCount > 0) {
                 this.toast.success(this.translate.instant("category-admstrproced-sector-update-success"));
             }
             else {
                 this.toast.error(this.translate.instant("category-admstrproced-sector-update-failed"))
-            }    
+            }
         }
 
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
@@ -238,20 +241,20 @@ export class SectorComponent implements OnInit {
         this.notifyModal.close();
     }
 
-    notify(){
+    notify() {
         let exist = 0
         this.notifyModal.listItem = []
-        for (let lgsp of this.lgspList){
-            if (this.listSectorSync.length == 0){
+        for (let lgsp of this.lgspList) {
+            if (this.listSectorSync.length == 0) {
                 this.createCount++
                 lgsp.PhanLoai = "Tạo mới"
                 this.notifyModal.listItem = this.lgspList
             }
             else {
-                for (let sector of this.listSectorSync){
-                    if (sector.lgspId == lgsp.LinhVucID){
+                for (let sector of this.listSectorSync) {
+                    if (sector.lgspId == lgsp.LinhVucID) {
                         exist = 1;
-                        if (!(sector.code == lgsp.MaLinhVuc && sector.name == lgsp.TenLinhVuc)){
+                        if (!(sector.code == lgsp.MaLinhVuc && sector.name == lgsp.TenLinhVuc)) {
                             this.updateCount++
                             lgsp.PhanLoai = "Cập nhật"
                             this.notifyModal.listItem.push(lgsp)
@@ -262,8 +265,8 @@ export class SectorComponent implements OnInit {
                         exist = 0
                     }
                 }
-                
-                if (exist == 0){
+
+                if (exist == 0) {
                     this.createCount++
                     lgsp.PhanLoai = "Tạo mới"
                     this.notifyModal.listItem.push(lgsp)
@@ -282,8 +285,7 @@ export class SectorComponent implements OnInit {
             this.isHide = false;
             this.subTitle = this.translate.instant('no-data-need-sync')
         }
-        else
-        {
+        else {
             this.isHide = true;
             this.subTitle = this.translate.instant('sync-data-from-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
         }
@@ -293,8 +295,8 @@ export class SectorComponent implements OnInit {
         this.updateCount = 0
     }
 
-    async syncConfig() {
+    syncConfig() {
         this.isLoading = true
-        await this.getListFromLgspDVC()
+        this.getListFromLgspDVC()
     }
 }
