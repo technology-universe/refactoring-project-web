@@ -30,7 +30,7 @@ export class FormalityComponent implements OnInit {
 
     listFormality: AdmstrProcedModel[] = []
     listFormalitySync: AdmstrProcedModel[] = []
-    
+
     sortBy: string = 'code'
     sortOrder: string = 'asc'
 
@@ -42,7 +42,7 @@ export class FormalityComponent implements OnInit {
     //
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
     @ViewChild(AttachedFileModalComponent) tableModal;
-    
+
     title: string;
     subTitle: string;
     modalType: string;
@@ -87,6 +87,9 @@ export class FormalityComponent implements OnInit {
             else {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
+        }, error => {
+            if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+            else this.toast.error(error.statusText);
         })
     }
 
@@ -122,7 +125,7 @@ export class FormalityComponent implements OnInit {
         this.page = 1
         this.isSearch = true
         this.searchKey = $event['search_string'];
-        
+
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
     }
 
@@ -138,10 +141,10 @@ export class FormalityComponent implements OnInit {
                 this.lgspService.getListFromDVC_MC('WSDanhSachThuTuc', result.data, body).subscribe(data => {
                     var result = data["resultObject"]
                     this.lgspList = JSON.parse(result) as LgspAdmstrProcedModel[]
-    
+
                     this.notify()
                     this.notifyModal.open();
-                    this.isLoading = false;   
+                    this.isLoading = false;
                 })
             }
             else {
@@ -295,8 +298,7 @@ export class FormalityComponent implements OnInit {
             this.isHide = false;
             this.subTitle = this.translate.instant('no-data-need-sync')
         }
-        else
-        {
+        else {
             this.isHide = true;
             this.subTitle = this.translate.instant('sync-data-from-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
         }

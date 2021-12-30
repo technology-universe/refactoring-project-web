@@ -154,8 +154,7 @@ export class SidebarComponent implements OnInit {
         this.toast.error(result.message);
       }
     }, error => {
-      if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-        else this.toast.error(error.statusText);
+      this.toast.error(error.message);
     })
     CacheAll.deleteCookie(CacheConst.USER_TOKEN);
     CacheAll.deleteCookie(CacheConst.USER_ID);
@@ -277,10 +276,10 @@ export class SidebarComponent implements OnInit {
             name: "Quản lý thanh tra - kiểm tra",
             routerLink: "/inspection/management",
           },
-          // {
-          //   name: "Kế hoạch",
-          //   routerLink: "/inspection/plan",
-          // },
+          {
+            name: "Kế hoạch",
+            routerLink: "/inspection/plan",
+          },
           {
             name: "Đoàn thanh tra",
             routerLink: "/inspection/team",
@@ -488,8 +487,7 @@ export class SidebarComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-        else this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -523,8 +521,7 @@ export class SidebarComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-        else this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
       this.toast.error(error.statusText);

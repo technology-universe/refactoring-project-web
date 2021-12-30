@@ -39,6 +39,7 @@ export const PopupConfig = {
         "NumOfNewIndParkExp", "WhNumOfNew", "FsNumOfNew", "BfNumOfNew", "PfNumOfNew", "GsNumOfNew", "NumOfNewStore", "NumOfNewStorage", "AttachedFile"],
     showList: [
         { layer: "ITPMall", col: "Code" },
+        { layer: "ITPMall", col: "NumOfEtlMalls" },
         { layer: "ITPMall", col: "NumOfDslMalls" },
         { layer: "ITPMall", col: "NumOfUpgMalls" },
         { layer: "ITPMall", col: "NumOfMallsCanPln" },
