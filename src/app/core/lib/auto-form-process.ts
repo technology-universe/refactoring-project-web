@@ -16,7 +16,8 @@ export class AutoFormProcess {
                 componentUi: field.componentUI ? field.componentUI : "",
                 required: field.required ? field.required : 0,
                 parentCode: field.parentCode ? field.parentCode : "",
-                parentCondition: field.parentCondition ? field.parentCondition : "" 
+                parentCondition: field.parentCondition ? field.parentCondition : "" ,
+                preventEdit: typeof field.preventEdit == "number" ? field.preventEdit : 0
               } as PopupEditorInputModel;
       
               if (field.componentUI == "Combobox(SingleChoice)") {
@@ -33,7 +34,8 @@ export class AutoFormProcess {
                   componentUi: field.componentUI ? field.componentUI : "",
                   required: field.required ? field.required : 0,
                   parentCode: field.parentCode ? field.parentCode : "",
-                  parentCondition: field.parentCondition ? field.parentCondition : "" 
+                  parentCondition: field.parentCondition ? field.parentCondition : "",
+                  preventEdit: typeof field.preventEdit == "number" ? field.preventEdit : 0
                 } as PopupEditorInputModel;
               }
       
@@ -61,7 +63,8 @@ export class AutoFormProcess {
                   componentUi: field.componentUI ? field.componentUI : "",
                   required: field.required ? field.required : 0,
                   parentCode: field.parentCode ? field.parentCode : "",
-                  parentCondition: field.parentCondition ? field.parentCondition : "" 
+                  parentCondition: field.parentCondition ? field.parentCondition : "",
+                  preventEdit: typeof field.preventEdit == "number" ? field.preventEdit : 0
                 } as PopupEditorInputModel;
               }
               
@@ -74,7 +77,8 @@ export class AutoFormProcess {
                 componentUi: field.componentUI ? field.componentUI : "",
                 required: field.required ? field.required : 0,
                 parentCode: field.parentCode ? field.parentCode : "",
-                parentCondition: field.parentCondition ? field.parentCondition : "" 
+                parentCondition: field.parentCondition ? field.parentCondition : "",
+                preventEdit: typeof field.preventEdit == "number" ? field.preventEdit : 0 
               } as PopupEditorInputModel; 
       
               if (field.dataType === "Date") returnData[field.code] = {
@@ -86,7 +90,8 @@ export class AutoFormProcess {
                 componentUi: field.componentUI ? field.componentUI : "",
                 required: field.required ? field.required : 0,
                 parentCode: field.parentCode ? field.parentCode : "",
-                parentCondition: field.parentCondition ? field.parentCondition : "" 
+                parentCondition: field.parentCondition ? field.parentCondition : "",
+                preventEdit: typeof field.preventEdit == "number" ? field.preventEdit : 0 
               } as PopupEditorInputModel; 
 
               if (field.dataType === "DateTime") returnData[field.code] = {
@@ -98,7 +103,8 @@ export class AutoFormProcess {
                 componentUi: field.componentUI ? field.componentUI : "",
                 required: field.required ? field.required : 0,
                 parentCode: field.parentCode ? field.parentCode : "",
-                parentCondition: field.parentCondition ? field.parentCondition : "" 
+                parentCondition: field.parentCondition ? field.parentCondition : "",
+                preventEdit: typeof field.preventEdit == "number" ? field.preventEdit : 0
               } as PopupEditorInputModel; 
             }
         }

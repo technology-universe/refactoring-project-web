@@ -64,8 +64,6 @@ export class TaskCreateComponent implements OnInit {
             syncJob: new FormControl(''),
             syncStatus: new FormControl(''),
         })
-
-
         if (this.taskService.createFromJobId == '') {} 
         else {
             this.actionFormGroup.patchValue({
@@ -83,11 +81,13 @@ export class TaskCreateComponent implements OnInit {
                 if (!this.isCreatePage && this.taskId) {
                     this.loadData()
                 }
-        
             }
             else {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
+        }, error => {
+            if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+            else this.toast.error(error.statusText);
         })
     }
     
@@ -320,6 +320,9 @@ export class TaskCreateComponent implements OnInit {
             else {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
+        }, error => {
+            if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+            else this.toast.error(error.statusText);
         })
     }
 }

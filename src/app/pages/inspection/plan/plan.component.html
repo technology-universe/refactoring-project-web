@@ -13,17 +13,90 @@
     </div>
     <div class="card full-height">
         <div class="card-body">
-            
+            <div class="row">
+                <div class="col-6">
+                    <selectbox class="custom-selectbox" [data]="yearsList" [title]="'inspection-plan-selectbox_year_title'" (onSelect)="changeYear($event)"></selectbox>
+                </div>
+                <div class="col-6">
+                    <div class="group-right-items row">
+                        <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
+                        <form class="app-search mr-2">
+                            <searchbox [id]='"InspectionTeamSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                        </form>
+                        <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="table-responsive">
+                        <perfect-scrollbar [config]="scrollbarConfig">
+                            <table class="table table-hover fixed-width">
+                                <thead class="table-light">
+                                    <tr >
+                                        <th class="text-left middle-vertical" style="width: 150px">{{renderTableNameByCode('Code')}}</th>                            
+                                        <th class="text-left middle-vertical" style="width: 200px">{{renderTableNameByCode('Target')}}</th>                            
+                                        <th class="text-left middle-vertical">{{renderTableNameByCode('Objects')}}</th>
+                                        <th class="text-center middle-vertical" style="width: 200px">{{renderTableNameByCode('Fields')}}</th>
+                                        <th class="text-center middle-vertical" style="width: 100px">{{renderTableNameByCode('Type')}}</th>                  
+                                        <th class="text-center middle-vertical" style="width: 100px">{{renderTableNameByCode('Period')}}</th>
+                                        <th class="text-center middle-vertical" style="width: 150px">{{renderTableNameByCode('Start')}}</th>                                    
+                                        <th class="text-center middle-vertical" style="width: 150px">{{renderTableNameByCode('End')}}</th>   
+                                        <th class="text-center middle-vertical">{{renderTableNameByCode('ImplementAgency')}}</th>                                    
+                                        <th class="text-center middle-vertical">{{renderTableNameByCode('CoordinatingAgency')}}</th>                                     
+                                        <th class="text-center middle-vertical" style="width: 100px">{{'global_action' | translate}}</th>
+                                    </tr>
+                                </thead>
+                                <tbody *ngIf="totalData > 0">
+                                    <tr *ngFor="let data of showingData">
+                                        <td *ngIf="data.code" class="text-left pl-3">{{data.code}}</td>
+                                        <td *ngIf="!data.code" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.target" class="text-left pl-3">{{data.target}}</td>
+                                        <td *ngIf="!data.target" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.objects" class="text-left pl-3">{{data.objects.name}}</td>
+                                        <td *ngIf="!data.objects" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.fields" class="text-center">{{data.fields.name}}</td>
+                                        <td *ngIf="!data.fields" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.type" class="text-center">{{data.type.name}}</td>
+                                        <td *ngIf="!data.type" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.period" class="text-center">{{data.period}}</td>
+                                        <td *ngIf="!data.period" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.start" class="text-center">{{formatDateTime(data.start)}}</td>
+                                        <td *ngIf="!data.start" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.end" class="text-center">{{formatDateTime(data.end)}}</td>
+                                        <td *ngIf="!data.end" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.implementAgency" class="text-center">{{data.implementAgency.name}}</td>
+                                        <td *ngIf="!data.implementAgency" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.coordinatingAgency" class="text-center">{{data.coordinatingAgency.name}}</td>
+                                        <td *ngIf="!data.coordinatingAgency" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td class="text-center">
+                                            <!-- <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionViewType)" title="{{'global_detail' | translate}}" (click)="detail(data)"><span class="mdi mdi-eye text-success"></span></button>
+                                            <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                            <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data)"><span class="mdi mdi-delete text-danger"></span></button>     -->
+                                            <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(data)"><span class="mdi mdi-eye text-success"></span></button>
+                                            <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="edit(data)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                            <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(data)"><span class="mdi mdi-delete text-danger"></span></button>   
+                                        </td>
+                                    </tr>
+                                </tbody> 
+                            </table>
+                        </perfect-scrollbar>
+                        <div class="mt-2" *ngIf="totalData == 0">
+                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                        </div>  
+                    </div>
+                </div>
+            </div>
         </div>
         <div class="card-footer">
-            <!-- <div *ngIf="listData.length > 0">
+            <div *ngIf="totalData > 0">
                 <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
-                    [collectionSize]="listData.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
+                    [collectionSize]="totalData" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
                     [ellipses]="false" aria-label="Default pagination"
                     class="pt-3 pagination-rounded d-flex justify-content-end">
                 </ngb-pagination>
-            </div> -->
+            </div>
         </div>
     </div>
 </div>
-<!-- <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal> -->
+<confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

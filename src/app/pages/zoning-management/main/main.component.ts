@@ -514,13 +514,23 @@ export class MainComponent implements AfterViewInit {
         }
       } else if (type == "all") {
         this.removeAllVisibleLayer();
-        //let data = $event.data;
+        let data = $event.data;
         // if (isVisible) {
         //   for (let item of data) {
         //     if (item.hasShape === 0) this.openTradeSector();
         //     else this.setVisibleLayer(item);
         //   }
         // }
+
+        if (isVisible) {
+          data.forEach(layer => {
+            this.setVisibleLayer(layer);
+          });
+        } else {
+          data.forEach(layer => {
+            this.removeVisibleLayer(layer);
+          });
+        }
       }
     }
   }
@@ -1004,7 +1014,7 @@ export class MainComponent implements AfterViewInit {
   }
   //#endregion
 
-//#region popup data ward
+  //#region popup data ward
   choseLocation($event) {
     // this._popupDataWard.open($event.widget);
     this._popupDataWard.open($event);
