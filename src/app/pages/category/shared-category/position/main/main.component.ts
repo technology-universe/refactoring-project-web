@@ -90,7 +90,7 @@ export class MainComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -131,7 +131,7 @@ export class MainComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
       this.toast.error(error.statusText);

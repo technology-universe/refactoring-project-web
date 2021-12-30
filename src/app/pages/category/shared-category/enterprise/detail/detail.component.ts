@@ -16,19 +16,19 @@ export class DetailComponent implements OnInit {
   enterpriseDetail: any
   listEconomic = ""
 
-  constructor(public authService: AuthService, public service: EnterpriseService, public toast: ToastrService, 
+  constructor(public authService: AuthService, public service: EnterpriseService, public toast: ToastrService,
     public translate: TranslateService,
-    private routerService: Router, public activatedRoute: ActivatedRoute) { 
-      this.activatedRoute.params.subscribe(params => {
-        this.enterpriseId = params.id;
-      })
+    private routerService: Router, public activatedRoute: ActivatedRoute) {
+    this.activatedRoute.params.subscribe(params => {
+      this.enterpriseId = params.id;
+    })
   }
 
   ngOnInit(): void {
     this.loadData()
   }
 
-  loadData(){
+  loadData() {
     try {
       this.service.getById(this.enterpriseId).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -45,12 +45,11 @@ export class DetailComponent implements OnInit {
               }
             }
           }
-
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
       this.toast.error(error.statusText);
