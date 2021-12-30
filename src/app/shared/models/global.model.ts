@@ -6,6 +6,14 @@ export class ApiReturnModel {
     data: any;
 }
 
+export class HandleErrorModel {
+    constructor() {
+    }
+    message: string;
+    code: number;
+}
+
+
 export class ListPagingModel {
     constructor() {
     }

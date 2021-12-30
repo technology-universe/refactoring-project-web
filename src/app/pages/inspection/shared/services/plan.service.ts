@@ -18,11 +18,6 @@ import { InspectionConstant } from '@core/constant/api-main/inspection.const';
     }
   
     getListPagingInspectionPlans(page: number, sort: string, sortBy:string, searchKey: string, fromDate: string, toDate: string){
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-      
         const url = this.mainApiUrl.concat(InspectionConstant.LIST_PAGING_INSPECTION_PLAN)
                                               .replace("{page}", "" + page)
                                               .replace("{sort}", sort)
@@ -30,50 +25,30 @@ import { InspectionConstant } from '@core/constant/api-main/inspection.const';
                                               .replace("{searchKey}", searchKey)
                                               .replace("{fromDate}", fromDate)
                                               .replace("{toDate}", toDate);    
-        return this.http.get(url, {headers: headers});
+        return this.http.get(url);
     }
 
-    createInspectionPlan(data: any){
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-      
+    createInspectionPlan(data: any){      
         const url = this.mainApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN)
                                               .replace("/{id}", "");    
-        return this.http.post(url, data, {headers: headers});
+        return this.http.post(url, data);
     }
 
-    readInspectionPlan(id: string){
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-      
+    readInspectionPlan(id: string){      
         const url = this.mainApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN)
                                               .replace("{id}", id);    
-        return this.http.get(url, {headers: headers});
+        return this.http.get(url);
     }
 
-    updateInspectionPlan(id: string, data: any){
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-      
+    updateInspectionPlan(id: string, data: any){      
         const url = this.mainApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN)
                                               .replace("{id}", id);    
-        return this.http.put(url, data, {headers: headers});
+        return this.http.put(url, data);
     }
 
     deleteInspectionPlan(id: string){
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-      
         const url = this.mainApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN)
                                               .replace("{id}", id);    
-        return this.http.delete(url, {headers: headers});
+        return this.http.delete(url);
     }
 }
