@@ -327,12 +327,11 @@ export class EditorWidgetComponent implements OnInit {
       this.mapService.importFeatureByExcelToLayer(this.selectedLayer.code, this.selectedLayer.subCode, this.fileUpload).subscribe(rs => {
         this.isAddingDataByExcel = false;
         let result = rs as ApiReturnModel;
-        this._resultModal.open(this.excelFileData, result.data);
-        // if (result.code == 0) {
-        //   this.toast.success(this.translate.instant("editor-widget-import_file_success"));
-        // } else {
-        //   if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        // }
+        if (result.code == 0) {
+          this._resultModal.open(this.excelFileData, result.data);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
       }, error => {
         this.isAddingDataByExcel = false;
         if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));

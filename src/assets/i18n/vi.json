@@ -1097,6 +1097,7 @@
     "editor-widget-import_infor": "Tải lên tệp Excel để thêm mới",
     "editor-widget-import_choosing_file": "Chọn tệp Excel để tải lên",
     "editor-widget-download_sample_file": "Tải về tệp mẫu",
+    "editor-widget-download_sample_file_title": "Tệp mẫu",
     "editor-widget-import_invalid_file": "Tệp tải lên không hợp lệ. Gợi ý: Định dạng tệp tải lên phải là xlsx.",
     "editor-widget-import_file_success": "Thêm mới dữ liệu từ tệp Excel thành công.",
     "editor-widget-import_file_review": "Xem trước dữ liệu tải lên.",

@@ -16,6 +16,7 @@ import { MapModalComponent } from './map-modal/map-modal.component';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { DangerChemiscalMngComponent } from './childs/danger-chemiscal-mng/danger-chemiscal-mng.component';
+import { ImportExcelComponent } from './import-excel/import-excel.component';
 
 @Component({
   selector: 'link-table-mng',
@@ -35,6 +36,7 @@ export class LinkTableMngComponent implements OnInit {
   @ViewChild(MapModalComponent) _mapModal: MapModalComponent;
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
   @ViewChild(DangerChemiscalMngComponent) _dangerChemicalMngModal: DangerChemiscalMngComponent;
+  @ViewChild(ImportExcelComponent) _importExcelModal: ImportExcelComponent;
   title: string = "global_delete_title";
   subTitle: string = "global_delete_subtitle";
   modalType: string = "delete";
@@ -270,4 +272,10 @@ export class LinkTableMngComponent implements OnInit {
     if (tradeCode) this._dangerChemicalMngModal.open(tradeCode, this.childData, this.parentData, this.parentLayer);
     else this.toast.error(this.translate.instant("extended-management-danger_chemical-error"));
   }
+
+  //#region Import Excel only for Chemical Detail 
+  openImportExcelModal(){
+    this._importExcelModal.open(this.childData, this.parentLayer);
+  }
+  //#endregion
 }
