@@ -14,12 +14,14 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ContentAnimateDirective } from './shared/directives/content-animate.directive';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
-import { HttpClient, HttpClientModule,HTTP_INTERCEPTORS } from '@angular/common/http';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { ReusedModule } from '@reused/reused.module';
 import { SharedModule } from '@shared/shared.module';
 
 import { AuthService } from '@core/services/auth/auth.service';
-import { AppInterceptor } from './pages/statistic/shared/services/http-Interceptor';
+import { ErrorInterceptorProvider } from './core/interceptor/handle-error.intercept';
+import { HeaderInterceptorProvider } from './core/interceptor/header-config.intercept';
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -53,7 +55,8 @@ import { AppInterceptor } from './pages/statistic/shared/services/http-Intercept
   ],
   providers: [
     AuthService,
-    { provide: HTTP_INTERCEPTORS, useClass: AppInterceptor, multi: true }
+    HeaderInterceptorProvider,
+    ErrorInterceptorProvider
   ],
   bootstrap: [AppComponent]
 })

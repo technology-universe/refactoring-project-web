@@ -11,6 +11,11 @@
             <form class="app-search mr-2">
                 <searchbox [id]='"searchForLinkTableMng"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
             </form>
+            <button class="btn btn-success" 
+                *ngIf="checkPermission(parentLayer, _permissionCreateType) && (childData.code && childData.code == 'ChemicalOfEnt')" 
+                (click)="openImportExcelModal()">
+                    <i class="mdi mdi-microsoft-excel"></i> {{"editor-widget-add_by_excel" | translate}}
+            </button>
             <button class="btn btn-primary" *ngIf="checkPermission(parentLayer, _permissionCreateType)" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
         </div>
         <perfect-scrollbar class="scrollView" style="width: 100%; height: calc(100vh - 20rem);" [config]="scrollbarConfig">
@@ -58,3 +63,4 @@
   <confirm-modal (onClick)="deleteData($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
   <map-modal></map-modal>
   <danger-chemiscal-mng-modal></danger-chemiscal-mng-modal>
+  <import-excel-modal *ngIf="childData.code && childData.code == 'ChemicalOfEnt'" (onActionSuccess)="onActionSuccess()"></import-excel-modal>
