@@ -1,13 +1,12 @@
 
 import { Component, Input, OnInit } from '@angular/core';
-import { Basic } from '@app/core/lib/basic';
 import { BasicService } from '@app/core/services/basic/basic.service';
-import { ApiReturnModel, ChangeURLModel } from '@app/shared/models/global.model';
+import {  ChangeURLModel } from '@app/shared/models/global.model';
 
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
-import { criteria, dataexample } from '../../shared/sharemodles/models';
+import { criteria } from '../../shared/sharemodles/models';
 
 @Component({
   selector: 'stats-tabs-count',

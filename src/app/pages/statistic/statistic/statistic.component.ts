@@ -4,7 +4,6 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { Location } from '@angular/common';
 import { ReportService } from '../shared/services/report.service';
 import { ToastrService } from 'ngx-toastr';
-import { ApiReturnModel } from '@app/shared/models/global.model';
 import { statistic, listStatisticExample } from '../shared/sharemodles/models';
 
 

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
@@ -101,7 +101,7 @@ export class FileAppraisalComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           // let data = result.data as ListPagingModel;
-          console.log(result.data)
+          // console.log(result.data)
           this.admstrProcedCriteria = result.data;
           this.checkData(result.data);
         } else {
