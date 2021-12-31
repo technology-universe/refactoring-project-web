@@ -14,10 +14,15 @@ export class AutoFormProcess {
                 value: isCreateForm ? null : data[Basic.lowercaseFirstLetter(field.code)],
                 apiUrl: field.apiURL ? field.apiURL : "",
                 componentUi: field.componentUI ? field.componentUI : "",
-                required: field.required ? field.required : 0,
+                required: typeof field.required == "number" ? field.required : 0,
                 parentCode: field.parentCode ? field.parentCode : "",
                 parentCondition: field.parentCondition ? field.parentCondition : "" ,
-                preventEdit: typeof field.preventEdit == "number" ? field.preventEdit : 0
+                preventEdit: typeof field.preventEdit == "number" ? field.preventEdit : 0,
+                regex: field.validateRegex ? field.validateRegex : "",
+                maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
+                minSize: typeof field.minSize == "number" ? field.minSize : null,
+                maxValue: field.maxValue ? field.maxValue : "",
+                minValue: field.minValue ? field.minValue : ""
               } as PopupEditorInputModel;
       
               if (field.componentUI == "Combobox(SingleChoice)") {
@@ -32,10 +37,15 @@ export class AutoFormProcess {
                   value: value,
                   apiUrl: field.apiURL ? field.apiURL : "",
                   componentUi: field.componentUI ? field.componentUI : "",
-                  required: field.required ? field.required : 0,
+                  required: typeof field.required == "number" ? field.required : 0,
                   parentCode: field.parentCode ? field.parentCode : "",
                   parentCondition: field.parentCondition ? field.parentCondition : "",
-                  preventEdit: typeof field.preventEdit == "number" ? field.preventEdit : 0
+                  preventEdit: typeof field.preventEdit == "number" ? field.preventEdit : 0,
+                  regex: field.validateRegex ? field.validateRegex : "",
+                  maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
+                  minSize: typeof field.minSize == "number" ? field.minSize : null,
+                  maxValue: field.maxValue ? field.maxValue : "",
+                  minValue: field.minValue ? field.minValue : ""
                 } as PopupEditorInputModel;
               }
       
@@ -61,10 +71,15 @@ export class AutoFormProcess {
                   value: isCreateForm ? null : value,//dạng string[]
                   apiUrl: field.apiURL ? field.apiURL : "",
                   componentUi: field.componentUI ? field.componentUI : "",
-                  required: field.required ? field.required : 0,
+                  required: typeof field.required == "number" ? field.required : 0,
                   parentCode: field.parentCode ? field.parentCode : "",
                   parentCondition: field.parentCondition ? field.parentCondition : "",
-                  preventEdit: typeof field.preventEdit == "number" ? field.preventEdit : 0
+                  preventEdit: typeof field.preventEdit == "number" ? field.preventEdit : 0,
+                  regex: field.validateRegex ? field.validateRegex : "",
+                  maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
+                minSize: typeof field.minSize == "number" ? field.minSize : null,
+                  maxValue: field.maxValue ? field.maxValue : "",
+                  minValue: field.minValue ? field.minValue : ""
                 } as PopupEditorInputModel;
               }
               
@@ -75,10 +90,15 @@ export class AutoFormProcess {
                 value:  isCreateForm ? null : data[Basic.lowercaseFirstLetter(field.code)],
                 apiUrl: field.apiURL ? field.apiURL : "",
                 componentUi: field.componentUI ? field.componentUI : "",
-                required: field.required ? field.required : 0,
+                required: typeof field.required == "number" ? field.required : 0,
                 parentCode: field.parentCode ? field.parentCode : "",
                 parentCondition: field.parentCondition ? field.parentCondition : "",
-                preventEdit: typeof field.preventEdit == "number" ? field.preventEdit : 0 
+                preventEdit: typeof field.preventEdit == "number" ? field.preventEdit : 0,
+                regex: field.validateRegex ? field.validateRegex : "",
+                maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
+                minSize: typeof field.minSize == "number" ? field.minSize : null,
+                maxValue: field.maxValue ? field.maxValue : "",
+                minValue: field.minValue ? field.minValue : ""
               } as PopupEditorInputModel; 
       
               if (field.dataType === "Date") returnData[field.code] = {
@@ -88,10 +108,15 @@ export class AutoFormProcess {
                 value:  isCreateForm ? null : data[Basic.lowercaseFirstLetter(field.code)],
                 apiUrl: field.apiURL ? field.apiURL : "",
                 componentUi: field.componentUI ? field.componentUI : "",
-                required: field.required ? field.required : 0,
+                required: typeof field.required == "number" ? field.required : 0,
                 parentCode: field.parentCode ? field.parentCode : "",
                 parentCondition: field.parentCondition ? field.parentCondition : "",
-                preventEdit: typeof field.preventEdit == "number" ? field.preventEdit : 0 
+                preventEdit: typeof field.preventEdit == "number" ? field.preventEdit : 0,
+                regex: field.validateRegex ? field.validateRegex : "",
+                maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
+                minSize: typeof field.minSize == "number" ? field.minSize : null,
+                maxValue: field.maxValue ? field.maxValue : "",
+                minValue: field.minValue ? field.minValue : ""
               } as PopupEditorInputModel; 
 
               if (field.dataType === "DateTime") returnData[field.code] = {
@@ -101,10 +126,15 @@ export class AutoFormProcess {
                 value:  isCreateForm ? null : Basic.DateTimeToDateTimeLocal(data[Basic.lowercaseFirstLetter(field.code)]),
                 apiUrl: field.apiURL ? field.apiURL : "",
                 componentUi: field.componentUI ? field.componentUI : "",
-                required: field.required ? field.required : 0,
+                required: typeof field.required == "number" ? field.required : 0,
                 parentCode: field.parentCode ? field.parentCode : "",
                 parentCondition: field.parentCondition ? field.parentCondition : "",
-                preventEdit: typeof field.preventEdit == "number" ? field.preventEdit : 0
+                preventEdit: typeof field.preventEdit == "number" ? field.preventEdit : 0,
+                regex: field.validateRegex ? field.validateRegex : "",
+                maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
+                minSize: typeof field.minSize == "number" ? field.minSize : null,
+                maxValue: field.maxValue ? field.maxValue : "",
+                minValue: field.minValue ? field.minValue : ""
               } as PopupEditorInputModel; 
             }
         }

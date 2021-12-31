@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { CacheAll } from '@core/lib/cache';
 import { TTL, CacheConst } from '@core/constant/AnyConstant';
 import { LayerFieldsModel } from '@shared/models/layerlist.model';
@@ -14,21 +14,13 @@ export class FieldsService {
   //this service use to init dictionary and dropdown for fields of Popup Component
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
-  token: string;
   dictionary: LayerFieldsModel[] = [];
 
-  constructor(private http: HttpClient) { 
-    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
-  }
+  constructor(private http: HttpClient) { }
 
-  getDictionaryForAllFields(){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
+  getDictionaryForAllFields(){    
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_ALL_FIELDS);
-    return this.http.get(url, {headers: headers});
+    return this.http.get(url);
   }
 
   generateDictionary(){
@@ -58,26 +50,15 @@ export class FieldsService {
   }
 
   getFieldsDropdownData(code: string, parentId: string){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
     let url = this.mainApiUrl.concat(LayerConstant.FIELDS_GET_DROPDOWN).replace('{code}', code);
     if (parentId) url = url.replace('{parent_id}', parentId);
     else url = url.replace('/{parent_id}', "");
 
-    return this.http.get(url, {headers: headers});
+    return this.http.get(url);
   }
 
-  getSelectboxForPopupEditor(apiUrl: string){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Access-Control-Allow-Origin': '*',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
+  getSelectboxForPopupEditor(apiUrl: string){    
     let url = apiUrl.replace('{MainApiURL}/', this.mainApiUrl).replace('{SystemApiURL}/', this.systemApiUrl);
-    return this.http.get(url, {headers: headers});
+    return this.http.get(url);
   }
 }
