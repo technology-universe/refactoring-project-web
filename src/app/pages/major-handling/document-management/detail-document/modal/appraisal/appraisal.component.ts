@@ -103,7 +103,7 @@ export class AppraisalComponent implements OnInit {
 
   open(data: admstrProcedCriteria) {
     if (data.mapDoc != null) {
-      this.content = data.mapDoc.note;
+      this.content = data?.mapDoc?.content ? data?.mapDoc?.content : '';
       this.selectResultAppraisal = data.mapDoc.result.code;
       this.cri = data.mapDoc.criteria;
       this.idAppraisal = data.mapDoc.id

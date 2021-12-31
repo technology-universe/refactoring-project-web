@@ -227,6 +227,7 @@ export class FileAppraisalComponent implements OnInit {
     }
   }
   openModal(data) {
+    // debugger
     this.appraisal.open(data);
   }
   viewLegalDoc(){
