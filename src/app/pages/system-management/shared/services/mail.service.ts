@@ -1,18 +1,14 @@
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Constant } from '@core/constant/api-system/Constant';
-import { CacheAll } from '@core/lib/cache';
 import { MailModel, MailSystemProtocolModel, ChangePasswordMailModel, UpdateMailModel, CreateMailModel } from '../models/mail.model';
-import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Injectable({
   providedIn: 'root'
 })
 export class MailService {
-  //auth
   systemApiUrl = environment.SYSTEM_API_URL;
-  token: string;
   
   sampleMail: MailModel = {
     address: "", 
@@ -41,92 +37,50 @@ export class MailService {
     }
   ];
 
-  constructor(private http: HttpClient) { 
-    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
-  }
-  //////////////////////////////////////
+  constructor(private http: HttpClient) { }
+  
   getListMails(searchKey: string){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
     const url = this.systemApiUrl.concat(Constant.SM_MAIL_GET_LIST).replace("{searchKey}", searchKey);
-    return this.http.get(url, {headers: headers});
+    return this.http.get(url);
   }
 
   getListPagingMails(page: number, sort: string, sortBy:string, searchKey: string){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
     const url = this.systemApiUrl.concat(Constant.SM_MAIL_LIST_PAGING)
                                 .replace("{page}", "" + page)
                                 .replace("{sort}", sort)
                                 .replace("{sortBy}", sortBy)
                                 .replace("{searchKey}", searchKey);
-    return this.http.get(url, {headers: headers});
+    return this.http.get(url);
   }
 
   getMailDetail(id: string){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
-    const url = this.systemApiUrl.concat(Constant.SM_MAIL_DETAIL).replace("{id}", id);
-    return this.http.get(url, {headers: headers});
+   const url = this.systemApiUrl.concat(Constant.SM_MAIL_DETAIL).replace("{id}", id);
+    return this.http.get(url);
   }
 
   activateMail(id: string){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
     const url = this.systemApiUrl.concat(Constant.SM_MAIL_ACTIVATE).replace("{id}", id);
-    return this.http.get(url, {headers: headers});
+    return this.http.get(url);
   }
 
   changePasswordMail(id: string, data: ChangePasswordMailModel){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
     const url = this.systemApiUrl.concat(Constant.SM_MAIL_UPDATE).replace("{id}", id);
-    return this.http.put(url, data, {headers: headers});
+    return this.http.put(url, data);
   }
 
   updateMail(id: string, data: UpdateMailModel){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
     const url = this.systemApiUrl.concat(Constant.SM_MAIL_UPDATE).replace("{id}", id);
-    return this.http.put(url, data, {headers: headers});
+    return this.http.put(url, data);
   }
 
   createMail(data: CreateMailModel){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
     const url = this.systemApiUrl.concat(Constant.SM_MAIL_CREATE);
-    return this.http.post(url, data, {headers: headers});
+    return this.http.post(url, data);
   }
 
   deleteMail(id: string){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
     const url = this.systemApiUrl.concat(Constant.SM_MAIL_DELETE).replace("{id}", id);
-    return this.http.delete(url, {headers: headers});
+    return this.http.delete(url);
   }
 
   //check and replace data

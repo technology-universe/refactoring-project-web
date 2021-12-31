@@ -11,4 +11,9 @@ export class PopupEditorInputModel {
     parentCode: string;
     parentCondition: string;
     preventEdit: number;
+    regex: string;
+    maxSize: number;
+    minSize: number;
+    maxValue: string;
+    minValue: string;
 }

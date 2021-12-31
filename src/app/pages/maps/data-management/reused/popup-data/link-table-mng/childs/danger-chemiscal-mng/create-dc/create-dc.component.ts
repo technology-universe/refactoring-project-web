@@ -39,7 +39,6 @@ export class CreateDcComponent implements OnInit {
   isShowLoading: boolean = false;
 
   _returnData: object = {};
-  basicDataType: string[] = ["string", "double", "int", "float", "Date", "DateTime", "ArrayObjType"];
 
   dangerChemicalCode: string = "ChemicalDanger";
   tradeCode: string = "";
