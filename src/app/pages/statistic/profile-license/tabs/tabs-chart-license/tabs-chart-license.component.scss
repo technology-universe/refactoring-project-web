@@ -23,9 +23,8 @@ div.location {
 .border {
     border: 1.4px solid #b9b9b9 !important;
     border-radius: 20px !important;
-    margin-bottom: .5rem;
+    margin-bottom: 0.5rem;
     box-shadow: 5px 5px 7px #888888;
-
 }
 .fontDrop {
     font-size: 0.8rem;
@@ -46,7 +45,7 @@ div.location {
 .dropdown-menu {
     min-width: 8rem !important;
 }
-.backSpin{
+.backSpin {
     z-index: 9999;
     position: absolute;
     width: 100%;
@@ -54,12 +53,12 @@ div.location {
     background-color: rgb(121, 121, 121);
     opacity: 0.4;
 }
-.backSpin{
+.backSpin {
     display: flex;
     justify-content: center;
     align-items: center;
 }
-.spinner-border{
+.spinner-border {
     display: inline-block;
     width: 4rem;
     height: 4rem;
@@ -67,17 +66,18 @@ div.location {
     border: 0.5em solid currentColor;
     border-right-color: transparent;
     border-radius: 50%;
-    -webkit-animation: spinner-border .75s linear infinite;
-    animation: spinner-border .75s linear infinite;
+    -webkit-animation: spinner-border 0.75s linear infinite;
+    animation: spinner-border 0.75s linear infinite;
 }
-.text-primary, .list-wrapper .completed .remove {
+.text-primary,
+.list-wrapper .completed .remove {
     color: #2198e7 !important;
 }
-.card-body{
+.card-body {
     padding-top: 0 !important;
 }
 
-.chartBox{
+.chartBox {
     // position: relative;
     // width: 90%;
     // height: 100%;
@@ -87,9 +87,62 @@ div.location {
 //     height: 95%;
 //     position: relative;
 // }
-perfect-scrollbar{
+perfect-scrollbar {
     height: 95%;
 }
-.card{
-   height: calc(100vh - 18.2rem);
+.card {
+    height: calc(100vh - 18.2rem);
+}
+
+@mixin color($i) {
+    @if $i == 0 {
+        background-color: #33a90c;
+    } @else if $i == 1 {
+        background-color: #ff9f40;
+    } @else if $i == 2 {
+        background-color: #ff6384;
+    } @else if $i == 3 {
+        background-color: #4bc0c0;
+    } @else if $i == 4 {
+        background-color: #007cc3;
+    } @else if $i == 5 {
+        background-color: #f47a1f;
+    } @else if $i == 6 {
+        background-color: #f44747;
+    } @else if $i == 7 {
+        background-color: #f4c448;
+    }@else if $i == 8 {
+        
+        background-color: #a70ca9;
+    } @else if $i == 9 {
+        background-color: rgba(255, 99, 132, 0.8);
+    } @else if $i == 10 {
+        background-color: rgba(54, 162, 235, 0.8);
+    } @else if $i == 11 {
+        background-color: rgba(255, 206, 86, 0.8);
+    } @else {
+        background-color: rgba(75, 192, 192, 0.8);
+    }
+}
+@for $i from 0 through 15 {
+    .backColor#{$i} {
+        @include color($i);
+
+    }
+}
+
+.labelitem {
+    display: flex;
+    margin-bottom: 5px;
+    align-items: center;
+    .a {
+        height: 15px;
+        width: 15px;
+    }
+    label {
+        font-size: 0.8rem;
+        margin-left: 5px;
+        margin-bottom: 0;
+        display: block;
+    }
 }

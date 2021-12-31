@@ -20,6 +20,7 @@ export const backGroundColor = [
   '#007CC3',
   '#F47A1F',
   '#F44747',
+  '#f4c448',
   '#a70ca9',
   'rgba(255, 99, 132, 0.8)',
   'rgba(54, 162, 235, 0.8)',
@@ -83,7 +84,9 @@ export class TabsChartLicenseComponent implements OnInit {
       else {
         this.label = dataChart.objectKey;
         this.dataCharts = this.dataTableAll[0];
+        console.log(this.dataChart)
         this.loadChart();
+        // this.loadLegend()
 
       }
     }
@@ -131,10 +134,14 @@ export class TabsChartLicenseComponent implements OnInit {
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        rotation:0.8,
         legend: {
           display: true,
           position: 'right',
-          fullWidth: false
+          labels:{
+            boxWidth:10,
+            usePointStyle:true,
+          }
         },
 
         animation: {
@@ -149,26 +156,32 @@ export class TabsChartLicenseComponent implements OnInit {
               return percentage;
             },
             color: 'black',
+            // display:'auto',
             display: function (context) {
-              return context.dataset.data[context.dataIndex] !== 0;
+              if (context.dataset.data[context.dataIndex] !== 0) {
+                return 'auto'
+              }
+              if (context.dataset.data[context.dataIndex] === 0) {
+                return false
+              }
+
             },
-            align: 'top',
+            align: 'bottom',
             anchor: function (context) {
               let dataArr = context.dataset.data;
-              let total:any = 0;
+              let total: any = 0;
               for (let i = 0; i < dataArr.length; i++) {
-                console.log(dataArr[i])
-                let b =dataArr[i]
+                // console.log(dataArr[i])
+                let b = dataArr[i]
                 total = total + b;
               }
-              let a:any =context.dataset.data[context.dataIndex]
+              let a: any = context.dataset.data[context.dataIndex]
               let percentage = ((a * 100) / total);
 
               if (percentage > 5) {
                 return 'center'
               }
               else return 'end'
-              
             }
           }
 
@@ -219,6 +232,7 @@ export class TabsChartLicenseComponent implements OnInit {
             // var img = app.doc.addImage(dataURL, 'png', 20, 50, 170, 80);
 
             setTimeout(() => {
+              
               // var dataURL = this.myCharts.toBase64Image();
               var canvas = app.exportChart.nativeElement;
               var dataURL = canvas.toDataURL();
@@ -321,7 +335,7 @@ export class TabsChartLicenseComponent implements OnInit {
 
     // worksheet.mergeCells('B8:I20');
     var currentCellRows = 12
-    var currentCellCols = 24
+    var currentCellCols = 22
     // var cellEnd;
     //Add Header Row
     if (this.titleStatictis.length > 1) {
@@ -336,7 +350,7 @@ export class TabsChartLicenseComponent implements OnInit {
             worksheet.getCell(`F${currentCellRows - 2}`).font = { name: 'Times New Roman', family: 4, size: 12, bold: true };
 
 
-            let currentCell = `D${currentCellRows}:I${currentCellCols}`;
+            let currentCell = `B${currentCellRows}:K${currentCellCols}`;
             worksheet.mergeCells(currentCell);
             setTimeout(() => {
               var dataURL = app.myCharts.toBase64Image();
@@ -348,8 +362,8 @@ export class TabsChartLicenseComponent implements OnInit {
             }, 200);
 
 
-            currentCellRows += 17;
-            currentCellCols += 17;
+            currentCellRows += 15;
+            currentCellCols += 15;
           }, 250 * i);
 
         })(i);
@@ -358,7 +372,7 @@ export class TabsChartLicenseComponent implements OnInit {
 
     }
     else {
-      let currentCell = `D${currentCellRows - 2}:I${currentCellCols - 2}`;
+      let currentCell = `B${currentCellRows - 2}:K${currentCellCols - 2}`;
       worksheet.mergeCells(currentCell);
       var dataURL = this.myCharts.toBase64Image();
       let logo = this.chartWorkbook.addImage({

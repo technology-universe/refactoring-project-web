@@ -10,18 +10,28 @@
                         placeholder="{{'unit' | translate}}" >
                 </div>
             </div>
+
             <div class="row ">
                 <label for="sectors" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'economic-sectors' |
                     translate}}
                 </label>
                 <select  class="form-control custom-select col-lg-8 col-md-7 pl-3"
-                    formControlName="sectors">
+                    formControlName="sectors" [(ngModel)]="selectionEconomic" >
                     <option class="title" value="">---{{'economic-sectors' | translate}}---
                     </option>
                     <option *ngFor="let item of admProcedSector " value="{{item.id}}">{{item.name}}
                     </option>
                 </select>
 
+            </div>
+            <div class="row ">
+                <label for="admstrProced"
+                    class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'name-admstr-proced' |
+                    translate}}</label>
+                <div class="col-lg-8 col-md-7 boxInput">
+                    <input [attr.disabled]="(selectionEconomic==null || selectionEconomic == '') ? true : null" type="text" class="form-control form-control-lg" id="admstrProced"
+                        formControlName="admstrProced" placeholder="{{'name-admstr-proced' | translate}}">
+                </div>
             </div>
             <div class="row ">
                 <label for="type" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'document-type_license' |

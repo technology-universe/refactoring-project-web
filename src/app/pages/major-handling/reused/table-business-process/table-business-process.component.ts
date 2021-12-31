@@ -194,13 +194,16 @@ export class TableBusinessProcessComponent implements OnInit {
     this.page = $event as number;
     this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
     this.changeIndex();
+    this.changeUrl()
   }
 
   search($event) {
+    // debugger
     this.page = 1;
     this.searchKey = $event.search_string;
     // console.log( this.searchKey )
     this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
+    this.changeUrl()
 
   }
   // assignDoc(e) {

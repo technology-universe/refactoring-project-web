@@ -8,7 +8,23 @@
         <div class="mt-2" *ngIf="title == ''">
             <i class="not-found-content">{{'global_not-found' | translate}}</i>
         </div>
-        <div class="">
+        <div class="row" >
+            <!-- <canvas #exportChart class="row"> -->
+                <div class="chartBox" style="height: 250px; width: 100%;">
+                    <canvas id="myChart" style="height: 250px;" #exportChart></canvas>
+                </div>
+                <!-- <div class="legend col-4">
+                    <div *ngFor="let item of label; let i =index">
+                        <div class="labelitem row">
+                            <div class="a backColor{{i}} col-1"></div>
+                            <div class="col-11">
+                                <label>{{item}}</label>
+    
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+            <!-- </canvas> -->
 
             <!-- <h4 class="text-center font-weight-bold col-12 mb-2 p-0">{{title}}</h4> -->
             <!-- <div class="d-flex flex-wrap justify-content-center col-12" *ngIf="titleStatictis.length >1">
@@ -18,9 +34,7 @@
                         [style.color]="itemClicked == id ? 'white' : 'black'">{{item}}</a>
                 </nav>
             </div> -->
-            <div class="chartBox" style="height: 400px; width: 400px;">
-                <canvas id="myChart" style="height: 400px; width: 400px;" #exportChart></canvas>
-            </div>
+
         </div>
     </perfect-scrollbar>
 
@@ -37,8 +51,8 @@
                 <i class="mdi mdi-file-excel mr-2 colorExcel"></i>
                 {{"statistic-export-excel" | translate}}</a>
             <a class="dropdown-item fontDrop" (click)="SavePDF()">
-                    <i class="mdi mdi-file-pdf mr-2 colorPdf"></i>
-                    {{"statistic-export-pdf"| translate}}</a>
+                <i class="mdi mdi-file-pdf mr-2 colorPdf"></i>
+                {{"statistic-export-pdf"| translate}}</a>
         </div>
     </div>
 </div>

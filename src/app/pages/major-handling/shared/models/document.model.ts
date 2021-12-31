@@ -144,7 +144,7 @@ export class Assign {
 export class DocCriteria {
   value: string;
   result: { code: string, name: string };
-  note: string;
+  content: string;
   document: { id: string };
   criteria: { id: string };
   id: string;

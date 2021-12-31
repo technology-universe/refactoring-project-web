@@ -28,7 +28,7 @@ export class SearchBoxDocumentComponent implements OnInit {
   actTypeCode: any[] = [];
   admProcedSector: any[] = [];
   formOfSubm:formOfSubm[]=[];
-
+  selectionEconomic:string='';
   isHidden: boolean ;
 
   validAll: boolean = false;
