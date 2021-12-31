@@ -359,7 +359,7 @@ export class TabsChartLicenseComponent implements OnInit {
             worksheet.getCell(`F${currentCellRows - 2}`).font = { name: 'Times New Roman', family: 4, size: 12, bold: true };
 
 
-            let currentCell = `B${currentCellRows}:K${currentCellCols}`;
+            let currentCell = `B${currentCellRows}:J${currentCellCols}`;
             worksheet.mergeCells(currentCell);
             setTimeout(() => {
               var dataURL = app.myCharts.toBase64Image();
@@ -381,7 +381,7 @@ export class TabsChartLicenseComponent implements OnInit {
 
     }
     else {
-      let currentCell = `B${currentCellRows - 2}:K${currentCellCols - 2}`;
+      let currentCell = `B${currentCellRows - 2}:J${currentCellCols - 2}`;
       worksheet.mergeCells(currentCell);
       var dataURL = this.myCharts.toBase64Image();
       let logo = this.chartWorkbook.addImage({
