@@ -911,7 +911,7 @@ export class MapService {
       this._dragEvent = this.mapView.on("drag", function(evt) {       
         if (evt.action === 'start'){
           this.mapView.hitTest(evt).then(resp => {
-            if (resp.results[0].graphic) { 
+            if (resp.results[0] && resp.results[0].graphic) { 
               if (resp.results[0].graphic.geometry && resp.results[0].graphic.attributes) {
                 if (resp.results[0].graphic.geometry.type === 'point' && resp.results[0].graphic.attributes.name === "draggablePoint"){
                   evt.stopPropagation();
