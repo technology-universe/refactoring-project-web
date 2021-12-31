@@ -131,16 +131,20 @@ export class TabsChartLicenseComponent implements OnInit {
     }
     this.myCharts = new Chart('myChart', {
       type: 'pie',
+
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        rotation:0.8,
+        layout: {
+          padding: 32
+        },
+        // rotation:0.8,
         legend: {
           display: true,
           position: 'right',
-          labels:{
-            boxWidth:10,
-            usePointStyle:true,
+          labels: {
+            boxWidth: 10,
+            usePointStyle: true,
           }
         },
 
@@ -155,6 +159,9 @@ export class TabsChartLicenseComponent implements OnInit {
               let percentage = (value * 100 / total).toFixed(2) + "%";
               return percentage;
             },
+            offset: 10,
+            borderRadius: 4,
+            borderWidth: 1,
             color: 'black',
             // display:'auto',
             display: function (context) {
@@ -166,7 +173,9 @@ export class TabsChartLicenseComponent implements OnInit {
               }
 
             },
-            align: 'bottom',
+            // align: 'end',
+            // anchor: 'end',
+            align: 'top',
             anchor: function (context) {
               let dataArr = context.dataset.data;
               let total: any = 0;
@@ -232,7 +241,7 @@ export class TabsChartLicenseComponent implements OnInit {
             // var img = app.doc.addImage(dataURL, 'png', 20, 50, 170, 80);
 
             setTimeout(() => {
-              
+
               // var dataURL = this.myCharts.toBase64Image();
               var canvas = app.exportChart.nativeElement;
               var dataURL = canvas.toDataURL();
