@@ -9,7 +9,6 @@ import { CategoryMenuModel, MenuModel } from '../models/category.model';
   providedIn: 'root'
 })
 export class CategoryService {
-  //truyền thêm token xác thực khi gọi api ở comp
   dataSharedCategoryMenu: CategoryMenuModel[];
   dataIatCategoryMenu: CategoryMenuModel[];
   menu: MenuModel[];

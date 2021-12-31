@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { CacheAll } from '@core/lib/cache';
 import { TTL, CacheConst } from '@core/constant/AnyConstant';
 import { LayerFieldsModel } from '@shared/models/layerlist.model';
@@ -14,12 +14,9 @@ export class FieldsService {
   //this service use to init dictionary and dropdown for fields of Popup Component
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
-  token: string;
   dictionary: LayerFieldsModel[] = [];
 
-  constructor(private http: HttpClient) { 
-    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
-  }
+  constructor(private http: HttpClient) { }
 
   getDictionaryForAllFields(){    
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_ALL_FIELDS);

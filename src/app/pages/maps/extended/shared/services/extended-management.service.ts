@@ -13,79 +13,45 @@ import { Constant } from '@core/constant/api-system/Constant';
 export class ExtendedManagementService {
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
-  token: string;
   
-  constructor(private http: HttpClient) { 
-    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
-  }
+  constructor(private http: HttpClient) { }
   //#region BaseEnt
   getAllBaseEnt(){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
     let url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_LIST).replace("objClassCode={layer_code}&objClassSubCode={layer_subCode}&", "");
-    return this.http.get(url, {headers: headers});
+    return this.http.get(url);
   }
 
   getListBaseEnt(layerCode: string, layerSubCode: string){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
     let url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_LIST).replace("{layer_code}", layerCode);
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("&objClassSubCode={layer_subCode}", "");
 
-    return this.http.get(url, {headers: headers});
+    return this.http.get(url);
   }
 
-  getListPagingBaseEnt(page: number, sort: string, sortBy: string, searchKey: string){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
+  getListPagingBaseEnt(page: number, sort: string, sortBy: string, searchKey: string){    
     const url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_LIST_PAGING)
                                   .replace("{page}", "" + page)
                                   .replace("{sort}", sort)
                                   .replace("{sortBy}", sortBy)
                                   .replace("{searchKey}", searchKey);
 
-    return this.http.get(url, {headers: headers});
+    return this.http.get(url);
   }
 
   getBaseEntById(id: string){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
     const url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL).replace("{id}", id);
-    return this.http.get(url, {headers: headers});
+    return this.http.get(url);
   }
 
   getBaseEntByCode(code: string){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
     const url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL_BY_CODE).replace("{code}", code);
-    return this.http.get(url, {headers: headers});
+    return this.http.get(url);
   }
   //#endregion
 
   //#region Enterprises
-  
   getListPagingEnterprises(layerCode: string, layerSubCode: string, page: number, sort: string, sortBy: string, searchKey: string) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-
     let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_PAGING_DATA)
                                         .replace("{layer_code}", layerCode)
                                         .replace("{page}", "" + page)
@@ -95,15 +61,10 @@ export class ExtendedManagementService {
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
 
-    return this.http.get(url, {headers: headers});
+    return this.http.get(url);
   }
 
   getListEnterprises(layerCode: string, layerSubCode: string, searchKey: string) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
     let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA)
                               .replace("{layer_code}", layerCode)
                               .replace("{searchKey}", searchKey);
@@ -111,14 +72,10 @@ export class ExtendedManagementService {
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
     
-    return this.http.get(url, {headers: headers});
+    return this.http.get(url);
   }
+
   getListEnterprisesGroupCode(layerCode: string, layerSubCode: string, searchKey: string, code: string) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
     let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA_BY_GROUP_CODE)
                               .replace("{layer_code}", layerCode)
                               .replace("{code}", code)
@@ -127,17 +84,12 @@ export class ExtendedManagementService {
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
 
-    return this.http.get(url, {headers: headers});
+    return this.http.get(url);
   }
   //#endregion
 
   //#region CRUD Extend Layer
   deleteData(layerCode: string, layerSubCode: string, id: string){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-
     let url = this.mainApiUrl.concat(LayerConstant.LAYER_DELETE_DATA)
                               .replace("{layer_code}", layerCode)
                               .replace("{data_id}", id);
@@ -145,14 +97,10 @@ export class ExtendedManagementService {
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
 
-    return this.http.delete(url, {headers: headers});
+    return this.http.delete(url);
   }
-  getExtendLayerById(layerCode: string, layerSubCode: string, id: string){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
 
+  getExtendLayerById(layerCode: string, layerSubCode: string, id: string){
     let url = this.mainApiUrl.concat(LayerConstant.LAYER_DETAIL_DATA)
                               .replace("{layer_code}", layerCode)
                               .replace("{data_id}", id);
@@ -160,14 +108,10 @@ export class ExtendedManagementService {
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
 
-    return this.http.get(url, {headers: headers});
+    return this.http.get(url);
   }
-  getExtendLayerByCode(layerCode: string, layerSubCode: string, code: string){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
 
+  getExtendLayerByCode(layerCode: string, layerSubCode: string, code: string){
     let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA_BY_CODE)
                               .replace("{layer_code}", layerCode)
                               .replace("{code}", code);
@@ -175,7 +119,7 @@ export class ExtendedManagementService {
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
 
-    return this.http.get(url, {headers: headers});
+    return this.http.get(url);
   }
   ///#endregion
 }

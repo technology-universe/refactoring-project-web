@@ -1,7 +1,6 @@
 import { ElementRef, Injectable } from '@angular/core';
-import { CacheAll } from '@core/lib/cache';
 import { environment } from '@env/environment';
-import { HttpClient, HttpHeaders } from '@angular/common/http'
+import { HttpClient } from '@angular/common/http'
 import { ShapeModel } from '@shared/models/global.model';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 import { MapDefaultConfig } from '../map-config.constant';
@@ -39,7 +38,6 @@ import Measurement from '@arcgis/core/widgets/Measurement';
   providedIn: 'root'
 })
 export class MapService {
-  token: string = "";
   mainApiUrl = environment.MAIN_API_URL;
   ditagisApiUrl = environment.ARCGIS_SXD_URL;
 
@@ -76,9 +74,7 @@ export class MapService {
             UNIT["Meter",1.0]
           ]`;
 
-  constructor(public translate: TranslateService, private http: HttpClient) {
-    this.token = CacheAll.getCookie("token");
-  }
+  constructor(public translate: TranslateService, private http: HttpClient) { }
   //#region Arcgis Javascript API Services
     //#region Initmap and Widgets
     public initDefaultMap(mapElementRef?: ElementRef, options?: any): void {
@@ -1225,24 +1221,16 @@ export class MapService {
 
   //#region API Services
     public getDataOnMapClick(id: string, layersCode: LayerEditorModel[]) {
-      const headers = new HttpHeaders({
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + this.token
-      });
-
       let data = {
         id: id,
         objClasses: layersCode
       }
       const url = this.mainApiUrl.concat(LayerConstant.LAYER_ONCLICK_GET_DATA);
-      return this.http.post(url, data, {headers: headers});
+
+      return this.http.post(url, data);
     }
 
     public getFeatureOfLayerById(featureId: string, layerCode: string, layerSubCode: string) {
-      const headers = new HttpHeaders({
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + this.token
-      });
       let url = this.mainApiUrl.concat(LayerConstant.LAYER_DETAIL_DATA)
                                .replace("{layer_code}", layerCode)
                                .replace("{data_id}", featureId);
@@ -1250,43 +1238,28 @@ export class MapService {
       if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
       else url = url.replace("/{layer_subCode}", "");
 
-      return this.http.get(url, {headers: headers});
+      return this.http.get(url);
     }
 
     public addFeatureToLayer(layerCode: string, layerSubCode: string, data) {
-      const headers = new HttpHeaders({
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + this.token
-      });
-        
       let url = this.mainApiUrl.concat(LayerConstant.LAYER_CREATE_DATA).replace("{layer_code}", layerCode);
       
       if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
       else url = url.replace("/{layer_subCode}", "");
 
-      return this.http.post(url, data, {headers: headers});
+      return this.http.post(url, data);
     }
 
     public updateFeatureToLayer(layerCode: string, layerSubCode: string, featureId: string, updateData) {
-      const headers = new HttpHeaders({
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + this.token
-      });
-        
       let url = this.mainApiUrl.concat(LayerConstant.LAYER_UPDATE_DATA).replace("{layer_code}", layerCode).replace("{data_id}", featureId);
       
       if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
       else url = url.replace("/{layer_subCode}", "");
 
-      return this.http.put(url, updateData, {headers: headers});
+      return this.http.put(url, updateData);
     }
 
-    public deleteFeatureFromLayer(layerCode: string, layerSubCode: string, featureId: string) {
-      const headers = new HttpHeaders({
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + this.token
-      });
-        
+    public deleteFeatureFromLayer(layerCode: string, layerSubCode: string, featureId: string) {        
       let url = this.mainApiUrl.concat(LayerConstant.LAYER_DELETE_DATA)
                                 .replace("{layer_code}", layerCode.toLowerCase())
                                 .replace("{data_id}", featureId);
@@ -1294,15 +1267,10 @@ export class MapService {
       if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
       else url = url.replace("/{layer_subCode}", "");
 
-      return this.http.delete(url, {headers: headers});
+      return this.http.delete(url);
     }
 
     public importFeatureByExcelToLayer(layerCode: string, layerSubCode: string, file: any) {
-      const headers = new HttpHeaders({
-        'Authorization': 'Bearer ' + this.token,
-        'Accept': 'application/json'
-      });
-        
       let url = this.mainApiUrl.concat(LayerConstant.LAYER_IMPORT_DATA)
                                 .replace("{layer_code}", layerCode.toLowerCase());
 
@@ -1312,16 +1280,10 @@ export class MapService {
       const formData = new FormData();
       formData.append('File', file);
 
-      return this.http.post(url, formData, {headers: headers});
+      return this.http.post(url, formData);
     }
 
     public downloadFeatureFromLayer(layerCode: string, layerSubCode: string, searchKey: string) {
-      const headers = new HttpHeaders({
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + this.token,
-        
-      });
-        
       let url = this.mainApiUrl.concat(LayerConstant.LAYER_EXPORT_DATA)
                                 .replace("{layer_code}", layerCode.toLowerCase())
                                 .replace("{searchKey}", searchKey);
@@ -1329,42 +1291,28 @@ export class MapService {
       if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
       else url = url.replace("/{layer_subCode}", "");
 
-      return this.http.get(url, {headers: headers, responseType: 'blob'});
+      return this.http.get(url, {responseType: 'blob'});
     }
 
     public getSearchSpatialData(ids: string[], layerData: LayerEditorModel) {
-      const headers = new HttpHeaders({
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + this.token
-      });
-
       let data = {
         ids: ids,
         objClass: layerData
       }
       const url = this.mainApiUrl.concat(LayerConstant.LAYER_SEARCH_SPATIAL);
-      return this.http.post(url, data, {headers: headers});
+      return this.http.post(url, data);
     }
 
     public exportSearchSpatialDataToExcel(ids: string[], layerData: LayerEditorModel) {
-      const headers = new HttpHeaders({
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + this.token
-      });
-
       let data = {
         ids: ids,
         objClass: layerData
       }
       const url = this.mainApiUrl.concat(LayerConstant.LAYER_SEARCH_SPATIAL_EXPORT_DATA);
-      return this.http.post(url, data, {headers: headers, responseType: 'blob'});
+      return this.http.post(url, data, {responseType: 'blob'});
     }
 
     public getFeatureOfLayerByCode(code: string, layerCode: string, layerSubCode: string) {
-      const headers = new HttpHeaders({
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + this.token
-      });
       let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA_BY_CODE)
                                .replace("{layer_code}", layerCode)
                                .replace("{code}", code);
@@ -1372,42 +1320,30 @@ export class MapService {
       if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
       else url = url.replace("/{layer_subCode}", "");
 
-      return this.http.get(url, {headers: headers});
+      return this.http.get(url);
     }
 
     public getLinkTableByCode(tableCode: string, code: string, searchKey: string) {
-      const headers = new HttpHeaders({
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + this.token
-      });
       const url = this.mainApiUrl.concat(LayerConstant.LINK_TABLE_GET_LIST_BY_CODE)
                                .replace("{table_code}", tableCode)
                                .replace("{code}", code)
                                .replace("{searchKey}", searchKey);
 
-      return this.http.get(url, {headers: headers});
+      return this.http.get(url);
     }
 
     public getEnterpriseDpiByCode(code: string){
-      const headers = new HttpHeaders({
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + this.token
-      });
       const url = this.mainApiUrl.concat(LayerConstant.ENTERPRISE_DPI_GET_DETAIL_BY_CODE)
                                .replace("{code}", code);
 
-      return this.http.get(url, {headers: headers});
+      return this.http.get(url);
     }
 
     public getEnterpriseDpiById(id: string){
-      const headers = new HttpHeaders({
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + this.token
-      });
       const url = this.mainApiUrl.concat(LayerConstant.ENTERPRISE_DPI_GET_DETAIL_BY_ID)
                                .replace("{id}", id);
 
-      return this.http.get(url, {headers: headers});
+      return this.http.get(url);
     }
   //#endregion
   //#region Ditagis Basemap
