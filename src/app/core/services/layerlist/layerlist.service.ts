@@ -43,38 +43,23 @@ export class LayerListService {
     this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
   }
 
-  getListByFuncCode(funcCode: string, sort: string, sortBy: string, searchKey:string){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
+  getListByFuncCode(funcCode: string, sort: string, sortBy: string, searchKey:string){    
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_LIST)
                                   .replace("{searchKey}", searchKey)
                                   .replace("{sort}", sort)
                                   .replace("{sortBy}", sortBy)
                                   .replace("{funcCode}", funcCode);
-    return this.http.get(url, {headers: headers});
+    return this.http.get(url);
   }
 
   getList(searchKey:string){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_ALL).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA");
-    return this.http.get(url, {headers: headers});
+    return this.http.get(url);
   }
 
-  getListDetail(layerId: string){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
+  getListDetail(layerId: string){    
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_DETAIL).replace("{layer_id}", layerId);
-    return this.http.get(url, {headers: headers});
+    return this.http.get(url);
   }
 
   getLayerFields(layerCode, layerSubCode){

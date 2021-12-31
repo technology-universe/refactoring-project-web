@@ -21,14 +21,9 @@ export class FieldsService {
     this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
   }
 
-  getDictionaryForAllFields(){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
+  getDictionaryForAllFields(){    
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_ALL_FIELDS);
-    return this.http.get(url, {headers: headers});
+    return this.http.get(url);
   }
 
   generateDictionary(){
@@ -58,26 +53,15 @@ export class FieldsService {
   }
 
   getFieldsDropdownData(code: string, parentId: string){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
     let url = this.mainApiUrl.concat(LayerConstant.FIELDS_GET_DROPDOWN).replace('{code}', code);
     if (parentId) url = url.replace('{parent_id}', parentId);
     else url = url.replace('/{parent_id}', "");
 
-    return this.http.get(url, {headers: headers});
+    return this.http.get(url);
   }
 
-  getSelectboxForPopupEditor(apiUrl: string){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Access-Control-Allow-Origin': '*',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
+  getSelectboxForPopupEditor(apiUrl: string){    
     let url = apiUrl.replace('{MainApiURL}/', this.mainApiUrl).replace('{SystemApiURL}/', this.systemApiUrl);
-    return this.http.get(url, {headers: headers});
+    return this.http.get(url);
   }
 }
