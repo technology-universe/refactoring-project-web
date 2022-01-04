@@ -212,10 +212,21 @@ export class EnterpriseDpiModel {
   "enterpriseStatus": number;
   "establishYear": string;
   "registrationChange": string;
-  "group": MainSectorModel;
+  "groupLevel2": MainSectorModel;
+  "groupLevel1": MainSectorModel;
   "type": TypeModel;
   "enterpriseType": TypeModel;
   "numberOfLabor": number;
+}
+
+export class FilterEntDPIModel {
+  minCharterCapital: number; 
+  maxCharterCapital: number;
+  typeCode: string; 
+  nationalityCode: string;
+  mainSectorCode: string;                         
+  group1: string; 
+  group2: string;
 }
 
 export class MainSectorModel {

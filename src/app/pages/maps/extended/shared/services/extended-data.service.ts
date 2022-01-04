@@ -106,8 +106,30 @@ export class ExtendedDataService {
     return this.http.get(url);
   }
 
+  //#region Enterprise DPI
+  public getListPagingEntDPI(page: number, sort: string, sortBy: string, searchKey: string, 
+                            minCharterCapital: number, maxCharterCapital: number,
+                            typeCode: string, nationalityCode: string, mainSectorCode: string,
+                            group1: string, group2: string) {
+    let url = this.mainApiUrl.concat(LayerConstant.ENTERPRISE_DPI_LIST_PAGING)
+                                        .replace("{page}", "" + page)
+                                        .replace("{sort}", sort)
+                                        .replace("{sortBy}", sortBy)
+                                        .replace("{searchKey}", searchKey)
+                                        .replace("{minCharterCapital}", minCharterCapital + "")
+                                        .replace("{maxCharterCapital}", maxCharterCapital + "")
+                                        .replace("{typeCode}", typeCode)
+                                        .replace("{nationalityCode}", nationalityCode)
+                                        .replace("{mainSectorCode}", mainSectorCode)
+                                        .replace("{group1}", group1)
+                                        .replace("{group2}", group2);    
+
+    return this.http.get(url);
+  }
+
   public autoGroupingForEnterpriseDpi() {
     let url = this.mainApiUrl.concat(LayerConstant.ENTERPRISE_DPI_AUTO_GROUPING);
     return this.http.get(url);
   }
+  //#endregion
 }

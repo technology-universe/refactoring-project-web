@@ -2,7 +2,8 @@ import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
 import { HttpClient } from '@angular/common/http';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
-import { Constant } from '@core/constant/api-system/Constant';
+import { Constant as MainConst } from '@core/constant/api-main/Constant';
+import { Constant as SystemConst } from '@core/constant/api-system/Constant';
 
 @Injectable({
   providedIn: 'root'
@@ -64,13 +65,36 @@ export class MainService {
 
   //#region Func Module
   getListFuncModule(){
-    const url = this.systemApiUrl.concat(Constant.FUNC_MODULE_GET_LIST);    
+    const url = this.systemApiUrl.concat(SystemConst.FUNC_MODULE_GET_LIST);    
     return this.http.get(url);
   }
 
   updateFuncModule(id, data) {
-    const url = this.systemApiUrl.concat(Constant.FUNC_MODULE_CRUD).replace("{id}", id);    
+    const url = this.systemApiUrl.concat(SystemConst.FUNC_MODULE_CRUD).replace("{id}", id);    
     return this.http.put(url, data);
+  }
+  //#endregion
+
+  //#region Economic Sectors
+  getListEconomicSectors(sortBy: string, sortOrder: string, searchKey: string, level: string) {
+    const url = this.mainApiUrl.concat(MainConst.EC_GET_LIST_BY_LEVEL).replace("{sortBy}", sortBy)
+                                                .replace("{sortOrder}", sortOrder)
+                                                .replace("{searchKey}", searchKey)
+                                                .replace("{level}", level);
+    return this.http.get(url);
+  }
+
+  getListEconomicSectorChilds(sortBy: string, sortOrder: string, searchKey: string, parentId: string) {
+    const url = this.mainApiUrl.concat(MainConst.EC_GET_CHILDREN).replace("{sortBy}", sortBy)
+                                                .replace("{sortOrder}", sortOrder)
+                                                .replace("{searchKey}", searchKey)
+                                                .replace("{parentId}", parentId);
+    return this.http.get(url);
+  }
+
+  getListByApiUrl(apiUrl: string){    
+    let url = apiUrl.replace('{MainApiURL}/', this.mainApiUrl).replace('{SystemApiURL}/', this.systemApiUrl);
+    return this.http.get(url);
   }
   //#endregion
 }

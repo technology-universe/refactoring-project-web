@@ -7,11 +7,12 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { ExtendedDataService } from '../../shared/services/extended-data.service';
 import { BasicService } from '@core/services/basic/basic.service';
-import { EnterpriseDpiModel } from '../../shared/models/extended-data.model';
+import { EnterpriseDpiModel, FilterEntDPIModel } from '../../shared/models/extended-data.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
+import { FilterModalComponent } from './filter-modal/filter-modal.component';
 
 @Component({
   selector: 'app-enterprise-dpi',
@@ -36,11 +37,14 @@ export class EnterpriseDpiComponent implements OnInit {
   sort: string = "asc";
   sortBy: string = "code";
 
-  @ViewChild("confirmDeleteModal") _deleteModal: ConfirmModalComponent;
+  @ViewChild(FilterModalComponent) _filterModal: FilterModalComponent;
   @ViewChild("confirmGroupingModal") _groupingModal: ConfirmModalComponent;
   title: string;
   subTitle: string;
   modalType: string;
+
+  //filter
+  filterData: FilterEntDPIModel = new FilterEntDPIModel;
 
   _permissionViewType: PermissionType = PermissionType.view;
   _permissionUpdateType: PermissionType = PermissionType.update;
@@ -52,13 +56,20 @@ export class EnterpriseDpiComponent implements OnInit {
         this.searchKey = data.searchKey ? data.searchKey : "";
         this.sort = data.sort ? data.sort : "asc";
         this.sortBy = data.sortBy ? data.sortBy : "code";
+        this.filterData.minCharterCapital = data.minCharterCapital && data.minCharterCapital != "null" ? parseFloat(data.minCharterCapital) : null;
+        this.filterData.maxCharterCapital = data.maxCharterCapital && data.maxCharterCapital != "null" ? parseFloat(data.maxCharterCapital) : null;
+        this.filterData.typeCode = data.typeCode ? data.typeCode : "";
+        this.filterData.nationalityCode = data.nationalityCode ? data.nationalityCode : "";
+        this.filterData.mainSectorCode = data.mainSectorCode ? data.mainSectorCode : "";
+        this.filterData.group1 = data.group1 ? data.group1 : "";
+        this.filterData.group2 = data.group2 ? data.group2 : "";
       })
     }
 
   ngOnInit(): void {
     this.loadObjClassData();
     this.loadObjFieldsData();
-    this.loadData(this.extendedCode, this.page, this.sort, this.sortBy, this.searchKey);
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData);
   }
 
   checkPermission(objClass: LayerListModel, type: PermissionType){
@@ -99,14 +110,24 @@ export class EnterpriseDpiComponent implements OnInit {
     }
   }
 
-  loadData(layerCode: string, page: number, sort: string, sortBy: string, searchKey: string){
+  loadData(page: number, sort: string, sortBy: string, searchKey: string, filterData: FilterEntDPIModel){
     this.isShowLoading = true;
     try {
-      this.extendedDataService.getListPaging(layerCode, page, sort, sortBy, searchKey).subscribe(rs => {
+      this.extendedDataService.getListPagingEntDPI(
+        page, sort, sortBy, searchKey, 
+        typeof filterData.minCharterCapital == "number" ? filterData.minCharterCapital : null, 
+        typeof filterData.minCharterCapital == "number" ? filterData.minCharterCapital : null, 
+        filterData.typeCode ? filterData.typeCode : "", 
+        filterData.nationalityCode ? filterData.nationalityCode : "", 
+        filterData.mainSectorCode ? filterData.mainSectorCode : "",
+        filterData.group1 ? filterData.group1 : "", 
+        filterData.group2 ? filterData.group2 : ""
+      ).subscribe(rs => {
         this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let data = result.data as ListPagingModel;
+          console.log(data)
           this.showingData = data.content;
           this.totalData = data.totalElements;
           this.changeUrl();
@@ -137,7 +158,29 @@ export class EnterpriseDpiComponent implements OnInit {
     },{
       key: "searchKey",
       value: this.searchKey
+    },{
+      key: "minCharterCapital",
+      value: typeof this.filterData.minCharterCapital ? this.filterData.minCharterCapital : null
+    },{
+      key: "maxCharterCapital",
+      value: typeof this.filterData.maxCharterCapital ? this.filterData.maxCharterCapital : null
+    },{
+      key: "typeCode",
+      value: this.filterData.typeCode ? this.filterData.typeCode : ""
+    },{
+      key: "nationalityCode",
+      value: this.filterData.nationalityCode ? this.filterData.nationalityCode : ""
+    },{
+      key: "mainSectorCode",
+      value: this.filterData.mainSectorCode ? this.filterData.mainSectorCode : ""
+    },{
+      key: "group1",
+      value: this.filterData.group1 ? this.filterData.group1 : ""
+    },{
+      key: "group2",
+      value: this.filterData.group2 ? this.filterData.group2 : ""
     }] as ChangeURLModel[];
+
     this.basicService.replaceUrlParams(currentUrl, data);
   }
 
@@ -158,13 +201,13 @@ export class EnterpriseDpiComponent implements OnInit {
 
   changePage($event) {
     this.page = $event as number;
-    this.loadData(this.extendedCode, this.page, this.sort, this.sortBy, this.searchKey);
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData);
   }
 
   search($event){
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData(this.extendedCode, this.page, this.sort, this.sortBy, this.searchKey);
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData);
   }
 
   autoGrouping(){
@@ -181,7 +224,7 @@ export class EnterpriseDpiComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           if (result.data.totalAffected > 0) {
-            this.loadData(this.extendedCode, this.page, this.sort, this.sortBy, this.searchKey);
+            this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData);
             this.toast.success(this.translate.instant("extended-management-analytics_group_ent-success").replace("{number}", result.data.totalAffected));
           } else {
             this.toast.info(this.translate.instant("extended-management-analytics_group_ent-no_ent"));
@@ -205,31 +248,15 @@ export class EnterpriseDpiComponent implements OnInit {
     this.routerService.navigate([`data-management/extended/${this.extendedCode}/update`, id], {queryParams: {}});
   }
 
-  delete(id: string){
-    this.title = "global_delete_title";
-    this.subTitle = "global_delete_subtitle";
-    this.modalType = "delete";
-    this._deleteModal.open(id)
+  //#region filter modal
+  openFilterModal(){
+    this._filterModal.open(this.filterData);
   }
 
-  submitDelete($event) {
-    let id = $event;
-    try {
-      this.extendedDataService.deleteData(this.extendedCode, id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("global_delete_success"));
-          this._deleteModal.close();
-          this.loadData(this.extendedCode, this.page, this.sort, this.sortBy, this.searchKey);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+  submitFilter($event){
+    this.filterData = $event as FilterEntDPIModel;
+    this._filterModal.close();
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData);
   }
-
+  //#endregion
 }
