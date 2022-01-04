@@ -6,6 +6,7 @@ import { CriteriaEvent, CriteriaModel } from '../../shared/models/criteria-confi
 import { LayerListModel } from '@shared/models/layerlist.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { TranslateService } from '@ngx-translate/core';
+import { Basic } from '@app/core/lib/basic';
 @Component({
   selector: 'criteria-selection',
   templateUrl: './criteria-selection.component.html',
@@ -46,12 +47,14 @@ export class CriteriaSelectionComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listCriterias = result.data;
+          for (let cri of this.listCriterias) {
+            if (cri.code === 'Status') this.listCriterias = Basic.removeObj(this.listCriterias,  cri);
+          }
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-        else this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
       this.toast.error(error.statusText);

@@ -15,6 +15,7 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { ConfirmInputModalComponent } from '@app/reused/confirm-input-modal/confirm-input-modal.component';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { AutoFormProcess } from "@core/lib/auto-form-process";
+import { AutoFormRegex } from '@core/lib/auto-form-regex';
 
 @Component({
   selector: 'popup-editor',
@@ -104,8 +105,7 @@ export class PopupEditorComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-        else this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -296,8 +296,7 @@ export class PopupEditorComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-        else this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -377,8 +376,7 @@ export class PopupEditorComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-        else this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -407,6 +405,12 @@ export class PopupEditorComponent implements OnInit {
   closeModal(){
     if (this._isShowConfirmInputModal) this._confirmInputSync.close();
     else this._confirmSync.close();
+  }
+  //#endregion
+
+  //#region Validate Input
+  validate(type: string, value, maxSize: number, minSize: number, maxValue: string, minValue: string) {
+    return AutoFormRegex.AutoValidate(type, value, maxSize, minSize, maxValue, minValue);
   }
   //#endregion
 }

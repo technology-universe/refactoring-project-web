@@ -72,8 +72,7 @@ export class LayerListComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-        else this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -95,8 +94,7 @@ export class LayerListComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-        else this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
       this.toast.error(error.statusText);

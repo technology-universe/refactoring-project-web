@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
@@ -100,8 +100,7 @@ export class InfoGeneralComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-        else this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
       this.toast.error(error.statusText);

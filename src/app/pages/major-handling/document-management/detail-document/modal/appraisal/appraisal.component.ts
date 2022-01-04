@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { admstrProcedCriteria, AppraisalResult, Criteria } from '@app/pages/major-handling/shared/models/document.model';
+import { admstrProcedCriteria, AppraisalResult } from '@app/pages/major-handling/shared/models/document.model';
 import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { ModalDismissReasons, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -103,7 +103,7 @@ export class AppraisalComponent implements OnInit {
 
   open(data: admstrProcedCriteria) {
     if (data.mapDoc != null) {
-      this.content = data.mapDoc.note;
+      this.content = data?.mapDoc?.content ? data?.mapDoc?.content : '';
       this.selectResultAppraisal = data.mapDoc.result.code;
       this.cri = data.mapDoc.criteria;
       this.idAppraisal = data.mapDoc.id

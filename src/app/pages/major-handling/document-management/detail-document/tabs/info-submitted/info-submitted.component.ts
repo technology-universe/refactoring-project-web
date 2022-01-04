@@ -8,7 +8,7 @@ import { DocumentService } from '@app/pages/major-handling/shared/services/docum
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FormatDatePipe } from '@app/pages/major-handling/shared/services/format-date.pipe';
-import { AdmstrDocModel, Attachment, fileAttach } from '@app/pages/major-handling/shared/models/document.model';
+import {  Attachment, fileAttach } from '@app/pages/major-handling/shared/models/document.model';
 import { ModalLicenseComponent } from '../../modal/modal-license/modal-license.component';
 import { HttpResponse } from '@angular/common/http';
 

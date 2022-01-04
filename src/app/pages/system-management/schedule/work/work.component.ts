@@ -42,8 +42,7 @@ export class WorkComponent implements OnInit {
         }
       }, error => {
         this.isShowLoading = false;
-        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-        else this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
       this.isShowLoading = false;
@@ -77,8 +76,7 @@ export class WorkComponent implements OnInit {
           }
         }, error => {
           this.isShowLoading = false;
-          if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-        else this.toast.error(error.statusText);
+          this.toast.error(error.message);
         })
       } catch (error) {
         this.isShowLoading = false;

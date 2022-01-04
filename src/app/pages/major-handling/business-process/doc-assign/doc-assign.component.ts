@@ -217,12 +217,12 @@ export class DocAssignComponent implements OnInit {
     this.loadData(this.page, this.searchKey, this.pageSize,  this.stepCode);
   }
 
-  search($event) {
-    this.page = 1;
-    this.searchKey = $event.search_string;
-    this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
+  // search($event) {
+  //   this.page = 1;
+  //   this.searchKey = $event.search_string;
+  //   this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
 
-  }
+  // }
 
   // getData() {
   //   this.newData = [];

@@ -3,11 +3,9 @@ import { Injectable } from '@angular/core';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { BusiProcConstant } from '@app/core/constant/api-main/BusiProcConstant';
 import { LayerConstant } from '@app/core/constant/api-main/Layer_Constant';
-import { ConstantReport } from '@app/core/constant/api-report/Constant';
 import { CacheAll } from '@app/core/lib/cache';
 import { environment } from '@env/environment';
 import { TranslateService } from '@ngx-translate/core';
-import { statisticPBDoc } from '@app/pages/major-handling/shared/models/document.model';
 import { Constant } from '@app/core/constant/api-system/Constant';
 
 

@@ -61,7 +61,7 @@ export class DetailRecordsComponent implements OnInit {
     this.service.departmentCodeOs.subscribe(code => {
       if (code != '') {
         this.departmentID = code;
-        console.log(this.departmentID)
+        // console.log(this.departmentID)
         this.changeUrl();
       }
     })
@@ -182,7 +182,7 @@ export class DetailRecordsComponent implements OnInit {
         }
       });
       this.dataTableFilter = filterData;
-      console.log(this.dataTableFilter)
+      // console.log(this.dataTableFilter)
     }
     this.page = 1;
     this.changePage();

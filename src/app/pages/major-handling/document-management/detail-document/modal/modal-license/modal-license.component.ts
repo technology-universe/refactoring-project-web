@@ -1,6 +1,6 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { docDetail, fileAttach } from '@app/pages/major-handling/shared/models/document.model';
+import { fileAttach } from '@app/pages/major-handling/shared/models/document.model';
 import { CertificateModel } from '@app/pages/major-handling/shared/models/certificate.model';
 import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
 import { CertificateService } from '@app/pages/major-handling/shared/services/certificate.service';
@@ -161,8 +161,7 @@ export class ModalLicenseComponent implements OnInit {
         }
       }, error => {
         // this.contentLoaded();
-        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-        else this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
       // this.contentLoaded();
@@ -181,8 +180,7 @@ export class ModalLicenseComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-        else this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -213,8 +211,7 @@ export class ModalLicenseComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-        else this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
       this.toast.error(error.statusText);
