@@ -6,12 +6,10 @@ import { jsPdfTable } from '../../shared/sharemodles/font';
 import { Label } from 'ng2-charts';
 import { ReportService } from '../../shared/services/report.service';
 import * as fs from 'file-saver';
-// import * as Chart from 'chart.js';
 import { Chart } from 'chart.js';
 import { criteria } from '../../shared/sharemodles/models';
 import * as moment from 'moment';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-// import 'chartjs-plugin-labels';
 import 'chartjs-plugin-datalabels';
 
 export const backGroundColor = [
@@ -83,7 +81,6 @@ export class TabsChartComponent implements OnInit {
   maxValue: number = 0;
   @ViewChild('mychart') mychart: ElementRef;
 
-  //chart export pdf
   chartWorkbook: Workbook;
   scrollbarBody: PerfectScrollbarConfigInterface = {};
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -109,55 +106,44 @@ export class TabsChartComponent implements OnInit {
       this.show = true;
       this.indexSelectTab = data.id;
       if (this.cri != null && this.location != null && this.time != null) {
-        // this.show = true;
         this.modelCode = 4;
         this.titleStatictis = data.dataStatistic.structure.times;
         this.checkDisOrWard(this.location);
         this.selectItem(data.item, data.id)
 
-        // this.selectItem(this.time[this.indexSelectTab], this.indexSelectTab);
       }
       if (this.cri == null && this.location != null && this.time != null) {
-        // this.show = true;
         this.modelCode = 3;
         this.titleStatictis = data.dataStatistic.structure.times;
         this.checkDisOrWard(this.location);
         this.selectItem(data.item, data.id)
 
-        // this.selectItem(this.time[this.indexSelectTab], this.indexSelectTab)
       }
       if (this.cri != null && this.location == null && this.time != null) {
-        // this.show = true;
         this.modelCode = 2;
         this.getBarChartLabel();
         this.loadDataChart2();
       }
       if (this.cri != null && this.location != null && this.time == null) {
-        // this.show = true;
         this.modelCode = 2;
         this.getBarChartLabel();
         this.loadDataChart2();
       }
       if (this.cri == null && this.location == null && this.time != null) {
-        // this.show = true;
         this.modelCode = 1;
         this.getBarChartLabel();
         this.loadChartData1();
       }
       if (this.cri == null && this.location != null && this.time == null) {
-        // this.show = true;
         this.modelCode = 1;
         this.getBarChartLabel();
         this.loadChartData1();
       }
       if (this.cri != null && this.location == null && this.time == null) {
-        // this.show = true;
         this.modelCode = 1;
         this.getBarChartLabel();
         this.loadChartData1();
       }
-      // this.generateTitle();
-
     }
     if (data == null) {
       this.titleStatictis = [];
