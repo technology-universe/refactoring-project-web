@@ -6,7 +6,7 @@
         </button>
       </div>
     <div class="modal-body bg-white">
-        <p class="mb-0 font-weight-bold title-label">{{'extended-management-ent_dpi_filter-charter_capital' | translate}}</p>
+        <p class="mb-0 title-label">{{'extended-management-ent_dpi_filter-charter_capital' | translate}}</p>
         <div class="row pt-0 pb-0">
             <div class="col-1 pl-2 my-auto">
                 <label class="title-label">{{'global-from' | translate}}</label>
@@ -24,7 +24,7 @@
 
         <div class="row pt-0 pb-0">
             <div class="col-3 my-auto">
-                <label class="font-weight-bold title-label">{{'extended-management-ent_dpi_filter-group_lv_1' | translate}}</label>
+                <label class="title-label">{{'extended-management-ent_dpi_filter-group_lv_1' | translate}}</label>
             </div>
             <div class="col-9 pl-2">
                 <searchable-selectbox #selectboxForLevel1EC [selectedData]="selectedGroupLv1" [data]="ecLevel1Data" [title]="'extended-management-ent_dpi_filter-group-placeholder'" (onSelect)="onSelectLevel1EC($event)"></searchable-selectbox>
@@ -33,7 +33,7 @@
 
         <div class="row pt-0 pb-0">
             <div class="col-3 my-auto">
-                <label class="font-weight-bold title-label">{{'extended-management-ent_dpi_filter-group_lv_2' | translate}}</label>
+                <label class="title-label">{{'extended-management-ent_dpi_filter-group_lv_2' | translate}}</label>
             </div>
             <div class="col-9 pl-2">
                 <searchable-selectbox #selectboxForLevel2EC [selectedData]="selectedGroupLv2" [data]="ecLevel2Data" [title]="'extended-management-ent_dpi_filter-group-placeholder'" (onSelect)="onSelectLevel2EC($event)"></searchable-selectbox>
@@ -42,7 +42,7 @@
 
         <div class="row pt-0 pb-0">
             <div class="col-3 my-auto">
-                <label class="font-weight-bold title-label">{{'extended-management-ent_dpi_filter-main_sector' | translate}}</label>
+                <label class="title-label">{{'extended-management-ent_dpi_filter-main_sector' | translate}}</label>
             </div>
             <div class="col-9 pl-2">
                 <searchable-selectbox #selectboxForMainSector [selectedData]="selectedMainSector" [data]="mainSectors" [title]="'extended-management-ent_dpi_filter-main_sector-placeholder'" (onSelect)="onSelectMainSector($event)"></searchable-selectbox>
@@ -51,7 +51,7 @@
 
         <div class="row pt-0 pb-0">
             <div class="col-3 my-auto">
-                <label class="font-weight-bold title-label">{{'extended-management-ent_dpi_filter-nationality' | translate}}</label>
+                <label class="title-label">{{'extended-management-ent_dpi_filter-nationality' | translate}}</label>
             </div>
             <div class="col-9 pl-2">
                 <searchable-selectbox #selectboxForNationality [selectedData]="selectedNationality" [data]="nationalityData" [title]="'extended-management-ent_dpi_filter-nationality-placeholder'" (onSelect)="onSelectNationality($event)"></searchable-selectbox>
@@ -60,7 +60,7 @@
 
         <div class="row pt-0 pb-0">
             <div class="col-3 my-auto">
-                <label class="font-weight-bold title-label">{{'extended-management-ent_dpi_filter-type' | translate}}</label>
+                <label class="title-label">{{'extended-management-ent_dpi_filter-type' | translate}}</label>
             </div>
             <div class="col-9 pl-2">
                 <searchable-selectbox #selectboxForType [selectedData]="selectedType" [data]="typeData" [title]="'extended-management-ent_dpi_filter-type-placeholder'" (onSelect)="onSelectType($event)"></searchable-selectbox>

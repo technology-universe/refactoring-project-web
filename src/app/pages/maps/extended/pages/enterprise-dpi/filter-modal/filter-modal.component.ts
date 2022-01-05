@@ -9,7 +9,6 @@ import { EconomicSectorModel, ObjTypeModel } from '@app/shared/models/main.model
 import { FilterEntDPIModel } from '../../../shared/models/extended-data.model';
 import { NationalityService } from '@app/pages/category/shared/services/nationality-category.service';
 import { NationalityModel } from '@app/pages/category/shared/models/nationality.model';
-import { SearchableSelectboxComponent } from './searchable-selectbox/searchable-selectbox.component';
 
 @Component({
   selector: 'filter-modal',
@@ -25,9 +24,8 @@ export class FilterModalComponent implements OnInit {
   closeResult: string;
   modalReference: NgbModalRef;
 
-  selectboxECTitle: string = "extended-management-ent_dpi_filter-group-placeholder";
-
   filterData: FilterEntDPIModel = new FilterEntDPIModel;
+  //Group lv 1-2-4(MainSectors)
   ecLevel1Data: EconomicSectorModel[] = []; 
   selectedECLevel1Data: EconomicSectorModel = new EconomicSectorModel;
   ecLevel2Data: EconomicSectorModel[] = []; 
@@ -205,9 +203,14 @@ export class FilterModalComponent implements OnInit {
   }
 
   onSelectLevel1EC($event) {
-    let data = $event.data as EconomicSectorModel;
-    this.filterData.group1 = data.code;
-    this.loadEconomicSectorsChilds(data.id);
+    this.selectedECLevel1Data = $event.data as EconomicSectorModel;
+    this.filterData.group1 = this.selectedECLevel1Data.code;
+    this.selectedGroupLv1.value = this.selectedECLevel1Data.code;
+    this.selectedGroupLv2 = {
+      key: "code",
+      value: ""
+    }
+    this.loadEconomicSectorsChilds(this.selectedECLevel1Data.id);
   }
 
   onSelectLevel2EC($event) {

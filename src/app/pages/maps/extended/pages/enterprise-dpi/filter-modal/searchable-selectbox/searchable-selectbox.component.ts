@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { Basic } from '@app/core/lib/basic';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { KeyValueModel } from '@shared/models/global.model';
@@ -18,9 +18,9 @@ export class SearchableSelectboxComponent implements OnInit {
   searchKey: string = "";
   scrollbarConfig: PerfectScrollbarConfigInterface =  {};
   showingData: any = [];
-  firstTitle: string = "";
   searchId: string = "";
 
+  showingTitle: string = "";
   currentSelected: any;
 
   constructor() {
@@ -28,11 +28,19 @@ export class SearchableSelectboxComponent implements OnInit {
   }
 
   ngOnChanges() {
-    if (!this.selectedData.value) this.title = this.firstTitle ? this.firstTitle : this.title;
+    if (!this.selectedData.value) this.showingTitle = this.title;
+    else {
+      for (let item of this.data) {
+        if (item[this.selectedData.key] === this.selectedData.value) {
+          this.currentSelected = item;
+          break;
+        }
+      }
+      if (this.currentSelected && this.currentSelected.name) this.showingTitle = this.currentSelected.name;
+    }
   }
 
   ngOnInit(): void {
-    this.firstTitle = this.title;
     if (typeof this.disabled != "boolean") this.disabled = false;
     if (this.selectedData && this.selectedData.key && this.selectedData.value) {
       for (let item of this.data) {
@@ -41,8 +49,8 @@ export class SearchableSelectboxComponent implements OnInit {
           break;
         }
       }
+      if (this.currentSelected && this.currentSelected.name) this.showingTitle = this.currentSelected.name;
     }
-    if (this.currentSelected && this.currentSelected.name) this.title = this.currentSelected.name;
   }
 
   onClickDropdown(){
@@ -65,7 +73,7 @@ export class SearchableSelectboxComponent implements OnInit {
   }
 
   selectedRow(data){
-    this.title = data.name;
+    this.showingTitle = data.name;
     this.onSelect.emit({
       id: data.id,
       data: data
@@ -87,6 +95,6 @@ export class SearchableSelectboxComponent implements OnInit {
   }
 
   refresh(){
-    this.title = this.firstTitle;
+    this.showingTitle = this.title;
   }
 }

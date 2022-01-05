@@ -56,8 +56,8 @@ export class EnterpriseDpiComponent implements OnInit {
         this.searchKey = data.searchKey ? data.searchKey : "";
         this.sort = data.sort ? data.sort : "asc";
         this.sortBy = data.sortBy ? data.sortBy : "code";
-        this.filterData.minCharterCapital = data.minCharterCapital && data.minCharterCapital != "null" ? parseFloat(data.minCharterCapital) : null;
-        this.filterData.maxCharterCapital = data.maxCharterCapital && data.maxCharterCapital != "null" ? parseFloat(data.maxCharterCapital) : null;
+        this.filterData.minCharterCapital = (data.minCharterCapital && data.minCharterCapital != "null") ? parseFloat(data.minCharterCapital) : null;
+        this.filterData.maxCharterCapital = (data.maxCharterCapital && data.maxCharterCapital != "null") ? parseFloat(data.maxCharterCapital) : null;
         this.filterData.typeCode = data.typeCode ? data.typeCode : "";
         this.filterData.nationalityCode = data.nationalityCode ? data.nationalityCode : "";
         this.filterData.mainSectorCode = data.mainSectorCode ? data.mainSectorCode : "";
@@ -116,7 +116,7 @@ export class EnterpriseDpiComponent implements OnInit {
       this.extendedDataService.getListPagingEntDPI(
         page, sort, sortBy, searchKey, 
         typeof filterData.minCharterCapital == "number" ? filterData.minCharterCapital : null, 
-        typeof filterData.minCharterCapital == "number" ? filterData.minCharterCapital : null, 
+        typeof filterData.maxCharterCapital == "number" ? filterData.maxCharterCapital : null, 
         filterData.typeCode ? filterData.typeCode : "", 
         filterData.nationalityCode ? filterData.nationalityCode : "", 
         filterData.mainSectorCode ? filterData.mainSectorCode : "",
@@ -127,7 +127,6 @@ export class EnterpriseDpiComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let data = result.data as ListPagingModel;
-          console.log(data)
           this.showingData = data.content;
           this.totalData = data.totalElements;
           this.changeUrl();
