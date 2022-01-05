@@ -11,6 +11,7 @@ import { SyncJobModel } from '@app/pages/system-management/shared/models/sync-jo
 import { SyncJobService } from '@app/pages/system-management/shared/services/sync-job.service';
 import { formatDate } from '@angular/common';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
     selector: 'app-task-create',
@@ -23,10 +24,16 @@ export class TaskCreateComponent implements OnInit {
 
     today: string = formatDate(new Date().toISOString(), 'yyyy-MM-dd', 'en-US')
     data: SyncDataModel = {
+        // Hàng ngày, hàng tháng, hàng năm
         period: "MONTHLY",
+        // Giờ
         time: "08:00:00",
+        // Ngày trong tuần
         weekly_day: "1",
+        // Ngày trong tháng
         monthly_day: this.today,
+        // Định kỳ trong ngày
+        periodicMinute: '20'
     };
     // danh sách Sync_Jobs 
     listSyncJob: SyncJobModel[] = []
@@ -109,112 +116,130 @@ export class TaskCreateComponent implements OnInit {
     }
 
     submit() {
-        if (!this.data.time) {
-            return this.toast.error(this.translate.instant('sync-task-datetime-invalid'))
-        }
-        else if (this.data.period == "MONTHLY" && !this.data.monthly_day) {
-            return this.toast.error(this.translate.instant('sync-task-datetime-invalid'))
-        }
-        else {
-            const form = this.actionFormGroup.value;
-            form.name = form.name.trim().replace(/ +/g, ' ');
-            form.description = form.description.trim().replace(/ +/g, ' ');
-            // Tạo mới
-            if (this.isCreatePage) {
-                let data = {
-                    name: form.name,
-                    description: form.description,
-                    syncJobId: form.syncJob,
-                    syncStatusId: form.syncStatus,
-                    // createdAt: createAt.toString(),
-                    repeatType: this.data.period,
-                    execTime: this.data.time
-                } as SyncTaskModel
-                if (data.repeatType == "MONTHLY") {
-                    data.execDate = this.data.monthly_day
-                    data.daysOfMonth = new Date(formatDate(data.execDate, 'yyyy-MM-dd', 'en-US')).getDate().toString()
-    
-                }
-                else if (data.repeatType == "WEEKLY") {
-                    data.daysOfWeek = this.selectedWeeklyDate()
-                    data.execDate = this.today
-                }
-                else if (data.repeatType == "DAILY") {
-                    data.execDate = this.today
-                }
-                try {
-                    this.taskService.create(data).subscribe(rs => {
-                        let result = rs as ApiReturnModel;
-                        if (result.code == 0) {
-                            this.toast.success(this.translate.instant("sync-config-task-create_success"));
-                            this.back();
-                        } else {
-                            if (!this.actionFormGroup.get('syncJob') || this.actionFormGroup.get('syncJob').value == "") {
-                                this.toast.error(this.translate.instant("sync-config-task_jobName_require"));
-                            }
-                            if (!this.actionFormGroup.get("syncStatus") || this.actionFormGroup.get('syncStatus').value == "") {
-                                this.toast.error(this.translate.instant("sync-config-task_statusName_require"))
-                            }
-                            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                        }
-                    }, error => {
-                        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                        else this.toast.error(error.statusText);
-                    })
-                } catch (error) {
-                    this.toast.error(error.statusText);
-                }
-                // Chỉnh sửa
-            } else {
-                if (!this.listStatus.some(s => s.id == form.syncStatus))
-                {
-                    form.syncStatus = this.listStatus.find(s => s.code == '1').id
-                }
-                let data = {
-                    id: this.taskId,
-                    name: form.name,
-                    description: form.description,
-                    syncJobId: form.syncJob,
-                    syncStatusId: form.syncStatus,
-                    repeatType: this.data.period,
-                    execTime: this.data.time,
-                    statusUpdAt: formatDate(new Date(), 'yyyy-MM-dd hh:mm:ss a', 'en-US')
-                    // createdAt: this.taskDetail.createdAt,
-                } as SyncTaskModel
-    
-                if (data.repeatType == "MONTHLY") {
-                    data.execDate = this.data.monthly_day
-                    data.daysOfMonth = new Date(formatDate(data.execDate, 'yyyy-MM-dd', 'en-US')).getDate().toString()
-                    data.daysOfWeek = null
-                }
-                else if (data.repeatType == "WEEKLY") {
-                    data.daysOfWeek = this.selectedWeeklyDate()
-                    data.daysOfMonth = null
-                    data.execDate = this.today
-                }
-                else if (data.repeatType == "DAILY") {
-                    data.daysOfMonth = null
-                    data.daysOfWeek = null
-                    data.execDate = this.today
-                }
-                try {
-                    this.taskService.update(data).subscribe(rs => {
-                        let result = rs as ApiReturnModel;
-                        if (result.code == 0) {
-                            this.toast.success(this.translate.instant("sync-config-task-update_success"));
-                            this.back();
-                        } else {
-                            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                        }
-                    }, error => {
-                        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                        else this.toast.error(error.statusText);
-                    })
-                } catch (error) {
-                    this.toast.error(error.statusText);
-                }
+        if (this.data.period != 'PERIODIC') {
+            if (!this.data.time) {
+                return this.toast.error(this.translate.instant('sync-task-datetime-invalid'))
             }
-        } 
+            else if (this.data.period == "MONTHLY" && !this.data.monthly_day) {
+                return this.toast.error(this.translate.instant('sync-task-datetime-invalid'))
+            }
+        }
+
+        const form = this.actionFormGroup.value;
+        form.name = Basic.trimAndRemoveDoubleSpace(form.name)
+        form.description = Basic.trimAndRemoveDoubleSpace(form.description)
+        // Tạo mới
+        if (this.isCreatePage) {
+            let data = {
+                name: form.name,
+                description: form.description,
+                syncJobId: form.syncJob,
+                syncStatusId: form.syncStatus,
+                repeatType: this.data.period,
+                // execTime: this.data.time
+            } as SyncTaskModel
+            if (data.repeatType == "MONTHLY") {
+                data.execDate = this.data.monthly_day
+                data.daysOfMonth = new Date(formatDate(data.execDate, 'yyyy-MM-dd', 'en-US')).getDate().toString()
+                data.execTime = this.data.time
+            }
+            else if (data.repeatType == "WEEKLY") {
+                data.daysOfWeek = this.selectedWeeklyDate()
+                data.execDate = this.today
+                data.execTime = this.data.time
+            }
+            else if (data.repeatType == "DAILY") {
+                data.execDate = this.today
+                data.execTime = this.data.time
+            }
+            else {
+                // data.repeatType == 'PERIODIC'
+                // TO DO
+                data.periodicMinute = this.selectedPeriodicMinute()
+                data.execDate = this.today
+                data.execTime = null
+            }
+            try {
+                this.taskService.create(data).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("sync-config-task-create_success"));
+                        this.back();
+                    } else {
+                        if (!this.actionFormGroup.get('syncJob') || this.actionFormGroup.get('syncJob').value == "") {
+                            this.toast.error(this.translate.instant("sync-config-task_jobName_require"));
+                        }
+                        if (!this.actionFormGroup.get("syncStatus") || this.actionFormGroup.get('syncStatus').value == "") {
+                            this.toast.error(this.translate.instant("sync-config-task_statusName_require"))
+                        }
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                    }
+                }, error => {
+                    if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+                    else this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
+            // Chỉnh sửa
+        } else {
+            if (!this.listStatus.some(s => s.id == form.syncStatus)) {
+                form.syncStatus = this.listStatus.find(s => s.code == '1').id
+            }
+            let data = {
+                id: this.taskId,
+                name: form.name,
+                description: form.description,
+                syncJobId: form.syncJob,
+                syncStatusId: form.syncStatus,
+                repeatType: this.data.period,
+                // execTime: this.data.time,
+                statusUpdAt: formatDate(new Date(), 'yyyy-MM-dd hh:mm:ss a', 'en-US')
+            } as SyncTaskModel
+
+            if (data.repeatType == "MONTHLY") {
+                data.execDate = this.data.monthly_day
+                data.daysOfMonth = new Date(formatDate(data.execDate, 'yyyy-MM-dd', 'en-US')).getDate().toString()
+                data.daysOfWeek = null
+                data.execTime = this.data.time
+            }
+            else if (data.repeatType == "WEEKLY") {
+                data.daysOfWeek = this.selectedWeeklyDate()
+                data.daysOfMonth = null
+                data.execDate = this.today
+                data.execTime = this.data.time
+            }
+            else if (data.repeatType == "DAILY") {
+                data.daysOfMonth = null
+                data.daysOfWeek = null
+                data.execDate = this.today
+                data.execTime = this.data.time
+            }
+            else {
+                data.daysOfMonth = null
+                data.daysOfWeek = null
+                data.execTime = null
+                data.execDate = this.today
+                data.periodicMinute = this.data.periodicMinute
+            }
+            try {
+                this.taskService.update(data).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("sync-config-task-update_success"));
+                        this.back();
+                    } else {
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                    }
+                }, error => {
+                    if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+                    else this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
+        }
+
     }
 
     checkUrl() {
@@ -234,10 +259,6 @@ export class TaskCreateComponent implements OnInit {
                         let status1 = this.listStatus.find(s => s.code == '1')
                         this.taskDetail.syncStatusId = status1.id
                     }
-                    // Thời gian thực thi
-                    this.data.time = this.taskDetail.execTime
-                    // Ngày trong tuần
-                    this.data.weekly_day = this.taskDetail.daysOfWeek
                     
                     // Lâp lại
                     this.data.period = this.taskDetail.repeatType
@@ -245,20 +266,35 @@ export class TaskCreateComponent implements OnInit {
                         // Ngày trong tháng
                         this.checkPeriod("MONTHLY")
                         this.data.monthly_day = formatDate(this.taskDetail.execDate, 'yyyy-MM-dd HH:mm:ss a', 'en-US').slice(0,10)
-
                         // set giá trị mặc định
                         this.data.weekly_day = '1'
+                        // Thời gian thực thi
+                        this.data.time = this.taskDetail.execTime
                     }
                     else if (this.taskDetail.repeatType == "WEEKLY") {
                         this.checkPeriod("WEEKLY")
                         // set giá trị mặc định
                         this.data.monthly_day = this.today
+                        // Ngày trong tuần
+                        this.data.weekly_day = this.taskDetail.daysOfWeek
+                        // Thời gian thực thi
+                        this.data.time = this.taskDetail.execTime
                     }
-                    else {
+                    else if (this.taskDetail.repeatType == 'DAILY'){
                         this.checkPeriod("DAILY")
                         // set giá trị mặc định
                         this.data.weekly_day = '1'
                         this.data.monthly_day = this.today
+                        // Thời gian thực thi
+                        this.data.time = this.taskDetail.execTime
+                    }
+                    else {
+                        this.checkPeriod('PERIODIC')
+                        // set giá trị mặc định
+                        this.data.weekly_day = '1'
+                        this.data.monthly_day = this.today
+                        // Thời gian thực thi
+                        this.data.time = this.data.time
                     }
                     this.actionFormGroup.setValue({
                         name: this.taskDetail.name,
@@ -276,6 +312,21 @@ export class TaskCreateComponent implements OnInit {
         } catch (error) {
             this.toast.error(error.statusText);
         }
+    }
+
+    getListJob() {
+        this.jobService.getList('name', 'asc', '').subscribe(data => {
+            let result = data as ApiReturnModel
+            if (result.code === 0) {
+                this.listSyncJob = result.data
+            }
+            else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+            else this.toast.error(error.statusText);
+        })
     }
 
     checkPeriod(period: string) {
@@ -311,18 +362,11 @@ export class TaskCreateComponent implements OnInit {
         this.data.monthly_day = value
     }
 
-    getListJob() {
-        this.jobService.getList('name', 'asc', '').subscribe(data => {
-            let result = data as ApiReturnModel
-            if (result.code === 0) {
-                this.listSyncJob = result.data
-            }
-            else {
-                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-            }
-        }, error => {
-            if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-            else this.toast.error(error.statusText);
-        })
+    selectedPeriodicMinute() {
+        return this.data.periodicMinute
+    }
+
+    onChangePeriodicMinute(value) {
+        this.data.periodicMinute = value
     }
 }

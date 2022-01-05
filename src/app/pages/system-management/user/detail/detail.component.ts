@@ -38,20 +38,16 @@ export class DetailComponent implements OnInit {
   }
 
   loadData(){
-    try {
-      this.userService.getUserDetail(this.userId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.userDetail = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.userService.getUserDetail(this.userId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.userDetail = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   edit(){
@@ -75,21 +71,17 @@ export class DetailComponent implements OnInit {
   }
 
   _deleteUser(id: string){
-    try {
-      this.userService.deleteUser(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant('user-delete-success'));
-          this.routerService.navigate(['system-management/user'], {queryParams: {}});
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.userService.deleteUser(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant('user-delete-success'));
+        this.routerService.navigate(['system-management/user'], {queryParams: {}});
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   formatDate(date: string){

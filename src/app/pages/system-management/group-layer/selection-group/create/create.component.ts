@@ -4,10 +4,8 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
-import { ApiReturnModel } from '@shared/models/global.model';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { LayerGroupModel } from '@shared/models/layerlist.model';
 
 @Component({
@@ -32,7 +30,7 @@ export class CreateComponent implements OnInit {
   groupLayerData: LayerGroupModel = new LayerGroupModel;
 
   constructor(public authService: AuthService, public toast: ToastrService, public translate: TranslateService, 
-    private modalService: NgbModal, private layerListService: LayerListService) { 
+    private modalService: NgbModal) { 
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'create';
     this.actionFormGroup = new FormGroup({

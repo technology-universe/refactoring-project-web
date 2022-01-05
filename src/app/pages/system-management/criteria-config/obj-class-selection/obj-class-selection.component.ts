@@ -1,7 +1,7 @@
 import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { ObjTypeModel, ObjClassEvent } from '../../shared/models/criteria-config.model';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
@@ -49,9 +49,6 @@ export class ObjClassSelectionComponent implements OnInit {
   changeUrl(){
     let currentUrl = window.location.pathname;
     let data = [{
-    //   key: "layerId",
-    //   value: this.selectedLayerId
-    // },{
       key: "searchKey",
       value: this.searchKey
     },{
@@ -74,47 +71,25 @@ export class ObjClassSelectionComponent implements OnInit {
   }
 
   loadData(searchKey){
-    try {
-      this.layerListService.getListByFuncCode("FMITDE,FMITDA,FMITDL,FMINSP", "asc", "funcModuleCode", searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listLayers = result.data as LayerListModel[];
-          if (this.listLayers[0]) {
-            this.selectedLayer = this.listLayers[0];
-            this.selectedLayerId = this.selectedLayer.id;
-            let data = {
-              objClass: this.selectedLayer
-            } as ObjClassEvent;
-            this.onSelectedObjClass.emit(data);
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.layerListService.getListByFuncCode("FMITDE,FMITDA,FMITDL,FMINSP", "asc", "funcModuleCode", searchKey).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listLayers = result.data as LayerListModel[];
+        if (this.listLayers[0]) {
+          this.selectedLayer = this.listLayers[0];
+          this.selectedLayerId = this.selectedLayer.id;
+          let data = {
+            objClass: this.selectedLayer
+          } as ObjClassEvent;
+          this.onSelectedObjClass.emit(data);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
     this.changeUrl();
-  }
-
-  getDetail(id){
-    try {
-      this.layerListService.getListDetail(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.selectedLayer = result.data as LayerListModel;
-          // this.publishData(this.selectedLayer);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
   }
 
   changePage($event) {
@@ -138,10 +113,6 @@ export class ObjClassSelectionComponent implements OnInit {
     this.searchKey = $event.search_string;
     this.changeUrl();
     this.loadData(this.searchKey);
-  }
-
-  publishEvent(data: LayerListModel){
-
   }
 
   checkAvatarUrl(str: string){

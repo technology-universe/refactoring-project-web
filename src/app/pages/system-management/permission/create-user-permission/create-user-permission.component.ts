@@ -90,45 +90,37 @@ export class CreateUserPermissionComponent implements OnInit {
   }
 
   getAllUser(searchKey: string){
-    try {
-      this.userService.getListUsers(searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allUsers = [];
-          for (let user of result.data) {
-            if (user.role.code != "ADMIN") this.allUsers.push(user);
-          }
-          this.getUserPermission(this.groupPermissionId);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.userService.getListUsers(searchKey).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.allUsers = [];
+        for (let user of result.data) {
+          if (user.role.code != "ADMIN") this.allUsers.push(user);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        this.getUserPermission(this.groupPermissionId);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   getUserPermission(groupPermissionId: string){
-    try {
-      this.permService.UP_getListByGroupPermission(groupPermissionId, "").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.permUsers = [];
-          for (let item of result.data){
-            this.permUsers.push(item.user)
-          }
-          this.showingUsers = Basic.diffArray(this.allUsers, this.permUsers);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.permService.UP_getListByGroupPermission(groupPermissionId, "").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.permUsers = [];
+        for (let item of result.data){
+          this.permUsers.push(item.user)
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        this.showingUsers = Basic.diffArray(this.allUsers, this.permUsers);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   onCheck(user: UsersModel, isChecked: boolean){

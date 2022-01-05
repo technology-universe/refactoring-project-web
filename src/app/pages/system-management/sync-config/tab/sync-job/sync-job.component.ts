@@ -6,7 +6,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { Router, ActivatedRoute } from '@angular/router'
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { SyncTaskModel } from '../../../shared/models/sync-task.model';
 import { SyncTaskService } from '../../../shared/services/sync-task.service';
 import { AuthService } from '@app/core/services/auth/auth.service';
 
@@ -58,15 +57,13 @@ export class SyncJobComponent implements OnInit {
             else {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
+        }, error => {
+            this.toast.error(error.message);
         })
     }
 
     loadData(sortOrder: string, sortBy: string, searchKey: string) {
-        try {
-            this.getList(sortBy, sortOrder, searchKey);
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        this.getList(sortBy, sortOrder, searchKey);
     }
 
     search($event) {
@@ -102,41 +99,34 @@ export class SyncJobComponent implements OnInit {
 
     submit(event) {
         this.deleteModal.close();
-        try {
-            this.service.delete(event).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.toast.success(this.translate.instant('sync-config-task-delete_success'));
-                    this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+        this.service.delete(event).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.toast.success(this.translate.instant('sync-config-task-delete_success'));
+                this.loadData(this.sortOrder, this.sortBy, this.searchKey);
 
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     getListTask() {
-        try {
-            this.taskService.getList('name', 'asc', '').subscribe(rs => {
-                let result = rs as ApiReturnModel
-                this.tasks = []
-                if (result.code === 0) {
-                    result.data.forEach(element => {
-                        this.tasks.push(element.syncJobId.toString())
-                    });
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message)
-                }
-            })
-        } catch (error) {
-            this.toast.error(error.statusText)
-        }
+        this.taskService.getList('name', 'asc', '').subscribe(rs => {
+            let result = rs as ApiReturnModel
+            this.tasks = []
+            if (result.code === 0) {
+                result.data.forEach(element => {
+                    this.tasks.push(element.syncJobId.toString())
+                });
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message)
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     taskCreate(id: string){

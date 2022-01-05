@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { UserService } from '../../shared/services/user.service';
 import { ToastrService } from 'ngx-toastr';
@@ -42,20 +42,16 @@ export class UpdateRoleModalComponent implements OnInit {
   }
 
   getListRoles(){
-    try {
-      this.userService.getListRoles().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listRoles = result.data as RoleModel[];
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.userService.getListRoles().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listRoles = result.data as RoleModel[];
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   clickLink(){
@@ -96,23 +92,19 @@ export class UpdateRoleModalComponent implements OnInit {
   }
 
   getUserDetail(userId: string) {
-    try {
-      this.userService.getUserDetail(userId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.userDetail = result.data;
-          this.actionFormGroup.setValue({
-            role: this.userDetail.role.code,
-          })
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.userService.getUserDetail(userId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.userDetail = result.data;
+        this.actionFormGroup.setValue({
+          role: this.userDetail.role.code,
+        })
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
 }

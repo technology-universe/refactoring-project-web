@@ -92,39 +92,31 @@ export class SelectionModalComponent implements OnInit {
 
   // Lĩnh vực
   getListAdmstrProcedSectors(){
-    try {
-      this.bpService.listAdmstrProcedSectors("").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this._totalAdmstrProcedSectors = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.bpService.listAdmstrProcedSectors("").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this._totalAdmstrProcedSectors = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   // Thủ tục hành chính
   getListAdmstrProcedsByAPSId(admstrProcedSectorId: string){
-    try {
-      this.bpService.listAdmstrProcedsByAdmstrProcedSectorId(admstrProcedSectorId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.availableAdmstrProceds = result.data;
-          this.titleSelectedAdmstrProced = this.selectedAdmstrProced.name;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.bpService.listAdmstrProcedsByAdmstrProcedSectorId(admstrProcedSectorId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.availableAdmstrProceds = result.data;
+        this.titleSelectedAdmstrProced = this.selectedAdmstrProced.name;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   onSelectAdmstrProcedSector($event){

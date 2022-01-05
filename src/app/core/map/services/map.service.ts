@@ -4,7 +4,7 @@ import { HttpClient } from '@angular/common/http'
 import { ShapeModel } from '@shared/models/global.model';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 import { MapDefaultConfig } from '../map-config.constant';
-import { LayerEditorModel } from "@shared/models/layerlist.model";
+import { LayerEditorModel, LayerListModel } from "@shared/models/layerlist.model";
 import config from '@arcgis/core/config.js';
 import { District } from '../constants/district.const';
 import Map from '@arcgis/core/Map';
@@ -1068,12 +1068,13 @@ export class MapService {
       }.bind(this));
     }
 
-    public spatialQueryFeaturelayer(featureLayer: FeatureLayer, geometry, layerType: string, callback) {
+    public spatialQueryFeaturelayer(featureLayer: FeatureLayer, geometry, objClass: LayerListModel, callback) {
       let query = featureLayer.createQuery();
       query.geometry = geometry;  // the point location of the pointer
       query.spatialRelationship = "intersects";  // this is the default
       query.returnGeometry = true;
       query.outFields = [ "*" ];
+      if (objClass.subCode) query.where = `Type = '${objClass.subCode}'`; 
     
       featureLayer.queryFeatures(query).then(function(response){
         let returnData = []
@@ -1081,7 +1082,7 @@ export class MapService {
           returnData.push(item.attributes)
         }
         callback(returnData)
-        this.showSpatialQueryResults(layerType, response);
+        this.showSpatialQueryResults(objClass.shapeType, response);
       }.bind(this));
     }
 

@@ -94,26 +94,21 @@ export class MainComponent implements OnInit {
 
   loadData(page: number, sort: string, sortBy:string, searchKey: string){
     this.isShowLoading = true;
-    try {
-      this.userService.getListPagingUsers(page, sort, sortBy, searchKey).subscribe(rs => {
-        this.isShowLoading = false;
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.changeUrl();
-          let data = result.data as ListPagingModel;
-          this.totalUsers = data.totalElements;
-          this.listUsers = data.content as UsersModel[];
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.isShowLoading = false;
-        this.toast.error(error.message);
-      })
-    } catch (error) {
+    this.userService.getListPagingUsers(page, sort, sortBy, searchKey).subscribe(rs => {
       this.isShowLoading = false;
-      this.toast.error(error.statusText);
-    }
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.changeUrl();
+        let data = result.data as ListPagingModel;
+        this.totalUsers = data.totalElements;
+        this.listUsers = data.content as UsersModel[];
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.isShowLoading = false;
+      this.toast.error(error.message);
+    })
   }
 
   detail(id: string){
@@ -140,22 +135,18 @@ export class MainComponent implements OnInit {
   }
 
   toogleActiveUser(bool: boolean, id: string){
-    try {
-      this.userService.changeStatusUser(id, bool).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
-          if (bool) this.toast.success(this.translate.instant("user-unlock_success"))
-          else this.toast.success(this.translate.instant("user-lock_success"))
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.userService.changeStatusUser(id, bool).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+        if (bool) this.toast.success(this.translate.instant("user-unlock_success"))
+        else this.toast.success(this.translate.instant("user-lock_success"))
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   resetPassword(id: string){
@@ -174,22 +165,18 @@ export class MainComponent implements OnInit {
   }
 
   updateRole(data: any){
-    try {
-      this.userService.updateUserRole(data.userId, data.role).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.updateRoleModal.close();
-          this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
-          this.toast.success(this.translate.instant("user-update_role-success"));
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.userService.updateUserRole(data.userId, data.role).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.updateRoleModal.close();
+        this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+        this.toast.success(this.translate.instant("user-update_role-success"));
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   submit($event){
@@ -209,37 +196,29 @@ export class MainComponent implements OnInit {
 
   //delete and reset pass
   _deleteUser(id: string){
-    try {
-      this.userService.deleteUser(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant('user-delete-success'));
-          this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
-          this.page = 1;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.userService.deleteUser(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant('user-delete-success'));
+        this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+        this.page = 1;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   _resetPassUser(id:string){
-    try {
-      this.userService.resetPassUser(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant('user-reset_password-success'));
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.userService.resetPassUser(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant('user-reset_password-success'));
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 }

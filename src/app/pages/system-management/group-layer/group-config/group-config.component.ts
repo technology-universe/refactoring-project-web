@@ -62,43 +62,35 @@ export class GroupConfigComponent implements OnInit {
   }
 
   create(layerId: string, isLastLayer: boolean) {
-    try {
-      this.layerListService.addLayerToGroupLayer(this.selectedGroup.code, layerId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          if (isLastLayer) {
-            this.toast.success(this.translate.instant("group_layer-group_config_add_layer_success"));
-            this._addLayerModal.close();
-            this.onAddLayersSuccess.emit(this.selectedGroup);
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.layerListService.addLayerToGroupLayer(this.selectedGroup.code, layerId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        if (isLastLayer) {
+          this.toast.success(this.translate.instant("group_layer-group_config_add_layer_success"));
+          this._addLayerModal.close();
+          this.onAddLayersSuccess.emit(this.selectedGroup);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   delete(layerId: string) {
-    try {
-      this.layerListService.addLayerToGroupLayer("", layerId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("group_layer-group_config_delete_success"));
-          this._deleteModal.close();
-          this.onAddLayersSuccess.emit(this.selectedGroup);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.layerListService.addLayerToGroupLayer("", layerId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("group_layer-group_config_delete_success"));
+        this._deleteModal.close();
+        this.onAddLayersSuccess.emit(this.selectedGroup);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
 }

@@ -55,17 +55,12 @@ export class SyncTaskComponent implements OnInit {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         }, error => {
-            if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-            else this.toast.error(error.statusText);
+            this.toast.error(error.message);
         })
     }
 
     loadData(sortOrder: string, sortBy: string, searchKey: string) {
-        try {
-            this.getList(sortBy, sortOrder, searchKey);
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        this.getList(sortBy, sortOrder, searchKey);
     }
 
     search($event) {
@@ -97,23 +92,18 @@ export class SyncTaskComponent implements OnInit {
 
     submit(event) {
         this.deleteModal.close();
-        try {
-            this.service.delete(event).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.toast.success(this.translate.instant('sync-config-task-delete_success'));
-                    this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+        this.service.delete(event).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.toast.success(this.translate.instant('sync-config-task-delete_success'));
+                this.loadData(this.sortOrder, this.sortBy, this.searchKey);
 
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
 }

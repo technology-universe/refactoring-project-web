@@ -67,3 +67,8 @@ export class NotificationMessageModel {
     Title: string;
     Message: string;
 }
+
+export class KeyValueModel {
+    key: string;
+    value: string;
+}

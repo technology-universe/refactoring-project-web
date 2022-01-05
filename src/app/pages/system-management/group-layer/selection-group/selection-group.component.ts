@@ -73,32 +73,28 @@ export class SelectionGroupComponent implements OnInit {
   }
 
   loadData(searchKey: string){
-    try {
-      this.layerListService.getListByGroup(searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listGroups = result.data as LayerGroupModel[];
-          for (let grp of this.listGroups) {
-            if (this.selectedGroupId && this.selectedGroupId == grp.id)  this.selectedGroup = grp;
-            if (!grp.isFolder) this.listGroups = Basic.removeObj(this.listGroups, grp);
-          }
-          this.totalGroups = this.listGroups.length;
-          
-          if (this.listGroups[0] && !this.selectedGroup.id) {
-            this.selectedGroup = this.listGroups[0];
-            this.selectedGroupId = this.selectedGroup.id;
-          }
-          this.onSelectedGroup.emit(this.selectedGroup);
-
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.layerListService.getListByGroup(searchKey).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listGroups = result.data as LayerGroupModel[];
+        for (let grp of this.listGroups) {
+          if (this.selectedGroupId && this.selectedGroupId == grp.id)  this.selectedGroup = grp;
+          if (!grp.isFolder) this.listGroups = Basic.removeObj(this.listGroups, grp);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        this.totalGroups = this.listGroups.length;
+        
+        if (this.listGroups[0] && !this.selectedGroup.id) {
+          this.selectedGroup = this.listGroups[0];
+          this.selectedGroupId = this.selectedGroup.id;
+        }
+        this.onSelectedGroup.emit(this.selectedGroup);
+
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
     this.changeUrl();
   }
 
@@ -168,63 +164,50 @@ export class SelectionGroupComponent implements OnInit {
   }
 
   create(data: CreateLayerGroupModel) {
-    try {
-      this.layerListService.createGroupLayer(data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("group_layer-create_success"));
-          this._actionModal.close();
-          this.loadData(this.searchKey);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.layerListService.createGroupLayer(data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("group_layer-create_success"));
+        this._actionModal.close();
+        this.loadData(this.searchKey);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   update(id: string, data: CreateLayerGroupModel) {
-    try {
-      this.layerListService.updateGroupLayer(id, data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("group_layer-update_success"));
-          this._actionModal.close();
-          this.loadData(this.searchKey);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.layerListService.updateGroupLayer(id, data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("group_layer-update_success"));
+        this._actionModal.close();
+        this.loadData(this.searchKey);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    }) 
   }
 
   delete(id: string) {
-    try {
-      this.layerListService.deleteGroupLayer(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("group_layer-delete_success"));
-          this.selectedGroup = new LayerGroupModel;
-          this.selectedGroupId = "";
-          this._deleteModal.close();
-          this.loadData(this.searchKey);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.layerListService.deleteGroupLayer(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("group_layer-delete_success"));
+        this.selectedGroup = new LayerGroupModel;
+        this.selectedGroupId = "";
+        this._deleteModal.close();
+        this.loadData(this.searchKey);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   //#endregion
-
 }
