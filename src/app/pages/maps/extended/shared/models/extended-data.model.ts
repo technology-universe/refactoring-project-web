@@ -1,3 +1,5 @@
+import { EconomicSectorModel } from '@app/shared/models/main.model';
+
 export class ObjFieldModel {
   allowShare: number; ​​
   allowStatistic?: number;
@@ -38,13 +40,6 @@ export class BaseEntModel {
     "statusUpdAt": string;
     "createdAt": string;
     "updatedAt": string;
-}
-
-export class EconomicSectorModel {
-  "code": string;
-  "name": string;
-  "level": string;
-  "id": string;
 }
 
 export class SupportedDomesticModel {
@@ -212,10 +207,21 @@ export class EnterpriseDpiModel {
   "enterpriseStatus": number;
   "establishYear": string;
   "registrationChange": string;
-  "group": MainSectorModel;
+  "groupLevel2": EconomicSectorModel;
+  "groupLevel1": EconomicSectorModel;
   "type": TypeModel;
   "enterpriseType": TypeModel;
   "numberOfLabor": number;
+}
+
+export class FilterEntDPIModel {
+  minCharterCapital: number; 
+  maxCharterCapital: number;
+  typeCode: string; 
+  nationalityCode: string;
+  mainSectorCode: string;                         
+  group1: string; 
+  group2: string;
 }
 
 export class MainSectorModel {
@@ -256,5 +262,15 @@ export class TypeModel {
   "code": string;
   "name": string;
   "objClass": string;
+}
+
+export class UpdateEntDPIModel {
+  note?: string;
+  groupLevel1?: {
+    code: string;
+  };
+  groupLevel2?: {
+    code: string;
+  }
 }
 //#endregion

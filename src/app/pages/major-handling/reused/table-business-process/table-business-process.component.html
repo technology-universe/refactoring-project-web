@@ -9,9 +9,16 @@
             </div>
             <form class="app-search mr-2 ml-auto">
                 <div class="row">
+                    <!-- <div class="search">
+                        <div class="">
+                            <div class=""><i class="mdi mdi-magnify"></i></div>
+                        </div>
+                        <input class="searchInput" type="text" name="search" [(ngModel)]="searchKey" autocomplete="off"
+                            placeholder="Tìm kiếm..." (ngModelChange)="search($event)" >
+                    </div> -->
                     <!-- <button class="btn btn-primary mr-2 mt-1" (click)="returnDocAll()"><i class="mdi mdi-chevron-double-left"></i> {{"document_return_1" | translate}}</button> -->
                     <!-- <button class="btn btn-primary mr-2 mt-1" (click)="assignDocAll()"><i class="mdi mdi-chevron-double-right" ></i> {{"document_assign_1" | translate}}</button> -->
-                    <searchbox [id]='"searchPermissionId"' [value]="searchKey" (onSearch)="search($event)">
+                    <searchbox id='{{baseStepCode}}' [value]="searchKey" (onSearch)="search($event)">
                     </searchbox>
                 </div>
             </form>

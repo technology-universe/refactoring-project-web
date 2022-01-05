@@ -1,5 +1,4 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { GenderComponent } from '@app/pages/category/shared-category/gender/gender.component';
 
 @Component({
   selector: 'report-detail',

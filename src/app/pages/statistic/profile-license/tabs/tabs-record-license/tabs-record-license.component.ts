@@ -6,7 +6,6 @@ import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../../shared/services/report.service';
-import * as XLSX from 'xlsx';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({

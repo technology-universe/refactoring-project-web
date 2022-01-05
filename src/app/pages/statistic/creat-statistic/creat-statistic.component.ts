@@ -1,8 +1,8 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { PerfectScrollbarConfigInterface, Position } from 'ngx-perfect-scrollbar';
-import { districtNames, layer, statistic, wardNames } from '../shared/sharemodles/models';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import {  layer, statistic, wardNames } from '../shared/sharemodles/models';
 import * as _moment from 'moment';
 import { ReportService } from '../shared/services/report.service';
 import { Location } from '@angular/common';

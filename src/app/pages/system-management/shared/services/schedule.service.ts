@@ -12,94 +12,50 @@ import { WorkScheduleModel, ActionDayOffModel } from '../models/schedule.model';
 })
 export class ScheduleService {
     mainApiUrl = environment.MAIN_API_URL;
-    token: string;
 
-    constructor(private http: HttpClient, public translate: TranslateService) {
-        this.token = CacheAll.getCache("token")
-    }
+    constructor(private http: HttpClient, public translate: TranslateService) { }
 
     getListWorkSchedule(searchKey: string){
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-          });
-      
-        const url = this.mainApiUrl.concat(ScheduleConstant.LIST_WORK_SCHEDULE).replace("{searchKey}", searchKey);    
-        return this.http.get(url, {headers: headers});
+      const url = this.mainApiUrl.concat(ScheduleConstant.LIST_WORK_SCHEDULE).replace("{searchKey}", searchKey);    
+      return this.http.get(url);
     }
 
     saveConfigWorkSchedule(data: WorkScheduleModel[]){
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-          });
-      
-        const url = this.mainApiUrl.concat(ScheduleConstant.SAVE_WORK_SCHEDULE);    
-        return this.http.post(url, data, {headers: headers});
+      const url = this.mainApiUrl.concat(ScheduleConstant.SAVE_WORK_SCHEDULE);    
+      return this.http.post(url, data);
     }
 
     getListDayOffSchedule(searchKey: string){
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-          });
-      
-        const url = this.mainApiUrl.concat(ScheduleConstant.LIST_HOLIDAY_SCHEDULE).replace("{searchKey}", searchKey);    
-        return this.http.get(url, {headers: headers});
+      const url = this.mainApiUrl.concat(ScheduleConstant.LIST_HOLIDAY_SCHEDULE).replace("{searchKey}", searchKey);    
+      return this.http.get(url);
     }
 
     getListPagingDayOffSchedule(page: number, sort: string, sortBy:string, searchKey: string){
-      const headers = new HttpHeaders({
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + this.token
-      });
-      
       const url = this.mainApiUrl.concat(ScheduleConstant.LIST_PAGING_HOLIDAY_SCHEDULE)
                                   .replace("{page}", "" + page)
                                   .replace("{sort}", sort)
                                   .replace("{sortBy}", sortBy)
                                   .replace("{searchKey}", searchKey);
-      return this.http.get(url, {headers: headers});
+      return this.http.get(url);
     }
 
     createDayOffSchedule(data: ActionDayOffModel) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-          });
-      
-        const url = this.mainApiUrl.concat(ScheduleConstant.CRUD_HOLIDAY_SCHEDULE).replace("/{id}", "");    
-        return this.http.post(url, data, {headers: headers});
+      const url = this.mainApiUrl.concat(ScheduleConstant.CRUD_HOLIDAY_SCHEDULE).replace("/{id}", "");    
+      return this.http.post(url, data);
     }
 
     readDayOffSchedule(id: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-          });
-      
-        const url = this.mainApiUrl.concat(ScheduleConstant.CRUD_HOLIDAY_SCHEDULE).replace("{id}", id);    
-        return this.http.get(url, {headers: headers});
+      const url = this.mainApiUrl.concat(ScheduleConstant.CRUD_HOLIDAY_SCHEDULE).replace("{id}", id);    
+      return this.http.get(url);
     }
 
     updateDayOffSchedule(id: string, data: ActionDayOffModel) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-          });
-      
-        const url = this.mainApiUrl.concat(ScheduleConstant.CRUD_HOLIDAY_SCHEDULE).replace("{id}", id);    
-        return this.http.put(url, data, {headers: headers});
+      const url = this.mainApiUrl.concat(ScheduleConstant.CRUD_HOLIDAY_SCHEDULE).replace("{id}", id);    
+      return this.http.put(url, data);
     }
 
     deleteDayOffSchedule(id: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-          });
-      
-        const url = this.mainApiUrl.concat(ScheduleConstant.CRUD_HOLIDAY_SCHEDULE).replace("{id}", id);    
-        return this.http.delete(url, {headers: headers});
+      const url = this.mainApiUrl.concat(ScheduleConstant.CRUD_HOLIDAY_SCHEDULE).replace("{id}", id);    
+      return this.http.delete(url);
     }
-
 }
