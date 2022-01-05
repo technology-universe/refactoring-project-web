@@ -203,7 +203,10 @@ export class DocumentService {
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_ADMPROCEDSECTOR}`
     return this.http.get<any>(url)
   }
-
+  getAdmstrProced(admstrProcedSectorId){
+    const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_ADMSTRPROCED}?admstrProcedSectorId=${admstrProcedSectorId}`
+    return this.http.get<any>(url)
+  }
   getListObjType() {
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_OBJTYPE_BY_OBJCLASS}`
     return this.http.get<any>(url)
@@ -262,6 +265,9 @@ export class DocumentService {
     if (data.sectors != "") {
       url = url + `&admstrProcedSectorId=${data.sectors}`;
     }
+    if (data.admstrProced != "") {
+      url = url + `&admstrProcedCode=${data.admstrProced}`;
+    }
     if (data.toDate != "") {
       url = url + `&toDate=${data.toDate}`;
     }
@@ -277,7 +283,7 @@ export class DocumentService {
     if (data.ward != null) {
       url = url + `&wardCode=${data.ward}`;
     }
-
+    // console.log(url)
     return url;
   }
 }

@@ -73,9 +73,12 @@ export const BusiProcConstant = {
     OBJTYPE_BY_OBJCLASS: 'ObjType/byObjClass/{objClass}',
     GET_FORM_OF_SUBM: 'ObjType/byObjClass/PBFormOfSubm',
     GET_ADMSTR_PROCEDSECTOR_ID: 'AdmstrProcedSector/{id}',
+    GET_LIST_ADMSTRPROCED: 'AdmstrProced',
+
     // Tiêu chí thẩm định của thủ tục hành chính
     LIST_ADMSTR_PROCED_CRITERIA: 'PBAdmstrProcedCriteria?admstrProcedId={admstrProcedId}&criteriaId={criteriaId}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     LIST_PAGING_ADMSTR_PROCED_CRITERIA: 'PBAdmstrProcedCriteria/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&admstrProcedId={admstrProcedId}&criteriaId={criteriaId}',
     CRUD_ADMSTR_PROCED_CRITERIA: 'PBAdmstrProcedCriteria/{id}',
     GET_LIST_ADMPROCEDSECTOR: 'AdmstrProcedSector',
+
 }
