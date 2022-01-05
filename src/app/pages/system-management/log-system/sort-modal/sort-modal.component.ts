@@ -3,7 +3,6 @@ import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-boo
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { FilterTypeModel } from '../../shared/models/log.model';
 import { MainService } from '@core/services/main/main.service';
@@ -138,36 +137,32 @@ export class SortModalComponent implements OnInit {
   }
 
   loadData(){
-    try {
-      this.mainService.getListObjClass(this.funcModuleCodes, this.sort, this.sortBy, "", 1).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listObjClasses = result.data as ObjClassModel[];
-          let objClassCancel = {
-            code: "",
-            createdAt: "",
-            funcModuleCode: "",
-            hasPerm: 1,
-            hasShape: 1, 
-            iconUrl: "",
-            id: "",
-            layerUrl: "",  
-            name: this.translate.instant("log_system-selectbox_all_data"),
-            nameEn: "", 
-            shapeType: "",  
-            subCode: "",
-            extra: "",
-          } as ObjClassModel;
-          this.listObjClasses.unshift(objClassCancel);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.mainService.getListObjClass(this.funcModuleCodes, this.sort, this.sortBy, "", 1).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listObjClasses = result.data as ObjClassModel[];
+        let objClassCancel = {
+          code: "",
+          createdAt: "",
+          funcModuleCode: "",
+          hasPerm: 1,
+          hasShape: 1, 
+          iconUrl: "",
+          id: "",
+          layerUrl: "",  
+          name: this.translate.instant("log_system-selectbox_all_data"),
+          nameEn: "", 
+          shapeType: "",  
+          subCode: "",
+          extra: "",
+        } as ObjClassModel;
+        this.listObjClasses.unshift(objClassCancel);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   onSelectObjClass($event){

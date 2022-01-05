@@ -74,39 +74,31 @@ export class GroupPermissionComponent implements OnInit {
   }
 
   loadData(page: number, sort: string, sortBy:string, searchKey: string){
-    try {
-      this.permService.GP_getListPaging(page, sort, sortBy, searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.changeUrl();
-          this.getList(searchKey);
-          if (result.data.content) this.showingData = result.data.content as GroupPermissionModel[];
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.permService.GP_getListPaging(page, sort, sortBy, searchKey).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.changeUrl();
+        this.getList(searchKey);
+        if (result.data.content) this.showingData = result.data.content as GroupPermissionModel[];
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   getList(searchKey: string){
-    try {
-      this.permService.GP_getList(searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allData = result.data as GroupPermissionModel[];
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.permService.GP_getList(searchKey).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.allData = result.data as GroupPermissionModel[];
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   onSelect(data: GroupPermissionModel){
@@ -154,80 +146,64 @@ export class GroupPermissionComponent implements OnInit {
   }
 
   onCreate(data: GroupPermissionActionModel){
-    try {
-      this.permService.GP_create(data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.actionModal.close();
-          this.toast.success(this.translate.instant('permission-group_perm_create_success'));
-          this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.permService.GP_create(data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.actionModal.close();
+        this.toast.success(this.translate.instant('permission-group_perm_create_success'));
+        this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   onUpdate(id, data: GroupPermissionActionModel){
-    try {
-      this.permService.GP_update(id, data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.actionModal.close();
-          this.toast.success(this.translate.instant('permission-group_perm_update_success'));
-          this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.permService.GP_update(id, data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.actionModal.close();
+        this.toast.success(this.translate.instant('permission-group_perm_update_success'));
+        this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   onDelete(id){
-    try {
-      this.permService.GP_delete(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.deleteModal.close();
-          this.toast.success(this.translate.instant('permission-group_perm_delete_success'));
-          this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
-          if (this.selectedGroupPermissionId === id) this.onDeleteGroupPermission.emit();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.permService.GP_delete(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.deleteModal.close();
+        this.toast.success(this.translate.instant('permission-group_perm_delete_success'));
+        this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+        if (this.selectedGroupPermissionId === id) this.onDeleteGroupPermission.emit();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   changeStatus(id, status: boolean){
-    try {
-      this.permService.GP_changeStatus(id, status).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          if (status) this.toast.success(this.translate.instant('permission-group_perm_unlock_success'));
-          else this.toast.success(this.translate.instant('permission-group_perm_lock_success'));
-        
-          this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.permService.GP_changeStatus(id, status).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        if (status) this.toast.success(this.translate.instant('permission-group_perm_unlock_success'));
+        else this.toast.success(this.translate.instant('permission-group_perm_lock_success'));
+      
+        this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 }

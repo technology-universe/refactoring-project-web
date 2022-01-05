@@ -65,20 +65,16 @@ export class MainComponent implements OnInit {
   }
 
   getListMails(searchKey){
-    try {
-      this.mailService.getListMails(searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allMails = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.mailService.getListMails(searchKey).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.allMails = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   changePage($event) {
@@ -92,27 +88,19 @@ export class MainComponent implements OnInit {
     this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
   }
 
-  toggleSort(){
-
-  }
-
   loadData(page: number, sort: string, sortBy:string, searchKey: string){
-    try {
-      this.mailService.getListPagingMails(page, sort, sortBy, searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.changeUrl();
-          this.getListMails(searchKey);
-          if (result.data.content) this.listMails = result.data.content as MailModel[];
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.mailService.getListPagingMails(page, sort, sortBy, searchKey).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.changeUrl();
+        this.getListMails(searchKey);
+        if (result.data.content) this.listMails = result.data.content as MailModel[];
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   detail(id: string): void {
@@ -143,21 +131,17 @@ export class MainComponent implements OnInit {
 
   submit(event) {
     this.deleteModal.close();
-    try {
-      this.mailService.deleteMail(event).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant('mail-delete_success'));
-          this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.mailService.deleteMail(event).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant('mail-delete_success'));
+        this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   checkMailProtocol(host: string){
@@ -169,21 +153,17 @@ export class MainComponent implements OnInit {
   }
 
   activateMail(mailId: string){
-    try {
-      this.mailService.activateMail(mailId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("mail-active_config_success"));
-          this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.mailService.activateMail(mailId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("mail-active_config_success"));
+        this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   changePass(mailId: string){

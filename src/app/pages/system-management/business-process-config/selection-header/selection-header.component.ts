@@ -2,12 +2,11 @@ import { Component, OnInit, Output, EventEmitter, ViewChild } from '@angular/cor
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { AdmstrProcedSectorModel, AdmstrProcedModel, OpenSelectionModalModel, SelectionModel } from '../shared/models/bp.model';
-import { Basic } from '@core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BPService } from '../shared/services/bp.service';
 import { SelectionModalComponent } from './selection-modal/selection-modal.component';
+
 @Component({
   selector: 'selection-header',
   templateUrl: './selection-header.component.html',
@@ -31,61 +30,49 @@ export class SelectionHeaderComponent implements OnInit {
   }
   // Lĩnh vực
   getListAdmstrProcedSectors(){
-    try {
-      this.bpService.listAdmstrProcedSectors("").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this._totalAdmstrProcedSectors = result.data;
-          this.selectedAdmstrProcedSector = this._totalAdmstrProcedSectors[0];
-          this.getListAdmstrProcedsByAPSId(this.selectedAdmstrProcedSector.id)
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.bpService.listAdmstrProcedSectors("").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this._totalAdmstrProcedSectors = result.data;
+        this.selectedAdmstrProcedSector = this._totalAdmstrProcedSectors[0];
+        this.getListAdmstrProcedsByAPSId(this.selectedAdmstrProcedSector.id)
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   // Thủ tục hành chính
   getListAdmstrProceds(){
-    try {
-      this.bpService.listAdmstrProceds("").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this._totalAdmstrProceds = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.bpService.listAdmstrProceds("").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this._totalAdmstrProceds = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   getListAdmstrProcedsByAPSId(admstrProcedSectorId: string){
-    try {
-      this.bpService.listAdmstrProcedsByAdmstrProcedSectorId(admstrProcedSectorId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.selectedAdmstrProced = result.data[0];
-          if (this.selectedAdmstrProcedSector.id && this.selectedAdmstrProced.id) this.onSelection.emit({
-            admstrProcedSector: this.selectedAdmstrProcedSector,
-            admstrProced: this.selectedAdmstrProced
-          })
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.bpService.listAdmstrProcedsByAdmstrProcedSectorId(admstrProcedSectorId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.selectedAdmstrProced = result.data[0];
+        if (this.selectedAdmstrProcedSector.id && this.selectedAdmstrProced.id) this.onSelection.emit({
+          admstrProcedSector: this.selectedAdmstrProcedSector,
+          admstrProced: this.selectedAdmstrProced
+        })
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   openSelectionModal(){

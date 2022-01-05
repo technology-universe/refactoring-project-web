@@ -38,22 +38,17 @@ export class TaskDetailComponent implements OnInit {
     }
 
     loadData() {
-        try {
-            this.taskService.getById(this.taskId).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.taskDetail = result.data;
-                    this.taskDetail.execDate = formatDate(this.taskDetail.execDate, 'dd/MM/yyyy', 'en-US')
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        this.taskService.getById(this.taskId).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.taskDetail = result.data;
+                this.taskDetail.execDate = formatDate(this.taskDetail.execDate, 'dd/MM/yyyy', 'en-US')
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     delete() {
@@ -69,22 +64,17 @@ export class TaskDetailComponent implements OnInit {
 
     submit(event) {
         this.deleteModal.close();
-        try {
-            this.taskService.delete(event).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.toast.success(this.translate.instant('sync-config-task-delete_success'));
-                    this.back();
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        this.taskService.delete(event).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.toast.success(this.translate.instant('sync-config-task-delete_success'));
+                this.back();
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     back() {

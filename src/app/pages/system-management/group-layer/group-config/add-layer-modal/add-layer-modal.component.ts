@@ -4,9 +4,8 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { Basic } from '@core/lib/basic';
-import { Constant } from '@core/constant/AnyConstant';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { LayerGroupModel, ActionLayerGroupModel, CreateLayerGroupModel, LayerListModel } from '@shared/models/layerlist.model';
+import { LayerGroupModel, LayerListModel } from '@shared/models/layerlist.model';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 
 @Component({
@@ -86,23 +85,19 @@ export class AddLayerModalComponent implements OnInit {
   }
 
   loadGroupData(searchKey: string){
-    try {
-      this.layerListService.getListByGroup(searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let listGroups = result.data as LayerGroupModel[];
-          for (let grp of listGroups) {
-            if (!grp.isFolder) this.showingLayers = grp.childrend;
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.layerListService.getListByGroup(searchKey).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let listGroups = result.data as LayerGroupModel[];
+        for (let grp of listGroups) {
+          if (!grp.isFolder) this.showingLayers = grp.childrend;
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   onCheck(layer: LayerListModel, isChecked: boolean){

@@ -55,28 +55,23 @@ export class ConfigProcStepComponent implements OnInit {
   }
 
   getListPagingProcSteps(admstrProcedSectorId: string, admstrProcedId: string, page: number, sort: string, sortBy: string, searchKey: string){
-    try {
-      this.isShowLoading = true;
-      this.bpService.listPagingProcSteps(admstrProcedSectorId, admstrProcedId, page, sort, sortBy, searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        this.isShowLoading = false;
-        if (result.code == 0) {
-          let data = result.data as ListPagingModel;
-          if (data.content) {
-            this.showingProcSteps = data.content as ProcStepModel[];
-            this.allProcSteps = data.numOfElements;
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.isShowLoading = false;
-        this.toast.error(error.message);
-      })
-    } catch (error) {
+    this.isShowLoading = true;
+    this.bpService.listPagingProcSteps(admstrProcedSectorId, admstrProcedId, page, sort, sortBy, searchKey).subscribe(rs => {
+      let result = rs as ApiReturnModel;
       this.isShowLoading = false;
-      this.toast.error(error.statusText);
-    }
+      if (result.code == 0) {
+        let data = result.data as ListPagingModel;
+        if (data.content) {
+          this.showingProcSteps = data.content as ProcStepModel[];
+          this.allProcSteps = data.numOfElements;
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.isShowLoading = false;
+      this.toast.error(error.message);
+    })
   }
 
   search($event){
@@ -134,59 +129,47 @@ export class ConfigProcStepComponent implements OnInit {
   }
 
   create(data: ActionProcStepModel){
-    try {
-      this.bpService.createProcStep(data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this._createProcStepComponent.close();
-          this.toast.success(this.translate.instant("busi-proc-config-procstep_create-success"));
-          this.getListPagingProcSteps(this.admstrProcedSector.id, this.admstrProced.id, this.page, this.sort, this.sortBy, this.searchKey);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.bpService.createProcStep(data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this._createProcStepComponent.close();
+        this.toast.success(this.translate.instant("busi-proc-config-procstep_create-success"));
+        this.getListPagingProcSteps(this.admstrProcedSector.id, this.admstrProced.id, this.page, this.sort, this.sortBy, this.searchKey);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   update(id: string, data: ActionProcStepModel){
-    try {
-      this.bpService.updateProcStep(id, data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this._createProcStepComponent.close();
-          this.toast.success(this.translate.instant("busi-proc-config-procstep_update-success"));
-          this.getListPagingProcSteps(this.admstrProcedSector.id, this.admstrProced.id, this.page, this.sort, this.sortBy, this.searchKey);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.bpService.updateProcStep(id, data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this._createProcStepComponent.close();
+        this.toast.success(this.translate.instant("busi-proc-config-procstep_update-success"));
+        this.getListPagingProcSteps(this.admstrProcedSector.id, this.admstrProced.id, this.page, this.sort, this.sortBy, this.searchKey);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   delete(id: string){
-    try {
-      this.bpService.deleteProcStep(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this._deleteModalProcStepComponent.close();
-          this.toast.success(this.translate.instant("busi-proc-config-procstep_delete-success"));
-          this.getListPagingProcSteps(this.admstrProcedSector.id, this.admstrProced.id, this.page, this.sort, this.sortBy, this.searchKey);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.bpService.deleteProcStep(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this._deleteModalProcStepComponent.close();
+        this.toast.success(this.translate.instant("busi-proc-config-procstep_delete-success"));
+        this.getListPagingProcSteps(this.admstrProcedSector.id, this.admstrProced.id, this.page, this.sort, this.sortBy, this.searchKey);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 }

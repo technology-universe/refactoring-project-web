@@ -4,7 +4,7 @@ import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { LayerFieldsModel, LayerListModel, UpdateObjFieldModel } from '@shared/models/layerlist.model';
+import { LayerFieldsModel, LayerListModel } from '@shared/models/layerlist.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { CriteriaConfigService } from '@app/pages/system-management/shared/services/criteria-config.service';
 import { CriteriaModel, ObjTypeModel } from '@app/pages/system-management/shared/models/criteria-config.model';
@@ -100,60 +100,48 @@ export class ConstraintConfigComponent implements OnInit {
   }
 
   submit(id: string, data){
-    try {
-      this.layerListService.updateObjField(id, data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("field_config-field_constraint_success"));
-          this.close();
-          this.onUpdateSuccess.emit();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.layerListService.updateObjField(id, data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("field_config-field_constraint_success"));
+        this.close();
+        this.onUpdateSuccess.emit();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   loadParentFields(objClass: string, objSubClass: string, searchKey: string, sort: string, sortBy: string){
-    try {
-      this.criteriaConfigService.getListCriteriaByObjClass(objClass, objSubClass, searchKey, sort, sortBy).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listParentFields = result.data;
-          if (this.selectedParentFieldCode) {
-            this.selectedParentField = this.getSelectedParentField(this.selectedParentFieldCode);
-            this.loadParentValues(this.selectedParentField, "", "asc", "name");
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.criteriaConfigService.getListCriteriaByObjClass(objClass, objSubClass, searchKey, sort, sortBy).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listParentFields = result.data;
+        if (this.selectedParentFieldCode) {
+          this.selectedParentField = this.getSelectedParentField(this.selectedParentFieldCode);
+          this.loadParentValues(this.selectedParentField, "", "asc", "name");
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   loadParentValues(data: CriteriaModel, searchKey: string, sort: string, sortBy: string){
-    try {
-      this.criteriaConfigService.getListObjTypeByUrl(data.apiURL, searchKey, sort, sortBy).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listParentValues = result.data as ObjTypeModel[];
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.criteriaConfigService.getListObjTypeByUrl(data.apiURL, searchKey, sort, sortBy).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listParentValues = result.data as ObjTypeModel[];
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   onSelectParentField($event){

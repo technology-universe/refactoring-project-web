@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { LogService } from '../../../../shared/services/log.service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
@@ -35,7 +35,7 @@ export class DetailComponent implements OnInit {
   showingAfterData: object = {};
 
   constructor(public authService: AuthService, public logService: LogService, public toast: ToastrService, public translate: TranslateService,
-    private routerService: Router, public activatedRoute: ActivatedRoute, public basicService: BasicService, private mainService: MainService) { 
+    public activatedRoute: ActivatedRoute, public basicService: BasicService, private mainService: MainService) { 
       this.activatedRoute.params.subscribe(params => {
         this.logId = params.id;
       })
@@ -46,43 +46,35 @@ export class DetailComponent implements OnInit {
   }
 
   loadData(){
-    try {
-      this.logService.getSystemLogDetail(this.logId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.logDetail = result.data;
-          this.currentAction = this.logDetail.action ? this.logDetail.action.code : "";
-          this.getObjFields(this.logDetail.objClass.code, this.logDetail.objClass.subCode ? this.logDetail.objClass.code : "");
-          if (this.logDetail.dataBefore && Basic.checkValidJSONString(this.logDetail.dataBefore)) this.beforeData = JSON.parse(this.logDetail.dataBefore);
-          if (this.logDetail.dataAfter && Basic.checkValidJSONString(this.logDetail.dataAfter)) this.afterData = JSON.parse(this.logDetail.dataAfter);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.logService.getSystemLogDetail(this.logId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.logDetail = result.data;
+        this.currentAction = this.logDetail.action ? this.logDetail.action.code : "";
+        this.getObjFields(this.logDetail.objClass.code, this.logDetail.objClass.subCode ? this.logDetail.objClass.code : "");
+        if (this.logDetail.dataBefore && Basic.checkValidJSONString(this.logDetail.dataBefore)) this.beforeData = JSON.parse(this.logDetail.dataBefore);
+        if (this.logDetail.dataAfter && Basic.checkValidJSONString(this.logDetail.dataAfter)) this.afterData = JSON.parse(this.logDetail.dataAfter);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   getObjFields(code: string, subCode: string) {
-    try {
-      this.mainService.getListObjFields(code, subCode, "").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listObjFields = result.data as ObjectFieldModel[];
-          if (this.beforeData["id"]) this.showingBeforeData = this.formatDataToView(this.beforeData);
-          if (this.afterData["id"]) this.showingAfterData = this.formatDataToView(this.afterData);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.mainService.getListObjFields(code, subCode, "").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listObjFields = result.data as ObjectFieldModel[];
+        if (this.beforeData["id"]) this.showingBeforeData = this.formatDataToView(this.beforeData);
+        if (this.afterData["id"]) this.showingAfterData = this.formatDataToView(this.afterData);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   formatDataToView(data){

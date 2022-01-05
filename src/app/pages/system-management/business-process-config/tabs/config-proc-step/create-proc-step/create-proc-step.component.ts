@@ -124,20 +124,16 @@ export class CreateProcStepComponent implements OnInit {
   }
 
   getListBaseStep(){
-    try {
-      this.bpService.listBaseSteps("").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allBaseSteps = result.data as BaseStepModel[];
-          this.checkActionType();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.bpService.listBaseSteps("").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.allBaseSteps = result.data as BaseStepModel[];
+        this.checkActionType();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 }

@@ -50,22 +50,17 @@ export class ChangePasswordComponent implements OnInit {
     let data = {
       password: AES.encode(form.newPassword),
     } as ChangePasswordMailModel;
-    
-    try {
-      this.mailService.changePasswordMail(this.mailId, data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("mail-change_pass_success"));
-          this.back();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.mailService.changePasswordMail(this.mailId, data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("mail-change_pass_success"));
+        this.back();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   toggleNewPassword(){
