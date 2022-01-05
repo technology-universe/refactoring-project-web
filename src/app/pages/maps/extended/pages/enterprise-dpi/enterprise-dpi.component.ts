@@ -77,70 +77,57 @@ export class EnterpriseDpiComponent implements OnInit {
   }
 
   loadObjClassData(){
-    try {
-      this.extendedDataService.getExtendedObjClassByCode(this.extendedCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.currentLayer = result.data[0] as LayerListModel;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extendedDataService.getExtendedObjClassByCode(this.extendedCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.currentLayer = result.data[0] as LayerListModel;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   loadObjFieldsData(){
-    try {
-      this.extendedDataService.getListObjFieldsByCode(this.extendedCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.currentObjFields = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extendedDataService.getListObjFieldsByCode(this.extendedCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.currentObjFields = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   loadData(page: number, sort: string, sortBy: string, searchKey: string, filterData: FilterEntDPIModel){
     this.isShowLoading = true;
-    try {
-      this.extendedDataService.getListPagingEntDPI(
-        page, sort, sortBy, searchKey, 
-        typeof filterData.minCharterCapital == "number" ? filterData.minCharterCapital : null, 
-        typeof filterData.maxCharterCapital == "number" ? filterData.maxCharterCapital : null, 
-        filterData.typeCode ? filterData.typeCode : "", 
-        filterData.nationalityCode ? filterData.nationalityCode : "", 
-        filterData.mainSectorCode ? filterData.mainSectorCode : "",
-        filterData.group1 ? filterData.group1 : "", 
-        filterData.group2 ? filterData.group2 : ""
-      ).subscribe(rs => {
-        this.isShowLoading = false;
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let data = result.data as ListPagingModel;
-          this.showingData = data.content;
-          this.totalData = data.totalElements;
-          this.changeUrl();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.isShowLoading = false;
-        this.toast.error(error.message);
-      })
-    } catch (error) {
+    this.extendedDataService.getListPagingEntDPI(
+      page, sort, sortBy, searchKey, 
+      typeof filterData.minCharterCapital == "number" ? filterData.minCharterCapital : null, 
+      typeof filterData.maxCharterCapital == "number" ? filterData.maxCharterCapital : null, 
+      filterData.typeCode ? filterData.typeCode : "", 
+      filterData.nationalityCode ? filterData.nationalityCode : "", 
+      filterData.mainSectorCode ? filterData.mainSectorCode : "",
+      filterData.group1 ? filterData.group1 : "", 
+      filterData.group2 ? filterData.group2 : ""
+    ).subscribe(rs => {
       this.isShowLoading = false;
-      this.toast.error(error.statusText);
-    }
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let data = result.data as ListPagingModel;
+        this.showingData = data.content;
+        this.totalData = data.totalElements;
+        this.changeUrl();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.isShowLoading = false;
+      this.toast.error(error.message);
+    })
   }
 
   changeUrl(){
@@ -218,25 +205,22 @@ export class EnterpriseDpiComponent implements OnInit {
 
   submitAutoGrouping(){
     this._groupingModal.close();
-    try {
-      this.extendedDataService.autoGroupingForEnterpriseDpi().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          if (result.data.totalAffected > 0) {
-            this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData);
-            this.toast.success(this.translate.instant("extended-management-analytics_group_ent-success").replace("{number}", result.data.totalAffected));
-          } else {
-            this.toast.info(this.translate.instant("extended-management-analytics_group_ent-no_ent"));
-          }
+    this.extendedDataService.autoGroupingForEnterpriseDpi().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this._groupingModal.close();
+        if (result.data.totalAffected > 0) {
+          this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData);
+          this.toast.success(this.translate.instant("extended-management-analytics_group_ent-success").replace("{number}", result.data.totalAffected));
         } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          this.toast.info(this.translate.instant("extended-management-analytics_group_ent-no_ent"));
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    }) 
   }
 
   detail(id: string){
