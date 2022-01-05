@@ -427,7 +427,7 @@ export class MainComponent implements AfterViewInit {
     let geometry = $event.geometry;
     this.selectedLayerToSearchSpatial = $event.layerData;
     this.selectedFeatureLayerToSearchSpatial = this.returnFeatureLayer(this.selectedLayerToSearchSpatial.id);
-    this.mapService.spatialQueryFeaturelayer(this.selectedFeatureLayerToSearchSpatial, geometry,  this.selectedLayerToSearchSpatial.shapeType, (rs) => {
+    this.mapService.spatialQueryFeaturelayer(this.selectedFeatureLayerToSearchSpatial, geometry,  this.selectedLayerToSearchSpatial, (rs) => {
       //return data after call api get search spatial data
       this._searchWidget.onSpatialQueryResults(rs);
     })
