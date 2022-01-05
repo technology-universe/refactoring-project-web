@@ -86,22 +86,17 @@ export class JobCreateComponent implements OnInit {
                 syncURL: form.syncURL,
                 // apiMain: form.apiMain
             } as SyncJobModel;
-            try {
-                this.jobService.create(data).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("sync-config-job-create_success"));
-                        this.back();
-                    } else {
-                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                    }
-                }, error => {
-                    if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                    else this.toast.error(error.statusText);
-                })
-            } catch (error) {
-                this.toast.error(error.statusText);
-            }
+            this.jobService.create(data).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.toast.success(this.translate.instant("sync-config-job-create_success"));
+                    this.back();
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.message);
+            })
         } else {
             let data = {
                 id: this.jobId,
@@ -111,22 +106,17 @@ export class JobCreateComponent implements OnInit {
                 syncURL: form.syncURL,
                 // apiMain: form.apiMain
             } as SyncJobModel;
-            try {
-                this.jobService.update(data).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("sync-config-job-update_success"));
-                        this.back();
-                    } else {
-                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                    }
-                }, error => {
-                    if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                    else this.toast.error(error.statusText);
-                })
-            } catch (error) {
-                this.toast.error(error.statusText);
-            }
+            this.jobService.update(data).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.toast.success(this.translate.instant("sync-config-job-update_success"));
+                    this.back();
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.message);
+            })
         }
     }
 
@@ -137,31 +127,26 @@ export class JobCreateComponent implements OnInit {
     }
 
     loadData() {
-        try {
-            this.jobService.getById(this.jobId).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    if (!result.data.description){
-                        result.data.description = ''
-                    }
-                    this.jobDetail = result.data
-                    this.actionFormGroup.setValue({
-                        name: this.jobDetail.name,
-                        description: this.jobDetail.description,
-                        objClass: this.jobDetail.objClass,
-                        syncURL: this.jobDetail.syncURL,
-                        // apiMain: this.jobDetail.apiMain
-                    })
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        this.jobService.getById(this.jobId).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                if (!result.data.description){
+                    result.data.description = ''
                 }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+                this.jobDetail = result.data
+                this.actionFormGroup.setValue({
+                    name: this.jobDetail.name,
+                    description: this.jobDetail.description,
+                    objClass: this.jobDetail.objClass,
+                    syncURL: this.jobDetail.syncURL,
+                    // apiMain: this.jobDetail.apiMain
+                })
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     getObjClass(){

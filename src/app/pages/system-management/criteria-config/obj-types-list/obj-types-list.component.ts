@@ -54,22 +54,18 @@ export class ObjTypesListComponent implements OnInit {
   }
 
   loadData(data: CriteriaModel, searchKey: string, sort: string, sortBy: string){
-    try {
-      this.isShowLoading = true;
-      this.criteriaConfigService.getListObjTypeByUrl(data.apiURL, searchKey, sort, sortBy).subscribe(rs => {
-        this.isShowLoading = false;
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listObjTypes = result.data as ObjTypeModel[];
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.isShowLoading = true;
+    this.criteriaConfigService.getListObjTypeByUrl(data.apiURL, searchKey, sort, sortBy).subscribe(rs => {
+      this.isShowLoading = false;
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listObjTypes = result.data as ObjTypeModel[];
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    }) 
   }
 
   search($event){
@@ -105,22 +101,18 @@ export class ObjTypesListComponent implements OnInit {
 
   delete($event){
     let id = $event;
-    try {
-      this.criteriaConfigService.deleteObjType(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("criteria_config-objtype_delete_success"));
-          this.deleteModal.close();
-          this.loadData(this.selectedCriteria, this.searchKey, this.sort, this.sortBy);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.criteriaConfigService.deleteObjType(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("criteria_config-objtype_delete_success"));
+        this.deleteModal.close();
+        this.loadData(this.selectedCriteria, this.searchKey, this.sort, this.sortBy);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   onActionCompleted(){

@@ -66,26 +66,22 @@ export class DatabaseComponent implements OnInit {
 
   loadData(page: number, sort: string, sortBy:string, searchKey: string, fromDate: string, toDate: string, objClassCode: string, objClassSubCode: string){
     this.isShowLoading = true;
-    try {
-      this.logService.getListPagingSystemLogs(page, sort, sortBy, searchKey, fromDate, toDate, objClassCode, objClassSubCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        this.isShowLoading = false;
-        if (result.code == 0) {
-          let data = result.data as ListPagingModel;
-          this.showingSysUserLogs = data.content;
-          this.totalSystemLogs = data.totalElements;
-          this.changeUrl();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.isShowLoading = false;
-        this.toast.error(error.message);
-      })
-    } catch (error) {
+    this.logService.getListPagingSystemLogs(page, sort, sortBy, searchKey, fromDate, toDate, objClassCode, objClassSubCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
       this.isShowLoading = false;
-      this.toast.error(error.statusText);
-    }
+      if (result.code == 0) {
+        let data = result.data as ListPagingModel;
+        this.showingSysUserLogs = data.content;
+        this.totalSystemLogs = data.totalElements;
+        this.changeUrl();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.isShowLoading = false;
+      this.toast.error(error.message);
+    })
+    
   }
 
   changeUrl(){

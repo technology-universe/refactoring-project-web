@@ -114,46 +114,38 @@ export class CreatePermissionObjComponent implements OnInit {
   }
 
   loadData(id){
-    try {
-      this.permService.OC_detail(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.data = result.data as ObjClassModel;
-          this.actionFormGroup.setValue({
-            name: this.data.name,
-            nameEn: this.data.nameEn,
-            code: this.data.code,
-            subCode: this.data.subCode ? this.data.subCode : "",
-            funcModuleCode: this.data.funcModuleCode ? this.data.funcModuleCode : "",
-            iconUrl: this.data.iconUrl ? this.data.iconUrl : "",
-            layerUrl: this.data.layerUrl ? this.data.layerUrl : ""
-          })
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.permService.OC_detail(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.data = result.data as ObjClassModel;
+        this.actionFormGroup.setValue({
+          name: this.data.name,
+          nameEn: this.data.nameEn,
+          code: this.data.code,
+          subCode: this.data.subCode ? this.data.subCode : "",
+          funcModuleCode: this.data.funcModuleCode ? this.data.funcModuleCode : "",
+          iconUrl: this.data.iconUrl ? this.data.iconUrl : "",
+          layerUrl: this.data.layerUrl ? this.data.layerUrl : ""
+        })
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   getFuncModuleList(){
-    try {
-      this.permService.OC_getListFuncModule().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listFuncModules = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.permService.OC_getListFuncModule().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listFuncModules = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })    
   }
 
 }

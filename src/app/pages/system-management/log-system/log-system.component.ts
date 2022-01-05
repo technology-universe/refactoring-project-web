@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import {Location} from '@angular/common'; 
-import { ActivatedRoute, Router, NavigationEnd } from '@angular/router';
+import { Location } from '@angular/common'; 
+import { ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 
@@ -13,8 +13,7 @@ export class LogSystemComponent implements OnInit {
   active: string;
   @ViewChild('tabset') tabset;
 
-  constructor(private location: Location, public toast: ToastrService, public translate: TranslateService,
-    private routerService: Router, public activatedRoute: ActivatedRoute) { 
+  constructor(private location: Location, public toast: ToastrService, public translate: TranslateService, public activatedRoute: ActivatedRoute) { 
       this.activatedRoute.params.subscribe(params => {
         this.active = params.id;
       })

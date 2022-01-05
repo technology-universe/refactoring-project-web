@@ -40,25 +40,21 @@ export class CriteriaSelectionComponent implements OnInit {
   }
 
   loadData(objClass: string, objSubClass: string, searchKey: string, sort: string, sortBy: string){
-    try {
-      this.isShowLoading = true;
-      this.criteriaConfigService.getListCriteriaByObjClass(objClass, objSubClass, searchKey, sort, sortBy).subscribe(rs => {
-        this.isShowLoading = false;
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listCriterias = result.data;
-          for (let cri of this.listCriterias) {
-            if (cri.code === 'Status') this.listCriterias = Basic.removeObj(this.listCriterias,  cri);
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.isShowLoading = true;
+    this.criteriaConfigService.getListCriteriaByObjClass(objClass, objSubClass, searchKey, sort, sortBy).subscribe(rs => {
+      this.isShowLoading = false;
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listCriterias = result.data;
+        for (let cri of this.listCriterias) {
+          if (cri.code === 'Status') this.listCriterias = Basic.removeObj(this.listCriterias,  cri);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   search($event){
