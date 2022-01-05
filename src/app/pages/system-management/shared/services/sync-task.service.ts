@@ -43,7 +43,8 @@ export class SyncTaskService {
             id: '',
             name: '',
             code: ''
-        }
+        },
+        periodicMinute: ''
     }
 
     constructor(private http: HttpClient, public translate: TranslateService) {
