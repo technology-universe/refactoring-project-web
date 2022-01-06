@@ -6,9 +6,10 @@ import { MapService } from '@core/map/services/map.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { ApiReturnModel, ShapeModel } from '@shared/models/global.model';
+import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@core/services/auth/auth.service';
 import { AutoFormProcess } from "@core/lib/auto-form-process";
+import { AutoFormRegex } from '@core/lib/auto-form-regex';
 
 @Component({
   selector: 'create-danger-chemical',
@@ -205,5 +206,11 @@ export class CreateDcComponent implements OnInit {
   checkFirstInputKey(key: string){
     return AutoFormProcess.checkFirstInputKey(key, this._returnData);
   }
+
+  //#region Validate Input
+  validate(type: string, value, maxSize: number, minSize: number, maxValue: string, minValue: string) {
+    return AutoFormRegex.AutoValidate(type, value, maxSize, minSize, maxValue, minValue);
+  }
+  //#endregion
 
 }

@@ -273,16 +273,16 @@ export class SidebarComponent implements OnInit {
         isAdmin: false,
         child: [
           {
-            name: "Quản lý thanh tra - kiểm tra",
-            routerLink: "/inspection/management",
-          },
-          {
-            name: "Kế hoạch",
+            name: "Quản lý kế hoạch",
             routerLink: "/inspection/plan",
           },
           {
-            name: "Đoàn thanh tra",
+            name: "Quản lý đoàn thanh tra",
             routerLink: "/inspection/team",
+          },
+          {
+            name: "Quản lý thanh tra - kiểm tra",
+            routerLink: "/inspection/management",
           }
         ]
       }, {
