@@ -83,23 +83,19 @@ export class SearchWidgetComponent implements OnInit {
   }
   //#region Main Func
   loadData(){
-    try {
-      this.layerListService.getList("").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listLayers = result.data as LayerListModel[];
-          for (let layer of this.listLayers) {
-            if (!this.checkPermission(layer, this._permissionType)) this.listLayers = Basic.removeObj(this.listLayers, layer);
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.layerListService.getList("").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listLayers = result.data as LayerListModel[];
+        for (let layer of this.listLayers) {
+          if (!this.checkPermission(layer, this._permissionType)) this.listLayers = Basic.removeObj(this.listLayers, layer);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   checkPermission(objClass: LayerListModel, type: PermissionType){
@@ -113,22 +109,18 @@ export class SearchWidgetComponent implements OnInit {
   }
 
   getLayerFields(layerCode, layerSubCode){
-    try {
-      this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.selectedLayerFields = result.data as LayerFieldsModel[];
-          if (this._currentRole === "LGSP") this.filterNotShowingAndSharingFields();
-          else this.filterNotShowingFields();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.selectedLayerFields = result.data as LayerFieldsModel[];
+        if (this._currentRole === "LGSP") this.filterNotShowingAndSharingFields();
+        else this.filterNotShowingFields();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   filterNotShowingAndSharingFields(){
@@ -202,13 +194,11 @@ export class SearchWidgetComponent implements OnInit {
   }
 
   downloadExcel(){
-    try {
-      this.mapService.downloadFeatureFromLayer(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKeyForDownload).subscribe(rs => {
-        Basic.exportExcel(rs, this.selectedLayer.code);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }  
+    this.mapService.downloadFeatureFromLayer(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKeyForDownload).subscribe(rs => {
+      Basic.exportExcel(rs, this.selectedLayer.code);
+    }, error => {
+      this.toast.error(error.message);
+    })  
   }
 
   clearAttributesSearch(){
@@ -233,49 +223,40 @@ export class SearchWidgetComponent implements OnInit {
   }
 
   loadSearchData(code: string, subCode: string, page: number, sort: string, sortBy: string, searchKey: string){
-    try {
-      this.isSearching = true;
-      this.searchService.searchListPaging(code, subCode, page, sort, sortBy, searchKey).subscribe(rs => {
-        this.isSearching = false;
-        let result = rs as ApiReturnModel;
-        let data = result.data as ListPagingModel;
-        this.allResults = data.totalElements;
-        this.showingResults = [];
-        if (result.code == 0) {
-          if (data.content.length) {
-            for (let item of data.content){
-              let obj = this.resultDataProcessing(item);
-              this.showingResults.push(obj);
-            }
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.isSearching = false;
-        this.toast.error(error.message);
-      })
-    } catch (error) {
+    this.isSearching = true;
+    this.searchService.searchListPaging(code, subCode, page, sort, sortBy, searchKey).subscribe(rs => {
       this.isSearching = false;
-      this.toast.error(error.statusText);
-    }
+      let result = rs as ApiReturnModel;
+      let data = result.data as ListPagingModel;
+      this.allResults = data.totalElements;
+      this.showingResults = [];
+      if (result.code == 0) {
+        if (data.content.length) {
+          for (let item of data.content){
+            let obj = this.resultDataProcessing(item);
+            this.showingResults.push(obj);
+          }
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.isSearching = false;
+      this.toast.error(error.message);
+    })
   }
 
   searchAttributesAll(){
-    try {
-      this.searchService.searchAll(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allResults = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.searchService.searchAll(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.allResults = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   //#endregion
 
@@ -390,30 +371,24 @@ export class SearchWidgetComponent implements OnInit {
     } as LayerEditorModel;
 
     if (this.allResultIds.length > 0) {
-      try {
-        this.mapService.getSearchSpatialData(this.allResultIds, searchLayer).subscribe(rs => {
-          this.isSearching = false;
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {          
-            if (result.data.data){
-              for (let item of result.data.data){
-                let obj = this.resultDataProcessing(item);
-                this.showingResults.push(obj);
-              }
-            }
-          } else {
-            console.error(result.message);
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error => {
-          this.isSearching = false;
-          if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-          else this.toast.error(error.statusText);
-        })
-      } catch (error) {
+      this.mapService.getSearchSpatialData(this.allResultIds, searchLayer).subscribe(rs => {
         this.isSearching = false;
-        this.toast.error(error.statusText);
-      }
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {          
+          if (result.data.data){
+            for (let item of result.data.data){
+              let obj = this.resultDataProcessing(item);
+              this.showingResults.push(obj);
+            }
+          }
+        } else {
+          console.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.isSearching = false;
+        this.toast.error(error.message);
+      })
     } else {
       this.isSearching = false;
       this.showingResults = [];
@@ -428,13 +403,11 @@ export class SearchWidgetComponent implements OnInit {
     } as LayerEditorModel;
       
     if (this.allResultIds.length) {
-      try {
-        this.mapService.exportSearchSpatialDataToExcel(this.allResultIds, searchLayer).subscribe(rs => {
-          Basic.exportExcel(rs, searchLayer.code);
-        });
-      } catch (error) {
-        this.toast.error(error.statusText);
-      } 
+      this.mapService.exportSearchSpatialDataToExcel(this.allResultIds, searchLayer).subscribe(rs => {
+        Basic.exportExcel(rs, searchLayer.code);
+      }, error => {
+        this.toast.error(error.message);
+      }); 
     }
   }
   //#endregion

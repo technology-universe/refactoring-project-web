@@ -44,31 +44,6 @@ export class SelectionOnMapComponent implements AfterViewInit {
     }
 
   ngAfterViewInit(): void {
-    // this.mapService.initDefaultMap(this.mapElementRef, {
-    //   showZoom: false,
-    //   showBasemapToggle: false
-    // });
-    // this.mapService.addAllMapWidgets();
-    // // this.mapService.initDistrictBasemapImage();
-    // this._map = this.mapService.map;
-    // this._view = this.mapService.mapView;
-
-    // if (!this.isDetail) {
-    //   this.mapService.onClickGetCoord(coord => {
-    //     let shape = {
-    //       type: "Point",
-    //       coordinates: coord
-    //     } as ShapeModel;
-    //     this.mapService.addPointMarker(shape);
-    //     let geom = this.mapService.getGeometryFromCoordinates(coord);
-    //     this.mapService.spatialQueryGetWardDistrict(geom, (e) => {
-    //       let returnData = {
-    //         shape: shape, ...e
-    //       }
-    //       this.onMapClicked.emit(returnData);
-    //     })
-    //   });
-    // }
     this.initMap();
   }
 
@@ -126,30 +101,26 @@ export class SelectionOnMapComponent implements AfterViewInit {
   }
 
   getCurrentObjClass(layerCode, layerSubCode) {
-    try {
-      this.layerListService.getObjClassByCodeAndSubCode(layerCode, layerSubCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let data = result.data as LayerListModel[];
-          for (let oc of data) {
-            if (oc.code.toLowerCase() === layerCode.toLowerCase()) {
-              this.childLayer = oc;
-              break;
-            }
+    this.layerListService.getObjClassByCodeAndSubCode(layerCode, layerSubCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let data = result.data as LayerListModel[];
+        for (let oc of data) {
+          if (oc.code.toLowerCase() === layerCode.toLowerCase()) {
+            this.childLayer = oc;
+            break;
           }
-          if (this.shape.coordinates) {
-            this.addPointMarker(this.shape);
-            this.zoomToPoint(this.shape, 12);
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        if (this.shape.coordinates) {
+          this.addPointMarker(this.shape);
+          this.zoomToPoint(this.shape, 12);
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   addPointMarker(shape: ShapeModel, iconUrl?: string){

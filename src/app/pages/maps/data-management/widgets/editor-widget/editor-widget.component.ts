@@ -70,23 +70,19 @@ export class EditorWidgetComponent implements OnInit {
   }
  
   loadData(){
-     try {
-      this.layerListService.getList("").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listLayers = result.data as LayerListModel[];
-          for (let layer of this.listLayers) {
-            if (!this.checkPermission(layer, this._permissionCreateType)) this.listLayers = Basic.removeObj(this.listLayers, layer);
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.layerListService.getList("").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listLayers = result.data as LayerListModel[];
+        for (let layer of this.listLayers) {
+          if (!this.checkPermission(layer, this._permissionCreateType)) this.listLayers = Basic.removeObj(this.listLayers, layer);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   subscribeDrawEnd(data){
@@ -329,23 +325,18 @@ export class EditorWidgetComponent implements OnInit {
 
   submitImportExcel(){
     this.isAddingDataByExcel = true;
-    try {
-      this.mapService.importFeatureByExcelToLayer(this.selectedLayer.code, this.selectedLayer.subCode, this.fileUpload).subscribe(rs => {
-        this.isAddingDataByExcel = false;
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this._resultModal.open(this.excelFileData, result.data);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.isAddingDataByExcel = false;
-        this.toast.error(error.message);
-      })
-    } catch (error) {
+    this.mapService.importFeatureByExcelToLayer(this.selectedLayer.code, this.selectedLayer.subCode, this.fileUpload).subscribe(rs => {
       this.isAddingDataByExcel = false;
-      this.toast.error(error.statusText);
-    }
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this._resultModal.open(this.excelFileData, result.data);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.isAddingDataByExcel = false;
+      this.toast.error(error.message);
+    })
   }
 
   downloadSampleFile(){
