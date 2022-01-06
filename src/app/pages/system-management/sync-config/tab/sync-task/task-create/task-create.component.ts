@@ -291,10 +291,12 @@ export class TaskCreateComponent implements OnInit {
                     else {
                         this.checkPeriod('PERIODIC')
                         // set giá trị mặc định
+                        this.data.periodicMinute = this.taskDetail.periodicMinute
                         this.data.weekly_day = '1'
                         this.data.monthly_day = this.today
                         // Thời gian thực thi
                         this.data.time = this.data.time
+                        
                     }
                     this.actionFormGroup.setValue({
                         name: this.taskDetail.name,
