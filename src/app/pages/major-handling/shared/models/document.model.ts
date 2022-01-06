@@ -131,12 +131,11 @@ export class Assignee {
 }
 
 export class Assign {
-  assignDocs: [
+  assignDocs: 
     {
       documentId: string,
       nextProcStepLinkId: string
-    }
-  ];
+    }[];
   assigneeId: string;
   assignedAt: string;
   assignedNote: string
@@ -144,7 +143,7 @@ export class Assign {
 export class DocCriteria {
   value: string;
   result: { code: string, name: string };
-  note: string;
+  content: string;
   document: { id: string };
   criteria: { id: string };
   id: string;
@@ -177,10 +176,10 @@ export class ShapeModelPoint {
   coordinates: any;
 }
 export class statisticProcStep {
-  statistic:{ code: string, value: number }[]
-  structure:{statuses: { code: string, name: string,value:number }[]}
+  statistic: { code: string, value: number }[]
+  structure: { statuses: { code: string, name: string, value: number }[] }
 }
-export class fileAttach{
+export class fileAttach {
   document: {
     name: string
   };
@@ -190,4 +189,25 @@ export class fileAttach{
   id: string;
   fileName: string;
   fileURL: string;
+}
+
+export class PbDocument {
+  assignedAt: string
+  assignedNote: string
+  assignee: { firstName: string, lastName: string, username: string, email: string, id: string }
+  assigner: { firstName: string, lastName: string, username: string, email: string, id: string }
+  createdAt: string
+  document: { code: string, name: string, id: string, admstrProced: admstrProced }
+  id: string
+  status: { code: string, name: string, objClass: string }
+  nextProcStepLinks:{id:string,name:string}[]
+}
+export class nextProcStepLinks {
+  id: string;
+  name: string;
+}
+
+export class assignDocs {
+  documentId: string;
+  nextProcStepLinkId: string;
 }

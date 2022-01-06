@@ -47,24 +47,19 @@ export class ObjFieldConfigComponent implements OnInit {
     this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey);
   }
 
-  //#region  layer attributes - la
   getList(layerCode: string, layerSubCode: string, searchKey: string) {
-    try {
-      this.isShowLoading = true;
-      this.layerListService.getLayerFieldsWithSearch(layerCode, layerSubCode, searchKey).subscribe(rs => {
-        this.isShowLoading = false;
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.layerAttributes = result.data as LayerFieldsModel[];
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.isShowLoading = true;
+    this.layerListService.getLayerFieldsWithSearch(layerCode, layerSubCode, searchKey).subscribe(rs => {
+      this.isShowLoading = false;
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.layerAttributes = result.data as LayerFieldsModel[];
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   search($event){
@@ -84,5 +79,5 @@ export class ObjFieldConfigComponent implements OnInit {
   onUpdateSuccess(){
     this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey);
   }
-  //#endregion
+
 }

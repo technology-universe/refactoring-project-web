@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { LogService } from '../../../shared/services/log.service';
-import { DatabaseLogModel, ObjClassLogModel, AccessLogModel } from '../../../shared/models/log.model';
+import { DatabaseLogModel, AccessLogModel } from '../../../shared/models/log.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
@@ -69,26 +69,21 @@ export class SystemComponent implements OnInit {
 
   loadData(page: number, sort: string, sortBy:string, searchKey: string, fromDate: string, toDate: string, action: string, result: string){
     this.isShowLoading = true;
-    try {
-      this.logService.getListPagingAccessLogs(page, sort, sortBy, searchKey, fromDate, toDate, action, result).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        this.isShowLoading = false;
-        if (result.code == 0) {
-          let data = result.data as ListPagingModel;
-          this.showingAccessLogs = data.content;
-          this.totalAccessLogs = data.totalElements;
-          this.changeUrl();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.isShowLoading = false;
-        this.toast.error(error.message);
-      })
-    } catch (error) {
+    this.logService.getListPagingAccessLogs(page, sort, sortBy, searchKey, fromDate, toDate, action, result).subscribe(rs => {
+      let result = rs as ApiReturnModel;
       this.isShowLoading = false;
-      this.toast.error(error.statusText);
-    }
+      if (result.code == 0) {
+        let data = result.data as ListPagingModel;
+        this.showingAccessLogs = data.content;
+        this.totalAccessLogs = data.totalElements;
+        this.changeUrl();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.isShowLoading = false;
+      this.toast.error(error.message);
+    })
   }
 
   changeUrl(){

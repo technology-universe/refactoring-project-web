@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@shared/models/global.model';
 import { ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
@@ -15,7 +15,6 @@ import { Basic } from '@app/core/lib/basic';
   styleUrls: ['./selection-base-step.component.scss']
 })
 export class SelectionBaseStepComponent implements OnInit {
-
   @Output() onSelectedBaseStep = new EventEmitter<BaseStepModel>();
 
   listBaseSteps: BaseStepModel[] = [];
@@ -65,35 +64,31 @@ export class SelectionBaseStepComponent implements OnInit {
   }
 
   loadData(page: number, sort: string, sortBy: string, searchKey: string){
-    try {
-      this.bpService.listPagingBaseSteps(page, sort, sortBy, searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let data = result.data as ListPagingModel;
-          this.listBaseSteps = data.content as BaseStepModel[];
-          this.totalBaseSteps = data.totalElements;
-          // this.listBaseSteps = this.listBaseSteps.filter(item => {
-          //   item['code'] != 'DOC_RECEIVE';
-          // });
-          for (let item of this.listBaseSteps) {
-            if (item.code === 'DOC_RECEIVE') {
-              this.listBaseSteps = Basic.removeObjByField(this.listBaseSteps, "code", 'DOC_RECEIVE');
-              this.totalBaseSteps--;
-            }
+    this.bpService.listPagingBaseSteps(page, sort, sortBy, searchKey).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let data = result.data as ListPagingModel;
+        this.listBaseSteps = data.content as BaseStepModel[];
+        this.totalBaseSteps = data.totalElements;
+        // this.listBaseSteps = this.listBaseSteps.filter(item => {
+        //   item['code'] != 'DOC_RECEIVE';
+        // });
+        for (let item of this.listBaseSteps) {
+          if (item.code === 'DOC_RECEIVE') {
+            this.listBaseSteps = Basic.removeObjByField(this.listBaseSteps, "code", 'DOC_RECEIVE');
+            this.totalBaseSteps--;
           }
-          
-          if (this.listBaseSteps.length > 0) {
-            this.onSelect(this.listBaseSteps[0]);
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        
+        if (this.listBaseSteps.length > 0) {
+          this.onSelect(this.listBaseSteps[0]);
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
     this.changeUrl();
   }
 

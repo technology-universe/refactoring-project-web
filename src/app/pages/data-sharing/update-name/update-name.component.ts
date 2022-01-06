@@ -100,45 +100,37 @@ export class UpdateNameComponent implements OnInit {
   }
 
   loadData(id){
-    try {
-      this.layerListService.getLayerFieldDetail(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.data = result.data as LayerFieldsModel;
-          this.actionFormGroup.reset();
-          this.actionFormGroup.setValue({
-            name: this.data.name,
-            nameEn: this.data.nameEn,
-            seqNum: this.data.seqNum,
-            required: this.data.required
-          })
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.layerListService.getLayerFieldDetail(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.data = result.data as LayerFieldsModel;
+        this.actionFormGroup.reset();
+        this.actionFormGroup.setValue({
+          name: this.data.name,
+          nameEn: this.data.nameEn,
+          seqNum: this.data.seqNum,
+          required: this.data.required
+        })
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   submit(id: string, data: UpdateObjFieldModel){
-    try {
-      this.layerListService.updateLayerFieldName(id, data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("data_sharing-update_fields_success"));
-          this.close();
-          this.onUpdateSuccess.emit();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.layerListService.updateLayerFieldName(id, data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("data_sharing-update_fields_success"));
+        this.close();
+        this.onUpdateSuccess.emit();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 }

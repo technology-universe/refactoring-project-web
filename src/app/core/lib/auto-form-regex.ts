@@ -1,0 +1,158 @@
+import { RegexType } from '@shared/enums/auto-form-regex.enum';
+export class AutoFormRegex {
+
+  public static AutoValidate(type: string, value, maxSize?: number, minSize?: number, maxValue?: string, minValue?: string){
+    switch (type) {
+      case RegexType.TEXT:
+        return this.TextValidate(value, maxSize, minSize);
+      case RegexType.CODE:
+        return this.CodeValidate(value, maxSize, minSize);
+      case RegexType.MAIL:
+        return this.MailValidate(value, maxSize, minSize);
+      case RegexType.DATE:
+        return this.DateValidate(value);
+      case RegexType.PHONE:
+        return this.PhoneValidate(value, maxSize, minSize);
+      case RegexType.NUM_INT:
+        return this.IntegerValidate(value, maxValue, minValue);
+      case RegexType.NUM_DEC:
+        return this.DecimalValidate(value, maxValue, minValue);
+      default:
+        return null;
+    }
+  }
+
+  public static TextValidate(value, maxSize?: number, minSize?: number){ 
+    if (!value) return null;
+    else {
+      //check max-min size
+      if (typeof minSize === "number" && value.length < minSize) {
+        return ' phải chứa tối thiểu ' + minSize + ' ký tự.';
+      }
+      if (typeof maxSize === "number" && value.length > maxSize) {
+        return ' chỉ chứa tối đa ' + maxSize + ' ký tự.';
+      }
+      //validate regex
+      let pattern = new RegExp(/^[0-9a-zA-Z_ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂẾưăạảấầẩẫậắằẳẵặẹẻẽềềểếỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵýỷỹ\s;,.\/\-_'\()]+$/);
+      let valid =  pattern.test(value);
+      if (!valid) {
+        return " không hợp lệ. (Gợi ý: Chỉ chứa chữ (bao gồm in hoa và thường), số và các ký tự '_', '-', '(', ')', '.', ',', ';', '/')";
+      }
+      return null;
+    }
+  }
+
+  public static CodeValidate(value, maxSize?: number, minSize?: number){ 
+    if (!value) return null;
+    else {
+      //check max-min size
+      if (typeof minSize === "number" && value.length < minSize) {
+        return ' phải chứa tối thiểu ' + minSize + ' ký tự.';
+      }
+      if (typeof maxSize === "number" && value.length > maxSize) {
+        return ' chỉ chứa tối đa ' + maxSize + ' ký tự.';
+      }
+      //validate regex
+      let pattern = new RegExp(/^['A-Z''0-9''_\-']*$/);
+      let valid =  pattern.test(value);
+      if (!valid) {
+        return " không hợp lệ. (Gợi ý: Chỉ chứa chữ in hoa, số và dấu '_', '-')";
+      }
+      return null;
+    }
+  }
+
+  public static MailValidate(value, maxSize?: number, minSize?: number){ 
+    if (!value) return null;
+    else {
+      //check max-min size
+      if (typeof minSize === "number" && value.length < minSize) {
+        return ' phải chứa tối thiểu ' + minSize + ' ký tự.';
+      }
+      if (typeof maxSize === "number" && value.length > maxSize) {
+        return ' chỉ chứa tối đa ' + maxSize + ' ký tự.';
+      }
+      //validate regex
+      let pattern = new RegExp(/^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/);
+      let valid =  pattern.test(value);
+      if (!valid) {
+        return " không hợp lệ.";
+      }
+      return null;
+    }
+  }
+
+  public static PhoneValidate(value, maxSize?: number, minSize?: number){ 
+    if (!value) return null;
+    else {
+      //check max-min size
+      if (typeof minSize === "number" && value.length < minSize) {
+        return  ' phải chứa tối thiểu ' + minSize + ' số.';
+      }
+      if (typeof maxSize === "number" && value.length > maxSize) {
+        return  ' chỉ chứa tối đa ' + maxSize + ' số.';
+      }
+      //validate regex
+      let pattern = new RegExp(/^(\+84|0)([235789])([0-9]{8,9})\b/);
+      let valid =  pattern.test(value);
+      if (!valid) {
+        return  " không hợp lệ. (Gợi ý: Số điện thoại phải bắt đầu bằng đầu số 0 hoặc +84 và có độ dài 10-11 ký tự)";
+      }
+      return null;
+    }
+  }
+
+  public static DateValidate(value){ 
+    if (!value) return null;
+    else {
+      //validate regex
+      let pattern = new RegExp(/([12]\d{3}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01]))/);
+      let valid =  pattern.test(value);
+      if (!valid) {
+        return  " không hợp lệ.";
+      }
+      return null;
+    }
+  }
+
+  public static IntegerValidate(value, maxValue?: string, minValue?: string){ 
+    if (!value) return null;
+    else {
+      //check max-min size
+      if (minValue && parseInt(value) < parseInt(minValue)) {
+        return  ' phải có giá trị tối thiểu ' + minValue + '.';
+      }
+      if (maxValue && parseInt(value) > parseInt(maxValue)) {
+        return  ' chỉ có giá trị tối đa ' + maxValue + '.';
+      }
+      //validate regex
+      let pattern = new RegExp(/^\-?[0-9]+$/);
+      let valid =  pattern.test(value);
+      if (!valid) {
+        return  " không hợp lệ. (Gợi ý: Phải là dạng số nguyên)";
+      }
+      return null;
+    }
+  }
+
+  public static DecimalValidate(value, maxValue?: string, minValue?: string){ 
+    if (!value) return null;
+    else {
+      //check max-min size
+      if (minValue && parseFloat(value) < parseFloat(minValue)) {
+        return  ' phải có giá trị tối thiểu ' + minValue + '.';
+      }
+      if (maxValue && parseFloat(value) > parseFloat(maxValue)) {
+        return  ' chỉ có giá trị tối đa ' + maxValue + '.';
+      }
+      //validate regex
+      let pattern = new RegExp(/^\-?[0-9]*\.?[0-9]+$/);
+      let valid =  pattern.test(value);
+      if (!valid) {
+        return  " không hợp lệ. (Gợi ý: Phải là dạng số thực)";
+      }
+      return null;
+    }
+  }
+}
+

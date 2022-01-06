@@ -95,46 +95,42 @@ export class LoginComponent implements OnInit {
         break;
     }
     this.isShowLoading = true;
-    try {
-      this.authService.login(this.loginData).subscribe((rs) => {
-        this.isShowLoading = false;
-        let result = rs as ApiReturnModel;
-        //check return URL
-        if (!this.checkValidRedirectUrl(this.redirectUrl)) this.redirectUrl = "data-management";
-        // redirect to user if deviceid  
-        if (result.code === 0 && result.data) {
-          let data = result.data as LoginSuccessDataModel;
-          let userId = data.user.id;
-          let loginSession = new Date().getTime();
-          CacheAll.setCookie(CacheConst.USER_ID, userId, TTL.TOKEN);
-          CacheAll.setCookie(CacheConst.USER_IMAGE, data.user.avatarUrl, TTL.TOKEN);
-          CacheAll.setCookie(CacheConst.USER_SESSION, loginSession+"", TTL.SESSION);
-          CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, TTL.TOKEN);
-          CacheAll.setCookie(CacheConst.USER_DETAIL, Base64.encode(JSON.stringify(data.user)), TTL.TOKEN);
-          //notify and redirect
-          this.toast.success(this.translate.instant('auth_login-success'));
+    this.authService.login(this.loginData).subscribe((rs) => {
+      this.isShowLoading = false;
+      let result = rs as ApiReturnModel;
+      //check return URL
+      if (!this.checkValidRedirectUrl(this.redirectUrl)) this.redirectUrl = "data-management";
+      // redirect to user if deviceid  
+      if (result.code === 0 && result.data) {
+        let data = result.data as LoginSuccessDataModel;
+        let userId = data.user.id;
+        let loginSession = new Date().getTime();
+        CacheAll.setCookie(CacheConst.USER_ID, userId, TTL.TOKEN);
+        CacheAll.setCookie(CacheConst.USER_IMAGE, data.user.avatarUrl, TTL.TOKEN);
+        CacheAll.setCookie(CacheConst.USER_SESSION, loginSession+"", TTL.SESSION);
+        CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, TTL.TOKEN);
+        CacheAll.setCookie(CacheConst.USER_DETAIL, Base64.encode(JSON.stringify(data.user)), TTL.TOKEN);
+        //notify and redirect
+        this.toast.success(this.translate.instant('auth_login-success'));
 
-          this.routerService.navigateByUrl(this.redirectUrl).then(() => {
-            window.location.reload();
-          });
-        } 
-        // redirect to OTP if !deviceid  
-        else if (result.code === 0 && !result.data){
-          this.routerService.navigate(['auth/verify-account'], {queryParams: {redirectUrl: this.redirectUrl}});
-        } 
-        else if (result.code === 2 && !result.data){
-          this.toast.error(result.message);
-        }
-        else {
-          this.toast.error(this.translate.instant('auth_incorrect-user-pass'));
-        }
-      }, (error) => {
-        this.isShowLoading = false;
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        this.routerService.navigateByUrl(this.redirectUrl).then(() => {
+          window.location.reload();
+        });
+      } 
+      // redirect to OTP if !deviceid  
+      else if (result.code === 0 && !result.data){
+        this.routerService.navigate(['auth/verify-account'], {queryParams: {redirectUrl: this.redirectUrl}});
+      } 
+      else if (result.code === 2 && !result.data){
+        this.toast.error(result.message);
+      }
+      else {
+        this.toast.error(this.translate.instant('auth_incorrect-user-pass'));
+      }
+    }, (error) => {
+      this.isShowLoading = false;
+      this.toast.error(error.message);
+    })
   }
 
   checkValidRedirectUrl(url: string) :boolean {

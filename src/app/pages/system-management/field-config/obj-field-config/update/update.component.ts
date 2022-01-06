@@ -118,22 +118,18 @@ export class UpdateComponent implements OnInit {
   }
 
   submit(id: string, data: UpdateObjFieldModel){
-    try {
-      this.layerListService.updateLayerFieldName(id, data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("data_sharing-update_fields_success"));
-          this.close();
-          this.onUpdateSuccess.emit();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.layerListService.updateLayerFieldName(id, data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("data_sharing-update_fields_success"));
+        this.close();
+        this.onUpdateSuccess.emit();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
 }

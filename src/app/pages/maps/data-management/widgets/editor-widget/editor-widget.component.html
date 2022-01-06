@@ -52,13 +52,13 @@
                                 {{distWard.district.type}}
                                 <b> {{distWard.district.name ? distWard.district.name : ('global_unknown' | translate)}}</b>.
                             </span>
-                            
+                            <p *ngIf="!isValidDistWard()" class="error-status mb-0 ml-0">{{'editor-widget-add_feature_error' | translate}}</p>
                         </div>
                     </div>
                     <div class="card-footer border-top text-center">
                         <div class="d-flex">
                             <div class="flex-fill">
-                                <button class="btn btn-grp" (click)="submitAdd()" title="{{'global_submit' | translate}}"><i class="mdi mdi-check mdi-18x text-success"></i></button>
+                                <button class="btn btn-grp" [disabled]="!isValidDistWard()" (click)="submitAdd()" title="{{'global_submit' | translate}}"><i class="mdi mdi-check mdi-18x text-success"></i></button>
                             </div>
                             <div class="flex-fill">
                                 <button class="btn btn-grp" (click)="refreshAdd()" title="{{'global_refresh' | translate}}"><i class="mdi mdi-refresh mdi-18x text-info"></i></button>

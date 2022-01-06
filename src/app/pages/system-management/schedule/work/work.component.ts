@@ -30,24 +30,19 @@ export class WorkComponent implements OnInit {
   }
 
   getListWorkSchedule(){
-    try {
-      this.isShowLoading = true;
-      this.scheduleService.getListWorkSchedule("").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listWorkSchedule = result.data as WorkScheduleModel[];
-          this.formatToViewData();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.isShowLoading = false;
-        this.toast.error(error.message);
-      })
-    } catch (error) {
+    this.isShowLoading = true;
+    this.scheduleService.getListWorkSchedule("").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listWorkSchedule = result.data as WorkScheduleModel[];
+        this.formatToViewData();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
       this.isShowLoading = false;
-      this.toast.error(error.statusText);
-    }
+      this.toast.error(error.message);
+    })
   }
 
   updatingEvent() {
@@ -62,26 +57,21 @@ export class WorkComponent implements OnInit {
   saveChanges() {
     if (this.checkValidData()) {
       this.listWorkSchedule = this.revertDataToSaveChanges();
-      try {
-        this.isShowLoading = true;
-        this.scheduleService.saveConfigWorkSchedule(this.listWorkSchedule).subscribe(rs => {
-          this.isUpdating = false;
-          this.isShowLoading = false;
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.toast.success(this.translate.instant("schedule-work_save_success"));
-            this.getListWorkSchedule();
-          } else {
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error => {
-          this.isShowLoading = false;
-          this.toast.error(error.message);
-        })
-      } catch (error) {
+      this.isShowLoading = true;
+      this.scheduleService.saveConfigWorkSchedule(this.listWorkSchedule).subscribe(rs => {
+        this.isUpdating = false;
         this.isShowLoading = false;
-        this.toast.error(error.statusText);
-      }
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("schedule-work_save_success"));
+          this.getListWorkSchedule();
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.isShowLoading = false;
+        this.toast.error(error.message);
+      })
     } else {
       this.toast.error(this.translate.instant("schedule-work_save_invalid"));
     }

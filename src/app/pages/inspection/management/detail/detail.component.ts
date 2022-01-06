@@ -1,12 +1,12 @@
-import { Component, OnInit, ViewChild, AfterViewInit, OnDestroy } from '@angular/core';
-import { ActivatedRoute, Router, NavigationEnd } from "@angular/router";
-import { Subject, zip } from 'rxjs';
+import { Component, OnInit, ViewChild, OnDestroy } from '@angular/core';
+import { ActivatedRoute, Router } from "@angular/router";
+import { zip } from 'rxjs';
 
 import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { SelectboxWSearchComponent } from '@reused/selectbox-w-search/selectbox-w-search.component';
 import { Basic } from '@core/lib/basic';
-import { LayerListModel, LayerFieldsModel, LayerEditorModel } from '@shared/models/layerlist.model';
+import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { PopupEditorInputModel } from "@reused/shared/models/popup.model";
 import { PopupConfig } from '@reused/shared/config/popup.config';
@@ -98,60 +98,55 @@ export class DetailComponent implements OnInit, OnDestroy {
     this.getDetail$.unsubscribe()
   }
   private getDetail(enterpriseCode: string) {
-    try {
-      this.getDetail$ = zip(
-        this.activatedRoute.queryParams,
-        this.extMgntService.getExtendLayerByCode(this.layerCode, this.layerSubCode, enterpriseCode),
-        this.layerListService.getLayerFields(this.layerCode, this.layerSubCode),
-        this.extMgntService.getListEnterprisesGroupCode(this.layerCode, this.layerSubCode, "", enterpriseCode)
-      ).subscribe(values => {
-        const listTime: any = [];
-        const dictExtendInfoData: any = {};
-        const inspectionList = values[1] as ApiReturnModel;
-        if (inspectionList.code == 0) {
-          if(inspectionList.data.length == 0){
-            this.basicService.backToPreviousPage(`inspection/management`);
-          }
-          for (let item of inspectionList.data) {
-            listTime.push({ id: item.id, name: this.formatDateTime(item.time) });
-            dictExtendInfoData[`${item.id}`] = item;
-          }
-          this.listTime = listTime;
-          this.dictExtendInfoData = dictExtendInfoData;
-        } else {
-          if (!this.authService.checkInvalidResponse(inspectionList)) this.toast.error(inspectionList.message);
+    this.getDetail$ = zip(
+      this.activatedRoute.queryParams,
+      this.extMgntService.getExtendLayerByCode(this.layerCode, this.layerSubCode, enterpriseCode),
+      this.layerListService.getLayerFields(this.layerCode, this.layerSubCode),
+      this.extMgntService.getListEnterprisesGroupCode(this.layerCode, this.layerSubCode, "", enterpriseCode)
+    ).subscribe(values => {
+      const listTime: any = [];
+      const dictExtendInfoData: any = {};
+      const inspectionList = values[1] as ApiReturnModel;
+      if (inspectionList.code == 0) {
+        if(inspectionList.data.length == 0){
+          this.basicService.backToPreviousPage(`inspection/management`);
         }
+        for (let item of inspectionList.data) {
+          listTime.push({ id: item.id, name: this.formatDateTime(item.time) });
+          dictExtendInfoData[`${item.id}`] = item;
+        }
+        this.listTime = listTime;
+        this.dictExtendInfoData = dictExtendInfoData;
+      } else {
+        if (!this.authService.checkInvalidResponse(inspectionList)) this.toast.error(inspectionList.message);
+      }
 
-        const inspectionFields = values[2] as ApiReturnModel;
-        if (inspectionFields.code == 0) {
-          this.allFields = inspectionFields.data as LayerFieldsModel[];
-          this.getCodeField();
-        } else {
-          if (!this.authService.checkInvalidResponse(inspectionFields)) this.toast.error(inspectionFields.message);
-        }
+      const inspectionFields = values[2] as ApiReturnModel;
+      if (inspectionFields.code == 0) {
+        this.allFields = inspectionFields.data as LayerFieldsModel[];
+        this.getCodeField();
+      } else {
+        if (!this.authService.checkInvalidResponse(inspectionFields)) this.toast.error(inspectionFields.message);
+      }
 
-        const inspectionInfo = values[3] as ApiReturnModel;
-        if (inspectionInfo.code == 0) {
-          this.inspectionInfo = inspectionInfo.data[0];
-        } else {
-          if (!this.authService.checkInvalidResponse(inspectionInfo)) this.toast.error(inspectionInfo.message);
-        }
-        let currentId = inspectionInfo.data[0].latestId;
-        if(values[0].id in dictExtendInfoData) currentId = values[0].id;
-        // const currentId = values[0].id ? values[0].id : inspectionInfo.data[0].latestId;
-        if (currentId != null) {
-          this.selectionLinkTime = true;
-          this.curId = currentId;
-          this._returnData = this.filterNotInputFields(inspectionFields.data, dictExtendInfoData[currentId]);
-          this.curTime = dictExtendInfoData[currentId]['time'];
-        }
-      }), error => {
-        this.toast.error(error.message);
-      };
-      // this.getDetail$.unsubscribe();
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      const inspectionInfo = values[3] as ApiReturnModel;
+      if (inspectionInfo.code == 0) {
+        this.inspectionInfo = inspectionInfo.data[0];
+      } else {
+        if (!this.authService.checkInvalidResponse(inspectionInfo)) this.toast.error(inspectionInfo.message);
+      }
+      let currentId = inspectionInfo.data[0].latestId;
+      if(values[0].id in dictExtendInfoData) currentId = values[0].id;
+      // const currentId = values[0].id ? values[0].id : inspectionInfo.data[0].latestId;
+      if (currentId != null) {
+        this.selectionLinkTime = true;
+        this.curId = currentId;
+        this._returnData = this.filterNotInputFields(inspectionFields.data, dictExtendInfoData[currentId]);
+        this.curTime = dictExtendInfoData[currentId]['time'];
+      }
+    }), error => {
+      this.toast.error(error.message);
+    };
   }
   back() {
     this.basicService.backToPreviousPage("inspection/management");
@@ -199,23 +194,19 @@ export class DetailComponent implements OnInit, OnDestroy {
   }
   submit(event) {
     this.deleteModal.close();
-    try {
-      this.extMgntService.deleteData(this.layerCode, this.layerSubCode, event).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant('extended-management-delete-success'));
-          this.curTime = "";
-          this.getListData(this.layerCode, this.layerSubCode, "", this.enterpriseCode);
-          this.getExtendLayerByCode(this.layerCode, this.layerSubCode, this.enterpriseCode);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extMgntService.deleteData(this.layerCode, this.layerSubCode, event).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant('extended-management-delete-success'));
+        this.curTime = "";
+        this.getListData(this.layerCode, this.layerSubCode, "", this.enterpriseCode);
+        this.getExtendLayerByCode(this.layerCode, this.layerSubCode, this.enterpriseCode);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   changeUrl() {
     let currentUrl = window.location.pathname;
@@ -228,51 +219,43 @@ export class DetailComponent implements OnInit, OnDestroy {
   //#endregion
   //#region Function Data
   getEnterprisesByCode(code: string) {
-    try {
-      this.extMgntService.getBaseEntByCode(code).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.enterpriseInfo = result.data;
-          this.baseEntData = result.data as BaseEntModel;
-          this.getLayerFields(
-            this.enterpriseInfo.objClass.code,
-            this.enterpriseInfo.objClass.subCode,
-            false);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extMgntService.getBaseEntByCode(code).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.enterpriseInfo = result.data;
+        this.baseEntData = result.data as BaseEntModel;
+        this.getLayerFields(
+          this.enterpriseInfo.objClass.code,
+          this.enterpriseInfo.objClass.subCode,
+          false);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   getExtendLayerByCode(layerCode: string, layerSubCode: string, code: string) {
     this.listTime = [];
     this.dictExtendInfoData = {};
-    try {
-      this.extMgntService.getExtendLayerByCode(layerCode, layerSubCode, code).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          // this.listExtendInfoData = result.data;
-          if(result.data.length == 0){
-            this.basicService.backToPreviousPage(`inspection/management`);
-          }
-          for (let item of result.data) {
-            this.listTime.push({ id: item.id, name: this.formatDateTime(item.time) });
-            this.dictExtendInfoData[`${item.id}`] = item;
-          }
-          this.getLayerFields(this.layerCode, this.layerSubCode, true);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.extMgntService.getExtendLayerByCode(layerCode, layerSubCode, code).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        // this.listExtendInfoData = result.data;
+        if(result.data.length == 0){
+          this.basicService.backToPreviousPage(`inspection/management`);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        for (let item of result.data) {
+          this.listTime.push({ id: item.id, name: this.formatDateTime(item.time) });
+          this.dictExtendInfoData[`${item.id}`] = item;
+        }
+        this.getLayerFields(this.layerCode, this.layerSubCode, true);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   getLayerFields(layerCode, layerSubCode, flag) {
     if (flag) {
@@ -282,32 +265,28 @@ export class DetailComponent implements OnInit, OnDestroy {
       this.allFieldEnts = [];
       this._returnDataEnt = {}
     }
-    try {
-      this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          if (flag) {
-            this.allFields = result.data as LayerFieldsModel[];
-            this.getCodeField();
-            if (this.curId != null) {
-              this.selectionLinkTime = true;
-              this._returnData = this.filterNotInputFields(this.allFields, this.dictExtendInfoData[this.curId]);
-              this.curTime = this.dictExtendInfoData[this.curId]['time'];
-            }
-          } else {
-            this.allFieldEnts = result.data as LayerFieldsModel[];
-            this._returnDataEnt = this.filterNotInputFields(this.allFieldEnts, this.enterpriseInfo);
+    this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        if (flag) {
+          this.allFields = result.data as LayerFieldsModel[];
+          this.getCodeField();
+          if (this.curId != null) {
+            this.selectionLinkTime = true;
+            this._returnData = this.filterNotInputFields(this.allFields, this.dictExtendInfoData[this.curId]);
+            this.curTime = this.dictExtendInfoData[this.curId]['time'];
           }
-          // this.filterNotInputFields();
         } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          this.allFieldEnts = result.data as LayerFieldsModel[];
+          this._returnDataEnt = this.filterNotInputFields(this.allFieldEnts, this.enterpriseInfo);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        // this.filterNotInputFields();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   getCodeField() {
     this.codeField = new LayerFieldsModel;
@@ -316,8 +295,7 @@ export class DetailComponent implements OnInit, OnDestroy {
     }
   }
   getListData(layerCode: string, layerSubCode: string, searchKey: string, code: string) {
-    try {
-      this.extMgntService.getListEnterprisesGroupCode(layerCode, layerSubCode, searchKey, code)
+    this.extMgntService.getListEnterprisesGroupCode(layerCode, layerSubCode, searchKey, code)
         .subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
@@ -329,9 +307,6 @@ export class DetailComponent implements OnInit, OnDestroy {
         }, error => {
           this.toast.error(error.message);
         })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
   }
   checkShowingField(field: string) {
     if (this._notShowingExtendedFields.includes(field.toLowerCase())) return false;
@@ -419,20 +394,16 @@ export class DetailComponent implements OnInit, OnDestroy {
     return this.userPermService.checkPermission(objClass, type)
   }
   loadObjClassData(){
-    try {
-      this.extendedDataService.getExtendedObjClassByCode(this.layerCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.currentLayer = result.data[0] as LayerListModel;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extendedDataService.getExtendedObjClassByCode(this.layerCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.currentLayer = result.data[0] as LayerListModel;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   //#endregion
 }

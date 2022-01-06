@@ -51,6 +51,7 @@ export const Constant = {
     GENDER_UPDATE: 'Gender/{id}',
     // ECONOMIC CATEGORY
     EC_GET_LIST: "EconomicSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    EC_GET_LIST_BY_LEVEL: "EconomicSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&level={level}",
     EC_LIST_PAGING: "EconomicSector/listPaging",
     EC_SEARCH: "EconomicSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     EC_CREATE: "EconomicSector",

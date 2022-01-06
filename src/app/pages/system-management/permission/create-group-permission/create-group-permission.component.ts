@@ -97,26 +97,21 @@ export class CreateGroupPermissionComponent implements OnInit {
       this.actionFormGroup.reset();
     }
     else if (this.actionType == "update" && this.groupPermissionId) {
-      //if edit call load data
       this.isCreateModal = false;
-      try {
-        this.permService.GP_detail(this.groupPermissionId).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.groupPermissionData = result.data as GroupPermissionModel;
-            this.actionFormGroup.setValue({
-              name: this.groupPermissionData.name,
-              code: this.groupPermissionData.code
-            })
-          } else {
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.message);
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
+      this.permService.GP_detail(this.groupPermissionId).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.groupPermissionData = result.data as GroupPermissionModel;
+          this.actionFormGroup.setValue({
+            name: this.groupPermissionData.name,
+            code: this.groupPermissionData.code
+          })
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.message);
+      })
     }
   }
 

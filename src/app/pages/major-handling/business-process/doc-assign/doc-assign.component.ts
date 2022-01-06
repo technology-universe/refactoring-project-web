@@ -82,16 +82,7 @@ export class DocAssignComponent implements OnInit {
   }
   //#endregion
 
-  onCheckAll() {
-    if (this.isCheckAll) {
-      this.selectDoc = []
-      for (let doc of this.listDocs) {
-        this.selectDoc.push(doc.id);
-      }
-    } else {
-      this.selectDoc = []
-    }
-  }
+
   getUsername() {
     let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
     if (json) {
@@ -104,22 +95,7 @@ export class DocAssignComponent implements OnInit {
     } else {
     }
   }
-  checkBox(data: AdmstrDocModel) {
-    if (this.isCheckAll) return this.isCheckAll;
-    else {
-      return Basic.isArrayIncludesObject(this.selectDoc, data);
-    }
-  }
-  onCheck(data: AdmstrDocModel, $event: boolean) {
-    if ($event) {
-      this.selectDoc = Basic.pushData(this.selectDoc, data.id);
-    } else {
-      this.selectDoc = Basic.removeData(this.selectDoc, data.id);
-    }
 
-    if (this.selectDoc.length === this.listDocs.length) this.isCheckAll = true;
-    else this.isCheckAll = false;
-  }
   // getListBaseStep() {
   //   try {
   //     this.bpService.listBaseSteps("").subscribe(rs => {
@@ -217,12 +193,12 @@ export class DocAssignComponent implements OnInit {
     this.loadData(this.page, this.searchKey, this.pageSize,  this.stepCode);
   }
 
-  search($event) {
-    this.page = 1;
-    this.searchKey = $event.search_string;
-    this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
+  // search($event) {
+  //   this.page = 1;
+  //   this.searchKey = $event.search_string;
+  //   this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
 
-  }
+  // }
 
   // getData() {
   //   this.newData = [];

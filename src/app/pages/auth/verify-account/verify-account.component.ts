@@ -81,61 +81,50 @@ export class VerifyAccountComponent implements OnInit {
   checkOTP(){
     this.otp = this.digitOne + this.digitTwo + this.digitThree + this.digitFour + this.digitFive + this.digitSix;
     this.loginData.otpCode = this.otp;
-    try {
-      this.authService.login(this.loginData).subscribe((rs) => {
-        let result = rs as ApiReturnModel;
-        // redirect to user if deviceid  
-        if (result.code === 0 && result.data) {
-          let data = result.data as LoginSuccessDataModel;
-          let userId = data.user.id;
-          let loginSession = new Date().getTime();
-          CacheAll.setCookie(CacheConst.USER_ID, userId, TTL.TOKEN);
-          CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, TTL.TOKEN);
-          CacheAll.setCookie(CacheConst.USER_SESSION, loginSession+"", TTL.SESSION);
-          CacheAll.setCookie(CacheConst.USER_IMAGE, data.user.avatarUrl, TTL.TOKEN);
-          CacheAll.setCookie(CacheConst.USER_DETAIL, Base64.encode(JSON.stringify(data.user)), TTL.TOKEN);
-          //notify and redirect
-          this.toast.success(this.translate.instant('auth_login-success'));
-          this.routerService.navigate([this.redirectUrl]).then(() => {
-            window.location.reload();
-          });
-        } 
-        else if (result.code === 2) {
-          this.routerService.navigate(['auth']);
-          this.toast.error(result.message);
-        }
-        else {
-          this.toast.error(this.translate.instant('auth_incorrect-otp'));
-        }
-      }, (error) => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.authService.login(this.loginData).subscribe((rs) => {
+      let result = rs as ApiReturnModel;
+      // redirect to user if deviceid  
+      if (result.code === 0 && result.data) {
+        let data = result.data as LoginSuccessDataModel;
+        let userId = data.user.id;
+        let loginSession = new Date().getTime();
+        CacheAll.setCookie(CacheConst.USER_ID, userId, TTL.TOKEN);
+        CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, TTL.TOKEN);
+        CacheAll.setCookie(CacheConst.USER_SESSION, loginSession+"", TTL.SESSION);
+        CacheAll.setCookie(CacheConst.USER_IMAGE, data.user.avatarUrl, TTL.TOKEN);
+        CacheAll.setCookie(CacheConst.USER_DETAIL, Base64.encode(JSON.stringify(data.user)), TTL.TOKEN);
+        //notify and redirect
+        this.toast.success(this.translate.instant('auth_login-success'));
+        this.routerService.navigate([this.redirectUrl]).then(() => {
+          window.location.reload();
+        });
+      } 
+      else if (result.code === 2) {
+        this.routerService.navigate(['auth']);
+        this.toast.error(result.message);
+      }
+      else {
+        this.toast.error(this.translate.instant('auth_incorrect-otp'));
+      }
+    }, (error) => {
+      this.toast.error(error.message);
+    })
   }
 
   resendOTP(){
-    try {
-      this.loginData.otpCode = null;
-      this.authService.login(this.loginData).subscribe((rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code === 0) {
-          this.toast.success(this.translate.instant('auth_otp-resend-success'));
-        } 
-        else {
-          this.toast.error(this.translate.instant('auth_otp-resend-fail'));
-          this.routerService.navigate(['auth']);
-        }
-      }, (error) => {
+    this.loginData.otpCode = null;
+    this.authService.login(this.loginData).subscribe((rs) => {
+      let result = rs as ApiReturnModel;
+      if (result.code === 0) {
+        this.toast.success(this.translate.instant('auth_otp-resend-success'));
+      } 
+      else {
         this.toast.error(this.translate.instant('auth_otp-resend-fail'));
         this.routerService.navigate(['auth']);
-        console.error(error)
-      })
-    } catch (error) {
-      this.toast.error(this.translate.instant('auth_otp-resend-fail'));
-      this.routerService.navigate(['auth']);
-    }
+      }
+    }, (error) => {
+      this.toast.error(error.message);
+    })
   }
 
   refreshOTP(){

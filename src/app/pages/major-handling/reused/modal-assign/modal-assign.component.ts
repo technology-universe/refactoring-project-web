@@ -8,7 +8,7 @@ import { Base64 } from '@app/core/lib/encode';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { DocumentService } from '../../shared/services/document.service';
-import { Assign, Assignee } from '../../shared/models/document.model';
+import { Assign, assignDocs, Assignee } from '../../shared/models/document.model';
 import { formatDate } from '@angular/common';
 
 @Component({
@@ -26,6 +26,7 @@ export class ModalAssignComponent implements OnInit {
   assigneeId: string = '';
   documentId: string;
   nextProcStepLinkId: string;
+  assignDocs: assignDocs[] = [];
   @Output() onClick = new EventEmitter<object>();
   @Input() size: string;
 
@@ -55,7 +56,7 @@ export class ModalAssignComponent implements OnInit {
   ngOnInit(): void {
 
     this.getUsername();
-    
+
     // this.getListBaseStep();
     // this.checkUrl();
 
@@ -101,7 +102,7 @@ export class ModalAssignComponent implements OnInit {
     if (json) {
       let userDetail = JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
 
-      this.moverName =userDetail.lastName + ' ' + userDetail.firstName  ;
+      this.moverName = userDetail.lastName + ' ' + userDetail.firstName;
       this.dateAssign = formatDate(new Date(), 'YYYY-MM-dd HH:mm:ss', 'en');
 
     } else {
@@ -150,11 +151,13 @@ export class ModalAssignComponent implements OnInit {
 
 
   open(name, docID, item) {
+    this.assignDocs=[];
     this.title = name;
     this.documentId = docID;
     this.nextProcStepLinkId = item.id;
     this.note = "";
     this.getAssignee();
+    this.createAssignDocs(this.documentId);
     // this.actionFormGroup.reset();
 
     // code cu
@@ -196,17 +199,21 @@ export class ModalAssignComponent implements OnInit {
   }
   clickAssign() {
     let data: Assign = {
-      assignDocs: [
-        {
-          documentId: this.documentId,
-          nextProcStepLinkId: this.nextProcStepLinkId,
-        }
-      ],
+      assignDocs: this.assignDocs,
       assigneeId: this.assigneeId,
       assignedAt: this.dateAssign,
       assignedNote: this.note,
     }
     this.onClick.emit(data);
   }
-
+  createAssignDocs(data) {
+    for (let i = 0; i < data.length; i++) {
+      let assignDoc: assignDocs = {
+        documentId: data[i],
+        nextProcStepLinkId: this.nextProcStepLinkId,
+      }
+      this.assignDocs.push(assignDoc)
+    }
+    console.log(this.assignDocs)
+  }
 }

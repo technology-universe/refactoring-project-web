@@ -157,6 +157,13 @@ export class EditorWidgetComponent implements OnInit {
     this.distWard = data.distWard;
   }
 
+  isValidDistWard(){
+    if (this.selectedLayer.shapeType === 'Point') {
+      if (!this.distWard.district || (this.distWard.district && !this.distWard.district.name)) return false; 
+    } 
+    return true;
+  }
+
   submitAdd(){
     if (this.selectedLayer.shapeType === "Polygon") 
     {

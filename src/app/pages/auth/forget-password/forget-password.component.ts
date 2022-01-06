@@ -46,19 +46,15 @@ export class ForgetPasswordComponent implements OnInit {
       secretCode: null,
       newPassword: null
     }
-    try {
-      this.authService.resetPassword(this.resetData).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code === 0) {
-          this.notifyModal.open();
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.authService.resetPassword(this.resetData).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code === 0) {
+        this.notifyModal.open();
+      } else {
+        this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 }

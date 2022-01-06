@@ -81,42 +81,14 @@ export class CreateComponent implements OnInit {
         host: form.protocol + "." + form.host,
         port: form.port
       } as CreateMailModel;
-      try {
-        this.mailService.createMail(data).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.toast.success(this.translate.instant("mail-create_success"));
-            this.back();
-          } else {
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.message);
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
+      this.create(data);
     } else {
       let data = {
         address: form.address,
         host: form.protocol + "." + form.host,
         port: form.port
       } as UpdateMailModel;
-      try {
-        this.mailService.updateMail(this.mailId, data).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.toast.success(this.translate.instant("mail-update_success"));
-            this.back();
-          } else {
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.message);
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
+      this.update(this.mailId, data);
     }
   }
 
@@ -127,27 +99,51 @@ export class CreateComponent implements OnInit {
   }
 
   loadData() {
-    try {
-      this.mailService.getMailDetail(this.mailId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.mailDetail = result.data;
-          this.actionFormGroup.setValue({
-            address: this.mailDetail.address,
-            host: this.mailService.renameHost(this.mailDetail.host),
-            port: this.mailDetail.port,
-            protocol: this.mailService.renameProtocol(this.mailDetail.host),
-            password: "not-permission"
-          })
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.mailService.getMailDetail(this.mailId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.mailDetail = result.data;
+        this.actionFormGroup.setValue({
+          address: this.mailDetail.address,
+          host: this.mailService.renameHost(this.mailDetail.host),
+          port: this.mailDetail.port,
+          protocol: this.mailService.renameProtocol(this.mailDetail.host),
+          password: "not-permission"
+        })
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  create(data: CreateMailModel){
+    this.mailService.createMail(data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("mail-create_success"));
+        this.back();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    }) 
+  }
+
+  update(id: string, data: UpdateMailModel){
+    this.mailService.updateMail(id, data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("mail-update_success"));
+        this.back();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   togglePassword(){

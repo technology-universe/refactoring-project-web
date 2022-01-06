@@ -9,9 +9,13 @@
             </div>
             <form class="app-search mr-2 ml-auto">
                 <div class="row">
-                    <!-- <button class="btn btn-primary mr-2 mt-1" (click)="returnDocAll()"><i class="mdi mdi-chevron-double-left"></i> {{"document_return_1" | translate}}</button> -->
-                    <!-- <button class="btn btn-primary mr-2 mt-1" (click)="assignDocAll()"><i class="mdi mdi-chevron-double-right" ></i> {{"document_assign_1" | translate}}</button> -->
-                    <searchbox [id]='"searchPermissionId"' [value]="searchKey" (onSearch)="search($event)">
+                    <div *ngFor="let item of renderButtonMulti">
+                        <button *ngIf="currentTab=='unassigned' && renderButtonMulti && isShowButtonMulti"
+                            class="btn btn-primary mr-2 butRender" (click)="multiDoc()"
+                            [style.background-color]="item?.styleUI?.backgroundColor">
+                            <i class="{{item?.styleUI?.icon}}"> </i> {{item?.name}}</button>
+                    </div>
+                    <searchbox id='{{baseStepCode}}' [value]="searchKey" (onSearch)="search($event)">
                     </searchbox>
                 </div>
             </form>
@@ -25,7 +29,8 @@
                     <thead class="table-light">
                         <tr>
                             <th class="text-center row-w-100">{{'doc-management-index' | translate}}</th>
-                            <!-- <th class="text-center" scope="col"><input type="checkbox" [(ngModel)]="isCheckAll" (change)="onCheckAll()" name="docAllCheckbox"/></th> -->
+                            <th class="text-center" scope="col" *ngIf="currentTab=='unassigned'"><input type="checkbox"
+                                    [(ngModel)]="isCheckAll" (change)="onCheckAll()" name="docAllCheckbox" /></th>
                             <th class="text-center">
                                 {{'doc-management-code' | translate}}
                             </th>
@@ -43,7 +48,8 @@
                             <th class="text-center" style="min-width: 100px;">{{'document-processing-process-status'|
                                 translate}}</th>
                             <th class="text-center" style="min-width: 100px;">{{'document-status-pay'| translate}}</th>
-                            <th class="text-center" style="min-width: 100px;" *ngIf="currentTab=='unassigned'">{{'document-remaining-hour'| translate}}
+                            <th class="text-center" style="min-width: 100px;" *ngIf="currentTab=='unassigned'">
+                                {{'document-remaining-hour'| translate}}
                             </th>
                             <th *ngIf="currentTab=='assigned' && assignee!=''" class="text-center">{{ assignee|
                                 translate}}</th>
@@ -58,7 +64,9 @@
                             <td class="text-center">
                                 <p class="mb-1">{{indexDoc+i}}</p>
                             </td>
-                            <!-- <th scope="col"><input type="checkbox" [checked]="checkBox(row)" #checkRow  (change)="onCheck(row, checkRow.checked)"  name="docCheckbox"/></th> -->
+                            <td  class="text-center" *ngIf="currentTab=='unassigned'" scope="col"><input type="checkbox"
+                                    [checked]="checkBox(row)" #checkRow (change)="onCheck(row, checkRow.checked)"
+                                    name="docCheckbox" /></td>
                             <td class="pl-3 text-center">
                                 <p *ngIf="row?.document?.code">
                                     {{row?.document?.code}}

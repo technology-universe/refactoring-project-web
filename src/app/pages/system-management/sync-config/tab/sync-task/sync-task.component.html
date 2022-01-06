@@ -33,6 +33,7 @@
                         <td *ngIf="item.repeatType === 'MONTHLY'" class="text-center"><label class="badge badge-pill badge-bg-warning">{{item.repeatType}}</label></td>
                         <td *ngIf="item.repeatType === 'WEEKLY'" class="text-center"><label class="badge badge-pill badge-bg-primary">{{item.repeatType}}</label></td>
                         <td *ngIf="item.repeatType === 'DAILY'" class="text-center"><label class="badge badge-pill badge-bg-success">{{item.repeatType}}</label></td>
+                        <td *ngIf="item.repeatType === 'PERIODIC'" class="text-center"><label class="badge badge-pill badge-bg-info">{{item.repeatType}}</label></td>
 
                         <!-- Status -->
                         <td *ngIf="item.syncStatus.name === 'Đã khóa'" class="text-center"><label class="badge badge-pill badge-bg-danger">{{item.syncStatus.name}}</label></td>

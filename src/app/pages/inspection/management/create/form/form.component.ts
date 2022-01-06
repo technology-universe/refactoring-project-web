@@ -1,20 +1,17 @@
-import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { MapService } from '@core/map/services/map.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
-import { FieldsService } from '@core/services/fields/fields.service';
 import { LayerListModel, LayerFieldsModel, LayerEditorModel } from '@shared/models/layerlist.model';
 import { PopupEditorInputModel } from "@reused/shared/models/popup.model";
 import { FormSubscribedModel } from '@app/pages/maps/extended/shared/models/extended-management.model';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { PopupConfig } from '@reused/shared/config/popup.config';
 import { Basic } from '@app/core/lib/basic';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { AuthService } from '@core/services/auth/auth.service';
-import { ActivatedRoute, Router, NavigationEnd } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import { BasicService } from '@core/services/basic/basic.service';
 import { AutoFormProcess } from "@core/lib/auto-form-process";
 
@@ -47,11 +44,8 @@ export class FormComponent implements OnInit {
   allFields: LayerFieldsModel[] = [];
   codeField: LayerFieldsModel = new LayerFieldsModel;
 
-  constructor(public translate: TranslateService, private pubSubService: PubSubService,
-    private fieldsDicService: FieldsService, private router: Router, private activatedRoute: ActivatedRoute,
-    private mapService: MapService, private toast: ToastrService,
-    private layerListService: LayerListService, private authService: AuthService,
-    private basicService : BasicService) {
+  constructor(public translate: TranslateService, private router: Router, private mapService: MapService, private toast: ToastrService,
+    private layerListService: LayerListService, private authService: AuthService, private basicService : BasicService) {
     this._iscreateByCode = this.router.url.includes("/createByCode")
   }
 
@@ -69,10 +63,6 @@ export class FormComponent implements OnInit {
   }
 
   //#region Main Func
-  // viewInMap(){
-  //   this.onMapView.emit(this.publishData);
-  // }
-
   getCodeField() {
     this.codeField = new LayerFieldsModel;
     for (let flds of this.allFields) {
@@ -258,69 +248,57 @@ export class FormComponent implements OnInit {
   getLayerFields(layerCode, layerSubCode) {
     this.allFields = [];
     this._returnData = {};
-    try {
-      this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allFields = result.data as LayerFieldsModel[];
-          this.getCodeField();
-          this.filterNotInputFields();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.allFields = result.data as LayerFieldsModel[];
+        this.getCodeField();
+        this.filterNotInputFields();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   getDataFromExtendedByCode(code, layerCode, layerSubCode) {
-    try {
-      this.mapService.getFeatureOfLayerByCode(code, layerCode, layerSubCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          if (result.data[0]) {
-            this._data = result.data[0];
-            this._isCreateExtened = false;
-          } else {
-            this._data = null;
-            this._isCreateExtened = true;
-          }
-          this.filterNotInputFields();
+    this.mapService.getFeatureOfLayerByCode(code, layerCode, layerSubCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        if (result.data[0]) {
+          this._data = result.data[0];
+          this._isCreateExtened = false;
         } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          this._data = null;
+          this._isCreateExtened = true;
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        this.filterNotInputFields();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   getDataFromExtendedById(id: string, layerCode: string, layerSubCode: string) {
-    try {
-      this.mapService.getFeatureOfLayerById(id, layerCode, layerSubCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          if (result.data[0]) {
-            this._data = result.data[0];
-            this._isCreateExtened = false;
-          } else {
-            this._data = null;
-            this._isCreateExtened = true;
-          }
-          this.filterNotInputFields();
+    this.mapService.getFeatureOfLayerById(id, layerCode, layerSubCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        if (result.data[0]) {
+          this._data = result.data[0];
+          this._isCreateExtened = false;
         } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          this._data = null;
+          this._isCreateExtened = true;
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        this.filterNotInputFields();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   submit() {
     let data = this.dataProcessingForActionObj(this._returnData);
@@ -331,39 +309,31 @@ export class FormComponent implements OnInit {
   }
 
   createExtend(data) {
-    try {
-      this.mapService.addFeatureToLayer(this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode, data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("extended-management-action_create_success"));
-          this.back();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(this.translate.instant("global_system_error"));
-    }
+    this.mapService.addFeatureToLayer(this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode, data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("extended-management-action_create_success"));
+        this.back();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   updateExtend(id: string, data) {
-    try {
-      this.mapService.updateFeatureToLayer(this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode, id, data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("extended-management-action_success"));
-          this.back();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(this.translate.instant("global_system_error"));
-    }
+    this.mapService.updateFeatureToLayer(this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode, id, data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("extended-management-action_success"));
+        this.back();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   back() {

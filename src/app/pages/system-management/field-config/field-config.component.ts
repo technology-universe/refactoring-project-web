@@ -12,7 +12,6 @@ export class FieldConfigComponent implements OnInit {
   selectedObjClass: LayerListModel;
 
   @ViewChild(ObjFieldConfigComponent) _objFieldConfigComponent: ObjFieldConfigComponent;
-  // @ViewChild(ObjTypesListComponent) objTypesListComponent;
 
   constructor() {}
 

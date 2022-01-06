@@ -81,6 +81,7 @@ export class DetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.currentObjFields = result.data;
+          console.log(this.currentObjFields)
           this.setValue();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -113,8 +114,8 @@ export class DetailComponent implements OnInit {
     else return code;
   }
 
-  isShowData(key: string){
-    let showingData = ["Name", "Address", "Code", "PhoneNumber", "Email", "Note", "LegalRep", "AbbrName", "CharterCapital", "MainSector", "EnterpriseStatus", "EstablishYear", "RegistrationChange", "Group", "Type", "EnterpriseType", "NumberOfLabor"];
+  isNotShowData(key: string){
+    let showingData = ["Id", "ObjectId", "EconomicSectors", "CreatedAt", "UpdatedAt", "StatusUpdAt", "Shape"];
     if (showingData.includes(key)) return true;
     else return false;
   }

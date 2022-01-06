@@ -28,9 +28,10 @@ export class SearchBoxDocumentComponent implements OnInit {
   actTypeCode: any[] = [];
   admProcedSector: any[] = [];
   formOfSubm:formOfSubm[]=[];
-
+  selectionEconomic:string='';
   isHidden: boolean ;
-
+  selectionAdmstrProced:string='';
+  admstrProced:any[]=[];
   validAll: boolean = false;
   validFrom = {
     require : false,
@@ -68,6 +69,7 @@ export class SearchBoxDocumentComponent implements OnInit {
       organization: new FormControl(''),
       typeSubmit: new FormControl(''),
       toDate: new FormControl(''),
+      admstrProced:new FormControl('')
     });
   }
 
@@ -216,6 +218,7 @@ export class SearchBoxDocumentComponent implements OnInit {
       }
     }
     form.deparmant = this.selectionDepartmant;
+    console.log(form)
     this.submitDataOut.emit(form);
   }
   getListDepartment() {
@@ -330,5 +333,35 @@ export class SearchBoxDocumentComponent implements OnInit {
 
     this.selectionDepartmant = $event.data.code;
 
+  }
+  selectEconomic($event){
+    // console.log($event)
+    this.selectionEconomic = $event.target.value;
+    // console.log(this.selectionEconomic)
+    if(this.selectionEconomic != ''){
+      this.getAdmstrProced(this.selectionEconomic);
+
+    }
+  }
+  getAdmstrProced(admstrProcedSectorId){
+    try {
+      this.documentService.getAdmstrProced(admstrProcedSectorId).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.admstrProced = result.data;
+          // console.log(result.data)
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 }
