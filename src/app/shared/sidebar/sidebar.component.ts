@@ -131,7 +131,7 @@ export class SidebarComponent implements OnInit {
   checkImg() {
     let imgUrl = CacheAll.getCookie(CacheConst.USER_IMAGE);
     this.avatarUrl = imgUrl;
-    return (this.avatarUrl.match(/\.(jpeg|jpg|gif|png)$/) != null);
+    return (this.avatarUrl.toLowerCase().match(/\.(jpeg|jpg|gif|png)$/) != null);
   }
 
   getUsername() {
