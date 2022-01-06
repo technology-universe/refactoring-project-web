@@ -122,69 +122,56 @@ export class LinkTableMngComponent implements OnInit {
   }
 
   getLayerFields(layerCode, layerSubCode){
-    try {
-      this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.childFields = result.data as LayerFieldsModel[];
-          for (let field of this.childFields){
-            if (field.code.toLowerCase() === "shape") this.isShowMap = true;
-            if (this.notShowingFields.includes(field.code.toLowerCase())) this.childFields = Basic.removeObj(this.childFields, field);
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.childFields = result.data as LayerFieldsModel[];
+        for (let field of this.childFields){
+          if (field.code.toLowerCase() === "shape") this.isShowMap = true;
+          if (this.notShowingFields.includes(field.code.toLowerCase())) this.childFields = Basic.removeObj(this.childFields, field);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   getCurrentObjClass(layerCode, layerSubCode) {
-    try {
-      this.layerListService.getObjClassByCodeAndSubCode(layerCode, layerSubCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let data = result.data as LayerListModel[];
-          for (let oc of data) {
-            if (oc.code.toLowerCase() === layerCode.toLowerCase()) {
-              this.childLayer = oc;
-              break;
-            }
+    this.layerListService.getObjClassByCodeAndSubCode(layerCode, layerSubCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let data = result.data as LayerListModel[];
+        for (let oc of data) {
+          if (oc.code.toLowerCase() === layerCode.toLowerCase()) {
+            this.childLayer = oc;
+            break;
           }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   loadData(childCode, parentCode, searchKey) {
     this.isShowLoading = true;
     if (this.parentLayer.subCode) childCode = childCode + "/" + this.parentLayer.subCode;
-    try {
-      this.mapService.getLinkTableByCode(childCode, parentCode, searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        this.isShowLoading = false;
-        if (result.code == 0) {
-          this.showingData = result.data;          
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.isShowLoading = false;
-        this.toast.error(error.message);
-      })
-    } catch (error) {
+    this.mapService.getLinkTableByCode(childCode, parentCode, searchKey).subscribe(rs => {
+      let result = rs as ApiReturnModel;
       this.isShowLoading = false;
-      this.toast.error(error.statusText);
-    }
+      if (result.code == 0) {
+        this.showingData = result.data;          
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.isShowLoading = false;
+      this.toast.error(error.message);
+    })
   }
 
   returnFieldData(objField: LayerFieldsModel, data){
@@ -239,24 +226,20 @@ export class LinkTableMngComponent implements OnInit {
 
   deleteData($event){
     let id = $event;
-    this._deleteModal.close();
     let code = this.childData.code;
     if (this.parentLayer.subCode) code = code + "/" + this.parentLayer.subCode;
-    try {
-      this.mapService.deleteFeatureFromLayer(code, this.childData.subCode, id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("global_delete_success"));
-          this.loadData(this.childData.code, this.parentData.code, this.searchKey);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.mapService.deleteFeatureFromLayer(code, this.childData.subCode, id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("global_delete_success"));
+        this.loadData(this.childData.code, this.parentData.code, this.searchKey);
+        this._deleteModal.close();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   viewMap(data){

@@ -131,7 +131,7 @@ export class SidebarComponent implements OnInit {
   checkImg() {
     let imgUrl = CacheAll.getCookie(CacheConst.USER_IMAGE);
     this.avatarUrl = imgUrl;
-    return (this.avatarUrl.match(/\.(jpeg|jpg|gif|png)$/) != null);
+    return (this.avatarUrl.toLowerCase().match(/\.(jpeg|jpg|gif|png)$/) != null);
   }
 
   getUsername() {
@@ -273,16 +273,16 @@ export class SidebarComponent implements OnInit {
         isAdmin: false,
         child: [
           {
-            name: "Quản lý thanh tra - kiểm tra",
-            routerLink: "/inspection/management",
-          },
-          {
-            name: "Kế hoạch",
+            name: "Quản lý kế hoạch",
             routerLink: "/inspection/plan",
           },
           {
-            name: "Đoàn thanh tra",
+            name: "Quản lý đoàn thanh tra",
             routerLink: "/inspection/team",
+          },
+          {
+            name: "Quản lý thanh tra - kiểm tra",
+            routerLink: "/inspection/management",
           }
         ]
       }, {
