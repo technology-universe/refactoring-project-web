@@ -633,7 +633,7 @@ export class LayerFormDetailComponent implements OnInit {
         this.titleCreate = this.translate.instant('zoning-management-mining-mineral-create');
         this.titleUpdate = this.translate.instant('zoning-management-mining-mineral-update');
         break;
-      case "ITPChemistryExplosivesDetail":
+      case "ITPChemistryExplosiveDetail":
         this.title = this.translate.instant('zoning-management-chemistry-explosives-planning');
         this.titleDetail = this.translate.instant('zoning-management-chemistry-explosives-det');
         this.services = this.chemistryExplosiveDetailService;
