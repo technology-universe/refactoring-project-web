@@ -597,7 +597,6 @@ export class MainComponent implements AfterViewInit {
 
   updateFeature(layer: LayerListModel, featureId: string, data: object){
     let obj = this.dataProcessingForActionObj(data) as any;
-    console.log(obj)
     try {
       this.mapService.updateFeatureToLayer(layer.code, layer.subCode, featureId, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;

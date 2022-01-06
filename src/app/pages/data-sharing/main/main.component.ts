@@ -5,7 +5,7 @@ import { ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model';
+import { LayerListModel } from '@shared/models/layerlist.model';
 import { MapComponent } from '../map/map.component';
 import { UpdateNameComponent } from '../update-name/update-name.component';
 import { AuthService } from '@app/core/services/auth/auth.service';
@@ -88,39 +88,31 @@ export class MainComponent implements OnInit {
 
   //#region layerlist
   ll_loadData(searchKey: string){
-    try {
-      this.layerListService.getListByFuncCode("FMITDE,FMITDA", "asc", "funcModuleCode", searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listLayers = result.data as LayerListModel[];
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-    this.changeUrl();
+    this.layerListService.getListByFuncCode("FMITDE,FMITDA", "asc", "funcModuleCode", searchKey).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listLayers = result.data as LayerListModel[];
+        this.changeUrl();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   ll_getDetail(id){
-    try {
-      this.layerListService.getListDetail(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.selectedLayer = result.data as LayerListModel;
-          this.publishData(this.selectedLayer);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.layerListService.getListDetail(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.selectedLayer = result.data as LayerListModel;
+        this.publishData(this.selectedLayer);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   ll_onSelect(layer: LayerListModel){
