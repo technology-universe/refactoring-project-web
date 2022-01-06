@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from "@angular/router";
+import { ActivatedRoute } from "@angular/router";
 import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
@@ -21,19 +21,17 @@ export class CreateComponent implements OnInit {
   code: string = "InspectionTeam";
   subCode: string = "";
   objFields: ObjectFieldModel[] = [];
+  _notShowingEditorFields: string[] = ["createdat", "updatedat", "id"];
 
   isCreatePage: boolean = true;
   isShowLoading: boolean = false;
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
-  _returnData: object = {};
-
-
-  _notShowingEditorFields: string[] = ["createdat", "updatedat", "id"];
 
   dataId: string = "";
   showingData: InspectionTeamModel = new InspectionTeamModel;
+  _returnData: object = {};
 
-  constructor(private mainService: MainService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, 
+  constructor(private mainService: MainService, private authService: AuthService, private activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private teamService: TeamService) { 
       this.activatedRoute.params.subscribe(params => {
         this.dataId = params.id;
@@ -55,45 +53,37 @@ export class CreateComponent implements OnInit {
   }
 
   loadObjFields(){
-    try {
-      this.mainService.getListObjFields(this.code, this.subCode, "").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.objFields = result.data;
-          if (this.isCreatePage) {
-            this.showingData = new InspectionTeamModel;
-            this.filterNotInputFields();
-          }
-          else {
-            this.loadData(this.dataId);
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.mainService.getListObjFields(this.code, this.subCode, "").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.objFields = result.data;
+        if (this.isCreatePage) {
+          this.showingData = new InspectionTeamModel;
+          this.filterNotInputFields();
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        else {
+          this.loadData(this.dataId);
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   loadData(id: string) {
-    try {
-      this.teamService.readInspectionTeam(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.showingData = result.data;
-          this.filterNotInputFields();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.teamService.readInspectionTeam(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.showingData = result.data;
+        this.filterNotInputFields();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   
   back(){
@@ -130,39 +120,31 @@ export class CreateComponent implements OnInit {
   }
 
   create(data){
-    try {
-      this.teamService.createInspectionTeam(data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("inspection-team-create_success"));
-          this.back();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.teamService.createInspectionTeam(data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("inspection-team-create_success"));
+        this.back();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   update(id: string, data){
-    try {
-      this.teamService.updateInspectionTeam(id, data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("inspection-team-update_success"));
-          this.back();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.teamService.updateInspectionTeam(id, data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("inspection-team-update_success"));
+        this.back();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   //#endregion
 }

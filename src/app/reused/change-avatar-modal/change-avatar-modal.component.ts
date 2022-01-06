@@ -74,23 +74,18 @@ export class ChangeAvatarModalComponent implements OnInit {
   }
 
   clickLink(){
-    try {
-      this.userService.uploadAvatar(this.fileUpload).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let avtUrl = result.data[0].downloadFileURI;
-          this.onClick.emit(avtUrl);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(this.translate.instant("user-upload_avatar-fail"));
-        this.onClick.emit(null);
-      })
-    } catch (error) {
-      this.toast.error(this.translate.instant("user-upload_avatar-fail"));
+    this.userService.uploadAvatar(this.fileUpload).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let avtUrl = result.data[0].downloadFileURI;
+        this.onClick.emit(avtUrl);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
       this.onClick.emit(null);
-    }
+    })
   }
 
   open() {

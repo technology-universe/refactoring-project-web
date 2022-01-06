@@ -159,7 +159,6 @@ export class CreateComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.userDetail = result.data;
-        console.log(this.userDetail)
         this.actionFormGroup.setValue({
           "username": "",
           "password": "",
@@ -328,8 +327,8 @@ export class CreateComponent implements OnInit {
   submitChangeAvt($event){
     if ($event) {
       this.actionFormGroup.controls.avatarUrl.setValue($event);
+      this.changeAvtModal.close();
     }
-    this.changeAvtModal.close();
   }
 
   isSelectFutureDate(date: string){

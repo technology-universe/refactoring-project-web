@@ -1,11 +1,7 @@
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { CacheAll } from '@core/lib/cache';
-import { CacheConst } from '@core/constant/AnyConstant';
-import { UpdateObjFieldModel, LayerFieldsModel } from '@shared/models/layerlist.model';
+import { HttpClient } from '@angular/common/http';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
-import { Constant } from '@core/constant/api-system/Constant';
 
 @Injectable({
   providedIn: 'root'

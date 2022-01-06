@@ -135,44 +135,35 @@ export class PlanComponent implements OnInit {
 
   loadData(page: number, sort: string, sortBy:string, searchKey: string, fromDate:string, toDate: string){
     this.isShowLoading = true;
-    try {
-      this.planService.getListPagingInspectionPlans(page, sort, sortBy, searchKey, fromDate, toDate).subscribe(rs => {
-        this.isShowLoading = false;
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.changeUrl();
-          let data = result.data as ListPagingModel;
-          this.totalData = data.totalElements;
-          this.showingData = data.content as InspectionPlanModel[];
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.isShowLoading = false;
-        this.toast.error(error.message);
-      })
-    } catch (error) {
+    this.planService.getListPagingInspectionPlans(page, sort, sortBy, searchKey, fromDate, toDate).subscribe(rs => {
       this.isShowLoading = false;
-      this.toast.error(error.statusText);
-    }
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.changeUrl();
+        let data = result.data as ListPagingModel;
+        this.totalData = data.totalElements;
+        this.showingData = data.content as InspectionPlanModel[];
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.isShowLoading = false;
+      this.toast.error(error.message);
+    })
   }
 
   loadObjFields(){
-    try {
-      this.mainService.getListObjFields(this.code, this.subCode, "").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.objFields = result.data;
-          console.log(this.objFields)
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.mainService.getListObjFields(this.code, this.subCode, "").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.objFields = result.data;
+        console.log(this.objFields)
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   renderTableNameByCode(code: string) {
@@ -212,21 +203,17 @@ export class PlanComponent implements OnInit {
 
   submitDelete($event){
     let id = $event;
-    try {
-      this.planService.deleteInspectionPlan(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("inspection-plan-delete_success"));
-          this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.fromDate, this.toDate);
-          this._deleteModal.close();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.planService.deleteInspectionPlan(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("inspection-plan-delete_success"));
+        this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.fromDate, this.toDate);
+        this._deleteModal.close();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 }
