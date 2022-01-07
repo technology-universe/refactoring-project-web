@@ -155,25 +155,6 @@
                                                     translate}}</span></label>
                                         </div>
                                     </div>
-                                    <!-- Định kì theo giờ -->
-                                    <!-- <div class="row">
-                                        <div class="col-lg-3 col-md-4 col-12 align-self-center">
-                                            <input type="radio" id="periodic" class="form-check-input" #daily_period
-                                                [checked]="checkPeriod('PERIODIC')" (change)="onCheckPeriod('PERIODIC')"
-                                                name="periodRadio">
-                                            <label for="periodic"><span>{{'sync-config-task-periodic' | translate}}</span></label>
-                                        </div>
-                                        <div class="col-lg-9 col-md-8 col-12">
-                                            <div class="row">
-                                                <div class="col-6 pr-2 pl-2">
-                                                    <input type="number" step="10" min="10" class="form-control form-control-lg" placeholder="{{'sync-config-task-periodic' | translate}}">
-                                                </div>
-                                                <div class="col-6 pr-2 pl-2 align-self-center">
-                                                    <span>(phút)</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div> -->
 
                                     <div class="row">
                                         <div class="col-lg-3 col-md-4 col-12 align-self-center">
@@ -183,10 +164,49 @@
                                             <div class="col-6 pr-2 pl-2">
                                                 <input class="form-control" style="padding:0 0 0 10px;" type="time"
                                                     [value]='selectedTime()' id="example-time-input"
-                                                    (change)="onChangeTime($event.target.value)">
+                                                    (change)="onChangeTime($event.target.value)"
+                                                    [attr.disabled]="!(checkPeriod('MONTHLY') || checkPeriod('WEEKLY') || checkPeriod('DAILY')) ? '' : null">
                                             </div>
                                         </div>
                                     </div>
+
+                                    <!-- Định kì theo giờ -->
+                                    <div class="row">
+                                        <div class="col-lg-3 col-md-4 col-12 align-self-center">
+                                            <input type="radio" id="periodic" class="form-check-input" #daily_period
+                                                [checked]="checkPeriod('PERIODIC')" (change)="onCheckPeriod('PERIODIC')"
+                                                name="periodRadio">
+                                            <label for="periodic"><span>{{'sync-config-task-periodic' | translate}}</span></label>
+                                        </div>
+                                        <div class="col-lg-9 col-md-8 col-12">
+                                            <div class="row">
+                                                <div class="col-6 pr-2 pl-2">
+                                                    <!-- <input type="number" step="10" min="10" class="form-control form-control-lg" 
+                                                        placeholder="{{'sync-config-task-periodic' | translate}}"
+                                                        [value]='selectedPeriodicMinute()'
+                                                        (change)="onChangePeriodicMinute($event.target.value)"
+                                                        [attr.disabled]="!checkPeriod('PERIODIC') ? '' : null"> -->
+                                                        <select [attr.disabled]="!checkPeriod('PERIODIC') ? '' : null" class="form-control custom-select"
+                                                            (change)="onChangePeriodicMinute($event.target.value)" [value]='selectedPeriodicMinute()'>
+                                                            <option value="10">10</option>
+                                                            <option value="15">15</option>
+                                                            <option value="20">20</option>
+                                                            <option value="25">25</option>
+                                                            <option value="30">30</option>
+                                                            <option value="35">35</option>
+                                                            <option value="40">40</option>
+                                                            <option value="45">45</option>
+                                                            <option value="50">50</option>
+                                                            <option value="55">55</option>
+                                                        </select>
+                                                </div>
+                                                <div class="col-6 pr-2 pl-2 align-self-center">
+                                                    <span>(phút)</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
                                 </div>
                             </div>
                         </div>

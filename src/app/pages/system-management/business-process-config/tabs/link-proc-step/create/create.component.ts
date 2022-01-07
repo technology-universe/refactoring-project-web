@@ -8,7 +8,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BPService } from '../../../shared/services/bp.service';
-import { BaseStepModel, ProcStepModel, ProcStepsLinkModel, AdmstrProcedSectorModel, AdmstrProcedModel } from '../../../shared/models/bp.model';
+import { ProcStepModel, ProcStepsLinkModel, AdmstrProcedSectorModel, AdmstrProcedModel } from '../../../shared/models/bp.model';
 
 @Component({
   selector: 'create-link',
@@ -135,21 +135,17 @@ export class CreateComponent implements OnInit {
   }
 
   getListProcStep(admstrProcedSectorid: string, admstrProcedId: string){
-    try {
-      this.bpService.listProcSteps(admstrProcedSectorid, admstrProcedId, "").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allProcSteps = result.data as ProcStepModel[];
-          this.checkActionType();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.bpService.listProcSteps(admstrProcedSectorid, admstrProcedId, "").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.allProcSteps = result.data as ProcStepModel[];
+        this.checkActionType();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   getDataById(id: string){

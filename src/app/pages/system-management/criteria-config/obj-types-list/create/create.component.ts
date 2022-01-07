@@ -119,62 +119,50 @@ export class CreateComponent implements OnInit {
   }
 
   getDetail(id: string){
-    try {
-      this.criteriaConfigService.getObjTypeDetail(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.objTypeData = result.data as ObjTypeModel;
-          this.actionFormGroup.setValue({
-            name: this.objTypeData.name,
-            code: this.objTypeData.code
-          })
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.criteriaConfigService.getObjTypeDetail(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.objTypeData = result.data as ObjTypeModel;
+        this.actionFormGroup.setValue({
+          name: this.objTypeData.name,
+          code: this.objTypeData.code
+        })
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   create(data: CreateObjTypeModel){
-    try {
-      this.criteriaConfigService.createObjType(data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("criteria_config-objtype_create_success"));
-          this.onActionCompleted.emit();
-          this.close();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.criteriaConfigService.createObjType(data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("criteria_config-objtype_create_success"));
+        this.onActionCompleted.emit();
+        this.close();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   update(id: string, data: UpdateObjTypeModel){
-    try {
-      this.criteriaConfigService.updateObjType(id, data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("criteria_config-objtype_update_success"));
-          this.onActionCompleted.emit();
-          this.close();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.criteriaConfigService.updateObjType(id, data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("criteria_config-objtype_update_success"));
+        this.onActionCompleted.emit();
+        this.close();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   forceUppercaseConditionally(formControlName, event) {

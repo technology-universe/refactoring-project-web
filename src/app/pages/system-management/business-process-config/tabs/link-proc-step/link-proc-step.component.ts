@@ -1,4 +1,4 @@
-import { Component, OnInit, SimpleChange, EventEmitter, ViewChild, Input } from '@angular/core';
+import { Component, OnInit, SimpleChange, ViewChild, Input } from '@angular/core';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
@@ -72,29 +72,24 @@ export class LinkProcStepComponent implements OnInit {
   }
 
   loadData(admstrProcedSectorId: string, admstrProcedId: string, page: number, sort: string, sortBy: string, searchKey: string){
-    try {
-      this.isShowLoading = true;
-      this.bpService.listPagingProcStepsLink(admstrProcedSectorId, admstrProcedId, page, sort, sortBy, searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        this.isShowLoading = false;
-        if (result.code == 0) {
-          let data = result.data as ListPagingModel;
-          if (data.content) {
-            this.showingProcStepsLink = data.content as ProcStepsLinkModel[];
-            this.actionData = data.content as ActionProcStepsLinkModel[]; 
-            this.allProcStepsLink = data.numOfElements;
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.isShowLoading = false;
-        this.toast.error(error.message);
-      })
-    } catch (error) {
+    this.isShowLoading = true;
+    this.bpService.listPagingProcStepsLink(admstrProcedSectorId, admstrProcedId, page, sort, sortBy, searchKey).subscribe(rs => {
+      let result = rs as ApiReturnModel;
       this.isShowLoading = false;
-      this.toast.error(error.statusText);
-    }
+      if (result.code == 0) {
+        let data = result.data as ListPagingModel;
+        if (data.content) {
+          this.showingProcStepsLink = data.content as ProcStepsLinkModel[];
+          this.actionData = data.content as ActionProcStepsLinkModel[]; 
+          this.allProcStepsLink = data.numOfElements;
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.isShowLoading = false;
+      this.toast.error(error.message);
+    })
   }
 
   openCreateLinkModal(){
@@ -152,22 +147,18 @@ export class LinkProcStepComponent implements OnInit {
         targetId: data.target.id
       })
     }
-    try {
-      this.bpService.saveProcStepsLink(this.admstrProcedSector.id, this.admstrProced.id, submitData).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this._confirmSubmitModal.close();
-          this.havingSomeActions = false;
-          this.toast.success(this.translate.instant("busi-proc-config-tabs_link_save-success"));
-          this.loadData(this.admstrProcedSector.id, this.admstrProced.id, this.page, this.sort, this.sortBy, this.searchKey);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.bpService.saveProcStepsLink(this.admstrProcedSector.id, this.admstrProced.id, submitData).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this._confirmSubmitModal.close();
+        this.havingSomeActions = false;
+        this.toast.success(this.translate.instant("busi-proc-config-tabs_link_save-success"));
+        this.loadData(this.admstrProcedSector.id, this.admstrProced.id, this.page, this.sort, this.sortBy, this.searchKey);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 }

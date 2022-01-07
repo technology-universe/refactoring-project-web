@@ -1,6 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CacheConst } from '@app/core/constant/AnyConstant';
+import { Basic } from '@app/core/lib/basic';
 import { CacheAll } from '@app/core/lib/cache';
 import { Base64 } from '@app/core/lib/encode';
 import { AuthService } from '@app/core/services/auth/auth.service';
@@ -10,6 +11,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { DocAssignService } from '../../business-process/doc-assign/reused/service/service-doc-assign.service';
+import { AdmstrDocModel, nextProcStepLinks, PbDocument } from '../../shared/models/document.model';
 import { DocumentService } from '../../shared/services/document.service';
 import { ModalAssignComponent } from '../modal-assign/modal-assign.component';
 
@@ -23,12 +25,12 @@ export class TableBusinessProcessComponent implements OnInit {
   userId: string;
   stepCode: string;
   currentTab: string = "unassigned";
-  _listDocs: any[] = [];
+  _listDocs: PbDocument[] = [];
   totalDocs: number = 0;
   page: number;
   pageSize: number = 5;
   searchKey: string = "";
-  indexDoc:number=1;
+  indexDoc: number = 1;
   //sort
   sort: string = "asc";
   sortBy: string = "code";
@@ -37,6 +39,14 @@ export class TableBusinessProcessComponent implements OnInit {
   nameTab1: string;
   nameTab2: string;
   assignee: string;
+
+  // checkbox
+  selectDoc: string[] = [];
+  isShowButtonMulti: boolean = false;
+  renderButtonMulti: nextProcStepLinks[] = [];
+  // docIds: string[] = [];
+  // listDocs:any;
+  isCheckAll: boolean = false;
   @ViewChild(ModalAssignComponent) ModalAssign;
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   constructor(
@@ -72,7 +82,7 @@ export class TableBusinessProcessComponent implements OnInit {
     arrData = arrData.replace('/major-handling/', "");
     this.pageDetail = arrData;
     arrData = arrData.replace('-', "_");
-    
+
     let arr = arrData.split('/');
 
     this.baseStepCode = arr[0].toUpperCase();
@@ -157,10 +167,10 @@ export class TableBusinessProcessComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  getStyle(data){
-    for(let item of data){
+  getStyle(data) {
+    for (let item of data) {
       let button = item.nextProcStepLinks;
-      for(let buttons of button){
+      for (let buttons of button) {
         buttons.styleUI = JSON.parse(buttons.styleUI);
       }
     }
@@ -182,7 +192,7 @@ export class TableBusinessProcessComponent implements OnInit {
     }] as ChangeURLModel[];
     this.basicService.replaceUrlParams(currentUrl, data);
   }
-  changeIndex(){
+  changeIndex() {
     if (this.page != 1) {
       this.indexDoc = (this.pageSize * (this.page - 1)) + 1;
     }
@@ -216,20 +226,22 @@ export class TableBusinessProcessComponent implements OnInit {
   // }
   actionDoc(docId, item) {
     // console.log(row,item);
+    let docIds = [];
+    docIds.push(docId)
     let title = item?.name;
-    this.ModalAssign.open(title, docId, item);
+    this.ModalAssign.open(title, docIds, item);
   }
-  assignDocAll() {
-    let type = "Assign";
-    this.ModalAssign.open(type);
-  }
-  returnDocAll() {
-    let type = "Return";
-    this.ModalAssign.open(type);
-  }
+  // assignDocAll() {
+  //   let type = "Assign";
+  //   this.ModalAssign.open(type);
+  // }
+  // returnDocAll() {
+  //   let type = "Return";
+  //   this.ModalAssign.open(type);
+  // }
   detail(id) {
     // console.log(this.pageDetail);
-    this.routerService.navigate([`major-handling/${this.pageDetail}`, id,'general-information'], { queryParams: {} });
+    this.routerService.navigate([`major-handling/${this.pageDetail}`, id, 'general-information'], { queryParams: {} });
   }
   unassigned() {
     this.page = 1;
@@ -253,11 +265,14 @@ export class TableBusinessProcessComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           // console.log(result)
-          if(result.data.totalElements ==1){
+          this.selectDoc = [];
+          this.isShowButtonMulti = false;
+
+          if (result.data.totalElements == 1) {
             this.toast.success(result.data.data[0].message);
           }
           else this.toast.success(result.message);
-          
+
           this.ModalAssign.close();
           this.unassigned();
         } else {
@@ -273,5 +288,64 @@ export class TableBusinessProcessComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+
+  checkBox(data: PbDocument) {
+    if (this.isCheckAll) return this.isCheckAll;
+    else {
+      return Basic.isArrayIncludesObject(this.selectDoc, data.document);
+    }
+  }
+  onCheck(data: PbDocument, $event: boolean) {
+    if ($event) {
+      this.selectDoc = Basic.pushData(this.selectDoc, data.document.id);
+    } else {
+      this.selectDoc = Basic.removeData(this.selectDoc, data.document.id);
+    }
+    this.getDocSelect();
+    if (this.selectDoc.length === this._listDocs.length) this.isCheckAll = true;
+    else this.isCheckAll = false;
+  }
+
+  onCheckAll() {
+    console.log(this._listDocs)
+    if (this.isCheckAll) {
+      this.selectDoc = []
+      for (let doc of this._listDocs) {
+        this.selectDoc.push(doc.document.id);
+      }
+    } else {
+      this.selectDoc = [];
+    }
+    this.getDocSelect();
+
+  }
+  getDocSelect() {
+    let _selectDoc: PbDocument[] = this._listDocs.filter(item => {
+      for (let docId of this.selectDoc) {
+        if (docId == item.document.id) {
+          return item
+        }
+      }
+    })
+    this.checkAdmstrProcedCode(_selectDoc)
+    console.log(_selectDoc)
+  }
+  checkAdmstrProcedCode(data: PbDocument[]) {
+    if (data.length > 0) {
+      this.renderButtonMulti = data[0].nextProcStepLinks
+      let admstrProcedCode = data[0].document?.admstrProced?.code
+      let filterDoc = data.filter(item => item.document?.admstrProced?.code === admstrProcedCode)
+      if (filterDoc.length == data.length && filterDoc.length != 0) {
+        this.isShowButtonMulti = true
+      }
+      else this.isShowButtonMulti = false
+    }
+  }
+  multiDoc() {
+    let item = this.renderButtonMulti[0]
+    let title = item.name;
+    console.log(title, this.selectDoc, item)
+    this.ModalAssign.open(title, this.selectDoc, item);
   }
 }

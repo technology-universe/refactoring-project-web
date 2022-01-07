@@ -22,7 +22,8 @@
                         <form class="app-search mr-2">
                             <searchbox [id]='"searchFairsEvtDomesticId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
-                        <button class="btn btn-primary" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" (click)="autoGrouping()"><i class="mdi mdi-group"></i> {{"extended-management-analytics_group_ent" | translate}}</button>
+                        <button class="btn btn-success" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" (click)="autoGrouping()"><i class="mdi mdi-group"></i> {{"extended-management-analytics_group_ent" | translate}}</button>
+                        <button class="btn btn-primary" (click)="openFilterModal()"><i class="mdi mdi-filter-outline"></i> {{"global_filter" | translate}}</button>
                     </div>
                 </div>
             </div>
@@ -39,7 +40,7 @@
                                         <th class="text-center middle-vertical" style="width: 30%">{{"user-contact" | translate}}</th>
                                         <!-- <th class="text-center middle-vertical">{{renderTableNameByCode('EnterpriseType')}}</th> -->
                                         <th class="text-center middle-vertical">{{renderTableNameByCode('MainSector')}}</th>                  
-                                        <th class="text-center middle-vertical">{{renderTableNameByCode('Group')}}</th>
+                                        <th class="text-center middle-vertical">{{renderTableNameByCode('GroupLevel2')}}</th>
                                         <th class="text-center middle-vertical" style="width: 100px">{{'global_action' | translate}}</th>
                                     </tr>
                                 </thead>
@@ -61,12 +62,11 @@
                                         <td *ngIf="!data.enterpriseType" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td> -->
                                         <td *ngIf="data.mainSector" class="text-left">{{data.mainSector.name}}</td>
                                         <td *ngIf="!data.mainSector" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                        <td *ngIf="data.group" class="text-left">{{data.group.name}}</td>
-                                        <td *ngIf="!data.group" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.groupLevel2" class="text-left">{{data.groupLevel2.name}}</td>
+                                        <td *ngIf="!data.groupLevel2" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td class="text-center">
                                             <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionViewType)" title="{{'global_detail' | translate}}" (click)="detail(data.id)"><span class="mdi mdi-eye text-success"></span></button>
                                             <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                            <!-- <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(data.id)"><span class="mdi mdi-delete text-danger"></span></button>     -->
                                         </td>
                                     </tr>
                                 </tbody> 
@@ -90,5 +90,5 @@
         </div>
     </div>
 </div>
-<confirm-modal #confirmDeleteModal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
 <confirm-modal #confirmGroupingModal (onClick)="submitAutoGrouping()" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<filter-modal (onFilter)="submitFilter($event)"></filter-modal>

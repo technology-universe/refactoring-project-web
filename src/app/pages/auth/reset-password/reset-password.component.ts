@@ -68,20 +68,16 @@ export class ResetPasswordComponent implements OnInit {
       secretCode: this.securedId,
       newPassword: this.authService.encryptedPassword(form.newPassword)
     }
-    try {
-      this.authService.resetPassword(this.resetData).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code === 0) {
-          this.toast.success(this.translate.instant('auth_reset-pass-success'));
-          this.routerService.navigate(['auth'], {queryParams: {}})
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.authService.resetPassword(this.resetData).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code === 0) {
+        this.toast.success(this.translate.instant('auth_reset-pass-success'));
+        this.routerService.navigate(['auth'], {queryParams: {}})
+      } else {
+        this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 }

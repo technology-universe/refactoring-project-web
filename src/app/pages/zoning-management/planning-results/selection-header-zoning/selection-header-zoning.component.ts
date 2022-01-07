@@ -66,6 +66,7 @@ export class SelectionHeaderZoningComponent implements OnInit {
   ngOnInit(): void {
     this.getStageList();
     this.initStatis();
+    this.getPlanningList("stageCode", "asc", "");
   }
 
   //#region main func
@@ -75,6 +76,11 @@ export class SelectionHeaderZoningComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listStage = result.data as StageModel[];
+          const stage = new StageModel;
+          stage.code = "";
+          stage.id = "";
+          stage.name = "Tất cả"
+          this.listStage.unshift(stage);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -127,6 +133,7 @@ export class SelectionHeaderZoningComponent implements OnInit {
   subscribeFromSelectionExtended(data: ObjClassEvent) {
     this.selectionLayer = data.objClass;
     this.refreshStage();
+    this.getPlanningList("stageCode", "asc", "");
   }
 
   onSelectStage($event) {
@@ -169,7 +176,6 @@ export class SelectionHeaderZoningComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let data = result.data;
-          console.log({data2: data});
           if (data.data) {
             let result = {
               layer: this.selectionLayer,
@@ -250,7 +256,7 @@ export class SelectionHeaderZoningComponent implements OnInit {
         if (result.code == 0) {
           this.listPlanning = result.data;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

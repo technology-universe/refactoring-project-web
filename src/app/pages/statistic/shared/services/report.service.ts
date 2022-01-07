@@ -409,8 +409,14 @@ export class ReportService {
             // let checkValue = this.CheckListCri(listCri);
             // url=url+checkValue;
         }
+        
         if (data.criteriaCode == 'ActType') {
             url = url + `&actTypeCodes=${code}`;
+            // let checkValue = this.CheckListCri(listCri);
+            // url=url+checkValue;
+        }
+        if (data.criteriaCode == 'CertType') {
+            url = url + `&certTypeCode=${code}`;
             // let checkValue = this.CheckListCri(listCri);
             // url=url+checkValue;
         }

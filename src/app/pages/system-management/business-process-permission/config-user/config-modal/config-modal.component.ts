@@ -89,42 +89,34 @@ export class ConfigModalComponent implements OnInit {
   }
 
   loadData(searchKey: string){
-    try {
-      this.userService.getListUsers(searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allUsers = result.data;
-          this.getUserBPPermission(this.selectedBaseStep.id);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.userService.getListUsers(searchKey).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.allUsers = result.data;
+        this.getUserBPPermission(this.selectedBaseStep.id);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   getUserBPPermission(baseStepId: string){
-    try {
-      this.userPermissionService.getUserPBPermissionByBaseStepId(baseStepId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.permUsers = [];
-          for (let item of result.data as UserBPPermissionModel[]){
-            this.permUsers.push(item.user)
-          }
-          this.showingUsers = Basic.diffArray(this.allUsers, this.permUsers);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.userPermissionService.getUserPBPermissionByBaseStepId(baseStepId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.permUsers = [];
+        for (let item of result.data as UserBPPermissionModel[]){
+          this.permUsers.push(item.user)
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        this.showingUsers = Basic.diffArray(this.allUsers, this.permUsers);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   onCheck(user: UsersModel, isChecked: boolean){

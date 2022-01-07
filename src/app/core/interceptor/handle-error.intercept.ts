@@ -45,6 +45,12 @@ export class ErrorInterceptor implements HttpInterceptor {
                             case 412:
                                 currentMsg = "Không thể kết nối đến máy chủ.";
                             break;
+                            case 413:
+                                currentMsg = "Yêu cầu lớn hơn mức mà máy chủ có thể xử lý.";
+                            break;
+                            case 415:
+                                currentMsg = "Định dạng không được hỗ trợ.";
+                            break;
                             case 500:
                                 currentMsg = "Lỗi máy chủ nội bộ. Vui lòng liên hệ Quản trị viên để khắc phục lỗi!";
                             break;

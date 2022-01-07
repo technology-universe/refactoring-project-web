@@ -47,28 +47,24 @@ export class ObjFieldListComponent implements OnInit {
 
   //#region  layer attributes - la
   la_getList(layerCode: string, layerSubCode: string, searchKey: string) {
-    try {
-      this.isShowLoading = true;
-      this.layerListService.getLayerFieldsWithSearch(layerCode, layerSubCode, searchKey).subscribe(rs => {
-        this.isShowLoading = false;
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.layerAttributes = result.data as LayerFieldsModel[];
-          this.layerAttributes = Basic.removeObjByField(this.layerAttributes, "code", "Id");//remove Id 
-          let sharingArr = [];
-          this.layerAttributes.map(e => {
-            if (e.allowShare == 1) sharingArr.push(e);
-          })
-          this.numberOfSharingAttrs = sharingArr.length;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.isShowLoading = true;
+    this.layerListService.getLayerFieldsWithSearch(layerCode, layerSubCode, searchKey).subscribe(rs => {
+      this.isShowLoading = false;
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.layerAttributes = result.data as LayerFieldsModel[];
+        this.layerAttributes = Basic.removeObjByField(this.layerAttributes, "code", "Id");//remove Id 
+        let sharingArr = [];
+        this.layerAttributes.map(e => {
+          if (e.allowShare == 1) sharingArr.push(e);
+        })
+        this.numberOfSharingAttrs = sharingArr.length;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   la_search($event){
@@ -104,28 +100,24 @@ export class ObjFieldListComponent implements OnInit {
   }
 
   la_changeAllowSharing(fields: LayerFieldsModel, isCheck: boolean, isAll: boolean, isLast: boolean){
-    try {
-      this.layerListService.updateSharingLayerField(fields.id, isCheck).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          if (!isAll) {
-            if (isCheck) this.toast.success(this.translate.instant("data_sharing-sharing_field_success"));
-            if (!isCheck) this.toast.success(this.translate.instant("data_sharing-disabled_sharing_field_success"));
-            this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode, this.la_searchKey);
-          } else {
-            if (isLast && isCheck) this.toast.success(this.translate.instant("data_sharing-sharing_all_fields_success"));
-            if (isLast && !isCheck) this.toast.success(this.translate.instant("data_sharing-disabled_sharing_all_fields_success"));
-            this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode, this.la_searchKey);
-          }
+    this.layerListService.updateSharingLayerField(fields.id, isCheck).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        if (!isAll) {
+          if (isCheck) this.toast.success(this.translate.instant("data_sharing-sharing_field_success"));
+          if (!isCheck) this.toast.success(this.translate.instant("data_sharing-disabled_sharing_field_success"));
+          this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode, this.la_searchKey);
         } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          if (isLast && isCheck) this.toast.success(this.translate.instant("data_sharing-sharing_all_fields_success"));
+          if (isLast && !isCheck) this.toast.success(this.translate.instant("data_sharing-disabled_sharing_all_fields_success"));
+          this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode, this.la_searchKey);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   openUpdateFieldName(id: string){

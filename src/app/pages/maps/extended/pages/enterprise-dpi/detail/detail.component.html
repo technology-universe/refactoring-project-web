@@ -21,7 +21,7 @@
                         <label class="group-label">{{"global-infor" | translate}} {{'extended-management-menu_enterprise_dpi' | translate}}</label>
                         <div class="group-content">
                             <div class="row" *ngFor="let item of currentObjFields">
-                                <ng-container *ngIf="isShowData(item.code)">
+                                <ng-container *ngIf="!isNotShowData(item.code)">
                                     <div class="col-3">
                                         <label class="title">{{item.name}}:</label>
                                     </div>

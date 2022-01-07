@@ -5,7 +5,6 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { BasicService } from '@core/services/basic/basic.service';
-import { Basic } from '@app/core/lib/basic';
 import { Location } from '@angular/common';
 import { TreeNode } from 'primeng/api';
 import { BPService } from '../../shared/services/bp.service';

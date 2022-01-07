@@ -8,11 +8,27 @@ import { CacheConst } from '@core/constant/AnyConstant';
 export class HeaderConfigInterceptor implements HttpInterceptor {
   intercept(httpRequest: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     const token = CacheAll.getCookie(CacheConst.USER_TOKEN);
-    return next.handle(httpRequest.clone({ setHeaders: { 
-        'Authorization': 'Bearer ' + token,
-        'Content-Type': 'application/json'
-      } 
-    }));
+    let clonedRequest;
+    /**
+     * But when the data of the body is an instance of FormData, we can assume that we are uploading an file.
+     * Therefore, we need to change the contentType to multipart/form-data.
+     */
+    if (httpRequest.body instanceof FormData) {
+      clonedRequest = httpRequest.clone({
+        setHeaders: {
+          'Authorization': 'Bearer ' + token,
+        }
+      });
+    } else {
+      clonedRequest = httpRequest.clone({
+        setHeaders: {
+          'Authorization': 'Bearer ' + token,
+          'Content-Type': 'application/json'
+        }
+      });
+    }
+
+    return next.handle(clonedRequest);
   }
 }
 

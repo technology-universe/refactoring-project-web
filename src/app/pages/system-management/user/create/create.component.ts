@@ -155,37 +155,32 @@ export class CreateComponent implements OnInit {
   }
 
   loadData(){
-    try {
-      this.userService.getUserDetail(this.userId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.userDetail = result.data;
-          console.log(this.userDetail)
-          this.actionFormGroup.setValue({
-            "username": "",
-            "password": "",
-            "firstName":this.userDetail.firstName ? this.userDetail.firstName : "",
-            "lastName":this.userDetail.lastName ? this.userDetail.lastName : "",
-            "phone":this.userDetail.phone ? this.userDetail.phone : "",
-            "secondPhone":this.userDetail.secondPhone ? this.userDetail.secondPhone : "",
-            "email":this.userDetail.email ? this.userDetail.email : "",
-            "avatarUrl":this.userDetail.avatarUrl ? this.userDetail.avatarUrl : "",
-            "address":this.userDetail.address ? this.userDetail.address : "",
-            "birthday":this.userDetail.birthday ? this.userDetail.birthday : "",
-            "gender":this.userDetail.gender ? this.userDetail.gender.code : "",
-            "role":this.userDetail.role ? this.userDetail.role.code : "",
-            "position":this.userDetail.position ? this.userDetail.position.code : "",
-            "department":this.userDetail.department ? this.userDetail.department.code : ""
-          });
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.userService.getUserDetail(this.userId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.userDetail = result.data;
+        this.actionFormGroup.setValue({
+          "username": "",
+          "password": "",
+          "firstName":this.userDetail.firstName ? this.userDetail.firstName : "",
+          "lastName":this.userDetail.lastName ? this.userDetail.lastName : "",
+          "phone":this.userDetail.phone ? this.userDetail.phone : "",
+          "secondPhone":this.userDetail.secondPhone ? this.userDetail.secondPhone : "",
+          "email":this.userDetail.email ? this.userDetail.email : "",
+          "avatarUrl":this.userDetail.avatarUrl ? this.userDetail.avatarUrl : "",
+          "address":this.userDetail.address ? this.userDetail.address : "",
+          "birthday":this.userDetail.birthday ? this.userDetail.birthday : "",
+          "gender":this.userDetail.gender ? this.userDetail.gender.code : "",
+          "role":this.userDetail.role ? this.userDetail.role.code : "",
+          "position":this.userDetail.position ? this.userDetail.position.code : "",
+          "department":this.userDetail.department ? this.userDetail.department.code : ""
+        });
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   back(){
@@ -257,88 +252,68 @@ export class CreateComponent implements OnInit {
 
   //get list data
   getListRoles(){
-    try {
-      this.userService.getListRoles().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listRoles = result.data as RoleModel[];
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.userService.getListRoles().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listRoles = result.data as RoleModel[];
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   getListPositions(){
-    try {
-      this.userService.getListPositions().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listPositions = result.data as RoleModel[];
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.userService.getListPositions().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listPositions = result.data as RoleModel[];
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   getListDepartments(){
-    try {
-      this.userService.getListDepartments().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listDepartments = result.data as RoleModel[];
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.userService.getListDepartments().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listDepartments = result.data as RoleModel[];
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   //create user
   createUser(data: CreateUserModel){
-    try {
-      this.userService.createUser(data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("user-create-success"));
-          this.routerService.navigate(['system-management/user'], {queryParams: {}});
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.userService.createUser(data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("user-create-success"));
+        this.routerService.navigate(['system-management/user'], {queryParams: {}});
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   //update user
   updateUser(id:string, data: UpdateUserModel){
-    try {
-      this.userService.updateUser(id, data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("user-edit-success"));
-          this.back();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.userService.updateUser(id, data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("user-edit-success"));
+        this.back();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   openChangeAvtModal(){
@@ -352,8 +327,8 @@ export class CreateComponent implements OnInit {
   submitChangeAvt($event){
     if ($event) {
       this.actionFormGroup.controls.avatarUrl.setValue($event);
+      this.changeAvtModal.close();
     }
-    this.changeAvtModal.close();
   }
 
   isSelectFutureDate(date: string){

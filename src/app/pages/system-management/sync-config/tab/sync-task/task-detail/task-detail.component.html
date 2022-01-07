@@ -80,6 +80,7 @@
                                     <span *ngIf="taskDetail.repeatType === 'MONTHLY'" class="badge badge-pill badge-bg-warning">{{taskDetail.repeatType}}</span>
                                     <span *ngIf="taskDetail.repeatType === 'WEEKLY'" class="badge badge-pill badge-bg-primary">{{taskDetail.repeatType}}</span>
                                     <span *ngIf="taskDetail.repeatType === 'DAILY'" class="badge badge-pill badge-bg-success">{{taskDetail.repeatType}}</span>
+                                    <span *ngIf="taskDetail.repeatType === 'PERIODIC'" class="badge badge-pill badge-bg-info">{{taskDetail.repeatType}}</span>
             
                                     <span *ngIf="!taskDetail.repeatType" class="not-found-content"><i>{{'global_no-infor'
                                             | translate}}</i></span>
@@ -102,9 +103,10 @@
                                 <p class="col-form-p col-lg-5 col-md-4 font-weight-bold">{{'sync-config-task-exec-time'
                                     | translate}}:</p>
                                 <div class="col-lg-7 col-md-8">
-                                    <span *ngIf="taskDetail.execTime">{{taskDetail.execTime}}</span>
-                                    <span *ngIf="!taskDetail.execTime" class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
+                                    <span *ngIf="taskDetail.execTime && taskDetail.repeatType != 'PERIODIC'">{{taskDetail.execTime}}</span>
+                                    <span *ngIf="!taskDetail.execTime && taskDetail.repeatType == 'PERIODIC'">{{'sync-config-task-periodic' | translate}} {{taskDetail.periodicMinute}} phút</span>
+
+                                    <span *ngIf="!taskDetail.execTime && taskDetail.repeatType != 'PERIODIC'" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
                                 </div>
                             </div>
                             

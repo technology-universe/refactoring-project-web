@@ -14,7 +14,7 @@ import { UserPermissionService } from '@core/services/permission/services/user-p
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import * as XLSX from 'xlsx';
 import { AuthService } from '@core/services/auth/auth.service';
-import { ExportResultModalComponent } from './export-result-modal/export-result-modal.component';
+import { ExportResultModalComponent } from '../../shared/components/export-result-modal/export-result-modal.component';
 
 @Component({
   selector: 'editor-widget',
@@ -70,23 +70,19 @@ export class EditorWidgetComponent implements OnInit {
   }
  
   loadData(){
-     try {
-      this.layerListService.getList("").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listLayers = result.data as LayerListModel[];
-          for (let layer of this.listLayers) {
-            if (!this.checkPermission(layer, this._permissionCreateType)) this.listLayers = Basic.removeObj(this.listLayers, layer);
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.layerListService.getList("").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listLayers = result.data as LayerListModel[];
+        for (let layer of this.listLayers) {
+          if (!this.checkPermission(layer, this._permissionCreateType)) this.listLayers = Basic.removeObj(this.listLayers, layer);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   subscribeDrawEnd(data){
@@ -155,6 +151,13 @@ export class EditorWidgetComponent implements OnInit {
     this.isAddingFeature = true;
     this.addingData = data.coord;
     this.distWard = data.distWard;
+  }
+
+  isValidDistWard(){
+    if (this.selectedLayer.shapeType === 'Point') {
+      if (!this.distWard.district || (this.distWard.district && !this.distWard.district.name)) return false; 
+    } 
+    return true;
   }
 
   submitAdd(){
@@ -322,23 +325,18 @@ export class EditorWidgetComponent implements OnInit {
 
   submitImportExcel(){
     this.isAddingDataByExcel = true;
-    try {
-      this.mapService.importFeatureByExcelToLayer(this.selectedLayer.code, this.selectedLayer.subCode, this.fileUpload).subscribe(rs => {
-        this.isAddingDataByExcel = false;
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this._resultModal.open(this.excelFileData, result.data);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.isAddingDataByExcel = false;
-        this.toast.error(error.message);
-      })
-    } catch (error) {
+    this.mapService.importFeatureByExcelToLayer(this.selectedLayer.code, this.selectedLayer.subCode, this.fileUpload).subscribe(rs => {
       this.isAddingDataByExcel = false;
-      this.toast.error(error.statusText);
-    }
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this._resultModal.open(this.excelFileData, result.data);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.isAddingDataByExcel = false;
+      this.toast.error(error.message);
+    })
   }
 
   downloadSampleFile(){

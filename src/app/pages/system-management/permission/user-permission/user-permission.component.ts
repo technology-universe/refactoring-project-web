@@ -66,20 +66,16 @@ export class UserPermissionComponent implements OnInit {
   }
 
   loadData(GP_id: string, searchKey: string){
-    try {
-      this.permService.UP_getListByGroupPermission(GP_id, searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.showingData = result.data  as UserPermissionModel[];
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.permService.UP_getListByGroupPermission(GP_id, searchKey).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.showingData = result.data  as UserPermissionModel[];
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   checkBox(data: UserPermissionModel){
@@ -126,25 +122,20 @@ export class UserPermissionComponent implements OnInit {
       this.actionModal.close();
       for (let user of $event.selectionUsers) {
         let data = {
-          ​​​permissionGroup: this.selectedGroupPermission,
+          permissionGroup: this.selectedGroupPermission,
           user: user
         } 
-        try {
-          this.permService.UP_create(data).subscribe(rs => {
-            let result = rs as ApiReturnModel;
-            if (result.code == 0) {
-              this.toast.success(this.translate.instant('permission-user_perm_create_success'));
-              this.loadData(this.groupPermissionId, this.searchKey)
-            } else {
-              if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-            }
-          }, error => {
-            if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-            else this.toast.error(error.statusText);
-          })
-        } catch (error) {
-          this.toast.error(error.statusText);
-        }
+        this.permService.UP_create(data).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.toast.success(this.translate.instant('permission-user_perm_create_success'));
+            this.loadData(this.groupPermissionId, this.searchKey)
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.message);
+        })
       }
     } else {
       this.toast.error(this.translate.instant('permission-user_perm_create_fail'));
@@ -181,23 +172,19 @@ export class UserPermissionComponent implements OnInit {
 
   onDelete($event){
     for (let userId of $event) {
-      try {
-        this.permService.UP_deleteUserFromGroupPermission(this.selectedGroupPermission.id, userId).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.toast.success(this.translate.instant('permission-user_perm_delete_success'));
-            this.loadData(this.groupPermissionId, this.searchKey);
-            this.selectedUser = [];
-          } else {
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error => {
-          if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-          else this.toast.error(error.statusText);
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
+      this.permService.UP_deleteUserFromGroupPermission(this.selectedGroupPermission.id, userId).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant('permission-user_perm_delete_success'));
+          this.loadData(this.groupPermissionId, this.searchKey);
+          this.selectedUser = [];
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
+      })
     }
   }
 }

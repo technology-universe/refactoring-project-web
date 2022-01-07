@@ -18,6 +18,7 @@ export class SyncTaskModel {
     createdAt: string
     syncJob: SyncJobModel
     syncStatus: SyncStatusModel
+    periodicMinute: string
 }
 
 export class SyncDataModel {
@@ -25,6 +26,7 @@ export class SyncDataModel {
     time: string;
     weekly_day: string;
     monthly_day: string;
+    periodicMinute: string;
 }
 
 export class SyncStatusModel {
