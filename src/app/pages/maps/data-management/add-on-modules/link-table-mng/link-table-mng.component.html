@@ -12,7 +12,7 @@
                 <searchbox [id]='"searchForLinkTableMng"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
             </form>
             <button class="btn btn-success" 
-                *ngIf="childData.code && childData.code == 'ChemicalOfEnt'" 
+                *ngIf="(childData.code && childData.code == 'ChemicalOfEnt') && showingData.length > 0" 
                 (click)="openDetailModal()">
                     <i class="mdi mdi-eye"></i> {{'global_detail' | translate}}
             </button>
