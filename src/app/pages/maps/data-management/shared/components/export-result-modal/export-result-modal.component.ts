@@ -1,6 +1,6 @@
 import { Component, Input, ViewChild, OnInit } from '@angular/core';
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { ImportExcelResultModel } from '../../../shared/models/map.model';
+import { ImportExcelResultModel } from '../../models/map.model';
 
 @Component({
   selector: 'export-result-modal',

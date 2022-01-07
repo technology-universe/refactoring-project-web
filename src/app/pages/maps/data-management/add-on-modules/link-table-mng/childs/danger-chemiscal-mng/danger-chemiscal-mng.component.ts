@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, OnInit, Input, ViewChild } from '@angular/core';
 import {NgbModal, ModalDismissReasons, NgbModalRef} from '@ng-bootstrap/ng-bootstrap';
 import { LayerFieldsModel, LayerListModel, ChildTableModel } from '@shared/models/layerlist.model';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
@@ -8,35 +8,24 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { PopupConfig } from '@reused/shared/config/popup.config';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@core/services/auth/auth.service';
-import { CreateComponent } from './create/create.component';
-import { MapModalComponent } from './map-modal/map-modal.component';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
-import { DangerChemiscalMngComponent } from './childs/danger-chemiscal-mng/danger-chemiscal-mng.component';
-import { ImportExcelComponent } from './import-excel/import-excel.component';
+import { CreateDcComponent } from './create-dc/create-dc.component';
 
 @Component({
-  selector: 'link-table-mng',
-  templateUrl: './link-table-mng.component.html',
-  styleUrls: ['./link-table-mng.component.scss']
+  selector: 'danger-chemiscal-mng-modal',
+  templateUrl: './danger-chemiscal-mng.component.html',
+  styleUrls: ['./danger-chemiscal-mng.component.scss']
 })
-export class LinkTableMngComponent implements OnInit {
+export class DangerChemiscalMngComponent implements OnInit {
 
-  // @Output() onClick = new EventEmitter<string>();
-  // @Input() type:string;
-  // @Input() title:string;
-  // @Input() content:string;
   @Input() centerPage:boolean;
   @Input() size: string;
-  @ViewChild('linkTableMngModal') modal: any;
-  @ViewChild(CreateComponent) _actionModal: CreateComponent;
-  @ViewChild(MapModalComponent) _mapModal: MapModalComponent;
+  @ViewChild('dangerChemiscalMngModal') modal: any;
+  @ViewChild(CreateDcComponent) _actionModal: CreateDcComponent;
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
-  @ViewChild(DangerChemiscalMngComponent) _dangerChemicalMngModal: DangerChemiscalMngComponent;
-  @ViewChild(ImportExcelComponent) _importExcelModal: ImportExcelComponent;
   title: string = "global_delete_title";
   subTitle: string = "global_delete_subtitle";
   modalType: string = "delete";
@@ -48,12 +37,13 @@ export class LinkTableMngComponent implements OnInit {
   confirmData: any;
 
   parentData: any;
-  usedCode: string = "";
-
   childData: ChildTableModel = new ChildTableModel;
   childLayer: LayerListModel = new LayerListModel;
   childFields: LayerFieldsModel[] = [];
-  notShowingFields: string[] = ["code", "businesscode", "id", "createdat", "updatedat", "statusupdat", "shape"];
+  notShowingFields: string[] = ["id", "createdat", "updatedat", "statusupdat", "shape", "district", "ward"];
+  
+  dangerChemicalCode: string = "ChemicalDanger";
+  tradeCode: string = "";
 
   parentLayer: LayerListModel = new LayerListModel;
   showingData: any = [];
@@ -62,7 +52,6 @@ export class LinkTableMngComponent implements OnInit {
   searchKey: string = "";
 
   isShowLoading: boolean = false;
-  isShowMap: boolean = false;
 
   _permissionCreateType: PermissionType = PermissionType.create;
   _permissionUpdateType: PermissionType = PermissionType.update;
@@ -80,13 +69,14 @@ export class LinkTableMngComponent implements OnInit {
     return this.userPermService.checkPermission(objClass, type)
   }
 
-  open(data: ChildTableModel, parentData: any, parentLayer: LayerListModel) {
+  open(tradeCode: string, data: ChildTableModel, parentData: any, parentLayer: LayerListModel) {
     this.childData = new ChildTableModel;
     this.childLayer = new LayerListModel;
     this.childFields = [];
     this.parentData = null;
-    this.showingData = [];
+    this.tradeCode = "";
     this.searchKey = "";
+    this.showingData = [];
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title', 
       centered: this.centerPage,
@@ -100,11 +90,10 @@ export class LinkTableMngComponent implements OnInit {
     this.parentData = parentData;
     this.parentLayer = parentLayer;
     this.childData = data;
-    if (this.parentData.businessCode) this.usedCode = this.parentData.businessCode;
-    else this.usedCode = this.parentData.code;
-    this.loadData(this.childData.code, this.parentData.code, this.searchKey);
-    this.getCurrentObjClass(this.childData.code, this.childData.subCode);
-    this.getLayerFields(this.childData.code, this.childData.subCode);
+    this.tradeCode = tradeCode;
+    this.loadData(this.tradeCode, this.searchKey);
+    this.getLayerFields(this.dangerChemicalCode, "");
+    this.getCurrentObjClass(this.dangerChemicalCode, "");
   }
 
   private getDismissReason(reason: any): string {
@@ -127,7 +116,6 @@ export class LinkTableMngComponent implements OnInit {
       if (result.code == 0) {
         this.childFields = result.data as LayerFieldsModel[];
         for (let field of this.childFields){
-          if (field.code.toLowerCase() === "shape") this.isShowMap = true;
           if (this.notShowingFields.includes(field.code.toLowerCase())) this.childFields = Basic.removeObj(this.childFields, field);
         }
       } else {
@@ -157,14 +145,15 @@ export class LinkTableMngComponent implements OnInit {
     })
   }
 
-  loadData(childCode, parentCode, searchKey) {
+  loadData(tradeCode: string, searchKey: string) {
     this.isShowLoading = true;
-    if (this.parentLayer.subCode) childCode = childCode + "/" + this.parentLayer.subCode;
-    this.mapService.getLinkTableByCode(childCode, parentCode, searchKey).subscribe(rs => {
+    this.mapService.getLinkTableByCode(this.dangerChemicalCode, tradeCode, searchKey).subscribe(rs => {
       let result = rs as ApiReturnModel;
       this.isShowLoading = false;
       if (result.code == 0) {
-        this.showingData = result.data;          
+        this.showingData = result.data;
+      } else if (result.code == 4) {
+        this.showingData = [];
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -195,6 +184,7 @@ export class LinkTableMngComponent implements OnInit {
       } 
       if (objField.dataType === "Date") returnVal = Basic.formatDate(returnData);
       if (objField.dataType === "DateTime") returnVal = Basic.formatDateTime(returnData);
+
       if (returnVal) return returnVal;
       else return null;  
     } else {
@@ -205,15 +195,15 @@ export class LinkTableMngComponent implements OnInit {
   search($event){
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData(this.childData.code, this.parentData.code, this.searchKey);
+    this.loadData(this.tradeCode, this.searchKey);
   }
 
   create() {
-    this._actionModal.open(this.childData, "create", null, this.parentData.code, this.parentData.businessCode, this.parentLayer);
+    this._actionModal.open(this.tradeCode, "create", null);
   }
 
   update(data){
-    this._actionModal.open(this.childData, "update", data, this.parentData.code,  this.parentData.businessCode, this.parentLayer);
+    this._actionModal.open(this.tradeCode, "update", data);
   }
 
   delete(data){
@@ -221,19 +211,17 @@ export class LinkTableMngComponent implements OnInit {
   }
 
   onActionSuccess(){
-    this.loadData(this.childData.code, this.parentData.code, this.searchKey);
+    this.loadData(this.tradeCode, this.searchKey);
   }
 
   deleteData($event){
     let id = $event;
-    let code = this.childData.code;
-    if (this.parentLayer.subCode) code = code + "/" + this.parentLayer.subCode;
-    this.mapService.deleteFeatureFromLayer(code, this.childData.subCode, id).subscribe(rs => {
+    this.mapService.deleteFeatureFromLayer(this.dangerChemicalCode, "", id).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("global_delete_success"));
-        this.loadData(this.childData.code, this.parentData.code, this.searchKey);
         this._deleteModal.close();
+        this.loadData(this.tradeCode, this.searchKey);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -242,19 +230,4 @@ export class LinkTableMngComponent implements OnInit {
     })
   }
 
-  viewMap(data){
-    this._mapModal.open(data.shape, this.childData, data);
-  }
-
-  viewDangerChemicalMng(data){
-    let tradeCode = data.tradeCode;
-    if (tradeCode) this._dangerChemicalMngModal.open(tradeCode, this.childData, this.parentData, this.parentLayer);
-    else this.toast.error(this.translate.instant("extended-management-danger_chemical-error"));
-  }
-
-  //#region Import Excel only for Chemical Detail 
-  openImportExcelModal(){
-    this._importExcelModal.open(this.childData, this.parentLayer);
-  }
-  //#endregion
 }

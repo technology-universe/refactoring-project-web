@@ -14,7 +14,7 @@ import { UserPermissionService } from '@core/services/permission/services/user-p
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import * as XLSX from 'xlsx';
 import { AuthService } from '@core/services/auth/auth.service';
-import { ExportResultModalComponent } from './export-result-modal/export-result-modal.component';
+import { ExportResultModalComponent } from '../../shared/components/export-result-modal/export-result-modal.component';
 
 @Component({
   selector: 'editor-widget',

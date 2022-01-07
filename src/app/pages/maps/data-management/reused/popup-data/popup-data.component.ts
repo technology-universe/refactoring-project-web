@@ -5,7 +5,7 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PopupExtendComponent } from './popup-extend/popup-extend.component';
-import { LayerFieldsModel, LayerEditorModel, LayerListModel, PopupDataModel, ChildTableModel } from '@shared/models/layerlist.model';
+import { LayerFieldsModel, LayerListModel, PopupDataModel, ChildTableModel } from '@shared/models/layerlist.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { PopupConfig } from '@reused/shared/config/popup.config';
@@ -14,7 +14,7 @@ import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
-import { LinkTableMngComponent } from './link-table-mng/link-table-mng.component';
+import { LinkTableMngComponent } from '../../add-on-modules/link-table-mng/link-table-mng.component';
 
 @Component({
   selector: 'popup-data',

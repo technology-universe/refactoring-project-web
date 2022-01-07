@@ -12,6 +12,11 @@
                 <searchbox [id]='"searchForLinkTableMng"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
             </form>
             <button class="btn btn-success" 
+                *ngIf="childData.code && childData.code == 'ChemicalOfEnt'" 
+                (click)="openImportExcelModal()">
+                    <i class="mdi mdi-eye"></i> {{'global_detail' | translate}}
+            </button>
+            <button class="btn btn-warning" 
                 *ngIf="checkPermission(parentLayer, _permissionCreateType) && (childData.code && childData.code == 'ChemicalOfEnt')" 
                 (click)="openImportExcelModal()">
                     <i class="mdi mdi-microsoft-excel"></i> {{"editor-widget-add_by_excel" | translate}}
