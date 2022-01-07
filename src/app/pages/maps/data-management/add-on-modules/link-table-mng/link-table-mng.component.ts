@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, ViewChild } from '@angular/core';
-import  {NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { LayerFieldsModel, LayerListModel, ChildTableModel } from '@shared/models/layerlist.model';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { MapService } from '@core/map/services/map.service';

@@ -387,6 +387,14 @@ export class PopupEditorComponent implements OnInit {
         }
       }.bind(this));
     }
+    for (const [key, value] of Object.entries(this._detailInforData)) { 
+      Object.keys(this.enterpriseDpiData).map(function(keyObj, index) {
+        if (key.toLowerCase() === keyObj.toLowerCase() && typeof this.enterpriseDpiData[keyObj] === "string") value.value = this.enterpriseDpiData[keyObj];
+        if (key.toLowerCase() === keyObj.toLowerCase() && typeof this.enterpriseDpiData[keyObj] === "object") {
+          if (this.enterpriseDpiData[keyObj].code) value.value = this.enterpriseDpiData[keyObj].code;
+        }
+      }.bind(this));
+    }
     this.toast.success(this.translate.instant("popup-editor-sync_enterprise_DPI_success"));
   }
 
