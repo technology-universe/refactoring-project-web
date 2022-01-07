@@ -1066,6 +1066,7 @@
     "popup-info-modal-delete_success": "Xóa dữ liệu thành công",
     "popup-info-link_map-placeholder": "Chọn điểm bất kỳ trên bản đồ để thay đổi tọa độ",
     "popup-info-link_map_input-placeholder": "Chọn trên bản đồ để lấy tọa độ",
+    "popup-info-link_chemical_danger": "Thông tin hóa chất thành phần",
 
     "popup-editor-create_title": "Thêm mới dữ liệu",
     "popup-editor-update_title": "Cập nhật dữ liệu",

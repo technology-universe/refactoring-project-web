@@ -13,7 +13,7 @@
             </form>
             <button class="btn btn-success" 
                 *ngIf="childData.code && childData.code == 'ChemicalOfEnt'" 
-                (click)="openImportExcelModal()">
+                (click)="openDetailModal()">
                     <i class="mdi mdi-eye"></i> {{'global_detail' | translate}}
             </button>
             <button class="btn btn-warning" 
@@ -67,5 +67,6 @@
   <action-link-table (onActionSuccess)="onActionSuccess()"></action-link-table>
   <confirm-modal (onClick)="deleteData($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
   <map-modal></map-modal>
+  <detail-modal></detail-modal>
   <danger-chemiscal-mng-modal></danger-chemiscal-mng-modal>
   <import-excel-modal *ngIf="childData.code && childData.code == 'ChemicalOfEnt'" (onActionSuccess)="onActionSuccess()"></import-excel-modal>

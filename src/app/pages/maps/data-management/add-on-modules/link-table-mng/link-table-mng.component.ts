@@ -1,5 +1,5 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
-import {NgbModal, ModalDismissReasons, NgbModalRef} from '@ng-bootstrap/ng-bootstrap';
+import { Component, OnInit, Input, ViewChild } from '@angular/core';
+import  {NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { LayerFieldsModel, LayerListModel, ChildTableModel } from '@shared/models/layerlist.model';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { MapService } from '@core/map/services/map.service';
@@ -8,7 +8,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { PopupConfig } from '@reused/shared/config/popup.config';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@core/services/auth/auth.service';
 import { CreateComponent } from './create/create.component';
@@ -17,6 +16,7 @@ import { UserPermissionService } from '@core/services/permission/services/user-p
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { DangerChemiscalMngComponent } from './childs/danger-chemiscal-mng/danger-chemiscal-mng.component';
 import { ImportExcelComponent } from './tools/import-excel/import-excel.component';
+import { DetailModalComponent } from './tools/detail-modal/detail-modal.component';
 
 @Component({
   selector: 'link-table-mng',
@@ -34,9 +34,10 @@ export class LinkTableMngComponent implements OnInit {
   @ViewChild('linkTableMngModal') modal: any;
   @ViewChild(CreateComponent) _actionModal: CreateComponent;
   @ViewChild(MapModalComponent) _mapModal: MapModalComponent;
-  @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
   @ViewChild(DangerChemiscalMngComponent) _dangerChemicalMngModal: DangerChemiscalMngComponent;
   @ViewChild(ImportExcelComponent) _importExcelModal: ImportExcelComponent;
+  @ViewChild(DetailModalComponent) _detailModal: DetailModalComponent;
+  @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
   title: string = "global_delete_title";
   subTitle: string = "global_delete_subtitle";
   modalType: string = "delete";
@@ -164,7 +165,7 @@ export class LinkTableMngComponent implements OnInit {
       let result = rs as ApiReturnModel;
       this.isShowLoading = false;
       if (result.code == 0) {
-        this.showingData = result.data;          
+        this.showingData = result.data;
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -256,8 +257,9 @@ export class LinkTableMngComponent implements OnInit {
   openImportExcelModal(){
     this._importExcelModal.open(this.childData, this.parentLayer);
   }
-  openDetailModal(){
 
+  openDetailModal(){
+    this._detailModal.open(this.childData, this.parentData)
   }
   //#endregion
 }
