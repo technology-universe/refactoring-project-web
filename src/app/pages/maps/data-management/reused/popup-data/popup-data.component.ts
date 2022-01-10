@@ -5,7 +5,7 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PopupExtendComponent } from './popup-extend/popup-extend.component';
-import { LayerFieldsModel, LayerEditorModel, LayerListModel, PopupDataModel, ChildTableModel } from '@shared/models/layerlist.model';
+import { LayerFieldsModel, LayerListModel, PopupDataModel, ChildTableModel } from '@shared/models/layerlist.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { PopupConfig } from '@reused/shared/config/popup.config';
@@ -14,7 +14,7 @@ import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
-import { LinkTableMngComponent } from './link-table-mng/link-table-mng.component';
+import { LinkTableMngComponent } from '../../add-on-modules/link-table-mng/link-table-mng.component';
 
 @Component({
   selector: 'popup-data',
@@ -98,20 +98,16 @@ export class PopupDataComponent implements OnInit {
   }
   //#region getLayer and check perm
   loadData(){
-    try {
-      this.layerListService.getList("").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listLayers = result.data as LayerListModel[];
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.layerListService.getList("").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listLayers = result.data as LayerListModel[];
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   getCurrentLayerForPopup(code: string, subCode: string){
@@ -211,21 +207,17 @@ export class PopupDataComponent implements OnInit {
 
   //#region Format to show data
   getLayerFields(layerCode, layerSubCode){
-    try {
-      this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this._currentLayerFields = result.data as LayerFieldsModel[];
-          this.checkNotSharingFields(this._currentLayerFields);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this._currentLayerFields = result.data as LayerFieldsModel[];
+        this.checkNotSharingFields(this._currentLayerFields);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   checkNotSharingFields(layerFields: LayerFieldsModel[]) {
@@ -357,28 +349,24 @@ export class PopupDataComponent implements OnInit {
   }
 
   deleteFeature($event){
-    try {
-      this.mapService.deleteFeatureFromLayer(this._layerCode, this._layerSubCode, $event.id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("popup-info-modal-delete_success"));
-          // remove modal and popup
-          this.deleteModal.close();
-          this.close();
-          // publish add success to Main Component
-          this.onDeleteFeature.emit({
-            code: this._layerCode,
-            subCode: this._layerSubCode
-          })
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }    
+    this.mapService.deleteFeatureFromLayer(this._layerCode, this._layerSubCode, $event.id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("popup-info-modal-delete_success"));
+        // remove modal and popup
+        this.deleteModal.close();
+        this.close();
+        // publish add success to Main Component
+        this.onDeleteFeature.emit({
+          code: this._layerCode,
+          subCode: this._layerSubCode
+        })
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })   
   }
 
   updateFeature(){
@@ -391,35 +379,30 @@ export class PopupDataComponent implements OnInit {
   }
 
   downloadExcel(){
-    // try {
-    //   this.mapService.downloadFeatureFromLayer(this._layerCode, this._layerSubCode, "").subscribe(rs => {
-    //     let fileName = "downloadfile.xlsx"
-    //         var newBlob = new Blob([rs], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64" });
-            
-    //         if (window.navigator && window.navigator.msSaveOrOpenBlob) {
-    //             window.navigator.msSaveOrOpenBlob(newBlob, fileName);
-    //             return;
-    //         }
-            
-    //         const data = window.URL.createObjectURL(newBlob);
-            
-    //         var link = document.createElement('a');
-    //         link.href = data;
-    //         link.download = fileName;
+    // this.mapService.downloadFeatureFromLayer(this._layerCode, this._layerSubCode, "").subscribe(rs => {
+    //   let fileName = "downloadfile.xlsx"
+    //       var newBlob = new Blob([rs], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64" });
+          
+    //       if (window.navigator && window.navigator.msSaveOrOpenBlob) {
+    //           window.navigator.msSaveOrOpenBlob(newBlob, fileName);
+    //           return;
+    //       }
+          
+    //       const data = window.URL.createObjectURL(newBlob);
+          
+    //       var link = document.createElement('a');
+    //       link.href = data;
+    //       link.download = fileName;
 
-    //         link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
-            
-    //         setTimeout(function () {
-    //             window.URL.revokeObjectURL(data);
-    //             link.remove();
-    //         }, 100);
-    //   }, error => {
-    //     if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-    //     else this.toast.error(error.statusText);
-    //   })
-    // } catch (error) {
-    //   this.toast.error(error.statusText);
-    // }  
+    //       link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+          
+    //       setTimeout(function () {
+    //           window.URL.revokeObjectURL(data);
+    //           link.remove();
+    //       }, 100);
+    // }, error => {
+    //    this.toast.error(error.message);
+    // }) 
   }
   //#endregion
 

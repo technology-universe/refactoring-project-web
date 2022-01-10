@@ -7,7 +7,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { BasicService } from '@core/services/basic/basic.service';
 import { MainService } from '@core/services/main/main.service';
 import { InspectionPlanModel } from '../../shared/models/plan.model';
-import { ObjectFieldModel } from '@app/shared/models/main.model';
+import { ObjectFieldModel, BaseEntModel } from '@app/shared/models/main.model';
 import { Basic } from '@core/lib/basic';
 import { PlanService } from '../../shared/services/plan.service';
 
@@ -23,6 +23,9 @@ export class DetailComponent implements OnInit {
   objFields: ObjectFieldModel[] = [];
   dataId: string = "";
   showingData: InspectionPlanModel = new InspectionPlanModel;
+  notShowingFields: string[] = ["Id", "Targets", "FinishTargets"];
+  targets: BaseEntModel[] = [];
+  finishTargets: string[] = [];
 
   isShowLoading: boolean = false;
 
@@ -38,41 +41,31 @@ export class DetailComponent implements OnInit {
     }
   
     loadData(id: string) {
-      try {
-        this.planService.readInspectionPlan(id).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.showingData = result.data;
-            this.loadObjFields();
-          } else {
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error => {
-          if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-          else this.toast.error(error.statusText);
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
+      this.planService.readInspectionPlan(id).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.showingData = result.data;
+          this.loadObjFields();
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.message);
+      })
     }
   
     loadObjFields(){
-      try {
-        this.mainService.getListObjFields(this.code, this.subCode, "").subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.objFields = result.data;
-            this.setValue();
-          } else {
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error => {
-          if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-          else this.toast.error(error.statusText);
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
+      this.mainService.getListObjFields(this.code, this.subCode, "").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.objFields = result.data;
+          this.setValue();
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.message);
+      })
     }
 
     setValue(){
@@ -81,6 +74,10 @@ export class DetailComponent implements OnInit {
           if (item.code.toLowerCase() === key.toLowerCase()) item.value = value;
         }
       }
+      this.targets = this.showingData["targets"] ? this.showingData["targets"] : [];
+      this.finishTargets = this.showingData["finishTargets"] ? this.showingData["finishTargets"] : [];
+      console.log(this.targets)
+      console.log(this.finishTargets)
     }
   
     renderTableNameByCode(code: string) {
@@ -101,6 +98,11 @@ export class DetailComponent implements OnInit {
 
     formatDateTime(date: string) {
       return Basic.formatDateTime(date);
+    }
+
+    isFinishInsp(businessCode: string){
+      if (this.finishTargets.includes(businessCode)) return true;
+      else return false;
     }
 
 }

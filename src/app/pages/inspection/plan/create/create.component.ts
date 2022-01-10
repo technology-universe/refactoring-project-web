@@ -11,6 +11,7 @@ import { MainService } from '@core/services/main/main.service';
 import { InspectionPlanModel } from '../../shared/models/plan.model';
 import { PlanService } from '../../shared/services/plan.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
+import { AutoFormRegex } from '@core/lib/auto-form-regex';
 
 @Component({
   selector: 'app-create',
@@ -55,45 +56,37 @@ export class CreateComponent implements OnInit {
   }
 
   loadObjFields(){
-    try {
-      this.mainService.getListObjFields(this.code, this.subCode, "").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.objFields = result.data;
-          if (this.isCreatePage) {
-            this.showingData = new InspectionPlanModel;
-            this.filterNotInputFields();
-          }
-          else {
-            this.loadData(this.dataId);
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.mainService.getListObjFields(this.code, this.subCode, "").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.objFields = result.data;
+        if (this.isCreatePage) {
+          this.showingData = new InspectionPlanModel;
+          this.filterNotInputFields();
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        else {
+          this.loadData(this.dataId);
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   loadData(id: string) {
-    try {
-      this.planService.readInspectionPlan(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.showingData = result.data;
-          this.filterNotInputFields();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.planService.readInspectionPlan(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.showingData = result.data;
+        this.filterNotInputFields();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   
   back(){
@@ -124,45 +117,57 @@ export class CreateComponent implements OnInit {
 
   //#region submit data
   submit(){
-    let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-    if (this.isCreatePage) this.create(data);
-    else this.update(this.dataId, data);
+    let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
+    if (requirementData.isValid) { 
+      let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+      //reformat data to use BusinessCode instead Code
+      if (data["Targets"] && data["Targets"].length > 0) {
+        for (let target of data["Targets"]) {
+          let businessCode = target["code"];
+          delete  target["code"]; 
+          target["BusinessCode"] = businessCode;
+        }
+      }
+      if (this.isCreatePage) this.create(data);
+      else this.update(this.dataId, data);
+    } else {
+      let fields = requirementData.invalidFields.join(", ");
+      this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
+    }
   }
 
   create(data){
-    try {
-      this.planService.createInspectionPlan(data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("inspection-plan-create_success"));
-          this.back();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.planService.createInspectionPlan(data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("inspection-plan-create_success"));
+        this.back();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   update(id: string, data){
-    try {
-      this.planService.updateInspectionPlan(id, data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("inspection-plan-update_success"));
-          this.back();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.planService.updateInspectionPlan(id, data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("inspection-plan-update_success"));
+        this.back();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+  //#endregion
+
+  //#region Validate Input
+  validate(type: string, value, maxSize: number, minSize: number, maxValue: string, minValue: string) {
+    return AutoFormRegex.AutoValidate(type, value, maxSize, minSize, maxValue, minValue);
   }
   //#endregion
 }

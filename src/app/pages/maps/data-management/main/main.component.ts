@@ -138,77 +138,46 @@ export class MainComponent implements AfterViewInit {
   }
 
   getTokenAndAddLayers(){
-    try {
-      this.mapService.loginToGetToken().subscribe(rs => {
-        let result = rs as any;
-        let token = result.accessToken;
-        if (token) {
-          this._qhpksddBasemapImage = this.mapService.initQHPKSDDBasemapImage(token);
-          this._qhpksddBasemapImage.visible = false;
-        }
-        else this.toast.error(this.translate.instant("map-zoning_token_error"));
-        this.addAllLayersToMap();
-      }, error => {
-        this.toast.error(this.translate.instant("map-zoning_token_error"));
-        this.addAllLayersToMap();
-      })
-    } catch (error) {
+    this.mapService.loginToGetToken().subscribe(rs => {
+      let result = rs as any;
+      let token = result.accessToken;
+      if (token) {
+        this._qhpksddBasemapImage = this.mapService.initQHPKSDDBasemapImage(token);
+        this._qhpksddBasemapImage.visible = false;
+      }
+      else this.toast.error(this.translate.instant("map-zoning_token_error"));
       this.addAllLayersToMap();
-      this.toast.error(error.statusText);
-    }
+    }, error => {
+      this.toast.error(this.translate.instant("map-zoning_token_error"));
+      this.addAllLayersToMap();
+    })
   }
 
   addAllLayersToMap(){
     this._wardBasemapImage = this.mapService.initWardBasemapImage();
     this._districtBasemapImage = this.mapService.initDistrictBasemapImage();
-    try {
-      this.layerListService.getList("").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listLayers = result.data as LayerListModel[];
-          for (let item of this.listLayers){
-            if (item.layerUrl) {
-              let layer = this.mapService.initFeatureLayer(item.layerUrl);    
-              layer.visible = false;
-              this.listFeatureLayers.push({
-                data: item,
-                layer: layer
-              });
-              this.listMapServerId.push(this.returnMapServerId(item.layerUrl));
-            }
+    this.layerListService.getList("").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listLayers = result.data as LayerListModel[];
+        for (let item of this.listLayers){
+          if (item.layerUrl) {
+            let layer = this.mapService.initFeatureLayer(item.layerUrl);    
+            layer.visible = false;
+            this.listFeatureLayers.push({
+              data: item,
+              layer: layer
+            });
+            this.listMapServerId.push(this.returnMapServerId(item.layerUrl));
           }
-          this.mapImageLayers = this.mapService.initAllImageLayers(this.listMapServerId);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-
-  getClickData(e){
-    try {
-      this.mapService.getDataOnMapClick(e.Id, this.listVisibleObjClasses).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let data = result.data as ClickResultModel;
-          if (data.data) {
-            this.clickData = data.data;
-            this.clickLayerName = data.objClass.name;
-            this.openPopupDataAndHighlight(this.clickLayerName, data.objClass.code, data.objClass.subCode, this.clickData)
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        this.mapImageLayers = this.mapService.initAllImageLayers(this.listMapServerId);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   closeOtherWidgets(openWidget: string) {
@@ -300,25 +269,21 @@ export class MainComponent implements AfterViewInit {
   }
 
   getFeatureDataOfLayer(featureId: string, layer: LayerListModel){
-    try {
-      this.mapService.getFeatureOfLayerById(featureId, layer.code, layer.subCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let data = result.data as ClickResultModel;
-          if (data) {
-            this.clickData = data;
-            this.clickLayerName = layer.name;
-            this.openPopupDataAndHighlight(this.clickLayerName, layer.code, layer.subCode, this.clickData)
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.mapService.getFeatureOfLayerById(featureId, layer.code, layer.subCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let data = result.data as ClickResultModel;
+        if (data) {
+          this.clickData = data;
+          this.clickLayerName = layer.name;
+          this.openPopupDataAndHighlight(this.clickLayerName, layer.code, layer.subCode, this.clickData)
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   //#endregion
 
@@ -439,7 +404,6 @@ export class MainComponent implements AfterViewInit {
     this.getFeatureDataOfLayer(data.id.value, layer);
     if (data.shape) {
       let shape = data.shape.value as ShapeModel;
-      // this.getClickData({Id: $event.id.value})
       if (shape.type === "Point"){
         this.mapService.zoomToPoint(shape, 17);
       } else if (shape.type === "Polygon") {
@@ -577,52 +541,43 @@ export class MainComponent implements AfterViewInit {
       }
     }
 
-    try {
-      this.mapService.addFeatureToLayer(this.selectedLayerToEditor.code, this.selectedLayerToEditor.subCode, obj).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("editor-widget-create_success") + this.selectedLayerToEditor.name);
-          // publish add success to Editor Widget
-          this.publishAddingSuccess(); 
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(this.translate.instant("global_system_error"));
-    }
+    this.mapService.addFeatureToLayer(this.selectedLayerToEditor.code, this.selectedLayerToEditor.subCode, obj).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("editor-widget-create_success") + this.selectedLayerToEditor.name);
+        // publish add success to Editor Widget
+        this.publishAddingSuccess(); 
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   updateFeature(layer: LayerListModel, featureId: string, data: object){
     let obj = this.dataProcessingForActionObj(data) as any;
-    console.log(obj)
-    try {
-      this.mapService.updateFeatureToLayer(layer.code, layer.subCode, featureId, obj).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          // this.mapService.removeDragGraphic();
-          this.isUpdatingFeature = false;
-          this.toast.success(this.translate.instant("editor-widget-update_success") + this.selectedLayerToUpdate.name);
-          //refresh popup and load layer
-          if (obj.shape){
-            this.mapImageLayers.refresh();
-            this.getFeatureDataOfLayer(featureId, layer);
-          } else {
-            this.mapImageLayers.refresh();
-            this.getFeatureDataOfLayer(featureId, layer);
-            this._popupEditor.closeAndRemoveGraphic();
-          }
+    this.mapService.updateFeatureToLayer(layer.code, layer.subCode, featureId, obj).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        // this.mapService.removeDragGraphic();
+        this.isUpdatingFeature = false;
+        this.toast.success(this.translate.instant("editor-widget-update_success") + this.selectedLayerToUpdate.name);
+        //refresh popup and load layer
+        if (obj.shape){
+          this.mapImageLayers.refresh();
+          this.getFeatureDataOfLayer(featureId, layer);
         } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          this.mapImageLayers.refresh();
+          this.getFeatureDataOfLayer(featureId, layer);
+          this._popupEditor.closeAndRemoveGraphic();
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(this.translate.instant("global_system_error"));
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   dataProcessingForActionObj(data){

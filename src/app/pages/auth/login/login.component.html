@@ -10,7 +10,7 @@
                 <div class="form-group">
                     <div class="app-search nav-profile-text">
                         <div class="position-relative">
-                            <input type="text" class="form-control form-control-lg border-solid" formControlName="Username" placeholder="{{'auth_username_placeholder' | translate}}">
+                            <input type="text" [autofocus] class="form-control form-control-lg border-solid" formControlName="Username" placeholder="{{'auth_username_placeholder' | translate}}">
                             <span class="mdi mdi-account-outline"></span>
                         </div>
                     </div>
@@ -41,7 +41,7 @@
                     <a routerLink="/auth/forget-password" class="auth-link text-black">{{'auth_forget-password' | translate}}</a>
                 </div>
                 <div class="text-center mt-4 font-weight-light">
-                    <p style="font-size: .9rem; color: #aaa; word-wrap: break-word;">{{'auth_not-have-account' | translate}}<br> {{'auth_contact-admin' | translate}}</p>
+                    <p style="font-size: .9rem; color: #aaa; word-wrap: break-word;" class="mb-0">{{'auth_not-have-account' | translate}}<br> {{'auth_contact-admin' | translate}}</p>
                 </div>
                 <div class="text-center mt-4 font-weight-light">
                     <div *ngIf="isShowLoading" class="spinner-border text-primary"></div>

@@ -96,20 +96,16 @@ export class PopupEditorComponent implements OnInit {
   //#region Main Fn
 
   getListObjClasses(){
-    try {
-      this.layerListService.getList("").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listLayers = result.data as LayerListModel[];
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.layerListService.getList("").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listLayers = result.data as LayerListModel[];
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   getSelectedLayerToEdit(code: string, subCode: string) :LayerListModel {
@@ -285,22 +281,18 @@ export class PopupEditorComponent implements OnInit {
 
   //#region Generate Input
   getLayerFields(layerCode, layerSubCode){
-    try {
-      this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.layerFields = result.data as LayerFieldsModel[];
-          this.filterNotInputFields();
-          this.appliedFields = this.renderAppliedFields(this.layerFields);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.layerFields = result.data as LayerFieldsModel[];
+        this.filterNotInputFields();
+        this.appliedFields = this.renderAppliedFields(this.layerFields);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   checkConstraintFieldByAnother(parent: string, condition: string) :boolean{
@@ -365,22 +357,18 @@ export class PopupEditorComponent implements OnInit {
   }
 
   getEnterpriseDpi(code: string){
-    try {
-      this.mapService.getEnterpriseDpiByCode(code).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.enterpriseDpiData = result.data as EnterpriseDpiModel;
-          if (this.enterpriseDpiData.id) this.syncData();
-          else this.toast.error(this.translate.instant("popup-editor-sync_enterprise_DPI_not_found"));
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.mapService.getEnterpriseDpiByCode(code).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.enterpriseDpiData = result.data as EnterpriseDpiModel;
+        if (this.enterpriseDpiData.id) this.syncData();
+        else this.toast.error(this.translate.instant("popup-editor-sync_enterprise_DPI_not_found"));
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   syncData(){
@@ -396,6 +384,14 @@ export class PopupEditorComponent implements OnInit {
             return ecoSecs.indexOf(item) == pos;
           })
           value.value = ecoSecs;
+        }
+      }.bind(this));
+    }
+    for (const [key, value] of Object.entries(this._detailInforData)) { 
+      Object.keys(this.enterpriseDpiData).map(function(keyObj, index) {
+        if (key.toLowerCase() === keyObj.toLowerCase() && typeof this.enterpriseDpiData[keyObj] === "string") value.value = this.enterpriseDpiData[keyObj];
+        if (key.toLowerCase() === keyObj.toLowerCase() && typeof this.enterpriseDpiData[keyObj] === "object") {
+          if (this.enterpriseDpiData[keyObj].code) value.value = this.enterpriseDpiData[keyObj].code;
         }
       }.bind(this));
     }

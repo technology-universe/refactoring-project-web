@@ -33,21 +33,17 @@ export class MainComponent implements OnInit {
   }
 
   loadData(){
-    try {
-      this.userService.getUserDetail().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.userDetail = result.data;
-          this.imgUrl = this.userDetail.avatarUrl
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.userService.getUserDetail().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.userDetail = result.data;
+        this.imgUrl = this.userDetail.avatarUrl
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   changePassword(){
@@ -81,25 +77,21 @@ export class MainComponent implements OnInit {
       secondPhone: this.userDetail.secondPhone
     } as UpdateUserModel;
 
-    try {
-      this.userService.updateUser(updateData).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("user-change_avatar-success"));
-          this.changeAvtModal.close();
-          //sync view with pub-sub service
-          this.imgUrl = avtUrl;
-          CacheAll.setCookie(CacheConst.USER_IMAGE, this.imgUrl, TTL.TOKEN);
-          this.pubSubService.onChangeAvatar();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.userService.updateUser(updateData).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("user-change_avatar-success"));
+        this.changeAvtModal.close();
+        //sync view with pub-sub service
+        this.imgUrl = avtUrl;
+        CacheAll.setCookie(CacheConst.USER_IMAGE, this.imgUrl, TTL.TOKEN);
+        this.pubSubService.onChangeAvatar();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   formatDate(date: string){

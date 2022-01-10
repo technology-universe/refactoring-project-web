@@ -65,7 +65,7 @@
                                         </div>
                                         <div *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'"> 
                                             <selecbox-multi-choice 
-                                                [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [searchId]="'searchForSelectMultiChoiceBasicData'" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
+                                                [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
                                                 (onSelect)="item.value.value = $event">
                                             </selecbox-multi-choice>
                                         </div>
@@ -146,8 +146,7 @@
                                     </div>
                                     <div *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'"> 
                                         <selecbox-multi-choice 
-                                            [disabled]="!_isCreatePopup && item.value.preventEdit == 1"
-                                            [searchId]="'searchForSelectMultiChoiceDetailData'" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
+                                            [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
                                             (onSelect)="item.value.value = $event">
                                         </selecbox-multi-choice>
                                     </div>

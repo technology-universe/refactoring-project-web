@@ -76,31 +76,27 @@ export class UpdateInforComponent implements OnInit {
   }
 
   loadData(){
-    try {
-      this.userService.getUserDetail().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.userDetail = result.data;
-          this.actionFormGroup.setValue({
-            "firstName":this.userDetail.firstName ? this.userDetail.firstName : "",
-            "lastName":this.userDetail.lastName ? this.userDetail.lastName : "",
-            "phone":this.userDetail.phone ? this.userDetail.phone : "",
-            "secondPhone":this.userDetail.secondPhone ? this.userDetail.secondPhone : "",
-            "email":this.userDetail.email ? this.userDetail.email : "",
-            "avatarUrl":this.userDetail.avatarUrl ? this.userDetail.avatarUrl : "",
-            "address":this.userDetail.address ? this.userDetail.address : "",
-            "birthday":this.userDetail.birthday ? this.userDetail.birthday : "",
-            "gender":this.userDetail.gender ? this.userDetail.gender.code : ""
-          });
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.userService.getUserDetail().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.userDetail = result.data;
+        this.actionFormGroup.setValue({
+          "firstName":this.userDetail.firstName ? this.userDetail.firstName : "",
+          "lastName":this.userDetail.lastName ? this.userDetail.lastName : "",
+          "phone":this.userDetail.phone ? this.userDetail.phone : "",
+          "secondPhone":this.userDetail.secondPhone ? this.userDetail.secondPhone : "",
+          "email":this.userDetail.email ? this.userDetail.email : "",
+          "avatarUrl":this.userDetail.avatarUrl ? this.userDetail.avatarUrl : "",
+          "address":this.userDetail.address ? this.userDetail.address : "",
+          "birthday":this.userDetail.birthday ? this.userDetail.birthday : "",
+          "gender":this.userDetail.gender ? this.userDetail.gender.code : ""
+        });
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   back(){
@@ -119,24 +115,20 @@ export class UpdateInforComponent implements OnInit {
     data.address = Basic.trimAndRemoveDoubleSpace(data.address);
     data.email = data.email.toLowerCase();
     data.appliedFields = Constant.APPLIES_NULL_EDIT_USER_FIELDS;
-    try {
-      this.userService.updateUser(data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("user-edit-success"));
-          CacheAll.setCookie(CacheConst.USER_IMAGE, data.avatarUrl, TTL.TOKEN);
-          //sync view with pub-sub service
-          this.pubSubService.onChangeAvatar();
-          this.routerService.navigate(['/user'], {});
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.userService.updateUser(data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("user-edit-success"));
+        CacheAll.setCookie(CacheConst.USER_IMAGE, data.avatarUrl, TTL.TOKEN);
+        //sync view with pub-sub service
+        this.pubSubService.onChangeAvatar();
+        this.routerService.navigate(['/user'], {});
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   openChangeAvtModal(){
     this.changeAvtModal.open();
