@@ -303,7 +303,7 @@ export class DigitizedRecordsComponent implements OnInit {
   selectCompany(row) {
     // let company = this.listData.filter(res => res.businessCode === row.businessCode)
     this.service.shareBusinessCode(row.businessCode)
-    this.routerService.navigate(['/digitized-records/detail', row.id])
+    this.routerService.navigate(['/digitized-records/detail'])
 
   }
 }

@@ -20,7 +20,9 @@ const routes: Routes = [
     canActivate: [AuthGuard], component: EditDigitizedRecordsComponent 
   },
   {
-    path: 'detail/:id',
+    // path: 'detail/:id',
+    path: 'detail',
+
     canActivate: [AuthGuard], component: DetailRecordsComponent 
   },
 ];
