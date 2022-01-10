@@ -12,14 +12,14 @@ import { InspectionConstant } from '@core/constant/api-main/inspection.const';
       
     constructor(private http: HttpClient) { }
   
-    getListPagingInspectionPlans(page: number, sort: string, sortBy:string, searchKey: string, fromDate: string, toDate: string){
+    getListPagingInspectionPlans(page: number, sort: string, sortBy:string, searchKey: string, year: string, fieldCode: string){
         const url = this.mainApiUrl.concat(InspectionConstant.LIST_PAGING_INSPECTION_PLAN)
                                               .replace("{page}", "" + page)
                                               .replace("{sort}", sort)
                                               .replace("{sortBy}", sortBy)
                                               .replace("{searchKey}", searchKey)
-                                              .replace("{fromDate}", fromDate)
-                                              .replace("{toDate}", toDate);    
+                                              .replace("{year}", year)
+                                              .replace("{fieldsCode}", fieldCode);    
         return this.http.get(url);
     }
 

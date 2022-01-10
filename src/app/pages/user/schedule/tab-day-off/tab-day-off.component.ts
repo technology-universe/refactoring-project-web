@@ -35,44 +35,35 @@ export class TabDayOffComponent implements OnInit {
   }
 
   loadData(page: number, sort: string, sortBy:string, searchKey: string){
-    try {
-      this.isShowLoading = true;
-      this.scheduleService.getListPagingDayOffSchedule(page, sort, sortBy, searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        this.isShowLoading = false;
-        if (result.code == 0) {
-          if (result.data.content) {
-            this.showingDayOffSchedule = result.data.content as DayOffScheduleModel[];
-            this.getListDayOffSchedule(searchKey);
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.isShowLoading = false;
-        this.toast.error(error.message);
-      })
-    } catch (error) {
+    this.isShowLoading = true;
+    this.scheduleService.getListPagingDayOffSchedule(page, sort, sortBy, searchKey).subscribe(rs => {
+      let result = rs as ApiReturnModel;
       this.isShowLoading = false;
-      this.toast.error(error.statusText);
-    }
+      if (result.code == 0) {
+        if (result.data.content) {
+          this.showingDayOffSchedule = result.data.content as DayOffScheduleModel[];
+          this.getListDayOffSchedule(searchKey);
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.isShowLoading = false;
+      this.toast.error(error.message);
+    })
   }
 
   getListDayOffSchedule(searchKey: string){
-    try {
-      this.scheduleService.getListDayOffSchedule(searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listDayOffSchedule = result.data as DayOffScheduleModel[];
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.scheduleService.getListDayOffSchedule(searchKey).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listDayOffSchedule = result.data as DayOffScheduleModel[];
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   search($event){

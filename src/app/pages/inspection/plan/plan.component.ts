@@ -8,7 +8,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel, ListPagingModel, ChangeURLModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
 import { PlanService } from '../shared/services/plan.service';
-import { InspectionPlanModel, SelectionYearModel } from '../shared/models/plan.model';
+import { FilterPlanModel, InspectionPlanModel } from '../shared/models/plan.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { MainService } from '@core/services/main/main.service';
 
@@ -16,6 +16,7 @@ import { LayerFieldsModel, LayerListModel } from '@shared/models/layerlist.model
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
+import { FilterModalComponent } from './filter-modal/filter-modal.component';
 
 @Component({
   selector: 'app-plan',
@@ -41,12 +42,8 @@ export class PlanComponent implements OnInit {
   sort: string = "desc";
   sortBy: string = "createdAt";
 
-  currentYear: number = null;
-  yearsList: SelectionYearModel[] = [];
-  selectionYear: string = "";
-  fromDate: string = "";
-  toDate: string = "";
-
+  filterData: FilterPlanModel = new FilterPlanModel;
+  @ViewChild(FilterModalComponent) _filterModal: FilterModalComponent;
   //delete modal
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
   title: string;
@@ -60,14 +57,14 @@ export class PlanComponent implements OnInit {
         this.searchKey = data.searchKey ? data.searchKey : "";
         this.sort = data.sort ? data.sort : "desc";
         this.sortBy = data.sortBy ? data.sortBy : "createdAt";
-        this.selectionYear = data.year ? data.year : "";
-        this.setYearAndLoadData();
+        this.filterData.year = data.year ? data.year : "";
+        this.filterData.fieldCode = data.fieldCode ? data.fieldCode : "";
       })
     }
 
   ngOnInit(): void {
-    this.getCurrentYear();
     this.loadObjFields();
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData.year, this.filterData.fieldCode);
   }
 
   changeUrl(){
@@ -86,93 +83,56 @@ export class PlanComponent implements OnInit {
       value: this.searchKey
     },{
       key: "year",
-      value: this.selectionYear
+      value: this.filterData.year ? this.filterData.year : ""
+    },{
+      key: "fieldCode",
+      value: this.filterData.fieldCode ? this.filterData.fieldCode : ""
     }] as ChangeURLModel[];
     this.basicService.replaceUrlParams(currentUrl, data);
   }
 
   changePage($event) {
     this.page = $event as number;
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.fromDate, this.toDate);
-  }
-
-  onChangeYear($event){
-    this.page = 1;
-    this.selectionYear = $event.id;
-    this.setYearAndLoadData();
-  }
-
-  setYearAndLoadData(){
-    if (this.selectionYear) {
-      this.fromDate = `${this.selectionYear}-01-01`;
-      this.toDate = `${this.selectionYear}-12-31`;
-    } else {
-      this.fromDate = "";
-      this.toDate = "";
-    }
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.fromDate, this.toDate);
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData.year, this.filterData.fieldCode);
   }
 
   search($event){
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.fromDate, this.toDate);
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData.year, this.filterData.fieldCode);
   }
 
-  getCurrentYear(){
-    let date = new Date;
-    this.yearsList = [];
-    this.currentYear = date.getFullYear();
-    for (let i = 0; i < 5; i++) {
-      let year = this.currentYear - i;
-      let data = {
-        name: year + "",
-        id: year + ""
-      } as SelectionYearModel;
-      this.yearsList.push(data);
-    }
-  }
-
-  loadData(page: number, sort: string, sortBy:string, searchKey: string, fromDate:string, toDate: string){
+  loadData(page: number, sort: string, sortBy:string, searchKey: string, year:string, fieldCode: string){
     this.isShowLoading = true;
-    try {
-      this.planService.getListPagingInspectionPlans(page, sort, sortBy, searchKey, fromDate, toDate).subscribe(rs => {
-        this.isShowLoading = false;
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.changeUrl();
-          let data = result.data as ListPagingModel;
-          this.totalData = data.totalElements;
-          this.showingData = data.content as InspectionPlanModel[];
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.isShowLoading = false;
-        this.toast.error(error.message);
-      })
-    } catch (error) {
+    this.planService.getListPagingInspectionPlans(page, sort, sortBy, searchKey, year, fieldCode).subscribe(rs => {
       this.isShowLoading = false;
-      this.toast.error(error.statusText);
-    }
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.changeUrl();
+        let data = result.data as ListPagingModel;
+        this.totalData = data.totalElements;
+        this.showingData = data.content as InspectionPlanModel[];
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.isShowLoading = false;
+      this.toast.error(error.message);
+    })
   }
 
   loadObjFields(){
-    try {
-      this.mainService.getListObjFields(this.code, this.subCode, "").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.objFields = result.data;
-          console.log(this.objFields)
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.mainService.getListObjFields(this.code, this.subCode, "").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.objFields = result.data;
+        console.log(this.objFields)
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   renderTableNameByCode(code: string) {
@@ -212,21 +172,29 @@ export class PlanComponent implements OnInit {
 
   submitDelete($event){
     let id = $event;
-    try {
-      this.planService.deleteInspectionPlan(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("inspection-plan-delete_success"));
-          this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.fromDate, this.toDate);
-          this._deleteModal.close();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.planService.deleteInspectionPlan(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("inspection-plan-delete_success"));
+        this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData.year, this.filterData.fieldCode);
+        this._deleteModal.close();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
+
+  //#region Filter
+  openFilterModal() {
+    this._filterModal.open(this.filterData);
+  }
+
+  submitFilter($event: FilterPlanModel){
+    this.filterData = $event;
+    this._filterModal.close();
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData.year, this.filterData.fieldCode);
+  }
+  //#endregion
 }

@@ -43,6 +43,9 @@
                                                 (onSelect)="item.value.value = $event">
                                             </selecbox-multi-choice>
                                         </div>
+                                        <div *ngIf="validate(item.value.regex, item.value.value, item.value.maxSize, item.value.minSize, item.value.maxValue, item.value.minValue)" class="error-status">
+                                            {{item.value.name}} {{validate(item.value.regex, item.value.value, item.value.maxSize, item.value.minSize, item.value.maxValue, item.value.minValue)}}
+                                        </div> 
                                     </div>
                                 </div> 
                             </div>
