@@ -6,7 +6,6 @@ import { environment } from '@env/environment';
 import { TranslateService } from '@ngx-translate/core';
 import { Constant as ContantDepartment } from '@app/core/constant/api-main/Constant';
 import { BehaviorSubject } from 'rxjs';
-import { componentFactoryName } from '@angular/compiler';
 
 @Injectable({
   providedIn: 'root'
@@ -50,15 +49,29 @@ export class ServiceDigitizedRecordsService {
       .replace("{searchKey}", searchKey);
     return this.http.get(url);
   }
-  getData(page, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', departmentCode) {
+  getData(page, sortBy: string = 'id', sortOrder: string = 'asc', searchKey: string = '', departmentCode:string,typeCode:string) {
+
+    let url = this.mainApiUrl.concat(ContantDepartment.GET_LIST_DOC_ENT_OLD)
+      .replace("{page}", page)
+      .replace("{sortBy}", sortBy)
+      .replace("{sort}", sortOrder)
+      .replace("{searchKey}", searchKey)
+      .replace("{typeCode}", typeCode)
+      .replace("{departmentCode}", encodeURIComponent(departmentCode))
+    // console.log(url)
+    return this.http.get(url);
+  }
+  getFile(page, sortBy: string = 'id', sortOrder: string = 'asc', searchKey: string = '', departmentCode:string,typeCode:string,businessCode:string) {
 
     let url = this.mainApiUrl.concat(ContantDepartment.GET_LIST_DOC_FILE_OLD)
       .replace("{page}", page)
       .replace("{sortBy}", sortBy)
       .replace("{sort}", sortOrder)
       .replace("{searchKey}", searchKey)
+      .replace("{typeCode}", typeCode)
+      .replace("{businessCode}", businessCode)
       .replace("{departmentCode}", encodeURIComponent(departmentCode))
-
+    // console.log(url)
     return this.http.get(url);
   }
   getDataNotPag(departmentCode) {

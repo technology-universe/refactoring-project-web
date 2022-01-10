@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
-import { ApiReturnModel, ChangeURLModel } from '@app/shared/models/global.model';
+import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
@@ -26,7 +26,10 @@ export class DetailRecordsComponent implements OnInit {
   pageSize: number = 8;
   departmentID: string;
   searchKey: string = "";
-
+  sort: string = "asc";
+  sortBy: string = "id";
+  typeCode: string = 'file';
+  searchInput:string='';
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   selectboxTitle: string = "search-widget-selectbox_title-department";
   @ViewChild(ViewRecordComponent) modal: ViewRecordComponent;
@@ -52,7 +55,16 @@ export class DetailRecordsComponent implements OnInit {
       this.id = data.id;
     })
     this.activatedRoute.queryParams.subscribe(data => {
+      this.page = data.page ? parseInt(data.page) : 1;
+      this.searchKey = data.searchKey ? data.searchKey : "";
+      this.sort = data.sortOrder ? data.sortOrder : "asc";
+      this.sortBy = data.sortBy ? data.sortBy : "id";
+      this.typeCode = data.typeCode ? data.typeCode : "file";
       this.departmentID = data.departmentCode ? data.departmentCode : "";
+      this.businessCode = data.businessCode ? data.businessCode : "";
+      if(this.searchKey){
+        this.searchInput = decodeURIComponent(this.searchKey)
+      }
     })
   }
 
@@ -61,25 +73,47 @@ export class DetailRecordsComponent implements OnInit {
     this.service.departmentCodeOs.subscribe(code => {
       if (code != '') {
         this.departmentID = code;
-        // console.log(this.departmentID)
+      }
+    });
+    this.service.businessCodeOs.subscribe(businessCode => {
+      if (businessCode != '') {
+        this.businessCode = businessCode;
         this.changeUrl();
       }
     })
 
-    this.loadDataId();
-    this.loadDataNotPag();
+    // this.loadDataId();
+    // this.loadDataNotPag();
+    this.loadData()
 
 
   }
   changeUrl() {
     let currentUrl = window.location.pathname;
-    let data = [{
-      key: "searchKey",
-      value: this.searchKey
-    }, {
-      key: "departmentCode",
-      value: this.departmentID
-    }] as ChangeURLModel[];
+    let data = [
+      {
+        key: "page",
+        value: this.page
+      }, {
+        key: "sortOrder",
+        value: this.sort
+      }, {
+        key: "sortBy",
+        value: this.sortBy
+      }, {
+        key: "searchKey",
+        value: this.searchKey
+      }, {
+        key: "departmentCode",
+        value: this.departmentID
+      },
+      {
+        key: "typeCode",
+        value: 'file'
+      },      {
+        key: "businessCode",
+        value: this.businessCode
+      }] as ChangeURLModel[];
     this.BasicService.replaceUrlParams(currentUrl, data);
 
   }
@@ -153,65 +187,73 @@ export class DetailRecordsComponent implements OnInit {
     this.totalDocs = this.listData.length;
     this.dataTableFilter = this.listData;
 
-    this.changePage()
+    // this.changePage()
   }
-  changePage() {
-    this.totalDocs = this.dataTableFilter.length;
-    this.dataTable = this.dataTableFilter.map((row, i) => ({ id: i + 1, ...row }))
-      .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
-  }
+  // changePage() {
+  //   this.totalDocs = this.dataTableFilter.length;
+  //   this.dataTable = this.dataTableFilter.map((row, i) => ({ id: i + 1, ...row }))
+  //     .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
+  // }
   search($event) {
-    let a = $event;
-    let sear = a.trim().toLowerCase();
-    let objectKey = ['businessCode','code','docType','fileName','issuedAgency','name','expiredDate','issuedDate','textNumber']
-    if (a == '') {
-      this.dataTableFilter = this.listData;
-    }
-    else {
-      let filterData = this.listData.filter(x => {
-        let row = x;
-        
-        for (let key of objectKey) {
-          let cell = row[key];
-          if (cell != null) {
-            let cell = row[key].toString().toLowerCase()
-            if (cell.includes(sear)) {
-              return row
-            }
-          }
-        }
-      });
-      this.dataTableFilter = filterData;
-      // console.log(this.dataTableFilter)
-    }
+    // let a = $event;
+    // let sear = a.trim().toLowerCase();
+    // let objectKey = ['businessCode', 'code', 'docType', 'fileName', 'issuedAgency', 'name', 'expiredDate', 'issuedDate', 'textNumber']
+    // if (a == '') {
+    //   this.dataTableFilter = this.listData;
+    // }
+    // else {
+    //   let filterData = this.listData.filter(x => {
+    //     let row = x;
+
+    //     for (let key of objectKey) {
+    //       let cell = row[key];
+    //       if (cell != null) {
+    //         let cell = row[key].toString().toLowerCase()
+    //         if (cell.includes(sear)) {
+    //           return row
+    //         }
+    //       }
+    //     }
+    //   });
+    //   this.dataTableFilter = filterData;
+    // }
+    // this.page = 1;
+    // this.changePage();
     this.page = 1;
-    this.changePage();
-
-    // this.searchKey = $event.search_string;
+    this.searchKey = encodeURIComponent($event)
     // console.log(this.searchKey)
-    // this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
+    this.loadData();
   }
-
+  changePage(e){
+    this.page = e as number;
+    this.loadData();
+  }
 
   loadData() {
-    // try {
-    //   this.service.getData().subscribe(rs => {
-    //     let result = rs as ApiReturnModel;
-    //     if (result.code == 0) {
+    try {
+      this.service.getFile(this.page, this.sortBy, this.sort, this.searchKey, this.departmentID,this.typeCode,this.businessCode).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let data = result.data as ListPagingModel;
+          this.changeUrl();
+          if (data.content) {
+            // console.log(data.content)
+            this.listData = data.content as DataOld[];
+          }
+          this.totalDocs = data.totalElements;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") {
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
 
-    //     } else {
-    //       if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-    //     }
-    //   }, error => {
-    //     if (error.statusText && error.statusText == "Unknown Error") {
-    //       this.toast.error(this.translate.instant("globle_system_error"))
-    //     }
-    //     else this.toast.error(error.statusText);
-
-    //   })
-    // } catch (error) {
-    //   this.toast.error(error.statusText);
-    // }
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
   back() {
     window.history.back();
@@ -235,9 +277,9 @@ export class DetailRecordsComponent implements OnInit {
           this.toast.success(result.message);
           this.listData = this.listData.filter(item => item.id !== id);
           this.dataTableFilter = this.listData;
-          this.changePage();
+          // this.changePage();
           this.confirmModal.close();
-          // this.loadData();
+          this.loadData();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

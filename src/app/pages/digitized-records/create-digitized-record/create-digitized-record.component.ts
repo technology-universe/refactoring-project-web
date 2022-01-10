@@ -5,7 +5,7 @@ import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { ModalChangeUrlComponent } from '../reused/modal-change-url/modal-change-url.component';
-import { DataOld, department, fileUpload } from '../share/modal/model';
+import { DataOld, department } from '../share/modal/model';
 import { ServiceDigitizedRecordsService } from '../share/service/service-digitized-records.service';
 
 @Component({
