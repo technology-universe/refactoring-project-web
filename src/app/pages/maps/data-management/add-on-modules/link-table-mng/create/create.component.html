@@ -33,7 +33,7 @@
                                             </div>
                                             <div *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'" class="mb-2"> 
                                                 <selecbox-multi-choice 
-                                                    [searchId]="'searchForSelectMultiChoice'" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
+                                                    [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
                                                     (onSelect)="item.value.value = $event">
                                                 </selecbox-multi-choice>
                                             </div>

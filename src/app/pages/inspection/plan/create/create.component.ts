@@ -11,6 +11,7 @@ import { MainService } from '@core/services/main/main.service';
 import { InspectionPlanModel } from '../../shared/models/plan.model';
 import { PlanService } from '../../shared/services/plan.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
+import { AutoFormRegex } from '@core/lib/auto-form-regex';
 
 @Component({
   selector: 'app-create',
@@ -116,9 +117,23 @@ export class CreateComponent implements OnInit {
 
   //#region submit data
   submit(){
-    let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-    if (this.isCreatePage) this.create(data);
-    else this.update(this.dataId, data);
+    let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
+    if (requirementData.isValid) { 
+      let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+      //reformat data to use BusinessCode instead Code
+      if (data["Targets"] && data["Targets"].length > 0) {
+        for (let target of data["Targets"]) {
+          let businessCode = target["code"];
+          delete  target["code"]; 
+          target["BusinessCode"] = businessCode;
+        }
+      }
+      if (this.isCreatePage) this.create(data);
+      else this.update(this.dataId, data);
+    } else {
+      let fields = requirementData.invalidFields.join(", ");
+      this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
+    }
   }
 
   create(data){
@@ -147,6 +162,12 @@ export class CreateComponent implements OnInit {
     }, error => {
       this.toast.error(error.message);
     })
+  }
+  //#endregion
+
+  //#region Validate Input
+  validate(type: string, value, maxSize: number, minSize: number, maxValue: string, minValue: string) {
+    return AutoFormRegex.AutoValidate(type, value, maxSize, minSize, maxValue, minValue);
   }
   //#endregion
 }

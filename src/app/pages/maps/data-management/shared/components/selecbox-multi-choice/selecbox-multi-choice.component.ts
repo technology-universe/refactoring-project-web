@@ -11,7 +11,6 @@ import { Basic } from '@app/core/lib/basic';
 })
 export class SelecboxMultiChoiceComponent implements OnInit {
   @Input() apiUrl: string;
-  @Input() searchId: string;
   @Input() currentValue: any;
   @Input() title: string;
   @Input() disabled: boolean;
@@ -23,6 +22,7 @@ export class SelecboxMultiChoiceComponent implements OnInit {
   searchKey: string = "";
   returnData: any = [];
   mainApiUrl: string = ""
+  searchId: string = "";
 
   constructor(private fieldsService: FieldsService) {
   }
@@ -30,6 +30,7 @@ export class SelecboxMultiChoiceComponent implements OnInit {
   ngOnInit(): void {
     if (!this.title) this.title = "global_selectbox-multichoice-title";
     if (typeof this.disabled != "boolean") this.disabled = false;
+    this.searchId = Basic.uuidGenerator();
     this.returnData = this.currentValue ? this.currentValue : [];
   }
 

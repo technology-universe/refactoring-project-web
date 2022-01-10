@@ -48,10 +48,11 @@ export class SelecboxMultiChoiceComponent implements OnInit {
   }
 
   onCheck(data, isCheck: boolean){
+    let code = data.businessCode ? data.businessCode : data.code;
     if (isCheck) {
-      this.returnData.push(data.code)
+      this.returnData.push(code)
     } else {
-      this.returnData = Basic.removeItem(this.returnData, data.code)
+      this.returnData = Basic.removeItem(this.returnData, code)
     }
     this.onSelect.emit(this.returnData);
   }
@@ -84,7 +85,5 @@ export class SelecboxMultiChoiceComponent implements OnInit {
   onKeyUpSearch($event){
     this.searchKey = $event.search_string;
     this.loadData(this.searchKey);
-    // if (this.searchKey !== "") this.searchData(this.searchKey);
-    // else this.showingData = this.dropdownData;
   }
 }

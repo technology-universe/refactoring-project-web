@@ -11,6 +11,7 @@ import { ConfirmInputModalComponent } from './confirm-input-modal/confirm-input-
 import { ChangeAvatarModalComponent } from './change-avatar-modal/change-avatar-modal.component';
 
 import { SelectboxWSearchComponent } from './selectbox-w-search/selectbox-w-search.component';
+import { SearchableSelectboxComponent } from './searchable-selectbox/searchable-selectbox.component';
 
 import { RoleInfoModalComponent } from './role-info-modal/role-info-modal.component';
 import { ConfirmSyncModalComponent } from './confirm-sync-modal/confirm-sync-modal.component';
@@ -30,6 +31,7 @@ import { SelectboxMultiChoiceComponent } from './selectbox-multi-choice/selectbo
     ConfirmInputModalComponent, 
     ChangeAvatarModalComponent, 
     SelectboxWSearchComponent, 
+    SearchableSelectboxComponent,
     RoleInfoModalComponent,
     ConfirmSyncModalComponent,
     SpinnerComponent,
@@ -48,6 +50,7 @@ import { SelectboxMultiChoiceComponent } from './selectbox-multi-choice/selectbo
     NotifyModalComponent,
     SearchboxComponent, 
     SelectboxWSearchComponent,
+    SearchableSelectboxComponent,
     CollapseListComponent,
     ConfirmInputModalComponent,
     ChangeAvatarModalComponent,

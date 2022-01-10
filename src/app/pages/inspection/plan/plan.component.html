@@ -14,15 +14,13 @@
     <div class="card full-height">
         <div class="card-body">
             <div class="row">
-                <div class="col-6">
-                    <selectbox class="custom-selectbox" [selectedId]="selectionYear" [data]="yearsList" [title]="'inspection-plan-selectbox_year_title'" (onSelect)="onChangeYear($event)"></selectbox>
-                </div>
-                <div class="col-6">
+                <div class="col-12">
                     <div class="group-right-items row">
                         <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
                         <form class="app-search mr-2">
                             <searchbox [id]='"InspectionTeamSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
+                        <button class="btn btn-info" (click)="openFilterModal()"><i class="mdi mdi-filter-outline"></i> {{"global_filter" | translate}}</button>
                         <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
                     </div>
                 </div>
@@ -34,45 +32,46 @@
                             <table class="table table-hover fixed-width">
                                 <thead class="table-light">
                                     <tr >
-                                        <!-- <th class="text-left middle-vertical" style="width: 150px">{{renderTableNameByCode('Code')}}</th> -->
                                         <th class="text-left middle-vertical">{{renderTableNameByCode('Targets')}}</th>   
                                         <th class="text-center middle-vertical" style="width: 150px;">{{renderTableNameByCode('Type')}}</th>                                           
-                                        <th class="text-center middle-vertical" style="width: 150px">{{renderTableNameByCode('Objects')}}</th>
-                                        <th class="text-center middle-vertical" style="width: 200px">{{renderTableNameByCode('Content')}}</th>
+                                        <!-- <th class="text-center middle-vertical" style="width: 150px">{{renderTableNameByCode('Objects')}}</th> 
                                         <th class="text-center middle-vertical">{{renderTableNameByCode('ImplementAgency')}}</th>                                    
-                                        <th class="text-center middle-vertical">{{renderTableNameByCode('CoordinatingAgency')}}</th>  
+                                        <th class="text-center middle-vertical">{{renderTableNameByCode('CoordinatingAgency')}}</th>   -->
+                                        <th class="text-center middle-vertical">{{renderTableNameByCode('Fields')}}</th>  
                                         <th class="text-center middle-vertical" style="width: 100px">{{renderTableNameByCode('Period')}}</th>
                                         <th class="text-center middle-vertical" style="width: 150px">{{renderTableNameByCode('Start')}}</th>                                    
-                                        <th class="text-center middle-vertical" style="width: 150px">{{renderTableNameByCode('End')}}</th>                                      
+                                        <th class="text-center middle-vertical" style="width: 150px">{{renderTableNameByCode('End')}}</th>  
+                                        <th class="text-center middle-vertical" style="width: 200px">{{renderTableNameByCode('Content')}}</th>                                    
                                         <th class="text-center middle-vertical" style="width: 100px">{{'global_action' | translate}}</th>
                                     </tr>
                                 </thead>
                                 <tbody *ngIf="totalData > 0">
                                     <tr *ngFor="let data of showingData">
-                                        <!-- <td *ngIf="data.code" class="text-left pl-3">{{data.code}}</td>
-                                        <td *ngIf="!data.code" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td> -->
                                         <td *ngIf="data.targets && data.targets.length > 0" style="height: 45px;" class="text-left pl-3">
-                                            <ng-container *ngFor="let target of data.targets">
-                                                <p class="mb-0" style="font-size: .8rem;">- {{target.name}}</p>
+                                            <ng-container *ngFor="let target of data.targets; let i = index;">
+                                                <p class="mb-0" *ngIf="i < 10" style="font-size: .8rem">- {{target.name}}</p>
+                                                <p title="{{'inspection-plan-goto_detail_to_view_all' | translate}}" *ngIf="i == 10" style="font-size: .8rem;">- ...</p>
                                             </ng-container>
                                         </td>
                                         <td *ngIf="!data.targets || (data.targets && data.targets.length == 0)" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td *ngIf="data.type" class="text-center">{{data.type.name}}</td>
                                         <td *ngIf="!data.type" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                        <td *ngIf="data.objects" class="text-center pl-3">{{data.objects.name}}</td>
+                                        <!-- <td *ngIf="data.objects" class="text-center pl-3">{{data.objects.name}}</td>
                                         <td *ngIf="!data.objects" class="text-center pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                        <td *ngIf="data.content" class="text-center">{{data.content}}</td>
-                                        <td *ngIf="!data.content" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td *ngIf="data.implementAgency" class="text-center">{{data.implementAgency.name}}</td>
                                         <td *ngIf="!data.implementAgency" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td *ngIf="data.coordinatingAgency" class="text-center">{{data.coordinatingAgency.name}}</td>
-                                        <td *ngIf="!data.coordinatingAgency" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="!data.coordinatingAgency" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td> -->
+                                        <td *ngIf="data.fields" class="text-center">{{data.fields.name}}</td>
+                                        <td *ngIf="!data.fields" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td *ngIf="data.period" class="text-center">{{data.period}}</td>
                                         <td *ngIf="!data.period" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td *ngIf="data.start" class="text-center">{{formatDateTime(data.start)}}</td>
                                         <td *ngIf="!data.start" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td *ngIf="data.end" class="text-center">{{formatDateTime(data.end)}}</td>
                                         <td *ngIf="!data.end" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.content" class="text-center">{{data.content}}</td>
+                                        <td *ngIf="!data.content" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td class="text-center">
                                             <!-- <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionViewType)" title="{{'global_detail' | translate}}" (click)="detail(data)"><span class="mdi mdi-eye text-success"></span></button>
                                             <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data)"><span class="mdi mdi-pencil text-primary"></span></button>
@@ -104,3 +103,4 @@
     </div>
 </div>
 <confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<filter-modal (onFilter)="submitFilter($event)"></filter-modal>

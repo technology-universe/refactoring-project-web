@@ -22,8 +22,8 @@
                         <form class="app-search mr-2">
                             <searchbox [id]='"searchFairsEvtDomesticId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
+                        <button class="btn btn-info" (click)="openFilterModal()"><i class="mdi mdi-filter-outline"></i> {{"global_filter" | translate}}</button>
                         <button class="btn btn-success" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" (click)="autoGrouping()"><i class="mdi mdi-group"></i> {{"extended-management-analytics_group_ent" | translate}}</button>
-                        <button class="btn btn-primary" (click)="openFilterModal()"><i class="mdi mdi-filter-outline"></i> {{"global_filter" | translate}}</button>
                     </div>
                 </div>
             </div>

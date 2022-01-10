@@ -15,16 +15,16 @@
     <div class="card">
         <div class="card-body">
             <div class="row" *ngIf="showingData.id">
-                <div class="col-12 pl-2 pr-2">
+                <div class="col-6 pl-2 pr-2">
                     <div class="group-infor">
                         <label class="group-label">{{"global-infor_detail" | translate}}</label>
                         <div class="group-content">
                             <div class="row" *ngFor="let item of objFields">
-                                <ng-container *ngIf="item.code != 'Id'">
+                                <ng-container *ngIf="!notShowingFields.includes(item.code)">
                                     <div class="col-3">
                                         <label class="title">{{item.name}}:</label>
                                     </div>
-                                    <div class="col-9">
+                                    <div class="col-9 pl-3">
                                         <div class="content" *ngIf="item.value && item.componentUI === 'InputText'">{{item.value}}</div>
                                         <div class="content" *ngIf="item.value && (item.componentUI === 'Calendar(Date)' || item.componentUI === 'Calendar(DateTime)' || item.code === 'CreatedAt' || item.code === 'UpdatedAt')">{{formatDateTime(item.value)}}</div>
                                         <div class="content" *ngIf="item.value && item.componentUI === 'Combobox(SingleChoice)'">{{item.value.name}}</div>
@@ -48,6 +48,38 @@
                                     </div>  
                                 </ng-container>
                             </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 pl-2 pr-2">
+                    <div class="group-infor">
+                        <label class="group-label">{{"inspection-plan-detail_targets" | translate}}</label>
+                        <div class="group-content">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 70%; height: 40px;">{{'inspection-plan-name' | translate}}</th>
+                                        <th class="text-center" style="width: 30%;">{{'inspection-plan-status' | translate}}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let data of targets">
+                                        <td>
+                                            <p class="title">{{data.name}}</p>
+                                            <p class="row">
+                                                <span class="col-12">
+                                                    {{'inspection-plan-code' | translate}}: {{data.code}}
+                                                </span>
+                                                <span class="col-12">
+                                                    <span>{{'inspection-plan-business_code' | translate}}:</span> {{data.businessCode}}
+                                                </span>
+                                            </p>
+                                        </td>
+                                        <td class="text-center" *ngIf="isFinishInsp(data.businessCode)"><label class="badge badge-pill badge-bg-success">{{'inspection-plan-status_finished' | translate}}</label></td>
+                                        <td class="text-center" *ngIf="!isFinishInsp(data.businessCode)"><label class="badge badge-pill badge-bg-danger">{{'inspection-plan-status_not_finished' | translate}}</label></td>
+                                    </tr>
+                                </tbody> 
+                            </table>
                         </div>
                     </div>
                 </div>

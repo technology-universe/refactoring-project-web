@@ -98,3 +98,30 @@ export class EconomicSectorModel {
     parent:	EconomicSectorModel;
     childCount:	number;
 }
+
+export class BaseEntModel {
+    "code": string;
+    "name": string;
+    "economicSectors": EconomicSectorModel[];
+    "district": {
+      "code": string;
+      "name": string;
+      "id": string;
+    };
+    "objClass": {
+      "code": string;
+      "subCode": string;
+      "name": string;
+      "nameEn": string;
+    };
+    "shapeCoords": string;
+    "id": string;
+    "address": string;
+    "status": string;
+    "statusUpdAt": string;
+    "createdAt": string;
+    "updatedAt": string;
+    "businessCode": string;
+    "businessName": string;
+    "businessAddress": string;
+}
