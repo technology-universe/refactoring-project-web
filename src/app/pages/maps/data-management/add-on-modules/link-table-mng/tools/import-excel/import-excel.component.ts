@@ -123,7 +123,8 @@ export class ImportExcelComponent implements OnInit {
     let fileName = this.childData.code + "_";
     if(this.childData.subCode) fileName += this.childData.subCode + "_";
     fileName += tmp;
-    let url = "assets/file/DOIT_ExcelImport/"+this.childData.code+"_import.xlsx"
+    // let url = "assets/file/DOIT_ExcelImport/"+this.childData.code+"_import.xlsx";
+    let url = "assets/file/ExcelImport_New/ExcelImport_"+this.childData.code+".xlsx";
     let link = document.createElement("a");
         link.download = fileName;
         link.href = url;
