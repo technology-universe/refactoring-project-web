@@ -2,9 +2,11 @@ import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { ModalDismissReasons, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { getValueInRange } from '@ng-bootstrap/ng-bootstrap/util/util';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
+
 
 @Component({
   selector: 'sample-save-modal',
@@ -23,6 +25,7 @@ export class SampleSaveModalComponent implements OnInit {
   fileName: string;
   yearReport: number;
 
+  checklist:any[];
 
   @ViewChild('saveSampleModal') modal: any;
   closeResult: string;
@@ -45,10 +48,14 @@ export class SampleSaveModalComponent implements OnInit {
 
   ngOnInit(): void {
     this.years = this.getyear();
+    this.checklist = [
+      { id: 1, value: "6 Tháng", isSelected: false },
+      { id: 2, value: "1 Năm", isSelected: false }
+    ];
 
   }
   getyear() {
-    let startYear = 2018;
+    let startYear = 2000;
     var currentYear = new Date().getFullYear();
     var years = []
     for (var i = startYear; i <= currentYear; i++) {
@@ -198,5 +205,17 @@ export class SampleSaveModalComponent implements OnInit {
   contentLoaded() {
     this.isLoading = false;
   }
-
+  isAllSelected(item) {
+    this.checklist.forEach(val => {
+      if (val.id == item.id) val.isSelected = !val.isSelected;
+      else {
+        val.isSelected = false;
+      }
+      this.getValue()
+    });
+  }
+  getValue(){
+    let data = this.checklist.filter(item => item.isSelected == true)
+    console.log(data)
+  }
 }

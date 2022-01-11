@@ -39,13 +39,34 @@
                         <perfect-scrollbar [config]="scrollbarConfig">
                             <table class="table table-hover fixed-width" *ngIf="totalDocs > 0">
                                 <thead class="table-light">
-                                    <tr>
+                                    <tr >
+                                        <th class="text-center" *ngFor="let col of objectData">{{col}}</th>
+                                        <th class="text-center row-w-100">{{'global_action' | translate}}</th>
+                                    </tr>
+                                    <!-- <tr>
                                         <th class="text-center">{{'digitized-records-id' | translate}}</th>
-                                        <th class="text-center">{{'digitized-records-deparment' | translate}}</th>
+                                        <th class="text-center" style="min-width: 100px;">{{'digitized-records-deparment' | translate}}</th>
                                         <th class="text-center">{{'digitized-records-business-code' | translate}}</th>
-                                        <!-- <th class="text-center">{{'digitized-records-business-name' | translate}}</th> -->
+
+                                        <th class="text-center">{{'digitized-records-branch-code' | translate}}</th>
+                                        <th class="text-center">{{'digitized-records-legal-rep' | translate}}</th>
+                                        <th class="text-center">{{'digitized-records-phone-number' | translate}}</th>
+                                        <th class="text-center">{{'digitized-records-economic-sectors' | translate}}</th>
+
+                                        <th class="text-center" *ngIf="chemical">{{'digitized-records-chemical-name' | translate}}</th>
+                                        <th class="text-center" *ngIf="chemical">{{'digitized-records-cas' | translate}}</th>
+                                        <th class="text-center" *ngIf="chemical">{{'digitized-records-chemical-formula' | translate}}</th>
+                                        <th class="text-center" *ngIf="chemical">{{'digitized-records-chemical-properties' | translate}}</th>
+
+                                        <th class="text-center" *ngIf="energy">{{'digitized-records-supplier' | translate}}</th>
+                                        <th class="text-center" *ngIf="energy">{{'digitized-records-area' | translate}}</th>
+                                        <th class="text-center" *ngIf="energy">{{'digitized-records-total-labors' | translate}}</th>
+                                        <th class="text-center" *ngIf="energy">{{'digitized-records-year-joint-key-ent' | translate}}</th>
+                                        <th class="text-center" *ngIf="energy">{{'digitized-records-type-energy' | translate}}</th>
+                                        <th class="text-center" *ngIf="energy">{{'digitized-records-auditing-authority' | translate}}</th>
+
                                         <th class="text-center">{{'digitized-records-file-attach' | translate}}</th>
-                                        <th class="text-center">{{'digitized-records-name' | translate}}</th>
+                                        <th class="text-center" style="min-width: 150px;">{{'digitized-records-name' | translate}}</th>
                                         <th class="text-center">{{'digitized-records-type' | translate}}</th>
                                         <th class="text-center" >{{'digitized-records-text-number' | translate}}</th>
                                        
@@ -54,11 +75,30 @@
                                         <th class="text-center" >{{'digitized-records-issued-agency' | translate}}</th>
                                         
                                         <th class="text-center row-w-100">{{'global_action' | translate}}</th>
-                                    </tr>
+                                    </tr> -->
                                 </thead>
                                 <tbody>
+                                    <tr *ngFor="let row of listData; let i = index" >
+                                        <td *ngFor="let col of objectData" class="text-center"
+                                            style="min-width: 150px;min-height: 30px;">
+                                            <p *ngIf="!row[col]" class="not-found-content mb-1">{{'global_no-infor' | translate}}</p>
+                                            <p *ngIf="row[col]">{{row[col]}}</p>
+                                        </td>
+                                        <td class="text-center">
+                                            <button (click)="delete(row)" class="btn btn-action"
+                                                title="{{'global_delete' | translate}}"><span
+                                                    class="mdi mdi-delete text-danger"></span></button>
+                                            <button class="btn btn-action" (click)="edit(row)"
+                                                title="{{'global_edit' | translate}}"><span
+                                                    class="mdi mdi-pencil text-primary"></span></button>
+                                            <button (click)="viewFile(row)" class="btn btn-action"
+                                                title="{{'digitized-records-view-file' | translate}}"><span
+                                                    class="mdi mdi-file-document text-warning"></span></button>
+                                        </td>
 
-                                    <tr *ngFor="let row of listData; let i=index;">
+                                    </tr>
+
+                                    <!-- <tr *ngFor="let row of listData; let i=index;">
 
                                         <td class="pl-3 text-center">
                                             <p *ngIf="row?.code" class="mb-1">{{row?.code}}</p>
@@ -76,11 +116,80 @@
                                             <p *ngIf="!row?.businessCode" class="not-found-content mb-1">
                                                 <i>{{'global_no-infor' | translate}}</i></p>
                                         </td>
-                                        <!-- <td class="pl-3 text-center">
-                                            <p *ngIf="row?.businessName" class="mb-1">{{row?.businessName}}</p>
-                                            <p *ngIf="!row?.businessName" class="not-found-content mb-1">
+
+                                        <td class="pl-3 text-center">
+                                            <p *ngIf="row?.legalRep" class="mb-1">{{row?.legalRep}}</p>
+                                            <p *ngIf="!row?.legalRep" class="not-found-content mb-1">
                                                 <i>{{'global_no-infor' | translate}}</i></p>
-                                        </td> -->
+                                        </td>
+                                        <td class="pl-3 text-center">
+                                            <p *ngIf="row?.branchCode" class="mb-1">{{row?.branchCode}}</p>
+                                            <p *ngIf="!row?.branchCode" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center">
+                                            <p *ngIf="row?.phoneNumber" class="mb-1">{{row?.phoneNumber}}</p>
+                                            <p *ngIf="!row?.phoneNumber" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center">
+                                            <p *ngIf="row?.economicSectors" class="mb-1">{{row?.economicSectors}}</p>
+                                            <p *ngIf="!row?.economicSectors" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+
+                                        <td class="pl-3 text-center" *ngIf="chemical">
+                                            <p *ngIf="row?.chemicalName " class="mb-1">{{row?.chemicalName}}</p>
+                                            <p *ngIf="!row?.chemicalName " class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center" *ngIf="chemical">
+                                            <p *ngIf="row?.CAS " class="mb-1">{{row?.CAS}}</p>
+                                            <p *ngIf="!row?.CAS " class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center" *ngIf="chemical">
+                                            <p *ngIf="row?.chemicalFormula " class="mb-1">{{row?.chemicalFormula}}</p>
+                                            <p *ngIf="!row?.chemicalFormula " class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center" *ngIf="chemical">
+                                            <p *ngIf="row?.chemicalProperties " class="mb-1">{{row?.chemicalProperties}}</p>
+                                            <p *ngIf="!row?.chemicalProperties " class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+
+                                        <td class="pl-3 text-center" *ngIf="energy">
+                                            <p *ngIf="row?.supplier" class="mb-1">{{row?.supplier}}</p>
+                                            <p *ngIf="!row?.supplier" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center" *ngIf="energy">
+                                            <p *ngIf="row?.area" class="mb-1">{{row?.area}}</p>
+                                            <p *ngIf="!row?.area" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center" *ngIf="energy">
+                                            <p *ngIf="row?.totalLabors" class="mb-1">{{row?.totalLabors}}</p>
+                                            <p *ngIf="!row?.totalLabors" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center" *ngIf="energy">
+                                            <p *ngIf="row?.yearJointKeyEnt" class="mb-1">{{row?.yearJointKeyEnt}}</p>
+                                            <p *ngIf="!row?.yearJointKeyEnt" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center" *ngIf="energy">
+                                            <p *ngIf="row?.typeEnergy" class="mb-1">{{row?.typeEnergy}}</p>
+                                            <p *ngIf="!row?.typeEnergy" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td class="pl-3 text-center" *ngIf="energy">
+                                            <p *ngIf="row?.auditingAuthority" class="mb-1">{{row?.auditingAuthority}}</p>
+                                            <p *ngIf="!row?.auditingAuthority" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+
                                         <td class="pl-3 text-center">
                                             <p *ngIf="row?.fileName" class="mb-1">{{row?.fileName}}</p>
                                             <p *ngIf="!row?.fileName" class="not-found-content mb-1">
@@ -124,7 +233,7 @@
                                                 title="{{'digitized-records-view-file' | translate}}"><span
                                                     class="mdi mdi-file-document text-warning"></span></button>
                                         </td>
-                                    </tr>
+                                    </tr> -->
                                 </tbody>
                             </table>
                         </perfect-scrollbar>

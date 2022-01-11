@@ -1,15 +1,16 @@
-<ng-template #saveSampleModal let-modal >
+<ng-template #saveSampleModal let-modal>
     <div class="modal-header bg-white">
         <h5 class="modal-title">{{'statistic-save-sample' | translate}}</h5>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
-          <span aria-hidden="true">&times;</span>
+            <span aria-hidden="true">&times;</span>
         </button>
     </div>
     <div class="modal-body bg-white">
         <!-- [formGroup]='actionFormGroup' -->
-        <form class="form" >
+        <form class="form">
             <div class="row mb-1 pt-0 pb-0 ml-4 mr-4">
-                <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'statistic-year' | translate}}: <span class="red">*</span></label>
+                <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'statistic-year' | translate}}: <span
+                        class="red">*</span></label>
                 <div class="col-lg-8 col-md-7">
                     <select class="form-control custom-select" id="select-year" (change)="onChangeYear($event)">
                         <option class="title" value="null">
@@ -18,15 +19,25 @@
                             {{'statistic-range_by_time-year_name' | translate}} {{item}}</option>
                     </select>
                 </div>
+                <!-- <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'statistic-reporting-period' | translate}}: <span class="red">*</span></label>
+                <div class="col-lg-8 col-md-7 d-flex boxCheck">
+                    <div *ngFor="let item of checklist" class="alignInput">
+                        <input type="checkbox" value="{{item.id}}" [checked]="item.isSelected"
+                            (change)="isAllSelected(item)" />
+                        <label class="labelCheckBox">{{item.value}}</label>
+                        
+                    </div>
+                </div> -->
             </div>
         </form>
         <div class="row view">
             <div *ngIf="isLoading" class="backSpin">
                 <div class="spinner-border spiner text-primary"></div>
             </div>
-            <ngx-doc-viewer *ngIf="srcUrl" (loaded)="contentLoaded()" [url]="srcUrl" viewer="google" style="width:100%;height:65vh;"></ngx-doc-viewer>
+            <ngx-doc-viewer *ngIf="srcUrl" (loaded)="contentLoaded()" [url]="srcUrl" viewer="google"
+                style="width:100%;height:65vh;"></ngx-doc-viewer>
         </div>
-        <div class="row justify-content-end" >
+        <div class="row justify-content-end">
             <button [disabled]="isDisabled" class="btn btn-primary mr-2 p-2" (click)="view()"
                 title="{{'statistic-view-sample-report' | translate}}"><i
                     class="mdi mdi-file-cloud mr-2"></i>{{'statistic-view-sample-report' | translate}}</button>
@@ -37,6 +48,7 @@
     </div>
     <div class="modal-footer bg-white">
         <!-- <button type="button" class="btn btn-success mr-2 p-2"  (click)="clickLink()">{{'global_submit' | translate}}</button> -->
-        <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_close' | translate}}</button>
+        <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_close' |
+            translate}}</button>
     </div>
 </ng-template>
