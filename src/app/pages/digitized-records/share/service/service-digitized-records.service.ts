@@ -61,7 +61,7 @@ export class ServiceDigitizedRecordsService {
     // console.log(url)
     return this.http.get(url);
   }
-  getFile(page, sortBy: string = 'id', sortOrder: string = 'asc', searchKey: string = '', departmentCode:string,typeCode:string,businessCode:string) {
+  getFile(page, sortBy: string = 'id', sortOrder: string = 'asc', searchKey: string = '',typeCode:string,businessCode:string) {
 
     let url = this.mainApiUrl.concat(ContantDepartment.GET_LIST_DOC_FILE_OLD)
       .replace("{page}", page)
@@ -70,7 +70,7 @@ export class ServiceDigitizedRecordsService {
       .replace("{searchKey}", searchKey)
       .replace("{typeCode}", typeCode)
       .replace("{businessCode}", businessCode)
-      .replace("{departmentCode}", encodeURIComponent(departmentCode))
+      // .replace("{departmentCode}", encodeURIComponent(departmentCode))
     // console.log(url)
     return this.http.get(url);
   }

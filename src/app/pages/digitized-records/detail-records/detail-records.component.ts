@@ -24,7 +24,7 @@ export class DetailRecordsComponent implements OnInit {
   businessCode: string;
   page: number = 1;
   pageSize: number = 8;
-  departmentID: string;
+  // departmentID: string;
   searchKey: string = "";
   sort: string = "asc";
   sortBy: string = "id";
@@ -60,7 +60,7 @@ export class DetailRecordsComponent implements OnInit {
       this.sort = data.sortOrder ? data.sortOrder : "asc";
       this.sortBy = data.sortBy ? data.sortBy : "id";
       this.typeCode = data.typeCode ? data.typeCode : "file";
-      this.departmentID = data.departmentCode ? data.departmentCode : "";
+      // this.departmentID = data.departmentCode ? data.departmentCode : "";
       this.businessCode = data.businessCode ? data.businessCode : "";
       if(this.searchKey){
         this.searchInput = decodeURIComponent(this.searchKey)
@@ -70,11 +70,11 @@ export class DetailRecordsComponent implements OnInit {
 
   ngOnInit(): void {
     this.changeUrl();
-    this.service.departmentCodeOs.subscribe(code => {
-      if (code != '') {
-        this.departmentID = code;
-      }
-    });
+    // this.service.departmentCodeOs.subscribe(code => {
+    //   if (code != '') {
+    //     this.departmentID = code;
+    //   }
+    // });
     this.service.businessCodeOs.subscribe(businessCode => {
       if (businessCode != '') {
         this.businessCode = businessCode;
@@ -103,10 +103,11 @@ export class DetailRecordsComponent implements OnInit {
       }, {
         key: "searchKey",
         value: this.searchKey
-      }, {
-        key: "departmentCode",
-        value: this.departmentID
       },
+      // {
+      //   key: "departmentCode",
+      //   value: this.departmentID
+      // },
       {
         key: "typeCode",
         value: 'file'
@@ -140,30 +141,30 @@ export class DetailRecordsComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  loadDataNotPag() {
-    if (this.departmentID == '') return;
-    try {
-      this.service.getDataNotPag(this.departmentID).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let data = result.data;
-          this.companyDoc = data;
-          this.loadDataTable();
+  // loadDataNotPag() {
+  //   if (this.departmentID == '') return;
+  //   try {
+  //     this.service.getDataNotPag(this.departmentID).subscribe(rs => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         let data = result.data;
+  //         this.companyDoc = data;
+  //         this.loadDataTable();
 
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
+  //       } else {
+  //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  //       }
+  //     }, error => {
+  //       if (error.statusText && error.statusText == "Unknown Error") {
+  //         this.toast.error(this.translate.instant("globle_system_error"))
+  //       }
+  //       else this.toast.error(error.statusText);
 
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
+  //     })
+  //   } catch (error) {
+  //     this.toast.error(error.statusText);
+  //   }
+  // }
   // checkData(data) {
   //   let dataFilter = data.filter(res => {
   //     if (res.businessCode && res.businessName) {
@@ -231,7 +232,7 @@ export class DetailRecordsComponent implements OnInit {
 
   loadData() {
     try {
-      this.service.getFile(this.page, this.sortBy, this.sort, this.searchKey, this.departmentID,this.typeCode,this.businessCode).subscribe(rs => {
+      this.service.getFile(this.page, this.sortBy, this.sort, this.searchKey,this.typeCode,this.businessCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let data = result.data as ListPagingModel;
