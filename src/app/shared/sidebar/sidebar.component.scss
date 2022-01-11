@@ -24,7 +24,7 @@
     }
 
     .nav-item {
-      padding:0 $sidebar-menu-padding-x;
+      padding:0 $sidebar-menu-padding-x 0 1.5rem;
       @include transition-duration(0.25s);
       transition-property: background;
       -webkit-transition-property: background;
@@ -593,7 +593,7 @@
 }
 
 .overflow-link{
-  max-width: 200px; 
+  max-width: 98%; 
   overflow: hidden;
   text-overflow: ellipsis; 
 }
