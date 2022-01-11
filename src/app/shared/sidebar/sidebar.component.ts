@@ -366,6 +366,9 @@ export class SidebarComponent implements OnInit {
         }, {
           name: "Quản lý hồ sơ",
           routerLink: "/major-handling/document-management",
+        // }, {
+        //   name: "Giấy phép - Giấy chứng nhận",
+        //   routerLink: "/major-handling/certificate",
         }]
       }, {
         name: "Báo cáo thống kê",
