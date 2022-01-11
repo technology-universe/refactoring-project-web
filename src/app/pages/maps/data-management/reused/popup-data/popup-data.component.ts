@@ -15,6 +15,7 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { LinkTableMngComponent } from '../../add-on-modules/link-table-mng/link-table-mng.component';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'popup-data',
@@ -85,7 +86,7 @@ export class PopupDataComponent implements OnInit {
   isHiddenPopup: boolean = true;
   
   constructor(public translate: TranslateService, private mapService: MapService, private toast: ToastrService, private layerListService: LayerListService, 
-    private authService: AuthService, private userPermService: UserPermissionService) { 
+    private authService: AuthService, private userPermService: UserPermissionService, private routerService: Router) { 
   }
 
   ngOnInit(): void {
@@ -454,6 +455,19 @@ export class PopupDataComponent implements OnInit {
     child["btnColor"] = color;
 
     return child;
+  }
+  //#endregion
+
+  //#region 
+  redirectToAttachFile(){
+    console.log(this._data)
+    let businessCode = this._data.businessCode ? this._data.businessCode : this._data.code;
+    let url = `/digitized-records/detail?page=1&sortOrder=asc&sortBy=id&searchKey=&typeCode=file&businessCode=${businessCode}`;
+    // window.open(url, '_blank');
+    // const url = this.routerService.serializeUrl(
+    //   this.routerService.createUrlTree([`/digitized-records/detail?page=1&sortOrder=asc&sortBy=id&searchKey=&typeCode=file&businessCode=${businessCode}`])
+    // );
+    window.open(url, '_blank');
   }
   //#endregion
 }

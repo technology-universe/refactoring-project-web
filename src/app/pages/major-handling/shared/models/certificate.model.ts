@@ -1,4 +1,6 @@
 
+import { ObjTypeModel, DistrictModel, WardModel } from "@app/shared/models/main.model";
+
 export class CertificateModel {
   admstrProcedId: string;
   code: string;
@@ -6,4 +8,28 @@ export class CertificateModel {
   id: string;
   name: string;
   url: string;
+}
+
+export class BPCertModel {
+  "businessCode": string;
+  "certType": ObjTypeModel;
+  "certNumber": string;
+  "certAuthority": string;
+  "certIssuedDate": string;
+  "certExpDate": string;
+  "actType": ObjTypeModel;
+  "active": ObjTypeModel;
+  "status": ObjTypeModel;
+  "statusUpdAt": string;
+  "createdAt": string;
+  "updatedAt": string;
+  "id": string;
+  name: string;
+  abbrName: string;
+  address: string;
+  phoneNumber: string;
+  email: string;
+  legalRep: string;
+  district: DistrictModel;
+  ward: WardModel;
 }

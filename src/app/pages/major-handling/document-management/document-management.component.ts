@@ -99,34 +99,21 @@ export class DocumentManagementComponent implements OnInit {
   }
 
   getLayerFields(layerCode, layerSubCode) {
-    try {
-      this.documentService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
+    this.documentService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
 
-          this.layerFields = result.data as LayerFieldsModel[];
-          this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
+        this.layerFields = result.data as LayerFieldsModel[];
+        this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
 
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
-  // statusCert(e) {
 
-  //   this.titleStatus = 'Danh sách hồ sơ ' + e.name.toLowerCase();
-  //   this.selectStatus = e.code;
-
-  // }
   changeIndex(){
     if (this.page != 1) {
       this.indexDoc = (this.pageSize * (this.page - 1)) + 1;
@@ -162,33 +149,23 @@ export class DocumentManagementComponent implements OnInit {
   }
   loadData(pageSize: number, page: number, sort: string, sortBy: string, searchKey: string, url: string) {
     this.isShowLoading = true;
-    try {
-      this.documentService.listPagingAdmstrDocs(pageSize, page, sort, sortBy, searchKey, url).subscribe(rs => {
-        this.isShowLoading = false;
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let data = result.data as ListPagingModel;
-          this.changeUrl();
-          if (data.content) { this._listDocs = data.content as AdmstrDocModel[]; }
-          this.totalDocs = data.totalElements;
-          this.getData();
-          this.changeIndex();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.isShowLoading = false;
-
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-
-      })
-    } catch (error) {
+    this.documentService.listPagingAdmstrDocs(pageSize, page, sort, sortBy, searchKey, url).subscribe(rs => {
       this.isShowLoading = false;
-      this.toast.error(error.statusText);
-    }
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let data = result.data as ListPagingModel;
+        this.changeUrl();
+        if (data.content) { this._listDocs = data.content as AdmstrDocModel[]; }
+        this.totalDocs = data.totalElements;
+        this.getData();
+        this.changeIndex();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.isShowLoading = false;
+      this.toast.error(error.message);
+    })
   }
 
   changePage($event) {

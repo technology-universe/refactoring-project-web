@@ -43,12 +43,13 @@ export class ObjectFieldModel {
 }
 
 export class ObjTypeModel {
-    id:	string;
+    id?:	string;
     createdAt?: string;
     updatedAt?: string;
     code: string;
     name: string;
     objClass: string;
+    styleUI?: string;
 }
 
 export class EnterpriseDpiModel {
@@ -124,4 +125,29 @@ export class BaseEntModel {
     "businessCode": string;
     "businessName": string;
     "businessAddress": string;
+}
+
+export class DistrictModel {
+    code: string;
+    name: string;
+    nameEn: string;
+    level: string;
+    id: string;
+    createdAt: string;
+    lgspId: string;
+    syncStatus: string;
+    syncDate: string;
+}
+
+export class WardModel {
+    code: string;
+    name: string;
+    nameEn: string;
+    level: string;
+    id: string;
+    createdAt: string;
+    lgspId: string;
+    syncStatus: string;
+    syncDate: string;
+    district: DistrictModel;
 }
