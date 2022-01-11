@@ -69,7 +69,7 @@
                                         <td *ngIf="data.status && data.status.code != '1' && data.status.code != '2' && data.status.code != '3'" class="text-center"><label class="badge badge-pill badge-bg-info">{{data.status.name}}</label></td>
                                         <td *ngIf="!data.status" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td class="text-center">
-                                            <button class="btn btn-action" [disabled]=true title="{{'global_detail' | translate}}" (click)="detail(data)"><span class="mdi mdi-eye text-success"></span></button>
+                                            <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(data)"><span class="mdi mdi-eye text-success"></span></button>
                                         </td>
                                     </tr>
                                 </tbody> 

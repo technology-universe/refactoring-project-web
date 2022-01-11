@@ -124,10 +124,10 @@ export class CertificateComponent implements OnInit {
   }
 
   formatDate(date: string) {
-    return Basic.formatDate(date);
+    return Basic.formatDateTime(date);
   }
 
   detail(data: BPCertModel){
-
+    this.routerService.navigate([`major-handling/certificate/detail`, data.id], {queryParams: {}});
   }
 }
