@@ -10,7 +10,6 @@ import { LayerFieldsModel, PopupDataModel, LayerListModel } from '@shared/models
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { PopupConfig } from '@reused/shared/config/popup.config';
-import { Basic } from '@app/core/lib/basic';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { ExtendedDataService } from '../../../shared/services/extended-data.service';
@@ -109,21 +108,17 @@ export class PopupComponent implements OnInit {
   }
 
   getExtendedLayerByCode(code: string){
-    try {
-      this.extendedDataService.getExtendedObjClassByCode(code).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.selectionExtendedLayer = result.data[0] as LayerListModel;
-          this.getLayerFields(this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extendedDataService.getExtendedObjClassByCode(code).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.selectionExtendedLayer = result.data[0] as LayerListModel;
+        this.getLayerFields(this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   close(){
@@ -133,21 +128,17 @@ export class PopupComponent implements OnInit {
   }
 
   getLayerFields(layerCode, layerSubCode){
-    try {
-      this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let layerFields = result.data as LayerFieldsModel[];
-          this.checkNotSharingFields(layerFields);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let layerFields = result.data as LayerFieldsModel[];
+        this.checkNotSharingFields(layerFields);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   checkNotSharingFields(layerFields: LayerFieldsModel[]) {
