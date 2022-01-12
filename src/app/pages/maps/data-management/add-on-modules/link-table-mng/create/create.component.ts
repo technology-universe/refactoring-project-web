@@ -32,7 +32,7 @@ export class CreateComponent implements OnInit {
   childFields: LayerFieldsModel[] = [];
   parentCode: string = "";
   parentBusinessCode: string = "";
-  notShowingFields: string[] = ["id", "createdat", "code", "businesscode", "updatedat", "statusupdat", "shape", "district", "ward"];
+  notShowingFields: string[] = ["id", "createdat", "code", "businesscode", "updatedat", "statusupdat", "shape", "district", "ward", "objectid"];
 
   showingData: any;
   parentLayer: LayerListModel = new LayerListModel;
@@ -140,6 +140,7 @@ export class CreateComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.childFields = result.data as LayerFieldsModel[];
+        console.log(this.childFields)
         for (let field of this.childFields){
           if (field.code.toLowerCase() === "shape") {
             this.isShowMap = true;

@@ -30,7 +30,7 @@ export class CreateDcComponent implements OnInit {
   childData: ChildTableModel = new ChildTableModel;
   childLayer: LayerListModel = new LayerListModel;
   childFields: LayerFieldsModel[] = [];
-  notShowingFields: string[] = ["id", "createdat", "tradecode", "updatedat", "statusupdat", "shape"];
+  notShowingFields: string[] = ["id", "createdat", "tradecode", "updatedat", "statusupdat", "shape", "objectid"];
 
   showingData: any;
   updateDataId: string = "";

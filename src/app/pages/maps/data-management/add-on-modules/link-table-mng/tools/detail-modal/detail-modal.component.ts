@@ -32,9 +32,7 @@ export class DetailModalComponent implements OnInit {
 
   chemicalEntData: any;
 
-  dangerChemicalFields: LayerFieldsModel[] = [];
-  notShowingFields: string[] = ["id", "createdat", "updatedat", "statusupdat", "shape"];
-  showingData: ChemicalEntDetailModel[] = []
+  showingData: ChemicalEntDetailModel[] = [];
 
   constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
     private authService: AuthService, private mapService: MapService) { 
@@ -131,18 +129,5 @@ export class DetailModalComponent implements OnInit {
   close(){
     this.modalReference.close();
   }
-
-  setValue(){
-    for (let item of this.childFields){
-      for (const [key, value] of Object.entries(this.showingData)) {
-        if (item.code.toLowerCase() === key.toLowerCase()) item.value = value;
-      }
-    }
-  }
-
-  checkType(value){
-    return typeof value;
-  }
-
 
 }

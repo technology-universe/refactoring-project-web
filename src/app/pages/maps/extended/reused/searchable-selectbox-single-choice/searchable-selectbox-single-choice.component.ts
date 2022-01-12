@@ -42,10 +42,6 @@ export class SearchableSelectboxSingleChoiceComponent implements OnInit {
 
   selectedRow(data){
     this.title = data.name;
-    // this.onSelect.emit({
-    //   id: data.id,
-    //   data: data
-    // })
     this.onSelect.emit(data.code)
   }
 
@@ -59,33 +55,29 @@ export class SearchableSelectboxSingleChoiceComponent implements OnInit {
   }
 
   loadData(searchKey: string){
-    try {
-      let searchableApiURL = this.apiUrl;
-      if (searchKey) {
-        if (searchableApiURL.includes("?")) searchableApiURL = searchableApiURL + "&searchKey=" + searchKey;
-        else searchableApiURL = searchableApiURL + "?searchKey=" + searchKey;
-      }
-      this.fieldsService.getSelectboxForPopupEditor(searchableApiURL).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.showingData = result.data;
-          if (this.currentValue) {
-            for (let data of this.showingData) {
-              if (data.code === this.currentValue) {
-                this.title = data.name;
-                break;
-              }
+    let searchableApiURL = this.apiUrl;
+    if (searchKey) {
+      if (searchableApiURL.includes("?")) searchableApiURL = searchableApiURL + "&searchKey=" + searchKey;
+      else searchableApiURL = searchableApiURL + "?searchKey=" + searchKey;
+    }
+    this.fieldsService.getSelectboxForPopupEditor(searchableApiURL).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.showingData = result.data;
+        if (this.currentValue) {
+          for (let data of this.showingData) {
+            if (data.code === this.currentValue) {
+              this.title = data.name;
+              break;
             }
           }
-        } else {
-          console.error(result.message);
         }
-      }, error => {
-        console.error(error.statusText);
-      })
-    } catch (error) {
-      console.error(error.statusText);
-    }
+      } else {
+        console.error(result.message);
+      }
+    }, error => {
+      console.error(error.message);
+    })
   }
 
 }

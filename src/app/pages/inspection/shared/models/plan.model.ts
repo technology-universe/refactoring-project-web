@@ -1,4 +1,5 @@
 import { ObjTypeModel, EconomicSectorModel } from "@shared/models/main.model";
+import { AdmstrProcedSectorModel } from '@app/pages/system-management/business-process-config/shared/models/bp.model';
 
 export class InspectionPlanModel {
     "target": string;
@@ -32,4 +33,9 @@ export class InspectionPlanModel {
   export class SelectionYearModel {
     name: string;
     id: string;
+  }
+
+  export class FilterPlanModel {
+    year: string;
+    fieldCode: string;
   }

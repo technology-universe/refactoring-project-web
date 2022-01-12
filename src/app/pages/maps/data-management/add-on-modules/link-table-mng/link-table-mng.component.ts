@@ -54,7 +54,7 @@ export class LinkTableMngComponent implements OnInit {
   childData: ChildTableModel = new ChildTableModel;
   childLayer: LayerListModel = new LayerListModel;
   childFields: LayerFieldsModel[] = [];
-  notShowingFields: string[] = ["code", "businesscode", "id", "createdat", "updatedat", "statusupdat", "shape"];
+  notShowingFields: string[] = ["code", "businesscode", "id", "createdat", "updatedat", "statusupdat", "shape", "objectid"];
 
   parentLayer: LayerListModel = new LayerListModel;
   showingData: any = [];

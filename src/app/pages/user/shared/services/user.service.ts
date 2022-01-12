@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import {environment} from '@env/environment';
-import {HttpClient, HttpHeaders} from '@angular/common/http';
+import {HttpClient} from '@angular/common/http';
 import {Constant} from '@core/constant/api-system/Constant';
 import { AuthService } from '@core/services/auth/auth.service';
 import { CacheAll } from '@core/lib/cache';

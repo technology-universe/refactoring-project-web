@@ -48,10 +48,11 @@ export class SelecboxMultiChoiceComponent implements OnInit {
   }
 
   onCheck(data, isCheck: boolean){
+    let code = data.code;
     if (isCheck) {
-      this.returnData.push(data.code)
+      this.returnData.push(code)
     } else {
-      this.returnData = Basic.removeItem(this.returnData, data.code)
+      this.returnData = Basic.removeItem(this.returnData, code)
     }
     this.onSelect.emit(this.returnData);
   }
@@ -60,21 +61,17 @@ export class SelecboxMultiChoiceComponent implements OnInit {
     if (this.mainApiUrl.includes("?")) this.apiUrl = this.mainApiUrl + "&searchKey=" + searchKey;
     else this.apiUrl = this.mainApiUrl + "?searchKey=" + searchKey;
     
-    try {
-      this.fieldsService.getSelectboxForPopupEditor(this.apiUrl).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.dropdownData = result.data;
-          this.showingData = result.data;
-        } else {
-          console.error(result.message);
-        }
-      }, error => {
-        console.error(error.statusText);
-      })
-    } catch (error) {
-      console.error(error.statusText);
-    }
+    this.fieldsService.getSelectboxForPopupEditor(this.apiUrl).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.dropdownData = result.data;
+        this.showingData = result.data;
+      } else {
+        console.error(result.message);
+      }
+    }, error => {
+      console.error(error.message);
+    })
   }
 
   onClickDropdown(){
@@ -84,7 +81,5 @@ export class SelecboxMultiChoiceComponent implements OnInit {
   onKeyUpSearch($event){
     this.searchKey = $event.search_string;
     this.loadData(this.searchKey);
-    // if (this.searchKey !== "") this.searchData(this.searchKey);
-    // else this.showingData = this.dropdownData;
   }
 }

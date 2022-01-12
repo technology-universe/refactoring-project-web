@@ -328,10 +328,13 @@ export class EditorWidgetComponent implements OnInit {
     this.mapService.importFeatureByExcelToLayer(this.selectedLayer.code, this.selectedLayer.subCode, this.fileUpload).subscribe(rs => {
       this.isAddingDataByExcel = false;
       let result = rs as ApiReturnModel;
-      if (result.code == 0) {
+      // if (result.code == 0) {
+      //   this._resultModal.open(this.excelFileData, result.data);
+      // } else {
+      //   if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      // }
+      if (!this.authService.checkInvalidResponse(result)) {
         this._resultModal.open(this.excelFileData, result.data);
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
     }, error => {
       this.isAddingDataByExcel = false;
@@ -344,7 +347,8 @@ export class EditorWidgetComponent implements OnInit {
     let fileName = this.selectedLayer.code + "_";
     if(this.selectedLayer.subCode) fileName += this.selectedLayer.subCode + "_";
     fileName += tmp;
-    let url = "assets/file/DOIT_ExcelImport/"+this.selectedLayer.code+"_import.xlsx"
+    // let url = "assets/file/DOIT_ExcelImport/"+this.selectedLayer.code+"_import.xlsx"
+    let url = "assets/file/ExcelImport_New/ExcelImport_"+this.selectedLayer.code+".xlsx"
     let link = document.createElement("a");
         link.download = fileName;
         link.href = url;

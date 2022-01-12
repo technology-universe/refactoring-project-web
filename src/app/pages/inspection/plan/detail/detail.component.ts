@@ -7,7 +7,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { BasicService } from '@core/services/basic/basic.service';
 import { MainService } from '@core/services/main/main.service';
 import { InspectionPlanModel } from '../../shared/models/plan.model';
-import { ObjectFieldModel } from '@app/shared/models/main.model';
+import { ObjectFieldModel, BaseEntModel } from '@app/shared/models/main.model';
 import { Basic } from '@core/lib/basic';
 import { PlanService } from '../../shared/services/plan.service';
 
@@ -23,8 +23,9 @@ export class DetailComponent implements OnInit {
   objFields: ObjectFieldModel[] = [];
   dataId: string = "";
   showingData: InspectionPlanModel = new InspectionPlanModel;
-
-  isShowLoading: boolean = false;
+  notShowingFields: string[] = ["Id", "Targets", "FinishTargets"];
+  targets: BaseEntModel[] = [];
+  finishTargets: string[] = [];
 
   constructor(private mainService: MainService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private planService: PlanService) { 
@@ -71,6 +72,8 @@ export class DetailComponent implements OnInit {
           if (item.code.toLowerCase() === key.toLowerCase()) item.value = value;
         }
       }
+      this.targets = this.showingData["targets"] ? this.showingData["targets"] : [];
+      this.finishTargets = this.showingData["finishTargets"] ? this.showingData["finishTargets"] : [];
     }
   
     renderTableNameByCode(code: string) {
@@ -91,6 +94,11 @@ export class DetailComponent implements OnInit {
 
     formatDateTime(date: string) {
       return Basic.formatDateTime(date);
+    }
+
+    isFinishInsp(businessCode: string){
+      if (this.finishTargets.includes(businessCode)) return true;
+      else return false;
     }
 
 }

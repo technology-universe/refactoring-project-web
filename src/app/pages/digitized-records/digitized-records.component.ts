@@ -29,6 +29,8 @@ export class DigitizedRecordsComponent implements OnInit {
   queryParam: string;
   sort: string = "asc";
   sortBy: string = "id";
+  typeCode:string='ent';
+  searchInput:string='';
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   // selectboxTitle: string = "search-widget-selectbox_title-department";
   title: string = "global_delete_title";
@@ -50,20 +52,24 @@ export class DigitizedRecordsComponent implements OnInit {
     public BasicService: BasicService
   ) {
     this.activatedRoute.queryParams.subscribe(data => {
-      // this.page = data.page ? parseInt(data.page) : 1;
-      // this.searchKey = data.searchKey ? data.searchKey : "";
-      // this.sort = data.sortOrder ? data.sortOrder : "asc";
-      // this.sortBy = data.sortBy ? data.sortBy : "id";
+      this.page = data.page ? parseInt(data.page) : 1;
+      this.searchKey = data.searchKey ? data.searchKey : "";
+      this.sort = data.sortOrder ? data.sortOrder : "asc";
+      this.sortBy = data.sortBy ? data.sortBy : "id";
+      this.typeCode = data.typeCode ? data.typeCode : "ent";
       this.departmentID = data.departmentCode ? data.departmentCode : 'QLCN';
       this.service.sharedepartmentCode(this.departmentID);
       // this.departmentSelect =this.departmentID;
+      if(this.searchKey){
+        this.searchInput = decodeURIComponent(this.searchKey)
+      }
     })
   }
 
   ngOnInit(): void {
     this.getListDepartment();
-    // this.loadData();
-    this.loadDataNotPag();
+    this.loadData();
+    // this.loadDataNotPag();
 
   }
   // changePage($event) {
@@ -71,37 +77,37 @@ export class DigitizedRecordsComponent implements OnInit {
   //   // this.changeIndex();
   //   // this.loadData();
   // }
-  search($event) {
-    let a = $event;
-    console.log(a)
-    let sear = a.trim().toLowerCase();
-    let objectKey = ['businessCode','businessName']
-    if (a == '') {
-      this.dataTableFilter = this.listData;
-    }
-    else {
-      let filterData = this.listData.filter(x => {
-        let row = x;
-        
-        for (let key of objectKey) {
-          let cell = row[key];
-          if (cell != null) {
-            let cell = row[key].toString().toLowerCase()
-            if (cell.includes(sear)) {
-              return row
-            }
-          }
-        }
-      });
-      this.dataTableFilter = filterData;
-      // console.log(this.dataTableFilter)
-    }
-    this.page = 1;
-    this.changePage();
 
+  search($event) {
+    // let a = $event;
+    // console.log(a)
+    // let sear = a.trim().toLowerCase();
+    // let objectKey = ['businessCode','businessName']
+    // if (a == '') {
+    //   this.dataTableFilter = this.listData;
+    // }
+    // else {
+    //   let filterData = this.listData.filter(x => {
+    //     let row = x;
+        
+    //     for (let key of objectKey) {
+    //       let cell = row[key];
+    //       if (cell != null) {
+    //         let cell = row[key].toString().toLowerCase()
+    //         if (cell.includes(sear)) {
+    //           return row
+    //         }
+    //       }
+    //     }
+    //   });
+    //   this.dataTableFilter = filterData;
+    // }
     // this.page = 1;
-    // this.searchKey = $event.search_string;
-    // this.loadData();
+    // this.changePage();
+
+    this.page = 1;
+    this.searchKey = $event;
+    this.loadData();
   }
   getListDepartment() {
     try {
@@ -132,8 +138,8 @@ export class DigitizedRecordsComponent implements OnInit {
   }
   onChangeDepartment(e) {
     this.departmentID = e.target.value;
-    // this.loadData();
-    this.loadDataNotPag();
+    this.loadData();
+    // this.loadDataNotPag();
     this.service.sharedepartmentCode(this.departmentID)
   }
   // viewDetail(row) {
@@ -142,13 +148,13 @@ export class DigitizedRecordsComponent implements OnInit {
 
   loadData() {
     try {
-      this.service.getData(this.page, this.sortBy, this.sort, this.searchKey, this.departmentID).subscribe(rs => {
+      this.service.getData(this.page, this.sortBy, this.sort, this.searchKey, this.departmentID,this.typeCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let data = result.data as ListPagingModel;
           this.changeUrl();
           if (data.content) {
-            // console.log(data.content)
+            console.log(data.content)
             this.listData = data.content as DataOld[];
           }
           this.totalDocs = data.totalElements;
@@ -219,34 +225,42 @@ export class DigitizedRecordsComponent implements OnInit {
     this.listData = dataFilter;
     this.totalDocs = this.listData.length;
     this.dataTableFilter = dataFilter;
-    this.changePage()
+    // this.changePage()
   }
 
-  changePage() {
-    this.totalDocs = this.dataTableFilter.length;
-    this.dataTable = this.dataTableFilter.map((row, i) => ({ id: i + 1, ...row }))
-      .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
+  // changePage() {
+  //   this.totalDocs = this.dataTableFilter.length;
+  //   this.dataTable = this.dataTableFilter.map((row, i) => ({ id: i + 1, ...row }))
+  //     .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
+  // }
+  changePage(e){
+    this.page = e as number;
+    this.loadData();
   }
-
 
   changeUrl() {
     let currentUrl = window.location.pathname;
-    // {
-    //   key: "page",
-    //   value: this.page
-    // }, {
-    //   key: "sortOrder",
-    //   value: this.sort
-    // }, {
-    //   key: "sortBy",
-    //   value: this.sortBy
-    // }, {
-    //   key: "searchKey",
-    //   value: this.searchKey
-    // },
-    let data = [ {
+
+    let data = [ 
+      {
+        key: "page",
+        value: this.page
+      }, {
+        key: "sortOrder",
+        value: this.sort
+      }, {
+        key: "sortBy",
+        value: this.sortBy
+      }, {
+        key: "searchKey",
+        value: this.searchKey
+      },{
       key: "departmentCode",
       value: this.departmentID
+    },
+    {
+      key: "typeCode",
+      value: 'ent'
     }] as ChangeURLModel[];
     this.BasicService.replaceUrlParams(currentUrl, data);
   }
@@ -289,7 +303,7 @@ export class DigitizedRecordsComponent implements OnInit {
   selectCompany(row) {
     // let company = this.listData.filter(res => res.businessCode === row.businessCode)
     this.service.shareBusinessCode(row.businessCode)
-    this.routerService.navigate(['/digitized-records/detail', row.id])
+    this.routerService.navigate(['/digitized-records/detail'])
 
   }
 }

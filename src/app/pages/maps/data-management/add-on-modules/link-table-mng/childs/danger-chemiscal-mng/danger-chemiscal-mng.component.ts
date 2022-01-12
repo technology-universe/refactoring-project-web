@@ -40,7 +40,7 @@ export class DangerChemiscalMngComponent implements OnInit {
   childData: ChildTableModel = new ChildTableModel;
   childLayer: LayerListModel = new LayerListModel;
   childFields: LayerFieldsModel[] = [];
-  notShowingFields: string[] = ["id", "createdat", "updatedat", "statusupdat", "shape", "district", "ward"];
+  notShowingFields: string[] = ["id", "createdat", "updatedat", "statusupdat", "shape", "district", "ward", "objectid"];
   
   dangerChemicalCode: string = "ChemicalDanger";
   tradeCode: string = "";
@@ -115,6 +115,7 @@ export class DangerChemiscalMngComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.childFields = result.data as LayerFieldsModel[];
+        console.log(this.childFields)
         for (let field of this.childFields){
           if (this.notShowingFields.includes(field.code.toLowerCase())) this.childFields = Basic.removeObj(this.childFields, field);
         }

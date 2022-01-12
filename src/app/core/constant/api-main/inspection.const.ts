@@ -6,6 +6,6 @@ export const InspectionConstant = {
     CRUD_INSPECTION_TEAM: "InspectionTeam/{id}",
     //INSPECTION PLAN 
     LIST_INSPECTION_PLAN: "InspectionPlan",
-    LIST_PAGING_INSPECTION_PLAN: "InspectionPlan/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&fromDate={fromDate}&toDate={toDate}",
+    LIST_PAGING_INSPECTION_PLAN: "InspectionPlan/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&year={year}&fieldsCode={fieldsCode}",
     CRUD_INSPECTION_PLAN: "InspectionPlan/{id}",
 }

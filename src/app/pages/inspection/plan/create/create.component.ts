@@ -10,7 +10,9 @@ import { AutoFormProcess } from "@core/lib/auto-form-process";
 import { MainService } from '@core/services/main/main.service';
 import { InspectionPlanModel } from '../../shared/models/plan.model';
 import { PlanService } from '../../shared/services/plan.service';
-import { ObjectFieldModel } from '@app/shared/models/main.model';
+import { BaseEntModel, ObjectFieldModel } from '@app/shared/models/main.model';
+import { AutoFormRegex } from '@core/lib/auto-form-regex';
+import { FieldsService } from '@core/services/fields/fields.service';
 
 @Component({
   selector: 'app-create',
@@ -21,6 +23,7 @@ export class CreateComponent implements OnInit {
   code: string = "InspectionPlan";
   subCode: string = "";
   objFields: ObjectFieldModel[] = [];
+  entsData: BaseEntModel[] = [];
 
   isCreatePage: boolean = true;
   isShowLoading: boolean = false;
@@ -34,7 +37,7 @@ export class CreateComponent implements OnInit {
   showingData: InspectionPlanModel = new InspectionPlanModel;
 
   constructor(private mainService: MainService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, 
-    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private planService: PlanService) { 
+    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private planService: PlanService,private fieldsService: FieldsService) { 
       this.activatedRoute.params.subscribe(params => {
         this.dataId = params.id;
       })
@@ -59,6 +62,14 @@ export class CreateComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.objFields = result.data;
+        let apiUrl = "";
+        for (let field of this.objFields) {
+          if (field.code == "Targets")  {
+            apiUrl = field.apiURL;
+            break;
+          }
+        }
+        if (apiUrl) this.loadEntData(apiUrl)
         if (this.isCreatePage) {
           this.showingData = new InspectionPlanModel;
           this.filterNotInputFields();
@@ -72,6 +83,30 @@ export class CreateComponent implements OnInit {
     }, error => {
       this.toast.error(error.message);
     })
+  }
+
+  loadEntData(apiUrl: string){
+    this.fieldsService.getSelectboxForPopupEditor(apiUrl).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.entsData = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  getEntData(code: string){
+    let entData = new BaseEntModel;
+    for (let ent of this.entsData) {
+      if (ent.code === code) {
+        entData = ent;
+        break;
+      }
+    }
+    return entData;
   }
 
   loadData(id: string) {
@@ -116,9 +151,24 @@ export class CreateComponent implements OnInit {
 
   //#region submit data
   submit(){
-    let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-    if (this.isCreatePage) this.create(data);
-    else this.update(this.dataId, data);
+    let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
+    if (requirementData.isValid) { 
+      let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+      //reformat data to use BusinessCode instead Code
+      if (data["Targets"] && data["Targets"].length > 0) {
+        for (let target of data["Targets"]) {
+          let code = target["code"];
+          let ent = this.getEntData(code);
+          delete  target["code"]; 
+          target["BusinessCode"] = ent.businessCode ? ent.businessCode : ent.code;
+        }
+      }
+      if (this.isCreatePage) this.create(data);
+      else this.update(this.dataId, data);
+    } else {
+      let fields = requirementData.invalidFields.join(", ");
+      this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
+    }
   }
 
   create(data){
@@ -147,6 +197,12 @@ export class CreateComponent implements OnInit {
     }, error => {
       this.toast.error(error.message);
     })
+  }
+  //#endregion
+
+  //#region Validate Input
+  validate(type: string, value, maxSize: number, minSize: number, maxValue: string, minValue: string) {
+    return AutoFormRegex.AutoValidate(type, value, maxSize, minSize, maxValue, minValue);
   }
   //#endregion
 }

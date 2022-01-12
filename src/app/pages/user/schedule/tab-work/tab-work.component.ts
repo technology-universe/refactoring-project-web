@@ -30,24 +30,19 @@ export class TabWorkComponent implements OnInit {
   }
 
   getListWorkSchedule(){
-    try {
-      this.isShowLoading = true;
-      this.scheduleService.getListWorkSchedule("").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listWorkSchedule = result.data as WorkScheduleModel[];
-          this.formatToViewData();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.isShowLoading = false;
-        this.toast.error(error.message);
-      })
-    } catch (error) {
+    this.isShowLoading = true;
+    this.scheduleService.getListWorkSchedule("").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listWorkSchedule = result.data as WorkScheduleModel[];
+        this.formatToViewData();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
       this.isShowLoading = false;
-      this.toast.error(error.statusText);
-    }
+      this.toast.error(error.message);
+    })
   }
 
   formatToViewData(){

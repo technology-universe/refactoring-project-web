@@ -123,7 +123,8 @@ export class ImportExcelComponent implements OnInit {
     let fileName = this.childData.code + "_";
     if(this.childData.subCode) fileName += this.childData.subCode + "_";
     fileName += tmp;
-    let url = "assets/file/DOIT_ExcelImport/"+this.childData.code+"_import.xlsx"
+    // let url = "assets/file/DOIT_ExcelImport/"+this.childData.code+"_import.xlsx";
+    let url = "assets/file/ExcelImport_New/ExcelImport_"+this.childData.code+".xlsx";
     let link = document.createElement("a");
         link.download = fileName;
         link.href = url;
@@ -136,11 +137,16 @@ export class ImportExcelComponent implements OnInit {
       this.isShowLoading = false;
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        this._resultModal.open(this.excelData, result.data);
-        this.onActionSuccess.emit();
+        // this._resultModal.open(this.excelData, result.data);
+        console.log(this.excelData)
+        console.log(result.data)
+        // this.onActionSuccess.emit();
+        this.toast.success(result.message);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
+      this.onActionSuccess.emit();
+      this.close();
     }, error => {
       this.isShowLoading = false;
       this.toast.error(error.message);

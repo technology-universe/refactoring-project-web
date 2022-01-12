@@ -1,6 +1,6 @@
 <div ngbDropdown class="d-inline-block custom-dropdown-menu">
     <button class="dropdown-menu-toggle" id="dropdownSelectbox" [disabled]="disabled" (click)="onClickDropdown()" ngbDropdownToggle>
-        <span class="text-overflow pl-3" title="{{ showingTitle | translate}}">{{ showingTitle | translate}}</span>
+        <span class="text-overflow pl-2" title="{{ showingTitle | translate}}">{{ showingTitle | translate}}</span>
         <i class="mdi mdi-chevron-down dropdown-icon"></i>
     </button>
     <div ngbDropdownMenu aria-labelledby="dropdownSelectbox">
@@ -10,8 +10,8 @@
         <perfect-scrollbar class="scrollView perf-scrollbar" fxFlex="auto" [config]="scrollbarConfig">
             <div *ngFor="let item of showingData">
                 <div ngbDropdownItem class="row ml-2 dropdown-items" (click)="selectedRow(item)">
-                    <div class="col-12 text-overflow" title="{{item.name}}">
-                        {{item.name}}
+                    <div class="col-12 text-overflow" title="{{item.name | translate}}">
+                        {{item.name | translate}}
                     </div>
                 </div>
             </div>

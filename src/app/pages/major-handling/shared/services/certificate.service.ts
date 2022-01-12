@@ -2,12 +2,14 @@ import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
 import { HttpClient } from '@angular/common/http';
 import { ConstantReport } from '@app/core/constant/api-report/Constant';
+import { CertificateConstant } from '@app/core/constant/api-main/certificate.const';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CertificateService {
   reportApiUrl = environment.REPORT_API_URL;
+  mainApiUrl = environment.MAIN_API_URL;
 
   constructor(private http: HttpClient) { }
 
@@ -37,6 +39,42 @@ export class CertificateService {
     const url = this.reportApiUrl.concat(ConstantReport.CERTIFICATE_DELETE_FILE_AFTER_VIEW)
                               .replace("{path}", path);
 
+    return this.http.delete(url);
+  }
+  //#endregion
+
+  //#region PB Certificate
+  getListPBCert(searchKey: string){
+    const url = this.mainApiUrl.concat(CertificateConstant.LIST_CERTIFICATE).replace("{searchKey}", searchKey);
+    return this.http.get(url);
+  }
+
+  getListPagingPBCert(page: number, sort: string, sortBy:string, searchKey: string){
+    const url = this.mainApiUrl.concat(CertificateConstant.LIST_PAGING_CERTIFICATE)
+                                  .replace("{page}", "" + page)
+                                  .replace("{sort}", sort)
+                                  .replace("{sortBy}", sortBy)
+                                  .replace("{searchKey}", searchKey);
+    return this.http.get(url);
+  }
+
+  createPBCert(data){
+    const url = this.mainApiUrl.concat(CertificateConstant.CRUD_CERTIFICATE).replace("/{id}", "");
+    return this.http.post(url, data);
+  }
+
+  readPBCert(id: string){
+    const url = this.mainApiUrl.concat(CertificateConstant.CRUD_CERTIFICATE).replace("{id}", id);
+    return this.http.get(url);
+  }
+
+  updatePBCert(id: string, data){
+    const url = this.mainApiUrl.concat(CertificateConstant.CRUD_CERTIFICATE).replace("{id}", id);
+    return this.http.put(url, data);
+  }
+
+  deletePBCert(id: string){
+    const url = this.mainApiUrl.concat(CertificateConstant.CRUD_CERTIFICATE).replace("{id}", id);
     return this.http.delete(url);
   }
   //#endregion
