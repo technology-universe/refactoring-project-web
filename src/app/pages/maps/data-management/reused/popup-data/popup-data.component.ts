@@ -433,7 +433,7 @@ export class PopupDataComponent implements OnInit {
 
     if (child.name.toLowerCase().includes("chi tiết")) {
       icon = "mdi mdi-order-alphabetical-ascending";//mdi-information-outline
-      color = "info";
+      color = "success";
     }
 
     if (child.name.toLowerCase().includes("doanh thu")) {
@@ -446,9 +446,24 @@ export class PopupDataComponent implements OnInit {
       color = "danger";
     }
 
+    if (child.name.toLowerCase().includes("biến động")) {
+      icon = "mdi mdi-chart-areaspline";
+      color = "success";
+    }
+
+    if (child.name.toLowerCase().includes("biến động doanh nghiệp")) {
+      icon = "mdi mdi-chart-box";
+      color = "warning";
+    }
+
     if (child.name.toLowerCase().includes("quản lý theo năm")) {
       icon = "mdi mdi-av-timer";
       color = "warning";
+    }
+
+    if (child.name.toLowerCase().includes("kho chứa")) {
+      icon = "mdi mdi-diving-scuba-tank-multiple";
+      color = "info";
     }
 
     child["iconCode"] = icon;
@@ -460,13 +475,8 @@ export class PopupDataComponent implements OnInit {
 
   //#region 
   redirectToAttachFile(){
-    console.log(this._data)
     let businessCode = this._data.businessCode ? this._data.businessCode : this._data.code;
     let url = `/digitized-records/detail?page=1&sortOrder=asc&sortBy=id&searchKey=&typeCode=file&businessCode=${businessCode}`;
-    // window.open(url, '_blank');
-    // const url = this.routerService.serializeUrl(
-    //   this.routerService.createUrlTree([`/digitized-records/detail?page=1&sortOrder=asc&sortBy=id&searchKey=&typeCode=file&businessCode=${businessCode}`])
-    // );
     window.open(url, '_blank');
   }
   //#endregion

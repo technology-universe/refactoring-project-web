@@ -140,10 +140,13 @@ export class ImportExcelComponent implements OnInit {
         // this._resultModal.open(this.excelData, result.data);
         console.log(this.excelData)
         console.log(result.data)
-        this.onActionSuccess.emit();
+        // this.onActionSuccess.emit();
+        this.toast.success(result.message);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
+      this.onActionSuccess.emit();
+      this.close();
     }, error => {
       this.isShowLoading = false;
       this.toast.error(error.message);
