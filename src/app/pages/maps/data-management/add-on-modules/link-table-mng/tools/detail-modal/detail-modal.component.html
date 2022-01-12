@@ -15,7 +15,7 @@
                             {{'popup-info-link_chemical_danger' | translate}}
                         </th>
                         <th class="text-center" rowspan="2">{{renderTableNameByCode('ProductBusinessScale')}}</th> 
-                        <th class="text-center" rowspan="2">{{renderTableNameByCode('PurposeOperation')}}</th> 
+                        <th class="text-center" rowspan="2">{{renderTableNameByCode('PurposeOperations')}}</th> 
                     </tr>
                     <tr>
                         <th class="text-center" scope="col">{{renderTableNameByCode('Name')}}</th>
@@ -41,12 +41,12 @@
                                 <i class="not-found-content pl-2">{{'global_no-infor' | translate}}</i>
                             </td>
                             <td class="text-center" [attr.rowspan]="(item.chemicalDangers && item.chemicalDangers.length)  ? item.chemicalDangers.length : 1">
-                                <div *ngIf="item.purposeOperation && item.purposeOperation.length > 0">
-                                    <ng-container *ngFor="let purp of item.purposeOperation">
+                                <div *ngIf="item.PurposeOperations && item.PurposeOperations.length > 0">
+                                    <ng-container *ngFor="let purp of item.PurposeOperations">
                                         <p class="mb-0">{{purp.name}}</p>
                                     </ng-container>
                                 </div>
-                                <div *ngIf="!item.purposeOperation || (item.purposeOperation && item.purposeOperation.length == 0)">
+                                <div *ngIf="!item.PurposeOperations || (item.PurposeOperations && item.PurposeOperations.length == 0)">
                                     <i class="not-found-content pl-2">{{'global_no-infor' | translate}}</i>
                                 </div>
                             </td>
