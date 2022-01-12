@@ -21,7 +21,7 @@
                             <searchbox [id]='"InspectionTeamSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
                         <button class="btn btn-info" (click)="openFilterModal()"><i class="mdi mdi-filter-outline"></i> {{"global_filter" | translate}}</button>
-                        <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                        <button class="btn btn-primary" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
                     </div>
                 </div>
             </div>
@@ -73,12 +73,9 @@
                                         <td *ngIf="data.content" class="text-center">{{data.content}}</td>
                                         <td *ngIf="!data.content" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td class="text-center">
-                                            <!-- <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionViewType)" title="{{'global_detail' | translate}}" (click)="detail(data)"><span class="mdi mdi-eye text-success"></span></button>
-                                            <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                            <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data)"><span class="mdi mdi-delete text-danger"></span></button> -->
-                                            <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(data)"><span class="mdi mdi-eye text-success"></span></button>
-                                            <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="edit(data)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                            <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(data)"><span class="mdi mdi-delete text-danger"></span></button>
+                                            <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionViewType)" title="{{'global_detail' | translate}}" (click)="detail(data)"><span class="mdi mdi-eye text-success"></span></button>
+                                            <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                            <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data)"><span class="mdi mdi-delete text-danger"></span></button>
                                         </td>
                                     </tr>
                                 </tbody> 

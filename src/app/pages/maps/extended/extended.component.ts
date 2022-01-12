@@ -8,6 +8,7 @@ import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { TranslateService } from '@ngx-translate/core';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'app-extended',
@@ -37,6 +38,9 @@ export class ExtendedComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];
+          for (let layer of this.listLayers) {
+            if (!this.checkPermission(layer, this._permissionViewType)) this.listLayers = Basic.removeData(this.listLayers, layer);
+          }
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

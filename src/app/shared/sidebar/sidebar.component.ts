@@ -21,6 +21,9 @@ import { NotifyModalComponent } from '@reused/notify-modal/notify-modal.componen
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { UserBPPermissionModel } from '@shared/models/user-permission.model';
 import { NotificationCenterComponent } from '../notification-center/notification-center.component';
+import { MainService } from '@core/services/main/main.service';
+import { ObjClassModel } from '../models/main.model';
+import { PermissionType } from '@core/services/permission/enums/permission.enum';
 
 @Component({
   selector: 'app-sidebar',
@@ -32,11 +35,11 @@ export class SidebarComponent implements OnInit {
   public samplePagesCollapsed = false;
   appVersion: string = environment.VERSION;
   activeUrl: string = "";
-  sidebarData: SidebarParent[];
-  showMenuData: SidebarParent[];
+  sidebarData: SidebarParent[] = [];
+  showMenuData: SidebarParent[] = [];
   scrollbarConfigSidebar: PerfectScrollbarConfigInterface = {};
   avatarUrl: string;
-  isAdmin: boolean;
+  isAdmin: boolean = false;;
   userLastname: string = "H";
   userFirstname: string = "T";
   isCollapsedSidebar: boolean = false;
@@ -46,6 +49,8 @@ export class SidebarComponent implements OnInit {
   subsFromConnectionSuccess: Subscription;
   subsFromAvatarChange: Subscription;
   subsFromCollapseMenu: Subscription;
+
+  searchKey: string = "";
 
   type: string = "warning";
   content: string = "";
@@ -58,9 +63,12 @@ export class SidebarComponent implements OnInit {
 
   userBPPermissionData: UserBPPermissionModel[] = [];
 
+  listObjClasses: ObjClassModel[] = [];
+  _permissionViewType: PermissionType = PermissionType.view;
+
   constructor(private routerService: Router, public translate: TranslateService, private pubSubService: PubSubService,
-    private authService: AuthService, public toast: ToastrService, public userPermissionService: UserPermissionService,
-    private readonly notificationService: NotificationService) {
+    private authService: AuthService, public toast: ToastrService, public userPermService: UserPermissionService,
+    private readonly notificationService: NotificationService, private mainService: MainService) {
     this.routerService.events.subscribe((val) => {
       if (val instanceof NavigationEnd) {
         this.activeUrl = location.pathname;
@@ -81,13 +89,11 @@ export class SidebarComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.getAllObjClasses();
     this.activeUrl = location.pathname;
     this.checkImg();
     this.getUsername();
-    this.initSidebarData();
-    this.initSearchMenu("searchMenuInput");
     // this.subscribeToTopic();
-    this.getUserPBPermission();
     this.totalNotifications = 0;
     this.getNotificationLog();
     this.notificationInterval = setInterval(() => {
@@ -118,61 +124,6 @@ export class SidebarComponent implements OnInit {
     this.subsFromAvatarChange.unsubscribe();
     this.subsFromCollapseMenu.unsubscribe();
     if (this.notificationInterval) clearInterval(this.notificationInterval);
-  }
-
-  checkAdmin(user: UserDataModel): boolean {
-    if (user.role) {
-      if (user.role.code === "ADMIN") return true
-      else return false
-    }
-    else return false;
-  }
-
-  checkImg() {
-    let imgUrl = CacheAll.getCookie(CacheConst.USER_IMAGE);
-    this.avatarUrl = imgUrl;
-    return (this.avatarUrl.toLowerCase().match(/\.(jpeg|jpg|gif|png)$/) != null);
-  }
-
-  getUsername() {
-    let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
-    if (json) {
-      let userDetail = JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
-      this.userLastname = userDetail.lastName;
-      this.userFirstname = userDetail.firstName;
-    } else {
-      this.userLastname = "H";
-      this.userFirstname = "T";
-    }
-  }
-
-  submitLogout() {
-    //clear old cookie
-    this.authService.logout().subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code != 0) {
-        this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
-    CacheAll.deleteCookie(CacheConst.USER_TOKEN);
-    CacheAll.deleteCookie(CacheConst.USER_ID);
-    CacheAll.deleteCookie(CacheConst.USER_IMAGE);
-    CacheAll.deleteCookie(CacheConst.USER_DETAIL);
-    CacheAll.deleteCookie(CacheConst.USER_SESSION);
-    this.routerService.navigate(['auth'], { queryParams: {} });
-  }
-
-  hiddenSidebar() {
-    this.pubSubService.onSidebarClick();
-  }
-
-  checkIsCollapsed() {
-    let bool = CacheAll.getCookie(CacheConst.SIDEBAR_COLLAPSED);
-    if (bool === "collapsed") return true;
-    else if (bool === "non-collapsed") return false;
-    else return false
   }
 
   initSidebarData() {
@@ -275,14 +226,23 @@ export class SidebarComponent implements OnInit {
           {
             name: "Quản lý kế hoạch",
             routerLink: "/inspection/plan",
+            isCheckPerm: {
+              objClass: this.getObjClass("InspectionPlan")
+            }
           },
           {
             name: "Quản lý đoàn thanh tra",
             routerLink: "/inspection/team",
+            isCheckPerm: {
+              objClass: this.getObjClass("InspectionTeam")
+            }
           },
           {
             name: "Quản lý thanh tra - kiểm tra",
             routerLink: "/inspection/management",
+            isCheckPerm: {
+              objClass: this.getObjClass("Inspection")
+            }
           }
         ]
       }, {
@@ -310,18 +270,6 @@ export class SidebarComponent implements OnInit {
         isExpand: false,
         isAdmin: false,
         child: [
-          /* {
-            name: this.translate.instant("sidebar-menu-indicators_planning"),
-            routerLink: "/indicators/planning",
-          },
-          {
-            name: this.translate.instant("sidebar-menu-indicators_valuetarget"),
-            routerLink: "/indicators/value-target",
-          },
-          {
-            name: this.translate.instant("sidebar-menu-indicators_report"),
-            routerLink: "/indicators/report",
-          }, */
           {
             name: this.translate.instant("sidebar-menu-indicators_planning"),
             routerLink: "/indicators/planning-forecast",
@@ -338,14 +286,6 @@ export class SidebarComponent implements OnInit {
             name: this.translate.instant("sidebar-menu-indicators_report"),
             routerLink: "/indicators/view-report",
           },
-          /*{
-            name: this.translate.instant("sidebar-menu-indicators_target"),
-            routerLink: "/indicators/target",
-          },
-          {
-            name: this.translate.instant("sidebar-menu-indicators_year"),
-            routerLink: "/indicators/year",
-          }, */
           {
             name: this.translate.instant("sidebar-menu-indicators_icon"),
             routerLink: "/indicators/icon",
@@ -425,9 +365,91 @@ export class SidebarComponent implements OnInit {
         child: []
       }
     ];
-    this.showMenuData = this.sidebarData;
+    this.showMenuData = this.sidebarData; //showMenu use for Search
   }
 
+  //#region Check Permission by ObjClass
+  getAllObjClasses() {
+    this.mainService.getListObjClass("", "asc", "name", "", 1).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listObjClasses = result.data as ObjClassModel[];
+        this.initSidebarData();
+        this.getUserPBPermission();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  getObjClass(code: string){
+    let oc = new ObjClassModel;
+    for (let obj of this.listObjClasses) {
+      if (code == obj.code) {
+        oc = obj;
+        break;
+      }
+    }
+    return oc;
+  }
+
+  checkPermission(objClass: ObjClassModel){
+    return this.userPermService.checkPermission(objClass, this._permissionViewType)
+  }
+  //#endregion
+
+  //#region User Action & Detail
+  checkImg() {
+    let imgUrl = CacheAll.getCookie(CacheConst.USER_IMAGE);
+    this.avatarUrl = imgUrl;
+    return (this.avatarUrl.toLowerCase().match(/\.(jpeg|jpg|gif|png)$/) != null);
+  }
+
+  getUsername() {
+    let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
+    if (json) {
+      let userDetail = JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
+      this.userLastname = userDetail.lastName;
+      this.userFirstname = userDetail.firstName;
+    } else {
+      this.userLastname = "H";
+      this.userFirstname = "T";
+    }
+  }
+
+  submitLogout() {
+    //clear old cookie
+    this.authService.logout().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code != 0) {
+        this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+    CacheAll.deleteCookie(CacheConst.USER_TOKEN);
+    CacheAll.deleteCookie(CacheConst.USER_ID);
+    CacheAll.deleteCookie(CacheConst.USER_IMAGE);
+    CacheAll.deleteCookie(CacheConst.USER_DETAIL);
+    CacheAll.deleteCookie(CacheConst.USER_SESSION);
+    this.routerService.navigate(['auth'], { queryParams: {} });
+  }
+
+  hiddenSidebar() {
+    this.pubSubService.onSidebarClick();
+  }
+
+  checkIsCollapsed() {
+    let bool = CacheAll.getCookie(CacheConst.SIDEBAR_COLLAPSED);
+    if (bool === "collapsed") return true;
+    else if (bool === "non-collapsed") return false;
+    else return false
+  }
+  //#endregion
+
+  //#region Search Menu
   searchMenuLocal(str: string) {
     str = str.toLowerCase();
     let returnData = [] as SidebarParent[];
@@ -446,57 +468,39 @@ export class SidebarComponent implements OnInit {
     return returnData;
   }
 
-  initSearchMenu(divId) {
-    let searchDom = document.getElementById(divId) as HTMLInputElement;
-    searchDom.addEventListener("keydown", this.delay(function (e) {
-      if (searchDom.value) {
-        this.showMenuData = this.searchMenuLocal(searchDom.value);
-        return;
-      } else {
-        this.showMenuData = this.sidebarData;
-      }
-    }, 300).bind(this));
+  search($event) {
+    this.searchKey = $event.search_string;
+    this.showMenuData = this.searchMenuLocal(this.searchKey);
   }
+  //#endregion
 
-  delay(callback, ms) {
-    var timer;
-    return function () {
-      var context = this, args = arguments;
-      clearTimeout(timer);
-      timer = setTimeout(function () {
-        callback.apply(context, args);
-      }, ms || 0);
-    };
-  }
-
+  //#region for Business Process Step
   getUserPBPermission(){
-    try {
-      this.userPermissionService.getCurrentUserPBPermissionByUserId().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.userBPPermissionData = result.data as UserBPPermissionModel[];
-          for (let data of this.sidebarData){
-            if (data.routerLink == "/major-handling") {
-              for (let bpPerm of this.userBPPermissionData) {
-                let routing = bpPerm.baseStep ? (bpPerm.baseStep.code.toLowerCase().replace("_","-")) : "";
-                if (routing) data.child.push({
-                  name: bpPerm.baseStep.name,
-                  routerLink: "/major-handling/" + routing
-                })
-              }
+    this.userPermService.getCurrentUserPBPermissionByUserId().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.userBPPermissionData = result.data as UserBPPermissionModel[];
+        for (let data of this.sidebarData){
+          if (data.routerLink == "/major-handling") {
+            for (let bpPerm of this.userBPPermissionData) {
+              let routing = bpPerm.baseStep ? (bpPerm.baseStep.code.toLowerCase().replace("_","-")) : "";
+              if (routing) data.child.push({
+                name: bpPerm.baseStep.name,
+                routerLink: "/major-handling/" + routing
+              })
             }
           }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
+  //#endregion
 
+  //#region Notification
   //mqtt
   // subscribeToTopic() {
   //   this.subsFromConnectionSuccess = this.notificationService.onConnectSuccessfullEvent.subscribe(() => {
@@ -514,21 +518,17 @@ export class SidebarComponent implements OnInit {
   // }
 
   getNotificationLog(){
-    try {
-      this.notificationService.getListPagingCurrentUserNotificationLog(1).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let data = result.data as ListPagingModel;
-          this.totalNotifications = data.totalElements;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.notificationService.getListPagingCurrentUserNotificationLog(1).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let data = result.data as ListPagingModel;
+        this.totalNotifications = data.totalElements;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   formatNumberOfNotification(numberOfNotifications: number) :string{
@@ -545,4 +545,5 @@ export class SidebarComponent implements OnInit {
   onReadNotification(){
     this.getNotificationLog();
   }
+  //#endregion
 }

@@ -14,12 +14,7 @@
                         <span *ngIf="!checkImg()" style="height: 44px; width: 44px;" class="avatar-title bg-primary">{{userFirstname.charAt(0)}}{{userLastname.charAt(0)}}</span>
                         <span *ngIf="totalNotifications && totalNotifications > 0" title="{{totalNotifications}}{{'notification-center-new_footer' | translate}}" class="badge notify-badge header-badge rounded-pill ml-2">{{formatNumberOfNotification(totalNotifications)}}</span>
                     </div>
-                    <form class="app-search nav-profile-text">
-                        <div class="position-relative">
-                            <input type="text" id="searchMenuInput" class="form-control" placeholder="{{'global_search-placeholder' | translate}}">
-                            <span class="mdi mdi-magnify"></span>
-                        </div>
-                    </form>
+                    <searchbox [hidden]="isCollapsedSidebar" [id]='"SearchSidebarMenuId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     <button class="btn btn-toggle-sidebar nav-profile-badge p-2" title="{{'global_collapse' | translate}}" (click)="hiddenSidebar()">
                         <i class="mdi mdi-menu"></i>
                     </button> 
@@ -72,11 +67,13 @@
                                 <i class="mdi {{data.icon}} menu-icon"></i>
                             </a>
                             <div class="collapse" id="{{data.icon}}" [ngbCollapse]="!data.isExpand">
-                                <ul class="nav flex-column sub-menu" *ngFor="let child of data.child">
-                                    <li class="nav-item"> 
-                                        <a class="nav-link overflow-link" title="{{child.name | translate}}" routerLink="{{child.routerLink}}" [ngClass]="{'active': activeUrl.includes(child.routerLink)}">{{child.name | translate}}</a>
-                                    </li>
-                                </ul>
+                                <ng-container *ngFor="let child of data.child">
+                                    <ul class="nav flex-column sub-menu" *ngIf="isAdmin || (!isAdmin && (!child.isCheckPerm || (child.isCheckPerm && checkPermission(child.isCheckPerm.objClass))))">
+                                        <li class="nav-item"> 
+                                            <a class="nav-link overflow-link" title="{{child.name | translate}}" routerLink="{{child.routerLink}}" [ngClass]="{'active': activeUrl.includes(child.routerLink)}">{{child.name | translate}}</a>
+                                        </li>
+                                    </ul>
+                                </ng-container>
                             </div>
                         </li>
                     </div>
@@ -93,6 +90,7 @@
                         </li>
                     </div>
                     <div *ngIf="data.child.length > 0">
+                        <!-- check lại -->
                         <li class="nav-item" *ngIf="isAdmin || (!isAdmin && !data.isAdmin)" [ngClass]="{'active': activeUrl.includes(data.routerLink)}">
                             <a class="nav-link" (click)="data.isExpand = !data.isExpand" [attr.aria-expanded]="data.isExpand" attr.aria-controls="{{data.icon}}">
                                 <span class="menu-title overflow-title">{{data.name | translate}}</span>
@@ -100,11 +98,13 @@
                                 <i class="mdi {{data.icon}} menu-icon"></i>
                             </a>
                             <div class="collapse" id="{{data.icon}}" [ngbCollapse]="!data.isExpand">
-                                <ul class="nav flex-column sub-menu" *ngFor="let child of data.child">
-                                    <li class="nav-item"> 
-                                        <a class="nav-link overflow-link" title="{{child.name | translate}}" routerLink="{{child.routerLink}}" [ngClass]="{'active': activeUrl.includes(child.routerLink)}">{{child.name | translate}}</a>
-                                    </li>
-                                </ul>
+                                <ng-container *ngFor="let child of data.child">
+                                    <ul class="nav flex-column sub-menu" *ngIf="isAdmin || (!isAdmin && (!child.isCheckPerm || (child.isCheckPerm && checkPermission(child.isCheckPerm.objClass))))">
+                                        <li class="nav-item"> 
+                                            <a class="nav-link overflow-link" title="{{child.name | translate}}" routerLink="{{child.routerLink}}" [ngClass]="{'active': activeUrl.includes(child.routerLink)}">{{child.name | translate}}</a>
+                                        </li>
+                                    </ul>
+                                </ng-container>
                             </div>
                         </li>
                     </div>

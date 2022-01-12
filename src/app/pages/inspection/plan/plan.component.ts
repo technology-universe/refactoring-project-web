@@ -11,8 +11,7 @@ import { PlanService } from '../shared/services/plan.service';
 import { FilterPlanModel, InspectionPlanModel } from '../shared/models/plan.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { MainService } from '@core/services/main/main.service';
-
-import { LayerFieldsModel, LayerListModel } from '@shared/models/layerlist.model';
+import { ObjClassModel } from '@app/shared/models/main.model';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
@@ -50,6 +49,12 @@ export class PlanComponent implements OnInit {
   subTitle: string;
   modalType: string;
 
+  currentObjClass: ObjClassModel = new ObjClassModel;
+  _permissionViewType: PermissionType = PermissionType.view;
+  _permissionUpdateType: PermissionType = PermissionType.update;
+  _permissionCreateType: PermissionType = PermissionType.create;
+  _permissionDeleteType: PermissionType = PermissionType.delete;
+
   constructor(private routerService: Router, public activatedRoute: ActivatedRoute, private authService: AuthService, private toast: ToastrService, private translate: TranslateService,
     private userPermService: UserPermissionService, private basicService: BasicService, private planService: PlanService, private mainService: MainService) { 
       this.activatedRoute.queryParams.subscribe(data => {
@@ -64,8 +69,28 @@ export class PlanComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadObjFields();
+    this.loadObjClassData();
     this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData.year, this.filterData.fieldCode);
   }
+  
+  //#region Permission
+  checkPermission(objClass: ObjClassModel, type: PermissionType){
+    return this.userPermService.checkPermission(objClass, type)
+  }
+
+  loadObjClassData(){
+    this.mainService.getObjClassByCodeAndSubCode(this.code, this.subCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.currentObjClass = result.data[0] as ObjClassModel;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+  //#endregion
 
   changeUrl(){
     let currentUrl = window.location.pathname;
