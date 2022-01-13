@@ -60,7 +60,27 @@ export class MainService {
   //#endregion
 
   //#region Object Type
+  getListObjTypes(searchKey: string){
+    const url = this.mainApiUrl.concat(LayerConstant.OBJ_TYPE_GET_LIST)
+                                .replace("{searchKey}", searchKey);
+    return this.http.get(url);
+  }
 
+  getListObjTypesByObjClass(objClassCode: string, searchKey: string){
+    const url = this.mainApiUrl.concat(LayerConstant.OBJ_TYPE_GET_LIST_BY_OBJ_CLASSS)
+                                .replace("{objClass}", objClassCode)
+                                .replace("{searchKey}", searchKey);
+    return this.http.get(url);
+  }
+
+  getListPagingObjTypes(page: number, sort: string, sortBy:string, searchKey: string){
+    const url = this.mainApiUrl.concat(LayerConstant.OBJ_TYPE_GET_LIST_PAGING)
+                                .replace("{page}", "" + page)
+                                .replace("{sort}", sort)
+                                .replace("{sortBy}", sortBy)
+                                .replace("{searchKey}", searchKey);
+    return this.http.get(url);
+  }
   //#endregion
 
   //#region Func Module

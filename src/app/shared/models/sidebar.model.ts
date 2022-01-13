@@ -1,3 +1,4 @@
+import { ObjClassModel } from "./main.model";
 export class SidebarParent {
     constructor() {
     }
@@ -14,4 +15,7 @@ export class SidebarChild {
     }
     name: string;
     routerLink: string;
+    isCheckPerm?: {
+        objClass: ObjClassModel
+    }
 }

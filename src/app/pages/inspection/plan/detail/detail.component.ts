@@ -27,8 +27,6 @@ export class DetailComponent implements OnInit {
   targets: BaseEntModel[] = [];
   finishTargets: string[] = [];
 
-  isShowLoading: boolean = false;
-
   constructor(private mainService: MainService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private planService: PlanService) { 
       this.activatedRoute.params.subscribe(params => {
@@ -76,8 +74,6 @@ export class DetailComponent implements OnInit {
       }
       this.targets = this.showingData["targets"] ? this.showingData["targets"] : [];
       this.finishTargets = this.showingData["finishTargets"] ? this.showingData["finishTargets"] : [];
-      console.log(this.targets)
-      console.log(this.finishTargets)
     }
   
     renderTableNameByCode(code: string) {

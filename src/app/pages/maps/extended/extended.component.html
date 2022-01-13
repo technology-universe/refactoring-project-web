@@ -11,9 +11,9 @@
           </ol>
         </nav>
     </div>
-    <div class="row">
+    <div class="row" *ngIf="listLayers.length > 0">
         <ng-container *ngFor="let layer of listLayers">
-            <div class="col-4 p-2 stretch-card" *ngIf="checkPermission(layer, _permissionViewType)">
+            <div class="col-4 p-2 stretch-card">
                 <div class="card">
                     <div class="card-body">
                         <div class="row">
@@ -40,5 +40,8 @@
                 </div>
             </div>
         </ng-container>
+    </div>
+    <div class="row" *ngIf="listLayers.length == 0">
+        <i class="not-found-content pl-3">{{'global_not-found' | translate}}</i>
     </div>
 </div>

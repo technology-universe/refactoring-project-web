@@ -87,38 +87,3 @@
     min-height: calc(100vh - 14.5rem);
     height: 100%!important;
 }
-.group-infor {
-    width: 100%;
-    float: left;
-    border: 1px solid #068ec4;
-    border-radius: 3px;
-    padding: 10px;
-}
-
-label.group-label {
-    background: #0091FE;
-    border: 1px solid #269cca;
-    border-radius: 10px;
-    font-weight: bold;
-    font-size: .9rem;
-    left: 30px;
-    padding: 3px 10px;
-    color: white;
-}
-
-.group-content {
-    width: 100%;
-    float: left;
-    .row {
-        .title {
-            line-height: 1.6;
-            font-size: .9rem;
-            font-weight: bold;
-            margin: 0;
-        }
-        .content {
-            font-size: .9rem;
-            line-height: 1.6;
-        }
-    }
-}

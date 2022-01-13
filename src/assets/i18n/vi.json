@@ -10,6 +10,7 @@
     "global_minimize": "Thu nhỏ",
     "global_maximize": "Mở rộng",
     "global_download": "Tải về",
+    "global_view_attach_file": "Xem tệp đính kèm",
     "global_back": "Trở về",
     "global_name": "Tên",
     "global_name_en": "Tên tiếng Anh",
@@ -205,7 +206,7 @@
     "sidebar-menu-data_management_extended-inspection": "Thanh tra - kiểm tra",
     "sidebar-menu-major_handling": "Xử lý nghiệp vụ",
     "sidebar-menu-major_handling_process_management": "Quản lý quy trình",
-    "sidebar-menu-major_handling_certificate": "Giấy phép - Giấy chứng nhận",
+    "sidebar-menu-major_handling_certificate": "Giấy chứng nhận - Giấy phép",
     "sidebar-menu-major_handling_document_management": "Quản lý hồ sơ",
     "sidebar-menu-major_handling_document_information": "Thông tin hồ sơ",
     "sidebar-menu-major_handling_doc_assign": "Phân công thụ lý hồ sơ",
@@ -511,6 +512,9 @@
     "busi-proc-permission-delete-success": "Xóa người dùng khỏi Cấu hình xử lý nghiệp vụ thành công",
     "busi-proc-permission-user": "người dùng",
     "busi-proc-permission-user_adding": "Thêm người dùng",
+
+    "certificate-detail_title": "Thông tin chi tiết Giấy chứng nhận/Giấy phép",
+    "certificate-detail_ent_title": "Doanh nghiệp được cấp Giấy chứng nhận/Giấy phép",
 
     "process-management-title": "Quản lý quy trình",
     "process-management-name": "Tên quy trình",

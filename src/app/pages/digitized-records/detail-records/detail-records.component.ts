@@ -403,9 +403,8 @@ export class DetailRecordsComponent implements OnInit {
     // return newDate
   }
   back() {
-    window.history.back();
-
-    // this.routerService.navigate(['/digitized-records'])
+    // window.history.back();
+    this.BasicService.backToPreviousPage('/digitized-records');
   }
   viewFile(row) {
     this.modal.open(row);

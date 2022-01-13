@@ -15,6 +15,7 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { LinkTableMngComponent } from '../../add-on-modules/link-table-mng/link-table-mng.component';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'popup-data',
@@ -85,7 +86,7 @@ export class PopupDataComponent implements OnInit {
   isHiddenPopup: boolean = true;
   
   constructor(public translate: TranslateService, private mapService: MapService, private toast: ToastrService, private layerListService: LayerListService, 
-    private authService: AuthService, private userPermService: UserPermissionService) { 
+    private authService: AuthService, private userPermService: UserPermissionService, private routerService: Router) { 
   }
 
   ngOnInit(): void {
@@ -432,7 +433,7 @@ export class PopupDataComponent implements OnInit {
 
     if (child.name.toLowerCase().includes("chi tiết")) {
       icon = "mdi mdi-order-alphabetical-ascending";//mdi-information-outline
-      color = "info";
+      color = "success";
     }
 
     if (child.name.toLowerCase().includes("doanh thu")) {
@@ -445,15 +446,38 @@ export class PopupDataComponent implements OnInit {
       color = "danger";
     }
 
+    if (child.name.toLowerCase().includes("biến động")) {
+      icon = "mdi mdi-chart-areaspline";
+      color = "success";
+    }
+
+    if (child.name.toLowerCase().includes("biến động doanh nghiệp")) {
+      icon = "mdi mdi-chart-box";
+      color = "warning";
+    }
+
     if (child.name.toLowerCase().includes("quản lý theo năm")) {
       icon = "mdi mdi-av-timer";
       color = "warning";
+    }
+
+    if (child.name.toLowerCase().includes("kho chứa")) {
+      icon = "mdi mdi-diving-scuba-tank-multiple";
+      color = "info";
     }
 
     child["iconCode"] = icon;
     child["btnColor"] = color;
 
     return child;
+  }
+  //#endregion
+
+  //#region 
+  redirectToAttachFile(){
+    let businessCode = this._data.businessCode ? this._data.businessCode : this._data.code;
+    let url = `/digitized-records/detail?page=1&sortOrder=asc&sortBy=id&searchKey=&typeCode=file&businessCode=${businessCode}`;
+    window.open(url, '_blank');
   }
   //#endregion
 }

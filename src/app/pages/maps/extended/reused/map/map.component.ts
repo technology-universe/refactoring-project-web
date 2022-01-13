@@ -96,40 +96,32 @@ export class MapComponent implements AfterViewInit {
   }
 
   getBaseEntByCode(code: string){
-    try {
-      this.extendedManagementService.getBaseEntByCode(code).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.selectionEnterprise = result.data;
-          this.getDataLayerFromBaseEnt(this.selectionEnterprise.objClass.code, this.selectionEnterprise.objClass.subCode);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extendedManagementService.getBaseEntByCode(code).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.selectionEnterprise = result.data;
+        this.getDataLayerFromBaseEnt(this.selectionEnterprise.objClass.code, this.selectionEnterprise.objClass.subCode);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   getDataLayerFromBaseEnt(code: string, subCode: string){
-    try {
-      this.extendedDataService.getObjClassByCodeAndSubCode(code, subCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.selectionDataLayer = result.data[0];
-          this.showingLayer();
-          //this.showingLayer()
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extendedDataService.getObjClassByCodeAndSubCode(code, subCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.selectionDataLayer = result.data[0];
+        this.showingLayer();
+        //this.showingLayer()
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   //#region Map Func
@@ -155,51 +147,43 @@ export class MapComponent implements AfterViewInit {
   }
 
   getClickData(e){
-    try {
-      this.mapService.getDataOnMapClick(e.Id, this.selectedLayerToQuerySpatial).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let data = result.data as ClickResultModel;
-          if (data.data) {
-            this.selectionEnterprise = data.data;
-            this.getDataFromExtended(data.data.code, this.extendedCode, true);
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.mapService.getDataOnMapClick(e.Id, this.selectedLayerToQuerySpatial).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let data = result.data as ClickResultModel;
+        if (data.data) {
+          this.selectionEnterprise = data.data;
+          this.getDataFromExtended(data.data.code, this.extendedCode, true);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   getDataFromExtended(code, layerCode, showPopup: boolean){
-    try {
-      this.mapService.getFeatureOfLayerByCode(code, layerCode, "").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          if (result.data[0]) {
-            this.extendedData = result.data[0];
-          } else {
-            this.extendedData = null;
-          }
-          if (showPopup) {
-            let shape;
-            if (this.selectionEnterprise.shape) shape = this.selectionEnterprise.shape;
-            if (this.selectionEnterprise.shapeCoords) shape = this.mapService.stringToCoord(this.selectionDataLayer.shapeType, this.selectionEnterprise.shapeCoords) as ShapeModel;
-            this.highlightAndZoomToEnterprise(shape, true);
-          }
+    this.mapService.getFeatureOfLayerByCode(code, layerCode, "").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        if (result.data[0]) {
+          this.extendedData = result.data[0];
         } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          this.extendedData = null;
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        if (showPopup) {
+          let shape;
+          if (this.selectionEnterprise.shape) shape = this.selectionEnterprise.shape;
+          if (this.selectionEnterprise.shapeCoords) shape = this.mapService.stringToCoord(this.selectionDataLayer.shapeType, this.selectionEnterprise.shapeCoords) as ShapeModel;
+          this.highlightAndZoomToEnterprise(shape, true);
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   highlightAndZoomToEnterprise(shape: ShapeModel, isZoom: boolean){
