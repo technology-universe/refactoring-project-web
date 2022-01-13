@@ -475,7 +475,8 @@ export class PopupDataComponent implements OnInit {
 
   //#region 
   redirectToAttachFile(){
-    let businessCode = this._data.businessCode ? this._data.businessCode : this._data.code;
+    // let businessCode = this._data.businessCode ? this._data.businessCode : this._data.code;
+    let businessCode = this._data.code;
     let url = `/digitized-records/detail?page=1&sortOrder=asc&sortBy=id&searchKey=&typeCode=file&businessCode=${businessCode}`;
     window.open(url, '_blank');
   }
