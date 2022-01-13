@@ -16,7 +16,8 @@ export class DataOld {
     expiredDate: Date;
     issuedDate: Date;
     textNumber: string;
-    objClassCode:string
+    objClassCode:string;
+    admstrProcedSectorCode:string
 }
 export class fileUpload {
     downloadFileURI: string;

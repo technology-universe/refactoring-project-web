@@ -1043,6 +1043,9 @@
     "statistic-select-statusPB": "Tình trạng",
     "statistic-select-typePB": "Loại giấy phép",
     "statistic-reporting-period":"Kỳ báo cáo",
+    "statistic-district":"Quận/Huyện",
+    "statistic-business-code":"Mã doanh nghiệp",
+    "statistic-industry-cluster-code":"Mã cụm công nghiệp",
     
     "sidebar-menu-digitized-records":"Hồ sơ số hóa",
     "sidebar-menu-digitized-records-file":"Hồ sơ một doanh nghiệp",

@@ -2,7 +2,6 @@ import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { ModalDismissReasons, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { getValueInRange } from '@ng-bootstrap/ng-bootstrap/util/util';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
@@ -24,9 +23,8 @@ export class SampleSaveModalComponent implements OnInit {
   fileCode: string;
   fileName: string;
   yearReport: number;
-
   checklist:any[];
-
+  code:string;
   @ViewChild('saveSampleModal') modal: any;
   closeResult: string;
   modalReference: NgbModalRef;
@@ -34,9 +32,11 @@ export class SampleSaveModalComponent implements OnInit {
   // actionFormGroup: FormGroup;
   isCreateModal: boolean = true;
   actionType: string;
-  isDisabled: boolean = true;
   permissionObjId: string;
   selectionYear: number = null;
+  selectionDistrict: string = null;
+  businessCode:string
+  districtName:any;
   years: any[] = [];
   constructor(public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal,
     private reported: ReportService,
@@ -52,6 +52,7 @@ export class SampleSaveModalComponent implements OnInit {
       { id: 1, value: "6 Tháng", isSelected: false },
       { id: 2, value: "1 Năm", isSelected: false }
     ];
+    this.loadListDistrict()
 
   }
   getyear() {
@@ -65,18 +66,16 @@ export class SampleSaveModalComponent implements OnInit {
     return years;
   }
   onChangeYear($event) {
-    let year = $event.target.value;
-    if (year == 'null') {
-      this.isDisabled = true;
-      return
-    }
-    else {
-      this.yearReport = year;
-      this.isDisabled = false;
-    }
+    this.yearReport = $event.target.value;
+
 
   }
-
+  isDisabled(){
+    if (this.yearReport == null && this.selectionDistrict == 'null' && this.businessCode == '') {
+      return true
+    }
+    return false
+  }
 
   clickLink() {
     // let form = this.actionFormGroup.value;
@@ -94,7 +93,6 @@ export class SampleSaveModalComponent implements OnInit {
     this.srcUrl = '';
     this.urlDelete = '';
 
-    this.isDisabled = true;
     this.fileCode = code;
     this.fileName = name;
     this.modalReference = this.modalService.open(this.modal, {
@@ -217,5 +215,33 @@ export class SampleSaveModalComponent implements OnInit {
   getValue(){
     let data = this.checklist.filter(item => item.isSelected == true)
     console.log(data)
+  }
+
+  loadListDistrict() {
+    try {
+      this.reported.getListDistrict("").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.districtName = result.data;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  onChangeDistrict(event) {
+    this.selectionDistrict = event.target.value;
+    console.log(this.selectionDistrict)
+    // if (this.selectionDistrict == 'null') {
+    //   this.selectionDistrict = null;
+    // }
   }
 }

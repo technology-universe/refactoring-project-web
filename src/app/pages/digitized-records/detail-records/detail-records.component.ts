@@ -129,6 +129,7 @@ export class DetailRecordsComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
+          // console.log(this.layerFields)
           const valueToRemove = [ "objectId", "status", "id"];
           for (let a = 0; a < valueToRemove.length; a++) {
             this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
@@ -312,7 +313,7 @@ export class DetailRecordsComponent implements OnInit {
     // this.dataTableFilter = data;
 
     if (this.allDataTable.length > 0) {
-      let type = this.allDataTable[0].objClassCode;
+      let type = this.allDataTable[0].admstrProcedSectorCode;
       const dateFormat = ["updatedAt", "createdAt", "issuedDate", "expiredDate"];
       this.checkField(type);
 
