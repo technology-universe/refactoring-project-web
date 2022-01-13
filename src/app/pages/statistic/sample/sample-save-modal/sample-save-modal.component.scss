@@ -33,3 +33,16 @@
     -webkit-animation: spinner-border 0.75s linear infinite;
     animation: spinner-border 0.75s linear infinite;
 }
+.alignInput{
+    display: flex;
+    align-items: center;
+    margin-right: 5px;
+}
+.boxCheck{
+    align-items: center;
+    justify-content: space-between;
+}
+.labelCheckBox{
+    margin: 0;
+    margin-left: 5px;
+}
