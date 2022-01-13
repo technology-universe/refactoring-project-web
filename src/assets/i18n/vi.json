@@ -118,6 +118,8 @@
     "global_point": "Dạng điểm",
     "global_polygon": "Dạng vùng",
     "global_year": "Năm",
+    "global_order_num": "Số thứ tự",
+    "global_order_num-min": "STT",
 
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
