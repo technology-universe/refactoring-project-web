@@ -1,5 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
-import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel, KeyValueModel } from '@shared/models/global.model';
@@ -9,20 +8,33 @@ import { EconomicSectorModel, ObjTypeModel } from '@app/shared/models/main.model
 import { FilterEntDPIModel } from '../../../shared/models/extended-data.model';
 import { NationalityService } from '@app/pages/category/shared/services/nationality-category.service';
 import { NationalityModel } from '@app/pages/category/shared/models/nationality.model';
+import { animate, style, transition, trigger } from '@angular/animations';
 
 @Component({
-  selector: 'app-filter',
+  selector: 'filter',
   templateUrl: './filter.component.html',
-  styleUrls: ['./filter.component.scss']
+  styleUrls: ['./filter.component.scss'],
+  animations: [
+    trigger('slideRight', [
+      transition(':enter', [
+        style({ opacity: 0, transform: 'translateX(200px)' }),
+        animate(
+          '500ms ease-in',
+          style({ opacity: 1, transform: 'translateX(0)' })
+        ),
+      ]),
+      transition(':leave', [
+        animate(
+          '500ms ease-in',
+          style({ opacity: 0, transform: 'translateX(200px)' })
+        ),
+      ]),
+    ]),
+  ]
 })
 export class FilterComponent implements OnInit {
 
   @Output() onFilter = new EventEmitter<object>();
-  @Input() size: string;
-
-  @ViewChild('filterEntDPIModal') modal: any;
-  closeResult: string;
-  modalReference: NgbModalRef;
 
   filterData: FilterEntDPIModel = new FilterEntDPIModel;
   //Group lv 1-2-4(MainSectors)
@@ -44,17 +56,25 @@ export class FilterComponent implements OnInit {
   selectedMaxCC: number = null;
   selectedMinCC: number = null;
 
-  constructor(public authService: AuthService, public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal,
+  isHidden: boolean = true;
+
+  constructor(public authService: AuthService, public toast: ToastrService, public translate: TranslateService,
     private mainService: MainService, private nationService: NationalityService) { 
-    if (!this.size) this.size = 'md'; //size: sm, md, lg
+      this.loadEconomicSectorsByLevel("1");
+      this.loadEconomicSectorsByLevel("2");
+      this.loadEconomicSectorsByLevel("4");
+      this.loadNationality();
+      this.loadType();
+      // if (!this.filterData) this.reset(); 
+      // else this.setFilterData(this.filterData);
+    }
+
+  ngOnChanges(): void {
+    this.setFilterData(this.filterData);
   }
 
   ngOnInit(): void {
-    this.loadEconomicSectorsByLevel("1");
-    this.loadEconomicSectorsByLevel("2");
-    this.loadEconomicSectorsByLevel("4");
-    this.loadNationality();
-    this.loadType();
+    
   }
 
   clickLink(){
@@ -73,39 +93,20 @@ export class FilterComponent implements OnInit {
     }
   }
 
-  open(filterData: FilterEntDPIModel) {
-    this.modalReference = this.modalService.open(this.modal, {
-      ariaLabelledBy: 'modal-basic-title', 
-      centered: false,
-      size: this.size
-    });
-    this.modalReference.result.then((result) => {
-      this.closeResult = `Closed with: ${result}`;
-    }, (reason) => {
-      this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
-    });
+  show(filterData: FilterEntDPIModel) {
     this.filterData = filterData;
-    this.setFilterData(this.filterData);
+    this.setFilterData(this.filterData)
+    this.isHidden = false;
   }
 
-  private getDismissReason(reason: any): string {
-    if (reason === ModalDismissReasons.ESC) {
-      return 'by pressing ESC';
-    } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
-      return 'by clicking on a backdrop';
-    } else {
-      return  `with: ${reason}`;
-    }
-  }
-
-  close(){
-    this.modalReference.close();
+  hide() {
+    this.isHidden = true;
   }
 
   setFilterData(filterData: FilterEntDPIModel){
     if (filterData.group1) {
       this.selectedECLevel1Data = this.getSelectedECLevel1Data(filterData.group1);
-      if (this.selectedECLevel1Data.id) this.loadEconomicSectorsChilds(this.selectedECLevel1Data.id);
+      if (this.selectedECLevel1Data && this.selectedECLevel1Data.id) this.loadEconomicSectorsChilds(this.selectedECLevel1Data.id);
     } else {
       this.loadEconomicSectorsByLevel("2");
     }

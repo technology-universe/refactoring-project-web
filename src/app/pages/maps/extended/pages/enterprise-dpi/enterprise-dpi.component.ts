@@ -13,6 +13,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { FilterModalComponent } from './filter-modal/filter-modal.component';
+import { FilterComponent } from './filter/filter.component';
 
 @Component({
   selector: 'app-enterprise-dpi',
@@ -38,12 +39,14 @@ export class EnterpriseDpiComponent implements OnInit {
   sortBy: string = "code";
 
   @ViewChild(FilterModalComponent) _filterModal: FilterModalComponent;
+  @ViewChild(FilterComponent) _filterComp: FilterComponent;
   @ViewChild("confirmGroupingModal") _groupingModal: ConfirmModalComponent;
   title: string;
   subTitle: string;
   modalType: string;
 
   //filter
+  isShowFilter: boolean = false;
   filterData: FilterEntDPIModel = new FilterEntDPIModel;
 
   _permissionViewType: PermissionType = PermissionType.view;
@@ -233,13 +236,40 @@ export class EnterpriseDpiComponent implements OnInit {
 
   //#region filter modal
   openFilterModal(){
-    this._filterModal.open(this.filterData);
+    this.isShowFilter = !this.isShowFilter;
+    if (this.isShowFilter) this._filterComp.show(this.filterData);
+    else this._filterComp.hide();
+    
   }
 
   submitFilter($event){
     this.filterData = $event as FilterEntDPIModel;
-    this._filterModal.close();
     this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData);
+  }
+
+  cancelFilter(){
+    this.filterData = {
+      maxCharterCapital: null,
+      minCharterCapital: null,
+      typeCode: "",
+      mainSectorCode: "",
+      group1: "",
+      group2: "",
+      nationalityCode: ""
+    };
+    if (this.isShowFilter) this._filterComp.show(this.filterData);
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData);
+  }
+
+  checkShowingCancelFilterBtn(){
+    if (typeof this.filterData.maxCharterCapital === "number") return true;
+    if (typeof this.filterData.minCharterCapital === "number") return true;
+    if (this.filterData.typeCode) return true;
+    if (this.filterData.mainSectorCode) return true;
+    if (this.filterData.group1) return true;
+    if (this.filterData.group2) return true;
+    if (this.filterData.nationalityCode) return true;
+    return false;
   }
   //#endregion
 }
