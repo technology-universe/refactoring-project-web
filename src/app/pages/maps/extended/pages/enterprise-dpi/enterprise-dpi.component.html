@@ -23,7 +23,7 @@
                             <searchbox [id]='"searchFairsEvtDomesticId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
                         <button class="btn btn-light" *ngIf="checkShowingCancelFilterBtn()" title="{{'extended-management-ent_dpi_filter-cancel' | translate}}" (click)="cancelFilter()"><i class="mdi mdi-filter-off-outline"></i></button>
-                        <button class="btn btn-info" (click)="openFilterModal()"><i class="mdi mdi-filter-outline"></i> {{"global_filter" | translate}}</button>
+                        <button class="btn btn-info" (click)="openFilterModal()"><i class="mdi mdi-filter-outline"></i> {{"extended-management-ent_dpi_filter-subtitle" | translate}}</button>
                         <button class="btn btn-success" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" (click)="autoGrouping()"><i class="mdi mdi-group"></i> {{"extended-management-analytics_group_ent" | translate}}</button>
                     </div>
                 </div>
