@@ -5,7 +5,7 @@
     "ng": "ng",
     "start": "ng serve --port 4567",
     "serve": "node --max_old_space_size=8192 ./node_modules/@angular/cli/bin/ng serve --port 4567",
-    "build": "node --max_old_space_size=8192 ./node_modules/@angular/cli/bin/ng build --aot=true --optimization --output-hashing=all",
+    "build": "node --max_old_space_size=8192 ./node_modules/@angular/cli/bin/ng build --aot=true --output-hashing=all",
     "test": "ng test",
     "lint": "ng lint",
     "e2e": "ng e2e"

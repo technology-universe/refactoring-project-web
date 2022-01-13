@@ -90,8 +90,10 @@
                         </li>
                     </div>
                     <div *ngIf="data.child.length > 0">
-                        <!-- check lại -->
-                        <li class="nav-item" *ngIf="isAdmin || (!isAdmin && !data.isAdmin)" [ngClass]="{'active': activeUrl.includes(data.routerLink)}">
+                        <li class="nav-item" *ngIf="isAdmin || (!isAdmin && !data.isAdmin)" 
+                            [ngClass]="{'active': activeUrl.includes(data.routerLink), 'hover-open': hoverName == data.name}"
+                            (mouseover)="hoverName=data.name" (mouseout)="hoverName=''"
+                        >
                             <a class="nav-link" (click)="data.isExpand = !data.isExpand" [attr.aria-expanded]="data.isExpand" attr.aria-controls="{{data.icon}}">
                                 <span class="menu-title overflow-title">{{data.name | translate}}</span>
                                 <i class="menu-arrow"></i>
