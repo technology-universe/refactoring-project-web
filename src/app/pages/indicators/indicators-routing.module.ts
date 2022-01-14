@@ -8,7 +8,7 @@ import { IconComponent } from './icon/icon.component';
 const routes: Routes = [
   { path: '', redirectTo: 'planning-forecast', pathMatch: 'full' },
   // Giao diện cũ
-  { path: 'planning', canLoad:[AuthGuard], loadChildren: () => import('./planning/planning.module').then(m => m.PlanningModule) },
+  { path: 'targets', canLoad:[AuthGuard], loadChildren: () => import('./planning/planning.module').then(m => m.PlanningModule) },
   { path: 'target', canLoad:[AuthGuard], loadChildren: () => import('./target/target.module').then(m => m.TargetModule) },
   { path: 'value-target', canLoad:[AuthGuard], loadChildren: () => import('./planning/planning.module').then(m => m.PlanningModule) },
   { path: 'report', canLoad:[AuthGuard], loadChildren: () => import('./planning/planning.module').then(m => m.PlanningModule) },

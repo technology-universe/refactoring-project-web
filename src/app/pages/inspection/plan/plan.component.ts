@@ -11,8 +11,7 @@ import { PlanService } from '../shared/services/plan.service';
 import { FilterPlanModel, InspectionPlanModel } from '../shared/models/plan.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { MainService } from '@core/services/main/main.service';
-
-import { LayerFieldsModel, LayerListModel } from '@shared/models/layerlist.model';
+import { ObjClassModel } from '@app/shared/models/main.model';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
@@ -35,12 +34,12 @@ export class PlanComponent implements OnInit {
 
   //pagination
   page: number;
-  pageSize: number = 10;
+  pageSize: number = 5;
   //search
   searchKey: string = "";
   //sort
   sort: string = "desc";
-  sortBy: string = "createdAt";
+  sortBy: string = "start";
 
   filterData: FilterPlanModel = new FilterPlanModel;
   @ViewChild(FilterModalComponent) _filterModal: FilterModalComponent;
@@ -50,13 +49,19 @@ export class PlanComponent implements OnInit {
   subTitle: string;
   modalType: string;
 
+  currentObjClass: ObjClassModel = new ObjClassModel;
+  _permissionViewType: PermissionType = PermissionType.view;
+  _permissionUpdateType: PermissionType = PermissionType.update;
+  _permissionCreateType: PermissionType = PermissionType.create;
+  _permissionDeleteType: PermissionType = PermissionType.delete;
+
   constructor(private routerService: Router, public activatedRoute: ActivatedRoute, private authService: AuthService, private toast: ToastrService, private translate: TranslateService,
     private userPermService: UserPermissionService, private basicService: BasicService, private planService: PlanService, private mainService: MainService) { 
       this.activatedRoute.queryParams.subscribe(data => {
         this.page = data.page ? parseInt(data.page) : 1;
         this.searchKey = data.searchKey ? data.searchKey : "";
         this.sort = data.sort ? data.sort : "desc";
-        this.sortBy = data.sortBy ? data.sortBy : "createdAt";
+        this.sortBy = data.sortBy ? data.sortBy : "start";
         this.filterData.year = data.year ? data.year : "";
         this.filterData.fieldCode = data.fieldCode ? data.fieldCode : "";
       })
@@ -64,8 +69,28 @@ export class PlanComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadObjFields();
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData.year, this.filterData.fieldCode);
+    this.loadObjClassData();
+    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.filterData.year, this.filterData.fieldCode);
   }
+  
+  //#region Permission
+  checkPermission(objClass: ObjClassModel, type: PermissionType){
+    return this.userPermService.checkPermission(objClass, type)
+  }
+
+  loadObjClassData(){
+    this.mainService.getObjClassByCodeAndSubCode(this.code, this.subCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.currentObjClass = result.data[0] as ObjClassModel;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+  //#endregion
 
   changeUrl(){
     let currentUrl = window.location.pathname;
@@ -93,18 +118,18 @@ export class PlanComponent implements OnInit {
 
   changePage($event) {
     this.page = $event as number;
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData.year, this.filterData.fieldCode);
+    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.filterData.year, this.filterData.fieldCode);
   }
 
   search($event){
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData.year, this.filterData.fieldCode);
+    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.filterData.year, this.filterData.fieldCode);
   }
 
-  loadData(page: number, sort: string, sortBy:string, searchKey: string, year:string, fieldCode: string){
+  loadData(page: number, pageSize: number, sort: string, sortBy:string, searchKey: string, year:string, fieldCode: string){
     this.isShowLoading = true;
-    this.planService.getListPagingInspectionPlans(page, sort, sortBy, searchKey, year, fieldCode).subscribe(rs => {
+    this.planService.getListPagingInspectionPlans(page, pageSize,  sort, sortBy, searchKey, year, fieldCode).subscribe(rs => {
       this.isShowLoading = false;
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -126,7 +151,6 @@ export class PlanComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.objFields = result.data;
-        console.log(this.objFields)
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -145,6 +169,10 @@ export class PlanComponent implements OnInit {
     }
     if (objField.name) return objField.name;
     else return code;
+  }
+
+  calcOrderNum(index: number) {
+    return (5 * (this.page - 1)) + (index + 1)
   }
 
   formatDateTime(date: string) {
@@ -176,7 +204,7 @@ export class PlanComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("inspection-plan-delete_success"));
-        this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData.year, this.filterData.fieldCode);
+        this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.filterData.year, this.filterData.fieldCode);
         this._deleteModal.close();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -194,7 +222,7 @@ export class PlanComponent implements OnInit {
   submitFilter($event: FilterPlanModel){
     this.filterData = $event;
     this._filterModal.close();
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData.year, this.filterData.fieldCode);
+    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.filterData.year, this.filterData.fieldCode);
   }
   //#endregion
 }

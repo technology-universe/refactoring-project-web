@@ -72,11 +72,13 @@
                                 <i class="mdi {{data.icon}} menu-icon"></i>
                             </a>
                             <div class="collapse" id="{{data.icon}}" [ngbCollapse]="!data.isExpand">
-                                <ul class="nav flex-column sub-menu" *ngFor="let child of data.child">
-                                    <li class="nav-item"> 
-                                        <a class="nav-link overflow-link" title="{{child.name | translate}}" routerLink="{{child.routerLink}}" [ngClass]="{'active': activeUrl.includes(child.routerLink)}">{{child.name | translate}}</a>
-                                    </li>
-                                </ul>
+                                <ng-container *ngFor="let child of data.child">
+                                    <ul class="nav flex-column sub-menu" *ngIf="isAdmin || (!isAdmin && (!child.isCheckPerm || (child.isCheckPerm && checkPermission(child.isCheckPerm.objClass))))">
+                                        <li class="nav-item"> 
+                                            <a class="nav-link overflow-link" title="{{child.name | translate}}" routerLink="{{child.routerLink}}" [ngClass]="{'active': activeUrl.includes(child.routerLink)}">{{child.name | translate}}</a>
+                                        </li>
+                                    </ul>
+                                </ng-container>
                             </div>
                         </li>
                     </div>
@@ -93,18 +95,23 @@
                         </li>
                     </div>
                     <div *ngIf="data.child.length > 0">
-                        <li class="nav-item" *ngIf="isAdmin || (!isAdmin && !data.isAdmin)" [ngClass]="{'active': activeUrl.includes(data.routerLink)}">
+                        <li class="nav-item" *ngIf="isAdmin || (!isAdmin && !data.isAdmin)" 
+                            [ngClass]="{'active': activeUrl.includes(data.routerLink), 'hover-open': hoverName == data.name}"
+                            (mouseover)="hoverName=data.name" (mouseout)="hoverName=''"
+                        >
                             <a class="nav-link" (click)="data.isExpand = !data.isExpand" [attr.aria-expanded]="data.isExpand" attr.aria-controls="{{data.icon}}">
                                 <span class="menu-title overflow-title">{{data.name | translate}}</span>
                                 <i class="menu-arrow"></i>
                                 <i class="mdi {{data.icon}} menu-icon"></i>
                             </a>
                             <div class="collapse" id="{{data.icon}}" [ngbCollapse]="!data.isExpand">
-                                <ul class="nav flex-column sub-menu" *ngFor="let child of data.child">
-                                    <li class="nav-item"> 
-                                        <a class="nav-link overflow-link" title="{{child.name | translate}}" routerLink="{{child.routerLink}}" [ngClass]="{'active': activeUrl.includes(child.routerLink)}">{{child.name | translate}}</a>
-                                    </li>
-                                </ul>
+                                <ng-container *ngFor="let child of data.child">
+                                    <ul class="nav flex-column sub-menu" *ngIf="isAdmin || (!isAdmin && (!child.isCheckPerm || (child.isCheckPerm && checkPermission(child.isCheckPerm.objClass))))">
+                                        <li class="nav-item"> 
+                                            <a class="nav-link overflow-link" title="{{child.name | translate}}" routerLink="{{child.routerLink}}" [ngClass]="{'active': activeUrl.includes(child.routerLink)}">{{child.name | translate}}</a>
+                                        </li>
+                                    </ul>
+                                </ng-container>
                             </div>
                         </li>
                     </div>

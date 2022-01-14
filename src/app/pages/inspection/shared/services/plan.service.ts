@@ -12,9 +12,10 @@ import { InspectionConstant } from '@core/constant/api-main/inspection.const';
       
     constructor(private http: HttpClient) { }
   
-    getListPagingInspectionPlans(page: number, sort: string, sortBy:string, searchKey: string, year: string, fieldCode: string){
+    getListPagingInspectionPlans(page: number, pageSize: number, sort: string, sortBy:string, searchKey: string, year: string, fieldCode: string){
         const url = this.mainApiUrl.concat(InspectionConstant.LIST_PAGING_INSPECTION_PLAN)
                                               .replace("{page}", "" + page)
+                                              .replace("{pageSize}", "" + pageSize)
                                               .replace("{sort}", sort)
                                               .replace("{sortBy}", sortBy)
                                               .replace("{searchKey}", searchKey)

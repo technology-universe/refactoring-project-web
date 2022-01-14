@@ -6,6 +6,7 @@ import { environment } from '@env/environment';
 import { TranslateService } from '@ngx-translate/core';
 import { Constant as ContantDepartment } from '@app/core/constant/api-main/Constant';
 import { BehaviorSubject } from 'rxjs';
+import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 
 @Injectable({
   providedIn: 'root'
@@ -106,5 +107,12 @@ export class ServiceDigitizedRecordsService {
 
     const url = this.systemApiUrl.concat(ContantDepartment.UPLOAD_DOC_FILE_OLD)
     return this.http.post(url,formData);
+  }
+  getLayerFields(layerCode: string, layerSubCode: string){
+    if (!layerSubCode) layerSubCode = ""
+    
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS).replace("{layer_code}", layerCode)
+                                                                        .replace("{layer_subCode}", layerSubCode);
+    return this.http.get(url);
   }
 }

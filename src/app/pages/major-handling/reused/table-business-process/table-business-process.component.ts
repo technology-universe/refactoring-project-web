@@ -341,6 +341,7 @@ export class TableBusinessProcessComponent implements OnInit {
       }
       else this.isShowButtonMulti = false
     }
+    else this.isShowButtonMulti = false
   }
   multiDoc() {
     let item = this.renderButtonMulti[0]
