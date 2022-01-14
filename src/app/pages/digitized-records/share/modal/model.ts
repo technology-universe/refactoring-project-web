@@ -17,7 +17,7 @@ export class DataOld {
     issuedDate: Date;
     textNumber: string;
     objClassCode:string;
-    admstrProcedSectorCode:string
+    admstrProcedSector:{code:string}
 }
 export class fileUpload {
     downloadFileURI: string;
