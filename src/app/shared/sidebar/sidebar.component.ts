@@ -95,6 +95,7 @@ export class SidebarComponent implements OnInit {
     this.activeUrl = location.pathname;
     this.checkImg();
     this.getUsername();
+    this.initSearchMenu("searchMenuInput");
     // this.subscribeToTopic();
     this.totalNotifications = 0;
     this.getNotificationLog();
@@ -264,7 +265,7 @@ export class SidebarComponent implements OnInit {
           },
           {
             name: this.translate.instant("sidebar-menu-indicators"),
-            routerLink: "/indicators/planning",
+            routerLink: "/indicators/targets",
           },
           {
             name: this.translate.instant("sidebar-menu-indicators_valuetarget"),
@@ -460,6 +461,30 @@ export class SidebarComponent implements OnInit {
     this.searchKey = $event.search_string;
     this.showMenuData = this.searchMenuLocal(this.searchKey);
   }
+
+  initSearchMenu(divId) {
+    let searchDom = document.getElementById(divId) as HTMLInputElement;
+    searchDom.addEventListener("keydown", this.delay(function (e) {
+      if (searchDom.value) {
+        this.showMenuData = this.searchMenuLocal(searchDom.value);
+        return;
+      } else {
+        this.showMenuData = this.sidebarData;
+      }
+    }, 300).bind(this));
+  }
+
+  delay(callback, ms) {
+    var timer;
+    return function () {
+      var context = this, args = arguments;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        callback.apply(context, args);
+      }, ms || 0);
+    };
+  }
+
   //#endregion
 
   //#region for Business Process Step

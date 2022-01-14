@@ -87,7 +87,7 @@
                     </p>
                     <div *ngFor="let item of _detailInforData | keyvalue: orderBySeqNumber" [hidden]="!_isShowDetailInfor">
                         <div *ngIf="checkConstraintFieldByAnother(item.value.parentCode, item.value.parentCondition)">
-                            <div *ngIf="checkNotShowingField(item.key)" class="row popup-row align-items-center">
+                            <div *ngIf="checkNotShowingField(item.key) && item.value.componentUi" class="row popup-row align-items-center">
                                 <div class="col-5 p-1">
                                     <span class="popup-content-title">{{item.value.name}}</span>:
                                 </div>

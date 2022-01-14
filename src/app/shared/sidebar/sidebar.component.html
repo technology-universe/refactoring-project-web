@@ -14,7 +14,12 @@
                         <span *ngIf="!checkImg()" style="height: 44px; width: 44px;" class="avatar-title bg-primary">{{userFirstname.charAt(0)}}{{userLastname.charAt(0)}}</span>
                         <span *ngIf="totalNotifications && totalNotifications > 0" title="{{totalNotifications}}{{'notification-center-new_footer' | translate}}" class="badge notify-badge header-badge rounded-pill ml-2">{{formatNumberOfNotification(totalNotifications)}}</span>
                     </div>
-                    <searchbox [hidden]="isCollapsedSidebar" [id]='"SearchSidebarMenuId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                    <form class="app-search nav-profile-text">
+                        <div class="position-relative">
+                            <input type="text" id="searchMenuInput" class="form-control" placeholder="{{'global_search-placeholder' | translate}}">
+                            <span class="mdi mdi-magnify"></span>
+                        </div>
+                    </form>
                     <button class="btn btn-toggle-sidebar nav-profile-badge p-2" title="{{'global_collapse' | translate}}" (click)="hiddenSidebar()">
                         <i class="mdi mdi-menu"></i>
                     </button> 
