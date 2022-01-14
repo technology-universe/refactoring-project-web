@@ -14,7 +14,7 @@
                         <perfect-scrollbar class="scrollView" style="width: 100%; height: calc(100vh - 16rem);" [config]="scrollbarConfig">
                             <div *ngIf="childFields" class="popup-content">
                                 <div *ngFor="let item of _returnData | keyvalue: orderBySeqNumber; let i = index">
-                                    <div *ngIf="isCreateModal || (!isCreateModal && item.key != 'Code') && item.value.componentUi != 'TextView'" class="row popup-row align-items-center">
+                                    <div *ngIf="(isCreateModal || (!isCreateModal && item.key != 'Code')) && (item.value.componentUi && item.value.componentUi != 'TextView')" class="row popup-row align-items-center">
                                         <div class="col-5 p-1">
                                             <span class="popup-content-title">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>:
                                         </div>

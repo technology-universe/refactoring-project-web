@@ -26,7 +26,7 @@ export class DetailRecordsComponent implements OnInit {
   page: number = 1;
   pageSize: number = 10;
   layerFields: LayerFieldsModel[] = []
-  // departmentID: string;
+  departmentID: string;
   searchKey: string = "";
   sort: string = "asc";
   sortBy: string = "id";
@@ -57,16 +57,15 @@ export class DetailRecordsComponent implements OnInit {
     public BasicService: BasicService
 
   ) {
-    this.router.params.subscribe(data => {
-      this.id = data.id;
-    })
+    // this.router.params.subscribe(data => {
+    //   this.id = data.id;
+    // })
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
       this.searchKey = data.searchKey ? data.searchKey : "";
       this.sort = data.sortOrder ? data.sortOrder : "asc";
       this.sortBy = data.sortBy ? data.sortBy : "id";
       this.typeCode = data.typeCode ? data.typeCode : "file";
-      // this.departmentID = data.departmentCode ? data.departmentCode : "";
       this.businessCode = data.businessCode ? data.businessCode : "";
       if (this.searchKey) {
         this.searchInput = decodeURIComponent(this.searchKey)
@@ -75,18 +74,17 @@ export class DetailRecordsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.changeUrl();
     // this.service.departmentCodeOs.subscribe(code => {
     //   if (code != '') {
     //     this.departmentID = code;
     //   }
     // });
-    this.service.businessCodeOs.subscribe(businessCode => {
-      if (businessCode != '') {
-        this.businessCode = businessCode;
-        this.changeUrl();
-      }
-    })
+    // this.service.businessCodeOs.subscribe(businessCode => {
+    //   if (businessCode != '') {
+    //     this.businessCode = businessCode;
+    //     this.changeUrl();
+    //   }
+    // })
     this.loadField()
     // this.loadDataId();
     // this.loadDataNotPag();

@@ -6,7 +6,7 @@ import { MapService } from '@core/map/services/map.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { ApiReturnModel } from '@shared/models/global.model';
+import { ApiReturnModel, KeyValueModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@core/services/auth/auth.service';
@@ -14,9 +14,9 @@ import { CreateComponent } from './create/create.component';
 import { MapModalComponent } from './tools/map-modal/map-modal.component';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
-import { DangerChemiscalMngComponent } from './childs/danger-chemiscal-mng/danger-chemiscal-mng.component';
 import { ImportExcelComponent } from './tools/import-excel/import-excel.component';
 import { DetailModalComponent } from './tools/detail-modal/detail-modal.component';
+import { ChildsComponent } from './childs/childs.component';
 
 @Component({
   selector: 'link-table-mng',
@@ -25,16 +25,12 @@ import { DetailModalComponent } from './tools/detail-modal/detail-modal.componen
 })
 export class LinkTableMngComponent implements OnInit {
 
-  // @Output() onClick = new EventEmitter<string>();
-  // @Input() type:string;
-  // @Input() title:string;
-  // @Input() content:string;
   @Input() centerPage:boolean;
   @Input() size: string;
   @ViewChild('linkTableMngModal') modal: any;
   @ViewChild(CreateComponent) _actionModal: CreateComponent;
   @ViewChild(MapModalComponent) _mapModal: MapModalComponent;
-  @ViewChild(DangerChemiscalMngComponent) _dangerChemicalMngModal: DangerChemiscalMngComponent;
+  @ViewChild(ChildsComponent) _childsMngModal: ChildsComponent;
   @ViewChild(ImportExcelComponent) _importExcelModal: ImportExcelComponent;
   @ViewChild(DetailModalComponent) _detailModal: DetailModalComponent;
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
@@ -84,6 +80,7 @@ export class LinkTableMngComponent implements OnInit {
   open(data: ChildTableModel, parentData: any, parentLayer: LayerListModel) {
     this.childData = new ChildTableModel;
     this.childLayer = new LayerListModel;
+    this.isShowMap = false;
     this.childFields = [];
     this.parentData = null;
     this.showingData = [];
@@ -129,7 +126,7 @@ export class LinkTableMngComponent implements OnInit {
         this.childFields = result.data as LayerFieldsModel[];
         for (let field of this.childFields){
           if (field.code.toLowerCase() === "shape") this.isShowMap = true;
-          if (this.notShowingFields.includes(field.code.toLowerCase())) this.childFields = Basic.removeObj(this.childFields, field);
+          if (this.notShowingFields.includes(field.code.toLowerCase()) || !field.componentUI) this.childFields = Basic.removeObj(this.childFields, field);
         }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -247,10 +244,19 @@ export class LinkTableMngComponent implements OnInit {
     this._mapModal.open(data.shape, this.childData, data);
   }
 
-  viewDangerChemicalMng(data){
-    let tradeCode = data.tradeCode;
-    if (tradeCode) this._dangerChemicalMngModal.open(tradeCode, this.childData, this.parentData, this.parentLayer);
-    else this.toast.error(this.translate.instant("extended-management-danger_chemical-error"));
+  viewChild(childObjClassCode: string, data:any){
+    let parentKeyValue = new KeyValueModel;
+    if (childObjClassCode == "ChemicalDanger")
+    parentKeyValue = {
+      key: "tradeCode",
+      value: data.tradeCode
+    }
+    if (childObjClassCode == "IndustrialClusterEntLog")
+    parentKeyValue = {
+      key: "entCode",
+      value: data.entCode
+    }
+    this._childsMngModal.open(childObjClassCode, this.childData, parentKeyValue, this.parentData, this.parentLayer)
   }
 
   //#region Import Excel && View Detail only for Chemical Detail 
