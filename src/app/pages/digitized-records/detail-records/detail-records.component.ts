@@ -312,7 +312,7 @@ export class DetailRecordsComponent implements OnInit {
     // this.dataTableFilter = data;
 
     if (this.allDataTable.length > 0) {
-      let type = this.allDataTable[0].admstrProcedSector.code;
+      let type = this.allDataTable[0]?.admstrProcedSector?.code;
       const dateFormat = ["updatedAt", "createdAt", "issuedDate", "expiredDate"];
       this.checkField(type);
 
