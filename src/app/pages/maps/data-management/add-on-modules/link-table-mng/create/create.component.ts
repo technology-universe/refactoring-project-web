@@ -140,7 +140,6 @@ export class CreateComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.childFields = result.data as LayerFieldsModel[];
-        console.log(this.childFields)
         for (let field of this.childFields){
           if (field.code.toLowerCase() === "shape") {
             this.isShowMap = true;
@@ -179,6 +178,7 @@ export class CreateComponent implements OnInit {
 
   filterNotInputFields() {
     this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreateModal, this.childFields, this.notShowingFields);
+    console.log(this._returnData)
   }
   //#endregion
 

@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { DangerChemiscalMngComponent } from './danger-chemiscal-mng.component';
+import { ChildsComponent } from './childs.component';
 
-describe('DangerChemiscalMngComponent', () => {
-  let component: DangerChemiscalMngComponent;
-  let fixture: ComponentFixture<DangerChemiscalMngComponent>;
+describe('ChildsComponent', () => {
+  let component: ChildsComponent;
+  let fixture: ComponentFixture<ChildsComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ DangerChemiscalMngComponent ]
+      declarations: [ ChildsComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(DangerChemiscalMngComponent);
+    fixture = TestBed.createComponent(ChildsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
