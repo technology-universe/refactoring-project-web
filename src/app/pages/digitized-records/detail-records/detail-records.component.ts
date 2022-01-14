@@ -278,7 +278,7 @@ export class DetailRecordsComponent implements OnInit {
           let data = result.data as ListPagingModel;
           this.changeUrl();
           if (data.content) {
-            debugger
+            // debugger
             // console.log(data.content);
             this.allDataTable = data.content as DataOld[];
             this.getData();

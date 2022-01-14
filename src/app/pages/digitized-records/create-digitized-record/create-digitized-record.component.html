@@ -78,6 +78,119 @@
                                 placeholder="{{'digitized-records-issued-agency' | translate}}">
                         </div>
                     </div>
+                    <!-- new -->
+                    <div class="row mt-0">
+                        <label for="deparmant"
+                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-adms' |
+                            translate}}<span class="obligatory ml-2"> *</span></label>
+                        <selectbox-w-search id="adms" class="selectbox col-lg-7 col-md-7 boxwidth"
+                            [searchId]="'searchWidgetAdmstrProcedSectorId'" [data]="admstrProcedSector" [title]="selectboxadmstrProcedSector"
+                            (onSelect)="onChangeAdmstrProcedSector($event)">
+                        </selectbox-w-search>
+                    </div>
+
+                    <div class="row mt-0">
+                        <label for="sectors"
+                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-chemical-name' |
+                            translate}}
+                        </label>
+                        <div class="col-lg-7 col-md-7 boxInput">
+                            <input type="text" class="" id="type" [(ngModel)]="chemicalName"
+                                placeholder="{{'digitized-records-chemical-name' | translate}}">
+                        </div>
+                    </div>
+                    <div class="row mt-0">
+                        <label for="sectors"
+                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-agency' |
+                            translate}}
+                        </label>
+                        <div class="col-lg-7 col-md-7 boxInput">
+                            <input type="text" class="" id="type" [(ngModel)]="issuedAgency"
+                                placeholder="{{'digitized-records-issued-agency' | translate}}">
+                        </div>
+                    </div>
+                    <div class="row mt-0">
+                        <label for="sectors"
+                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-agency' |
+                            translate}}
+                        </label>
+                        <div class="col-lg-7 col-md-7 boxInput">
+                            <input type="text" class="" id="type" [(ngModel)]="issuedAgency"
+                                placeholder="{{'digitized-records-issued-agency' | translate}}">
+                        </div>
+                    </div>
+                    <div class="row mt-0">
+                        <label for="sectors"
+                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-agency' |
+                            translate}}
+                        </label>
+                        <div class="col-lg-7 col-md-7 boxInput">
+                            <input type="text" class="" id="type" [(ngModel)]="issuedAgency"
+                                placeholder="{{'digitized-records-issued-agency' | translate}}">
+                        </div>
+                    </div>
+                    <div class="row mt-0">
+                        <label for="sectors"
+                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-agency' |
+                            translate}}
+                        </label>
+                        <div class="col-lg-7 col-md-7 boxInput">
+                            <input type="text" class="" id="type" [(ngModel)]="issuedAgency"
+                                placeholder="{{'digitized-records-issued-agency' | translate}}">
+                        </div>
+                    </div>
+                    <div class="row mt-0">
+                        <label for="sectors"
+                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-agency' |
+                            translate}}
+                        </label>
+                        <div class="col-lg-7 col-md-7 boxInput">
+                            <input type="text" class="" id="type" [(ngModel)]="issuedAgency"
+                                placeholder="{{'digitized-records-issued-agency' | translate}}">
+                        </div>
+                    </div>
+                    <div class="row mt-0">
+                        <label for="sectors"
+                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-agency' |
+                            translate}}
+                        </label>
+                        <div class="col-lg-7 col-md-7 boxInput">
+                            <input type="text" class="" id="type" [(ngModel)]="issuedAgency"
+                                placeholder="{{'digitized-records-issued-agency' | translate}}">
+                        </div>
+                    </div>
+                    <div class="row mt-0">
+                        <label for="sectors"
+                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-agency' |
+                            translate}}
+                        </label>
+                        <div class="col-lg-7 col-md-7 boxInput">
+                            <input type="text" class="" id="type" [(ngModel)]="issuedAgency"
+                                placeholder="{{'digitized-records-issued-agency' | translate}}">
+                        </div>
+                    </div>
+                    <div class="row mt-0">
+                        <label for="sectors"
+                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-agency' |
+                            translate}}
+                        </label>
+                        <div class="col-lg-7 col-md-7 boxInput">
+                            <input type="text" class="" id="type" [(ngModel)]="issuedAgency"
+                                placeholder="{{'digitized-records-issued-agency' | translate}}">
+                        </div>
+                    </div>
+                    <div class="row mt-0">
+                        <label for="sectors"
+                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-agency' |
+                            translate}}
+                        </label>
+                        <div class="col-lg-7 col-md-7 boxInput">
+                            <input type="text" class="" id="type" [(ngModel)]="issuedAgency"
+                                placeholder="{{'digitized-records-issued-agency' | translate}}">
+                        </div>
+                    </div>
+
+
                 </div>
                 <div class="col-lg-6 col-md-12">
                     <div class="row mt-0">
@@ -143,10 +256,7 @@
                                 title="{{'digitized-records_upload_file' | translate}}"><i
                                     class="mdi mdi-upload"></i></button>
                         </div>
-                        <!-- <div class="mb-2 custom-file col-lg-7 col-md-7">
-                            <input type="file" class="form-control mb-2 custom-file-input" id="fileInput" (change)="onFileSelected($event)" accept="application/vnd.openxmlformats-officedocument.wordprocessingml.document">
-                            <label class="custom-file-label" for="fileInput">{{"digitized-records_choosing_file" | translate}}</label>
-                        </div> -->
+
                     </div>
                 </div>
             </div>
