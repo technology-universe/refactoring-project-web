@@ -29,55 +29,56 @@
                 <div class="col-12">
                     <div class="table-responsive">
                         <perfect-scrollbar [config]="scrollbarConfig">
-                            <table class="table table-hover fixed-width">
-                                <thead class="table-light">
+                            <table class="table table-bordered fixed-width">
+                                <thead style="border-bottom: 1px #ccc solid;">
                                     <tr >
-                                        <th class="text-left middle-vertical">{{renderTableNameByCode('Targets')}}</th>   
+                                        <th class="text-center middle-vertical" style="width: 50px;">{{'global_order_num-min' | translate}}</th>                                           
+                                        <th class="text-left middle-vertical" style="width: 20%">{{renderTableNameByCode('Targets')}}</th>   
                                         <th class="text-center middle-vertical" style="width: 150px;">{{renderTableNameByCode('Type')}}</th>                                           
-                                        <!-- <th class="text-center middle-vertical" style="width: 150px">{{renderTableNameByCode('Objects')}}</th> 
-                                        <th class="text-center middle-vertical">{{renderTableNameByCode('ImplementAgency')}}</th>                                    
-                                        <th class="text-center middle-vertical">{{renderTableNameByCode('CoordinatingAgency')}}</th>   -->
                                         <th class="text-center middle-vertical">{{renderTableNameByCode('Fields')}}</th>  
                                         <th class="text-center middle-vertical" style="width: 100px">{{renderTableNameByCode('Period')}}</th>
-                                        <th class="text-center middle-vertical" style="width: 150px">{{renderTableNameByCode('Start')}}</th>                                    
-                                        <th class="text-center middle-vertical" style="width: 150px">{{renderTableNameByCode('End')}}</th>  
+                                        <th class="text-center middle-vertical" style="width: 100px">{{renderTableNameByCode('Start')}}</th>                                    
+                                        <th class="text-center middle-vertical" style="width: 100px">{{renderTableNameByCode('End')}}</th>  
                                         <th class="text-center middle-vertical" style="width: 200px">{{renderTableNameByCode('Content')}}</th>                                    
                                         <th class="text-center middle-vertical" style="width: 100px">{{'global_action' | translate}}</th>
                                     </tr>
                                 </thead>
                                 <tbody *ngIf="totalData > 0">
-                                    <tr *ngFor="let data of showingData">
-                                        <td *ngIf="data.targets && data.targets.length > 0" style="height: 45px;" class="text-left pl-3">
-                                            <ng-container *ngFor="let target of data.targets; let i = index;">
-                                                <p class="mb-0" *ngIf="i < 10" style="font-size: .8rem">- {{target.name}}</p>
-                                                <p title="{{'inspection-plan-goto_detail_to_view_all' | translate}}" *ngIf="i == 10" style="font-size: .8rem;">- ...</p>
-                                            </ng-container>
-                                        </td>
-                                        <td *ngIf="!data.targets || (data.targets && data.targets.length == 0)" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                        <td *ngIf="data.type" class="text-center">{{data.type.name}}</td>
-                                        <td *ngIf="!data.type" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                        <!-- <td *ngIf="data.objects" class="text-center pl-3">{{data.objects.name}}</td>
-                                        <td *ngIf="!data.objects" class="text-center pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                        <td *ngIf="data.implementAgency" class="text-center">{{data.implementAgency.name}}</td>
-                                        <td *ngIf="!data.implementAgency" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                        <td *ngIf="data.coordinatingAgency" class="text-center">{{data.coordinatingAgency.name}}</td>
-                                        <td *ngIf="!data.coordinatingAgency" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td> -->
-                                        <td *ngIf="data.fields" class="text-center">{{data.fields.name}}</td>
-                                        <td *ngIf="!data.fields" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                        <td *ngIf="data.period" class="text-center">{{data.period}}</td>
-                                        <td *ngIf="!data.period" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                        <td *ngIf="data.start" class="text-center">{{formatDateTime(data.start)}}</td>
-                                        <td *ngIf="!data.start" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                        <td *ngIf="data.end" class="text-center">{{formatDateTime(data.end)}}</td>
-                                        <td *ngIf="!data.end" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                        <td *ngIf="data.content" class="text-center">{{data.content}}</td>
-                                        <td *ngIf="!data.content" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                        <td class="text-center">
-                                            <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionViewType)" title="{{'global_detail' | translate}}" (click)="detail(data)"><span class="mdi mdi-eye text-success"></span></button>
-                                            <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                            <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data)"><span class="mdi mdi-delete text-danger"></span></button>
-                                        </td>
-                                    </tr>
+                                    <ng-container *ngFor="let data of showingData; let i = index;">
+                                        <tr>
+                                            <td class="text-center" [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1">{{calcOrderNum(i)}}</td>
+                                            <!-- <td *ngIf="data.targets && data.targets.length > 0" style="height: 45px;" class="text-left pl-3">
+                                                <ng-container *ngFor="let target of data.targets; let i = index;">
+                                                    <p class="mb-0" *ngIf="i < 10" style="font-size: .8rem">- {{target.name}}</p>
+                                                    <p title="{{'inspection-plan-goto_detail_to_view_all' | translate}}" *ngIf="i == 10" style="font-size: .8rem;">- ...</p>
+                                                </ng-container>
+                                            </td> -->
+                                            <td *ngIf="data.targets && data.targets[0]" style="height: 45px;">{{data.targets[0].name}}</td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" *ngIf="!data.targets || (data.targets && data.targets.length == 0)" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" *ngIf="data.type" class="text-center">{{data.type.name}}</td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" *ngIf="!data.type" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" *ngIf="data.fields" class="text-center">{{data.fields.name}}</td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" *ngIf="!data.fields" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" *ngIf="data.period" class="text-center">{{data.period}}</td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" *ngIf="!data.period" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" *ngIf="data.start" class="text-center">{{formatDateTime(data.start)}}</td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" *ngIf="!data.start" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" *ngIf="data.end" class="text-center">{{formatDateTime(data.end)}}</td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" *ngIf="!data.end" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" *ngIf="data.content" class="text-center">{{data.content}}</td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" *ngIf="!data.content" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" class="text-center">
+                                                <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionViewType)" title="{{'global_detail' | translate}}" (click)="detail(data)"><span class="mdi mdi-eye text-success"></span></button>
+                                                <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                                <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data)"><span class="mdi mdi-delete text-danger"></span></button>
+                                            </td>
+                                        </tr>
+                                        <ng-container *ngFor="let target of data.targets; let i = index;">
+                                            <tr *ngIf="i!=0">
+                                                <td>{{target.name}}</td>
+                                            </tr>
+                                        </ng-container>
+                                    </ng-container>
                                 </tbody> 
                             </table>
                         </perfect-scrollbar>

@@ -8,10 +8,11 @@ import { EnterpriseDpiComponent } from './enterprise-dpi.component';
 import { CreateComponent } from './create/create.component';
 import { DetailComponent } from './detail/detail.component';
 import { FilterModalComponent } from './filter-modal/filter-modal.component';
+import { FilterComponent } from './filter/filter.component';
 
 
 @NgModule({
-  declarations: [EnterpriseDpiComponent, CreateComponent, DetailComponent, FilterModalComponent],
+  declarations: [EnterpriseDpiComponent, CreateComponent, DetailComponent, FilterModalComponent, FilterComponent],
   imports: [
     CommonModule,
     EnterpriseDpiRoutingModule,

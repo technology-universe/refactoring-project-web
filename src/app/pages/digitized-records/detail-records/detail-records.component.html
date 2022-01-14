@@ -84,7 +84,7 @@
                                             <p *ngIf="!row[col]" class="not-found-content mb-1">{{'global_no-infor' | translate}}</p>
                                             <p *ngIf="row[col]">{{row[col]}}</p>
                                         </td>
-                                        <td class="text-center">
+                                        <td class="text-center" style="min-width: 100px!important">
                                             <button (click)="delete(row)" class="btn btn-action"
                                                 title="{{'global_delete' | translate}}"><span
                                                     class="mdi mdi-delete text-danger"></span></button>

@@ -34,7 +34,7 @@ export class PlanComponent implements OnInit {
 
   //pagination
   page: number;
-  pageSize: number = 10;
+  pageSize: number = 5;
   //search
   searchKey: string = "";
   //sort
@@ -70,7 +70,7 @@ export class PlanComponent implements OnInit {
   ngOnInit(): void {
     this.loadObjFields();
     this.loadObjClassData();
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData.year, this.filterData.fieldCode);
+    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.filterData.year, this.filterData.fieldCode);
   }
   
   //#region Permission
@@ -118,18 +118,18 @@ export class PlanComponent implements OnInit {
 
   changePage($event) {
     this.page = $event as number;
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData.year, this.filterData.fieldCode);
+    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.filterData.year, this.filterData.fieldCode);
   }
 
   search($event){
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData.year, this.filterData.fieldCode);
+    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.filterData.year, this.filterData.fieldCode);
   }
 
-  loadData(page: number, sort: string, sortBy:string, searchKey: string, year:string, fieldCode: string){
+  loadData(page: number, pageSize: number, sort: string, sortBy:string, searchKey: string, year:string, fieldCode: string){
     this.isShowLoading = true;
-    this.planService.getListPagingInspectionPlans(page, sort, sortBy, searchKey, year, fieldCode).subscribe(rs => {
+    this.planService.getListPagingInspectionPlans(page, pageSize,  sort, sortBy, searchKey, year, fieldCode).subscribe(rs => {
       this.isShowLoading = false;
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -151,7 +151,6 @@ export class PlanComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.objFields = result.data;
-        console.log(this.objFields)
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -170,6 +169,10 @@ export class PlanComponent implements OnInit {
     }
     if (objField.name) return objField.name;
     else return code;
+  }
+
+  calcOrderNum(index: number) {
+    return (5 * (this.page - 1)) + (index + 1)
   }
 
   formatDateTime(date: string) {
@@ -201,7 +204,7 @@ export class PlanComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("inspection-plan-delete_success"));
-        this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData.year, this.filterData.fieldCode);
+        this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.filterData.year, this.filterData.fieldCode);
         this._deleteModal.close();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -219,7 +222,7 @@ export class PlanComponent implements OnInit {
   submitFilter($event: FilterPlanModel){
     this.filterData = $event;
     this._filterModal.close();
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData.year, this.filterData.fieldCode);
+    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.filterData.year, this.filterData.fieldCode);
   }
   //#endregion
 }

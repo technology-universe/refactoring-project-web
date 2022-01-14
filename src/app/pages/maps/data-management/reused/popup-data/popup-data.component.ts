@@ -233,7 +233,8 @@ export class PopupDataComponent implements OnInit {
           seqNumber: field.seqNum,
           dataType: field.dataType,
           parentCode: field.parentCode ? field.parentCode : "",
-          parentCondition: field.parentCondition ? field.parentCondition : ""
+          parentCondition: field.parentCondition ? field.parentCondition : "",
+          componentUi: field.componentUI ? field.componentUI : ""
         }
         if (field.allowShare === 0 && this._currentRole === "LGSP") delete this._basicInforData[Basic.lowercaseFirstLetter(field.code)];
       }
@@ -244,7 +245,8 @@ export class PopupDataComponent implements OnInit {
           seqNumber: field.seqNum,
           dataType: field.dataType,
           parentCode: field.parentCode ? field.parentCode : "",
-          parentCondition: field.parentCondition ? field.parentCondition : ""
+          parentCondition: field.parentCondition ? field.parentCondition : "",
+          componentUi: field.componentUI ? field.componentUI : ""
         }
         if (field.allowShare === 0 && this._currentRole === "LGSP") delete this._detailInforData[Basic.lowercaseFirstLetter(field.code)];
       }
@@ -475,7 +477,8 @@ export class PopupDataComponent implements OnInit {
 
   //#region 
   redirectToAttachFile(){
-    let businessCode = this._data.businessCode ? this._data.businessCode : this._data.code;
+    // let businessCode = this._data.businessCode ? this._data.businessCode : this._data.code;
+    let businessCode = this._data.code;
     let url = `/digitized-records/detail?page=1&sortOrder=asc&sortBy=id&searchKey=&typeCode=file&businessCode=${businessCode}`;
     window.open(url, '_blank');
   }

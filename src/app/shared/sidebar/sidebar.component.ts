@@ -66,6 +66,8 @@ export class SidebarComponent implements OnInit {
   listObjClasses: ObjClassModel[] = [];
   _permissionViewType: PermissionType = PermissionType.view;
 
+  hoverName: string = "";
+
   constructor(private routerService: Router, public translate: TranslateService, private pubSubService: PubSubService,
     private authService: AuthService, public toast: ToastrService, public userPermService: UserPermissionService,
     private readonly notificationService: NotificationService, private mainService: MainService) {
@@ -93,6 +95,7 @@ export class SidebarComponent implements OnInit {
     this.activeUrl = location.pathname;
     this.checkImg();
     this.getUsername();
+    this.initSearchMenu("searchMenuInput");
     // this.subscribeToTopic();
     this.totalNotifications = 0;
     this.getNotificationLog();
@@ -102,20 +105,6 @@ export class SidebarComponent implements OnInit {
   }
 
   ngAfterViewInit() {
-    const body = document.querySelector('body');
-    // add class 'hover-open' to sidebar navitem while hover in sidebar-icon-only menu
-    document.querySelectorAll('.sidebar .nav-item').forEach(function (el) {
-      el.addEventListener('mouseover', function () {
-        if (body.classList.contains('sidebar-icon-only')) {
-          el.classList.add('hover-open');
-        }
-      });
-      el.addEventListener('mouseout', function () {
-        if (body.classList.contains('sidebar-icon-only')) {
-          el.classList.remove('hover-open');
-        }
-      });
-    });
   }
 
   ngOnDestroy() {
@@ -276,7 +265,7 @@ export class SidebarComponent implements OnInit {
           },
           {
             name: this.translate.instant("sidebar-menu-indicators"),
-            routerLink: "/indicators/planning",
+            routerLink: "/indicators/targets",
           },
           {
             name: this.translate.instant("sidebar-menu-indicators_valuetarget"),
@@ -472,6 +461,30 @@ export class SidebarComponent implements OnInit {
     this.searchKey = $event.search_string;
     this.showMenuData = this.searchMenuLocal(this.searchKey);
   }
+
+  initSearchMenu(divId) {
+    let searchDom = document.getElementById(divId) as HTMLInputElement;
+    searchDom.addEventListener("keydown", this.delay(function (e) {
+      if (searchDom.value) {
+        this.showMenuData = this.searchMenuLocal(searchDom.value);
+        return;
+      } else {
+        this.showMenuData = this.sidebarData;
+      }
+    }, 300).bind(this));
+  }
+
+  delay(callback, ms) {
+    var timer;
+    return function () {
+      var context = this, args = arguments;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        callback.apply(context, args);
+      }, ms || 0);
+    };
+  }
+
   //#endregion
 
   //#region for Business Process Step

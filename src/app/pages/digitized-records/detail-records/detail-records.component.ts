@@ -342,8 +342,8 @@ export class DetailRecordsComponent implements OnInit {
           }
           if (b.length > 0) {
             _dataDetail[b[0].name] = this.allDataTable[i][key];
-
           }
+          _dataDetail['fileURL'] = this.allDataTable[i].fileURL;
         }
         this.listData.push(_dataDetail);
       }
