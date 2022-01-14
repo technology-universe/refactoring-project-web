@@ -39,7 +39,7 @@ export class PlanComponent implements OnInit {
   searchKey: string = "";
   //sort
   sort: string = "desc";
-  sortBy: string = "createdAt";
+  sortBy: string = "start";
 
   filterData: FilterPlanModel = new FilterPlanModel;
   @ViewChild(FilterModalComponent) _filterModal: FilterModalComponent;
@@ -61,7 +61,7 @@ export class PlanComponent implements OnInit {
         this.page = data.page ? parseInt(data.page) : 1;
         this.searchKey = data.searchKey ? data.searchKey : "";
         this.sort = data.sort ? data.sort : "desc";
-        this.sortBy = data.sortBy ? data.sortBy : "createdAt";
+        this.sortBy = data.sortBy ? data.sortBy : "start";
         this.filterData.year = data.year ? data.year : "";
         this.filterData.fieldCode = data.fieldCode ? data.fieldCode : "";
       })
