@@ -14,14 +14,14 @@ import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 export class ServiceDigitizedRecordsService {
   token: string;
 
-  private departmentCode = new BehaviorSubject<any>('');
-  departmentCodeOs = this.departmentCode.asObservable();
+  // private departmentCode = new BehaviorSubject<any>('');
+  // departmentCodeOs = this.departmentCode.asObservable();
 
-  private businessCode = new BehaviorSubject<any>('');
-  businessCodeOs = this.businessCode.asObservable();
+  // private businessCode = new BehaviorSubject<any>('');
+  // businessCodeOs = this.businessCode.asObservable();
 
-  private data = new BehaviorSubject<any>('');
-  dataOs = this.data.asObservable();
+  // private data = new BehaviorSubject<any>('');
+  // dataOs = this.data.asObservable();
 
   constructor(private http: HttpClient,
     public translate: TranslateService
@@ -32,15 +32,15 @@ export class ServiceDigitizedRecordsService {
   mainApiUrl = environment.MAIN_API_URL;
   reportAPI = environment.REPORT_API_URL;
 
-  sharedepartmentCode(data){
-    this.departmentCode.next(data);
-  }
-  shareBusinessCode(data){
-    this.businessCode.next(data);
-  }
-  shareData(data){
-    this.data.next(data);
-  }
+  // sharedepartmentCode(data){
+  //   this.departmentCode.next(data);
+  // }
+  // shareBusinessCode(data){
+  //   this.businessCode.next(data);
+  // }
+  // shareData(data){
+  //   this.data.next(data);
+  // }
 
   getListDepartment(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
 
