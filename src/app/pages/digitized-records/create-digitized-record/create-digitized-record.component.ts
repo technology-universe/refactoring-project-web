@@ -30,6 +30,11 @@ export class CreateDigitizedRecordComponent implements OnInit {
   businessName: string;
   fileAttach: string;
   deparmantId: string;
+  admstrProcedSector: any[] = [];
+  admstrProcedSectorCode: string;
+  isShowChemical: boolean = false;
+  isShowEnegy: boolean = false;
+  chemicalName:string;
   // code:string;
   name: string;
   type: string;
@@ -38,14 +43,15 @@ export class CreateDigitizedRecordComponent implements OnInit {
   searchKey: string = "";
 
   selectboxTitle: string = "search-widget-selectbox_title-department";
-  modalTitle:string = 'digitized-records_upload_file';
-  title:string = "digitized-records_upload_file";
-  subTitle:string ="digitized-records_choice_upload_file";
+  selectboxadmstrProcedSector: string = 'search-widget-selectbox_title-admstrProcedSector'
+  modalTitle: string = 'digitized-records_upload_file';
+  title: string = "digitized-records_upload_file";
+  subTitle: string = "digitized-records_choice_upload_file";
   // listData: any;
   // objectData: any;
 
   @ViewChild(ModalChangeUrlComponent) modal: ModalChangeUrlComponent;
-  
+
   constructor(
     public authService: AuthService,
     public toast: ToastrService,
@@ -62,6 +68,7 @@ export class CreateDigitizedRecordComponent implements OnInit {
 
   ngOnInit(): void {
     this.getListDepartment();
+    this.getAdmstrProcedSector()
   }
 
   getListDepartment() {
@@ -90,6 +97,51 @@ export class CreateDigitizedRecordComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+
+  // new 
+  getAdmstrProcedSector() {
+    try {
+      this.service.getAdmstrProcedSector().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          console.log(result.data)
+          let newArr = result.data;
+          let dataNull = {
+            name: "--- Lĩnh vực ---",
+            code: ""
+          }
+          newArr.unshift(dataNull);
+          this.admstrProcedSector = newArr;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") {
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  onChangeAdmstrProcedSector(e) {
+    this.isShowChemical = false;
+    this.isShowEnegy = false;
+    this.admstrProcedSectorCode = e.data.code;
+    if (this.admstrProcedSectorCode == 'HOACH') {
+      this.isShowChemical = true;
+
+      console.log('hoachat')
+    }
+    if (this.admstrProcedSectorCode == 'CTNLG') {
+      this.isShowEnegy = true;
+
+      console.log('nang luong')
+    }
+  }
   back() {
     window.history.back();
 
@@ -99,11 +151,9 @@ export class CreateDigitizedRecordComponent implements OnInit {
     // console.log(e)
     this.deparmantId = e.data.code
   }
-
-
   cancel() {
     window.history.back();
-    
+
     // this.routerService.navigate(['/digitized-records'])
 
   }
@@ -193,10 +243,10 @@ export class CreateDigitizedRecordComponent implements OnInit {
     this.fileUrl = e;
   }
   openModal() {
-    this.modal.open(this.modalTitle,this.title,this.subTitle)
+    this.modal.open(this.modalTitle, this.title, this.subTitle)
   }
-  disabled(){
-    if(this.idDoc && this.name && this.deparmantId){
+  disabled() {
+    if (this.idDoc && this.name && this.deparmantId) {
       return false
     }
     return true

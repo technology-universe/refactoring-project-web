@@ -7,6 +7,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Constant as ContantDepartment } from '@app/core/constant/api-main/Constant';
 import { BehaviorSubject } from 'rxjs';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
+import { BusiProcConstant } from '@app/core/constant/api-main/BusiProcConstant';
 
 @Injectable({
   providedIn: 'root'
@@ -43,14 +44,20 @@ export class ServiceDigitizedRecordsService {
   // }
 
   getListDepartment(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
-
     const url = this.mainApiUrl.concat(ContantDepartment.DEPARTMENT_LIST)
       .replace("{sortBy}", sortBy)
       .replace("{sortOrder}", sortOrder)
       .replace("{searchKey}", searchKey);
     return this.http.get(url);
   }
-  getData(page, sortBy: string = 'id', sortOrder: string = 'asc', searchKey: string = '', departmentCode:string,typeCode:string) {
+  getAdmstrProcedSector(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
+    const url = this.mainApiUrl.concat(BusiProcConstant.GET_LIST_ADMPROCEDSECTOR)
+      .replace("{sortBy}", sortBy)
+      .replace("{sortOrder}", sortOrder)
+      .replace("{searchKey}", searchKey);
+    return this.http.get(url);
+  }
+  getData(page, sortBy: string = 'id', sortOrder: string = 'asc', searchKey: string = '', departmentCode: string, typeCode: string) {
 
     let url = this.mainApiUrl.concat(ContantDepartment.GET_LIST_DOC_ENT_OLD)
       .replace("{page}", page)
@@ -62,7 +69,7 @@ export class ServiceDigitizedRecordsService {
     // console.log(url)
     return this.http.get(url);
   }
-  getFile(page, sortBy: string = 'id', sortOrder: string = 'asc', searchKey: string = '',typeCode:string,businessCode:string) {
+  getFile(page, sortBy: string = 'id', sortOrder: string = 'asc', searchKey: string = '', typeCode: string, businessCode: string) {
 
     let url = this.mainApiUrl.concat(ContantDepartment.GET_LIST_DOC_FILE_OLD)
       .replace("{page}", page)
@@ -71,7 +78,7 @@ export class ServiceDigitizedRecordsService {
       .replace("{searchKey}", searchKey)
       .replace("{typeCode}", typeCode)
       .replace("{businessCode}", businessCode)
-      // .replace("{departmentCode}", encodeURIComponent(departmentCode))
+    // .replace("{departmentCode}", encodeURIComponent(departmentCode))
     // console.log(url)
     return this.http.get(url);
   }
@@ -87,13 +94,13 @@ export class ServiceDigitizedRecordsService {
     const url = this.mainApiUrl.concat(ContantDepartment.GET_DOC_By_ID_OLD).replace("{id}", id)
     return this.http.get(url);
   }
-  updateDataDetail(id,data) {
+  updateDataDetail(id, data) {
     const url = this.mainApiUrl.concat(ContantDepartment.GET_DOC_By_ID_OLD).replace("{id}", id)
-    return this.http.put(url,data);
+    return this.http.put(url, data);
   }
   createOldFile(data) {
     const url = this.mainApiUrl.concat(ContantDepartment.CREATE_DOC_FILE_OLD)
-    return this.http.post(url,data);
+    return this.http.post(url, data);
   }
   delete(id) {
     const url = this.mainApiUrl.concat(ContantDepartment.GET_DOC_By_ID_OLD).replace("{id}", id)
@@ -106,13 +113,13 @@ export class ServiceDigitizedRecordsService {
     formData.append('FileType', 'PBOldDocFile');
 
     const url = this.systemApiUrl.concat(ContantDepartment.UPLOAD_DOC_FILE_OLD)
-    return this.http.post(url,formData);
+    return this.http.post(url, formData);
   }
-  getLayerFields(layerCode: string, layerSubCode: string){
+  getLayerFields(layerCode: string, layerSubCode: string) {
     if (!layerSubCode) layerSubCode = ""
-    
+
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS).replace("{layer_code}", layerCode)
-                                                                        .replace("{layer_subCode}", layerSubCode);
+      .replace("{layer_subCode}", layerSubCode);
     return this.http.get(url);
   }
 }
