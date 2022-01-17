@@ -122,6 +122,7 @@
     "global_order_num-min": "STT",
     "global_min": "Tối thiểu",
     "global_max": "Tối đa",
+    "global_content": "Nội dung",
 
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
@@ -792,6 +793,8 @@
     "inspection-team-delete_title": "Chắc chắn xóa Đoàn thanh tra?",
     "inspection-team-delete_subtitle": "Sau khi xóa thành công, Đoàn thanh tra sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được!",
     "inspection-team-delete_success": "Xóa Đoàn thanh tra thành công",
+    "inspection-team-out_of_plan": "Đoàn thanh tra ngoài kế hoạch",
+    "inspection-team-content_is_null": "Chưa có nội dung thanh tra",
     "inspection-plan-selectbox_year_title": "Tất cả các năm",
     "inspection-plan-selectbox_field_title": "Tất cả lĩnh vực",
     "inspection-plan-goto_detail_to_view_all": "Chọn xem chi tiết để xem toàn bộ đối tượng được thanh tra",
