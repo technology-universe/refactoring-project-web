@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CreateDcComponent } from './create-dc.component';
+import { CreateChildComponent } from './create-child.component';
 
-describe('CreateDcComponent', () => {
-  let component: CreateDcComponent;
-  let fixture: ComponentFixture<CreateDcComponent>;
+describe('CreateChildComponent', () => {
+  let component: CreateChildComponent;
+  let fixture: ComponentFixture<CreateChildComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ CreateDcComponent ]
+      declarations: [ CreateChildComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(CreateDcComponent);
+    fixture = TestBed.createComponent(CreateChildComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

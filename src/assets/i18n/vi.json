@@ -749,6 +749,7 @@
     "extended-management-selection_recommend": "Vui lòng chọn Loại và Tên Doanh nghiệp/Cơ sở để xem thông tin",
     "extended-management-view_on_map-title": "Xem trực quan trên bản đồ",
     "extended-management-danger_chemical-title": "Danh sách thành phần hóa chất",
+    "extended-management-cluster_ent_log-title": "Quản lý biến động doanh nghiệp",
     "extended-management-danger_chemical-error": "Dữ liệu không tồn tại Mã thương mại",
     "extended-management-back_to_form-title": "Trở về trang nhập liệu",
     "extended-management-action_success": "Cập nhật thành công dữ liệu ",

@@ -8,10 +8,10 @@ import { LinkTableMngComponent } from './link-table-mng.component';
 import { CreateComponent } from './create/create.component';
 import { SelectionOnMapComponent } from './create/selection-on-map/selection-on-map.component';
 import { MapModalComponent } from './tools/map-modal/map-modal.component';
-import { DangerChemiscalMngComponent } from './childs/danger-chemiscal-mng/danger-chemiscal-mng.component';
-import { CreateDcComponent } from './childs/danger-chemiscal-mng/create-dc/create-dc.component';
 import { ImportExcelComponent } from './tools/import-excel/import-excel.component';
 import { DetailModalComponent } from './tools/detail-modal/detail-modal.component';
+import { ChildsComponent } from './childs/childs.component';
+import { CreateChildComponent } from './childs/create-child/create-child.component';
 
 @NgModule({
   declarations: [
@@ -19,10 +19,8 @@ import { DetailModalComponent } from './tools/detail-modal/detail-modal.componen
     CreateComponent, 
     SelectionOnMapComponent, 
     MapModalComponent, 
-    DangerChemiscalMngComponent, 
-    CreateDcComponent, 
     ImportExcelComponent, 
-    DetailModalComponent
+    DetailModalComponent, ChildsComponent, CreateChildComponent
   ],
   imports: [
     CommonModule,
