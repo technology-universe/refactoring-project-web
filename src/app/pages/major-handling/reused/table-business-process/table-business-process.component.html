@@ -11,7 +11,7 @@
                 <div class="row">
                     <div *ngFor="let item of renderButtonMulti">
                         <button *ngIf="currentTab=='unassigned' && renderButtonMulti && isShowButtonMulti"
-                            class="btn btn-primary mr-2 butRender" (click)="multiDoc()"
+                            class="btn btn-primary mr-2 butRender" (click)="multiDoc(item)"
                             [style.background-color]="item?.styleUI?.backgroundColor">
                             <i class="{{item?.styleUI?.icon}}"> </i> {{item?.name}}</button>
                     </div>
