@@ -40,7 +40,8 @@
                             </td>
                             <td class="text-center">
                                 <button class="btn btn-action" *ngIf="isShowMap" title="{{'extended-management-view_on_map-title' | translate}}" (click)="viewMap(data)"><span class="mdi mdi-earth text-info"></span></button>
-                                <button class="btn btn-action" *ngIf="childData.code ==='ChemicalOfEnt'" title="{{'extended-management-danger_chemical-title' | translate}}" (click)="viewDangerChemicalMng(data)"><span class="mdi mdi-bottle-tonic-skull text-warning"></span></button>
+                                <button class="btn btn-action" *ngIf="childData.code ==='ChemicalOfEnt'" title="{{'extended-management-danger_chemical-title' | translate}}" (click)="viewChild('ChemicalDanger', data)"><span class="mdi mdi-bottle-tonic-skull text-warning"></span></button>
+                                <button class="btn btn-action" *ngIf="childData.code ==='IndustrialClusterEnt'" title="{{'extended-management-cluster_ent_log-title' | translate}}" (click)="viewChild('IndustrialClusterEntLog', data)"><span class="mdi mdi-chart-box text-warning"></span></button>
                                 <button class="btn btn-action" *ngIf="checkPermission(parentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="update(data)"><span class="mdi mdi-pencil text-primary"></span></button>
                                 <button class="btn btn-action" *ngIf="checkPermission(parentLayer, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data)"><span class="mdi mdi-delete text-danger"></span></button>    
                             </td>
@@ -54,7 +55,6 @@
         </perfect-scrollbar>
     </div>
     <div class="modal-footer bg-white pt-0 pb-0">
-        <!-- <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_cancel' | translate}}</button> -->
         <div *ngIf="showingData.length">
             <ngb-pagination 
                 [(page)]="page" 
@@ -68,5 +68,5 @@
   <confirm-modal (onClick)="deleteData($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
   <map-modal></map-modal>
   <detail-modal></detail-modal>
-  <danger-chemiscal-mng-modal></danger-chemiscal-mng-modal>
+  <childs-modal (onLoadData)="onActionSuccess()"></childs-modal>
   <import-excel-modal *ngIf="childData.code && childData.code == 'ChemicalOfEnt'" (onActionSuccess)="onActionSuccess()"></import-excel-modal>

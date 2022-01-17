@@ -6,22 +6,21 @@ import { MapService } from '@core/map/services/map.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { ApiReturnModel } from '@shared/models/global.model';
+import { ApiReturnModel, KeyValueModel } from '@shared/models/global.model';
 import { AuthService } from '@core/services/auth/auth.service';
 import { AutoFormProcess } from "@core/lib/auto-form-process";
 import { AutoFormRegex } from '@core/lib/auto-form-regex';
 
 @Component({
-  selector: 'create-danger-chemical',
-  templateUrl: './create-dc.component.html',
-  styleUrls: ['./create-dc.component.scss']
+  selector: 'action-child-modal',
+  templateUrl: './create-child.component.html',
+  styleUrls: ['./create-child.component.scss']
 })
-export class CreateDcComponent implements OnInit {
-
+export class CreateChildComponent implements OnInit {
   @Input() centerPage:boolean;
   @Input() size: string;
   @Output() onActionSuccess = new EventEmitter<object>();
-  @ViewChild('actionDangerChemicalMngModal') modal: any;
+  @ViewChild('actionLinkTableChildMngModal') modal: any;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   closeResult: string;
@@ -30,10 +29,12 @@ export class CreateDcComponent implements OnInit {
   childData: ChildTableModel = new ChildTableModel;
   childLayer: LayerListModel = new LayerListModel;
   childFields: LayerFieldsModel[] = [];
-  notShowingFields: string[] = ["id", "createdat", "tradecode", "updatedat", "statusupdat", "shape", "objectid"];
+  notShowingFields: string[] = [];
 
   showingData: any;
   updateDataId: string = "";
+
+  grandData: any;
 
   actionType: string = "create";
   isCreateModal: boolean = true;
@@ -41,8 +42,8 @@ export class CreateDcComponent implements OnInit {
 
   _returnData: object = {};
 
-  dangerChemicalCode: string = "ChemicalDanger";
-  tradeCode: string = "";
+  parentKeyValue: KeyValueModel = new KeyValueModel;
+  childObjClassCode: string = "";
 
   constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
     private authService: AuthService, private mapService: MapService) { }
@@ -52,15 +53,19 @@ export class CreateDcComponent implements OnInit {
     if (!this.size) this.size = 'lg'; //size: sm, md, lg
   }
 
-  open(tradeCode: string, actionType: string, actionData: any) {
+  open(childObjClassCode: string, parentKeyValue: KeyValueModel, grandData:any, actionType: string, actionData: any) {
     //reset data
     this.childData = new ChildTableModel;
     this.childLayer = new LayerListModel;
     this.childFields = [];
-    this.tradeCode = "";
-
+    this.childObjClassCode = "";
+    this.notShowingFields = ["id", "createdat", "code", "updatedat", "statusupdat", "shape", "objectid"];
+    //set data
     this.showingData = actionData;
-    this.tradeCode = tradeCode;
+    this.grandData = grandData;
+    this.parentKeyValue = parentKeyValue;
+    this.notShowingFields.push(this.parentKeyValue.key.toLowerCase()); //hide Key fields when update/create
+    this.childObjClassCode = childObjClassCode;
     this.actionType = actionType;
     this.checkActionType(this.actionType);
   }
@@ -102,8 +107,8 @@ export class CreateDcComponent implements OnInit {
       this.isCreateModal = false;
       if (this.showingData) this.updateDataId = this.showingData.id;
     }
-    this.getCurrentObjClass(this.dangerChemicalCode, "");
-    this.getLayerFields(this.dangerChemicalCode, "");
+    this.getCurrentObjClass(this.childObjClassCode, "");
+    this.getLayerFields(this.childObjClassCode, "");
   }
   
   getCurrentObjClass(layerCode, layerSubCode) {
@@ -163,7 +168,8 @@ export class CreateDcComponent implements OnInit {
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     if (requirementData.isValid) { 
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-      data["TradeCode"] = this.tradeCode;
+      data[this.parentKeyValue.key] = this.parentKeyValue.value;
+      data['code'] = this.grandData.code;
       if (this.isCreateModal) this.create(data);
       else this.update(this.updateDataId, data);
     } else {
@@ -173,7 +179,7 @@ export class CreateDcComponent implements OnInit {
   }
 
   create(data){
-    this.mapService.addFeatureToLayer(this.dangerChemicalCode, "", data).subscribe(rs => {
+    this.mapService.addFeatureToLayer(this.childObjClassCode, "", data).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("global_create_success"));
@@ -188,7 +194,7 @@ export class CreateDcComponent implements OnInit {
   }
 
   update(id: string, data){
-    this.mapService.updateFeatureToLayer(this.dangerChemicalCode, "", id, data).subscribe(rs => {
+    this.mapService.updateFeatureToLayer(this.childObjClassCode, "", id, data).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("global_update_success"));
