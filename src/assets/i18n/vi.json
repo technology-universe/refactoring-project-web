@@ -212,6 +212,7 @@
     "sidebar-menu-major_handling": "Xử lý nghiệp vụ",
     "sidebar-menu-major_handling_process_management": "Quản lý quy trình",
     "sidebar-menu-major_handling_certificate": "Giấy chứng nhận - Giấy phép",
+    "sidebar-menu-major_handling_e-form": "E-Form",
     "sidebar-menu-major_handling_document_management": "Quản lý hồ sơ",
     "sidebar-menu-major_handling_document_information": "Thông tin hồ sơ",
     "sidebar-menu-major_handling_doc_assign": "Phân công thụ lý hồ sơ",
@@ -567,6 +568,9 @@
     "busi-proc-criteria-general-title": "Tiêu chí thẩm định chung",
     "busi-proc-criteria-move_selection": "Chuyển tiêu chí đã chọn",
     "busi-proc-criteria-move_all": "Chuyển tất cả tiêu chí",
+
+    "busi-proc-e_form": "E-Form",
+    "busi-proc-e_form_design": "Thiết kế E-Form",
 
     "appraisal_license_choosing_file":"Chọn file để tải lên",
     "doc-management-name": "Tên hồ sơ",

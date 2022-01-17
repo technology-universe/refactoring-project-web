@@ -80,5 +80,16 @@ export const BusiProcConstant = {
     LIST_PAGING_ADMSTR_PROCED_CRITERIA: 'PBAdmstrProcedCriteria/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&admstrProcedId={admstrProcedId}&criteriaId={criteriaId}',
     CRUD_ADMSTR_PROCED_CRITERIA: 'PBAdmstrProcedCriteria/{id}',
     GET_LIST_ADMPROCEDSECTOR: 'AdmstrProcedSector',
-
-}
+    // Proc Step E-Form | EForm List manage
+    LIST_PROC_STEP_EFORM: 'PBProcStepEForm',
+    LIST_PAGING_PROC_STEP_EFORM: 'PBProcStepEForm/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_PROC_STEP_EFORM: 'PBProcStepEForm/{id}',
+    // Proc Step E-Form Detail | Design EForm
+    LIST_PROC_STEP_EFORM_DETAIL: 'PBProcStepEFormDetail',
+    LIST_PAGING_PROC_STEP_EFORM_DETAIL: 'PBProcStepEFormDetail/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_PROC_STEP_EFORM_DETAIL: 'PBProcStepEFormDetail/{id}',
+    // Doc E-Form Data | Filling EForm and Export file
+    LIST_DOC_EFORM_DATA: 'PBProcStepEFormDetail',
+    LIST_PAGING_DOC_EFORM_DATA: 'PBProcStepEFormDetail/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_DOC_EFORM_DATA: 'PBProcStepEFormDetail/{id}',
+    }
