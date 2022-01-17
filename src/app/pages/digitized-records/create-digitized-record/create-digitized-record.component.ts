@@ -32,9 +32,24 @@ export class CreateDigitizedRecordComponent implements OnInit {
   deparmantId: string;
   admstrProcedSector: any[] = [];
   admstrProcedSectorCode: string;
+  years: any[] = [];
+
+  //show hiden
   isShowChemical: boolean = false;
   isShowEnegy: boolean = false;
-  chemicalName:string;
+  error: boolean = false;
+  // chemical
+  chemicalName: string;
+  cas: string;
+  chemicalFormula: string;
+  chemicalProperties: string;
+  //enegy
+  supplier: string;
+  area: number;
+  totalLabors: string;
+  yearJointKeyEnt: number;
+  typeEnergy: string;
+  auditingAuthority: string;
   // code:string;
   name: string;
   type: string;
@@ -43,7 +58,7 @@ export class CreateDigitizedRecordComponent implements OnInit {
   searchKey: string = "";
 
   selectboxTitle: string = "search-widget-selectbox_title-department";
-  selectboxadmstrProcedSector: string = 'search-widget-selectbox_title-admstrProcedSector'
+
   modalTitle: string = 'digitized-records_upload_file';
   title: string = "digitized-records_upload_file";
   subTitle: string = "digitized-records_choice_upload_file";
@@ -66,11 +81,21 @@ export class CreateDigitizedRecordComponent implements OnInit {
 
   }
 
-  ngOnInit(): void {
+  ngOnInit() {
+    this.years = this.getyear();
     this.getListDepartment();
-    this.getAdmstrProcedSector()
+    this.getAdmstrProcedSector();
   }
-
+  getyear() {
+    let startYear = 2000;
+    var currentYear = new Date().getFullYear();
+    var years = []
+    for (var i = startYear; i <= currentYear; i++) {
+      years.push(i);
+    }
+    years.sort(function (a, b) { return b - a });
+    return years;
+  }
   getListDepartment() {
     try {
       this.service.getListDepartment().subscribe(rs => {
@@ -133,13 +158,9 @@ export class CreateDigitizedRecordComponent implements OnInit {
     this.admstrProcedSectorCode = e.data.code;
     if (this.admstrProcedSectorCode == 'HOACH') {
       this.isShowChemical = true;
-
-      console.log('hoachat')
     }
     if (this.admstrProcedSectorCode == 'CTNLG') {
       this.isShowEnegy = true;
-
-      console.log('nang luong')
     }
   }
   back() {
@@ -151,6 +172,11 @@ export class CreateDigitizedRecordComponent implements OnInit {
     // console.log(e)
     this.deparmantId = e.data.code
   }
+  onChangeYear($event) {
+    this.yearJointKeyEnt = $event.target.value;
+
+
+  }
   cancel() {
     window.history.back();
 
@@ -159,6 +185,12 @@ export class CreateDigitizedRecordComponent implements OnInit {
   }
 
   submit() {
+    let pattern = /\.|\,/;
+    if (pattern.test(this.totalLabors)) {
+      this.error = true;
+      return
+    }
+
     let data = {
       code: this.idDoc,
       name: this.name,
@@ -173,7 +205,7 @@ export class CreateDigitizedRecordComponent implements OnInit {
       expiredDate: this.expiredDate,
       issuedAgency: this.issuedAgency
     }
-    this.createDigitized(data);
+    // this.createDigitized(data);
 
   }
   // onFileSelected($event) {

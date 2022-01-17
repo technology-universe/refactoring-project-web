@@ -343,8 +343,9 @@ export class TableBusinessProcessComponent implements OnInit {
     }
     else this.isShowButtonMulti = false
   }
-  multiDoc() {
-    let item = this.renderButtonMulti[0]
+  multiDoc(item) {
+    console.log(item)
+    // let item = this.renderButtonMulti[0]
     let title = item.name;
     console.log(title, this.selectDoc, item)
     this.ModalAssign.open(title, this.selectDoc, item);

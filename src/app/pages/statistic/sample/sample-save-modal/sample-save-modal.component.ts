@@ -67,8 +67,6 @@ export class SampleSaveModalComponent implements OnInit {
   }
   onChangeYear($event) {
     this.yearReport = $event.target.value;
-
-
   }
   isDisabled(){
     if (this.yearReport == null && this.selectionDistrict == 'null' && this.businessCode == '') {
