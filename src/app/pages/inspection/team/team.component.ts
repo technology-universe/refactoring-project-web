@@ -127,6 +127,7 @@ export class TeamComponent implements OnInit {
           let data = result.data as ListPagingModel;
           this.totalData = data.totalElements;
           this.showingData = data.content as InspectionTeamModel[];
+          console.log(this.showingData)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
