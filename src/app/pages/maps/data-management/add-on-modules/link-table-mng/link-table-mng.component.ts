@@ -203,7 +203,7 @@ export class LinkTableMngComponent implements OnInit {
   search($event){
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData(this.childData.code, this.parentData.code, this.searchKey);
+    this.loadData(this.childData.code, this.usedCode, this.searchKey);
   }
 
   create() {
@@ -219,7 +219,7 @@ export class LinkTableMngComponent implements OnInit {
   }
 
   onActionSuccess(){
-    this.loadData(this.childData.code, this.parentData.code, this.searchKey);
+    this.loadData(this.childData.code, this.usedCode, this.searchKey);
   }
 
   deleteData($event){
@@ -230,7 +230,7 @@ export class LinkTableMngComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("global_delete_success"));
-        this.loadData(this.childData.code, this.parentData.code, this.searchKey);
+        this.loadData(this.childData.code, this.usedCode, this.searchKey);
         this._deleteModal.close();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

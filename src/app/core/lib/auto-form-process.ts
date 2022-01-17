@@ -176,7 +176,7 @@ export class AutoFormProcess {
           } else if (_value.type == "DateTime"){
             obj[key] = Basic.DateTimeLocalToDateTime(_value.value);
           } else {
-            obj[key] = _value.value;
+            obj[key] = _value.value + "";
           }
         }
         return obj;
