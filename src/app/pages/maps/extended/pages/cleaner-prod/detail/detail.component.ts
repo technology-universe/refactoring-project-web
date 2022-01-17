@@ -1,13 +1,11 @@
-import { Component, OnInit, ViewChild, AfterViewInit, OnDestroy } from '@angular/core';
-import { ActivatedRoute, Router, NavigationEnd } from "@angular/router";
-import { Observable } from "rxjs"
-import { zip, combineLatest } from 'rxjs';
-
+import { Component, OnInit, ViewChild, OnDestroy } from '@angular/core';
+import { ActivatedRoute, Router } from "@angular/router";
+import { zip } from 'rxjs';
 import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { SelectboxWSearchComponent } from '@reused/selectbox-w-search/selectbox-w-search.component';
 import { Basic } from '@core/lib/basic';
-import { LayerListModel, LayerFieldsModel, LayerEditorModel } from '@shared/models/layerlist.model';
+import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { PopupEditorInputModel } from "@reused/shared/models/popup.model";
 import { PopupConfig } from '@reused/shared/config/popup.config';
@@ -16,10 +14,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { BasicService } from '@core/services/basic/basic.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
-
 import { ToastrService } from 'ngx-toastr';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-
 import { ExtendedManagementService } from '../../../shared/services/extended-management.service';
 import { BaseEntModel } from '../../../shared/models/extended-data.model';
 import { ExtendedDataService } from '../../../shared/services/extended-data.service';
@@ -47,8 +43,6 @@ export class DetailComponent implements OnInit, OnDestroy {
       this.getDetail(this.enterpriseCode);
       this.getEnterprisesByCode(this.enterpriseCode);
       this.loadObjClassData();
-      // this.getExtendLayerByCode(this.layerCode, this.layerSubCode, this.enterpriseCode);
-      // this.getListData(this.layerCode, this.layerSubCode, "", this.enterpriseCode);
     })
   }
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
@@ -73,7 +67,6 @@ export class DetailComponent implements OnInit, OnDestroy {
   public selectionEvalType: boolean = false;
   public cleanerProdEntInfo: any;
   private _notShowingExtendedFields: string[] = PopupConfig.notShowingExtendedFields;
-  private _notShowingEditorFields: string[] = PopupConfig.notShowingEditorFields;
   public currentLayer: LayerListModel = new LayerListModel;
 
   _permissionViewType: PermissionType = PermissionType.view;

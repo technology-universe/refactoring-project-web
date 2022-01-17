@@ -100,7 +100,7 @@ export class LinkTableMngComponent implements OnInit {
     this.childData = data;
     if (this.parentData.businessCode) this.usedCode = this.parentData.businessCode;
     else this.usedCode = this.parentData.code;
-    this.loadData(this.childData.code, this.parentData.code, this.searchKey);
+    this.loadData(this.childData.code, this.usedCode, this.searchKey);
     this.getCurrentObjClass(this.childData.code, this.childData.subCode);
     this.getLayerFields(this.childData.code, this.childData.subCode);
   }
