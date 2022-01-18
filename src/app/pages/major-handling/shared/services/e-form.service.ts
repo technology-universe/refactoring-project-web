@@ -2,12 +2,15 @@ import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
 import { HttpClient } from '@angular/common/http';
 import { BusiProcConstant } from '@core/constant/api-main/BusiProcConstant';
+import { RegexType } from '@shared/enums/auto-form-regex.enum';
+import { EFormDataTypeModel } from '../models/e-form.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class EFormService {
   mainApiUrl = environment.MAIN_API_URL;
+  systemApiUrl = environment.SYSTEM_API_URL;
 
   constructor(private http: HttpClient) { }
   //#region List ProcStep EForm
@@ -49,8 +52,8 @@ export class EFormService {
   //#endregion
 
   //#region List ProcStep EForm Detail
-   getListProcStepEFormDetail() {
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PROC_STEP_EFORM_DETAIL);
+   getListProcStepEFormDetailByProcStepEForm(ProcStepEFormId: string) {
+    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PROC_STEP_EFORM_DETAIL).replace("{procStepEFormId}", ProcStepEFormId);
     return this.http.get(url);
   }
 
@@ -83,6 +86,63 @@ export class EFormService {
   deleteProcStepEFormDetail(id: string) {
     const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP_EFORM_DETAIL).replace("{id}", id);
     return this.http.delete(url);
+  }
+
+  getEFormDataType(){
+    let data = [{
+      name: 'global_datatype_string',
+      code: 'string',
+      componentUi: 'InputText',
+      validateRegex: RegexType.TEXT
+    }, {
+      name: 'global_datatype_int',
+      code: 'int',
+      componentUi: 'InputText',
+      validateRegex: RegexType.NUM_INT
+    }, {
+      name: 'global_datatype_decimal',
+      code: 'decimal',
+      componentUi: 'InputText',
+      validateRegex: RegexType.NUM_DEC
+    }, {
+      name: 'global_datatype_code',
+      code: 'code',
+      componentUi: 'InputText',
+      validateRegex: RegexType.CODE
+    }, {
+      name: 'global_datatype_mail',
+      code: 'mail',
+      componentUi: 'InputText',
+      validateRegex: RegexType.MAIL
+    }, {
+      name: 'global_datatype_phone',
+      code: 'phone',
+      componentUi: 'InputText',
+      validateRegex: RegexType.PHONE
+    }, {
+      name: 'global_datatype_date',
+      code: 'date',
+      componentUi: 'Calendar(Date)',
+      validateRegex: RegexType.DATE
+    }, {
+      name: 'global_datatype_time',
+      code: 'time',
+      componentUi: 'Calendar(Time)',
+      validateRegex: RegexType.NONE
+    }] as EFormDataTypeModel[];
+
+    return data;
+  }
+
+  getEFormRequiment() {
+    let data = [{
+      name: "Bắt buộc",
+      code: "1"
+    },{
+      name: "Không bắt buộc",
+      code: "0"
+    }]
+    return data;
   }
   //#endregion
 

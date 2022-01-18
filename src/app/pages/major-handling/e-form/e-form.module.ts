@@ -6,15 +6,17 @@ import { EFormRoutingModule } from './e-form-routing.module';
 import { EFormComponent } from './e-form.component';
 import { CreateComponent } from './create/create.component';
 import { DesignComponent } from './design/design.component';
-
+import { AutoFormModule } from '@reused/auto-form/auto-form.module';
+import { CreateInputComponent } from './design/create-input/create-input.component';
 
 @NgModule({
-  declarations: [EFormComponent, CreateComponent, DesignComponent],
+  declarations: [EFormComponent, CreateComponent, DesignComponent, CreateInputComponent],
   imports: [
     CommonModule,
     EFormRoutingModule,
     SharedModule,
-    ReusedModule
+    ReusedModule,
+    AutoFormModule
   ]
 })
 export class EFormModule { }

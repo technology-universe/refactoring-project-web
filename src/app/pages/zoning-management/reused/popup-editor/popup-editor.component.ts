@@ -10,7 +10,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { MapService } from '../../shared/services/map.service';
 import { ShapeModel } from '@shared/models/global.model';
 import { PopupConfig } from '../../reused/popup-data/poup-data.config';
-import { PopupEditorInputModel } from "@reused/shared/models/popup.model";
+import { AutoFormDataModel } from "@reused/shared/models/popup.model";
 import { PopupExtendComponent } from '../popup-data/popup-extend/popup-extend.component';
 
 @Component({
@@ -266,7 +266,7 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
           apiUrl: field.apiURL ? field.apiURL : "",
           componentUi: field.componentUI ? field.componentUI : "",
           required: field.required ? field.required : 0
-        } as PopupEditorInputModel;
+        } as AutoFormDataModel;
 
         if (field.dataType === "ObjType" && field.componentUI == "Combobox(SingleChoice)") {
           let value;
@@ -281,7 +281,7 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
             apiUrl: field.apiURL ? field.apiURL : "",
             componentUi: field.componentUI ? field.componentUI : "",
             required: field.required ? field.required : 0
-          } as PopupEditorInputModel;
+          } as AutoFormDataModel;
         }
 
         if (field.dataType.includes("List") && field.componentUI == "Combobox(MultiChoice)") {
@@ -307,7 +307,7 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
             apiUrl: field.apiURL ? field.apiURL : "",
             componentUi: field.componentUI ? field.componentUI : "",
             required: field.required ? field.required : 0
-          } as PopupEditorInputModel;
+          } as AutoFormDataModel;
         }
 
         if (field.dataType === "double" || field.dataType === "int") this._returnData[field.code] = {
@@ -318,7 +318,7 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
           apiUrl: field.apiURL ? field.apiURL : "",
           componentUi: field.componentUI ? field.componentUI : "",
           required: field.required ? field.required : 0
-        } as PopupEditorInputModel;
+        } as AutoFormDataModel;
 
         if (field.dataType === "Date" || field.dataType === "DateTime") this._returnData[field.code] = {
           type: field.dataType,
@@ -328,7 +328,7 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
           apiUrl: field.apiURL ? field.apiURL : "",
           componentUi: field.componentUI ? field.componentUI : "",
           required: field.required ? field.required : 0
-        } as PopupEditorInputModel;
+        } as AutoFormDataModel;
       }
     }
     this._basicInforData = Basic.sortObjectByArray(this._returnData, this._basicInforFields);

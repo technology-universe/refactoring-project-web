@@ -85,7 +85,7 @@ export const BusiProcConstant = {
     LIST_PAGING_PROC_STEP_EFORM: 'PBProcStepEForm/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_PROC_STEP_EFORM: 'PBProcStepEForm/{id}',
     // Proc Step E-Form Detail | Design EForm
-    LIST_PROC_STEP_EFORM_DETAIL: 'PBProcStepEFormDetail',
+    LIST_PROC_STEP_EFORM_DETAIL: 'PBProcStepEFormDetail?procStepEFormId={procStepEFormId}',
     LIST_PAGING_PROC_STEP_EFORM_DETAIL: 'PBProcStepEFormDetail/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_PROC_STEP_EFORM_DETAIL: 'PBProcStepEFormDetail/{id}',
     // Doc E-Form Data | Filling EForm and Export file

@@ -6,7 +6,7 @@ import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@app/shared/mod
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { EFormService } from '../shared/services/e-form.service';
-import { ProcStepEFormModel } from '../shared/models/e-form.model'
+import { ProcStepEFormModel } from '../shared/models/e-form.model';
 import { TranslateService } from '@ngx-translate/core';
 import { MainService } from '@core/services/main/main.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
@@ -137,7 +137,7 @@ export class EFormComponent implements OnInit {
   }
 
   designEForm(data: ProcStepEFormModel) {
-
+    this.routerService.navigate([`major-handling/e-form/design`, data.id], {queryParams: {}});
   }
 
   delete(data: ProcStepEFormModel) {
@@ -159,10 +159,11 @@ export class EFormComponent implements OnInit {
   } 
 
   edit(data: ProcStepEFormModel) {
-    
+    this.routerService.navigate([`major-handling/e-form/update`, data.id], {queryParams: {}});
   }
 
   create() {
+    this.routerService.navigate([`major-handling/e-form/create`], {queryParams: {}});
 
   }
 

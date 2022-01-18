@@ -33,7 +33,8 @@
                                     <tr >
                                         <th class="middle-vertical" style="width: 200px">{{renderTableNameByCode('Name')}}</th>                                           
                                         <th class="middle-vertical">{{renderTableNameByCode('Description')}}</th>  
-                                        <th class="text-center middle-vertical" style="width: 15%">{{renderTableNameByCode('ProcStep')}}</th>  
+                                        <th class="middle-vertical" style="width: 150px">{{'busi-proc-config-admstr_proced_sector' | translate}}</th>  
+                                        <th class="text-center middle-vertical" style="width: 30%">{{'busi-proc-config-admstr_proced' | translate}}</th>  
                                         <th class="text-center middle-vertical" style="width: 200px">{{renderTableNameByCode('FileTemplateURL')}}</th>                            
                                         <th class="text-center middle-vertical" style="width: 100px">{{'global_action' | translate}}</th>
                                     </tr>
@@ -44,8 +45,10 @@
                                         <td *ngIf="!data.name" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td *ngIf="data.description">{{data.description}}</td>
                                         <td *ngIf="!data.description" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                        <td *ngIf="data.procStep" class="text-center">{{data.procStep.name}}</td>
-                                        <td *ngIf="!data.procStep" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.admstrProcedSector">{{data.admstrProcedSector.name}}</td>
+                                        <td *ngIf="!data.admstrProcedSector" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.admstrProced">{{data.admstrProced.name}}</td>
+                                        <td *ngIf="!data.admstrProced" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td *ngIf="data.fileTemplateURL" title="{{data.fileTemplateURL}}">
                                             <span class="text-overflow">{{data.fileTemplateURL}}</span>
                                             <button class="btn btn-action" title="{{'global_view_attach_file' | translate}}" (click)="viewAttachFile(data)"><span class="mdi mdi-file text-warning"></span></button>
