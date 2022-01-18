@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { MapService } from '@core/map/services/map.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
@@ -6,17 +6,16 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { FieldsService } from '@core/services/fields/fields.service';
 import { LayerListModel, LayerFieldsModel, LayerEditorModel } from '@shared/models/layerlist.model';
-import { PopupEditorInputModel } from "@reused/shared/models/popup.model";
 import { FormSubscribedModel } from '../../../../shared/models/extended-management.model';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { PopupConfig } from '@reused/shared/config/popup.config';
 import { Basic } from '@app/core/lib/basic';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { AuthService } from '@core/services/auth/auth.service';
-import { ActivatedRoute, Router, NavigationEnd } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import { BasicService } from '@core/services/basic/basic.service';
 import { AutoFormProcess } from "@core/lib/auto-form-process";
+import { AutoFormRegex } from '@core/lib/auto-form-regex';
 
 @Component({
   selector: 'extended-form',
@@ -86,80 +85,7 @@ export class FormComponent implements OnInit {
   }
 
   filterNotInputFields() {
-    for (let field of this.allFields) {
-      if (this.checkShowingField(field.code)) {
-        if (field.dataType === "string") this._returnData[field.code] = {
-          type: field.dataType,
-          name: field.name,
-          seqNumber: field.seqNum,
-          value: this._isCreateExtened ? null : this._data[Basic.lowercaseFirstLetter(field.code)],
-          apiUrl: field.apiURL ? field.apiURL : "",
-          componentUi: field.componentUI ? field.componentUI : "",
-          required: field.required ? field.required : 0
-        } as PopupEditorInputModel;
-
-        if ((field.dataType === "ObjType" || field.dataType === "BaseStatus") && field.componentUI == "Combobox(SingleChoice)") {
-          let value;
-          if (this._isCreateExtened) value = null
-          else value = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)].code : null;
-
-          this._returnData[field.code] = {
-            type: field.dataType,
-            name: field.name,
-            seqNumber: field.seqNum,
-            value: value,
-            apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : "",
-            required: field.required ? field.required : 0
-          } as PopupEditorInputModel;
-        }
-        
-        if (field.dataType.includes("List") && field.componentUI == "Combobox(MultiChoice)") {
-          let value;
-          if (this._isCreateExtened) {
-            value = null
-          } else {
-            let currentValue = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)] : null;
-            if (currentValue) {
-              value = [];
-              for (let item of currentValue) {
-                value.push(item.code)
-              }
-            } else {
-              value = null;
-            }
-          }
-          this._returnData[field.code] = {
-            type: "ArrayObjType",
-            name: field.name,
-            seqNumber: field.seqNum,
-            value: this._isCreateExtened ? null : value,//dạng string[]
-            apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : "",
-            required: field.required ? field.required : 0
-          } as PopupEditorInputModel;
-        }
-
-        if (field.dataType === "double" || field.dataType === "int") this._returnData[field.code] = {
-          type: field.dataType,
-          name: field.name,
-          seqNumber: field.seqNum,
-          value: this._isCreateExtened ? null : this._data[Basic.lowercaseFirstLetter(field.code)],
-          apiUrl: field.apiURL ? field.apiURL : "",
-          componentUi: field.componentUI ? field.componentUI : "",
-          required: field.required ? field.required : 0
-        } as PopupEditorInputModel;
-        if (field.dataType === "Date" || field.dataType === "DateTime") this._returnData[field.code] = {
-          type: field.dataType,
-          name: field.name,
-          seqNumber: field.seqNum,
-          value: this._isCreateExtened ? null : this._data[Basic.lowercaseFirstLetter(field.code)],
-          apiUrl: field.apiURL ? field.apiURL : "",
-          componentUi: field.componentUI ? field.componentUI : "",
-          required: field.required ? field.required : 0
-        } as PopupEditorInputModel;
-      }
-    }
+    this._returnData = AutoFormProcess.FormatToShowing(this._data, this._isCreateExtened, this.allFields, this._notShowingEditorFields);
   }
 
   formatDateTime(date: string) {
@@ -295,11 +221,17 @@ export class FormComponent implements OnInit {
     }
   }
   submit() {
-    let data = this.dataProcessingForActionObj(this._returnData);
-    data["Code"] = this.baseEntData.code;
-    data["Name"] = this.baseEntData.name;
-    if (this._isCreateExtened) this.createExtend(data);
-    else this.updateExtend(this._data.id, data);
+    let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
+    if (requirementData.isValid) {
+      let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+      data["Code"] = this.baseEntData.code;
+      data["Name"] = this.baseEntData.name;
+      if (this._isCreateExtened) this.createExtend(data)
+      else this.updateExtend(this._data.id, data);
+    } else {
+      let fields = requirementData.invalidFields.join(", ");
+      this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
+    }
   }
 
   createExtend(data) {
@@ -345,4 +277,10 @@ export class FormComponent implements OnInit {
   checkFirstInputKey(key: string){
     return AutoFormProcess.checkFirstInputKey(key, this._returnData);
   }
+
+  //#region Validate Input
+  validate(type: string, value, maxSize: number, minSize: number, maxValue: string, minValue: string) {
+    return AutoFormRegex.AutoValidate(type, value, maxSize, minSize, maxValue, minValue);
+  }
+  //#endregion
 }

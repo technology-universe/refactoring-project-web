@@ -13,7 +13,6 @@ const routes: Routes = [
   { path: 'CleanerProdEnt', canLoad:[AuthGuard], loadChildren: () => import('./pages/cleaner-prod/cleaner-prod.module').then(m => m.CleanerProdModule) },
   { path: 'FairsEventsTradePromoDomestic', canLoad:[AuthGuard], loadChildren: () => import('./pages/fairs-evt-domestic/fairs-evt-domestic.module').then(m => m.FairsEvtDomesticModule) },
   { path: 'FairsEventsTradePromoForeign', canLoad:[AuthGuard], loadChildren: () => import('./pages/fairs-evt-foreign/fairs-evt-foreign.module').then(m => m.FairsEvtForeignModule) },
-  { path: 'Inspection', canLoad:[AuthGuard], loadChildren: () => import('./pages/inspection/inspection.module').then(m => m.InspectionModule) },
   { path: 'EnterprisesDPI', canLoad:[AuthGuard], loadChildren: () => import('./pages/enterprise-dpi/enterprise-dpi.module').then(m => m.EnterpriseDpiModule) },
 ];
 

@@ -178,7 +178,6 @@ export class CreateComponent implements OnInit {
 
   filterNotInputFields() {
     this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreateModal, this.childFields, this.notShowingFields);
-    console.log(this._returnData)
   }
   //#endregion
 

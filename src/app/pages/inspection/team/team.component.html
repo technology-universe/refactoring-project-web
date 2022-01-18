@@ -32,12 +32,9 @@
                                 <thead class="table-light">
                                     <tr >
                                         <th class="text-left middle-vertical" style="width: 200px">{{renderTableNameByCode('Code')}}</th>                            
-                                        <th class="text-left middle-vertical" style="width: 200px">{{renderTableNameByCode('Name')}}</th>                            
-                                        <th class="text-left middle-vertical">{{renderTableNameByCode('Decision')}}</th>
-                                        <th class="text-center middle-vertical" style="width: 200px">{{renderTableNameByCode('Time')}}</th>
-                                        <th class="text-center middle-vertical">{{renderTableNameByCode('Limit')}}</th>                  
-                                        <th class="text-center middle-vertical" style="width: 200px">{{renderTableNameByCode('Report')}}</th>
-                                        <th class="text-center middle-vertical">{{renderTableNameByCode('Finish')}}</th>                                    
+                                        <th class="text-left middle-vertical" style="width: 40%">{{renderTableNameByCode('Name')}}</th>                            
+                                        <th class="text-left middle-vertical" style="width: 200px">{{renderTableNameByCode('Decision')}}</th>
+                                        <th class="text-left middle-vertical">{{'global_content' | translate}}</th>                                  
                                         <th class="text-center middle-vertical" style="width: 100px">{{'global_action' | translate}}</th>
                                     </tr>
                                 </thead>
@@ -49,14 +46,9 @@
                                         <td *ngIf="!data.name" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td *ngIf="data.decision" class="text-left pl-3">{{data.decision}}</td>
                                         <td *ngIf="!data.decision" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                        <td *ngIf="data.time" class="text-center">{{formatDateTime(data.time)}}</td>
-                                        <td *ngIf="!data.time" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                        <td *ngIf="data.limit" class="text-center">{{data.limit}}</td>
-                                        <td *ngIf="!data.limit" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                        <td *ngIf="data.report" class="text-center">{{data.report}}</td>
-                                        <td *ngIf="!data.report" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                        <td *ngIf="data.finish" class="text-center">{{data.finish}}</td>
-                                        <td *ngIf="!data.finish" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.plan && data.plan.content">{{data.plan.content}}</td>
+                                        <td *ngIf="!data.plan" class="not-found-content"><i>{{'inspection-team-out_of_plan' | translate}}</i></td>
+                                        <td *ngIf="data.plan && !data.plan.content" class="not-found-content"><i>{{'inspection-team-content_is_null' | translate}}</i></td>
                                         <td class="text-center">
                                             <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionViewType)" title="{{'global_detail' | translate}}" (click)="detail(data)"><span class="mdi mdi-eye text-success"></span></button>
                                             <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data)"><span class="mdi mdi-pencil text-primary"></span></button>

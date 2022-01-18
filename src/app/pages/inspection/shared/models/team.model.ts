@@ -1,11 +1,9 @@
+import { InspectionPlanModel } from "./plan.model";
 export class InspectionTeamModel {
     "code": string;
     "name": string;
     "decision": string;
-    "time": string;
-    "limit": string;
-    "report": string;
-    "finish": string;
+    "plan": InspectionPlanModel;
     "createdAt": string;
     "updatedAt": string;
     "id": string;

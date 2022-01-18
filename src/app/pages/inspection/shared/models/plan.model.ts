@@ -1,5 +1,4 @@
 import { ObjTypeModel, EconomicSectorModel } from "@shared/models/main.model";
-import { AdmstrProcedSectorModel } from '@app/pages/system-management/business-process-config/shared/models/bp.model';
 
 export class InspectionPlanModel {
     "target": string;
