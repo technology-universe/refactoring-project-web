@@ -4,10 +4,12 @@ import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
 import { EFormRoutingModule } from './e-form-routing.module';
 import { EFormComponent } from './e-form.component';
+import { CreateComponent } from './create/create.component';
+import { DesignComponent } from './design/design.component';
 
 
 @NgModule({
-  declarations: [EFormComponent],
+  declarations: [EFormComponent, CreateComponent, DesignComponent],
   imports: [
     CommonModule,
     EFormRoutingModule,

@@ -11,6 +11,7 @@
     "global_maximize": "Mở rộng",
     "global_download": "Tải về",
     "global_view_attach_file": "Xem tệp đính kèm",
+    "global_attach_file_not_found": "Xem tệp đính kèm",
     "global_back": "Trở về",
     "global_name": "Tên",
     "global_name_en": "Tên tiếng Anh",
@@ -571,6 +572,9 @@
 
     "busi-proc-e_form": "E-Form",
     "busi-proc-e_form_design": "Thiết kế E-Form",
+    "busi-proc-e_form_file_viewer_title": "Tệp mẫu chứa nội dung E-Form",
+    "busi-proc-e_form_delete_title": "Chắc chắn xóa E-Form?",
+    "busi-proc-e_form_delete_subtitle": "Sau khi xóa thành công, E-Form và các thiết kế E-Form cùng tệp đính kèm sẽ bị xóa vĩnh viễn và không phục hồi lại được.",
 
     "appraisal_license_choosing_file":"Chọn file để tải lên",
     "doc-management-name": "Tên hồ sơ",

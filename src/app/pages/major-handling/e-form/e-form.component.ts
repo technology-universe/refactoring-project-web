@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
@@ -6,11 +6,13 @@ import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@app/shared/mod
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { EFormService } from '../shared/services/e-form.service';
-import { BPCertModel } from '../shared/models/certificate.model'
+import { ProcStepEFormModel } from '../shared/models/e-form.model'
 import { TranslateService } from '@ngx-translate/core';
 import { MainService } from '@core/services/main/main.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
 import { Basic } from '@app/core/lib/basic';
+import { ViewAttachFileModalComponent } from '@reused/view-attach-file-modal/view-attach-file-modal.component';
+import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 
 @Component({
   selector: 'app-e-form',
@@ -24,7 +26,7 @@ export class EFormComponent implements OnInit {
   isShowLoading: boolean = false;
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
-  listData: any[] = [];
+  listData: ProcStepEFormModel[] = [];
   totalData: number = 0;
   //pagination
   page: number = 1;
@@ -33,6 +35,12 @@ export class EFormComponent implements OnInit {
   searchKey: string = "";
   sort: string = "desc";
   sortBy: string = "createdAt";
+
+  @ViewChild(ViewAttachFileModalComponent) _fileViewer: ViewAttachFileModalComponent;
+  @ViewChild(ConfirmModalComponent) _confirmModal: ConfirmModalComponent;
+  title: string = "busi-proc-e_form_delete_title";
+  subTitle: string = "busi-proc-e_form_delete_subtitle";
+  modalType: string = "delete";
 
   constructor(public authService: AuthService, public toast: ToastrService, private eFormService: EFormService, public translate: TranslateService,
     private routerService: Router, public activatedRoute: ActivatedRoute, public basicService: BasicService, private mainService: MainService) { 
@@ -59,6 +67,7 @@ export class EFormComponent implements OnInit {
         this.listData = data.content;
         this.totalData = data.totalElements;
         this.changeUrl();
+        console.log(this.listData)
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -102,7 +111,6 @@ export class EFormComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.objFields = result.data;
-        console.log(this.objFields)
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -124,24 +132,39 @@ export class EFormComponent implements OnInit {
   }
 
   //#region Action Btn
-  viewAttachFile(data) {
+  viewAttachFile(data: ProcStepEFormModel) {
+    this._fileViewer.open(data.fileTemplateURL);
+  }
+
+  designEForm(data: ProcStepEFormModel) {
 
   }
 
-  designEForm(data) {
-
+  delete(data: ProcStepEFormModel) {
+    this._confirmModal.open(data.id);
   }
 
-  delete(data) {
+  submitDelete(id: string){
+    this.eFormService.deleteProcStepEForm(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey);
+        this._confirmModal.close();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  } 
 
-  }
-
-  edit(data) {
+  edit(data: ProcStepEFormModel) {
     
   }
 
   create() {
 
   }
+
 
 }

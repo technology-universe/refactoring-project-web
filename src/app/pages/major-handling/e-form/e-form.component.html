@@ -31,25 +31,27 @@
                             <table class="table table-hover fixed-width">
                                 <thead class="table-light">
                                     <tr >
-                                        <th class="text-center middle-vertical" style="width: 200px">{{renderTableNameByCode('Name')}}</th>                                           
+                                        <th class="middle-vertical" style="width: 200px">{{renderTableNameByCode('Name')}}</th>                                           
                                         <th class="middle-vertical">{{renderTableNameByCode('Description')}}</th>  
                                         <th class="text-center middle-vertical" style="width: 15%">{{renderTableNameByCode('ProcStep')}}</th>  
-                                        <th class="text-center middle-vertical" style="width: 15%">{{renderTableNameByCode('FileTemplateURL')}}</th>                            
+                                        <th class="text-center middle-vertical" style="width: 200px">{{renderTableNameByCode('FileTemplateURL')}}</th>                            
                                         <th class="text-center middle-vertical" style="width: 100px">{{'global_action' | translate}}</th>
                                     </tr>
                                 </thead>
                                 <tbody *ngIf="totalData > 0">
                                     <tr *ngFor="let data of listData">
-                                        <td *ngIf="data.name" class="text-center">{{data.name}}</td>
-                                        <td *ngIf="!data.name" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.name">{{data.name}}</td>
+                                        <td *ngIf="!data.name" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td *ngIf="data.description">{{data.description}}</td>
                                         <td *ngIf="!data.description" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td *ngIf="data.procStep" class="text-center">{{data.procStep.name}}</td>
                                         <td *ngIf="!data.procStep" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                        <td *ngIf="data.fileTemplateURL" class="text-center">{{data.fileTemplateURL}}</td>
+                                        <td *ngIf="data.fileTemplateURL" title="{{data.fileTemplateURL}}">
+                                            <span class="text-overflow">{{data.fileTemplateURL}}</span>
+                                            <button class="btn btn-action" title="{{'global_view_attach_file' | translate}}" (click)="viewAttachFile(data)"><span class="mdi mdi-file text-warning"></span></button>
+                                        </td>
                                         <td *ngIf="!data.fileTemplateURL" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td class="text-center">
-                                            <button class="btn btn-action" title="{{'global_view_attach_file' | translate}}" (click)="viewAttachFile(data)"><span class="mdi mdi-file text-warning"></span></button>
                                             <button class="btn btn-action" title="{{'busi-proc-e_form_design' | translate}}" (click)="designEForm(data)"><span class="mdi mdi-form-textbox text-success"></span></button>
                                             <button class="btn btn-action"  title="{{'global_edit' | translate}}" (click)="edit(data)"><span class="mdi mdi-pencil text-primary"></span></button>
                                             <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(data)"><span class="mdi mdi-delete text-danger"></span></button>   
@@ -76,3 +78,5 @@
         </div>
     </div>
 </div>
+<view-attach-file-modal [title]="'busi-proc-e_form_file_viewer_title'"></view-attach-file-modal>
+<confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
