@@ -9,7 +9,7 @@ export class DataOld {
     businessName: string;
     businessCode: string;
     fileURL: string;
-    department: { name: string; code: string }
+    department: { name?: string; code: string }
     docType: string;
     fileName: string;
     issuedAgency: string;
@@ -18,6 +18,16 @@ export class DataOld {
     textNumber: string;
     objClassCode:string;
     admstrProcedSector:{code:string}
+    chemicalName: string;
+    CAS: string;
+    chemicalFormula: string;
+    chemicalProperties: string;
+    supplier: string;
+    area: string;
+    totalLabors: string;
+    yearJointKeyEnt: string;
+    typeEnergy: string;
+    auditingAuthority: string;
 }
 export class fileUpload {
     downloadFileURI: string;

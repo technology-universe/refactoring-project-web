@@ -1,3 +1,72 @@
+// .row {
+//     padding: 10px;
+//     label {
+//         margin-left: 20px;
+//         font-size: 0.8rem;
+//         display: flex !important;
+//         // justify-content: center;
+//         align-items: center;
+//         .red {
+//             color: red;
+//         }
+//     }
+//     input{
+//         border-radius: 5px;
+//         border: 1px solid #e5e5e5;
+//         height: 36px;
+//         padding: 8px 8px 8px 10px;
+//         width: 100%;
+//         font-size: 0.8rem;
+//     }
+//     select{
+//         padding: 8px 8px 8px 10px;
+//         font-size: 0.8rem;
+//         border-radius: 5px;
+//         height: 36px;
+
+//     }
+//     p {
+//         margin: 0 !important;
+//     }
+//     .boxwidth{
+//         margin-left: 20px;
+
+//     }
+//     .boxInput {
+
+//         position: relative;
+//         margin-left: 20px;
+//         align-items: center;
+//         display: flex;
+//         textarea {
+//             position: absolute;
+//             width: 100%;
+//             height: 100%;
+//         }
+
+
+//     }
+//     .valid{
+//         color: red;
+//         margin-left: 25%;
+//         font-size: 0.8rem;
+//         width: 75%;
+//     }
+// }
+// .custom-file{
+//     margin-left: 20px !important;
+// }
+// .custom-file-label{
+//     margin-left: 0 !important;
+//     height: 30px;
+//     margin-top: 0.55rem;
+//     margin-bottom: 0 !important;
+//     overflow: hidden;
+// }
+// .obligatory{
+//     color: red;
+// }
+
 .row {
     padding: 10px;
     label {
@@ -13,7 +82,7 @@
     input{
         border-radius: 5px;
         border: 1px solid #e5e5e5;
-        height: 36px;
+        height: 30px;
         padding: 8px 8px 8px 10px;
         width: 100%;
         font-size: 0.8rem;
@@ -22,7 +91,7 @@
         padding: 8px 8px 8px 10px;
         font-size: 0.8rem;
         border-radius: 5px;
-        height: 36px;
+        // height: 36px;
 
     }
     p {
@@ -33,11 +102,10 @@
 
     }
     .boxInput {
-
         position: relative;
         margin-left: 20px;
-        align-items: center;
-        display: flex;
+        align-items: center !important;
+        display: flex !important;
         textarea {
             position: absolute;
             width: 100%;
@@ -53,16 +121,41 @@
         width: 75%;
     }
 }
-.custom-file{
-    margin-left: 20px !important;
+:host ::ng-deep .boxwidth {
+    padding-top: 8px !important;
+    span.text-overflow {
+        padding-left: 0rem !important;
+        padding-top: 5px !important;
+        line-height: 0.9rem !important;
+    }
+    i{
+        padding-left: 0.5rem !important;
+        padding-top: 4px !important;
+        line-height: 0.9rem !important;
+    }
+    button{
+        height: 30px !important;
+        padding: 0 8px !important;
+        line-height: 0.9rem;
+    }
 }
 .custom-file-label{
     margin-left: 0 !important;
     height: 30px;
     margin-top: 0.55rem;
     margin-bottom: 0 !important;
-    overflow: hidden;
+}
+.file{
+    height: 28px;
+}
+.custom-file{
+    margin-left: 20px !important;
 }
 .obligatory{
     color: red;
+    font-size: 0.8rem;
+}
+.text-info{
+    width: 30px;
+    height: 30px;
 }
