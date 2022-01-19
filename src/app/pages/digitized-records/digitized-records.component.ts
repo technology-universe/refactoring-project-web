@@ -20,6 +20,7 @@ import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.compo
 export class DigitizedRecordsComponent implements OnInit {
   type: string;
   department: department[] = [];
+  admstrProcedSector:any[]=[];
   // departmentSelect:string;
   totalDocs: number = 0;
   page: number = 1;
@@ -31,6 +32,7 @@ export class DigitizedRecordsComponent implements OnInit {
   sortBy: string = "id";
   typeCode: string = 'ent';
   searchInput: string = '';
+  admsProcedSectorCode:string='';
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   // selectboxTitle: string = "search-widget-selectbox_title-department";
   title: string = "global_delete_title";
@@ -58,9 +60,12 @@ export class DigitizedRecordsComponent implements OnInit {
       this.searchKey = data.searchKey ? data.searchKey : "";
       this.sort = data.sortOrder ? data.sortOrder : "asc";
       this.sortBy = data.sortBy ? data.sortBy : "id";
+      
       if(!this.departmentID){
         this.departmentID = data.departmentCode ? data.departmentCode : 'QLCN';
       }
+      this.admsProcedSectorCode = data.admsProcedSectorCode ? data.admsProcedSectorCode : "";
+
       // this.service.sharedepartmentCode(this.departmentID);
       // this.departmentSelect =this.departmentID;
       if (this.searchKey) {
@@ -74,6 +79,8 @@ export class DigitizedRecordsComponent implements OnInit {
   ngOnInit(): void {
     this.getListDepartment();
     this.loadData();
+    this.getAdmstrProcedSector();
+
     // this.loadDataNotPag();
 
   }
@@ -141,6 +148,10 @@ export class DigitizedRecordsComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+  onChangeAdmsProcedSector(e){
+    this.admsProcedSectorCode = e.target.value;
+    this.loadData();
+  }
   onChangeDepartment(e) {
     this.departmentID = e.target.value;
     this.loadData();
@@ -150,16 +161,42 @@ export class DigitizedRecordsComponent implements OnInit {
   // viewDetail(row) {
   //   this.routerService.navigate(['/digitized-records', row.id])
   // }
+  getAdmstrProcedSector() {
+    try {
+      this.service.getAdmstrProcedSector().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          // console.log(result.data)
+          let newArr = result.data;
+          let dataNull = {
+            name: "--- Lĩnh vực ---",
+            code: ""
+          }
+          newArr.unshift(dataNull);
+          this.admstrProcedSector = newArr;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") {
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
 
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
   loadData() {
     try {
-      this.service.getData(this.page, this.sortBy, this.sort, this.searchKey, this.departmentID, this.typeCode).subscribe(rs => {
+      this.service.getData(this.page, this.sortBy, this.sort, this.searchKey, this.departmentID, this.typeCode,this.admsProcedSectorCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let data = result.data as ListPagingModel;
           this.changeUrl();
           if (data.content) {
-            console.log(data.content)
+            // console.log(data.content)
             this.listData = data.content as DataOld[];
           }
           this.totalDocs = data.totalElements;
@@ -262,6 +299,10 @@ export class DigitizedRecordsComponent implements OnInit {
       }, {
         key: "departmentCode",
         value: this.departmentID
+      },
+      {
+        key: "admstrProcedSectorCode",
+        value: this.admsProcedSectorCode
       },
       {
         key: "typeCode",

@@ -1,10 +1,8 @@
-import { DatePipe } from '@angular/common';
 import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { Workbook } from 'exceljs';
 import { jsPDF } from 'jspdf';
 import { jsPdfTable } from '../../shared/sharemodles/font';
 import { Label } from 'ng2-charts';
-import { ReportService } from '../../shared/services/report.service';
 import * as fs from 'file-saver';
 import { Chart } from 'chart.js';
 import { criteria } from '../../shared/sharemodles/models';
@@ -157,8 +155,6 @@ export class TabsChartComponent implements OnInit {
   private _data: any = null;
 
   constructor(
-    private reported: ReportService,
-    private datePipe: DatePipe
   ) { }
 
   ngOnInit(): void {
@@ -404,10 +400,8 @@ export class TabsChartComponent implements OnInit {
   }
 
   setModel1(dataModel) {
-    // let label = data[0].child;
     var dataSets = [];
     for (let i = 0; i < this.cri.values.length; i++) {
-      // this.labelCri.push(label[i].value)
       let data = {
         label: this.cri.values[i].name,
         data: dataModel[i],
@@ -442,12 +436,6 @@ export class TabsChartComponent implements OnInit {
             
           },
 
-          // labels: [
-          //   {
-          //     render: 'value',
-          //     position: 'outside',
-          //     fontColor: '#black',
-          //   }],
         },
         scales: {
           yAxes: [{
@@ -455,7 +443,6 @@ export class TabsChartComponent implements OnInit {
               beginAtZero: true,
               stepSize: 5,
               max: this.maxValue + 5
-              // max:100
             }
           }]
         },
@@ -490,8 +477,7 @@ export class TabsChartComponent implements OnInit {
             ticks: {
               beginAtZero: true,
               stepSize: 5,
-              max: this.maxValue + 5
-              // max:100
+              max: Math.round(this.maxValue + ((this.maxValue/100)*10))
             }
           }]
         },
@@ -507,15 +493,6 @@ export class TabsChartComponent implements OnInit {
             align: 'top',
             anchor: 'end',
           },
-
-          // labels: [
-          //   {
-          //     render: 'value',
-          //     position: 'outside',
-          //     fontColor: '#black',
-
-          //   }],
-
         }
       },
       data: {
@@ -529,18 +506,7 @@ export class TabsChartComponent implements OnInit {
       },
     });
   }
-  // jsPdfTable.openSanFont();
-  // const doc = new jsPDF();
-  // var splitTitle = doc.splitTextToSize(this.title, 120, { align: 'center' });
-  // doc.setFont('Open-Sans-Regular', 'normal');
-  // doc.setFontSize(20);
-  // var text = doc.text(splitTitle, 100, 20, { align: 'center' });
 
-  // var canvas = this.exportChart.nativeElement;
-  // var dataURL = canvas.toDataURL();
-
-  // var img = doc.addImage(dataURL, 'png', 20, 40, 170, 80); //addImage(image, format, x-coordinate, y-coordinate, width, height)
-  // doc.output('dataurlnewwindow');
   SavePDF() {
     this.isLoading = true;
 
@@ -563,12 +529,7 @@ export class TabsChartComponent implements OnInit {
             app.doc.setFont('Open-Sans-Regular', 'normal');
             let text = app.doc.text(splitTitle, 100, y - 5, { align: 'center' });
 
-            // var canvas = app.exportChart.nativeElement;
-            // var dataURL = canvas.toDataURL();
-            // var img = app.doc.addImage(dataURL, 'png', 20, 50, 170, 80);
-
             setTimeout(() => {
-              // var dataURL = this.myCharts.toBase64Image();
               var canvas = app.exportChart.nativeElement;
               var dataURL = canvas.toDataURL();
               var img = app.doc.addImage(dataURL, 'png', 20, y, 170, 90);
@@ -581,17 +542,10 @@ export class TabsChartComponent implements OnInit {
               else y += 100;
             }, 160);
 
-            // y += 90;
           }, 300 * i);
         })(i);
 
       }
-      // setTimeout(() => {
-
-      // }, 310 * this.titleStatictis.length)
-
-
-
     }
     else {
       var canvas = this.exportChart.nativeElement;
@@ -614,21 +568,14 @@ export class TabsChartComponent implements OnInit {
 
   initExcelForChart() {
     this.chartWorkbook = null;
-    //Excel Title, Header, Data
     var header = this.title;
 
     var day = moment().format('DD');
     var month = moment().format('MM');
     var year = moment().format('YYYY');
 
-    //Create workbook and worksheet
-    // let workbook = new Workbook();
     this.chartWorkbook = new Workbook();
     let worksheet = this.chartWorkbook.addWorksheet('sheet 1');
-
-    //Add Row and formatting
-    // let titleRow = worksheet.addRow([title]);
-    // titleRow.font = { name: 'Comic Sans MS', family: 4, size: 16, underline: 'double', bold: true }
 
     worksheet.mergeCells('A1:C1');
     worksheet.mergeCells('A2:C2');
@@ -666,13 +613,9 @@ export class TabsChartComponent implements OnInit {
     worksheet.getCell('B6').font = { name: 'Times New Roman', family: 4, size: 13, bold: true };
     worksheet.getCell('B6').alignment = { horizontal: 'center', wrapText: true, vertical: 'middle' };
 
-
-
-    // worksheet.mergeCells('B8:I20');
     var currentCellRows = 12
     var currentCellCols = 24
-    // var cellEnd;
-    //Add Header Row
+
     if (this.titleStatictis.length > 1) {
       for (let i = 0; i < this.titleStatictis.length; i++) {
         var app = this;
@@ -715,21 +658,13 @@ export class TabsChartComponent implements OnInit {
         extension: 'png',
       });
       worksheet.addImage(logo, currentCell);
-      // cellEnd = currentCell;  
     }
-    // worksheet.getCell(`B${currentCellRows + 2}`).value = "Phụ trách bộ phận";
-    // worksheet.getCell(`B${currentCellRows + 2}`).font = {name: 'Times New Roman', family: 4, size: 12, bold: true };
-    // worksheet.getCell(`B${currentCellRows + 2}`).alignment = { horizontal: 'center', wrapText: true };
-
-    // worksheet.getCell(`I${currentCellRows + 2}`).value = "Người báo cáo";
-    // worksheet.getCell(`I${currentCellRows + 2}`).font = {name: 'Times New Roman', family: 4, size: 12, bold: true };
-    // worksheet.getCell(`I${currentCellRows + 2}`).alignment = { horizontal: 'center', wrapText: true };
+   
   }
 
   saveExcel() {
     this.isLoading = true;
     this.initExcelForChart();
-    //Generate Excel File with given name
     let timeout = 250 * this.titleStatictis.length;
     setTimeout(() => {
       if (this.titleStatictis.length > 1) {

@@ -1,7 +1,5 @@
 <div class="card" >
 
-    <!-- <div class="row mt-1 tableStyle"> -->
-    <!-- <div class="col-12"> -->
     <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
         <div class="">
             <table class="table table-hover" id="exportTable" #exportTable>
@@ -33,32 +31,9 @@
             aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
         </ngb-pagination>
     </div>
-    <!-- </div> -->
-    <!-- </div> -->
-</div>
-<!-- <div class="btn-group locationSearch d-flex justify-content-end" role="group">
-    <div class="col-lg-12 col-md-6 col-sm-6 p-0">
-        <div class="">
-            <form class="app-search mr-2">
-                <div>
-                    <searchbox [id]='"searchPermissionId"' [value]="searchKey" (onSearch)="search($event)">
-                    </searchbox>
-                </div>
-            </form>
-        </div>
-    </div>
-</div> -->
 
-<!-- <div class="row">
-    <div class="col-12">
-        <div class="group-right-items row">
-            <form class="app-search mr-2">
-                <searchbox [id]='"usersListId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
-            </form>
-            <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
-        </div>
-    </div>
-</div> -->
+</div>
+
 
 <div class="btn-group location d-flex flex-row-reverse" role="group" *ngIf="show">
 
@@ -73,9 +48,7 @@
                 <a class="dropdown-item fontDrop" (click)="saveExcel()">
                     <i class="mdi mdi-file-excel mr-2 colorExcel"></i>
                     {{"statistic-export-excel" | translate}}</a>
-                    <!-- <a class="dropdown-item fontDrop" (click)="SavePDF()">
-                        <i class=" mr-2 colorExcel"></i>
-                        {{"statistic-export-excel" | translate}}</a> -->
+
             </div>
         </div>
     </div>

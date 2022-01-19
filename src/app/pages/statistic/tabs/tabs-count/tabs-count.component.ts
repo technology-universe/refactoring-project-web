@@ -14,12 +14,8 @@ import { criteria } from '../../shared/sharemodles/models';
   styleUrls: ['./tabs-count.component.scss']
 })
 export class TabsCountComponent implements OnInit {
-  // dataTable = [];
-  // filterData = [];
-  // dataTableFilter = [];
-  // dataTableParent = [];
+
   dataTableChild = [];
-  // allDataTable = [];
   dataStatistic: any;
   location = [];
   cri: criteria;
@@ -49,7 +45,6 @@ export class TabsCountComponent implements OnInit {
   get data(): any { return this._data; }
   set data(data: any) {
     if (data != null) {
-      // this.selectItem(data.item, data.id);
       this.currentSelect = data.id;
       this.titleStatictis = [];
       this.typeLocation = '';
@@ -63,53 +58,44 @@ export class TabsCountComponent implements OnInit {
       this.show = true;
 
       if (this.cri != null && this.location != null && this.times != null) {
-        // this.show = true;
         this.modelCode = 4;
         this.titleStatictis = this.times;
         this.checkDisOrWard(this.location);
         this.getObjectKey(this.cri);
         this.selectItem(data.item, data.id);
 
-        // this.selectItem(this.titleStatictis[this.currentSelect], this.currentSelect);
       }
       if (this.cri == null && this.location != null && this.times != null) {
-        // this.show = true;
         this.modelCode = 3;
         this.titleStatictis = data.dataStatistic.structure.times;
         this.checkDisOrWard(this.location);
         this.getObjectKey(this.cri);
         this.selectItem(data.item, data.id);
 
-        // this.selectItem(this.titleStatictis[this.currentSelect], this.currentSelect);
       }
       if (this.cri != null && this.location == null && this.times != null) {
-        // this.show = true;
         this.modelCode = 2;
         this.getObjectKey(this.cri);
         this.generateData2();
       }
       if (this.cri != null && this.location != null && this.times == null) {
-        // this.show = true;
         this.modelCode = 2;
         this.checkDisOrWard(this.location);
         this.getObjectKey(this.cri);
         this.generateData21();
       }
       if (this.cri == null && this.location == null && this.times != null) {
-        // this.show = true;
         this.modelCode = 2;
         this.getObjectKey(this.cri);
         this.generateData21();
       }
       if (this.cri == null && this.location != null && this.times == null) {
-        // this.show = true;
         this.modelCode = 2;
         this.checkDisOrWard(this.location);
         this.getObjectKey(this.cri);
         this.generateData21();
       }
       if (this.cri != null && this.location == null && this.times == null) {
-        // this.show = true;
         this.modelCode = 2;
         this.getObjectKey(this.cri);
         this.generateData21();
@@ -135,84 +121,7 @@ export class TabsCountComponent implements OnInit {
 
 
   public ngOnInit() {
-    // this.reported.statisticOb.subscribe((res: any) => {
-    //   if (res != '') {
-    //     this.dataStatistic = res;
-    //   }
-    // })
-    // this.reported.dataTableOb.subscribe((res: any) => {
-    //   if (res == 'change') {
-    //     this.title = '';
-    //     this.titleStatictis = [];
-    //     this.objectData = [];
-    //     this.show = false;
-    //     this.dataTableGenerateAll = [];
-    //     return;
-    //   }
-    //   if (res != '' && res != 'change') {
-    //     this.titleStatictis = [];
-    //     this.typeLocation = '';
-    //     this.title = '';
-    //     this.statistic = res.data.statistic;
-    //     this.location = res.data.structure.districts;
-    //     this.cri = res.data.structure.criteria;
-    //     this.times = res.data.structure.times;
-    //     this.objectClass = res.data.structure.objClass.name;
-    //     this.show = true;
-
-    //     if (this.cri != null && this.location != null && this.times != null) {
-    //       // this.show = true;
-    //       this.modelCode = 4;
-    //       this.titleStatictis = this.times;
-    //       this.checkDisOrWard(this.location);
-    //       this.getObjectKey(this.cri);
-    //       this.selectItem(this.titleStatictis[this.currentSelect], this.currentSelect);
-    //     }
-    //     if (this.cri == null && this.location != null && this.times != null) {
-    //       // this.show = true;
-    //       this.modelCode = 3;
-    //       this.titleStatictis = res.data.structure.times;
-    //       this.checkDisOrWard(this.location);
-    //       this.getObjectKey(this.cri);
-    //       this.selectItem(this.titleStatictis[this.currentSelect], this.currentSelect);
-    //     }
-    //     if (this.cri != null && this.location == null && this.times != null) {
-    //       // this.show = true;
-    //       this.modelCode = 2;
-    //       this.getObjectKey(this.cri);
-    //       this.generateData2();
-    //     }
-    //     if (this.cri != null && this.location != null && this.times == null) {
-    //       // this.show = true;
-    //       this.modelCode = 2;
-    //       this.checkDisOrWard(this.location);
-    //       this.getObjectKey(this.cri);
-    //       this.generateData21();
-    //     }
-    //     if (this.cri == null && this.location == null && this.times != null) {
-    //       // this.show = true;
-    //       this.modelCode = 2;
-    //       this.getObjectKey(this.cri);
-    //       this.generateData21();
-    //     }
-    //     if (this.cri == null && this.location != null && this.times == null) {
-    //       // this.show = true;
-    //       this.modelCode = 2;
-    //       this.checkDisOrWard(this.location);
-    //       this.getObjectKey(this.cri);
-    //       this.generateData21();
-    //     }
-    //     if (this.cri != null && this.location == null && this.times == null) {
-    //       // this.show = true;
-    //       this.modelCode = 2;
-    //       this.getObjectKey(this.cri);
-    //       this.generateData21();
-    //     }
-    //     this.generateTitle();
-
-    //   }
-    // });
-
+  
   }
   generateTitle() {
     this.title = "Thống kê số lượng";
@@ -577,37 +486,4 @@ export class TabsCountComponent implements OnInit {
     }
 
   }
-  // RowSelected(e, idx) {
-
-  //   this.rowClicked = -1;
-  //   if (this.rowClicked === idx) this.rowClicked = -1;
-  //   else this.rowClicked = idx;
-  //   this.dataTableChild = e.child;
-  //   this.objectDataChild = Basic.lowercaseFirstLetter(e.child[0].type);
-
-  // }
-
-  // search(event) {
-  //   let a = event.search_string;
-  //   let sear = a.trim().toLowerCase();
-  //   if (a == '') {
-  //     this.dataTableFilter = this.allDataTable;
-
-  //   }
-  //   else {
-  //     this.filterData = this.allDataTable.filter(x => {
-  //       let row = x;
-  //       for (let key of this.objectData) {
-  //         let cell = row[key];
-  //         if (cell != null) {
-  //           let cell = row[key].toString().toLowerCase()
-  //           if (cell.includes(sear)) {
-  //             return row
-  //           }
-  //         }
-  //       }
-  //     });
-  //     this.dataTableFilter = this.filterData;
-  //   }
-  // }
 }

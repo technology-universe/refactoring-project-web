@@ -15,7 +15,7 @@ import { ServiceDigitizedRecordsService } from '../share/service/service-digitiz
 })
 export class CreateDigitizedRecordComponent implements OnInit {
   departmentList: department[] = [];
-  data: DataOld;
+  // data: DataOld;
   fileUpload: any;
   id: string;
   totalDocs: number = 5;
@@ -129,7 +129,7 @@ export class CreateDigitizedRecordComponent implements OnInit {
       this.service.getAdmstrProcedSector().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result.data)
+          // console.log(result.data)
           let newArr = result.data;
           let dataNull = {
             name: "--- Lĩnh vực ---",
@@ -174,8 +174,6 @@ export class CreateDigitizedRecordComponent implements OnInit {
   }
   onChangeYear($event) {
     this.yearJointKeyEnt = $event.target.value;
-
-
   }
   cancel() {
     window.history.back();
@@ -203,9 +201,22 @@ export class CreateDigitizedRecordComponent implements OnInit {
       textNumber: this.textNumber,
       issuedDate: this.issuedDate,
       expiredDate: this.expiredDate,
-      issuedAgency: this.issuedAgency
+      issuedAgency: this.issuedAgency,
+
+      chemicalName: this.chemicalName,
+      CAS: this.cas,
+      chemicalFormula: this.chemicalFormula,
+      chemicalProperties: this.chemicalProperties,
+      supplier: this.supplier,
+      area: this.area.toString(),
+      totalLabors: this.totalLabors.toString(),
+      yearJointKeyEnt: this.yearJointKeyEnt,
+      typeEnergy: this.typeEnergy,
+      auditingAuthority: this.auditingAuthority,
+      admstrProcedSector: { code: this.admstrProcedSectorCode }
     }
-    // this.createDigitized(data);
+    // console.log(data)
+    this.createDigitized(data);
 
   }
   // onFileSelected($event) {
@@ -278,7 +289,7 @@ export class CreateDigitizedRecordComponent implements OnInit {
     this.modal.open(this.modalTitle, this.title, this.subTitle)
   }
   disabled() {
-    if (this.idDoc && this.name && this.deparmantId) {
+    if (this.idDoc && this.name && this.deparmantId && this.admstrProcedSectorCode) {
       return false
     }
     return true

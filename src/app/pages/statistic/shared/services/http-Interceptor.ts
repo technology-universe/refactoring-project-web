@@ -12,13 +12,4 @@ export class AppInterceptor implements HttpInterceptor {
     const Authorization = 'Bearer ' + token
     return next.handle(httpRequest.clone({ setHeaders: { Authorization } }));
   }
-  // intercept(req: HttpRequest<any>, next: HttpHandler):
-  //   Observable<HttpEvent<any>> {
-
-  //     req = req.clone({
-  //       withCredentials: false
-  //     });
-
-  //     return next.handle(req);
-  // }
 }

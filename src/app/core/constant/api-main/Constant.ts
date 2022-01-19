@@ -748,7 +748,7 @@ export const Constant = {
     //doc old
     GET_LIST_DOC_FILE_OLD_NOT_PAG:'PBOldDocFile?departmentCode={departmentCode}',
 
-    GET_LIST_DOC_ENT_OLD:'PBOldDocFile/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}&departmentCode={departmentCode}&typeCode={typeCode}',
+    GET_LIST_DOC_ENT_OLD:'PBOldDocFile/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}&departmentCode={departmentCode}&admstrProcedSectorCode={admsProcedSectorCode}&typeCode={typeCode}',
     GET_LIST_DOC_FILE_OLD:'PBOldDocFile/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}&typeCode={typeCode}&businessCode={businessCode}',
     GET_DOC_By_ID_OLD:'PBOldDocFile/{id}',
     UPLOAD_DOC_FILE_OLD:'File/uploadNew',

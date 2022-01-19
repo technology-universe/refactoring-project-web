@@ -144,9 +144,7 @@ export class ReportService {
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_LIST_SAMPLE);
         return this.http.get(url);
     }
-    // getFile(path) {
-    //     return this.http.get(path);
-    // }
+
     getReportSample(data) {
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_SAMPLE_REPORT);
         return this.http.post(url, data);
