@@ -46,28 +46,22 @@
                                 <tbody *ngIf="totalData > 0">
                                     <ng-container *ngFor="let data of showingData; let i = index;">
                                         <tr>
-                                            <td class="text-center" [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1">{{calcOrderNum(i)}}</td>
-                                            <!-- <td *ngIf="data.targets && data.targets.length > 0" style="height: 45px;" class="text-left pl-3">
-                                                <ng-container *ngFor="let target of data.targets; let i = index;">
-                                                    <p class="mb-0" *ngIf="i < 10" style="font-size: .8rem">- {{target.name}}</p>
-                                                    <p title="{{'inspection-plan-goto_detail_to_view_all' | translate}}" *ngIf="i == 10" style="font-size: .8rem;">- ...</p>
-                                                </ng-container>
-                                            </td> -->
+                                            <td class="text-center" [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1">{{calcOrderNum(i)}}</td>
                                             <td *ngIf="data.targets && data.targets[0]" style="height: 45px;">{{data.targets[0].name}}</td>
-                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" *ngIf="!data.targets || (data.targets && data.targets.length == 0)" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" *ngIf="data.type" class="text-center">{{data.type.name}}</td>
-                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" *ngIf="!data.type" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" *ngIf="data.fields" class="text-center">{{data.fields.name}}</td>
-                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" *ngIf="!data.fields" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" *ngIf="data.period" class="text-center">{{data.period}}</td>
-                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" *ngIf="!data.period" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" *ngIf="data.start" class="text-center">{{formatDateTime(data.start)}}</td>
-                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" *ngIf="!data.start" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" *ngIf="data.end" class="text-center">{{formatDateTime(data.end)}}</td>
-                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" *ngIf="!data.end" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" *ngIf="data.content" class="text-center">{{data.content}}</td>
-                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" *ngIf="!data.content" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                            <td [attr.rowspan]="(data.targets && data.targets.length) > 0 ? data.targets.length : 1" class="text-center">
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="!data.targets || (data.targets && data.targets.length == 0)" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="data.type" class="text-center">{{data.type.name}}</td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="!data.type" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="data.fields" class="text-center">{{data.fields.name}}</td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="!data.fields" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="data.period" class="text-center">{{data.period}}</td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="!data.period" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="data.start" class="text-center">{{formatDateTime(data.start)}}</td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="!data.start" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="data.end" class="text-center">{{formatDateTime(data.end)}}</td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="!data.end" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="data.content" class="text-center">{{data.content}}</td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="!data.content" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" class="text-center">
                                                 <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionViewType)" title="{{'global_detail' | translate}}" (click)="detail(data)"><span class="mdi mdi-eye text-success"></span></button>
                                                 <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data)"><span class="mdi mdi-pencil text-primary"></span></button>
                                                 <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data)"><span class="mdi mdi-delete text-danger"></span></button>

@@ -11,6 +11,9 @@ import { MainService } from '@core/services/main/main.service';
 import { InspectionTeamModel } from '../../shared/models/team.model';
 import { TeamService } from '../../shared/services/team.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
+import { InspectionPlanModel } from '../../shared/models/plan.model';
+import { PlanService } from '../../shared/services/plan.service';
+import { Basic } from '@core/lib/basic';
 
 @Component({
   selector: 'app-create',
@@ -19,9 +22,12 @@ import { ObjectFieldModel } from '@app/shared/models/main.model';
 })
 export class CreateComponent implements OnInit {
   code: string = "InspectionTeam";
+  planCode: string = "InspectionPlan";
   subCode: string = "";
   objFields: ObjectFieldModel[] = [];
-  _notShowingEditorFields: string[] = ["createdat", "updatedat", "id"];
+  planObjFields: ObjectFieldModel[] = [];
+  _notShowingEditorFields: string[] = ["createdat", "updatedat", "id", "plan"];
+  _showingPlanFields: string[] = ["code", "targets", "objects", "fields", "type", "period", "start", "end"];
 
   isCreatePage: boolean = true;
   isShowLoading: boolean = false;
@@ -31,8 +37,13 @@ export class CreateComponent implements OnInit {
   showingData: InspectionTeamModel = new InspectionTeamModel;
   _returnData: object = {};
 
+  listPlans: InspectionPlanModel[] = [];
+  selectedPlanId: string = "";
+  selectedPlan: InspectionPlanModel = new InspectionPlanModel;
+
   constructor(private mainService: MainService, private authService: AuthService, private activatedRoute: ActivatedRoute, 
-    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private teamService: TeamService) { 
+    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private teamService: TeamService, 
+    private planService: PlanService) { 
       this.activatedRoute.params.subscribe(params => {
         this.dataId = params.id;
       })
@@ -40,6 +51,7 @@ export class CreateComponent implements OnInit {
 
   ngOnInit(): void {
     this.checkPageType();
+    this.loadListPlans();
   }
 
   checkPageType(){
@@ -70,6 +82,17 @@ export class CreateComponent implements OnInit {
     }, error => {
       this.toast.error(error.message);
     })
+
+    this.mainService.getListObjFields(this.planCode, this.subCode, "").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.planObjFields = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   loadData(id: string) {
@@ -77,6 +100,9 @@ export class CreateComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.showingData = result.data;
+        this.selectedPlanId = this.showingData.plan ? this.showingData.plan.id : "";
+        this.selectedPlan = this.showingData.plan;
+        this.setValue(this.selectedPlan);
         this.filterNotInputFields();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -86,35 +112,73 @@ export class CreateComponent implements OnInit {
     })
   }
   
+  loadListPlans(){
+    this.planService.getListInspectionPlans().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listPlans = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
   back(){
     this.basicService.backToPreviousPage(`inspection/team`);
   }
 
-  //#region Auto Form
-  checkType(value){
-    return typeof value;
-  }
-
-  orderBySeqNumber = (old, nw) => {
-    if( old.value.seqNumber > nw.value.seqNumber){
-      return 1
-    } else {
-      return -1
+  setValue(data){
+    for (let item of this.planObjFields){
+      for (const [key, value] of Object.entries(data)) {
+        if (item.code.toLowerCase() === key.toLowerCase()) item.value = value;
+      }
     }
   }
 
+  //#region Auto Form
   filterNotInputFields() {
     this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreatePage, this.objFields, this._notShowingEditorFields);
   }
 
-  checkFirstInputKey(key: string){
-    return AutoFormProcess.checkFirstInputKey(key, this._returnData);
+  onFormChange($event) {
+    this._returnData = $event;
+  }
+
+  onSelectPlan($event) {
+    this.selectedPlanId = $event.id;
+    if (this.selectedPlanId) {
+      this.selectedPlan = $event.data;
+      this.setValue(this.selectedPlan);
+    } else {
+      this.selectedPlan = new InspectionPlanModel;
+    }
+  }
+
+  formatDateTime(date: string) {
+    return Basic.formatDateTime(date);
+  }
+
+  renderTableNameByCode(code: string) {
+    let objField = new ObjectFieldModel;
+    for (let field of this.planObjFields){
+      if (field.code === code) {
+        objField = field;
+        break;
+      }
+    }
+    if (objField.name) return objField.name;
+    else return code;
   }
   //#endregion
 
   //#region submit data
   submit(){
     let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+    if (this.selectedPlan.id) data["Plan"] = {
+      code: this.selectedPlan.code
+    }
     if (this.isCreatePage) this.create(data)
     else this.update(this.dataId, data)
   }

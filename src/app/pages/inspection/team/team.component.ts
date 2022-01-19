@@ -15,6 +15,7 @@ import { ObjClassModel } from '@app/shared/models/main.model';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
+import { InspectionPlanModel } from '../shared/models/plan.model';
 
 @Component({
   selector: 'app-team',
@@ -23,6 +24,7 @@ import { ObjectFieldModel } from '@app/shared/models/main.model';
 })
 export class TeamComponent implements OnInit {
   code: string = "InspectionTeam";
+  planCode: string = "InspectionPlan";
   subCode: string = "";
   objFields: ObjectFieldModel[] = [];
 
@@ -33,7 +35,7 @@ export class TeamComponent implements OnInit {
 
   //pagination
   page: number;
-  pageSize: number = 10;
+  pageSize: number = 5;
   //search
   searchKey: string = "";
   //sort
@@ -52,8 +54,9 @@ export class TeamComponent implements OnInit {
   _permissionCreateType: PermissionType = PermissionType.create;
   _permissionDeleteType: PermissionType = PermissionType.delete;
 
-  constructor(private routerService: Router, public activatedRoute: ActivatedRoute, private authService: AuthService, private toast: ToastrService, private translate: TranslateService,
-    private userPermService: UserPermissionService, private basicService: BasicService, private teamService: TeamService, private mainService: MainService) { 
+  constructor(private routerService: Router, public activatedRoute: ActivatedRoute, private authService: AuthService, 
+    private toast: ToastrService, private translate: TranslateService, private userPermService: UserPermissionService, 
+    private basicService: BasicService, private teamService: TeamService, private mainService: MainService) { 
       this.activatedRoute.queryParams.subscribe(data => {
         this.page = data.page ? parseInt(data.page) : 1;
         this.searchKey = data.searchKey ? data.searchKey : "";
@@ -65,7 +68,7 @@ export class TeamComponent implements OnInit {
   ngOnInit(): void {
     this.loadObjFields();
     this.loadObjClassData();
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey);
   }
 
   //#region Permission
@@ -107,55 +110,46 @@ export class TeamComponent implements OnInit {
 
   changePage($event) {
     this.page = $event as number;
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey);
   }
 
   search($event){
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey);
   }
 
-  loadData(page: number, sort: string, sortBy:string, searchKey: string){
+  loadData(page: number, pageSize: number,sort: string, sortBy:string, searchKey: string){
     this.isShowLoading = true;
-    try {
-      this.teamService.getListPagingInspectionTeams(page, sort, sortBy, searchKey).subscribe(rs => {
-        this.isShowLoading = false;
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.changeUrl();
-          let data = result.data as ListPagingModel;
-          this.totalData = data.totalElements;
-          this.showingData = data.content as InspectionTeamModel[];
-          console.log(this.showingData)
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.isShowLoading = false;
-        this.toast.error(error.message);
-      })
-    } catch (error) {
+    this.teamService.getListPagingInspectionTeams(page, pageSize, sort, sortBy, searchKey).subscribe(rs => {
       this.isShowLoading = false;
-      this.toast.error(error.statusText);
-    }
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.changeUrl();
+        let data = result.data as ListPagingModel;
+        this.totalData = data.totalElements;
+        this.showingData = data.content as InspectionTeamModel[];
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.isShowLoading = false;
+      this.toast.error(error.message);
+    })
+  
   }
 
   loadObjFields(){
-    try {
-      this.mainService.getListObjFields(this.code, this.subCode, "").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.objFields = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.mainService.getListObjFields(this.code, this.subCode, "").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.objFields = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   renderTableNameByCode(code: string) {
@@ -195,21 +189,21 @@ export class TeamComponent implements OnInit {
 
   submitDelete($event){
     let id = $event;
-    try {
-      this.teamService.deleteInspectionTeam(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("inspection-team-delete_success"));
-          this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
-          this._deleteModal.close();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.teamService.deleteInspectionTeam(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("inspection-team-delete_success"));
+        this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey);
+        this._deleteModal.close();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  calcOrderNum(index: number) {
+    return (this.pageSize * (this.page - 1)) + (index + 1)
   }
 }

@@ -24,30 +24,32 @@
                     <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem);" [config]="scrollbarConfig">
                         <div *ngIf="objFields" class="popup-content">
                             <div *ngFor="let item of _returnData | keyvalue: orderBySeqNumber">
-                                <div *ngIf="isCreatePage || (!isCreatePage && item.key != 'Code')" class="row popup-row align-items-center">
-                                    <div class="col-5 p-1">
-                                        <span class="popup-content-title font-weight-bold">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>:
-                                    </div>
-                                    <div class="col-7 p-1">
-                                        <input [autofocus]="checkFirstInputKey(item.key)" *ngIf="item.value.componentUi == 'InputText' && item.value.type == 'string'" type="text" [(ngModel)]="item.value.value" class="form-control mb-2">
-                                        <input [autofocus]="checkFirstInputKey(item.key)" *ngIf="item.value.componentUi == 'InputText' && (item.value.type == 'double' || item.value.type == 'int' || item.value.type == 'float')" [(ngModel)]="item.value.value" type="number" class="form-control mb-2">
-                                        <input *ngIf="item.value.componentUi == 'Calendar(Date)'" [(ngModel)]="item.value.value" type="date" class="form-control mb-2 pt-0 pb-0">
-                                        <input *ngIf="item.value.componentUi == 'Calendar(DateTime)'" [(ngModel)]="item.value.value" type="datetime-local" class="form-control mb-2 pt-0 pb-0">
-                                        <input *ngIf="item.value.componentUi == 'Calendar(Time)'" [(ngModel)]="item.value.value" type="time" class="form-control mb-2 pt-0 pb-0">
-                                        <div *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'" class="mb-2"> 
-                                            <selecbox-single-choice [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" (onSelect)="item.value.value = $event"></selecbox-single-choice>
+                                <div *ngIf="item.value.componentUi">
+                                    <div *ngIf="isCreatePage || (!isCreatePage && item.key != 'Code')" class="row popup-row align-items-center">
+                                        <div class="col-5 p-1">
+                                            <span class="popup-content-title font-weight-bold">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>:
                                         </div>
-                                        <div *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'" class="mb-2"> 
-                                            <selecbox-multi-choice 
-                                                [searchId]="'searchForSelectMultiChoice'" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
-                                                (onSelect)="item.value.value = $event">
-                                            </selecbox-multi-choice>
+                                        <div class="col-7 p-1">
+                                            <input [autofocus]="checkFirstInputKey(item.key)" *ngIf="item.value.componentUi == 'InputText' && item.value.type == 'string'" type="text" [(ngModel)]="item.value.value" class="form-control mb-2">
+                                            <input [autofocus]="checkFirstInputKey(item.key)" *ngIf="item.value.componentUi == 'InputText' && (item.value.type == 'double' || item.value.type == 'int' || item.value.type == 'float')" [(ngModel)]="item.value.value" type="number" class="form-control mb-2">
+                                            <input *ngIf="item.value.componentUi == 'Calendar(Date)'" [(ngModel)]="item.value.value" type="date" class="form-control mb-2 pt-0 pb-0">
+                                            <input *ngIf="item.value.componentUi == 'Calendar(DateTime)'" [(ngModel)]="item.value.value" type="datetime-local" class="form-control mb-2 pt-0 pb-0">
+                                            <input *ngIf="item.value.componentUi == 'Calendar(Time)'" [(ngModel)]="item.value.value" type="time" class="form-control mb-2 pt-0 pb-0">
+                                            <div *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'" class="mb-2"> 
+                                                <selecbox-single-choice [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" (onSelect)="item.value.value = $event"></selecbox-single-choice>
+                                            </div>
+                                            <div *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'" class="mb-2"> 
+                                                <selecbox-multi-choice 
+                                                    [searchId]="'searchForSelectMultiChoice'" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
+                                                    (onSelect)="item.value.value = $event">
+                                                </selecbox-multi-choice>
+                                            </div>
+                                            <div *ngIf="validate(item.value.regex, item.value.value, item.value.maxSize, item.value.minSize, item.value.maxValue, item.value.minValue)" class="error-status">
+                                                {{item.value.name}} {{validate(item.value.regex, item.value.value, item.value.maxSize, item.value.minSize, item.value.maxValue, item.value.minValue)}}
+                                            </div> 
                                         </div>
-                                        <div *ngIf="validate(item.value.regex, item.value.value, item.value.maxSize, item.value.minSize, item.value.maxValue, item.value.minValue)" class="error-status">
-                                            {{item.value.name}} {{validate(item.value.regex, item.value.value, item.value.maxSize, item.value.minSize, item.value.maxValue, item.value.minValue)}}
-                                        </div> 
-                                    </div>
-                                </div> 
+                                    </div> 
+                                </div>
                             </div>
                         </div>
                     </perfect-scrollbar>

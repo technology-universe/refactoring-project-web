@@ -11,6 +11,11 @@ import { InspectionConstant } from '@core/constant/api-main/inspection.const';
     mainApiUrl = environment.MAIN_API_URL;
       
     constructor(private http: HttpClient) { }
+
+    getListInspectionPlans(){
+        const url = this.mainApiUrl.concat(InspectionConstant.LIST_INSPECTION_PLAN);    
+        return this.http.get(url);
+    }
   
     getListPagingInspectionPlans(page: number, pageSize: number, sort: string, sortBy:string, searchKey: string, year: string, fieldCode: string){
         const url = this.mainApiUrl.concat(InspectionConstant.LIST_PAGING_INSPECTION_PLAN)

@@ -2,7 +2,7 @@ export const InspectionConstant = {
     //INSPECTION TEAM 
     LIST_INSPECTION_TEAM: "InspectionTeam",
     LIST_INSPECTION_TEAM_BY_CODE: "InspectionTeam/byCode/{code}",
-    LIST_PAGING_INSPECTION_TEAM: "InspectionTeam/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}",
+    LIST_PAGING_INSPECTION_TEAM: "InspectionTeam/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}",
     CRUD_INSPECTION_TEAM: "InspectionTeam/{id}",
     //INSPECTION PLAN 
     LIST_INSPECTION_PLAN: "InspectionPlan",
