@@ -1,7 +1,8 @@
-import { ObjTypeModel, EconomicSectorModel } from "@shared/models/main.model";
+import { ObjTypeModel, EconomicSectorModel, BaseEntModel } from "@shared/models/main.model";
 
 export class InspectionPlanModel {
-    "target": string;
+    "targets": BaseEntModel[];
+    "finishTargets": string[];
     "code": string;
     "objects": ObjTypeModel;
     "fields": {

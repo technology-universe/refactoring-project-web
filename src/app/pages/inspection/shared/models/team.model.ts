@@ -1,4 +1,6 @@
 import { InspectionPlanModel } from "./plan.model";
+import { BaseEntModel } from "@shared/models/main.model";
+
 export class InspectionTeamModel {
     "code": string;
     "name": string;
@@ -7,4 +9,5 @@ export class InspectionTeamModel {
     "createdAt": string;
     "updatedAt": string;
     "id": string;
+    targets: BaseEntModel[]
   }
