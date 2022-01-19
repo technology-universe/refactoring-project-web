@@ -63,16 +63,16 @@ export class MainComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   actionFormGroup: FormGroup;
   districtName: any;
-  // wardName: any;
+
   wardNames: any;
   layer: layer[];
   data: dataCreateApi;
   years: any[] = [];
-  ////date
+
   selected: any;
 
   dataStatistic:any=null;
-  /////////////
+
   @ViewChild(ReportSaveModalComponent) saveReportModal;
   monthsOfYear = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   quartersOfYear: DateTimeModel[] = [];
@@ -98,8 +98,7 @@ export class MainComponent implements OnInit {
   @ViewChild(SelectboxWSearchComponent) _selectbox;
   @Output() onClose = new EventEmitter<object>();
 
-  // validFrom: boolean = false;
-  // validTo: boolean = false;
+
   validAll: boolean = false;
   validFrom = {
     require : false,
@@ -114,13 +113,12 @@ export class MainComponent implements OnInit {
 
   isHiddenEditorWidget: boolean = true;
   selectboxTitle: string = "search-widget-selectbox_title";
-  // selectboxTitleCriterion: string = "statistic-select-criterion";
+
 
   constructor(
     private statistictService: ReportService,
     public activatedRoute: ActivatedRoute,
     public routerService: Router,
-    private location: Location,
     public translate: TranslateService,
     public baseService: BasicService,
     public LayerListService: LayerListService,
@@ -140,8 +138,7 @@ export class MainComponent implements OnInit {
     this.loadListLayer();
     this.loadListDistrict();
     this.dataStatistic = null;
-    // this.statistictService.shreData('change');
-    // this.statistictService.shreStatistic('');
+
 
   }
   
@@ -352,39 +349,13 @@ export class MainComponent implements OnInit {
       this.selectionMonth = 0;
     }
   }
-  // checkTime() {
-
-  //   if (this.selectionYear == null && this.selectionQuarter == null && this.selectionMonth == null && this.selectionFromDate == null && this.selectionToDate == null) {
-  //     this.timeSatistic = null;
-  //   }
-  //   else {
-  //     if (this.selectionYear != null) {
-  //       // this.selectionYear = parseFloat(this.selectionYear);
-  //     }
-  //     if (this.selectionMonth != null) {
-  //       // this.selectionMonth = parseFloat(this.selectionMonth);
-  //     }
-  //     this.timeSatistic = {
-  //       year: this.selectionYear,
-  //       quarter: this.selectionQuarter,
-  //       month: this.selectionMonth,
-  //       timeStart: this.selectionFromDate,
-  //       timeEnd: this.selectionToDate
-  //     }
-  //   }
-  // }
+  
   checkArea() {
     if (this.selectionWard == null && this.selectionDistrict != 'all' && this.selectionDistrict != null) {
       this.selectionWards = 'all';
     }
     else this.selectionWards = this.selectionWard;
-    // if (this.selectionWard == null && this.selectionDistrict == null) {
-    //   this.areaSatistic = null;
-    // }
-    // else this.areaSatistic = {
-    //   districtCode: this.selectionDistrict,
-    //   wardCode: this.selectionWard
-    // }
+
   }
   checkCriterion() {
     if (this.selectionCriterionId == null) {
@@ -432,7 +403,6 @@ export class MainComponent implements OnInit {
     this.validTo.format = false;
     this.validAll = false;
     this.data=null;
-    // this.statistictService.shreData('change');
     this.dataStatistic = null;
     this.showOrHiden = false;
     this.dataStatistic=null;
@@ -545,9 +515,6 @@ export class MainComponent implements OnInit {
     return true
   }
   isDisabledStatisticBtn() {
-    // if (this.selectionDataId == "") {
-    //   return true
-    // }
     if (this.selectionDataId != '' && this.selectionCriterionId != null) {
       return false
     }
@@ -561,12 +528,10 @@ export class MainComponent implements OnInit {
           if (this.selectionFromDate && this.selectionToDate) return false;
           else return true;
         case "Month":
-          // if(this.selectionYear == null) return true
           if (this.selectionYear) return false;
           else return true;
         case "Quarter":
           if (this.selectionYear) return false;
-          // if(this.selectionYear == null) return true
           else return true;
         case "Year":
           return false;
@@ -589,7 +554,6 @@ export class MainComponent implements OnInit {
     this.validFrom.format = false;
     this.validTo.format = false;
     this.validAll = false;
-
     this.statisticByTimeId = null;
     this.selectionDistrict = null;
     this.selectionWard = null;
@@ -602,8 +566,6 @@ export class MainComponent implements OnInit {
     this._selectbox.refresh();
     this.selectionDataId = null;
     this.dataStatistic = null;
-    // this.statistictService.shreData('change');
-    // this.statistictService.shreStatistic('');
     this.dataStatistic = null;
   }
 

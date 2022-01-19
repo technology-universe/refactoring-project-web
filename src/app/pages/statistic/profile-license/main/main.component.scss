@@ -52,7 +52,6 @@ label {
 .valid{
     color: red;
     font-size: 0.8rem;
-    // margin-left: 80px;
 }
 .validAll{
     color: red;
@@ -77,12 +76,7 @@ label {
 .right{
     float: right;
 }
-// .header-stats{
-//     background-color: white; 
-//     padding:1rem; width: 100%; 
-//     margin-bottom: 1rem; 
-//     display: table; /* Important */ 
-// }
+
 .header-stats {
     background-color: white; 
     padding:0.8rem; 
@@ -90,13 +84,13 @@ label {
     height: 57.58px;
     margin-bottom: 0.7rem;
 
-    display: table; /* Important */
+    display: table;
     .header-btn {
         height: 2rem;
     }
     .center{
-        display: table-cell; /* Important */ 
-        vertical-align: middle; /* Important */ 
+        display: table-cell; 
+        vertical-align: middle; 
     }
 }
 .selBox{

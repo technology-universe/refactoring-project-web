@@ -18,23 +18,11 @@
                         </tr>
                     </tbody>
                 </table>
-                <!-- <div *ngIf="dataTableGenerateAll.length">
-                    <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="dataTableGenerateAll.length"
-                        [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
-                        aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
-                    </ngb-pagination>
-                </div> -->
+
             </div>
         </div>
         <div class=""  *ngIf="modelCode == 3 || modelCode == 4 && dataTableGenerateAll.length > 0">
-            <!-- <h4 class="text-center font-weight-bold col-12 mb-2 p-0">{{title}}</h4>
-            <div *ngIf="titleStatictis.length >1" class="d-flex flex-wrap justify-content-center col-12">
-                <nav class="nav navTitle" *ngFor="let item of titleStatictis let id = index;">
-                    <a class="nav-link border" (click)="selectItem(item,id)"
-                        [style.background-color]="itemClicked == id ? '#0086fa' : 'white'"
-                        [style.color]="itemClicked == id ? 'white' : 'black'">{{item.name}}</a>
-                </nav>
-            </div> -->
+
             <div class="col=12 mrtable">
                 <table class="table-bordered table-hover table-striped" #exportTableCount
                     id="exportTableCount">
@@ -53,7 +41,7 @@
             </div>
         </div>
         <div class=""  *ngIf="modelCode == 2 && dataTableGenerateAll.length > 0">
-            <!-- <h4 class="text-center font-weight-bold col-12 mb-2 p-0" >{{title}}</h4> -->
+
             <div class="col=12 mt-2 mrtable">
                 <table class="table-bordered table-hover table-striped" #exportTableCount
                     id="exportTableCount">
