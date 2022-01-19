@@ -113,7 +113,7 @@ export class SampleDetailComponent implements OnInit {
   }
 
   search(event) {
-    let a = event.search_string;
+    let a = decodeURI(event.search_string);
     let sear = a.trim().toLowerCase();
     if (a == '') {
       this.dataTableFilter = this.allDataTable;
