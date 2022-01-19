@@ -3,6 +3,7 @@ import { HttpInterceptor, HttpEvent, HttpRequest, HttpHandler, HTTP_INTERCEPTORS
 import { Observable } from 'rxjs';
 import { CacheAll } from '@core/lib/cache';
 import { CacheConst } from '@core/constant/AnyConstant';
+import { environment } from '@env/environment';
 
 @Injectable()
 export class HeaderConfigInterceptor implements HttpInterceptor {
@@ -13,16 +14,25 @@ export class HeaderConfigInterceptor implements HttpInterceptor {
      * But when the data of the body is an instance of FormData, we can assume that we are uploading an file.
      * Therefore, we need to change the contentType to multipart/form-data.
      */
-    if (httpRequest.body instanceof FormData) {
-      clonedRequest = httpRequest.clone({
-        setHeaders: {
-          'Authorization': 'Bearer ' + token,
-        }
-      });
+    let LGSPURL = environment.API_LGSP;
+    if (!httpRequest.url.includes(LGSPURL)) {
+      if (httpRequest.body instanceof FormData) {
+        clonedRequest = httpRequest.clone({
+          setHeaders: {
+            'Authorization': 'Bearer ' + token,
+          }
+        });
+      } else {
+        clonedRequest = httpRequest.clone({
+          setHeaders: {
+            'Authorization': 'Bearer ' + token,
+            'Content-Type': 'application/json'
+          }
+        });
+      }
     } else {
       clonedRequest = httpRequest.clone({
         setHeaders: {
-          'Authorization': 'Bearer ' + token,
           'Content-Type': 'application/json'
         }
       });

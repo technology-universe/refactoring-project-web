@@ -20,6 +20,8 @@ import { FileUploadComponent } from './file-upload/file-upload.component';
 import { RequiredNotifyComponent } from './required-notify/required-notify.component';
 import { AttachedFileModalComponent } from './attached-file-modal/attached-file-modal.component';
 import { SelectboxMultiChoiceComponent } from './selectbox-multi-choice/selectbox-multi-choice.component';
+import { ViewAttachFileModalComponent } from './view-attach-file-modal/view-attach-file-modal.component';
+import { NgxDocViewerModule } from 'ngx-doc-viewer';
 
 @NgModule({
   declarations: [
@@ -38,11 +40,13 @@ import { SelectboxMultiChoiceComponent } from './selectbox-multi-choice/selectbo
     FileUploadComponent,
     RequiredNotifyComponent,
     AttachedFileModalComponent,
-    SelectboxMultiChoiceComponent
+    SelectboxMultiChoiceComponent,
+    ViewAttachFileModalComponent
   ],
   imports: [
     CommonModule,
-    SharedModule
+    SharedModule,
+    NgxDocViewerModule
   ],
   exports: [
     ConfirmModalComponent,
@@ -60,7 +64,8 @@ import { SelectboxMultiChoiceComponent } from './selectbox-multi-choice/selectbo
     FileUploadComponent,
     RequiredNotifyComponent,
     AttachedFileModalComponent,
-    SelectboxMultiChoiceComponent
+    SelectboxMultiChoiceComponent,
+    ViewAttachFileModalComponent
   ]
 })
 export class ReusedModule { }

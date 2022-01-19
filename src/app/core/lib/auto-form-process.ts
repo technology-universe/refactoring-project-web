@@ -1,5 +1,5 @@
 import { Basic } from '@core/lib/basic';
-import { PopupEditorInputModel } from "@reused/shared/models/popup.model";
+import { AutoFormDataModel } from "@reused/shared/models/popup.model";
 import { LayerFieldsModel, DataRequirementResultModel } from '@shared/models/layerlist.model';
 
 export class AutoFormProcess {
@@ -23,7 +23,7 @@ export class AutoFormProcess {
                 minSize: typeof field.minSize == "number" ? field.minSize : null,
                 maxValue: field.maxValue ? field.maxValue : "",
                 minValue: field.minValue ? field.minValue : ""
-              } as PopupEditorInputModel;
+              } as AutoFormDataModel;
       
               if (field.componentUI == "Combobox(SingleChoice)") {
                 let value;
@@ -46,7 +46,7 @@ export class AutoFormProcess {
                   minSize: typeof field.minSize == "number" ? field.minSize : null,
                   maxValue: field.maxValue ? field.maxValue : "",
                   minValue: field.minValue ? field.minValue : ""
-                } as PopupEditorInputModel;
+                } as AutoFormDataModel;
               }
       
               if (field.componentUI == "Combobox(MultiChoice)") {
@@ -80,7 +80,7 @@ export class AutoFormProcess {
                 minSize: typeof field.minSize == "number" ? field.minSize : null,
                   maxValue: field.maxValue ? field.maxValue : "",
                   minValue: field.minValue ? field.minValue : ""
-                } as PopupEditorInputModel;
+                } as AutoFormDataModel;
               }
               
               if (field.dataType === "double" || field.dataType === "int" || field.dataType === "float") returnData[field.code] = {
@@ -99,7 +99,7 @@ export class AutoFormProcess {
                 minSize: typeof field.minSize == "number" ? field.minSize : null,
                 maxValue: field.maxValue ? field.maxValue : "",
                 minValue: field.minValue ? field.minValue : ""
-              } as PopupEditorInputModel; 
+              } as AutoFormDataModel; 
       
               if (field.dataType === "Date") returnData[field.code] = {
                 type: field.dataType,
@@ -117,7 +117,7 @@ export class AutoFormProcess {
                 minSize: typeof field.minSize == "number" ? field.minSize : null,
                 maxValue: field.maxValue ? field.maxValue : "",
                 minValue: field.minValue ? field.minValue : ""
-              } as PopupEditorInputModel; 
+              } as AutoFormDataModel; 
 
               if (field.dataType === "DateTime") returnData[field.code] = {
                 type: field.dataType,
@@ -135,7 +135,7 @@ export class AutoFormProcess {
                 minSize: typeof field.minSize == "number" ? field.minSize : null,
                 maxValue: field.maxValue ? field.maxValue : "",
                 minValue: field.minValue ? field.minValue : ""
-              } as PopupEditorInputModel; 
+              } as AutoFormDataModel; 
             }
         }
         return returnData;

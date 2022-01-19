@@ -7,7 +7,7 @@ import { SelectboxWSearchComponent } from '@reused/selectbox-w-search/selectbox-
 import { Basic } from '@core/lib/basic';
 import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { PopupEditorInputModel } from "@reused/shared/models/popup.model";
+import { AutoFormDataModel } from "@reused/shared/models/popup.model";
 import { PopupConfig } from '@reused/shared/config/popup.config';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { TranslateService } from '@ngx-translate/core';
@@ -333,7 +333,7 @@ export class DetailComponent implements OnInit, OnDestroy {
           apiUrl: field.apiURL ? field.apiURL : "",
           componentUi: field.componentUI ? field.componentUI : "",
           required: field.required ? field.required : 0
-        } as PopupEditorInputModel;
+        } as AutoFormDataModel;
 
         if (field.dataType === "ObjType" && field.componentUI == "Combobox(SingleChoice)") {
           // let value;
@@ -347,7 +347,7 @@ export class DetailComponent implements OnInit, OnDestroy {
             apiUrl: field.apiURL ? field.apiURL : "",
             componentUi: field.componentUI ? field.componentUI : "",
             required: field.required ? field.required : 0
-          } as PopupEditorInputModel;
+          } as AutoFormDataModel;
         }
 
         if (field.dataType.includes("List") && field.componentUI == "Combobox(MultiChoice)") {
@@ -369,7 +369,7 @@ export class DetailComponent implements OnInit, OnDestroy {
             apiUrl: field.apiURL ? field.apiURL : "",
             componentUi: field.componentUI ? field.componentUI : "",
             required: field.required ? field.required : 0
-          } as PopupEditorInputModel;
+          } as AutoFormDataModel;
         }
 
         if (field.dataType === "double" || field.dataType === "int") returnData[field.code] = {
@@ -380,7 +380,7 @@ export class DetailComponent implements OnInit, OnDestroy {
           apiUrl: field.apiURL ? field.apiURL : "",
           componentUi: field.componentUI ? field.componentUI : "",
           required: field.required ? field.required : 0
-        } as PopupEditorInputModel;
+        } as AutoFormDataModel;
         if (field.dataType === "Date" || field.dataType === "DateTime") returnData[field.code] = {
           type: field.dataType,
           name: field.name,
@@ -389,7 +389,7 @@ export class DetailComponent implements OnInit, OnDestroy {
           apiUrl: field.apiURL ? field.apiURL : "",
           componentUi: field.componentUI ? field.componentUI : "",
           required: field.required ? field.required : 0
-        } as PopupEditorInputModel;
+        } as AutoFormDataModel;
       }
     }
     return returnData;
