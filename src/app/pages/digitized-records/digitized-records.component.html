@@ -23,14 +23,14 @@
                         [(ngModel)]="departmentID">
                         <option *ngFor="let item of department" value="{{item.code}}">{{item.name}}</option>
                     </select>
-                    <label for="admsProcedSector" class="col-form-p col-lg-2 col-md-2 col-sm-4 pl-4 font-weight-bold mb-2 ">{{'digitized-records-adms-proced-sector'|
+                    <!-- <label for="admsProcedSector" class="col-form-p col-lg-2 col-md-2 col-sm-4 pl-4 font-weight-bold mb-2 ">{{'digitized-records-adms-proced-sector'|
                         translate}}
                         :</label>
 
                     <select class="col-lg-4 col-md-4 col-sm-8 boxwidth mb-2" (change)="onChangeAdmsProcedSector($event)"
                         [(ngModel)]="admsProcedSectorCode">
                         <option *ngFor="let adm of admstrProcedSector" value="{{adm.code}}">{{adm.name}}</option>
-                    </select>
+                    </select> -->
 
                 </div>
                 <!-- mr-2 ml-auto col-lg-3 col-md-3 lbdep -->
