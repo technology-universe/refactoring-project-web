@@ -62,55 +62,9 @@ export class FormComponent implements OnInit {
     this.getLayerFields(this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode);
   }
 
-  //#region Main Func
-  getCodeField() {
-    this.codeField = new LayerFieldsModel;
-    for (let flds of this.allFields) {
-      if (flds.code === "Code") this.codeField = flds;
-    }
-  }
-
-  checkShowingField(field: string) {
-    if (this._notShowingEditorFields.includes(field.toLowerCase())) return false;
-    else return true;
-  }
-
-  filterNotInputFields() {
-    this._returnData = AutoFormProcess.FormatToShowing(this._data, this._isCreateExtened, this.allFields, this._notShowingEditorFields);
-  }
-
-  formatDateTime(date: string) {
-    return Basic.formatDate(date);
-  }
-
-  checkType(value) {
-    return typeof value;
-  }
-
-  orderBySeqNumber = (old, nw) => {
-    if (old.value.seqNumber > nw.value.seqNumber) {
-      return 1
-    } else {
-      return -1
-    }
-  }
-
-  //#endregion
-  getLayerFields(layerCode, layerSubCode) {
-    this.allFields = [];
-    this._returnData = {};
-    this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.allFields = result.data as LayerFieldsModel[];
-        this.getCodeField();
-        this.filterNotInputFields();
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
+  //#region Main Func + Auto Form
+  back() {
+    this.basicService.backToPreviousPage("inspection/management");
   }
 
   getDataFromExtendedByCode(code, layerCode, layerSubCode) {
@@ -153,6 +107,42 @@ export class FormComponent implements OnInit {
     })
   }
 
+  //#endregion
+  
+  //#region Auto Form
+  getCodeField() {
+    this.codeField = new LayerFieldsModel;
+    for (let flds of this.allFields) {
+      if (flds.code === "Code") this.codeField = flds;
+    }
+  }
+
+  filterNotInputFields() {
+    this._returnData = AutoFormProcess.FormatToShowing(this._data, this._isCreateExtened, this.allFields, this._notShowingEditorFields);
+  }
+
+  onFormChange($event) {
+    this._returnData = $event;
+  }
+
+  getLayerFields(layerCode, layerSubCode) {
+    this.allFields = [];
+    this._returnData = {};
+    this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.allFields = result.data as LayerFieldsModel[];
+        this.getCodeField();
+        this.filterNotInputFields();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+  //#endregion
+
   submit() {
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     if (requirementData.isValid) {
@@ -194,18 +184,4 @@ export class FormComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
-
-  back() {
-    this.basicService.backToPreviousPage("inspection/management");
-  }
-
-  checkFirstInputKey(key: string){
-    return AutoFormProcess.checkFirstInputKey(key, this._returnData);
-  }
-
-  //#region Validate Input
-  validate(type: string, value, maxSize: number, minSize: number, maxValue: string, minValue: string) {
-    return AutoFormRegex.AutoValidate(type, value, maxSize, minSize, maxValue, minValue);
-  }
-  //#endregion
 }

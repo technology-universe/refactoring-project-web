@@ -13,7 +13,7 @@ export class SelectboxSingleChoiceComponent implements OnInit {
   @Input() apiUrl: string;
   @Input() currentValue: string;
   @Output() onSelect = new EventEmitter<any>();
-
+   //{MainApiURL}/Ward/of?parentCode={parentCode}
   dropdownData: any = [];
 
   constructor(private fieldsService: FieldsService) { }
