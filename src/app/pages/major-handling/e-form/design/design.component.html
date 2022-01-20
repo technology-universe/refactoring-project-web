@@ -27,8 +27,9 @@
                             <!-- <form class="app-search mr-2">
                                 <searchbox [id]='"PBProcStepEFormSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                             </form> -->
+                            <button class="btn btn-success" *ngIf="showingData.length > 0" title="{{'busi-proc-e_form_view_design_input' | translate}}" (click)="viewDesign()"><span class="mdi mdi-view-agenda-outline"></span> {{'busi-proc-e_form_view_design_input' | translate}}</button>
                             <button class="btn btn-warning" title="{{'global_view_attach_file' | translate}}" (click)="viewFile()"><span class="mdi mdi-file"></span> {{'global_view_attach_file-min' | translate}}</button>
-                            <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                            <button class="btn btn-primary" title="{{'global_create' | translate}}" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
                         </div>
                     </div>
                 </div>
@@ -107,3 +108,4 @@
     </div>
 </div>
 <view-attach-file-modal [title]="'busi-proc-e_form_file_viewer_title'"></view-attach-file-modal>
+<design-input-modal (onActionSuccess)="onActionSuccess()"></design-input-modal>
