@@ -45,18 +45,15 @@ export class TabsRecordLicenseComponent implements OnInit {
       this.genderDataHeader(this.cri, dataRecord.count);
       if (dataRecord.type == 'GP') {
         this.getLayerFields("PBCertificate", "");
-        // this.selectItem(dataRecord.cri[0],0);
       }
       if (dataRecord.type == 'HS') {
         this.getLayerFields("PBDocument", "");
-        // this.selectItem(dataRecord.cri[0],0);
 
       }
     }
     if (dataRecord == null) {
       this.show = false;
       this.dataTable = [];
-      // this.allDataTable = [];
       this.dataTableFilter = [];
       this.objectData = [];
       this.newData = [];
@@ -204,7 +201,6 @@ export class TabsRecordLicenseComponent implements OnInit {
     this.dataTableFilter = [];
     this.objectData=[];
     if (this.allDataTable.length > 0) {
-      // this.objectData = Object.keys(this.allDataTable[0]);
       const valueToRemove = ["shape", "objectId", "status", "id"];
       const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate","ReceivedDate","ReturnedDate"]
       for (let a = 0; a < valueToRemove.length; a++) {
@@ -212,19 +208,16 @@ export class TabsRecordLicenseComponent implements OnInit {
       }
       this.layerFields.forEach(item => this.objectData.push(item.name))
       for (let i = 0; i < this.allDataTable.length; i++) {
-        // let _data=[];
         let objectData = Object.keys(this.allDataTable[i]);
         let _dataDetail = {}
         for (let key of objectData) {
 
           let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
           const obj = this.allDataTable[i][key];
-          // key= b[0].name;
           let a = dateFormat.filter(item => item.toLowerCase() == key.toLowerCase())
           if (a.length > 0) {
             this.allDataTable[i][key] = this.FormatDateToDDMMYYY(this.allDataTable[i][key])
           }
-          // if (this.allDataTable[i][key] == '') this.allDataTable[i][key] = this.translate.instant("global_no-infor");
           if (obj instanceof Object) {
             this.allDataTable[i][key] = obj.name;
           }
@@ -234,12 +227,10 @@ export class TabsRecordLicenseComponent implements OnInit {
           if (b.length > 0) {
             _dataDetail[b[0].name] = this.allDataTable[i][key];
           }
-          // _dataDetail[b[0].name] = this.allDataTable[i][key]
         }
         this.newData.push(_dataDetail);
       }
       this.dataTableFilter = this.newData;
-      // this.objectData = Object.keys(this.dataTableFilter[0]);
 
     }
 
@@ -273,7 +264,6 @@ export class TabsRecordLicenseComponent implements OnInit {
 
         var file = new File([res], 'excel.xlsx', { type: res.type });
         const url = window.URL.createObjectURL(file);
-        // window.open(url);
 
         var link = document.createElement('a');
         link.href = url;

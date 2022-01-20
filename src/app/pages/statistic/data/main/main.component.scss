@@ -59,7 +59,6 @@ label {
 .valid{
     color: red;
     font-size: 0.8rem;
-    // margin-left: 80px;
 }
 .validAll{
     color: red;
@@ -80,11 +79,7 @@ label {
     margin: 0;
     margin-right: 10px;
 }
-// .card-footer{
-//     position: absolute;
-//     bottom: 0px;
-//     right: 0px;
-// }
+
 :host ::ng-deep .boxwidth span.text-overflow{
     padding-left: 0 !important; 
 }

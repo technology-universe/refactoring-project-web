@@ -1,15 +1,12 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { BasicService } from '@app/core/services/basic/basic.service';
-
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
-
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
-
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({
@@ -25,7 +22,6 @@ export class TabsRecordComponent implements OnInit {
   filterData = [];
   objectData = [];
 
-  // dataExample = dataExample3;
   show: boolean = false;
 
 
@@ -111,78 +107,7 @@ export class TabsRecordComponent implements OnInit {
 
 
   public ngOnInit() {
-    // this.reported.dataTableOb.subscribe((result: any) => {
-    //   if (result == 'change') {
-    //     this.dataTable = [];
-    //     this.allDataTable = [];
-    //     this.dataTableFilter = [];
-    //     this.filterData = [];
-    //     this.objectData = [];
-    //     this.newData = [];
-    //     this.show = false;
-    //   }
-    // })
-
-    // this.reported.statisticOb.subscribe((res: any) => {
-    //   if (res != '') {
-    //     this.url = this.reported.checkDataCallApiRecord(res);
-    //     this.objClassCode = res.objClassCode;
-    //     this.objClassSubCode = '';
-    //     if (res.objClassSubCode != null) { this.objClassSubCode = `/${res.objClassSubCode}` }
-    //     try {
-    //       this.reported.getDataTable(res.objClassCode, this.objClassSubCode, "code", "asc", "", this.url).subscribe(rs => {
-    //         let result = rs as ApiReturnModel;
-    //         if (result.code == 0) {
-    //           this.allDataTable = [];
-    //           this.allDataTable = result.data;
-    //           this.dataTableFilter = result.data;
-    //           this.getLayerFields(res.objClassCode, this.objClassSubCode);
-    //           this.show = true;
-    //         } else {
-    //           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-    //         }
-    //       }, error => {
-    //         this.toast.error(error.statusText);
-    //       })
-    //     } catch (error) {
-    //       this.toast.error(error.statusText);
-    //     }
-
-    //   }
-    // })
-
-    // this.reported.dataTableOb.subscribe((res: any) => {
-    //   if (res != '') {
-
-    //     this.allDataTable = [];
-    //     // if (res.data.modelCode == 1 || res.data.modelCode == 2) {
-    //     this.allDataTable = res.data.list;
-    //     this.dataTableFilter = res.data.list;
-    //     if (this.allDataTable.length > 0) {
-    //       this.collectionSize = this.allDataTable.length;
-    //       this.objectData = Object.keys(this.allDataTable[0]);
-    //       const valueToRemove = ["shape", "objectId"];
-
-    //       for (let a = 0; a < valueToRemove.length; a++) {
-    //         this.objectData = this.objectData.filter(item => item !== valueToRemove[a]);
-    //       }
-    //       for (let i = 0; i < this.allDataTable.length; i++) {
-    //         for (let key of this.objectData) {
-    //           const obj = this.allDataTable[i][key];
-    //           if (obj instanceof Object) {
-    //             this.allDataTable[i][key] = obj.name;
-    //           }
-    //         }
-    //       }
-    //     }
-
-    //     // }
-    //     this.changePage();
-
-    //   }
-
-    // });
-
+ 
   }
   getLayerFields(layerCode, layerSubCode) {
     try {
@@ -225,10 +150,6 @@ export class TabsRecordComponent implements OnInit {
   }
   getData() {
     this.objectData=[];
-    // this.allDataTable = [];
-    // if (res.data.modelCode == 1 || res.data.modelCode == 2) {
-    // this.allDataTable = data;
-    // this.dataTableFilter = data;
 
     if (this.allDataTable.length > 0) {
       const valueToRemove = ["shape", "objectId", "status", "id"];
@@ -238,13 +159,11 @@ export class TabsRecordComponent implements OnInit {
       }
       this.layerFields.forEach(item => this.objectData.push(item.name));
       for (let i = 0; i < this.allDataTable.length; i++) {
-        // let _data=[];
         let objectData = Object.keys(this.allDataTable[i]);
         let _dataDetail = {}
         for (let key of objectData) {
           let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
           const obj = this.allDataTable[i][key];
-          // key= b[0].name;
           let a = dateFormat.filter(item => item == key)
           if (a.length > 0) {
             this.allDataTable[i][key] = this.FormatDateToDDMMYYY(this.allDataTable[i][key])
@@ -252,10 +171,7 @@ export class TabsRecordComponent implements OnInit {
           if (obj instanceof Object) {
             this.allDataTable[i][key] = obj.name;
           }
-          // let _dataDetail ={
-          //   field: b[0].name,
-          //   value: this.allDataTable[i][key]
-          // }
+
           
           if (b.length == 0) {
             _dataDetail[key] = this.allDataTable[i][key];
@@ -307,15 +223,12 @@ export class TabsRecordComponent implements OnInit {
 
   SavePDF() {
     this.reported.generatePdf("exportTable");
-    // this.reported.generateExcel(this.allDataTable);
-
   }
   saveExcel() {
     try {
       this.reported.getDataExcel(this.objClassCode, this.objClassSubCode, "code", "asc", "", this.url).subscribe(res => {
         var file = new File([res], 'excel.xlsx', { type: res.type });
         const url = window.URL.createObjectURL(file);
-        // window.open(url);
 
         var link = document.createElement('a');
         link.href = url;

@@ -172,7 +172,7 @@ export class PlanComponent implements OnInit {
   }
 
   calcOrderNum(index: number) {
-    return (5 * (this.page - 1)) + (index + 1)
+    return (this.pageSize * (this.page - 1)) + (index + 1)
   }
 
   formatDateTime(date: string) {

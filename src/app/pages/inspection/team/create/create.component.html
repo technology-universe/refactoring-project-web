@@ -23,29 +23,53 @@
                 <div class="pr-5 pl-5">
                     <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem);" [config]="scrollbarConfig">
                         <div *ngIf="objFields" class="popup-content">
-                            <div *ngFor="let item of _returnData | keyvalue: orderBySeqNumber">
-                                <div *ngIf="isCreatePage || (!isCreatePage && item.key != 'Code')" class="row popup-row align-items-center">
-                                    <div class="col-5 p-1">
-                                        <span class="popup-content-title font-weight-bold">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>:
-                                    </div>
-                                    <div class="col-7 p-1">
-                                        <input [autofocus]="checkFirstInputKey(item.key)" *ngIf="item.value.componentUi == 'InputText' && item.value.type == 'string'" type="text" [(ngModel)]="item.value.value" class="form-control mb-2">
-                                        <input [autofocus]="checkFirstInputKey(item.key)" *ngIf="item.value.componentUi == 'InputText' && (item.value.type == 'double' || item.value.type == 'int' || item.value.type == 'float')" [(ngModel)]="item.value.value" type="number" class="form-control mb-2">
-                                        <input *ngIf="item.value.componentUi == 'Calendar(Date)'" [(ngModel)]="item.value.value" type="date" class="form-control mb-2 pt-0 pb-0">
-                                        <input *ngIf="item.value.componentUi == 'Calendar(DateTime)'" [(ngModel)]="item.value.value" type="datetime-local" class="form-control mb-2 pt-0 pb-0">
-                                        <input *ngIf="item.value.componentUi == 'Calendar(Time)'" [(ngModel)]="item.value.value" type="time" class="form-control mb-2 pt-0 pb-0">
-                                        <div *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'" class="mb-2"> 
-                                            <selecbox-single-choice [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" (onSelect)="item.value.value = $event"></selecbox-single-choice>
-                                        </div>
-                                        <div *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'" class="mb-2"> 
-                                            <selecbox-multi-choice 
-                                                [searchId]="'searchForSelectMultiChoice'" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
-                                                (onSelect)="item.value.value = $event">
-                                            </selecbox-multi-choice>
-                                        </div>
-                                    </div>
-                                </div> 
+                            <div class="row popup-row align-items-center">
+                                <div class="col-5 p-1">
+                                    <span class="popup-content-title font-weight-bold">{{'inspection-plan-title' | translate}}</span><span class="text-danger"> *</span>:
+                                </div>
+                                <div class="col-7 p-1 mb-2">
+                                    <selectbox [data]="listPlans" [title]="'inspection-plan-placeholder'" [selectedId]="selectedPlanId" (onSelect)="onSelectPlan($event)"></selectbox>
+                                </div>   
                             </div>
+                            <div class="mb-2" *ngIf="selectedPlan.id">
+                                <table class="table table-bordered fixed-width">
+                                    <thead style="border-bottom: 1px #ccc solid;">
+                                        <tr >
+                                            <th class="text-left middle-vertical" style="width: 20%">{{renderTableNameByCode('Targets')}}</th>   
+                                            <th class="text-center middle-vertical" style="width: 150px;">{{renderTableNameByCode('Type')}}</th>                                           
+                                            <th class="text-center middle-vertical">{{renderTableNameByCode('Fields')}}</th>  
+                                            <th class="text-center middle-vertical" style="width: 100px">{{renderTableNameByCode('Period')}}</th>
+                                            <th class="text-center middle-vertical" style="width: 100px">{{renderTableNameByCode('Start')}}</th>                                    
+                                            <th class="text-center middle-vertical" style="width: 100px">{{renderTableNameByCode('End')}}</th>  
+                                            <th class="text-center middle-vertical" style="width: 200px">{{renderTableNameByCode('Content')}}</th>                                    
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                            <tr>
+                                                <td *ngIf="selectedPlan.targets && selectedPlan.targets[0]" style="height: 45px;">{{selectedPlan.targets[0].name}}</td>
+                                                <td [attr.rowspan]="(selectedPlan.targets && selectedPlan.targets.length > 0) ? selectedPlan.targets.length : 1" *ngIf="!selectedPlan.targets || (selectedPlan.targets && selectedPlan.targets.length == 0)" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                                <td [attr.rowspan]="(selectedPlan.targets && selectedPlan.targets.length > 0) ? selectedPlan.targets.length : 1" *ngIf="selectedPlan.type" class="text-center">{{selectedPlan.type.name}}</td>
+                                                <td [attr.rowspan]="(selectedPlan.targets && selectedPlan.targets.length > 0) ? selectedPlan.targets.length : 1" *ngIf="!selectedPlan.type" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                                <td [attr.rowspan]="(selectedPlan.targets && selectedPlan.targets.length > 0) ? selectedPlan.targets.length : 1" *ngIf="selectedPlan.fields" class="text-center">{{selectedPlan.fields.name}}</td>
+                                                <td [attr.rowspan]="(selectedPlan.targets && selectedPlan.targets.length > 0) ? selectedPlan.targets.length : 1" *ngIf="!selectedPlan.fields" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                                <td [attr.rowspan]="(selectedPlan.targets && selectedPlan.targets.length > 0) ? selectedPlan.targets.length : 1" *ngIf="selectedPlan.period" class="text-center">{{selectedPlan.period}}</td>
+                                                <td [attr.rowspan]="(selectedPlan.targets && selectedPlan.targets.length > 0) ? selectedPlan.targets.length : 1" *ngIf="!selectedPlan.period" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                                <td [attr.rowspan]="(selectedPlan.targets && selectedPlan.targets.length > 0) ? selectedPlan.targets.length : 1" *ngIf="selectedPlan.start" class="text-center">{{formatDateTime(selectedPlan.start)}}</td>
+                                                <td [attr.rowspan]="(selectedPlan.targets && selectedPlan.targets.length > 0) ? selectedPlan.targets.length : 1" *ngIf="!selectedPlan.start" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                                <td [attr.rowspan]="(selectedPlan.targets && selectedPlan.targets.length > 0) ? selectedPlan.targets.length : 1" *ngIf="selectedPlan.end" class="text-center">{{formatDateTime(selectedPlan.end)}}</td>
+                                                <td [attr.rowspan]="(selectedPlan.targets && selectedPlan.targets.length > 0) ? selectedPlan.targets.length : 1" *ngIf="!selectedPlan.end" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                                <td [attr.rowspan]="(selectedPlan.targets && selectedPlan.targets.length > 0) ? selectedPlan.targets.length : 1" *ngIf="selectedPlan.content" class="text-center">{{selectedPlan.content}}</td>
+                                                <td [attr.rowspan]="(selectedPlan.targets && selectedPlan.targets.length > 0) ? selectedPlan.targets.length : 1" *ngIf="!selectedPlan.content" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            </tr>
+                                            <ng-container *ngFor="let target of selectedPlan.targets; let i = index;">
+                                                <tr *ngIf="i!=0">
+                                                    <td>{{target.name}}</td>
+                                                </tr>
+                                            </ng-container>
+                                    </tbody> 
+                                </table>
+                            </div>
+                            <auto-form [data]="_returnData" [isCreatePage]="isCreatePage" (onFormChange)="onFormChange($event)"></auto-form>
                         </div>
                     </perfect-scrollbar>
                 </div>

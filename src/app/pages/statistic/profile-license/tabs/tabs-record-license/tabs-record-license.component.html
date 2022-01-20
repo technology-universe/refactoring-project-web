@@ -29,8 +29,7 @@
                             <p *ngIf="row[col]">{{row[col]}}</p>
 
                         </td>
-                        <!-- <td *ngFor="let col of objectData" class="text-center"
-                            style="min-width: 150px;min-height: 30px;" >{{row[col]}}</td> -->
+
                     </tr>
                 </tbody>
             </table>
@@ -42,8 +41,7 @@
             aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
         </ngb-pagination>
     </div>
-    <!-- </div> -->
-    <!-- </div> -->
+
 </div>
 
 
@@ -67,7 +65,6 @@
             <div class="">
                 <div class=""><i class="mdi mdi-magnify"></i></div>
             </div>
-            <!-- <i class="mdi mdi-magnify ml-2"></i> -->
             <input class="searchInput" type="text" name="search" [(ngModel)]="searchKey" autocomplete="off"
                 placeholder="Tìm kiếm..." (ngModelChange)="onModelChangeForm($event)">
         </div>

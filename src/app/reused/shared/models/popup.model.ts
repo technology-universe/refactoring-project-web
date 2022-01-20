@@ -1,4 +1,4 @@
-export class PopupEditorInputModel {
+export class AutoFormDataModel {
     constructor() {
     }
     type: string;

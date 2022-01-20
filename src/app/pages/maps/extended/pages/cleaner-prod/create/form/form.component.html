@@ -1,18 +1,4 @@
 <div class="card stretch-card popup-data full-height">
-    <!-- <div class="card-header pr-1">
-        <div class="row p-0 pl-3 pr-3">
-            <div class="col-md-10 col-9 pt-1">
-                <p class="mb-0 pb-0"><b>{{'global-infor' | translate}} {{selectionExtendedLayer.name}}</b></p>
-                <p class="mb-0"><span class="popup-subtitle">{{'extended-management-enterprise-title' | translate}}:
-                        {{baseEntData.name}}</span></p>
-                <p class="mb-0"><span class="popup-subtitle">{{codeField.name}}: {{baseEntData.code}}</span></p>
-            </div>
-            <div class="col-md-2 col-3 text-right pr-2">
-                <button class="btn btn-success btn-round" title="{{'global_submit' | translate}}" (click)="submit()"><i
-                        class="mdi mdi-content-save mdi-18px"></i></button>
-            </div>
-        </div>
-    </div> -->
     <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem - 7rem);" [config]="scrollbarConfig">
         <div class="card-header pr-1">
             <div class="group-infor">
@@ -69,31 +55,23 @@
                                 *</span>:
                         </div>
                         <div class="col-7 p-1">
-                            <input [autofocus]="checkFirstInputKey(item.key)" *ngIf="item.value.type == 'string'" type="text" [(ngModel)]="item.value.value"
-                                class="form-control mb-2">
-                            <input [autofocus]="checkFirstInputKey(item.key)" *ngIf="item.value.type == 'double' || item.value.type == 'int' || item.value.type == 'float'"
-                                [(ngModel)]="item.value.value" type="number" class="form-control mb-2">
-                            <input *ngIf="item.value.type == 'Date'" [(ngModel)]="item.value.value" type="date"
-                                class="form-control mb-2">
-                            <input *ngIf="item.value.type == 'DateTime'" [(ngModel)]="item.value.value" type="datetime-local"
-                                class="form-control mb-2">
-                            <div *ngIf="item.value.type == 'ObjType' && item.value.componentUi == 'Combobox(SingleChoice)'"
-                                class="mb-2">
-                                <selecbox-single-choice [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value"
-                                    (onSelect)="item.value.value = $event"></selecbox-single-choice>
+                            <input [autofocus]="checkFirstInputKey(item.key)" *ngIf="item.value.componentUi == 'InputText' && item.value.type == 'string'" type="text" [(ngModel)]="item.value.value" class="form-control mb-2">
+                            <input [autofocus]="checkFirstInputKey(item.key)" *ngIf="item.value.componentUi == 'InputText' && (item.value.type == 'double' || item.value.type == 'int' || item.value.type == 'float')" [(ngModel)]="item.value.value" type="number" class="form-control mb-2">
+                            <input *ngIf="item.value.componentUi == 'Calendar(Date)'" [(ngModel)]="item.value.value" type="date" class="form-control mb-2 pt-0 pb-0">
+                            <input *ngIf="item.value.componentUi == 'Calendar(DateTime)'" [(ngModel)]="item.value.value" type="datetime-local" class="form-control mb-2 pt-0 pb-0">
+                            <input *ngIf="item.value.componentUi == 'Calendar(Time)'" [(ngModel)]="item.value.value" type="time" class="form-control mb-2 pt-0 pb-0">
+                            <div *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'" class="mb-2"> 
+                                <selecbox-single-choice [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" (onSelect)="item.value.value = $event"></selecbox-single-choice>
                             </div>
-                            <!-- <div *ngIf="item.value.type == 'BaseStatus' && item.value.componentUi == 'Combobox(SingleChoice)'"
-                                class="mb-2">
-                                <selecbox-single-choice [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value"
-                                    (onSelect)="item.value.value = $event"></selecbox-single-choice>
-                            </div> -->
-                            <div *ngIf="item.value.type == 'ArrayObjType' && item.value.componentUi == 'Combobox(MultiChoice)'"
-                                class="mb-2">
-                                <selecbox-multi-choice [searchId]="'searchForSelectMultiChoice'"
-                                    [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value"
+                            <div *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'" class="mb-2"> 
+                                <selecbox-multi-choice 
+                                    [searchId]="'searchForSelectMultiChoice'" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
                                     (onSelect)="item.value.value = $event">
                                 </selecbox-multi-choice>
                             </div>
+                            <div *ngIf="validate(item.value.regex, item.value.value, item.value.maxSize, item.value.minSize, item.value.maxValue, item.value.minValue)" class="error-status">
+                                {{item.value.name}} {{validate(item.value.regex, item.value.value, item.value.maxSize, item.value.minSize, item.value.maxValue, item.value.minValue)}}
+                            </div> 
                         </div>
                     </div>
                 </div>

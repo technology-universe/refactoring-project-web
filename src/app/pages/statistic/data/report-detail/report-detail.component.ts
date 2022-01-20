@@ -23,19 +23,6 @@ export class ReportDetailComponent implements OnInit {
   _statisticData: any = null;
 
 
-  // @Input()
-  // get statisticAPI(): any { return this._statisticAPI; }
-  // set statisticAPI(data: any) {
-  //   if (data != null) {
-  //     this._statisticData = data;
-  //     this.statisticData = { data: data };
-
-  //   }
-  //   if (data == null) {
-  //     this.statisticData = null;
-  //   }
-  // }
-  // private _statisticAPI: any = null;
 
   @Input()
   get data(): any { return this._data; }
@@ -92,8 +79,7 @@ export class ReportDetailComponent implements OnInit {
   }
   changeTab($event) {
     this.activeTab = $event.nextId;
-    // let url =this.router.url;
-    //this.location.replaceState('statistic/create/' + this.active);
+
   }
   selectItem(time, idx) {
     this.itemClicked = -1;

@@ -278,6 +278,7 @@ export class DetailRecordsComponent implements OnInit {
           let data = result.data as ListPagingModel;
           this.changeUrl();
           if (data.content) {
+            // debugger
             // console.log(data.content);
             this.allDataTable = data.content as DataOld[];
             this.getData();
@@ -311,7 +312,7 @@ export class DetailRecordsComponent implements OnInit {
     // this.dataTableFilter = data;
 
     if (this.allDataTable.length > 0) {
-      let type = this.allDataTable[0].admstrProcedSectorCode;
+      let type = this.allDataTable[0]?.admstrProcedSector?.code;
       const dateFormat = ["updatedAt", "createdAt", "issuedDate", "expiredDate"];
       this.checkField(type);
 

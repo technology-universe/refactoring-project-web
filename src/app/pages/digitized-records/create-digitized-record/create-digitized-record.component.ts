@@ -15,7 +15,7 @@ import { ServiceDigitizedRecordsService } from '../share/service/service-digitiz
 })
 export class CreateDigitizedRecordComponent implements OnInit {
   departmentList: department[] = [];
-  data: DataOld;
+  // data: DataOld;
   fileUpload: any;
   id: string;
   totalDocs: number = 5;
@@ -30,6 +30,26 @@ export class CreateDigitizedRecordComponent implements OnInit {
   businessName: string;
   fileAttach: string;
   deparmantId: string;
+  admstrProcedSector: any[] = [];
+  admstrProcedSectorCode: string;
+  years: any[] = [];
+
+  //show hiden
+  isShowChemical: boolean = false;
+  isShowEnegy: boolean = false;
+  error: boolean = false;
+  // chemical
+  chemicalName: string;
+  cas: string;
+  chemicalFormula: string;
+  chemicalProperties: string;
+  //enegy
+  supplier: string;
+  area: number;
+  totalLabors: string;
+  yearJointKeyEnt: number;
+  typeEnergy: string;
+  auditingAuthority: string;
   // code:string;
   name: string;
   type: string;
@@ -38,14 +58,15 @@ export class CreateDigitizedRecordComponent implements OnInit {
   searchKey: string = "";
 
   selectboxTitle: string = "search-widget-selectbox_title-department";
-  modalTitle:string = 'digitized-records_upload_file';
-  title:string = "digitized-records_upload_file";
-  subTitle:string ="digitized-records_choice_upload_file";
+
+  modalTitle: string = 'digitized-records_upload_file';
+  title: string = "digitized-records_upload_file";
+  subTitle: string = "digitized-records_choice_upload_file";
   // listData: any;
   // objectData: any;
 
   @ViewChild(ModalChangeUrlComponent) modal: ModalChangeUrlComponent;
-  
+
   constructor(
     public authService: AuthService,
     public toast: ToastrService,
@@ -60,10 +81,21 @@ export class CreateDigitizedRecordComponent implements OnInit {
 
   }
 
-  ngOnInit(): void {
+  ngOnInit() {
+    this.years = this.getyear();
     this.getListDepartment();
+    this.getAdmstrProcedSector();
   }
-
+  getyear() {
+    let startYear = 2000;
+    var currentYear = new Date().getFullYear();
+    var years = []
+    for (var i = startYear; i <= currentYear; i++) {
+      years.push(i);
+    }
+    years.sort(function (a, b) { return b - a });
+    return years;
+  }
   getListDepartment() {
     try {
       this.service.getListDepartment().subscribe(rs => {
@@ -90,6 +122,47 @@ export class CreateDigitizedRecordComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+
+  // new 
+  getAdmstrProcedSector() {
+    try {
+      this.service.getAdmstrProcedSector().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          // console.log(result.data)
+          let newArr = result.data;
+          let dataNull = {
+            name: "--- Lĩnh vực ---",
+            code: ""
+          }
+          newArr.unshift(dataNull);
+          this.admstrProcedSector = newArr;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") {
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  onChangeAdmstrProcedSector(e) {
+    this.isShowChemical = false;
+    this.isShowEnegy = false;
+    this.admstrProcedSectorCode = e.data.code;
+    if (this.admstrProcedSectorCode == 'HOACH') {
+      this.isShowChemical = true;
+    }
+    if (this.admstrProcedSectorCode == 'CTNLG') {
+      this.isShowEnegy = true;
+    }
+  }
   back() {
     window.history.back();
 
@@ -99,16 +172,23 @@ export class CreateDigitizedRecordComponent implements OnInit {
     // console.log(e)
     this.deparmantId = e.data.code
   }
-
-
+  onChangeYear($event) {
+    this.yearJointKeyEnt = $event.target.value;
+  }
   cancel() {
     window.history.back();
-    
+
     // this.routerService.navigate(['/digitized-records'])
 
   }
 
   submit() {
+    let pattern = /\.|\,/;
+    if (pattern.test(this.totalLabors)) {
+      this.error = true;
+      return
+    }
+
     let data = {
       code: this.idDoc,
       name: this.name,
@@ -121,8 +201,21 @@ export class CreateDigitizedRecordComponent implements OnInit {
       textNumber: this.textNumber,
       issuedDate: this.issuedDate,
       expiredDate: this.expiredDate,
-      issuedAgency: this.issuedAgency
+      issuedAgency: this.issuedAgency,
+
+      chemicalName: this.chemicalName,
+      CAS: this.cas,
+      chemicalFormula: this.chemicalFormula,
+      chemicalProperties: this.chemicalProperties,
+      supplier: this.supplier,
+      area: this.area.toString(),
+      totalLabors: this.totalLabors.toString(),
+      yearJointKeyEnt: this.yearJointKeyEnt,
+      typeEnergy: this.typeEnergy,
+      auditingAuthority: this.auditingAuthority,
+      admstrProcedSector: { code: this.admstrProcedSectorCode }
     }
+    // console.log(data)
     this.createDigitized(data);
 
   }
@@ -193,10 +286,10 @@ export class CreateDigitizedRecordComponent implements OnInit {
     this.fileUrl = e;
   }
   openModal() {
-    this.modal.open(this.modalTitle,this.title,this.subTitle)
+    this.modal.open(this.modalTitle, this.title, this.subTitle)
   }
-  disabled(){
-    if(this.idDoc && this.name && this.deparmantId){
+  disabled() {
+    if (this.idDoc && this.name && this.deparmantId && this.admstrProcedSectorCode) {
       return false
     }
     return true

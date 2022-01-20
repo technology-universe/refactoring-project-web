@@ -35,8 +35,8 @@
     .boxInput {
         position: relative;
         margin-left: 20px;
-        align-items: center;
-        display: flex;
+        align-items: center !important;
+        display: flex !important;
         textarea {
             position: absolute;
             width: 100%;
@@ -53,7 +53,7 @@
     }
 }
 :host ::ng-deep .boxwidth {
-    padding-top: 0px !important;
+    padding-top: 8px !important;
     span.text-overflow {
         padding-left: 0rem !important;
         padding-top: 5px !important;
@@ -84,4 +84,9 @@
 }
 .obligatory{
     color: red;
+    font-size: 0.8rem;
+}
+.text-info{
+    width: 30px;
+    height: 30px;
 }

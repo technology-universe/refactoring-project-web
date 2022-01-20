@@ -8,7 +8,7 @@ import { BasicService } from '@core/services/basic/basic.service';
 import { MainService } from '@core/services/main/main.service';
 import { InspectionTeamModel } from '../../shared/models/team.model';
 import { TeamService } from '../../shared/services/team.service';
-import { ObjectFieldModel } from '@app/shared/models/main.model';
+import { ObjectFieldModel, BaseEntModel } from '@app/shared/models/main.model';
 import { Basic } from '@core/lib/basic';
 
 @Component({
@@ -22,7 +22,9 @@ export class DetailComponent implements OnInit {
   objFields: ObjectFieldModel[] = [];
   dataId: string = "";
   showingData: InspectionTeamModel = new InspectionTeamModel;
-
+  notShowingFields: string[] = ["Id", "Targets"];
+  targets: BaseEntModel[] = [];
+  finishTargets: string[] = [];
   isShowLoading: boolean = false;
 
   constructor(private mainService: MainService, private authService: AuthService, private activatedRoute: ActivatedRoute, 
@@ -70,6 +72,8 @@ export class DetailComponent implements OnInit {
           if (item.code.toLowerCase() === key.toLowerCase()) item.value = value;
         }
       }
+      this.targets = (this.showingData["plan"] && this.showingData["plan"].targets) ? this.showingData["plan"].targets : [];
+      this.finishTargets = (this.showingData["plan"] && this.showingData["plan"].finishTargets) ? this.showingData["plan"].finishTargets : [];
     }
   
     renderTableNameByCode(code: string) {
@@ -90,5 +94,10 @@ export class DetailComponent implements OnInit {
 
     formatDateTime(date: string) {
       return Basic.formatDateTime(date);
+    }
+
+    isFinishInsp(businessCode: string){
+      if (this.finishTargets.includes(businessCode)) return true;
+      else return false;
     }
 }

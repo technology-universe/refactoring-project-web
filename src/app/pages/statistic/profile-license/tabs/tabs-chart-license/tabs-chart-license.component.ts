@@ -3,7 +3,6 @@ import * as Chart from 'chart.js';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../../shared/services/report.service';
-// import 'chartjs-plugin-labels';
 import { Workbook } from 'exceljs';
 import { jsPDF } from 'jspdf';
 import { jsPdfTable } from '@app/pages/statistic/shared/sharemodles/font';
@@ -48,7 +47,7 @@ export class TabsChartLicenseComponent implements OnInit {
   myCharts: any = undefined;
   show: boolean = false;
   isLoading: boolean = false;
-
+  heightChart: string = '300px'
   itemPresent;
   itemClicked;
 
@@ -84,11 +83,10 @@ export class TabsChartLicenseComponent implements OnInit {
       else {
         this.label = dataChart.objectKey;
         this.dataCharts = this.dataTableAll[0];
-        console.log(this.dataChart)
         this.loadChart();
-        // this.loadLegend()
-
       }
+      this.checkHeightChart()
+
     }
     if (dataChart == null) {
       this.myCharts.destroy();
@@ -138,7 +136,6 @@ export class TabsChartLicenseComponent implements OnInit {
         layout: {
           padding: 32
         },
-        // rotation:0.8,
         legend: {
           display: true,
           position: 'right',
@@ -155,7 +152,7 @@ export class TabsChartLicenseComponent implements OnInit {
           datalabels: {
             formatter: (value, ctx) => {
               let dataArr = ctx.chart.data.datasets[0].data;
-              let total = this.sum(dataArr);     // sum from lodash        
+              let total = this.sum(dataArr);
               let percentage = (value * 100 / total).toFixed(2) + "%";
               return percentage;
             },
@@ -163,7 +160,6 @@ export class TabsChartLicenseComponent implements OnInit {
             borderRadius: 4,
             borderWidth: 1,
             color: 'black',
-            // display:'auto',
             display: function (context) {
               if (context.dataset.data[context.dataIndex] !== 0) {
                 return 'auto'
@@ -173,14 +169,11 @@ export class TabsChartLicenseComponent implements OnInit {
               }
 
             },
-            // align: 'end',
-            // anchor: 'end',
             align: 'top',
             anchor: function (context) {
               let dataArr = context.dataset.data;
               let total: any = 0;
               for (let i = 0; i < dataArr.length; i++) {
-                // console.log(dataArr[i])
                 let b = dataArr[i]
                 total = total + b;
               }
@@ -235,14 +228,7 @@ export class TabsChartLicenseComponent implements OnInit {
             let splitTitle = app.doc.splitTextToSize(app.titleStatictis[i], 120, { align: 'center' });
             app.doc.setFont('Open-Sans-Regular', 'normal');
             let text = app.doc.text(splitTitle, 100, y - 5, { align: 'center' });
-
-            // var canvas = app.exportChart.nativeElement;
-            // var dataURL = canvas.toDataURL();
-            // var img = app.doc.addImage(dataURL, 'png', 20, 50, 170, 80);
-
             setTimeout(() => {
-
-              // var dataURL = this.myCharts.toBase64Image();
               var canvas = app.exportChart.nativeElement;
               var dataURL = canvas.toDataURL();
               var img = app.doc.addImage(dataURL, 'png', 20, y, 170, 90);
@@ -255,17 +241,10 @@ export class TabsChartLicenseComponent implements OnInit {
               else y += 100;
             }, 160);
 
-            // y += 90;
           }, 300 * i);
         })(i);
 
       }
-      // setTimeout(() => {
-
-      // }, 310 * this.titleStatictis.length)
-
-
-
     }
     else {
       var canvas = this.exportChart.nativeElement;
@@ -288,21 +267,14 @@ export class TabsChartLicenseComponent implements OnInit {
 
   initExcelForChart() {
     this.chartWorkbook = null;
-    //Excel Title, Header, Data
     var header = this.title;
 
     var day = moment().format('DD');
     var month = moment().format('MM');
     var year = moment().format('YYYY');
 
-    //Create workbook and worksheet
-    // let workbook = new Workbook();
     this.chartWorkbook = new Workbook();
     let worksheet = this.chartWorkbook.addWorksheet('sheet 1');
-
-    //Add Row and formatting
-    // let titleRow = worksheet.addRow([title]);
-    // titleRow.font = { name: 'Comic Sans MS', family: 4, size: 16, underline: 'double', bold: true }
 
     worksheet.mergeCells('A1:C1');
     worksheet.mergeCells('A2:C2');
@@ -342,11 +314,8 @@ export class TabsChartLicenseComponent implements OnInit {
 
 
 
-    // worksheet.mergeCells('B8:I20');
     var currentCellRows = 12
     var currentCellCols = 22
-    // var cellEnd;
-    //Add Header Row
     if (this.titleStatictis.length > 1) {
       for (let i = 0; i < this.titleStatictis.length; i++) {
         var app = this;
@@ -389,7 +358,6 @@ export class TabsChartLicenseComponent implements OnInit {
         extension: 'png',
       });
       worksheet.addImage(logo, currentCell);
-      // cellEnd = currentCell;  
     }
 
   }
@@ -397,7 +365,6 @@ export class TabsChartLicenseComponent implements OnInit {
   saveExcel() {
     this.isLoading = true;
     this.initExcelForChart();
-    //Generate Excel File with given name
     let timeout = 250 * this.titleStatictis.length;
     setTimeout(() => {
       if (this.titleStatictis.length > 1) {
@@ -410,5 +377,10 @@ export class TabsChartLicenseComponent implements OnInit {
       })
     }, timeout);
   }
-
+  checkHeightChart() {
+    if (this.label.length > 10) {
+      this.heightChart = '350px'
+    }
+    else this.heightChart = '300px'
+  }
 }

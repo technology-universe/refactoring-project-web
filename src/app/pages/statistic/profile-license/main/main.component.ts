@@ -92,7 +92,7 @@ export class MainComponent implements OnInit {
   selectboxTitleProcedure: string = "statistic-select-procedure";
   selectboxTitleTypeObjCert: string = "statistic-select-type-object-certificate";
 
-  // @ViewChild(SelectboxWSearchComponent) _selectbox;
+
   @ViewChild('searchWidgetAttributesIdprocedure') _selectboxProcedure: SelectboxWSearchComponent;
   @ViewChild('searchWidgetAttributesIddepartment') _selectboxDepartment: SelectboxWSearchComponent;
   @ViewChild('searchWidgetAttributesIdtypeObjCert') _selectboxTypeObjCert: SelectboxWSearchComponent;
@@ -350,11 +350,7 @@ export class MainComponent implements OnInit {
       this.statistictService.createStatisticPB(data).subscribe(async rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // this.data = result.data;
           this.title = 'Thống kê số lượng ' + result.data.structure.criteria.name.toLowerCase();
-          // this.data.cri = result.data.structure.criteria.values;
-          // this.data.static = data;
-          // this.data.type = "GP";
           let a = await this.generateTitle();
           this.data = {
             title: this.title,
@@ -363,7 +359,6 @@ export class MainComponent implements OnInit {
             type: "GP",
             data: result.data
           }
-          // this.data.title = this.title
           this.toast.success(result.message);
 
         } else {
@@ -451,12 +446,7 @@ export class MainComponent implements OnInit {
       this.statistictService.createStatisticPBDoc(data).subscribe(async rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-
-          // this.data = result.data;
-          // this.data.type = "HS";
           this.title = 'Thống kê số lượng ' + result.data.structure.criteria.name.toLowerCase();
-          // this.data.cri = result.data.structure.criteria.values;
-          // this.data.static = data;
           let a = await this.generateTitle();
           this.data = {
             title: this.title,

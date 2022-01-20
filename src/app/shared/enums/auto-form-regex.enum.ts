@@ -6,5 +6,6 @@ export enum RegexType {
   NUM_INT = "INTEGER",
   NUM_DEC = "DECIMAL",
   DATE = "DATE",
-  DATE_TIME = "DATE_TIME"
+  DATE_TIME = "DATE_TIME",
+  NONE = ""
 }

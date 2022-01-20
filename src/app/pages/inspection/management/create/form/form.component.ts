@@ -4,16 +4,16 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { LayerListModel, LayerFieldsModel, LayerEditorModel } from '@shared/models/layerlist.model';
-import { PopupEditorInputModel } from "@reused/shared/models/popup.model";
 import { FormSubscribedModel } from '@app/pages/maps/extended/shared/models/extended-management.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { PopupConfig } from '@reused/shared/config/popup.config';
 import { Basic } from '@app/core/lib/basic';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { AuthService } from '@core/services/auth/auth.service';
-import { ActivatedRoute, Router } from "@angular/router";
+import { Router } from "@angular/router";
 import { BasicService } from '@core/services/basic/basic.service';
 import { AutoFormProcess } from "@core/lib/auto-form-process";
+import { AutoFormRegex } from '@core/lib/auto-form-regex';
 
 @Component({
   selector: 'extended-form',
@@ -62,204 +62,9 @@ export class FormComponent implements OnInit {
     this.getLayerFields(this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode);
   }
 
-  //#region Main Func
-  getCodeField() {
-    this.codeField = new LayerFieldsModel;
-    for (let flds of this.allFields) {
-      if (flds.code === "Code") this.codeField = flds;
-    }
-  }
-
-  checkShowingField(field: string) {
-    if (this._notShowingEditorFields.includes(field.toLowerCase())) return false;
-    else return true;
-  }
-
-  filterNotInputFields() {
-    for (let field of this.allFields) {
-      if (this.checkShowingField(field.code)) {
-        if (field.dataType === "string") this._returnData[field.code] = {
-          type: field.dataType,
-          name: field.name,
-          seqNumber: field.seqNum,
-          value: this._isCreateExtened ? null : this._data[Basic.lowercaseFirstLetter(field.code)],
-          apiUrl: field.apiURL ? field.apiURL : "",
-          componentUi: field.componentUI ? field.componentUI : "",
-          required: field.required ? field.required : 0
-        } as PopupEditorInputModel;
-
-        if (field.dataType === "ObjType" && field.componentUI == "Combobox(SingleChoice)") {
-          let value;
-          if (this._isCreateExtened) value = null
-          else value = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)].code : null;
-
-          this._returnData[field.code] = {
-            type: field.dataType,
-            name: field.name,
-            seqNumber: field.seqNum,
-            value: value,
-            apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : "",
-            required: field.required ? field.required : 0
-          } as PopupEditorInputModel;
-        }
-
-        if ((field.dataType === "AdmstrProcedSector" || field.dataType === "BaseStatus") && field.componentUI == "Combobox(SingleChoice)") {
-          let value;
-          if (this._isCreateExtened) value = null
-          else value = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)].code : null;
-
-          this._returnData[field.code] = {
-            type: field.dataType,
-            name: field.name,
-            seqNumber: field.seqNum,
-            value: value,
-            apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : "",
-            required: field.required ? field.required : 0
-          } as PopupEditorInputModel;
-        }
-
-        if (field.dataType.includes("List") && field.componentUI == "Combobox(MultiChoice)") {
-          let value;
-          if (this._isCreateExtened) {
-            value = null
-          } else {
-            let currentValue = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)] : null;
-            if (currentValue) {
-              value = [];
-              for (let item of currentValue) {
-                value.push(item.code)
-              }
-            } else {
-              value = null;
-            }
-          }
-          this._returnData[field.code] = {
-            type: "ArrayObjType",
-            name: field.name,
-            seqNumber: field.seqNum,
-            value: this._isCreateExtened ? null : value,//dạng string[]
-            apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : "",
-            required: field.required ? field.required : 0
-          } as PopupEditorInputModel;
-        }
-
-        if (field.dataType === "double" || field.dataType === "int") this._returnData[field.code] = {
-          type: field.dataType,
-          name: field.name,
-          seqNumber: field.seqNum,
-          value: this._isCreateExtened ? null : this._data[Basic.lowercaseFirstLetter(field.code)],
-          apiUrl: field.apiURL ? field.apiURL : "",
-          componentUi: field.componentUI ? field.componentUI : "",
-          required: field.required ? field.required : 0
-        } as PopupEditorInputModel;
-
-        if (field.dataType === "Date" || field.dataType === "DateTime") this._returnData[field.code] = {
-          type: field.dataType,
-          name: field.name,
-          seqNumber: field.seqNum,
-          value: this._isCreateExtened ? null : this._data[Basic.lowercaseFirstLetter(field.code)],
-          apiUrl: field.apiURL ? field.apiURL : "",
-          componentUi: field.componentUI ? field.componentUI : "",
-          required: field.required ? field.required : 0
-        } as PopupEditorInputModel;
-      }
-    }
-  }
-
-  formatDateTime(date: string) {
-    return Basic.formatDate(date);
-  }
-
-  checkType(value) {
-    return typeof value;
-  }
-
-  orderBySeqNumber = (old, nw) => {
-    if (old.value.seqNumber > nw.value.seqNumber) {
-      return 1
-    } else {
-      return -1
-    }
-  }
-
-  dataProcessingForActionObj(data) {
-    let obj = {}
-    for (const [key, value] of Object.entries(data)) {
-      let _value = value as any
-      if (_value.type == "ObjType" && _value.componentUi == "Combobox(SingleChoice)") {
-        if (_value.value) {
-          obj[key] = {
-            code: _value.value
-          }
-        } else {
-          obj[key] = null
-        }
-      } else if (_value.type == "AdmstrProcedSector" && _value.componentUi == "Combobox(SingleChoice)") {
-        if (_value.value) {
-          obj[key] = {
-            code: _value.value
-          }
-        } else {
-          obj[key] = null
-        }
-      } else if (_value.type == "BaseStatus" && _value.componentUi == "Combobox(SingleChoice)") {
-        obj[key] = 1;
-      } else if (_value.type == "ArrayObjType" && _value.componentUi == "Combobox(MultiChoice)") {
-        if (_value.value) {
-          let stringArr = _value.value as string[];
-          let arr = [];
-          for (let i of stringArr) {
-            arr.push({
-              code: i
-            })
-          }
-          obj[key] = arr;
-        } else {
-          obj[key] = null
-        }
-      } else {
-        obj[key] = _value.value;
-      }
-      //edit coordinates/district/ward
-      if (key === "district" || key === "shape") {
-        obj["district"] = {
-          code: _value.code
-        };
-      }
-      if (key === "ward") {
-        obj["ward"] = {
-          code: _value.code
-        };
-      }
-      if (key === "shape") {
-        obj["shape"] = _value;
-      }
-    }
-    obj["status"] = {
-      code: "1"
-    };
-    return obj;
-  }
-  //#endregion
-
-  getLayerFields(layerCode, layerSubCode) {
-    this.allFields = [];
-    this._returnData = {};
-    this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.allFields = result.data as LayerFieldsModel[];
-        this.getCodeField();
-        this.filterNotInputFields();
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
+  //#region Main Func + Auto Form
+  back() {
+    this.basicService.backToPreviousPage("inspection/management");
   }
 
   getDataFromExtendedByCode(code, layerCode, layerSubCode) {
@@ -281,6 +86,7 @@ export class FormComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
+
   getDataFromExtendedById(id: string, layerCode: string, layerSubCode: string) {
     this.mapService.getFeatureOfLayerById(id, layerCode, layerSubCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
@@ -300,12 +106,55 @@ export class FormComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
+
+  //#endregion
+  
+  //#region Auto Form
+  getCodeField() {
+    this.codeField = new LayerFieldsModel;
+    for (let flds of this.allFields) {
+      if (flds.code === "Code") this.codeField = flds;
+    }
+  }
+
+  filterNotInputFields() {
+    this._returnData = AutoFormProcess.FormatToShowing(this._data, this._isCreateExtened, this.allFields, this._notShowingEditorFields);
+  }
+
+  onFormChange($event) {
+    this._returnData = $event;
+  }
+
+  getLayerFields(layerCode, layerSubCode) {
+    this.allFields = [];
+    this._returnData = {};
+    this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.allFields = result.data as LayerFieldsModel[];
+        this.getCodeField();
+        this.filterNotInputFields();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+  //#endregion
+
   submit() {
-    let data = this.dataProcessingForActionObj(this._returnData);
-    data["Code"] = this.baseEntData.code;
-    data["Name"] = this.baseEntData.name;
-    if (this._isCreateExtened) this.createExtend(data);
-    else this.updateExtend(this._data.id, data);
+    let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
+    if (requirementData.isValid) {
+      let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+      data["Code"] = this.baseEntData.code;
+      data["Name"] = this.baseEntData.name;
+      if (this._isCreateExtened) this.createExtend(data)
+      else this.updateExtend(this._data.id, data);
+    } else {
+      let fields = requirementData.invalidFields.join(", ");
+      this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
+    }
   }
 
   createExtend(data) {
@@ -334,13 +183,5 @@ export class FormComponent implements OnInit {
     }, error => {
       this.toast.error(error.message);
     })
-  }
-
-  back() {
-    this.basicService.backToPreviousPage("inspection/management");
-  }
-
-  checkFirstInputKey(key: string){
-    return AutoFormProcess.checkFirstInputKey(key, this._returnData);
   }
 }

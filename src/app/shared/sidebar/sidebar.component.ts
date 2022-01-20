@@ -223,7 +223,7 @@ export class SidebarComponent implements OnInit {
             name: "Quản lý đoàn thanh tra",
             routerLink: "/inspection/team",
             isCheckPerm: {
-              objClass: this.getObjClass("InspectionTeam")
+              objClass: this.getObjClass("InspectionPlan")
             }
           },
           {
@@ -298,6 +298,9 @@ export class SidebarComponent implements OnInit {
         }, {
           name: "Giấy chứng nhận - Giấy phép",
           routerLink: "/major-handling/certificate",
+        }, {
+          name: "E-Form",
+          routerLink: "/major-handling/e-form",
         }]
       }, {
         name: "Báo cáo thống kê",

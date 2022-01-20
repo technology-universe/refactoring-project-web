@@ -16,7 +16,6 @@ div.location {
     position: fixed;
     top: 5.7rem;
     right: 1.5rem;
-    // width: 500px;
 }
 @media screen and (max-width: 980px) {
     div.location {
@@ -47,10 +46,7 @@ div.location {
 table.table thead th {
     vertical-align: middle !important;
 }
-// .table-bordered thead th, .table-bordered thead td{
-//     font-size: 0.875rem !important;
 
-// }
 table {
     font-size: 0.9rem !important;
     vertical-align: middle !important;
@@ -79,8 +75,6 @@ perfect-scrollbar {
     border: 1.4px solid #fff !important;
     border-radius: 20px !important;
     margin-bottom: 0.5rem;
-    // box-shadow: none;
-    // box-shadow: 5px 5px 7px #888888;
 }
 
 .inputsearch {
@@ -132,16 +126,35 @@ $b: 1;
     } @else if $i == 7 {
         background-color: hsla(43, 89%, 62%, $opa);
         color: #f4c448;
+    }
+    @else if $i == 8 {
+        background-color: hsla(344, 58%, 48%, $opa);
+        color: #c2345a;
+    }
+    @else if $i == 9 {
+        background-color: hsla(59, 66%, 56%, $opa);
+        color: #d9d643;
+    }
+    @else if $i == 10 {
+        background-color: hsla(94, 50%, 58%, $opa);
+        color: #8cc95d;
+    }
+    @else if $i == 11 {
+        background-color: hsla(283, 60%, 55%, $opa);
+        color: #a945d1;
+    }
+    @else if $i == 7 {
+        background-color: hsla(339, 64%, 38%, $opa);
+        color: #a1234f;
     } @else {
-        background-color: hsla(299, 87%, 35%, $opa);
-        color: #a70ca9;
+        background-color: hsla(256, 60%, 38%, $opa);
+        color: #46279c;
     }
 }
-@for $i from 0 through 8 {
+@for $i from 0 through 20 {
     #backColor#{$i} {
         @include color($i, $a);
         font-family: "ubuntu-medium", sans-serif;
-        // color: gray;
         &.itemClicked {
             @include color($i, $b);
             color: white !important;

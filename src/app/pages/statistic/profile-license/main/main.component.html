@@ -31,17 +31,14 @@
                                 <option value="GP">
                                     {{'statistic-license' | translate}}</option>
                             </select>
-                            <!-- <selectbox-w-search [searchId]="'searchWidgetAttributesId'" [data]="layer"
-                                [title]="selectboxTitle" (onSelect)="onSelectLayer($event)" class="test">
-                            </selectbox-w-search> -->
+
                         </div>
                         <div class="ml-2 mt-3" *ngIf="typeLicense === 'GP'">
                             <h5>{{"statistic-criterion" | translate }}<span class="valid"> *</span></h5>
                             <select class="form-control custom-select mb-0" (change)="onChangeCriterion($event)"
                                 [(ngModel)]="selectionCriterionId">
                                 <option class="title" value=null>{{'statistic-select-criterion' | translate}}</option>
-                                <!-- <option value="Status">{{'statistic-select-statusPB' | translate}}</option>
-                                <option value="ActType">{{'statistic-select-typePB' | translate}}</option> -->
+
                                 <option *ngFor="let item of listCriterion" value="{{item.code}}">{{item.name}}</option>
 
                             </select>
@@ -68,9 +65,7 @@
                                         <label for="from-date" class="labeld2d">{{'statistic-range_by_time-d2d_from' |
                                             translate}}</label>
                                         <div class="input-group col-md-8 col-8">
-                                            <!-- <div class="input-group-prepend">
-                                                <div class="input-group-text"><i class="mdi mdi-calendar"></i></div>
-                                            </div> -->
+
                                             <input class="form-control custom-date-select padInput"
                                                 [(ngModel)]="selectionFromDate" type="date" ngbDatepicker
                                                 (ngModelChange)="onModelChangeForm($event)" #d="ngbDatepicker"
@@ -88,9 +83,7 @@
                                         <label class="labeld2d" for="to-date">{{'statistic-range_by_time-d2d_to' |
                                             translate}}</label>
                                         <div class="input-group col-md-8 col-8">
-                                            <!-- <div class="input-group-prepend">
-                                                <div class="input-group-text"><i class="mdi mdi-calendar"></i></div>
-                                            </div> -->
+
                                             <input class="form-control custom-date-select padInput"
                                                 [(ngModel)]="selectionToDate" placeholder="dd/mm/yyyy" type="date"
                                                 ngbDatepicker (ngModelChange)="onModelChangeTo($event)"
@@ -183,14 +176,7 @@
 
                             <div class="pl-2" style="margin-bottom: 0.63rem !important;">
                                 <h6>{{"statistic-license-department" | translate }}</h6>
-                                <!-- <select class="form-control custom-select" (change)="onChangeDepartment($event)" [disabled]="isDisabledDepartment()"
-                                id="select-profile" [(ngModel)]="typeLicense">
-                                <option class="title selBox" value=null>
-                                    {{'selectbox-title-department' | translate}}</option>
-                                <option class="selBox" *ngFor="let item of department" value="item.code">
-                                    {{item.name}}</option>
 
-                            </select> -->
                                 <selectbox-w-search class="selectbox 1 boxwidth" [searchId]="'searchWidgetAttributesIddepartment'" [data]="department"
                                     [title]="selectboxTitle" (onSelect)="onChangeDepartment($event)"
                                     [disabled]="isDisabledDepartment()" #searchWidgetAttributesIddepartment>
