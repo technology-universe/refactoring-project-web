@@ -1,6 +1,7 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { AutoFormProcess } from '@core/lib/auto-form-process';
 import { AutoFormRegex } from '@core/lib/auto-form-regex';
+import { Basic } from '@core/lib/basic';
 
 @Component({
   selector: 'auto-form',
@@ -40,4 +41,22 @@ export class AutoFormComponent implements OnInit {
     this.onFormChange.emit(this.data);
   }
 
+  checkConstraintFieldByAnother(parent: string, condition: string) :boolean{
+    if (!parent) return true;
+    else {
+      let checkValueArr = []
+      if (Basic.checkValidJSONString(condition)) checkValueArr = JSON.parse(condition);
+      if (!checkValueArr.length) return true
+      else {
+        let bool = false;
+        for (let val of checkValueArr) {
+          if (this.data[parent].value === val) {
+            bool = true;
+            break;
+          }
+        }
+        return bool;
+      }
+    }
+  }
 }

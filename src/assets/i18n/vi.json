@@ -849,8 +849,8 @@
     "inspection-plan-status": "Tình trạng",
     "inspection-plan-status_not_finished": "Chưa thanh tra",
     "inspection-plan-status_finished": "Đã thanh tra",
-    "inspection-plan-title": "Kế hoạch thanh tra",
-    "inspection-plan-placeholder": "--- Lựa chọn Kế hoạch thanh tra ---",
+    "inspection-plan-title": "Kế hoạch thanh tra kiểm tra",
+    "inspection-plan-placeholder": "--- Lựa chọn Kế hoạch thanh tra kiểm tra---",
     
     "log_system-system": "Truy cập hệ thống",
     "log_system-user": "Người thực hiện",

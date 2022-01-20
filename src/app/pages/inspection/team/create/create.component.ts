@@ -101,7 +101,7 @@ export class CreateComponent implements OnInit {
       if (result.code == 0) {
         this.showingData = result.data;
         this.selectedPlanId = this.showingData.plan ? this.showingData.plan.id : "";
-        this.selectedPlan = this.showingData.plan;
+        this.selectedPlan = this.showingData.plan ? this.showingData.plan : new InspectionPlanModel;
         this.setValue(this.selectedPlan);
         this.filterNotInputFields();
       } else {

@@ -9,7 +9,7 @@ import { FormComponent } from './create/form/form.component'
 
 import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
-import { ExtendedModule } from '@app/pages/maps/extended/extended.module';
+import { AutoFormModule } from '@reused/auto-form/auto-form.module';
 
 @NgModule({
   declarations: [ManagementComponent, CreateComponent, DetailComponent, FormComponent],
@@ -18,7 +18,7 @@ import { ExtendedModule } from '@app/pages/maps/extended/extended.module';
     ManagementRoutingModule,
     SharedModule,
     ReusedModule,
-    ExtendedModule
+    AutoFormModule
   ]
 })
 export class ManagementModule { }

@@ -15,7 +15,6 @@ import { ObjClassModel } from '@app/shared/models/main.model';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
-import { InspectionPlanModel } from '../shared/models/plan.model';
 
 @Component({
   selector: 'app-team',
@@ -77,7 +76,7 @@ export class TeamComponent implements OnInit {
   }
 
   loadObjClassData(){
-    this.mainService.getObjClassByCodeAndSubCode(this.code, this.subCode).subscribe(rs => {
+    this.mainService.getObjClassByCodeAndSubCode(this.planCode, this.subCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.currentObjClass = result.data[0] as ObjClassModel;
