@@ -164,7 +164,6 @@ export class EFormComponent implements OnInit {
 
   create() {
     this.routerService.navigate([`major-handling/e-form/create`], {queryParams: {}});
-
   }
 
 

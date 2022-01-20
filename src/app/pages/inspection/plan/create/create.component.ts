@@ -128,6 +128,10 @@ export class CreateComponent implements OnInit {
   }
 
   //#region Auto Form
+  onFormChange($event) {
+    this._returnData = $event;
+  }
+
   checkType(value){
     return typeof value;
   }

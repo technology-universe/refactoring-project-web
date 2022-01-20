@@ -7,7 +7,6 @@ import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
 import { CreateComponent } from './create/create.component';
 import { DetailComponent } from './detail/detail.component';
-import { ExtendedModule } from '@app/pages/maps/extended/extended.module';
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 
 @NgModule({
@@ -17,8 +16,7 @@ import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
     TeamRoutingModule,
     SharedModule,
     ReusedModule,
-    AutoFormModule,
-    ExtendedModule
+    AutoFormModule
   ]
 })
 export class TeamModule { }
