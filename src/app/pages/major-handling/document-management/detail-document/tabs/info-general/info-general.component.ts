@@ -126,9 +126,6 @@ export class InfoGeneralComponent implements OnInit {
             "dateReturn": this.documentDetail.returnedDate ? this.pipeDate.transform(this.documentDetail.returnedDate) : "",
             "dateFinish": this.documentDetail.completedDate ? this.pipeDate.transform(this.documentDetail.completedDate) : "",
           });
-          // this.loadData(this.documentDetail)
-          // this.documentService.shareRefesDocumentDetail(true);
-          // console.log(this.documentDetail)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

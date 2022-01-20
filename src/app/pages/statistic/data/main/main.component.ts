@@ -5,7 +5,6 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { dataCreateApi, layer } from '../../shared/sharemodles/models';
 import * as _moment from 'moment';
 import { ReportService } from '../../shared/services/report.service';
-import { Location } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { BasicService } from '@core/services/basic/basic.service';
 import { ApiReturnModel, DateTimeModel } from '@shared/models/global.model';
