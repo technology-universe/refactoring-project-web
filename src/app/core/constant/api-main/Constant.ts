@@ -69,6 +69,7 @@ export const Constant = {
     ADMSTRPROCED_CREATE: "AdmstrProced",
     ADMSTRPROCED_UPDATE: "AdmstrProced/{id}",
     LIST_ADMSTR_PROCED_BY_ADMSTR_PROCED_SECTOR_ID: 'AdmstrProced?admstrProcedSectorId={admstrProcedSectorId}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    GET_ALL_ADMSTR_PROCED: "AdmstrProced/get?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
 
     // ADMSTRPROCED SECTOR
     AS_GET_LIST: "AdmstrProcedSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",

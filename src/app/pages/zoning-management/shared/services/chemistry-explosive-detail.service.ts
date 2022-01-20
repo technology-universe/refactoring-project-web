@@ -47,146 +47,86 @@ export class ChemistryExplosiveDetailService {
     }
 
     getList(sortBy: string, sortOrder: string, searchKey: string, planningCode: string, planningType: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.apiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_DET_LIST).replace("{searchKey}", searchKey)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
 			.replace("{planningCode}", planningCode)
 			.replace("{planningType}", planningType)
-        return this.http.get(url, { headers: headers });
+        return this.http.get(url);
     }
 
     create(data: any) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.apiUrl + Constant.ITP_CHEMISTRY_EXPLOSIVE_DET_CREATE;
-        return this.http.post(url, data, { headers: headers });
+        return this.http.post(url, data);
     }
 
     update(data: any) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.apiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_DET_UPDATE).replace('{id}', data.id);
-        return this.http.put(url, data, { headers: headers });
+        return this.http.put(url, data);
     }
 
     delete(id: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.apiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_DET_DELETE).replace('{id}', id)
-        return this.http.delete(url, { headers: headers })
+        return this.http.delete(url)
     }
 
     getDetail(id: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.apiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_DET_DETAIL).replace('{id}', id);
-        return this.http.get(url, { headers: headers });
+        return this.http.get(url);
     }
 
     getDistrict() {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.apiUrl.concat(Constant.DISTRICT_OF).replace('{code}', '74')
             .replace('{sortBy}', 'name')
             .replace('{sortOrder}', 'asc')
             .replace('{searchKey}', '')
-        return this.http.get(url, { headers: headers });
+        return this.http.get(url);
     }
 
     getWard(districtCode: any) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.apiUrl.concat(Constant.WARD_OF).replace('{code}', districtCode)
             .replace('{sortBy}', 'name')
             .replace('{sortOrder}', 'asc')
             .replace('{searchKey}', '')
-        return this.http.get(url, { headers: headers });
+        return this.http.get(url);
     }
 
     getWardByProvice(proviceCode: any) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.apiUrl.concat(Constant.WARD_BY).replace('{code}', proviceCode)
             .replace('{sortBy}', 'name')
             .replace('{sortOrder}', 'asc')
             .replace('{searchKey}', '')
-        return this.http.get(url, { headers: headers });
+        return this.http.get(url);
     }
 
     getElectricityEnergy() {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.apiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_LIST)
             .replace('{sortBy}', 'code')
             .replace('{sortOrder}', 'asc')
             .replace('{searchKey}', '')
-        return this.http.get(url, { headers: headers });
+        return this.http.get(url);
     }
 
     getElectricityEnergyDetailType() {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.apiUrl.concat(Constant.OBJ_TYPE_GET_LIST)
             .replace('{sortBy}', 'name')
             .replace('{sortOrder}', 'asc')
             .replace('{searchKey}', '')
-        return this.http.get(url, { headers: headers });
+        return this.http.get(url);
     }
 
     getElectricityEnergyDetailTypeByObjClass(type: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.apiUrl.concat(Constant.OBJ_TYPE_OBJ_CLASS)
             .replace('{objClass}', type)
-        return this.http.get(url, { headers: headers });
+        return this.http.get(url);
     }
 
     getObjType() {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.apiUrl.concat(Constant.OBJ_TYPE_GET_LIST)
             .replace('{sortBy}', 'name')
             .replace('{sortOrder}', 'asc')
             .replace('{searchKey}', '')
-        return this.http.get(url, { headers: headers });
+        return this.http.get(url);
     }
 
     public onSelectDistrictWardSubject = new Subject<object>();

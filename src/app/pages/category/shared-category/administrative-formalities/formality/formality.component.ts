@@ -14,6 +14,7 @@ import { UserPermissionService } from '@app/core/services/permission/services/us
 import { AdmstrProcedModel } from '@app/pages/category/shared/models/admstr-proced.model';
 import { AdmstrProcedService } from '@app/pages/category/shared/services/admstr-proced.service';
 import { AdmstrProcedSectorService } from '@app/pages/category/shared/services/admstr-proced-sector.service';
+import { AdmstrProcedSectorModel } from '@app/pages/category/shared/models/admstr-proced-sector.model';
 
 @Component({
     selector: 'app-formality',
@@ -29,7 +30,6 @@ export class FormalityComponent implements OnInit {
     searchKey: string = "";
 
     listFormality: AdmstrProcedModel[] = []
-    listFormalitySync: AdmstrProcedModel[] = []
 
     sortBy: string = 'code'
     sortOrder: string = 'asc'
@@ -47,12 +47,12 @@ export class FormalityComponent implements OnInit {
     subTitle: string;
     modalType: string;
 
+    listAllAdmstrProceds: AdmstrProcedModel[] = []
     lgspList: LgspAdmstrProcedModel[] = []
     isHide: boolean
     isLoading: boolean;
-    isSearch: boolean = false;
     constructor(public authService: AuthService, private router: Router, private service: AdmstrProcedService, public toast: ToastrService,
-        private basicService: BasicService, public activatedRoute: ActivatedRoute, private sectorService: AdmstrProcedSectorService,
+        private basicService: BasicService, public activatedRoute: ActivatedRoute, private admstrProcedSectorSvc: AdmstrProcedSectorService,
         private lgspService: LgspService, public translate: TranslateService,
         private userPermService: UserPermissionService) {
         this.activatedRoute.queryParams.subscribe(data => {
@@ -65,6 +65,7 @@ export class FormalityComponent implements OnInit {
 
     ngOnInit(): void {
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+        this.getAllAdmstrProced(this.sortBy, this.sortOrder, this.searchKey)
     }
 
     ngOnChanges(changes: SimpleChange) {
@@ -80,9 +81,6 @@ export class FormalityComponent implements OnInit {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listFormality = result['data']
-                if (this.isSearch == false) {
-                    this.listFormalitySync = this.listFormality
-                }
             }
             else {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -123,9 +121,7 @@ export class FormalityComponent implements OnInit {
 
     search($event) {
         this.page = 1
-        this.isSearch = true
         this.searchKey = $event['search_string'];
-
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
     }
 
@@ -141,7 +137,6 @@ export class FormalityComponent implements OnInit {
                 this.lgspService.getListFromDVC_MC('WSDanhSachThuTuc', result.data, body).subscribe(data => {
                     var result = data["resultObject"]
                     this.lgspList = JSON.parse(result) as LgspAdmstrProcedModel[]
-
                     this.notify()
                     this.notifyModal.open();
                     this.isLoading = false;
@@ -179,9 +174,9 @@ export class FormalityComponent implements OnInit {
                 'admstrSectorLgspId': lgsp.LinhVucID.toString(),
                 'resolvedDate': lgsp.SoNgayGiaiQuyet.toString(),
                 'syncStatus': '1',
-                'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
+                'syncDate': formatDate(new Date(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
             } as AdmstrProcedModel
-            if (this.listFormalitySync.length == 0) {
+            if (this.listAllAdmstrProceds.length == 0) {
                 await this.service.create(data).then(rs => {
                     if (rs['code'] == 0) {
                         createMes = 0
@@ -193,7 +188,7 @@ export class FormalityComponent implements OnInit {
             }
             else {
                 let exist = 0
-                for (let sector of this.listFormalitySync) {
+                for (let sector of this.listAllAdmstrProceds) {
                     if (sector.lgspId == lgsp.ThuTucID) {
                         exist = 1;
                         if (!(sector.code == lgsp.ThuTucID && sector.name == lgsp.TenThuTuc
@@ -253,14 +248,14 @@ export class FormalityComponent implements OnInit {
         let exist = 0
         this.notifyModal.listItem = []
         for (let lgsp of this.lgspList) {
-            if (this.listFormalitySync.length == 0) {
+            if (this.listAllAdmstrProceds.length == 0) {
                 this.createCount++
                 // show list in modal
                 lgsp.PhanLoai = "Tạo mới"
                 this.notifyModal.listItem = this.lgspList
             }
             else {
-                for (let sector of this.listFormalitySync) {
+                for (let sector of this.listAllAdmstrProceds) {
                     if (sector.lgspId == lgsp.ThuTucID) {
                         exist = 1;
                         if (!(sector.code == lgsp.ThuTucID && sector.name == lgsp.TenThuTuc
@@ -331,5 +326,23 @@ export class FormalityComponent implements OnInit {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
+    }
+
+    getAllAdmstrProced(sortBy: string, sortOrder: string, searchKey: string) {
+        try {
+            this.service.getAllAdmstrProced(sortBy, sortOrder, searchKey).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.listAllAdmstrProceds = result.data;
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+                else this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
     }
 }
