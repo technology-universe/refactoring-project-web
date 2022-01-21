@@ -1,7 +1,8 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
 import { AutoFormProcess } from '@core/lib/auto-form-process';
 import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { Basic } from '@core/lib/basic';
+import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 
 @Component({
   selector: 'auto-form',
@@ -12,8 +13,8 @@ export class AutoFormComponent implements OnInit {
   @Input() data: object;
   @Input() isCreatePage: boolean;
   @Output() onFormChange = new EventEmitter<object>();
-
-  constructor() {
+  
+  constructor(private pubSubService: PubSubService) {
   }
 
   ngOnInit(): void {
@@ -39,6 +40,11 @@ export class AutoFormComponent implements OnInit {
 
   onChangeInput(){
     this.onFormChange.emit(this.data);
+  }
+
+  onChangeSelectbox(){
+    this.onFormChange.emit(this.data);
+    this.pubSubService.onSelectSelectboxPub(this.data);
   }
 
   checkConstraintFieldByAnother(parent: string, condition: string) :boolean{

@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { ActivatedRoute } from "@angular/router";
+import { ActivatedRoute, Router } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
@@ -9,8 +9,9 @@ import { BasicService } from '@core/services/basic/basic.service';
 import { MainService } from '@core/services/main/main.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
 import { EFormService } from '../../shared/services/e-form.service';
-import { ProcStepEFormModel } from '../../shared/models/e-form.model';
+import { ProcStepEFormModel, ProcStepEFormDetailModel } from '../../shared/models/e-form.model';
 import { ViewAttachFileModalComponent } from '@reused/view-attach-file-modal/view-attach-file-modal.component';
+import { CreateInputComponent } from './create-input/create-input.component';
 
 @Component({
   selector: 'app-design',
@@ -22,13 +23,15 @@ export class DesignComponent implements OnInit {
   subCode: string = "";
   objFields: ObjectFieldModel[] = [];
   _notShowingEditorFields: string[] = ["createdat", "updatedat", "id", "filetemplateurl"];
+  limitDataType: string[] = ["string", "code", "mail", "int", "decimal", "phone"]
 
   isShowLoading: boolean = false;
   @ViewChild(ViewAttachFileModalComponent) _fileViewer: ViewAttachFileModalComponent;
+  @ViewChild(CreateInputComponent) _actionModal: CreateInputComponent;
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
 
   dataId: string = "";
-  showingData: any[] = [];
+  showingData: ProcStepEFormDetailModel[] = [];
   totalData: number = 0;
   procStepEFormData: ProcStepEFormModel = new ProcStepEFormModel;
 
@@ -40,7 +43,7 @@ export class DesignComponent implements OnInit {
   sort: string = "desc";
   sortBy: string = "InputNameOnFile";
 
-  constructor(private mainService: MainService, private authService: AuthService, private activatedRoute: ActivatedRoute, 
+  constructor(private mainService: MainService, private authService: AuthService, private activatedRoute: ActivatedRoute, private routerService: Router,
     public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private eFormService: EFormService) { 
       this.activatedRoute.params.subscribe(params => {
         this.dataId = params.id;
@@ -59,7 +62,6 @@ export class DesignComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.objFields = result.data;
-        console.log(this.objFields)
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -89,7 +91,6 @@ export class DesignComponent implements OnInit {
       if (result.code == 0) {
         this.showingData = result.data;
         this.totalData = this.showingData.length;
-        console.log(this.showingData)
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -109,39 +110,19 @@ export class DesignComponent implements OnInit {
 
   checkToShowDataType(dataType: string){
     let returnName = "";
-    switch (dataType) {
-      case 'string':
-        returnName = 'global_datatype_string';
+    let checkData = this.eFormService.getEFormDataType();
+    for (let data of checkData) {
+      if (data.code == dataType) {
+        returnName = data.name;
         break;
-      case 'int':
-        returnName = 'global_datatype_int';
-        break;
-      case 'decimal':
-        returnName = 'global_datatype_decimal';
-        break;
-      case 'code':
-        returnName = 'global_datatype_code';
-        break;
-      case 'mail':
-        returnName = 'global_datatype_mail';
-        break;
-      case 'phone':
-        returnName = 'global_datatype_phone';
-        break;
-      case 'date':
-        returnName = 'global_datatype_date';
-        break;
-      case 'time':
-        returnName = 'global_datatype_time';
-        break;
-      default:
-        break;
+      }
     }
     return this.translate.instant(returnName);
   }
   
   back(){
-    this.basicService.backToPreviousPage(`major-handling/e-form`);
+    // this.basicService.backToPreviousPage(`major-handling/e-form`);
+    this.routerService.navigate([`major-handling/e-form`])
   }
 
   renderTableNameByCode(code: string) {
@@ -157,7 +138,7 @@ export class DesignComponent implements OnInit {
   }
 
   edit(data){
-
+    this._actionModal.open(data, this.procStepEFormData, "update")
   }
 
   delete(data){
@@ -165,11 +146,19 @@ export class DesignComponent implements OnInit {
   }
 
   create() {
-
+    this._actionModal.open(null, this.procStepEFormData, "create")
   }
 
   viewFile(){
     this._fileViewer.open(this.procStepEFormData.fileTemplateURL);
+  }
+
+  viewDesign(){
+    this.routerService.navigate([`major-handling/e-form/design/view`, this.dataId], {queryParams: {}});
+  }
+
+  onActionSuccess(){
+    this.loadData(this.dataId);
   }
 
 }

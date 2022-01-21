@@ -22,14 +22,21 @@ export class AutoFormProcess {
                 maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
                 minSize: typeof field.minSize == "number" ? field.minSize : null,
                 maxValue: field.maxValue ? field.maxValue : "",
-                minValue: field.minValue ? field.minValue : ""
+                minValue: field.minValue ? field.minValue : "",
+                parentCmbUI: {
+                  code: "",
+                  queryParam: ""
+                }
               } as AutoFormDataModel;
       
               if (field.componentUI == "Combobox(SingleChoice)") {
                 let value;
                 if (isCreateForm) value = null
                 else value = data[Basic.lowercaseFirstLetter(field.code)] ? data[Basic.lowercaseFirstLetter(field.code)].code : null;
-                
+                let getParentCmbUI = (Basic.checkValidJSONString(field.extra) && JSON.parse(field.extra).parentCmbUI) ? JSON.parse(field.extra).parentCmbUI : {
+                  code: "",
+                  queryParam: ""
+                }
                 returnData[field.code] = {
                   type: field.dataType,
                   name: field.name,
@@ -45,7 +52,8 @@ export class AutoFormProcess {
                   maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
                   minSize: typeof field.minSize == "number" ? field.minSize : null,
                   maxValue: field.maxValue ? field.maxValue : "",
-                  minValue: field.minValue ? field.minValue : ""
+                  minValue: field.minValue ? field.minValue : "",
+                  parentCmbUI: getParentCmbUI
                 } as AutoFormDataModel;
               }
       
@@ -64,6 +72,10 @@ export class AutoFormProcess {
                     value = null;
                   }
                 } 
+                let getParentCmbUI = (Basic.checkValidJSONString(field.extra) && JSON.parse(field.extra).parentCmbUI) ? JSON.parse(field.extra).parentCmbUI : {
+                  code: "",
+                  queryParam: ""
+                }
                 returnData[field.code] = {
                   type: "ArrayObjType",
                   name: field.name,
@@ -77,9 +89,10 @@ export class AutoFormProcess {
                   preventEdit: typeof field.preventEdit == "number" ? field.preventEdit : 0,
                   regex: field.validateRegex ? field.validateRegex : "",
                   maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
-                minSize: typeof field.minSize == "number" ? field.minSize : null,
+                  minSize: typeof field.minSize == "number" ? field.minSize : null,
                   maxValue: field.maxValue ? field.maxValue : "",
-                  minValue: field.minValue ? field.minValue : ""
+                  minValue: field.minValue ? field.minValue : "",
+                  parentCmbUI: getParentCmbUI
                 } as AutoFormDataModel;
               }
               
@@ -98,7 +111,11 @@ export class AutoFormProcess {
                 maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
                 minSize: typeof field.minSize == "number" ? field.minSize : null,
                 maxValue: field.maxValue ? field.maxValue : "",
-                minValue: field.minValue ? field.minValue : ""
+                minValue: field.minValue ? field.minValue : "",
+                parentCmbUI: {
+                  code: "",
+                  queryParam: ""
+                }
               } as AutoFormDataModel; 
       
               if (field.dataType === "Date") returnData[field.code] = {
@@ -116,7 +133,11 @@ export class AutoFormProcess {
                 maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
                 minSize: typeof field.minSize == "number" ? field.minSize : null,
                 maxValue: field.maxValue ? field.maxValue : "",
-                minValue: field.minValue ? field.minValue : ""
+                minValue: field.minValue ? field.minValue : "",
+                parentCmbUI: {
+                  code: "",
+                  queryParam: ""
+                }
               } as AutoFormDataModel; 
 
               if (field.dataType === "DateTime") returnData[field.code] = {
@@ -134,7 +155,11 @@ export class AutoFormProcess {
                 maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
                 minSize: typeof field.minSize == "number" ? field.minSize : null,
                 maxValue: field.maxValue ? field.maxValue : "",
-                minValue: field.minValue ? field.minValue : ""
+                minValue: field.minValue ? field.minValue : "",
+                parentCmbUI: {
+                  code: "",
+                  queryParam: ""
+                }
               } as AutoFormDataModel; 
             }
         }
