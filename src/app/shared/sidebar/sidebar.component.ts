@@ -355,6 +355,14 @@ export class SidebarComponent implements OnInit {
         isExpand: false,
         isAdmin: true,
         child: []
+      },
+      {
+        name: "Doanh nghiệp nhập liệu",
+        routerLink: "/subtable",
+        icon: "mdi mdi-table-edit",
+        isExpand: false,
+        isAdmin: true,
+        child: []
       }
     ];
     this.showMenuData = this.sidebarData; //showMenu use for Search

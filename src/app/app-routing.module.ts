@@ -20,6 +20,7 @@ const routes: Routes = [
   { path: 'indicators', canLoad:[AuthGuard], loadChildren: () => import('./pages/indicators/indicators.module').then(m => m.IndicatorsModule) },
   { path: 'business-report', canLoad:[AuthGuard], loadChildren: () => import('./pages/business-report/business-report.module').then(m => m.BusinessReportModule) },
   { path: 'digitized-records', canLoad:[AuthGuard], loadChildren: () => import('./pages/digitized-records/digitized-records.module').then(m => m.DigitizedRecordsModule) },
+  { path: 'subtable', canLoad:[AuthGuard], loadChildren: () => import('./pages/subtable/subtable.module').then(m => m.SubtableModule) },
   { path: 'inspection', canLoad:[AuthGuard], loadChildren: () => import('./pages/inspection/inspection.module').then(m => m.InspectionModule) },
   { path: '**', redirectTo: 'error'},
 ];
