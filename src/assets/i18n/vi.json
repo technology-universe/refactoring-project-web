@@ -1099,7 +1099,8 @@
     "statistic-reporting-period":"Kỳ báo cáo",
     "statistic-district":"Quận/Huyện",
     "statistic-business-code":"Mã doanh nghiệp",
-    "statistic-industry-cluster-code":"Mã cụm công nghiệp",
+    "statistic-industry-cluster":"Cụm công nghiệp",
+    "search-widget-selectbox-title-industry-cluster":"--- Chọn cụm công nghiệp ---",
     
     "sidebar-menu-digitized-records":"Hồ sơ số hóa",
     "sidebar-menu-digitized-records-file":"Hồ sơ một doanh nghiệp",
