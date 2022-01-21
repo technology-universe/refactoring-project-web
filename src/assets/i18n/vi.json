@@ -604,6 +604,7 @@
     "busi-proc-e_form_number_limit-to": "Giá trị lớn nhất ",
     "busi-proc-e_form_number_limit": "Giá trị từ ",
     "busi-proc-e_form_number_unlimit": "Không giới hạn giá trị",
+    "busi-proc-e_form_phone_limit": "Chứa từ 10-11 ký tự",
     "busi-proc-e_form_design_create_title": "Tạo mới trường nhập dữ liệu cho E-Form",
     "busi-proc-e_form_design_create_success": "Tạo mới trường nhập dữ liệu cho E-Form thành công",
     "busi-proc-e_form_design_update_title": "Chỉnh sửa trường nhập dữ liệu của E-Form",

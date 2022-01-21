@@ -58,7 +58,7 @@
                     </div>
                 </div>
             </div>
-            <div class="row mb-1 pt-0 pb-0" *ngIf="dataType.value == 'string'">
+            <div class="row mb-1 pt-0 pb-0" *ngIf="dataType.value == 'string' || dataType.value == 'code' || dataType.value == 'mail'">
                 <label for="minSize" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{renderTableNameByCode('InputMinSize')}}:</label>
                 <div class="col-lg-8 col-md-7">
                     <input type="text" class="form-control form-control-lg" id="minSize" formControlName="minSize" placeholder="{{'global_number_placeholder' | translate}}">
@@ -69,7 +69,7 @@
                     </div>
                 </div>
             </div>
-            <div class="row mb-1 pt-0 pb-0" *ngIf="dataType.value == 'string'">
+            <div class="row mb-1 pt-0 pb-0" *ngIf="dataType.value == 'string' || dataType.value == 'code' || dataType.value == 'mail'">
                 <label for="maxSize" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{renderTableNameByCode('InputMaxSize')}}:</label>
                 <div class="col-lg-8 col-md-7">
                     <input type="text" class="form-control form-control-lg" id="maxSize" formControlName="maxSize" placeholder="{{'global_number_placeholder' | translate}}">

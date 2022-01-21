@@ -136,30 +136,18 @@ export class CreateComponent implements OnInit {
   }
 
   onSelectionCode($event){
-    this._selectedCodeForCreate = $event.data.code;
+    this._selectedCodeForCreate = $event.data.businessCode ? $event.data.businessCode : $event.data.code;
     this._selectedNameForCreate = $event.data.name;
   }
   //#endregion
 
   //#region Auto Form
-  checkType(value){
-    return typeof value;
-  }
-
-  orderBySeqNumber = (old, nw) => {
-    if( old.value.seqNumber > nw.value.seqNumber){
-      return 1
-    } else {
-      return -1
-    }
-  }
-
   filterNotInputFields() {
     this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreatePage, this.currentObjFields, this._notShowingEditorFields);
   }
 
-  checkFirstInputKey(key: string){
-    return AutoFormProcess.checkFirstInputKey(key, this._returnData);
+  onFormChange($event) {
+    this._returnData = $event;
   }
   //#endregion
 

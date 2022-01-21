@@ -96,8 +96,8 @@ export class CreateInputComponent implements OnInit {
     let data = {
       appliedFields: ["inputDataType", "inputMinSize", "inputMaxSize", "inputMinValue", "inputMaxValue", "inputValidateRegex", "inputRequired", "inputNote", "inputComponentUI", "inputComponentUI", "inputNameOnFile"],
       inputDataType: dataType.code,
-      inputMinSize: (form.dataType === "string") ? parseFloat(form.minSize) : null,
-      inputMaxSize: (form.dataType === "string") ? parseFloat(form.maxSize) : null,
+      inputMinSize: (form.dataType === "string" || form.dataType === "code"|| form.dataType === "mail") ? parseFloat(form.minSize) : null,
+      inputMaxSize: (form.dataType === "string" || form.dataType === "code"|| form.dataType === "mail") ? parseFloat(form.maxSize) : null,
       inputMinValue: (form.dataType === "int" || form.dataType === "decimal") ? parseFloat(form.minValue) : null,
       inputMaxValue: (form.dataType === "int" || form.dataType === "decimal") ? parseFloat(form.maxValue) : null,
       inputValidateRegex: dataType.validateRegex,

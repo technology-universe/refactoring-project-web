@@ -23,6 +23,7 @@ export class DesignComponent implements OnInit {
   subCode: string = "";
   objFields: ObjectFieldModel[] = [];
   _notShowingEditorFields: string[] = ["createdat", "updatedat", "id", "filetemplateurl"];
+  limitDataType: string[] = ["string", "code", "mail", "int", "decimal", "phone"]
 
   isShowLoading: boolean = false;
   @ViewChild(ViewAttachFileModalComponent) _fileViewer: ViewAttachFileModalComponent;

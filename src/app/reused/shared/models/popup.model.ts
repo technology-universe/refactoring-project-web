@@ -16,4 +16,10 @@ export class AutoFormDataModel {
     minSize: number;
     maxValue: string;
     minValue: string;
+    parentCmbUI: ParentCmbUIModel;
+}
+
+export class ParentCmbUIModel {
+    code: string;
+    queryParam: string;
 }
