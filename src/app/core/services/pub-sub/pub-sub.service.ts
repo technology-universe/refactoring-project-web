@@ -47,4 +47,12 @@ export class PubSubService {
   onSelectLayerPub(data: object){
     this.onSelectLayerSubject.next(data);
   }
+
+  //auto form selectbox onSelect
+  public onSelectSelectboxSubject = new Subject<object>();
+  onSelectSelectboxSubjectEvent = this.onSelectSelectboxSubject.asObservable();
+
+  onSelectSelectboxPub(data: object){
+    this.onSelectSelectboxSubject.next(data);
+  }
 }

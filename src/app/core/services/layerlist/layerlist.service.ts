@@ -33,7 +33,8 @@ export class LayerListService {
     maxSize: 0,
     minValue: "",
     maxValue: "",
-    validateRegex: ""
+    validateRegex: "",
+    extra: ""
   }
 
   constructor(private http: HttpClient) { }

@@ -34,12 +34,13 @@ export class ObjectFieldModel {
     required: number;
     parentCode: string;
     parentCondition: string;
-    preventEdit: number;
-    minSize: number;
-    maxSize: number;
-    minValue: string;
-    maxValue: string;
-    validateRegex: string;
+    preventEdit?: number;
+    minSize?: number;
+    maxSize?: number;
+    minValue?: string;
+    maxValue?: string;
+    validateRegex?: string;
+    extra: string;
 }
 
 export class ObjTypeModel {
