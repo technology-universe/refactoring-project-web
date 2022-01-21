@@ -47,16 +47,14 @@ export class HideComponent implements OnInit {
 
     }
 
-    // json => tree
     json2TreeNode(jsonNode: any): TreeNode {
         let newNode: TreeNode = {
-            leaf: jsonNode.childCount,
             data: {
                 id: jsonNode.id,
                 code: jsonNode.code,
                 name: jsonNode.name,
-                parentCode: jsonNode.parentCode,
-                show: jsonNode.show
+                parent: jsonNode.parent,
+                type: jsonNode.type
             },
             children: []
         }
@@ -75,9 +73,15 @@ export class HideComponent implements OnInit {
                     this.treeService.nodeArray = []
                     this.treeService.treeNodes = []
                     for (let i = 0; i < this.exImSvcs.length; i++) {
-                        const exImSvcValue = this.exImSvcs[i];
-                        let treeNode = this.json2TreeNode(exImSvcValue);
-                        let treeNodeItem = new TreeNodeItem(exImSvcValue.id, exImSvcValue.parentId, treeNode);
+                        const item = this.exImSvcs[i];
+                        let treeNode = this.json2TreeNode(item);
+                        let treeNodeItem
+                        if (!item.parent) {
+                            treeNodeItem = new TreeNodeItem(item.id, null, treeNode);
+                        }
+                        else {
+                            treeNodeItem = new TreeNodeItem(item.id, item.parent.id, treeNode);
+                        }
                         this.treeService.nodeArray.push(treeNodeItem);
                     }
 
@@ -109,9 +113,15 @@ export class HideComponent implements OnInit {
                 this.selectedNodes = []
 
                 for (let i = 0; i < listTree.length; i++) {
-                    const ecomValue = listTree[i];
-                    let treeNode = this.json2TreeNode(ecomValue);
-                    let treeNodeItem = new TreeNodeItem(ecomValue.id, ecomValue.parentId, treeNode);
+                    const item = listTree[i];
+                    let treeNode = this.json2TreeNode(item);
+                    let treeNodeItem
+                        if (!item.parent) {
+                            treeNodeItem = new TreeNodeItem(item.id, null, treeNode);
+                        }
+                        else {
+                            treeNodeItem = new TreeNodeItem(item.id, item.parent.id, treeNode);
+                        }
                     this.selectedNodes.push(treeNodeItem.treeNode)
                 }
             }

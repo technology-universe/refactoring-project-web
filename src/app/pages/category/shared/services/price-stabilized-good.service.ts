@@ -39,7 +39,7 @@ export class PriceStabilizedGoodService {
         return this.http.post(url, data);
     }
 
-    update(data: PriceStabilizedGoodModel) {
+    update(data: any) {
         const url = this.mainApiUrl.concat(Constant.PRICESTABILIZEDGOOD_UPDATE).replace('{id}', data.id);
         return this.http.put(url, data);
     }
@@ -59,10 +59,17 @@ export class PriceStabilizedGoodService {
     }
 
     getListShow(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
-
-
         const url = this.mainApiUrl.concat(Constant.PRICESTABILIZEDGOOD_GET_SHOW)
             .replace("{userId}", userId)
+            .replace("{sortBy}", sortBy)
+            .replace("{sortOrder}", sortOrder)
+            .replace("{searchKey}", searchKey)
+        return this.http.get(url);
+    }
+
+    getChildren(parentId: string, sortBy: string, sortOrder: string, searchKey: string) {
+        const url = this.mainApiUrl.concat(Constant.PRICESTABILIZEDGOOD_GET_CHILDRENT)
+            .replace("{parentId}", parentId)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)

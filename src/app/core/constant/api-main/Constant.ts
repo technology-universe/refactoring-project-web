@@ -204,6 +204,7 @@ export const Constant = {
     PRICESTABILIZEDGOOD_GET_BY_ID: "PriceStabilizedGoods/{id}",
     PRICESTABILIZEDGOOD_GET_HIDE: 'PriceStabilizedGoods/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     PRICESTABILIZEDGOOD_GET_SHOW: 'PriceStabilizedGoods/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    PRICESTABILIZEDGOOD_GET_CHILDRENT: 'PriceStabilizedGoods/children/{parentId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // UNIT
     UNIT_LIST: 'Unit',
