@@ -51,7 +51,7 @@ export class ServiceDigitizedRecordsService {
     return this.http.get(url);
   }
   getAdmstrProcedSector(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
-    const url = this.mainApiUrl.concat(BusiProcConstant.GET_LIST_ADMPROCEDSECTOR)
+    const url = this.mainApiUrl.concat(BusiProcConstant.GET_LIST_ADMPROCEDSECTOR_OLD)
       .replace("{sortBy}", sortBy)
       .replace("{sortOrder}", sortOrder)
       .replace("{searchKey}", searchKey);
