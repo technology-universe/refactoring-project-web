@@ -82,4 +82,10 @@ export class SelectboxMultiChoiceComponent implements OnInit {
     this.searchKey = $event.search_string;
     this.loadData(this.searchKey);
   }
+
+  showingCodeOrBusiCode(data){
+    let code = "";
+    code = data.businessCode ? data.businessCode : data.code;
+    return code;
+  }
 }

@@ -7,7 +7,7 @@ import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
 import { DetailComponent } from './detail/detail.component';
 import { CreateComponent } from './create/create.component';
-import { ExtendedModule } from '@app/pages/maps/extended/extended.module';
+import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 import { FilterModalComponent } from './filter-modal/filter-modal.component';
 
 @NgModule({
@@ -17,7 +17,7 @@ import { FilterModalComponent } from './filter-modal/filter-modal.component';
     PlanRoutingModule,
     SharedModule,
     ReusedModule,
-    ExtendedModule
+    AutoFormModule
   ]
 })
 export class PlanModule { }

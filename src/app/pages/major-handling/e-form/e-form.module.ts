@@ -8,9 +8,10 @@ import { CreateComponent } from './create/create.component';
 import { DesignComponent } from './design/design.component';
 import { AutoFormModule } from '@reused/auto-form/auto-form.module';
 import { CreateInputComponent } from './design/create-input/create-input.component';
+import { ViewComponent } from './design/view/view.component';
 
 @NgModule({
-  declarations: [EFormComponent, CreateComponent, DesignComponent, CreateInputComponent],
+  declarations: [EFormComponent, CreateComponent, DesignComponent, CreateInputComponent, ViewComponent],
   imports: [
     CommonModule,
     EFormRoutingModule,

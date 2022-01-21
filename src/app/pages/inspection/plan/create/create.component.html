@@ -23,7 +23,7 @@
                 <div class="pr-5 pl-5">
                     <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem);" [config]="scrollbarConfig">
                         <div *ngIf="objFields" class="popup-content">
-                            <div *ngFor="let item of _returnData | keyvalue: orderBySeqNumber">
+                            <!-- <div *ngFor="let item of _returnData | keyvalue: orderBySeqNumber">
                                 <div *ngIf="item.value.componentUi">
                                     <div *ngIf="isCreatePage || (!isCreatePage && item.key != 'Code')" class="row popup-row align-items-center">
                                         <div class="col-5 p-1">
@@ -50,7 +50,8 @@
                                         </div>
                                     </div> 
                                 </div>
-                            </div>
+                            </div> -->
+                            <auto-form [data]="_returnData" [isCreatePage]="isCreatePage" (onFormChange)="onFormChange($event)"></auto-form>
                         </div>
                     </perfect-scrollbar>
                 </div>

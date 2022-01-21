@@ -1,4 +1,6 @@
 import { Component, OnInit, ViewChild, Output, EventEmitter, Input } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Validator } from '@core/lib/validator';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
@@ -8,18 +10,21 @@ import { BasicService } from '@core/services/basic/basic.service';
 import { MainService } from '@core/services/main/main.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
 import { EFormService } from '../../../shared/services/e-form.service';
-import { ProcStepEFormModel, EFormDataTypeModel } from '../../../shared/models/e-form.model';
+import { ProcStepEFormModel, EFormDataTypeModel, ProcStepEFormDetailModel } from '../../../shared/models/e-form.model';
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { Basic } from '@app/core/lib/basic';
 
+
 @Component({
-  selector: 'app-create-input',
+  selector: 'design-input-modal',
   templateUrl: './create-input.component.html',
   styleUrls: ['./create-input.component.scss']
 })
 export class CreateInputComponent implements OnInit {
-  @Output() onSubmit = new EventEmitter<object>();
+  @Output() onActionSuccess = new EventEmitter<object>();
   @Input() size: string;
+
+  actionFormGroup: FormGroup;
 
   selectedDataType: EFormDataTypeModel = new EFormDataTypeModel;
   code: string = "PBProcStepEFormDetail";
@@ -35,22 +40,80 @@ export class CreateInputComponent implements OnInit {
   actionType: string;  
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
 
-  eFormInputData: any;
+  eFormInputData: ProcStepEFormDetailModel = new ProcStepEFormDetailModel;
   eFormData: ProcStepEFormModel = new ProcStepEFormModel;
-
+  allDataTypes: EFormDataTypeModel[] = [];
+  allRequimentData: any[] = []
 
   constructor(private mainService: MainService, private authService: AuthService, private modalService: NgbModal, 
-    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private eFormService: EFormService) { }
+    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private eFormService: EFormService) { 
+      if (!this.size) this.size = "lg"
+      this.actionFormGroup = new FormGroup({
+        name: new FormControl('', [Validators.required]),
+        dataType: new FormControl('', [Validators.required]),
+        maxValue: new FormControl('', [Validator.NumberValidator]),
+        minValue: new FormControl('', [Validator.NumberValidator]),
+        maxSize: new FormControl('', [Validator.NumberValidator]),
+        minSize: new FormControl('', [Validator.NumberValidator]),
+        require: new FormControl('', []),
+        note: new FormControl('', [Validator.TextValidator]),
+      })
+    }
 
   ngOnInit(): void {
     this.loadObjFields();
+    this.getDataToRenderSelectbox();
+  }
+
+  get name() {
+    return this.actionFormGroup.get('name');
+  }
+  get dataType() {
+    return this.actionFormGroup.get('dataType');
+  }
+  get maxValue() {
+    return this.actionFormGroup.get('maxValue');
+  }
+  get minValue() {
+    return this.actionFormGroup.get('minValue');
+  }
+  get maxSize() {
+    return this.actionFormGroup.get('maxSize');
+  }
+  get minSize() {
+    return this.actionFormGroup.get('minSize');
+  }
+  get require() {
+    return this.actionFormGroup.get('require');
+  }
+  get note() {
+    return this.actionFormGroup.get('note');
   }
 
   clickLink(){
-    
+    let form = this.actionFormGroup.value;
+    let dataType = this.getDataTypeDetail(form.dataType);
+    let data = {
+      appliedFields: ["inputDataType", "inputMinSize", "inputMaxSize", "inputMinValue", "inputMaxValue", "inputValidateRegex", "inputRequired", "inputNote", "inputComponentUI", "inputComponentUI", "inputNameOnFile"],
+      inputDataType: dataType.code,
+      inputMinSize: (form.dataType === "string") ? parseFloat(form.minSize) : null,
+      inputMaxSize: (form.dataType === "string") ? parseFloat(form.maxSize) : null,
+      inputMinValue: (form.dataType === "int" || form.dataType === "decimal") ? parseFloat(form.minValue) : null,
+      inputMaxValue: (form.dataType === "int" || form.dataType === "decimal") ? parseFloat(form.maxValue) : null,
+      inputValidateRegex: dataType.validateRegex,
+      inputRequired: form.require,
+      inputNote: form.note,
+      inputComponentUI: dataType.componentUi,
+      inputNameOnFile: form.name,
+      procStepEForm: {
+        id: this.eFormData.id
+      }
+    }
+    if (this.isCreateModal) this.create(data);
+    else this.update(this.eFormInputData.id, data);
   }
 
-  open(eFormInputData, eFormData: ProcStepEFormModel, actionType: string) {
+  open(eFormInputData: ProcStepEFormDetailModel, eFormData: ProcStepEFormModel, actionType: string) {
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title', 
       centered: false,
@@ -85,9 +148,29 @@ export class CreateInputComponent implements OnInit {
     if (this.actionType == "create") {
       this.isCreateModal = true;
       this.eFormInputData = null;
+      this.actionFormGroup.reset({
+        "name": "",
+        "dataType": "",
+        "maxSize": null,
+        "minSize": null,
+        "maxValue": null,
+        "minValue": null,
+        "require": "",
+        "note": ""
+      });
     }
     else if (this.actionType == "update") {
       this.isCreateModal = false;
+      this.actionFormGroup.setValue({
+        "name": this.eFormInputData.inputNameOnFile ? this.eFormInputData.inputNameOnFile : "",
+        "dataType":this.eFormInputData.inputDataType ? this.eFormInputData.inputDataType : "",
+        "maxSize": typeof this.eFormInputData.inputMaxSize == "number" ? this.eFormInputData.inputMaxSize : null,
+        "minSize": typeof this.eFormInputData.inputMinSize == "number" ? this.eFormInputData.inputMinSize : null,
+        "maxValue": typeof this.eFormInputData.inputMaxValue == "number" ? this.eFormInputData.inputMaxValue : null,
+        "minValue": typeof this.eFormInputData.inputMinValue == "number" ? this.eFormInputData.inputMinValue : null,
+        "require": this.eFormInputData.inputRequired ? this.eFormInputData.inputRequired : "",
+        "note": this.eFormInputData.inputNote ? this.eFormInputData.inputNote : ""
+      });
     }
   }
 
@@ -117,55 +200,53 @@ export class CreateInputComponent implements OnInit {
     else return code;
   }
 
-  
+  getDataToRenderSelectbox(){
+    this.allDataTypes = this.eFormService.getEFormDataType();
+    this.allRequimentData = this.eFormService.getEFormRequiment();
+  }
+
+  getDataTypeDetail(code: string){
+    let dataType = new EFormDataTypeModel;
+    for (let item of this.allDataTypes) {
+      if (item.code == code) {
+        dataType = item;
+        break;
+      }
+    }
+    return dataType;
+  }
   //#endregion
 
   //#region submit data
-  // submit(){
-  //   let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-  //   if (this.isCreatePage) {
-  //     if (!this.selectedProcStep.id) this.toast.error(this.translate.instant("busi-proc-config-selection_required"));
-  //     else {
-  //       data["FileTemplateUrl"] = this.fileUrl;
-  //       data["ProcStep"] = {
-  //         id: this.selectedProcStep.id
-  //       }
-  //       this.create(data);
-  //     }
-  //   }
-  //   else {
-  //     data["FileTemplateUrl"] = this.fileUrl;
-  //     this.update(this.eFormId, data)
-  //   }
-  // }
+  create(data){
+    this.eFormService.createProcStepEFormDetail(data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("busi-proc-e_form_design_create_success"));
+        this.close();
+        this.onActionSuccess.emit();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
 
-  // create(data){
-  //   this.eFormService.createProcStepEForm(data).subscribe(rs => {
-  //     let result = rs as ApiReturnModel;
-  //     if (result.code == 0) {
-  //       this.toast.success(this.translate.instant("busi-proc-e_form_create_success"));
-  //       this.back();
-  //     } else {
-  //       if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-  //     }
-  //   }, error => {
-  //     this.toast.error(error.message);
-  //   })
-  // }
-
-  // update(id: string, data){
-  //   this.eFormService.updateProcStepEForm(id, data).subscribe(rs => {
-  //     let result = rs as ApiReturnModel;
-  //     if (result.code == 0) {
-  //       this.toast.success(this.translate.instant("busi-proc-e_form_update_success"));
-  //       this.back();
-  //     } else {
-  //       if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-  //     }
-  //   }, error => {
-  //     this.toast.error(error.message);
-  //   })
-  // }
+  update(id: string, data){
+    this.eFormService.updateProcStepEFormDetail(id, data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("busi-proc-e_form_design_update_success"));
+        this.close();
+        this.onActionSuccess.emit();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
   //#endregion
 
 }
