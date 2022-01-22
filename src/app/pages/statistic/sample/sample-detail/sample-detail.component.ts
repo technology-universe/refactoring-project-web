@@ -58,6 +58,7 @@ export class SampleDetailComponent implements OnInit {
 
   }
   openModal(code, name) {
+    console.log(code,name)
     this.saveModal.open(code, name);
   }
   getListSample() {
@@ -66,7 +67,6 @@ export class SampleDetailComponent implements OnInit {
         if (res.code == 0) {
           this.allDataTable = res.data;
           this.dataTableFilter = res.data;
-          // this.collectionSize = this.allDataTable.length;
           this.changePage();
         }
         else {
@@ -84,25 +84,7 @@ export class SampleDetailComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  // saveModalSample(e) {
-  //   try {
-  //     this.reported.getReportSample(e).subscribe(res => {
-  //       var file = new File([res], e.fileName, { type: res.type });
-  //       const url = window.URL.createObjectURL(file);
-  //       var link = document.createElement('a');
-  //       link.href = url;
-  //       link.download = e.fileName;
-  //       link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
-  //       setTimeout(() => {
-  //         window.URL.revokeObjectURL(url);
-  //         link.remove();
-  //       }, 100
-  //       )
-  //     });
-  //   } catch (error) {
-  //     this.toast.error(error.statusText);
-  //   }
-  // }
+
   detailSample(data) {
     this.ViewSampleModal.open(data);
   }
@@ -130,10 +112,6 @@ export class SampleDetailComponent implements OnInit {
             }
           }
         }
-        // let nameLower = x.name.toLowerCase();
-        // if (nameLower.includes(sear)) {
-        //   return x
-        // }
       });
       this.dataTableFilter = this.filterData;
     }

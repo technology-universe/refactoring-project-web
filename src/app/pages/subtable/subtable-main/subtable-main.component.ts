@@ -143,9 +143,9 @@ export class SubtableMainComponent implements OnInit {
   validate(type: string, value, maxSize: number, minSize: number, maxValue: string, minValue: string) {
     return AutoFormRegex.AutoValidate(type, value, maxSize, minSize, maxValue, minValue);
   }
-  filterNotInputFields() {
-    this._returnData = AutoFormProcess.FormatToShowing(this.showingData, true , this.childFields, this.notShowingFields);
-  }
+  // filterNotInputFields() {
+  //   this._returnData = AutoFormProcess.FormatToShowing(this.showingData, true , this.childFields, this.notShowingFields);
+  // }
   getLayerChildFields(layerCode, layerSubCode){
     this.subtableService.getListObjFieldsByCode(layerCode, layerSubCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
