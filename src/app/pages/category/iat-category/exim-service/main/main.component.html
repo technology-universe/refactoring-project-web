@@ -36,9 +36,7 @@
                         </td>
                         <td>{{rowData.name}}</td>
 
-                        <td class="text-center" *ngIf="rowData.type == 1">Nhập khẩu</td>
-                        <td class="text-center" *ngIf="rowData.type == 2">Xuất khẩu</td>
-                        <td class="text-center" *ngIf="rowData.type == 3">Xuất/Nhập khẩu</td>
+                        <td class="text-center" *ngIf="rowData.type">{{rowData.type.name}}</td>
                         <td class="text-center" *ngIf="!rowData.type"></td>
 
                         <td class="text-center">

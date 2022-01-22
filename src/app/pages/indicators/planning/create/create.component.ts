@@ -252,7 +252,7 @@ export class CreateComponent implements OnInit {
 
     async loadUnit() {
         try {
-            const result = <ApiReturnModel>await this.unitService.getList().toPromise();
+            const result = <ApiReturnModel>await this.unitService.getList('','','').toPromise();
             if (result.code == 0) {
                 this.units = result.data;
                 const pt = this.units.find(x => x.name == '%');

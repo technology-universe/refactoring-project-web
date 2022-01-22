@@ -136,7 +136,7 @@ export class SectorComponent implements OnInit {
                 this.lgspService.getListFromDVC_MC('WSDanhSachLinhVuc', result.data, body).subscribe(data => {
                     let result = data["resultObject"]
                     this.lgspList = JSON.parse(result) as LgspAdmstrProcedSectorModel[]
-
+                    this.lgspList = this.lgspList.filter(s => s.LinhVucID != '20692')
                     this.notify()
                     this.notifyModal.open();
                     this.isLoading = false;

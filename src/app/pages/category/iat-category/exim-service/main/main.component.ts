@@ -93,14 +93,11 @@ export class MainComponent implements OnInit {
     // json => tree
     json2TreeNode(jsonNode: any): TreeNode {
         let newNode: TreeNode = {
-            leaf: jsonNode.childCount,
             data: {
                 id: jsonNode.id,
                 code: jsonNode.code,
                 name: jsonNode.name,
-                parentCode: jsonNode.parentCode,
-                show: jsonNode.show,
-                syncDate: jsonNode.syncDate,
+                parent: jsonNode.parent,
                 type: jsonNode.type,
             },
             children: []
@@ -120,14 +117,18 @@ export class MainComponent implements OnInit {
                     this.treeService.nodeArray = []
                     this.treeService.treeNodes = []
                     for (let i = 0; i < this.listExImService.length; i++) {
-                        const ecomValue = this.listExImService[i];
-                        let treeNode = this.json2TreeNode(ecomValue);
-                        let treeNodeItem = new TreeNodeItem(ecomValue.id, ecomValue.parentId, treeNode);
+                        const item = this.listExImService[i];
+                        let treeNode = this.json2TreeNode(item);
+                        let treeNodeItem
+                        if (!item.parent) {
+                            treeNodeItem = new TreeNodeItem(item.id, null, treeNode);
+                        }
+                        else {
+                            treeNodeItem = new TreeNodeItem(item.id, item.parent.id, treeNode);
+                        }
                         this.treeService.nodeArray.push(treeNodeItem);
                     }
-
                     this.treeService.buildTree();
-                    // this.treeNodes = this.treeService.treeNodes;
                     this.trees = this.treeService.treeNodes
 
                     this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)

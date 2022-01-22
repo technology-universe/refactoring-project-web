@@ -284,7 +284,7 @@ export class CreateComponent implements OnInit {
 
     deleteNodeSelect() {
         this.actionFormGroup.patchValue({
-            "parentText": ""
+            "parentText": this.translate.instant('category-economic-sector-parent-select')
         });
         this.parentId = ''
         this.parentCode = ''

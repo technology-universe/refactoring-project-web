@@ -9,16 +9,18 @@
         </h4>
     </div>
 </div>
-
 <div class="col-12">
-    <p-table #dt [value]="priceStabilized" [(selection)]="selectedNodes" dataKey="code"
-    [scrollable]="true" scrollHeight="calc(60vh - 50px)"
-    [globalFilterFields]="['code','name']">
-
+    <p-treeTable #tt [value]="treeNodes"
+        styleClass="p-treetable-sm"
+        [resizableColumns]="true"
+        selectionMode="checkbox" [(selection)]="selectedNodes"
+        [scrollable]="true" scrollHeight="calc(60vh - 50px)"
+        [globalFilterFields]="['code','name']">
+        
         <ng-template pTemplate="caption">
             <div class="p-d-flex row">
                 <div class="justify-content-start">
-                    <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                    <p-treeTableHeaderCheckbox></p-treeTableHeaderCheckbox>
                     <span class="p-ml-2">{{'global_toogle-select-all' | translate}}</span>
                 </div>
                 <div class="justify-content-end group-right-items">
@@ -26,9 +28,9 @@
                         <form class="app-search mr-2">
                             <div class="position-relative">
                                 <input class="form-control" pInputText type="text"
-                                    (input)="dt.filterGlobal($event.target.value, 'contains')"
+                                    (input)="tt.filterGlobal($event.target.value, 'contains')"
                                     placeholder="{{'global_search-placeholder' | translate}}" />
-                                    <span class="mdi mdi-magnify"></span>
+                                <span class="mdi mdi-magnify"></span>
                             </div>
                         </form>
                         <button class="btnHeader btn btn-success" (click)="hide()">{{'global_submit' | translate}}</button>
@@ -36,20 +38,24 @@
                 </div>
             </div>
         </ng-template>
-        <ng-template pTemplate="header">
+        <ng-template pTemplate="header" style="background-color: white !important;">
             <tr>
-                <th style="width: 5% !important;">#</th>
-                <th class="text-center" style="width: 25% !important;">{{'category-price-stabilized-good-code' | translate}}</th>
+                <th style="width: 5%;">#</th>
+                <th style="width: 25%;">{{'category-price-stabilized-good-code' | translate}}</th>
                 <th>{{'category-price-stabilized-good-name' | translate}}</th>
             </tr>
         </ng-template>
-        <ng-template pTemplate="body" let-product>
+        <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
             <tr>
-                <td style="width: 5%">
-                    <p-tableCheckbox [value]="product"></p-tableCheckbox>
+                <td style="width: 5%;">
+                    <p-treeTableCheckbox [value]="rowNode" (click)="chooseNode(rowNode)"></p-treeTableCheckbox>
                 </td>
-                <td style="width: 25%" class="text-center">{{product.code}}</td>
-                <td>{{product.name}}</td>
+                <td style="width: 25%;">
+                    <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                    {{rowData.code}}
+                </td>
+                <td>{{rowData.name}}</td>
+
             </tr>
         </ng-template>
         <ng-template pTemplate="emptymessage">
@@ -57,6 +63,6 @@
                 <td colspan="7"><i class="not-found-content">{{'global_not-found' | translate}}</i></td>
             </tr>
         </ng-template>
-    </p-table>
+    </p-treeTable>
 
 </div>

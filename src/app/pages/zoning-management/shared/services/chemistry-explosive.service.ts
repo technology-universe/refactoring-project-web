@@ -36,55 +36,30 @@ export class ChemistryExplosiveService {
     }
 
     getList(sortBy: string, sortOrder: string, searchKey: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
-        const url = this.apiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_LIST).replace("{searchKey}", searchKey)
+        const url = this.apiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_LIST)
+            .replace("{searchKey}", searchKey)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
-        return this.http.get(url, { headers: headers });
+        return this.http.get(url);
     }
 
     create(data: any) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.apiUrl + Constant.ITP_CHEMISTRY_EXPLOSIVE_CREATE;
-        return this.http.post(url, data, { headers: headers });
+        return this.http.post(url, data);
     }
 
     update(data: any) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.apiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_UPDATE).replace('{id}', data.id);
-        return this.http.put(url, data, { headers: headers });
+        return this.http.put(url, data);
     }
 
     delete(id: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.apiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_DELETE).replace('{id}', id)
-        return this.http.delete(url, { headers: headers })
+        return this.http.delete(url)
     }
 
     getDetail(id: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.apiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_DETAIL).replace('{id}', id);
-        return this.http.get(url, { headers: headers });
+        return this.http.get(url);
     }
-
 }

@@ -24,23 +24,13 @@ export class LgspService {
     }
 
     getLGSP_DVCQG(service: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.mainApiUrl.concat(Constant.CONNECT_LGSP_DVCQG).replace('{service}', service)
-        return this.http.get(url, { headers: headers });
+        return this.http.get(url);
     }
 
     loginDVC_MC(){
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.mainApiUrl.concat(Constant.CONNECT_LGSP_DVCMC)
-        return this.http.get(url, { headers: headers });
+        return this.http.get(url);
     }
 
     getListFromDVC_MC(obj: string, lgspToken: string, body: any){
@@ -48,19 +38,13 @@ export class LgspService {
         const headers = new HttpHeaders({
             'Authorization': 'Bearer ' + lgspToken
         });
-        
         return this.http.post(url, body, {headers: headers})
     }
 
     getListFromNGSP(apiName: string){
         let urlNgsp = this.apiNGSP.concat(apiName)
         const url = this.mainApiUrl.concat(Constant.CONNECT_LGSP_NGSP).replace("{url}", urlNgsp)
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-        
-        return this.http.get(url, {headers: headers})
+        return this.http.get(url)
     }
 
     getListFromMC_SCT(apiName: string, lgspToken: string, body: any) {

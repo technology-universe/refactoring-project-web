@@ -299,7 +299,7 @@ export class CreateComponent implements OnInit {
         this.actionFormGroup.patchValue({
             "parentCode": "",
             "parentId": "",
-            "parentText": ""
+            "parentText": this.translate.instant('category-exim-good-parent-select')
         });
         this.parentCode = ''
         this.parentId = ''
