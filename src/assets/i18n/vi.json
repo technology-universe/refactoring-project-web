@@ -604,6 +604,7 @@
     "busi-proc-e_form_number_limit-to": "Giá trị lớn nhất ",
     "busi-proc-e_form_number_limit": "Giá trị từ ",
     "busi-proc-e_form_number_unlimit": "Không giới hạn giá trị",
+    "busi-proc-e_form_phone_limit": "Chứa từ 10-11 ký tự",
     "busi-proc-e_form_design_create_title": "Tạo mới trường nhập dữ liệu cho E-Form",
     "busi-proc-e_form_design_create_success": "Tạo mới trường nhập dữ liệu cho E-Form thành công",
     "busi-proc-e_form_design_update_title": "Chỉnh sửa trường nhập dữ liệu của E-Form",
@@ -1114,7 +1115,8 @@
     "statistic-reporting-period":"Kỳ báo cáo",
     "statistic-district":"Quận/Huyện",
     "statistic-business-code":"Mã doanh nghiệp",
-    "statistic-industry-cluster-code":"Mã cụm công nghiệp",
+    "statistic-industry-cluster":"Cụm công nghiệp",
+    "search-widget-selectbox-title-industry-cluster":"--- Chọn cụm công nghiệp ---",
     
     "sidebar-menu-digitized-records":"Hồ sơ số hóa",
     "sidebar-menu-digitized-records-file":"Hồ sơ một doanh nghiệp",
@@ -1165,6 +1167,14 @@
     "digitized-records-issued-auditing-authority":"Đơn vị kiểm toán",
     "digitized-records-adms-proced-sector":"Lĩnh vực",
     "digitized-records-issued-total-labors-error":"Số lao động là số nguyên",
+
+    "subtable-data":"Doanh nghiệp",
+    "subtable-business":"Mã doanh nghiệp",
+    "subtable-business-code-branch-code":"Mã doanh nghiệp/Mã chi nhánh",
+    "subtable-get-infomation-business":"Lấy thông tin doanh nghiệp",
+    "subtable-by-year":"Theo năm",
+    "subtable-enterprise-input":"Doanh nghiệp nhập liệu",
+
     "popup-data-title": "Thông tin dữ liệu",
     "popup-data-title_basic": "Thông tin Cơ bản",
     "popup-data-title_detail": "Thông tin Chi tiết",

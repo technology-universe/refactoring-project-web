@@ -61,6 +61,7 @@ export class LayerFieldsModel {
     minValue?: string;
     maxValue?: string;
     validateRegex?: string;
+    extra: string;
 }
 
 export class LayerEditorModel {

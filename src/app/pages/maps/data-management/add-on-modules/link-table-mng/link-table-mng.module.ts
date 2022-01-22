@@ -12,6 +12,7 @@ import { ImportExcelComponent } from './tools/import-excel/import-excel.componen
 import { DetailModalComponent } from './tools/detail-modal/detail-modal.component';
 import { ChildsComponent } from './childs/childs.component';
 import { CreateChildComponent } from './childs/create-child/create-child.component';
+import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 
 @NgModule({
   declarations: [
@@ -27,7 +28,8 @@ import { CreateChildComponent } from './childs/create-child/create-child.compone
     LinkTableMngRoutingModule,
     SharedModule,
     ReusedModule,
-    MapSharedModule
+    MapSharedModule,
+    AutoFormModule
   ],
   exports: [
     LinkTableMngComponent

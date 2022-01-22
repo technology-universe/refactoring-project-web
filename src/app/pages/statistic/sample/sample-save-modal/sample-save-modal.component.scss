@@ -5,7 +5,8 @@
     margin: 0;
     padding: 0 !important;
     position: relative;
-    width: 100%;
+    width: 98%;
+    height: 95%;
     .backSpin {
         z-index: 9999;
         position: absolute;
@@ -40,9 +41,30 @@
 }
 .boxCheck{
     align-items: center;
-    justify-content: space-between;
+    // justify-content: space-between;
 }
 .labelCheckBox{
     margin: 0;
+    margin-left: 5px;
+}
+.input-businesscode{
+    width: 100%;
+    border: 1px #ebedf2 solid;
+    border-radius: 4px;
+    height: 100%;
+    font-size: 0.8rem;
+    padding-left: 10px;
+}
+
+::ng-deep selectbox-w-search span.text-overflow{
+    padding-left: 0 !important; 
+}
+.row{
+    padding: 0 !important;
+    margin-left: 0.937rem;
+    margin-right: 0.937rem;
+}
+.btn{
+    margin-right: 0 !important;
     margin-left: 5px;
 }

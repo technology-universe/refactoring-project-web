@@ -1,0 +1,133 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-chart-gantt mdi-18px"></i></span>
+            {{"subtable-enterprise-input" | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item active"><a href="javascript:;"
+                        class="cursor-disabled">{{"subtable-enterprise-input" | translate}}</a></li>
+                <!-- <li class="breadcrumb-item active">{{'sidebar-menu-statistic_sample' | translate}}</li> -->
+            </ol>
+        </nav>
+    </div>
+    <div class="card full-height">
+        <div class="card-body">
+            <div class="row">
+                <div class="row col-lg-6 col-md-6 col-sm-12">
+                    <label class="col-lg-3 col-md-3 col-sm-12 title-input">{{"subtable-data" | translate }}<span
+                            class="require ml-2"> *</span></label>
+                    <selectbox-w-search [searchId]="'searchLayer'" [data]="layer" [title]="selectboxTitleLayer"
+                        (onSelect)="onSelectLayer($event)" class="col-lg-9 col-md-9 col-sm-12 boxwidth">
+                    </selectbox-w-search>
+                </div>
+                <div class="row col-lg-6 col-md-6 col-sm-12">
+                    <label class="col-lg-4 col-md-4 col-sm-12 title-input">{{"subtable-business" | translate }}<span
+                            class="require ml-2"> *</span></label>
+                    <div class="container-input col-lg-8 col-md-8 col-sm-12">
+                        <input type="text" [(ngModel)]="businessCode"
+                            placeholder='{{"subtable-business-code-branch-code" | translate}}'>
+                    </div>
+                </div>
+            </div>
+            <div class="container-button">
+                <button class="btn btn-success mr-2 p-2" (click)="getdataObj()">{{"subtable-get-infomation-business" |
+                    translate }}</button>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-12 pl-2 pr-2">
+                    <div class="group-infor mt-3">
+                        <label class="group-label">{{"global-infor" | translate}} {{'subtable-data' |
+                            translate}}</label>
+                        <div class="group-content">
+                            <div *ngIf="showingData">
+                                <div class="row" *ngFor="let item of currentObjFields">
+                                    <ng-container *ngIf="!isNotShowData(item.code)">
+                                        <div class="col-3">
+                                            <label class="title">{{item.name}}:</label>
+                                        </div>
+                                        <div class="col-9">
+                                            <div class="content"
+                                                *ngIf="item.value && !item.dataType.includes('Date') && (checkType(item.value) === 'string' || checkType(item.value) === 'number')">
+                                                {{item.value}}</div>
+                                            <div class="content"
+                                                *ngIf="item.value && (checkType(item.value) === 'string' && item.dataType.includes('Date'))">
+                                                {{formatDateTime(item.value)}}</div>
+                                            <div class="content"
+                                                *ngIf="item.value && checkType(item.value) === 'object'">
+                                                {{item.value.name}}</div>
+                                            <div class="content" *ngIf="!item.value"><i
+                                                    class="not-found-content">{{'global_no-infor' | translate}}</i>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </div>
+                            </div>
+
+                            <div *ngIf="!showingData">
+                                <i class="not-found-content">{{'global_no-infor' | translate}}</i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-12 pl-2 pr-2">
+                    <div class="group-infor mt-3">
+                        <label class="group-label">{{"subtable-by-year" | translate}}</label>
+                        <div class="group-content">
+                            <div *ngFor="let item of _returnData | keyvalue: orderBySeqNumber; let i = index">
+                                <!-- *ngIf="isCreateModal || (!isCreateModal && item.key != 'Code')" -->
+                                <div class="row popup-row align-items-center">
+                                    <div class="col-5 p-1">
+                                        <span class="popup-content-title">{{item.value.name}}</span><span
+                                            *ngIf="item.value.required === 1 || item.value.required === 3"
+                                            class="text-danger"> *</span>:
+                                    </div>
+                                    <div class="col-7 p-1">
+                                        <input [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value"
+                                            *ngIf="item.value.componentUi == 'InputText' && item.value.type == 'string'"
+                                            type="text" class="form-control mb-2">
+                                        <input [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value"
+                                            *ngIf="item.value.componentUi == 'InputText' && item.value.type == 'double' || item.value.type == 'int'  || item.value.type == 'float'"
+                                            type="number" class="form-control mb-2">
+                                        <input *ngIf="item.value.componentUi == 'Calendar(Date)'"
+                                            [(ngModel)]="item.value.value" type="date"
+                                            class="form-control mb-2 pt-0 pb-0">
+                                        <input *ngIf="item.value.componentUi == 'Calendar(Time)'"
+                                            [(ngModel)]="item.value.value" type="time"
+                                            class="form-control mb-2 pt-0 pb-0">
+                                        <input *ngIf="item.value.componentUi == 'Calendar(DateTime)'"
+                                            [(ngModel)]="item.value.value" type="datetime-local"
+                                            class="form-control mb-2 pt-0 pb-0">
+                                        <div *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'" class="mb-2">
+                                            <selecbox-single-choice-subtable [apiUrl]="item.value.apiUrl"
+                                                [currentValue]="item.value.value"
+                                                (onSelect)="item.value.value = $event">
+                                            </selecbox-single-choice-subtable>
+                                        </div>
+                                        <div *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'" class="mb-2">
+                                            <selecbox-multi-choice-subtable [apiUrl]="item.value.apiUrl"
+                                                [currentValue]="item.value.value"
+                                                (onSelect)="item.value.value = $event">
+                                            </selecbox-multi-choice-subtable>
+                                        </div>
+                                        <div *ngIf="validate(item.value.regex, item.value.value, item.value.maxSize, item.value.minSize, item.value.maxValue, item.value.minValue)"
+                                            class="error-status">
+                                            {{item.value.name}} {{validate(item.value.regex, item.value.value,
+                                            item.value.maxSize, item.value.minSize, item.value.maxValue,
+                                            item.value.minValue)}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- *ngIf="!showingData.economicSectors || (showingData.economicSectors && showingData.economicSectors.length == 0)" -->
+                            <div>
+                                <i class="not-found-content">{{'global_no-infor' | translate}}</i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

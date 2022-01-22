@@ -78,7 +78,7 @@ export class InfoSubmittedComponent implements OnInit {
 
           this.actionFormGroup.setValue({
             "fullName": this.applicantDetail?.fullName ? this.applicantDetail?.fullName : "",
-            "idDocType": this.applicantDetail?.idDocType.name ? this.applicantDetail?.idDocType.name : "",
+            "idDocType": this.applicantDetail?.idDocType?.name ? this.applicantDetail?.idDocType?.name : "",
             "idNumber": this.applicantDetail?.idDocNumber ? this.applicantDetail?.idDocNumber : "",
             "placeIssue": this.applicantDetail?.idDocIssuedBy ? this.applicantDetail?.idDocIssuedBy : "",
             "birthDate": this.applicantDetail?.birthday ? this.datePipe.transform(this.applicantDetail?.birthday) : "",
@@ -87,7 +87,6 @@ export class InfoSubmittedComponent implements OnInit {
             "landline": this.applicantDetail?.phoneNumberLandline ? this.applicantDetail?.phoneNumberLandline : "",
             "issuedDate": this.applicantDetail?.idDocIssuedDate ? this.datePipe.transform(this.applicantDetail?.idDocIssuedDate) : "",
             "submissionDate": this.applicantDetail?.submissionDate ? this.datePipe.transform(this.applicantDetail?.submissionDate) : "",
-
           });
           // this.toast.success(result.message);
         } else {
