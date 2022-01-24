@@ -28,7 +28,7 @@ export class ViewRecordComponent implements OnInit {
     public translate: TranslateService,
     private modalService: NgbModal,
   ) {
-    if (!this.size) this.size = 'lg'; //size: sm, md, lg
+    if (!this.size) this.size = 'lg'; 
   }
   ngOnInit(): void {
 

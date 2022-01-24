@@ -22,9 +22,7 @@ export class ListComponent implements OnInit {
   dataStatisticIn: any;
   filterData: any[] = [];
   data: any;
-  //pagination
-  // page: number = 1;
-  // pageSize: number = 10;
+
   searchKey: string = "";
   selectedStatsId: string = "";
 
@@ -128,11 +126,6 @@ export class ListComponent implements OnInit {
             dataStatistic: result.data,
             dataAPI: stats.data
           }
-          // this.statistictService.shreData(result);
-          // this.reportService.shreStatistic(stats.data);
-
-          // this.toast.success(result.message);
-          // this.showOrHiden = true;
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -175,8 +168,6 @@ export class ListComponent implements OnInit {
   back() {
     this.routerService.navigate(['statistic/data'], { queryParams: {} });
     this.dataStatisticIn = null;
-    // this.reportService.shreData('change');
-    // this.reportService.shreStatistic('');
 
   }
 }

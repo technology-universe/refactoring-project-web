@@ -41,7 +41,6 @@ export class SelectionOnMapForDocComponent implements AfterViewInit {
       showBasemapToggle: false
     });
     this.mapService.addAllMapWidgets();
-    // this.mapService.initDistrictBasemapImage();
     this._map = this.mapService.map;
     this._view = this.mapService.mapView;
 

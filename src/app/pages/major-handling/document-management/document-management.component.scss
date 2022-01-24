@@ -1,13 +1,7 @@
 .titleStatus {
     font-weight: bold;
 }
-// th,td{
 
-//     p{
-//         font-size: 0.875rem;
-
-//     }
-// }
 table.table {
     th {
         vertical-align: middle !important;
@@ -18,38 +12,6 @@ table.table {
     }
 }
 
-// @mixin color($i) {
-//     @if $i == 0 {
-//         background-color: #49cc90;
-//     } @else if $i == 1 {
-//         background-color: rgba(255, 206, 86, 0.8);
-//     } @else if $i == 2 {
-//         background-color: #ff9f40cc;
-//     } @else if $i == 3 {
-//         background-color: #cca349;
-//     } @else if $i == 4 {
-//         background-color: #6492ef;
-//     } @else if $i == 5 {
-//         background-color: #d91f1fcc;
-//     } @else if $i == 6 {
-//         background-color: #817778;
-//     } @else {
-//         background-color: #b9afb0;
-//     }
-// }
-// @for $i from 0 through 7 {
-//     .backColor#{$i} {
-//         color: #fff;
-//         border-radius: 10px;
-//         @include color($i);
-//         font-size: 0.7rem !important;
-//         font-weight: initial;
-//         line-height: 1;
-//         padding: 0.275rem 0.4625rem;
-//         font-family: "ubuntu-medium", sans-serif;
-//         display: inline-block;
-//     }
-// }
 th.hiden,
 td.hiden {
     display: none;

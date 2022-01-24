@@ -465,8 +465,6 @@ export class TabsCountComponent implements OnInit {
 
         var file = new File([res], 'excel.xlsx', { type: res.type });
         const url = window.URL.createObjectURL(file);
-        // window.open(url);
-
         var link = document.createElement('a');
         link.href = url;
         link.download = this.title;

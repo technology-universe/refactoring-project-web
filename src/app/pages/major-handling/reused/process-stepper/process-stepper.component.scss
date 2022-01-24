@@ -3,8 +3,6 @@
 }
 .green {
     background-color: #306bff !important;
-    // color: red !important;
-    // border: 1px solid red;
 }
 .complete {
     background-color: #32e67f !important;
@@ -42,7 +40,6 @@ div.process-stepper {
                 font-size: 1.3rem;
                 text-align: center;
                 text-decoration: none;
-                // cursor: pointer;
             }
             .step-title {
                 position: absolute;
@@ -73,12 +70,4 @@ div.process-stepper {
 #item-0{
     display: none;
 }
-// hr{
-//     display: block;
-//     height: 3px;
-//     border: 0;
-//     border-top: 3px solid #ccc;
-//     margin: 1em 0;
-//     padding: 0;
-//     z-index: 999999;
-// }
+

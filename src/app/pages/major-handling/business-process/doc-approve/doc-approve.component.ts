@@ -21,9 +21,7 @@ export class DocApproveComponent implements OnInit {
     this.checkPermission();
   }
 
-  //#region check permission to access page
   checkPermission() {
     this.userPermissionService.checkPermissionToAccessBPPage(this.baseStepCode);
   }
-  //#endregion
 }

@@ -14,7 +14,6 @@ import { ReportService } from '../../shared/services/report.service';
 })
 export class SampleSaveModalComponent implements OnInit {
 
-  // @Output() onClick = new EventEmitter<object>();
   @Input() size: string;
   isLoading: boolean = false;
   srcUrl: string = '';
@@ -25,14 +24,11 @@ export class SampleSaveModalComponent implements OnInit {
   yearReport: number;
   checklist: any[];
   code: string;
-  //show hiden
-  // isShowDis:boolean
 
   @ViewChild('saveSampleModal') modal: any;
   closeResult: string;
   modalReference: NgbModalRef;
 
-  // actionFormGroup: FormGroup;
   isCreateModal: boolean = true;
   actionType: string;
   permissionObjId: string;
@@ -43,13 +39,12 @@ export class SampleSaveModalComponent implements OnInit {
 
   years: number[] = [];
   typeReport: any;
-  // industryClusterCode: string;
   industryClusterTitle: string = "search-widget-selectbox-title-industry-cluster";
   constructor(public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal,
     private reported: ReportService,
     private authService: AuthService,
   ) {
-    if (!this.size) this.size = 'lg'; //size: sm, md, lg
+    if (!this.size) this.size = 'lg'; 
     if (!this.actionType) this.actionType = 'create';
   }
 
@@ -91,22 +86,11 @@ export class SampleSaveModalComponent implements OnInit {
     if(this.fileCode == 'REPORT_INDUSTRIALCLUSTERS_003' && this.selectionDistrict == null){
       return true
     }
-    // || this.industryClusterCode == null
-    // this.selectionDistrict == null || this.businessCode == null ||
+
     return false
   }
 
-  // clickLink() {
-  //   // let form = this.actionFormGroup.value;
-  //   let data = {
-  //     fileCode: this.fileCode,
-  //     fileName: this.fileName,
-  //     yearReport: this.yearReport
-  //   }
-  //   // this.onClick.emit(data);
 
-  //   this.modalReference.close();
-  // }
 
   open(code, name) {
     this.srcUrl = '';
@@ -114,13 +98,11 @@ export class SampleSaveModalComponent implements OnInit {
     this.refesCheckList()
     this.typeReport = null;
     this.selectionDistrict = null;
-    // this.industryClusterCode = null;
     this.businessCode = null;
     this.yearReport = null;
 
     this.fileCode = code;
     this.fileName = name;
-    // this.checkCode()
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,
@@ -182,13 +164,10 @@ export class SampleSaveModalComponent implements OnInit {
       fileName: this.fileName,
       yearReport: this.yearReport,
 
-      typeReport: this.typeReport,
+      periodType: this.typeReport,
       districtCode: this.selectionDistrict,
-      // indClusCode: this.industryClusterCode,
       businessCode: this.businessCode,
     }
-    // console.log(data)
-    // return
 
     try {
       this.reported.getReportSample(data).subscribe(res => {
@@ -233,7 +212,6 @@ export class SampleSaveModalComponent implements OnInit {
     let data = this.checklist.filter(item => item.isSelected == true)
     if(data){
       this.typeReport= data[0]?.code
-      // console.log(this.typeReport)
     }
 
   }
@@ -281,18 +259,11 @@ export class SampleSaveModalComponent implements OnInit {
   onChangeDistrict(event) {
     this.selectionDistrict = event.target.value;
     console.log(this.selectionDistrict)
-    // if (this.selectionDistrict == 'null') {
-    //   this.selectionDistrict = null;
-    // }
+
   }
   onSelectIndustryCluster($event) {
     this.businessCode = $event.data.code;
     console.log(this.businessCode)
   }
-  // check show or hiden
-  // checkCode(){
-  //   if(this.fileCode == 'REPORT_INDUSTRIALCLUSTERS_001'){
 
-  //   }
-  // }
 }

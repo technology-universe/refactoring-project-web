@@ -67,17 +67,14 @@ export class DetailDocumentComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // this.documentService.sharedocumentDetail(null);
-    // this.changeUrl();
+
     this.getUsername();
     this.checkUrl();
     this.getDocumentID(this.selectedDocumentId);
     this.getListButton();
-    // this.getListDocStep();
     this.documentService.refesDocumentDetailObservable.subscribe(res=>{
       if (res == true){
         this.getDocumentID(this.selectedDocumentId);
-        // alert('ads')
       }
     })
   }
@@ -123,7 +120,6 @@ export class DetailDocumentComponent implements OnInit {
   saveAssign(data) {
     try {
       this.documentService.AssignDoc(data).subscribe(rs => {
-        // this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           if (result.data.totalElements == 1) {
@@ -132,7 +128,6 @@ export class DetailDocumentComponent implements OnInit {
           else this.toast.success(result.message);
           this.ModalAssign.close();
           this.backParent();
-          // this.unassigned();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -164,7 +159,6 @@ export class DetailDocumentComponent implements OnInit {
           this.admstrProcedSectorId = this.documentDetail.admstrProced.admstrProcedSectorId;
           this.admstrProced = this.documentDetail.admstrProced;
           this.title = this.documentDetail?.code + ' - ' + this.documentDetail?.name;
-          // this.documentService.sharedocumentDetail(this.documentDetail);
           this.resultDoc = this.documentDetail?.result;
           this.getAdmstrProcedSectorById(this.admstrProcedSectorId);
           if (this.documentDetail.currProcStep) {
@@ -206,25 +200,7 @@ export class DetailDocumentComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  // getListDocStep() {
-  //   try {
-  //     this.documentService.getButtonDocs(this.selectedDocumentId).subscribe(rs => {
-  //       let result = rs as ApiReturnModel;
-  //       if (result.code == 0) {
-  //         if (result?.data[0]?.assignee?.firstName) {
-  //           this.assignee = result?.data[0]?.assignee?.lastName + ' ' + result?.data[0]?.assignee?.firstName  ;
-  //         }
-  //       } else {
-  //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-  //       }
-  //     }, error => {
-  //       if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-  //       else this.toast.error(error.statusText);
-  //     })
-  //   } catch (error) {
-  //     this.toast.error(error.statusText);
-  //   }
-  // }
+
   getListButton() {
     try {
       this.documentService.getButtonDocs(this.selectedDocumentId).subscribe(rs => {
@@ -252,26 +228,7 @@ export class DetailDocumentComponent implements OnInit {
       item.styleUI = JSON.parse(item.styleUI);
     }
   }
-  // checkResult(data) {
-  //   let count = this.listStepDoc.length;
-  //   if (count > 0) {
-  //     let idResult = this.listStepDoc[count - 1].id;
-  //     let procedResult = data.filter(item => item?.currProcStep?.id == idResult);
-  //     if (procedResult.length > 0) {
-  //       this.resultDoc = procedResult[0]?.result;
-  //     }
-  //   }
-  // }
-  // checkLog(data) {
-  //   for (let i = 0; i < data.length; i++) {
-  //     if (data[i]?.currProcStep) {
-  //       if (data[i].currProcStep.id == this.currentStep) {
-  //         this.documentDetail.dataLog = data[i];
-  //         this.data = { node: this.listStepDoc, currentStep: this.currentStep, prevProcStep: data[i].prevProcStep, link: this.linkProcStep, procStepLink: data[i].procStepLink };
-  //       }
-  //     }
-  //   }
-  // }
+
   actionDoc(id, item) {
     let title = item?.name;
     this.ModalAssign.open(title, this.selectedDocumentId, item);
@@ -308,7 +265,6 @@ export class DetailDocumentComponent implements OnInit {
           this.linkProcStep = result.data;
           this.data = { node: this.listStepDoc, currentStep: this.currentStep, link: this.linkProcStep };
 
-          // this.toast.success(result.message);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

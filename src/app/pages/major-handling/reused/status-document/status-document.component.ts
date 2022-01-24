@@ -13,27 +13,11 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class StatusDocumentComponent implements OnInit {
   header:any;
-  // @Input()
-  // get dataHeader(): any { return this._dataHeader; }
-  // set dataHeader(dataHeader: any) {
-  //   if (dataHeader != null) {
-  //     this.header = dataHeader;
-  //     this.selectStatus(this.header[0]);
-  //   }
-  //   if (dataHeader == null) {
-  //   }
-  // }
-  // private _dataHeader = null;
-
-  // @Output() status = new EventEmitter<any>();
 
   constructor(
     public authService: AuthService,
     public toast: ToastrService,
     public translate: TranslateService, 
-    // private routerService: Router,
-    // public activatedRoute: ActivatedRoute,
-    // public basicService: BasicService,
     private documentService: DocumentService
   ) { }
 
@@ -52,19 +36,15 @@ export class StatusDocumentComponent implements OnInit {
     this.getAPIDoc(data);
 
   }
-  // selectStatus(item){
-  //   this.status.emit(item);
-  // }
+
   getAPIDoc(data) {
     try {
       this.documentService.createStatisticPBDoc(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result);
           let cri = result.data.structure.criteria.values;
           let data = result.data.statistic;
           this.genderDataHeader(cri, data);
-          // this.toast.success(result.message);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

@@ -32,15 +32,12 @@ export class TabHandleComponent implements OnInit {
 
 
   ngOnInit(): void {
-    // this.changeUrl();
     this.checkUrl();
   }
   ngAfterViewInit(): void {
-    // setTimeout(() => {
     if (!this.activeTab) this.activeTab = "document-file-appraisal";
     this.tabset.select(this.activeTab);
     this.cd.detectChanges();
-    // }, 200)
 
   }
 
@@ -49,7 +46,6 @@ export class TabHandleComponent implements OnInit {
     this.routerService.navigate([this.baseUrl], { queryParams: { 'currentTab': this.activeTab } });
   }
   checkUrl() {
-    // let url = this.routerService.url;
     let url = this.routerService.parseUrl(this.routerService.url);
     url.queryParams = {};
     let arrData = url.toString();

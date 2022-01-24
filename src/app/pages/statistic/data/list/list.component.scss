@@ -17,8 +17,8 @@
 }
 .center{
 
-  display: table-cell; /* Important */ 
-  vertical-align: middle; /* Important */ 
+  display: table-cell; 
+  vertical-align: middle; 
 
 }
 .headerInfo{
@@ -27,7 +27,7 @@
   width: 100%; 
   margin-bottom: 0.7rem; 
   height: 51.83px;
-  display: table; /* Important */ 
+  display: table;
 }
 table{
     table-layout:fixed;

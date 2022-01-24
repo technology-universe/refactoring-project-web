@@ -17,8 +17,7 @@ import { CriteriaChildComponent } from '../../../../modal/criteria-child/criteri
   styleUrls: ['./file-appraisal.component.scss']
 })
 export class FileAppraisalComponent implements OnInit {
-  //pagination
-  // appraisalTypeCode: string = "APPRAISE_DOC";
+
   page: number = 1;
   pageSize: number = 5;
   totalDocs: number = 0;
@@ -37,7 +36,6 @@ export class FileAppraisalComponent implements OnInit {
   @ViewChild(AppraisalComponent) appraisal
 
   @Input() appraisalTypeCode: string;
-  // @Output() refesDocument = new EventEmitter<string>();
 
   constructor(
     private routerService: Router,
@@ -55,18 +53,8 @@ export class FileAppraisalComponent implements OnInit {
 
   ngOnInit(): void {
     this.getDocumentID(this.selectedDocumentId)
-    // this.documentService.documentDetailObservable.subscribe(res => {
-    //   if (res != null) {
-    //     this.admstrProcedId = res.admstrProced.id;
-    //     this.getListCriteria();
-    //   }
-    // })
-    // this.getListDocCriteria();
   }
-  // changePage($event) {
-  //   this.page = $event as number;
-  //   this.getListCriteriaFile();
-  // }
+
   getDocumentID(id) {
     try {
       this.documentService.getDocsByID(id).subscribe(rs => {
@@ -100,8 +88,6 @@ export class FileAppraisalComponent implements OnInit {
       this.documentService.getListCriteriaFile(this.sortOrder, this.sortBy, this.searchKey, this.admstrProcedId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // let data = result.data as ListPagingModel;
-          // console.log(result.data)
           this.admstrProcedCriteria = result.data;
           this.checkData(result.data);
         } else {
@@ -129,7 +115,6 @@ export class FileAppraisalComponent implements OnInit {
         if (result.code == 0) {
           this.mapCriteriaAndDoc(result.data);
           this.documentService.shareRefesDocumentDetail(true);
-          // this.refesDocument.emit('a')
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -157,23 +142,7 @@ export class FileAppraisalComponent implements OnInit {
       }
     }
   }
-  // changeUrl() {
-  //   let currentUrl = window.location.pathname;
-  //   let data = [{
-  //     key: "page",
-  //     value: this.page
-  //   }, {
-  //     key: "sort",
-  //     value: this.sort
-  //   }, {
-  //     key: "sortBy",
-  //     value: this.sortBy
-  //   }, {
-  //     key: "searchKey",
-  //     value: this.searchKey
-  //   }] as ChangeURLModel[];
-  //   this.basicService.replaceUrlParams(currentUrl, data);
-  // }
+
   actionAppraisal(data) {
     data.body.document = { id: this.selectedDocumentId }
     if(data.id){
@@ -227,7 +196,6 @@ export class FileAppraisalComponent implements OnInit {
     }
   }
   openModal(data) {
-    // debugger
     this.appraisal.open(data);
   }
   viewLegalDoc(){

@@ -24,14 +24,6 @@ export class ReportService {
 
     sortBy = 'asdasdas';
 
-    // private dataTable = new BehaviorSubject<any>('');
-    // dataTableOb = this.dataTable.asObservable();
-
-    // private statistic = new BehaviorSubject<any>('');
-    // statisticOb = this.statistic.asObservable();
-
-    // private refesStatistic = new BehaviorSubject<any>('');
-    // refesStatisticObservable = this.refesStatistic.asObservable();
 
     token: string;
 
@@ -41,20 +33,6 @@ export class ReportService {
         this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
     }
 
-
-    // shreData(data) {
-    //     this.dataTable.next(data);
-    // }
-
-    // shreStatistic(statistic) {
-    //     this.statistic.next(statistic);
-    // }
-
-    // sharerefesStatistic(data) {
-    //     this.refesStatistic.next(data);
-    // }
-
-    // systemApiUrl = environment.SYSTEM_API_URL;
     mainApiUrl = environment.MAIN_API_URL;
     reportAPI = environment.REPORT_API_URL;
     systemApiUrl = environment.SYSTEM_API_URL;
@@ -108,7 +86,6 @@ export class ReportService {
         return this.http.get<any>(url)
     }
     callExcel(data: any) {
-        // console.log(data)
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEEXCEL);
         return this.http.post(url, data, { responseType: 'blob' });
     }
@@ -189,11 +166,9 @@ export class ReportService {
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
-        // const url = this.mainApiUrl.concat(Constant.GET_EXCELL_BY_LAYER);
         return this.http.get(url, { responseType: 'blob' });
     }
 
-    ////////////////////////////////
     createStatisticPB(data: statisticPBCert) {
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEREPORTPBCERT);
         return this.http.post(url, data);
@@ -241,7 +216,6 @@ export class ReportService {
         doc.save('table.pdf')
     }
     generateExcel(title, label, dataExport) {
-        //Excel Title, Header, Data
         var day = moment().format('DD');
         var month = moment().format('MM');
         var year = moment().format('YYYY');
@@ -251,23 +225,9 @@ export class ReportService {
         var header = label;
         var headerTitle = title;
 
-        // var headerEn = Object.keys(data[0])
-        // for (let i = 0; i < headerEn.length; i++) {
-        //     let headermer = 'statistic-data-' + headerEn[i];
-        //     header.push(this.translate.instant(headermer));
-        // }
-
-        //Create workbook and worksheet
         let workbook = new Workbook();
         let worksheet = workbook.addWorksheet('sheet 1');
 
-        //Add Row and formatting
-        // let titleRow = worksheet.addRow([title]);
-        // titleRow.font = { name: 'Comic Sans MS', family: 4, size: 16, underline: 'double', bold: true }
-        // worksheet.addRow([]);
-        // let subTitleRow = worksheet.addRow(['Date : ' + this.datePipe.transform(new Date(), 'medium')])
-
-        // worksheet.mergeCells('A1:D2');
         worksheet.mergeCells('A1:C1');
         worksheet.mergeCells('A2:C2');
         worksheet.mergeCells('F1:M1');
@@ -304,19 +264,8 @@ export class ReportService {
         worksheet.getCell('B6').font = { name: 'Times New Roman', family: 4, size: 13, bold: true };
         worksheet.getCell('B6').alignment = { horizontal: 'center', wrapText: true, vertical: 'middle' };
 
-        //Blank Row 
         worksheet.addRow([]);
-        //Add Header Row
-        // worksheet.columns.forEach(function (column, i) {
-        //     var maxLength = 0;
-        //     column["eachCell"]({ includeEmpty: true }, function (cell) {
-        //         var columnLength = cell.value ? cell.value.toString().length : 2;
-        //         if (columnLength > maxLength) {
-        //             maxLength = columnLength;
-        //         }
-        //     });
-        //     column.width = maxLength < 2 ? 2 : maxLength;
-        // });
+
 
         let headerRow = worksheet.addRow(header);
         headerRow.eachCell((cell, colNumber) => {
@@ -331,8 +280,6 @@ export class ReportService {
             cell.font = { name: 'Times New Roman', family: 4, size: 13, bold: true };
         })
 
-        // worksheet.addRows(dataExport);
-        // Add Data and Conditional Formatting
         for (let i = 0; i < data.length; i++) {
             var d = Object.values(data[i])
             let row = worksheet.addRow(d);
@@ -342,7 +289,6 @@ export class ReportService {
         }
 
         worksheet.addRow([]);
-        //Footer Row
         let footerRow = worksheet.addRow(['This is system generated excel sheet.']);
         footerRow.getCell(1).fill = {
             type: 'pattern',
@@ -350,9 +296,7 @@ export class ReportService {
             fgColor: { argb: 'FFCCFFE5' }
         };
         footerRow.getCell(1).border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } }
-        //Merge Cells
         worksheet.mergeCells(`A${footerRow.number}:F${footerRow.number}`);
-        //Generate Excel File with given name
         workbook.xlsx.writeBuffer().then((data) => {
             let blob = new Blob([data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
             fs.saveAs(blob, `${title}.xlsx`);
@@ -360,11 +304,9 @@ export class ReportService {
     }
     checkDataCallApiRecord(data) {
         var url = "";
-        // && data.wardCode != 'all'
         if (data.wardCode != null) {
             url = `wardCode=${data.wardCode}`;
         }
-        // && data.districtCode != 'all'
         if (data.districtCode != null) {
             url = url + `&districtCode=${data.districtCode}`;
         }
@@ -408,19 +350,13 @@ export class ReportService {
         }
         if (data.criteriaCode == 'Status') {
             url = url + `&statuses=${code}`;
-            // let checkValue = this.CheckListCri(listCri);
-            // url=url+checkValue;
         }
         
         if (data.criteriaCode == 'ActType') {
             url = url + `&actTypeCodes=${code}`;
-            // let checkValue = this.CheckListCri(listCri);
-            // url=url+checkValue;
         }
         if (data.criteriaCode == 'CertType') {
             url = url + `&certTypeCode=${code}`;
-            // let checkValue = this.CheckListCri(listCri);
-            // url=url+checkValue;
         }
         url = this.checkTime(data, url)
         return url
@@ -443,7 +379,6 @@ export class ReportService {
         }
         return url
     }
-    //#region Sample
     getSampleDetail(id: string) {
         const url = this.reportAPI.concat(ConstantReport.SAMPLE_REPORT_GET_DETAIL)
             .replace("{id}", id);
@@ -457,5 +392,4 @@ export class ReportService {
             .replace("{path}", encodePath);
         return url;
     }
-    //#endregion
 }

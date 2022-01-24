@@ -76,7 +76,6 @@ export class MainComponent implements OnInit {
   data: any;
   typeObjCert = [];
   showOrHiden: boolean;
-  // valid
   validAll: boolean = false;
   validFrom = {
     require: false,
@@ -86,7 +85,6 @@ export class MainComponent implements OnInit {
     require: false,
     format: false
   }
-  // scrol bar
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   selectboxTitle: string = "search-widget-selectbox_title-department";
   selectboxTitleProcedure: string = "statistic-select-procedure";

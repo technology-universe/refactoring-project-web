@@ -30,7 +30,7 @@ export class CriteriaChildComponent implements OnInit {
     private modalService: NgbModal,
     private documentService: DocumentService,
     private authService: AuthService) {
-    if (!this.size) this.size = 'lg'; //size: sm, md, lg
+    if (!this.size) this.size = 'lg'; 
     if (!this.actionType) this.actionType = 'create';
   }
 
@@ -74,13 +74,11 @@ export class CriteriaChildComponent implements OnInit {
     this.modalReference.close();
   }
 
-  // chua lam
   getCriteriaChild() {
     try {
       this.documentService.getProcStepLinkByID("a", "b").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // this.toast.success(result.message);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

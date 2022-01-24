@@ -10,31 +10,20 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class ModalGraphComponent implements OnInit {
   data: any = null;
-  // link: any = null;
 
-  // @Output() onClick = new EventEmitter<object>();
 
   @Input() size: string;
-
-  // fileCode: string;
-  // fileName: string;
-  // yearReport: number;
 
   @ViewChild('saveSampleModal') modal: any;
   closeResult: string;
   modalReference: NgbModalRef;
 
-  // actionFormGroup: FormGroup;
-  // isCreateModal: boolean = true;
   actionType: string;
-  // isDisabled: boolean = true;
-  // permissionObjId: string;
-  // selectionYear: number = null;
-  // years: any[] = [];
+
   constructor(public toast: ToastrService,
     public translate: TranslateService,
     private modalService: NgbModal) {
-    if (!this.size) this.size = 'lg'; //size: sm, md, lg
+    if (!this.size) this.size = 'lg'; 
     if (!this.actionType) this.actionType = 'create';
   }
 
@@ -42,20 +31,11 @@ export class ModalGraphComponent implements OnInit {
 
   }
 
-
-
-
   clickLink() {
-    // let form = this.actionFormGroup.value;
-
-    // this.onClick.emit();
-
     this.modalReference.close();
   }
 
   open(data) {
-    // this.actionFormGroup.reset();
-    // this.node=node;
     this.data=data;
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',

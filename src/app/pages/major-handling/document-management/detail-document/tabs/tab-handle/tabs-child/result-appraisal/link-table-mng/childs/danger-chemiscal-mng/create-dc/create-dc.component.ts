@@ -49,7 +49,7 @@ export class CreateDcForDocComponent implements OnInit {
 
   ngOnInit(): void {
     if (!this.centerPage) this.centerPage = false;
-    if (!this.size) this.size = 'lg'; //size: sm, md, lg
+    if (!this.size) this.size = 'lg'; 
   }
 
   open(tradeCode: string, actionType: string, actionData: any) {

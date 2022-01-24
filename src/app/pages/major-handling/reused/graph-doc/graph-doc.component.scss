@@ -2,7 +2,6 @@
     fill: #fff;
     stroke: rgb(158, 158, 158);
     stroke-width: 1;
-    // opacity:0.5;
 }
 .current {
     fill: #006dff;
@@ -41,7 +40,6 @@
 .shadow {
     -webkit-filter: drop-shadow(4px 4px 5px rgba(0, 0, 0, 0.7));
     filter: drop-shadow(4px 4px 5px rgba(0, 0, 0, 0.7));
-    /* Similar syntax to box-shadow */
 }
 .scroll {
     height: 400px;
