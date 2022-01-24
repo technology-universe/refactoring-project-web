@@ -278,7 +278,6 @@ export class TableBusinessProcessComponent implements OnInit {
   }
 
   onCheckAll() {
-    console.log(this._listDocs)
     if (this.isCheckAll) {
       this.selectDoc = []
       for (let doc of this._listDocs) {
@@ -299,7 +298,6 @@ export class TableBusinessProcessComponent implements OnInit {
       }
     })
     this.checkAdmstrProcedCode(_selectDoc)
-    console.log(_selectDoc)
   }
   checkAdmstrProcedCode(data: PbDocument[]) {
     if (data.length > 0) {
@@ -314,9 +312,7 @@ export class TableBusinessProcessComponent implements OnInit {
     else this.isShowButtonMulti = false
   }
   multiDoc(item) {
-    console.log(item)
     let title = item.name;
-    console.log(title, this.selectDoc, item)
     this.ModalAssign.open(title, this.selectDoc, item);
   }
 }

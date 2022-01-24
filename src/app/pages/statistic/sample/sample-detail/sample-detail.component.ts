@@ -50,11 +50,8 @@ export class SampleDetailComponent implements OnInit {
   public ngOnInit() {
     this.getListSample();
 
-
-
   }
   openModal(code, name) {
-    console.log(code,name)
     this.saveModal.open(code, name);
   }
   getListSample() {
@@ -73,7 +70,6 @@ export class SampleDetailComponent implements OnInit {
           this.toast.error(this.translate.instant("globle_system_error"))
         }
         else this.toast.error(error.statusText);
-        
       })
     }
     catch (error) {
