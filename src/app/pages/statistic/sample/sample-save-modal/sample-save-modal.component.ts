@@ -258,12 +258,10 @@ export class SampleSaveModalComponent implements OnInit {
   }
   onChangeDistrict(event) {
     this.selectionDistrict = event.target.value;
-    console.log(this.selectionDistrict)
 
   }
   onSelectIndustryCluster($event) {
     this.businessCode = $event.data.code;
-    console.log(this.businessCode)
   }
 
 }

@@ -353,7 +353,7 @@ export class SidebarComponent implements OnInit {
         routerLink: "/digitized-records",
         icon: "mdi-file-multiple",
         isExpand: false,
-        isAdmin: true,
+        isAdmin: false,
         child: []
       },
       {
@@ -361,7 +361,7 @@ export class SidebarComponent implements OnInit {
         routerLink: "/subtable",
         icon: "mdi mdi-table-edit",
         isExpand: false,
-        isAdmin: true,
+        isAdmin: false,
         child: []
       }
     ];

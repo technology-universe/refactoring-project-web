@@ -494,7 +494,6 @@ export class MainComponent implements OnInit {
   }
   onChangeCriterion(e) {
     this.selectionCriterionId = e.target.value;
-    console.log(this.selectionCriterionId)
     if (this.selectionCriterionId == 'null') this.selectionCriterionId = null;
   }
   onChangeProcedure(e) {
