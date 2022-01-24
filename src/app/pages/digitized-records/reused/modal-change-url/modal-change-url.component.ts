@@ -35,7 +35,7 @@ export class ModalChangeUrlComponent implements OnInit {
     private service: ServiceDigitizedRecordsService,
     private authService: AuthService,
   ) {
-    if (!this.size) this.size = 'md'; //size: sm, md, lg
+    if (!this.size) this.size = 'md'; 
     if (!this.actionType) this.actionType = 'create';
   }
 

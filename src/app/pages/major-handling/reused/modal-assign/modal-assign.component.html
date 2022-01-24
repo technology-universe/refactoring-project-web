@@ -1,5 +1,4 @@
 <ng-template #ModalAssign let-modal>
-    <!-- document-assignment -->
     <div class="modal-header bg-white">
         <h5 class="modal-title">{{title | translate}}</h5>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
@@ -7,18 +6,6 @@
         </button>
     </div>
     <div class="modal-body bg-white">
-
-        <!-- <div class="row mb-1 pt-0 pb-0">
-                <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2 text-center">{{'step-name' |
-                    translate}}: <span class="red">*</span></label>
-                <select style="margin-bottom: 0.63rem;" class="form-control custom-select col-lg-8 col-md-7 pl-3" [(ngModel)]="selectProcessing" [disabled]= "isDisabledProcess">
-                    <option class="title" value="">---{{'document-processing-process' | translate}}---
-                    </option>
-                    <option *ngFor="let item of baseStep " value="{{item.code}}">{{item.name}}
-                    </option>
-                </select>
-
-            </div> -->
         <div class="row mb-1 pt-0 pb-0">
             <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2 text-center">{{'document-data-time' |
                 translate}}: <span class="red">*</span></label>
@@ -41,13 +28,6 @@
             <selectbox-w-search-doc [searchId]="'searchWidgetAttributesId'" [data]="listAssignee"
                 title="---{{'document-select-assignee' | translate}}---" (onSelect)="onChangeAssignee($event)"
                 class="col-lg-8 col-md-7 searchbox"></selectbox-w-search-doc>
-
-            <!-- <select  class="form-control custom-select col-lg-8 col-md-7 pl-3" (change)="onChangeAssignee($event)" >
-                        <option class="title" value="">---{{'document-select-assignee' | translate}}---
-                        </option>
-                        <option *ngFor="let item of listAssignee " value="{{item.id}}">{{item?.firstName}} {{item?.lastName}}
-                        </option>
-                    </select> -->
         </div>
         <div class="row mb-1 pt-0 pb-0">
             <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2 text-center">{{'document-note' |

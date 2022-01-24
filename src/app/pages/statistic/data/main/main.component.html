@@ -35,10 +35,8 @@
                                 <option *ngFor="let item of listCriterion" value="{{item.code}}">{{item.name}}</option>
                             </select>
                         </div>
-                        <!-- Range -->
                         <div class="ml-2 mt-3">
                             <h5>{{"statistic-range" | translate }}</h5>
-                            <!-- Range By Time -->
                             <div class="pl-2" style="margin-bottom: 0.5rem !important;">
                                 <h6>{{"statistic-range_by_time" | translate }}</h6>
                                 <select class="form-control custom-select" (change)="onChangeRangeByTime($event)"
@@ -50,7 +48,6 @@
                                     <option value="Quarter">{{'statistic-range_by_time-quarter' | translate}}</option>
                                     <option value="Year">{{'statistic-range_by_time-year' | translate}}</option>
                                 </select>
-                                <!-- date to date -->
                                 <div *ngIf="statisticByTimeId === 'Date2Date'" class="row mt-2">
                                     <div class="col-md-12 col-12 d-flex justify-content-between align-items-center p-0">
                                         <label for="from-date" class="labeld2d">{{'statistic-range_by_time-d2d_from' |
@@ -91,7 +88,6 @@
                                         translate}}</div>
                                 </div>
 
-                                <!-- monnth -->
                                 <div class="row" *ngIf="statisticByTimeId === 'Month'">
                                     <div class="col-md-6 col-12 pr-1">
                                         <label for="select-month-year">{{'statistic-range_by_time-year_name' |
@@ -117,7 +113,6 @@
                                     </div>
 
                                 </div>
-                                <!-- quarter -->
                                 <div class="row" *ngIf="statisticByTimeId === 'Quarter'">
                                     <div class="col-md-6 col-12 pr-1">
                                         <label for="select-quarter-year">{{'statistic-range_by_time-year_name' |
@@ -145,7 +140,6 @@
                                     </div>
 
                                 </div>
-                                <!-- year -->
                                 <div class="row" *ngIf="statisticByTimeId === 'Year'">
                                     <div class="col-md-6 col-12 pr-1">
                                         <label for="select-year">{{'statistic-range_by_time-year_name' |
@@ -161,7 +155,6 @@
                                 </div>
                             </div>
 
-                            <!-- Range By Zone -->
                             <div class="pl-2" style="margin-bottom: 0.63rem !important;" *ngIf="showZone" >
                                 <h6>{{"statistic-range_by_zone" | translate }}</h6>
                                 <select style="margin-bottom: 0.63rem;" class="form-control custom-select"

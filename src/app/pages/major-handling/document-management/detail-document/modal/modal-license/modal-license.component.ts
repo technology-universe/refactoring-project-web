@@ -37,19 +37,6 @@ export class ModalLicenseComponent implements OnInit {
   isShow: boolean = false;
   currentCertificate: CertificateModel = new CertificateModel;
 
-  // @Input()
-  // get documentDetail(): docDetail { return this._documentDetail }
-  // set documentDetail(data) {
-  //   if (data != null) {
-  //     this.admstrProcedId = data?.admstrProced?.id;
-  //     this.ObjClassCode = data?.admstrProced?.objClassCodeITD;
-  //     this.ObjClasSubCode = data?.admstrProced?.objClassSubCodeITD;
-  //     this.nameDocx = data?.admstrProced.name;
-  //     this.code = data?.businessCode;
-  //     this.name = data?.orgName;
-  //   }
-  // }
-  // private _documentDetail: docDetail = null
   constructor(
     public toast: ToastrService,
     public translate: TranslateService,
@@ -58,7 +45,7 @@ export class ModalLicenseComponent implements OnInit {
     private authService: AuthService,
     private certService: CertificateService
   ) {
-    if (!this.size) this.size = 'lg'; //size: sm, md, lg
+    if (!this.size) this.size = 'lg';
     if (!this.actionType) this.actionType = 'create';
   }
 
@@ -86,17 +73,9 @@ export class ModalLicenseComponent implements OnInit {
     if (type == 'ATTACH') {
       this.isShow = false;
       let fileAttach: fileAttach = data;
-
       this.title = fileAttach.document.name;
-      // this.admstrProcedId = data?.admstrProced?.id;
-      // this.ObjClassCode = data?.admstrProced?.objClassCodeITD;
-      // this.ObjClasSubCode = data?.admstrProced?.objClassSubCodeITD;
       this.nameDocx = fileAttach.document.name;
       this.srcUrl = fileAttach.fileURL;
-      // this.code = data?.businessCode;
-      // this.name = data?.orgName;
-      // this.getFileToView();
-
     }
 
 
@@ -152,7 +131,6 @@ export class ModalLicenseComponent implements OnInit {
     try {
       this.certService.getCertificateFileToView(this.admstrProcedId, this.code).subscribe(rs => {
         let result = rs as ApiReturnModel;
-        // this.contentLoaded();
         if (result.code == 0) {
           this.currentCertificate = result.data
           if (this.currentCertificate.url) this.srcUrl = this.certService.viewCertificates(this.currentCertificate.url);
@@ -160,11 +138,9 @@ export class ModalLicenseComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        // this.contentLoaded();
         this.toast.error(error.message);
       })
     } catch (error) {
-      // this.contentLoaded();
       this.toast.error(error.statusText);
     }
   }
@@ -205,7 +181,6 @@ export class ModalLicenseComponent implements OnInit {
       this.documentService.upLoadLicense(formData).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result.data)
 
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -223,25 +198,16 @@ export class ModalLicenseComponent implements OnInit {
   }
 
   onFileSelected($event) {
-    // if($event){
-    //   const reader = new FileReader();
-    //   reader.readAsDataURL($event);
-    //   reader.onload = (_event) => {
-    //     this.inputFile.filePath = reader.result;
-    //   }
-    // }
+
     if (this.fileUpload) this.fileUpload = null;
 
-    //get and check file
     this.fileUpload = $event.target.files[0];
-    // this.fileUpload = $event.target.files.item(0);
     if (this.fileUpload.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document") this.isDisabledSubmitImport = false;
     else {
       this.toast.error(this.translate.instant("editor-widget-import_invalid_file"));
       this.isDisabledSubmitImport = true;
     }
 
-    //review file name
     var fileName = this.fileUpload.name;
     var nextSibling = $event.target.nextElementSibling;
     nextSibling.innerText = fileName;

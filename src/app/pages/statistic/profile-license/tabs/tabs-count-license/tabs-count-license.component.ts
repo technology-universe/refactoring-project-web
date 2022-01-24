@@ -15,7 +15,6 @@ export class TabsCountLicenseComponent implements OnInit {
   title: string;
   static: any;
   type: string;
-  // modelCode: any;
   show: boolean = false;
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   @Input()
@@ -38,7 +37,6 @@ export class TabsCountLicenseComponent implements OnInit {
     }
   }
   private _dataTable = null;
-  // dataTable:any;
   constructor(
     public statistictService: ReportService,
     public toast: ToastrService,
@@ -61,7 +59,6 @@ export class TabsCountLicenseComponent implements OnInit {
 
         var file = new File([res], 'excel.xlsx', { type: res.type });
         const url = window.URL.createObjectURL(file);
-        // window.open(url);
 
         var link = document.createElement('a');
         link.href = url;

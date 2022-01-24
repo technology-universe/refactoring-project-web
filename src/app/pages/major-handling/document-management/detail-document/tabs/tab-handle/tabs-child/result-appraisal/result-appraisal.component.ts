@@ -101,39 +101,12 @@ export class ResultAppraisalComponent implements OnInit {
 
   ngOnInit(): void {
     this.getDocumentID(this.documentId);
-    // this.documentService.documentDetailObservable.subscribe(res => {
-    //   if (res != null) {
-    //     this.businessCode = '';
-    //     this.layerCode = '';
-    //     this.layerSubCode = '';
-    //     this.documentDetail = null;
-    //     this.actType = '';
-    //     this.actTypeName = '';
-    //     this._returnData = null;
-    //     this._basicInforData = {};
-    //     this._detailInforData = {};
-    //     this._data = null;
-    //     this.loadData(res)
-    //   } if (res == null) {
-    //     this.businessCode = '';
-    //     this.layerCode = '';
-    //     this.layerSubCode = '';
-    //     this.documentDetail = null;
-    //     this.actType = '';
-    //     this.actTypeName = '';
-    //     this._returnData = null;
-    //     this._basicInforData = {};
-    //     this._detailInforData = {};
-    //     this._data = null;
-    //   }
-    // })
   }
   loadData(res) {
     this.title = res.admstrProced.name;
     this.layerCode = res.admstrProced.objClassCodeITD;
     this.layerSubCode = res.admstrProced.objClassSubCodeITD;
     this.documentDetail = res;
-    // this.documentId = res.id;
     this.businessCode = this.documentDetail?.businessCode;
     this.actType = res.actType.code;
     this.getListObjClasses(this.layerCode, this.layerSubCode);
@@ -200,7 +173,6 @@ export class ResultAppraisalComponent implements OnInit {
     this.selectedLayer = this.getSelectedLayerToEdit(layerEditor.code, layerEditor.subCode);
     let isEnt = Basic.checkValidJSONString(this.selectedLayer.extra) ? JSON.parse(this.selectedLayer.extra) : { isEnt: false };
     this._isEnt = typeof isEnt.isEnt === "boolean" ? isEnt.isEnt : false;
-    //edit coordinates    
     if (this._data) {
       this.editedLatitude = this._data.shape.coordinates[1];
       this.editedLongitude = this._data.shape.coordinates[0];
@@ -288,9 +260,7 @@ export class ResultAppraisalComponent implements OnInit {
     this.addingFeatureDistWard = shap.distWard;
     this.addingFeatureData = shap.coord
   }
-  // refreshAdd() {
-  //   this._mapAparaisal.refes();
-  // }
+
 
   editedLongitudeChange($event) {
     if ($event) {
@@ -329,12 +299,10 @@ export class ResultAppraisalComponent implements OnInit {
 
   addFeature(data: object) {
     let obj = this.dataProcessingForActionObj(data);
-    //create shape
     obj['shape'] = {
       type: this.selectedLayer.shapeType,
       coordinates: this.addingFeatureData
     }
-    //create dist/ward
     if (this.selectedLayer.shapeType === "Point") {
       obj['district'] = {
         code: this.addingFeatureDistWard.district.code,
@@ -351,11 +319,6 @@ export class ResultAppraisalComponent implements OnInit {
           this.toast.success(this.translate.instant("editor-widget-create_success") + this.selectedLayer.name);
           this.businessCode = this._returnData?.Code?.value;
           this.updateDocument();
-          // this._editdata = false;
-          // this._isCreateNew = false;
-          // this._isDisableInput = false;
-          
-          // console.log(this.documentDetail)
           this.getdataObj(this.layerEditor);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -374,8 +337,7 @@ export class ResultAppraisalComponent implements OnInit {
         if (result.code == 0) {
           this.documentDetail = result.data;
           this.loadData(this.documentDetail)
-          // this.documentService.shareRefesDocumentDetail(true);
-          // console.log(this.documentDetail)
+
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -453,9 +415,7 @@ export class ResultAppraisalComponent implements OnInit {
       this.documentService.updateDocumentId(this.documentDetail.id, data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // this.getDocumentID(this.documentId);
-          // publish add success to Editor Widget
-          // this.publishAddingSuccess(); 
+
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -508,7 +468,7 @@ export class ResultAppraisalComponent implements OnInit {
     }
 
     if (child.name.toLowerCase().includes("chi tiết")) {
-      icon = "mdi mdi-order-alphabetical-ascending";//mdi-information-outline
+      icon = "mdi mdi-order-alphabetical-ascending";
       color = "info";
     }
 
@@ -553,19 +513,16 @@ export class ResultAppraisalComponent implements OnInit {
   saveUpdate() {
     let editResult = { ...this._basicInforData, ...this._detailInforData };
     editResult["appliedFields"] = this.appliedFields;
-    //delete fields code when update
     delete editResult["Code"];
     Object.keys(editResult).map(function (key, index) {
       editResult[key].value = editResult[key].value ? editResult[key].value : null;
     });
     if (this._data.shape.type === "Point" && this.editedLongitude != this._data.shape.coordinates[0] && this.editedLatitude != this._data.shape.coordinates[1]) {
       let coord = [parseFloat(this.editedLongitude), parseFloat(this.editedLatitude)];
-      //edit coordinates
       editResult['shape'] = {
         type: this._data.shape.type,
         coordinates: coord
       }
-      //auto gen district & ward
       let geom = this.mapService.getGeometryFromCoordinates(coord);
       this.mapService.spatialQueryGetWardDistrict(geom, (e) => {
         editResult = { ...editResult, ...e };
@@ -575,7 +532,7 @@ export class ResultAppraisalComponent implements OnInit {
         }
         this.onSavePopupUpdate(returnData);
       })
-    } else { // edit Polygon or not change coordinates Point
+    } else { 
       let returnData = {
         data: editResult,
         id: this._data.id
@@ -601,20 +558,11 @@ export class ResultAppraisalComponent implements OnInit {
       this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // this.mapService.removeDragGraphic();
-          // this.isUpdatingFeature = false;
+
           this.toast.success(this.translate.instant("editor-widget-update_success") + this.selectedLayer.name);
           this.updateDocument();
           this.getDocumentID(this.documentId);
-          //refresh popup and load layer
-          // if (obj.shape) {
-          //   this.mapImageLayers.refresh();
-          //   this.getClickData({ Id: featureId });
-          // } else {
-          //   this.mapImageLayers.refresh();
-          //   this.getClickData({ Id: featureId })
-          //   this._popupEditor.closeAndRemoveGraphic();
-          // }
+
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -626,11 +574,9 @@ export class ResultAppraisalComponent implements OnInit {
     }
   }
 
-  // lincense
   openLicense() {
     this._modalLicense.open('LICENSE', this.documentDetail);
   }
-  // sync data
   syncDataFromEnterpriseDPI() {
     let code = this._basicInforData["Code"].value;
     if (this._isCreateNew && !code) {

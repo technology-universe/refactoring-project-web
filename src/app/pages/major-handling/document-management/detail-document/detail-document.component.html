@@ -5,11 +5,7 @@
                     class="mdi mdi-keyboard-backspace"></i> </button> {{'document_detail_information' |
             translate}}
         </h3>
-        <!-- <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i
-                    class="mdi mdi-file-document-multiple mdi-18px"></i></span>
-            {{"sidebar-menu-major_handling_document_management" | translate}}
-        </h3> -->
+
         <nav class="breadcrumb-nav" aria-p="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;"
@@ -110,19 +106,14 @@
                             {{"document-processing-process_id" | translate}}</button>
                         <button class="btn btn-primary mb-2"><i class="mdi mdi-file-export"></i>
                             {{"document-export-report" | translate}}</button>
-                        <!-- <button class="btn btn-primary mb-2" *ngIf="showTab"><i class="mdi mdi-pencil"></i> {{"global_update" | translate}}</button> -->
 
-                        <!-- <div class="" *ngIf="showTab && buttonRender"> -->
                         <div *ngFor="let item of buttonRender">
                             <button *ngIf="showTab && moverName == assignee" class="btn btn-primary mb-2 butRender"
                                 (click)="actionDoc(item?.id,item)"
                                 [style.background-color]="item?.styleUI?.backgroundColor">
                                 <i class="{{item?.styleUI?.icon}}"> </i> {{item?.name}}</button>
                         </div>
-                        <!-- </div> -->
 
-                        <!-- <button class="btn btn-primary mb-2" *ngIf="showTab" ><i class="mdi mdi-chevron-double-left"></i> {{"document_return_1" | translate}}</button>
-                        <button class="btn btn-primary mb-2" *ngIf="showTab" ><i class="mdi mdi-chevron-double-right"></i> {{"document_assign_1" | translate}}</button> -->
 
                     </div>
                     <div class="row">

@@ -34,7 +34,7 @@ export class AppraisalComponent implements OnInit {
     private documentService: DocumentService,
     private authService: AuthService
   ) {
-    if (!this.size) this.size = 'lg'; //size: sm, md, lg
+    if (!this.size) this.size = 'lg';
     if (!this.actionType) this.actionType = 'create';
   }
 
@@ -48,7 +48,6 @@ export class AppraisalComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.resultAppraisal = result.data;
-          // this.toast.success(result.message);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

@@ -20,7 +20,6 @@ export class SampleDetailComponent implements OnInit {
   allDataTable = [];
   dataTableFilter = [];
   filterData = [];
-  // dataExample = dataExample3;
 
   boolen = false;
   objectData = ["name","decription"];
@@ -29,9 +28,7 @@ export class SampleDetailComponent implements OnInit {
   collectionSize: number;
   size = 'lg';
   src: any;
-  // search
   searchKey: string = "";
-  // sort
   sort: string = "desc";
   sortBy: string = "createdAt";
 
@@ -53,7 +50,6 @@ export class SampleDetailComponent implements OnInit {
   public ngOnInit() {
     this.getListSample();
 
-    // this.changePage();
 
 
   }

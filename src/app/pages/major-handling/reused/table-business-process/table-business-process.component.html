@@ -22,7 +22,6 @@
         </div>
 
         <div class="row mt-2">
-            <!-- <div class="table-responsive"> -->
             <perfect-scrollbar [config]="scrollbarConfig">
 
                 <table class="table table-hover" *ngIf="totalDocs>0">
@@ -183,29 +182,8 @@
                                             title="{{item?.name}}">
                                             <span class="{{item?.styleUI?.icon}}"
                                                 [style.color]="item?.styleUI?.backgroundColor"></span></button>
-
                                     </div>
                                 </div>
-
-
-
-
-                                <!-- </div> -->
-                                <!-- <div *ngIf="currentTab=='unassigned' && row?.nextProcStepLinks">
-                                            <div *ngFor="let item of row?.nextProcStepLinks">
-                                                <button class="btn btn-primary header-btn btnTable" (click)="actionDoc(row?.document?.id,item)">
-                                                    {{item?.name}}</button>
-                                                    
-                                            </div>
-                                        </div> -->
-
-                                <!-- <button *ngIf="currentTab=='unassigned'" class="btn btn-action"
-                                            title="{{'document_return' | translate}}" (click)="returnDoc(row)"><span
-                                                class="mdi mdi-arrow-left-drop-circle text-alert"></span></button> -->
-                                <!-- <button *ngIf="currentTab=='unassigned'" class="btn btn-action"
-                                            title="{{'document_assign' | translate}}" (click)="assignDoc(row)"><span
-                                                class="mdi mdi-arrow-right-drop-circle text-primary"></span></button> -->
-
                             </td>
                         </tr>
                     </tbody>
@@ -214,7 +192,6 @@
             <div class="mt-2" *ngIf="totalDocs == 0">
                 <i class="not-found-content">{{'global_not-found' | translate}}</i>
             </div>
-            <!-- </div> -->
         </div>
         <div class="card-footer">
             <div class="mt-2" *ngIf="totalDocs > 0">

@@ -35,10 +35,6 @@
                     <option *ngFor="let item of admstrProced " value="{{item.code}}">{{item.name}}
                     </option>
                 </select>
-                <!-- <div class="col-lg-8 col-md-7 boxInput">
-                    <input [attr.disabled]="(selectionEconomic==null || selectionEconomic == '') ? true : null" type="text" class="form-control form-control-lg" id="admstrProced"
-                        formControlName="admstrProced" placeholder="{{'name-admstr-proced' | translate}}">
-                </div> -->
             </div>
             <div class="row ">
                 <label for="type" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'document-type_license' |
@@ -97,14 +93,9 @@
                 <select class="custom-select form-control mb-0 col-lg-8 col-md-7 pl-3"
                     [attr.disabled]="(selectionDistrict==null || selectionDistrict == '') ? true : null"
                     (change)="onChangeWard($event)" [(ngModel)]="selectionWard" formControlName="ward">
-                    <!-- <option class="title" value=null>{{'statistic-range_by_zone-ward' | translate}}</option> -->
                     <option value=null>{{'statistic-range_by_zone-ward-all' | translate}}</option>
                     <option *ngFor="let item of wardNames" value="{{item.code}}">{{item.name}}</option>
                 </select>
-                <!-- <div class="col-lg-8 col-md-7 boxInput">
-                    <input type = "text" class="form-control form-control-lg" id="ward" formControlName="ward"
-                        placeholder="{{'ward' | translate}}">
-                </div> -->
             </div>
             <div class="row ">
                 <label for="namePersonSubmit"
@@ -121,14 +112,9 @@
                     translate}}</label>
                 <select class="custom-select form-control mb-0 col-lg-8 col-md-7 pl-3"
                      formControlName="typeSubmit">
-                    <!-- <option class="title" value=null>{{'statistic-range_by_zone-ward' | translate}}</option> -->
                     <option value="">{{'document-range_form_of_submit' | translate}}</option>
                     <option *ngFor="let item of formOfSubm" value="{{item.code}}">{{item.name}}</option>
                 </select>
-                <!-- <div class="col-lg-8 col-md-7 boxInput">
-                    <input type="text" class="form-control form-control-lg" id="typeSubmit" formControlName="typeSubmit"
-                        placeholder="{{'type-submit' | translate}}">
-                </div> -->
             </div>
             <div class="row ">
                 <label for="fromDate" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'from-date'

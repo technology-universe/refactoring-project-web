@@ -1,5 +1,4 @@
-import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
@@ -133,9 +132,7 @@ export class SearchBoxDocumentComponent implements OnInit {
   get typeSubmit() {
     return this.actionFormGroup.get('typeSubmit');
   }
-  // get deparmant() {
-  //   return this.actionFormGroup.get('deparmant');
-  // }
+
   get receiptNumber() {
     return this.actionFormGroup.get('receiptNumber');
   }
@@ -176,7 +173,6 @@ export class SearchBoxDocumentComponent implements OnInit {
       this.documentService.getFormOfSubm().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-            // console.log(result)
             this.formOfSubm =result.data;
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -194,7 +190,6 @@ export class SearchBoxDocumentComponent implements OnInit {
   }
   clickLink() {
     let form = this.actionFormGroup.value;
-    // console.log(form)
     if (form.fromDate != '' && form.toDate == '') {
       this.validTo.require = true;
       return
@@ -253,7 +248,6 @@ export class SearchBoxDocumentComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.districtName = result.data;
-          // console.log(this.districtName)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -302,9 +296,7 @@ export class SearchBoxDocumentComponent implements OnInit {
       this.documentService.getListAdmProcedSector().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result.data);
           this.admProcedSector = result.data;
-          // this.wardNames = result.data;
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -321,23 +313,18 @@ export class SearchBoxDocumentComponent implements OnInit {
   }
   onChangeWard(event) {
     this.selectionWard = event.target.value;
-    // console.log(this.selectionWard)
     if (this.selectionWard == 'null') {
       this.selectionWard = null;
     }
   }
-  // onChangeFormObSubm(e){
 
-  // }
   onChangeDepartment($event) {
 
     this.selectionDepartmant = $event.data.code;
 
   }
   selectEconomic($event){
-    // console.log($event)
     this.selectionEconomic = $event.target.value;
-    // console.log(this.selectionEconomic)
     if(this.selectionEconomic != ''){
       this.getAdmstrProced(this.selectionEconomic);
 
@@ -349,7 +336,6 @@ export class SearchBoxDocumentComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.admstrProced = result.data;
-          // console.log(result.data)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

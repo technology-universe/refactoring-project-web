@@ -26,7 +26,6 @@ export class InfoSubmittedComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   _listAttachment: Attachment[]=[];
   searchKey: string = "";
-  //sort
   sort: string = "asc";
   sortBy: string = "code";
   page: number=1;
@@ -47,11 +46,9 @@ export class InfoSubmittedComponent implements OnInit {
       idNumber: new FormControl({ value: '', disabled: true }),
       placeIssue: new FormControl({ value: '', disabled: true }),
       birthDate: new FormControl({ value: '', disabled: true }),
-      // gender: new FormControl({value:'', disabled:true}),
       permanentAddress: new FormControl({ value: '', disabled: true }),
       phoneNumber: new FormControl({ value: '', disabled: true }),
       landline: new FormControl({ value: '', disabled: true }),
-      // email: new FormControl({ value: '', disabled: true }),
       issuedDate: new FormControl({ value: '', disabled: true }),
       submissionDate: new FormControl({ value: '', disabled: true }),
 
@@ -88,7 +85,6 @@ export class InfoSubmittedComponent implements OnInit {
             "issuedDate": this.applicantDetail?.idDocIssuedDate ? this.datePipe.transform(this.applicantDetail?.idDocIssuedDate) : "",
             "submissionDate": this.applicantDetail?.submissionDate ? this.datePipe.transform(this.applicantDetail?.submissionDate) : "",
           });
-          // this.toast.success(result.message);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -127,16 +123,13 @@ export class InfoSubmittedComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  // view
   async view(row) {
-    //this._modalView.open('ATTACH',row)
 
     let res = <HttpResponse<Blob>>await this.documentService.downloadAttachmentByID(row.id).toPromise();
     var blobURL = URL.createObjectURL(res.body);
     window.open(blobURL);
   }
   async downLoad(row:fileAttach) {
-    //saveAs(row.fileURL, row.document.name);
     
     let res = <HttpResponse<Blob>>await this.documentService.downloadAttachmentByID(row.id).toPromise();
     saveAs(res.body, row.fileName);

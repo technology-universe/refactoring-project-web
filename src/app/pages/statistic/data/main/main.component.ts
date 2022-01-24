@@ -367,7 +367,6 @@ export class MainComponent implements OnInit {
       }
     }
   }
-  ////////
   onChangeRangeByTime($event) {
     this.statisticByTimeId = $event.target.value;
     this.selectionQuarter = null;

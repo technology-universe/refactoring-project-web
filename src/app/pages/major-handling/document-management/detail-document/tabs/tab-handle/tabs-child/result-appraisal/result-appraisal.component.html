@@ -3,7 +3,6 @@
         <i>{{notBussinessCode}}</i>
     </p>
     <div class="card-body pr-0" *ngIf="hidenAll">
-        <!-- <h4>{{title}}</h4> -->
 
         <div class="row">
             <div class="left col-lg-6 col-md-6 mb-2 pad">
@@ -22,7 +21,6 @@
                         <div [hidden]="!_isShowBasicInfor">
                             <div *ngFor="let item of _basicInforData | keyvalue: orderBySeqNumber; let i = index">
                                 <div *ngIf="item.value.componentUi != 'TextView'">
-                                    <!-- class="row popup-row align-items-center" -->
                                     <div 
                                         [hidden]="!checkConstraintFieldByAnother(item.value.parentCode, item.value.parentCondition)">
                                         <div *ngIf="_isCreateNew || (!_isCreateNew && item.key != 'Code')"
@@ -33,7 +31,6 @@
                                                     class="text-danger"> *</span>:
                                             </div>
                                             <div class="col-7 p-1">
-                                                <!-- [autofocus]="(_isCreateNew && item.key == 'Code') || (!_isCreateNew && item.key == 'Name')" -->
                                                 <input [disabled]="!_isDisableInput" *ngIf="item.value.type == 'string'"
                                                     type="text" [(ngModel)]="item.value.value"
                                                     class="form-control mb-2">
@@ -103,9 +100,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <!-- <button class="btn btn-primary poisition" (click)="refreshAdd()"
-                                    title="{{'document-appraisal-refes-coordinate' | translate}}"><i
-                                        class="mdi mdi-refresh mdi-18x"></i></button> -->
+
 
                                 <p class="popup-content-noti text-primary p-1">{{'popup-editor-coordinates_recommend1' |
                                     translate}}</p>
@@ -136,7 +131,6 @@
                             </div>
                             <div *ngFor="let item of _detailInforData | keyvalue: orderBySeqNumber">
                                 <div *ngIf="item.value.componentUi != 'TextView'">
-                                    <!-- class="row popup-row align-items-center" -->
                                     <div 
                                         [hidden]="!checkConstraintFieldByAnother(item.value.parentCode, item.value.parentCondition)">
                                         <div class="row popup-row align-items-center">
@@ -191,7 +185,6 @@
                     (click)="openLinkTableModal(child)"><span class="{{child.iconCode}}"></span></button>
             </ng-container>
         </div>
-        <!-- [lat]="editedLatitude" [long]="editedLongitude" -->
         <div class="mapview mt-4">
             <data-apprasal-maps class="map" (onMapClicked)="getCoor($event)" [coord]="coord" [isEdit]="isEditCoor">
             </data-apprasal-maps>
