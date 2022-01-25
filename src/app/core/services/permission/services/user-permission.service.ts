@@ -23,6 +23,7 @@ export class UserPermissionService {
   _isAdmin: boolean = false;
   _currentRole: string = "";
   _currentPermission: UserPermisisonModel[] = [];
+  _isGetPerm: boolean = false;
 
   constructor(private http: HttpClient, private authService: AuthService, private routerService: Router) { 
     this.userId = CacheAll.getCookie(CacheConst.USER_ID);
@@ -50,24 +51,19 @@ export class UserPermissionService {
   getCurrentPermission(callback) {
     if (this._currentPermission.length > 0) callback(this._currentPermission);
     else {
-      try {
-        this.getUserPermissionByToken().subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this._currentPermission = result.data;
-            callback(this._currentPermission);
-          } else {
-            console.error(result.message);
-            callback([]);
-          }
-        }, error => {
-          console.error(error.statusText);
+      this.getUserPermissionByToken().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this._currentPermission = result.data;
+          callback(this._currentPermission);
+        } else {
+          console.error(result.message);
           callback([]);
-        })
-      } catch (error) {
-        console.error(error.statusText);
+        }
+      }, error => {
+        console.error(error.message);
         callback([]);
-      }
+      })
     }
   }
 
@@ -79,40 +75,37 @@ export class UserPermissionService {
   checkPermission(objClass: ObjClassModel, type: PermissionType){
     if (this._isAdmin) return true;
     else if (this._currentRole && this._currentRole != "ADMIN") {
-      if (this._currentPermission.length == 0) {
-        try {
-          this.getUserPermissionByToken().subscribe(rs => {
-            let result = rs as ApiReturnModel;
-            if (result.code == 0) {
-              this._currentPermission = result.data;
-              let allValidPerm = [] as UserPermisisonModel[];
-              let permToCheck;
-              let isHavePerm;
-              for (let perm of this._currentPermission) {
-                if (perm.objClass.id === objClass.id) allValidPerm.push(perm);
-              }
-              if (allValidPerm.length > 0) {
-                permToCheck = this.mergePermission(allValidPerm);
-                if (permToCheck) {
-                  isHavePerm = this.checkByType(permToCheck, type)
-                } else {
-                  isHavePerm = false;
-                }
+      if (this._currentPermission.length == 0 && !this._isGetPerm) {
+        this.getUserPermissionByToken().subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this._isGetPerm = true;
+            this._currentPermission = result.data;
+            let allValidPerm = [] as UserPermisisonModel[];
+            let permToCheck;
+            let isHavePerm;
+            for (let perm of this._currentPermission) {
+              if (perm.objClass.id === objClass.id) allValidPerm.push(perm);
+            }
+            if (allValidPerm.length > 0) {
+              permToCheck = this.mergePermission(allValidPerm);
+              if (permToCheck) {
+                isHavePerm = this.checkByType(permToCheck, type)
               } else {
                 isHavePerm = false;
               }
-              //--- Specialized for "LGSP" Role --- 
-              if (this._currentRole == "LGSP" && type != PermissionType.view) isHavePerm = false;
-              return isHavePerm;
             } else {
-              console.error(result.message);
+              isHavePerm = false;
             }
-          }, error => {
-            console.error(error.statusText);
-          })
-        } catch (error) {
-          console.error(error.statusText);
-        }
+            //--- Specialized for "LGSP" Role --- 
+            if (this._currentRole == "LGSP" && type != PermissionType.view) isHavePerm = false;
+            return isHavePerm;
+          } else {
+            console.error(result.message);
+          }
+        }, error => {
+          console.error(error.message);
+        })
       } else {
         let allValidPerm = [] as UserPermisisonModel[];
         let permToCheck;
@@ -217,23 +210,19 @@ export class UserPermissionService {
   }
 
   checkPermissionToAccessBPPage(baseStepCode: string){
-    try {
-      this.getCurrentUserPBPermissionByUserId().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let currentUserPBPermission = result.data as UserBPPermissionModel[];
-          let isHavePerm = false;
-          for (let perm of currentUserPBPermission) if (perm.baseStep.code === baseStepCode) isHavePerm = true;
-          if (!isHavePerm) this.routerService.navigate(['error/401'], {queryParams: {}});
-        } else {
-          this.routerService.navigate(['error/401'], {queryParams: {}});
-        }
-      }, error => {
+    this.getCurrentUserPBPermissionByUserId().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let currentUserPBPermission = result.data as UserBPPermissionModel[];
+        let isHavePerm = false;
+        for (let perm of currentUserPBPermission) if (perm.baseStep.code === baseStepCode) isHavePerm = true;
+        if (!isHavePerm) this.routerService.navigate(['error/401'], {queryParams: {}});
+      } else {
         this.routerService.navigate(['error/401'], {queryParams: {}});
-      })
-    } catch (error) {
+      }
+    }, error => {
       this.routerService.navigate(['error/401'], {queryParams: {}});
-    }
+    })
   }
   //#endregion
 }

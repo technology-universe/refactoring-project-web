@@ -1,45 +1,34 @@
-import {Injectable } from '@angular/core';
-import {StateAgencyModel} from '../models/state-agency';
-import {environment} from '@env/environment';
-import {HttpClient, HttpHeaders} from '@angular/common/http';
-import {CacheAll } from '@core/lib/cache';
-import {Constant} from '@core/constant/api-main/Constant';
+import { Injectable } from '@angular/core';
+import { environment } from '@env/environment';
+import { HttpClient } from '@angular/common/http';
+import { CacheAll } from '@core/lib/cache';
+import { Constant } from '@core/constant/api-main/Constant';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Injectable({
-  providedIn: 'root'
+    providedIn: 'root'
 })
 export class StateAgencyService {
-  mainApiUrl = environment.MAIN_API_URL;
-  //auth
-  token: string;
-  userId: string;
-  
-  constructor( private http: HttpClient) {
-    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
-    this.userId = CacheAll.getCookie(CacheConst.USER_ID);
-  }
+    mainApiUrl = environment.MAIN_API_URL;
+    //auth
+    token: string;
+    userId: string;
 
-  getAllStateAgencies(sortBy: string, sortOrder: string, searchKey: string) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
-    const url = this.mainApiUrl.concat(Constant.STATEAGENCY_LIST).replace("{sortBy}", sortBy)
-                                                              .replace("{sortOrder}", sortOrder)
-                                                              .replace("{searchKey}", searchKey)
-    return this.http.get(url, {headers: headers});
-  }
+    constructor(private http: HttpClient) {
+        this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+        this.userId = CacheAll.getCookie(CacheConst.USER_ID);
+    }
 
-  getByParentCode(parentCode: string) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
-    const url = this.mainApiUrl.concat(Constant.STATEAGENCY_GET_BY_PARENTCODE).replace('{id}', parentCode);
-    return this.http.get(url, {headers: headers});
-  }
+    getAllStateAgencies(sortBy: string, sortOrder: string, searchKey: string) {
+        const url = this.mainApiUrl.concat(Constant.STATEAGENCY_LIST)
+            .replace("{sortBy}", sortBy)
+            .replace("{sortOrder}", sortOrder)
+            .replace("{searchKey}", searchKey)
+        return this.http.get(url);
+    }
 
+    getByParentCode(parentCode: string) {
+        const url = this.mainApiUrl.concat(Constant.STATEAGENCY_GET_BY_PARENTCODE).replace('{id}', parentCode);
+        return this.http.get(url);
+    }
 }

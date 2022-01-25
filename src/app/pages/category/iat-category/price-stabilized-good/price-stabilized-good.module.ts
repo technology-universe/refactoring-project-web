@@ -7,6 +7,7 @@ import { TableModule } from 'primeng/table';
 import { MainComponent } from './main/main.component';
 import { CreateComponent } from './create/create.component';
 import { HideComponent } from './hide/hide.component';
+import { TreeTableModule } from 'primeng/treetable';
 
 @NgModule({
   declarations: [MainComponent, CreateComponent, HideComponent],
@@ -15,7 +16,8 @@ import { HideComponent } from './hide/hide.component';
     PriceStabilizedGoodRoutingModule,
     SharedModule,
     ReusedModule,
-    TableModule
+    TableModule,
+    TreeTableModule
   ]
 })
 export class PriceStabilizedGoodModule { }

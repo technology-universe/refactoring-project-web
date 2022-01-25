@@ -46,7 +46,7 @@
                                 <auto-form [data]="_returnData" [isCreatePage]="isCreateModal" (onFormChange)="onFormChange($event)"></auto-form>
                                 <div class="row" *ngIf="isShowMap">
                                     <div class="col-5 p-1">
-                                        <span class="popup-content-title">{{"global_coordinates" | translate}}</span><span class="text-danger"> *</span>:
+                                        <span class="popup-content-title font-weight-bold">{{"global_coordinates" | translate}}</span><span class="text-danger"> *</span>:
                                     </div>
                                     <div class="col-7 p-1">
                                         <input type="text" [(ngModel)]="coords" placeholder="{{'popup-info-link_map_input-placeholder' | translate}}" [attr.disabled]="true" class="form-control mb-2">

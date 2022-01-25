@@ -216,7 +216,7 @@ export class AddDataComponent implements OnInit {
 
     async loadUnit() {
         try {
-            const result = <ApiReturnModel>await this.unitService.getList().toPromise();
+            const result = <ApiReturnModel>await this.unitService.getList('','','').toPromise();
             if (result.code == 0) {
                 this.units = result.data;
             } else {

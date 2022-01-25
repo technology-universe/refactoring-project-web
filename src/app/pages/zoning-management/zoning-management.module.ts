@@ -25,9 +25,6 @@ import { SelecboxSingleChoiceComponent } from './reused/popup-editor/selecbox-si
 import { SelecboxMultiChoiceComponent } from './reused/popup-editor/selecbox-multi-choice/selecbox-multi-choice.component';
 import { PopupDataComponent } from './reused/popup-data/popup-data.component';
 import { PopupExtendComponent } from './reused/popup-data/popup-extend/popup-extend.component';
-import { ChangeTypeComponent } from './widgets/change-type/change-type.component';
-import { StageComponent } from './stage/stage.component';
-import { CreateComponent } from './stage/create/create.component';
 import { IndustrialClustersComponent } from './industrial-clusters/industrial-clusters.component';
 import { IndustrialClustersCreateComponent } from './industrial-clusters/industrial-clusters-create/industrial-clusters-create.component';
 import { IndustrialClusterDetailComponent } from './industrial-clusters/industrial-cluster-detail/industrial-cluster-detail.component';
@@ -152,7 +149,6 @@ import { TradeSectorDetailDetailComponent } from './trade-sector/trade-sector-de
     PopupExtendComponent,
     SelecboxSingleChoiceComponent,
     SelecboxMultiChoiceComponent,
-    ChangeTypeComponent,
     IndustrialClustersComponent,
     IndustrialClustersCreateComponent,
     IndustrialClusterDetailComponent,

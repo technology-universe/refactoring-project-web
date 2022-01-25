@@ -1,11 +1,7 @@
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Constant } from '@core/constant/api-main/Constant';
-import { ApiReturnModel } from '@shared/models/global.model';
-import { LoginModel, UserDataModel, ResetPassModel } from '@shared/models/auth.model';
-import { Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { CacheAll } from '@core/lib/cache';
 
@@ -15,7 +11,6 @@ import { CacheAll } from '@core/lib/cache';
 })
 export class AdministrativeUnitService {
     mainApiUrl = environment.MAIN_API_URL;
-
     token: string
 
     constructor(private http: HttpClient, public translate: TranslateService) {
@@ -26,113 +21,60 @@ export class AdministrativeUnitService {
         const url = this.mainApiUrl.concat(Constant.PROVINCE).replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
-        return this.http.get(url, { headers: headers })
+        return this.http.get(url)
     }
 
     getDistrictWithProviceCode(code: string, sortBy: string, sortOrder: string, searchKey: string) {
         const url = this.mainApiUrl.concat(Constant.DISTRICT_OF).replace('{code}', code).replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
-
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
-        return this.http.get(url, { headers: headers })
+        return this.http.get(url)
     }
 
     getWardWithDistrictCode(code: string, sortBy: string, sortOrder: string, searchKey: string) {
         const url = this.mainApiUrl.concat(Constant.WARD_OF).replace('{code}', code).replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
-
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-        return this.http.get(url, { headers: headers })
+        return this.http.get(url)
     }
 
     createProvince(data: any) {
-        let headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         let url = this.mainApiUrl.concat(Constant.PROVINCE_CREATE);
-        return this.http.post(url, data, { headers: headers }).toPromise()
+        return this.http.post(url, data).toPromise()
     }
 
     updateProvince(data: any, id: string) {
-        let headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         let url = this.mainApiUrl.concat(Constant.PROVINCE_UPDATE).replace('{id}', id);
-        return this.http.put(url, data, { headers: headers }).toPromise()
+        return this.http.put(url, data).toPromise()
     }
 
     createDistrict(data: any) {
-        let headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         let url = this.mainApiUrl.concat(Constant.DISTRICT_CREATE);
-        return this.http.post(url, data, { headers: headers }).toPromise()
+        return this.http.post(url, data).toPromise()
     }
 
     updateDistrict(data: any, id: string) {
-        let headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         let url = this.mainApiUrl.concat(Constant.DISTRICT_UPDATE).replace('{id}', id);
-        return this.http.put(url, data, { headers: headers }).toPromise()
+        return this.http.put(url, data).toPromise()
     }
 
     getAllDistrict() {
         const url = this.mainApiUrl.concat(Constant.DISTRICT_GET)
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-        return this.http.get(url, { headers: headers })
+        return this.http.get(url)
     }
 
     createWard(data: any) {
-        let headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
         let url = this.mainApiUrl.concat(Constant.WARD_CREATE);
-        return this.http.post(url, data, { headers: headers }).toPromise()
+        return this.http.post(url, data).toPromise()
     }
 
     updateWard(data: any, id: string) {
-        let headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
         let url = this.mainApiUrl.concat(Constant.WARD_UPDATE).replace('{id}', id);
-        return this.http.put(url, data, { headers: headers }).toPromise()
+        return this.http.put(url, data).toPromise()
     }
 
     getAllWard() {
         const url = this.mainApiUrl.concat(Constant.WARD_GET)
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-        return this.http.get(url, { headers: headers })
+        return this.http.get(url)
     }
-
 }

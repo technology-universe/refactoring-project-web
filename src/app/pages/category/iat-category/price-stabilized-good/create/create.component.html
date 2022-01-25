@@ -21,7 +21,7 @@
                         <div class="row mb-3">
                             <label for="code"
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-price-stabilized-good-code'
-                                | translate}}: <span style="color:red;">*</span></label>
+                                | translate}}: <required-notify></required-notify></label>
                             <div class="col-lg-8 col-md-7">
                                 <input type="text" class="form-control form-control-lg" id="code" formControlName="code"
                                     placeholder="{{'category-price-stabilized-good-code' | translate}}">
@@ -37,7 +37,7 @@
                         <div class="row mb-3">
                             <label for="name"
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-price-stabilized-good-name'
-                                | translate}}: <span style="color:red;">*</span></label>
+                                | translate}}: <required-notify></required-notify></label>
                             <div class="col-lg-8 col-md-7">
                                 <input type="text" class="form-control form-control-lg" id="name" formControlName="name"
                                     placeholder="{{'category-price-stabilized-good-name' | translate}}">
@@ -45,6 +45,61 @@
                                     class="error-status">
                                     <div *ngIf="actionFormGroupComtrol.name.errors.required">
                                         {{'category-price-stabilized-good-name_require' | translate}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <label for="unit"
+                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-price-stabilized-good-unit'
+                                | translate}}: </label>
+                            <div class="col-lg-8 col-md-7">
+                                <select class="form-control custom-select edit-form" formControlName="unit">
+                                    <option value="">--- {{'category-price-stabilized-good-unit' | translate}} ---
+                                    </option>
+                                    <option *ngFor="let item of listUnits " value="{{item.id}}">{{item.name}}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <label for="parentText"
+                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-price-stabilized-good-parent'
+                                | translate}}:</label>
+                            <div class="col-lg-8 col-md-7">
+                                <div class="dropdownTree_container">
+                                    <input #inputTree type="text"
+                                        class="form-control form-control-lg dropdownTree_placeholder"
+                                        formControlName="parentText" autocomplete="off" (click)="hideTree = !hideTree"
+                                        placeholder="{{'category-price-stabilized-good-parent-select' | translate}}"
+                                        readonly>
+                                    <div class="dropdownTree_delete" (click)="deleteNodeSelect()"><span
+                                            class="mdi mdi-close text-primary"></span></div>
+                                    <div #dropdown class="dropdownTree_content" [hidden]="hideTree">
+                                        <p-treeTable styleClass="p-treetable-sm" [value]="treeNodes"
+                                            [(selection)]="parentSelected" [lazy]="true" [loading]="loading"
+                                            [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
+                                            selectionMode="single" (onNodeSelect)="onNodeSelect($event)"
+                                            [scrollable]="true" scrollHeight="calc(40vh)" [metaKeySelection]="true">
+                                            <ng-template pTemplate="header">
+                                                <tr>
+                                                    <th style="width: 40%;">{{'category-price-stabilized-good-code' |
+                                                        translate}}</th>
+                                                    <th>{{'category-price-stabilized-good-name' | translate}}</th>
+                                                </tr>
+                                            </ng-template>
+                                            <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                                                <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+                                                    <td style="white-space: nowrap; width: 40%;">
+                                                        <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                                        {{rowData.code}}
+                                                    </td>
+                                                    <td>{{rowData.name}}</td>
+                                                </tr>
+                                            </ng-template>
+                                        </p-treeTable>
                                     </div>
                                 </div>
                             </div>

@@ -1,11 +1,7 @@
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Constant } from '@core/constant/api-main/Constant';
-import { ApiReturnModel } from '@shared/models/global.model';
-import { LoginModel, UserDataModel, ResetPassModel } from '@shared/models/auth.model';
-import { Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { CacheAll } from '@core/lib/cache';
 
@@ -25,53 +21,26 @@ export class CareerService {
         const url = this.mainApiUrl.concat(Constant.CAREER_LIST).replace("{searchKey}", searchKey)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
-        return this.http.get(url, { headers: headers })
+        return this.http.get(url)
     }
 
     getById(id: string) {
         const url = this.mainApiUrl.concat(Constant.CAREER_GET_BY_ID).replace('{id}', id)
-
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
-        return this.http.get(url, { headers: headers })
+        return this.http.get(url)
     }
 
     create(data: any) {
-        let headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         let url = this.mainApiUrl.concat(Constant.CAREER_CREATE);
-        return this.http.post(url, data, { headers: headers })
+        return this.http.post(url, data)
     }
 
     update(data: any, id: string) {
-        let headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         let url = this.mainApiUrl.concat(Constant.CAREER_UPDATE).replace('{id}', id);
-        return this.http.put(url, data, { headers: headers })
+        return this.http.put(url, data)
     }
 
     delete(id: string) {
-        let headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         let url = this.mainApiUrl.concat(Constant.CAREER_DELETE).replace('{id}', id);
-        return this.http.delete(url, { headers: headers })
+        return this.http.delete(url)
     }
-
 }

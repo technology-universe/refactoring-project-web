@@ -20,69 +20,39 @@ export class PromulgateAgencyService {
     }
 
     listPromulgateAgencys(sortBy: string, sortOrder: string, searchKey: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.mainApiUrl.concat(Constant.PROMULGATE_AGENCY_LIST)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
-        return this.http.get(url, { headers: headers });
+        return this.http.get(url);
     }
 
     listPagingPromulgateAgencys(page: number, sortOrder: string, sortBy: string, searchKey: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.mainApiUrl.concat(Constant.PROMULGATE_AGENCY_LIST_PAGING)
             .replace("{page}", "" + page)
             .replace("{sort}", sortOrder)
             .replace("{sortBy}", sortBy)
             .replace("{searchKey}", searchKey)
-        return this.http.get(url, { headers: headers });
+        return this.http.get(url);
     }
 
     create(data: any) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.mainApiUrl.concat(Constant.PROMULGATE_AGENCY_CRUD).replace("/{id}", "");
-        return this.http.post(url, data, { headers: headers });
+        return this.http.post(url, data);
     }
 
     update(data: any) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.mainApiUrl.concat(Constant.PROMULGATE_AGENCY_CRUD).replace("{id}", data.id);
-        return this.http.put(url, data, { headers: headers });
+        return this.http.put(url, data);
     }
 
     read(id: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.mainApiUrl.concat(Constant.PROMULGATE_AGENCY_CRUD).replace("{id}", id);
-        return this.http.get(url, { headers: headers });
+        return this.http.get(url);
     }
 
     delete(id: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.mainApiUrl.concat(Constant.PROMULGATE_AGENCY_CRUD).replace("{id}", id);
-        return this.http.delete(url, { headers: headers });
+        return this.http.delete(url);
     }
 }

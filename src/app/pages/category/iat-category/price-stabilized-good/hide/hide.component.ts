@@ -7,6 +7,9 @@ import { HideCategoryService } from '@app/pages/category/shared/services/hide-sh
 import { PriceStabilizedGoodModel } from '@app/pages/category/shared/models/price-stabilized-good.model';
 import { PriceStabilizedGoodService } from '@app/pages/category/shared/services/price-stabilized-good.service';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
+import { TreeNode } from 'primeng/api';
+import { TreeService } from '@app/core/services/tree/tree.service';
 
 @Component({
     selector: 'app-hide',
@@ -15,7 +18,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 })
 export class HideComponent implements OnInit {
 
-    priceStabilized: PriceStabilizedGoodModel[] = [];
+    listPriceStabilized: PriceStabilizedGoodModel[] = [];
 
     page: number = 1;
     pageSize: number = 10;
@@ -28,23 +31,62 @@ export class HideComponent implements OnInit {
 
     objClass: string = 'PriceStabilizedGoods'
     listHide = []
-
-    constructor(public authService: AuthService, private router: Router, private priceStabilizedService: PriceStabilizedGoodService,
+    loading: boolean;
+    treeNodes: TreeNode[] = [];
+    constructor(public authService: AuthService, private priceStabilizedService: PriceStabilizedGoodService,
         public toast: ToastrService, private routerService: Router, public translate: TranslateService,
-        private hideCateSvc: HideCategoryService) { }
+        private hideCateSvc: HideCategoryService, private treeService: TreeService) { }
 
     ngOnInit(): void {
-        this.loadData();
+        this.treeNodes = []
+        this.loadTreeTable();
+        this.listHide = []
     }
 
-    loadData() {
+    json2TreeNode(jsonNode: any): TreeNode {
+        let newNode: TreeNode = {
+            data: {
+                id: jsonNode.id,
+                code: jsonNode.code,
+                name: jsonNode.name,
+                parent: jsonNode.parent,
+                unit: jsonNode.unit,
+                lgspId: jsonNode.lgspId,
+                syncStatus: jsonNode.syncStatus,
+                syncDate: jsonNode.syncDate,
+            },
+            children: []
+        }
+        return newNode;
+    }
+
+    loadTreeTable() {
+        this.loading = true;
+        this.listPriceStabilized = []
         try {
-            this.priceStabilizedService.search('code', 'asc', '').subscribe(rs => {
+            this.priceStabilizedService.getList('code', 'asc', '').subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.priceStabilized = result.data;
+                    this.listPriceStabilized = result.data;
+                    this.treeService.nodeArray = []
+                    this.treeService.treeNodes = []
+                    for (let i = 0; i < this.listPriceStabilized.length; i++) {
+                        const item = this.listPriceStabilized[i];
+                        let treeNode = this.json2TreeNode(item);
+                        let treeNodeItem
+                        if (!item.parent) {
+                            treeNodeItem = new TreeNodeItem(item.id, null, treeNode);
+                        }
+                        else {
+                            treeNodeItem = new TreeNodeItem(item.id, item.parent.id, treeNode);
+                        }
+                        this.treeService.nodeArray.push(treeNodeItem);
+                    }
+                    this.treeService.buildTree();
+                    this.treeNodes = this.treeService.treeNodes;
 
                     this.loadCheckbox()
+                    this.treeService.nodeArray = []
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
@@ -52,27 +94,38 @@ export class HideComponent implements OnInit {
                 if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
                 else this.toast.error(error.statusText);
             })
+
         } catch (error) {
             this.toast.error(error.statusText);
         }
+        this.loading = false;
     }
 
     loadCheckbox() {
-        try {
-            this.priceStabilizedService.getListHide(this.priceStabilizedService.userId, 'code', 'asc', '').subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.selectedNodes = result.data;
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        this.priceStabilizedService.getListHide(this.hideCateSvc.userId, 'code', 'asc', '').subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                let listTree = result.data
+
+                this.selectedNodes = []
+
+                for (let i = 0; i < listTree.length; i++) {
+                    const item = listTree[i];
+                    let treeNode = this.json2TreeNode(item);
+                    let treeNodeItem
+                    if (!item.parent) {
+                        treeNodeItem = new TreeNodeItem(item.id, null, treeNode);
+                    }
+                    else {
+                        treeNodeItem = new TreeNodeItem(item.id, item.parent.id, treeNode);
+                    }
+                    this.selectedNodes.push(treeNodeItem.treeNode)
                 }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+            }
+            else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        })
     }
 
     back() {
@@ -86,13 +139,14 @@ export class HideComponent implements OnInit {
             this.selectedNodes.forEach(node => {
                 let reqObjectData = {
                     userId: this.hideCateSvc.userId,
-                    objectId: node.id,
+                    objectId: node.data.id,
                     objClass: this.objClass
                 }
                 this.listHide.push(reqObjectData)
             })
         }
         else { }
+
         // 1. Xóa
         this.hideCateSvc.delete(this.hideCateSvc.userId, this.objClass).subscribe(rs => {
             let result = rs as ApiReturnModel;
@@ -106,7 +160,7 @@ export class HideComponent implements OnInit {
                     else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
-                    this.routerService.navigate(['category/industry-and-trade/8'], { queryParams: {} });
+                    this.back()
                 })
             }
             else {
@@ -115,4 +169,10 @@ export class HideComponent implements OnInit {
         })
     }
 
+    chooseNode(node) {
+        if (node.parent == null) { }
+        else {
+            this.selectedNodes = this.selectedNodes.filter(s => s.data.id != node.parent.data.id)
+        }
+    }
 }

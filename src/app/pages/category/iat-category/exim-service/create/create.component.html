@@ -15,13 +15,12 @@
                 </div>
                 <div class="pr-5 pl-5">
                     <form class="form" [formGroup]='actionFormGroup'>
-
                         <input type="hidden" formControlName="id">
 
                         <div class="row mb-3">
                             <label for="code"
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-exim-service-code'
-                                | translate}}: <span style="color:red;">*</span></label>
+                                | translate}}: <required-notify></required-notify></label>
                             <div class="col-lg-8 col-md-7">
                                 <input type="text" class="form-control form-control-lg" id="code" formControlName="code"
                                     placeholder="{{'category-exim-service-code' | translate}}">
@@ -37,7 +36,7 @@
                         <div class="row mb-3">
                             <label for="name"
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-exim-service-name'
-                                | translate}}: <span style="color:red;">*</span></label>
+                                | translate}}: <required-notify></required-notify></label>
                             <div class="col-lg-8 col-md-7">
                                 <input type="text" class="form-control form-control-lg" id="name" formControlName="name"
                                     placeholder="{{'category-exim-service-name' | translate}}">
@@ -51,6 +50,20 @@
                         </div>
 
                         <div class="row mb-3">
+                            <label for="type"
+                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-exim-service-type'
+                                | translate}}: <required-notify></required-notify></label>
+                            <div class="col-lg-8 col-md-7">
+                                <select class="form-control custom-select edit-form" formControlName="type">
+                                    <option value="">{{'category-exim-service-type-select' | translate}}
+                                    </option>
+                                    <option *ngFor="let item of listTypes " value="{{item.code}}">{{item.name}}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
                             <label for="code"
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-exim-service-parent'
                                 | translate}}:</label>
@@ -58,6 +71,7 @@
                                 <div class="dropdownTree_container">
                                     <input #inputTree type="text" class="form-control form-control-lg dropdownTree_placeholder"
                                         formControlName="parentText" autocomplete="off" (click)="hideTree = !hideTree"
+                                        placeholder="{{'category-exim-service-parent-select' | translate}}"
                                         readonly>
                                     <div class="dropdownTree_delete" (click)="deleteNodeSelect()"><span
                                             class="mdi mdi-close text-primary"></span></div>
