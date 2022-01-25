@@ -7,7 +7,7 @@ import { SupportedDomesticComponent } from './supported-domestic.component';
 import { DetailComponent } from './detail/detail.component';
 import { CreateComponent } from './create/create.component';
 import { CreateLinkDataComponent } from './detail/create-link-data/create-link-data.component';
-import { ExtendedModule } from '../../extended.module';
+import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 
 @NgModule({
   declarations: [SupportedDomesticComponent, DetailComponent, CreateComponent, CreateLinkDataComponent],
@@ -16,7 +16,7 @@ import { ExtendedModule } from '../../extended.module';
     SupportedDomesticRoutingModule,
     SharedModule,
     ReusedModule,
-    ExtendedModule
+    AutoFormModule
   ]
 })
 export class SupportedDomesticModule { }

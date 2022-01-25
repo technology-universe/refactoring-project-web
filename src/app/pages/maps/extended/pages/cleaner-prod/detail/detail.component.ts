@@ -91,66 +91,61 @@ export class DetailComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
     this.getDetail$.unsubscribe()
   }
+
   private getDetail(enterpriseCode: string) {
-    try {
-      this.getDetail$ = zip(
-        this.activatedRoute.queryParams,
-        this.extMgntService.getExtendLayerByCode(this.layerCode, this.layerSubCode, enterpriseCode),
-        this.layerListService.getLayerFields(this.layerCode, this.layerSubCode),
-        this.extMgntService.getListEnterprisesGroupCode(this.layerCode, this.layerSubCode, "", enterpriseCode)
-      ).subscribe(values => {
-        const listEvalType: any = [];
-        const dictExtendInfoData: any = {};
-        const cleanerProdList = values[1] as ApiReturnModel;
-        if (cleanerProdList.code == 0) {
-          if(cleanerProdList.data.length == 0){
-            this.basicService.backToPreviousPage(`data-management/extended/${this.layerSubCode}`);
-          }
-          for (let item of cleanerProdList.data) {
-            listEvalType.push({ id: item.id, name: item.evaluationType.name });
-            dictExtendInfoData[`${item.id}`] = item;
-          }
-          this.listEvalType = listEvalType;
-          this.dictExtendInfoData = dictExtendInfoData;
-        } else {
-          if (!this.authService.checkInvalidResponse(cleanerProdList)) this.toast.error(cleanerProdList.message);
+    this.getDetail$ = zip(
+      this.activatedRoute.queryParams,
+      this.extMgntService.getExtendLayerByCode(this.layerCode, this.layerSubCode, enterpriseCode),
+      this.layerListService.getLayerFields(this.layerCode, this.layerSubCode),
+      this.extMgntService.getListEnterprisesGroupCode(this.layerCode, this.layerSubCode, "", enterpriseCode)
+    ).subscribe(values => {
+      const listEvalType: any = [];
+      const dictExtendInfoData: any = {};
+      const cleanerProdList = values[1] as ApiReturnModel;
+      if (cleanerProdList.code == 0) {
+        if(cleanerProdList.data.length == 0){
+          this.basicService.backToPreviousPage(`data-management/extended/${this.layerSubCode}`);
         }
-
-        const cleanerProdFields = values[2] as ApiReturnModel;
-        if (cleanerProdFields.code == 0) {
-          this.allFields = cleanerProdFields.data as LayerFieldsModel[];
-          this.getCodeField();
-        } else {
-          if (!this.authService.checkInvalidResponse(cleanerProdFields)) this.toast.error(cleanerProdFields.message);
+        for (let item of cleanerProdList.data) {
+          listEvalType.push({ id: item.id, name: item.evaluationType.name });
+          dictExtendInfoData[`${item.id}`] = item;
         }
+        this.listEvalType = listEvalType;
+        this.dictExtendInfoData = dictExtendInfoData;
+      } else {
+        if (!this.authService.checkInvalidResponse(cleanerProdList)) this.toast.error(cleanerProdList.message);
+      }
 
-        const cleanerProdInfo = values[3] as ApiReturnModel;
-        if (cleanerProdInfo.code == 0) {
-          this.cleanerProdEntInfo = cleanerProdInfo.data[0];
-        } else {
-          if (!this.authService.checkInvalidResponse(cleanerProdInfo)) this.toast.error(cleanerProdInfo.message);
-        }
+      const cleanerProdFields = values[2] as ApiReturnModel;
+      if (cleanerProdFields.code == 0) {
+        this.allFields = cleanerProdFields.data as LayerFieldsModel[];
+        this.getCodeField();
+      } else {
+        if (!this.authService.checkInvalidResponse(cleanerProdFields)) this.toast.error(cleanerProdFields.message);
+      }
 
-        let currentId = cleanerProdInfo.data[0].latestId;
-        if(values[0].id in dictExtendInfoData) currentId = values[0].id;
+      const cleanerProdInfo = values[3] as ApiReturnModel;
+      if (cleanerProdInfo.code == 0) {
+        this.cleanerProdEntInfo = cleanerProdInfo.data[0];
+      } else {
+        if (!this.authService.checkInvalidResponse(cleanerProdInfo)) this.toast.error(cleanerProdInfo.message);
+      }
 
-        if (currentId != null) {
-          this.selectionEvalType = true;
-          this.curId = currentId;
-          this._returnData = this.filterNotInputFields(cleanerProdFields.data, dictExtendInfoData[currentId]);
-          this.curEvalType = dictExtendInfoData[currentId]['evaluationType']['name'];
-        }
-      }), error => {
-        this.toast.error(error.message);
-      };
-      // this.getDetail$.unsubscribe();
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      let currentId = cleanerProdInfo.data[0].latestId;
+      if(values[0].id in dictExtendInfoData) currentId = values[0].id;
+
+      if (currentId != null) {
+        this.selectionEvalType = true;
+        this.curId = currentId;
+        this._returnData = this.filterNotInputFields(cleanerProdFields.data, dictExtendInfoData[currentId]);
+        this.curEvalType = dictExtendInfoData[currentId]['evaluationType']['name'];
+      }
+    }), error => {
+      this.toast.error(error.message);
+    };
   }
   back() {
-    this.router.navigate([`data-management/extended/${this.layerCode}`]);
-    // this.basicService.backToPreviousPage(`data-management/extended/${this.layerCode}`);
+    this.basicService.backToPreviousPage(`data-management/extended/${this.layerCode}`);
   }
   //#region Function UI
   onSelectTime($event) {
@@ -184,23 +179,19 @@ export class DetailComponent implements OnInit, OnDestroy {
   }
   submit(event) {
     this.deleteModal.close();
-    try {
-      this.extMgntService.deleteData(this.layerCode, this.layerSubCode, event).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant('extended-management-delete-success'));
-          this.curEvalType = "";
-          this.getListData(this.layerCode, this.layerSubCode, "", this.enterpriseCode);
-          this.getExtendLayerByCode(this.layerCode, this.layerSubCode, this.enterpriseCode);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extMgntService.deleteData(this.layerCode, this.layerSubCode, event).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant('extended-management-delete-success'));
+        this.curEvalType = "";
+        this.getListData(this.layerCode, this.layerSubCode, "", this.enterpriseCode);
+        this.getExtendLayerByCode(this.layerCode, this.layerSubCode, this.enterpriseCode);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   formatDate(date: string){
     if(date === "") return "";
@@ -217,81 +208,68 @@ export class DetailComponent implements OnInit, OnDestroy {
   //#endregion
   //#region Function Data
   getEnterprisesByCode(code: string) {
-    try {
-      this.extMgntService.getBaseEntByCode(code).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.enterpriseInfo = result.data;
-          this.baseEntData = result.data as BaseEntModel;
-          this.getLayerFields(
-            this.enterpriseInfo.objClass.code,
-            this.enterpriseInfo.objClass.subCode,
-            false);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extMgntService.getBaseEntByBusinessCode(code).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.enterpriseInfo = result.data;
+        this.baseEntData = result.data as BaseEntModel;
+        this.getLayerFields(
+          this.enterpriseInfo.objClass.code,
+          this.enterpriseInfo.objClass.subCode,
+          false);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   getExtendLayerByCode(layerCode: string, layerSubCode: string, code: string) {
     this.listEvalType = [];
     this.dictExtendInfoData = {};
-    try {
-      this.extMgntService.getExtendLayerByCode(layerCode, layerSubCode, code).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          // this.listExtendInfoData = result.data;
-          if(result.data.length == 0){
-            this.basicService.backToPreviousPage(`data-management/extended/${this.layerSubCode}`);
-          }
-          for (let item of result.data) {
-            this.listEvalType.push({ id: item.id, name: item.evaluationType.name });
-            this.dictExtendInfoData[`${item.id}`] = item;
-            this.getLayerFields(this.layerCode, this.layerSubCode, true);
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.extMgntService.getExtendLayerByCode(layerCode, layerSubCode, code).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        // this.listExtendInfoData = result.data;
+        if(result.data.length == 0){
+          this.basicService.backToPreviousPage(`data-management/extended/${this.layerSubCode}`);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        for (let item of result.data) {
+          this.listEvalType.push({ id: item.id, name: item.evaluationType.name });
+          this.dictExtendInfoData[`${item.id}`] = item;
+          this.getLayerFields(this.layerCode, this.layerSubCode, true);
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   getLayerFields(layerCode, layerSubCode, flag) {
     if (flag) {
       this.allFields = [];
       this._returnData = {};
     }
-    try {
-      this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          if (flag) {
-            this.allFields = result.data as LayerFieldsModel[];
-            this.getCodeField();
-            if (this.curId != null) {
-              this.selectionEvalType = true;
-              this._returnData = this.filterNotInputFields(this.allFields, this.dictExtendInfoData[this.curId]);
-              this.curEvalType = this.dictExtendInfoData[this.curId]['time'];
-            }
-          } else {
+    this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        if (flag) {
+          this.allFields = result.data as LayerFieldsModel[];
+          this.getCodeField();
+          if (this.curId != null) {
+            this.selectionEvalType = true;
+            this._returnData = this.filterNotInputFields(this.allFields, this.dictExtendInfoData[this.curId]);
+            this.curEvalType = this.dictExtendInfoData[this.curId]['time'];
           }
-          // this.filterNotInputFields();
         } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   getCodeField() {
     this.codeField = new LayerFieldsModel;
@@ -300,8 +278,7 @@ export class DetailComponent implements OnInit, OnDestroy {
     }
   }
   getListData(layerCode: string, layerSubCode: string, searchKey: string, code: string) {
-    try {
-      this.extMgntService.getListEnterprisesGroupCode(layerCode, layerSubCode, searchKey, code)
+    this.extMgntService.getListEnterprisesGroupCode(layerCode, layerSubCode, searchKey, code)
         .subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
@@ -313,9 +290,6 @@ export class DetailComponent implements OnInit, OnDestroy {
         }, error => {
           this.toast.error(error.message);
         })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
   }
   checkShowingField(field: string) {
     if (this._notShowingExtendedFields.includes(field.toLowerCase())) return false;
@@ -395,20 +369,16 @@ export class DetailComponent implements OnInit, OnDestroy {
     return returnData;
   }
   loadObjClassData(){
-    try {
-      this.extendedDataService.getExtendedObjClassByCode(this.layerCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.currentLayer = result.data[0] as LayerListModel;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extendedDataService.getExtendedObjClassByCode(this.layerCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.currentLayer = result.data[0] as LayerListModel;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   //#endregion
 }
