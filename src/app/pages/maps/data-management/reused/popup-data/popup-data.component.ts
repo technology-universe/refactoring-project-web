@@ -148,6 +148,7 @@ export class PopupDataComponent implements OnInit {
 
     this._title = "" + title;
     this._data = data;
+    console.log(this._data)
     this._layerCode = code;
     this._layerSubCode = subCode;
     this._isShowBasicInfor = true;
@@ -207,6 +208,20 @@ export class PopupDataComponent implements OnInit {
   //#endregion
 
   //#region Format to show data
+  reloadPopupData() {
+    this.mapService.getFeatureOfLayerById(this._data.id, this._layerCode, this._layerSubCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this._data = result.data;
+        this.checkNotSharingFields(this._currentLayerFields);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
   getLayerFields(layerCode, layerSubCode){
     this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
@@ -412,6 +427,10 @@ export class PopupDataComponent implements OnInit {
   //#region Link Table
   openLinkTableModal(child: ChildTableModel) {
     this._linkTableModal.open(child, this._data, this.currentLayer);
+  }
+
+  onActionLinkTable() {
+    this.reloadPopupData();
   }
 
   processAndRenderColorAndIcon(child: ChildTableModel){
