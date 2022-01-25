@@ -68,61 +68,48 @@ export class FairsEvtDomesticComponent implements OnInit {
   }
 
   loadObjClassData(){
-    try {
-      this.extendedDataService.getExtendedObjClassByCode(this.extendedCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.currentLayer = result.data[0] as LayerListModel;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extendedDataService.getExtendedObjClassByCode(this.extendedCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.currentLayer = result.data[0] as LayerListModel;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   loadObjFieldsData(){
-    try {
-      this.extendedDataService.getListObjFieldsByCode(this.extendedCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.currentObjFields = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extendedDataService.getListObjFieldsByCode(this.extendedCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.currentObjFields = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   loadData(layerCode: string, page: number, sort: string, sortBy: string, searchKey: string){
     this.isShowLoading = true;
-    try {
-      this.extendedDataService.getListPaging(layerCode, page, sort, sortBy, searchKey).subscribe(rs => {
-        this.isShowLoading = false;
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let data = result.data as ListPagingModel;
-          this.showingData = data.content;
-          this.totalData = data.totalElements;
-          this.changeUrl();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.isShowLoading = false;
-        this.toast.error(error.message);
-      })
-    } catch (error) {
+    this.extendedDataService.getListPaging(layerCode, page, sort, sortBy, searchKey).subscribe(rs => {
       this.isShowLoading = false;
-      this.toast.error(error.statusText);
-    }
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let data = result.data as ListPagingModel;
+        this.showingData = data.content;
+        this.totalData = data.totalElements;
+        this.changeUrl();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.isShowLoading = false;
+      this.toast.error(error.message);
+    })
   }
 
   changeUrl(){
@@ -197,22 +184,18 @@ export class FairsEvtDomesticComponent implements OnInit {
 
   submitDelete($event) {
     let id = $event;
-    try {
-      this.extendedDataService.deleteData(this.extendedCode, id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("global_delete_success"));
-          this._deleteModal.close();
-          this.loadData(this.extendedCode, this.page, this.sort, this.sortBy, this.searchKey);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extendedDataService.deleteData(this.extendedCode, id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("global_delete_success"));
+        this._deleteModal.close();
+        this.loadData(this.extendedCode, this.page, this.sort, this.sortBy, this.searchKey);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
 }

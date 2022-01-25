@@ -62,55 +62,46 @@ export class CreateComponent implements OnInit {
   }
 
   loadObjFieldsData(){
-    try {
-      this.extendedDataService.getListObjFieldsByCode(this.extendedCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.currentObjFields = result.data;
-          for (let item of this.currentObjFields){
-            if (item.code == "Code") {
-              this._codeFieldName = item.name;
-              break;
-            }
+    this.extendedDataService.getListObjFieldsByCode(this.extendedCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.currentObjFields = result.data;
+        for (let item of this.currentObjFields){
+          if (item.code == "Code") {
+            this._codeFieldName = item.name;
+            break;
           }
-          if (this.isCreatePage) {
-            this.showingData = new SupportedForeignModel;
-            this.filterNotInputFields();
-          }
-          else {
-            this.loadData(this.extendedCode, this.dataId);
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        if (this.isCreatePage) {
+          this.showingData = new SupportedForeignModel;
+          this.filterNotInputFields();
+        }
+        else {
+          this.loadData(this.extendedCode, this.dataId);
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   loadData(layerCode: string, id: string) {
-    try {
-      this.extendedDataService.getDetailById(layerCode, id).subscribe(rs => {
-        this.isShowLoading = false;
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.showingData = result.data;
-          this._codeFieldValue = this.showingData.code;
-          this.filterNotInputFields();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.isShowLoading = false;
-        this.toast.error(error.message);
-      })
-    } catch (error) {
+    this.extendedDataService.getDetailById(layerCode, id).subscribe(rs => {
       this.isShowLoading = false;
-      this.toast.error(error.statusText);
-    }
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.showingData = result.data;
+        this._codeFieldValue = this.showingData.code;
+        this.filterNotInputFields();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.isShowLoading = false;
+      this.toast.error(error.message);
+    })
   }
   
   back(){
@@ -119,20 +110,16 @@ export class CreateComponent implements OnInit {
   //#region baseEnt
 
   getListBaseEntByCode(){
-    try {
-      this.extendedManagementService.getAllBaseEnt().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allBaseEntData = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extendedManagementService.getAllBaseEnt().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.allBaseEntData = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   onSelectionCode($event){
@@ -167,39 +154,31 @@ export class CreateComponent implements OnInit {
   }
 
   create(data){
-    try {
-      this.extendedDataService.createData(this.extendedCode, data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("global_create_success"));
-          this.back();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extendedDataService.createData(this.extendedCode, data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("global_create_success"));
+        this.back();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   update(id: string, data){
-    try {
-      this.extendedDataService.updateData(this.extendedCode, id, data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("global_update_success"));
-          this.back();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extendedDataService.updateData(this.extendedCode, id, data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("global_update_success"));
+        this.back();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   //#endregion
 

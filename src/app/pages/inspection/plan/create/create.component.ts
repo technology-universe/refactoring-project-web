@@ -36,8 +36,9 @@ export class CreateComponent implements OnInit {
   dataId: string = "";
   showingData: InspectionPlanModel = new InspectionPlanModel;
 
-  constructor(private mainService: MainService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, 
-    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private planService: PlanService,private fieldsService: FieldsService) { 
+  constructor(private mainService: MainService, private authService: AuthService, private activatedRoute: ActivatedRoute, 
+    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, 
+    private planService: PlanService, private fieldsService: FieldsService) { 
       this.activatedRoute.params.subscribe(params => {
         this.dataId = params.id;
       })

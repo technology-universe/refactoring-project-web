@@ -2,15 +2,16 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { MapService } from '@core/map/services/map.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { LayerListModel, ObjClassEvent } from '@shared/models/layerlist.model';
+import { LayerListModel } from '@shared/models/layerlist.model';
 import { FormSubscribedModel } from '../../../shared/models/extended-management.model';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { SelectboxWSearchComponent } from '@reused/selectbox-w-search/selectbox-w-search.component';
 import { ExtendedManagementService } from '../../../shared/services/extended-management.service';
 import { FormComponent } from './form/form.component';
-import { ActivatedRoute, Router, NavigationEnd } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import { TranslateService } from '@ngx-translate/core';
+import { BasicService } from '@core/services/basic/basic.service';
 
 @Component({
   selector: 'app-create',
@@ -36,8 +37,11 @@ export class CreateComponent implements OnInit {
   public codeEnt: string = "";
   public iscreateByCode: boolean = false;
   public isCreatePage: boolean = true;
+  public layerCode: string = "CleanerProdEnt";
+
   constructor(public authService: AuthService, readonly mapService: MapService, public layerListService: LayerListService, private toast: ToastrService,
-    private extMgntService: ExtendedManagementService, private router: Router, private activatedRoute: ActivatedRoute, public translate: TranslateService) {
+    private extMgntService: ExtendedManagementService, private router: Router, private activatedRoute: ActivatedRoute, public translate: TranslateService, private basicService: BasicService,
+    ) {
     this.activatedRoute.paramMap.subscribe(data => {
       this.codeEnt = data.get("code");
       this.idExtendLayer = data.get("id");
@@ -66,79 +70,63 @@ export class CreateComponent implements OnInit {
 
   //#region main func
   getListDataLayers() {
-    try {
-      this.layerListService.getListByFuncCode("FMITDA", "asc", "name", "").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listDataLayers = result.data as LayerListModel[];
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.layerListService.getListByFuncCode("FMITDA", "asc", "name", "").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listDataLayers = result.data as LayerListModel[];
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   getListEnterprises(layerCode: string, layerSubCode: string) {
-    try {
-      this.extMgntService.getListBaseEnt(layerCode, layerSubCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listEnterprises = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extMgntService.getListBaseEnt(layerCode, layerSubCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listEnterprises = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   getEnterprisesByCode(code: string) {
-    try {
-      this.extMgntService.getBaseEntByCode(code).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.enterpriseInfo = result.data;
-          let data = {
-            isCreatePage: this.isCreatePage,
-            dataLayer: this.selectionDataLayer,
-            extendedLayer: this.selectionExtendedLayer,
-            enterprise: this.enterpriseInfo,
-            extendData: Object.keys(this.extendInfoData).length != 0 ? this.extendInfoData : null
-          } as FormSubscribedModel;
-          this.backToForm(data)
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extMgntService.getBaseEntByCode(code).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.enterpriseInfo = result.data;
+        let data = {
+          isCreatePage: this.isCreatePage,
+          dataLayer: this.selectionDataLayer,
+          extendedLayer: this.selectionExtendedLayer,
+          enterprise: this.enterpriseInfo,
+          extendData: Object.keys(this.extendInfoData).length != 0 ? this.extendInfoData : null
+        } as FormSubscribedModel;
+        this.backToForm(data)
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   getExtendLayerById(layerCode: string, layerSubCode: string, id: string) {
-    try {
-      this.extMgntService.getExtendLayerById(layerCode, layerSubCode, id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.extendInfoData = result.data;
-          this.getEnterprisesByCode(this.extendInfoData.code);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extMgntService.getExtendLayerById(layerCode, layerSubCode, id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.extendInfoData = result.data;
+        this.getEnterprisesByCode(this.extendInfoData.code);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   setExtendedName() {
@@ -146,11 +134,6 @@ export class CreateComponent implements OnInit {
     if (this.selectionExtendedLayer.name) name = this.selectionExtendedLayer.name.replace("Doanh nghiệp ", "");
     return name;
   }
-
-  // showMap(data: FormSubscribedModel) {
-  //   this.isHiddenMap = false;
-  //   this._mapComponent.subscribedFromSelectionEnterprise(data);
-  // }
 
   backToForm(data: FormSubscribedModel) {
     this.isHiddenMap = true;
@@ -185,11 +168,7 @@ export class CreateComponent implements OnInit {
   }
 
   back() {
-    // this.router.navigate(['data-management/extended'], { queryParams: {} });
-    if (this.iscreateByCode) this.router.navigate([`data-management/extended/${this.selectionExtendedLayer.code}/detail`, this.codeEnt]);
-    else if (this.isCreatePage && !this.iscreateByCode) this.router.navigate([`data-management/extended/${this.selectionExtendedLayer.code}`]);
-    else this.router.navigate([`data-management/extended/${this.selectionExtendedLayer.code}/detail`, this.extendInfoData.code],
-      { queryParams: { id: this.extendInfoData.id } });
+    this.basicService.backToPreviousPage(`data-management/extended/${this.layerCode}`);
   }
   //#endregion
 
