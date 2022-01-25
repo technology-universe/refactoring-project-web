@@ -11,7 +11,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { DocAssignService } from '../../business-process/doc-assign/reused/service/service-doc-assign.service';
-import { AdmstrDocModel, nextProcStepLinks, PbDocument } from '../../shared/models/document.model';
+import { nextProcStepLinks, PbDocument } from '../../shared/models/document.model';
 import { DocumentService } from '../../shared/services/document.service';
 import { ModalAssignComponent } from '../modal-assign/modal-assign.component';
 
@@ -31,7 +31,6 @@ export class TableBusinessProcessComponent implements OnInit {
   pageSize: number = 5;
   searchKey: string = "";
   indexDoc: number = 1;
-  //sort
   sort: string = "asc";
   sortBy: string = "code";
   isShowLoading: boolean = false;
@@ -40,18 +39,15 @@ export class TableBusinessProcessComponent implements OnInit {
   nameTab2: string;
   assignee: string;
 
-  // checkbox
   selectDoc: string[] = [];
   isShowButtonMulti: boolean = false;
   renderButtonMulti: nextProcStepLinks[] = [];
-  // docIds: string[] = [];
-  // listDocs:any;
+
   isCheckAll: boolean = false;
   @ViewChild(ModalAssignComponent) ModalAssign;
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   constructor(
     public authService: AuthService,
-    // private bpService: BPService,
     public toast: ToastrService,
     public translate: TranslateService,
     private routerService: Router,
@@ -76,9 +72,7 @@ export class TableBusinessProcessComponent implements OnInit {
     let url = this.routerService.parseUrl(this.routerService.url);
     url.queryParams = {};
     let arrData = url.toString();
-    // console.log(arrData)
 
-    // let url = this.routerService.url;
     arrData = arrData.replace('/major-handling/', "");
     this.pageDetail = arrData;
     arrData = arrData.replace('-', "_");
@@ -88,7 +82,6 @@ export class TableBusinessProcessComponent implements OnInit {
     this.baseStepCode = arr[0].toUpperCase();
     this.getUsername();
     this.checkTab();
-    // console.log(this.baseStepCode)
   }
   checkTab() {
     if (this.baseStepCode == 'DOC_ASSIGN') {
@@ -141,12 +134,9 @@ export class TableBusinessProcessComponent implements OnInit {
         this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // as ListPagingModel
           let data = result.data;
-          // console.log(result.data.content[0].document.receiptNumber);
           this.changeUrl();
           if (data.content) this._listDocs = data.content
-          // console.log(data.content)
           this.totalDocs = data.totalElements;
           this.getStyle(this._listDocs);
         } else {
@@ -208,39 +198,21 @@ export class TableBusinessProcessComponent implements OnInit {
   }
 
   search($event) {
-    // debugger
     this.page = 1;
     this.searchKey = $event.search_string;
-    // console.log( this.searchKey )
     this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
     this.changeUrl()
 
   }
-  // assignDoc(e) {
-  //   let type = "Assign";
-  //   this.ModalAssign.open(type);
-  // }
-  // returnDoc(doc) {
-  //   let type = "Return";
-  //   this.ModalAssign.open(type);
-  // }
+
   actionDoc(docId, item) {
-    // console.log(row,item);
     let docIds = [];
     docIds.push(docId)
     let title = item?.name;
     this.ModalAssign.open(title, docIds, item);
   }
-  // assignDocAll() {
-  //   let type = "Assign";
-  //   this.ModalAssign.open(type);
-  // }
-  // returnDocAll() {
-  //   let type = "Return";
-  //   this.ModalAssign.open(type);
-  // }
+
   detail(id) {
-    // console.log(this.pageDetail);
     this.routerService.navigate([`major-handling/${this.pageDetail}`, id, 'general-information'], { queryParams: {} });
   }
   unassigned() {
@@ -258,13 +230,11 @@ export class TableBusinessProcessComponent implements OnInit {
 
   }
   saveAssign(data) {
-    // console.log(data)
     try {
       this.documentService.AssignDoc(data).subscribe(rs => {
         this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result)
           this.selectDoc = [];
           this.isShowButtonMulti = false;
 
@@ -308,7 +278,6 @@ export class TableBusinessProcessComponent implements OnInit {
   }
 
   onCheckAll() {
-    console.log(this._listDocs)
     if (this.isCheckAll) {
       this.selectDoc = []
       for (let doc of this._listDocs) {
@@ -329,7 +298,6 @@ export class TableBusinessProcessComponent implements OnInit {
       }
     })
     this.checkAdmstrProcedCode(_selectDoc)
-    console.log(_selectDoc)
   }
   checkAdmstrProcedCode(data: PbDocument[]) {
     if (data.length > 0) {
@@ -344,10 +312,7 @@ export class TableBusinessProcessComponent implements OnInit {
     else this.isShowButtonMulti = false
   }
   multiDoc(item) {
-    console.log(item)
-    // let item = this.renderButtonMulti[0]
     let title = item.name;
-    console.log(title, this.selectDoc, item)
     this.ModalAssign.open(title, this.selectDoc, item);
   }
 }

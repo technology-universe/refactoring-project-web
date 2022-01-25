@@ -78,7 +78,6 @@
                                 placeholder="{{'digitized-records-issued-agency' | translate}}">
                         </div>
                     </div>
-                    <!-- new -->
                     <div class="row mt-0">
                         <label for="deparmant"
                             class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-adms-proced-sector' |
@@ -145,12 +144,6 @@
                                 translate}}</div>
                         </div>
                     </div>
-
-
-
-
-
-
                 </div>
                 <div class="col-lg-6 col-md-12">
                     <div class="row mt-0">
@@ -201,7 +194,6 @@
                                 placeholder="{{'digitized-records-expired-date' | translate}}">
                         </div>
                     </div>
-                    <!-- upload file -->
                     <div class="row mt-0">
                         <label for="sectors" class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-url' |
                             translate}}
@@ -297,146 +289,5 @@
 
         </div>
     </div>
-    <!-- <div class="card full-height">
-        <div class="card-body">
-            <h4>{{'digitized-records-update' | translate}}</h4>
-            <div class="row">
-                <div class="col-lg-6 col-md-12">
-                    <div class="row mt-0">
-                        <label for="unit" class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-id' |
-                            translate}} <span class="obligatory ml-2"> *</span></label>
-                        <div class="col-lg-7 col-md-7 boxInput">
-                            <input type="text" class="" id="idDoc" [(ngModel)]="idDoc"
-                                placeholder="{{'digitized-records-id' | translate}}">
-                        </div>
-                    </div>
-                    <div class="row mt-0">
-                        <label for="deparmant"
-                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-deparment' |
-                            translate}} <span class="obligatory ml-2"> *</span></label>
-                        <select class="custom-select col-lg-7 col-md-7 boxwidth" (change)="onChangeDepartment($event)"
-                            [(ngModel)]="deparmantId">
-                            <option *ngFor="let item of departmentList" value="{{item.code}}">
-                                {{item.name}}</option>
-                        </select>
-                    </div>
-                    <div class="row mt-0">
-                        <label for="sectors"
-                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-business-code'
-                            | translate}}
-                        </label>
-                        <div class="col-lg-7 col-md-7 boxInput">
-                            <input type="text" class="" id="businessCode" [(ngModel)]="businessCode"
-                                placeholder="{{'digitized-records-business-code' | translate}}">
-                        </div>
-                    </div>
-                    <div class="row mt-0">
-                        <label for="sectors"
-                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-business-name'
-                            | translate}}
-                        </label>
-                        <div class="col-lg-7 col-md-7 boxInput">
-                            <input type="text" class="" id="businessName" [(ngModel)]="businessName"
-                                placeholder="{{'digitized-records-business-name' | translate}}">
-                        </div>
-                    </div>
-                    <div class="row mt-0">
-                        <label for="sectors"
-                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-text-number'
-                            | translate}}
-                        </label>
-                        <div class="col-lg-7 col-md-7 boxInput">
-                            <input type="text" class="" id="textNumber" [(ngModel)]="textNumber"
-                                placeholder="{{'digitized-records-text-number' | translate}}">
-                        </div>
-                    </div>
-                    <div class="row mt-0">
-                        <label for="sectors" class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-agency' |
-                            translate}}
-                        </label>
-                        <div class="col-lg-7 col-md-7 boxInput">
-                            <input type="text" class="" id="type" [(ngModel)]="issuedAgency"
-                                placeholder="{{'digitized-records-issued-agency' | translate}}">
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6 col-md-12">
-                    <div class="row mt-0">
-                        <label for="sectors"
-                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-file-attach' |
-                            translate}}
-                        </label>
-                        <div class="col-lg-7 col-md-7 boxInput">
-                            <input type="text" class="" id="fileAttach" [(ngModel)]="fileAttach"
-                                placeholder="{{'digitized-records-file-attach' | translate}}">
-                        </div>
-                    </div>
-                    <div class="row mt-0">
-                        <label for="sectors" class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-name' |
-                            translate}} <span class="obligatory ml-2"> *</span>
-                        </label>
-                        <div class="col-lg-7 col-md-7 boxInput">
-                            <input type="text" class="" id="name" [(ngModel)]="name"
-                                placeholder="{{'digitized-records-name' | translate}}">
-                        </div>
-                    </div>
-                    <div class="row mt-0">
-                        <label for="sectors" class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-type' |
-                            translate}}
-                        </label>
-                        <div class="col-lg-7 col-md-7 boxInput">
-                            <input type="text" class="" id="type" [(ngModel)]="type"
-                                placeholder="{{'digitized-records-type' | translate}}">
-                        </div>
-                    </div>
-                    <div class="row mt-0">
-                        <label for="sectors" class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-date' |
-                            translate}}
-                        </label>
-                        <div class="col-lg-7 col-md-7 boxInput">
-                            <input type="date" class="" id="type" [(ngModel)]="issuedDate"
-                                placeholder="{{'digitized-records-issued-date' | translate}}">
-                        </div>
-                    </div>
-                    <div class="row mt-0">
-                        <label for="sectors" class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-expired-date' |
-                            translate}}
-                        </label>
-                        <div class="col-lg-7 col-md-7 boxInput">
-                            <input type="date" class="" id="type" [(ngModel)]="expiredDate"
-                                placeholder="{{'digitized-records-expired-date' | translate}}">
-                        </div>
-                    </div>
-                    <div class="row mt-0">
-                        <label for="sectors" class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-url' |
-                            translate}}
-                        </label>
-                        <div class="mb-2 custom-file col-lg-6 col-md-6">
-                            <input type="text" class="" id="type" [(ngModel)]="fileUrl" placeholder="{{'digitized-records_choosing_file' | translate}}">
-                        </div>
-                        <div class="col-lg-1 col-md-1">
-                            <button (click)="openModal()"  class="btn btn-icon text-info" title=
-                            "{{'digitized-records_upload_file' | translate}}"><i class="mdi mdi-upload"></i></button>
-                        </div>
-
-
-                        
-
-
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="pt-3 d-flex justify-content-end mr-2">
-            <button class="btn btn-success mr-2 p-2" (click)="submit()" [disabled]="disabled()" title="{{'global_submit' | translate}}"><i
-                    class="mdi mdi-check mr-2"></i>{{'global_submit' | translate}}</button>
-
-            <button class="btn btn-danger mr-2 p-2" title="{{'global_cancel' | translate}}" (click)="cancel()"><i
-                    class="mdi mdi-cancel mr-2"></i>{{'global_cancel' | translate}}</button>
-        </div>
-        <div class="card-footer">
-
-        </div>
-    </div> -->
 </div>
 <modal-change-url (submit)="updateURL($event)"></modal-change-url>

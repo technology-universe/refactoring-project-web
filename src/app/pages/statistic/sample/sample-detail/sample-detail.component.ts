@@ -20,7 +20,6 @@ export class SampleDetailComponent implements OnInit {
   allDataTable = [];
   dataTableFilter = [];
   filterData = [];
-  // dataExample = dataExample3;
 
   boolen = false;
   objectData = ["name","decription"];
@@ -29,9 +28,7 @@ export class SampleDetailComponent implements OnInit {
   collectionSize: number;
   size = 'lg';
   src: any;
-  // search
   searchKey: string = "";
-  // sort
   sort: string = "desc";
   sortBy: string = "createdAt";
 
@@ -53,9 +50,6 @@ export class SampleDetailComponent implements OnInit {
   public ngOnInit() {
     this.getListSample();
 
-    // this.changePage();
-
-
   }
   openModal(code, name) {
     this.saveModal.open(code, name);
@@ -66,7 +60,6 @@ export class SampleDetailComponent implements OnInit {
         if (res.code == 0) {
           this.allDataTable = res.data;
           this.dataTableFilter = res.data;
-          // this.collectionSize = this.allDataTable.length;
           this.changePage();
         }
         else {
@@ -77,32 +70,13 @@ export class SampleDetailComponent implements OnInit {
           this.toast.error(this.translate.instant("globle_system_error"))
         }
         else this.toast.error(error.statusText);
-        
       })
     }
     catch (error) {
       this.toast.error(error.statusText);
     }
   }
-  // saveModalSample(e) {
-  //   try {
-  //     this.reported.getReportSample(e).subscribe(res => {
-  //       var file = new File([res], e.fileName, { type: res.type });
-  //       const url = window.URL.createObjectURL(file);
-  //       var link = document.createElement('a');
-  //       link.href = url;
-  //       link.download = e.fileName;
-  //       link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
-  //       setTimeout(() => {
-  //         window.URL.revokeObjectURL(url);
-  //         link.remove();
-  //       }, 100
-  //       )
-  //     });
-  //   } catch (error) {
-  //     this.toast.error(error.statusText);
-  //   }
-  // }
+
   detailSample(data) {
     this.ViewSampleModal.open(data);
   }
@@ -130,10 +104,6 @@ export class SampleDetailComponent implements OnInit {
             }
           }
         }
-        // let nameLower = x.name.toLowerCase();
-        // if (nameLower.includes(sear)) {
-        //   return x
-        // }
       });
       this.dataTableFilter = this.filterData;
     }

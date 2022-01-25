@@ -21,10 +21,8 @@ export class DocReturnComponent implements OnInit {
     this.checkPermission();
   }
 
-  //#region check permission to access page
   checkPermission() {
     this.userPermissionService.checkPermissionToAccessBPPage(this.baseStepCode);
   }
-  //#endregion
 
 }

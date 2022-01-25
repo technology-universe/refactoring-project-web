@@ -39,7 +39,7 @@ export class HideComponent implements OnInit {
 
     loadData() {
         try {
-            this.prodEqptPetrolService.search('code', 'asc', '').subscribe(rs => {
+            this.prodEqptPetrolService.getList('code', 'asc', '').subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.products = result.data;

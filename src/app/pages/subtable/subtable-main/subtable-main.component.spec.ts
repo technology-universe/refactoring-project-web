@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ChangeTypeComponent } from './change-type.component';
+import { SubtableMainComponent } from './subtable-main.component';
 
-describe('ChangeTypeComponent', () => {
-  let component: ChangeTypeComponent;
-  let fixture: ComponentFixture<ChangeTypeComponent>;
+describe('SubtableMainComponent', () => {
+  let component: SubtableMainComponent;
+  let fixture: ComponentFixture<SubtableMainComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ChangeTypeComponent ]
+      declarations: [ SubtableMainComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ChangeTypeComponent);
+    fixture = TestBed.createComponent(SubtableMainComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

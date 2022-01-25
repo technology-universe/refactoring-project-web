@@ -5,7 +5,6 @@ import { CacheAll } from '@app/core/lib/cache';
 import { environment } from '@env/environment';
 import { TranslateService } from '@ngx-translate/core';
 import { Constant as ContantDepartment } from '@app/core/constant/api-main/Constant';
-import { BehaviorSubject } from 'rxjs';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 import { BusiProcConstant } from '@app/core/constant/api-main/BusiProcConstant';
 
@@ -14,15 +13,6 @@ import { BusiProcConstant } from '@app/core/constant/api-main/BusiProcConstant';
 })
 export class ServiceDigitizedRecordsService {
   token: string;
-
-  // private departmentCode = new BehaviorSubject<any>('');
-  // departmentCodeOs = this.departmentCode.asObservable();
-
-  // private businessCode = new BehaviorSubject<any>('');
-  // businessCodeOs = this.businessCode.asObservable();
-
-  // private data = new BehaviorSubject<any>('');
-  // dataOs = this.data.asObservable();
 
   constructor(private http: HttpClient,
     public translate: TranslateService
@@ -33,16 +23,6 @@ export class ServiceDigitizedRecordsService {
   mainApiUrl = environment.MAIN_API_URL;
   reportAPI = environment.REPORT_API_URL;
 
-  // sharedepartmentCode(data){
-  //   this.departmentCode.next(data);
-  // }
-  // shareBusinessCode(data){
-  //   this.businessCode.next(data);
-  // }
-  // shareData(data){
-  //   this.data.next(data);
-  // }
-
   getListDepartment(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
     const url = this.mainApiUrl.concat(ContantDepartment.DEPARTMENT_LIST)
       .replace("{sortBy}", sortBy)
@@ -51,7 +31,7 @@ export class ServiceDigitizedRecordsService {
     return this.http.get(url);
   }
   getAdmstrProcedSector(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
-    const url = this.mainApiUrl.concat(BusiProcConstant.GET_LIST_ADMPROCEDSECTOR)
+    const url = this.mainApiUrl.concat(BusiProcConstant.GET_LIST_ADMPROCEDSECTOR_OLD)
       .replace("{sortBy}", sortBy)
       .replace("{sortOrder}", sortOrder)
       .replace("{searchKey}", searchKey);
@@ -68,7 +48,6 @@ export class ServiceDigitizedRecordsService {
       .replace("{departmentCode}", encodeURIComponent(departmentCode))
       .replace("{admsProcedSectorCode}", encodeURIComponent(admsProcedSectorCode))
 
-    // console.log(url)
     return this.http.get(url);
   }
   getFile(page, sortBy: string = 'id', sortOrder: string = 'asc', searchKey: string = '', typeCode: string, businessCode: string) {
@@ -80,8 +59,7 @@ export class ServiceDigitizedRecordsService {
       .replace("{searchKey}", searchKey)
       .replace("{typeCode}", typeCode)
       .replace("{businessCode}", businessCode)
-    // .replace("{departmentCode}", encodeURIComponent(departmentCode))
-    // console.log(url)
+
     return this.http.get(url);
   }
   getDataNotPag(departmentCode) {
@@ -108,7 +86,6 @@ export class ServiceDigitizedRecordsService {
     const url = this.mainApiUrl.concat(ContantDepartment.GET_DOC_By_ID_OLD).replace("{id}", id)
     return this.http.delete(url);
   }
-  // upload ???
   uploadFile(file) {
     const formData = new FormData();
     formData.append('Files', file);

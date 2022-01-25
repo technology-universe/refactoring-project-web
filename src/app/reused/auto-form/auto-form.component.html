@@ -6,12 +6,15 @@
                     <span class="popup-content-title font-weight-bold">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>:
                 </div>
                 <div class="col-7 p-1">
-                    <input *ngIf="item.value.componentUi == 'InputText' && item.value.type == 'string'" 
+                    <!-- <input *ngIf="item.value.componentUi == 'InputText' && item.value.type == 'string'" 
                             [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
                             class="form-control mb-2" type="text">      
                     <input *ngIf="item.value.componentUi == 'InputText' && (item.value.type == 'double' || item.value.type == 'int' || item.value.type == 'float')" 
                             [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
-                            type="number" class="form-control mb-2">
+                            type="number" class="form-control mb-2"> -->
+                    <input *ngIf="item.value.componentUi == 'InputText'" 
+                            [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
+                            class="form-control mb-2" type="text">
                     <input *ngIf="item.value.componentUi == 'Calendar(Date)'" 
                             [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
                             type="date" class="form-control mb-2 pt-0 pb-0">

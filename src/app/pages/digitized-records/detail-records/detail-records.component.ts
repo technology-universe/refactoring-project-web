@@ -39,13 +39,11 @@ export class DetailRecordsComponent implements OnInit {
   @ViewChild(ConfirmModalComponent) confirmModal: ConfirmModalComponent;
   objectData: any[] = [];
   allDataTable: DataOld[] = [];
-  // companyDoc: DataOld[] = [];
   listData: any[] = [];
   dataTableFilter: DataOld[] = [];
   dataTable: DataOld[] = [];
   energy: boolean = false;
   chemical: boolean = false;
-  // objectData: any;
   constructor(
     public authService: AuthService,
     public toast: ToastrService,
@@ -57,9 +55,7 @@ export class DetailRecordsComponent implements OnInit {
     public BasicService: BasicService
 
   ) {
-    // this.router.params.subscribe(data => {
-    //   this.id = data.id;
-    // })
+
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
       this.searchKey = data.searchKey ? data.searchKey : "";
@@ -74,22 +70,7 @@ export class DetailRecordsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // this.service.departmentCodeOs.subscribe(code => {
-    //   if (code != '') {
-    //     this.departmentID = code;
-    //   }
-    // });
-    // this.service.businessCodeOs.subscribe(businessCode => {
-    //   if (businessCode != '') {
-    //     this.businessCode = businessCode;
-    //     this.changeUrl();
-    //   }
-    // })
     this.loadField()
-    // this.loadDataId();
-    // this.loadDataNotPag();
-
-
   }
   changeUrl() {
     let currentUrl = window.location.pathname;
@@ -107,10 +88,6 @@ export class DetailRecordsComponent implements OnInit {
         key: "searchKey",
         value: this.searchKey
       },
-      // {
-      //   key: "departmentCode",
-      //   value: this.departmentID
-      // },
       {
         key: "typeCode",
         value: 'file'
@@ -127,15 +104,11 @@ export class DetailRecordsComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
-          // console.log(this.layerFields)
           const valueToRemove = [ "objectId", "status", "id"];
           for (let a = 0; a < valueToRemove.length; a++) {
             this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
           }
           this.loadData()
-
-          // this.parseJsonData(this.layerFields)
-          // console.log(this.layerFields)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -150,14 +123,6 @@ export class DetailRecordsComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  // parseJsonData(data) {
-  //   data.forEach(item => {
-  //     if (item.parentCondition) {
-  //       item.parentCondition = JSON.parse(item?.parentCondition);
-  //     }
-  //   });
-  //   this.objectData = data;
-  // }
   loadDataId() {
     try {
       this.service.getDataDetail(this.id).subscribe(rs => {
@@ -181,88 +146,10 @@ export class DetailRecordsComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  // loadDataNotPag() {
-  //   if (this.departmentID == '') return;
-  //   try {
-  //     this.service.getDataNotPag(this.departmentID).subscribe(rs => {
-  //       let result = rs as ApiReturnModel;
-  //       if (result.code == 0) {
-  //         let data = result.data;
-  //         this.companyDoc = data;
-  //         this.loadDataTable();
-
-  //       } else {
-  //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-  //       }
-  //     }, error => {
-  //       if (error.statusText && error.statusText == "Unknown Error") {
-  //         this.toast.error(this.translate.instant("globle_system_error"))
-  //       }
-  //       else this.toast.error(error.statusText);
-
-  //     })
-  //   } catch (error) {
-  //     this.toast.error(error.statusText);
-  //   }
-  // }
-  // checkData(data) {
-  //   let dataFilter = data.filter(res => {
-  //     if (res.businessCode && res.businessName) {
-  //       return res
-  //     }
-  //   })
-  //   this.listData = dataFilter;
-  //   this.totalDocs = this.listData.length;
-  //   this.dataTableFilter = dataFilter;
-  //   this.changePage()
-  // }
-  // changePage($event) {
-  //   this.page = $event as number;
-  //   // this.changeIndex();
-  //   // this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
-  // }
-  // loadDataTable() {
-  //   this.listData = this.companyDoc.filter(res2 => res2.businessCode === this.businessCode);
-  //   this.listData = this.listData.filter(item => !item.businessName)
-
-  //   this.totalDocs = this.listData.length;
-  //   this.dataTableFilter = this.listData;
-
-  //   this.changePage()
-  // }
-  // changePage() {
-  //   this.totalDocs = this.dataTableFilter.length;
-  //   this.dataTable = this.dataTableFilter.map((row, i) => ({ id: i + 1, ...row }))
-  //     .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
-  // }
   search($event) {
-    // let a = $event;
-    // let sear = a.trim().toLowerCase();
-    // let objectKey = ['businessCode', 'code', 'docType', 'fileName', 'issuedAgency', 'name', 'expiredDate', 'issuedDate', 'textNumber']
-    // if (a == '') {
-    //   this.dataTableFilter = this.listData;
-    // }
-    // else {
-    //   let filterData = this.listData.filter(x => {
-    //     let row = x;
-
-    //     for (let key of objectKey) {
-    //       let cell = row[key];
-    //       if (cell != null) {
-    //         let cell = row[key].toString().toLowerCase()
-    //         if (cell.includes(sear)) {
-    //           return row
-    //         }
-    //       }
-    //     }
-    //   });
-    //   this.dataTableFilter = filterData;
-    // }
-    // this.page = 1;
-    // this.changePage();
+    
     this.page = 1;
     this.searchKey = encodeURIComponent($event)
-    // console.log(this.searchKey)
     this.loadData();
   }
   changePage(e) {
@@ -278,16 +165,10 @@ export class DetailRecordsComponent implements OnInit {
           let data = result.data as ListPagingModel;
           this.changeUrl();
           if (data.content) {
-            // debugger
-            // console.log(data.content);
             this.allDataTable = data.content as DataOld[];
             this.getData();
-            // let type = this.listData[0].objClassCode
-            // if(type=='ChemicalEnt'){this.chemical=true}
-            // if(type=='KeyEnergy'){this.energy = true}
           }
           this.totalDocs = data.totalElements;
-          // console.log(this.totalDocs)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -306,26 +187,17 @@ export class DetailRecordsComponent implements OnInit {
   getData() {
     this.objectData = [];
     this.listData=[];
-    // this.allDataTable = [];
-    // if (res.data.modelCode == 1 || res.data.modelCode == 2) {
-    // this.allDataTable = data;
-    // this.dataTableFilter = data;
-
     if (this.allDataTable.length > 0) {
       let type = this.allDataTable[0]?.admstrProcedSector?.code;
       const dateFormat = ["updatedAt", "createdAt", "issuedDate", "expiredDate"];
       this.checkField(type);
-
-      // console.log(this.layerFields)
       this.layerFields.forEach(item => this.objectData.push(item.name));
       for (let i = 0; i < this.allDataTable.length; i++) {
-        // let _data=[];
         let objectData = Object.keys(this.allDataTable[i]);
         let _dataDetail = {}
         for (let key of objectData) {
           let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
           const obj = this.allDataTable[i][key];
-          // key= b[0].name;
           let a = dateFormat.filter(item => item == key)
           if (a.length > 0) {
             this.allDataTable[i][key] = this.FormatDateToDDMMYYY(this.allDataTable[i][key])
@@ -333,11 +205,8 @@ export class DetailRecordsComponent implements OnInit {
           if (obj instanceof Object) {
             this.allDataTable[i][key] = obj.name;
           }
-
-
           if (b.length == 0) {
             _dataDetail[key] = this.allDataTable[i][key];
-
           }
           if (b.length > 0) {
             _dataDetail[b[0].name] = this.allDataTable[i][key];
@@ -359,12 +228,9 @@ export class DetailRecordsComponent implements OnInit {
         }
       }
     });
-    // console.log(removeField)
-
     for(let i=0;i<removeField.length;i++){
       this.layerFields=this.layerFields.filter(item => item.code.toLowerCase() !== removeField[i].toLowerCase())
     }
-    // console.log(this.layerFields)
   }
   FormatDateToDDMMYYY(date) {
     let newDate = "";
@@ -386,23 +252,8 @@ export class DetailRecordsComponent implements OnInit {
       return newDate
     }
     if (date == undefined) return newDate = 'Không có thông tin'
-    // let newDate = "";
-    // let checkDate = / /.test(date);
-    // if (date == undefined) return newDate = 'Không có thông tin'
-
-    // if (checkDate) {
-    //   let spliTime = date.split(" ");
-    //   let arr = spliTime[0].split("-");
-    //   newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
-    // }
-    // else {
-    //   let arr = date.split("-");
-    //   newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
-    // }
-    // return newDate
   }
   back() {
-    // window.history.back();
     this.BasicService.backToPreviousPage('/digitized-records');
   }
   viewFile(row) {
@@ -422,7 +273,6 @@ export class DetailRecordsComponent implements OnInit {
           this.toast.success(result.message);
           this.listData = this.listData.filter(item => item.id !== id);
           this.dataTableFilter = this.listData;
-          // this.changePage();
           this.confirmModal.close();
           this.loadData();
         } else {

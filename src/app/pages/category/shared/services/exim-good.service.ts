@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Constant } from '@core/constant/api-main/Constant';
 import { CacheAll } from '@core/lib/cache';
 import { ExImGoodModel } from '../models/exim-good.model';
@@ -20,115 +20,58 @@ export class ExImGoodService {
     }
 
     getList(sortBy: string, sortOrder: string, searchKey: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.mainApiUrl.concat(Constant.EXIMGOOD_LIST).replace("{sortBy}", sortBy)
-                                                            .replace("{sortOrder}", sortOrder)
-                                                            .replace("{searchKey}", searchKey)
-        return this.http.get(url, { headers: headers });
+            .replace("{sortOrder}", sortOrder)
+            .replace("{searchKey}", searchKey)
+        return this.http.get(url);
     }
 
     getDetail(id: string) {
-        const headers = new HttpHeaders({
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + this.token
-        });
-        
         const url = this.mainApiUrl.concat(Constant.EXIMGOOD_GET_BY_ID).replace('{id}', id);
-        return this.http.get(url, {headers: headers});
+        return this.http.get(url);
     }
 
     getByParentCode(parentCode: string) {
-        const headers = new HttpHeaders({
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + this.token
-        });
-        
         const url = this.mainApiUrl.concat(Constant.EXIMGOOD_GET_BY_PARENTCODE).replace('{id}', parentCode);
-        return this.http.get(url, {headers: headers});
-    }
-    
-    search(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.EXIMGOOD_SEARCH).replace("{sortBy}", sortBy)
-                                                        .replace("{sortOrder}", sortOrder)
-                                                        .replace("{searchKey}", searchKey)
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-    
-        return this.http.get(url, {headers: headers})
+        return this.http.get(url);
     }
 
     create(data: any) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-          });
-      
-          const url = this.mainApiUrl.concat(Constant.EXIMGOOD_CREATE);
-          return this.http.post(url, data, {headers: headers});  
+        const url = this.mainApiUrl.concat(Constant.EXIMGOOD_CREATE);
+        return this.http.post(url, data);
     }
 
     update(data: ExImGoodModel) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-          });
-          
-          const url = this.mainApiUrl.concat(Constant.EXIMGOOD_UPDATE).replace('{id}', data.id);
-          return this.http.put(url, data, {headers: headers});
+        const url = this.mainApiUrl.concat(Constant.EXIMGOOD_UPDATE).replace('{id}', data.id);
+        return this.http.put(url, data);
     }
 
     delete(id: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token 
-        });
-  
         const url = this.mainApiUrl.concat(Constant.EXIMGOOD_DELETE).replace('{id}', id)
-        return this.http.delete(url, {headers: headers})
+        return this.http.delete(url)
     }
 
     getListHide(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.mainApiUrl.concat(Constant.EXIMGOOD_GET_HIDE).replace("{userId}", userId)
-                                                            .replace("{sortBy}", sortBy)
-                                                            .replace("{sortOrder}", sortOrder)
-                                                            .replace("{searchKey}", searchKey)
-        return this.http.get(url, { headers: headers });
+            .replace("{sortBy}", sortBy)
+            .replace("{sortOrder}", sortOrder)
+            .replace("{searchKey}", searchKey)
+        return this.http.get(url);
     }
 
     getListShow(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.mainApiUrl.concat(Constant.EXIMGOOD_GET_SHOW).replace("{userId}", userId)
-                                                            .replace("{sortBy}", sortBy)
-                                                            .replace("{sortOrder}", sortOrder)
-                                                            .replace("{searchKey}", searchKey)
-        return this.http.get(url, { headers: headers });
+            .replace("{sortBy}", sortBy)
+            .replace("{sortOrder}", sortOrder)
+            .replace("{searchKey}", searchKey)
+        return this.http.get(url);
     }
 
     getChildren(parentId: string, sortBy: string, sortOrder: string, searchKey: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.mainApiUrl.concat(Constant.EXIMGOOD_GET_CHILDREN).replace("{parentId}", parentId)
-                                                            .replace("{sortBy}", sortBy)
-                                                            .replace("{sortOrder}", sortOrder)
-                                                            .replace("{searchKey}", searchKey)
-        return this.http.get(url, { headers: headers });
+            .replace("{sortBy}", sortBy)
+            .replace("{sortOrder}", sortOrder)
+            .replace("{searchKey}", searchKey)
+        return this.http.get(url);
     }
 }

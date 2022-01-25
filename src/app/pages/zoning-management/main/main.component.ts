@@ -15,7 +15,6 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { LayerListModel, LayerEditorModel, ClickResultModel } from '@shared/models/layerlist.model';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
-import { ChangeTypeComponent } from '../widgets/change-type/change-type.component';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
 import { StageModel } from '../shared/models/stage.model';
 import { IndustrialClustersModel } from '../shared/models/industrial-clusters.model';
@@ -73,7 +72,6 @@ export class MainComponent implements AfterViewInit {
   @ViewChild(SearchWidgetComponent) _searchWidget;
   @ViewChild(EditorWidgetComponent) _editorWidget;
   @ViewChild(PopupEditorComponent) _popupEditor;
-  @ViewChild(ChangeTypeComponent) _changeType;
   @ViewChild(IndustrialClustersComponent) _industrialCluster;
   @ViewChild(IndustrialParkComponent) _industrialPark;
   @ViewChild(PopupDataWardComponent) _popupDataWard;

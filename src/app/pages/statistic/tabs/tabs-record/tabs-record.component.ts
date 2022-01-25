@@ -28,12 +28,11 @@ export class TabsRecordComponent implements OnInit {
   page: number = 1;
   pageSize: number = 6;
   collectionSize = 0;
-  ///
+
   objClassCode: string;
   objClassSubCode: string = '';
   url: string;
-  // search
-  // sort
+
   sort: string = "desc";
   sortBy: string = "createdAt";
 

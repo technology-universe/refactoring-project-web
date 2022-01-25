@@ -17,7 +17,6 @@
             <label for="name" class="col-form-p col-lg-2 col-md-2 mt-2 pt-2 text-center">{{'document-result-appraisal' |
                 translate}}: <span class="red">*</span></label>
             <div class="col-lg-9 col-md-9 boxInput">
-                <!-- custom-select -->
                 <select class="form-control " (change)="onChangeResult($event)" [(ngModel)]="selectResultAppraisal">
                     <option class="title" value="">---{{'document-result-appraisal-select' | translate}}---
                     </option>

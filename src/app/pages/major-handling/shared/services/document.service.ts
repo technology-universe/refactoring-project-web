@@ -122,12 +122,10 @@ export class DocumentService {
 
   getListCriteriaFile(sort: string, sortBy: string, searchKey: string, admstrProcedId: string) {
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_CRITERIA_FILE}`
-      // .replace("{appraisalTypeCode}", appraisalTypeCode)
       .replace("{admstrProcedId}", admstrProcedId)
       .replace("{sort}", sort)
       .replace("{sortBy}", sortBy)
       .replace("{searchKey}", searchKey)
-    // .replace("{parentId}", "" + parentId)
 
     return this.http.get(url);
   }
@@ -278,12 +276,10 @@ export class DocumentService {
       url = url + `&formOfSubmCode=${data.typeSubmit}`;
     }
     if (data.unit != null) {
-      // url = url + `&statuses=${}`;
     }
     if (data.ward != null) {
       url = url + `&wardCode=${data.ward}`;
     }
-    // console.log(url)
     return url;
   }
 }

@@ -34,16 +34,16 @@ export class EditDigitizedRecordsComponent implements OnInit {
   admstrProcedSector: any[] = [];
   admstrProcedSectorCode: string;
   years: any[] = [];
-  //show hiden
+
   isShowChemical: boolean = false;
   isShowEnegy: boolean = false;
   error: boolean = false;
-  // chemical
+
   chemicalName: string;
   cas: string;
   chemicalFormula: string;
   chemicalProperties: string;
-  //enegy
+  
   supplier: string;
   area: number;
   totalLabors: number;
@@ -58,12 +58,9 @@ export class EditDigitizedRecordsComponent implements OnInit {
   modalTitle: string = 'digitized-records_upload_file';
   title: string = "digitized-records_change_file_url";
   subTitle: string = "digitized-records_upload_file_url_new";
-  // scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   selectboxTitle: string = "search-widget-selectbox_title-department";
   @ViewChild(ModalChangeUrlComponent) modal: ModalChangeUrlComponent;
 
-  // listData: DataOld[]=[];
-  // objectData: any;
   constructor(
     public authService: AuthService,
     public toast: ToastrService,
@@ -113,7 +110,6 @@ export class EditDigitizedRecordsComponent implements OnInit {
   }
   back() {
     window.history.back();
-    // this.routerService.navigate(['/digitized-records'])
   }
   onChangeDepartment(e) {
     this.deparmantId = e.data.code
@@ -166,7 +162,6 @@ export class EditDigitizedRecordsComponent implements OnInit {
   }
   cancel() {
     window.history.back();
-    // this.routerService.navigate(['/digitized-records'])
 
   }
   checkShowOrHiden(){
@@ -216,21 +211,7 @@ export class EditDigitizedRecordsComponent implements OnInit {
       auditingAuthority: this.auditingAuthority,
       admstrProcedSector: { code: this.admstrProcedSectorCode }
     }
-    console.log(data)
-    // let data = {
-    //   code: this.idDoc,
-    //   name: this.name,
-    //   businessName: this.businessName,
-    //   businessCode: this.businessCode,
-    //   fileURL: this.fileUrl,
-    //   department: { code: this.deparmantId },
-    //   docType: this.type,
-    //   fileName: this.fileAttach,
-    //   textNumber: this.textNumber,
-    //   issuedDate: this.issuedDate,
-    //   expiredDate: this.expiredDate,
-    //   issuedAgency: this.issuedAgency
-    // }
+
     this.updateData(data);
   }
   onChangeAdmstrProcedSector(e) {
@@ -250,8 +231,6 @@ export class EditDigitizedRecordsComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(result.message);
-          // this.service.shareData({id :this.id,...data})
-          // this.routerService.navigate(['/digitized-records'])
           window.history.back();
 
         } else {
@@ -268,43 +247,7 @@ export class EditDigitizedRecordsComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  // onFileSelected($event) {
-  //   if (this.fileUpload) this.fileUpload = null;
-  //   this.fileUpload = $event.target.files[0];
-  //   if (this.fileUpload.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document") {
-  //     this.isDisabledSubmitImport = false;
-  //   }
-  //   else {
-  //     this.toast.error(this.translate.instant("editor-widget-import_invalid_file"));
-  //     this.isDisabledSubmitImport = true;
-  //   }
-
-  //   var fileName = this.fileUpload.name;
-  //   var nextSibling = $event.target.nextElementSibling;
-  //   nextSibling.innerText = fileName;
-
-  // }
-  // upload() {
-  //   try {
-  //     this.service.uploadFile(this.fileUpload).subscribe(rs => {
-  //       let result = rs as ApiReturnModel;
-  //       if (result.code == 0) {
-  //         let data: fileUpload = result.data[0];
-  //         // console.log(result.data);
-
-  //         this.fileUrl = data.downloadFileURI;
-  //         this.updateData()
-  //       } else {
-  //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-  //       }
-  //     }, error => {
-  //       if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-  //       else this.toast.error(error.statusText);
-  //     })
-  //   } catch (error) {
-  //     this.toast.error(error.statusText);
-  //   }
-  // }
+  
   updateURL(e) {
     this.fileUrl = e;
   }
@@ -326,7 +269,6 @@ export class EditDigitizedRecordsComponent implements OnInit {
       this.service.getAdmstrProcedSector().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result.data)
           let newArr = result.data;
           let dataNull = {
             name: "--- Lĩnh vực ---",

@@ -15,7 +15,6 @@ import { ServiceDigitizedRecordsService } from '../share/service/service-digitiz
 })
 export class CreateDigitizedRecordComponent implements OnInit {
   departmentList: department[] = [];
-  // data: DataOld;
   fileUpload: any;
   id: string;
   totalDocs: number = 5;
@@ -34,23 +33,19 @@ export class CreateDigitizedRecordComponent implements OnInit {
   admstrProcedSectorCode: string;
   years: any[] = [];
 
-  //show hiden
   isShowChemical: boolean = false;
   isShowEnegy: boolean = false;
   error: boolean = false;
-  // chemical
   chemicalName: string;
   cas: string;
   chemicalFormula: string;
   chemicalProperties: string;
-  //enegy
   supplier: string;
   area: number;
   totalLabors: string;
   yearJointKeyEnt: number;
   typeEnergy: string;
   auditingAuthority: string;
-  // code:string;
   name: string;
   type: string;
   fileUrl: string;
@@ -62,8 +57,7 @@ export class CreateDigitizedRecordComponent implements OnInit {
   modalTitle: string = 'digitized-records_upload_file';
   title: string = "digitized-records_upload_file";
   subTitle: string = "digitized-records_choice_upload_file";
-  // listData: any;
-  // objectData: any;
+
 
   @ViewChild(ModalChangeUrlComponent) modal: ModalChangeUrlComponent;
 
@@ -73,11 +67,8 @@ export class CreateDigitizedRecordComponent implements OnInit {
     private service: ServiceDigitizedRecordsService,
     public translate: TranslateService,
     public routerService: Router,
-    // public router: ActivatedRoute
   ) {
-    // this.router.params.subscribe(data => {
-    //   this.id = data.id;
-    // });
+
 
   }
 
@@ -123,13 +114,11 @@ export class CreateDigitizedRecordComponent implements OnInit {
     }
   }
 
-  // new 
   getAdmstrProcedSector() {
     try {
       this.service.getAdmstrProcedSector().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result.data)
           let newArr = result.data;
           let dataNull = {
             name: "--- Lĩnh vực ---",
@@ -166,10 +155,8 @@ export class CreateDigitizedRecordComponent implements OnInit {
   back() {
     window.history.back();
 
-    // this.routerService.navigate(['/digitized-records'])
   }
   onChangeDepartment(e) {
-    // console.log(e)
     this.deparmantId = e.data.code
   }
   onChangeYear($event) {
@@ -178,7 +165,6 @@ export class CreateDigitizedRecordComponent implements OnInit {
   cancel() {
     window.history.back();
 
-    // this.routerService.navigate(['/digitized-records'])
 
   }
 
@@ -215,48 +201,10 @@ export class CreateDigitizedRecordComponent implements OnInit {
       auditingAuthority: this.auditingAuthority,
       admstrProcedSector: { code: this.admstrProcedSectorCode }
     }
-    // console.log(data)
     this.createDigitized(data);
 
   }
-  // onFileSelected($event) {
-
-  //   if (this.fileUpload) this.fileUpload = null;
-
-  //   this.fileUpload = $event.target.files[0];
-  //   if (this.fileUpload.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document") {
-  //     this.isDisabledSubmitImport = false;
-  //   }
-  //   else {
-  //     this.toast.error(this.translate.instant("editor-widget-import_invalid_file"));
-  //     this.isDisabledSubmitImport = true;
-  //   }
-
-  //   var fileName = this.fileUpload.name;
-  //   var nextSibling = $event.target.nextElementSibling;
-  //   nextSibling.innerText = fileName;
-
-  // }
-  // upload() {
-  //   try {
-  //     this.service.uploadFile(this.fileUpload).subscribe(rs => {
-  //       let result = rs as ApiReturnModel;
-  //       if (result.code == 0) {
-  //         let data: fileUpload = result.data[0];
-  //         // console.log(result.data);
-  //         this.fileUrl = data.downloadFileURI;
-  //         this.createDigitized();
-  //       } else {
-  //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-  //       }
-  //     }, error => {
-  //       if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-  //       else this.toast.error(error.statusText);
-  //     })
-  //   } catch (error) {
-  //     this.toast.error(error.statusText);
-  //   }
-  // }
+ 
   createDigitized(data) {
 
     try {
@@ -265,9 +213,6 @@ export class CreateDigitizedRecordComponent implements OnInit {
         if (result.code == 0) {
           this.toast.success(result.message);
           window.history.back();
-
-          // this.routerService.navigate(['/digitized-records'])
-
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

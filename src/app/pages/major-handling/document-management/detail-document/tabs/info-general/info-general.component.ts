@@ -60,31 +60,6 @@ export class InfoGeneralComponent implements OnInit {
   ngOnInit(): void {
     this.getDocumentID(this.selectedDocumentId);
 
-    // this.documentService.documentDetailObservable.subscribe(res => {
-    //   if (res != null) {
-    //     console.log(res)
-    //     this.documentDetail = res;
-    //     this.admstrProcedSectorId = this.documentDetail?.admstrProced?.admstrProcedSectorId;
-    //     this.admstrProced = this.documentDetail?.admstrProced?.id;
-    //     this.actionFormGroup.setValue({
-    //       "receiptNumber": this.documentDetail.receiptNumber ? this.documentDetail.receiptNumber : "",
-    //       "fullName": this.documentDetail.applicantName ? this.documentDetail.applicantName : "",
-    //       "organization": this.documentDetail.orgName ? this.documentDetail.orgName : "",
-    //       "type": this.documentDetail.actType.name ? this.documentDetail.actType.name : "",
-    //       "address": this.documentDetail.address ? this.documentDetail.address : "",
-    //       "status": this.documentDetail.status.name ? this.documentDetail.status.name : "",
-    //       "otherContent": "",
-    //       "dateReceipt": this.documentDetail.receivedDate ? this.pipeDate.transform(this.documentDetail.receivedDate) : "",
-    //       "dateReturn": this.documentDetail.returnedDate ? this.pipeDate.transform(this.documentDetail.returnedDate) : "",
-    //       "dateFinish": this.documentDetail.completedDate ? this.pipeDate.transform(this.documentDetail.completedDate) : "",
-    //     });
-    //   }
-    //   if(res==null){
-    //     this.documentDetail = null;
-    //     this.admstrProcedSectorId = null;
-    //     this.admstrProced = null;
-    //   }
-    // })
     this.getListDocStep();
   }
   suscribe() {
@@ -126,9 +101,6 @@ export class InfoGeneralComponent implements OnInit {
             "dateReturn": this.documentDetail.returnedDate ? this.pipeDate.transform(this.documentDetail.returnedDate) : "",
             "dateFinish": this.documentDetail.completedDate ? this.pipeDate.transform(this.documentDetail.completedDate) : "",
           });
-          // this.loadData(this.documentDetail)
-          // this.documentService.shareRefesDocumentDetail(true);
-          // console.log(this.documentDetail)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

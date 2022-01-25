@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Constant } from '@core/constant/api-main/Constant';
 import { CacheAll } from '@core/lib/cache';
 import { BusinessAdmstrUnitTypeModel } from '../models/business-admstr-unit-type.model';
@@ -20,80 +20,45 @@ export class BusinessAdmstrUnitTypeService {
     }
 
     getList(sortBy: string, sortOrder: string, searchKey: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.mainApiUrl.concat(Constant.BUSINESSADMSUNITTYPE_LIST).replace("{sortBy}", sortBy)
-                                                                .replace("{sortOrder}", sortOrder)
-                                                                .replace("{searchKey}", searchKey)
-        return this.http.get(url, { headers: headers });
+            .replace("{sortOrder}", sortOrder)
+            .replace("{searchKey}", searchKey)
+        return this.http.get(url);
     }
 
     getDetail(id: string) {
-        const headers = new HttpHeaders({
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + this.token
-        });
-        
         const url = this.mainApiUrl.concat(Constant.BUSINESSADMSUNITTYPE_DETAIL).replace('{id}', id);
-        return this.http.get(url, {headers: headers});
+        return this.http.get(url);
     }
 
     create(data: any) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-          });
-      
-          const url = this.mainApiUrl.concat(Constant.BUSINESSADMSUNITTYPE_CREATE);
-          return this.http.post(url, data, {headers: headers});  
+        const url = this.mainApiUrl.concat(Constant.BUSINESSADMSUNITTYPE_CREATE);
+        return this.http.post(url, data);
     }
 
     update(data: BusinessAdmstrUnitTypeModel) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-          });
-          
-          const url = this.mainApiUrl.concat(Constant.BUSINESSADMSUNITTYPE_UPDATE).replace('{id}', data.id);
-          return this.http.put(url, data, {headers: headers});
+        const url = this.mainApiUrl.concat(Constant.BUSINESSADMSUNITTYPE_UPDATE).replace('{id}', data.id);
+        return this.http.put(url, data);
     }
 
     delete(id: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token 
-        });
-  
         const url = this.mainApiUrl.concat(Constant.BUSINESSADMSUNITTYPE_DELETE).replace('{id}', id)
-        return this.http.delete(url, {headers: headers})
+        return this.http.delete(url)
     }
 
     getListHide(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.mainApiUrl.concat(Constant.BUSINESSADMSUNITTYPE_GET_HIDE).replace("{userId}", userId)
-                                                            .replace("{sortBy}", sortBy)
-                                                            .replace("{sortOrder}", sortOrder)
-                                                            .replace("{searchKey}", searchKey)
-        return this.http.get(url, { headers: headers });
+            .replace("{sortBy}", sortBy)
+            .replace("{sortOrder}", sortOrder)
+            .replace("{searchKey}", searchKey)
+        return this.http.get(url);
     }
 
     getListShow(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.mainApiUrl.concat(Constant.BUSINESSADMSUNITTYPE_GET_SHOW).replace("{userId}", userId)
-                                                            .replace("{sortBy}", sortBy)
-                                                            .replace("{sortOrder}", sortOrder)
-                                                            .replace("{searchKey}", searchKey)
-        return this.http.get(url, { headers: headers });
+            .replace("{sortBy}", sortBy)
+            .replace("{sortOrder}", sortOrder)
+            .replace("{searchKey}", searchKey)
+        return this.http.get(url);
     }
 }

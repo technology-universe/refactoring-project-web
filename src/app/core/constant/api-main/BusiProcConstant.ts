@@ -80,6 +80,7 @@ export const BusiProcConstant = {
     LIST_PAGING_ADMSTR_PROCED_CRITERIA: 'PBAdmstrProcedCriteria/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&admstrProcedId={admstrProcedId}&criteriaId={criteriaId}',
     CRUD_ADMSTR_PROCED_CRITERIA: 'PBAdmstrProcedCriteria/{id}',
     GET_LIST_ADMPROCEDSECTOR: 'AdmstrProcedSector',
+    GET_LIST_ADMPROCEDSECTOR_OLD: 'ObjType/byObjClass/PBOldDocFileSector',
     // Proc Step E-Form | EForm List manage
     LIST_PROC_STEP_EFORM: 'PBProcStepEForm',
     LIST_PAGING_PROC_STEP_EFORM: 'PBProcStepEForm/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',

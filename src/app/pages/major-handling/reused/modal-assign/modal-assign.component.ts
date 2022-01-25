@@ -43,23 +43,16 @@ export class ModalAssignComponent implements OnInit {
     private modalService: NgbModal,
     private documentService: DocumentService,
 
-    // private bpService: BPService,
     public authService: AuthService,
-    // private routerService: Router,
-    // private activatedRoute: ActivatedRoute
+
 
   ) {
-    if (!this.size) this.size = 'md'; //size: sm, md, lg
+    if (!this.size) this.size = 'md'; 
     if (!this.actionType) this.actionType = 'create';
   }
 
   ngOnInit(): void {
-
     this.getUsername();
-
-    // this.getListBaseStep();
-    // this.checkUrl();
-
   }
   getAssignee() {
     try {
@@ -85,18 +78,6 @@ export class ModalAssignComponent implements OnInit {
   onChangeAssignee(event) {
     this.assigneeId = event.id;
   }
-  // checkUrl() {
-  //   let url = this.routerService.parseUrl(this.routerService.url);
-  //   url.queryParams = {}; 
-  //   let arrData = url.toString();
-
-  //   arrData = arrData.replace('/major-handling/', "");
-  //   arrData = arrData.replace('-', "_");
-
-  //   let arr = arrData.split('/');
-
-  //   this.baseStepCode = arr[0].toUpperCase();
-  // }
   getUsername() {
     let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
     if (json) {
@@ -114,41 +95,6 @@ export class ModalAssignComponent implements OnInit {
     }
     return false
   }
-  // getListBaseStep() {
-  //   try {
-  //     this.bpService.listBaseSteps("").subscribe(rs => {
-  //       let result = rs as ApiReturnModel;
-  //       if (result.code == 0) {
-  //         this.baseStep = result.data;
-  //         this.checkStep();
-
-  //       } else {
-  //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-  //       }
-  //     }, error => {
-  //       if(error.statusText && error.statusText =="Unknown Error"){
-  //         this.toast.error(this.translate.instant("globle_system_error"))
-  //       }
-  //       else this.toast.error(error.statusText);
-
-  //     })
-  //   } catch (error) {
-  //     this.toast.error(error.statusText);
-  //   }
-  // }
-  // checkStep(){
-  //   for (let step of this.baseStep) {
-  //     if (step.code === this.baseStepCode) {
-  //       let seqNum = step.seqNum + 1;
-  //       let filteProcess = this.baseStep.filter(item =>  item.seqNum === seqNum )
-  //       if(filteProcess.length>0){
-  //         this.selectProcessing = filteProcess[0].code;
-  //       }
-  //     }
-  //   }
-  // }
-
-
 
   open(name, docID, item) {
     this.assignDocs=[];
@@ -158,20 +104,7 @@ export class ModalAssignComponent implements OnInit {
     this.note = "";
     this.getAssignee();
     this.createAssignDocs(this.documentId);
-    // this.actionFormGroup.reset();
-
-    // code cu
-    // if (type == 'Return') {
-    //   this.title = 'document_return';
-    //   this.selectProcessing = "";
-    //   this.isDisabledProcess =false;
-
-    // }
-    // if (type == 'Assign') {
-    //   this.title = 'document_assign';
-    //   this.checkStep();
-    //   this.isDisabledProcess =true;
-    // }
+   
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,

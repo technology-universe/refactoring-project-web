@@ -29,8 +29,6 @@ import { NgbDateParserFormatter } from '@ng-bootstrap/ng-bootstrap';
     TabshareModule,
     
   ],
-  // exports: [NgbdDatepickerPopup],
-  // bootstrap: [NgbdDatepickerPopup],
   providers: [
     {provide: NgbDateParserFormatter, useClass: NgbDateCustomParserFormatter}
    ]

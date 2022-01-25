@@ -1,8 +1,5 @@
 <div class="card">
 
-    <!-- [style.background-color]="itemClicked == id ? '#0086fa' : ''"
-        [style.color]="itemClicked == id ? 'white' : ''" -->
-        <!-- d="{{ 'backColor' + id }}" -->
     <div *ngIf="titleStatictis.length >1" class="d-flex flex-wrap justify-content-center">
         <nav class="nav navTitle" *ngFor="let item of titleStatictis let id = index;">
             <a class="nav-link border" (click)="selectItem(item,id)" id="{{ 'backColor' + id }}"

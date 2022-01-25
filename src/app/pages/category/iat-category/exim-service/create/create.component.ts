@@ -1,18 +1,16 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { ExImServiceService } from '../../../shared/services/exim-service.service';
 import { ExImServiceModel } from '../../../shared/models/exim-service.model';
 import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
 import { TreeNode } from 'primeng/api';
-import { ExImServiceModule } from '../exim-service.module';
 import { TreeService } from '@app/core/services/tree/tree.service';
 import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
     selector: 'app-create',
@@ -37,7 +35,9 @@ export class CreateComponent implements OnInit {
     treeNodes: TreeNode[] = [];
     selectedNode: TreeNode;
     parentId: string = ''
-    parentCode: string = ''
+    listTypes: any[] = []
+    objClass: string = 'ExportImportService'
+
     constructor(public authService: AuthService, public service: ExImServiceService, public toast: ToastrService
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
@@ -61,7 +61,9 @@ export class CreateComponent implements OnInit {
             code: new FormControl('', [Validators.required]),
             name: new FormControl('', [Validators.required]),
             parentText: new FormControl(''),
+            type: new FormControl('', [Validators.required])
         });
+        this.getTypes()
         this.checkUrl();
         if (!this.isCreatePage && this.eximServiceId) {
             this.loadData();
@@ -85,6 +87,10 @@ export class CreateComponent implements OnInit {
         return this.actionFormGroup.get('parentText');
     }
 
+    get type() {
+        return this.actionFormGroup.get('type');
+    }
+    
     get actionFormGroupComtrol() {
         return this.actionFormGroup.controls;
     }
@@ -107,9 +113,8 @@ export class CreateComponent implements OnInit {
                         "code": this.eximServiceDetail.code,
                         "name": this.eximServiceDetail.name,
                         "parentText": this.eximServiceDetail.parent == null ? "" : (this.eximServiceDetail.parent.code + ": " + this.eximServiceDetail.parent.name),
+                        "type": this.eximServiceDetail.type ? this.eximServiceDetail.type.code : ''
                     });
-                    this.parentId = this.eximServiceDetail.parent == null ? '' : this.eximServiceDetail.parentId
-                    this.parentCode = this.eximServiceDetail.parent == null ? '' : this.eximServiceDetail.parentCode
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
@@ -129,28 +134,26 @@ export class CreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as ExImServiceModel;
-        data.code = data.code.trim().replace(/ +/g, ' ');
-        data.name = data.name.trim().replace(/ +/g, ' ');
-
-        data.parentCode = this.parentCode == '' ? null : this.parentCode;
-        data.parentId = this.parentId == '' ? null : this.parentId;
 
         if (data.id.toString() === '') {
             // Tạo mới
             try {
-                const reqObjectData = {
-                    "code": data.code,
-                    "name": data.name,
-                    "parentCode": data.parentCode,
-                    "parentId": data.parentId,
+                let reqObjectData = {
+                    "code": Basic.trimAndRemoveDoubleSpace(data.code),
+                    "name": Basic.trimAndRemoveDoubleSpace(data.name),
+                    "type": {
+                        code: data.type ? data.type : null
+                    },
+                    "parent": {
+                        id: this.parentId == '' ? null : this.parentId
+                    }
                 }
 
                 this.service.create(reqObjectData).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("create-success"));
-
-                        this.routerService.navigate(['/category/industry-and-trade/7'], {});
+                        this.back()
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
@@ -164,12 +167,23 @@ export class CreateComponent implements OnInit {
         } else {
             // Cập nhật
             try {
-                this.service.update(data).subscribe(rs => {
+                let reqObjectData = {
+                    "id": data.id,
+                    "code": Basic.trimAndRemoveDoubleSpace(data.code),
+                    "name": Basic.trimAndRemoveDoubleSpace(data.name),
+                    "type": {
+                        code: data.type ? data.type : null
+                    },
+                    "parent": {
+                        id: this.parentId == '' ? null : this.parentId
+                    }
+                }
+                this.service.update(reqObjectData).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("update-success"));
 
-                        this.routerService.navigate(['/category/industry-and-trade/7'], {});
+                        this.back()
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
@@ -191,10 +205,8 @@ export class CreateComponent implements OnInit {
                 id: jsonNode.id,
                 code: jsonNode.code,
                 name: jsonNode.name,
-                parentCode: jsonNode.parentCode,
-                parentId: jsonNode.parentId,
-                show: jsonNode.show,
-                syncDate: jsonNode.syncDate,
+                parent: jsonNode.parent,
+                type: jsonNode.type,
             },
             children: []
         }
@@ -225,9 +237,15 @@ export class CreateComponent implements OnInit {
                                 this.treeService.nodeArray = []
                                 this.treeService.treeNodes = []
                                 for (let i = 0; i < listEximSvc.length; i++) {
-                                    const exim = listEximSvc[i];
-                                    let treeNode = this.json2TreeNode(exim);
-                                    let treeNodeItem = new TreeNodeItem(exim.id, exim.parentId, treeNode);
+                                    const item = listEximSvc[i];
+                                    let treeNode = this.json2TreeNode(item);
+                                    let treeNodeItem
+                                    if (!item.parent) {
+                                        treeNodeItem = new TreeNodeItem(item.id, null, treeNode);
+                                    }
+                                    else {
+                                        treeNodeItem = new TreeNodeItem(item.id, item.parent.id, treeNode);
+                                    }
                                     this.treeService.nodeArray.push(treeNodeItem);
                                 }
 
@@ -245,9 +263,15 @@ export class CreateComponent implements OnInit {
                         this.treeService.nodeArray = []
                         this.treeService.treeNodes = []
                         for (let i = 0; i < listEximSvc.length; i++) {
-                            const exim = listEximSvc[i];
-                            let treeNode = this.json2TreeNode(exim);
-                            let treeNodeItem = new TreeNodeItem(exim.id, exim.parentId, treeNode);
+                            const item = listEximSvc[i];
+                            let treeNode = this.json2TreeNode(item);
+                            let treeNodeItem
+                            if (!item.parent) {
+                                treeNodeItem = new TreeNodeItem(item.id, null, treeNode);
+                            }
+                            else {
+                                treeNodeItem = new TreeNodeItem(item.id, item.parent.id, treeNode);
+                            }
                             this.treeService.nodeArray.push(treeNodeItem);
                         }
 
@@ -273,23 +297,17 @@ export class CreateComponent implements OnInit {
 
     onNodeSelect(event) {
         this.actionFormGroup.patchValue({
-            "parentCode": event.node.data.code,
-            "parentId": event.node.data.id,
             "parentText": event.node.data.code + ": " + event.node.data.name
         });
         this.parentId = event.node.data.id
-        this.parentCode = event.node.data.code
         this.hideTree = true;
     }
 
     deleteNodeSelect() {
         this.actionFormGroup.patchValue({
-            "parentCode": "",
-            "parentId": "",
-            "parentText": ""
+            "parentText": this.translate.instant('category-exim-service-parent-select')
         });
         this.parentId = ''
-        this.parentCode = ''
         this.hideTree = true;
         this.selectedNode = null;
     }
@@ -300,6 +318,24 @@ export class CreateComponent implements OnInit {
                 && event.target.className != "pi pi-fw pi-chevron-down"
                 && event.target.className != "pi pi-fw pi-chevron-right") {
             this.hideTree = true;
+        }
+    }
+
+    getTypes() {
+        try {
+            this.service.objTypeByObjClass(this.objClass).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.listTypes = result.data;
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+                else this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
         }
     }
 }

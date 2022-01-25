@@ -32,36 +32,21 @@ import { animate, style, transition, trigger } from '@angular/animations';
         ),
       ]),
     ]),
-    // trigger('fadeSlideInOut', [
-    //   transition(':enter', [
-    //     style({ opacity: 0, transform: 'translateY(10px)' }),
-    //     animate('500ms', style({ opacity: 1, transform: 'translateY(0)' })),
-    //   ]),
-    //   transition(':leave', [
-    //     animate('500ms', style({ opacity: 0, transform: 'translateY(10px)' })),
-    //   ]),
-    // ]),
   ]
 
 })
 export class DocumentManagementComponent implements OnInit {
   isShowLoading: boolean = false;
-  // selectStatus: string = '';
-  // titleStatus: string = '';
   _listDocs: AdmstrDocModel[] = [];
   listDocs: AdmstrDocModel[] = [];
   newData: any[] = [];
-  // _objectData = [];
   totalDocs: number = 0;
   objectData = [];
-  //pagination
   page: number = 1;
   pageSize: number = 5;
   layerFields: any[] = [];
-  //search
   searchKey: string = "";
   url: string = "";
-  //sort
   sort: string = "asc";
   sortBy: string = "code";
 
@@ -71,7 +56,6 @@ export class DocumentManagementComponent implements OnInit {
   dataHeader: any;
   constructor(
     public authService: AuthService,
-    // private bpService: BPService,
     public toast: ToastrService,
     private documentService: DocumentService,
 
@@ -90,9 +74,6 @@ export class DocumentManagementComponent implements OnInit {
 
   ngOnInit(): void {
     this.getLayerFields("PBDocument", "");
-    // this.loadData(this.selectStatus, this.page, this.sort, this.sortBy, this.searchKey);
-
-
   }
   submitUpdateDoc(event) {
 
@@ -188,7 +169,6 @@ export class DocumentManagementComponent implements OnInit {
 
   getData() {
     this.newData = [];
-    // this._objectData = [];
     this.objectData = [];
     if (this._listDocs.length > 0) {
       const valueToRemove = ["id", "objectId", "currProcStep", "admstrProced", "code", "reprName", "email", "createdAt", "statusUpdAt", "updatedAt", "district", "ward",  "DocApplicantId", "CurrDocProcStepId"];
@@ -197,15 +177,12 @@ export class DocumentManagementComponent implements OnInit {
         this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
       }
       this.layerFields.forEach(item => this.objectData.push(item.name));
-      // this.genderHeadTable();
       for (let i = 0; i < this._listDocs.length; i++) {
         let objectData = Object.keys(this._listDocs[i]);
-        // let _data=[];
         let _dataDetail = {};
         for (let key of objectData) {
           let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
           const obj = this._listDocs[i][key];
-          // key= b[0].name;
           let a = dateFormat.filter(item => item.toLowerCase() == key.toLowerCase())
           if (a.length > 0) {
             this._listDocs[i][key] = this.FormatDateToDDMMYYY(this._listDocs[i][key])
@@ -215,16 +192,13 @@ export class DocumentManagementComponent implements OnInit {
           }
           if (b.length == 0) {
             _dataDetail[key] = this._listDocs[i][key];
-            // _dataDetail[key] = this._listDocs[i][key];
-            // this._objectData.push(b[0].name);
+
           }
           if (b.length > 0) {
             _dataDetail[b[0].name] = this._listDocs[i][key];
-            // _dataDetail[key] = this._listDocs[i][key];
-            // this._objectData.push(b[0].name);
+
 
           }
-          // _dataDetail[b[0].name] = this.allDataTable[i][key]
         }
         this.newData.push(_dataDetail);
 
@@ -235,16 +209,7 @@ export class DocumentManagementComponent implements OnInit {
 
 
   }
-  // genderHeadTable() {
-  //   this._objectData = [];
-  //   for (let key of this.objectData) {
-  //     let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
-  //     if (b.length > 0) {
-  //       this._objectData.push(b[0].name);
-  //     }
-  //   }
-  //   this._objectData = this._objectData.filter(item => item !== 'Id hồ sơ');
-  // }
+
   FormatDateToDDMMYYY(date) {
     let newDate = "";
     let spliTime = date.split(" ");
