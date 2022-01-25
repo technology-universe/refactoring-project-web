@@ -148,7 +148,6 @@ export class PopupDataComponent implements OnInit {
 
     this._title = "" + title;
     this._data = data;
-    console.log(this._data)
     this._layerCode = code;
     this._layerSubCode = subCode;
     this._isShowBasicInfor = true;

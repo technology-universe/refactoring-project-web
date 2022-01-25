@@ -1,5 +1,6 @@
 import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { Basic } from '@core/lib/basic';
 
 @Component({
   selector: 'selectbox-w-search',
@@ -25,6 +26,8 @@ export class SelectboxWSearchComponent implements OnInit {
   ngOnInit(): void {
     if (typeof this.disabled != "boolean") this.disabled = false;
     this.firstTitle = this.title;
+    if (!this.searchId) this.searchId = Basic.uuidGenerator();
+    else this.searchId = this.searchId + Basic.uuidGenerator();
   }
 
   onClickDropdown(){
