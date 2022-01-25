@@ -6,7 +6,7 @@ import { FairsEvtDomesticRoutingModule } from './fairs-evt-domestic-routing.modu
 import { FairsEvtDomesticComponent } from './fairs-evt-domestic.component';
 import { DetailComponent } from './detail/detail.component';
 import { CreateComponent } from './create/create.component';
-import { ExtendedModule } from '../../extended.module';
+import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 
 @NgModule({
   declarations: [FairsEvtDomesticComponent, DetailComponent, CreateComponent],
@@ -15,7 +15,7 @@ import { ExtendedModule } from '../../extended.module';
     FairsEvtDomesticRoutingModule,
     SharedModule,
     ReusedModule,
-    ExtendedModule
+    AutoFormModule
   ]
 })
 export class FairsEvtDomesticModule { }

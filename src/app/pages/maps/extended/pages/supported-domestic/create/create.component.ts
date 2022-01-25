@@ -27,6 +27,7 @@ export class CreateComponent implements OnInit {
   _codeFieldName: string = "";
   _codeFieldValue: string = "";
   _selectedCodeForCreate: string = "";
+  _selectedNameForCreate: string = "";
 
   _notShowingEditorFields: string[] = PopupConfig.notShowingExtendedFieldsSupported;
 
@@ -61,55 +62,46 @@ export class CreateComponent implements OnInit {
   }
 
   loadObjFieldsData(){
-    try {
-      this.extendedDataService.getListObjFieldsByCode(this.extendedCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.currentObjFields = result.data;
-          for (let item of this.currentObjFields){
-            if (item.code == "Code") {
-              this._codeFieldName = item.name;
-              break;
-            }
+    this.extendedDataService.getListObjFieldsByCode(this.extendedCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.currentObjFields = result.data;
+        for (let item of this.currentObjFields){
+          if (item.code == "Code") {
+            this._codeFieldName = item.name;
+            break;
           }
-          if (this.isCreatePage) {
-            this.showingData = new SupportedDomesticModel;
-            this.filterNotInputFields();
-          }
-          else {
-            this.loadData(this.extendedCode, this.dataId);
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        if (this.isCreatePage) {
+          this.showingData = new SupportedDomesticModel;
+          this.filterNotInputFields();
+        }
+        else {
+          this.loadData(this.extendedCode, this.dataId);
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   loadData(layerCode: string, id: string) {
-    try {
-      this.extendedDataService.getDetailById(layerCode, id).subscribe(rs => {
-        this.isShowLoading = false;
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.showingData = result.data;
-          this._codeFieldValue = this.showingData.code;
-          this.filterNotInputFields();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.isShowLoading = false;
-        this.toast.error(error.message);
-      })
-    } catch (error) {
+    this.extendedDataService.getDetailById(layerCode, id).subscribe(rs => {
       this.isShowLoading = false;
-      this.toast.error(error.statusText);
-    }
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.showingData = result.data;
+        this._codeFieldValue = this.showingData.code;
+        this.filterNotInputFields();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.isShowLoading = false;
+      this.toast.error(error.message);
+    })
   }
   
   back(){
@@ -119,46 +111,31 @@ export class CreateComponent implements OnInit {
   //#region baseEnt
 
   getListBaseEntByCode(){
-    try {
-      this.extendedManagementService.getAllBaseEnt().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allBaseEntData = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extendedManagementService.getAllBaseEnt().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.allBaseEntData = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   onSelectionCode($event){
-    this._selectedCodeForCreate = $event.data.code;
+    this._selectedCodeForCreate = $event.data.businessCode ? $event.data.businessCode : $event.data.code;
+    this._selectedNameForCreate = $event.data.name;
   }
   //#endregion
 
   //#region Auto Form
-  checkType(value){
-    return typeof value;
-  }
-
-  orderBySeqNumber = (old, nw) => {
-    if( old.value.seqNumber > nw.value.seqNumber){
-      return 1
-    } else {
-      return -1
-    }
-  }
-
   filterNotInputFields() {
     this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreatePage, this.currentObjFields, this._notShowingEditorFields);
   }
 
-  checkFirstInputKey(key: string){
-    return AutoFormProcess.checkFirstInputKey(key, this._returnData);
+  onFormChange($event) {
+    this._returnData = $event;
   }
   //#endregion
 
@@ -170,44 +147,39 @@ export class CreateComponent implements OnInit {
     };
     data["code"] = this.isCreatePage ? this._selectedCodeForCreate : this._codeFieldValue;
     
-    if (this.isCreatePage) this.create(data)
+    if (this.isCreatePage) {
+      data["name"] = this._selectedNameForCreate;
+      this.create(data)
+    }
     else this.update(this.dataId, data)
   }
 
   create(data){
-    try {
-      this.extendedDataService.createData(this.extendedCode, data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("global_create_success"));
-          this.back();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extendedDataService.createData(this.extendedCode, data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("global_create_success"));
+        this.back();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   update(id: string, data){
-    try {
-      this.extendedDataService.updateData(this.extendedCode, id, data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("global_update_success"));
-          this.back();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extendedDataService.updateData(this.extendedCode, id, data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("global_update_success"));
+        this.back();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   //#endregion
 }

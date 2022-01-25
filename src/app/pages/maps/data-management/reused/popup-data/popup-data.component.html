@@ -164,4 +164,4 @@
 </div>
 <popup-extend [position]="position"></popup-extend>
 <confirm-modal (onClick)="deleteFeature($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
-<link-table-mng></link-table-mng>
+<link-table-mng (onActionLinkTable)="onActionLinkTable()"></link-table-mng>

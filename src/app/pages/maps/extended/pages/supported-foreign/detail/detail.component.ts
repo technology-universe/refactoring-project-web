@@ -85,70 +85,55 @@ export class DetailComponent implements OnInit {
   }
 
   getBaseEntByCode(code: string){
-    try {
-      this.extendedManagementService.getBaseEntByCode(code).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.baseEntData = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extendedManagementService.getBaseEntByBusinessCode(code).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.baseEntData = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   loadObjClassData(){
-    try {
-      this.extendedDataService.getExtendedObjClassByCode(this.linkCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.linkLayer = result.data[0] as LayerListModel;
-          if (this.checkPermission(this.linkLayer, this._permissionViewType)) this.getListLinkDataByCode(this.linkCode, this.showingData.code);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extendedDataService.getExtendedObjClassByCode(this.linkCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.linkLayer = result.data[0] as LayerListModel;
+        if (this.checkPermission(this.linkLayer, this._permissionViewType)) this.getListLinkDataByCode(this.linkCode, this.showingData.code);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   loadObjFieldsData(){
-    try {
-      this.extendedDataService.getListObjFieldsByCode(this.extendedCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.currentObjFields = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extendedDataService.getListObjFieldsByCode(this.extendedCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.currentObjFields = result.data;
+        this.setValue();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
 
-    try {
-      this.extendedDataService.getListObjFieldsByCode(this.linkCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.linkObjFields = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extendedDataService.getListObjFieldsByCode(this.linkCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.linkObjFields = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   renderTableNameByCode(code: string) {
@@ -164,9 +149,17 @@ export class DetailComponent implements OnInit {
   }
 
   isShowData(key: string){
-    let showingData = ["businessType", "product", "distSystem", "qualityStandards", "majorMarket", "supportContent", "distSystem"];
-    if (showingData.includes(key)) return true;
-    else return false;
+    let notShowingData = ["Id", "Code", "Name", "Address", "PhoneNumber", "Email", "Website", "CreatedAt", "UpdatedAt", "Status", "StatusUpdAt"];
+    if (notShowingData.includes(key)) return false;
+    else return true;
+  }
+
+  setValue(){
+    for (let item of this.currentObjFields){
+      for (const [key, value] of Object.entries(this.showingData)) {
+        if (item.code.toLowerCase() === key.toLowerCase()) item.value = value;
+      }
+    }
   }
 
   checkType(data){
@@ -174,32 +167,27 @@ export class DetailComponent implements OnInit {
   }
 
   back(){
-    // this.routerService.navigate([`data-management/extended/${this.extendedCode}`], {queryParams: {}});
     this.basicService.backToPreviousPage(`data-management/extended/${this.extendedCode}`);
   }
 
-  //#region link table
+  //#region child table
   getListLinkDataByCode(linkCode: string, code: string) {
-    try {
-      this.extendedDataService.getListLinkDataByCode(linkCode, code, "desc", "year").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.selectionLinkData = new CapacityManagDomesticModel;
-          this.selectionLinkYear = null;
-          this.listLinkData = result.data;
-          if (this.listLinkData[0]) {
-            this.selectionLinkData = this.listLinkData[0];
-            this.selectionLinkYear = this.selectionLinkData.year ? this.selectionLinkData.year : null;
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.extendedDataService.getListLinkDataByCode(linkCode, code, "desc", "year").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.selectionLinkData = new CapacityManagDomesticModel;
+        this.selectionLinkYear = null;
+        this.listLinkData = result.data;
+        if (this.listLinkData[0]) {
+          this.selectionLinkData = this.listLinkData[0];
+          this.selectionLinkYear = this.selectionLinkData.year ? this.selectionLinkData.year : null;
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   isShowLinkData(key: string){
@@ -232,6 +220,7 @@ export class DetailComponent implements OnInit {
 
   reloadLinkData(){
     this.getListLinkDataByCode(this.linkCode, this.showingData.code);
+    this.loadData(this.extendedCode, this.dataId);
   }
 
   createLink(){
@@ -253,22 +242,18 @@ export class DetailComponent implements OnInit {
   }
 
   submitDeleteLink(id: string) {
-    try {
-      this.extendedDataService.deleteData(this.linkCode, id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("global_delete_success"));
-          this._deleteLinkModal.close();
-          this.reloadLinkData();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.extendedDataService.deleteData(this.linkCode, id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("global_delete_success"));
+        this._deleteLinkModal.close();
+        this.reloadLinkData();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   //#endregion
 }

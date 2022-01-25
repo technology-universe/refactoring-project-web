@@ -44,6 +44,11 @@ export class ExtendedManagementService {
     const url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL_BY_CODE).replace("{code}", code);
     return this.http.get(url);
   }
+
+  getBaseEntByBusinessCode(businessCode: string){
+    const url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL_BY_BUSINESS_CODE).replace("{businessCode}", businessCode);
+    return this.http.get(url);
+  }
   //#endregion
 
   //#region Enterprises

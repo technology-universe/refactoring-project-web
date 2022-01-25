@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ViewChild } from '@angular/core';
+import { Component, OnInit, Input, ViewChild, Output, EventEmitter } from '@angular/core';
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { LayerFieldsModel, LayerListModel, ChildTableModel } from '@shared/models/layerlist.model';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
@@ -27,6 +27,7 @@ export class LinkTableMngComponent implements OnInit {
 
   @Input() centerPage:boolean;
   @Input() size: string;
+  @Output() onActionLinkTable = new EventEmitter<object>();
   @ViewChild('linkTableMngModal') modal: any;
   @ViewChild(CreateComponent) _actionModal: CreateComponent;
   @ViewChild(MapModalComponent) _mapModal: MapModalComponent;
@@ -220,18 +221,18 @@ export class LinkTableMngComponent implements OnInit {
 
   onActionSuccess(){
     this.loadData(this.childData.code, this.usedCode, this.searchKey);
+    this.onActionLinkTable.emit();
   }
 
   deleteData($event){
     let id = $event;
-    let code = this.childData.code;
-    if (this.parentLayer.subCode) code = code + "/" + this.parentLayer.subCode;
-    this.mapService.deleteFeatureFromLayer(code, this.childData.subCode, id).subscribe(rs => {
+    this.mapService.deleteFeatureFromLayer(this.childData.code, this.parentLayer.subCode, id).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("global_delete_success"));
         this.loadData(this.childData.code, this.usedCode, this.searchKey);
         this._deleteModal.close();
+        this.onActionLinkTable.emit();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
