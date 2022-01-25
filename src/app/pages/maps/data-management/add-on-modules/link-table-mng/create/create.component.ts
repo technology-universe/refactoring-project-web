@@ -32,7 +32,7 @@ export class CreateComponent implements OnInit {
   childFields: LayerFieldsModel[] = [];
   parentCode: string = "";
   parentBusinessCode: string = "";
-  notShowingFields: string[] = ["id", "createdat", "code", "businesscode", "updatedat", "statusupdat", "shape", "district", "ward", "objectid"];
+  notShowingFields: string[] = ["id", "createdat", "code", "businesscode", "updatedat", "statusupdat", "shape", "district", "ward", "objectid", "typecode"];
 
   showingData: any;
   parentLayer: LayerListModel = new LayerListModel;
@@ -200,10 +200,10 @@ export class CreateComponent implements OnInit {
             coordinates: [parseFloat(lnglatArr[0]), parseFloat(lnglatArr[1])]
           };
           data["District"] = {
-            code: this.mapClicked.district ? this.mapClicked.district.code : ""
+            code: (this.mapClicked.district && this.mapClicked.district.code) ? this.mapClicked.district.code : null
           }
           data["Ward"] = {
-            code: this.mapClicked.ward ? this.mapClicked.ward.code : ""
+            code: (this.mapClicked.ward && this.mapClicked.ward.code) ? this.mapClicked.ward.code : null
           }
         }
       }
@@ -223,9 +223,8 @@ export class CreateComponent implements OnInit {
   }
 
   create(data){
-    let code = this.childData.code;
-    if (this.parentLayer.subCode) code = code + "/" + this.parentLayer.subCode;
-    this.mapService.addFeatureToLayer(code, this.childData.subCode, data).subscribe(rs => {
+    if (this.parentLayer.subCode) data["TypeCode"]= this.parentLayer.subCode;
+    this.mapService.addFeatureToLayer(this.childData.code, this.parentLayer.subCode, data).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("global_create_success"));
@@ -240,9 +239,8 @@ export class CreateComponent implements OnInit {
   }
 
   update(id: string, data){
-    let code = this.childData.code;
-    if (this.parentLayer.subCode) code = code + "/" + this.parentLayer.subCode;
-    this.mapService.updateFeatureToLayer(code, this.childData.subCode, id, data).subscribe(rs => {
+    if (this.parentLayer.subCode) data["TypeCode"]= this.parentLayer.subCode;
+    this.mapService.updateFeatureToLayer(this.childData.code, this.parentLayer.subCode, id, data).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("global_update_success"));
