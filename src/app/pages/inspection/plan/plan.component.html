@@ -44,7 +44,6 @@
                         <form class="app-search mr-2">
                             <searchbox [id]='"InspectionTeamSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
-                        <!-- <button class="btn btn-info" (click)="openFilterModal()"><i class="mdi mdi-filter-outline"></i> {{"global_filter" | translate}}</button> -->
                         <button class="btn btn-primary" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
                     </div>
                 </div>
@@ -55,7 +54,7 @@
                         <perfect-scrollbar [config]="scrollbarConfig">
                             <table class="table table-bordered fixed-width">
                                 <thead style="border-bottom: 1px #ccc solid;">
-                                    <tr >
+                                    <tr style="background-color: #fafafa;">
                                         <th class="text-center middle-vertical" style="width: 50px;">{{'global_order_num-min' | translate}}</th>                                           
                                         <th class="text-left middle-vertical" style="width: 20%">{{renderTableNameByCode('Targets')}}</th>   
                                         <th class="text-center middle-vertical" style="width: 150px;">{{renderTableNameByCode('Type')}}</th>                                           
@@ -119,4 +118,3 @@
     </div>
 </div>
 <confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
-<filter-modal (onFilter)="submitFilter($event)"></filter-modal>

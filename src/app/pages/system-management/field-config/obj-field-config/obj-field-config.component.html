@@ -1,12 +1,18 @@
 <div class="card full-height">
     <div class="card-body">
         <div class="detail-page">
-            <div class="title">
-                <span>{{'field_config-field_title' | translate}}</span>
-                <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary float-right"></span>
-            </div>
-            <div class="mb-2 w-50 float-right">
-                <searchbox class="w-50" [id]='"objFieldConfigSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+            <div class="row pt-0 pb-0">
+                <div class="col-md-6 col-sm-12 pt-0">
+                    <div class="title">
+                        <span>{{'field_config-field_title' | translate}}</span>
+                        <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary float-right"></span>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12 pt-0">
+                    <div class="mb-2 w-50 float-right">
+                        <searchbox class="w-50" [id]='"ObjFields_ConfigSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                    </div>
+                </div>
             </div>
             <div class="table-responsive">
                 <perfect-scrollbar [config]="scrollbarConfig">
