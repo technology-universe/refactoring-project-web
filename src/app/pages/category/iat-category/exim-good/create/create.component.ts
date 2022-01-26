@@ -1,5 +1,4 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { ExImGoodService } from '../../../shared/services/exim-good.service';
 import { ExImGoodModel } from '../../../shared/models/exim-good.model';
 import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
@@ -11,6 +10,7 @@ import { TreeNode } from 'primeng/api';
 import { TreeService } from '@app/core/services/tree/tree.service';
 import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
     selector: 'app-create',
@@ -140,15 +140,14 @@ export class CreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as ExImGoodModel;
-        data.code = data.code.trim().replace(/ +/g, ' ');
-        data.name = data.name.trim().replace(/ +/g, ' ');
-        data.unit = data.unit.trim().replace(/ +/g, ' ');
+        data.code = Basic.trimAndRemoveDoubleSpace(data.code);
+        data.name = Basic.trimAndRemoveDoubleSpace(data.name);
+        data.unit = Basic.trimAndRemoveDoubleSpace(data.unit);
 
         data.parentCode = this.parentCode == '' ? null : this.parentCode;
         data.parentId = this.parentId == '' ? null : this.parentId;
 
         if (data.id.toString() === '') {
-            // Tạo mới
             try {
                 const reqObjectData = {
                     "code": data.code,
@@ -163,8 +162,7 @@ export class CreateComponent implements OnInit {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("create-success"));
-
-                        this.routerService.navigate(['/category/industry-and-trade/3'], {});
+                        this.back()
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
@@ -176,14 +174,12 @@ export class CreateComponent implements OnInit {
                 this.toast.error(error.statusText);
             }
         } else {
-            // Cập nhật
             try {
                 this.service.update(data).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("update-success"));
-
-                        this.routerService.navigate(['/category/industry-and-trade/3'], {});
+                        this.back()
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
@@ -197,8 +193,6 @@ export class CreateComponent implements OnInit {
         }
     }
 
-
-    // json => tree
     json2TreeNode(jsonNode: any): TreeNode {
         let newNode: TreeNode = {
             leaf: jsonNode.childCount,
@@ -215,7 +209,6 @@ export class CreateComponent implements OnInit {
         return newNode;
     }
 
-    // tạo TreeTable (PrimeNG)
     loadTreeTable() {
         this.loading = true;
         let listExim = []
@@ -264,12 +257,10 @@ export class CreateComponent implements OnInit {
                             let treeNodeItem = new TreeNodeItem(exim.id, exim.parentId, treeNode);
                             this.treeService.nodeArray.push(treeNodeItem);
                         }
-
                         this.treeService.buildTree();
                         this.treeNodes = this.treeService.treeNodes
                         this.treeService.nodeArray = []
                     }
-
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
