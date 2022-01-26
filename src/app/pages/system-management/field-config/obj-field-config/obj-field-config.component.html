@@ -5,12 +5,14 @@
                 <div class="col-md-6 col-sm-12 pt-0">
                     <div class="title">
                         <span>{{'field_config-field_title' | translate}}</span>
-                        <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary float-right"></span>
                     </div>
                 </div>
                 <div class="col-md-6 col-sm-12 pt-0">
-                    <div class="mb-2 w-50 float-right">
-                        <searchbox class="w-50" [id]='"ObjFields_ConfigSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                    <div class="group-right-items row">
+                        <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary float-right"></span>
+                        <div class="mr-2">
+                            <searchbox class="w-50" [id]='"ObjFields_ConfigSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -23,7 +25,6 @@
                                 <th class="row-w-30-perc">{{'field_config-field_name' | translate}}</th>
                                 <th class="text-center">{{'field_config-field_code' | translate}}</th>
                                 <th class="text-center row-w-100">{{'field_config-field_allow_statistic' | translate}}</th>
-                                <!-- <th class="row-w-120">{{'field_config-field_type' | translate}}</th> -->
                                 <th class="text-center row-w-170">{{'field_config-field_required' | translate}}</th>
                                 <th class="text-center row-w-100">{{'global_action' | translate}}</th>
                             </tr>
@@ -42,7 +43,6 @@
                                 <td class="text-center" *ngIf="attr.allowStatistic === 1"><label class="badge badge-pill badge-bg-success">{{'global_true' | translate}}</label></td>
                                 <td class="text-center" *ngIf="attr.allowStatistic === 0"><label class="badge badge-pill badge-bg-danger">{{'global_false' | translate}}</label></td>
                                 <td *ngIf="attr.allowStatistic !== 0 && attr.allowStatistic !== 1" class="not-found-content text-center"><p class="mb-1">{{'global-not_allow' | translate}}</p></td>
-                                <!-- <td> <p class="mb-1">{{attr.dataType}}</p> </td> -->
                                 <td *ngIf="!attr.required && attr.required != 0" class="not-found-content text-center"><i>{{'global_no-infor' | translate}}</i></td>
                                 <td class="text-center" *ngIf="attr.required === 1 || attr.required === 3"><label class="badge badge-pill badge-bg-danger">{{'global_required' | translate}}</label></td>
                                 <td class="text-center" *ngIf="attr.required === 0 || attr.required === 2"><label class="badge badge-pill badge-bg-success">{{'global_optional' | translate}}</label></td>

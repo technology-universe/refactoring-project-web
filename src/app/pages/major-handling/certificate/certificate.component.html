@@ -20,9 +20,11 @@
                         <form class="app-search mr-2">
                             <searchbox [id]='"PBCertificateSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
+                        <button class="btn btn-info" (click)="toggleFilter()"><i class="mdi mdi-filter-outline"></i> {{"certificate-filter_title" | translate}}</button>
                     </div>
                 </div>
             </div>
+            <filter (onFilter)="submitFilter($event)"></filter>
             <div class="row mt-4">
                 <div class="col-12 pt-0 pb-0">
                     <div class="table-responsive">
