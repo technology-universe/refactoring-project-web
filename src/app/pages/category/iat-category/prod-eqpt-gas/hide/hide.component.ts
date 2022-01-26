@@ -81,7 +81,6 @@ export class HideComponent implements OnInit {
 
     hide() {
         this.listHide = []
-        // chọn checkbox
         if (this.selectedNodes.length > 0) {
             this.selectedNodes.forEach(node => {
                 let reqObjectData = {
@@ -93,11 +92,9 @@ export class HideComponent implements OnInit {
             })
         }
         else { }
-        // 1. Xóa
         this.hideCateSvc.delete(this.hideCateSvc.userId, this.objClass).subscribe(rs => {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
-                // tạo mới
                 this.hideCateSvc.create(this.listHide).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
@@ -106,7 +103,7 @@ export class HideComponent implements OnInit {
                     else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
-                    this.routerService.navigate(['category/industry-and-trade/10'], { queryParams: {} });
+                    this.back()
                 })
             }
             else {

@@ -32,12 +32,12 @@
                         <td *ngIf="item.repeatType === 'PERIODIC'" class="text-center"><label class="badge badge-pill badge-bg-info">{{item.repeatType}}</label></td>
 
                         <!-- Status -->
-                        <td *ngIf="item.syncStatus.name === 'Đã khóa'" class="text-center"><label class="badge badge-pill badge-bg-danger">{{item.syncStatus.name}}</label></td>
-                        <td *ngIf="item.syncStatus.name === 'Đang hoạt động'" class="text-center"><label class="badge badge-pill badge-bg-success">{{item.syncStatus.name}}</label></td>
-                        <td *ngIf="item.syncStatus.name === 'Đã chỉ định thực thi'" class="text-center"><label class="badge badge-pill badge-bg-primary">{{item.syncStatus.name}}</label></td>
-                        <td *ngIf="item.syncStatus.name === 'Đang thực thi'" class="text-center"><label class="badge badge-pill badge-bg-primary">{{item.syncStatus.name}}</label></td>
-                        <td *ngIf="item.syncStatus.name === 'Thực thi thất bại'" class="text-center"><label class="badge badge-pill badge-bg-danger">{{item.syncStatus.name}}</label></td>
-                        <td *ngIf="item.syncStatus.name === 'Đã thực thi thành công'" class="text-center"><label class="badge badge-pill badge-bg-success">{{item.syncStatus.name}}</label></td>
+                        <td *ngIf="item.syncStatus.code === '0'" class="text-center"><label class="badge badge-pill badge-bg-danger">{{item.syncStatus.name}}</label></td>
+                        <td *ngIf="item.syncStatus.code === '1'" class="text-center"><label class="badge badge-pill badge-bg-success">{{item.syncStatus.name}}</label></td>
+                        <td *ngIf="item.syncStatus.code === '2'" class="text-center"><label class="badge badge-pill badge-bg-primary">{{item.syncStatus.name}}</label></td>
+                        <td *ngIf="item.syncStatus.code === '3'" class="text-center"><label class="badge badge-pill badge-bg-primary">{{item.syncStatus.name}}</label></td>
+                        <td *ngIf="item.syncStatus.code === '4'" class="text-center"><label class="badge badge-pill badge-bg-danger">{{item.syncStatus.name}}</label></td>
+                        <td *ngIf="item.syncStatus.code === '5'" class="text-center"><label class="badge badge-pill badge-bg-success">{{item.syncStatus.name}}</label></td>
 
                         <td *ngIf="item.statusUpdAt" class="text-center">{{item.statusUpdAt}}</td>
                         <td *ngIf="!item.statusUpdAt" class="text-center not-found-content">{{'global_no-infor' | translate}}</td>
