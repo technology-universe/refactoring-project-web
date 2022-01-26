@@ -133,24 +133,8 @@ export class CreateComponent implements OnInit {
     this._returnData = $event;
   }
 
-  checkType(value){
-    return typeof value;
-  }
-
-  orderBySeqNumber = (old, nw) => {
-    if( old.value.seqNumber > nw.value.seqNumber){
-      return 1
-    } else {
-      return -1
-    }
-  }
-
   filterNotInputFields() {
     this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreatePage, this.objFields, this._notShowingEditorFields);
-  }
-
-  checkFirstInputKey(key: string){
-    return AutoFormProcess.checkFirstInputKey(key, this._returnData);
   }
   //#endregion
 
