@@ -1,22 +1,17 @@
 <div class="card">
     <div class="card-body">
         <div class="row">
-            <div class="col-md-6 col-12 page-title">
-                <!-- <span>{{"busi-proc-config-procstep" | translate}}</span> -->
-            </div>
-            <div class="col-md-6 col-12">
+            <div class="col-md-6 col-12 page-title pt-0 pb-0"></div>
+            <div class="col-md-6 col-12 pt-0 pb-0">
                 <div class="group-right-items row">
                     <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
-                    <!-- <form class="app-search mr-2">
-                        <searchbox [id]='"searchForProcStepLink"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
-                    </form> -->
                     <button class="btn btn-success" *ngIf="havingSomeActions" (click)="onConfirmSave()"><i class="mdi mdi-content-save"></i> {{"global_save" | translate}}</button>
                     <button class="btn btn-primary" (click)="openCreateLinkModal()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
                 </div>
             </div>
         </div>
         <div class="row mt-4">
-            <div class="col-12">
+            <div class="col-12 pt-0 pb-0">
                 <div class="table-responsive">
                     <table class="table table-hover fixed-width">
                         <thead class="table-light">
