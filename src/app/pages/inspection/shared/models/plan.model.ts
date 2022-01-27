@@ -28,6 +28,7 @@ export class InspectionPlanModel {
     "email": string;
     "createdAt": string;
     "updatedAt": string;
+    name?: string;
   }
 
   export class SelectionYearModel {
