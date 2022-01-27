@@ -117,6 +117,12 @@ export class CreateComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.listPlans = result.data;
+        for (let plan of this.listPlans) {
+          let type = (plan.type && plan.type.name) ? plan.type.name : this.translate.instant("inspection-team-type_name");
+          let fields = (plan.fields && plan.fields.name) ? plan.fields.name : this.translate.instant("inspection-team-fields_name");
+          let period = plan.period ? plan.period : "";
+          plan.name = this.translate.instant("inspection-team-name").replace("{Type}", type).replace("{Fields}", fields).replace("{Period}", period);
+        }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
