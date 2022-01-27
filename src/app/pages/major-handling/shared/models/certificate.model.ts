@@ -33,3 +33,10 @@ export class BPCertModel {
   district: DistrictModel;
   ward: WardModel;
 }
+
+export class FilterCertificateModel {
+  certType: string;
+  actType: string;
+  active: string;
+  status: string;
+}

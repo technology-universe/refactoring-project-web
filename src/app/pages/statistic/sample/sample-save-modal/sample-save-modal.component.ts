@@ -5,7 +5,7 @@ import { ModalDismissReasons, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-boo
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
-
+import { saveAs } from 'file-saver';
 
 @Component({
   selector: 'sample-save-modal',

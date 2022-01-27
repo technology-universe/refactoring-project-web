@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
@@ -11,6 +11,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { MainService } from '@core/services/main/main.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
 import { Basic } from '@app/core/lib/basic';
+import { FilterComponent } from './filter/filter.component';
+import { FilterCertificateModel } from '../shared/models/certificate.model';
 
 @Component({
   selector: 'app-certificate',
@@ -34,6 +36,14 @@ export class CertificateComponent implements OnInit {
   sort: string = "desc";
   sortBy: string = "createdAt";
 
+  @ViewChild(FilterComponent) _filterComp: FilterComponent;
+  isShowFilter: boolean = false;
+  filterData: FilterCertificateModel = {
+    status: "",
+    actType: "",
+    certType: "",
+    active: ""
+  };
 
   constructor(public authService: AuthService, public toast: ToastrService, private certService: CertificateService, public translate: TranslateService,
     private routerService: Router, public activatedRoute: ActivatedRoute, public basicService: BasicService, private mainService: MainService) { 
@@ -42,17 +52,20 @@ export class CertificateComponent implements OnInit {
         this.searchKey = data.searchKey ? data.searchKey : "";
         this.sort = data.sort ? data.sort : "desc";
         this.sortBy = data.sortBy ? data.sortBy : "createdAt";
+        this.filterData.actType = data.actType ? data.actType : "";
+        this.filterData.certType = data.certType ? data.certType : "";
+        this.filterData.status = data.status ? data.status : "";
       })
     }
 
   ngOnInit(): void {
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData);
     this.loadObjFields();
   }
 
-  loadData(page: number, sort: string, sortBy:string, searchKey: string) {
+  loadData(page: number, sort: string, sortBy:string, searchKey: string, filter: FilterCertificateModel) {
     this.isShowLoading = true;
-    this.certService.getListPagingPBCert(page, sort, sortBy, searchKey).subscribe(rs => {
+    this.certService.getListPagingPBCert(page, sort, sortBy, searchKey, filter).subscribe(rs => {
       this.isShowLoading = false;
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -83,19 +96,28 @@ export class CertificateComponent implements OnInit {
     }, {
       key: "searchKey",
       value: this.searchKey
+    }, {
+      key: "certType",
+      value: this.filterData.certType
+    }, {
+      key: "actType",
+      value: this.filterData.actType
+    }, {
+      key: "status",
+      value: this.filterData.status
     }] as ChangeURLModel[];
     this.basicService.replaceUrlParams(currentUrl, data);
   }
 
   changePage($event) {
     this.page = $event as number;
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData);
   }
 
   search($event) {
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData);
   }
 
   loadObjFields() {
@@ -129,5 +151,17 @@ export class CertificateComponent implements OnInit {
 
   detail(data: BPCertModel){
     this.routerService.navigate([`major-handling/certificate/detail`, data.id], {queryParams: {}});
+  }
+
+  submitFilter($event){
+    this.filterData = $event;
+    this.page = 1;
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData);
+  }
+
+  toggleFilter(){
+    this.isShowFilter = !this.isShowFilter;
+    if (this.isShowFilter) this._filterComp.show(this.filterData);
+    else this._filterComp.hide();
   }
 }

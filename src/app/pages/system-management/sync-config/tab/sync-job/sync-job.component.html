@@ -1,16 +1,9 @@
-<div class="card">
-    <div class="card-body">
+<div class="card full-height-tabs">
+    <div class="card-body" style="padding: 0 !important;">
         <div class="row">
-            <div class="col-12">
+            <div class="col-12 pt-0 pb-0">
                 <div class="group-right-items row">
-                    <form class="app-search mr-2">
-                        <div class="position-relative">
-                            <searchbox [id]='"searchSyncJobId"' [value]="searchKey" (onSearch)="search($event)">
-                            </searchbox>
-                        </div>
-                    </form>
-                    <!-- <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i>
-                        {{"global_create" | translate}}</button> -->
+                    <searchbox [id]='"searchSyncJobId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>  
                 </div>
             </div>
         </div><br>
@@ -32,10 +25,6 @@
                         <td class="text-center">
                             <button class="btn btn-action" title="{{'global_detail' | translate}}"
                                 (click)="detail(item.id)"><span class="mdi mdi-eye text-success"></span></button>
-                            <!-- <button class="btn btn-action" title="{{'global_edit' | translate}}"
-                                (click)="update(item.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                            <button class="btn btn-action" title="{{'global_delete' | translate}}"
-                                (click)="delete(item.id)"><span class="mdi mdi-delete text-danger"></span></button> -->
                             <button class="btn btn-action" title="{{'sync-config-task-create' | translate}}"
                                 (click)="taskCreate(item.id)"><span class="mdi mdi-plus text-info"></span></button>
                         </td>

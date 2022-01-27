@@ -14,7 +14,7 @@
     <div class="card full-height">
         <div class="card-body">
             <div class="row">
-                <div class="col-12">
+                <div class="col-12 pt-0 pb-0">
                     <div class="group-right-items row">
                         <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
                         <form class="app-search mr-2">
@@ -25,12 +25,12 @@
                 </div>
             </div>
             <div class="row mt-4">
-                <div class="col-12">
+                <div class="col-12 pt-0 pb-0">
                     <div class="table-responsive">
                         <perfect-scrollbar [config]="scrollbarConfig">
                             <table class="table table-bordered fixed-width">
                                 <thead style="border-bottom: 1px #ccc solid;">
-                                    <tr >
+                                    <tr style="background-color: #fafafa;">
                                         <th class="text-left middle-vertical" style="width: 50px">{{"global_order_num-min" | translate}}</th>                            
                                         <th class="text-left middle-vertical" style="width: 20%">{{renderTableNameByCode('Name')}}</th>                            
                                         <th class="text-center middle-vertical" style="width: 200px">{{renderTableNameByCode('Decision')}}</th>
