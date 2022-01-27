@@ -1,9 +1,5 @@
 <div class="content-wrapper">
     <div class="page-header">
-        <!-- <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-calendar-remove mdi-18px"></i></span> 
-            {{'schedule-day_off_title' | translate}}
-        </h3> -->
         <h3 class="page-title text-uppercase">
             <button class="btn btn-exit" title="{{'global_back' | translate}}" routerLink="/system-management/schedule"><i class="mdi mdi-keyboard-backspace"></i></button>
        </h3>
@@ -18,10 +14,10 @@
     <div class="card full-height">
         <div class="card-body">
             <div class="row">
-                <div class="col-md-6 col-12 title">
+                <div class="col-md-6 col-12 pt-0 pb-0 title">
                     <span>{{"schedule-day_off_list" | translate}}</span>
                 </div>
-                <div class="col-md-6 col-12">
+                <div class="col-md-6 col-12 pt-0 pb-0">
                     <div class="group-right-items row">
                         <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary"></span>
                         <form class="app-search mr-2">
@@ -32,12 +28,12 @@
                 </div>
             </div>
             <div class="row mt-4">
-                <div class="col-12">
+                <div class="col-12 pt-0 pb-0">
                     <div class="table-responsive">
                         <table class="table table-hover fixed-width">
                             <thead class="table-light">
                                 <tr >
-                                    <th class="row-w-60 text-center">#</th>                            
+                                    <th class="row-w-60 text-center">{{'global_order_num-min' | translate}}</th>                            
                                     <th>{{'schedule-day_off_name' | translate}}</th>
                                     <th class="row-w-150 text-center">{{'schedule-day_off_start' | translate}}</th>
                                     <th class="row-w-150 text-center">{{'schedule-day_off_stop' | translate}}</th>

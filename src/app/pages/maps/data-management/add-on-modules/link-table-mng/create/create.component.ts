@@ -164,18 +164,6 @@ export class CreateComponent implements OnInit {
   }
 
   //#region Auto Form
-  checkType(value){
-    return typeof value;
-  }
-
-  orderBySeqNumber = (old, nw) => {
-    if( old.value.seqNumber > nw.value.seqNumber){
-      return 1
-    } else {
-      return -1
-    }
-  }
-
   filterNotInputFields() {
     this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreateModal, this.childFields, this.notShowingFields);
   }

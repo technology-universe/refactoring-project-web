@@ -118,8 +118,7 @@ export class CreateComponent implements OnInit {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("create-success"));
-
-                        this.routerService.navigate(['/category/industry-and-trade/18'], {});
+                        this.back()
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
@@ -137,8 +136,7 @@ export class CreateComponent implements OnInit {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("update-success"));
-
-                        this.routerService.navigate(['/category/industry-and-trade/18'], {});
+                        this.back()
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }

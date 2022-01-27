@@ -5,14 +5,17 @@ import { ReusedModule } from '@reused/reused.module';
 import { CertificateRoutingModule } from './certificate-routing.module';
 import { CertificateComponent } from './certificate.component';
 import { DetailComponent } from './detail/detail.component';
+import { FilterComponent } from './filter/filter.component';
+import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 
 @NgModule({
-  declarations: [CertificateComponent, DetailComponent],
+  declarations: [CertificateComponent, DetailComponent, FilterComponent],
   imports: [
     CommonModule,
     CertificateRoutingModule,
     SharedModule,
-    ReusedModule
+    ReusedModule,
+    AutoFormModule
   ]
 })
 export class CertificateModule { }

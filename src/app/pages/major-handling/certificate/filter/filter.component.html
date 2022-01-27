@@ -1,0 +1,87 @@
+<div class="bg-white" *ngIf="!isHidden" @slideRight>
+    <div class="row">
+        <!-- <div class="col-6 pr-3">
+            <div class="row pt-0 pb-0">
+                <div class="col-3 my-auto">
+                    <label class="title-label">{{'extended-management-ent_dpi_filter-group_lv_1' | translate}}</label>
+                </div>
+                <div class="col-9 pl-2">
+                    <searchable-selectbox #selectboxForLevel1EC [selectedData]="selectedGroupLv1" [data]="ecLevel1Data" [title]="'extended-management-ent_dpi_filter-group-placeholder'" (onSelect)="onSelectLevel1EC($event)"></searchable-selectbox>
+                </div>
+            </div>
+        
+            <div class="row pt-0 pb-0">
+                <div class="col-3 my-auto">
+                    <label class="title-label">{{'extended-management-ent_dpi_filter-group_lv_2' | translate}}</label>
+                </div>
+                <div class="col-9 pl-2">
+                    <searchable-selectbox #selectboxForLevel2EC [selectedData]="selectedGroupLv2" [data]="ecLevel2Data" [title]="'extended-management-ent_dpi_filter-group-placeholder'" (onSelect)="onSelectLevel2EC($event)"></searchable-selectbox>
+                </div>
+            </div>
+        
+            <div class="row pt-0 pb-0">
+                <div class="col-3 my-auto">
+                    <label class="title-label">{{'extended-management-ent_dpi_filter-main_sector' | translate}}</label>
+                </div>
+                <div class="col-9 pl-2">
+                    <searchable-selectbox #selectboxForMainSector [selectedData]="selectedMainSector" [data]="mainSectors" [title]="'extended-management-ent_dpi_filter-main_sector-placeholder'" (onSelect)="onSelectMainSector($event)"></searchable-selectbox>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 pr-3">
+            <div class="row pt-0 pb-0">
+                <div class="col-3 my-auto">
+                    <label class="title-label">{{'extended-management-ent_dpi_filter-charter_capital-min' | translate}}</label>
+                </div>
+                <div class="col-9 pl-2">
+                    <input type="number" class="form-control p-1 pl-3" [(ngModel)]="selectedMinCC" placeholder="{{'extended-management-ent_dpi_filter-charter_capital-unit' | translate}}">
+                </div>
+            </div>
+        
+            <div class="row pt-0 pb-0">
+                <div class="col-3 my-auto">
+                    <label class="title-label">{{'extended-management-ent_dpi_filter-charter_capital-max' | translate}}</label>
+                </div>
+                <div class="col-9 pl-2">
+                    <input type="number" class="form-control p-1 pl-3" [(ngModel)]="selectedMaxCC" placeholder="{{'extended-management-ent_dpi_filter-charter_capital-unit' | translate}}">
+                </div>
+            </div>
+
+            <div class="row pt-0 pb-0">
+                <div class="col-3 my-auto">
+                    <label class="title-label">{{'extended-management-ent_dpi_filter-nationality' | translate}}</label>
+                </div>
+                <div class="col-9 pl-2">
+                    <searchable-selectbox #selectboxForNationality [selectedData]="selectedNationality" [data]="nationalityData" [title]="'extended-management-ent_dpi_filter-nationality-placeholder'" (onSelect)="onSelectNationality($event)"></searchable-selectbox>
+                </div>
+            </div>
+        
+            <div class="row pt-0 pb-0">
+                <div class="col-3 my-auto">
+                    <label class="title-label">{{'extended-management-ent_dpi_filter-type' | translate}}</label>
+                </div>
+                <div class="col-9 pl-2">
+                    <searchable-selectbox #selectboxForType [selectedData]="selectedType" [data]="typeData" [title]="'extended-management-ent_dpi_filter-type-placeholder'" (onSelect)="onSelectType($event)"></searchable-selectbox>
+                </div>
+            </div>
+        </div> -->
+        
+            <ng-container *ngFor="let item of filterObjFields">
+                <div class="col-6 pr-3 pt-0 pb-0">
+                    <div class="row pt-0 pb-0">
+                        <div class="col-4 my-auto">
+                            <label class="title-label">{{item.name}}</label>
+                        </div>
+                        <div class="col-8 pl-2">
+                            <auto-form-single-choice [apiUrl]="item.apiURL" [formData]="null" [parentCmbUI]="''" [currentValue]="item.value" (onSelect)="item.value = $event; onSelect(item);"></auto-form-single-choice>
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+      
+    </div>
+    <div class="text-center w-100">
+        <button type="button" *ngIf="checkShowingResetBtn()" class="btn btn-light mr-2 p-2" (click)="reset()"><i class="mdi mdi-refresh"></i> {{'global_reset' | translate}}</button>
+        <button type="button" class="btn btn-success mr-2 p-2" (click)="clickLink()"><i class="mdi mdi-filter-outline"></i> {{'certificate-filter_title' | translate}}</button>
+    </div>
+</div>

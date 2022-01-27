@@ -15,7 +15,6 @@ import { ObjClassModel } from '@app/shared/models/main.model';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
-import { FilterModalComponent } from './filter-modal/filter-modal.component';
 import { BPService } from '@app/pages/system-management/business-process-config/shared/services/bp.service';
 import { AdmstrProcedSectorModel } from '@app/pages/system-management/business-process-config/shared/models/bp.model';
 
@@ -43,8 +42,6 @@ export class PlanComponent implements OnInit {
   sort: string = "desc";
   sortBy: string = "start";
 
-  filterData: FilterPlanModel = new FilterPlanModel;
-  @ViewChild(FilterModalComponent) _filterModal: FilterModalComponent;
   //delete modal
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
   title: string;
@@ -229,16 +226,6 @@ export class PlanComponent implements OnInit {
   }
 
   //#region Filter
-  openFilterModal() {
-    this._filterModal.open(this.filterData);
-  }
-
-  submitFilter($event: FilterPlanModel){
-    this.filterData = $event;
-    this._filterModal.close();
-    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.selectedYear, this.selectedField.value);
-  }
-
   loadFields(){
     this.bpService.listAdmstrProcedSectors("").subscribe(rs => {
       let result = rs as ApiReturnModel;

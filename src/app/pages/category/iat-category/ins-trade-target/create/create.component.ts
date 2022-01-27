@@ -12,6 +12,7 @@ import { TreeNode } from 'primeng/api';
 import { TreeService } from '@app/core/services/tree/tree.service';
 import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
     selector: 'app-create',
@@ -128,8 +129,8 @@ export class CreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as InsTradeTargetModel;
-        data.code = data.code.trim().replace(/ +/g, ' ');
-        data.name = data.name.trim().replace(/ +/g, ' ');
+        data.code = Basic.trimAndRemoveDoubleSpace(data.code);
+        data.name = Basic.trimAndRemoveDoubleSpace(data.name);
 
         data.parentCode = this.parentCode == '' ? null : this.parentCode;
         data.parentId = this.parentId == '' ? null : this.parentId;
@@ -148,8 +149,7 @@ export class CreateComponent implements OnInit {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("create-success"));
-
-                        this.routerService.navigate(['/category/industry-and-trade/6'], {});
+                        this.back()
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
@@ -167,8 +167,7 @@ export class CreateComponent implements OnInit {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("update-success"));
-
-                        this.routerService.navigate(['/category/industry-and-trade/6'], {});
+                        this.back()
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
@@ -181,7 +180,6 @@ export class CreateComponent implements OnInit {
             }
         }
     }
-
 
     // json => tree
     json2TreeNode(jsonNode: any): TreeNode {

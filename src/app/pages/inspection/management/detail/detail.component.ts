@@ -46,8 +46,6 @@ export class DetailComponent implements OnInit, OnDestroy {
       this.getDetail(this.enterpriseCode);
       this.getEnterprisesByCode(this.enterpriseCode);
       this.loadObjClassData();
-      // this.getExtendLayerByCode(this.layerCode, this.layerSubCode, this.enterpriseCode);
-      // this.getListData(this.layerCode, this.layerSubCode, "", this.enterpriseCode);
     })
   }
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
@@ -219,7 +217,7 @@ export class DetailComponent implements OnInit, OnDestroy {
   //#endregion
   //#region Function Data
   getEnterprisesByCode(code: string) {
-    this.extMgntService.getBaseEntByCode(code).subscribe(rs => {
+    this.extMgntService.getBaseEntByBusinessCode(code).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.enterpriseInfo = result.data;
