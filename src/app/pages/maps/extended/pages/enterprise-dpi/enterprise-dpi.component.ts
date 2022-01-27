@@ -244,6 +244,7 @@ export class EnterpriseDpiComponent implements OnInit {
 
   submitFilter($event){
     this.filterData = $event as FilterEntDPIModel;
+    this.page = 1;
     this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.filterData);
   }
 

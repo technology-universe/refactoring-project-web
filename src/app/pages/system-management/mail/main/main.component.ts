@@ -5,7 +5,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { MailService } from '../../shared/services/mail.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
-import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
+import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@shared/models/global.model';
 import { MailModel } from '../../shared/models/mail.model';
 import { BasicService } from '@core/services/basic/basic.service';
 import { AuthService } from '@app/core/services/auth/auth.service';
@@ -17,7 +17,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 })
 export class MainComponent implements OnInit {
   listMails: MailModel[] = [];
-  allMails: MailModel[] = [];
+  totalMails: number = 0;
   //pagination
   page: number = 1;
   pageSize: number = 10;
@@ -32,6 +32,9 @@ export class MainComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
+
+  isShowLoading: boolean = false;
+
   constructor(public authService: AuthService, private mailService: MailService, private router: Router, private routerService: Router, public activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { 
       this.activatedRoute.queryParams.subscribe(data => {
@@ -64,19 +67,6 @@ export class MainComponent implements OnInit {
     this.basicService.replaceUrlParams(currentUrl, data);
   }
 
-  getListMails(searchKey){
-    this.mailService.getListMails(searchKey).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.allMails = result.data;
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
-  }
-
   changePage($event) {
     this.page = $event as number;
     this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
@@ -89,16 +79,20 @@ export class MainComponent implements OnInit {
   }
 
   loadData(page: number, sort: string, sortBy:string, searchKey: string){
+    this.isShowLoading = true;
     this.mailService.getListPagingMails(page, sort, sortBy, searchKey).subscribe(rs => {
+      this.isShowLoading = false;
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
+        let data = result.data as ListPagingModel;
+        if (data.content) this.listMails = data.content as MailModel[];
+        this.totalMails = data.totalElements;
         this.changeUrl();
-        this.getListMails(searchKey);
-        if (result.data.content) this.listMails = result.data.content as MailModel[];
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
     }, error => {
+      this.isShowLoading = false;
       this.toast.error(error.message);
     })
   }

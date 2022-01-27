@@ -46,7 +46,6 @@ export class HideComponent implements OnInit {
 
     }
 
-    // json => tree
     json2TreeNode(jsonNode: any): TreeNode {
         let newNode: TreeNode = {
             leaf: jsonNode.childCount,
@@ -62,7 +61,6 @@ export class HideComponent implements OnInit {
         return newNode;
     }
 
-    // tạo TreeTable (PrimeNG)
     loadTreeTable() {
         this.loading = true;
         this.exImGoods = []
@@ -124,10 +122,8 @@ export class HideComponent implements OnInit {
         this.routerService.navigate(['category/industry-and-trade/3'], { queryParams: {} });
     }
 
-    // Button "Ẩn"
     hide() {
         this.listHide = []
-        // chọn checkbox
         if (this.selectedNodes.length > 0) {
             this.selectedNodes.forEach(node => {
                 let reqObjectData = {
@@ -140,11 +136,9 @@ export class HideComponent implements OnInit {
         }
         else { }
 
-        // 1. Xóa
         this.hideCateSvc.delete(this.hideCateSvc.userId, this.objClass).subscribe(rs => {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
-                // tạo mới
                 this.hideCateSvc.create(this.listHide).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
@@ -153,7 +147,7 @@ export class HideComponent implements OnInit {
                     else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
-                    this.routerService.navigate(['category/industry-and-trade/3'], { queryParams: {} });
+                    this.back()
                 })
             }
             else {

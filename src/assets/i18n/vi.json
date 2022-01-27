@@ -535,6 +535,7 @@
 
     "certificate-detail_title": "Thông tin chi tiết Dữ liệu cấp phép",
     "certificate-detail_ent_title": "Doanh nghiệp được cấp Giấy chứng nhận/Giấy phép",
+    "certificate-filter_title": "Tra cứu GCN/GP",
 
     "process-management-title": "Quản lý quy trình",
     "process-management-name": "Tên quy trình",
@@ -1460,8 +1461,8 @@
     "category-exim-good-code": "Mã hàng hóa",
     "category-exim-good-parent": "Hàng hóa xuất nhập khẩu cha",
     "category-exim-good-parent-select": "--- Chọn hàng hóa xuất nhập khẩu cha ---",
-    "category-exim-good-parentcode": "Mã hàng hóa xuất nhập khẩu cha",
     "category-exim-good-type": "Loại",
+    "category-exim-good-type-select": "--- Chọn loại ---",
     "category-exim-good-unit": "Đơn vị tính",
     "category-exim-good-create": "Tạo mới hàng hóa xuất nhập khẩu",
     "category-exim-good-update": "Cập nhật hàng hóa xuất nhập khẩu",

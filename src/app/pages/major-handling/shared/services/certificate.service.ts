@@ -3,6 +3,7 @@ import { environment } from '@env/environment';
 import { HttpClient } from '@angular/common/http';
 import { ConstantReport } from '@app/core/constant/api-report/Constant';
 import { CertificateConstant } from '@app/core/constant/api-main/certificate.const';
+import { FilterCertificateModel } from '../models/certificate.model';
 
 @Injectable({
   providedIn: 'root'
@@ -49,12 +50,16 @@ export class CertificateService {
     return this.http.get(url);
   }
 
-  getListPagingPBCert(page: number, sort: string, sortBy:string, searchKey: string){
+  getListPagingPBCert(page: number, sort: string, sortBy:string, searchKey: string, filter: FilterCertificateModel){
     const url = this.mainApiUrl.concat(CertificateConstant.LIST_PAGING_CERTIFICATE)
                                   .replace("{page}", "" + page)
                                   .replace("{sort}", sort)
                                   .replace("{sortBy}", sortBy)
-                                  .replace("{searchKey}", searchKey);
+                                  .replace("{searchKey}", searchKey)
+                                  .replace("{certTypeCode}", filter.certType ? filter.certType : "")
+                                  .replace("{statuses}", filter.status ? filter.status : "")
+                                  .replace("{actTypeCodes}", filter.actType ? filter.actType : "");
+
     return this.http.get(url);
   }
 

@@ -107,7 +107,7 @@ export class HideComponent implements OnInit {
                     else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
-                    this.routerService.navigate(['category/industry-and-trade/18'], { queryParams: {} });
+                    this.back()
                 })
             }
             else {

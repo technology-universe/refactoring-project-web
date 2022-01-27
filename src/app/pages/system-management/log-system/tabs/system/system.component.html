@@ -1,17 +1,17 @@
 <div class="card full-height-tabs">
     <div class="card-body">
         <div class="row">
-            <div class="col-12">
+            <div class="col-12 pt-0 pb-0">
                 <div class="group-right-items row">
                     <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
                     <form class="app-search mr-2">
-                        <searchbox [id]='"logDbSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                        <searchbox [id]='"logSystemSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </form>
                     <button class="btn btn-info" (click)="openFilterAdv()"><i class="mdi mdi-filter-outline"></i> {{"global_filter" | translate}}</button>
                 </div>
             </div>
         </div>
-        <div class="table-responsive">
+        <div class="table-responsive pt-3">
             <table class="table table-hover">
                 <thead class="table-light">
                     <tr >
