@@ -11,7 +11,7 @@ import { DataOld } from '../share/modal/model';
 import { ServiceDigitizedRecordsService } from '../share/service/service-digitized-records.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
-
+import { saveAs } from 'file-saver';
 @Component({
   selector: 'app-detail-records',
   templateUrl: './detail-records.component.html',
@@ -212,6 +212,8 @@ export class DetailRecordsComponent implements OnInit {
             _dataDetail[b[0].name] = this.allDataTable[i][key];
           }
           _dataDetail['fileURL'] = this.allDataTable[i].fileURL;
+          _dataDetail['fileName'] = this.allDataTable[i].fileName;
+
         }
         this.listData.push(_dataDetail);
       }
@@ -288,5 +290,9 @@ export class DetailRecordsComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+  download(row){
+    // console.log(row.fileURL, row.fileName)
+    saveAs(row.fileURL, row.fileName);
   }
 }

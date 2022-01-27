@@ -6,7 +6,7 @@ import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@app/shared/mod
 import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
-import { AdmstrDocModel, statisticPBDoc } from '@app/pages/major-handling/shared/models/document.model';
+import { AdmstrDocModel } from '@app/pages/major-handling/shared/models/document.model';
 import { DocumentService } from '../shared/services/document.service';
 import { TranslateService } from '@ngx-translate/core';
 import { animate, style, transition, trigger } from '@angular/animations';
@@ -196,8 +196,6 @@ export class DocumentManagementComponent implements OnInit {
           }
           if (b.length > 0) {
             _dataDetail[b[0].name] = this._listDocs[i][key];
-
-
           }
         }
         this.newData.push(_dataDetail);
