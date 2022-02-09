@@ -72,8 +72,8 @@ export class DetailDocumentComponent implements OnInit {
     this.checkUrl();
     this.getDocumentID(this.selectedDocumentId);
     this.getListButton();
-    this.documentService.refesDocumentDetailObservable.subscribe(res=>{
-      if (res == true){
+    this.documentService.refesDocumentDetailObservable.subscribe(res => {
+      if (res == true) {
         this.getDocumentID(this.selectedDocumentId);
       }
     })
@@ -84,7 +84,7 @@ export class DetailDocumentComponent implements OnInit {
     if (json) {
       let userDetail = JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
 
-      this.moverName = userDetail.lastName + ' ' + userDetail.firstName  ;
+      this.moverName = userDetail.lastName + ' ' + userDetail.firstName;
 
     } else {
     }
@@ -148,7 +148,7 @@ export class DetailDocumentComponent implements OnInit {
     let arrData = url.toString();
     let arr = arrData.split('/');
     let urlNew = `/${arr[1]}/${arr[2]}`
-    this.routerService.navigate([urlNew],{});
+    this.routerService.navigate([urlNew], {});
   }
   getDocumentID(id) {
     try {
@@ -207,7 +207,7 @@ export class DetailDocumentComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           if (result?.data[0]?.assignee?.firstName) {
-            this.assignee = result?.data[0]?.assignee?.lastName + ' ' + result?.data[0]?.assignee?.firstName  ;
+            this.assignee = result?.data[0]?.assignee?.lastName + ' ' + result?.data[0]?.assignee?.firstName;
           }
           if (result.data[0]?.nextProcStepLinks) {
             this.buttonRender = result.data[0]?.nextProcStepLinks;
@@ -225,7 +225,10 @@ export class DetailDocumentComponent implements OnInit {
   }
   getStyle(data) {
     for (let item of data) {
-      item.styleUI = JSON.parse(item.styleUI);
+      if (item.styleUI) {
+        item.styleUI = JSON.parse(item.styleUI);
+
+      }
     }
   }
 

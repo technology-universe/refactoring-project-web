@@ -357,7 +357,7 @@ export class SidebarComponent implements OnInit {
         child: []
       },
       {
-        name: "Doanh nghiệp nhập liệu",
+        name: "Báo cáo doanh nghiệp",
         routerLink: "/subtable",
         icon: "mdi mdi-table-edit",
         isExpand: false,

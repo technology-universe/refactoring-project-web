@@ -130,7 +130,6 @@ export class InfoSubmittedComponent implements OnInit {
     window.open(blobURL);
   }
   async downLoad(row:fileAttach) {
-    
     let res = <HttpResponse<Blob>>await this.documentService.downloadAttachmentByID(row.id).toPromise();
     saveAs(res.body, row.fileName);
   }

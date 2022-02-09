@@ -24,8 +24,6 @@ export class GraphDocComponent implements OnInit {
 
       for (let i = 0; i < linkInput.length; i++) {
         let color = '';
-        let a = linkInput[i].styleUI;
-        var b = JSON.parse(a)
       
         let links = {
           source: linkInput[i].source.id,
