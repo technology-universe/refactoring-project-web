@@ -12,6 +12,7 @@ import { ServiceDigitizedRecordsService } from '../share/service/service-digitiz
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { saveAs } from 'file-saver';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 @Component({
   selector: 'app-detail-records',
   templateUrl: './detail-records.component.html',
@@ -52,7 +53,8 @@ export class DetailRecordsComponent implements OnInit {
     public routerService: Router,
     public router: ActivatedRoute,
     public activatedRoute: ActivatedRoute,
-    public BasicService: BasicService
+    public BasicService: BasicService,
+    private http: HttpClient
 
   ) {
 
@@ -104,7 +106,7 @@ export class DetailRecordsComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
-          const valueToRemove = [ "objectId", "status", "id"];
+          const valueToRemove = ["objectId", "status", "id"];
           for (let a = 0; a < valueToRemove.length; a++) {
             this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
           }
@@ -147,7 +149,7 @@ export class DetailRecordsComponent implements OnInit {
     }
   }
   search($event) {
-    
+
     this.page = 1;
     this.searchKey = encodeURIComponent($event)
     this.loadData();
@@ -186,7 +188,7 @@ export class DetailRecordsComponent implements OnInit {
 
   getData() {
     this.objectData = [];
-    this.listData=[];
+    this.listData = [];
     if (this.allDataTable.length > 0) {
       let type = this.allDataTable[0]?.admstrProcedSector?.code;
       const dateFormat = ["updatedAt", "createdAt", "issuedDate", "expiredDate"];
@@ -220,18 +222,18 @@ export class DetailRecordsComponent implements OnInit {
     }
   }
   checkField(code) {
-    let removeField=[];
+    let removeField = [];
 
     this.layerFields.forEach(item => {
       if (item.parentCondition) {
-        let a  = JSON.parse(item?.parentCondition);
-        if(!a.includes(code)){
+        let a = JSON.parse(item?.parentCondition);
+        if (!a.includes(code)) {
           removeField.push(item.code)
         }
       }
     });
-    for(let i=0;i<removeField.length;i++){
-      this.layerFields=this.layerFields.filter(item => item.code.toLowerCase() !== removeField[i].toLowerCase())
+    for (let i = 0; i < removeField.length; i++) {
+      this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== removeField[i].toLowerCase())
     }
   }
   FormatDateToDDMMYYY(date) {
@@ -239,11 +241,11 @@ export class DetailRecordsComponent implements OnInit {
 
     if (date) {
       let spliTime = date.split(" ");
-      let arr=[];
-      if(date.includes('-')){
+      let arr = [];
+      if (date.includes('-')) {
         arr = spliTime[0].split("-");
       }
-      if(date.includes('/')){
+      if (date.includes('/')) {
         return spliTime
       }
       if (spliTime[1]) {
@@ -258,9 +260,9 @@ export class DetailRecordsComponent implements OnInit {
   back() {
     this.BasicService.backToPreviousPage('/digitized-records');
   }
-  viewFile(row) {
-    this.modal.open(row);
-  }
+  // viewFile(row) {
+  //   this.modal.open(row);
+  // }
   edit(row) {
     this.routerService.navigate(['/digitized-records/edit', row.id])
   }
@@ -291,8 +293,19 @@ export class DetailRecordsComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  download(row){
+  download(row) {
     // console.log(row.fileURL, row.fileName)
     saveAs(row.fileURL, row.fileName);
   }
+  async viewFile(row) {
+    await this.http.get(row.fileURL, {
+      responseType: 'blob',
+    }).subscribe(response => {
+      const file = new Blob([response], { type: 'application/pdf' });
+      const fileURL = URL.createObjectURL(file);
+
+      window.open(fileURL, '_blank');
+    })
+  }
 }
+

@@ -101,4 +101,10 @@ export class ServiceDigitizedRecordsService {
       .replace("{layer_subCode}", layerSubCode);
     return this.http.get(url);
   }
+  downloadAttachmentByID(id: string){
+    const url = `${this.mainApiUrl}${BusiProcConstant.DOWNLOAD_ATTACHMENT_BY_ID}`
+      .replace("{id}", id);
+      
+    return this.http.get(url, {observe: 'response', responseType: 'blob'});
+  }
 }
