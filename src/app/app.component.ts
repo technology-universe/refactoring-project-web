@@ -5,6 +5,7 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { PubSubService } from './core/services/pub-sub/pub-sub.service';
 import { CacheAll } from '@core/lib/cache';
 import { TTL, CacheConst } from '@app/core/constant/AnyConstant';
+import { SystemRoutingEnum } from '@shared/enums/routing.enum';
 
 @Component({
   selector: 'app-root',
@@ -31,19 +32,18 @@ export class AppComponent implements OnInit{
     this.router.events.subscribe((event) => {
       if(event instanceof NavigationEnd){
         if(
-          (!event['url'].includes('/user')) &&
-          (!event['url'].includes('/data-management')) &&
-          (!event['url'].includes('/system-management')) &&
-          (!event['url'].includes('/category')) &&
-          (!event['url'].includes('/major-handling')) &&
-          (!event['url'].includes('/zoning-management')) &&
-          (!event['url'].includes('/indicators')) &&
-          (!event['url'].includes('/statistic')) &&
-          (!event['url'].includes('/business-report')) &&
-          (!event['url'].includes('/data-sharing')) &&
-          (!event['url'].includes('/inspection')) &&
-          (!event['url'].includes('/digitized-records'))&&
-          (!event['url'].includes('/subtable'))
+          (!event['url'].includes(`/${SystemRoutingEnum.USER_PROFILE}`)) &&
+          (!event['url'].includes(`/${SystemRoutingEnum.DATA_MANAGEMENT}`)) &&
+          (!event['url'].includes(`/${SystemRoutingEnum.SYSTEM_MANAGEMENT}`)) &&
+          (!event['url'].includes(`/${SystemRoutingEnum.CATEGORY}`)) &&
+          (!event['url'].includes(`/${SystemRoutingEnum.BUSINESS_PROCESS}`)) &&
+          (!event['url'].includes(`/${SystemRoutingEnum.ZONING_MANAGEMENT}`)) &&
+          (!event['url'].includes(`/${SystemRoutingEnum.INDICATOR}`)) &&
+          (!event['url'].includes(`/${SystemRoutingEnum.STATISTIC}`)) &&
+          (!event['url'].includes(`/${SystemRoutingEnum.DATA_SHARING}`)) &&
+          (!event['url'].includes(`/${SystemRoutingEnum.INSPECTION}`)) &&
+          (!event['url'].includes(`/${SystemRoutingEnum.DIGITIZED_RECORD}`))&&
+          (!event['url'].includes(`/${SystemRoutingEnum.BUSINESS_REPORT}`))
 
         )
         {
@@ -54,7 +54,7 @@ export class AppComponent implements OnInit{
           document.querySelector('.page-body-wrapper').classList.add('full-page-wrapper');
           document.querySelector('.main-content').classList.remove('auth', 'auth-img-bg', );
           document.querySelector('.main-content').classList.remove('auth', 'lock-full-bg');
-          if((event['url'] == '/error-pages/404') || (event['url'] == '/error-pages/500')|| (event['url'] == '/404-not-found')|| (event['url'] == '/error')) {
+          if((event['url'] == '/error-pages/404') || (event['url'] == '/error-pages/500')|| (event['url'] == '/404-not-found') || (event['url'] == '/error')) {
             document.querySelector('.main-content').classList.add('p-0');
           }
         } else {

@@ -82,6 +82,19 @@ export class AuthService {
     return false;
   }
 
+  isEnt(): boolean{
+    if (this.userDetail == null) {
+      this.userDetail = this.getCurrentUser();
+    }
+    if (this.userDetail) {
+      if (this.userDetail.role) {
+        if (this.userDetail.role.code === "ENTERPRISE") return true
+      }
+    }
+
+    return false;
+  }
+
   getCurrentRole(): string{
     if (this.userDetail == null) {
       this.userDetail = this.getCurrentUser();

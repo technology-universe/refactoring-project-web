@@ -14,9 +14,6 @@ import { environment } from '@env/environment';
 import { UserDataModel } from '../models/auth.model';
 import { NotificationService } from "@core/services/notification/notification.service";
 import { Subscription } from 'rxjs';
-import { Basic } from '@app/core/lib/basic';
-import { IMqttMessage } from "ngx-mqtt";
-import { NotificationMessageModel } from '@shared/models/global.model';
 import { NotifyModalComponent } from '@reused/notify-modal/notify-modal.component';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { UserBPPermissionModel } from '@shared/models/user-permission.model';
@@ -24,6 +21,7 @@ import { NotificationCenterComponent } from '../notification-center/notification
 import { MainService } from '@core/services/main/main.service';
 import { ObjClassModel } from '../models/main.model';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
+import { SystemRoutingEnum } from '@shared/enums/routing.enum';
 
 @Component({
   selector: 'app-sidebar',
@@ -36,10 +34,12 @@ export class SidebarComponent implements OnInit {
   appVersion: string = environment.VERSION;
   activeUrl: string = "";
   sidebarData: SidebarParent[] = [];
+  sidebarEntData: SidebarParent = new SidebarParent;
   showMenuData: SidebarParent[] = [];
   scrollbarConfigSidebar: PerfectScrollbarConfigInterface = {};
   avatarUrl: string;
   isAdmin: boolean = false;;
+  isEnt: boolean = false;;
   userLastname: string = "H";
   userFirstname: string = "T";
   isCollapsedSidebar: boolean = false;
@@ -67,6 +67,7 @@ export class SidebarComponent implements OnInit {
   _permissionViewType: PermissionType = PermissionType.view;
 
   hoverName: string = "";
+  homeUrl: string = "";
 
   constructor(private routerService: Router, public translate: TranslateService, private pubSubService: PubSubService,
     private authService: AuthService, public toast: ToastrService, public userPermService: UserPermissionService,
@@ -86,6 +87,7 @@ export class SidebarComponent implements OnInit {
     });
 
     this.isAdmin = this.authService.isAdmin();
+    this.isEnt = this.authService.isEnt();
 
     CacheAll.setCookie(CacheConst.SIDEBAR_COLLAPSED, "non-collapsed", TTL.TOKEN);
   }
@@ -96,139 +98,151 @@ export class SidebarComponent implements OnInit {
     this.checkImg();
     this.getUsername();
     this.initSearchMenu("searchMenuInput");
-    // this.subscribeToTopic();
     this.totalNotifications = 0;
     this.getNotificationLog();
     this.notificationInterval = setInterval(() => {
       this.getNotificationLog();
     }, 15000);
+    this.setHomeUrl();
   }
 
   ngAfterViewInit() {
   }
 
   ngOnDestroy() {
-    // this.subscription.unsubscribe();
-    // this.subsFromConnectionSuccess.unsubscribe();
     this.subsFromAvatarChange.unsubscribe();
     this.subsFromCollapseMenu.unsubscribe();
     if (this.notificationInterval) clearInterval(this.notificationInterval);
   }
 
+  setHomeUrl(){
+    if (this.authService.isEnt()) this.homeUrl = `/${SystemRoutingEnum.ENT_ROLE_HOME}`;
+    else this.homeUrl = `/${SystemRoutingEnum.HOME}`;
+  }
+
   initSidebarData() {
+    this.sidebarEntData = {
+      name: "Báo cáo doanh nghiệp",
+      routerLink: `/${SystemRoutingEnum.BUSINESS_REPORT}`,
+      icon: "mdi mdi-table-edit",
+      isExpand: false,
+      isAdmin: false,
+      child: []
+    };
+
     this.sidebarData = [
       {
         name: "Quản trị hệ thống",
-        routerLink: "/system-management",
+        routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}`,
         icon: "mdi-cogs",
         isExpand: false,
         isAdmin: true,
         child: [
           {
             name: "Quản trị người dùng",
-            routerLink: "/system-management/user",
+            routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/user`
           },
           {
             name: "Phân quyền",
-            routerLink: "/system-management/permission",
+            routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/permission`
           },
           {
             name: "Cấu hình nhóm dữ liệu",
-            routerLink: "/system-management/group-layer",
+            routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/group-layer`
           },
           {
             name: "Cấu hình quy trình nghiệp vụ",
-            routerLink: "/system-management/business-process-config",
+            routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/business-process-config`
           },
           {
             name: "Cấu hình xử lý nghiệp vụ",
-            routerLink: "/system-management/business-process-permission"
+            routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/business-process-permission`
           },
           {
             name: "Cấu hình hệ thống mail",
-            routerLink: "/system-management/mail"
+            routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/mail`
           },
           {
             name: "Cấu hình tiêu chí",
-            routerLink: "/system-management/criteria-config"
+            routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/criteria-config`
           },
           {
             name: "Cấu hình thuộc tính",
-            routerLink: "/system-management/field-config"
+            routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/field-config`
           },
           {
             name: "Cấu hình lịch công tác",
-            routerLink: "/system-management/schedule"
+            routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/schedule`
           },
           {
             name: "Cấu hình đồng bộ",
-            routerLink: "/system-management/sync-config"
+            routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/sync-config`
           },
           {
             name: "Cấu hình sao lưu",
-            routerLink: "/system-management/backup"
+            routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/backup`
           },
           {
             name: "Nhật ký",
-            routerLink: "/system-management/log/system"
+            routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/log/system`
           }
         ]
       }, {
         name: "Danh mục", //"sidebar-menu-shared-category",
-        routerLink: "/category",
+        routerLink: `/${SystemRoutingEnum.CATEGORY}`,
         icon: "mdi-format-list-bulleted",
         isExpand: false,
         isAdmin: false,
         child: [
           {
             name: "Danh mục dùng chung",
-            routerLink: "/category/shared/1",
+            routerLink: `/${SystemRoutingEnum.CATEGORY}/shared/1`,
           },
           {
             name: "Danh mục ngành công thương",
-            routerLink: "/category/industry-and-trade/1",
+            routerLink: `/${SystemRoutingEnum.CATEGORY}/industry-and-trade/1`,
           }
         ]
       }, {
         name: "Quản lý dữ liệu",
-        routerLink: "/data-management",
+        routerLink: `/${SystemRoutingEnum.DATA_MANAGEMENT}`,
         icon: "mdi-layers-outline",
         isExpand: false,
         isAdmin: false,
         child: [
           {
             name: "Khai thác dữ liệu",
-            routerLink: "/data-management/maps",
+            routerLink: `/${SystemRoutingEnum.DATA_MANAGEMENT}/maps`,
           },
           {
             name: "Quản lý dữ liệu mở rộng",
-            routerLink: "/data-management/extended",
+            routerLink: `/${SystemRoutingEnum.DATA_MANAGEMENT}/extended`,
           }
         ]
       }, {
         name: "Thanh tra - kiểm tra",
-        routerLink: "/inspection",
+        routerLink: `/${SystemRoutingEnum.INSPECTION}`,
         icon: "mdi-account-check-outline",
         isExpand: false,
         isAdmin: false,
         child: [
           {
             name: "Quản lý kế hoạch",
-            routerLink: "/inspection/plan",
+            routerLink: `/${SystemRoutingEnum.INSPECTION}/plan`,
             isCheckPerm: {
               objClass: this.getObjClass("InspectionPlan")
             }
           },
           {
             name: "Quản lý đoàn thanh tra",
-            routerLink: "/inspection/team",
+            routerLink: `/${SystemRoutingEnum.INSPECTION}/team`,
             isCheckPerm: {
               objClass: this.getObjClass("InspectionPlan")
             }
           },
           {
             name: "Quản lý thanh tra - kiểm tra",
-            routerLink: "/inspection/management",
+            routerLink: `/${SystemRoutingEnum.INSPECTION}/management`,
             isCheckPerm: {
               objClass: this.getObjClass("Inspection")
             }
@@ -236,113 +250,93 @@ export class SidebarComponent implements OnInit {
         ]
       }, {
         name: "Quản lý quy hoạch",
-        routerLink: "/zoning-management",
+        routerLink: `/${SystemRoutingEnum.ZONING_MANAGEMENT}`,
         icon: "mdi-map",
         isExpand: false,
         isAdmin: false,
         child: [{
           name: "Dữ liệu quy hoạch",
-          routerLink: "/zoning-management/data",
+          routerLink: `/${SystemRoutingEnum.ZONING_MANAGEMENT}/data`
         },
         {
           name: "Danh mục giai đoạn",
-          routerLink: "/zoning-management/stage",
+          routerLink: `/${SystemRoutingEnum.ZONING_MANAGEMENT}/stage`
         },
         {
           name: "Tổng hợp thực hiện quy hoạch",
-          routerLink: "/zoning-management/planning-results",
+          routerLink: `/${SystemRoutingEnum.ZONING_MANAGEMENT}/planning-results`
         }]
       }, {
         name: "Quản lý chỉ tiêu",
-        routerLink: "/indicators",
+        routerLink: `/${SystemRoutingEnum.INDICATOR}`,
         icon: "mdi-gauge",
         isExpand: false,
         isAdmin: false,
         child: [
           {
             name: this.translate.instant("sidebar-menu-indicators_planning"),
-            routerLink: "/indicators/planning-forecast",
+            routerLink: `/${SystemRoutingEnum.INDICATOR}/planning-forecast`,
           },
           {
             name: this.translate.instant("sidebar-menu-indicators"),
-            routerLink: "/indicators/targets",
+            routerLink: `/${SystemRoutingEnum.INDICATOR}/targets`,
           },
           {
             name: this.translate.instant("sidebar-menu-indicators_valuetarget"),
-            routerLink: "/indicators/add-data",
+            routerLink: `/${SystemRoutingEnum.INDICATOR}/add-data`,
           },
           {
             name: this.translate.instant("sidebar-menu-indicators_report"),
-            routerLink: "/indicators/view-report",
+            routerLink: `/${SystemRoutingEnum.INDICATOR}/view-report`,
           },
           {
             name: this.translate.instant("sidebar-menu-indicators_icon"),
-            routerLink: "/indicators/icon",
+            routerLink: `/${SystemRoutingEnum.INDICATOR}/icon`,
           },
         ]
       }, {
         name: "Xử lý nghiệp vụ", //"sidebar-menu-major_handling",
-        routerLink: "/major-handling",
+        routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}`,
         icon: "mdi-checkbox-multiple-marked-outline",
         isExpand: false,
         isAdmin: false,
         child: [{
           name: "Quản lý quy trình",
-          routerLink: "/major-handling/process-management",
+          routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/process-management`,
         }, {
           name: "Tiêu chí thẩm định",
-          routerLink: "/major-handling/criteria-management",
+          routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/criteria-management`,
         }, {
           name: "Quản lý hồ sơ",
-          routerLink: "/major-handling/document-management",
+          routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/document-management`,
         }, {
           name: "Quản lý dữ liệu cấp phép",
-          routerLink: "/major-handling/certificate",
+          routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/certificate`,
         }, {
           name: "E-Form",
-          routerLink: "/major-handling/e-form",
+          routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/e-form`,
         }]
       }, {
         name: "Báo cáo thống kê",
-        routerLink: "/statistic",
+        routerLink: `/${SystemRoutingEnum.STATISTIC}`,
         icon: "mdi-chart-line",
         isExpand: false,
         isAdmin: false,
         child: [{
           name: "Dữ liệu",
-          routerLink: "/statistic/data",
+          routerLink: `/${SystemRoutingEnum.STATISTIC}/data`,
         },
         {
           name: "Hồ sơ - Giấy phép",
-          routerLink: "/statistic/profile-license",
+          routerLink: `/${SystemRoutingEnum.STATISTIC}/profile-license`,
         },
         {
           name: "Mẫu báo cáo",
-          routerLink: "/statistic/sample",
+          routerLink: `/${SystemRoutingEnum.STATISTIC}/sample`,
         }]
-        // }, {
-        //   name: "Báo cáo doanh nghiệp",
-        //   routerLink: "/business-report",
-        //   icon: "mdi-office-building",
-        //   isExpand: false,
-        //   isAdmin: false,
-        //   child: [
-        //     {
-        //       name: "Mẫu báo cáo",
-        //       routerLink: "/business-report/sample",
-        //     },
-        //     {
-        //       name: "Cung cấp thông tin",
-        //       routerLink: "/business-report/provide-infor",
-        //     },
-        //     {
-        //       name: "Tổng hợp số liệu",
-        //       routerLink: "/business-report/data-synthesis",
-        //     }
-        //   ]
       }, {
         name: "Chia sẻ dữ liệu",
-        routerLink: "/data-sharing",
+        routerLink: `/${SystemRoutingEnum.DATA_SHARING}`,
         icon: "mdi-share-variant",
         isExpand: false,
         isAdmin: true,
@@ -350,7 +344,7 @@ export class SidebarComponent implements OnInit {
       },
       {
         name: "Hồ sơ số hóa",
-        routerLink: "/digitized-records",
+        routerLink: `/${SystemRoutingEnum.DIGITIZED_RECORD}`,
         icon: "mdi-file-multiple",
         isExpand: false,
         isAdmin: false,
@@ -358,7 +352,7 @@ export class SidebarComponent implements OnInit {
       },
       {
         name: "Báo cáo doanh nghiệp",
-        routerLink: "/subtable",
+        routerLink: `/${SystemRoutingEnum.BUSINESS_REPORT}`,
         icon: "mdi mdi-table-edit",
         isExpand: false,
         isAdmin: false,
@@ -525,22 +519,6 @@ export class SidebarComponent implements OnInit {
   //#endregion
 
   //#region Notification
-  //mqtt
-  // subscribeToTopic() {
-  //   this.subsFromConnectionSuccess = this.notificationService.onConnectSuccessfullEvent.subscribe(() => {
-  //     this.subscription = this.notificationService.addTopic().subscribe((data: IMqttMessage) => {
-  //       let item;
-  //       if (Basic.checkValidJSONString(data.payload.toString())) {
-  //         item = JSON.parse(data.payload.toString()) as NotificationMessageModel;
-  //         //show notification
-  //         this.title = item.Title;
-  //         this.content = item.Message;
-  //         this._notiModal.open();
-  //       }
-  //     });
-  //   });
-  // }
-
   getNotificationLog(){
     this.notificationService.getListPagingCurrentUserNotificationLog(1).subscribe(rs => {
       let result = rs as ApiReturnModel;

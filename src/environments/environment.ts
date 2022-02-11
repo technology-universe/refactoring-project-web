@@ -18,5 +18,5 @@ export const environment = {
 		PROTOCOL: 'ws',
 		PORT: 8083
 	},
-  VERSION: 'v1.0.17'
+  VERSION: 'v1.0.18'
 };
