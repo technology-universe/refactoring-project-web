@@ -11,6 +11,7 @@ import { Basic } from '@core/lib/basic';
 import { TTL, CacheConst } from '@app/core/constant/AnyConstant';
 import { Base64 } from '@core/lib/encode';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { SystemRoutingEnum } from '@shared/enums/routing.enum';
 
 @Component({
   selector: 'app-login',
@@ -98,10 +99,10 @@ export class LoginComponent implements OnInit {
     this.authService.login(this.loginData).subscribe((rs) => {
       this.isShowLoading = false;
       let result = rs as ApiReturnModel;
-      //check return URL
-      if (!this.checkValidRedirectUrl(this.redirectUrl)) this.redirectUrl = "data-management";
       // redirect to user if deviceid  
       if (result.code === 0 && result.data) {
+        //check return URL
+        if (!this.checkValidRedirectUrl(this.redirectUrl)) this.redirectUrl = SystemRoutingEnum.HOME;
         let data = result.data as LoginSuccessDataModel;
         let userId = data.user.id;
         let loginSession = new Date().getTime();
@@ -112,7 +113,7 @@ export class LoginComponent implements OnInit {
         CacheAll.setCookie(CacheConst.USER_DETAIL, Base64.encode(JSON.stringify(data.user)), TTL.TOKEN);
         //notify and redirect
         this.toast.success(this.translate.instant('auth_login-success'));
-
+        if (data.user && data.user.role && data.user.role.code === "ENTERPRISE") this.redirectUrl = SystemRoutingEnum.ENT_ROLE_HOME;
         this.routerService.navigateByUrl(this.redirectUrl).then(() => {
           window.location.reload();
         });
@@ -140,7 +141,7 @@ export class LoginComponent implements OnInit {
 
   checkLoginUser(){
     this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
-    if (this.token) this.routerService.navigate(['data-management'], {}).then(() => {
+    if (this.token) this.routerService.navigate([SystemRoutingEnum.HOME], {}).then(() => {
       window.location.reload();
     });
   }

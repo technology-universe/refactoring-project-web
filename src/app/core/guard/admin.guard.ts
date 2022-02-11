@@ -6,6 +6,7 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { CacheAll } from '../lib/cache';
 import { CacheConst } from '../constant/AnyConstant';
+import { SystemRoutingEnum } from '@shared/enums/routing.enum';
 
 @Injectable({
   providedIn: 'root'
@@ -16,14 +17,12 @@ export class AdminGuard implements CanActivate, CanLoad {
   constructor(private authService: AuthService, public routerService: Router, public toast: ToastrService, public translate:TranslateService) {}  
 
   canActivate() :boolean {
-    //get current user and check valid token
-    //check token if need
     this.currentUrl = this.routerService.url;
     let userSession = CacheAll.getCookie(CacheConst.USER_SESSION); 
     if (this.authService.isLoginUser()) {
       if (this.authService.isAdmin()) return true;
       else {
-        this.routerService.navigate(["error/401"]);
+        this.routerService.navigate([`${SystemRoutingEnum.ERROR}/401`]);
       return false;
       }
     }
@@ -34,7 +33,7 @@ export class AdminGuard implements CanActivate, CanLoad {
       } else {
         this.toast.warning("Vui lòng đăng nhập để sử dụng phần mềm!")
       }
-      this.routerService.navigate(["auth"], {queryParams: {redirectUrl: this.currentUrl}});
+      this.routerService.navigate([SystemRoutingEnum.AUTH], {queryParams: {redirectUrl: this.currentUrl}});
       return false;
     }
   }
@@ -45,7 +44,7 @@ export class AdminGuard implements CanActivate, CanLoad {
     if (this.authService.isLoginUser()) {
       if (this.authService.isAdmin()) return true;
       else {
-        this.routerService.navigate(["error/401"]);
+        this.routerService.navigate([`${SystemRoutingEnum.ERROR}/401`]);
       return false;
       }
     }
@@ -56,7 +55,7 @@ export class AdminGuard implements CanActivate, CanLoad {
       } else {
         this.toast.warning("Vui lòng đăng nhập để sử dụng phần mềm!")
       }
-      this.routerService.navigate(["auth"], {queryParams: {redirectUrl: this.currentUrl}});
+      this.routerService.navigate([SystemRoutingEnum.AUTH], {queryParams: {redirectUrl: this.currentUrl}});
       return false;
     }
   }

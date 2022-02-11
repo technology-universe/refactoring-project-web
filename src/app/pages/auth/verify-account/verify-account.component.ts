@@ -8,6 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { CacheAll } from '@core/lib/cache';
 import { TTL, CacheConst } from '@app/core/constant/AnyConstant';
 import { Base64 } from '@core/lib/encode';
+import { SystemRoutingEnum } from '@shared/enums/routing.enum';
 
 @Component({
   selector: 'app-verify-account',
@@ -29,7 +30,7 @@ export class VerifyAccountComponent implements OnInit {
   constructor(public authService: AuthService, public toast: ToastrService, public routerService: Router, public translate: TranslateService, public activatedRoute: ActivatedRoute) {
     
     if (this.authService.loginData) this.loginData = this.authService.loginData;
-    else this.routerService.navigate(['auth']);
+    else this.routerService.navigate([SystemRoutingEnum.AUTH]);
 
     this.activatedRoute.queryParams.subscribe(params => {
       this.redirectUrl = params.redirectUrl;
@@ -37,7 +38,7 @@ export class VerifyAccountComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    if (!this.redirectUrl) this.redirectUrl = "data-management";
+    if (!this.redirectUrl) this.redirectUrl = SystemRoutingEnum.HOME;
   }
 
   moveToNext(current, id) {  
@@ -95,12 +96,13 @@ export class VerifyAccountComponent implements OnInit {
         CacheAll.setCookie(CacheConst.USER_DETAIL, Base64.encode(JSON.stringify(data.user)), TTL.TOKEN);
         //notify and redirect
         this.toast.success(this.translate.instant('auth_login-success'));
+        if (data.user && data.user.role && data.user.role.code === "ENTERPRISE") this.redirectUrl = SystemRoutingEnum.ENT_ROLE_HOME;
         this.routerService.navigate([this.redirectUrl]).then(() => {
           window.location.reload();
         });
       } 
       else if (result.code === 2) {
-        this.routerService.navigate(['auth']);
+        this.routerService.navigate([SystemRoutingEnum.AUTH]);
         this.toast.error(result.message);
       }
       else {
@@ -120,7 +122,7 @@ export class VerifyAccountComponent implements OnInit {
       } 
       else {
         this.toast.error(this.translate.instant('auth_otp-resend-fail'));
-        this.routerService.navigate(['auth']);
+        this.routerService.navigate([SystemRoutingEnum.AUTH]);
       }
     }, (error) => {
       this.toast.error(error.message);
