@@ -74,15 +74,16 @@
                             <label class="group-label">{{'log_system-detail_action' | translate}}</label>
                             <div class="group-content pl-3" *ngIf="(currentAction == 'UPDATE' || currentAction == 'DELETE') && logDetail.dataBefore">
                                 <div class="row mb-1">
-                                    <p class="col-12 mb-0 font-weight-bold" *ngIf="currentAction == 'UPDATE'">{{'log_system-detail_action_update-before' | translate}}:</p>
-                                    <p class="col-12 mb-0 font-weight-bold" *ngIf="currentAction == 'DELETE'">{{'log_system-detail_action_delete' | translate}}:</p>
+                                    <p class="col-12 mb-0 font-weight-bold" *ngIf="currentAction == 'UPDATE'"><i>{{'log_system-detail_action_update-before' | translate}}:</i></p>
+                                    <p class="col-12 mb-0 font-weight-bold" *ngIf="currentAction == 'DELETE'"><i>{{'log_system-detail_action_delete' | translate}}:</i></p>
+                                    <span style="border-bottom: 1px #068ec4 solid; width: 100%"></span>
                                     <div class="col-12 pl-3">                           
                                         <div class="row" *ngFor="let item of showingBeforeData | keyvalue">
                                             <ng-container *ngIf="item.value.componentUi">
                                                 <div class="col-3 p-0">
                                                     <label class="title">{{item.value.label}}:</label>
                                                 </div>
-                                                <div class="col-9 p-0">
+                                                <div class="col-9 p-0 pl-3">
                                                     <div class="content" *ngIf="item.value.componentUi == 'InputText' || item.value.componentUi == 'Time'">{{item.value.value}}</div>
                                                     <div class="content" *ngIf="item.value.componentUi == 'TextView'">{{checkToShowTextView(item.value.value)}}</div>
                                                     <div class="content" *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'">{{checkToShowCombobox(item.value.value)}}</div>
@@ -105,15 +106,16 @@
                             </div>
                             <div class="group-content pl-3" *ngIf="(currentAction == 'UPDATE' || currentAction == 'CREATE') && logDetail.dataAfter">
                                 <div class="row mb-1">
-                                    <p class="col-12 mb-0 font-weight-bold" *ngIf="currentAction == 'UPDATE'">{{'log_system-detail_action_update-after' | translate}}:</p>
-                                    <p class="col-12 mb-0 font-weight-bold" *ngIf="currentAction == 'CREATE'">{{'log_system-detail_action_create' | translate}}:</p>
+                                    <p class="col-12 mb-0 font-weight-bold" *ngIf="currentAction == 'UPDATE'"><i>{{'log_system-detail_action_update-after' | translate}}:</i></p>
+                                    <p class="col-12 mb-0 font-weight-bold" *ngIf="currentAction == 'CREATE'"><i>{{'log_system-detail_action_create' | translate}}:</i></p>
+                                    <span style="border-bottom: 1px #068ec4 solid; width: 100%"></span>
                                     <div class="col-12 pl-3">                           
                                         <div class="row group-content" *ngFor="let item of showingAfterData | keyvalue">
                                             <ng-container *ngIf="item.value.componentUi">
                                                 <div class="col-3 p-0">
                                                     <label class="title">{{item.value.label}}:</label>
                                                 </div>
-                                                <div class="col-9 p-0">
+                                                <div class="col-9 p-0 pl-3">
                                                     <div class="content" *ngIf="item.value.componentUi == 'InputText' || item.value.componentUi == 'Calendar(Time)'">{{item.value.value}}</div>
                                                     <div class="content" *ngIf="item.value.componentUi == 'TextView'">{{checkToShowTextView(item.value.value)}}</div>
                                                     <div class="content" *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'">{{checkToShowCombobox(item.value.value)}}</div>
