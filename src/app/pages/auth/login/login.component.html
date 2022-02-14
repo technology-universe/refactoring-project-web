@@ -41,7 +41,10 @@
                     <a routerLink="/auth/forget-password" class="auth-link text-black">{{'auth_forget-password' | translate}}</a>
                 </div>
                 <div class="text-center mt-4 font-weight-light">
-                    <p style="font-size: .9rem; color: #aaa; word-wrap: break-word;" class="mb-0">{{'auth_not-have-account' | translate}}<br> {{'auth_contact-admin' | translate}}</p>
+                    <p style="font-size: .9rem; color: #aaa; word-wrap: break-word;" class="mb-0">{{'auth_not-have-account' | translate}}
+                        <br> <span style="font-size: .8rem;">({{'auth_contact-admin' | translate}})</span>
+                        <br><a routerLink="/auth/register">{{'auth_register' | translate}}</a>{{'auth_create_ent_user' | translate}}
+                    </p>
                 </div>
                 <div class="text-center mt-4 font-weight-light">
                     <div *ngIf="isShowLoading" class="spinner-border text-primary"></div>

@@ -1333,6 +1333,16 @@ export class MapService {
       return this.http.get(url);
     }
 
+    public getLinkTableChildByCode(tableCode: string, code: string, childCode: string, searchKey: string) {
+      const url = this.mainApiUrl.concat(LayerConstant.LINK_TABLE_CHILDS_GET_LIST_BY_CODE)
+                               .replace("{table_code}", tableCode)
+                               .replace("{code}", code)
+                               .replace("{childCode}", childCode)
+                               .replace("{searchKey}", searchKey);
+
+      return this.http.get(url);
+    }
+
     public getEnterpriseDpiByCode(code: string){
       const url = this.mainApiUrl.concat(LayerConstant.ENTERPRISE_DPI_GET_DETAIL_BY_CODE)
                                .replace("{code}", code);
