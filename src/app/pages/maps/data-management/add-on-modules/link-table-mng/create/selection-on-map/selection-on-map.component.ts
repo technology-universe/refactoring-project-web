@@ -80,7 +80,7 @@ export class SelectionOnMapComponent implements AfterViewInit {
               } as ShapeModel;
               this.addPointMarker(shape);
               let geom = this.mapService.getGeometryFromCoordinates(coord);
-              this.mapService.spatialQueryGetWardDistrict(geom, (e) => {
+              this.mapService.spatialQueryGetWardDistrictWihtinVietnam(geom, (e) => {
                 let returnData = {
                   shape: shape, ...e
                 }

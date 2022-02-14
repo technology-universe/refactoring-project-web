@@ -1068,6 +1068,53 @@ export class MapService {
       }.bind(this));
     }
 
+    public spatialQueryGetWardDistrictWihtinVietnam(geometry, callback) {
+      let fl = new FeatureLayer({
+        url: MapDefaultConfig.arcgisServerSettings.administrativeUrl + "/wardall/FeatureServer/0",
+        outFields: MapDefaultConfig.arcgisServerSettings.fields,
+      });
+      let query = fl.createQuery();
+      query.geometry = geometry;  // the point location of the pointer
+      query.spatialRelationship = "intersects";  // this is the default
+      query.returnGeometry = true;
+      query.outFields = [ "*" ];
+    
+      fl.queryFeatures(query).then(function(response){
+        if (response.features.length > 0){
+          let returnData = response.features[0].attributes;
+          // let district;
+          // console.log(returnData)
+          // for (let dis of District){
+          //   if (dis.code === returnData.DistrictCode) district = dis;
+          // }
+          let cbResult = {
+            district: {
+              name: "",
+              code: returnData.DistrictCode
+            },
+            ward: {
+              name: returnData.Name,
+              code: returnData.Code
+            }
+          }
+          callback(cbResult)
+        } else {
+          let cbResult = {
+            district: {
+              name: "",
+              code: "",
+              type: ""
+            },
+            ward: {
+              name: "",
+              code: ""
+            }
+          }
+          callback(cbResult)
+        }
+      }.bind(this));
+    }
+
     public spatialQueryFeaturelayer(featureLayer: FeatureLayer, geometry, objClass: LayerListModel, callback) {
       let query = featureLayer.createQuery();
       query.geometry = geometry;  // the point location of the pointer
