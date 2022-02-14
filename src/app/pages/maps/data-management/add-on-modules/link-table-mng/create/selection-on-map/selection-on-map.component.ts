@@ -15,6 +15,8 @@ import Graphic from '@arcgis/core/Graphic';
 import PictureMarkerSymbol  from '@arcgis/core/symbols/PictureMarkerSymbol';
 import { Point, SpatialReference } from "@arcgis/core/geometry";
 import * as projection from '@arcgis/core/geometry/projection';
+import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'selection-on-map',
@@ -35,10 +37,15 @@ export class SelectionOnMapComponent implements AfterViewInit {
 
 
   childLayer: LayerListModel = new LayerListModel;
+  subscription: Subscription;
 
-  constructor(private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, 
-    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, readonly mapService: MapService, public layerListService:LayerListService) {
+  constructor(private authService: AuthService, public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, 
+    readonly mapService: MapService, public layerListService:LayerListService, private pubSubService: PubSubService) {
       if (typeof this.isDetail != "boolean") this.isDetail = false;
+      this.subscription = this.pubSubService.onFillingCoordinatesSubjectEvent.subscribe((shape: ShapeModel)=>{
+        this.addPointMarker(shape);
+        this.zoomToPoint(shape, 12);
+      });
     }
 
   ngAfterViewInit(): void {
@@ -96,6 +103,7 @@ export class SelectionOnMapComponent implements AfterViewInit {
     if (this._view) {
       this._view.destroy();
     }
+    this.subscription.unsubscribe();
   }
 
   getCurrentObjClass(layerCode, layerSubCode) {
