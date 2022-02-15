@@ -114,7 +114,7 @@ export class ModalLicenseComponent implements OnInit {
 
   deleteTempFile() {
     try {
-      this.certService.deleteCertificateFileAfterView(this.currentCertificate.url).subscribe(rs => {
+      this.certService.deleteCertificateFileAfterView(this.currentCertificate.fileURL).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code != 0) {
           console.error(result.message);
@@ -133,7 +133,7 @@ export class ModalLicenseComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.currentCertificate = result.data
-          if (this.currentCertificate.url) this.srcUrl = this.certService.viewCertificates(this.currentCertificate.url);
+          if (this.currentCertificate.fileURL) this.srcUrl = this.certService.viewCertificates(this.currentCertificate.fileURL);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -145,23 +145,23 @@ export class ModalLicenseComponent implements OnInit {
     }
   }
 
-  getListCerts() {
-    try {
-      this.certService.getListCertificates().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          if (result.data[0]) this.currentCertificate = result.data[3];
-          if (this.currentCertificate.url) this.srcUrl = this.certService.viewCertificates(this.currentCertificate.url);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
+  // getListCerts() {
+  //   try {
+  //     this.certService.getListCertificates().subscribe(rs => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         if (result.data[0]) this.currentCertificate = result.data[3];
+  //         if (this.currentCertificate.fileURL) this.srcUrl = this.certService.viewCertificates(this.currentCertificate.fileURL);
+  //       } else {
+  //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  //       }
+  //     }, error => {
+  //       this.toast.error(error.message);
+  //     })
+  //   } catch (error) {
+  //     this.toast.error(error.statusText);
+  //   }
+  // }
 
   download() {
     saveAs(this.srcUrl, this.nameDocx);

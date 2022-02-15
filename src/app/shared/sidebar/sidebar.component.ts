@@ -315,6 +315,10 @@ export class SidebarComponent implements OnInit {
         }, {
           name: "E-Form",
           routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/e-form`,
+        },
+        {
+          name: "Quản lý GCN",
+          routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/certificate-example`,
         }]
       }, {
         name: "Báo cáo thống kê",

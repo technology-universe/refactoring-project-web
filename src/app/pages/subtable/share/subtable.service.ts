@@ -3,10 +3,11 @@ import { Injectable } from '@angular/core';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { BusiProcConstant } from '@app/core/constant/api-main/BusiProcConstant';
 import { LayerConstant } from '@app/core/constant/api-main/Layer_Constant';
+import { Constant } from '@app/core/constant/api-map/Constant';
 import { CacheAll } from '@app/core/lib/cache';
 import { environment } from '@env/environment';
 import { TranslateService } from '@ngx-translate/core';
-
+// import {Constant} from 
 @Injectable({
   providedIn: 'root'
 })
@@ -14,23 +15,23 @@ export class SubtableService {
   token: string;
 
   constructor(private http: HttpClient,
-      public translate: TranslateService,
+    public translate: TranslateService,
   ) {
-      this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
   }
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
 
-  
+
   getList(searchKey: string) {
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_ALL).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA,FMITDE");
     return this.http.get(url);
   }
-  public getListObjFieldsByCode(layerCode: string,layerSubCode:string) {    
+  public getListObjFieldsByCode(layerCode: string, layerSubCode: string) {
     let url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS)
-                              .replace("{layer_code}", layerCode)
-                              .replace("{layer_subCode}", layerSubCode)
-    
+      .replace("{layer_code}", layerCode)
+      .replace("{layer_subCode}", layerSubCode)
+
     return this.http.get(url);
   }
   getInfoLayerById(layer, id) {
@@ -40,5 +41,25 @@ export class SubtableService {
 
     return this.http.get(url);
   }
+  getListIndustrialCluster() {
+    const url = `${this.mainApiUrl}${Constant.GET_ALL_INDUSTRIAL_CLUSTER}`
+      .replace('{sortBy}', "")
+      .replace('{sortOrder}', "")
+      .replace('{searchKey}', "")
 
+    return this.http.get(url);
+  }
+  getListIndustrialPark() {
+    const url = `${this.mainApiUrl}${Constant.GET_ALL_INDUSTRIAL_PARK}`
+      .replace('{sortBy}', "")
+      .replace('{sortOrder}', "")
+      .replace('{searchKey}', "")
+
+    return this.http.get(url);
+  }
+  getListEnt(code){
+    const url = `${this.mainApiUrl}${Constant.GET_ENT_INDUSTRIAL_CLUSTER}`
+    .replace('{code}', code)
+  return this.http.get(url);
+  }
 }

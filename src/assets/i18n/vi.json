@@ -157,7 +157,7 @@
     "auth_username_placeholder": "Tên đăng nhập, Số điện thoại, Email",
     "auth_password": "Mật khẩu",
     "auth_email": "Thư điện tử",
-    "auth_fullname": "Tên đầy đủ",
+    "auth_fullname": "Tên đầy đủ người đăng ký",
     "auth_phone": "Số điện thoại",
     "auth_date-of-birth": "Ngày sinh",
     "auth_signup": "ĐĂNG KÝ",
@@ -197,6 +197,16 @@
     "auth_otp-resend-fail": "Có lỗi xảy ra trong quá trình gửi lại OTP. Vui lòng đăng nhập lại, xin cảm ơn!",
     "auth_otp-reset": "Nhập lại",
     "auth_invalid-user": "Người dùng không hợp lệ, vui lòng đăng nhập lại!",
+    
+    "auth_username-require":"Vui lòng nhập tên đăng nhập",
+    "auth_password-require":"Vui lòng nhập mật khẩu",
+    "auth_fullname-require":"Vui lòng nhập họ tên đầy đủ",
+    "auth_email-require":"Vui lòng nhập Email",
+    "auth_phone-require":"Vui lòng nhập số điện thoại",
+    "auth_username-invalid":"Tài khoản chứa tối thiểu 3 ký tự, tối đa 30 ký tự, bắt đầu bằng chữ và chỉ chứa chữ (bao gồm in hoa và thường), số và các ký tự '_', '-'",
+    "auth_password-invalid":"Mật khẩu phải có ít nhất 8 ký tự và phải chứa ít nhất một chữ hoa, một chữ thường, một số và một ký tự đặc biệt",
+    "auth_email-invalid":"Email không hợp lệ",
+    "auth_phone-invalid":"Số điện thoại không hợp lệ (Gợi ý: Số điện thoại phải bắt đầu bằng đầu số 0 hoặc +84 và có độ dài 10-11 ký tự)",
 
     "sidebar-menu-system_management": "Quản trị hệ thống",
     "sidebar-menu-system_management_user": "Quản trị người dùng",
@@ -1173,7 +1183,9 @@
     "digitized-records-adms-proced-sector":"Lĩnh vực",
     "digitized-records-issued-total-labors-error":"Số lao động là số nguyên",
 
-    "subtable-data":"Doanh nghiệp",
+    "sidebar-menu-certificate-example":"Quản lý giấy chứng nhận",
+
+    "subtable-data":"Lớp dữ liệu",
     "subtable-business":"Mã doanh nghiệp",
     "subtable-business-code-branch-code":"Mã doanh nghiệp/Mã chi nhánh",
     "subtable-get-infomation-business":"Lấy thông tin doanh nghiệp",
@@ -1216,8 +1228,13 @@
     "search-widget-attributes": "Thuộc tính",
     "search-widget-spatial": "Không gian",
     "search-widget-selectbox_title": "--- Chọn lớp dữ liệu ---",
+    "search-widget-selectbox_title-industrial-park": "--- Chọn khu công nghiệp ---",
+    "search-widget-selectbox_title-industrial-cluster": "--- Chọn cụm công nghiệp ---",
     "search-widget-selectbox_title-department": "--- Chọn phòng ban ---",
-
+    "search-widget-selectbox_enterprise":"--- Chọn doanh nghiệp ---",
+    "subtable-industrial-cluster":"Cụm công nghiệp",
+    "subtable-enterprise":"Doanh nghiệp",
+    
     "search-widget-spatial_rectangle": "Tìm kiếm thuộc đa giác",
     "search-widget-spatial_circle": "Tìm kiếm thuộc đường tròn",
     "search-widget-spatial_radius": "Tìm kiếm trong bán kính",

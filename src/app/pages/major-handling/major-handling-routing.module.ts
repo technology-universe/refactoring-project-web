@@ -14,6 +14,7 @@ const routes: Routes = [
   { path: 'doc-handle', canLoad: [AuthGuard], loadChildren: () => import('./business-process/doc-handle/doc-handle.module').then(m => m.DocHandleModule) },
   { path: 'doc-check', canLoad:[AuthGuard], loadChildren: () => import('./business-process/doc-check/doc-check.module').then(m => m.DocCheckModule) },
   { path: 'doc-return', canLoad: [AuthGuard], loadChildren: () => import('./business-process/doc-return/doc-return.module').then(m => m.DocReturnModule) },
+  { path: 'certificate-example', canLoad: [AuthGuard], loadChildren: () => import('./certificate-example/certificate-example.module').then(m => m.CertificateExampleModule) },
 ];
 
 @NgModule({
