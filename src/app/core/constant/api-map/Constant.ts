@@ -36,4 +36,8 @@ export const Constant = {
     DELETE_INDUSTRIAL_CLUSTER: 'IndustrialCluster/{id}',
     DELETE_MALL: 'Mall/{id}',
     DELETE_MARKET: 'Market/{id}',
+
+    GET_ALL_INDUSTRIAL_PARK: 'IndustrialPark?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+
+    GET_ENT_INDUSTRIAL_CLUSTER: 'IndustrialClusterEnt/byCode/{code}'
 }
