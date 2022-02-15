@@ -10,6 +10,7 @@ import { ApiReturnModel, ShapeModel, MapClickedModel } from '@shared/models/glob
 import { AuthService } from '@core/services/auth/auth.service';
 import { AutoFormProcess } from "@core/lib/auto-form-process";
 import { AutoFormRegex } from '@core/lib/auto-form-regex';
+import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 
 @Component({
   selector: 'action-link-table',
@@ -42,6 +43,7 @@ export class CreateComponent implements OnInit {
   isCreateModal: boolean = true;
   isShowLoading: boolean = false;
   isShowMap: boolean = false;
+  isShowFillingInput: boolean = false;
   mapShape: ShapeModel = new ShapeModel;
 
   coords: string = "";
@@ -50,7 +52,7 @@ export class CreateComponent implements OnInit {
   _returnData: object = {};
 
   constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
-    private authService: AuthService, private mapService: MapService) { }
+    private authService: AuthService, private mapService: MapService, private pubSubService: PubSubService) { }
 
   ngOnInit(): void {
     if (!this.centerPage) this.centerPage = false;
@@ -247,10 +249,22 @@ export class CreateComponent implements OnInit {
     this.mapClickedShape = $event.shape;
     this.mapClicked = $event;
     this.coords = this.mapClickedShape.coordinates[0] + "," + this.mapClickedShape.coordinates[1];
+    this.isShowFillingInput = false;
   }
 
   checkFirstInputKey(key: string){
     return AutoFormProcess.checkFirstInputKey(key, this._returnData);
+  }
+
+  toggleFillingInput(){
+    this.isShowFillingInput = !this.isShowFillingInput;
+  }
+
+  onFillingInput($event: MapClickedModel){
+    this.mapClickedShape = $event.shape;
+    this.mapClicked = $event;
+    this.coords = this.mapClickedShape.coordinates[0] + "," + this.mapClickedShape.coordinates[1];
+    this.pubSubService.onFillingCoordinates(this.mapClickedShape);
   }
 
   //#region Validate Input

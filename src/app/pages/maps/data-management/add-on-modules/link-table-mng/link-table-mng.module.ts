@@ -13,6 +13,7 @@ import { DetailModalComponent } from './tools/detail-modal/detail-modal.componen
 import { ChildsComponent } from './childs/childs.component';
 import { CreateChildComponent } from './childs/create-child/create-child.component';
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
+import { FillCoordinatesInputComponent } from './tools/fill-coordinates-input/fill-coordinates-input.component';
 
 @NgModule({
   declarations: [
@@ -21,7 +22,10 @@ import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
     SelectionOnMapComponent, 
     MapModalComponent, 
     ImportExcelComponent, 
-    DetailModalComponent, ChildsComponent, CreateChildComponent
+    DetailModalComponent, 
+    ChildsComponent, 
+    CreateChildComponent, 
+    FillCoordinatesInputComponent
   ],
   imports: [
     CommonModule,
