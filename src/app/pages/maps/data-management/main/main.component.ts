@@ -605,7 +605,7 @@ export class MainComponent implements AfterViewInit {
         } else {
           obj[key] = null
         }
-      } else if (_value.type == "string"){
+      } else if (_value.type == "string" && _value.componentUi == "InputText"){
         obj[key] = Basic.trimAndRemoveDoubleSpace(_value.value);
       } else if (_value.type == "DateTime"){
         obj[key] = Basic.DateTimeLocalToDateTime(_value.value);

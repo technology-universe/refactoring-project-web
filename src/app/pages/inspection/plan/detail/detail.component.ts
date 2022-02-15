@@ -10,6 +10,7 @@ import { InspectionPlanModel } from '../../shared/models/plan.model';
 import { ObjectFieldModel, BaseEntModel } from '@app/shared/models/main.model';
 import { Basic } from '@core/lib/basic';
 import { PlanService } from '../../shared/services/plan.service';
+import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 
 @Component({
   selector: 'app-detail',
@@ -69,7 +70,10 @@ export class DetailComponent implements OnInit {
     setValue(){
       for (let item of this.objFields){
         for (const [key, value] of Object.entries(this.showingData)) {
-          if (item.code.toLowerCase() === key.toLowerCase()) item.value = value;
+          if (item.code.toLowerCase() === key.toLowerCase()) {
+            if (item.componentUI === "TextArea") item.value = AutoFormProcess.formatTextArea(value);
+            else item.value = value;
+          }
         }
       }
       this.targets = this.showingData["targets"] ? this.showingData["targets"] : [];

@@ -196,12 +196,13 @@ export class AutoFormProcess {
             } else {
               obj[key] = null
             }
-          } else if (_value.type == "string"){
+          } else if (_value.type == "string" && _value.componentUi == "InputText"){
             obj[key] = Basic.trimAndRemoveDoubleSpace(_value.value);
           } else if (_value.type == "DateTime"){
             obj[key] = Basic.DateTimeLocalToDateTime(_value.value);
           } else {
-            obj[key] = _value.value + "";
+            // obj[key] = _value.value ? _value.value + "" : "";
+            obj[key] = _value.value;
           }
         }
         return obj;
@@ -235,6 +236,10 @@ export class AutoFormProcess {
         invalidFields: invalidFields
       } as DataRequirementResultModel;
       return returnData;
+    }
+
+    public static formatTextArea(text: string) {
+      return text.replace(/\r?\n/g, '<br />');
     }
 }
 

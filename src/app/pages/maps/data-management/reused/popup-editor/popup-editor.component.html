@@ -46,6 +46,9 @@
                                     <input *ngIf="item.value.componentUi == 'InputText' && (item.value.type == 'double' || item.value.type == 'int' || item.value.type == 'float')" 
                                             [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [(ngModel)]="item.value.value" 
                                             type="number" class="form-control mb-2"> -->
+                                    <textarea *ngIf="item.value.componentUi == 'TextArea'" 
+                                            [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [(ngModel)]="item.value.value" 
+                                            class="form-control mb-2" rows="4"></textarea>
                                     <input *ngIf="item.value.componentUi == 'InputText'" 
                                             [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [(ngModel)]="item.value.value" 
                                             type="text" class="form-control mb-2">
@@ -130,6 +133,9 @@
                                     <input *ngIf="item.value.componentUi == 'InputText' && (item.value.type == 'double' || item.value.type == 'int' || item.value.type == 'float')" 
                                             [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [(ngModel)]="item.value.value" 
                                             type="number" class="form-control mb-2"> -->
+                                    <textarea *ngIf="item.value.componentUi == 'TextArea'" 
+                                            [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [(ngModel)]="item.value.value" 
+                                            class="form-control mb-2" rows="4"></textarea>
                                     <input *ngIf="item.value.componentUi == 'InputText'" 
                                             [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [(ngModel)]="item.value.value" 
                                             type="text" class="form-control mb-2">

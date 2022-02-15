@@ -16,6 +16,7 @@ import { UserPermissionService } from '@core/services/permission/services/user-p
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { LinkTableMngComponent } from '../../add-on-modules/link-table-mng/link-table-mng.component';
 import { Router } from '@angular/router';
+import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 
 @Component({
   selector: 'popup-data',
@@ -336,6 +337,10 @@ export class PopupDataComponent implements OnInit {
     } else {
       return value;
     }
+  }
+
+  formatTextArea(text: string){
+    return AutoFormProcess.formatTextArea(text);
   }
 
   formatDate(date: string){
