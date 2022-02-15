@@ -40,12 +40,18 @@
                                     <span class="popup-content-title">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>:
                                 </div>
                                 <div class="col-7 p-1">
-                                    <input *ngIf="item.value.componentUi == 'InputText' && item.value.type == 'string'" 
+                                    <!-- <input *ngIf="item.value.componentUi == 'InputText' && item.value.type == 'string'" 
                                             [autofocus]="item.key == 'Name'" [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [(ngModel)]="item.value.value" 
                                             type="text" class="form-control mb-2">
                                     <input *ngIf="item.value.componentUi == 'InputText' && (item.value.type == 'double' || item.value.type == 'int' || item.value.type == 'float')" 
                                             [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [(ngModel)]="item.value.value" 
-                                            type="number" class="form-control mb-2">
+                                            type="number" class="form-control mb-2"> -->
+                                    <textarea *ngIf="item.value.componentUi == 'TextArea'" 
+                                            [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [(ngModel)]="item.value.value" 
+                                            class="form-control mb-2" rows="4"></textarea>
+                                    <input *ngIf="item.value.componentUi == 'InputText'" 
+                                            [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [(ngModel)]="item.value.value" 
+                                            type="text" class="form-control mb-2">
                                     <input *ngIf="item.value.componentUi == 'Calendar(Date)'" 
                                             [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [(ngModel)]="item.value.value" 
                                             type="date" class="form-control mb-2 pt-0 pb-0">
@@ -121,12 +127,18 @@
                                     <span class="popup-content-title">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>:
                                 </div>
                                 <div class="col-7 p-1">
-                                    <input *ngIf="item.value.componentUi == 'InputText' && item.value.type == 'string'" 
+                                    <!-- <input *ngIf="item.value.componentUi == 'InputText' && item.value.type == 'string'" 
                                             [autofocus]="item.key == 'Name'" [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [(ngModel)]="item.value.value" 
                                             type="text" class="form-control mb-2">
                                     <input *ngIf="item.value.componentUi == 'InputText' && (item.value.type == 'double' || item.value.type == 'int' || item.value.type == 'float')" 
                                             [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [(ngModel)]="item.value.value" 
-                                            type="number" class="form-control mb-2">
+                                            type="number" class="form-control mb-2"> -->
+                                    <textarea *ngIf="item.value.componentUi == 'TextArea'" 
+                                            [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [(ngModel)]="item.value.value" 
+                                            class="form-control mb-2" rows="4"></textarea>
+                                    <input *ngIf="item.value.componentUi == 'InputText'" 
+                                            [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [(ngModel)]="item.value.value" 
+                                            type="text" class="form-control mb-2">
                                     <input *ngIf="item.value.componentUi == 'Calendar(Date)'" 
                                             [disabled]="!_isCreatePopup && item.value.preventEdit == 1" [(ngModel)]="item.value.value" 
                                             type="date" class="form-control mb-2 pt-0 pb-0">

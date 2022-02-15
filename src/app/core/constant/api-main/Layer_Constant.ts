@@ -11,10 +11,12 @@ export const LayerConstant = {
     LAYER_EXPORT_DATA: '{layer_code}/{layer_subCode}/exportExcel?searchKey={searchKey}',
 
     LINK_TABLE_GET_LIST_BY_CODE: '{table_code}/byCode/{code}?searchKey={searchKey}',
+    LINK_TABLE_CHILDS_GET_LIST_BY_CODE: '{table_code}/byCode/{code}/{childCode}?searchKey={searchKey}',
     ENTERPRISE_DPI_GET_DETAIL_BY_CODE: 'EnterprisesDPI/byCode/{code}',
     ENTERPRISE_DPI_GET_DETAIL_BY_ID: 'EnterprisesDPI/{id}',
     ENTERPRISE_DPI_AUTO_GROUPING: 'EnterprisesDPI/Grouping',
     ENTERPRISE_DPI_LIST_PAGING: 'EnterprisesDPI/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&minCharterCapital={minCharterCapital}&maxCharterCapital={maxCharterCapital}&typeCode={typeCode}&nationalityCode={nationalityCode}&mainSectorCode={mainSectorCode}&group1={group1}&group2={group2}',
+    ENTERPRISE_DPI_EXPORT_EXCEL: 'EnterprisesDPI/exportExcel?searchKey={searchKey}&minCharterCapital={minCharterCapital}&maxCharterCapital={maxCharterCapital}&typeCode={typeCode}&nationalityCode={nationalityCode}&mainSectorCode={mainSectorCode}&group1={group1}&group2={group2}',
 
     FIELDS_GET_DROPDOWN: '{code}/{parent_id}',
 
