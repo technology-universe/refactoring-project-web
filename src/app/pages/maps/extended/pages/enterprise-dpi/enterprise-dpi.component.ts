@@ -14,6 +14,7 @@ import { UserPermissionService } from '@core/services/permission/services/user-p
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { FilterModalComponent } from './filter-modal/filter-modal.component';
 import { FilterComponent } from './filter/filter.component';
+import { Basic } from '@core/lib/basic';
 
 @Component({
   selector: 'app-enterprise-dpi',
@@ -273,4 +274,28 @@ export class EnterpriseDpiComponent implements OnInit {
     return false;
   }
   //#endregion
+
+  onExportExcel(){
+    this.export(this.searchKey, this.filterData);
+  }
+
+  export(searchKey: string, filterData: FilterEntDPIModel){
+    this.isShowLoading = true;
+    this.extendedDataService.exportExcelEntDPI(
+      searchKey, 
+      typeof filterData.minCharterCapital == "number" ? filterData.minCharterCapital : null, 
+      typeof filterData.maxCharterCapital == "number" ? filterData.maxCharterCapital : null, 
+      filterData.typeCode ? filterData.typeCode : "", 
+      filterData.nationalityCode ? filterData.nationalityCode : "", 
+      filterData.mainSectorCode ? filterData.mainSectorCode : "",
+      filterData.group1 ? filterData.group1 : "", 
+      filterData.group2 ? filterData.group2 : ""
+    ).subscribe(rs => {
+      this.isShowLoading = false;
+      Basic.exportExcel(rs, this.extendedCode);
+    }, error => {
+      this.isShowLoading = false;
+      this.toast.error(error.message);
+    })
+  }
 }

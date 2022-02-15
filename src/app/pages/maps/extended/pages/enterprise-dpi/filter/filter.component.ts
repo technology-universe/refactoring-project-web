@@ -35,6 +35,7 @@ import { animate, style, transition, trigger } from '@angular/animations';
 export class FilterComponent implements OnInit {
 
   @Output() onFilter = new EventEmitter<object>();
+  @Output() onExportExcel = new EventEmitter<object>();
 
   filterData: FilterEntDPIModel = new FilterEntDPIModel;
   //Group lv 1-2-4(MainSectors)
@@ -256,6 +257,10 @@ export class FilterComponent implements OnInit {
     if (this.filterData.group2) return true;
     if (this.filterData.nationalityCode) return true;
     return false;
+  }
+
+  exportExcel(){
+    this.onExportExcel.emit();
   }
 
 }
