@@ -140,7 +140,7 @@
                                                 </div>
                                             </div>
                                             <ng-template #showValueOnly>
-                                                <span *ngIf="item.value.componentUi == 'InputText'" class="popup-content-value">{{checkAndFormatValue(item.value, item.value.value)}}</span>
+                                                <span *ngIf="item.value.componentUi != 'TextArea'" class="popup-content-value">{{checkAndFormatValue(item.value, item.value.value)}}</span>
                                                 <div *ngIf="item.value.componentUi == 'TextArea'" class="popup-content-value" [innerHTML]="formatTextArea(item.value.value)"></div>
                                             </ng-template>
                                         </ng-template>

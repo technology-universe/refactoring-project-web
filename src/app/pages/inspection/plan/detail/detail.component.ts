@@ -8,9 +8,7 @@ import { BasicService } from '@core/services/basic/basic.service';
 import { MainService } from '@core/services/main/main.service';
 import { InspectionPlanModel } from '../../shared/models/plan.model';
 import { ObjectFieldModel, BaseEntModel } from '@app/shared/models/main.model';
-import { Basic } from '@core/lib/basic';
 import { PlanService } from '../../shared/services/plan.service';
-import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 
 @Component({
   selector: 'app-detail',
@@ -44,6 +42,8 @@ export class DetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.showingData = result.data;
+          this.targets = this.showingData["targets"] ? this.showingData["targets"] : [];
+          this.finishTargets = this.showingData["finishTargets"] ? this.showingData["finishTargets"] : [];
           this.loadObjFields();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -58,7 +58,6 @@ export class DetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.objFields = result.data;
-          this.setValue();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -66,38 +65,9 @@ export class DetailComponent implements OnInit {
         this.toast.error(error.message);
       })
     }
-
-    setValue(){
-      for (let item of this.objFields){
-        for (const [key, value] of Object.entries(this.showingData)) {
-          if (item.code.toLowerCase() === key.toLowerCase()) {
-            if (item.componentUI === "TextArea") item.value = AutoFormProcess.formatTextArea(value);
-            else item.value = value;
-          }
-        }
-      }
-      this.targets = this.showingData["targets"] ? this.showingData["targets"] : [];
-      this.finishTargets = this.showingData["finishTargets"] ? this.showingData["finishTargets"] : [];
-    }
-  
-    renderTableNameByCode(code: string) {
-      let objField = new ObjectFieldModel;
-      for (let field of this.objFields){
-        if (field.code.toLowerCase() === code.toLowerCase()) {
-          objField = field;
-          break;
-        }
-      }
-      if (objField.name) return objField.name;
-      else return code;
-    }
   
     back(){
       this.basicService.backToPreviousPage(`inspection/plan`);
-    }
-
-    formatDateTime(date: string) {
-      return Basic.formatDateTime(date);
     }
 
     isFinishInsp(businessCode: string){

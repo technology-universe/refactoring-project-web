@@ -15,24 +15,46 @@
     <div class="card full-height">
         <div class="card-body">
             <div class="row">
-                <div class="row col-lg-6 col-md-6 col-sm-12">
-                    <label class="col-lg-3 col-md-3 col-sm-12 title-input">{{"subtable-data" | translate }}<span
-                            class="require ml-2"> *</span></label>
-                    <selectbox-w-search [searchId]="'searchLayer'" [data]="layer" [title]="selectboxTitleLayer"
-                        (onSelect)="onSelectLayer($event)" class="col-lg-9 col-md-9 col-sm-12 boxwidth">
-                    </selectbox-w-search>
+                <div class="col-lg-6 col-md-6 col-sm-12">
+                    <div class="row">
+                        <label class="col-lg-3 col-md-3 col-sm-12 title-input">{{"subtable-data" | translate }}<span
+                                class="require ml-2"> *</span></label>
+                        <selectbox-w-search [searchId]="'searchLayer'" [data]="layer" [title]="selectboxTitleLayer"
+                            (onSelect)="onSelectLayer($event)" class="col-lg-9 col-md-9 col-sm-12 boxwidth">
+                        </selectbox-w-search>
+                    </div>
+
                 </div>
-                <div class="row col-lg-6 col-md-6 col-sm-12">
-                    <label class="col-lg-4 col-md-4 col-sm-12 title-input">{{"subtable-business" | translate }}<span
-                            class="require ml-2"> *</span></label>
-                    <div class="container-input col-lg-8 col-md-8 col-sm-12">
-                        <input type="text" [(ngModel)]="businessCode"
-                            placeholder='{{"subtable-business-code-branch-code" | translate}}'>
+                <div class="col-lg-6 col-md-6 col-sm-12">
+                    <div class="row" *ngIf="!showIndustry">
+                        <label class="col-lg-4 col-md-4 col-sm-12 title-input">{{"subtable-business" | translate }}<span
+                                class="require ml-2"> *</span></label>
+                        <div class="container-input col-lg-8 col-md-8 col-sm-12">
+                            <input type="text" [(ngModel)]="businessCode"
+                                placeholder='{{"subtable-business-code-branch-code" | translate}}'>
+                        </div>
+                    </div>
+                    <div class="row" *ngIf="showIndustry">
+                        <label class="col-lg-4 col-md-4 col-sm-12 title-input">{{"subtable-industrial-cluster" | translate }}<span
+                                class="require ml-2"> *</span></label>
+                        <selectbox-w-search [searchId]="'searchIndustry'" [data]="industry"
+                            [title]="selectboxTitleIndustry" (onSelect)="onSelectIndustry($event)"
+                            class="col-lg-8 col-md-8 col-sm-12 boxwidth">
+                        </selectbox-w-search>
+                    </div>
+                    <div class="row" *ngIf="showIndustry">
+                        <label class="col-lg-4 col-md-4 col-sm-12 title-input">{{"subtable-enterprise" | translate }}<span
+                                class="require ml-2"> *</span></label>
+                        <selectbox-w-search [searchId]="'searchBusiness'" [data]="enterprise"
+                            [title]="selectboxTitleEnterprise" (onSelect)="onSelectEnterprise($event)"
+                            class="col-lg-8 col-md-8 col-sm-12 boxwidth">
+                        </selectbox-w-search>
                     </div>
                 </div>
             </div>
+
             <div class="container-button">
-                <button class="btn btn-success mr-2 p-2" (click)="getdataObj()">{{"subtable-get-infomation-business" |
+                <button class="btn btn-success mr-2 p-2" (click)="getdataObj()" [disabled]="isDisabled()">{{"subtable-get-infomation-business" |
                     translate }}</button>
             </div>
             <div class="row">

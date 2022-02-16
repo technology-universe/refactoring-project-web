@@ -1,0 +1,44 @@
+import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import { ObjectFieldModel } from '@shared/models/main.model';
+import { AutoFormProcess } from '@core/lib/auto-form-process';
+import { Basic } from '@core/lib/basic';
+
+@Component({
+  selector: 'view-detail',
+  templateUrl: './view-detail.component.html',
+  styleUrls: ['./view-detail.component.scss']
+})
+export class ViewDetailComponent implements OnInit {
+  @Input() objFields: ObjectFieldModel[];
+  @Input() notShowFields: string[];
+  @Input() data;
+
+  constructor() { }
+
+  ngOnInit(): void {
+    
+  }
+
+  ngOnChanges(): void {
+    if (this.objFields.length > 0 && this.data) this.setValue();
+  }
+
+  setValue(){
+    for (let item of this.objFields){
+      for (const [key, value] of Object.entries(this.data)) {
+        if (item.code.toLowerCase() === key.toLowerCase()) {
+          if (item.componentUI === "TextArea") {
+            let str_val = value as string;
+            item.value = AutoFormProcess.formatTextArea(str_val);
+          }
+          else item.value = value;
+        }
+      }
+    }
+  }
+
+  formatDateTime(date: string) {
+    return Basic.formatDateTime(date);
+  }
+
+}

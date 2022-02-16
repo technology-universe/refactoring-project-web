@@ -28,7 +28,6 @@
     }
     .boxwidth{
         margin-left: 20px;
-
     }
     .boxInput {
         position: relative;
@@ -49,6 +48,10 @@
         font-size: 0.8rem;
         width: 75%;
     }
+}
+select{
+    padding: 0 8px !important;
+    padding-top: 8px;
 }
 :host ::ng-deep .boxwidth {
     padding-top: 8px !important;

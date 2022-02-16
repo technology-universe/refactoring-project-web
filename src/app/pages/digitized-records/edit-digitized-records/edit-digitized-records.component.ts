@@ -39,17 +39,16 @@ export class EditDigitizedRecordsComponent implements OnInit {
   isShowEnegy: boolean = false;
   error: boolean = false;
 
-  chemicalName: string;
-  cas: string;
-  chemicalFormula: string;
-  chemicalProperties: string;
-  
-  supplier: string;
-  area: number;
-  totalLabors: number;
-  yearJointKeyEnt: number;
-  typeEnergy: string;
-  auditingAuthority: string;
+  chemicalName: string = null;
+  cas: string = null;
+  chemicalFormula: string = null;
+  chemicalProperties: string = null;
+  supplier: string = null;
+  area: number = null;
+  totalLabors: number = null;
+  yearJointKeyEnt: number = null;
+  typeEnergy: string = null;
+  auditingAuthority: string = null;
   name: string;
   type: string;
   fileUrl: string;
@@ -58,7 +57,7 @@ export class EditDigitizedRecordsComponent implements OnInit {
   modalTitle: string = 'digitized-records_upload_file';
   title: string = "digitized-records_change_file_url";
   subTitle: string = "digitized-records_upload_file_url_new";
-  selectboxTitle: string = "search-widget-selectbox_title-department";
+  // selectboxTitle: string = "search-widget-selectbox_title-department";
   @ViewChild(ModalChangeUrlComponent) modal: ModalChangeUrlComponent;
 
   constructor(
@@ -86,13 +85,13 @@ export class EditDigitizedRecordsComponent implements OnInit {
       this.service.getListDepartment().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          let newArr = result.data;
-          let dataNull = {
-            name: "--- Chọn phòng ban ---",
-            code: ""
-          }
-          newArr.unshift(dataNull);
-          this.departmentList = newArr;
+          // let newArr = result.data;
+          // let dataNull = {
+          //   name: "--- Chọn phòng ban ---",
+          //   code: ""
+          // }
+          // newArr.unshift(dataNull);
+          this.departmentList = result.data;
           this.loadDataId();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -112,7 +111,7 @@ export class EditDigitizedRecordsComponent implements OnInit {
     window.history.back();
   }
   onChangeDepartment(e) {
-    this.deparmantId = e.data.code
+    this.deparmantId = e.target.value
 
   }
   loadDataId() {
@@ -120,6 +119,7 @@ export class EditDigitizedRecordsComponent implements OnInit {
       this.service.getDataDetail(this.id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          // debugger
           this.data = result.data;
           this.idDoc = this.data?.code
           this.businessCode = this.data?.businessCode
@@ -164,7 +164,7 @@ export class EditDigitizedRecordsComponent implements OnInit {
     window.history.back();
 
   }
-  checkShowOrHiden(){
+  checkShowOrHiden() {
     this.isShowChemical = false;
     this.isShowEnegy = false;
     if (this.admstrProcedSectorCode == 'HOACH') {
@@ -204,9 +204,9 @@ export class EditDigitizedRecordsComponent implements OnInit {
       chemicalFormula: this.chemicalFormula,
       chemicalProperties: this.chemicalProperties,
       supplier: this.supplier,
-      area: this.area.toString(),
-      totalLabors: this.totalLabors.toString(),
-      yearJointKeyEnt: this.yearJointKeyEnt.toString(),
+      area: this.area,
+      totalLabors: this.totalLabors,
+      yearJointKeyEnt: this.yearJointKeyEnt,
       typeEnergy: this.typeEnergy,
       auditingAuthority: this.auditingAuthority,
       admstrProcedSector: { code: this.admstrProcedSectorCode }
@@ -215,9 +215,10 @@ export class EditDigitizedRecordsComponent implements OnInit {
     this.updateData(data);
   }
   onChangeAdmstrProcedSector(e) {
+    // debugger
     this.isShowChemical = false;
     this.isShowEnegy = false;
-    this.admstrProcedSectorCode = e.data.code;
+    this.admstrProcedSectorCode = e.target.value;
     if (this.admstrProcedSectorCode == 'HOACH') {
       this.isShowChemical = true;
     }
@@ -247,7 +248,7 @@ export class EditDigitizedRecordsComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  
+
   updateURL(e) {
     this.fileUrl = e;
   }
@@ -269,13 +270,13 @@ export class EditDigitizedRecordsComponent implements OnInit {
       this.service.getAdmstrProcedSector().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          let newArr = result.data;
-          let dataNull = {
-            name: "--- Lĩnh vực ---",
-            code: ""
-          }
-          newArr.unshift(dataNull);
-          this.admstrProcedSector = newArr;
+          // let newArr = result.data;
+          // let dataNull = {
+          //   name: "--- Lĩnh vực ---",
+          //   code: ""
+          // }
+          // newArr.unshift(dataNull);
+          this.admstrProcedSector = result.data;
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

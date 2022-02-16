@@ -32,11 +32,18 @@
                         <label for="deparmant"
                             class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-deparment' |
                             translate}}<span class="obligatory ml-2"> *</span></label>
+                        <div class="col-lg-7 col-md-7 boxInput">
+                            <select class="form-control" (change)="onChangeDepartment($event)"
+                                [(ngModel)]="deparmantId">
+                                <option value=null>{{'search-widget-selectbox_title-department' | translate}}</option>
+                                <option *ngFor="let item of departmentList" value="{{item.code}}">{{item.name}}</option>
+                            </select>
+                        </div>
 
-                        <selectbox-w-search id="deparmant" class="selectbox col-lg-7 col-md-7 boxwidth"
+                        <!-- <selectbox-w-search id="deparmant" class="selectbox col-lg-7 col-md-7 boxwidth"
                             [searchId]="'searchWidgetAttributesId'" [data]="departmentList" [title]="selectboxTitle"
                             (onSelect)="onChangeDepartment($event)">
-                        </selectbox-w-search>
+                        </selectbox-w-search> -->
                     </div>
                     <div class="row mt-0">
                         <label for="sectors"
@@ -82,11 +89,18 @@
                         <label for="deparmant"
                             class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-adms-proced-sector' |
                             translate}}<span class="obligatory ml-2"> *</span></label>
-                        <selectbox-w-search id="adms" class="selectbox col-lg-7 col-md-7 boxwidth"
+                        <div class="col-lg-7 col-md-7 boxInput">
+                            <select class="form-control" (change)="onChangeAdmstrProcedSector($event)"
+                                [(ngModel)]="admstrProcedSectorCode">
+                                <option value=null>--- {{'digitized-records-adms-proced-sector' | translate}}--- </option>
+                                <option *ngFor="let item of admstrProcedSector" value="{{item.code}}">{{item.name}}</option>
+                            </select>
+                        </div>
+                        <!-- <selectbox-w-search id="adms" class="selectbox col-lg-7 col-md-7 boxwidth"
                             [searchId]="'searchWidgetAdmstrProcedSectorId'" [data]="admstrProcedSector"
                             title="digitized-records-adms-proced-sector"
                             (onSelect)="onChangeAdmstrProcedSector($event)">
-                        </selectbox-w-search>
+                        </selectbox-w-search> -->
                     </div>
                     <div *ngIf="isShowChemical">
                         <div class="row mt-0">
@@ -137,7 +151,7 @@
                                 translate}}
                             </label>
                             <div class="col-lg-7 col-md-7 boxInput">
-                                <input type="number" [(ngModel)]="totalLabors" 
+                                <input type="number" [(ngModel)]="totalLabors"
                                     placeholder="{{'digitized-records-issued-total-labors' | translate}}">
                             </div>
                             <div *ngIf="error" class="obligatory">{{'digitized-records-issued-total-labors-error' |

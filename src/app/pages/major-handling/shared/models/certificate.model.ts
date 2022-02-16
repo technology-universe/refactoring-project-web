@@ -7,7 +7,7 @@ export class CertificateModel {
   decription: string;
   id: string;
   name: string;
-  url: string;
+  fileURL: string;
 }
 
 export class BPCertModel {

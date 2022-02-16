@@ -26,10 +26,10 @@ export class RegisterComponent implements OnInit {
       'Reg_Username': new FormControl("", [Validators.required, Validators.minLength(6), Validators.maxLength(12), Validators.pattern('^[A-Za-z][A-Za-z0-9_-]*')]),
       'Reg_Password': new FormControl("", [Validators.required, Validators.pattern('(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[$@$!%*?&]).{8,}')]),
       'Reg_Fullname': new FormControl("", [Validators.required]),
-      'Reg_Dateofbirth': new FormControl("", [Validators.required]),
+      // 'Reg_Dateofbirth': new FormControl("", [Validators.required]),
       'Reg_Phone': new FormControl("", [Validators.pattern('^((\\+84-?)|0)?[0-9]{10}$'), Validators.required]),
       'Reg_Email': new FormControl("", [Validators.required, Validators.pattern('[A-Za-z0-9\-]+[\@]+[A-Za-z0-9]+[\.]+[A-Za-z]{1,}$')]),
-      'Reg_Orgid': new FormControl(""),
+      // 'Reg_Orgid': new FormControl(""),
     });
     //this.checkLang();
   }
@@ -43,18 +43,18 @@ export class RegisterComponent implements OnInit {
   get Reg_Fullname(){
     return this.registerFormGroup.get('Reg_Fullname');
   }
-  get Reg_Dateofbirth(){
-    return this.registerFormGroup.get('Reg_Dateofbirth');
-  }
+  // get Reg_Dateofbirth(){
+  //   return this.registerFormGroup.get('Reg_Dateofbirth');
+  // }
   get Reg_Phone(){
     return this.registerFormGroup.get('Reg_Phone');
   }
   get Reg_Email(){
     return this.registerFormGroup.get('Reg_Email');
   }
-  get Reg_Orgid(){
-    return this.registerFormGroup.get('Reg_Orgid');
-  }
+  // get Reg_Orgid(){
+  //   return this.registerFormGroup.get('Reg_Orgid');
+  // }
  //register new acc
   submitRegister(){
     const form = this.registerFormGroup.value;
@@ -68,7 +68,7 @@ export class RegisterComponent implements OnInit {
       user_name: form.Reg_Username,
       password: form.Reg_Password,
       full_name: form.Reg_Fullname,
-      dateofbirth: form.Reg_Dateofbirth,
+      // dateofbirth: form.Reg_Dateofbirth,
       email: form.Reg_Email,
       phone: form.Reg_Phone,
       org_id: org_id
@@ -118,7 +118,4 @@ export class RegisterComponent implements OnInit {
       localStorage.setItem("webLang","en");
     }
   }
-
-
-
 }
