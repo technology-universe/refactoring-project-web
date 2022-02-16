@@ -54,6 +54,8 @@ export class ConfigUserComponent implements OnInit {
   subscribeFromSelectionBaseStep(bs: BaseStepModel) {
     this.isSelectedBaseStep = true;
     this.selectedBaseStep = bs;
+    this.page = 1;
+    this.searchKey = "";
     this.loadData("", this.selectedBaseStep.id, this.page, this.sort, this.sortBy, this.searchKey);
   }
 
