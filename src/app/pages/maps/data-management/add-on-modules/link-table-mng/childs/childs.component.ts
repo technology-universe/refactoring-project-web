@@ -13,6 +13,7 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { CreateChildComponent } from './create-child/create-child.component';
+import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 
 @Component({
   selector: 'childs-modal',
@@ -179,6 +180,7 @@ export class ChildsComponent implements OnInit {
     if (returnData) {
       let checkTypeReturnString = ["string", "double", "int", "number", "float"];
       if (checkTypeReturnString.includes(objField.dataType))  returnVal = returnData;
+      if (objField.componentUI == "TextArea") returnVal = AutoFormProcess.formatTextArea(returnData);
       if (objField.componentUI == "Combobox(SingleChoice)") returnVal = returnData.name;
       if (objField.componentUI == "Combobox(MultiChoice)") {
         if (returnData && returnData.length > 0) {
