@@ -55,4 +55,12 @@ export class PubSubService {
   onSelectSelectboxPub(data: object){
     this.onSelectSelectboxSubject.next(data);
   }
+
+  //link table map onFillingCoordinates
+  public onFillingCoordinatesSubject = new Subject<object>();
+  onFillingCoordinatesSubjectEvent = this.onFillingCoordinatesSubject.asObservable();
+
+  onFillingCoordinates(data: object){
+    this.onFillingCoordinatesSubject.next(data);
+  }
 }

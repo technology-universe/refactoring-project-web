@@ -98,7 +98,7 @@ export class ChildsComponent implements OnInit {
     this.parentTableModel = parentTableModel;
     this.childObjClassCode = childObjClassCode;
     this.parentKeyValue = parentKeyValue;
-    this.loadData(this.parentKeyValue.value, this.searchKey);
+    this.loadData(this.grandData.code, this.parentKeyValue.value, this.searchKey);
     this.getLayerFields(this.childObjClassCode, "");
     this.getCurrentObjClass(this.childObjClassCode, "");
   }
@@ -152,9 +152,9 @@ export class ChildsComponent implements OnInit {
     })
   }
 
-  loadData(tradeCode: string, searchKey: string) {
+  loadData(parentCode: string, tradeCode: string, searchKey: string) {
     this.isShowLoading = true;
-    this.mapService.getLinkTableByCode(this.childObjClassCode, tradeCode, searchKey).subscribe(rs => {
+    this.mapService.getLinkTableChildByCode(this.childObjClassCode, parentCode, tradeCode, searchKey).subscribe(rs => {
       let result = rs as ApiReturnModel;
       this.isShowLoading = false;
       if (result.code == 0) {
@@ -202,7 +202,7 @@ export class ChildsComponent implements OnInit {
   search($event){
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData(this.parentKeyValue.value, this.searchKey);
+    this.loadData(this.grandData.code, this.parentKeyValue.value, this.searchKey);
   }
 
   create() {
@@ -218,7 +218,7 @@ export class ChildsComponent implements OnInit {
   }
 
   onActionSuccess(){
-    this.loadData(this.parentKeyValue.value, this.searchKey);
+    this.loadData(this.grandData.code, this.parentKeyValue.value, this.searchKey);
     this.onLoadData.emit();
   }
 

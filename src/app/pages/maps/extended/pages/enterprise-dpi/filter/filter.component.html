@@ -68,6 +68,7 @@
     </div>
     <div class="text-center w-100">
         <button type="button" *ngIf="checkShowingResetBtn()" class="btn btn-light mr-2 p-2" (click)="reset()"><i class="mdi mdi-refresh"></i> {{'global_reset' | translate}}</button>
-        <button type="button" class="btn btn-success mr-2 p-2" (click)="clickLink()"><i class="mdi mdi-filter-outline"></i> {{'extended-management-ent_dpi_filter-title' | translate}}</button>
+        <button type="button" class="btn btn-warning mr-2 p-2" (click)="clickLink()"><i class="mdi mdi-filter-outline"></i> {{'extended-management-ent_dpi_filter-title' | translate}}</button>
+        <button type="button" class="btn btn-success mr-2 p-2" (click)="exportExcel()"><i class="mdi mdi-download"></i> {{'global_download' | translate}}</button>
     </div>
 </div>
