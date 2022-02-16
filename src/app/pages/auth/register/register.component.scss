@@ -2,9 +2,6 @@
     font-weight: bold;
     font-size: 1rem;
 }
-.valid{
-    color: red;
-}
 .form-control{
     border: solid 1px rgb(207, 207, 207);
     border-radius: 10px !important;
@@ -15,4 +12,13 @@
 }
 input{
     font-size: 0.9rem !important;
+}
+label {
+    font-size: .8rem !important;
+}
+
+.bottom-line {
+    border-bottom: 1px solid #198ae3; 
+    padding-bottom: 0.3rem; 
+    font-size: 0.8rem;
 }

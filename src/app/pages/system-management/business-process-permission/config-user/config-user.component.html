@@ -30,13 +30,17 @@
                     </thead>
                     <tbody *ngIf="totalUserBPPermissions > 0">
                         <tr *ngFor="let userPerm of selectedUserBPPermission">
-                            <td >
+                            <td *ngIf="!userPerm.user">
+                                <span class="avatar-title bg-secondary">?</span>
+                            </td>
+                            <td *ngIf="!userPerm.user" colspan="3"><i class="not-found-content">{{'busi-proc-config-procstep_deleted_user' | translate}}</i></td>
+                            <td *ngIf="userPerm.user">
                                 <img *ngIf="checkAvatarUrl(userPerm.user.avatarUrl)" src="{{userPerm.user.avatarUrl}}" class="img-fluid userlist-img" alt="">
                                 <span *ngIf="!checkAvatarUrl(userPerm.user.avatarUrl) && userPerm.user.firstName && userPerm.user.lastName" class="avatar-title bg-primary">{{userPerm.user.lastName.charAt(0)}}{{userPerm.user.firstName.charAt(0)}}</span>
                             </td>
-                            <td>{{userPerm.user.lastName}} {{userPerm.user.firstName}}</td>
-                            <td>{{userPerm.user.username}}</td>
-                            <td>{{userPerm.user.email}}</td>
+                            <td *ngIf="userPerm.user">{{userPerm.user.lastName}} {{userPerm.user.firstName}}</td>
+                            <td *ngIf="userPerm.user">{{userPerm.user.username}}</td>
+                            <td *ngIf="userPerm.user">{{userPerm.user.email}}</td>
                             <td class="text-center">
                                 <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="openDeleteModal(userPerm)"><span class="mdi mdi-delete text-danger"></span></button>
                             </td>
