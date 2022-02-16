@@ -22,7 +22,8 @@ export const Constant = {
     DEPARTMENT_GET_LIST: "Department",
     //POSITION
     POSITION_GET_LIST: "position",
-
+    //enterpríe
+    REGISTER_ENT:"Enterprise",
     //SYSTEM MANAGEMENT USER
     SM_USER_CREATE: 'user',
     SM_USER_DELETE: 'user/{user_id}',
