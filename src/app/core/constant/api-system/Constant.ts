@@ -26,7 +26,6 @@ export const Constant = {
 
     //SYSTEM MANAGEMENT USER
     SM_USER_CREATE: 'user',
-    SM_USER_ENT_CREATE: 'user/register/enterprise',
     SM_USER_DELETE: 'user/{user_id}',
     SM_USER_UPDATE: 'user/{user_id}',
     SM_USER_DETAIL: 'user/{user_id}',
@@ -36,6 +35,13 @@ export const Constant = {
     SM_USER_CHANGE_ROLE: 'user/changeRole/{user_id}',
     SM_USER_CHANGE_STATUS: 'user/changeStatus/{user_id}',
     SM_USER_RESET_PASS: 'user/resetPassword/{user_id}',
+    //SYSTEM MANAGEMENT USER
+    SM_ENT_ACCEPT: 'enterprise/accept',
+    SM_ENT_CRUD: 'enterprise/{id}',
+    SM_ENT_GET_LIST: 'enterprise?searchKey={searchKey}',
+    SM_ENT_LIST_PAGING: 'enterprise/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    SM_ENT_USER_GET_LIST: 'user/enterprise?searchKey={searchKey}',
+    SM_ENT_USER_GET_LIST_PAGING: 'user/enterprise/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     //SYSTEM MANAGEMENT MAIL
     SM_MAIL_CREATE: 'emailConfig',
     SM_MAIL_DELETE: 'emailConfig/{id}',

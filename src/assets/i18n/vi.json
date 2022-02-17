@@ -214,6 +214,7 @@
 
     "sidebar-menu-system_management": "Quản trị hệ thống",
     "sidebar-menu-system_management_user": "Quản trị người dùng",
+    "sidebar-menu-system_management_enterprise": "Quản trị doanh nghiệp",
     "sidebar-menu-system_management_bussiness_process_config": "Cấu hình quy trình nghiệp vụ",
     "sidebar-menu-system_management_bussiness_process_permission": "Cấu hình xử lý nghiệp vụ",
     "sidebar-menu-system_management_group_layer": "Cấu hình nhóm dữ liệu",
@@ -280,6 +281,7 @@
     "user-firstname": "Tên",
     "user-lastname": "Họ",
     "user-fullname": "Họ và tên",
+    "user-fullname_rep": "Họ và tên đại diện",
     "user-account": "Thông tin tài khoản",
     "user-username": "Tên đăng nhập",
     "user-password": "Mật khẩu",
@@ -346,6 +348,19 @@
     "role-infor-modal_operator_detail": "Vai trò Cán bộ vận hành, xử lý tất cả nghiệp vụ chính (trừ một số nghiệp vụ Quản trị hệ thống của Quản trị viên).",
     "role-infor-modal_lgsp_detail": "Vai trò Liên thông trục, xử lý các nghiệp vụ liên quan đến Chia sẻ dữ liệu.",
     "role-infor-modal_other_detail": "Các vai trò khác",
+
+    "ent-management-title": "Quản trị doanh nghiệp",
+    "ent-management-activate": "Kích hoạt",
+    "ent-management-activate_accepted": "Đã kích hoạt",
+    "ent-management-activate_unaccepted": "Từ chối",
+    "ent-management-activate_waiting": "Đang chờ",
+    "ent-management-activate_not_reg": "Chưa đăng ký",
+    "ent-management-ent_type": "Loại hình",
+    "ent-management-ent_code": "Mã doanh nghiệp",
+    "ent-management-ent_name": "Tên doanh nghiệp",
+    "ent-management-ent_infor_title": "Thông tin doanh nghiệp",
+    "ent-management-no_reg_infor": "Chưa có thông tin đăng ký doanh nghiệp",
+
 
     "mail-title": "Cấu hình mail",
     "mail-port": "Port",
