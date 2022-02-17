@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { AutoFormRegex } from '@app/core/lib/auto-form-regex';
 import { Basic } from '@app/core/lib/basic';
@@ -15,8 +16,11 @@ import { SubtableService } from '../share/subtable.service';
   styleUrls: ['./subtable-main.component.scss']
 })
 export class SubtableMainComponent implements OnInit {
+  itemClicked:number;
   layerCode: string;
   layerSubCode: string;
+  layerCodeChild: string;
+  layerSubCodeChild: string;
   layerName: string;
   businessCode: string;
   layer: any[] = [];
@@ -33,7 +37,8 @@ export class SubtableMainComponent implements OnInit {
   showOrHidenSubTable: boolean = false;
   showOrHidenButton: boolean = false;
   linkTable: ChildTableModel[] = [];
-
+  currentTab: string = "";
+  stateOfButton: boolean[];
   codeOfEnt: string;
   // _data:any[]=[];
   currentObjFields: ObjFieldModel[] = [];
@@ -45,7 +50,7 @@ export class SubtableMainComponent implements OnInit {
 
   constructor(
     // public activatedRoute: ActivatedRoute,
-    // public routerService: Router,
+    public routerService: Router,
     public translate: TranslateService,
     // public baseService: BasicService,
     // public LayerListService: LayerListService,
@@ -120,7 +125,7 @@ export class SubtableMainComponent implements OnInit {
 
     this.showingData = null;
     this.layerCode = $event.data.code;
-    this.layerSubCode = $event.data.subCode;
+    this.layerSubCode = $event.data.subCode ? $event.data.subCode : '';
     this.layerName = $event.data.name
     // debugger
     // if(this.layerCode == 'IndustrialPark'){
@@ -128,7 +133,6 @@ export class SubtableMainComponent implements OnInit {
     //   this.showIndustry=true;
     //   this.getListIndustrialPark()
     // }
-
     if (this.layerCode == 'IndustrialCluster') {
       this.selectboxTitleIndustry = "search-widget-selectbox_title-industrial-cluster"
       this.showIndustry = true;
@@ -226,6 +230,7 @@ export class SubtableMainComponent implements OnInit {
     }
   }
   loadObjFieldsData() {
+    // debugger
     try {
       this.subtableService.getListObjFieldsByCode(this.layerCode, this.layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -240,7 +245,7 @@ export class SubtableMainComponent implements OnInit {
           })
 
 
-          // console.log(this.currentObjFields)
+          console.log(this.currentObjFields)
           // this.setValue();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -255,7 +260,7 @@ export class SubtableMainComponent implements OnInit {
   loadLinkTable() {
     this.linkTable = [];
     let currentLayer = this.layer.filter(item => {
-      if (item.code == this.layerCode && item.subCode == this.layerSubCode) {
+      if (item.code == this.layerCode && (item.subCode ? item.subCode: '' == this.layerSubCode)) {
         return item
       }
     })
@@ -267,6 +272,8 @@ export class SubtableMainComponent implements OnInit {
         }
       }
     }
+    console.log(this.linkTable)
+
   }
   processAndRenderColorAndIcon(child: ChildTableModel) {
     let icon = "mdi mdi-file-table-box";
@@ -332,7 +339,6 @@ export class SubtableMainComponent implements OnInit {
     if (this.layerSubCode) {
       layer = layer + '/' + this.layerSubCode
     }
-    // debugger
     try {
       this.subtableService.getInfoLayerById(layer, this.businessCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -357,7 +363,6 @@ export class SubtableMainComponent implements OnInit {
     }
   }
   setValue() {
-
     for (let item of this.currentObjFields) {
       for (const [key, value] of Object.entries(this.showingData)) {
         // debugger
@@ -451,7 +456,17 @@ export class SubtableMainComponent implements OnInit {
     }
     return false
   }
-  openLinkTableModal(child) {
+  openLinkTableModal(child,i) {
+    // console.log(child)
+    this.layerCodeChild= child?.code
+    this.layerSubCodeChild= child?.subCode ? child?.subCode : '';
 
+    this.itemClicked = -1;
+    if (this.itemClicked === i) { this.itemClicked = -1; }
+    else { this.itemClicked = i; }
   }
+  createReport(){
+    this.routerService.navigate(['/business-report/create'],{queryParams:{'code':this.layerCodeChild,'subCode':this.layerSubCodeChild}})
+  }
+
 }

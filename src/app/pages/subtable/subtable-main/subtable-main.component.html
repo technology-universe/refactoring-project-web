@@ -114,12 +114,35 @@
                 <div class="row">
                     <div class="group-infor mt-3">
                         <!-- <label class="group-label">{{"subtable-by-year" | translate}}</label> -->
-                        <label class="group-label">{{"subtable-enterprise-input" | translate}}</label> 
-                        <ng-container *ngFor="let child of linkTable" >
+                        <!-- <label class="group-label">{{"subtable-enterprise-input" | translate}}</label>  -->
+                        <div class="d-flex flex-wrap justify-content-center col-12">
+                            <nav class="nav navTitle" *ngFor="let child of linkTable; let i = index">
+                                <a class="nav-link border" (click)="openLinkTableModal(child,i)" id="backColor0"
+                                [ngClass]="{'itemClicked': itemClicked == i}">{{child.name}}</a>
+                            </nav>
+                        </div>
+                        <div class="row btn-create-report">
+                            <!-- <div class=" p-0 mr-2 ml-auto">
+                                <div class="search">
+                                    <div class="iconsearch">
+                                        <div class=""><i class="mdi mdi-magnify"></i></div>
+                                    </div>
+                                    <input class="searchInput" type="text" name="search" [(ngModel)]="searchInput"
+                                        autocomplete="off" placeholder="Tìm kiếm..." (ngModelChange)="search($event)">
+                                </div>
+                            </div> -->
+        
+                            <button class="btn btn-primary ml-2" (click)="createReport()"><i class="mdi mdi-plus"></i>
+                                {{"global_create" | translate}}</button>
+                        </div>
+                        <!-- <div class="d-flex flex-wrap" *ngFor="let child of linkTable; let i = index">
+                            <h4 class="mt-2 tab"  [ngClass]="{'activeTab': itemClicked == i}" (click)="openLinkTableModal(child,i)" >
+                                {{child.name}}</h4>
+                        </div> -->
+                        <!-- <ng-container *ngFor="let child of linkTable" >
                             <button class="btn btn-{{child.btnColor}} p-1" title="Xem liên kết {{child.name}}" (click)="openLinkTableModal(child)"><span class="{{child.iconCode}}"></span></button>
-                        </ng-container>
-                        
-                        <div class="group-content">
+                        </ng-container> -->
+                        <!-- <div class="group-content">
                             <div *ngFor="let item of _returnData | keyvalue: orderBySeqNumber; let i = index">
                                 <div class="row popup-row align-items-center">
                                     <div class="col-5 p-1">
@@ -168,7 +191,7 @@
                             <div>
                                 <i class="not-found-content">{{'global_no-infor' | translate}}</i>
                             </div>
-                        </div>
+                        </div> -->
                     </div>
                 </div>
             </div>

@@ -9,15 +9,18 @@ import { FormsModule } from '@angular/forms';
 import { SelecboxMultiChoiceComponentSubTable } from './reused/selecbox-multi-choice/selecbox-multi-choice.component';
 import { SelecboxSingleChoiceComponentSubTable } from './reused/selecbox-single-choice/selecbox-single-choice.component';
 import { SharedModule } from '@app/shared/shared.module';
+import { CreateReportComponent } from './subtable-main/create-report/create-report.component';
+import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 
 
 @NgModule({
   declarations: [
     SubtableMainComponent, 
     SelecboxMultiChoiceComponentSubTable, 
-    SelecboxSingleChoiceComponentSubTable
+    SelecboxSingleChoiceComponentSubTable, CreateReportComponent,
   ],
   imports: [
+    AutoFormModule,
     FormsModule,
     CommonModule,
     SubtableRoutingModule,

@@ -72,4 +72,24 @@ export class SubtableService {
     const url = this.systemApiUrl.concat(Constants.REGISTER_ENT)
     return this.http.post(url,data);
   }
+  getListObjFields(code: string, subCode: string, searchKey: string){
+    if (!subCode) subCode = ""
+    
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS_WITH_SEARCH).replace("{layer_code}", code)
+                                                                        .replace("{layer_subCode}", subCode)
+                                                                        .replace("{searchKey}", searchKey);
+    return this.http.get(url);
+  }
+  createEntReport(data,code,subCode){
+    //test
+    if(subCode){
+      code = code +'/'+subCode
+    }
+    const url = this.mainApiUrl.concat(code)
+    return this.http.post(url,data);
+  }
+  // getDetailObjField(id: string){
+  //   const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS_DETAILS).replace("{field_id}", id);
+  //   return this.http.get(url);
+  // }
 }
