@@ -25,7 +25,8 @@
                                         <label class="title">{{item.name}}:</label>
                                     </div>
                                     <div class="col-9 pl-3">
-                                        <div class="content" *ngIf="item.value && item.componentUI === 'InputText'">{{item.value}}</div>
+                                        <div class="content" *ngIf="item.value && (item.componentUI === 'InputText' || item.componentUI === 'TextView')">{{item.value}}</div>
+                                        <div class="content" *ngIf="item.value && item.componentUI === 'TextArea'" [innerHTML]="item.value"></div>
                                         <div class="content" *ngIf="item.value && (item.componentUI === 'Calendar(Date)' || item.componentUI === 'Calendar(DateTime)' || item.code === 'CreatedAt' || item.code === 'UpdatedAt')">{{formatDateTime(item.value)}}</div>
                                         <div class="content" *ngIf="item.value && item.componentUI === 'Combobox(SingleChoice)'">
                                             <label *ngIf="item.code == 'Status' && item.value.code == '1'" class="badge badge-pill badge-bg-success">{{item.value.name}}</label>
@@ -71,7 +72,8 @@
                                         <label class="title">{{item.name}}:</label>
                                     </div>
                                     <div class="col-9 pl-3">
-                                        <div class="content" *ngIf="item.value && item.componentUI === 'InputText'">{{item.value}}</div>
+                                        <div class="content" *ngIf="item.value && (item.componentUI === 'InputText' || item.componentUI === 'TextView')">{{item.value}}</div>
+                                        <div class="content" *ngIf="item.value && item.componentUI === 'TextArea'" [innerHTML]="item.value"></div>
                                         <div class="content" *ngIf="item.value && (item.componentUI === 'Calendar(Date)' || item.componentUI === 'Calendar(DateTime)' || item.code === 'CreatedAt' || item.code === 'UpdatedAt')">{{formatDateTime(item.value)}}</div>
                                         <div class="content" *ngIf="item.value && item.componentUI === 'Combobox(SingleChoice)'">{{item.value.name}}</div>
                                         <div class="content" *ngIf="item.value && item.componentUI === 'Combobox(MultiChoice)'">

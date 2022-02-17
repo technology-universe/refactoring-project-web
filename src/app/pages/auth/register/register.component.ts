@@ -5,6 +5,11 @@ import {ApiReturnModel} from '@shared/models/global.model';
 import {AuthService} from '@core/services/auth/auth.service';
 import {ToastrService} from 'ngx-toastr';
 import {TranslateService} from '@ngx-translate/core';
+import { Validator } from '@core/lib/validator';
+import { Basic } from '@core/lib/basic';
+import { CacheAll } from '@core/lib/cache';
+import { CacheConst } from '@app/core/constant/AnyConstant';
+import { SystemRoutingEnum } from '@shared/enums/routing.enum';
 
 @Component({
   selector: 'app-register',
@@ -17,105 +22,89 @@ export class RegisterComponent implements OnInit {
   registerFormGroup: FormGroup;
   registerData: any;
 
+  isShowPassword: boolean = false;
+  token: string;
+
   constructor(public authService: AuthService, public toast: ToastrService, public routerService: Router, public translate: TranslateService) { }
 
   ngOnInit() {
-    window.localStorage.clear();
-    //this.registerForm = new RegisterModel;
+    // window.localStorage.clear();
+    this.checkLoginUser();
     this.registerFormGroup = new FormGroup({
-      'Reg_Username': new FormControl("", [Validators.required, Validators.minLength(6), Validators.maxLength(12), Validators.pattern('^[A-Za-z][A-Za-z0-9_-]*')]),
-      'Reg_Password': new FormControl("", [Validators.required, Validators.pattern('(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[$@$!%*?&]).{8,}')]),
-      'Reg_Fullname': new FormControl("", [Validators.required]),
-      // 'Reg_Dateofbirth': new FormControl("", [Validators.required]),
-      'Reg_Phone': new FormControl("", [Validators.pattern('^((\\+84-?)|0)?[0-9]{10}$'), Validators.required]),
-      'Reg_Email': new FormControl("", [Validators.required, Validators.pattern('[A-Za-z0-9\-]+[\@]+[A-Za-z0-9]+[\.]+[A-Za-z]{1,}$')]),
-      // 'Reg_Orgid': new FormControl(""),
+      username: new FormControl('', [Validators.required, Validator.Username]),
+      password: new FormControl('', [Validators.required, Validator.Password]),
+      firstName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
+      lastName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
+      email: new FormControl('', [Validators.required, Validator.EmailValidator]),
+      phone: new FormControl('', [Validator.PhoneValidator]),
+      address: new FormControl('', [Validators.maxLength(500), Validator.TextValidator]),
     });
-    //this.checkLang();
   }
 
-  get Reg_Username(){
-    return this.registerFormGroup.get('Reg_Username');
+  get username(){
+    return this.registerFormGroup.get('username');
   }
-  get Reg_Password(){
-    return this.registerFormGroup.get('Reg_Password');
+  get password(){
+    return this.registerFormGroup.get('password');
   }
-  get Reg_Fullname(){
-    return this.registerFormGroup.get('Reg_Fullname');
+  get firstName(){
+    return this.registerFormGroup.get('firstName');
   }
-  // get Reg_Dateofbirth(){
-  //   return this.registerFormGroup.get('Reg_Dateofbirth');
-  // }
-  get Reg_Phone(){
-    return this.registerFormGroup.get('Reg_Phone');
+  get lastName(){
+    return this.registerFormGroup.get('lastName');
   }
-  get Reg_Email(){
-    return this.registerFormGroup.get('Reg_Email');
+  get email(){
+    return this.registerFormGroup.get('email');
   }
-  // get Reg_Orgid(){
-  //   return this.registerFormGroup.get('Reg_Orgid');
-  // }
+  get phone(){
+    return this.registerFormGroup.get('phone');
+  }
+  get address(){
+    return this.registerFormGroup.get('address');
+  }
  //register new acc
-  submitRegister(){
+  onSubmit(){
     const form = this.registerFormGroup.value;
-    let org_id;
-    if (form.Reg_Orgid) {
-      org_id = form.Reg_Orgid;
-    } else {
-      org_id = "";
+    let registerData = {
+      username: form.username.toLowerCase(),
+      password: this.authService.encryptedPassword(form.password),
+      firstName: Basic.trimAndRemoveDoubleSpace(form.firstName),
+      lastName: Basic.trimAndRemoveDoubleSpace(form.lastName),
+      email: form.email.toLowerCase(),
+      address: form.address ? Basic.trimAndRemoveDoubleSpace(form.address) : null,
+      phone: form.phone ? form.phone : null,             
+      role: {
+        code: "ENTERPRISE"
+      },
+      status: {
+        code: "1"
+      }
     }
-    this.registerData = {
-      user_name: form.Reg_Username,
-      password: form.Reg_Password,
-      full_name: form.Reg_Fullname,
-      // dateofbirth: form.Reg_Dateofbirth,
-      email: form.Reg_Email,
-      phone: form.Reg_Phone,
-      org_id: org_id
-    }
-
-  try {
-    // this.authService.userRegister(this.registerData).subscribe(rs => {
-    //   let result = rs as ApiReturnModel;
-    //   if (result.status){
-    //     this.toast.success(this.translate.instant('auth_register-success'));
-    //     this.routerService.navigate(['auth/login'], {})
-    //   } else {
-    //     this.toast.error(result.msg);
-    //   }
-    // }, error => {
-    //     this.toast.error(error);
-    // })
-  } catch (error) {
-    throw new Error(error);
+    this.submitRegister(registerData);
   }
 
-}
-
-  //change language
-  changeLanguage(){
-    let currentLang = document.getElementById("languageToggle") as HTMLAnchorElement;
-    if (currentLang.innerHTML.includes("england.png")){
-      currentLang.innerHTML = '<img src="../../../assets/images/flags/vietnam.png" alt="VI" width="29" height="17">';
-      this.translate.use("vi");
-      localStorage.setItem("webLang","vi");
-    } else {
-      currentLang.innerHTML = '<img src="../../../assets/images/flags/england.png" alt="EN" width="29" height="17">';
-      this.translate.use("en");
-      localStorage.setItem("webLang","en");
-    }
+  submitRegister(registerData){
+    this.authService.registerUser(registerData).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant('auth_register-success'));
+        this.routerService.navigate([SystemRoutingEnum.AUTH], {queryParams: {}});
+      } else {
+        this.toast.error(result.message);
+      }
+    }, error => {
+        this.toast.error(error.message);
+    })
   }
 
-  checkLang(){
-    let langCode = localStorage.getItem("webLang");
-    let currentLang = document.getElementById("languageToggle") as HTMLAnchorElement;
-    if (langCode === "vi"){
-      currentLang.innerHTML = '<img src="../../../assets/images/flags/vietnam.png" alt="VI" width="29" height="17">';
-      this.translate.use("vi");
-    } else {
-      currentLang.innerHTML = '<img src="../../../assets/images/flags/england.png" alt="EN" width="29" height="17">';
-      this.translate.use("en");
-      localStorage.setItem("webLang","en");
-    }
+  togglePassword(){
+    this.isShowPassword = !this.isShowPassword;
+  }
+
+  checkLoginUser(){
+    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+    if (this.token) this.routerService.navigate([SystemRoutingEnum.HOME], {}).then(() => {
+      window.location.reload();
+    });
   }
 }

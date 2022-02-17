@@ -190,4 +190,12 @@ export class AuthService {
   encryptedPassword(password: string){
     return sha256.hex(password)
   }
+
+  registerUser(data) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json'
+    });
+    const url = this.systemApiUrl.concat(Constant.AUTH_REGISTER);
+    return this.http.post(url, data, {headers: headers});
+  }
 }

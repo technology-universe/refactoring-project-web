@@ -4,6 +4,7 @@ export const Constant = {
     AUTH_LOGOUT: 'logout?uid={user_id}&deid={device_id}',
     AUTH_TOKEN_VALIDATE: 'validateToken',
     AUTH_USER_PERMISSION: 'permission/byUserId',
+    AUTH_REGISTER: 'register/enterprise',
     //BP PERMISSION FOR USER
     GET_BP_PERMISSON: 'PBBaseStepUser?sortBy=seqNum&sortOrder=asc&userId={userId}',
     GET_BP_PERMISSON_BY_BASE_STEP: 'PBBaseStepUser?sortBy=seqNum&sortOrder=asc&baseStepId={baseStepId}',
@@ -35,6 +36,13 @@ export const Constant = {
     SM_USER_CHANGE_ROLE: 'user/changeRole/{user_id}',
     SM_USER_CHANGE_STATUS: 'user/changeStatus/{user_id}',
     SM_USER_RESET_PASS: 'user/resetPassword/{user_id}',
+    //SYSTEM MANAGEMENT USER
+    SM_ENT_ACCEPT: 'enterprise/accept',
+    SM_ENT_CRUD: 'enterprise/{id}',
+    SM_ENT_GET_LIST: 'enterprise?searchKey={searchKey}',
+    SM_ENT_LIST_PAGING: 'enterprise/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    SM_ENT_USER_GET_LIST: 'user/enterprise?searchKey={searchKey}',
+    SM_ENT_USER_GET_LIST_PAGING: 'user/enterprise/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     //SYSTEM MANAGEMENT MAIL
     SM_MAIL_CREATE: 'emailConfig',
     SM_MAIL_DELETE: 'emailConfig/{id}',

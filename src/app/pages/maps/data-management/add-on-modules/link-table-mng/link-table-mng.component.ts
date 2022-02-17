@@ -17,6 +17,7 @@ import { PermissionType } from '@core/services/permission/enums/permission.enum'
 import { ImportExcelComponent } from './tools/import-excel/import-excel.component';
 import { DetailModalComponent } from './tools/detail-modal/detail-modal.component';
 import { ChildsComponent } from './childs/childs.component';
+import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 
 @Component({
   selector: 'link-table-mng',
@@ -182,6 +183,7 @@ export class LinkTableMngComponent implements OnInit {
     if (returnData) {
       let checkTypeReturnString = ["string", "double", "int", "number", "float"];
       if (checkTypeReturnString.includes(objField.dataType))  returnVal = returnData;
+      if (objField.componentUI == "TextArea") returnVal = AutoFormProcess.formatTextArea(returnData);
       if (objField.componentUI == "Combobox(SingleChoice)") returnVal = returnData.name;
       if (objField.componentUI == "Combobox(MultiChoice)") {
         if (returnData && returnData.length > 0) {

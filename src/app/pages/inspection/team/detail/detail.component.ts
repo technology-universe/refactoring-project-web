@@ -9,7 +9,7 @@ import { MainService } from '@core/services/main/main.service';
 import { InspectionTeamModel } from '../../shared/models/team.model';
 import { TeamService } from '../../shared/services/team.service';
 import { ObjectFieldModel, BaseEntModel } from '@app/shared/models/main.model';
-import { Basic } from '@core/lib/basic';
+import { InspectionPlanModel } from '../../shared/models/plan.model';
 
 @Component({
   selector: 'app-detail',
@@ -22,7 +22,7 @@ export class DetailComponent implements OnInit {
   objFields: ObjectFieldModel[] = [];
   dataId: string = "";
   showingData: InspectionTeamModel = new InspectionTeamModel;
-  notShowingFields: string[] = ["Id", "Targets"];
+  notShowingFields: string[] = ["Id", "Targets", "Plan"];
   targets: BaseEntModel[] = [];
   finishTargets: string[] = [];
   isShowLoading: boolean = false;
@@ -43,6 +43,8 @@ export class DetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.showingData = result.data;
+          this.targets = (this.showingData["plan"] && this.showingData["plan"].targets) ? this.showingData["plan"].targets : [];
+          this.finishTargets = (this.showingData["plan"] && this.showingData["plan"].finishTargets) ? this.showingData["plan"].finishTargets : [];
           this.loadObjFields();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -57,23 +59,12 @@ export class DetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.objFields = result.data;
-          this.setValue();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.message);
       })
-    }
-
-    setValue(){
-      for (let item of this.objFields){
-        for (const [key, value] of Object.entries(this.showingData)) {
-          if (item.code.toLowerCase() === key.toLowerCase()) item.value = value;
-        }
-      }
-      this.targets = (this.showingData["plan"] && this.showingData["plan"].targets) ? this.showingData["plan"].targets : [];
-      this.finishTargets = (this.showingData["plan"] && this.showingData["plan"].finishTargets) ? this.showingData["plan"].finishTargets : [];
     }
   
     renderTableNameByCode(code: string) {
@@ -87,13 +78,16 @@ export class DetailComponent implements OnInit {
       if (objField.name) return objField.name;
       else return code;
     }
+
+    renderPlanName(plan: InspectionPlanModel){
+      let type = (plan.type && plan.type.name) ? plan.type.name : this.translate.instant("inspection-team-type_name");
+      let fields = (plan.fields && plan.fields.name) ? plan.fields.name : this.translate.instant("inspection-team-fields_name");
+      let period = plan.period ? plan.period : "";
+      return plan.name = this.translate.instant("inspection-team-name").replace("{Type}", type).replace("{Fields}", fields).replace("{Period}", period);
+    }
   
     back(){
       this.basicService.backToPreviousPage(`inspection/team`);
-    }
-
-    formatDateTime(date: string) {
-      return Basic.formatDateTime(date);
     }
 
     isFinishInsp(businessCode: string){
