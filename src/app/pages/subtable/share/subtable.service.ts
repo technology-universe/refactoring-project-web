@@ -4,6 +4,8 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 import { BusiProcConstant } from '@app/core/constant/api-main/BusiProcConstant';
 import { LayerConstant } from '@app/core/constant/api-main/Layer_Constant';
 import { Constant } from '@app/core/constant/api-map/Constant';
+import { Constant as Constants } from '@core/constant/api-system/Constant';
+
 import { CacheAll } from '@app/core/lib/cache';
 import { environment } from '@env/environment';
 import { TranslateService } from '@ngx-translate/core';
@@ -61,5 +63,13 @@ export class SubtableService {
     const url = `${this.mainApiUrl}${Constant.GET_ENT_INDUSTRIAL_CLUSTER}`
     .replace('{code}', code)
   return this.http.get(url);
+  }
+  checkToken(){
+    const url = this.systemApiUrl.concat(Constants.AUTH_TOKEN_VALIDATE);
+    return this.http.get(url);
+  }
+  registerEnt(data){
+    const url = this.systemApiUrl.concat(Constants.REGISTER_ENT)
+    return this.http.post(url,data);
   }
 }

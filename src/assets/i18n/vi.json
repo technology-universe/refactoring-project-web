@@ -1211,6 +1211,8 @@
     "subtable-get-infomation-business":"Lấy thông tin doanh nghiệp",
     "subtable-by-year":"Theo năm",
     "subtable-enterprise-input":"Báo cáo doanh nghiệp",
+    "subtable-wating-accept":"Vui lòng chờ xác nhận từ sở công thương",
+    "subtable_success_register":"Đăng ký thành công. Vui lòng chờ xác nhận từ sở công thương !",
 
     "popup-data-title": "Thông tin dữ liệu",
     "popup-data-title_basic": "Thông tin Cơ bản",

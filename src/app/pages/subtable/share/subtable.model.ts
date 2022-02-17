@@ -70,3 +70,35 @@ export class LayerFieldsModel {
     validateRegex?: string;
     extra: string;
 }
+export class EnterpriseModelUser {
+    userId: string;
+    objClassCode: string;
+    objClassSubCode: string;
+    objClassName: string;
+    businessCode: string;
+    accept?: number;
+}
+export class UserModel {
+    birthday: string;
+    createdAt: string;
+    department: { id: string; code: string; name: string; }
+    email: string;
+    firstName: string;
+    id: string;
+    lastName: string;
+    phone: string;
+    role: { code: string; name: string; id: string; }
+    status: { code: string; name: string; objClass: string; styleUI: string; }
+    statusUpdAt: string;
+    updatedAt: string;
+    username: string;
+    enterprise:EnterpriseModelUser
+}
+
+export class ChildTableModel {
+    code: string;
+    subCode: string;
+    name: string;
+    iconCode?: string;
+    btnColor?: string;
+}

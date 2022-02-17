@@ -6,7 +6,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
-import { EnterpriseModel, LayerFieldsModel, ObjFieldModel } from '../share/subtable.model';
+import { ChildTableModel, EnterpriseModelUser, LayerFieldsModel, ObjFieldModel, UserModel } from '../share/subtable.model';
 import { SubtableService } from '../share/subtable.service';
 
 @Component({
@@ -17,15 +17,23 @@ import { SubtableService } from '../share/subtable.service';
 export class SubtableMainComponent implements OnInit {
   layerCode: string;
   layerSubCode: string;
+  layerName: string;
   businessCode: string;
   layer: any[] = [];
   industry: any[] = [];
   enterprise: any[] = [];
-
+  currentUser: UserModel;
   _returnData: object = {};
   showingFields: string[] = [];
   childFields: LayerFieldsModel[] = [];
   codeOfIndustrialCluster: string;
+  showOrHidenCheckEnt: boolean = false;
+  showOrHidenHeader: boolean = false;
+  showOrHidenNotify: boolean = false;
+  showOrHidenSubTable: boolean = false;
+  showOrHidenButton: boolean = false;
+  linkTable: ChildTableModel[] = [];
+
   codeOfEnt: string;
   // _data:any[]=[];
   currentObjFields: ObjFieldModel[] = [];
@@ -50,13 +58,71 @@ export class SubtableMainComponent implements OnInit {
     this.loadListLayer();
     this.showingFields = ["name", "code", "address", "legalRep", "phonenumber", "email"];
   }
+  checkToken() {
+    try {
+      this.subtableService.checkToken().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.currentUser = result.data;
+          console.log(this.currentUser)
+          if (this.currentUser?.enterprise) {
+            if (this.currentUser?.enterprise?.objClassCode && this.currentUser?.enterprise?.businessCode) {
+              if (this.currentUser?.enterprise?.accept == 1) {
+                this.showOrHidenHeader = false;
+                this.showOrHidenCheckEnt = true;
+                this.showOrHidenButton = false;
+                this.showOrHidenNotify = false;
+                this.showOrHidenSubTable = true;
+                this.businessCode = this.currentUser.enterprise?.businessCode
+                this.layerCode = this.currentUser.enterprise?.objClassCode
+                this.layerSubCode = this.currentUser.enterprise?.objClassSubCode ? this.currentUser.enterprise?.objClassSubCode : ""
+                this.loadObjFieldsData();
+                this.getdataObj();
+                this.loadLinkTable();
+
+              }
+              else {
+                this.showOrHidenHeader = false;
+                this.showOrHidenButton = false;
+                this.showOrHidenCheckEnt = false;
+                this.showOrHidenNotify = true;
+                this.showOrHidenSubTable = false;
+              }
+            }
+          } else {
+            this.showOrHidenHeader = true;
+            this.showOrHidenCheckEnt = false;
+            this.showOrHidenNotify = false;
+            this.showOrHidenButton = false;
+            this.showOrHidenSubTable = false;
+          }
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") {
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
   onSelectLayer($event) {
     this.industry = [];
+    this.layerCode = null;
+    this.layerSubCode = null;
+    this.layerName = null;
     this.showIndustry = false;
+    this.showOrHidenCheckEnt = false;
+    this.showOrHidenButton = false;
+
     this.showingData = null;
     this.layerCode = $event.data.code;
     this.layerSubCode = $event.data.subCode;
-
+    this.layerName = $event.data.name
+    // debugger
     // if(this.layerCode == 'IndustrialPark'){
     //   this.selectboxTitleIndustry ="search-widget-selectbox_title-industrial-park"
     //   this.showIndustry=true;
@@ -143,6 +209,8 @@ export class SubtableMainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layer = result.data;
+          this.checkToken()
+
           console.log(this.layer)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -170,6 +238,8 @@ export class SubtableMainComponent implements OnInit {
               }
             }
           })
+
+
           // console.log(this.currentObjFields)
           // this.setValue();
         } else {
@@ -182,26 +252,100 @@ export class SubtableMainComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+  loadLinkTable() {
+    this.linkTable = [];
+    let currentLayer = this.layer.filter(item => {
+      if (item.code == this.layerCode && item.subCode == this.layerSubCode) {
+        return item
+      }
+    })
+    if (Basic.checkValidJSONString(currentLayer[0]?.extra)) {
+      let extraData = JSON.parse(currentLayer[0]?.extra)
+      if (extraData.childs) {
+        for (let item of extraData.childs) {
+          this.linkTable.push(this.processAndRenderColorAndIcon(item))
+        }
+      }
+    }
+  }
+  processAndRenderColorAndIcon(child: ChildTableModel) {
+    let icon = "mdi mdi-file-table-box";
+    let color = "success";
+
+    if (child.name.toLowerCase().includes("sự cố")) {
+      icon = "mdi mdi-alert-outline";
+      color = "warning";
+    }
+
+    if (child.name.toLowerCase().includes("sản lượng")) {
+      icon = "mdi mdi-weight-kilogram";
+      color = "primary";
+    }
+
+    if (child.name.toLowerCase().includes("thiết bị") && child.name.toLowerCase().includes("sự cố")) {
+      icon = "mdi mdi-fire-extinguisher";
+      color = "danger";
+    }
+
+    if (child.name.toLowerCase().includes("chi tiết")) {
+      icon = "mdi mdi-order-alphabetical-ascending";//mdi-information-outline
+      color = "success";
+    }
+
+    if (child.name.toLowerCase().includes("doanh thu")) {
+      icon = "mdi mdi-currency-usd";
+      color = "warning";
+    }
+
+    if (child.name.toLowerCase().includes("doanh nghiệp thuộc cụm")) {
+      icon = "mdi mdi-office-building";
+      color = "danger";
+    }
+
+    if (child.name.toLowerCase().includes("biến động")) {
+      icon = "mdi mdi-chart-areaspline";
+      color = "success";
+    }
+
+    if (child.name.toLowerCase().includes("biến động doanh nghiệp")) {
+      icon = "mdi mdi-chart-box";
+      color = "warning";
+    }
+
+    if (child.name.toLowerCase().includes("quản lý theo năm")) {
+      icon = "mdi mdi-av-timer";
+      color = "warning";
+    }
+
+    if (child.name.toLowerCase().includes("kho chứa")) {
+      icon = "mdi mdi-diving-scuba-tank-multiple";
+      color = "info";
+    }
+
+    child["iconCode"] = icon;
+    child["btnColor"] = color;
+
+    return child;
+  }
   getdataObj() {
-    // if(this.layerCode == 'IndustrialCluster'){
-    //   if(!this.codeOfIndustrialCluster || !this.codeOfEnt){
-    //     this.toast.error(this.translate.instant("global_system_error"));
-    //     return
-    //   }
-    // }
-    // else{
-    //   if (!this.layerCode || !this.businessCode) {      
-    //     this.toast.error('Vui lòng chọn loại DN và nhập mã DN/ Mã chi nhánh');
-    //     return
-    //   }
-    // }
+    let layer = this.layerCode
+    if (this.layerSubCode) {
+      layer = layer + '/' + this.layerSubCode
+    }
+    // debugger
     try {
-      this.subtableService.getInfoLayerById(this.layerCode, this.businessCode).subscribe(rs => {
+      this.subtableService.getInfoLayerById(layer, this.businessCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-
           this.showingData = result.data;
-          this.setValue()
+          this.setValue();
+
+          if (this.currentUser?.enterprise?.accept != 1) {
+            this.showOrHidenButton = true;
+          }
+          this.showOrHidenCheckEnt = true;
+
+
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -213,8 +357,10 @@ export class SubtableMainComponent implements OnInit {
     }
   }
   setValue() {
+
     for (let item of this.currentObjFields) {
       for (const [key, value] of Object.entries(this.showingData)) {
+        // debugger
         if (item.code.toLowerCase() === key.toLowerCase()) item.value = value;
       }
     }
@@ -263,6 +409,35 @@ export class SubtableMainComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
+  updateUser() {
+    let data: EnterpriseModelUser = {
+      userId: this.currentUser.id,
+      objClassCode: this.layerCode,
+      objClassSubCode: this.layerSubCode,
+      objClassName: this.layerName,
+      businessCode: this.businessCode,
+    }
+    try {
+      this.subtableService.registerEnt(data).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.checkToken()
+
+          // this.showingData = result.data;
+          // this.setValue();
+          // this.showOrHidenCheckEnt = true;
+          this.toast.success(this.translate.instant("subtable_success_register"));
+
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.message);
+      })
+    } catch (error) {
+      this.toast.error(this.translate.instant("global_system_error"));
+    }
+  }
   isDisabled() {
     if (this.layerCode == 'IndustrialCluster') {
       if (!this.codeOfIndustrialCluster || !this.codeOfEnt) {
@@ -275,5 +450,8 @@ export class SubtableMainComponent implements OnInit {
       }
     }
     return false
+  }
+  openLinkTableModal(child) {
+
   }
 }
