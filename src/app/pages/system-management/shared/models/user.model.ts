@@ -1,4 +1,5 @@
 import { RoleModel } from "@shared/models/auth.model";
+import { EnterpriseModel } from "./enterprise.model";
 
 export class UsersModel {
   constructor() {
@@ -21,6 +22,7 @@ export class UsersModel {
   role: RoleModel;
   department: RoleModel;
   position: RoleModel;
+  enterprise?: EnterpriseModel;
 }
 
 export class CreateUserModel {
