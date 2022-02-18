@@ -1,10 +1,12 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { AutoFormRegex } from '@app/core/lib/auto-form-regex';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { ApiReturnModel } from '@app/shared/models/global.model';
+import { ApiReturnModel, ListPagingModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { ChildTableModel, EnterpriseModelUser, LayerFieldsModel, ObjFieldModel, UserModel } from '../share/subtable.model';
 import { SubtableService } from '../share/subtable.service';
@@ -15,8 +17,28 @@ import { SubtableService } from '../share/subtable.service';
   styleUrls: ['./subtable-main.component.scss']
 })
 export class SubtableMainComponent implements OnInit {
+  objectData = [];
+  page: number = 1;
+  pageSize: number = 5;
+  // totalDocs:number;
+  listDocs:any[]=[];
+  _listDocs:any[]=[];
+  dataTable = [];
+  allDataTable = [];
+  dataTableFilter = [];
+  filterData = [];
+  collectionSize = 0;
+  newData:any[]=[];
+
+  layerFields: any[] = [];
+  searchKey: string = "";
+
+
+  itemClicked:number;
   layerCode: string;
   layerSubCode: string;
+  layerCodeChild: string;
+  layerSubCodeChild: string;
   layerName: string;
   businessCode: string;
   layer: any[] = [];
@@ -32,8 +54,11 @@ export class SubtableMainComponent implements OnInit {
   showOrHidenNotify: boolean = false;
   showOrHidenSubTable: boolean = false;
   showOrHidenButton: boolean = false;
-  linkTable: ChildTableModel[] = [];
+  showOrHidenCreatReport: boolean = false;
 
+  linkTable: ChildTableModel[] = [];
+  currentTab: string = "";
+  stateOfButton: boolean[];
   codeOfEnt: string;
   // _data:any[]=[];
   currentObjFields: ObjFieldModel[] = [];
@@ -42,10 +67,12 @@ export class SubtableMainComponent implements OnInit {
   selectboxTitleLayer: string = "search-widget-selectbox_title";
   selectboxTitleEnterprise: string = "search-widget-selectbox_enterprise"
   selectboxTitleIndustry: string;
+  
+  scrollbarConfig: PerfectScrollbarConfigInterface = {};
 
   constructor(
     // public activatedRoute: ActivatedRoute,
-    // public routerService: Router,
+    public routerService: Router,
     public translate: TranslateService,
     // public baseService: BasicService,
     // public LayerListService: LayerListService,
@@ -120,7 +147,7 @@ export class SubtableMainComponent implements OnInit {
 
     this.showingData = null;
     this.layerCode = $event.data.code;
-    this.layerSubCode = $event.data.subCode;
+    this.layerSubCode = $event.data.subCode ? $event.data.subCode : '';
     this.layerName = $event.data.name
     // debugger
     // if(this.layerCode == 'IndustrialPark'){
@@ -128,7 +155,6 @@ export class SubtableMainComponent implements OnInit {
     //   this.showIndustry=true;
     //   this.getListIndustrialPark()
     // }
-
     if (this.layerCode == 'IndustrialCluster') {
       this.selectboxTitleIndustry = "search-widget-selectbox_title-industrial-cluster"
       this.showIndustry = true;
@@ -226,6 +252,7 @@ export class SubtableMainComponent implements OnInit {
     }
   }
   loadObjFieldsData() {
+    // debugger
     try {
       this.subtableService.getListObjFieldsByCode(this.layerCode, this.layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -240,7 +267,7 @@ export class SubtableMainComponent implements OnInit {
           })
 
 
-          // console.log(this.currentObjFields)
+          console.log(this.currentObjFields)
           // this.setValue();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -255,7 +282,7 @@ export class SubtableMainComponent implements OnInit {
   loadLinkTable() {
     this.linkTable = [];
     let currentLayer = this.layer.filter(item => {
-      if (item.code == this.layerCode && item.subCode == this.layerSubCode) {
+      if (item.code == this.layerCode && (item.subCode ? item.subCode: '' == this.layerSubCode)) {
         return item
       }
     })
@@ -267,6 +294,8 @@ export class SubtableMainComponent implements OnInit {
         }
       }
     }
+    console.log(this.linkTable)
+
   }
   processAndRenderColorAndIcon(child: ChildTableModel) {
     let icon = "mdi mdi-file-table-box";
@@ -332,7 +361,6 @@ export class SubtableMainComponent implements OnInit {
     if (this.layerSubCode) {
       layer = layer + '/' + this.layerSubCode
     }
-    // debugger
     try {
       this.subtableService.getInfoLayerById(layer, this.businessCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -357,7 +385,6 @@ export class SubtableMainComponent implements OnInit {
     }
   }
   setValue() {
-
     for (let item of this.currentObjFields) {
       for (const [key, value] of Object.entries(this.showingData)) {
         // debugger
@@ -395,20 +422,18 @@ export class SubtableMainComponent implements OnInit {
   // filterNotInputFields() {
   //   this._returnData = AutoFormProcess.FormatToShowing(this.showingData, true , this.childFields, this.notShowingFields);
   // }
-  getLayerChildFields(layerCode, layerSubCode) {
-    this.subtableService.getListObjFieldsByCode(layerCode, layerSubCode).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.childFields = result.data as LayerFieldsModel[];
-        // this.openModal();
-        // this.filterNotInputFields();
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
-  }
+  // getLayerChildFields(layerCode, layerSubCode) {
+  //   this.subtableService.getListObjFieldsByCode(layerCode, layerSubCode).subscribe(rs => {
+  //     let result = rs as ApiReturnModel;
+  //     if (result.code == 0) {
+  //       this.childFields = result.data as LayerFieldsModel[];
+  //     } else {
+  //       if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  //     }
+  //   }, error => {
+  //     this.toast.error(error.message);
+  //   })
+  // }
   updateUser() {
     let data: EnterpriseModelUser = {
       userId: this.currentUser.id,
@@ -451,7 +476,122 @@ export class SubtableMainComponent implements OnInit {
     }
     return false
   }
-  openLinkTableModal(child) {
+  openLinkTableModal(child,i) {
+    // console.log(child)
+    this.showOrHidenCreatReport= true;
+    this.layerCodeChild= child?.code
+    this.layerSubCodeChild= child?.subCode ? child?.subCode : '';
+    this.getLayerFields(this.layerCodeChild,this.layerSubCodeChild)
+    this.itemClicked = -1;
+    if (this.itemClicked === i) { this.itemClicked = -1; }
+    else { this.itemClicked = i; }
+  }
+  createReport(){
+    this.routerService.navigate(['/business-report/create'],{queryParams:{'code':this.layerCodeChild,'subCode':this.layerSubCodeChild}})
+  }
+  //table 
+  getLayerFields(layerCode, layerSubCode) {
+    this.subtableService.getListObjFieldsByCode(layerCode, layerSubCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+
+        this.layerFields = result.data as LayerFieldsModel[];
+        this.loadData(this.layerCodeChild, this.layerSubCodeChild, this.businessCode, this.searchKey);
+
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+  loadData(code: string, subCode: string, businessCode: string, searchKey: string) {
+    // this.isShowLoading = true;
+    this.subtableService.getDataTableChild(code,subCode,businessCode, searchKey).subscribe(rs => {
+      // this.isShowLoading = false;
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.page=1;
+        this.allDataTable = [];
+        this.allDataTable = result.data;
+        this._listDocs = result.data;
+        // this.getLayerFields(data.objClassCode, subCode);
+        this.getData();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      // this.isShowLoading = false;
+      this.toast.error(error.message);
+    })
+  }
+  getData() {
+    this.objectData=[];
+
+    if (this.allDataTable.length > 0) {
+      const valueToRemove = ["shape", "objectId", "status", "id"];
+      const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate","time","endingDate","startingDate","startingDate","year"]
+      for (let a = 0; a < valueToRemove.length; a++) {
+        this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
+      }
+      this.layerFields.forEach(item => this.objectData.push(item.name));
+      for (let i = 0; i < this.allDataTable.length; i++) {
+        let objectData = Object.keys(this.allDataTable[i]);
+        let _dataDetail = {}
+        for (let key of objectData) {
+          let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
+          const obj = this.allDataTable[i][key];
+          let a = dateFormat.filter(item => item == key)
+          if (a.length > 0) {
+            this.allDataTable[i][key] = this.FormatDateToDDMMYYY(this.allDataTable[i][key])
+          }
+          if (obj instanceof Object) {
+            this.allDataTable[i][key] = obj.name;
+          }
+
+          
+          if (b.length == 0) {
+            _dataDetail[key] = this.allDataTable[i][key];
+
+          }
+          if (b.length > 0) {
+            _dataDetail[b[0].name] = this.allDataTable[i][key];
+
+          }
+        }
+        this.newData.push(_dataDetail);
+      }
+      this.dataTableFilter = this.newData;
+    }
+
+    this.changePage();
 
   }
+  changePage() {
+    this.collectionSize = this.dataTableFilter.length;
+    this.dataTable = this.dataTableFilter.map((user, i) => ({ id: i + 1, ...user }))
+      .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
+  }
+
+  FormatDateToDDMMYYY(date) {
+    let newDate = "";
+    let spliTime = date.split(" ");
+
+    let arr = spliTime[0].split("-");
+    newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
+    return newDate
+  }
+  search($event){
+
+      this.page = 1;
+      this.searchKey = $event;
+      this.loadData(this.layerCodeChild, this.layerSubCodeChild, this.businessCode, this.searchKey);
+
+  }
+  // changePage($event) {
+  //   this.page = $event as number;
+  //   // this.changeIndex();
+  //   this.loadData(this.layerCodeChild, this.layerSubCodeChild, this.businessCode, this.searchKey);
+  // }
+  // end table
 }
