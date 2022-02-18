@@ -85,8 +85,16 @@ export class SubtableService {
     if(subCode){
       code = code +'/'+subCode
     }
-    const url = this.mainApiUrl.concat(code)
+    const url = `${this.mainApiUrl}${code}`
     return this.http.post(url,data);
+  }
+  getDataTableChild(code,subCode,businessCode, searchKey){
+    if(subCode){
+      code = code +'/'+subCode
+    }
+    const url = `${this.mainApiUrl}${code}/byCode/${businessCode}?searchKey=${searchKey}`
+    return this.http.get(url);
+    // WineEntRevenue/WHOLESALE/byCode/3700144838?searchKey=
   }
   // getDetailObjField(id: string){
   //   const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS_DETAILS).replace("{field_id}", id);

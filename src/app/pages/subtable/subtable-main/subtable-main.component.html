@@ -54,14 +54,14 @@
                     </div>
                 </div>
 
-                <div class="container-button" >
+                <div class="container-button">
                     <button class="btn btn-success mr-2 p-2" (click)="getdataObj()"
                         [disabled]="isDisabled()">{{"subtable-get-infomation-business" |
                         translate }}</button>
                 </div>
             </div>
             <div *ngIf="showOrHidenNotify">
-                <i class="not-found-content">{{'subtable-wating-accept' | translate}}</i>
+                <i class="not-found-content text-red">{{'subtable-wating-accept' | translate}}</i>
             </div>
             <div *ngIf="showOrHidenCheckEnt">
                 <div class="row">
@@ -104,8 +104,7 @@
 
                 </div>
                 <div class="container-button" *ngIf="showOrHidenButton">
-                    <button class="btn btn-success mr-2 p-2" (click)="updateUser()"
-                        >{{"global_submit" |
+                    <button class="btn btn-success mr-2 p-2" (click)="updateUser()">{{"global_submit" |
                         translate }}</button>
                 </div>
             </div>
@@ -118,82 +117,76 @@
                         <div class="d-flex flex-wrap justify-content-center col-12">
                             <nav class="nav navTitle" *ngFor="let child of linkTable; let i = index">
                                 <a class="nav-link border" (click)="openLinkTableModal(child,i)" id="backColor0"
-                                [ngClass]="{'itemClicked': itemClicked == i}">{{child.name}}</a>
+                                    [ngClass]="{'itemClicked': itemClicked == i}">{{child.name}}</a>
                             </nav>
                         </div>
-                        <div class="row btn-create-report">
-                            <!-- <div class=" p-0 mr-2 ml-auto">
+
+                        <div class="row ml-auto col-lg-6 col-md-6 col-sm-12" *ngIf="showOrHidenCreatReport">
+                            <div class=" p-0 mr-2 ml-auto">
                                 <div class="search">
                                     <div class="iconsearch">
                                         <div class=""><i class="mdi mdi-magnify"></i></div>
                                     </div>
-                                    <input class="searchInput" type="text" name="search" [(ngModel)]="searchInput"
+                                    <input class="searchInput" type="text" name="search" [(ngModel)]="searchKey"
                                         autocomplete="off" placeholder="Tìm kiếm..." (ngModelChange)="search($event)">
                                 </div>
-                            </div> -->
+                            </div>
         
                             <button class="btn btn-primary ml-2" (click)="createReport()"><i class="mdi mdi-plus"></i>
                                 {{"global_create" | translate}}</button>
                         </div>
-                        <!-- <div class="d-flex flex-wrap" *ngFor="let child of linkTable; let i = index">
-                            <h4 class="mt-2 tab"  [ngClass]="{'activeTab': itemClicked == i}" (click)="openLinkTableModal(child,i)" >
-                                {{child.name}}</h4>
+
+                        <!-- <div class="row btn-create-report" *ngIf="showOrHidenCreatReport">
+                            <button class="btn btn-primary ml-2" (click)="createReport()"><i class="mdi mdi-plus"></i>
+                                {{"global_create" | translate}}</button>
                         </div> -->
-                        <!-- <ng-container *ngFor="let child of linkTable" >
-                            <button class="btn btn-{{child.btnColor}} p-1" title="Xem liên kết {{child.name}}" (click)="openLinkTableModal(child)"><span class="{{child.iconCode}}"></span></button>
-                        </ng-container> -->
-                        <!-- <div class="group-content">
-                            <div *ngFor="let item of _returnData | keyvalue: orderBySeqNumber; let i = index">
-                                <div class="row popup-row align-items-center">
-                                    <div class="col-5 p-1">
-                                        <span class="popup-content-title">{{item.value.name}}</span><span
-                                            *ngIf="item.value.required === 1 || item.value.required === 3"
-                                            class="text-danger"> *</span>:
-                                    </div>
-                                    <div class="col-7 p-1">
-                                        <input [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value"
-                                            *ngIf="item.value.componentUi == 'InputText' && item.value.type == 'string'"
-                                            type="text" class="form-control mb-2">
-                                        <input [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value"
-                                            *ngIf="item.value.componentUi == 'InputText' && item.value.type == 'double' || item.value.type == 'int'  || item.value.type == 'float'"
-                                            type="number" class="form-control mb-2">
-                                        <input *ngIf="item.value.componentUi == 'Calendar(Date)'"
-                                            [(ngModel)]="item.value.value" type="date"
-                                            class="form-control mb-2 pt-0 pb-0">
-                                        <input *ngIf="item.value.componentUi == 'Calendar(Time)'"
-                                            [(ngModel)]="item.value.value" type="time"
-                                            class="form-control mb-2 pt-0 pb-0">
-                                        <input *ngIf="item.value.componentUi == 'Calendar(DateTime)'"
-                                            [(ngModel)]="item.value.value" type="datetime-local"
-                                            class="form-control mb-2 pt-0 pb-0">
-                                        <div *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'" class="mb-2">
-                                            <selecbox-single-choice-subtable [apiUrl]="item.value.apiUrl"
-                                                [currentValue]="item.value.value"
-                                                (onSelect)="item.value.value = $event">
-                                            </selecbox-single-choice-subtable>
-                                        </div>
-                                        <div *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'" class="mb-2">
-                                            <selecbox-multi-choice-subtable [apiUrl]="item.value.apiUrl"
-                                                [currentValue]="item.value.value"
-                                                (onSelect)="item.value.value = $event">
-                                            </selecbox-multi-choice-subtable>
-                                        </div>
-                                        <div *ngIf="validate(item.value.regex, item.value.value, item.value.maxSize, item.value.minSize, item.value.maxValue, item.value.minValue)"
-                                            class="error-status">
-                                            {{item.value.name}} {{validate(item.value.regex, item.value.value,
-                                            item.value.maxSize, item.value.minSize, item.value.maxValue,
-                                            item.value.minValue)}}
-                                        </div>
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="table-responsive">
+                                    <perfect-scrollbar [config]="scrollbarConfig">
+                                        <table class="table table-hover fixed-width" *ngIf="allDataTable.length > 0">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th class="text-center" *ngFor="let item of objectData"
+                                                        style="min-width: 150px;">
+                                                        {{item}}
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let row of listDocs; let i=index;">
+                                                    <td class="pl-3 text-center" *ngFor="let col of objectData"
+                                                        [ngClass]="col === 'id' ? 'hiden' : ''"
+                                                        style="min-width: 10px;">
+                                                        <p *ngIf="row[col]"
+                                                            [ngClass]="{'backColor0': row[col]=='Đang xử lý' || row[col]=='Đã thanh toán' || row[col]=='Đạt','backColor1':row[col]=='Đang chờ bổ sung','backColor2':row[col]=='Chưa xử lý quá hạn','backColor3':row[col]=='Đã xử lý trước hạn','backColor4':row[col]=='Đã xử lý đúng hạn','backColor5':row[col]=='Đã xử lý trễ hạn' ,'backColor6':row[col]=='Hủy' || row[col]=='Chưa thanh toán' || row[col]=='Không đạt','backColor7':row[col]=='Tồn'}"
+                                                            class="mb-1">{{row[col]}}</p>
+                                                        <p *ngIf="!row[col]" class="not-found-content mb-1">
+                                                            <i>{{'global_no-infor' |
+                                                                translate}}</i>
+                                                        </p>
+                                                    </td>
+
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </perfect-scrollbar>
+                                    <div class="mt-2" *ngIf="allDataTable.length == 0">
+                                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
                                     </div>
                                 </div>
                             </div>
-
-                            <div>
-                                <i class="not-found-content">{{'global_no-infor' | translate}}</i>
-                            </div>
-                        </div> -->
+                        </div>
                     </div>
                 </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <div *ngIf="dataTable.length" class="foot">
+                <ngb-pagination [(page)]="page" (pageChange)="changePage()" [pageSize]="pageSize"
+                    [collectionSize]="collectionSize" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                    aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                </ngb-pagination>
             </div>
         </div>
     </div>
