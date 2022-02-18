@@ -4,6 +4,8 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 import { BusiProcConstant } from '@app/core/constant/api-main/BusiProcConstant';
 import { LayerConstant } from '@app/core/constant/api-main/Layer_Constant';
 import { Constant } from '@app/core/constant/api-map/Constant';
+import { Constant as Constants } from '@core/constant/api-system/Constant';
+
 import { CacheAll } from '@app/core/lib/cache';
 import { environment } from '@env/environment';
 import { TranslateService } from '@ngx-translate/core';
@@ -62,4 +64,40 @@ export class SubtableService {
     .replace('{code}', code)
   return this.http.get(url);
   }
+  checkToken(){
+    const url = this.systemApiUrl.concat(Constants.AUTH_TOKEN_VALIDATE);
+    return this.http.get(url);
+  }
+  registerEnt(data){
+    const url = this.systemApiUrl.concat(Constants.REGISTER_ENT)
+    return this.http.post(url,data);
+  }
+  getListObjFields(code: string, subCode: string, searchKey: string){
+    if (!subCode) subCode = ""
+    
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS_WITH_SEARCH).replace("{layer_code}", code)
+                                                                        .replace("{layer_subCode}", subCode)
+                                                                        .replace("{searchKey}", searchKey);
+    return this.http.get(url);
+  }
+  createEntReport(data,code,subCode){
+    //test
+    if(subCode){
+      code = code +'/'+subCode
+    }
+    const url = `${this.mainApiUrl}${code}`
+    return this.http.post(url,data);
+  }
+  getDataTableChild(code,subCode,businessCode, searchKey){
+    if(subCode){
+      code = code +'/'+subCode
+    }
+    const url = `${this.mainApiUrl}${code}/byCode/${businessCode}?searchKey=${searchKey}`
+    return this.http.get(url);
+    // WineEntRevenue/WHOLESALE/byCode/3700144838?searchKey=
+  }
+  // getDetailObjField(id: string){
+  //   const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS_DETAILS).replace("{field_id}", id);
+  //   return this.http.get(url);
+  // }
 }

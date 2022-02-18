@@ -125,8 +125,6 @@ export class DocumentManagementComponent implements OnInit {
     this.url = url;
     this.page = 1;
     this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
-
-
   }
   loadData(pageSize: number, page: number, sort: string, sortBy: string, searchKey: string, url: string) {
     this.isShowLoading = true;
