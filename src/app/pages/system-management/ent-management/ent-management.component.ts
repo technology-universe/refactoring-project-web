@@ -15,6 +15,7 @@ import { EnterpriseStatusEnum } from '@shared/enums/ent-status.enum';
 import { MainService } from '@core/services/main/main.service';
 import { ObjClassModel } from '@app/shared/models/main.model';
 import { EnterpriseModel } from '../shared/models/enterprise.model';
+import { ApprovalModalComponent } from './approval-modal/approval-modal.component';
 
 @Component({
   selector: 'app-ent-management',
@@ -36,6 +37,8 @@ export class EntManagementComponent implements OnInit {
 
   listObjClasses: ObjClassModel[] = [];
 
+  //approval modal
+  @ViewChild(ApprovalModalComponent) approvalModal: ApprovalModalComponent;
   //delete modal
   @ViewChild(ConfirmModalComponent) deleteModal;
   //confirm reset modal
@@ -106,6 +109,7 @@ export class EntManagementComponent implements OnInit {
         let data = result.data as ListPagingModel;
         this.totalUsers = data.totalElements;
         this.listUsers = data.content as UsersModel[];
+        console.log(this.listUsers)
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -146,16 +150,24 @@ export class EntManagementComponent implements OnInit {
     return objClass.name;
   }
 
+  openApprovalModal(id: string){
+    this.approvalModal.open(id);
+  }
+
+  onApproval($event){
+    console.log($event)
+  }
+
   detail(id: string){
     this.routerService.navigate(['system-management/enterprise/detail', id], {queryParams: {}});
   }
 
   create(){
-    this.routerService.navigate(['system-management/user/create'], {queryParams: {}});
+    this.routerService.navigate(['system-management/enterprise/create'], {queryParams: {}});
   }
 
   edit(id: string){
-    this.routerService.navigate(['system-management/user/update', id], {queryParams: {}});
+    this.routerService.navigate(['system-management/enterprise/update', id], {queryParams: {}});
   }
 
   delete(id: string){
@@ -238,10 +250,10 @@ export class EntManagementComponent implements OnInit {
       if (user.enterprise.accept && user.enterprise.accept == "1") {
         acceptStt = EnterpriseStatusEnum.ACCEPTED;
       }
-      if (user.enterprise.accept && user.enterprise.accept == "0") {
+      if (user.enterprise.accept && user.enterprise.accept == "2") {
         acceptStt = EnterpriseStatusEnum.UNACCEPTED;
       }
-      if (!user.enterprise.accept) {
+      if (!user.enterprise.accept || (user.enterprise.accept && user.enterprise.accept == "0")) {
         acceptStt = EnterpriseStatusEnum.WAITING;
       }
     } else {

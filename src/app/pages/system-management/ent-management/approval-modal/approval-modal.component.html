@@ -1,0 +1,16 @@
+<ng-template #updateRoleModal let-modal>
+    <div class="modal-header">
+      {{'ent-management-approval_title' | translate}}
+      <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body">
+        <p class="sub-title">{{'user-update_role-content' | translate}}</p>
+
+        <div class="modal-footer mx-auto">
+            <button type="button" class="btn btn-success mr-2 p-2" (click)="clickLink('approval')">{{'ent-management-activate' | translate}}</button>
+            <button type="button" class="btn btn-danger p-2" (click)="clickLink('reject')">{{'ent-management-activate_unaccepted' | translate}}</button>
+        </div>
+    </div>
+  </ng-template>
