@@ -16,12 +16,13 @@ import { SubtableService } from '../../share/subtable.service';
   styleUrls: ['./create-report.component.scss']
 })
 export class CreateReportComponent implements OnInit {
-  _returnData: object = {};
+  _returnData: any ;
   isCreatePage: boolean = true;
   objFields: any[];
   code: string = '';
   subCode: string = '';
   showingData: any;
+  businessCode:string
 
   _notShowingEditorFields: string[] = ["createdat", "updatedat", "id", "district", "ward"];
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
@@ -35,7 +36,9 @@ export class CreateReportComponent implements OnInit {
   ) {
     this.routerActive.queryParams.subscribe(param => {
       this.code = param.code;
-      this.subCode = param.subCode
+      this.subCode = param.subCode;
+      this.businessCode = param.businessCode;
+
     })
   }
 
@@ -82,12 +85,18 @@ export class CreateReportComponent implements OnInit {
   }
   filterNotInputFields() {
     this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreatePage, this.objFields, this._notShowingEditorFields);
+    if(this._returnData?.Code){
+      this._returnData.Code.value = this.businessCode;
+    }
+
+
   }
   submit() {
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     if (requirementData.isValid) {
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
       this.create(data);
+
       //reformat data to use BusinessCode instead Code
       // if (data["Targets"] && data["Targets"].length > 0) {
       //   for (let target of data["Targets"]) {
