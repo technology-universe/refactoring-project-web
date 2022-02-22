@@ -12,6 +12,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@core/services/basic/basic.service';
 import { MainService } from '@core/services/main/main.service';
 import { ObjClassModel, BaseEntModel } from '@app/shared/models/main.model';
+import { EnterpriseDataModel } from '../../shared/models/enterprise.model';
 import { EnterpriseStatusEnum } from '@shared/enums/ent-status.enum';
 
 @Component({
@@ -31,6 +32,7 @@ export class DetailComponent implements OnInit {
 
   listObjClasses: ObjClassModel[] = [];
   baseEntData: BaseEntModel = new BaseEntModel;
+  entData: EnterpriseDataModel = new EnterpriseDataModel;
 
   entStatus = EnterpriseStatusEnum;
 
@@ -50,7 +52,12 @@ export class DetailComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.userDetail = result.data;
-        if (this.userDetail.enterprise && this.userDetail.enterprise.businessCode) this.getBaseEnt(this.userDetail.enterprise.businessCode);
+        console.log(this.userDetail)
+        if (this.userDetail.enterprise && this.userDetail.enterprise.parentCode && this.userDetail.enterprise.objClassCode == "IndustrialCluster") {
+          let childCode = "IndustrialClusterEnt";
+          this.getChildDataByCode(childCode, this.userDetail.enterprise.parentCode);
+        }
+        if (this.userDetail.enterprise && !this.userDetail.enterprise.parentCode && this.userDetail.enterprise.code) this.getBaseEnt(this.userDetail.enterprise.code);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -108,10 +115,10 @@ export class DetailComponent implements OnInit {
       if (user.enterprise.accept && user.enterprise.accept == "1") {
         acceptStt = EnterpriseStatusEnum.ACCEPTED;
       }
-      if (user.enterprise.accept && user.enterprise.accept == "0") {
+      if (user.enterprise.accept && user.enterprise.accept == "2") {
         acceptStt = EnterpriseStatusEnum.UNACCEPTED;
       }
-      if (!user.enterprise.accept) {
+      if (!user.enterprise.accept || (user.enterprise.accept && user.enterprise.accept == "0")) {
         acceptStt = EnterpriseStatusEnum.WAITING;
       }
     } else {
@@ -125,6 +132,20 @@ export class DetailComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.baseEntData = result.data as BaseEntModel;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  getChildDataByCode(childCode: string, code: string){
+    this.mainService.getChildDataByCode(childCode, code, "").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.baseEntData = result.data as BaseEntModel;
+        this.entData = result.data.length > 0 ? result.data[0] : new EnterpriseDataModel;
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }

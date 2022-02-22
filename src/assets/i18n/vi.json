@@ -360,6 +360,10 @@
     "ent-management-ent_name": "Tên doanh nghiệp",
     "ent-management-ent_infor_title": "Thông tin doanh nghiệp",
     "ent-management-no_reg_infor": "Chưa có thông tin đăng ký doanh nghiệp",
+    "ent-management-create": "Tạo mới người dùng doanh nghiệp",
+    "ent-management-update": "Chỉnh sửa người dùng doanh nghiệp",
+    "ent-management-approval_title": "Kích hoạt tài khoản doanh nghiệp",
+    "ent-management-approval": "Kích hoạt tài khoản",
 
 
     "mail-title": "Cấu hình mail",
