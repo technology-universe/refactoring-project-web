@@ -78,8 +78,10 @@ export class EnterpriseModelUser {
     objClassCode: string;
     objClassSubCode: string;
     objClassName: string;
-    businessCode: string;
-    accept?: number;
+    code: string;
+    accept?: string;
+    id?:string;
+    parentCode: string
 }
 export class UserModel {
     birthday: string;

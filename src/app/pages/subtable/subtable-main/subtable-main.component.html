@@ -61,7 +61,7 @@
                 </div>
             </div>
             <div *ngIf="showOrHidenNotify">
-                <i class="not-found-content text-red">{{'subtable-wating-accept' | translate}}</i>
+                <i class="not-found-content text-red">{{notify | translate}}</i>
             </div>
             <div *ngIf="showOrHidenCheckEnt">
                 <div class="row">
@@ -154,12 +154,10 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                <tr *ngFor="let row of listDocs; let i=index;">
+                                                <tr *ngFor="let row of dataTable; let i=index;">
                                                     <td class="pl-3 text-center" *ngFor="let col of objectData"
-                                                        [ngClass]="col === 'id' ? 'hiden' : ''"
                                                         style="min-width: 10px;">
                                                         <p *ngIf="row[col]"
-                                                            [ngClass]="{'backColor0': row[col]=='Đang xử lý' || row[col]=='Đã thanh toán' || row[col]=='Đạt','backColor1':row[col]=='Đang chờ bổ sung','backColor2':row[col]=='Chưa xử lý quá hạn','backColor3':row[col]=='Đã xử lý trước hạn','backColor4':row[col]=='Đã xử lý đúng hạn','backColor5':row[col]=='Đã xử lý trễ hạn' ,'backColor6':row[col]=='Hủy' || row[col]=='Chưa thanh toán' || row[col]=='Không đạt','backColor7':row[col]=='Tồn'}"
                                                             class="mb-1">{{row[col]}}</p>
                                                         <p *ngIf="!row[col]" class="not-found-content mb-1">
                                                             <i>{{'global_no-infor' |
