@@ -33,6 +33,7 @@ export class DetailComponent implements OnInit {
   listObjClasses: ObjClassModel[] = [];
   baseEntData: BaseEntModel = new BaseEntModel;
   entData: EnterpriseDataModel = new EnterpriseDataModel;
+  isUseEntData: boolean = false;
 
   entStatus = EnterpriseStatusEnum;
 
@@ -52,12 +53,15 @@ export class DetailComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.userDetail = result.data;
-        console.log(this.userDetail)
         if (this.userDetail.enterprise && this.userDetail.enterprise.parentCode && this.userDetail.enterprise.objClassCode == "IndustrialCluster") {
+          this.isUseEntData = true;
           let childCode = "IndustrialClusterEnt";
           this.getChildDataByCode(childCode, this.userDetail.enterprise.parentCode);
         }
-        if (this.userDetail.enterprise && !this.userDetail.enterprise.parentCode && this.userDetail.enterprise.code) this.getBaseEnt(this.userDetail.enterprise.code);
+        if (this.userDetail.enterprise && !this.userDetail.enterprise.parentCode && this.userDetail.enterprise.code) {
+          this.isUseEntData = false;
+          this.getBaseEnt(this.userDetail.enterprise.code);
+        }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -132,6 +136,7 @@ export class DetailComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.baseEntData = result.data as BaseEntModel;
+        console.log("baseEntData", this.baseEntData);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -144,8 +149,8 @@ export class DetailComponent implements OnInit {
     this.mainService.getChildDataByCode(childCode, code, "").subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        this.baseEntData = result.data as BaseEntModel;
         this.entData = result.data.length > 0 ? result.data[0] : new EnterpriseDataModel;
+        console.log("entData", this.entData);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
