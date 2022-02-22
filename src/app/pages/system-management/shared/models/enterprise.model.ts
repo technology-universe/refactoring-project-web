@@ -6,7 +6,8 @@ export class EnterpriseModel {
   objClassCode: string;
   objClassSubCode?: string;
   objClassName: string;
-  businessCode: string;
+  code: string;
+  parentCode: string;
   accept: string;
 }
 
@@ -16,6 +17,14 @@ export class AcceptEnterpriseModel {
   userId: string;
   objClassCode: string;
   objClassSubCode?: string;
-  businessCode: string;
+  code: string;
+  parentCode: string;
   accept: string;
+}
+
+export class EnterpriseDataModel {
+  constructor() {
+  }
+  name: string;
+  entCode: string;
 }

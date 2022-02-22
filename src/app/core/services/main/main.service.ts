@@ -156,5 +156,25 @@ export class MainService {
     const url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL_BY_BUSINESS_CODE).replace("{businessCode}", businessCode);
     return this.http.get(url);
   }
+
+  public getChildDataByCode(tableCode: string, code: string, searchKey: string) {
+    const url = this.mainApiUrl.concat(LayerConstant.LINK_TABLE_GET_LIST_BY_CODE)
+                             .replace("{table_code}", tableCode)
+                             .replace("{code}", code)
+                             .replace("{searchKey}", searchKey);
+
+    return this.http.get(url);
+  }
+
+  public getLayerDataByCode(code: string, layerCode: string, layerSubCode: string) {
+    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA_BY_CODE)
+                             .replace("{layer_code}", layerCode)
+                             .replace("{code}", code);
+    
+    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+    else url = url.replace("/{layer_subCode}", "");
+
+    return this.http.get(url);
+  }
   //#endregion
 }
