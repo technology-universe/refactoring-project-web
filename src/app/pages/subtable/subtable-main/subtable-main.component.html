@@ -180,7 +180,7 @@
             </div>
         </div>
         <div class="card-footer">
-            <div *ngIf="dataTable.length" class="foot">
+            <div *ngIf="allDataTable.length" class="foot">
                 <ngb-pagination [(page)]="page" (pageChange)="changePage()" [pageSize]="pageSize"
                     [collectionSize]="collectionSize" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
                     aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
