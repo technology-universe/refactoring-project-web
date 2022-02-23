@@ -1,0 +1,20 @@
+.search{
+    padding: 0;
+    padding-left: 5px;
+    background-color: #f3f3f9;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    height: 30px;
+    .iconsearch{
+        margin-left: 5px;
+    }
+}
+div.search input.searchInput{
+    width: 100%;
+    border: none;    
+    background-color: #f3f3f9;
+    border-bottom-right-radius: 20px;
+    border-top-right-radius: 20px;
+    font-size: 0.8rem;
+}

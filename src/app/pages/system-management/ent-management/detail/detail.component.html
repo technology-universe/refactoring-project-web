@@ -87,7 +87,7 @@
                         <div class="group-infor mt-3">
                             <label class="group-label">{{'ent-management-ent_infor_title' | translate}}</label>
                             <div class="group-content pl-3" *ngIf="userDetail.enterprise">
-                                <div *ngIf="baseEntData.id">
+                                <div *ngIf="!isUseEntData">
                                     <div class="row mb-1">
                                         <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'ent-management-ent_type' | translate}}:</p>
                                         <div class="col-lg-9 col-md-8 col-8">
@@ -110,7 +110,31 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div *ngIf="!baseEntData.id">
+                                <div *ngIf="isUseEntData">
+                                    <div class="row mb-1">
+                                        <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'ent-management-ent_type' | translate}}:</p>
+                                        <div class="col-lg-9 col-md-8 col-8">
+                                            <!-- <span *ngIf="baseEntData.objClass">{{baseEntData.objClass.name}}</span>
+                                            <span *ngIf="!baseEntData.objClass" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span> -->
+                                            <span>{{'ent-management-ent_of_industrial_cluster' | translate}}</span>
+                                        </div>
+                                    </div> 
+                                    <div class="row mb-1">
+                                        <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'ent-management-ent_name' | translate}}:</p>
+                                        <div class="col-lg-9 col-md-8 col-8">
+                                            <span *ngIf="entData.name">{{entData.name}}</span>
+                                            <span *ngIf="!entData.name" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-1">
+                                        <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'ent-management-ent_code' | translate}}:</p>
+                                        <div class="col-lg-9 col-md-8 col-8">                           
+                                            <span *ngIf="entData.entCode">{{entData.entCode}}</span>
+                                            <span *ngIf="!entData.entCode" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div *ngIf="!baseEntData.code && !entData.entCode">
                                     <i class="not-found-content">{{'ent-management-no_reg_infor' | translate}}</i>
                                 </div>
                             </div>
