@@ -2790,7 +2790,7 @@
 	"zoning-management-electricity-energy-confirm-delete_title": "Chắc chắn xóa thông tin quy hoạch điện lực và năng lượng?",
 	"zoning-management-electricity-energy-confirm_delete_subtitle": "Sau khi xóa thành công, thông tin quy hoạch điện lực và năng lượng sẽ xóa vĩnh viễn và không thể khôi phục.",
 	"zoning-management-electricity-energy-detail": "Thông tin chi tiết quy hoạch điện lực và năng lượng",
-	"zoning-management-electricity-energy-planning": "điện lực và năng lượng",
+	"zoning-management-electricity-energy-planning": "Trạm điện và năng lượng",
     "zoning-management-electricity-energy-delete-success": "Xóa thông tin quy hoạch điện lực và năng lượng thành công",
 	"zoning-management-electricity-energy-det-code-required": "Vui lòng nhập mã dự án quy hoạch",
 	"zoning-management-electricity-energy-det-type-of-station-select": "---Chọn loại trạm điện---",
