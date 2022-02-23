@@ -10,7 +10,8 @@ import { UsersModel } from '../../shared/models/user.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { MainService } from '@core/services/main/main.service';
 import { ObjClassModel, BaseEntModel } from '@app/shared/models/main.model';
-import { EnterpriseDataModel } from '../../shared/models/enterprise.model';
+import { EnterpriseDataModel, AcceptEnterpriseModel } from '../../shared/models/enterprise.model';
+import { ConfirmInputModalComponent } from '@reused/confirm-input-modal/confirm-input-modal.component';
 
 @Component({
   selector: 'approval-modal',
@@ -19,7 +20,7 @@ import { EnterpriseDataModel } from '../../shared/models/enterprise.model';
 })
 export class ApprovalModalComponent implements OnInit {
 
-  @Output() onClick = new EventEmitter<string>();
+  @Output() onSubmit = new EventEmitter<object>();
   @ViewChild('updateRoleModal') modal: any;
 
   listRoles: RoleModel[] = [];
@@ -35,6 +36,13 @@ export class ApprovalModalComponent implements OnInit {
   entData: EnterpriseDataModel = new EnterpriseDataModel;
   isUseEntData: boolean = false;
 
+  //reject confirm modal
+  title: string = "ent-management-reject_title";
+  rejectContent: string = "ent-management-reject_content";
+  type: string = "normal";
+  message: string = "";
+  @ViewChild(ConfirmInputModalComponent) _rejectModal: ConfirmInputModalComponent;
+
   constructor(public authService: AuthService, public userService: UserService, private modalService: NgbModal, 
     public toast: ToastrService, public translate: TranslateService, public mainService: MainService) { 
 
@@ -44,9 +52,31 @@ export class ApprovalModalComponent implements OnInit {
     
   }
 
-  clickLink(type: string){
-    console.log(type)
-    this.onClick.emit(type);
+  clickLink(approval: string){
+    if (approval == "1"){
+      let acceptUserData = this.userDetail.enterprise as AcceptEnterpriseModel;
+      acceptUserData['accept'] = approval;
+      acceptUserData['userId'] = this.userId;
+      this.onSubmit.emit(acceptUserData);
+    } else {
+      this.message = this.translate.instant("ent-management-reject_message");
+      this._rejectModal.open(approval);
+    }
+    
+  }
+
+  submitReject($event) {
+    if ($event.inputValue) {
+      this._rejectModal.close();
+      let acceptUserData = this.userDetail.enterprise as AcceptEnterpriseModel;
+      acceptUserData['accept'] = "2";
+      acceptUserData['userId'] = this.userId;
+      acceptUserData['message'] = $event.inputValue;
+      this.onSubmit.emit(acceptUserData);
+    } else {
+      this.toast.error(this.translate.instant("ent-management-reject_message_required"));
+    }
+    
   }
 
   open(userId: string) {
@@ -82,7 +112,6 @@ export class ApprovalModalComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.userDetail = result.data;
-        console.log(this.userDetail)
         this.userDetail = result.data;
         if (this.userDetail.enterprise && this.userDetail.enterprise.parentCode && this.userDetail.enterprise.objClassCode == "IndustrialCluster") {
           this.isUseEntData = true;
@@ -106,7 +135,6 @@ export class ApprovalModalComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.baseEntData = result.data as BaseEntModel;
-        console.log("baseEntData", this.baseEntData);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -120,7 +148,6 @@ export class ApprovalModalComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.entData = result.data.length > 0 ? result.data[0] : new EnterpriseDataModel;
-        console.log("entData", this.entData);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }

@@ -570,7 +570,7 @@ export const Constant = {
     CAREER_GET_BY_ID: 'Career/{id}',
 
     // ITP market DETAIL
-    ITP_MARKET_DET_LIST: 'ITPMarketDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_MARKET_DET_LIST: 'ITPMarketDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningCode={planningCode}&planningType={planningType}',
     ITP_MARKET_DET_SEARCH: "ITPMarketDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_MARKET_DET_DETAIL: 'ITPMarketDetail/{id}',
     ITP_MARKET_DET_CREATE: "ITPMarketDetail",
