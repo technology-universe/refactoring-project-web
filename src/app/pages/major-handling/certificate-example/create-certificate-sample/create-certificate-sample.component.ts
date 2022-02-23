@@ -185,14 +185,14 @@ export class CreateCertificateSampleComponent implements OnInit {
     if (this.fileUpload) this.fileUpload = null;
 
     this.fileUpload = $event.target.files[0];
-    if (this.fileUpload.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || this.fileUpload.type ==='application/pdf') {
+    if (this.fileUpload.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document") {
       this.isDisabledSubmitImport = false;
       var fileName = this.fileUpload.name;
       var nextSibling = $event.target.nextElementSibling;
       nextSibling.innerText = fileName;
     }
     else {
-      this.toast.error(this.translate.instant("digitized-records-import_invalid_file"));
+      this.toast.error(this.translate.instant("certificate-sample-create_invalid_file"));
       this.isDisabledSubmitImport = true;
     }
   }

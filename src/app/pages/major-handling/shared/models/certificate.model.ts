@@ -40,3 +40,8 @@ export class FilterCertificateModel {
   active: string;
   status: string;
 }
+export class fileUpload {
+  downloadFileURI: string;
+  fileName: string
+  fileSize: number
+}
