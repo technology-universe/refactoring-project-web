@@ -34,6 +34,10 @@ export class ConfirmInputModalComponent implements OnInit {
     this.firstInput = this.inputValue;
   }
 
+  ngOnChanges(): void {
+    this.firstInput = this.inputValue;
+  }
+
   clickLink(){
     let returnData = {
       data: this.confirmData,

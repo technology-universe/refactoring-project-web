@@ -109,7 +109,6 @@ export class EntManagementComponent implements OnInit {
         let data = result.data as ListPagingModel;
         this.totalUsers = data.totalElements;
         this.listUsers = data.content as UsersModel[];
-        console.log(this.listUsers)
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -156,7 +155,21 @@ export class EntManagementComponent implements OnInit {
   }
 
   onApproval($event){
-    console.log($event)
+    let isApproval = $event.accept == "1" ? true : false;
+    this.approvalModal.close();
+    this.entService.acceptEnterpriseUser($event).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+        if (isApproval) this.toast.success(this.translate.instant("ent-management-approval_success"));
+        else this.toast.success(this.translate.instant("ent-management-reject_success"));
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.isShowLoading = false;
+      this.toast.error(error.message);
+    })
   }
 
   detail(id: string){
