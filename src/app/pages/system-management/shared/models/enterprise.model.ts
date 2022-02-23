@@ -20,6 +20,7 @@ export class AcceptEnterpriseModel {
   code: string;
   parentCode: string;
   accept: string;
+  message?: string;
 }
 
 export class EnterpriseDataModel {

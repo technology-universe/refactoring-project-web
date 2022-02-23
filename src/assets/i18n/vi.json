@@ -363,6 +363,12 @@
     "ent-management-create": "Tạo mới người dùng doanh nghiệp",
     "ent-management-update": "Chỉnh sửa người dùng doanh nghiệp",
     "ent-management-approval_title": "Kích hoạt tài khoản doanh nghiệp",
+    "ent-management-approval_success": "Kích hoạt tài khoản doanh nghiệp thành công",
+    "ent-management-reject_title": "Từ chối kích hoạt tài khoản doanh nghiệp",
+    "ent-management-reject_message": "Từ chối đăng ký doanh nghiệp",
+    "ent-management-reject_message_required": "Vui lòng nhập vào lý do từ chối đăng ký doanh nghiệp",
+    "ent-management-reject_success": "Từ chối kích hoạt tài khoản doanh nghiệp thành công",
+    "ent-management-reject_content": "Lý do từ chối kích hoạt tài khoản:",
     "ent-management-approval": "Kích hoạt tài khoản",
     "ent-management-ent_of_industrial_cluster": "Doanh nghiệp thuộc Cụm công nghiệp",
 

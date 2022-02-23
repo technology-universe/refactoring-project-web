@@ -108,4 +108,4 @@
     </div>
 </div>
 <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
-<approval-modal (onClick)="onApproval($event)"></approval-modal>
+<approval-modal (onSubmit)="onApproval($event)"></approval-modal>
