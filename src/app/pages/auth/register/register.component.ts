@@ -103,8 +103,13 @@ export class RegisterComponent implements OnInit {
 
   checkLoginUser(){
     this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
-    if (this.token) this.routerService.navigate([SystemRoutingEnum.HOME], {}).then(() => {
-      window.location.reload();
-    });
+    if (this.token) {
+      let role = this.authService.getCurrentRole();
+      let redirectTo = SystemRoutingEnum.HOME; 
+      if (role == "ENTERPRISE") redirectTo = SystemRoutingEnum.ENT_ROLE_HOME;
+      this.routerService.navigate([redirectTo], {}).then(() => {
+        window.location.reload();
+      });
+    }
   }
 }
