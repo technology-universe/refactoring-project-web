@@ -33,6 +33,7 @@ export const PopupConfig = {
         { field: "GsNumOfNew", value: "LPG_CUAHANGMOI" },
         { field: "NumOfNewStore", value: "PETROL_CUAHANGMOI" },
         { field: "NumOfNewStorage", value: "PETROL_KHOMOI" },
+        { field: "NumOfPlanning", value: "DANGSUDUNGMOI" },
     ],
     disableFields: ["NumOfEtlMalls", "NumOfDslMalls", "NumOfUpgMalls", "NumOfMallsCanPln", "NumOfEtlSupMark", "NumOfDslSupMark", "NumOfUpgSupMark", "NumOfSupMarkCanPln",
         "NumOfEtlMark", "NumOfDslMark", "NumOfUpgMark", "NumOfMarkCanPln", "NumOfNewIndClt", "NumOfUpgIndClt", "NumOfNewIndCltExp", "NumOfNewIndPark", "NumOfUpgIndPark",
