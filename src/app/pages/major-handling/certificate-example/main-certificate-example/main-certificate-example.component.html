@@ -16,8 +16,15 @@
     </div>
     <div class="card full-height">
         <div class="card-body">
-            <div class="row ml-auto col-lg-6 col-md-6 col-sm-12" >
-                <div class=" p-0 mr-2 ml-auto">
+            <!-- ml-auto col-lg-6 col-md-6 col-sm-12 -->
+            <div class="d-flex">
+                <div class="mr-auto p-2">
+                    <button class="btn btn-primary ml-2" (click)="createCertificate()"><i class="mdi mdi-plus"></i>
+                        {{"global_create" | translate}}</button>
+                    <button class="btn btn-success ml-2" (click)="openModal()"><i class="mdi mdi-microsoft-excel"></i>
+                        {{"certificate-sample-import-excel" | translate}}</button>
+                </div>
+                <div class="p-2">
                     <div class="search">
                         <div class="iconsearch">
                             <div class=""><i class="mdi mdi-magnify"></i></div>
@@ -27,8 +34,7 @@
                     </div>
                 </div>
 
-                <button class="btn btn-primary ml-2" (click)="createCertificate()"><i class="mdi mdi-plus"></i>
-                    {{"global_create" | translate}}</button>
+
             </div>
             <div class="row mt-4">
                 <div class="col-12">
@@ -104,3 +110,4 @@
         </div>
     </div>
 </div>
+<app-model-import-excel (submit)="submitImport($event)"></app-model-import-excel>

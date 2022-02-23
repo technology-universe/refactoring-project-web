@@ -16,15 +16,15 @@ import { SubtableService } from '../../share/subtable.service';
   styleUrls: ['./create-report.component.scss']
 })
 export class CreateReportComponent implements OnInit {
-  _returnData: any ;
+  _returnData: any;
   isCreatePage: boolean = true;
   objFields: any[];
   code: string = '';
   subCode: string = '';
   showingData: any;
-  businessCode:string
-
-  _notShowingEditorFields: string[] = ["createdat", "updatedat", "id", "district", "ward","code"];
+  businessCode: string
+  parentCode: string
+  _notShowingEditorFields: string[] = ["createdat", "updatedat", "id", "district", "ward","code","entcode"];
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
 
   constructor(private routerService: Router,
@@ -38,7 +38,7 @@ export class CreateReportComponent implements OnInit {
       this.code = param.code;
       this.subCode = param.subCode;
       this.businessCode = param.businessCode;
-
+      this.parentCode = param.parentCode ? param.parentCode : ''
     })
   }
 
@@ -85,16 +85,23 @@ export class CreateReportComponent implements OnInit {
   }
   filterNotInputFields() {
     this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreatePage, this.objFields, this._notShowingEditorFields);
-    if(this._returnData?.Code){
-      this._returnData.Code.value = this.businessCode;
-    }
-
 
   }
   submit() {
+
+    console.log(this._returnData)
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     if (requirementData.isValid) {
+      if (this.parentCode) {
+        this._returnData['Code'] = {value: this.parentCode};
+        this._returnData["EntCode"] = {value: this.businessCode}
+        // this._returnData.Code.value = this.parentCode;
+      }
+      else {
+        this._returnData['Code'] = {value:this.businessCode}
+      }
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+
       this.create(data);
 
       //reformat data to use BusinessCode instead Code
@@ -115,7 +122,7 @@ export class CreateReportComponent implements OnInit {
   }
 
   create(data) {
-    this.subtableService.createEntReport(data,this.code,this.subCode).subscribe(rs => {
+    this.subtableService.createEntReport(data, this.code, this.subCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("global_create_success"));

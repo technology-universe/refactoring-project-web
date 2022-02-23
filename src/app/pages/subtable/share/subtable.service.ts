@@ -36,6 +36,8 @@ export class SubtableService {
 
     return this.http.get(url);
   }
+
+
   getInfoLayerById(layer, id) {
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_INFO_BY_BUSINESSCODE}`
       .replace('{code}', id)
@@ -59,42 +61,46 @@ export class SubtableService {
 
     return this.http.get(url);
   }
-  getListEnt(code){
+  getListEnt(code) {
     const url = `${this.mainApiUrl}${Constant.GET_ENT_INDUSTRIAL_CLUSTER}`
-    .replace('{code}', code)
-  return this.http.get(url);
+      .replace('{code}', code)
+    return this.http.get(url);
   }
-  checkToken(){
+  checkToken() {
     const url = this.systemApiUrl.concat(Constants.AUTH_TOKEN_VALIDATE);
     return this.http.get(url);
   }
-  registerEnt(data){
+  registerEnt(data) {
     const url = this.systemApiUrl.concat(Constants.REGISTER_ENT)
-    return this.http.post(url,data);
+    return this.http.post(url, data);
   }
-  updateEnt(id,data){
+  updateEnt(id, data) {
     const url = this.systemApiUrl.concat(Constants.UPDATE_ENT).replace('{id}', id)
-    return this.http.put(url,data);
+    return this.http.put(url, data);
   }
-  getListObjFields(code: string, subCode: string, searchKey: string){
+  getListObjFields(code: string, subCode: string, searchKey: string) {
     if (!subCode) subCode = ""
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS_WITH_SEARCH).replace("{layer_code}", code)
-                                                                        .replace("{layer_subCode}", subCode)
-                                                                        .replace("{searchKey}", searchKey);
+      .replace("{layer_subCode}", subCode)
+      .replace("{searchKey}", searchKey);
     return this.http.get(url);
   }
-  createEntReport(data,code,subCode){
-    if(subCode){
-      code = code +'/'+subCode
+  createEntReport(data, code, subCode) {
+    if (subCode) {
+      code = code + '/' + subCode
     }
     const url = `${this.mainApiUrl}${code}`
-    return this.http.post(url,data);
+    return this.http.post(url, data);
   }
-  getDataTableChild(code,subCode,businessCode, searchKey){
-    if(subCode){
-      code = code +'/'+subCode
+  getDataTableChild(code, subCode, businessCode, searchKey, parentCode) {
+    let entCode = ''
+    if (subCode) {
+      code = code + '/' + subCode
     }
-    const url = `${this.mainApiUrl}${code}/byCode/${businessCode}?searchKey=${searchKey}`
+    if (parentCode) {
+      entCode = parentCode + '/' + businessCode
+    } if (!parentCode) { entCode = businessCode; }
+    const url = `${this.mainApiUrl}${code}/byCode/${entCode}?searchKey=${searchKey}`
     return this.http.get(url);
   }
   // getDetailObjField(id: string){

@@ -49,7 +49,9 @@ export class SubtableMainComponent implements OnInit {
   _returnData: object = {};
   showingFields: string[] = [];
   childFields: LayerFieldsModel[] = [];
-  codeOfIndustrialCluster: string=null;
+  codeOfIndustrialCluster: string = null;
+  objClassParent: string = null;
+
   showOrHidenCheckEnt: boolean = false;
   showOrHidenHeader: boolean = false;
   showOrHidenNotify: boolean = false;
@@ -59,9 +61,9 @@ export class SubtableMainComponent implements OnInit {
 
   linkTable: ChildTableModel[] = [];
   currentTab: string = "";
-  notify:string;
+  notify: string;
   stateOfButton: boolean[];
-  codeOfEnt: string;
+  // codeOfEnt: string;
   // _data:any[]=[];
   currentObjFields: ObjFieldModel[] = [];
   showingData: any;
@@ -88,7 +90,7 @@ export class SubtableMainComponent implements OnInit {
     this.showingFields = ["name", "code", "address", "legalRep", "phonenumber", "email"];
   }
   checkToken() {
-    this.notify='';
+    this.notify = '';
     try {
       this.subtableService.checkToken().subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -104,6 +106,7 @@ export class SubtableMainComponent implements OnInit {
                 this.showOrHidenSubTable = true;
                 this.businessCode = this.currentUser.enterprise?.code
                 this.layerCode = this.currentUser.enterprise?.objClassCode
+                this.codeOfIndustrialCluster = this.currentUser.enterprise?.parentCode ? this.currentUser.enterprise?.parentCode : ''
                 this.layerSubCode = this.currentUser.enterprise?.objClassSubCode ? this.currentUser.enterprise?.objClassSubCode : ""
                 this.loadObjFieldsData();
                 this.getdataObj();
@@ -116,11 +119,11 @@ export class SubtableMainComponent implements OnInit {
                 this.showOrHidenCheckEnt = false;
                 this.showOrHidenNotify = true;
                 this.showOrHidenSubTable = false;
-                this.notify='subtable-was-rejected'
+                this.notify = 'subtable-was-rejected'
 
               }
               if (this.currentUser?.enterprise?.accept == '0' || !this.currentUser?.enterprise?.accept) {
-                this.notify='subtable-wating-accept'
+                this.notify = 'subtable-wating-accept'
                 this.showOrHidenHeader = false;
                 this.showOrHidenButton = false;
                 this.showOrHidenCheckEnt = false;
@@ -129,9 +132,10 @@ export class SubtableMainComponent implements OnInit {
               }
             }
           } else {
+            this.notify = 'subtable-register'
             this.showOrHidenHeader = true;
             this.showOrHidenCheckEnt = false;
-            this.showOrHidenNotify = false;
+            this.showOrHidenNotify = true;
             this.showOrHidenButton = false;
             this.showOrHidenSubTable = false;
           }
@@ -157,20 +161,24 @@ export class SubtableMainComponent implements OnInit {
     this.showIndustry = false;
     this.showOrHidenCheckEnt = false;
     this.showOrHidenButton = false;
-
     this.showingData = null;
-    this.layerCode = $event.data.code;
-    this.layerSubCode = $event.data.subCode ? $event.data.subCode : '';
+    let layerCode = $event.data.code;
+    let layerSubCode = $event.data.subCode ? $event.data.subCode : '';
     this.layerName = $event.data.name
     // if(this.layerCode == 'IndustrialPark'){
     //   this.selectboxTitleIndustry ="search-widget-selectbox_title-industrial-park"
     //   this.showIndustry=true;
     //   this.getListIndustrialPark()
     // }
-    if (this.layerCode == 'IndustrialCluster') {
+    if (layerCode == 'IndustrialCluster') {
+      this.layerCode = 'IndustrialClusterEnt'
+      this.layerSubCode = ''
       this.selectboxTitleIndustry = "search-widget-selectbox_title-industrial-cluster"
       this.showIndustry = true;
       this.getListIndustrialCluster();
+    } else {
+      this.layerCode = layerCode
+      this.layerSubCode = layerSubCode
     }
     this.loadObjFieldsData();
   }
@@ -180,8 +188,7 @@ export class SubtableMainComponent implements OnInit {
 
   }
   onSelectEnterprise($event) {
-    this.codeOfEnt = $event.data.code;
-
+    this.businessCode = $event.data.entCode;
   }
   getListIndustrialCluster() {
     try {
@@ -302,6 +309,15 @@ export class SubtableMainComponent implements OnInit {
         }
       }
     }
+    if (this.layerCode == 'IndustrialClusterEnt') {
+      let data = {
+        code: 'IndustrialClusterEntLog',
+        subCode: '',
+        name: 'Quản lý biến động doanh nghiệp'
+      }
+      this.linkTable.push(data)
+    }
+
 
   }
   processAndRenderColorAndIcon(child: ChildTableModel) {
@@ -368,24 +384,27 @@ export class SubtableMainComponent implements OnInit {
     if (this.layerSubCode) {
       layer = layer + '/' + this.layerSubCode
     }
+    let code = this.checkCode()
+    // console.log(code)
     try {
-      this.subtableService.getInfoLayerById(layer, this.businessCode).subscribe(rs => {
+      this.subtableService.getInfoLayerById(layer, code).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.showingData = result.data;
+          if (this.layerCode == 'IndustrialClusterEnt') {
+            this.showingData = result.data;
+          }
+          else {
+            this.showingData = result.data;
+          }
           this.setValue();
-
           if (this.currentUser?.enterprise?.accept != '1') {
             this.showOrHidenButton = true;
           }
           this.showOrHidenCheckEnt = true;
-
-
         } else {
           if (!this.authService.checkInvalidResponse(result)) {
             this.toast.error(result.message);
             this.showOrHidenCheckEnt = false;
-
           }
         }
       }, error => {
@@ -394,6 +413,17 @@ export class SubtableMainComponent implements OnInit {
     } catch (error) {
       this.toast.error(this.translate.instant("global_system_error"));
     }
+
+  }
+  checkCode() {
+    let code = ''
+    if (this.codeOfIndustrialCluster) {
+      code =  this.codeOfIndustrialCluster + '/' + this.businessCode
+    }
+    else {
+      code = this.businessCode
+    }
+    return code
   }
   setValue() {
     for (let item of this.currentObjFields) {
@@ -454,7 +484,7 @@ export class SubtableMainComponent implements OnInit {
       parentCode: this.codeOfIndustrialCluster
     }
     if (this.currentUser?.enterprise?.accept == '2') {
-      this.updateEnterprise(this.currentUser?.enterprise?.id,data)
+      this.updateEnterprise(this.currentUser?.enterprise?.id, data)
     }
     else {
       this.createEnterprise(data)
@@ -482,9 +512,9 @@ export class SubtableMainComponent implements OnInit {
       this.toast.error(this.translate.instant("global_system_error"));
     }
   }
-  updateEnterprise(id,data) {
+  updateEnterprise(id, data) {
     try {
-      this.subtableService.updateEnt(id,data).subscribe(rs => {
+      this.subtableService.updateEnt(id, data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.checkToken()
@@ -505,7 +535,7 @@ export class SubtableMainComponent implements OnInit {
   }
   isDisabled() {
     if (this.layerCode == 'IndustrialCluster') {
-      if (!this.codeOfIndustrialCluster || !this.codeOfEnt) {
+      if (!this.codeOfIndustrialCluster || !this.businessCode) {
         return true
       }
     }
@@ -521,12 +551,15 @@ export class SubtableMainComponent implements OnInit {
     this.layerCodeChild = child?.code
     this.layerSubCodeChild = child?.subCode ? child?.subCode : '';
     this.getLayerFields(this.layerCodeChild, this.layerSubCodeChild)
+
+
+
     this.itemClicked = -1;
     if (this.itemClicked === i) { this.itemClicked = -1; }
     else { this.itemClicked = i; }
   }
   createReport() {
-    this.routerService.navigate(['/business-report/create'], { queryParams: { 'code': this.layerCodeChild, 'subCode': this.layerSubCodeChild, 'businessCode': this.businessCode } })
+    this.routerService.navigate(['/business-report/create'], { queryParams: { 'code': this.layerCodeChild, 'subCode': this.layerSubCodeChild, 'businessCode': this.businessCode, 'parentCode':this.codeOfIndustrialCluster } })
   }
   //table 
   getLayerFields(layerCode, layerSubCode) {
@@ -535,7 +568,7 @@ export class SubtableMainComponent implements OnInit {
       if (result.code == 0) {
 
         this.layerFields = result.data as LayerFieldsModel[];
-        this.loadData(this.layerCodeChild, this.layerSubCodeChild, this.businessCode, this.searchKey);
+        this.loadData(this.layerCodeChild, this.layerSubCodeChild, this.businessCode, this.searchKey, this.codeOfIndustrialCluster);
 
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -544,9 +577,10 @@ export class SubtableMainComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
-  loadData(code: string, subCode: string, businessCode: string, searchKey: string) {
+
+  loadData(code: string, subCode: string, businessCode: string, searchKey: string,parentCode:string) {
     // this.isShowLoading = true;
-    this.subtableService.getDataTableChild(code, subCode, businessCode, searchKey).subscribe(rs => {
+    this.subtableService.getDataTableChild(code, subCode, businessCode, searchKey,parentCode).subscribe(rs => {
       // this.isShowLoading = false;
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
