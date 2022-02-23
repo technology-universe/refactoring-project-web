@@ -56,4 +56,6 @@ export const LayerConstant = {
     OBJ_TYPE_GET_LIST: "ObjType",
     OBJ_TYPE_GET_LIST_PAGING: "ObjType/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}",
     OBJ_TYPE_GET_LIST_BY_OBJ_CLASSS: "ObjType/byObjClass/{objClass}?searchKey={searchKey}",
+    GET_LIST_SAMPLE_CERTIFICATE:"ManageCertSample",
+    
 }
