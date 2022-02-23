@@ -5,10 +5,11 @@ import { CertificateExampleRoutingModule } from './certificate-example-routing.m
 import { MainCertificateExampleComponent } from './main-certificate-example/main-certificate-example.component';
 import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
+import { CreateCertificateSampleComponent } from './create-certificate-sample/create-certificate-sample.component';
 
 
 @NgModule({
-  declarations: [MainCertificateExampleComponent],
+  declarations: [MainCertificateExampleComponent, CreateCertificateSampleComponent],
   imports: [
     CommonModule,
     CertificateExampleRoutingModule,

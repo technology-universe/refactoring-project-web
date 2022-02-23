@@ -274,8 +274,6 @@ export class SubtableMainComponent implements OnInit {
               }
             }
           })
-
-
           // this.setValue();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -454,7 +452,6 @@ export class SubtableMainComponent implements OnInit {
       objClassName: this.layerName,
       code: this.businessCode,
       parentCode: this.codeOfIndustrialCluster
-
     }
     if (this.currentUser?.enterprise?.accept == '2') {
       this.updateEnterprise(this.currentUser?.enterprise?.id,data)
