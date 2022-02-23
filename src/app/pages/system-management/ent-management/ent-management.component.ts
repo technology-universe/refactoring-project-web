@@ -138,6 +138,7 @@ export class EntManagementComponent implements OnInit {
       if (!enterprise.objClassSubCode) {
         if (oc.code === enterprise.objClassCode) {
           objClass = oc;
+          if (oc.code === "IndustrialCluster") objClass.name = this.translate.instant("ent-management-ent_of_industrial_cluster");
           break;
         }
       } else {
