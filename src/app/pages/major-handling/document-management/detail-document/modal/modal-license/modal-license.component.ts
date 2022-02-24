@@ -20,7 +20,7 @@ export class ModalLicenseComponent implements OnInit {
 
   inputFile: any;
   @Input() size: string;
-  isLoading: boolean = true;
+  isLoading: boolean = false;
   fileUpload: any;
   actionType: string;
   modalReference: NgbModalRef;
@@ -57,7 +57,6 @@ export class ModalLicenseComponent implements OnInit {
   }
 
   open(type, data) {
-    this.isLoading = true;
 
     if (type == 'LICENSE') {
       this.isShow = true;
@@ -132,6 +131,7 @@ export class ModalLicenseComponent implements OnInit {
       this.certService.getCertificateFileToView(this.admstrProcedId, this.code).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          this.isLoading = true;
           this.currentCertificate = result.data
           if (this.currentCertificate.fileURL) this.srcUrl = this.certService.viewCertificates(this.currentCertificate.fileURL);
         } else {
