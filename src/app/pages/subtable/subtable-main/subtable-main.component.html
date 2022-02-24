@@ -14,6 +14,19 @@
     </div>
     <div class="card full-height">
         <div class="card-body">
+            <div *ngIf="showOrHidenNotify" class="mt-2">
+                <div class="alert alert-success" *ngIf="notify=='subtable-register'">
+                    <span class="mdi mdi-progress-check text-success icon-img"></span>
+                    {{notify | translate}}
+                </div>
+                <div class="alert alert-info" *ngIf="notify=='subtable-wating-accept'">
+                    <span class="mdi mdi-information-outline text-info icon-img"></span>
+                    {{notify | translate}}
+                </div>
+                <div class="alert alert-danger" *ngIf="notify=='subtable-was-rejected'">
+                    <span class="mdi mdi-alert-outline text-danger icon-img"></span> {{notify | translate}}
+                </div>
+            </div>
             <div *ngIf="showOrHidenHeader">
                 <div class="row">
                     <div class="col-lg-6 col-md-6 col-sm-12">
@@ -60,9 +73,7 @@
                         translate }}</button>
                 </div>
             </div>
-            <div *ngIf="showOrHidenNotify">
-                <i class="not-found-content text-red">{{notify | translate}}</i>
-            </div>
+
             <div *ngIf="showOrHidenCheckEnt">
                 <div class="row">
                     <!-- class="col-md-6 col-12 pl-2 pr-2" -->
@@ -131,7 +142,7 @@
                                         autocomplete="off" placeholder="Tìm kiếm..." (ngModelChange)="search($event)">
                                 </div>
                             </div>
-        
+
                             <button class="btn btn-primary ml-2" (click)="createReport()"><i class="mdi mdi-plus"></i>
                                 {{"global_create" | translate}}</button>
                         </div>
@@ -157,8 +168,7 @@
                                                 <tr *ngFor="let row of dataTable; let i=index;">
                                                     <td class="pl-3 text-center" *ngFor="let col of objectData"
                                                         style="min-width: 10px;">
-                                                        <p *ngIf="row[col]"
-                                                            class="mb-1">{{row[col]}}</p>
+                                                        <p *ngIf="row[col]" class="mb-1">{{row[col]}}</p>
                                                         <p *ngIf="!row[col]" class="not-found-content mb-1">
                                                             <i>{{'global_no-infor' |
                                                                 translate}}</i>
@@ -182,8 +192,9 @@
         <div class="card-footer">
             <div *ngIf="allDataTable.length" class="foot">
                 <ngb-pagination [(page)]="page" (pageChange)="changePage()" [pageSize]="pageSize"
-                    [collectionSize]="collectionSize" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
-                    aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                    [collectionSize]="collectionSize" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
+                    [ellipses]="false" aria-label="Default pagination"
+                    class="pt-3 pagination-rounded d-flex justify-content-end">
                 </ngb-pagination>
             </div>
         </div>

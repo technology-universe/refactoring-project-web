@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
@@ -6,6 +6,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { CertificateService } from '../../shared/services/certificate.service';
+import { ModelImportExcelComponent } from '../model-import-excel/model-import-excel.component';
 
 @Component({
   selector: 'app-main-certificate-example',
@@ -27,7 +28,7 @@ export class MainCertificateExampleComponent implements OnInit {
   layerFields: any[] = [];
   searchKey:string=''
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
-
+  @ViewChild(ModelImportExcelComponent) model : ModelImportExcelComponent
   constructor(
     private certificateService : CertificateService,
     public authService: AuthService,
@@ -45,6 +46,7 @@ export class MainCertificateExampleComponent implements OnInit {
       this.certificateService.getListCertificates().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          
             console.log(result.data)
             this.allDataTable = result.data;
             this.getData();
@@ -153,6 +155,12 @@ export class MainCertificateExampleComponent implements OnInit {
 
   }
   createCertificate(){
-    this.router.navigate(['major-handling/certificate-example/create'])
+    this.router.navigate(['major-handling/certificate-management/create'])
+  }
+  openModal(){
+    this.model.open('certificate-sample-import-excel-title','certificate-sample-import-excel-title','certificate-sample-import-excel-sub-title')
+  }
+  submitImport(e){
+
   }
 }
