@@ -322,7 +322,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Quản lý GCN",
-          routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/certificate-example`,
+          routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/certificate-management`,
         }]
       }, {
         name: "Báo cáo thống kê",
