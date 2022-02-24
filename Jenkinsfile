@@ -29,7 +29,7 @@ pipeline {
             steps {
                 script {
                     sh '''
-                        docker run --rm -v ${WORKSPACE}:/app node:12-alpine /bin/sh -c "cd /app;npm install;npm run build --configuration=production --optimization --aot=true --output-hashing=all"
+                        docker run --rm -v ${WORKSPACE}:/app node:12-alpine /bin/sh -c "cd /app;npm install;npm run build --configuration=production --optimization --aot=true  --build-optimizer --output-hashing=all"
                     '''
                 }
             }
