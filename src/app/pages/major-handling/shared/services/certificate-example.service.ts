@@ -36,5 +36,11 @@ export class CertificateExampleService {
     const url = `${this.reportAPI}${LayerConstant.GET_LIST_SAMPLE_CERTIFICATE}`
     return this.http.post(url,data)
   }
-
+  uploadFile(file){
+    const formData = new FormData();
+    formData.append('File', file);
+    const url = `${this.reportAPI}${LayerConstant.IMPORT_CERT_SAMPLE}`
+    return this.http.post(url,formData)
+    
+  }
 }

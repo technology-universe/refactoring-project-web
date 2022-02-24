@@ -155,7 +155,7 @@ export class MainCertificateExampleComponent implements OnInit {
 
   }
   createCertificate(){
-    this.router.navigate(['major-handling/certificate-example/create'])
+    this.router.navigate(['major-handling/certificate-management/create'])
   }
   openModal(){
     this.model.open('certificate-sample-import-excel-title','certificate-sample-import-excel-title','certificate-sample-import-excel-sub-title')

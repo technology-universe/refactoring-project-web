@@ -160,7 +160,7 @@ export class CreateCertificateSampleComponent implements OnInit {
     }
   }
   back() {
-    this.router.navigate(['major-handling/certificate-example'])
+    this.router.navigate(['major-handling/certificate-management'])
   }
   disabled(){
     if(!this.objClassCode){

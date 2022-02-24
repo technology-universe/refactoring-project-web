@@ -105,9 +105,9 @@ export class ResultAppraisalComponent implements OnInit {
   loadData(res) {
     this.title = res.admstrProced.name;
     this.layerCode = res.admstrProced.objClassCodeITD;
-    this.layerSubCode = res.admstrProced.objClassSubCodeITD;
+    this.layerSubCode = res.admstrProced?.objClassSubCodeITD ? res.admstrProced?.objClassSubCodeITD : ''
     this.documentDetail = res;
-    this.businessCode = this.documentDetail?.businessCode;
+    this.businessCode = this.documentDetail?.businessCode ? this.documentDetail?.businessCode:'';
     this.actType = res.actType.code;
     this.getListObjClasses(this.layerCode, this.layerSubCode);
     this.actTypeName = res.actType.name;
@@ -205,7 +205,9 @@ export class ResultAppraisalComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];
-          let layerFilter = this.listLayers.filter(item => item.code == layerCode && item.subCode == layerSubCode)
+          let layerFilter = this.listLayers.filter(item => { 
+            let subCode = item?.subCode ? item?.subCode :''
+            if (item.code == layerCode && subCode == layerSubCode) return item })
           this.layerEditor = layerFilter[0];
           if (this.actType != 'LIC_NEW') {
             if (this.businessCode) {
@@ -532,7 +534,7 @@ export class ResultAppraisalComponent implements OnInit {
         }
         this.onSavePopupUpdate(returnData);
       })
-    } else { 
+    } else {
       let returnData = {
         data: editResult,
         id: this._data.id
