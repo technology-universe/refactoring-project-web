@@ -875,6 +875,7 @@ export class MapService {
       if (avtUrl.includes("assets/icon-layer")) {
         avtUrl = avtUrl.replace("http://113.161.160.168:7444/", "");
         avtUrl = avtUrl.replace("http://vnptbinhduong.vn:7444/", "");
+        avtUrl = avtUrl.replace("http://ct.binhduong.gov.vn/", "");
         avtUrl = window.location.origin + "/" + avtUrl;
       }
       this.removeDragGraphic();
