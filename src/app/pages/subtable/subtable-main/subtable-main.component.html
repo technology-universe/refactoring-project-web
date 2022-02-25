@@ -59,9 +59,9 @@
                         <div class="row" *ngIf="showIndustry">
                             <label class="col-lg-4 col-md-4 col-sm-12 title-input">{{"subtable-enterprise" | translate
                                 }}<span class="require ml-2"> *</span></label>
-                            <selectbox-w-search [searchId]="'searchBusiness'" [data]="enterprise"
+                            <selectbox-w-search [searchId]="'searchBusinessId'" [data]="enterprise"
                                 [title]="selectboxTitleEnterprise" (onSelect)="onSelectEnterprise($event)"
-                                class="col-lg-8 col-md-8 col-sm-12 boxwidth">
+                                class="col-lg-8 col-md-8 col-sm-12 boxwidth" #searchBusinessId>
                             </selectbox-w-search>
                         </div>
                     </div>

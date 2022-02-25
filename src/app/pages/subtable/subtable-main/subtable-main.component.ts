@@ -1,9 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { AutoFormRegex } from '@app/core/lib/auto-form-regex';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
 import { ApiReturnModel, ListPagingModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
@@ -73,6 +74,10 @@ export class SubtableMainComponent implements OnInit {
   selectboxTitleIndustry: string;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+  @ViewChild('searchBusinessId') _selectboxEnt: SelectboxWSearchComponent;
+  // @ViewChild('searchIndustry') _selectboxIndustry: SelectboxWSearchComponent;
+  // @ViewChild('searchLayer') _selectboxLayer: SelectboxWSearchComponent;
+
 
   constructor(
     // public activatedRoute: ActivatedRoute,
@@ -183,6 +188,9 @@ export class SubtableMainComponent implements OnInit {
     this.loadObjFieldsData();
   }
   onSelectIndustry($event) {
+    if (this._selectboxEnt != undefined) { this._selectboxEnt.refresh();  }
+    // this._selectboxEnt.refresh();
+    // this._selectboxEnt.refresh();
     this.codeOfIndustrialCluster = $event.data.code;
     this.getListEnt(this.codeOfIndustrialCluster)
 
@@ -418,7 +426,7 @@ export class SubtableMainComponent implements OnInit {
   checkCode() {
     let code = ''
     if (this.codeOfIndustrialCluster) {
-      code =  this.codeOfIndustrialCluster + '/' + this.businessCode
+      code = this.codeOfIndustrialCluster + '/' + this.businessCode
     }
     else {
       code = this.businessCode
@@ -559,7 +567,7 @@ export class SubtableMainComponent implements OnInit {
     else { this.itemClicked = i; }
   }
   createReport() {
-    this.routerService.navigate(['/business-report/create'], { queryParams: { 'code': this.layerCodeChild, 'subCode': this.layerSubCodeChild, 'businessCode': this.businessCode, 'parentCode':this.codeOfIndustrialCluster } })
+    this.routerService.navigate(['/business-report/create'], { queryParams: { 'code': this.layerCodeChild, 'subCode': this.layerSubCodeChild, 'businessCode': this.businessCode, 'parentCode': this.codeOfIndustrialCluster } })
   }
   //table 
   getLayerFields(layerCode, layerSubCode) {
@@ -578,9 +586,9 @@ export class SubtableMainComponent implements OnInit {
     })
   }
 
-  loadData(code: string, subCode: string, businessCode: string, searchKey: string,parentCode:string) {
+  loadData(code: string, subCode: string, businessCode: string, searchKey: string, parentCode: string) {
     // this.isShowLoading = true;
-    this.subtableService.getDataTableChild(code, subCode, businessCode, searchKey,parentCode).subscribe(rs => {
+    this.subtableService.getDataTableChild(code, subCode, businessCode, searchKey, parentCode).subscribe(rs => {
       // this.isShowLoading = false;
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
