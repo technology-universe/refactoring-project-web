@@ -498,8 +498,8 @@ export class LayerFormComponent implements OnInit {
                 this.titleCreate = this.translate.instant('zoning-management-electricity-energy-create');
                 this.titleUpdate = this.translate.instant('zoning-management-electricity-energy-update');
                 this.services = this.elecEnergyService;
-                this.titleDetele = "zoning-management-electricity-energ-confirm-delete_title";
-                this.subTitleDelete = "zoning-management-electricity-energ-confirm_delete_subtitle";
+                this.titleDetele = "zoning-management-electricity-energy-confirm-delete_title";
+                this.subTitleDelete = "zoning-management-electricity-energy-confirm_delete_subtitle";
                 this.notifyDeteleSuccess = this.translate.instant('zoning-management-electricity-energy-delete-success');
                 this.objType = '';
                 break;

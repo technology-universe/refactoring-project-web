@@ -172,10 +172,6 @@ export class SearchWidgetComponent implements OnInit {
   }
 
   rowClick(data) {
-    console.log({
-      showingdata: this.showingResults,
-      data: data
-    });
     this.onClickSearchRow.emit({
       data: data,
       layer: this.searchLayer

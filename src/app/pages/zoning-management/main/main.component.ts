@@ -863,7 +863,6 @@ export class MainComponent implements AfterViewInit {
 
   updateFeature(layerCode: string, layerSubCode: string, featureId: string, data: object) {
     let obj = this.dataProcessingForActionObj(data) as any;
-    console.log({ objUpdate: obj });
     try {
       this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -935,69 +934,8 @@ export class MainComponent implements AfterViewInit {
 
   //#region change type
   openZoningForm() {
-    // this._layerlist.listLayers = this._layerlist.getSelectedLayers().filter((element, index, array) => array.indexOf(element) !== index);
-    //this._layerlist.getSelectedLayers().filter((item, index) => this._layerlist.getSelectedLayers().indexOf(item) !== index);
     if (this._layerlist.getSelectedLayers().length === 1) {
       this.openLayerForm(this.selectedFeatureLayer[0].code);
-      // switch (this.selectedFeatureLayer[0].code) {
-      //   case "ITPIndustrialClusterDetail":
-      //     this.openIndustrialCluster();
-      //     this.closeOtherWidgets("industrial-cluster");
-      //     break;
-      //   case "ITPIndustrialParkDetail":
-      //     this.openIndustrialPark();
-      //     this.closeOtherWidgets("industrial-park");
-      //     break;
-      //   case "ITPMarketDetail":
-      //     this.openMarket();
-      //     this.closeOtherWidgets("market");
-      //     break;
-      //   case "ITPSuperMarketDetail":
-      //     this.openSuperMarket();
-      //     this.closeOtherWidgets("supermarket");
-      //     break;
-      //   case "ITPMallDetail":
-      //     this.openMall();
-      //     this.closeOtherWidgets("mall");
-      //     break;
-      //   case "ITPPetrolDetail":
-      //     this.openPetrol();
-      //     this.closeOtherWidgets("petrol");
-      //     break;
-      //   case "ITPBusinessLPGDetail":
-      //     this.openLpg();
-      //     this.closeOtherWidgets("lpg");
-      //     break;
-      //   case "ITPTradeSectorDetail":
-      //     this.openTradeSector();
-      //     this.closeOtherWidgets("tradesector");
-      //     break;
-      //   case "ITPElectricityEnergyDetail":
-      //     this.openElectricityEnergy();
-      //     this.closeOtherWidgets("electricityenergy");
-      //     break;
-      //   case "ITPLogisticDetail":
-      //     this.openLogistic();
-      //     this.closeOtherWidgets("tradesector");
-      //     break;
-      //   case "ITPFoodDetail":
-      //     this.closeOtherWidgets("food");
-      //     break;
-      //   case "ITPMiningMineralDetail":
-      //     this.openMiningMineral();
-      //     this.closeOtherWidgets("mining-mineral");
-      //     break;
-      //   case "ITPChemistryExplosiveDetail":
-      //     this.openChemistryExplosive();
-      //     this.closeOtherWidgets("chemistry-explosive");
-      //     break;
-      //   case "ITPMechMetalDetail":
-      //     this.openMechMetal();
-      //     this.closeOtherWidgets("mech-metal");
-      //     break;
-      //   default:
-      //     break;
-      // }
     } else if (this._layerlist.getSelectedLayers().length === 0) {
       this.toast.warning(this.translate.instant("zoning-management-chose-no-layer"));
     } else {
@@ -1014,7 +952,6 @@ export class MainComponent implements AfterViewInit {
 
   //#region popup data ward
   choseLocation($event) {
-    // this._popupDataWard.open($event.widget);
     this._popupDataWard.open($event);
     this._layerlist.close();
     this.showBtnLayerList = false;
@@ -1022,7 +959,6 @@ export class MainComponent implements AfterViewInit {
 
   closePopupWard() {
     this.mapService.resetDraw();
-    // this._industrialCluster.unHide();
   }
   onSelectLocation() {
     this.mapService.drawPoint((coord, geometry) => {
@@ -1064,187 +1000,6 @@ export class MainComponent implements AfterViewInit {
         distWard: this.addingFeatureDistWard,
         isCall: true
       });
-      // switch ($event.widget) {
-      //   case "industrial-cluster":
-      //     if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
-      //       this.industrialClustersDetailService.districtCode = $event.districtCode;
-      //       this.industrialClustersDetailService.wardCode = $event.wardCode;
-      //     } else {
-      //       this.industrialClustersDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
-      //       this.industrialClustersDetailService.districtCode = this.addingFeatureDistWard.district.code;
-      //       this.industrialClustersDetailService.wardCode = this.addingFeatureDistWard.ward.code;
-      //       this.industrialClustersDetailService.distWard = this.addingFeatureDistWard;
-      //     }
-      //     this._industrialCluster.unHide();
-      //     break;
-      //   case "industrial-park":
-      //     if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
-      //       this.industrialParkDetailService.districtCode = $event.districtCode;
-      //       this.industrialParkDetailService.wardCode = $event.wardCode;
-      //     } else {
-      //       this.industrialParkDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
-      //       this.industrialParkDetailService.districtCode = this.addingFeatureDistWard.district.code;
-      //       this.industrialParkDetailService.wardCode = this.addingFeatureDistWard.ward.code;
-      //       this.industrialParkDetailService.distWard = this.addingFeatureDistWard;
-      //     }
-      //     this._industrialPark.unHide();
-      //     break;
-      //   case "market":
-      //     // if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
-      //     //   this.mapService.districtWard.district.Code = $event.districtCode;
-      //     //   this.mapService.districtWard.ward.Code = $event.wardCode;
-      //     // } else {
-      //     //   this.mapService.districtWard.shape.coordinates = this.addingFeatureDistWardCoord;
-      //     //   this.mapService.districtWard.district.code = this.addingFeatureDistWard.district.code;
-      //     //   this.mapService.districtWard.ward.code = this.addingFeatureDistWard.ward.code;
-      //     // }
-      //     // this.marketDetailService.onSelectDistrictWard(this.mapService.districtWard);
-      //     if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
-      //       this.marketDetailService.districtCode = $event.districtCode;
-      //       this.marketDetailService.wardCode = $event.wardCode;
-      //     } else {
-      //       this.marketDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
-      //       this.marketDetailService.districtCode = this.addingFeatureDistWard.district.code;
-      //       this.marketDetailService.wardCode = this.addingFeatureDistWard.ward.code;
-      //       this.marketDetailService.distWard = this.addingFeatureDistWard;
-      //     }
-      //     this._market.unHide();
-      //     break;
-      //   case "supermarket":
-      //     if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
-      //       this.supermarketDetailService.districtCode = $event.districtCode;
-      //       this.supermarketDetailService.wardCode = $event.wardCode;
-      //     } else {
-      //       this.supermarketDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
-      //       this.supermarketDetailService.districtCode = this.addingFeatureDistWard.district.code;
-      //       this.supermarketDetailService.wardCode = this.addingFeatureDistWard.ward.code;
-      //       this.supermarketDetailService.distWard = this.addingFeatureDistWard;
-      //     }
-      //     this._supermarket.unHide();
-      //     break;
-      //   case "mall":
-      //     if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
-      //       this.mallDetailService.districtCode = $event.districtCode;
-      //       this.mallDetailService.wardCode = $event.wardCode;
-      //     } else {
-      //       this.mallDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
-      //       this.mallDetailService.districtCode = this.addingFeatureDistWard.district.code;
-      //       this.mallDetailService.wardCode = this.addingFeatureDistWard.ward.code;
-      //       this.mallDetailService.distWard = this.addingFeatureDistWard;
-      //     }
-      //     this._mall.unHide();
-      //     break;
-      //   case "lpg":
-      //     if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
-      //       this.lpgDetailService.districtCode = $event.districtCode;
-      //       this.lpgDetailService.wardCode = $event.wardCode;
-      //     } else {
-      //       this.lpgDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
-      //       this.lpgDetailService.districtCode = this.addingFeatureDistWard.district.code;
-      //       this.lpgDetailService.wardCode = this.addingFeatureDistWard.ward.code;
-      //       this.lpgDetailService.distWard = this.addingFeatureDistWard;
-      //     }
-      //     this._lpg.unHide();
-      //     break;
-      //   case "petrol":
-      //     if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
-      //       this.petrolDetailService.districtCode = $event.districtCode;
-      //       this.petrolDetailService.wardCode = $event.wardCode;
-      //     } else {
-      //       this.petrolDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
-      //       this.petrolDetailService.districtCode = this.addingFeatureDistWard.district.code;
-      //       this.petrolDetailService.wardCode = this.addingFeatureDistWard.ward.code;
-      //       this.petrolDetailService.distWard = this.addingFeatureDistWard;
-      //     }
-      //     this._petrol.unHide();
-      //     break;
-      //   case "electricity-energy":
-      //     if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
-      //       this.elecEnergyDetailService.districtCode = $event.districtCode;
-      //       this.elecEnergyDetailService.wardCode = $event.wardCode;
-      //     } else {
-      //       this.elecEnergyDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
-      //       this.elecEnergyDetailService.districtCode = this.addingFeatureDistWard.district.code;
-      //       this.elecEnergyDetailService.wardCode = this.addingFeatureDistWard.ward.code;
-      //       this.elecEnergyDetailService.distWard = this.addingFeatureDistWard;
-      //     }
-      //     this._electricityEnergy.unHide();
-      //     break;
-      //   case "logistics-serivice":
-      //     if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
-      //       this.logisticDetailService.districtCode = $event.districtCode;
-      //       this.logisticDetailService.wardCode = $event.wardCode;
-      //     } else {
-      //       this.logisticDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
-      //       this.logisticDetailService.districtCode = this.addingFeatureDistWard.district.code;
-      //       this.logisticDetailService.wardCode = this.addingFeatureDistWard.ward.code;
-      //       this.logisticDetailService.distWard = this.addingFeatureDistWard;
-      //     }
-      //     this._logisticsService.unHide();
-      //     break;
-      //   case "food":
-      //     if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
-      //       this.foodDetailService.districtCode = $event.districtCode;
-      //       this.foodDetailService.wardCode = $event.wardCode;
-      //     } else {
-      //       this.foodDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
-      //       this.foodDetailService.districtCode = this.addingFeatureDistWard.district.code;
-      //       this.foodDetailService.wardCode = this.addingFeatureDistWard.ward.code;
-      //       this.foodDetailService.distWard = this.addingFeatureDistWard;
-      //     }
-      //     this._food.unHide();
-      //     break;
-      //   case "mining-mineral":
-      //     if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
-      //       this.miningMineralDetailService.districtCode = $event.districtCode;
-      //       this.miningMineralDetailService.wardCode = $event.wardCode;
-      //     } else {
-      //       this.miningMineralDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
-      //       this.miningMineralDetailService.districtCode = this.addingFeatureDistWard.district.code;
-      //       this.miningMineralDetailService.wardCode = this.addingFeatureDistWard.ward.code;
-      //       this.miningMineralDetailService.distWard = this.addingFeatureDistWard;
-      //     }
-      //     this._miningMineral.unHide();
-      //     break;
-      //   case "chemistry-explosive":
-      //     if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
-      //       this.chemistryExplosiveDetailService.districtCode = $event.districtCode;
-      //       this.chemistryExplosiveDetailService.wardCode = $event.wardCode;
-      //     } else {
-      //       this.chemistryExplosiveDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
-      //       this.chemistryExplosiveDetailService.districtCode = this.addingFeatureDistWard.district.code;
-      //       this.chemistryExplosiveDetailService.wardCode = this.addingFeatureDistWard.ward.code;
-      //       this.chemistryExplosiveDetailService.distWard = this.addingFeatureDistWard;
-      //     }
-      //     this._chemistryExplosive.unHide();
-      //     break;
-      //   case "mech-metal":
-      //     if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
-      //       this.mechMetalDetailService.districtCode = $event.districtCode;
-      //       this.mechMetalDetailService.wardCode = $event.wardCode;
-      //     } else {
-      //       this.mechMetalDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
-      //       this.mechMetalDetailService.districtCode = this.addingFeatureDistWard.district.code;
-      //       this.mechMetalDetailService.wardCode = this.addingFeatureDistWard.ward.code;
-      //       this.mechMetalDetailService.distWard = this.addingFeatureDistWard;
-      //     }
-      //     this._mechMetal.unHide();
-      //     break;
-      //   case "trade-sector":
-      //     if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
-      //       this.tradeSectorDetailService.districtCode = $event.districtCode;
-      //       this.tradeSectorDetailService.wardCode = $event.wardCode;
-      //     } else {
-      //       this.tradeSectorDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
-      //       this.tradeSectorDetailService.districtCode = this.addingFeatureDistWard.district.code;
-      //       this.tradeSectorDetailService.wardCode = this.addingFeatureDistWard.ward.code;
-      //       this.tradeSectorDetailService.distWard = this.addingFeatureDistWard;
-      //     }
-      //     this._tradeSector.unHide();
-      //     break;
-      //   default:
-      //     break;
-      // }
     } else if ($event.type === "changeWard") {
       let query = this._wardFeatureLayer.createQuery();
       query.returnGeometry = true;
