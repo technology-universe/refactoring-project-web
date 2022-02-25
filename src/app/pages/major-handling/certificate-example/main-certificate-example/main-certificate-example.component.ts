@@ -78,7 +78,6 @@ export class MainCertificateExampleComponent implements OnInit {
       //   this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
       // }
       // this.layerFields.forEach(item => this.objectData.push(item.name));
-      // debugger
       for (let i = 0; i < this.allDataTable.length; i++) {
         let objectData = Object.keys(this.allDataTable[i]);
         let _dataDetail = {}

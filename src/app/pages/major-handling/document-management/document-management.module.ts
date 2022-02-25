@@ -26,6 +26,7 @@ import { ModalLicenseComponent } from './detail-document/modal/modal-license/mod
 import { NgxDocViewerModule } from 'ngx-doc-viewer';
 import { DangerChemiscalMngForDocComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/link-table-mng/childs/danger-chemiscal-mng/danger-chemiscal-mng.component';
 import { CreateDcForDocComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/link-table-mng/childs/danger-chemiscal-mng/create-dc/create-dc.component';
+import { EFormResponseComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/e-form-response/e-form-response.component';
 
 @NgModule({
   declarations: [
@@ -49,7 +50,8 @@ import { CreateDcForDocComponent } from './detail-document/tabs/tab-handle/tabs-
     SelectionOnMapForDocComponent,
     ModalLicenseComponent,
     DangerChemiscalMngForDocComponent,
-    CreateDcForDocComponent
+    CreateDcForDocComponent,
+    EFormResponseComponent
   ],
   imports: [
     CommonModule,

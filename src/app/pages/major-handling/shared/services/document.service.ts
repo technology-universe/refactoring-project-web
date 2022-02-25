@@ -239,6 +239,10 @@ export class DocumentService {
     const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_DOCPROCSTEP);
     return this.http.post(url, data);
   }
+  getListEform(admstrProcedSectorId,admstrProcedId){
+    // const url = this.mainApiUrl.concat(BusiProcConstant.STATISTIC_GET_DOCPROCSTEP);
+    // return this.http.post(url, data);
+  }
   
   checkDataCallApiRecordPBDoc(data) {
     var url = "";
@@ -282,4 +286,5 @@ export class DocumentService {
     }
     return url;
   }
+
 }

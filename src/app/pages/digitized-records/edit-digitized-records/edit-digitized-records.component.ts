@@ -119,7 +119,6 @@ export class EditDigitizedRecordsComponent implements OnInit {
       this.service.getDataDetail(this.id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // debugger
           this.data = result.data;
           this.idDoc = this.data?.code
           this.businessCode = this.data?.businessCode
@@ -215,7 +214,6 @@ export class EditDigitizedRecordsComponent implements OnInit {
     this.updateData(data);
   }
   onChangeAdmstrProcedSector(e) {
-    // debugger
     this.isShowChemical = false;
     this.isShowEnegy = false;
     this.admstrProcedSectorCode = e.target.value;

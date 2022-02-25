@@ -5,7 +5,7 @@ import { Basic } from '@app/core/lib/basic';
 import { MapService } from '@app/core/map/services/map.service';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
-import { docDetail, ShapeModel } from '@app/pages/major-handling/shared/models/document.model';
+import { admstrProced, docDetail, ShapeModel } from '@app/pages/major-handling/shared/models/document.model';
 import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
 import { ConfirmInputModalComponent } from '@app/reused/confirm-input-modal/confirm-input-modal.component';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
@@ -45,9 +45,10 @@ export class ResultAppraisalComponent implements OnInit {
   updateContent: string = "popup-editor-sync_enterprise_DPI_confirm";
   enterpriseDpiData: EnterpriseDpiModel = new EnterpriseDpiModel;
   notBussinessCode: string;
-  hidenAll: boolean = true;
+  // hidenAll: boolean = true;
   documentId: string;
 
+  resultDoc: string;
   _returnData: any;
   _basicInforData: object;
   _detailInforData: object;
@@ -62,10 +63,10 @@ export class ResultAppraisalComponent implements OnInit {
   _editdata: boolean = false;
   _isDisableInput: boolean = false;
   _isShowConfirmInputModal: boolean = false;
-
+  _isPass: boolean = false;
   editedLongitude: string = "";
   editedLatitude: string = "";
-
+  admstrProced:admstrProced;
   validLongitude: boolean = false;
   validLatitude: boolean = false;
 
@@ -102,15 +103,30 @@ export class ResultAppraisalComponent implements OnInit {
   ngOnInit(): void {
     this.getDocumentID(this.documentId);
   }
-  loadData(res) {
-    this.title = res.admstrProced.name;
-    this.layerCode = res.admstrProced.objClassCodeITD;
-    this.layerSubCode = res.admstrProced?.objClassSubCodeITD ? res.admstrProced?.objClassSubCodeITD : ''
-    this.documentDetail = res;
-    this.businessCode = this.documentDetail?.businessCode ? this.documentDetail?.businessCode:'';
-    this.actType = res.actType.code;
-    this.getListObjClasses(this.layerCode, this.layerSubCode);
-    this.actTypeName = res.actType.name;
+  loadData(res: docDetail) {
+    this.resultDoc = res?.result?.code ? res?.result?.code : '';
+    if (this.resultDoc == 'PASS') {
+      this._isPass = true;
+      // this.hidenAll = true;
+
+      this.title = res.admstrProced.name;
+      this.layerCode = res.admstrProced.objClassCodeITD;
+      this.layerSubCode = res.admstrProced?.objClassSubCodeITD ? res.admstrProced?.objClassSubCodeITD : ''
+      this.documentDetail = res;
+      this.businessCode = this.documentDetail?.businessCode ? this.documentDetail?.businessCode : '';
+      this.actType = res.actType.code;
+      this.getListObjClasses(this.layerCode, this.layerSubCode);
+      this.actTypeName = res.actType.name;
+    }else{
+      this._isPass = false;
+      this.admstrProced ={
+        id : res.admstrProced.id,
+        admstrProcedSectorId : res.admstrProced.admstrProcedSectorId
+      }
+
+
+    }
+
   }
   getLayerFields(layerCode, layerSubCode) {
     try {
@@ -205,16 +221,18 @@ export class ResultAppraisalComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];
-          let layerFilter = this.listLayers.filter(item => { 
-            let subCode = item?.subCode ? item?.subCode :''
-            if (item.code == layerCode && subCode == layerSubCode) return item })
+          let layerFilter = this.listLayers.filter(item => {
+            let subCode = item?.subCode ? item?.subCode : ''
+            if (item.code == layerCode && subCode == layerSubCode) return item
+          })
           this.layerEditor = layerFilter[0];
           if (this.actType != 'LIC_NEW') {
             if (this.businessCode) {
               this.getdataObj(this.layerEditor);
             }
             else {
-              this.hidenAll = true;
+              // this.hidenAll = true;
+              this._isPass = true;
               this.notBussinessCode = this.translate.instant("document-result-appraisal-not-business-code")
             }
           }
