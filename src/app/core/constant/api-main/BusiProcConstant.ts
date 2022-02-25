@@ -62,6 +62,9 @@ export const BusiProcConstant = {
     PUT_APPRAISAL_DOCUMENT: 'PBDocCriteria/{id}',
     UPDATE_DOCUMENT: 'PBDocument/{id}',
     GET_INFO_BY_BUSINESSCODE: '{layer}/byCode/{code}',
+    GET_LIST_EFORM: 'PBProcStepEForm',
+
+    
 
     
     GET_LIST_CRITERIA_FILE: 'PBAdmstrProcedCriteria?sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&admstrProcedId={admstrProcedId}',

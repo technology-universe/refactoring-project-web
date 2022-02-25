@@ -240,8 +240,8 @@ export class DocumentService {
     return this.http.post(url, data);
   }
   getListEform(admstrProcedSectorId,admstrProcedId){
-    // const url = this.mainApiUrl.concat(BusiProcConstant.STATISTIC_GET_DOCPROCSTEP);
-    // return this.http.post(url, data);
+    const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_EFORM}?admstrProcedSectorId=${admstrProcedSectorId}&admstrProcedId=${admstrProcedId}`
+    return this.http.get(url);
   }
   
   checkDataCallApiRecordPBDoc(data) {
