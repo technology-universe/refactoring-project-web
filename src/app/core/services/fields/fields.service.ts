@@ -24,21 +24,13 @@ export class FieldsService {
   }
 
   generateDictionary(){
-    try {
-      this.getDictionaryForAllFields().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.dictionary = result.data as LayerFieldsModel[];
-          CacheAll.addCache(CacheConst.DICTIONARY_FIELDS, JSON.stringify(this.dictionary), 3, TTL.DEVICEID);
-        } else {
-          console.error(result.message);
-        }
-      }, error => {
-        console.error(error.statusText);
-      })
-    } catch (error) {
-      console.error(error.statusText);
-    }
+    this.getDictionaryForAllFields().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.dictionary = result.data as LayerFieldsModel[];
+        CacheAll.addCache(CacheConst.DICTIONARY_FIELDS, JSON.stringify(this.dictionary), 3, TTL.DEVICEID);
+      }
+    });
   }
 
   initDictionary(){

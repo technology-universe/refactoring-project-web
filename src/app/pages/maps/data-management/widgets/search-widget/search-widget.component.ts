@@ -382,7 +382,6 @@ export class SearchWidgetComponent implements OnInit {
             }
           }
         } else {
-          console.error(result.message);
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {

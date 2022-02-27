@@ -703,35 +703,28 @@ export class LayerFormDetailCreateComponent implements OnInit {
   async getOptions(apiUrl: string) {
     let url = apiUrl;
     let res = [];
-    try {
-      if (apiUrl == "{MainApiURL}/ObjType/byObjClass/PlanningStatus?sortBy=code&sortOrder=asc&searchKey=") { // && this.planningType
-        if (this.planningType.includes('MOI')) {
-          url = url + 'MOI';
-        } else if (this.planningType.includes('GIAITOA')) {
-          url = url + 'GIAITOA';
-        } else if (this.planningType.includes('NANGCAP')) {
-          url = url + 'NANGCAP';
-        } else if (this.planningType.includes('RAKHOIQUYHOACH')) {
-          url = url + 'RAKHOIQUYHOACH';
-        } else if (this.planningType.includes('CHINHTRANG')) {
-          url = url + 'CHINHTRANG';
-        } else if (this.planningType.includes('MORONG')) {
-          url = url + 'MORONG';
-        }
+    if (apiUrl == "{MainApiURL}/ObjType/byObjClass/PlanningStatus?sortBy=code&sortOrder=asc&searchKey=") { // && this.planningType
+      if (this.planningType.includes('MOI')) {
+        url = url + 'MOI';
+      } else if (this.planningType.includes('GIAITOA')) {
+        url = url + 'GIAITOA';
+      } else if (this.planningType.includes('NANGCAP')) {
+        url = url + 'NANGCAP';
+      } else if (this.planningType.includes('RAKHOIQUYHOACH')) {
+        url = url + 'RAKHOIQUYHOACH';
+      } else if (this.planningType.includes('CHINHTRANG')) {
+        url = url + 'CHINHTRANG';
+      } else if (this.planningType.includes('MORONG')) {
+        url = url + 'MORONG';
       }
-      await this.fieldsService.getSelectboxForPopupEditor(url).toPromise().then(async rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          res = result.data;
-        } else {
-          console.error(result.message);
-        }
-      }, error => {
-        console.error(error.statusText);
-      })
-    } catch (error) {
-      console.error(error.statusText);
     }
+    await this.fieldsService.getSelectboxForPopupEditor(url).toPromise().then(async rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        res = result.data;
+      } 
+    })
+    
     return res;
   }
 
