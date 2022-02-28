@@ -57,11 +57,9 @@ export class UserPermissionService {
           this._currentPermission = result.data;
           callback(this._currentPermission);
         } else {
-          console.error(result.message);
           callback([]);
         }
       }, error => {
-        console.error(error.message);
         callback([]);
       })
     }
@@ -100,11 +98,7 @@ export class UserPermissionService {
             //--- Specialized for "LGSP" Role --- 
             if (this._currentRole == "LGSP" && type != PermissionType.view) isHavePerm = false;
             return isHavePerm;
-          } else {
-            console.error(result.message);
           }
-        }, error => {
-          console.error(error.message);
         })
       } else {
         let allValidPerm = [] as UserPermisisonModel[];

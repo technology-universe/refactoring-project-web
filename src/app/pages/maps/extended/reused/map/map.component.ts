@@ -96,7 +96,7 @@ export class MapComponent implements AfterViewInit {
   }
 
   getBaseEntByCode(code: string){
-    this.extendedManagementService.getBaseEntByCode(code).subscribe(rs => {
+    this.extendedManagementService.getBaseEntByBusinessCode(code).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.selectionEnterprise = result.data;
@@ -115,7 +115,6 @@ export class MapComponent implements AfterViewInit {
       if (result.code == 0) {
         this.selectionDataLayer = result.data[0];
         this.showingLayer();
-        //this.showingLayer()
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }

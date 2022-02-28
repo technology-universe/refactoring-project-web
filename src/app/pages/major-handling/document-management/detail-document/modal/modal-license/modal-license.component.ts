@@ -112,18 +112,14 @@ export class ModalLicenseComponent implements OnInit {
   }
 
   deleteTempFile() {
-    try {
-      this.certService.deleteCertificateFileAfterView(this.currentCertificate.fileURL).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code != 0) {
-          console.error(result.message);
-        }
-      }, error => {
-        console.error(error.statusText);
-      })
-    } catch (error) {
-      console.error(error.statusText);
-    }
+    this.certService.deleteCertificateFileAfterView(this.currentCertificate.fileURL).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code != 0) {
+        this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   getFileToView() {
