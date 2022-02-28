@@ -148,7 +148,7 @@ export class PlanningForecastComponent implements OnInit {
 				this.toast.error(result.message);
 			}
 		} catch (error) {
-			this.toast.error(error.statusText);
+			this.toast.error(error.message);
 		}
 
 		if(showLoading) {
@@ -178,23 +178,18 @@ export class PlanningForecastComponent implements OnInit {
 	}
 
 	submit($event) {
-		try {
-			this.service.delete($event).subscribe(rs => {
-				let result = rs as ApiReturnModel;
-				if (result.code == 0) {
-					this.toast.success(this.translate.instant("delete-success"));
+		this.service.delete($event).subscribe(rs => {
+			let result = rs as ApiReturnModel;
+			if (result.code == 0) {
+				this.toast.success(this.translate.instant("delete-success"));
 
-					this.loadData(true);
-				} else {
-					this.toast.error(result.message);
-				}
-			}, error => {
-				this.toast.error(error.statusText);
-			})
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
-
+				this.loadData(true);
+			} else {
+				this.toast.error(result.message);
+			}
+		}, error => {
+			this.toast.error(error.message);
+		})
 		this.deleteModal.close();
 	}
 
@@ -207,21 +202,16 @@ export class PlanningForecastComponent implements OnInit {
     }
 
 	createTimeData() {
-		try {
-			let year: number = new Date().getFullYear();
-
-			this.timeService.createData(year).subscribe(rs => {
-				let result = rs as ApiReturnModel;
-				if (result.code == 0) {
-					
-				} else {
-					this.toast.error(result.message);
-				}
-			}, error => {
-				this.toast.error(error.statusText);
-			})
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
+		let year: number = new Date().getFullYear();
+		this.timeService.createData(year).subscribe(rs => {
+			let result = rs as ApiReturnModel;
+			if (result.code == 0) {
+				
+			} else {
+				this.toast.error(result.message);
+			}
+		}, error => {
+			this.toast.error(error.message);
+		})
 	}
 }

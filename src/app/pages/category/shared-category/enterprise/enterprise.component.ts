@@ -48,22 +48,18 @@ export class EnterpriseComponent implements OnInit {
   }
 
   getEnterprise(page: number, sortBy: string, sortOrder: string, searchKey: string) {
-    try {
-      this.service.getListPaging(page, sortBy, sortOrder, searchKey).subscribe(data => {
-        let result = data as ApiReturnModel
-        if (result.code === 0) {
-          this.listEnterprise = result.data.content
-          this.numOfPage = result.data.totalElements
-        }
-        else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.service.getListPaging(page, sortBy, sortOrder, searchKey).subscribe(data => {
+      let result = data as ApiReturnModel
+      if (result.code === 0) {
+        this.listEnterprise = result.data.content
+        this.numOfPage = result.data.totalElements
+      }
+      else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   search($event) {

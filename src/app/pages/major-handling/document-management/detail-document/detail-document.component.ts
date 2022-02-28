@@ -84,7 +84,6 @@ export class DetailDocumentComponent implements OnInit {
     if (json) {
       
       let userDetail = JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
-      // console.log(userDetail)
       this.moverName = userDetail.lastName + ' ' + userDetail.firstName;
 
     } else {
@@ -119,29 +118,22 @@ export class DetailDocumentComponent implements OnInit {
     });
   }
   saveAssign(data) {
-    try {
-      this.documentService.AssignDoc(data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          if (result.data.totalElements == 1) {
-            this.toast.success(result.data.data[0].message);
-          }
-          else this.toast.success(result.message);
-          this.ModalAssign.close();
-          this.backParent();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.documentService.AssignDoc(data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        if (result.data.totalElements == 1) {
+          this.toast.success(result.data.data[0].message);
         }
-      },
-        error => {
-          if (error.statusText && error.statusText == "Unknown Error") {
-            this.toast.error(this.translate.instant("globle_system_error"))
-          }
-          else this.toast.error(error.statusText);
-        })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        else this.toast.success(result.message);
+        this.ModalAssign.close();
+        this.backParent();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    },
+      error => {
+        this.toast.error(error.message);
+      })
   }
   backParent() {
     let url = this.routerService.parseUrl(this.routerService.url);
@@ -152,77 +144,57 @@ export class DetailDocumentComponent implements OnInit {
     this.routerService.navigate([urlNew], {});
   }
   getDocumentID(id) {
-    try {
-      this.documentService.getDocsByID(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.documentDetail = result.data;
-          this.admstrProcedSectorId = this.documentDetail.admstrProced.admstrProcedSectorId;
-          this.admstrProced = this.documentDetail.admstrProced;
-          this.title = this.documentDetail?.code + ' - ' + this.documentDetail?.name;
-          this.resultDoc = this.documentDetail?.result;
-          this.getAdmstrProcedSectorById(this.admstrProcedSectorId);
-          if (this.documentDetail.currProcStep) {
-            this.currentStep = this.documentDetail.currProcStep.id;
-          }
-          this.getProcStepDocumentID();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.documentService.getDocsByID(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.documentDetail = result.data;
+        this.admstrProcedSectorId = this.documentDetail.admstrProced.admstrProcedSectorId;
+        this.admstrProced = this.documentDetail.admstrProced;
+        this.title = this.documentDetail?.code + ' - ' + this.documentDetail?.name;
+        this.resultDoc = this.documentDetail?.result;
+        this.getAdmstrProcedSectorById(this.admstrProcedSectorId);
+        if (this.documentDetail.currProcStep) {
+          this.currentStep = this.documentDetail.currProcStep.id;
         }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        this.getProcStepDocumentID();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   getAdmstrProcedSectorById(id) {
-    try {
-      this.documentService.getAdmstrProcedSectorById(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.admstrProcedSector = result.data;
+    this.documentService.getAdmstrProcedSectorById(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.admstrProcedSector = result.data;
 
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   getListButton() {
-    try {
-      this.documentService.getButtonDocs(this.selectedDocumentId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          if (result?.data[0]?.assignee?.firstName) {
-            this.assignee = result?.data[0]?.assignee?.lastName + ' ' + result?.data[0]?.assignee?.firstName;
-          }
-          if (result.data[0]?.nextProcStepLinks) {
-            this.buttonRender = result.data[0]?.nextProcStepLinks;
-            this.getStyle(this.buttonRender)
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.documentService.getButtonDocs(this.selectedDocumentId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        if (result?.data[0]?.assignee?.firstName) {
+          this.assignee = result?.data[0]?.assignee?.lastName + ' ' + result?.data[0]?.assignee?.firstName;
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        if (result.data[0]?.nextProcStepLinks) {
+          this.buttonRender = result.data[0]?.nextProcStepLinks;
+          this.getStyle(this.buttonRender)
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   getStyle(data) {
     for (let item of data) {
@@ -238,50 +210,36 @@ export class DetailDocumentComponent implements OnInit {
     this.ModalAssign.open(title, this.selectedDocumentId, item);
   }
   getProcStepDocumentID() {
-    try {
-      this.documentService.getProcStepByID(this.admstrProced.id, this.admstrProcedSectorId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listStepDoc = result.data;
-          this.listStepDoc.sort(function (a, b) {
-            return a?.baseStep?.seqNum - b?.baseStep?.seqNum;
-          });
-          this.getProcStepDocumentLinkID();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
+    this.documentService.getProcStepByID(this.admstrProced.id, this.admstrProcedSectorId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listStepDoc = result.data;
+        this.listStepDoc.sort(function (a, b) {
+          return a?.baseStep?.seqNum - b?.baseStep?.seqNum;
+        });
+        this.getProcStepDocumentLinkID();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
 
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    })
   }
   getProcStepDocumentLinkID() {
-    try {
-      this.documentService.getProcStepLinkByID(this.admstrProced.id, this.admstrProcedSectorId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.linkProcStep = result.data;
-          this.data = { node: this.listStepDoc, currentStep: this.currentStep, link: this.linkProcStep };
+    this.documentService.getProcStepLinkByID(this.admstrProced.id, this.admstrProcedSectorId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.linkProcStep = result.data;
+        this.data = { node: this.listStepDoc, currentStep: this.currentStep, link: this.linkProcStep };
 
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
 
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    })
   }
   back() {
     window.history.back();

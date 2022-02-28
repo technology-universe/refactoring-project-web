@@ -89,10 +89,10 @@ export class DetailLayerFormComponent implements OnInit {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
-                this.toast.error(error.statusText);
+                this.toast.error(error.message);
             })
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
 
@@ -107,7 +107,6 @@ export class DetailLayerFormComponent implements OnInit {
         this.listLeft = [];
         this.listRight = [];
         // this.service.marketId = this.marketId;
-        // console.log({ datatransfer: data });
         this.planningId = data.planningId;
         this.planningCode = data.planningCode;
         this.service = data.service;
@@ -185,7 +184,6 @@ export class DetailLayerFormComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.dataDetail = result.data;
-                    // console.log({ dataDetail: this.dataDetail });
                     for (const [key, value] of Object.entries(this.dataDetail)) {
                         for (let field of this.listLeft) {
                             if (key.toLowerCase() == field.code.toLowerCase()) {
@@ -198,16 +196,14 @@ export class DetailLayerFormComponent implements OnInit {
                             }
                         }
                     }
-
-                    // console.log({ layerFieldsLeft: this.listLeft, layerFieldsRight: this.listRight });
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
-                this.toast.error(error.statusText);
+                this.toast.error(error.message);
             })
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
 
@@ -246,10 +242,10 @@ export class DetailLayerFormComponent implements OnInit {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
-                this.toast.error(error.statusText);
+                this.toast.error(error.message);
             })
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
 

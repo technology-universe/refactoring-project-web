@@ -16,11 +16,6 @@ export class Crypto {
             padding: CryptoJS.pad.Pkcs7
         });
 
-    //     var cipherParams = CryptoJS.lib.CipherParams.create({
-    //         ciphertext: CryptoJS.enc.Base64.parse(string)
-    //    });
-    //    var decryptedFromText = CryptoJS.AES.decrypt(cipherParams, key, { iv: iv});
-    //     console.log(decryptedFromText.toString(CryptoJS.enc.Utf8))
         return decrypted.toString(CryptoJS.enc.Utf8);
     }
 

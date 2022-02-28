@@ -71,7 +71,6 @@ export class DetailComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.currentObjFields = result.data;
-        console.log(this.currentObjFields)
         this.setValue();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

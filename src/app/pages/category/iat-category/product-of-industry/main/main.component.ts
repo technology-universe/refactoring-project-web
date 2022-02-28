@@ -66,28 +66,23 @@ export class MainComponent implements OnInit {
     }
 
     getCurrentObjClass() {
-        try {
-            this.userPermService.getObjClassByCode(this.objClass, "").subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    let data = result.data as ObjClassModel[];
-                    for (let oc of data) {
-                        if (oc.code.toLowerCase() === this.objClass.toLowerCase()) {
-                            this.currentObjClass = oc;
-                            break;
-                        }
+        this.userPermService.getObjClassByCode(this.objClass, "").subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                let data = result.data as ObjClassModel[];
+                for (let oc of data) {
+                    if (oc.code.toLowerCase() === this.objClass.toLowerCase()) {
+                        this.currentObjClass = oc;
+                        break;
                     }
-                    if (!this.currentObjClass.code) this.toast.error(this.translate.instant("permission-user_perm_obj_class_fail"));
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+                if (!this.currentObjClass.code) this.toast.error(this.translate.instant("permission-user_perm_obj_class_fail"));
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
       
     // json => tree
@@ -112,38 +107,32 @@ export class MainComponent implements OnInit {
     loadTreeTable() {
         this.loading = true;
         this.listProductOfInd = []
-        try {
-            this.productOfIndService.getListShow(this.productOfIndService.userId, 'code', 'asc', this.searchKey).subscribe(async rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listProductOfInd = result.data;
-                    this.treeService.nodeArray = []
-                    this.treeService.treeNodes = []
-                    for (let i = 0; i < this.listProductOfInd.length; i++) {
-                        const ecomValue = this.listProductOfInd[i];
-                        let treeNode = this.json2TreeNode(ecomValue);
-                        let treeNodeItem = new TreeNodeItem(ecomValue.id, ecomValue.parentId, treeNode);
-                        this.treeService.nodeArray.push(treeNodeItem);
-                    }
-
-                    this.treeService.buildTree();
-                    // this.treeNodes = this.treeService.treeNodes;
-                    this.trees = this.treeService.treeNodes
-
-                    this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
-                    this.treeService.nodeArray = []
-                    this.getCurrentObjClass();
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        this.productOfIndService.getListShow(this.productOfIndService.userId, 'code', 'asc', this.searchKey).subscribe(async rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.listProductOfInd = result.data;
+                this.treeService.nodeArray = []
+                this.treeService.treeNodes = []
+                for (let i = 0; i < this.listProductOfInd.length; i++) {
+                    const ecomValue = this.listProductOfInd[i];
+                    let treeNode = this.json2TreeNode(ecomValue);
+                    let treeNodeItem = new TreeNodeItem(ecomValue.id, ecomValue.parentId, treeNode);
+                    this.treeService.nodeArray.push(treeNodeItem);
                 }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
 
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+                this.treeService.buildTree();
+                // this.treeNodes = this.treeService.treeNodes;
+                this.trees = this.treeService.treeNodes
+
+                this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
+                this.treeService.nodeArray = []
+                this.getCurrentObjClass();
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
         this.loading = false;
     }
 
@@ -180,22 +169,17 @@ export class MainComponent implements OnInit {
     }
 
     submit($event) {
-        try {
-            this.productOfIndService.delete($event).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.toast.success(this.translate.instant("delete-success"));
-                    this.loadTreeTable();
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        this.productOfIndService.delete($event).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.toast.success(this.translate.instant("delete-success"));
+                this.loadTreeTable();
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
 
         this.deleteModal.close();
     }

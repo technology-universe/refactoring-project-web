@@ -112,30 +112,25 @@ export class CreateComponent implements OnInit {
     }
 
     loadData() {
-        try {
-            this.commodityMarketSvc.read(this.commodityMarketId).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.commodityMarketDetail = result.data;
+        this.commodityMarketSvc.read(this.commodityMarketId).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.commodityMarketDetail = result.data;
 
-                    this.actionFormGroup.setValue({
-                        "id": this.commodityMarketDetail.id,
-                        "code": this.commodityMarketDetail.code,
-                        "name": this.commodityMarketDetail.name,
-                        "type": this.commodityMarketDetail.type ? this.commodityMarketDetail.type.code : '',
-                        "parentText": this.commodityMarketDetail.parent == null ? "" : (this.commodityMarketDetail.parent.name),
-                    });
-                    this.parentId = this.commodityMarketDetail.parent == null ? '' : this.commodityMarketDetail.parent.id
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+                this.actionFormGroup.setValue({
+                    "id": this.commodityMarketDetail.id,
+                    "code": this.commodityMarketDetail.code,
+                    "name": this.commodityMarketDetail.name,
+                    "type": this.commodityMarketDetail.type ? this.commodityMarketDetail.type.code : '',
+                    "parentText": this.commodityMarketDetail.parent == null ? "" : (this.commodityMarketDetail.parent.name),
+                });
+                this.parentId = this.commodityMarketDetail.parent == null ? '' : this.commodityMarketDetail.parent.id
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     back() {
@@ -148,61 +143,51 @@ export class CreateComponent implements OnInit {
 
         if (data.id.toString() === '') {
             // Tạo mới
-            try {
-                let reqObjectData = {
-                    "code": Basic.trimAndRemoveDoubleSpace(data.code),
-                    "name": Basic.trimAndRemoveDoubleSpace(data.name),
-                    "parent": {
-                        "id": this.parentId == '' ? null : this.parentId
-                    },
-                    "type": {
-                        "code": data.type ? data.type : null
-                    }
+            let reqObjectData = {
+                "code": Basic.trimAndRemoveDoubleSpace(data.code),
+                "name": Basic.trimAndRemoveDoubleSpace(data.name),
+                "parent": {
+                    "id": this.parentId == '' ? null : this.parentId
+                },
+                "type": {
+                    "code": data.type ? data.type : null
                 }
-                this.commodityMarketSvc.create(reqObjectData).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("create-success"));
-                        this.back();
-                    } else {
-                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                    }
-                }, error => {
-                    if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                    else this.toast.error(error.statusText);
-                })
-            } catch (error) {
-                this.toast.error(error.statusText);
             }
+            this.commodityMarketSvc.create(reqObjectData).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.toast.success(this.translate.instant("create-success"));
+                    this.back();
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.message);
+            })
         } else {
             // Cập nhật
-            try {
-                let reqObjectData = {
-                    "id": data.id,
-                    "code": Basic.trimAndRemoveDoubleSpace(data.code),
-                    "name": Basic.trimAndRemoveDoubleSpace(data.name),
-                    "parent": {
-                        "id": this.parentId == '' ? null : this.parentId
-                    },
-                    "type": {
-                        "code": data.type ? data.type : null
-                    }
+            let reqObjectData = {
+                "id": data.id,
+                "code": Basic.trimAndRemoveDoubleSpace(data.code),
+                "name": Basic.trimAndRemoveDoubleSpace(data.name),
+                "parent": {
+                    "id": this.parentId == '' ? null : this.parentId
+                },
+                "type": {
+                    "code": data.type ? data.type : null
                 }
-                this.commodityMarketSvc.update(reqObjectData).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("update-success"));
-                        this.back();
-                    } else {
-                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                    }
-                }, error => {
-                    if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                    else this.toast.error(error.statusText);
-                })
-            } catch (error) {
-                this.toast.error(error.statusText);
             }
+            this.commodityMarketSvc.update(reqObjectData).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.toast.success(this.translate.instant("update-success"));
+                    this.back();
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.message);
+            })
         }
     }
 
@@ -226,74 +211,68 @@ export class CreateComponent implements OnInit {
     loadCommodityMarketTreeTable() {
         this.loading = true;
         let listCommodityMarket = []
-        try {
-            this.commodityMarketSvc.getList('code', 'asc', '').subscribe(async rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    listCommodityMarket = result.data;
-                    listCommodityMarket = listCommodityMarket.filter(s => s.id != this.commodityMarketId)
-                    if (this.commodityMarketId) {
-                        this.commodityMarketSvc.getChildren(this.commodityMarketId, 'code', 'asc', '').subscribe(rs => {
-                            let result = rs as ApiReturnModel;
-                            if (result.code == 0) {
-                                let listChildren = result.data
-                                listChildren.forEach(child => {
-                                    listCommodityMarket = listCommodityMarket.filter(s => s.id != child.id)
-                                })
-                                this.treeService.nodeArray = []
-                                this.treeService.treeNodes = []
-                                for (let i = 0; i < listCommodityMarket.length; i++) {
-                                    const commodityMarket = listCommodityMarket[i];
-                                    let treeNode = this.json2TreeNode(commodityMarket);
-                                    let treeNodeItem
-                                    if (!commodityMarket.parent) {
-                                        treeNodeItem = new TreeNodeItem(commodityMarket.id, null, treeNode);
-                                    }
-                                    else {
-                                        treeNodeItem = new TreeNodeItem(commodityMarket.id, commodityMarket.parent.id, treeNode);
-                                    }
-                                    this.treeService.nodeArray.push(treeNodeItem);
+        this.commodityMarketSvc.getList('code', 'asc', '').subscribe(async rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                listCommodityMarket = result.data;
+                listCommodityMarket = listCommodityMarket.filter(s => s.id != this.commodityMarketId)
+                if (this.commodityMarketId) {
+                    this.commodityMarketSvc.getChildren(this.commodityMarketId, 'code', 'asc', '').subscribe(rs => {
+                        let result = rs as ApiReturnModel;
+                        if (result.code == 0) {
+                            let listChildren = result.data
+                            listChildren.forEach(child => {
+                                listCommodityMarket = listCommodityMarket.filter(s => s.id != child.id)
+                            })
+                            this.treeService.nodeArray = []
+                            this.treeService.treeNodes = []
+                            for (let i = 0; i < listCommodityMarket.length; i++) {
+                                const commodityMarket = listCommodityMarket[i];
+                                let treeNode = this.json2TreeNode(commodityMarket);
+                                let treeNodeItem
+                                if (!commodityMarket.parent) {
+                                    treeNodeItem = new TreeNodeItem(commodityMarket.id, null, treeNode);
                                 }
-                                this.treeService.buildTree();
-                                this.treeNodes = this.treeService.treeNodes
-                                this.treeService.nodeArray = []
-                            } else {
-                                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                                else {
+                                    treeNodeItem = new TreeNodeItem(commodityMarket.id, commodityMarket.parent.id, treeNode);
+                                }
+                                this.treeService.nodeArray.push(treeNodeItem);
                             }
-                        }, error => {
-                            if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                            else this.toast.error(error.statusText);
-                        })
-                    }
-                    else {
-                        this.treeService.nodeArray = []
-                        this.treeService.treeNodes = []
-                        for (let i = 0; i < listCommodityMarket.length; i++) {
-                            const commodityMarket = listCommodityMarket[i];
-                            let treeNode = this.json2TreeNode(commodityMarket);
-                            let treeNodeItem
-                            if (!commodityMarket.parent) {
-                                treeNodeItem = new TreeNodeItem(commodityMarket.id, null, treeNode);
-                            }
-                            else {
-                                treeNodeItem = new TreeNodeItem(commodityMarket.id, commodityMarket.parent.id, treeNode);
-                            }
-                            this.treeService.nodeArray.push(treeNodeItem);
+                            this.treeService.buildTree();
+                            this.treeNodes = this.treeService.treeNodes
+                            this.treeService.nodeArray = []
+                        } else {
+                            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                         }
-                        this.treeService.buildTree();
-                        this.treeNodes = this.treeService.treeNodes
-                        this.treeService.nodeArray = []
-                    }
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                    }, error => {
+                        this.toast.error(error.message);
+                    })
                 }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+                else {
+                    this.treeService.nodeArray = []
+                    this.treeService.treeNodes = []
+                    for (let i = 0; i < listCommodityMarket.length; i++) {
+                        const commodityMarket = listCommodityMarket[i];
+                        let treeNode = this.json2TreeNode(commodityMarket);
+                        let treeNodeItem
+                        if (!commodityMarket.parent) {
+                            treeNodeItem = new TreeNodeItem(commodityMarket.id, null, treeNode);
+                        }
+                        else {
+                            treeNodeItem = new TreeNodeItem(commodityMarket.id, commodityMarket.parent.id, treeNode);
+                        }
+                        this.treeService.nodeArray.push(treeNodeItem);
+                    }
+                    this.treeService.buildTree();
+                    this.treeNodes = this.treeService.treeNodes
+                    this.treeService.nodeArray = []
+                }
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
         this.loading = false;
     }
 
@@ -316,21 +295,16 @@ export class CreateComponent implements OnInit {
     }
 
     getType() {
-        try {
-            this.commodityMarketSvc.objType_list_by_objClass(this.objClass).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listTypes = result.data;
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        this.commodityMarketSvc.objType_list_by_objClass(this.objClass).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.listTypes = result.data;
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     onClick(event) {

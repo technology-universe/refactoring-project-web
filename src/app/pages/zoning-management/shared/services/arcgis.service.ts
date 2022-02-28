@@ -26,7 +26,6 @@ export class ArcgisService {
   private token: string;
   constructor(private http: HttpClient) {
     this.token = CacheAll.getCookie("token");
-    console.log(this.token)
   }
 
   public getAllDataLayer(sortOrder: string, sortBy: string, searchKey: string = "", layer: string) {
@@ -354,7 +353,6 @@ export class ArcgisService {
         "constructPrice", "laborCosts", "status"].includes(key)) {
         result[key] = parseFloat(value);
       } else if (["shape"].includes(key)) {
-        console.log(value.split('(')[1].slice(0, -1))
         continue;
       } else {
         continue;

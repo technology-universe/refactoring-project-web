@@ -125,7 +125,7 @@ export class CreateDcForDocComponent implements OnInit {
         this.toast.error(error.message);
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
 
@@ -144,7 +144,7 @@ export class CreateDcForDocComponent implements OnInit {
         this.toast.error(error.message);
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
 
@@ -189,7 +189,7 @@ export class CreateDcForDocComponent implements OnInit {
         this.toast.error(error.message);
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
 
@@ -208,7 +208,7 @@ export class CreateDcForDocComponent implements OnInit {
         this.toast.error(error.message);
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
   //#endregion

@@ -55,26 +55,18 @@ export class SampleDetailComponent implements OnInit {
     this.saveModal.open(code, name);
   }
   getListSample() {
-    try {
-      this.reported.getListSample().subscribe((res: ApiReturnModel) => {
-        if (res.code == 0) {
-          this.allDataTable = res.data;
-          this.dataTableFilter = res.data;
-          this.changePage();
-        }
-        else {
-          if (!this.authService.checkInvalidResponse(res)) this.toast.error(res.message);
-        }
-      }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-      })
-    }
-    catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.reported.getListSample().subscribe((res: ApiReturnModel) => {
+      if (res.code == 0) {
+        this.allDataTable = res.data;
+        this.dataTableFilter = res.data;
+        this.changePage();
+      }
+      else {
+        if (!this.authService.checkInvalidResponse(res)) this.toast.error(res.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   detailSample(data) {

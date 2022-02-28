@@ -162,14 +162,11 @@ export class MainComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
+        this.toast.error(error.message);
 
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
   onModelChangeForm($event) {
@@ -237,14 +234,11 @@ export class MainComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
+        this.toast.error(error.message);
 
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
   isDisabledProcedure() {
@@ -363,14 +357,11 @@ export class MainComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
+        this.toast.error(error.message);
 
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
   generateTitle() {
@@ -459,14 +450,11 @@ export class MainComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
+        this.toast.error(error.message);
 
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
 
@@ -547,14 +535,11 @@ export class MainComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
+        this.toast.error(error.message);
 
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
   isDisabledDepartment() {
@@ -566,24 +551,16 @@ export class MainComponent implements OnInit {
   onChangeProfileLicense($event) {
     this.typeLicense = $event.target.value;
     if (this.typeLicense == 'GP') {
-      try {
-        this.statistictService.getListCriterion("PBCertificate").subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.listCriterion = result.data;
-          } else {
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error => {
-          if (error.statusText && error.statusText == "Unknown Error") {
-            this.toast.error(this.translate.instant("globle_system_error"))
-          }
-          else this.toast.error(error.statusText);
-
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
+      this.statistictService.getListCriterion("PBCertificate").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listCriterion = result.data;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.message);
+      })
     }
     this.showOrHiden = false;
     this.selectionCriterionId = null;

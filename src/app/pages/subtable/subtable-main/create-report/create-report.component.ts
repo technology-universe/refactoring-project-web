@@ -87,9 +87,8 @@ export class CreateReportComponent implements OnInit {
     this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreatePage, this.objFields, this._notShowingEditorFields);
 
   }
+  
   submit() {
-
-    console.log(this._returnData)
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     if (requirementData.isValid) {
       if (this.parentCode) {

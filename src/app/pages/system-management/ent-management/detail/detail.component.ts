@@ -136,7 +136,6 @@ export class DetailComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.baseEntData = result.data as BaseEntModel;
-        console.log("baseEntData", this.baseEntData);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -150,7 +149,6 @@ export class DetailComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.entData = result.data.length > 0 ? result.data[0] : new EnterpriseDataModel;
-        console.log("entData", this.entData);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }

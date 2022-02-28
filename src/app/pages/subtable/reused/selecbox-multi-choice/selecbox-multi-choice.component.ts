@@ -68,11 +68,7 @@ export class SelecboxMultiChoiceComponentSubTable implements OnInit {
       if (result.code == 0) {
         this.dropdownData = result.data;
         this.showingData = result.data;
-      } else {
-        console.error(result.message);
       }
-    }, error => {
-      console.error(error.message);
     })
   }
 

@@ -38,26 +38,19 @@ export class StatusDocumentComponent implements OnInit {
   }
 
   getAPIDoc(data) {
-    try {
-      this.documentService.createStatisticPBDoc(data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let cri = result.data.structure.criteria.values;
-          let data = result.data.statistic;
-          this.genderDataHeader(cri, data);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-        
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.documentService.createStatisticPBDoc(data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let cri = result.data.structure.criteria.values;
+        let data = result.data.statistic;
+        this.genderDataHeader(cri, data);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+      
+    })
   }
   genderDataHeader(cri, data) {
     for (let i = 0; i < data.length; i++) {

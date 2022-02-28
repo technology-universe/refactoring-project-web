@@ -108,48 +108,38 @@ export class CreateComponent implements OnInit {
     }
 
     loadData() {
-        try {
-            this.service.getDetail(this.priceStabilizedGoodId).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.priceStabilizedGoodDetail = result.data;
+        this.service.getDetail(this.priceStabilizedGoodId).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.priceStabilizedGoodDetail = result.data;
 
-                    this.actionFormGroup.setValue({
-                        "id": this.priceStabilizedGoodDetail.id,
-                        "code": this.priceStabilizedGoodDetail.code,
-                        "name": this.priceStabilizedGoodDetail.name,
-                        "unit": this.priceStabilizedGoodDetail.unit ? this.priceStabilizedGoodDetail.unit.id : '',
-                        "parentText": this.priceStabilizedGoodDetail.parent == null ? "" : (this.priceStabilizedGoodDetail.parent.code + ": " + this.priceStabilizedGoodDetail.parent.name),
-                    });
-                    this.selectionUnit = this.priceStabilizedGoodDetail.unit.id
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+                this.actionFormGroup.setValue({
+                    "id": this.priceStabilizedGoodDetail.id,
+                    "code": this.priceStabilizedGoodDetail.code,
+                    "name": this.priceStabilizedGoodDetail.name,
+                    "unit": this.priceStabilizedGoodDetail.unit ? this.priceStabilizedGoodDetail.unit.id : '',
+                    "parentText": this.priceStabilizedGoodDetail.parent == null ? "" : (this.priceStabilizedGoodDetail.parent.code + ": " + this.priceStabilizedGoodDetail.parent.name),
+                });
+                this.selectionUnit = this.priceStabilizedGoodDetail.unit.id
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     getUnits(sortBy: string, sortOrder: string, searchKey: string) {
-        try {
-            this.unitSvc.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listUnits = result.data;
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        this.unitSvc.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.listUnits = result.data;
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     back() {
@@ -161,62 +151,52 @@ export class CreateComponent implements OnInit {
         let data = form as PriceStabilizedGoodModel;
         if (data.id.toString() === '') {
             // Tạo mới
-            try {
-                let reqObjectData = {
-                    "code": Basic.trimAndRemoveDoubleSpace(data.code),
-                    "name": Basic.trimAndRemoveDoubleSpace(data.name),
-                    "unit": {
-                        id: data.unit ? data.unit : null
-                    },
-                    "parent": {
-                        id: this.parentId == '' ? null : this.parentId
-                    }
+            let reqObjectData = {
+                "code": Basic.trimAndRemoveDoubleSpace(data.code),
+                "name": Basic.trimAndRemoveDoubleSpace(data.name),
+                "unit": {
+                    id: data.unit ? data.unit : null
+                },
+                "parent": {
+                    id: this.parentId == '' ? null : this.parentId
                 }
-
-                this.service.create(reqObjectData).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("create-success"));
-                        this.back()
-                    } else {
-                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                    }
-                }, error => {
-                    if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                    else this.toast.error(error.statusText);
-                })
-            } catch (error) {
-                this.toast.error(error.statusText);
             }
+
+            this.service.create(reqObjectData).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.toast.success(this.translate.instant("create-success"));
+                    this.back()
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.message);
+            })
         } else {
             // Cập nhật
-            try {
-                let reqObjectData = {
-                    "id": data.id,
-                    "code": Basic.trimAndRemoveDoubleSpace(data.code),
-                    "name": Basic.trimAndRemoveDoubleSpace(data.name),
-                    "unit": {
-                        id: data.unit ? data.unit : null
-                    },
-                    "parent": {
-                        id: this.parentId == '' ? null : this.parentId
-                    }
+            let reqObjectData = {
+                "id": data.id,
+                "code": Basic.trimAndRemoveDoubleSpace(data.code),
+                "name": Basic.trimAndRemoveDoubleSpace(data.name),
+                "unit": {
+                    id: data.unit ? data.unit : null
+                },
+                "parent": {
+                    id: this.parentId == '' ? null : this.parentId
                 }
-                this.service.update(reqObjectData).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("update-success"));
-                        this.back()
-                    } else {
-                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                    }
-                }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-            } catch (error) {
-                this.toast.error(error.statusText);
             }
+            this.service.update(reqObjectData).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.toast.success(this.translate.instant("update-success"));
+                    this.back()
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.message);
+            })
         }
     }
 
@@ -240,74 +220,68 @@ export class CreateComponent implements OnInit {
     getListPriceStabilizedGoods() {
         this.loading = true;
         let listPriceStabilizedGoods = []
-        try {
-            this.service.getList('code', 'asc', '').subscribe(async rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    listPriceStabilizedGoods = result.data;
-                    listPriceStabilizedGoods = listPriceStabilizedGoods.filter(s => s.id != this.priceStabilizedGoodId)
-                    if (this.priceStabilizedGoodId) {
-                        this.service.getChildren(this.priceStabilizedGoodId, 'code', 'asc', '').subscribe(rs => {
-                            let result = rs as ApiReturnModel;
-                            if (result.code == 0) {
-                                let listChildren = result.data
-                                listChildren.forEach(child => {
-                                    listPriceStabilizedGoods = listPriceStabilizedGoods.filter(s => s.id != child.id)
-                                })
-                                this.treeService.nodeArray = []
-                                this.treeService.treeNodes = []
-                                for (let i = 0; i < listPriceStabilizedGoods.length; i++) {
-                                    const item = listPriceStabilizedGoods[i];
-                                    let treeNode = this.json2TreeNode(item);
-                                    let treeNodeItem
-                                    if (!item.parent) {
-                                        treeNodeItem = new TreeNodeItem(item.id, null, treeNode);
-                                    }
-                                    else {
-                                        treeNodeItem = new TreeNodeItem(item.id, item.parent.id, treeNode);
-                                    }
-                                    this.treeService.nodeArray.push(treeNodeItem);
+        this.service.getList('code', 'asc', '').subscribe(async rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                listPriceStabilizedGoods = result.data;
+                listPriceStabilizedGoods = listPriceStabilizedGoods.filter(s => s.id != this.priceStabilizedGoodId)
+                if (this.priceStabilizedGoodId) {
+                    this.service.getChildren(this.priceStabilizedGoodId, 'code', 'asc', '').subscribe(rs => {
+                        let result = rs as ApiReturnModel;
+                        if (result.code == 0) {
+                            let listChildren = result.data
+                            listChildren.forEach(child => {
+                                listPriceStabilizedGoods = listPriceStabilizedGoods.filter(s => s.id != child.id)
+                            })
+                            this.treeService.nodeArray = []
+                            this.treeService.treeNodes = []
+                            for (let i = 0; i < listPriceStabilizedGoods.length; i++) {
+                                const item = listPriceStabilizedGoods[i];
+                                let treeNode = this.json2TreeNode(item);
+                                let treeNodeItem
+                                if (!item.parent) {
+                                    treeNodeItem = new TreeNodeItem(item.id, null, treeNode);
                                 }
-                                this.treeService.buildTree();
-                                this.treeNodes = this.treeService.treeNodes
-                                this.treeService.nodeArray = []
-                            } else {
-                                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                                else {
+                                    treeNodeItem = new TreeNodeItem(item.id, item.parent.id, treeNode);
+                                }
+                                this.treeService.nodeArray.push(treeNodeItem);
                             }
-                        }, error => {
-                            if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                            else this.toast.error(error.statusText);
-                        })
-                    }
-                    else {
-                        this.treeService.nodeArray = []
-                        this.treeService.treeNodes = []
-                        for (let i = 0; i < listPriceStabilizedGoods.length; i++) {
-                            const supportIndustry = listPriceStabilizedGoods[i];
-                            let treeNode = this.json2TreeNode(supportIndustry);
-                            let treeNodeItem
-                            if (!supportIndustry.parent) {
-                                treeNodeItem = new TreeNodeItem(supportIndustry.id, null, treeNode);
-                            }
-                            else {
-                                treeNodeItem = new TreeNodeItem(supportIndustry.id, supportIndustry.parent.id, treeNode);
-                            }
-                            this.treeService.nodeArray.push(treeNodeItem);
+                            this.treeService.buildTree();
+                            this.treeNodes = this.treeService.treeNodes
+                            this.treeService.nodeArray = []
+                        } else {
+                            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                         }
-                        this.treeService.buildTree();
-                        this.treeNodes = this.treeService.treeNodes
-                        this.treeService.nodeArray = []
-                    }
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                    }, error => {
+                        this.toast.error(error.message);
+                    })
                 }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+                else {
+                    this.treeService.nodeArray = []
+                    this.treeService.treeNodes = []
+                    for (let i = 0; i < listPriceStabilizedGoods.length; i++) {
+                        const supportIndustry = listPriceStabilizedGoods[i];
+                        let treeNode = this.json2TreeNode(supportIndustry);
+                        let treeNodeItem
+                        if (!supportIndustry.parent) {
+                            treeNodeItem = new TreeNodeItem(supportIndustry.id, null, treeNode);
+                        }
+                        else {
+                            treeNodeItem = new TreeNodeItem(supportIndustry.id, supportIndustry.parent.id, treeNode);
+                        }
+                        this.treeService.nodeArray.push(treeNodeItem);
+                    }
+                    this.treeService.buildTree();
+                    this.treeNodes = this.treeService.treeNodes
+                    this.treeService.nodeArray = []
+                }
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
         this.loading = false;
     }
 

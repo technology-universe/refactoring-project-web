@@ -64,36 +64,30 @@ export class HideComponent implements OnInit {
     loadTreeTable() {
         this.loading = true;
         this.listInsTradeTarget = []
-        try {
-            this.productOfIndustryService.getList('code', 'asc', '').subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listInsTradeTarget = result.data;
-                    this.treeService.nodeArray = []
-                    this.treeService.treeNodes = []
-                    for (let i = 0; i < this.listInsTradeTarget.length; i++) {
-                        const productOfIndustryValue = this.listInsTradeTarget[i];
-                        let treeNode = this.json2TreeNode(productOfIndustryValue);
-                        let treeNodeItem = new TreeNodeItem(productOfIndustryValue.id, productOfIndustryValue.parentId, treeNode);
-                        this.treeService.nodeArray.push(treeNodeItem);
-                    }
-
-                    this.treeService.buildTree();
-                    this.treeNodes = this.treeService.treeNodes;
-
-                    this.loadCheckbox()
-                    this.treeService.nodeArray = []
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        this.productOfIndustryService.getList('code', 'asc', '').subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.listInsTradeTarget = result.data;
+                this.treeService.nodeArray = []
+                this.treeService.treeNodes = []
+                for (let i = 0; i < this.listInsTradeTarget.length; i++) {
+                    const productOfIndustryValue = this.listInsTradeTarget[i];
+                    let treeNode = this.json2TreeNode(productOfIndustryValue);
+                    let treeNodeItem = new TreeNodeItem(productOfIndustryValue.id, productOfIndustryValue.parentId, treeNode);
+                    this.treeService.nodeArray.push(treeNodeItem);
                 }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
 
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+                this.treeService.buildTree();
+                this.treeNodes = this.treeService.treeNodes;
+
+                this.loadCheckbox()
+                this.treeService.nodeArray = []
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
         this.loading = false;
     }
 

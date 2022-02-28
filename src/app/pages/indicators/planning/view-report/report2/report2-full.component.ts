@@ -65,21 +65,17 @@ export class Report2FullComponent implements OnInit {
 	}
 
 	loadData_plan() {
-		try {
-			this.planService.getDetail(this.planId).subscribe(rs => {
-				let result = rs as ApiReturnModel;
-				if (result.code == 0) {
-					this.planDetail = result.data;
-				} else {
-					this.toast.error(result.message);
-				}
-			}, error => {
-				this.toast.error(error.statusText);
-			})
+		this.planService.getDetail(this.planId).subscribe(rs => {
+			let result = rs as ApiReturnModel;
+			if (result.code == 0) {
+				this.planDetail = result.data;
+			} else {
+				this.toast.error(result.message);
+			}
+		}, error => {
+			this.toast.error(error.message);
+		})
 
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
 	}
 
 	async loadData_times() {
@@ -92,7 +88,7 @@ export class Report2FullComponent implements OnInit {
 				this.year = t.getFullYear();
 			} else { this.toast.error(resultTime.message); }
 		} catch (error) {
-			this.toast.error(error.statusText);
+			this.toast.error(error.message);
 		}
 	}
 
@@ -105,30 +101,24 @@ export class Report2FullComponent implements OnInit {
 				this.toast.error(result.message);
 			}
 		} catch (error) {
-			this.toast.error(error.statusText);
+			this.toast.error(error.message);
 		}
 	}
 
 	exportExcel() {
-		try {
-			this.valueTargetService.exportReport(this.planId, this.timeId).subscribe(rs => {
-				Basic.exportExcel(rs, "ValueTargetListTarget");
-			})
-
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
+		this.valueTargetService.exportReport(this.planId, this.timeId).subscribe(rs => {
+			Basic.exportExcel(rs, "ValueTargetListTarget");
+		}, error => {
+			this.toast.error(error.message);
+		})
 	}
 
 	exportExcelFull() {
-		try {
-			this.valueTargetService.exportReportFull(this.planId, this.timeId).subscribe(rs => {
-				Basic.exportExcel(rs, "ValueTargetListTarget");
-			})
-
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
+		this.valueTargetService.exportReportFull(this.planId, this.timeId).subscribe(rs => {
+			Basic.exportExcel(rs, "ValueTargetListTarget");
+		}, error => {
+			this.toast.error(error.message);
+		})
 	}
 
 	back() {

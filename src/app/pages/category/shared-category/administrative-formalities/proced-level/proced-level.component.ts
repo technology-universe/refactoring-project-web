@@ -55,13 +55,7 @@ export class ProcedLevelComponent implements OnInit {
     }
 
     loadData(sortOrder: string, sortBy: string, searchKey: string) {
-        try {
-            // this.changeUrl();
-            this.getList(sortBy, sortOrder, searchKey);
-
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        this.getList(sortBy, sortOrder, searchKey);
     }
 
     changeUrl() {

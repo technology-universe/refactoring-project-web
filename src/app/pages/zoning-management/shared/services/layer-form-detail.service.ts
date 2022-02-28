@@ -76,7 +76,6 @@ export class LayerFormDetailService {
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder);
 
-        console.log(url);
         return this.http.get(url, { headers: headers });
     }
 

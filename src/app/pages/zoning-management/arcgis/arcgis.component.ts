@@ -298,7 +298,6 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
       geometry: point,
       symbol: symb
     });
-    console.log(point)
     this.view.graphics.add(graphic);
     const test = projection.project(new Point(point), this.mapService.spatialReferenceVn2000BDG())
     this.view.goTo({
@@ -339,7 +338,6 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     action.on('draw-complete', evt => {
       const result = this.createPointGraphic(evt.coordinates, id);
       if (id === 'add') {
-        console.log(result.longitude, result.latitude)
         this.updateMenuData["coordinates"] = [result.longitude, result.latitude];
         this.flagChangeAddMenu = !this.flagChangeAddMenu;
       }
@@ -353,8 +351,7 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
           wkid: 3857
         });
         for(let item of this.view.graphics.items){
-          // console.log(item)
-          // console.log(projection.project(item, outSpatialReference))
+
         }
       })
 
@@ -376,7 +373,6 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     // let tes = new Geometry()
     // let projectedPoints = project(, { wkid: 54044});
     // projectedPoints.forEach(function(point) {
-    //   console.log(point.x, point.y);
     // });
     const symb = {
       // type: "picture-marker", // autocasts as SimpleMarkerSymbol

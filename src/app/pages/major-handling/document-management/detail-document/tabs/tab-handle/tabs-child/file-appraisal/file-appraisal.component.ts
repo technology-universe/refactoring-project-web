@@ -56,26 +56,19 @@ export class FileAppraisalComponent implements OnInit {
   }
 
   getDocumentID(id) {
-    try {
-      this.documentService.getDocsByID(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.documentDetail = result.data;
-          this.admstrProcedId = this.documentDetail.admstrProced.id;
-          this.getListCriteria();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
+    this.documentService.getDocsByID(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.documentDetail = result.data;
+        this.admstrProcedId = this.documentDetail.admstrProced.id;
+        this.getListCriteria();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
 
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    })
   }
   viewChildCriteria(id) {
     let dataChild = this.admstrProcedCriteria.filter(item => item.criteria?.parent?.id == id)
@@ -84,50 +77,36 @@ export class FileAppraisalComponent implements OnInit {
   }
 
   getListCriteria() {
-    try {
-      this.documentService.getListCriteriaFile(this.sortOrder, this.sortBy, this.searchKey, this.admstrProcedId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.admstrProcedCriteria = result.data;
-          this.checkData(result.data);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
+    this.documentService.getListCriteriaFile(this.sortOrder, this.sortBy, this.searchKey, this.admstrProcedId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.admstrProcedCriteria = result.data;
+        this.checkData(result.data);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
 
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    })
   }
   checkData(data: admstrProcedCriteria[]) {
     this.listCriteria = data.filter(item => item.criteria.appraisalType.code == this.appraisalTypeCode && item.criteria.parent == null);
     this.getListDocCriteria();
   }
   getListDocCriteria() {
-    try {
-      this.documentService.getListDocCriteriaFile(this.selectedDocumentId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.mapCriteriaAndDoc(result.data);
-          this.documentService.shareRefesDocumentDetail(true);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
+    this.documentService.getListDocCriteriaFile(this.selectedDocumentId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.mapCriteriaAndDoc(result.data);
+        this.documentService.shareRefesDocumentDetail(true);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
 
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    })
   }
   search($event) {
     this.page = 1;
@@ -152,48 +131,34 @@ export class FileAppraisalComponent implements OnInit {
 
   }
   update(data,id){
-    try {
-      this.documentService.updateAppraisal(data,id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(result.message);
-          this.appraisal.close();
-          this.getListDocCriteria();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
+    this.documentService.updateAppraisal(data,id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(result.message);
+        this.appraisal.close();
+        this.getListDocCriteria();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
 
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    })
   }
   create(data){
-    try {
-      this.documentService.createAppraisal(data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(result.message);
-          this.appraisal.close();
-          this.getListDocCriteria();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
+    this.documentService.createAppraisal(data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(result.message);
+        this.appraisal.close();
+        this.getListDocCriteria();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
 
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    })
   }
   openModal(data) {
     this.appraisal.open(data);

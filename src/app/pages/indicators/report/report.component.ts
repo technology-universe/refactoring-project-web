@@ -91,7 +91,7 @@ export class ReportComponent implements OnInit {
                 this.toast.error(result.message);
             }
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
 
@@ -251,7 +251,7 @@ export class ReportComponent implements OnInit {
 			this.treeNodes = this.treeService.treeNodes;
 
 		} catch (error) {
-			this.toast.error(error.statusText);
+			this.toast.error(error.message);
 		}
 
 		this.loading = false;
@@ -290,7 +290,7 @@ export class ReportComponent implements OnInit {
 			})
 
 		} catch (error) {
-			this.toast.error(error.statusText);
+			this.toast.error(error.message);
 		}
 	}
 
@@ -304,7 +304,7 @@ export class ReportComponent implements OnInit {
 			})
 
 		} catch (error) {
-			this.toast.error(error.statusText);
+			this.toast.error(error.message);
 		}
 	}	
 }

@@ -57,29 +57,21 @@ export class TabsRecordComponent implements OnInit {
         this.objClassSubCode = `/${data.objClassSubCode}`;
         subCode = data.objClassSubCode;
       }
-      try {
-        this.reported.getDataTable(data.objClassCode, this.objClassSubCode, "code", "asc", "", this.url).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.page=1;
-            this.allDataTable = [];
-            this.allDataTable = result.data;
-            this.dataTableFilter = result.data;
-            this.getLayerFields(data.objClassCode, subCode);
-            this.show = true;
-          } else {
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error => {
-          if(error.statusText && error.statusText =="Unknown Error"){
-            this.toast.error(this.translate.instant("globle_system_error"))
-          }
-          else this.toast.error(error.statusText);
-          
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
+      this.reported.getDataTable(data.objClassCode, this.objClassSubCode, "code", "asc", "", this.url).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.page=1;
+          this.allDataTable = [];
+          this.allDataTable = result.data;
+          this.dataTableFilter = result.data;
+          this.getLayerFields(data.objClassCode, subCode);
+          this.show = true;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.message);
+      })
     }
     if (data == null) {
       this.dataTable = [];
@@ -109,25 +101,17 @@ export class TabsRecordComponent implements OnInit {
  
   }
   getLayerFields(layerCode, layerSubCode) {
-    try {
-      this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.layerFields = result.data as LayerFieldsModel[];
-          this.getData()
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-        
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.layerFields = result.data as LayerFieldsModel[];
+        this.getData()
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
 
@@ -224,28 +208,24 @@ export class TabsRecordComponent implements OnInit {
     this.reported.generatePdf("exportTable");
   }
   saveExcel() {
-    try {
-      this.reported.getDataExcel(this.objClassCode, this.objClassSubCode, "code", "asc", "", this.url).subscribe(res => {
-        var file = new File([res], 'excel.xlsx', { type: res.type });
-        const url = window.URL.createObjectURL(file);
+    this.reported.getDataExcel(this.objClassCode, this.objClassSubCode, "code", "asc", "", this.url).subscribe(res => {
+      var file = new File([res], 'excel.xlsx', { type: res.type });
+      const url = window.URL.createObjectURL(file);
 
-        var link = document.createElement('a');
-        link.href = url;
-        link.download = this.objClassCode;
+      var link = document.createElement('a');
+      link.href = url;
+      link.download = this.objClassCode;
 
-        link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+      link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
 
 
-        setTimeout(() => {
-          window.URL.revokeObjectURL(url);
-          link.remove();
-
-        }, 100
-        )
-      });
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      setTimeout(() => {
+        window.URL.revokeObjectURL(url);
+        link.remove();
+      }, 100)
+    }, error => {
+      this.toast.error(error.message); 
+    });
   }
 
 }
