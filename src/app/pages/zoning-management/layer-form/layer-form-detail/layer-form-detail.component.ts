@@ -367,20 +367,26 @@ export class LayerFormDetailComponent implements OnInit {
       case "CHO_MOI":
         this.title = this.translate.instant('zoning-management-market-det-est');
         this.titleDetail = this.translate.instant('zoning-management-market-detail-new');
-        this.titleCreate = this.translate.instant('zoning-management-ind-clt-det-create-new');
-        this.titleUpdate = this.translate.instant('zoning-management-ind-clt-det-update-new');
+        this.titleCreate = this.translate.instant('zoning-management-market-det-create-est');
+        this.titleUpdate = this.translate.instant('zoning-management-market-det-update-est');
         break;
       case "CHO_GIAITOA":
         this.title = this.translate.instant('zoning-management-market-det-dis');
         this.titleDetail = this.translate.instant('zoning-management-market-detail-dis');
+        this.titleCreate = this.translate.instant('zoning-management-market-det-create-dis');
+        this.titleUpdate = this.translate.instant('zoning-management-market-det-update-dis');
         break;
       case "CHO_NANGCAP":
         this.title = this.translate.instant('zoning-management-market-det-upg');
         this.titleDetail = this.translate.instant('zoning-management-market-detail-upg');
+        this.titleCreate = this.translate.instant('zoning-management-market-det-create-upg');
+        this.titleUpdate = this.translate.instant('zoning-management-market-det-update-upg');
         break;
       case "CHO_RAKHOIQUYHOACH":
         this.title = this.translate.instant('zoning-management-market-det-can');
         this.titleDetail = this.translate.instant('zoning-management-market-detail-can');
+        this.titleCreate = this.translate.instant('zoning-management-market-det-create-can');
+        this.titleUpdate = this.translate.instant('zoning-management-market-det-update-can');
         break;
       case "CCN_MOI":
         this.title = this.translate.instant('zoning-management-ind-clt-det-new');

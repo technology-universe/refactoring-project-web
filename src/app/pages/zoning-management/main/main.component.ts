@@ -17,27 +17,10 @@ import { LayerListModel, LayerEditorModel, ClickResultModel } from '@shared/mode
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
 import { StageModel } from '../shared/models/stage.model';
-import { IndustrialClustersModel } from '../shared/models/industrial-clusters.model';
 import { District } from '@core/map/constants/district.const';
 import { Point } from "@arcgis/core/geometry";
-
 import { PopupDataWardComponent } from '../reused/popup-data-ward/popup-data-ward.component';
-import { IndustrialClustersComponent } from '../industrial-clusters/industrial-clusters.component';
-import { IndustrialParkComponent } from '../industrial-park/industrial-park.component';
-import { MarketComponent } from '../market/market.component';
-import { MallComponent } from '../mall/mall.component';
-import { SupermarketComponent } from '../supermarket/supermarket.component';
-import { PetrolComponent } from '../petrol/petrol.component';
-import { LpgComponent } from '../lpg/lpg.component';
-import { TradeSectorComponent } from '../trade-sector/trade-sector.component';
 import { LayerFormComponent } from '../layer-form/layer-form.component';
-import { ElectricityEnergyComponent } from '../electricity-energy/electricity-energy.component';
-import { LogisticsServiceComponent } from '../logistics-service/logistics-service.component';
-import { FoodComponent } from '../food/food.component';
-import { MiningMineralComponent } from '../mining-mineral/mining-mineral.component';
-import { ChemistryExplosiveComponent } from '../chemistry-explosive/chemistry-explosive.component';
-import { MechMetalComponent } from '../mech-metal/mech-metal.component';
-
 import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
 import { MarketService } from '../shared/services/market.service';
 import { IndustrialParkService } from '../shared/services/industrial-park.service';
@@ -71,22 +54,8 @@ export class MainComponent implements AfterViewInit {
   @ViewChild(SearchWidgetComponent) _searchWidget;
   @ViewChild(EditorWidgetComponent) _editorWidget;
   @ViewChild(PopupEditorComponent) _popupEditor;
-  @ViewChild(IndustrialClustersComponent) _industrialCluster;
-  @ViewChild(IndustrialParkComponent) _industrialPark;
   @ViewChild(PopupDataWardComponent) _popupDataWard;
-  @ViewChild(MarketComponent) _market;
-  @ViewChild(SupermarketComponent) _supermarket;
-  @ViewChild(MallComponent) _mall;
-  @ViewChild(PetrolComponent) _petrol;
-  @ViewChild(LpgComponent) _lpg;
-  @ViewChild(TradeSectorComponent) _tradeSector;
   @ViewChild(LayerFormComponent) _layerForm;
-  @ViewChild(ElectricityEnergyComponent) _electricityEnergy;
-  @ViewChild(LogisticsServiceComponent) _logisticsService;
-  @ViewChild(FoodComponent) _food;
-  @ViewChild(MiningMineralComponent) _miningMineral;
-  @ViewChild(ChemistryExplosiveComponent) _chemistryExplosive;
-  @ViewChild(MechMetalComponent) _mechMetal;
 
   @Input() data: any;
   // map
@@ -104,21 +73,8 @@ export class MainComponent implements AfterViewInit {
   isShowSearchWidget: boolean = false;
   isShowEditorWidget: boolean = false;
   isShowChangeType: boolean = false;
-  isShowIndustrialCluster: boolean = false;
-  isShowIndustrialPark: boolean = false;
-  isShowMarket: boolean = false;
-  isShowSuperMarket: boolean = false;
-  isShowMall: boolean = false;
-  isShowLpg: boolean = false;
-  isShowPetrol: boolean = false;
   isShowTradeSector: boolean = false;
   isShowLayerForm: boolean = false;
-  isShowElectricityEnergy: boolean = false;
-  isShowLogistic: boolean = false;
-  isShowFood: boolean = false;
-  isShowMiningMineral: boolean = false;
-  isShowChemistryExplosive: boolean = false;
-  isShowMechMetal: boolean = false;
   showBtnLayerList: boolean = true;
   selectedFeatureLayer: SelectedLayers[] = [];
   selectedLayersObjClass: LayerEditorModel[] = [];
@@ -147,7 +103,6 @@ export class MainComponent implements AfterViewInit {
   selectedLayerToUpdate: LayerEditorModel;
   mapImageLayers: any;
   listLayers: LayerListModel[] = [];
-  //listFeatureLayers: ListFeatureLayersModal[] = [];
 
   //#endregion
 
@@ -205,51 +160,6 @@ export class MainComponent implements AfterViewInit {
         this._popup.close();
       }
     });
-
-    // this._view.on("click", function (event) {
-    //   var screenPoint = event.screenPoint;
-    //   this._view.hitTest(screenPoint).then((response) => {
-    //     if (!this.mapService._drawTool) {
-    //       //highlight feature
-    //       var firstLayer = response.results[0];
-    //       var geometry = firstLayer.graphic.geometry;
-    //       var attributes = firstLayer.graphic.attributes;
-    //       this.highlightFeature(geometry, attributes);
-
-    //       //callback result
-    //       var _graphic = response.results[0].graphic;
-    //       const e: any = _graphic;
-    //       if (e.geometry) {
-    //         let layer: FeatureLayer = e.layer;
-    //         this.clickLayer = this.selectedFeatureLayer.filter(x => x.layer == layer)[0];
-    //         this._objectId = e.attributes.OBJECTID;
-    //         this.clickAttributes = e.attributes;
-    //         if (this.clickLayer) {
-    //           this.clickObjClass = this.selectedLayersObjClass.filter(x => x.code == this.clickLayer.code)[0];
-    //         }
-
-    //         this.getClickData(e.attributes);
-    //         const shape = new ShapeModel();
-    //         shape.type = e.geometry.type;
-    //         if (e.geometry.type == 'polygon') {
-    //           shape.coordinates = e.geometry.rings[0];
-    //         } else if (e.geometry.type == 'point') {
-    //           shape.coordinates = [];
-    //           shape.coordinates[0] = e.geometry.longitude;
-    //           shape.coordinates[1] = e.geometry.latitude;
-    //         }
-    //         this.inputShapeEditor = shape;
-    //         this._popupEditor.inputShape = this.inputShapeEditor;
-    //       } else {
-    //         this._popup.close();
-    //       }
-    //     }
-    //   });
-    // }.bind(this));
-
-
-
-    // this.loadDataStage();
     this.openLayerlist();
   }
 
@@ -273,35 +183,6 @@ export class MainComponent implements AfterViewInit {
     this._districtBasemapImage = this.mapService.initDistrictBasemapImage();
     this._wardFeatureLayer = this.mapService.initWardFeatureLayer();
   }
-
-  // addAllLayersToMap(){
-  //   try {
-  //     this.layerListService.getList("").subscribe(rs => {
-  //       let result = rs as ApiReturnModel;
-  //       if (result.code == 0) {
-  //         this.listLayers = result.data as LayerListModel[];
-  //         for (let item of this.listLayers){
-  //           if (item.layerUrl && item.layerUrl != "https://113.161.160.168:6444/arcgis/rest/services") {
-  //             let layer = this.mapService.initFeatureLayer(item.layerUrl);    
-  //             layer.visible = false;
-  //             this.listFeatureLayers.push({
-  //               data: item,
-  //               layer: layer
-  //             });
-  //             this.listMapServerId.push(this.returnMapServerId(item.layerUrl));
-  //           }
-  //         }
-  //         this.mapImageLayers = this.mapService.initAllImageLayers(this.listMapServerId);
-  //       } else {
-  //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-  //       }
-  //     }, error => {
-  //       this.toast.error(error.statusText);
-  //     })
-  //   } catch (error) {
-  //     this.toast.error(error.statusText);
-  //   }
-  // }
 
   getClickData(e) {
     try {
@@ -501,13 +382,6 @@ export class MainComponent implements AfterViewInit {
       } else if (type == "all") {
         this.removeAllVisibleLayer();
         let data = $event.data;
-        // if (isVisible) {
-        //   for (let item of data) {
-        //     if (item.hasShape === 0) this.openTradeSector();
-        //     else this.setVisibleLayer(item);
-        //   }
-        // }
-
         if (isVisible) {
           data.forEach(layer => {
             this.setVisibleLayer(layer);
@@ -583,9 +457,6 @@ export class MainComponent implements AfterViewInit {
   //#region Search Widget
   openSearchWidget() {
     if (!this.isShowSearchWidget) {
-      // if (this._layerlist.getSelectedLayers().length > 0) {
-      //   this._layerlist.toggleAllLayer(this._layerlist.listLayers, false);
-      // }
       this._searchWidget.open();
       this.isShowSearchWidget = !this.isShowSearchWidget;
       this.closeOtherWidgets("search-widget");
@@ -628,7 +499,6 @@ export class MainComponent implements AfterViewInit {
     } else {
       this.toast.warning(this.translate.instant("search-widget-coordinates_not_sharing"));
     }
-//11111
   }
   //#endregion
 
@@ -1085,55 +955,40 @@ export class MainComponent implements AfterViewInit {
           this.loadDataPlanningByStage(stage, layer, 'MallCode', this.mallService);
           break;
         case "ITPPetrolDetail":
-          this.loadDataPlanningByStage(stage, layer, 'PetrolCode', this.marketService);
+          this.loadDataPlanningByStage(stage, layer, 'PetrolCode', this.petrolService);
           break;
         case "ITPBusinessLPGDetail":
-          this.loadDataPlanningByStage(stage, layer, 'BusinessLPGCode', this.marketService);
+          this.loadDataPlanningByStage(stage, layer, 'BusinessLPGCode', this.lpgService);
           break;
         case "ITPTradeSectorDetail":
-          this.loadDataPlanningByStage(stage, layer, 'TradeSectorCode', this.marketService);
+          this.loadDataPlanningByStage(stage, layer, 'TradeSectorCode', this.tradeSectorService);
           break;
         case "ITPElectricityEnergyDetail":
-          this.loadDataPlanningByStage(stage, layer, 'ElectricityAndEnergyCode', this.marketService);
+          this.loadDataPlanningByStage(stage, layer, 'ElectricityAndEnergyCode', this.elecEnergyService);
           break;
         case "ITPLogisticDetail":
-          this.loadDataPlanningByStage(stage, layer, 'LogisticsServiceCode', this.marketService);
+          this.loadDataPlanningByStage(stage, layer, 'LogisticsServiceCode', this.logisticService);
           break;
         case "ITPFoodDetail":
-          this.loadDataPlanningByStage(stage, layer, 'FoodCode', this.marketService);
+          this.loadDataPlanningByStage(stage, layer, 'FoodCode', this.foodService);
           break;
         case "ITPMiningMineralDetail":
-          this.loadDataPlanningByStage(stage, layer, 'MiningAndMineralCode', this.marketService);
+          this.loadDataPlanningByStage(stage, layer, 'MiningAndMineralCode', this.miningMineralService);
           break;
         case "ITPChemistryExplosiveDetail":
-          this.loadDataPlanningByStage(stage, layer, 'ChemistryAndExplosivesCode', this.marketService);
+          this.loadDataPlanningByStage(stage, layer, 'ChemistryAndExplosivesCode', this.chemistryExplosiveService);
           break;
         case "ITPMechMetalDetail":
-          this.loadDataPlanningByStage(stage, layer, 'MechanicalAndMetallurgicalCode', this.marketService);
+          this.loadDataPlanningByStage(stage, layer, 'MechanicalAndMetallurgicalCode', this.mechMetalService);
           break;
         default:
           break;
       }
     }
   }
-
   //#endregion stage
 
-  //#region industrial cluster
-  openIndustrialCluster() {
-    if (!this.isShowIndustrialCluster) {
-      this._industrialCluster.open();
-      this.isShowIndustrialCluster = !this.isShowIndustrialCluster;
-      this.closeOtherWidgets("industrial-cluster");
-    }
-    else this._industrialCluster.close();
-  }
-
-  closeIndustrialCluster() {
-    this.isShowIndustrialCluster = false;
-  }
-
-  // get industrical cluster by stage planning
+  // get planning by stage planning
   loadDataPlanningByStage(stage?: StageModel, layer?, parentCode?, service?) {
     let listPlanning = [];
     try {
@@ -1152,12 +1007,10 @@ export class MainComponent implements AfterViewInit {
           this.removeVisibleLayer(objSelectFeature.data[0]);
           if (listPlanning.length > 0) {
             let expression = '';
-            for (let indClt of listPlanning) {
-              expression = expression + ",'" + indClt.code + "'";
+            for (let planning of listPlanning) {
+              expression = expression + ",'" + planning.code + "'";
             }
-            // expression = "IndustrialClustersCode in (''" + expression + ")";
             expression = parentCode + " in (''" + expression + ")";
-            console.log({expression: expression});
             this.toggleLayer(objSelectFeature, expression);
           } else {
             this.toast.warning(this.translate.instant("zoning-management-feature-not-found"));
@@ -1171,111 +1024,6 @@ export class MainComponent implements AfterViewInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
-  }
-  //#endregion
-
-  //#region market
-  openMarket() {
-    if (!this.isShowMarket) {
-      this._market.open();
-      this.isShowMarket = !this.isShowMarket;
-      this.closeOtherWidgets("market");
-    }
-    else this._market.close();
-  }
-
-  closeMarket() {
-    this.isShowMarket = false;
-  }
-
-  //#endregion market
-
-  //#region supper market
-  openSuperMarket() {
-    if (!this.isShowSuperMarket) {
-      this._supermarket.open();
-      this.isShowSuperMarket = !this.isShowSuperMarket;
-      this.closeOtherWidgets("supermarket");
-    }
-    else this._supermarket.close();
-  }
-
-  closeSuperMarket() {
-    this.isShowSuperMarket = false;
-  }
-  //#endregion super market
-
-  //#region mall
-  openMall() {
-    if (!this.isShowMall) {
-      this._mall.open();
-      this.isShowMall = !this.isShowMall;
-      this.closeOtherWidgets("mall");
-    }
-    else this._mall.close();
-  }
-
-  closeMall() {
-    this.isShowMall = false;
-  }
-  //#endregion
-
-  //#region industrial park
-  openIndustrialPark() {
-    if (!this.isShowIndustrialPark) {
-      this._industrialPark.open();
-      this.isShowIndustrialPark = !this.isShowIndustrialPark;
-      this.closeOtherWidgets("industrial-park");
-    }
-    else this._industrialPark.close();
-  }
-
-  closeIndustrialPark() {
-    this.isShowIndustrialPark = false;
-  }
-
-  //#region lpg
-  openLpg() {
-    if (!this.isShowLpg) {
-      this._lpg.open();
-      this.isShowLpg = !this.isShowLpg;
-      this.closeOtherWidgets("plg");
-    }
-    else this._lpg.close();
-  }
-
-  closeLpg() {
-    this.isShowLpg = false;
-  }
-  //#endregion lpg
-
-  //#region petrol
-  openPetrol() {
-    if (!this.isShowPetrol) {
-      this._petrol.open();
-      this.isShowPetrol = !this.isShowPetrol;
-      this.closeOtherWidgets("petrol");
-    }
-    else this._petrol.close();
-  }
-
-  closePetrol() {
-    this.isShowPetrol = false;
-  }
-  //#endregion
-
-  //#region trade sector
-  openTradeSector() {
-    if (!this.isShowTradeSector) {
-      this._tradeSector.open();
-      this.isShowTradeSector = !this.isShowTradeSector;
-      this.closeOtherWidgets("tradesector");
-    }
-    else this._tradeSector.close();
-  }
-
-  closeTradeSector() {
-    this.isShowTradeSector = false;
   }
   //#endregion
 
@@ -1293,94 +1041,4 @@ export class MainComponent implements AfterViewInit {
     this.isShowLayerForm = false;
   }
   //#endregion
-
-  //#region electricity-energy
-  openElectricityEnergy() {
-    if (!this.isShowElectricityEnergy) {
-      this._electricityEnergy.open();
-      this.isShowElectricityEnergy = !this.isShowElectricityEnergy;
-      this.closeOtherWidgets("electricityenergy");
-    }
-    else this._electricityEnergy.close();
-  }
-
-  closeElectricityEnergy() {
-    this.isShowElectricityEnergy = false;
-  }
-  //#endregion electricity-energy
-
-  //#region logistic
-  openLogistic() {
-    if (!this.isShowLogistic) {
-      this._logisticsService.open();
-      this.isShowLogistic = !this.isShowLogistic;
-      this.closeOtherWidgets("logistic");
-    }
-    else this._logisticsService.close();
-  }
-
-  closeLogistic() {
-    this.isShowLogistic = false;
-  }
-  //#endregion logistic
-
-  //#region food
-  openFood() {
-    if (!this.isShowFood) {
-      this._food.open();
-      this.isShowFood = !this.isShowFood;
-      this.closeOtherWidgets("food");
-    }
-    else this._food.close();
-  }
-
-  closeFood() {
-    this.isShowFood = false;
-  }
-  //#endregion food 
-
-  //#region mining mineral
-  openMiningMineral() {
-    if (!this.isShowMiningMineral) {
-      this._miningMineral.open();
-      this.isShowMiningMineral = !this.isShowMiningMineral;
-      this.closeOtherWidgets("mining-mineral");
-    }
-    else this._miningMineral.close();
-  }
-
-  closeMiningMineral() {
-    this.isShowMiningMineral = false;
-  }
-  //#endregion mining mỉneral
-
-  //#region Chemistry Explosive 
-  openChemistryExplosive() {
-    if (!this.isShowChemistryExplosive) {
-      this._chemistryExplosive.open();
-      this.isShowChemistryExplosive = !this.isShowChemistryExplosive;
-      this.closeOtherWidgets("chemistry-explosive");
-    }
-    else this._chemistryExplosive.close();
-  }
-
-  closeChemistryExplosive() {
-    this.isShowChemistryExplosive = false;
-  }
-  //#endregion Chemistry Explosive
-
-  //#region mech metal 
-  openMechMetal() {
-    if (!this.isShowMechMetal) {
-      this._mechMetal.open();
-      this.isShowMechMetal = !this.isShowMechMetal;
-      this.closeOtherWidgets("mech-metal");
-    }
-    else this._mechMetal.close();
-  }
-
-  closeMechMetal() {
-    this.isShowMechMetal = false;
-  }
-  //#endregion mech metal
 }
