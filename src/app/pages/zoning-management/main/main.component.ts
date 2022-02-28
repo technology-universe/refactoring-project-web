@@ -189,7 +189,6 @@ export class MainComponent implements AfterViewInit {
     // this.addAllLayersToMap();
     // this.cdRef.detectChanges();
     this.mapService.onClick((e) => {
-      // console.log({ click_e: e });
       if (e.geometry && e.attributes && e.attributes.name !== "draggablePoint") {
         let layer: FeatureLayer = e.layer;
         this.clickLayer = this.selectedFeatureLayer.filter(x => x.layer == layer)[0];
@@ -198,7 +197,6 @@ export class MainComponent implements AfterViewInit {
         if (this.clickLayer) {
           this.clickObjClass = this.selectedLayersObjClass.filter(x => x.code == this.clickLayer.code)[0];
         }
-        // console.log({clickObjClass: this.clickObjClass});
         this.getClickData(e.attributes);
         const shape = new ShapeModel();
         shape.type = e.geometry.type;
@@ -217,10 +215,8 @@ export class MainComponent implements AfterViewInit {
     });
 
     // this._view.on("click", function (event) {
-    //   console.log({ mapview: this.mapService.mapView });
     //   var screenPoint = event.screenPoint;
     //   this._view.hitTest(screenPoint).then((response) => {
-    //     console.log(response);
     //     if (!this.mapService._drawTool) {
     //       //highlight feature
     //       var firstLayer = response.results[0];
@@ -620,7 +616,6 @@ export class MainComponent implements AfterViewInit {
   }
 
   zoomToFeature($event) {
-    // console.log($event)
     if ($event.data.shape) {
       this.clickObjClass = $event.layer;
       let shape = $event.data.shape.value as ShapeModel;
@@ -842,7 +837,6 @@ export class MainComponent implements AfterViewInit {
       }
     }
     try {
-      // console.log({ objAdd: obj });
       this.mapService.addFeatureToLayer(this.selectedLayerToEditor.code, this.selectedLayerToEditor.subCode, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -863,7 +857,6 @@ export class MainComponent implements AfterViewInit {
 
   updateFeature(layerCode: string, layerSubCode: string, featureId: string, data: object) {
     let obj = this.dataProcessingForActionObj(data) as any;
-    console.log({ objUpdate: obj });
     try {
       this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;

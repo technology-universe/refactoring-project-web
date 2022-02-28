@@ -697,7 +697,6 @@ export class PopupDataComponent implements OnInit {
   //#endregion
 
   actionPopupExtend($event) {
-    // console.log({actionPopupExtend: $event});
   }
 
 }

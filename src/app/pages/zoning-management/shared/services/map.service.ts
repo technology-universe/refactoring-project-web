@@ -120,7 +120,6 @@ export class MapService {
     //   spatialReference: new SpatialReference({ wkt: this.wkt })
     // });
     // this.mapView.extent = ext;
-    // console.log({extent: this.mapView.extent})
   }
 
   public addAllMapWidgets(): void {
@@ -751,7 +750,6 @@ export class MapService {
   addSketchToMap() {
     this._graphicLayerSketchView = new GraphicsLayer();
     // this._graphicLayerSketchView.addMany([this.highlightLayer]);
-    // console.log({ shape_addSketchToMap: shape })
     // if (shape.type === 'Polygon') {
 
     // }
@@ -772,7 +770,6 @@ export class MapService {
     /* this._sketchViewModel.on("update", (event) => {
       // on complete
       if (event.state === "complete") {
-        console.log({after: this._graphicLayerSketchView});
       }
 
     }); */

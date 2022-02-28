@@ -165,7 +165,7 @@ export class LayerFormComponent implements OnInit {
             this.services.getList(sortBy, sortOrder, searchKey, layerCode).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.listPlanning = result.data; // console.log({ listPlanning: this.listPlanning });
+                    this.listPlanning = result.data;
                     if (this.stage != '') {
                         this.listPlanning = this.listPlanning.filter(i => i.stageCode == this.stage);
                     }
@@ -344,7 +344,6 @@ export class LayerFormComponent implements OnInit {
     }
 
     closeDetail($event) {
-        // console.log($event);
         this.isShowDetail = false
         this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.layerCode);
     }

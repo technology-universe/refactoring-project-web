@@ -52,7 +52,6 @@ export class PopupExtendComponent implements OnInit {
     } else {
       this.showingData = data;
     }
-    // console.log(item)
   }
 
   close() {
@@ -67,7 +66,6 @@ export class PopupExtendComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.showingData = result.data;
-          // console.log({ showingData: this.showingData });
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -80,7 +78,6 @@ export class PopupExtendComponent implements OnInit {
   }
 
   getData($event) {
-    // console.log($event);
     this.onAction.emit({
       type: "get",
       key: this.keyCode,
@@ -89,15 +86,12 @@ export class PopupExtendComponent implements OnInit {
   }
 
   addData() {
-    console.log('add data');
   }
 
   editData($event) {
-    console.log({ editData: $event });
   }
 
   deleteData($event) {
-    console.log({ deleteData: $event });
   }
 
   //#region get data parent

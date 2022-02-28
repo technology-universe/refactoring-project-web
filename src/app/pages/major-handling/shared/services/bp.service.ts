@@ -181,7 +181,6 @@ export class BPService {
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_PROC_STEP_LINK_BY_ID}`
       .replace("{admstrProcedId}", idAdmstrProced)
       .replace("{admstrProcedSectorId}", admstrProcedSectorId);
-    // console.log(url)
     return this.http.get(url);
   }
   //#endregion

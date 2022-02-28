@@ -213,7 +213,6 @@ export class SearchBoxDocumentComponent implements OnInit {
       }
     }
     form.deparmant = this.selectionDepartmant;
-    console.log(form)
     this.submitDataOut.emit(form);
   }
   getListDepartment() {

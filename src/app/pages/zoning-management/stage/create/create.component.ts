@@ -177,7 +177,6 @@ export class CreateComponent implements OnInit {
     }
 
     validate(data: any) {
-        console.log({ dataCheck: data });
         let check: boolean = true;
 
         if (!data.code || data.code == "") {

@@ -88,8 +88,6 @@ export class CreateReportComponent implements OnInit {
 
   }
   submit() {
-
-    console.log(this._returnData)
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     if (requirementData.isValid) {
       if (this.parentCode) {

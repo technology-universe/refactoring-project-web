@@ -303,7 +303,6 @@ export class MapService {
       let view = this.mapView;
       view.on("click", function(evt){
         var screenPoint = evt.screenPoint;
-        //console.log(evt.mapPoint.latitude)
         view.hitTest(screenPoint)
           .then(function(response){
             if (response.results.length) {
@@ -1083,11 +1082,6 @@ export class MapService {
       fl.queryFeatures(query).then(function(response){
         if (response.features.length > 0){
           let returnData = response.features[0].attributes;
-          // let district;
-          // console.log(returnData)
-          // for (let dis of District){
-          //   if (dis.code === returnData.DistrictCode) district = dis;
-          // }
           let cbResult = {
             district: {
               name: "",

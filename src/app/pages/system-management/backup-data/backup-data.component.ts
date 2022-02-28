@@ -91,6 +91,6 @@ export class BackupDataComponent implements OnInit {
   }
 
   quickBackup($event){
-    console.log($event)
+    
   }
 }

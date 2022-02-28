@@ -270,31 +270,22 @@ export class DetailRecordsComponent implements OnInit {
     this.confirmModal.open(row.id)
   }
   deleteData(id) {
-    try {
-      this.service.delete(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(result.message);
-          this.listData = this.listData.filter(item => item.id !== id);
-          this.dataTableFilter = this.listData;
-          this.confirmModal.close();
-          this.loadData();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.service.delete(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(result.message);
+        this.listData = this.listData.filter(item => item.id !== id);
+        this.dataTableFilter = this.listData;
+        this.confirmModal.close();
+        this.loadData();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   download(row) {
-    // console.log(row.fileURL, row.fileName)
     saveAs(row.fileURL, row.fileName);
   }
   async viewFile(row) {

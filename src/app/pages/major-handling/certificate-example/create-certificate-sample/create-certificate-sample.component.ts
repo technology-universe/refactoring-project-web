@@ -136,7 +136,6 @@ export class CreateCertificateSampleComponent implements OnInit {
     formData.append('ObjClassCode', this.objClassCode);
     formData.append('ObjClasSubCode', this.objClassSubCode);
     this.submitCreateCertificate(formData)
-    // console.log(data)
   }
   submitCreateCertificate(formData){
     try {

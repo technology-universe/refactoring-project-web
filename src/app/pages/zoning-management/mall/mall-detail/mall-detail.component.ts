@@ -80,7 +80,6 @@ export class MallDetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listMallDetail = result.data;
-          // console.log({
           //   listMallDetail: this.listMallDetail,
           //   type: type,
           //   mallCode: this.mallCode

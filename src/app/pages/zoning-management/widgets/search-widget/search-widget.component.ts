@@ -117,9 +117,6 @@ export class SearchWidgetComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.selectedLayerFields = result.data as LayerFieldsModel[];
-          // console.log({selectedLayerFields: this.selectedLayerFields});
-          // if (this._currentRole === "LGSP") this.filterNotShowingAndSharingFields();
-          // else this.filterNotShowingFields();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -172,10 +169,6 @@ export class SearchWidgetComponent implements OnInit {
   }
 
   rowClick(data) {
-    console.log({
-      showingdata: this.showingResults,
-      data: data
-    });
     this.onClickSearchRow.emit({
       data: data,
       layer: this.searchLayer
@@ -393,18 +386,15 @@ export class SearchWidgetComponent implements OnInit {
 
     if (this.allResultIds.length > 0) {
       try {
-        // console.log({ allresult: this.allResultIds, searchLayer: this.searchLayer })
         this.mapService.getSearchSpatialData(this.allResultIds, this.searchLayer).subscribe(rs => {
           this.isSearching = false;
           let result = rs as ApiReturnModel;
-          // console.log({result: result});
           if (result.code == 0) {
             if (result.data.data) {
               for (let item of result.data.data) {
                 let obj = this.resultDataProcessing(item);
                 this.showingResults.push(obj);
               }
-              // console.log(this.showingResults);
             }
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -440,7 +430,6 @@ export class SearchWidgetComponent implements OnInit {
   }
   //#endregion
   resultDataProcessing(item) {
-    // console.log(item);
     let obj = {};
     for (let field of this.selectedLayerFields) {
       let code = Basic.lowercaseFirstLetter(field.code);

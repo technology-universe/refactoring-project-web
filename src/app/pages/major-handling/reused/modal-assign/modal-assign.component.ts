@@ -147,6 +147,5 @@ export class ModalAssignComponent implements OnInit {
       }
       this.assignDocs.push(assignDoc)
     }
-    console.log(this.assignDocs)
   }
 }

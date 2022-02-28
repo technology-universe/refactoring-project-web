@@ -384,8 +384,7 @@ export class SubtableMainComponent implements OnInit {
     if (this.layerSubCode) {
       layer = layer + '/' + this.layerSubCode
     }
-    let code = this.checkCode()
-    // console.log(code)
+    let code = this.checkCode();
     try {
       this.subtableService.getInfoLayerById(layer, code).subscribe(rs => {
         let result = rs as ApiReturnModel;

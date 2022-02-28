@@ -96,30 +96,25 @@ export class CreateComponent implements OnInit {
     }
 
     loadData() {
-        try {
-            this.service.getDetail(this.economicId).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.economicDetail = result.data;
+        this.service.getDetail(this.economicId).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.economicDetail = result.data;
 
-                    this.actionFormGroup.setValue({
-                        "id": this.economicDetail.id,
-                        "code": this.economicDetail.code,
-                        "name": this.economicDetail.name,
-                        "parentText": this.economicDetail.parent == null ? "" : (this.economicDetail.parent.code + ": " + this.economicDetail.parent.name),
-                    });
-                    this.parentId = this.economicDetail.parent == null ? '' : this.economicDetail.parentId
-                    this.parentCode = this.economicDetail.parent == null ? '' : this.economicDetail.parentCode
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+                this.actionFormGroup.setValue({
+                    "id": this.economicDetail.id,
+                    "code": this.economicDetail.code,
+                    "name": this.economicDetail.name,
+                    "parentText": this.economicDetail.parent == null ? "" : (this.economicDetail.parent.code + ": " + this.economicDetail.parent.name),
+                });
+                this.parentId = this.economicDetail.parent == null ? '' : this.economicDetail.parentId
+                this.parentCode = this.economicDetail.parent == null ? '' : this.economicDetail.parentCode
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     back() {
@@ -137,49 +132,39 @@ export class CreateComponent implements OnInit {
 
         if (data.id.toString() === '') {
             // Tạo mới
-            try {
-                const reqObjectData = {
-                    "code": data.code,
-                    "name": data.name,
-                    "parentCode": data.parentCode,
-                    "parentId": data.parentId,
-                }
-
-                this.service.create(reqObjectData).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("create-success"));
-
-                        this.routerService.navigate(['/category/industry-and-trade/1'], {});
-                    } else {
-                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                    }
-                }, error => {
-                    if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                    else this.toast.error(error.statusText);
-                })
-            } catch (error) {
-                this.toast.error(error.statusText);
+            const reqObjectData = {
+                "code": data.code,
+                "name": data.name,
+                "parentCode": data.parentCode,
+                "parentId": data.parentId,
             }
+
+            this.service.create(reqObjectData).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.toast.success(this.translate.instant("create-success"));
+
+                    this.routerService.navigate(['/category/industry-and-trade/1'], {});
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.message);
+            })
         } else {
             // Cập nhật
-            try {
-                this.service.update(data).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("update-success"));
+            this.service.update(data).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.toast.success(this.translate.instant("update-success"));
 
-                        this.routerService.navigate(['/category/industry-and-trade/1'], {});
-                    } else {
-                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                    }
-                }, error => {
-                    if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                    else this.toast.error(error.statusText);
-                })
-            } catch (error) {
-                this.toast.error(error.statusText);
-            }
+                    this.routerService.navigate(['/category/industry-and-trade/1'], {});
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.message);
+            })
         }
     }
 
@@ -206,74 +191,66 @@ export class CreateComponent implements OnInit {
     loadTreeTable() {
         this.loading = true;
         let listEco = []
+        this.service.getListShow(this.service.userId, 'code', 'asc', '').subscribe(async rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                listEco = result.data;
+                listEco = listEco.filter(s => s.id != this.economicId)
+                //
+                if (this.economicId) {
+                    this.service.getChildren(this.economicId, 'code', 'asc', '').subscribe(rs => {
+                        let result = rs as ApiReturnModel;
+                        if (result.code == 0) {
+                            let listChildren = result.data
 
-        try {
-            this.service.getListShow(this.service.userId, 'code', 'asc', '').subscribe(async rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    listEco = result.data;
-                    listEco = listEco.filter(s => s.id != this.economicId)
-                    //
-                    if (this.economicId) {
-                        this.service.getChildren(this.economicId, 'code', 'asc', '').subscribe(rs => {
-                            let result = rs as ApiReturnModel;
-                            if (result.code == 0) {
-                                let listChildren = result.data
+                            listChildren.forEach(child => {
+                                listEco = listEco.filter(s => s.code != child.code)
+                            })
 
-                                listChildren.forEach(child => {
-                                    listEco = listEco.filter(s => s.code != child.code)
-                                })
-
-                                this.treeService.nodeArray = []
-                                this.treeService.treeNodes = []
-                                for (let i = 0; i < listEco.length; i++) {
-                                    const economic = listEco[i];
-                                    let treeNode = this.json2TreeNode(economic);
-                                    let treeNodeItem = new TreeNodeItem(economic.id, economic.parentId, treeNode);
-                                    this.treeService.nodeArray.push(treeNodeItem);
-                                }
-
-                                this.treeService.buildTree();
-                                this.treeNodes = this.treeService.treeNodes
-                                this.treeService.nodeArray = []
-                            } else {
-                                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                            this.treeService.nodeArray = []
+                            this.treeService.treeNodes = []
+                            for (let i = 0; i < listEco.length; i++) {
+                                const economic = listEco[i];
+                                let treeNode = this.json2TreeNode(economic);
+                                let treeNodeItem = new TreeNodeItem(economic.id, economic.parentId, treeNode);
+                                this.treeService.nodeArray.push(treeNodeItem);
                             }
-                        }, error => {
-                            if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                            else this.toast.error(error.statusText);
-                        })
-                    }
-                    else {
-                        this.treeService.nodeArray = []
-                        this.treeService.treeNodes = []
-                        for (let i = 0; i < listEco.length; i++) {
-                            const economic = listEco[i];
-                            let treeNode = this.json2TreeNode(economic);
-                            let treeNodeItem = new TreeNodeItem(economic.id, economic.parentId, treeNode);
-                            this.treeService.nodeArray.push(treeNodeItem);
+
+                            this.treeService.buildTree();
+                            this.treeNodes = this.treeService.treeNodes
+                            this.treeService.nodeArray = []
+                        } else {
+                            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                         }
-
-                        this.treeService.buildTree();
-                        this.treeNodes = this.treeService.treeNodes
-                        this.treeService.nodeArray = []
-                    }
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                    }, error => {
+                        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+                        else this.toast.error(error.statusText);
+                    })
                 }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
+                else {
+                    this.treeService.nodeArray = []
+                    this.treeService.treeNodes = []
+                    for (let i = 0; i < listEco.length; i++) {
+                        const economic = listEco[i];
+                        let treeNode = this.json2TreeNode(economic);
+                        let treeNodeItem = new TreeNodeItem(economic.id, economic.parentId, treeNode);
+                        this.treeService.nodeArray.push(treeNodeItem);
+                    }
 
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+                    this.treeService.buildTree();
+                    this.treeNodes = this.treeService.treeNodes
+                    this.treeService.nodeArray = []
+                }
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
         this.loading = false;
     }
 
     onNodeSelect(event) {
-        console.log(1)
         this.actionFormGroup.patchValue({
             "parentText": event.node.data.code + ": " + event.node.data.name
         });

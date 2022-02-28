@@ -280,7 +280,6 @@ export class LayerFormDetailCreateComponent implements OnInit {
     //   }
     // }
     const reqObjectData: any = {};
-    // console.log({ form: this.form.value });
     for (const [key, value] of Object.entries(this.form.controls)) {
       if (key === 'IsActive') {
         reqObjectData[Basic.lowercaseFirstLetter(key)] = value.value ? "1" : "0";
@@ -308,7 +307,6 @@ export class LayerFormDetailCreateComponent implements OnInit {
       }
       reqObjectData["shape"] = shape;
     } else shape = null;
-    console.log({ reqObjectData: reqObjectData });
     if (this.isCreatePage) {
       // Tạo mới
       try {
@@ -419,7 +417,6 @@ export class LayerFormDetailCreateComponent implements OnInit {
     this.isCreatePage = data.isCreatePage === 1 ? true : false;
     this.objClass = data.layerCode;
     this.currentObjClass = data.currentObjClass;
-    console.log({ dataCreate: data });
     // Loại chợ
     // this.getMarketDetailType();
     // this.loadData(this.planningId);
@@ -620,7 +617,6 @@ export class LayerFormDetailCreateComponent implements OnInit {
     this.controls = this.getControls(this.dataForm);
     this.form = this.toFormGroup(this.form, this.controls);
     this.separateField();
-    // console.log({ controls: this.controls, form: this.form });
     if (this.isCreatePage) {
       this.setDefaultValue();
     } else {
