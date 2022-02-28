@@ -304,10 +304,10 @@ export class MainComponent implements AfterViewInit {
   //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
   //       }
   //     }, error => {
-  //       this.toast.error(error.statusText);
+  //       this.toast.error(error.message);
   //     })
   //   } catch (error) {
-  //     this.toast.error(error.statusText);
+  //     this.toast.error(error.message);
   //   }
   // }
 
@@ -331,11 +331,11 @@ export class MainComponent implements AfterViewInit {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
-          this.toast.error(error.statusText);
+          this.toast.error(error.message);
         });
       }
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
 
@@ -897,7 +897,7 @@ export class MainComponent implements AfterViewInit {
         this.clickLayer.layer.applyEdits(deleteData).then((result) => {
           this.toast.success(this.translate.instant("delete-success"));
         }).catch((error) => {
-          this.toast.error(error.statusText);
+          this.toast.error(error.message);
         });
 
       });
@@ -1323,10 +1323,10 @@ export class MainComponent implements AfterViewInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       });
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
 
@@ -1421,10 +1421,10 @@ export class MainComponent implements AfterViewInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       });
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
   //#endregion
@@ -1519,10 +1519,10 @@ export class MainComponent implements AfterViewInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       });
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
   //#endregion

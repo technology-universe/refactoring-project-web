@@ -192,7 +192,7 @@ export class AddDataComponent implements OnInit {
                 this.toast.error(result.message);
             }
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
 
@@ -210,7 +210,7 @@ export class AddDataComponent implements OnInit {
                 this.toast.error(result.message);
             }
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
 
@@ -223,7 +223,7 @@ export class AddDataComponent implements OnInit {
                 this.toast.error(result.message);
             }
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
 
@@ -292,7 +292,7 @@ export class AddDataComponent implements OnInit {
 
             this.isLoading = false;
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
             this.isLoading = false;
         }
     }

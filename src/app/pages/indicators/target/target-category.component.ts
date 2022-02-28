@@ -99,7 +99,7 @@ export class TargetCategoryComponent implements OnInit {
                 this.toast.error(result.message);
             }
 		} catch (error) {
-			this.toast.error(error.statusText);
+			this.toast.error(error.message);
 		}
 	}
 	
@@ -141,7 +141,7 @@ export class TargetCategoryComponent implements OnInit {
                 this.toast.error(result.message);
             }
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
 
 		if(showLoading) { this.isLoading = false; }
@@ -226,7 +226,7 @@ export class TargetCategoryComponent implements OnInit {
             this.loadNodes(true);
 
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
 
         this.confirmDeleteModal.close();

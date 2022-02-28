@@ -76,27 +76,22 @@ export class CreateComponent implements OnInit {
     }
 
     loadData() {
-        try {
-            this.service.getById(this._id).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this._detail = result.data;
+        this.service.getById(this._id).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this._detail = result.data;
 
-                    this.actionFormGroup.setValue({
-                        "id": this._detail.id,
-                        "code": this._detail.code,
-                        "name": this._detail.name,
-                    });
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+                this.actionFormGroup.setValue({
+                    "id": this._detail.id,
+                    "code": this._detail.code,
+                    "name": this._detail.name,
+                });
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     back() {
@@ -110,46 +105,36 @@ export class CreateComponent implements OnInit {
         data.name = data.name.trim().replace(/ +/g, ' ');
         if (data.id.toString() === '') {
             // Tạo mới
-            try {
-                const reqObjectData = {
-                    "code": data.code,
-                    "name": data.name,
-                }
-                this.service.create(reqObjectData).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("create-success"));
-
-                        this.routerService.navigate(['/category/shared/15'], {});
-                    } else {
-                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                    }
-                }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-            } catch (error) {
-                this.toast.error(error.statusText);
+            const reqObjectData = {
+                "code": data.code,
+                "name": data.name,
             }
+            this.service.create(reqObjectData).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.toast.success(this.translate.instant("create-success"));
+
+                    this.routerService.navigate(['/category/shared/15'], {});
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+            this.toast.error(error.message);
+        })
         } else {
             // Cập nhật
-            try {
-                this.service.update(data, data.id).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("update-success"));
+            this.service.update(data, data.id).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.toast.success(this.translate.instant("update-success"));
 
-                        this.routerService.navigate(['/category/shared/15'], {});
-                    } else {
-                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                    }
-                }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-            } catch (error) {
-                this.toast.error(error.statusText);
-            }
+                    this.routerService.navigate(['/category/shared/15'], {});
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+            this.toast.error(error.message);
+        })
         }
     }
 }

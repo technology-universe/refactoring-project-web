@@ -77,8 +77,7 @@ export class ReligionComponent implements OnInit {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         }, error => {
-            if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-            else this.toast.error(error.statusText);
+            this.toast.error(error.message);
         })
     }
 
@@ -91,12 +90,7 @@ export class ReligionComponent implements OnInit {
     }
 
     loadData(sortOrder: string, sortBy: string, searchKey: string) {
-        try {
-            this.getReligion(sortBy, sortOrder, searchKey);
-
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        this.getReligion(sortBy, sortOrder, searchKey);
     }
 
     changePage($event) {

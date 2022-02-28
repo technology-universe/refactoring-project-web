@@ -29,31 +29,27 @@ export class DetailComponent implements OnInit {
   }
 
   loadData() {
-    try {
-      this.service.getById(this.enterpriseId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.enterpriseDetail = result.data;
-          let economicSectors = this.enterpriseDetail['economicSectors']
-          if (economicSectors.length > 0) {
-            for (let i = 0; i < economicSectors.length; i++) {
-              if (i == economicSectors.length - 1) {
-                this.listEconomic = this.listEconomic + '- ' + economicSectors[i]['name']
-              }
-              else {
-                this.listEconomic = this.listEconomic + '- ' + economicSectors[i]['name'] + '\n'
-              }
+    this.service.getById(this.enterpriseId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.enterpriseDetail = result.data;
+        let economicSectors = this.enterpriseDetail['economicSectors']
+        if (economicSectors.length > 0) {
+          for (let i = 0; i < economicSectors.length; i++) {
+            if (i == economicSectors.length - 1) {
+              this.listEconomic = this.listEconomic + '- ' + economicSectors[i]['name']
+            }
+            else {
+              this.listEconomic = this.listEconomic + '- ' + economicSectors[i]['name'] + '\n'
             }
           }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   back() {

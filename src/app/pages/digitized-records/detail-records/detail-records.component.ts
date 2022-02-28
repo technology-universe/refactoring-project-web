@@ -101,52 +101,34 @@ export class DetailRecordsComponent implements OnInit {
 
   }
   loadField() {
-    try {
-      this.service.getLayerFields("PBOldDocFile", "").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.layerFields = result.data as LayerFieldsModel[];
-          const valueToRemove = ["objectId", "status", "id"];
-          for (let a = 0; a < valueToRemove.length; a++) {
-            this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
-          }
-          this.loadData()
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.service.getLayerFields("PBOldDocFile", "").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.layerFields = result.data as LayerFieldsModel[];
+        const valueToRemove = ["objectId", "status", "id"];
+        for (let a = 0; a < valueToRemove.length; a++) {
+          this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
         }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        this.loadData()
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   loadDataId() {
-    try {
-      this.service.getDataDetail(this.id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let data = result.data;
-
-          this.businessCode = data.businessCode;
-
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.service.getDataDetail(this.id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let data = result.data;
+        this.businessCode = data.businessCode;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   search($event) {
 
@@ -160,30 +142,22 @@ export class DetailRecordsComponent implements OnInit {
   }
 
   loadData() {
-    try {
-      this.service.getFile(this.page, this.sortBy, this.sort, this.searchKey, this.typeCode, this.businessCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let data = result.data as ListPagingModel;
-          this.changeUrl();
-          if (data.content) {
-            this.allDataTable = data.content as DataOld[];
-            this.getData();
-          }
-          this.totalDocs = data.totalElements;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.service.getFile(this.page, this.sortBy, this.sort, this.searchKey, this.typeCode, this.businessCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let data = result.data as ListPagingModel;
+        this.changeUrl();
+        if (data.content) {
+          this.allDataTable = data.content as DataOld[];
+          this.getData();
         }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        this.totalDocs = data.totalElements;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   getData() {

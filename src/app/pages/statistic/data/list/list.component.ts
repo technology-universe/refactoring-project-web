@@ -51,27 +51,19 @@ export class ListComponent implements OnInit {
   }
 
   loadData() {
-    try {
-      this.statistictService.getListStatistic().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allData = result.data;
-          this.showingData = result.data;
-          this.collectionSize = this.allData.length;
-          this.changePage();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-        
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.statistictService.getListStatistic().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.allData = result.data;
+        this.showingData = result.data;
+        this.collectionSize = this.allData.length;
+        this.changePage();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
 
@@ -79,28 +71,19 @@ export class ListComponent implements OnInit {
   submit($event) {
 
     if ($event.type === "delete") {
-      try {
-        this.statistictService.deleteStatistic($event.id).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.toast.success(this.translate.instant("statistic_delete_report_success"));
-            this.loadData();
-            this.dataStatisticIn = null;
-            this.deleteModal.close();
-          } else {
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
-          this.toast.error(this.translate.instant("globle_system_error"))
+      this.statistictService.deleteStatistic($event.id).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("statistic_delete_report_success"));
+          this.loadData();
+          this.dataStatisticIn = null;
+          this.deleteModal.close();
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
-        else this.toast.error(error.statusText);
-        
+      }, error => {
+        this.toast.error(error.message);
       })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
-
     }
   }
   deleteStatistic(stats: any) {
@@ -118,27 +101,19 @@ export class ListComponent implements OnInit {
   onSelect(stats: any) {
     this.selectedStatsId = stats.id;
     this.dataStatisticIn = null;
-    try {
-      this.statistictService.createReportCtrol(stats.data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.dataStatisticIn = {
-            dataStatistic: result.data,
-            dataAPI: stats.data
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.statistictService.createReportCtrol(stats.data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.dataStatisticIn = {
+          dataStatistic: result.data,
+          dataAPI: stats.data
         }
-      }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-        
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   changePage() {
     this.dataStatistic = this.showingData.map((statistic, i) => ({ id: i + 1, ...statistic }))

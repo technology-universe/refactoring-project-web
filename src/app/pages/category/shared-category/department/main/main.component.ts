@@ -59,34 +59,6 @@ export class MainComponent implements OnInit {
     isAdmin() {
         return this.userPermService.isAdmin()
     }
-    // checkPermission(objClass: ObjClassModel, type: PermissionType) {
-    //     if (!objClass.id) return false;
-    //     return this.userPermService.checkPermission(objClass, type)
-    // }
-
-    // getCurrentObjClass() {
-    //     try {
-    //         this.userPermService.getObjClassByCode(this.objClass, "").subscribe(rs => {
-    //             let result = rs as ApiReturnModel;
-    //             if (result.code == 0) {
-    //                 let data = result.data as ObjClassModel[];
-    //                 for (let oc of data) {
-    //                     if (oc.code.toLowerCase() === this.objClass.toLowerCase()) {
-    //                         this.currentObjClass = oc;
-    //                         break;
-    //                     }
-    //                 }
-    //                 if (!this.currentObjClass.code) this.toast.error(this.translate.instant("permission-user_perm_obj_class_fail"));
-    //             } else {
-    //                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-    //             }
-    //         }, error => {
-    //             this.toast.error(error.statusText);
-    //         })
-    //     } catch (error) {
-    //         this.toast.error(error.statusText);
-    //     }
-    // }
 
     // json => tree
     json2TreeNode(jsonNode: any): TreeNode {
@@ -109,39 +81,33 @@ export class MainComponent implements OnInit {
     loadTreeTable() {
         this.loading = true;
         this.listDepartment = []
-        try {
-            this.service.getListShow(this.service.userId, this.sortBy, this.sortOrder, this.searchKey).subscribe(async rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listDepartment = result.data;
-                    this.treeService.nodeArray = []
-                    this.treeService.treeNodes = []
-                    for (let i = 0; i < this.listDepartment.length; i++) {
-                        const departmentValue = this.listDepartment[i];
-                        let treeNode = this.json2TreeNode(departmentValue);
-                        let treeNodeItem = new TreeNodeItem(departmentValue.id, departmentValue.parentId, treeNode);
-                        this.treeService.nodeArray.push(treeNodeItem);
-                    }
-
-                    this.treeService.buildTree();
-                    // this.treeNodes = this.treeService.treeNodes;
-                    this.trees = this.treeService.treeNodes
-
-                    this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
-                    this.treeService.nodeArray = []
-
-                    //this.getCurrentObjClass();
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        this.service.getListShow(this.service.userId, this.sortBy, this.sortOrder, this.searchKey).subscribe(async rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.listDepartment = result.data;
+                this.treeService.nodeArray = []
+                this.treeService.treeNodes = []
+                for (let i = 0; i < this.listDepartment.length; i++) {
+                    const departmentValue = this.listDepartment[i];
+                    let treeNode = this.json2TreeNode(departmentValue);
+                    let treeNodeItem = new TreeNodeItem(departmentValue.id, departmentValue.parentId, treeNode);
+                    this.treeService.nodeArray.push(treeNodeItem);
                 }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
 
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+                this.treeService.buildTree();
+                // this.treeNodes = this.treeService.treeNodes;
+                this.trees = this.treeService.treeNodes
+
+                this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
+                this.treeService.nodeArray = []
+
+                //this.getCurrentObjClass();
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
         this.loading = false;
     }
 
@@ -178,23 +144,18 @@ export class MainComponent implements OnInit {
     }
 
     submit($event) {
-        try {
-            this.service.delete($event).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.toast.success(this.translate.instant("delete-success"));
+        this.service.delete($event).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.toast.success(this.translate.instant("delete-success"));
 
-                    this.loadTreeTable();
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+                this.loadTreeTable();
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
 
         this.deleteModal.close();
     }

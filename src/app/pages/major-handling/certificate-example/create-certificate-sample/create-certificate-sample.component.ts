@@ -44,44 +44,28 @@ export class CreateCertificateSampleComponent implements OnInit {
     this.getListLayer();
   }
   getListLayer() {
-    try {
-      this.certificateService.getListLayer("").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.layer = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-        
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.certificateService.getListLayer("").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.layer = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   getListAdmPrcedSector() {
-    try {
-      this.certificateService.getListAdmProcedSector().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.admProcedSector = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-        
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.certificateService.getListAdmProcedSector().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.admProcedSector = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   selectEconomic($event){
     this.selectionEconomic = $event.data.id;
@@ -90,24 +74,16 @@ export class CreateCertificateSampleComponent implements OnInit {
     }
   }
   getAdmstrProced(admstrProcedSectorId){
-    try {
-      this.certificateService.getAdmstrProced(admstrProcedSectorId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.admstrProced = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-        
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.certificateService.getAdmstrProced(admstrProcedSectorId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.admstrProced = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   onSelectlayer($event){
@@ -118,15 +94,6 @@ export class CreateCertificateSampleComponent implements OnInit {
     this.admstrProcedId = $event.data.id;
   }
   onSubmit(){
-    // let data={
-    //   File: this.fileUpload,
-    //   Code: this.code,
-    //   Name: this.name,
-    //   Decription: this.decription,
-    //   AdmstrProcedId: this.admstrProcedId,
-    //   ObjClassCode: this.objClassCode,
-    //   ObjClasSubCode: this.objClassSubCode,
-    // }
     const formData = new FormData();
     formData.append('File', this.fileUpload);
     formData.append('Code', this.code);
@@ -138,25 +105,17 @@ export class CreateCertificateSampleComponent implements OnInit {
     this.submitCreateCertificate(formData)
   }
   submitCreateCertificate(formData){
-    try {
-      this.certificateService.submitCreateCertificate(formData).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(result.message);
+    this.certificateService.submitCreateCertificate(formData).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(result.message);
 
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-        
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   back() {
     this.router.navigate(['major-handling/certificate-management'])

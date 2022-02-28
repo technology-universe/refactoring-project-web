@@ -111,30 +111,25 @@ export class CreateComponent implements OnInit {
     }
 
     loadData() {
-        try {
-            this.supportIndustrySvc.read(this.supportIndustryId).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.supportIndustryDetail = result.data;
+        this.supportIndustrySvc.read(this.supportIndustryId).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.supportIndustryDetail = result.data;
 
-                    this.actionFormGroup.setValue({
-                        "id": this.supportIndustryDetail.id,
-                        "code": this.supportIndustryDetail.code,
-                        "name": this.supportIndustryDetail.name,
-                        "parentText": this.supportIndustryDetail.parent == null ? "" : (this.supportIndustryDetail.parent.code + ": " + this.supportIndustryDetail.parent.name),
-                    });
-                    this.parentId = this.supportIndustryDetail.parent == null ? '' : this.supportIndustryDetail.parent.id
-                    this.economicNodeSelected = this.supportIndustryDetail.economicSector
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+                this.actionFormGroup.setValue({
+                    "id": this.supportIndustryDetail.id,
+                    "code": this.supportIndustryDetail.code,
+                    "name": this.supportIndustryDetail.name,
+                    "parentText": this.supportIndustryDetail.parent == null ? "" : (this.supportIndustryDetail.parent.code + ": " + this.supportIndustryDetail.parent.name),
+                });
+                this.parentId = this.supportIndustryDetail.parent == null ? '' : this.supportIndustryDetail.parent.id
+                this.economicNodeSelected = this.supportIndustryDetail.economicSector
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     back() {
@@ -147,61 +142,51 @@ export class CreateComponent implements OnInit {
 
         if (data.id.toString() === '') {
             // Tạo mới
-            try {
-                let reqObjectData = {
-                    "code": Basic.trimAndRemoveDoubleSpace(data.code),
-                    "name": Basic.trimAndRemoveDoubleSpace(data.name),
-                    "parent": {
-                        "id": this.parentId == '' ? null : this.parentId
-                    },
-                    "economicSector": {
-                        "id": this.economicNodeSelected ? this.economicNodeSelected.id : null
-                    }
+            let reqObjectData = {
+                "code": Basic.trimAndRemoveDoubleSpace(data.code),
+                "name": Basic.trimAndRemoveDoubleSpace(data.name),
+                "parent": {
+                    "id": this.parentId == '' ? null : this.parentId
+                },
+                "economicSector": {
+                    "id": this.economicNodeSelected ? this.economicNodeSelected.id : null
                 }
-                this.supportIndustrySvc.create(reqObjectData).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("create-success"));
-                        this.back();
-                    } else {
-                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                    }
-                }, error => {
-                    if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                    else this.toast.error(error.statusText);
-                })
-            } catch (error) {
-                this.toast.error(error.statusText);
             }
+            this.supportIndustrySvc.create(reqObjectData).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.toast.success(this.translate.instant("create-success"));
+                    this.back();
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.message);
+            })
         } else {
             // Cập nhật
-            try {
-                let reqObjectData = {
-                    "id": data.id,
-                    "code": Basic.trimAndRemoveDoubleSpace(data.code),
-                    "name": Basic.trimAndRemoveDoubleSpace(data.name),
-                    "parent": {
-                        "id": this.parentId == '' ? null : this.parentId
-                    },
-                    "economicSector": {
-                        "id": this.economicNodeSelected ? this.economicNodeSelected.id : null
-                    }
+            let reqObjectData = {
+                "id": data.id,
+                "code": Basic.trimAndRemoveDoubleSpace(data.code),
+                "name": Basic.trimAndRemoveDoubleSpace(data.name),
+                "parent": {
+                    "id": this.parentId == '' ? null : this.parentId
+                },
+                "economicSector": {
+                    "id": this.economicNodeSelected ? this.economicNodeSelected.id : null
                 }
-                this.supportIndustrySvc.update(reqObjectData).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("update-success"));
-                        this.back();
-                    } else {
-                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                    }
-                }, error => {
-                    if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                    else this.toast.error(error.statusText);
-                })
-            } catch (error) {
-                this.toast.error(error.statusText);
             }
+            this.supportIndustrySvc.update(reqObjectData).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.toast.success(this.translate.instant("update-success"));
+                    this.back();
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.message);
+            })
         }
     }
 
@@ -225,32 +210,27 @@ export class CreateComponent implements OnInit {
     async loadEconomicSectorTreeTable() {
         this.loadingEconomicSector = true;
         let listEconomicSector = []
-        try {
-            await this.economicSvc.get_list('code', 'asc', '').toPromise().then(async rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    listEconomicSector = result.data;
-                    this.treeService.nodeArray = []
-                    this.treeService.treeNodes = []
-                    for (let i = 0; i < listEconomicSector.length; i++) {
-                        const economic = listEconomicSector[i];
-                        let treeNode = this.json2TreeNode(economic);
-                        let treeNodeItem = new TreeNodeItem(economic.id, economic.parentId, treeNode);
-                        this.treeService.nodeArray.push(treeNodeItem);
-                    }
-                    this.treeService.buildTree();
-                    this.treeNodeEconomicSectors = this.treeService.treeNodes
-                    this.treeService.nodeArray = []
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        await this.economicSvc.get_list('code', 'asc', '').toPromise().then(async rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                listEconomicSector = result.data;
+                this.treeService.nodeArray = []
+                this.treeService.treeNodes = []
+                for (let i = 0; i < listEconomicSector.length; i++) {
+                    const economic = listEconomicSector[i];
+                    let treeNode = this.json2TreeNode(economic);
+                    let treeNodeItem = new TreeNodeItem(economic.id, economic.parentId, treeNode);
+                    this.treeService.nodeArray.push(treeNodeItem);
                 }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+                this.treeService.buildTree();
+                this.treeNodeEconomicSectors = this.treeService.treeNodes
+                this.treeService.nodeArray = []
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
         this.loadingEconomicSector = false;
     }
 
@@ -276,74 +256,68 @@ export class CreateComponent implements OnInit {
     async loadSupportIndustryTreeTable() {
         this.loadingSupportIndustry = true;
         let listSupportIndustry = []
-        try {
-            await this.supportIndustrySvc.getList('code', 'asc', '').toPromise().then(async rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    listSupportIndustry = result.data;
-                    listSupportIndustry = listSupportIndustry.filter(s => s.id != this.supportIndustryId)
-                    if (this.supportIndustryId) {
-                        this.supportIndustrySvc.getChildren(this.supportIndustryId, 'code', 'asc', '').subscribe(rs => {
-                            let result = rs as ApiReturnModel;
-                            if (result.code == 0) {
-                                let listChildren = result.data
-                                listChildren.forEach(child => {
-                                    listSupportIndustry = listSupportIndustry.filter(s => s.id != child.id)
-                                })
-                                this.treeService.nodeArray = []
-                                this.treeService.treeNodes = []
-                                for (let i = 0; i < listSupportIndustry.length; i++) {
-                                    const supportIndustry = listSupportIndustry[i];
-                                    let treeNode = this.json2TreeNode(supportIndustry);
-                                    let treeNodeItem
-                                    if (!supportIndustry.parent) {
-                                        treeNodeItem = new TreeNodeItem(supportIndustry.id, null, treeNode);
-                                    }
-                                    else {
-                                        treeNodeItem = new TreeNodeItem(supportIndustry.id, supportIndustry.parent.id, treeNode);
-                                    }
-                                    this.treeService.nodeArray.push(treeNodeItem);
+        await this.supportIndustrySvc.getList('code', 'asc', '').toPromise().then(async rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                listSupportIndustry = result.data;
+                listSupportIndustry = listSupportIndustry.filter(s => s.id != this.supportIndustryId)
+                if (this.supportIndustryId) {
+                    this.supportIndustrySvc.getChildren(this.supportIndustryId, 'code', 'asc', '').subscribe(rs => {
+                        let result = rs as ApiReturnModel;
+                        if (result.code == 0) {
+                            let listChildren = result.data
+                            listChildren.forEach(child => {
+                                listSupportIndustry = listSupportIndustry.filter(s => s.id != child.id)
+                            })
+                            this.treeService.nodeArray = []
+                            this.treeService.treeNodes = []
+                            for (let i = 0; i < listSupportIndustry.length; i++) {
+                                const supportIndustry = listSupportIndustry[i];
+                                let treeNode = this.json2TreeNode(supportIndustry);
+                                let treeNodeItem
+                                if (!supportIndustry.parent) {
+                                    treeNodeItem = new TreeNodeItem(supportIndustry.id, null, treeNode);
                                 }
-                                this.treeService.buildTree();
-                                this.treeNodeSupportIndustrys = this.treeService.treeNodes
-                                this.treeService.nodeArray = []
-                            } else {
-                                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                                else {
+                                    treeNodeItem = new TreeNodeItem(supportIndustry.id, supportIndustry.parent.id, treeNode);
+                                }
+                                this.treeService.nodeArray.push(treeNodeItem);
                             }
-                        }, error => {
-                            if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                            else this.toast.error(error.statusText);
-                        })
-                    }
-                    else {
-                        this.treeService.nodeArray = []
-                        this.treeService.treeNodes = []
-                        for (let i = 0; i < listSupportIndustry.length; i++) {
-                            const supportIndustry = listSupportIndustry[i];
-                            let treeNode = this.json2TreeNode(supportIndustry);
-                            let treeNodeItem
-                            if (!supportIndustry.parent) {
-                                treeNodeItem = new TreeNodeItem(supportIndustry.id, null, treeNode);
-                            }
-                            else {
-                                treeNodeItem = new TreeNodeItem(supportIndustry.id, supportIndustry.parent.id, treeNode);
-                            }
-                            this.treeService.nodeArray.push(treeNodeItem);
+                            this.treeService.buildTree();
+                            this.treeNodeSupportIndustrys = this.treeService.treeNodes
+                            this.treeService.nodeArray = []
+                        } else {
+                            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                         }
-                        this.treeService.buildTree();
-                        this.treeNodeSupportIndustrys = this.treeService.treeNodes
-                        this.treeService.nodeArray = []
-                    }
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                    }, error => {
+                        this.toast.error(error.message);
+                    })
                 }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+                else {
+                    this.treeService.nodeArray = []
+                    this.treeService.treeNodes = []
+                    for (let i = 0; i < listSupportIndustry.length; i++) {
+                        const supportIndustry = listSupportIndustry[i];
+                        let treeNode = this.json2TreeNode(supportIndustry);
+                        let treeNodeItem
+                        if (!supportIndustry.parent) {
+                            treeNodeItem = new TreeNodeItem(supportIndustry.id, null, treeNode);
+                        }
+                        else {
+                            treeNodeItem = new TreeNodeItem(supportIndustry.id, supportIndustry.parent.id, treeNode);
+                        }
+                        this.treeService.nodeArray.push(treeNodeItem);
+                    }
+                    this.treeService.buildTree();
+                    this.treeNodeSupportIndustrys = this.treeService.treeNodes
+                    this.treeService.nodeArray = []
+                }
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
         this.loadingSupportIndustry = false;
     }
 

@@ -75,85 +75,74 @@ export class CriteriaConfigComponent implements OnInit {
     }
 
     async loadGeneralCriterias() {
-        try {
-            this.isLoadingLeft = true;
-            this.treeService.nodeArray = []
-            this.treeService.treeNodes = []
-
-            await this.bpService.listCriterias(this.sortBy, this.sortOrder, "", this.admstrProcedSectorId, "").toPromise().then(data => {
-                let result = data as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listCriterias = result.data;
-                    // tiêu chi thẩm định
-                    let listAdmstrProcedCriterias = this.listAdmstrProcedCriterias
-                    for (let k = 0; k < listAdmstrProcedCriterias.length; k++) {
-                        this.listCriterias = this.listCriterias.filter(s => s.id != listAdmstrProcedCriterias[k].criteria.id)
-                    }
-
-                    for (let i = 0; i < this.listCriterias.length; ++i) {
-                        const value = this.listCriterias[i];
-                        let treeNode = this.json2TreeNode(value, value.id);
-                        if (!value.parent) {
-                            var treeNodeItem = new TreeNodeItem(value.id, '', treeNode);
-                        }
-                        else {
-                            var treeNodeItem = new TreeNodeItem(value.id, value.parent.id, treeNode);
-                        }
-                        this.treeService.nodeArray.push(treeNodeItem);
-                    }
-                    this.treeService.buildTree();
-                    this.treeCriterias = this.treeService.treeNodes;
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        this.isLoadingLeft = true;
+        this.treeService.nodeArray = []
+        this.treeService.treeNodes = []
+        await this.bpService.listCriterias(this.sortBy, this.sortOrder, "", this.admstrProcedSectorId, "").toPromise().then(data => {
+            let result = data as ApiReturnModel;
+            if (result.code == 0) {
+                this.listCriterias = result.data;
+                // tiêu chi thẩm định
+                let listAdmstrProcedCriterias = this.listAdmstrProcedCriterias
+                for (let k = 0; k < listAdmstrProcedCriterias.length; k++) {
+                    this.listCriterias = this.listCriterias.filter(s => s.id != listAdmstrProcedCriterias[k].criteria.id)
                 }
-                this.isLoadingLeft = false;
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
+
+                for (let i = 0; i < this.listCriterias.length; ++i) {
+                    const value = this.listCriterias[i];
+                    let treeNode = this.json2TreeNode(value, value.id);
+                    if (!value.parent) {
+                        var treeNodeItem = new TreeNodeItem(value.id, '', treeNode);
+                    }
+                    else {
+                        var treeNodeItem = new TreeNodeItem(value.id, value.parent.id, treeNode);
+                    }
+                    this.treeService.nodeArray.push(treeNodeItem);
+                }
+                this.treeService.buildTree();
+                this.treeCriterias = this.treeService.treeNodes;
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
             this.isLoadingLeft = false;
-        }
+        }, error => {
+            this.isLoadingLeft = false;
+            this.toast.error(error.message);
+        })
     }
 
     async loadAdmstrProcedCriterias() {
-        try {
-            this.isLoadingRight = true;
-            this.treeService.nodeArray = []
-            this.treeService.treeNodes = []
-            await this.bpService.listAdmstrProcedCriterias('criteriaName', this.sortOrder, "", this.admstrProcedId, "").toPromise().then(data => {
-                let result = data as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listAdmstrProcedCriterias = result.data;
-                    for (let i = 0; i < this.listAdmstrProcedCriterias.length; ++i) {
-                        const value = this.listAdmstrProcedCriterias[i].criteria;
-                        let treeNode = this.json2TreeNode(value, this.listAdmstrProcedCriterias[i].id);
-                        if (!value.parent) {
-                            var treeNodeItem = new TreeNodeItem(value.id, '', treeNode);
-                        }
-                        else {
-                            var treeNodeItem = new TreeNodeItem(value.id, value.parent.id, treeNode);
-                        }
-                        this.treeService.nodeArray.push(treeNodeItem);
+        this.isLoadingRight = true;
+        this.treeService.nodeArray = []
+        this.treeService.treeNodes = []
+        await this.bpService.listAdmstrProcedCriterias('criteriaName', this.sortOrder, "", this.admstrProcedId, "").toPromise().then(data => {
+            let result = data as ApiReturnModel;
+            if (result.code == 0) {
+                this.listAdmstrProcedCriterias = result.data;
+                for (let i = 0; i < this.listAdmstrProcedCriterias.length; ++i) {
+                    const value = this.listAdmstrProcedCriterias[i].criteria;
+                    let treeNode = this.json2TreeNode(value, this.listAdmstrProcedCriterias[i].id);
+                    if (!value.parent) {
+                        var treeNodeItem = new TreeNodeItem(value.id, '', treeNode);
                     }
-                    this.treeService.buildTree();
-                    this.isChoosingAll = false;
-                    this.treeAdmstrProcedCriteria = this.treeService.treeNodes;
-                } else {
-                    this.isChoosingAll = false;
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                    else {
+                        var treeNodeItem = new TreeNodeItem(value.id, value.parent.id, treeNode);
+                    }
+                    this.treeService.nodeArray.push(treeNodeItem);
                 }
-                this.isLoadingRight = false;
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.isChoosingAll = false;
-            this.toast.error(error.statusText);
+                this.treeService.buildTree();
+                this.isChoosingAll = false;
+                this.treeAdmstrProcedCriteria = this.treeService.treeNodes;
+            } else {
+                this.isChoosingAll = false;
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
             this.isLoadingRight = false;
-        }
+        }, error => {
+            this.isChoosingAll = false;
+            this.isLoadingRight = false;
+            this.toast.error(error.message);
+        })
     }
 
     json2TreeNode(jsonNode: any, id: string): TreeNode {
@@ -283,41 +272,31 @@ export class CriteriaConfigComponent implements OnInit {
     }
 
     async create(data: AdmstrProcedCriteriaModel) {
-        try {
-            await this.bpService.createAdmstrProcedCriteria(data).toPromise().then(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    //this.toast.success(this.translate.instant("busi-proc-criteria-create-success"));
-                } else if (result.code == 3) {
+        await this.bpService.createAdmstrProcedCriteria(data).toPromise().then(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                //this.toast.success(this.translate.instant("busi-proc-criteria-create-success"));
+            } else if (result.code == 3) {
 
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     async delete(id: string) {
-        try {
-            await this.bpService.deleteAdmstrProcedCriteria(id).toPromise().then(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
+        await this.bpService.deleteAdmstrProcedCriteria(id).toPromise().then(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
 
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     chooseNodeLeft(node) {

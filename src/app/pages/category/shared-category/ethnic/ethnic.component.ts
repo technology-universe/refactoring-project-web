@@ -77,17 +77,12 @@ export class EthnicComponent implements OnInit {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         }, error => {
-            if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-            else this.toast.error(error.statusText);
+            this.toast.error(error.message);
         })
     }
 
     loadData(sortOrder: string, sortBy: string, searchKey: string) {
-        try {
-            this.getEthnic(sortBy, sortOrder, searchKey);
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        this.getEthnic(sortBy, sortOrder, searchKey);
     }
 
     search($event) {

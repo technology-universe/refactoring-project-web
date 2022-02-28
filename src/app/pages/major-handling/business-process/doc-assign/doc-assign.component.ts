@@ -106,33 +106,23 @@ export class DocAssignComponent implements OnInit {
 
   loadData(page: number, searchKey: string, pageSize: number, currBaseStepCode: string) {
     this.isShowLoading = true;
-    try {
-      this.docAssignServie.listPagingAdmstrDocsByBaseStep(page, searchKey, pageSize, currBaseStepCode).subscribe(rs => {
-        this.isShowLoading = false;
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let data = result.data ;
-          this.changeUrl();
-          if (data.content) this._listDocs = data.content 
-          this.totalDocs = data.totalElements;
-
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      },
-        error => {
-          this.isShowLoading = false;
-
-          if (error.statusText && error.statusText == "Unknown Error") {
-            this.toast.error(this.translate.instant("globle_system_error"))
-          }
-          else this.toast.error(error.statusText);
-
-        })
-    } catch (error) {
+    this.docAssignServie.listPagingAdmstrDocsByBaseStep(page, searchKey, pageSize, currBaseStepCode).subscribe(rs => {
       this.isShowLoading = false;
-      this.toast.error(error.statusText);
-    }
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let data = result.data ;
+        this.changeUrl();
+        if (data.content) this._listDocs = data.content 
+        this.totalDocs = data.totalElements;
+
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    },
+      error => {
+        this.isShowLoading = false;
+        this.toast.error(error.message);
+      })
   }
 
   changePage($event) {
@@ -171,28 +161,20 @@ export class DocAssignComponent implements OnInit {
   }
 
   getListBaseStep() {
-    try {
-      this.bpService.listBaseSteps("").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          for (let step of result.data) {
-            if (step.code === this.baseStepCode) {
-              this.url = `&currProcStepId=${step.id}`;
-            }
+    this.bpService.listBaseSteps("").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        for (let step of result.data) {
+          if (step.code === this.baseStepCode) {
+            this.url = `&currProcStepId=${step.id}`;
           }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
 

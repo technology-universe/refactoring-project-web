@@ -75,7 +75,7 @@ export class TabsCountLicenseComponent implements OnInit {
         )
       });
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
 }

@@ -88,57 +88,41 @@ export class CreateDigitizedRecordComponent implements OnInit {
     return years;
   }
   getListDepartment() {
-    try {
-      this.service.getListDepartment().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let newArr = result.data;
-          let dataNull = {
-            name: "--- Chọn phòng ban ---",
-            code: ""
-          }
-          newArr.unshift(dataNull);
-          this.departmentList = newArr;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.service.getListDepartment().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let newArr = result.data;
+        let dataNull = {
+          name: "--- Chọn phòng ban ---",
+          code: ""
         }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        newArr.unshift(dataNull);
+        this.departmentList = newArr;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   getAdmstrProcedSector() {
-    try {
-      this.service.getAdmstrProcedSector().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let newArr = result.data;
-          let dataNull = {
-            name: "--- Lĩnh vực ---",
-            code: ""
-          }
-          newArr.unshift(dataNull);
-          this.admstrProcedSector = newArr;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.service.getAdmstrProcedSector().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let newArr = result.data;
+        let dataNull = {
+          name: "--- Lĩnh vực ---",
+          code: ""
         }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        newArr.unshift(dataNull);
+        this.admstrProcedSector = newArr;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   onChangeAdmstrProcedSector(e) {
@@ -206,26 +190,17 @@ export class CreateDigitizedRecordComponent implements OnInit {
   }
  
   createDigitized(data) {
-
-    try {
-      this.service.createOldFile(data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(result.message);
-          window.history.back();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.service.createOldFile(data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(result.message);
+        window.history.back();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   updateURL(e) {
     this.fileUrl = e;

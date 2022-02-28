@@ -75,23 +75,15 @@ export class CriteriaChildComponent implements OnInit {
   }
 
   getCriteriaChild() {
-    try {
-      this.documentService.getProcStepLinkByID("a", "b").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.documentService.getProcStepLinkByID("a", "b").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
 

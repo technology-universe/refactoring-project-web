@@ -85,10 +85,10 @@ export class SelectionHeaderZoningComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
 
@@ -169,7 +169,7 @@ export class SelectionHeaderZoningComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       });
     } else if (this.statisticType == 2) {
       this.mapService.getResultCurrentData(this.selectionPlanning.code, [layerObjClass]).subscribe(rs => {
@@ -190,7 +190,7 @@ export class SelectionHeaderZoningComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       });
     } else if (this.statisticType == 3) {
 
@@ -259,10 +259,10 @@ export class SelectionHeaderZoningComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       });
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
 

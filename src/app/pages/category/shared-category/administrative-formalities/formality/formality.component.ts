@@ -86,19 +86,12 @@ export class FormalityComponent implements OnInit {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         }, error => {
-            if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-            else this.toast.error(error.statusText);
+            this.toast.error(error.message);
         })
     }
 
     loadData(sortOrder: string, sortBy: string, searchKey: string) {
-        try {
-            // this.changeUrl();
-            this.getList(sortBy, sortOrder, searchKey);
-
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        this.getList(sortBy, sortOrder, searchKey);
     }
 
     changeUrl() {
@@ -329,20 +322,15 @@ export class FormalityComponent implements OnInit {
     }
 
     getAllAdmstrProced(sortBy: string, sortOrder: string, searchKey: string) {
-        try {
-            this.service.getAllAdmstrProced(sortBy, sortOrder, searchKey).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listAllAdmstrProceds = result.data;
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        this.service.getAllAdmstrProced(sortBy, sortOrder, searchKey).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.listAllAdmstrProceds = result.data;
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 }

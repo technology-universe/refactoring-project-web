@@ -129,33 +129,23 @@ export class TableBusinessProcessComponent implements OnInit {
   }
   loadData(page: number, searchKey: string, pageSize: number, currBaseStepCode: string) {
     this.isShowLoading = true;
-    try {
-      this.docAssignServie.listPagingAdmstrDocsByBaseStep(page, searchKey, pageSize, currBaseStepCode).subscribe(rs => {
-        this.isShowLoading = false;
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let data = result.data;
-          this.changeUrl();
-          if (data.content) this._listDocs = data.content
-          this.totalDocs = data.totalElements;
-          this.getStyle(this._listDocs);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      },
-        error => {
-          this.isShowLoading = false;
-
-          if (error.statusText && error.statusText == "Unknown Error") {
-            this.toast.error(this.translate.instant("globle_system_error"))
-          }
-          else this.toast.error(error.statusText);
-
-        })
-    } catch (error) {
+    this.docAssignServie.listPagingAdmstrDocsByBaseStep(page, searchKey, pageSize, currBaseStepCode).subscribe(rs => {
       this.isShowLoading = false;
-      this.toast.error(error.statusText);
-    }
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let data = result.data;
+        this.changeUrl();
+        if (data.content) this._listDocs = data.content
+        this.totalDocs = data.totalElements;
+        this.getStyle(this._listDocs);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    },
+      error => {
+        this.isShowLoading = false;
+        this.toast.error(error.message);
+      })
   }
   getStyle(data) {
     for (let item of data) {
@@ -230,34 +220,27 @@ export class TableBusinessProcessComponent implements OnInit {
 
   }
   saveAssign(data) {
-    try {
-      this.documentService.AssignDoc(data).subscribe(rs => {
-        this.isShowLoading = false;
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.selectDoc = [];
-          this.isShowButtonMulti = false;
+    this.documentService.AssignDoc(data).subscribe(rs => {
+      this.isShowLoading = false;
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.selectDoc = [];
+        this.isShowButtonMulti = false;
 
-          if (result.data.totalElements == 1) {
-            this.toast.success(result.data.data[0].message);
-          }
-          else this.toast.success(result.message);
-
-          this.ModalAssign.close();
-          this.unassigned();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        if (result.data.totalElements == 1) {
+          this.toast.success(result.data.data[0].message);
         }
-      },
-        error => {
-          if (error.statusText && error.statusText == "Unknown Error") {
-            this.toast.error(this.translate.instant("globle_system_error"))
-          }
-          else this.toast.error(error.statusText);
-        })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        else this.toast.success(result.message);
+
+        this.ModalAssign.close();
+        this.unassigned();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    },
+      error => {
+        this.toast.error(error.message);
+      })
   }
 
   checkBox(data: PbDocument) {

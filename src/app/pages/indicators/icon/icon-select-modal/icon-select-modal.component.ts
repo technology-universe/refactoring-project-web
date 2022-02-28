@@ -94,28 +94,23 @@ export class IconSelectModalComponent implements OnInit {
                 this.toast.error(result.message);
             }
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
 
 	async submit() {
 		this.report.iconId = this.iconId.value;
-
-		try {
-			this.reportService.update(this.report).subscribe(rs => {
-				let result = rs as ApiReturnModel;
-				if (result.code == 0) {
-					this.toast.success(this.translate.instant("update-success"));
-					this.close();
-				} else {
-					this.toast.error(result.message);
-				}
-			}, error => {
-				this.toast.error(error.statusText);
-			})
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
+		this.reportService.update(this.report).subscribe(rs => {
+			let result = rs as ApiReturnModel;
+			if (result.code == 0) {
+				this.toast.success(this.translate.instant("update-success"));
+				this.close();
+			} else {
+				this.toast.error(result.message);
+			}
+		}, error => {
+			this.toast.error(error.message);
+		})
 	}
 
 	onIconSelect(id: string) {

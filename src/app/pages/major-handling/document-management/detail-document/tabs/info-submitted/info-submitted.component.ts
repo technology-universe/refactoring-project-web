@@ -67,61 +67,45 @@ export class InfoSubmittedComponent implements OnInit {
     this.getAttachmentID(this.selectedDocumentId, this.page, this.pageSize, this.sort, this.sortBy, this.searchKey);
   }
   getApplicantID(id) {
-    try {
-      this.documentService.getApplicantByID(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.applicantDetail = result.data[0];
+    this.documentService.getApplicantByID(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.applicantDetail = result.data[0];
 
-          this.actionFormGroup.setValue({
-            "fullName": this.applicantDetail?.fullName ? this.applicantDetail?.fullName : "",
-            "idDocType": this.applicantDetail?.idDocType?.name ? this.applicantDetail?.idDocType?.name : "",
-            "idNumber": this.applicantDetail?.idDocNumber ? this.applicantDetail?.idDocNumber : "",
-            "placeIssue": this.applicantDetail?.idDocIssuedBy ? this.applicantDetail?.idDocIssuedBy : "",
-            "birthDate": this.applicantDetail?.birthday ? this.datePipe.transform(this.applicantDetail?.birthday) : "",
-            "permanentAddress": this.applicantDetail?.addressPermanent ? this.applicantDetail?.addressPermanent : "",
-            "phoneNumber": this.applicantDetail?.phoneNumberMobile ? this.applicantDetail?.phoneNumberMobile : "",
-            "landline": this.applicantDetail?.phoneNumberLandline ? this.applicantDetail?.phoneNumberLandline : "",
-            "issuedDate": this.applicantDetail?.idDocIssuedDate ? this.datePipe.transform(this.applicantDetail?.idDocIssuedDate) : "",
-            "submissionDate": this.applicantDetail?.submissionDate ? this.datePipe.transform(this.applicantDetail?.submissionDate) : "",
-          });
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        this.actionFormGroup.setValue({
+          "fullName": this.applicantDetail?.fullName ? this.applicantDetail?.fullName : "",
+          "idDocType": this.applicantDetail?.idDocType?.name ? this.applicantDetail?.idDocType?.name : "",
+          "idNumber": this.applicantDetail?.idDocNumber ? this.applicantDetail?.idDocNumber : "",
+          "placeIssue": this.applicantDetail?.idDocIssuedBy ? this.applicantDetail?.idDocIssuedBy : "",
+          "birthDate": this.applicantDetail?.birthday ? this.datePipe.transform(this.applicantDetail?.birthday) : "",
+          "permanentAddress": this.applicantDetail?.addressPermanent ? this.applicantDetail?.addressPermanent : "",
+          "phoneNumber": this.applicantDetail?.phoneNumberMobile ? this.applicantDetail?.phoneNumberMobile : "",
+          "landline": this.applicantDetail?.phoneNumberLandline ? this.applicantDetail?.phoneNumberLandline : "",
+          "issuedDate": this.applicantDetail?.idDocIssuedDate ? this.datePipe.transform(this.applicantDetail?.idDocIssuedDate) : "",
+          "submissionDate": this.applicantDetail?.submissionDate ? this.datePipe.transform(this.applicantDetail?.submissionDate) : "",
+        });
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   getAttachmentID(id, page, pageSize, sort, sortBy, searchKey) {
-    try {
-      this.documentService.getAttachmentByID(id, page, pageSize, sort, sortBy, searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let data = result.data as ListPagingModel;
-          if (data.content) { this._listAttachment = data.content as Attachment[]; }
-          this.totalAttachment = data.totalElements;
-        
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.documentService.getAttachmentByID(id, page, pageSize, sort, sortBy, searchKey).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let data = result.data as ListPagingModel;
+        if (data.content) { this._listAttachment = data.content as Attachment[]; }
+        this.totalAttachment = data.totalElements;
+      
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   async view(row) {
 

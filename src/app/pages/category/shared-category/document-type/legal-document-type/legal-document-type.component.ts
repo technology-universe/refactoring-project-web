@@ -64,24 +64,19 @@ export class LegalDocumentTypeComponent implements OnInit {
     }
 
     loadData() {
-        try {
-            this.legalDocumentTypeService.getAllLegalDocumentTypes(this.sortBy, this.sortOrder, this.searchKey).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.allLegalDocumentTypes = result.data;
-                    if (this.isSearch == false) {
-                        this.listLegalDocTypeSync = this.allLegalDocumentTypes
-                    }
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        this.legalDocumentTypeService.getAllLegalDocumentTypes(this.sortBy, this.sortOrder, this.searchKey).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.allLegalDocumentTypes = result.data;
+                if (this.isSearch == false) {
+                    this.listLegalDocTypeSync = this.allLegalDocumentTypes
                 }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     search($event: any) {

@@ -98,30 +98,25 @@ export class CreateComponent implements OnInit {
   }
 
   loadData() {
-    try {
-      this.service.getDetail(this._id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this._detail = result.data;
+    this.service.getDetail(this._id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this._detail = result.data;
 
-          this.actionFormGroup.setValue({
-            "id": this._detail.id,
-            "code": this._detail.code,
-            "name": this._detail.name,
-            "parentText": this._detail.parent == null ? "" : (this._detail.parent.code + ": " + this._detail.parent.name),
-          });
-          this.parentId = this._detail.parent == null ? '' : this._detail.parentId
+        this.actionFormGroup.setValue({
+          "id": this._detail.id,
+          "code": this._detail.code,
+          "name": this._detail.name,
+          "parentText": this._detail.parent == null ? "" : (this._detail.parent.code + ": " + this._detail.parent.name),
+        });
+        this.parentId = this._detail.parent == null ? '' : this._detail.parentId
 
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-                    if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                    else this.toast.error(error.statusText);
-                })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+                  this.toast.error(error.message);
+              })
   }
 
   back() {
@@ -138,47 +133,39 @@ export class CreateComponent implements OnInit {
     data.show = this.showValue
     if (data.id.toString() === '') {
       // Tạo mới
-      try {
-        const reqObjectData = {
-          "code": data.code,
-          "name": data.name,
-          "parentId": data.parentId,
-          "show": this.showValue
-        }
-
-        this.service.create(reqObjectData).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.toast.success(this.translate.instant("create-success"));
-
-            this.routerService.navigate(['/category/shared/7'], {});
-          } else {
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.statusText);
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
+      const reqObjectData = {
+        "code": data.code,
+        "name": data.name,
+        "parentId": data.parentId,
+        "show": this.showValue
       }
+
+      this.service.create(reqObjectData).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("create-success"));
+
+          this.routerService.navigate(['/category/shared/7'], {});
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.message);
+      })
     } else {
       // Cập nhật
-      try {
-        this.service.update(data).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.toast.success(this.translate.instant("update-success"));
+      this.service.update(data).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("update-success"));
 
-            this.routerService.navigate(['/category/shared/7'], {});
-          } else {
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.statusText);
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
+          this.routerService.navigate(['/category/shared/7'], {});
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.message);
+      })
     }
   }
 
@@ -203,36 +190,30 @@ export class CreateComponent implements OnInit {
   loadTreeTable() {
     this.loading = true;
     let listDepartment = []
-    try {
-      this.service.getListShow(this.service.userId, 'code', 'asc', '').subscribe(async rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          listDepartment = result.data;
-          listDepartment = listDepartment.filter(s => s.id != this._id)
-          this.treeService.nodeArray = []
-          this.treeService.treeNodes = []
-          for (let i = 0; i < listDepartment.length; i++) {
-            const departmentValue = listDepartment[i];
-            let treeNode = this.json2TreeNode(departmentValue);
-            let treeNodeItem = new TreeNodeItem(departmentValue.id, departmentValue.parentId, treeNode);
-            this.treeService.nodeArray.push(treeNodeItem);
-          }
-
-          this.treeService.buildTree();
-          this.treeNodes = this.treeService.treeNodes
-          this.treeService.nodeArray = []
-
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.service.getListShow(this.service.userId, 'code', 'asc', '').subscribe(async rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        listDepartment = result.data;
+        listDepartment = listDepartment.filter(s => s.id != this._id)
+        this.treeService.nodeArray = []
+        this.treeService.treeNodes = []
+        for (let i = 0; i < listDepartment.length; i++) {
+          const departmentValue = listDepartment[i];
+          let treeNode = this.json2TreeNode(departmentValue);
+          let treeNodeItem = new TreeNodeItem(departmentValue.id, departmentValue.parentId, treeNode);
+          this.treeService.nodeArray.push(treeNodeItem);
         }
-      }, error => {
-                    if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                    else this.toast.error(error.statusText);
-                })
 
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        this.treeService.buildTree();
+        this.treeNodes = this.treeService.treeNodes
+        this.treeService.nodeArray = []
+
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+                  this.toast.error(error.message);
+              })
     this.loading = false;
   }
 

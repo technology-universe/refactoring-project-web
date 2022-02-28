@@ -108,10 +108,10 @@ export class LpgDetailCreateComponent implements OnInit {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
-                this.toast.error(error.statusText);
+                this.toast.error(error.message);
             })
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
 
@@ -174,10 +174,10 @@ export class LpgDetailCreateComponent implements OnInit {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
-                    this.toast.error(error.statusText);
+                    this.toast.error(error.message);
                 })
             } catch (error) {
-                this.toast.error(error.statusText);
+                this.toast.error(error.message);
             }
         } else {
             // Cập nhật
@@ -192,10 +192,10 @@ export class LpgDetailCreateComponent implements OnInit {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
-                    this.toast.error(error.statusText);
+                    this.toast.error(error.message);
                 })
             } catch (error) {
-                this.toast.error(error.statusText);
+                this.toast.error(error.message);
             }
         }
     }
@@ -362,10 +362,10 @@ export class LpgDetailCreateComponent implements OnInit {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
-                this.toast.error(error.statusText);
+                this.toast.error(error.message);
             })
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
 
@@ -381,10 +381,10 @@ export class LpgDetailCreateComponent implements OnInit {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
-                    this.toast.error(error.statusText);
+                    this.toast.error(error.message);
                 })
             } catch (error) {
-                this.toast.error(error.statusText);
+                this.toast.error(error.message);
             }
         }
     }
@@ -401,10 +401,10 @@ export class LpgDetailCreateComponent implements OnInit {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
-                this.toast.error(error.statusText);
+                this.toast.error(error.message);
             })
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
 
@@ -433,10 +433,10 @@ export class LpgDetailCreateComponent implements OnInit {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
-                this.toast.error(error.statusText);
+                this.toast.error(error.message);
             })
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
 

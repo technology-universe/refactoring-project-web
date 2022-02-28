@@ -88,30 +88,22 @@ export class DigitizedRecordsComponent implements OnInit {
     this.loadData();
   }
   getListDepartment() {
-    try {
-      this.service.getListDepartment().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let newArr = result.data;
-          let dataNull = {
-            name: "--- Chọn phòng ban ---",
-            code: ""
-          }
-          newArr.unshift(dataNull);
-          this.department = newArr;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.service.getListDepartment().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let newArr = result.data;
+        let dataNull = {
+          name: "--- Chọn phòng ban ---",
+          code: ""
         }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        newArr.unshift(dataNull);
+        this.department = newArr;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   onChangeAdmsProcedSector(e){
     this.admsProcedSectorCode = e.target.value;
@@ -124,79 +116,55 @@ export class DigitizedRecordsComponent implements OnInit {
   }
 
   getAdmstrProcedSector() {
-    try {
-      this.service.getAdmstrProcedSector().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let newArr = result.data;
-          let dataNull = {
-            name: "--- Lĩnh vực ---",
-            code: ""
-          }
-          newArr.unshift(dataNull);
-          this.admstrProcedSector = newArr;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.service.getAdmstrProcedSector().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let newArr = result.data;
+        let dataNull = {
+          name: "--- Lĩnh vực ---",
+          code: ""
         }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        newArr.unshift(dataNull);
+        this.admstrProcedSector = newArr;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   loadData() {
-    try {
-      this.service.getData(this.page, this.sortBy, this.sort, this.searchKey, this.departmentID, this.typeCode,this.admsProcedSectorCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let data = result.data as ListPagingModel;
-          this.changeUrl();
-          if (data.content) {
-            this.listData = data.content as DataOld[];
-          }
-          this.totalDocs = data.totalElements;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.service.getData(this.page, this.sortBy, this.sort, this.searchKey, this.departmentID, this.typeCode,this.admsProcedSectorCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let data = result.data as ListPagingModel;
+        this.changeUrl();
+        if (data.content) {
+          this.listData = data.content as DataOld[];
         }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        this.totalDocs = data.totalElements;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   loadDataNotPag() {
     if (this.departmentID == '') return;
-    try {
-      this.service.getDataNotPag(this.departmentID).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let data = result.data;
-          this.checkData(data);
-          this.changeUrl();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.service.getDataNotPag(this.departmentID).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let data = result.data;
+        this.checkData(data);
+        this.changeUrl();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   checkData(data) {
@@ -256,26 +224,18 @@ export class DigitizedRecordsComponent implements OnInit {
     this.confirmModal.open(row.id)
   }
   deleteData(id) {
-    try {
-      this.service.delete(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(result.message);
-          this.confirmModal.close();
-          this.loadData();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.service.delete(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(result.message);
+        this.confirmModal.close();
+        this.loadData();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   create() {
     this.routerService.navigate(['/digitized-records/create'])

@@ -209,7 +209,7 @@ export class CreateComponent implements OnInit {
                 this.toast.error(result.message);
             }
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
 
@@ -222,7 +222,7 @@ export class CreateComponent implements OnInit {
                 this.toast.error(result.message);
             }
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
 
@@ -235,7 +235,7 @@ export class CreateComponent implements OnInit {
                 this.toast.error(result.message);
             }
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
 
@@ -254,53 +254,48 @@ export class CreateComponent implements OnInit {
                 this.toast.error(result.message);
             }
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
 
     loadData() {
         this.isLoading = true;
-        try {
-            this.planService.getDetail(this.planId).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.planDetail = result.data;
-                    this.type = this.planDetail.type;
+        this.planService.getDetail(this.planId).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.planDetail = result.data;
+                this.type = this.planDetail.type;
 
-                    this.actionFormGroup.setValue({
-                        "id": this.planDetail.id,
-                        "type": this.planDetail.type,
-                        "name": this.planDetail.name,
-                        "reportId": this.planDetail.reportId,
-                        "year": this.planDetail.year,
-                        "fromYear": this.planDetail.fromYear,
-                        "toYear": this.planDetail.toYear,
-                        "origin": this.planDetail.origin,
-                        
-                        "forecastUnitId": this.planDetail.forecast && this.planDetail.forecast.unit ? this.planDetail.forecast.unit.id : null,
-                        "q1": this.planDetail.forecast && this.planDetail.forecast.q1 ? this.planDetail.forecast.q1 : null,
-                        "q2": this.planDetail.forecast && this.planDetail.forecast.q2 ? this.planDetail.forecast.q2 : null,
-                        "q3": this.planDetail.forecast && this.planDetail.forecast.q3 ? this.planDetail.forecast.q3 : null,
-                        "q4": this.planDetail.forecast && this.planDetail.forecast.q4 ? this.planDetail.forecast.q4 : null,
+                this.actionFormGroup.setValue({
+                    "id": this.planDetail.id,
+                    "type": this.planDetail.type,
+                    "name": this.planDetail.name,
+                    "reportId": this.planDetail.reportId,
+                    "year": this.planDetail.year,
+                    "fromYear": this.planDetail.fromYear,
+                    "toYear": this.planDetail.toYear,
+                    "origin": this.planDetail.origin,
+                    
+                    "forecastUnitId": this.planDetail.forecast && this.planDetail.forecast.unit ? this.planDetail.forecast.unit.id : null,
+                    "q1": this.planDetail.forecast && this.planDetail.forecast.q1 ? this.planDetail.forecast.q1 : null,
+                    "q2": this.planDetail.forecast && this.planDetail.forecast.q2 ? this.planDetail.forecast.q2 : null,
+                    "q3": this.planDetail.forecast && this.planDetail.forecast.q3 ? this.planDetail.forecast.q3 : null,
+                    "q4": this.planDetail.forecast && this.planDetail.forecast.q4 ? this.planDetail.forecast.q4 : null,
 
-                        "growthRate": this.planDetail.growthRate ? this.planDetail.growthRate : null,
-                        "growthRateUnitId": this.planDetail.growthRateUnitId ? this.planDetail.growthRateUnitId : null
-                    });
+                    "growthRate": this.planDetail.growthRate ? this.planDetail.growthRate : null,
+                    "growthRateUnitId": this.planDetail.growthRateUnitId ? this.planDetail.growthRateUnitId : null
+                });
 
-                    if(this.planDetail.report.reportType == "1") this.showOrigin = true; else this.showOrigin = false;
-                    this.reportId.disable();
-                } else {
-                    this.toast.error(result.message);
-                }
-                this.isLoading = false;
-            }, error => {
-                this.toast.error(error.statusText);
-                this.isLoading = false;
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
+                if(this.planDetail.report.reportType == "1") this.showOrigin = true; else this.showOrigin = false;
+                this.reportId.disable();
+            } else {
+                this.toast.error(result.message);
+            }
             this.isLoading = false;
-        }
+        }, error => {
+            this.toast.error(error.message);
+            this.isLoading = false;
+        })
     }
 
     back() {
@@ -385,7 +380,7 @@ export class CreateComponent implements OnInit {
                 this.isLoading = false;
             } catch (error) {
                 this.isLoading = false;
-                this.toast.error(error.statusText);
+                this.toast.error(error.message);
             }
         } else {
             // Cập nhật
@@ -439,7 +434,7 @@ export class CreateComponent implements OnInit {
                 this.isLoading = false;
             } catch (error) {
                 this.isLoading = false;
-                this.toast.error(error.statusText);
+                this.toast.error(error.message);
             }
         }
     }
@@ -475,37 +470,31 @@ export class CreateComponent implements OnInit {
 
     loadNodes(showLoading: boolean) {
         if (!this.planId) return;
+        if(showLoading) { this.isLoading = true; }
+        this.targetService.search("", "asc", this.searchKey, "", this.planId).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.targets = result.data;
 
-        try {
-            if(showLoading) { this.isLoading = true; }
-            
-            this.targetService.search("", "asc", this.searchKey, "", this.planId).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.targets = result.data;
+                this.treeService = new TreeService();
+                this.treeService.expandAll = true;
+                this.targets.forEach(x => {
+                    let treeNode = this.json2TreeNode(x);
+                    let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
+                    this.treeService.nodeArray.push(treeNodeItem);
+                });
+                this.treeService.buildTree();
 
-                    this.treeService = new TreeService();
-                    this.treeService.expandAll = true;
-                    this.targets.forEach(x => {
-                        let treeNode = this.json2TreeNode(x);
-                        let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
-                        this.treeService.nodeArray.push(treeNodeItem);
-                    });
-                    this.treeService.buildTree();
+                this.treeNodes = this.treeService.treeNodes;
 
-                    this.treeNodes = this.treeService.treeNodes;
-
-                } else {
-                    this.toast.error(result.message);
-                }
-                if(showLoading) { this.isLoading = false; }
-            }, error => {
-                this.toast.error(error.statusText);
-                if(showLoading) { this.isLoading = false; }
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+            } else {
+                this.toast.error(result.message);
+            }
+            if(showLoading) { this.isLoading = false; }
+        }, error => {
+            this.toast.error(error.message);
+            if(showLoading) { this.isLoading = false; }
+        })
     }
     
     openForecastModal() {

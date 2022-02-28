@@ -65,36 +65,30 @@ export class HideComponent implements OnInit {
     loadTreeTable() {
         this.loading = true;
         this.ecoms = []
-        try {
-            this.economicSectorService.get_list('code', 'asc', '').subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.ecoms = result.data;
-                    this.treeService.nodeArray = []
-                    this.treeService.treeNodes = []
-                    for (let i = 0; i < this.ecoms.length; i++) {
-                        const ecomValue = this.ecoms[i];
-                        let treeNode = this.json2TreeNode(ecomValue);
-                        let treeNodeItem = new TreeNodeItem(ecomValue.id, ecomValue.parentId, treeNode);
-                        this.treeService.nodeArray.push(treeNodeItem);
-                    }
-
-                    this.treeService.buildTree();
-                    this.treeNodes = this.treeService.treeNodes;
-
-                    this.loadCheckbox()
-                    this.treeService.nodeArray = []
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        this.economicSectorService.get_list('code', 'asc', '').subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.ecoms = result.data;
+                this.treeService.nodeArray = []
+                this.treeService.treeNodes = []
+                for (let i = 0; i < this.ecoms.length; i++) {
+                    const ecomValue = this.ecoms[i];
+                    let treeNode = this.json2TreeNode(ecomValue);
+                    let treeNodeItem = new TreeNodeItem(ecomValue.id, ecomValue.parentId, treeNode);
+                    this.treeService.nodeArray.push(treeNodeItem);
                 }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
 
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+                this.treeService.buildTree();
+                this.treeNodes = this.treeService.treeNodes;
+
+                this.loadCheckbox()
+                this.treeService.nodeArray = []
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
         this.loading = false;
     }
 

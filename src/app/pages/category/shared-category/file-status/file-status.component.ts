@@ -79,17 +79,12 @@ export class FileStatusComponent implements OnInit {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         }, error => {
-            if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-            else this.toast.error(error.statusText);
+            this.toast.error(error.message);
         })
     }
 
     loadData(sortBy: string, sortOrder: string, searchKey: string) {
-        try {
-            this.getList(sortBy, sortOrder, searchKey);
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        this.getList(sortBy, sortOrder, searchKey);
     }
 
     search($event) {
