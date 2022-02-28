@@ -1,6 +1,7 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { FieldsService } from '@core/services/fields/fields.service';
 import { ApiReturnModel } from '@shared/models/global.model';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'selecbox-single-choice',
@@ -17,7 +18,7 @@ export class SelecboxSingleChoiceComponent implements OnInit {
 
   dropdownData: any = [];
 
-  constructor(private fieldsService: FieldsService) { }
+  constructor(private fieldsService: FieldsService, private toast: ToastrService) { }
 
   ngOnInit(): void {
     if (!this.title) this.title = "global_selectbox-title";

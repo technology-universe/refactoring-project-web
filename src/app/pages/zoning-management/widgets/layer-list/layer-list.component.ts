@@ -140,6 +140,16 @@ export class LayerListComponent implements OnInit {
     return this.selectedLayers;
   }
 
-  
+  getSelectedLayersStage() {
+    let listLayer = [];
+    this.listLayers.forEach(layer => {
+      for(let i = 0 ; i < this.selectedLayers.length ; i++) {
+        if (layer.id === this.selectedLayers[i]) {
+          listLayer.push(layer);
+        }
+      }
+    });
+    return listLayer;
+  } 
 
 }
