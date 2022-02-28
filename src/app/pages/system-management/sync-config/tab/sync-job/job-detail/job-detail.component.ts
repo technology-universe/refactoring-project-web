@@ -45,7 +45,7 @@ export class JobDetailComponent implements OnInit {
         this.toast.error(error.message);
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
 

@@ -67,25 +67,19 @@ export class AttachedFileTypeComponent implements OnInit {
     }
 
     loadData() {
-        try {
-            this.attachedFileTypeService.getList(this.sortBy, this.sortOrder, this.searchKey).subscribe(async rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listFiles = result.data;
-                    if (this.isSearch == false) {
-                        this.listFileSyncs = this.listFiles
-                    }
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        this.attachedFileTypeService.getList(this.sortBy, this.sortOrder, this.searchKey).subscribe(async rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.listFiles = result.data;
+                if (this.isSearch == false) {
+                    this.listFileSyncs = this.listFiles
                 }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     search($event) {
@@ -96,20 +90,15 @@ export class AttachedFileTypeComponent implements OnInit {
     }
 
     getAdmstrProceds() {
-        try {
-            this.admstrProcedSvc.getAdmstrProced("code", "asc", "").subscribe(rs => {
-                let result = rs as ApiReturnModel
-                if (result.code == 0) {
-                    this.listAdmstrProceds = result.data
-                }
-                else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            })
-        }
-        catch (error) {
-            this.toast.error(error.statusText);
-        }
+        this.admstrProcedSvc.getAdmstrProced("code", "asc", "").subscribe(rs => {
+            let result = rs as ApiReturnModel
+            if (result.code == 0) {
+                this.listAdmstrProceds = result.data
+            }
+            else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        })
     }
 
     async getListFromLgspWithAdmstrProcedCode(admstrProcedCode: string) {

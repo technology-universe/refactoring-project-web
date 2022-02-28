@@ -69,23 +69,18 @@ export class ProcedSectorSelectionComponent implements OnInit {
 
   loadData(searchKey: string){
     this.isShowLoading = true;
-    try {
-      this.bpService.listAdmstrProcedSectors(searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        this.isShowLoading = false;
-        if (result.code == 0) {
-          this.listProcedSectors = result.data as AdmstrProcedSectorModel[];
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.isShowLoading = false;
-        this.toast.error(error.message);
-      })
-    } catch (error) {
+    this.bpService.listAdmstrProcedSectors(searchKey).subscribe(rs => {
+      let result = rs as ApiReturnModel;
       this.isShowLoading = false;
-      this.toast.error(error.statusText);
-    }
+      if (result.code == 0) {
+        this.listProcedSectors = result.data as AdmstrProcedSectorModel[];
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.isShowLoading = false;
+      this.toast.error(error.message);
+    })
     this.changeUrl();
   }
 

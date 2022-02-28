@@ -74,27 +74,22 @@ export class CreateComponent implements OnInit {
     }
 
     loadData() {
-        try {
-            this.service.getDetail(this.prodEqptGasId).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.prodEqptGasDetail = result.data;
+        this.service.getDetail(this.prodEqptGasId).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.prodEqptGasDetail = result.data;
 
-                    this.actionFormGroup.setValue({
-                        "id": this.prodEqptGasDetail.id,
-                        "code": this.prodEqptGasDetail.code,
-                        "name": this.prodEqptGasDetail.name,
-                    });
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+                this.actionFormGroup.setValue({
+                    "id": this.prodEqptGasDetail.id,
+                    "code": this.prodEqptGasDetail.code,
+                    "name": this.prodEqptGasDetail.name,
+                });
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     back() {
@@ -109,43 +104,33 @@ export class CreateComponent implements OnInit {
 
         if (data.id.toString() === '') {
             // Tạo mới
-            try {
-                const reqObjectData = {
-                    "code": data.code,
-                    "name": data.name,
+            const reqObjectData = {
+                "code": data.code,
+                "name": data.name,
+            }
+            this.service.create(reqObjectData).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.toast.success(this.translate.instant("create-success"));
+                    this.back()
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
-                this.service.create(reqObjectData).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("create-success"));
-                        this.back()
-                    } else {
-                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                    }
-                }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-            } catch (error) {
-                this.toast.error(error.statusText);
-            }
+            }, error => {
+            this.toast.error(error.message);
+        })
         } else {
-            try {
-                this.service.update(data).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("update-success"));
-                        this.back()
-                    } else {
-                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                    }
-                }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-            } catch (error) {
-                this.toast.error(error.statusText);
-            }
+            this.service.update(data).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.toast.success(this.translate.instant("update-success"));
+                    this.back()
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+            this.toast.error(error.message);
+        })
         }
     }
 }

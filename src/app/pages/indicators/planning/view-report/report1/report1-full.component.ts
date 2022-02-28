@@ -66,54 +66,44 @@ export class Report1FullComponent implements OnInit {
 		this.loadData_times();
 	}
 	loadData_plan() {
-		try {
-			this.planService.getDetail(this.planId).subscribe(rs => {
-				let result = rs as ApiReturnModel;
-				if (result.code == 0) {
-					this.planDetail = result.data;
-				} else {
-					this.toast.error(result.message);
-				}
-			}, error => {
-				this.toast.error(error.statusText);
-			})
-
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
+		this.planService.getDetail(this.planId).subscribe(rs => {
+			let result = rs as ApiReturnModel;
+			if (result.code == 0) {
+				this.planDetail = result.data;
+			} else {
+				this.toast.error(result.message);
+			}
+		}, error => {
+			this.toast.error(error.message);
+		})
 	}
 	async loadData_times() {
-		try {
-			const resultTime = <ApiReturnModel>await this.timeService.getDetail(this.timeId).toPromise();
-			if (resultTime.code == 0) {
-				this.timeDetail = resultTime.data;
-				let t = new Date(this.timeDetail.startDate);
-				this.month = t.getMonth() + 1;
-				this.year = t.getFullYear();
-			} else { this.toast.error(resultTime.message); }
+		const resultTime = <ApiReturnModel>await this.timeService.getDetail(this.timeId).toPromise();
+		if (resultTime.code == 0) {
+			this.timeDetail = resultTime.data;
+			let t = new Date(this.timeDetail.startDate);
+			this.month = t.getMonth() + 1;
+			this.year = t.getFullYear();
+		} else { this.toast.error(resultTime.message); }
+		this.valueTargetService.getTimeList(this.planId).subscribe(rs => {
+			let result = rs as ApiReturnModel;
+			if (result.code == 0) {
 
-			this.valueTargetService.getTimeList(this.planId).subscribe(rs => {
-				let result = rs as ApiReturnModel;
-				if (result.code == 0) {
-
-					// Chỉ lấy số liệu chỉ tiêu đến thời điểm được chọn
-					for (let i = 0; i < result.data.length; ++i) {
-						if (result.data[i].order > this.timeDetail.order) {
-							continue;
-						}
-						this.times.push(result.data[i]);
+				// Chỉ lấy số liệu chỉ tiêu đến thời điểm được chọn
+				for (let i = 0; i < result.data.length; ++i) {
+					if (result.data[i].order > this.timeDetail.order) {
+						continue;
 					}
-
-					this.loadData_report();
-				} else {
-					this.toast.error(result.message);
+					this.times.push(result.data[i]);
 				}
-			}, error => {
-				this.toast.error(error.statusText);
-			})
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
+
+				this.loadData_report();
+			} else {
+				this.toast.error(result.message);
+			}
+		}, error => {
+			this.toast.error(error.message);
+		})
 	}
 	async loadData_report() {
 		try {
@@ -135,30 +125,24 @@ export class Report1FullComponent implements OnInit {
 				}
 			}
 		} catch (error) {
-			this.toast.error(error.statusText);
+			this.toast.error(error.message);
 		}
 	}
 
 	exportExcel() {
-		try {
-			this.valueTargetService.exportReport(this.planId, this.timeId).subscribe(rs => {
-				Basic.exportExcel(rs, "ValueTargetListTarget");
-			})
-
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
+		this.valueTargetService.exportReport(this.planId, this.timeId).subscribe(rs => {
+			Basic.exportExcel(rs, "ValueTargetListTarget");
+		}, error => {
+			this.toast.error(error.message);
+		})
 	}
 
 	exportExcelFull() {
-		try {
-			this.valueTargetService.exportReportFull(this.planId, this.timeId).subscribe(rs => {
-				Basic.exportExcel(rs, "ValueTargetListTarget");
-			})
-
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
+		this.valueTargetService.exportReportFull(this.planId, this.timeId).subscribe(rs => {
+			Basic.exportExcel(rs, "ValueTargetListTarget");
+		}, error => {
+			this.toast.error(error.message);
+		})
 	}
 
 	back() {

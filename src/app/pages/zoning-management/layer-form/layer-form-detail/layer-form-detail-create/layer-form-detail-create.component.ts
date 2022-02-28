@@ -140,10 +140,10 @@ export class LayerFormDetailCreateComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
 
@@ -227,16 +227,15 @@ export class LayerFormDetailCreateComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
 
   submit() {
     const reqObjectData: any = {};
-    // console.log({ form: this.form.value });
     for (const [key, value] of Object.entries(this.form.controls)) {
       if (key === 'IsActive') {
         reqObjectData[Basic.lowercaseFirstLetter(key)] = value.value ? "1" : "0";
@@ -321,10 +320,10 @@ export class LayerFormDetailCreateComponent implements OnInit {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
-          this.toast.error(error.statusText);
+          this.toast.error(error.message);
         })
       } catch (error) {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       }
     } else {
       // Cập nhật
@@ -339,10 +338,10 @@ export class LayerFormDetailCreateComponent implements OnInit {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
-          this.toast.error(error.statusText);
+          this.toast.error(error.message);
         })
       } catch (error) {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       }
     }
   }
@@ -373,7 +372,6 @@ export class LayerFormDetailCreateComponent implements OnInit {
     this.isCreatePage = data.isCreatePage === 1 ? true : false;
     this.objClass = data.layerCode;
     this.currentObjClass = data.currentObjClass;
-    console.log({ dataCreate: data });
   }
 
   close() {
@@ -401,10 +399,10 @@ export class LayerFormDetailCreateComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
 
@@ -420,10 +418,10 @@ export class LayerFormDetailCreateComponent implements OnInit {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
-          this.toast.error(error.statusText);
+          this.toast.error(error.message);
         })
       } catch (error) {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       }
     }
   }
@@ -506,7 +504,6 @@ export class LayerFormDetailCreateComponent implements OnInit {
     this.controls = this.getControls(this.dataForm);
     this.form = this.toFormGroup(this.form, this.controls);
     this.separateField();
-    // console.log({ controls: this.controls, form: this.form });
     if (this.isCreatePage) {
       this.setDefaultValue();
     } else {

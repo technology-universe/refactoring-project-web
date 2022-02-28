@@ -43,24 +43,17 @@ export class AppraisalComponent implements OnInit {
 
   }
   getListAppraisalResult() {
-    try {
-      this.documentService.getListAppraisalResult().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.resultAppraisal = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
+    this.documentService.getListAppraisalResult().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.resultAppraisal = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
 
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    })
   }
 
   onChangeResult(e) {

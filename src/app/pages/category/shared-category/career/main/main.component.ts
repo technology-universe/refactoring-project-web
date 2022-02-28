@@ -60,28 +60,23 @@ export class MainComponent implements OnInit {
     }
 
     getCurrentObjClass() {
-        try {
-            this.userPermService.getObjClassByCode(this.objClass, "").subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    let data = result.data as ObjClassModel[];
-                    for (let oc of data) {
-                        if (oc.code.toLowerCase() === this.objClass.toLowerCase()) {
-                            this.currentObjClass = oc;
-                            break;
-                        }
+        this.userPermService.getObjClassByCode(this.objClass, "").subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                let data = result.data as ObjClassModel[];
+                for (let oc of data) {
+                    if (oc.code.toLowerCase() === this.objClass.toLowerCase()) {
+                        this.currentObjClass = oc;
+                        break;
                     }
-                    if (!this.currentObjClass.code) this.toast.error(this.translate.instant("permission-user_perm_obj_class_fail"));
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+                if (!this.currentObjClass.code) this.toast.error(this.translate.instant("permission-user_perm_obj_class_fail"));
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     getCareer(sortBy: string, sortOrder: string, searchKey: string) {
@@ -98,11 +93,7 @@ export class MainComponent implements OnInit {
     }
 
     loadData(sortOrder: string, sortBy: string, searchKey: string) {
-        try {
-            this.getCareer(sortBy, sortOrder, searchKey);
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        this.getCareer(sortBy, sortOrder, searchKey);
     }
 
     search($event) {
@@ -132,23 +123,18 @@ export class MainComponent implements OnInit {
     }
 
     submit($event) {
-        try {
-            this.service.delete($event).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.toast.success(this.translate.instant("delete-success"));
+        this.service.delete($event).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.toast.success(this.translate.instant("delete-success"));
 
-                    this.loadData(this.sortOrder, this.sortBy, this.searchKey)
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+                this.loadData(this.sortOrder, this.sortBy, this.searchKey)
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
 
         this.deleteModal.close();
     }

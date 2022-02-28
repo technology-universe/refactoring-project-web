@@ -220,7 +220,7 @@ export class CreateComponent implements OnInit {
                 this.toast.error(result.message);
             }
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
 
@@ -233,7 +233,7 @@ export class CreateComponent implements OnInit {
                 this.toast.error(result.message);
             }
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
 
@@ -246,7 +246,7 @@ export class CreateComponent implements OnInit {
                 this.toast.error(result.message);
             }
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
 
@@ -265,7 +265,7 @@ export class CreateComponent implements OnInit {
                 this.toast.error(result.message);
             }
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
 
@@ -299,7 +299,7 @@ export class CreateComponent implements OnInit {
 
             this.isLoading = false;
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
             this.isLoading = false;
         }
     }
@@ -368,7 +368,7 @@ export class CreateComponent implements OnInit {
                 this.isLoading = false;
             } catch (error) {
                 this.isLoading = false;
-                this.toast.error(error.statusText);
+                this.toast.error(error.message);
             }
         } else {
             // Cập nhật
@@ -405,7 +405,7 @@ export class CreateComponent implements OnInit {
                 this.isLoading = false;
             } catch (error) {
                 this.isLoading = false;
-                this.toast.error(error.statusText);
+                this.toast.error(error.message);
             }
         }
     }
@@ -466,11 +466,11 @@ export class CreateComponent implements OnInit {
                 }
                 if(showLoading) { this.isLoading = false; }
             }, error => {
-                this.toast.error(error.statusText);
+                this.toast.error(error.message);
                 if(showLoading) { this.isLoading = false; }
             })
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
 
@@ -552,7 +552,7 @@ export class CreateComponent implements OnInit {
 
             this.loadNodes(true);
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
 
         this.deleteModal.close();
@@ -635,7 +635,7 @@ export class CreateComponent implements OnInit {
                 this.toast.error(result.message);
             }
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
 
         this.isLoading = false;
@@ -687,7 +687,7 @@ export class CreateComponent implements OnInit {
                 this.toast.success(this.translate.instant("delete-success"));
             }
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
 
         this.isLoading = false;

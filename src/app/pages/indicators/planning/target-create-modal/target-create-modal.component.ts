@@ -158,7 +158,7 @@ export class TargetCreateModalComponent implements OnInit {
 				this.toast.error(result.message);
 			}
 		} catch (error) {
-			this.toast.error(error.statusText);
+			this.toast.error(error.message);
 		}
 	}
 
@@ -171,7 +171,7 @@ export class TargetCreateModalComponent implements OnInit {
 				this.toast.error(result.message);
 			}
 		} catch (error) {
-			this.toast.error(error.statusText);
+			this.toast.error(error.message);
 		}
 	}
 
@@ -211,7 +211,7 @@ export class TargetCreateModalComponent implements OnInit {
 				this.toast.error(result.message);
 			}
 		} catch (error) {
-			this.toast.error(error.statusText);
+			this.toast.error(error.message);
 		}
 	}
 
@@ -320,34 +320,29 @@ export class TargetCreateModalComponent implements OnInit {
 							this.toast.error(result.message);
 						}
 					}, error => {
-						this.toast.error(error.statusText);
+						this.toast.error(error.message);
 					})
 				} else {
 					this.toast.error(result.message);
 				}
 			} catch (error) {
-				this.toast.error(error.statusText);
+				this.toast.error(error.message);
 			}
 		} else {
 			// Cập nhật
-			try {
-				data.planTargetId = null;
+			data.planTargetId = null;
+			this.targetService.update(data).subscribe(rs => {
+				let result = rs as ApiReturnModel;
+				if (result.code == 0) {
+					this.toast.success(this.translate.instant("update-success"));
 
-				this.targetService.update(data).subscribe(rs => {
-					let result = rs as ApiReturnModel;
-					if (result.code == 0) {
-						this.toast.success(this.translate.instant("update-success"));
-
-						this.close();
-					} else {
-						this.toast.error(result.message);
-					}
-				}, error => {
-					this.toast.error(error.statusText);
-				})
-			} catch (error) {
-				this.toast.error(error.statusText);
-			}
+					this.close();
+				} else {
+					this.toast.error(result.message);
+				}
+			}, error => {
+				this.toast.error(error.message);
+			})
 		}
 	}
 
@@ -368,39 +363,34 @@ export class TargetCreateModalComponent implements OnInit {
 	}
 
 	loadNodes() {
-		try {
-			this.targetService.search("", "", "", "", this.planId).subscribe(rs => {
-				let result = rs as ApiReturnModel;
-				if (result.code == 0) {
-					this.targets = result.data;
-					
-					// Loại bỏ chính Target khỏi danh sách Cha-Con
-					if(!this.isCreatePage) {
-						let exitsTarget = this.targets.find(x => x.id == this.targetDetail.id);
-						this.targets.splice(this.targets.indexOf(exitsTarget), 1);
-					}
-
-					this.treeService = new TreeService();
-					this.treeService.showOrphan = false;
-					this.treeService.expandAll = false;
-					this.targets.forEach(x => {
-						let treeNode = this.json2TreeNode(x);
-						let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
-						this.treeService.nodeArray.push(treeNodeItem);
-					});
-					this.treeService.buildTree();
-
-					this.treeNodes = this.treeService.treeNodes;
-				} else {
-					this.toast.error(result.message);
+		this.targetService.search("", "", "", "", this.planId).subscribe(rs => {
+			let result = rs as ApiReturnModel;
+			if (result.code == 0) {
+				this.targets = result.data;
+				
+				// Loại bỏ chính Target khỏi danh sách Cha-Con
+				if(!this.isCreatePage) {
+					let exitsTarget = this.targets.find(x => x.id == this.targetDetail.id);
+					this.targets.splice(this.targets.indexOf(exitsTarget), 1);
 				}
-			}, error => {
-				this.toast.error(error.statusText);
-			})
 
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
+				this.treeService = new TreeService();
+				this.treeService.showOrphan = false;
+				this.treeService.expandAll = false;
+				this.targets.forEach(x => {
+					let treeNode = this.json2TreeNode(x);
+					let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
+					this.treeService.nodeArray.push(treeNodeItem);
+				});
+				this.treeService.buildTree();
+
+				this.treeNodes = this.treeService.treeNodes;
+			} else {
+				this.toast.error(result.message);
+			}
+		}, error => {
+			this.toast.error(error.message);
+		})
 	}
 
 	// Dropdown ParentText

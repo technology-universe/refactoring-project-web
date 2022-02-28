@@ -94,10 +94,10 @@ export class SearchWidgetComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
 
@@ -117,17 +117,14 @@ export class SearchWidgetComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.selectedLayerFields = result.data as LayerFieldsModel[];
-          // console.log({selectedLayerFields: this.selectedLayerFields});
-          // if (this._currentRole === "LGSP") this.filterNotShowingAndSharingFields();
-          // else this.filterNotShowingFields();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
 
@@ -204,7 +201,7 @@ export class SearchWidgetComponent implements OnInit {
         Basic.exportExcel(rs, this.selectedLayer.code);
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
 
@@ -251,10 +248,10 @@ export class SearchWidgetComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
 
@@ -269,10 +266,10 @@ export class SearchWidgetComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
   //#endregion
@@ -389,27 +386,24 @@ export class SearchWidgetComponent implements OnInit {
 
     if (this.allResultIds.length > 0) {
       try {
-        // console.log({ allresult: this.allResultIds, searchLayer: this.searchLayer })
         this.mapService.getSearchSpatialData(this.allResultIds, this.searchLayer).subscribe(rs => {
           this.isSearching = false;
           let result = rs as ApiReturnModel;
-          // console.log({result: result});
           if (result.code == 0) {
             if (result.data.data) {
               for (let item of result.data.data) {
                 let obj = this.resultDataProcessing(item);
                 this.showingResults.push(obj);
               }
-              // console.log(this.showingResults);
             }
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
-          this.toast.error(error.statusText);
+          this.toast.error(error.message);
         })
       } catch (error) {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       }
     } else {
       this.isSearching = false;
@@ -430,13 +424,12 @@ export class SearchWidgetComponent implements OnInit {
           Basic.exportExcel(rs, searchLayer.code);
         });
       } catch (error) {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       }
     }
   }
   //#endregion
   resultDataProcessing(item) {
-    // console.log(item);
     let obj = {};
     for (let field of this.selectedLayerFields) {
       let code = Basic.lowercaseFirstLetter(field.code);

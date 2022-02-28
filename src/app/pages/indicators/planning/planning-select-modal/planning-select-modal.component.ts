@@ -53,30 +53,26 @@ export class PlanningSelectModalComponent implements OnInit {
   }
 
   loadYear() {
-    try {
-      this.yearService.getList().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.years = result.data;
+    this.yearService.getList().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.years = result.data;
 
-          let currentYearString: String = (new Date()).getFullYear().toString();
-          let currentYearModel = this.years.find(x => x.year == currentYearString);
-          if(currentYearModel) {
-            this.year = currentYearModel.year;
-          } else {
-            this.year = "0"
-          }
-          //this.loadData();
-
+        let currentYearString: String = (new Date()).getFullYear().toString();
+        let currentYearModel = this.years.find(x => x.year == currentYearString);
+        if(currentYearModel) {
+          this.year = currentYearModel.year;
         } else {
-          this.toast.error(result.message);
+          this.year = "0"
         }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        //this.loadData();
+
+      } else {
+        this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   loadData() {
@@ -88,51 +84,43 @@ export class PlanningSelectModalComponent implements OnInit {
   }
 
   loadAll_all() {
-    try {
-      this.service.search(this.sortBy, this.sortOrder, this.searchKey, "", "", "").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          // Loại bỏ Plan hiện tại ra khỏi danh sách chọn
-          let plans = result.data;
-          let exitsPlan = result.data.find(x => x.id == this.planId);
-          if(exitsPlan) {
-            plans.splice(plans.indexOf(exitsPlan), 1);
-          }
-
-          this.plans = plans;
-        } else {
-          this.toast.error(result.message);
+    this.service.search(this.sortBy, this.sortOrder, this.searchKey, "", "", "").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        // Loại bỏ Plan hiện tại ra khỏi danh sách chọn
+        let plans = result.data;
+        let exitsPlan = result.data.find(x => x.id == this.planId);
+        if(exitsPlan) {
+          plans.splice(plans.indexOf(exitsPlan), 1);
         }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+
+        this.plans = plans;
+      } else {
+        this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   loadData_byYear() {
-    try {
-      this.service.search(this.sortBy, this.sortOrder, this.searchKey, "", "", this.year).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          // Loại bỏ Plan hiện tại ra khỏi danh sách chọn
-          let plans = result.data;
-          let exitsPlan = result.data.find(x => x.id == this.planId);
-          if(exitsPlan) {
-            plans.splice(plans.indexOf(exitsPlan), 1);
-          }
-
-          this.plans = plans;
-        } else {
-          this.toast.error(result.message);
+    this.service.search(this.sortBy, this.sortOrder, this.searchKey, "", "", this.year).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        // Loại bỏ Plan hiện tại ra khỏi danh sách chọn
+        let plans = result.data;
+        let exitsPlan = result.data.find(x => x.id == this.planId);
+        if(exitsPlan) {
+          plans.splice(plans.indexOf(exitsPlan), 1);
         }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+
+        this.plans = plans;
+      } else {
+        this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   open() {

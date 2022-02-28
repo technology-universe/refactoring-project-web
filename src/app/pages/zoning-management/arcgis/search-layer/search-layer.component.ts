@@ -87,7 +87,6 @@ export class SearchLayerComponent implements OnInit, OnChanges {
   }
   public editData(id, idx) {
     // this.moveToPoint(idx - ((this.page - 1) * this.pageSize + 1))
-    // console.log(id)
     this.sendData.emit({
       "id": id,
       "layer": this.layerTabAttr.value
@@ -160,7 +159,6 @@ export class SearchLayerComponent implements OnInit, OnChanges {
       err =>{
         this.listResultSearchAttr = []
         this.loadSearch = true
-        console.log(err)
       })
   }
 }

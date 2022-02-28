@@ -149,44 +149,28 @@ export class SearchBoxDocumentComponent implements OnInit {
     return this.actionFormGroup.get('namePersonSubmit');
   }
   getListObjType() {
-    try {
-      this.documentService.getListObjType().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.actTypeCode = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-        
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.documentService.getListObjType().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.actTypeCode = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   getListFormOfSub() {
-    try {
-      this.documentService.getFormOfSubm().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-            this.formOfSubm =result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-        
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.documentService.getFormOfSubm().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+          this.formOfSubm =result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   clickLink() {
     let form = this.actionFormGroup.value;
@@ -213,54 +197,38 @@ export class SearchBoxDocumentComponent implements OnInit {
       }
     }
     form.deparmant = this.selectionDepartmant;
-    console.log(form)
     this.submitDataOut.emit(form);
   }
   getListDepartment() {
-    try {
-      this.documentService.getListDepartment().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let newArr = result.data;
-          let dataNull = {
-            name: "--- Chọn phòng ban ---",
-            code: ""
-          }
-          newArr.unshift(dataNull);
-          this.department = newArr;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.documentService.getListDepartment().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let newArr = result.data;
+        let dataNull = {
+          name: "--- Chọn phòng ban ---",
+          code: ""
         }
-      }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-        
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        newArr.unshift(dataNull);
+        this.department = newArr;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   loadListDistrict() {
-    try {
-      this.documentService.getListDistrict("").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.districtName = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-        
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.documentService.getListDistrict("").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.districtName = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+      
+    })
   }
   onChangeDistrict(event) {
     this.selectionDistrict = event.target.value;
@@ -270,46 +238,32 @@ export class SearchBoxDocumentComponent implements OnInit {
       this.selectionDistrict = null;
     }
     if (this.selectionDistrict != null && this.selectionDistrict != '') {
-      try {
-        this.documentService.getListWardOfDistrictCode(this.selectionDistrict).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.wardNames = result.data;
-          } else {
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error => {
-          if(error.statusText && error.statusText =="Unknown Error"){
-            this.toast.error(this.translate.instant("globle_system_error"))
-          }
-          else this.toast.error(error.statusText);
-          
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
-    }
-  }
-
-  getListAdmPrcedSector() {
-    try {
-      this.documentService.getListAdmProcedSector().subscribe(rs => {
+      this.documentService.getListWardOfDistrictCode(this.selectionDistrict).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.admProcedSector = result.data;
+          this.wardNames = result.data;
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
+        this.toast.error(error.message);
         
       })
-    } catch (error) {
-      this.toast.error(error.statusText);
     }
+  }
+
+  getListAdmPrcedSector() {
+    this.documentService.getListAdmProcedSector().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.admProcedSector = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+      
+    })
   }
   onChangeWard(event) {
     this.selectionWard = event.target.value;
@@ -331,23 +285,16 @@ export class SearchBoxDocumentComponent implements OnInit {
     }
   }
   getAdmstrProced(admstrProcedSectorId){
-    try {
-      this.documentService.getAdmstrProced(admstrProcedSectorId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.admstrProced = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-        
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.documentService.getAdmstrProced(admstrProcedSectorId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.admstrProced = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+      
+    })
   }
 }

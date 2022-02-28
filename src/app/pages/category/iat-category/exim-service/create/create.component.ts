@@ -102,29 +102,24 @@ export class CreateComponent implements OnInit {
     }
 
     loadData() {
-        try {
-            this.service.getDetail(this.eximServiceId).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.eximServiceDetail = result.data;
+        this.service.getDetail(this.eximServiceId).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.eximServiceDetail = result.data;
 
-                    this.actionFormGroup.setValue({
-                        "id": this.eximServiceDetail.id,
-                        "code": this.eximServiceDetail.code,
-                        "name": this.eximServiceDetail.name,
-                        "parentText": this.eximServiceDetail.parent == null ? "" : (this.eximServiceDetail.parent.code + ": " + this.eximServiceDetail.parent.name),
-                        "type": this.eximServiceDetail.type ? this.eximServiceDetail.type.code : ''
-                    });
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+                this.actionFormGroup.setValue({
+                    "id": this.eximServiceDetail.id,
+                    "code": this.eximServiceDetail.code,
+                    "name": this.eximServiceDetail.name,
+                    "parentText": this.eximServiceDetail.parent == null ? "" : (this.eximServiceDetail.parent.code + ": " + this.eximServiceDetail.parent.name),
+                    "type": this.eximServiceDetail.type ? this.eximServiceDetail.type.code : ''
+                });
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     back() {
@@ -137,63 +132,53 @@ export class CreateComponent implements OnInit {
 
         if (data.id.toString() === '') {
             // Tạo mới
-            try {
-                let reqObjectData = {
-                    "code": Basic.trimAndRemoveDoubleSpace(data.code),
-                    "name": Basic.trimAndRemoveDoubleSpace(data.name),
-                    "type": {
-                        code: data.type ? data.type : null
-                    },
-                    "parent": {
-                        id: this.parentId == '' ? null : this.parentId
-                    }
+            let reqObjectData = {
+                "code": Basic.trimAndRemoveDoubleSpace(data.code),
+                "name": Basic.trimAndRemoveDoubleSpace(data.name),
+                "type": {
+                    code: data.type ? data.type : null
+                },
+                "parent": {
+                    id: this.parentId == '' ? null : this.parentId
                 }
-
-                this.service.create(reqObjectData).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("create-success"));
-                        this.back()
-                    } else {
-                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                    }
-                }, error => {
-                    if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                    else this.toast.error(error.statusText);
-                })
-            } catch (error) {
-                this.toast.error(error.statusText);
             }
+
+            this.service.create(reqObjectData).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.toast.success(this.translate.instant("create-success"));
+                    this.back()
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.message);
+            })
         } else {
             // Cập nhật
-            try {
-                let reqObjectData = {
-                    "id": data.id,
-                    "code": Basic.trimAndRemoveDoubleSpace(data.code),
-                    "name": Basic.trimAndRemoveDoubleSpace(data.name),
-                    "type": {
-                        code: data.type ? data.type : null
-                    },
-                    "parent": {
-                        id: this.parentId == '' ? null : this.parentId
-                    }
+            let reqObjectData = {
+                "id": data.id,
+                "code": Basic.trimAndRemoveDoubleSpace(data.code),
+                "name": Basic.trimAndRemoveDoubleSpace(data.name),
+                "type": {
+                    code: data.type ? data.type : null
+                },
+                "parent": {
+                    id: this.parentId == '' ? null : this.parentId
                 }
-                this.service.update(reqObjectData).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("update-success"));
-
-                        this.back()
-                    } else {
-                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                    }
-                }, error => {
-                    if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                    else this.toast.error(error.statusText);
-                })
-            } catch (error) {
-                this.toast.error(error.statusText);
             }
+            this.service.update(reqObjectData).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.toast.success(this.translate.instant("update-success"));
+
+                    this.back()
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.message);
+            })
         }
     }
 
@@ -217,81 +202,75 @@ export class CreateComponent implements OnInit {
     loadTreeTable() {
         this.loading = true;
         let listEximSvc = []
-        try {
-            this.service.getListShow(this.service.userId, 'code', 'asc', '').subscribe(async rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    listEximSvc = result.data;
-                    listEximSvc = listEximSvc.filter(s => s.id != this.eximServiceId)
+        this.service.getListShow(this.service.userId, 'code', 'asc', '').subscribe(async rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                listEximSvc = result.data;
+                listEximSvc = listEximSvc.filter(s => s.id != this.eximServiceId)
 
-                    if (this.eximServiceId) {
-                        this.service.getChildren(this.eximServiceId, 'code', 'asc', '').subscribe(rs => {
-                            let result = rs as ApiReturnModel;
-                            if (result.code == 0) {
-                                let listChildren = result.data
+                if (this.eximServiceId) {
+                    this.service.getChildren(this.eximServiceId, 'code', 'asc', '').subscribe(rs => {
+                        let result = rs as ApiReturnModel;
+                        if (result.code == 0) {
+                            let listChildren = result.data
 
-                                listChildren.forEach(child => {
-                                    listEximSvc = listEximSvc.filter(s => s.code != child.code)
-                                })
+                            listChildren.forEach(child => {
+                                listEximSvc = listEximSvc.filter(s => s.code != child.code)
+                            })
 
-                                this.treeService.nodeArray = []
-                                this.treeService.treeNodes = []
-                                for (let i = 0; i < listEximSvc.length; i++) {
-                                    const item = listEximSvc[i];
-                                    let treeNode = this.json2TreeNode(item);
-                                    let treeNodeItem
-                                    if (!item.parent) {
-                                        treeNodeItem = new TreeNodeItem(item.id, null, treeNode);
-                                    }
-                                    else {
-                                        treeNodeItem = new TreeNodeItem(item.id, item.parent.id, treeNode);
-                                    }
-                                    this.treeService.nodeArray.push(treeNodeItem);
+                            this.treeService.nodeArray = []
+                            this.treeService.treeNodes = []
+                            for (let i = 0; i < listEximSvc.length; i++) {
+                                const item = listEximSvc[i];
+                                let treeNode = this.json2TreeNode(item);
+                                let treeNodeItem
+                                if (!item.parent) {
+                                    treeNodeItem = new TreeNodeItem(item.id, null, treeNode);
                                 }
+                                else {
+                                    treeNodeItem = new TreeNodeItem(item.id, item.parent.id, treeNode);
+                                }
+                                this.treeService.nodeArray.push(treeNodeItem);
+                            }
 
-                                this.treeService.buildTree();
-                                this.treeNodes = this.treeService.treeNodes
-                                this.treeService.nodeArray = []
-                            } else {
-                                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                            }
-                        }, error => {
-                            this.toast.error(error.statusText);
-                        })
-                    }
-                    else {
-                        this.treeService.nodeArray = []
-                        this.treeService.treeNodes = []
-                        for (let i = 0; i < listEximSvc.length; i++) {
-                            const item = listEximSvc[i];
-                            let treeNode = this.json2TreeNode(item);
-                            let treeNodeItem
-                            if (!item.parent) {
-                                treeNodeItem = new TreeNodeItem(item.id, null, treeNode);
-                            }
-                            else {
-                                treeNodeItem = new TreeNodeItem(item.id, item.parent.id, treeNode);
-                            }
-                            this.treeService.nodeArray.push(treeNodeItem);
+                            this.treeService.buildTree();
+                            this.treeNodes = this.treeService.treeNodes
+                            this.treeService.nodeArray = []
+                        } else {
+                            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                         }
-
-                        this.treeService.buildTree();
-                        this.treeNodes = this.treeService.treeNodes
-                        this.treeService.nodeArray = []
+                    }, error => {
+                        this.toast.error(error.message);
+                    })
+                }
+                else {
+                    this.treeService.nodeArray = []
+                    this.treeService.treeNodes = []
+                    for (let i = 0; i < listEximSvc.length; i++) {
+                        const item = listEximSvc[i];
+                        let treeNode = this.json2TreeNode(item);
+                        let treeNodeItem
+                        if (!item.parent) {
+                            treeNodeItem = new TreeNodeItem(item.id, null, treeNode);
+                        }
+                        else {
+                            treeNodeItem = new TreeNodeItem(item.id, item.parent.id, treeNode);
+                        }
+                        this.treeService.nodeArray.push(treeNodeItem);
                     }
 
-
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                    this.treeService.buildTree();
+                    this.treeNodes = this.treeService.treeNodes
+                    this.treeService.nodeArray = []
                 }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
 
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
         this.loading = false;
     }
 
@@ -322,20 +301,15 @@ export class CreateComponent implements OnInit {
     }
 
     getTypes() {
-        try {
-            this.service.objTypeByObjClass(this.objClass).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listTypes = result.data;
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        this.service.objTypeByObjClass(this.objClass).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.listTypes = result.data;
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 }

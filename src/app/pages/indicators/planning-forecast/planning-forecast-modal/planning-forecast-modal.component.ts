@@ -45,20 +45,16 @@ export class PlanningForecastModalComponent implements OnInit {
 	}
 
 	loadData() {
-		try {
-			this.service.search("" ,"", "", this.planId).subscribe(rs => {
-				let result = rs as ApiReturnModel;
-				if (result.code == 0) {
-					this.planForecastModels = result.data;
-				} else {
-					this.toast.error(result.message);
-				}
-			}, error => {
-				this.toast.error(error.statusText);
-			})
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
+		this.service.search("" ,"", "", this.planId).subscribe(rs => {
+			let result = rs as ApiReturnModel;
+			if (result.code == 0) {
+				this.planForecastModels = result.data;
+			} else {
+				this.toast.error(result.message);
+			}
+		}, error => {
+			this.toast.error(error.message);
+		})
 	}
 
 }

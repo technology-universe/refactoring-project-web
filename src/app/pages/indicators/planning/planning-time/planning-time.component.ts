@@ -70,8 +70,7 @@ export class PlanningTimeComponent implements OnInit {
 	}
 
 	loadData() {
-		try {
-			this.isLoading = true;
+		this.isLoading = true;
 			this.valueTargetService.getTimeList(this.planId).subscribe(rs => {
 				let result = rs as ApiReturnModel;
 				if (result.code == 0) {
@@ -82,7 +81,7 @@ export class PlanningTimeComponent implements OnInit {
 				this.isLoading = false;
 			}, error => {
 				this.isLoading = false;
-				this.toast.error(error.statusText);
+				this.toast.error(error.message);
 			})
 
 			this.planService.getDetail(this.planId).subscribe(rs => {
@@ -93,12 +92,8 @@ export class PlanningTimeComponent implements OnInit {
 					this.toast.error(result.message);
 				}
 			}, error => {
-				this.toast.error(error.statusText);
+				this.toast.error(error.message);
 			})
-
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
 	}
 
 	searchData(sortOrder: string, sortBy: string, searchKey: string) {
@@ -163,22 +158,17 @@ export class PlanningTimeComponent implements OnInit {
 	}
 
 	submit($event) {
-		try {
-			this.valueTargetService.deleteRange(this.planId, $event).subscribe(rs => {
-				let result = rs as ApiReturnModel;
-				if (result.code == 0) {
-					this.toast.success(this.translate.instant("delete-success"));
-					this.loadData();
-				} else {
-					this.toast.error(result.message);
-				}
-			}, error => {
-				this.toast.error(error.statusText);
-			});
-
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
+		this.valueTargetService.deleteRange(this.planId, $event).subscribe(rs => {
+			let result = rs as ApiReturnModel;
+			if (result.code == 0) {
+				this.toast.success(this.translate.instant("delete-success"));
+				this.loadData();
+			} else {
+				this.toast.error(result.message);
+			}
+		}, error => {
+			this.toast.error(error.message);
+		});
 
 		this.deleteModal.close();
 	}

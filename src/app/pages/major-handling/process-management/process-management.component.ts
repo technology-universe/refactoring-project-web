@@ -84,7 +84,7 @@ export class ProcessManagementComponent implements OnInit {
       })
     } catch (error) {
       this.isShowLoading = false;
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
 
@@ -131,7 +131,7 @@ export class ProcessManagementComponent implements OnInit {
         this.toast.error(error.message);
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
 }

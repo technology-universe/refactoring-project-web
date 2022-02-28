@@ -76,54 +76,42 @@ export class YearComponent implements OnInit {
 	}
 
 	loadYear() {
-		try {
-			this.yearService.getList().subscribe(rs => {
-				let result = rs as ApiReturnModel;
-				if (result.code == 0) {
-					this.years = result.data;
-				} else {
-					this.toast.error(result.message);
-				}
-			}, error => {
-				this.toast.error(error.statusText);
-			})
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
+		this.yearService.getList().subscribe(rs => {
+			let result = rs as ApiReturnModel;
+			if (result.code == 0) {
+				this.years = result.data;
+			} else {
+				this.toast.error(result.message);
+			}
+		}, error => {
+			this.toast.error(error.message);
+		})
 	}
 
 	loadOrigin() {
-		try {
-			this.originService.getList().subscribe(rs => {
-				let result = rs as ApiReturnModel;
-				if (result.code == 0) {
-					this.origins = result.data;
-				} else {
-					this.toast.error(result.message);
-				}
-			}, error => {
-				this.toast.error(error.statusText);
-			})
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
+		this.originService.getList().subscribe(rs => {
+			let result = rs as ApiReturnModel;
+			if (result.code == 0) {
+				this.origins = result.data;
+			} else {
+				this.toast.error(result.message);
+			}
+		}, error => {
+			this.toast.error(error.message);
+		})
 	}
 
 	loadTime() {
-		try {
-			this.timeService.getList().subscribe(rs => {
-				let result = rs as ApiReturnModel;
-				if (result.code == 0) {
-					this.timeModels = result.data;
-				} else {
-					this.toast.error(result.message);
-				}
-			}, error => {
-				this.toast.error(error.statusText);
-			})
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
+		this.timeService.getList().subscribe(rs => {
+			let result = rs as ApiReturnModel;
+			if (result.code == 0) {
+				this.timeModels = result.data;
+			} else {
+				this.toast.error(result.message);
+			}
+		}, error => {
+			this.toast.error(error.message);
+		})
 	}
 
 	closeYearModal() {
@@ -158,21 +146,17 @@ export class YearComponent implements OnInit {
 	}
 
 	submitYearDelete($event) {
-		try {
-			this.yearService.delete($event).subscribe(rs => {
-				let result = rs as ApiReturnModel;
-				if (result.code == 0) {
-					this.toast.success(this.translate.instant("delete-success"));
-					this.loadYear();
-				} else {
-					this.toast.error(result.message);
-				}
-			}, error => {
-				this.toast.error(error.statusText);
-			})
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
+		this.yearService.delete($event).subscribe(rs => {
+			let result = rs as ApiReturnModel;
+			if (result.code == 0) {
+				this.toast.success(this.translate.instant("delete-success"));
+				this.loadYear();
+			} else {
+				this.toast.error(result.message);
+			}
+		}, error => {
+			this.toast.error(error.message);
+		})
 
 		this.deleteYearModal.close();
 	}
@@ -209,114 +193,90 @@ export class YearComponent implements OnInit {
 	}
 
 	submitOriginDelete($event) {
-		try {
-			this.originService.delete($event).subscribe(rs => {
-				let result = rs as ApiReturnModel;
-				if (result.code == 0) {
-					this.toast.success(this.translate.instant("delete-success"));
-					this.loadOrigin();
-				} else {
-					this.toast.error(result.message);
-				}
-			}, error => {
-				this.toast.error(error.statusText);
-			})
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
+		this.originService.delete($event).subscribe(rs => {
+			let result = rs as ApiReturnModel;
+			if (result.code == 0) {
+				this.toast.success(this.translate.instant("delete-success"));
+				this.loadOrigin();
+			} else {
+				this.toast.error(result.message);
+			}
+		}, error => {
+			this.toast.error(error.message);
+		})
 
 		this.deleteOriginModal.close();
 	}
 
 	createTimeData() {
-		try {
-			let year: number = new Date().getFullYear();
+		let year: number = new Date().getFullYear();
+		this.timeService.createData(year).subscribe(rs => {
+			let result = rs as ApiReturnModel;
+			if (result.code == 0) {
+				this.toast.success(this.translate.instant("create-success"));
+				this.loadTime();
+			} else {
+				this.toast.error(result.message);
+			}
+		}, error => {
+			this.toast.error(error.message);
+		})
+	}
 
-			this.timeService.createData(year).subscribe(rs => {
+	showHideTime(id: string) {
+		let selectTimeModel = this.timeModels.find(x => x.id == id);
+		if(selectTimeModel) {
+			selectTimeModel.show = (selectTimeModel.show == "1" ? "0" : "1");
+
+			this.timeService.update(selectTimeModel).subscribe(rs => {
 				let result = rs as ApiReturnModel;
 				if (result.code == 0) {
-					this.toast.success(this.translate.instant("create-success"));
+					this.toast.success(this.translate.instant("update-success"));
 					this.loadTime();
 				} else {
 					this.toast.error(result.message);
 				}
 			}, error => {
-				this.toast.error(error.statusText);
+				this.toast.error(error.message);
 			})
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
-	}
-
-	showHideTime(id: string) {
-		try {
-			let selectTimeModel = this.timeModels.find(x => x.id == id);
-
-			if(selectTimeModel) {
-				selectTimeModel.show = (selectTimeModel.show == "1" ? "0" : "1");
-
-				this.timeService.update(selectTimeModel).subscribe(rs => {
-					let result = rs as ApiReturnModel;
-					if (result.code == 0) {
-						this.toast.success(this.translate.instant("update-success"));
-						this.loadTime();
-					} else {
-						this.toast.error(result.message);
-					}
-				}, error => {
-					this.toast.error(error.statusText);
-				})
-			}
-		} catch (error) {
-			this.toast.error(error.statusText);
 		}
 	}
 
 	showHideYear(id: string) {
-		try {
-			let selectYearModel = this.years.find(x => x.id == id);
+		let selectYearModel = this.years.find(x => x.id == id);
+		if(selectYearModel) {
+			selectYearModel.show = (selectYearModel.show == "1" ? "0" : "1");
 
-			if(selectYearModel) {
-				selectYearModel.show = (selectYearModel.show == "1" ? "0" : "1");
-
-				this.yearService.update(selectYearModel).subscribe(rs => {
-					let result = rs as ApiReturnModel;
-					if (result.code == 0) {
-						this.toast.success(this.translate.instant("update-success"));
-						this.loadYear();
-					} else {
-						this.toast.error(result.message);
-					}
-				}, error => {
-					this.toast.error(error.statusText);
-				})
-			}
-		} catch (error) {
-			this.toast.error(error.statusText);
+			this.yearService.update(selectYearModel).subscribe(rs => {
+				let result = rs as ApiReturnModel;
+				if (result.code == 0) {
+					this.toast.success(this.translate.instant("update-success"));
+					this.loadYear();
+				} else {
+					this.toast.error(result.message);
+				}
+			}, error => {
+				this.toast.error(error.message);
+			})
 		}
 	}
 
 	showHideOrigin(id: string) {
-		try {
-			let originModel = this.origins.find(x => x.id == id);
+		let originModel = this.origins.find(x => x.id == id);
+		if(originModel) {
+			originModel.show = (originModel.show == "1" ? "0" : "1");
 
-			if(originModel) {
-				originModel.show = (originModel.show == "1" ? "0" : "1");
-
-				this.originService.update(originModel).subscribe(rs => {
-					let result = rs as ApiReturnModel;
-					if (result.code == 0) {
-						this.toast.success(this.translate.instant("update-success"));
-						this.loadOrigin();
-					} else {
-						this.toast.error(result.message);
-					}
-				}, error => {
-					this.toast.error(error.statusText);
-				})
-			}
-		} catch (error) {
-			this.toast.error(error.statusText);
+			this.originService.update(originModel).subscribe(rs => {
+				let result = rs as ApiReturnModel;
+				if (result.code == 0) {
+					this.toast.success(this.translate.instant("update-success"));
+					this.loadOrigin();
+				} else {
+					this.toast.error(result.message);
+				}
+			}, error => {
+				this.toast.error(error.message);
+			})
 		}
 	}
 

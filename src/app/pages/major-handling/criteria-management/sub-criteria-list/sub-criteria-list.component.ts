@@ -57,22 +57,18 @@ export class SubCriteriaListComponent implements OnInit {
   }
 
   loadData(data: CriteriaEvent, searchKey: string){
-    try {
-      this.isShowLoading = true;
-      this.bpService.listCriterias(this.sortBy, this.sortOrder, searchKey, data.criteria.admstrProcedSector.id, data.criteria.id).subscribe(rs => {
-        this.isShowLoading = false;
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listCriteriaChildren = result.data as CriteriaModel[];
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.isShowLoading = true;
+    this.bpService.listCriterias(this.sortBy, this.sortOrder, searchKey, data.criteria.admstrProcedSector.id, data.criteria.id).subscribe(rs => {
+      this.isShowLoading = false;
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listCriteriaChildren = result.data as CriteriaModel[];
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   search($event){
@@ -107,22 +103,18 @@ export class SubCriteriaListComponent implements OnInit {
 
   delete($event){
     let id = $event;
-    try {
-      this.bpService.deleteCriteria(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("busi-proc-criteria-delete-success"));
-          this.deleteModal.close();
-          this.loadData(this.parentCriteria, this.searchKey)
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.bpService.deleteCriteria(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("busi-proc-criteria-delete-success"));
+        this.deleteModal.close();
+        this.loadData(this.parentCriteria, this.searchKey)
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   onActionCompleted(){

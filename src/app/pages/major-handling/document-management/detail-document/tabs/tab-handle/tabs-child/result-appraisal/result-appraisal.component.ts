@@ -127,7 +127,7 @@ export class ResultAppraisalComponent implements OnInit {
         this.toast.error(error.message);
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
   filterNotInputFields() {
@@ -232,7 +232,7 @@ export class ResultAppraisalComponent implements OnInit {
         this.toast.error(error.message);
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
 
@@ -344,14 +344,11 @@ export class ResultAppraisalComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
+        this.toast.error(error.message);
 
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
   dataProcessingForActionObj(data) {
@@ -622,7 +619,7 @@ export class ResultAppraisalComponent implements OnInit {
         this.toast.error(error.message);
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
   syncData() {

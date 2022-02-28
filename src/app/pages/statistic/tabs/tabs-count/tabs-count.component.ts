@@ -480,7 +480,7 @@ export class TabsCountComponent implements OnInit {
         )
       });
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
 
   }

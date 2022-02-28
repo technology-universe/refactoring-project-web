@@ -47,7 +47,7 @@ export class StageComponent implements OnInit {
                 this.toast.error(result.message);
             }
         }, error => {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         })
     }
 
@@ -83,10 +83,10 @@ export class StageComponent implements OnInit {
                     this.toast.error(result.message);
                 }
             }, error => {
-                this.toast.error(error.statusText);
+                this.toast.error(error.message);
             })
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
 
         this.deleteModal.close()

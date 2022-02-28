@@ -55,25 +55,17 @@ export class ModalAssignComponent implements OnInit {
     this.getUsername();
   }
   getAssignee() {
-    try {
-      this.documentService.getListAssignee(this.nextProcStepLinkId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listAssignee = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      },
-        error => {
-          if (error.statusText && error.statusText == "Unknown Error") {
-            this.toast.error(this.translate.instant("globle_system_error"))
-          }
-          else this.toast.error(error.statusText);
-
-        })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.documentService.getListAssignee(this.nextProcStepLinkId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listAssignee = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    },
+      error => {
+        this.toast.error(error.message);
+      })
   }
   onChangeAssignee(event) {
     this.assigneeId = event.id;
@@ -147,6 +139,5 @@ export class ModalAssignComponent implements OnInit {
       }
       this.assignDocs.push(assignDoc)
     }
-    console.log(this.assignDocs)
   }
 }

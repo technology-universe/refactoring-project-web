@@ -123,40 +123,32 @@ export class ModalLicenseComponent implements OnInit {
   }
 
   getFileToView() {
-    try {
-      this.certService.getCertificateFileToView(this.admstrProcedId, this.code).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.isLoading = true;
-          this.currentCertificate = result.data
-          if (this.currentCertificate.fileURL) this.srcUrl = this.certService.viewCertificates(this.currentCertificate.fileURL);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.certService.getCertificateFileToView(this.admstrProcedId, this.code).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.isLoading = true;
+        this.currentCertificate = result.data
+        if (this.currentCertificate.fileURL) this.srcUrl = this.certService.viewCertificates(this.currentCertificate.fileURL);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   // getListCerts() {
-  //   try {
-  //     this.certService.getListCertificates().subscribe(rs => {
-  //       let result = rs as ApiReturnModel;
-  //       if (result.code == 0) {
-  //         if (result.data[0]) this.currentCertificate = result.data[3];
-  //         if (this.currentCertificate.fileURL) this.srcUrl = this.certService.viewCertificates(this.currentCertificate.fileURL);
-  //       } else {
-  //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-  //       }
-  //     }, error => {
-  //       this.toast.error(error.message);
-  //     })
-  //   } catch (error) {
-  //     this.toast.error(error.statusText);
-  //   }
+  //   this.certService.getListCertificates().subscribe(rs => {
+  //     let result = rs as ApiReturnModel;
+  //     if (result.code == 0) {
+  //       if (result.data[0]) this.currentCertificate = result.data[3];
+  //       if (this.currentCertificate.fileURL) this.srcUrl = this.certService.viewCertificates(this.currentCertificate.fileURL);
+  //     } else {
+  //       if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  //     }
+  //   }, error => {
+  //     this.toast.error(error.message);
+  //   })
   // }
 
   download() {
@@ -173,20 +165,16 @@ export class ModalLicenseComponent implements OnInit {
     formData.append('objClasSubCode', this.ObjClasSubCode);
     formData.append('decription', "");
 
-    try {
-      this.documentService.upLoadLicense(formData).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
+    this.documentService.upLoadLicense(formData).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
 
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   contentLoaded() {

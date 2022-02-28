@@ -176,69 +176,64 @@ export class CreateComponent implements OnInit {
     }
 
     loadData() {
-        try {
-            this.service.read(this._id).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this._detail = result.data;                    
-                    let admstrProcedSectors = this._detail.admstrProcedSectors.length > 0 ? this._detail.admstrProcedSectors : null
-                    if (admstrProcedSectors != null) {
-                        admstrProcedSectors = this.removeDuplicated(admstrProcedSectors)
-                    }
-                    let kindMissions = this._detail.kindMissions.length > 0 ? this._detail.kindMissions : null
-                    if (kindMissions != null) {
-                        kindMissions = this.removeDuplicated(kindMissions)
-                    }
-                    let listJoin;
-                    if (admstrProcedSectors != null && kindMissions != null) {
-                        listJoin = [ ...admstrProcedSectors, ...kindMissions]
-                    }
-                    else if (admstrProcedSectors != null) {
-                        listJoin = admstrProcedSectors
-                    }
-                    else {
-                        listJoin = kindMissions
-                    }
-                    this._selectboxAdmstrProcedSector.currentValue = listJoin
-                    if (admstrProcedSectors) {
-                        for (let i = 0; i < admstrProcedSectors.length; i++) {
-                            this.loadAdmstrProced(admstrProcedSectors[i].id)
-                        }
-                    }
-                    this.actionFormGroup.setValue({
-                        "id": this._detail.id,
-                        "code": this._detail.code,
-                        "abstract": this._detail.abstract,
-                        "promulgateAgency": this._detail.promulgateAgency.code,
-                        "promulgateDate": this.formatDate(this._detail.promulgateDate),
-                        "legalDocType": this._detail.legalDocType.code,
-                        "effectDate": this._detail.effectDate ? this.formatDate(this._detail.effectDate) : null,
-                        "effect": this._detail.effect,
-                        "attachedFile": this._detail.attachedFile ? this._detail.attachedFile : "",
-                        "note": this._detail.note ? this._detail.note : "",
-                        "docFormType": this._detail.docFormType ? this._detail.docFormType.code : '',
-                        "replaceDoc": this._detail.replaceDoc ? this._detail.replaceDoc : null
-                    });
-                    // TTHC
-                    let admstrProcedDetail = this._detail.admstrProceds
-                    admstrProcedDetail = this.removeDuplicated(admstrProcedDetail)
-                    this._selectboxAdmstrProced.currentValue = admstrProcedDetail.length > 0 ? admstrProcedDetail : null
-                    // Phạm vi
-                    this.selectedDocumentScope = {
-                        id: this._detail.scope.id,
-                        data: this._detail.scope
-                    }
-                    this.titleDocumentScope = this._detail.scope.name
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        this.service.read(this._id).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this._detail = result.data;                    
+                let admstrProcedSectors = this._detail.admstrProcedSectors.length > 0 ? this._detail.admstrProcedSectors : null
+                if (admstrProcedSectors != null) {
+                    admstrProcedSectors = this.removeDuplicated(admstrProcedSectors)
                 }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+                let kindMissions = this._detail.kindMissions.length > 0 ? this._detail.kindMissions : null
+                if (kindMissions != null) {
+                    kindMissions = this.removeDuplicated(kindMissions)
+                }
+                let listJoin;
+                if (admstrProcedSectors != null && kindMissions != null) {
+                    listJoin = [ ...admstrProcedSectors, ...kindMissions]
+                }
+                else if (admstrProcedSectors != null) {
+                    listJoin = admstrProcedSectors
+                }
+                else {
+                    listJoin = kindMissions
+                }
+                this._selectboxAdmstrProcedSector.currentValue = listJoin
+                if (admstrProcedSectors) {
+                    for (let i = 0; i < admstrProcedSectors.length; i++) {
+                        this.loadAdmstrProced(admstrProcedSectors[i].id)
+                    }
+                }
+                this.actionFormGroup.setValue({
+                    "id": this._detail.id,
+                    "code": this._detail.code,
+                    "abstract": this._detail.abstract,
+                    "promulgateAgency": this._detail.promulgateAgency.code,
+                    "promulgateDate": this.formatDate(this._detail.promulgateDate),
+                    "legalDocType": this._detail.legalDocType.code,
+                    "effectDate": this._detail.effectDate ? this.formatDate(this._detail.effectDate) : null,
+                    "effect": this._detail.effect,
+                    "attachedFile": this._detail.attachedFile ? this._detail.attachedFile : "",
+                    "note": this._detail.note ? this._detail.note : "",
+                    "docFormType": this._detail.docFormType ? this._detail.docFormType.code : '',
+                    "replaceDoc": this._detail.replaceDoc ? this._detail.replaceDoc : null
+                });
+                // TTHC
+                let admstrProcedDetail = this._detail.admstrProceds
+                admstrProcedDetail = this.removeDuplicated(admstrProcedDetail)
+                this._selectboxAdmstrProced.currentValue = admstrProcedDetail.length > 0 ? admstrProcedDetail : null
+                // Phạm vi
+                this.selectedDocumentScope = {
+                    id: this._detail.scope.id,
+                    data: this._detail.scope
+                }
+                this.titleDocumentScope = this._detail.scope.name
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     back() {
@@ -269,223 +264,178 @@ export class CreateComponent implements OnInit {
         }
         if (data.id.toString() === '') {
             // Tạo mới
-            try {
-                let reqObjectData = {
-                    "code": Basic.trimAndRemoveDoubleSpace(data.code),
-                    "abstract": Basic.trimAndRemoveDoubleSpace(data.abstract),
-                    "promulgateAgency": {
-                        id: agency.id,
-                    },
-                    "promulgateDate": data.promulgateDate,
-                    "effectDate": data.effectDate ? data.effectDate : null,
-                    "scope": {
-                        code: this.selectedDocumentScope.data.code
-                    },
-                    "legalDocType": {
-                        id: legalDocType.id
-                    },
-                    "docFormType": {
-                        code: this.selectedDocFormType ? this.selectedDocFormType : null
-                    },
-                    "attachedFile": data.attachedFile ? Basic.trimAndRemoveDoubleSpace(data.attachedFile) : null,
-                    "effect": form.effect ? form.effect : null,
-                    "note": data.note ? Basic.trimAndRemoveDoubleSpace(data.note) : null,
-                    'admstrProceds': this.selectedAdmstrProced != [] ? this.selectedAdmstrProced : null,
-                    'admstrProcedSectors': admstrProcedSectorsValue != [] ? admstrProcedSectorsValue : null,
-                    'kindMissions': kindMissionValue != [] ? kindMissionValue : null,
-                    "replaceDoc": data.replaceDoc ? Basic.trimAndRemoveDoubleSpace(data.replaceDoc) : null
-                }
-                this.service.create(reqObjectData).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("create-success"));
-                        this.back();
-                    } else {
-                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                    }
-                }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-            } catch (error) {
-                this.toast.error(error.statusText);
+            let reqObjectData = {
+                "code": Basic.trimAndRemoveDoubleSpace(data.code),
+                "abstract": Basic.trimAndRemoveDoubleSpace(data.abstract),
+                "promulgateAgency": {
+                    id: agency.id,
+                },
+                "promulgateDate": data.promulgateDate,
+                "effectDate": data.effectDate ? data.effectDate : null,
+                "scope": {
+                    code: this.selectedDocumentScope.data.code
+                },
+                "legalDocType": {
+                    id: legalDocType.id
+                },
+                "docFormType": {
+                    code: this.selectedDocFormType ? this.selectedDocFormType : null
+                },
+                "attachedFile": data.attachedFile ? Basic.trimAndRemoveDoubleSpace(data.attachedFile) : null,
+                "effect": form.effect ? form.effect : null,
+                "note": data.note ? Basic.trimAndRemoveDoubleSpace(data.note) : null,
+                'admstrProceds': this.selectedAdmstrProced != [] ? this.selectedAdmstrProced : null,
+                'admstrProcedSectors': admstrProcedSectorsValue != [] ? admstrProcedSectorsValue : null,
+                'kindMissions': kindMissionValue != [] ? kindMissionValue : null,
+                "replaceDoc": data.replaceDoc ? Basic.trimAndRemoveDoubleSpace(data.replaceDoc) : null
             }
+            this.service.create(reqObjectData).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.toast.success(this.translate.instant("create-success"));
+                    this.back();
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+            this.toast.error(error.message);
+        })
         } else {
             // Cập nhật
-            try {
-                let reqObjectData = {
-                    "id": data.id,
-                    "code": data.code ? Basic.trimAndRemoveDoubleSpace(data.code) : null,
-                    "abstract": data.abstract ? Basic.trimAndRemoveDoubleSpace(data.abstract) : null,
-                    "promulgateAgency": {
-                        id: agency.id ? agency.id : null
-                    },
-                    "promulgateDate": data.promulgateDate ? data.promulgateDate : null,
-                    "effectDate": data.effectDate ? data.effectDate : null,
-                    "scope": {
-                        code: this.selectedDocumentScope ? this.selectedDocumentScope.data.code : null
-                    },
-                    "legalDocType": {
-                        id: legalDocType ? legalDocType.id : null
-                    },
-                    "docFormType": {
-                        code: this.selectedDocFormType ? this.selectedDocFormType : null
-                    },
-                    "attachedFile": data.attachedFile ? Basic.trimAndRemoveDoubleSpace(data.attachedFile) : null,
-                    "effect": form.effect ? form.effect : null,
-                    "note": data.note ? Basic.trimAndRemoveDoubleSpace(data.note) : null,
-                    'admstrProceds': this.selectedAdmstrProced != [] ? this.selectedAdmstrProced : null,
-                    'admstrProcedSectors': admstrProcedSectorsValue != [] ? admstrProcedSectorsValue : null,
-                    'kindMissions': kindMissionValue != [] ? kindMissionValue : null,
-                    "replaceDoc": data.replaceDoc ? Basic.trimAndRemoveDoubleSpace(data.replaceDoc) : null
-                }
-                this.service.update(reqObjectData).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("update-success"));
-                        this.back()
-                    } else {
-                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                    }
-                }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-            } catch (error) {
-                this.toast.error(error.statusText);
+            let reqObjectData = {
+                "id": data.id,
+                "code": data.code ? Basic.trimAndRemoveDoubleSpace(data.code) : null,
+                "abstract": data.abstract ? Basic.trimAndRemoveDoubleSpace(data.abstract) : null,
+                "promulgateAgency": {
+                    id: agency.id ? agency.id : null
+                },
+                "promulgateDate": data.promulgateDate ? data.promulgateDate : null,
+                "effectDate": data.effectDate ? data.effectDate : null,
+                "scope": {
+                    code: this.selectedDocumentScope ? this.selectedDocumentScope.data.code : null
+                },
+                "legalDocType": {
+                    id: legalDocType ? legalDocType.id : null
+                },
+                "docFormType": {
+                    code: this.selectedDocFormType ? this.selectedDocFormType : null
+                },
+                "attachedFile": data.attachedFile ? Basic.trimAndRemoveDoubleSpace(data.attachedFile) : null,
+                "effect": form.effect ? form.effect : null,
+                "note": data.note ? Basic.trimAndRemoveDoubleSpace(data.note) : null,
+                'admstrProceds': this.selectedAdmstrProced != [] ? this.selectedAdmstrProced : null,
+                'admstrProcedSectors': admstrProcedSectorsValue != [] ? admstrProcedSectorsValue : null,
+                'kindMissions': kindMissionValue != [] ? kindMissionValue : null,
+                "replaceDoc": data.replaceDoc ? Basic.trimAndRemoveDoubleSpace(data.replaceDoc) : null
             }
+            this.service.update(reqObjectData).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.toast.success(this.translate.instant("update-success"));
+                    this.back()
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.message);
+            })
         }
     }
 
     getLegalDocTypes() {
-        try {
-            this.legalDocTypeSvc.getAllLegalDocumentTypes("name", "asc", "").subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listLegalDocTypes = result.data;
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        this.legalDocTypeSvc.getAllLegalDocumentTypes("name", "asc", "").subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.listLegalDocTypes = result.data;
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     getAdmstrProcedSectors() {
-        try {
-            this.admstrProcedSectorSvc.getAdmstrProcedSector("name", "asc", "").subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listAdmstrProcedSector = result.data;
-                    this.getMissionList()
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        this.admstrProcedSectorSvc.getAdmstrProcedSector("name", "asc", "").subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.listAdmstrProcedSector = result.data;
+                this.getMissionList()
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
     
     getMissionList() {
-        try {
-            this.service.objType_list_by_objClass("KindMission").subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listMission = result.data;
-                    this.listJoinAdmstrProcedSector = [ ...this.listAdmstrProcedSector, ...this.listMission];
-                    // selectbox admstrProcedSector
-                    this._selectboxAdmstrProcedSector.dropdownData = this.listJoinAdmstrProcedSector
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        this.service.objType_list_by_objClass("KindMission").subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.listMission = result.data;
+                this.listJoinAdmstrProcedSector = [ ...this.listAdmstrProcedSector, ...this.listMission];
+                // selectbox admstrProcedSector
+                this._selectboxAdmstrProcedSector.dropdownData = this.listJoinAdmstrProcedSector
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     getPromugateAgencys() {
-        try {
-            this.promulgateAgencySvc.listPromulgateAgencys("name", "asc", "").subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listPromugateAgencys = result.data;
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        this.promulgateAgencySvc.listPromulgateAgencys("name", "asc", "").subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.listPromugateAgencys = result.data;
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     getDocumentScopeList() {
-        try {
-            this.service.objType_list_by_objClass("DocumentScope").subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listDocumentScope = result.data;
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        this.service.objType_list_by_objClass("DocumentScope").subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.listDocumentScope = result.data;
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     getDocumentFormTypeList() {
-        try {
-            this.service.objType_list_by_objClass(this.DOC_FORM_TYPE).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listDocFormTypes = result.data;
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        this.service.objType_list_by_objClass(this.DOC_FORM_TYPE).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.listDocFormTypes = result.data;
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     loadAdmstrProced(admstrProcedSector: string) {
-        try {
-            this.admstrProcedSvc.getAdmstrProcedByAdmstrProcedSector(admstrProcedSector, 'name', 'asc', '').subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listAdmstrProced = [ ...this.listAdmstrProced, ...result.data];
-                    this._selectboxAdmstrProced.dropdownData = this.listAdmstrProced
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        this.admstrProcedSvc.getAdmstrProcedByAdmstrProcedSector(admstrProcedSector, 'name', 'asc', '').subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.listAdmstrProced = [ ...this.listAdmstrProced, ...result.data];
+                this._selectboxAdmstrProced.dropdownData = this.listAdmstrProced
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     onSelectType(event) {
