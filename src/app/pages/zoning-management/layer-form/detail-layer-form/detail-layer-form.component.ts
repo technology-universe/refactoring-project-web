@@ -261,22 +261,6 @@ export class DetailLayerFormComponent implements OnInit {
 
     //#region planning detail form
     openPlanningDetail(type: string) {
-        // if (type == 'CHO_MOI') {
-        //     this._detailList.numOfdataDetail = this.dataDetail.numOfEtlMark;
-        // }
-        // else if (type == 'CHO_GIAITOA') {
-        //     this._detailList.numOfdataDetail = this.dataDetail.numOfDslMark;
-        // }
-        // else if (type == 'CHO_NANGCAP') {
-        //     this._detailList.numOfdataDetail = this.dataDetail.numOfUpgMark;
-        // }
-        // else if (type == 'CHO_RAKHOIQUYHOACH') {
-        //     this._detailList.numOfdataDetail = this.dataDetail.numOfMarkCanPln;
-        // }
-        // else { }
-        // this._detailList.marketCode = this.dataDetail.code;
-        // this._detailList.typeMarket = type;
-        // this._detailList.open(type, this.planningCode, this.layerCode);
         this.onAction.emit({
             action: 'LayerFormDetail',
             planningType: type,
