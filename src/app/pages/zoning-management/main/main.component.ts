@@ -1008,7 +1008,7 @@ export class MainComponent implements AfterViewInit {
           if (listPlanning.length > 0) {
             let expression = '';
             for (let planning of listPlanning) {
-              expression = expression + ",'" + planning.code + "'";
+              expression = expression + ",N'" + planning.code + "'";
             }
             expression = parentCode + " in (''" + expression + ")";
             this.toggleLayer(objSelectFeature, expression);

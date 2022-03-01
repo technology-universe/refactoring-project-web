@@ -363,7 +363,8 @@ export class LayerFormComponent implements OnInit {
 
     //#region detail list
     closeDetailList() {
-
+        this._create.loadData()
+        this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.layerCode);
     }
     //#endregion
 

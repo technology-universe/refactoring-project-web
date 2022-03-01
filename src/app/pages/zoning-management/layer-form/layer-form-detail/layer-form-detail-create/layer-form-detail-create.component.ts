@@ -10,8 +10,6 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ObjTypeModel } from '@app/pages/zoning-management/shared/models/market.model';
 import { MarketDetailService } from '@app/pages/zoning-management/shared/services/market-detail.service';
 import { AuthService } from '@core/services/auth/auth.service';
-// import { DistrictWardModel } from '@app/pages/zoning-management/shared/models/district-ward.model';
-// import { MapService } from '@app/pages/zoning-management/shared/services/map.service';
 import { ControlBase, ControlDescriptor } from '@app/pages/zoning-management/shared/utils/control-base';
 import * as moment from 'moment';
 import { LayerFieldsModel } from '@shared/models/layerlist.model';
