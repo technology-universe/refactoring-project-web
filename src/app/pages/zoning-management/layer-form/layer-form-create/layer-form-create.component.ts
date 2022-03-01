@@ -336,26 +336,6 @@ export class LayerFormCreateComponent implements OnInit {
 
   //#region market detail
   openPlanningDetail(type: string) {
-    // if (!this.isShowMarketDetail) {
-    //   if (type == 'CHO_MOI') {
-    //     this._marketDetailComponent.numOfMarketDetail = this.actionFormGroup.controls.numOfEtlMark.value
-    //   }
-    //   else if (type == 'CHO_GIAITOA') {
-    //     this._marketDetailComponent.numOfMarketDetail = this.actionFormGroup.controls.numOfDslMark.value
-    //   }
-    //   else if (type == 'CHO_NANGCAP') {
-    //     this._marketDetailComponent.numOfMarketDetail = this.actionFormGroup.controls.numOfUpgMark.value
-    //   }
-    //   else if (type == 'CHO_RAKHOIQUYHOACH') {
-    //     this._marketDetailComponent.numOfMarketDetail = this.actionFormGroup.controls.numOfMarkCanPln.value
-    //   }
-    //   this.planningCode = this.planningDetail.code;
-    //   this._marketDetailComponent.marketCode = this.planningCode;
-    //   this._marketDetailComponent.typeMarket = type;
-    //   this._marketDetailComponent.open();
-    //   this.isShowMarketDetail = !this.isShowMarketDetail;
-    // }
-    // else this._marketDetailComponent.close();
     this.planningType = type;
     this.onAction.emit({
       action: 'LayerFormDetail',
