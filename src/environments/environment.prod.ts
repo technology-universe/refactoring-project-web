@@ -1,5 +1,5 @@
-const hostname: string = "http://113.161.160.168:7444";//http://ct.binhduong.gov.vn
-const arcgisServerHost: string = "https://vnptbinhduong.vn:6444";
+const hostname: string = "http://ct.binhduong.gov.vn";
+const arcgisServerHost: string = "https://ct.binhduong.gov.vn:6443";
 export const environment = {
   production: true,
   SYSTEM_API_URL: hostname + '/doit-api-system/v1/',

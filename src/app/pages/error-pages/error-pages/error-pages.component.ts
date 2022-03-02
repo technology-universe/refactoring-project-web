@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { SystemRoutingEnum } from '@shared/enums/routing.enum';
 
 @Component({
   selector: 'app-error-pages',
@@ -14,7 +15,7 @@ export class ErrorPagesComponent implements OnInit {
   }
 
   back(){
-    this.route.navigate(['data-management/maps'], {queryParams: {}}).then(() => {
+    this.route.navigate([SystemRoutingEnum.HOME], {queryParams: {}}).then(() => {
       window.location.reload();
     });
   }

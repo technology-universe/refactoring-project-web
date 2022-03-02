@@ -26,7 +26,6 @@ export class NavbarComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.checkLang();
   }
 
   // toggle sidebar in small devices
@@ -57,34 +56,7 @@ export class NavbarComponent implements OnInit {
   // toggle right sidebar
   toggleRightSidebar() {
     document.querySelector('#right-sidebar').classList.toggle('open');
-  }
-
-  //change language
-  changeLanguage(){
-    let currentLang = document.getElementById("languageToggle") as HTMLAnchorElement;
-    if (currentLang.innerHTML.includes("england.png")){
-      currentLang.innerHTML = '<img src="../../../assets/images/flags/vietnam.png" alt="VI" width="29" height="17">';
-      this.translate.use("vi");
-      localStorage.setItem("webLang","vi");
-    } else {
-      currentLang.innerHTML = '<img src="../../../assets/images/flags/england.png" alt="EN" width="29" height="17">';
-      this.translate.use("en");
-      localStorage.setItem("webLang","en");
-    }
-  }
-
-  checkLang(){
-    let langCode = localStorage.getItem("webLang");
-    let currentLang = document.getElementById("languageToggle") as HTMLAnchorElement;
-    if (langCode === "vi"){
-      currentLang.innerHTML = '<img src="../../../assets/images/flags/vietnam.png" alt="VI" width="29" height="17">';
-      this.translate.use("vi");
-    } else {
-      currentLang.innerHTML = '<img src="../../../assets/images/flags/england.png" alt="EN" width="29" height="17">';
-      this.translate.use("en");
-      localStorage.setItem("webLang","en");
-    }
-  }
+  } 
 
   //logout
   submitLogout(){

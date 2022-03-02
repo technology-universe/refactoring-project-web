@@ -10,7 +10,7 @@ const routes: Routes = [
   { path: SystemRoutingEnum.AUTH, loadChildren: () => import('./pages/auth/auth.module').then(m => m.AuthModule) },  
   { path: SystemRoutingEnum.USER_PROFILE, canLoad:[EntGuard], loadChildren: () => import('./pages/user/user.module').then(m => m.UserModule) },
   { path: SystemRoutingEnum.ERROR, loadChildren: () => import('./pages/error-pages/error-pages.module').then(m => m.ErrorPagesModule) },
-  { path: SystemRoutingEnum.DATA_MANAGEMENT, redirectTo: 'data-management/maps', pathMatch: 'full' },
+  { path: SystemRoutingEnum.DATA_MANAGEMENT, redirectTo: `${SystemRoutingEnum.DATA_MANAGEMENT}/maps`, pathMatch: 'full' },
   { path: `${SystemRoutingEnum.DATA_MANAGEMENT}/maps`, canLoad:[AuthGuard], loadChildren: () => import('./pages/maps/data-management/data-management.module').then(m => m.DataManagementModule) },
   { path: `${SystemRoutingEnum.DATA_MANAGEMENT}/extended`, canLoad:[AuthGuard], loadChildren: () => import('./pages/maps/extended/extended.module').then(m => m.ExtendedModule) },
   { path: SystemRoutingEnum.ZONING_MANAGEMENT, canLoad:[AuthGuard], loadChildren: () => import('./pages/zoning-management/zoning-management.module').then(m => m.ZoningManagementModule) },
