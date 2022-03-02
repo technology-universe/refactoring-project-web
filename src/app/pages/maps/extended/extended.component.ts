@@ -9,6 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { Basic } from '@app/core/lib/basic';
+import { SystemRoutingEnum } from '@shared/enums/routing.enum';
 
 @Component({
   selector: 'app-extended',
@@ -53,6 +54,6 @@ export class ExtendedComponent implements OnInit {
   }
 
   viewDetail(layer: LayerListModel){
-    this.router.navigate(['data-management/extended/' + layer.code], {queryParams: {}});
+    this.router.navigate([`${SystemRoutingEnum.DATA_MANAGEMENT}/extended/` + layer.code], {queryParams: {}});
   }
 }
