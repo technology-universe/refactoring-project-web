@@ -23,21 +23,23 @@ export class ReportDetailComponent implements OnInit {
   _statisticData: any = null;
 
 
-
   @Input()
   get data(): any { return this._data; }
   set data(data: any) {
     if (data != null) {
-      this.statisticAPI = data.dataAPI;
+      this.statisticAPI =  data.dataAPI
       this._statisticAPI = data.dataAPI;
       this._statisticData = data.dataStatistic;
       this.titleStatictis = [];
       this.currentSelect = 0;
       this.statistic = data.dataStatistic.statistic;
       this.location = data.dataStatistic.structure.districts;
-      this.cri = data.dataStatistic.structure.criteria;
+      this.cri = data.dataStatistic?.structure?.criteria;
       this.times = data.dataStatistic.structure.times;
       this.objectClass = data.dataStatistic.structure.objClass.name;
+
+
+
       this.checkDisOrWard(this.location);
       this.generateTitle();
       if (this.cri != null && this.location != null && this.times != null || this.cri == null && this.location != null && this.times != null) {
@@ -45,7 +47,7 @@ export class ReportDetailComponent implements OnInit {
         this.genderStatisticTitle();
 
         this.selectItem(this.titleStatictis[this.currentSelect], this.currentSelect)
-      } 
+      }
       else {
         this.outData = {
           item: this.currentSelect,
@@ -74,7 +76,7 @@ export class ReportDetailComponent implements OnInit {
   genderStatisticTitle() {
     for (let i = 0; i < this.titleStatictis.length; i++) {
       let arr = this.titleStatictis[i].name.split('/');
-      this.titleStatictis[i].name=arr[0];
+      this.titleStatictis[i].name = arr[0];
     }
   }
   changeTab($event) {

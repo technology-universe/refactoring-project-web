@@ -47,7 +47,7 @@ export class MainCertificateExampleComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           
-            console.log(result.data)
+            // console.log(result.data)
             this.allDataTable = result.data;
             this.getData();
         } else {

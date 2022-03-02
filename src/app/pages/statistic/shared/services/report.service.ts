@@ -148,8 +148,8 @@ export class ReportService {
 
         return urlExample
     }
-    getDataTable(layer: string, subCode: string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
-        var url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_LAYER}${urlj}`
+    getDataTable(layer: string, subCode: string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string,criUrl:string) {
+        var url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_LAYER}${urlj}${criUrl}`
             .replace('{layer}', layer)
             .replace('{subCode}', subCode)
             .replace('{sortBy}', sortBy)

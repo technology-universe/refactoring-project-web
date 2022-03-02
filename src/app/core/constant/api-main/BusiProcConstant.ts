@@ -63,7 +63,6 @@ export const BusiProcConstant = {
     UPDATE_DOCUMENT: 'PBDocument/{id}',
     GET_INFO_BY_BUSINESSCODE: '{layer}/byCode/{code}',
     GET_LIST_EFORM: 'PBProcStepEForm',
-
     
 
     

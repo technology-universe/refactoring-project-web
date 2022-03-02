@@ -244,6 +244,10 @@ export class DocumentService {
     return this.http.get(url);
   }
   
+  getListProcStepEform(id){
+    const url = `${this.mainApiUrl}${BusiProcConstant.LIST_PROC_STEP_EFORM_DETAIL}`.replace('{procStepEFormId}',id)
+    return this.http.get(url);
+  }
   checkDataCallApiRecordPBDoc(data) {
     var url = "";
     if (data.deparmant != '' && data.deparmant != undefined) {

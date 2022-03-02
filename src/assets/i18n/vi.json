@@ -272,6 +272,7 @@
     "sidebar-menu-zoning-management-stage-create": "Tạo mới giai đoạn",
     "sidebar-menu-zoning-management-planning-results": "Kết quả thực hiện quy hoạch",
     "search-widget-selectbox_e-form":"--- Chọn mẫu E Form ---",
+    "e_form_response_input":"Vui lòng điền thông tin cần truyền vào file mẫu",
     "notification-center-title": "Trung tâm thông báo",
     "notification-center-have_read": "Đã đọc",
     "notification-center-have_not_read": "Chưa đọc",
@@ -1161,6 +1162,7 @@
     "statistic-district":"Quận/Huyện",
     "statistic-business-code":"Mã doanh nghiệp",
     "statistic-industry-cluster":"Cụm công nghiệp",
+    "statistic-criterion- filter":"Lọc theo tiêu chí",
     "search-widget-selectbox-title-industry-cluster":"--- Chọn cụm công nghiệp ---",
     
     "sidebar-menu-digitized-records":"Hồ sơ số hóa",

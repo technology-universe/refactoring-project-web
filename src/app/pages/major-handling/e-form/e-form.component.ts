@@ -67,7 +67,7 @@ export class EFormComponent implements OnInit {
         this.listData = data.content;
         this.totalData = data.totalElements;
         this.changeUrl();
-        console.log(this.listData)
+        // console.log(this.listData)
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
