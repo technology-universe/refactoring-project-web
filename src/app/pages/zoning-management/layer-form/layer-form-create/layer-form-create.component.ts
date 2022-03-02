@@ -243,6 +243,9 @@ export class LayerFormCreateComponent implements OnInit {
             // this.planningId = result.data.id;
             this.modeView = "edit";
             this.isDisabledButton = false;
+            this.isCreatePage = !this.isCreatePage
+            this.planningCode = result.data.code
+            this.planningId = result.data.id
             // this.open();            
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -306,7 +309,6 @@ export class LayerFormCreateComponent implements OnInit {
         IsActive: 1
       });
     }
-
   }
 
   close() {
@@ -355,26 +357,22 @@ export class LayerFormCreateComponent implements OnInit {
   //#region stage, file, target
   async getStage() {
     this.liststageCodes = [];
-    try {
-      await this.stageService.getList('fromDate', 'desc', '').subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.liststageCodes = result.data;
-          for (let i = 0; i < this.controls.length; i++) {
-            if (this.controls[i].code === "StageCode") {
-              this.controls[i].options = this.liststageCodes;
-            }
+    await this.stageService.getList('fromDate', 'desc', '').subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.liststageCodes = result.data;
+        for (let i = 0; i < this.controls.length; i++) {
+          if (this.controls[i].code === "StageCode") {
+            this.controls[i].options = this.liststageCodes;
           }
         }
-        else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
+      }
+      else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
       this.toast.error(error.message);
-    }
+    })
   }
 
   submitUploadFile($event) {
@@ -394,7 +392,6 @@ export class LayerFormCreateComponent implements OnInit {
       this.toast.error(this.translate.instant('file-download-invalid'))
     }
     else {
-      // window.location.href = this.actionFormGroup.controls.attachedFile.value
       window.open(this.form.controls["AttachedFile"].value)
     }
   }
@@ -447,12 +444,6 @@ export class LayerFormCreateComponent implements OnInit {
     let defautlActive = false;
     if (this.isCreatePage) defautlActive = true;
     else defautlActive = false;
-    // this.actionFormGroup = new FormGroup({
-    //   id: new FormControl(''),
-    //   code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
-    //   stageCode: new FormControl('', [Validators.required]),
-    //   isActive: new FormControl(defautlActive),
-    // });
     formGroup = formGroup || new FormGroup({});
     controls.forEach(control => {
       let formControl: any;
@@ -584,7 +575,5 @@ export class LayerFormCreateComponent implements OnInit {
     //   this.loadDuLieuCombobox(item.related[index].ten_thamso, control.value);
     // }
   }
-
-
   //#endregion dynamic form
 }
