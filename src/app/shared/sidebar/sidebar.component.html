@@ -11,7 +11,7 @@
                 <a class="nav-link cursor-pointer pt-2 pb-2" >
                     <div class="nav-profile-image pl-2" ngbDropdownToggle>
                         <img *ngIf="checkImg()" src="{{avatarUrl}}" alt="profile">
-                        <span *ngIf="!checkImg()" style="height: 44px; width: 44px;" class="avatar-title bg-primary">{{userFirstname.charAt(0)}}{{userLastname.charAt(0)}}</span>
+                        <span *ngIf="!checkImg()" style="height: 44px; width: 44px;" class="avatar-title bg-primary">{{userLastname.charAt(0)}}{{userFirstname.charAt(0)}}</span>
                         <span *ngIf="totalNotifications && totalNotifications > 0" title="{{totalNotifications}}{{'notification-center-new_footer' | translate}}" class="badge notify-badge header-badge rounded-pill ml-2">{{formatNumberOfNotification(totalNotifications)}}</span>
                     </div>
                     <form class="app-search nav-profile-text">
