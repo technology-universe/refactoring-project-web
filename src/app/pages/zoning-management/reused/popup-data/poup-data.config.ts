@@ -2,7 +2,8 @@
 export const PopupConfig = {
     notShowingFields: ["objectid", "id", "shape", "status", "statusUpdAt", "districtcode", "wardcode", "stagecode"],
     notShowingEditorFields: ["objectid", "id", "shape", "status", "stage", "updatedat", "createdat", "typedetail", "mallcode",
-        "supermarketcode", "marketscode", "industrialclusterscode", "industrialparkscode", "businesslpgcode", "petrolscode", "tradesectorcode", "electricityandenergycode"],
+        "supermarketcode", "marketscode", "industrialclusterscode", "industrialparkscode", "businesslpgcode", "petrolscode", "tradesectorcode", "electricityandenergycode",
+        "miningandmineralcode", "chemistryandexplosivescode", "mallcode", "mechanicalandmetallurgicalcode", "logisticsservicecode", "tradesectorcode", "businesslpgcode", "foodcode"],
     basicInforFields: ["name", "abbrname", "code", "address", "email", "phonenumber", "contact", "establishyear", "ward", "district", "area", "updatedat", "createdat", "note"],
     position: ["top-right", "top-left"],
     inputType: ["Combobox(SingleChoice)", "Combobox(MultiChoice)", "InputText", "TextView"],
