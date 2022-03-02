@@ -15,10 +15,13 @@ import { ToastrService } from 'ngx-toastr';
   styleUrls: ['./e-form-response.component.scss']
 })
 export class EFormResponseComponent implements OnInit {
-  totalData:number
-  eform:any;
-  showingData:any;
-  fileTemplateURL:string;
+  totalData: number
+  eform: any;
+  showingData: any;
+  fileTemplateURL: string;
+  srcUrl: string;
+  isLoading: boolean = false
+  title: string
   @Input()
   get admstrProced(): admstrProced { return this._admstrProced }
   set admstrProced(admstrProced: admstrProced) {
@@ -78,17 +81,25 @@ export class EFormResponseComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  onChangeEForm(e){
+  onChangeEForm(e) {
     this.fileTemplateURL = e.data.fileTemplateURL
+    // this.srcUrl = e.data.fileTemplateURL
     this.loadListProcStepEForm(e.id)
   }
   validate(type: string, value, maxSize: number, minSize: number, maxValue: string, minValue: string) {
     return AutoFormRegex.AutoValidate(type, value, maxSize, minSize, maxValue, minValue);
   }
-  submit(){
+  submit() {
 
   }
-  openViewFile(){
+  openViewFile() {
     this._fileViewer.open(this.fileTemplateURL);
+  }
+  contentLoaded() {
+    this.isLoading = false;
+  }
+  download() { 
+    // saveAs(row.fileURL, row.fileName);
+
   }
 }

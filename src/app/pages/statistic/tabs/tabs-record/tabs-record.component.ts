@@ -8,6 +8,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { TranslateService } from '@ngx-translate/core';
+import { listCri } from '../../shared/sharemodles/models';
 
 @Component({
   selector: 'stats-tabs-record',
@@ -43,7 +44,7 @@ export class TabsRecordComponent implements OnInit {
   searchKey: string;
   subCode: string;
   isShowSelectbox: boolean = false
-  listCriterion: any;
+  listCriterion: listCri[];
   criterionUrl: string;
   selectionCriterionCode: string = 'null'
   @Input()
