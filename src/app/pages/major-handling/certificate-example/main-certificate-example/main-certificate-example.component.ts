@@ -42,27 +42,17 @@ export class MainCertificateExampleComponent implements OnInit {
     this.loadSampleCertificate()
   }
   loadSampleCertificate() {
-    try {
-      this.certificateService.getListCertificates().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          
-            console.log(result.data)
-            this.allDataTable = result.data;
-            this.getData();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-        
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.certificateService.getListCertificates().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+          this.allDataTable = result.data;
+          this.getData();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   getData() {

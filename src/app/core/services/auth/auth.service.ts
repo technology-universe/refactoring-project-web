@@ -34,22 +34,16 @@ export class AuthService {
 
   checkValidUser(callback){
     let token = CacheAll.getCookie(CacheConst.USER_TOKEN);
-    try {
-      this.checkValidToken(token).subscribe((rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          callback(true)
-        } else {
-          callback(false)
-        }
-      }, (error) => {
-        this.toast.error(error.statusText);
-        callback(false);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
+    this.checkValidToken(token).subscribe((rs) => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        callback(true)
+      } else {
+        callback(false)
+      }
+    }, (error) => {
       callback(false);
-    }
+    })
   }
 
   checkInvalidResponse(data: ApiReturnModel) :boolean{

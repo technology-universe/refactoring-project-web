@@ -66,54 +66,43 @@ export class InfoGeneralComponent implements OnInit {
     this.getListDocStep();
   }
   getListDocStep() {
-    try {
-      this.documentService.getDocsStepByID(this.selectedDocumentId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listStepDocLog = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.documentService.getDocsStepByID(this.selectedDocumentId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listStepDocLog = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   getDocumentID(id) {
-    try {
-      this.documentService.getDocsByID(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.documentDetail = result.data;
-          this.admstrProcedSectorId = this.documentDetail?.admstrProced?.admstrProcedSectorId;
-          this.admstrProced = this.documentDetail?.admstrProced?.id;
-          this.actionFormGroup.setValue({
-            "receiptNumber": this.documentDetail.receiptNumber ? this.documentDetail.receiptNumber : "",
-            "fullName": this.documentDetail.applicantName ? this.documentDetail.applicantName : "",
-            "organization": this.documentDetail.orgName ? this.documentDetail.orgName : "",
-            "type": this.documentDetail.actType.name ? this.documentDetail.actType.name : "",
-            "address": this.documentDetail.address ? this.documentDetail.address : "",
-            "status": this.documentDetail.status.name ? this.documentDetail.status.name : "",
-            "otherContent": "",
-            "dateReceipt": this.documentDetail.receivedDate ? this.pipeDate.transform(this.documentDetail.receivedDate) : "",
-            "dateReturn": this.documentDetail.returnedDate ? this.pipeDate.transform(this.documentDetail.returnedDate) : "",
-            "dateFinish": this.documentDetail.completedDate ? this.pipeDate.transform(this.documentDetail.completedDate) : "",
-          });
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
+    this.documentService.getDocsByID(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.documentDetail = result.data;
+        this.admstrProcedSectorId = this.documentDetail?.admstrProced?.admstrProcedSectorId;
+        this.admstrProced = this.documentDetail?.admstrProced?.id;
+        this.actionFormGroup.setValue({
+          "receiptNumber": this.documentDetail.receiptNumber ? this.documentDetail.receiptNumber : "",
+          "fullName": this.documentDetail.applicantName ? this.documentDetail.applicantName : "",
+          "organization": this.documentDetail.orgName ? this.documentDetail.orgName : "",
+          "type": this.documentDetail.actType.name ? this.documentDetail.actType.name : "",
+          "address": this.documentDetail.address ? this.documentDetail.address : "",
+          "status": this.documentDetail.status.name ? this.documentDetail.status.name : "",
+          "otherContent": "",
+          "dateReceipt": this.documentDetail.receivedDate ? this.pipeDate.transform(this.documentDetail.receivedDate) : "",
+          "dateReturn": this.documentDetail.returnedDate ? this.pipeDate.transform(this.documentDetail.returnedDate) : "",
+          "dateFinish": this.documentDetail.completedDate ? this.pipeDate.transform(this.documentDetail.completedDate) : "",
+        });
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
 
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    })
   }
 
 }

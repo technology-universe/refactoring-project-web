@@ -80,23 +80,19 @@ export class ModelImportExcelComponent implements OnInit {
 
 
   upload() {
-    try {
-      this.service.uploadFile(this.fileUpload).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.file = result.data[0];
-          this.submit.emit(this.file.downloadFileURI);
-          this.modalReference.close();
+    this.service.uploadFile(this.fileUpload).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.file = result.data[0];
+        this.submit.emit(this.file.downloadFileURI);
+        this.modalReference.close();
 
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
 

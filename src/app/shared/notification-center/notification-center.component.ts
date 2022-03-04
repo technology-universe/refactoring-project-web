@@ -66,26 +66,22 @@ export class NotificationCenterComponent implements OnInit {
   }
 
   loadData(page: number){
-    try {
-      this.notificationService.getListPagingAllNotificationLogWithin(30, page).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let data = result.data as ListPagingModel;
-          this.totalNotifications = data.totalElements;
-          this.showingNotification = data.content;
-          if (this.totalNotifications > 0 && this.showingNotification.length == 0) {
-            this.page = data.totalPages;
-            this.loadData(this.page);
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.notificationService.getListPagingAllNotificationLogWithin(30, page).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let data = result.data as ListPagingModel;
+        this.totalNotifications = data.totalElements;
+        this.showingNotification = data.content;
+        if (this.totalNotifications > 0 && this.showingNotification.length == 0) {
+          this.page = data.totalPages;
+          this.loadData(this.page);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   changePage($event) {
@@ -94,21 +90,17 @@ export class NotificationCenterComponent implements OnInit {
   }
 
   submitRead(notification: NotificationLogModel){
-    try {
-      this.notificationService.readNotificationLog(notification.id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.loadData(this.page);
-          this.onRead.emit();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.notificationService.readNotificationLog(notification.id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.loadData(this.page);
+        this.onRead.emit();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
 }

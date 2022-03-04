@@ -147,7 +147,6 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
   }
 
   submitCreate() {
-    // console.log(this._returnData)
     if (this.validate()) {
       for (const [key, value] of Object.entries(this._returnData)) {
         if (this._returnData[key].type === 'ArrayObjType' && this._returnData[key].value && this._returnData[key].value.length == 0) {
@@ -156,7 +155,6 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
       }
       this.onSubmit.emit(this._returnData);
     } else {
-      console.log('validate not allow');
     }
   }
 
@@ -175,7 +173,6 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
       let geom = this.mapService.getGeometryFromCoordinates(coord);
       this.mapService.spatialQueryGetWardDistrict(geom, (e) => {
         editResult = { ...editResult, ...e };
-        console.log({editResult: editResult});
         let returnData = {
           data: editResult,
           id: this._data.id
@@ -232,15 +229,14 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
           // check allow share
           this.layerFields = result.data.filter(item => item.allowShare === 1);
           this.filterNotInputFields();
-          // console.log({layerFields: this.layerFields});
         } else {
           this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
 
@@ -255,7 +251,6 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
   }
 
   filterNotInputFields() {
-    // console.log({layerFields: this.layerFields});
     for (let field of this.layerFields) {
       if (this.checkShowingField(field.code)) {
         if (field.dataType === "string") this._returnData[field.code] = {
@@ -333,7 +328,6 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
     }
     this._basicInforData = Basic.sortObjectByArray(this._returnData, this._basicInforFields);
     this._detailInforData = Basic.diffenceBetweenObjects(this._returnData, this._basicInforData);
-    // console.log({_detailInforData: this._detailInforData});
   }
 
   orderBySeqNumber = (old, nw) => {
@@ -355,7 +349,6 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
   }
 
   openInfoModal(title: string, data: any, apiURL: any, item: any) {
-    // console.log({data_editor: data});
     this.popupExtend.open('', data, apiURL, item);
     // this.getLayerFields('ITPMall', '');
     if (this._popupSize == 'lg') {
@@ -364,7 +357,6 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
   }
 
   actionPopupExtend($event) {
-    // console.log({ actionPopupExtend: $event });
     if ($event && $event.type == "get") {
       for (const [key] of Object.entries(this._returnData)) {
         if (key === $event.key) {

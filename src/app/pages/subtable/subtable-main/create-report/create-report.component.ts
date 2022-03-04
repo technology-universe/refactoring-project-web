@@ -52,21 +52,6 @@ export class CreateReportComponent implements OnInit {
         this.objFields = result.data;
         this.showingData = new InspectionPlanModel;
         this.filterNotInputFields();
-        // let apiUrl = "";
-        // for (let field of this.objFields) {
-        //   if (field.code == "Targets")  {
-        //     apiUrl = field.apiURL;
-        //     break;
-        //   }
-        // }
-        // if (apiUrl) this.loadEntData(apiUrl)
-        // if (this.isCreatePage) {
-        //   this.showingData = new InspectionPlanModel;
-        //   this.filterNotInputFields();
-        // }
-        // else {
-        //   this.loadData(this.dataId);
-        // }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -87,14 +72,13 @@ export class CreateReportComponent implements OnInit {
     this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreatePage, this.objFields, this._notShowingEditorFields);
 
   }
+  
   submit() {
-
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     if (requirementData.isValid) {
       if (this.parentCode) {
         this._returnData['Code'] = {value: this.parentCode};
         this._returnData["EntCode"] = {value: this.businessCode}
-        // this._returnData.Code.value = this.parentCode;
       }
       else {
         this._returnData['Code'] = {value:this.businessCode}
@@ -103,17 +87,6 @@ export class CreateReportComponent implements OnInit {
 
       this.create(data);
 
-      //reformat data to use BusinessCode instead Code
-      // if (data["Targets"] && data["Targets"].length > 0) {
-      //   for (let target of data["Targets"]) {
-      //     let code = target["code"];
-      //     let ent = this.getEntData(code);
-      //     delete  target["code"]; 
-      //     target["BusinessCode"] = ent.businessCode ? ent.businessCode : ent.code;
-      //   }
-      // }
-      // if (this.isCreatePage) this.create(data);
-      // else this.update(this.dataId, data);
     } else {
       let fields = requirementData.invalidFields.join(", ");
       this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))

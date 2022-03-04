@@ -89,7 +89,6 @@ export class GraphComponent implements OnInit {
           label1:stringNodes,
           color:color
         }
-        // console.log(nodes)
         this.nodeProc.push(nodes);
       }
       this.showGraph();

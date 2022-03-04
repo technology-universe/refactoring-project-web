@@ -1,6 +1,7 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { FieldsService } from '@core/services/fields/fields.service';
 import { ApiReturnModel } from '@shared/models/global.model';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'selecbox-single-choice',
@@ -17,7 +18,7 @@ export class SelecboxSingleChoiceComponent implements OnInit {
 
   dropdownData: any = [];
 
-  constructor(private fieldsService: FieldsService) { }
+  constructor(private fieldsService: FieldsService, private toast: ToastrService) { }
 
   ngOnInit(): void {
     if (!this.title) this.title = "global_selectbox-title";
@@ -31,24 +32,15 @@ export class SelecboxSingleChoiceComponent implements OnInit {
   }
 
   loadData(){
-    try {
-      if (this.apiUrl == "{MainApiURL}/ObjType/byObjClass/PlanningStatus?sortBy=code&sortOrder=asc&searchKey=" && this.planningType) {
-        this.apiUrl = this.apiUrl + this.planningType;
-      }
-      this.fieldsService.getSelectboxForPopupEditor(this.apiUrl).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.dropdownData = result.data;
-          console.log({data: this.dropdownData});
-        } else {
-          console.error(result.message);
-        }
-      }, error => {
-        console.error(error.statusText);
-      })
-    } catch (error) {
-      console.error(error.statusText);
+    if (this.apiUrl == "{MainApiURL}/ObjType/byObjClass/PlanningStatus?sortBy=code&sortOrder=asc&searchKey=" && this.planningType) {
+      this.apiUrl = this.apiUrl + this.planningType;
     }
+    this.fieldsService.getSelectboxForPopupEditor(this.apiUrl).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.dropdownData = result.data;
+      }
+    })
   }
 
 }

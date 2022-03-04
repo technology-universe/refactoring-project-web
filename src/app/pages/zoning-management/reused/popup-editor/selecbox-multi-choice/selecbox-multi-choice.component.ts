@@ -60,20 +60,12 @@ export class SelecboxMultiChoiceComponent implements OnInit {
   }
 
   loadData(){
-    try {
-      this.fieldsService.getSelectboxForPopupEditor(this.apiUrl).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.dropdownData = result.data;
-        } else {
-          console.error(result.message);
-        }
-      }, error => {
-        console.error(error.statusText);
-      })
-    } catch (error) {
-      console.error(error.statusText);
-    }
+    this.fieldsService.getSelectboxForPopupEditor(this.apiUrl).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.dropdownData = result.data;
+      }
+    })
   }
 
   onClickDropdown(){

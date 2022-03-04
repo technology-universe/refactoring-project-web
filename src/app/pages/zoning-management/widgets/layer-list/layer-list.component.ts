@@ -58,10 +58,10 @@ export class LayerListComponent implements OnInit {
           this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
 
@@ -140,6 +140,16 @@ export class LayerListComponent implements OnInit {
     return this.selectedLayers;
   }
 
-  
+  getSelectedLayersStage() {
+    let listLayer = [];
+    this.listLayers.forEach(layer => {
+      for(let i = 0 ; i < this.selectedLayers.length ; i++) {
+        if (layer.id === this.selectedLayers[i]) {
+          listLayer.push(layer);
+        }
+      }
+    });
+    return listLayer;
+  } 
 
 }

@@ -10,8 +10,6 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ObjTypeModel } from '@app/pages/zoning-management/shared/models/market.model';
 import { MarketDetailService } from '@app/pages/zoning-management/shared/services/market-detail.service';
 import { AuthService } from '@core/services/auth/auth.service';
-// import { DistrictWardModel } from '@app/pages/zoning-management/shared/models/district-ward.model';
-// import { MapService } from '@app/pages/zoning-management/shared/services/map.service';
 import { ControlBase, ControlDescriptor } from '@app/pages/zoning-management/shared/utils/control-base';
 import * as moment from 'moment';
 import { LayerFieldsModel } from '@shared/models/layerlist.model';
@@ -102,31 +100,10 @@ export class LayerFormDetailCreateComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // this.actionFormGroup = new FormGroup({
-    //   id: new FormControl(''),
-    //   code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
-    //   name: new FormControl('', [Validators.required]),
-    //   districtCode: new FormControl(''),
-    //   wardCode: new FormControl(''),
-    //   address: new FormControl(''),
-    //   area: new FormControl('', [Validator.FloatValidator]),
-    //   kiot: new FormControl('', [Validator.IntegerValidator]),
-    //   kind: new FormControl(''),
-    //   type: new FormControl(''),
-    //   managementRole: new FormControl(''),
-    //   investor: new FormControl(''),
-    //   certificate: new FormControl(''),
-    //   purpose: new FormControl(''),
-    //   note: new FormControl(''),
-    //   createdAt: new FormControl(''),
-    //   updatedAt: new FormControl(''),
-    //   marketPlanningCode: new FormControl(),
-    //   marketDetailType: new FormControl('')
-    // });
     this.layerFormService.parentEventListner().subscribe((data) => {
       if (data.isCall) {
         this.isHidden = false;
-        this.districtWardCoord = data.districtWardCoord;
+        // this.districtWardCoord = data.districtWardCoord;
         this.districtCode = data.districtCode;
         this.wardCode = data.wardCode;
         this.districtCode = data.districtCode;
@@ -161,10 +138,10 @@ export class LayerFormDetailCreateComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
 
@@ -248,45 +225,23 @@ export class LayerFormDetailCreateComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
 
   submit() {
-    // const reqObjectData = {
-    //   id: data.id ? data.id : null,
-    //   code: data.code ? data.code : null,
-    //   name: data.name ? data.name : null,
-    //   district: data.districtCode ? districtValue : null,
-    //   ward: data.wardCode ? wardValue : null,
-    //   address: data.address ? data.address : null,
-    //   area: data.area ? data.area.toString() : null,
-    //   kiot: data.kiot ? data.kiot.toString() : null,
-    //   kind: data.kind ? kindValue : null,
-    //   type: data.type ? typeValue : null,
-    //   managementRoles: form.managementRole ? form.managementRole : null,
-    //   investor: data.investor ? data.investor : null,
-    //   certificateLand: form.certificate ? form.certificate : null,
-    //   purposeLand: form.purpose ? form.purpose : null,
-    //   note: data.note ? data.note : null,
-    //   typeDetail: form.marketDetailType ? typeDetailValue : null,
-    //   shape: shape,
-    //   marketsCode: form.marketPlanningCode ? form.marketPlanningCode : null,
-    //   planningStatus: {
-    //     code: "DANGQUYHOACH"
-    //   }
-    // }
     const reqObjectData: any = {};
-    // console.log({ form: this.form.value });
     for (const [key, value] of Object.entries(this.form.controls)) {
       if (key === 'IsActive') {
         reqObjectData[Basic.lowercaseFirstLetter(key)] = value.value ? "1" : "0";
-      } else if (key === 'Id') {
+      } 
+      else if (key === 'Id') {
         reqObjectData[Basic.lowercaseFirstLetter(key)] = this.planningId;
-      } else {
+      } 
+      else {
         reqObjectData[Basic.lowercaseFirstLetter(key)] = value.value ? value.value: null;
       }
     }
@@ -307,8 +262,11 @@ export class LayerFormDetailCreateComponent implements OnInit {
         type: "Point"
       }
       reqObjectData["shape"] = shape;
-    } else shape = null;
-    console.log({ reqObjectData: reqObjectData });
+    } else {
+      shape = null;
+      reqObjectData['shape'] = null
+    }
+    // console.log({ reqObjectData: reqObjectData });
     if (this.isCreatePage) {
       // Tạo mới
       try {
@@ -341,19 +299,14 @@ export class LayerFormDetailCreateComponent implements OnInit {
           reqObjectData['typeDetail'] = { code: this.planningType };
         } else if (this.layerCode === 'ITPTradeSectorDetail') {
           reqObjectData['tradeSectorCode'] = this.planningCode;
-          // reqObjectData['typeDetail'] = { code: this.planningType };
         } else if (this.layerCode === 'ITPFoodDetail') {
           reqObjectData['foodCode'] = this.planningCode;
-          // reqObjectData['typeDetail'] = { code: this.planningType };
         } else if (this.layerCode === 'ITPMiningMineralDetail') {
           reqObjectData['miningAndMineralCode'] = this.planningCode;
-          // reqObjectData['typeDetail'] = { code: this.planningType };
         } else if (this.layerCode === 'ITPElectricityEnergyDetail') {
           reqObjectData['electricityAndEnergyCode'] = this.planningCode;
-          // reqObjectData['typeDetail'] = { code: this.planningType };
         } else if (this.layerCode === 'ITPLogisticDetail') {
           reqObjectData['logisticsServiceCode'] = this.planningCode;
-          // reqObjectData['typeDetail'] = { code: this.planningType };
         } 
 
         this.service.create(reqObjectData).subscribe(rs => {
@@ -365,10 +318,10 @@ export class LayerFormDetailCreateComponent implements OnInit {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
-          this.toast.error(error.statusText);
+          this.toast.error(error.message);
         })
       } catch (error) {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       }
     } else {
       // Cập nhật
@@ -383,10 +336,10 @@ export class LayerFormDetailCreateComponent implements OnInit {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
-          this.toast.error(error.statusText);
+          this.toast.error(error.message);
         })
       } catch (error) {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       }
     }
   }
@@ -394,12 +347,10 @@ export class LayerFormDetailCreateComponent implements OnInit {
   back() {
     this.close();
   }
-
   //#endregion
 
   //#region event emitter
   open(data: any) {
-    //this.marketDetailService.detailId = this.marketId
     this.isHidden = false;
     this.layerFields = data.layerFields;
     this.layerCode = data.layerCode;
@@ -419,11 +370,6 @@ export class LayerFormDetailCreateComponent implements OnInit {
     this.isCreatePage = data.isCreatePage === 1 ? true : false;
     this.objClass = data.layerCode;
     this.currentObjClass = data.currentObjClass;
-    console.log({ dataCreate: data });
-    // Loại chợ
-    // this.getMarketDetailType();
-    // this.loadData(this.planningId);
-    // this.getObjTypeByObjClass("MarketTypeDetail", 'CHO_MOI')
   }
 
   close() {
@@ -440,50 +386,6 @@ export class LayerFormDetailCreateComponent implements OnInit {
     this.onClose.emit();
   }
 
-  // async unHide() {
-  //   this.isHidden = false;
-  //   await this.getMarketDetailType();
-  //   await this.getDistrict();
-  //   await this.getWard(this.marketDetailService.districtCode);
-
-  //   let result = this.marketDetailService.detailFormGroup.value
-  //   // this.actionFormGroup.setValue({
-  //   //   id: result.id,
-  //   //   code: result.code,
-  //   //   name: result.name,
-  //   //   districtCode: this.marketDetailService.districtCode,
-  //   //   wardCode: this.marketDetailService.wardCode,
-  //   //   address: result.address,
-  //   //   area: result.area,
-  //   //   kiot: result.kiot,
-  //   //   kind: result.kind,
-  //   //   type: result.type,
-  //   //   managementRole: result.managementRole,
-  //   //   investor: result.investor,
-  //   //   certificate: result.certificate,
-  //   //   purpose: result.purpose,
-  //   //   note: result.note,
-  //   //   createdAt: result.createdAt,
-  //   //   updatedAt: result.updatedAt,
-  //   //   marketPlanningCode: result.marketPlanningCode,
-  //   //   marketDetailType: result.marketDetailType,
-  //   // });
-
-  //   if (this.marketDetailService.detailId != "") {
-
-  //     this.isCreatePage = false;
-  //     // this.typeMarket = this.marketDetailService.typeMarket;
-  //     // this.marketCode = result.marketPlanningCode;
-  //     // this.marketId = result.id;
-  //   }
-  //   else {
-  //     this.isCreatePage = true
-  //     // this.typeMarket = this.marketDetailService.typeMarket;
-  //     // this.marketCode = result.marketPlanningCode;
-  //   }
-  // }
-  //#endregion
-
   // LẤY QUẬN/HUYỆN
   async getDistrict() {
     try {
@@ -495,10 +397,10 @@ export class LayerFormDetailCreateComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
 
@@ -514,31 +416,11 @@ export class LayerFormDetailCreateComponent implements OnInit {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
-          this.toast.error(error.statusText);
+          this.toast.error(error.message);
         })
       } catch (error) {
-        this.toast.error(error.statusText);
+        this.toast.error(error.message);
       }
-    }
-  }
-
-  // LẤY LOAI PHÂN BỔ
-  async getMarketDetailType() {
-    try {
-      await this.marketDetailService.getMarketDetailType().toPromise().then(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listTypes = result.data
-          this.listMarketType = this.listTypes.filter(t => t.objClass == 'MarketType')
-          this.listMarketKind = this.listTypes.filter(t => t.objClass == 'KindMarket')
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
     }
   }
 
@@ -620,7 +502,6 @@ export class LayerFormDetailCreateComponent implements OnInit {
     this.controls = this.getControls(this.dataForm);
     this.form = this.toFormGroup(this.form, this.controls);
     this.separateField();
-    // console.log({ controls: this.controls, form: this.form });
     if (this.isCreatePage) {
       this.setDefaultValue();
     } else {
@@ -703,35 +584,28 @@ export class LayerFormDetailCreateComponent implements OnInit {
   async getOptions(apiUrl: string) {
     let url = apiUrl;
     let res = [];
-    try {
-      if (apiUrl == "{MainApiURL}/ObjType/byObjClass/PlanningStatus?sortBy=code&sortOrder=asc&searchKey=") { // && this.planningType
-        if (this.planningType.includes('MOI')) {
-          url = url + 'MOI';
-        } else if (this.planningType.includes('GIAITOA')) {
-          url = url + 'GIAITOA';
-        } else if (this.planningType.includes('NANGCAP')) {
-          url = url + 'NANGCAP';
-        } else if (this.planningType.includes('RAKHOIQUYHOACH')) {
-          url = url + 'RAKHOIQUYHOACH';
-        } else if (this.planningType.includes('CHINHTRANG')) {
-          url = url + 'CHINHTRANG';
-        } else if (this.planningType.includes('MORONG')) {
-          url = url + 'MORONG';
-        }
+    if (apiUrl == "{MainApiURL}/ObjType/byObjClass/PlanningStatus?sortBy=code&sortOrder=asc&searchKey=") { // && this.planningType
+      if (this.planningType.includes('MOI')) {
+        url = url + 'MOI';
+      } else if (this.planningType.includes('GIAITOA')) {
+        url = url + 'GIAITOA';
+      } else if (this.planningType.includes('NANGCAP')) {
+        url = url + 'NANGCAP';
+      } else if (this.planningType.includes('RAKHOIQUYHOACH')) {
+        url = url + 'RAKHOIQUYHOACH';
+      } else if (this.planningType.includes('CHINHTRANG')) {
+        url = url + 'CHINHTRANG';
+      } else if (this.planningType.includes('MORONG')) {
+        url = url + 'MORONG';
       }
-      await this.fieldsService.getSelectboxForPopupEditor(url).toPromise().then(async rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          res = result.data;
-        } else {
-          console.error(result.message);
-        }
-      }, error => {
-        console.error(error.statusText);
-      })
-    } catch (error) {
-      console.error(error.statusText);
     }
+    await this.fieldsService.getSelectboxForPopupEditor(url).toPromise().then(async rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        res = result.data;
+      } 
+    })
+    
     return res;
   }
 

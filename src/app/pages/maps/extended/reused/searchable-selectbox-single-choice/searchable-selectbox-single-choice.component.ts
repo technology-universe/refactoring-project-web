@@ -72,11 +72,7 @@ export class SearchableSelectboxSingleChoiceComponent implements OnInit {
             }
           }
         }
-      } else {
-        console.error(result.message);
-      }
-    }, error => {
-      console.error(error.message);
+      } 
     })
   }
 

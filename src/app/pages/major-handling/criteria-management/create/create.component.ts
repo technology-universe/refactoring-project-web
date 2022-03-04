@@ -99,24 +99,20 @@ export class CreateComponent implements OnInit {
   }
 
   getDetail(id: string){
-    try {
-      this.bpService.readCriteria(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.criteriaData = result.data as CriteriaModel;
-          this.actionFormGroup.setValue({
-            name: this.criteriaData.name,
-            appraisalType: this.criteriaData.appraisalType.code
-          })
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.bpService.readCriteria(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.criteriaData = result.data as CriteriaModel;
+        this.actionFormGroup.setValue({
+          name: this.criteriaData.name,
+          appraisalType: this.criteriaData.appraisalType.code
+        })
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   clickLink(){
@@ -145,58 +141,46 @@ export class CreateComponent implements OnInit {
   }
 
   create(data: CriteriaModel){
-    try {
-      this.bpService.createCriteria(data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("busi-proc-criteria-create-success"));
-          this.onActionCompleted.emit();
-          this.close();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.bpService.createCriteria(data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("busi-proc-criteria-create-success"));
+        this.onActionCompleted.emit();
+        this.close();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   update(id: string, data: CriteriaModel){
-    try {
-      this.bpService.updateCriteria(id, data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("busi-proc-criteria-update-success"));
-          this.onActionCompleted.emit();
-          this.close();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.bpService.updateCriteria(id, data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("busi-proc-criteria-update-success"));
+        this.onActionCompleted.emit();
+        this.close();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   getAppraisalType() {
-    try {
-      this.bpService.readObjType("PBAppraisalType").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listAppraisalType = result.data
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.bpService.readObjType("PBAppraisalType").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listAppraisalType = result.data
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   close(){

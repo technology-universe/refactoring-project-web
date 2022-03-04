@@ -170,7 +170,6 @@ export class ConstraintConfigComponent implements OnInit {
   }
 
   onSelectParentValue($event){
-    console.log($event)
    
   }
 

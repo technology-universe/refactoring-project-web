@@ -72,11 +72,9 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
         "id": "10ef0022-5455-43d1-9944-078cfb994d28",
         "layer": this.wardDataForm.value["layer"]
       })
-      console.log(this.wardDataForm.value)
       this.listMethod['changeMenu']()
     } else if (action === "advance") {
-      console.log(this.importWards)
-      console.log(this.updateAdvance.value)
+     
     }
   }
   public cancelUpdate() {

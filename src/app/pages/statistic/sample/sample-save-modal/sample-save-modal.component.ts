@@ -131,15 +131,12 @@ export class SampleSaveModalComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
+        this.toast.error(error.message);
 
       })
     }
     catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
   private getDismissReason(reason: any): string {
@@ -184,15 +181,12 @@ export class SampleSaveModalComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
+        this.toast.error(error.message);
 
       })
     }
     catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
 
   }
@@ -226,14 +220,11 @@ export class SampleSaveModalComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
+        this.toast.error(error.message);
 
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
   getListIndCluster() {
@@ -246,14 +237,11 @@ export class SampleSaveModalComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
+        this.toast.error(error.message);
 
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
   onChangeDistrict(event) {

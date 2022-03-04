@@ -103,10 +103,10 @@ export class CreateComponent implements OnInit {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
-                this.toast.error(error.statusText);
+                this.toast.error(error.message);
             })
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
 
@@ -138,10 +138,10 @@ export class CreateComponent implements OnInit {
                             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                         }
                     }, error => {
-                        this.toast.error(error.statusText);
+                        this.toast.error(error.message);
                     })
                 } catch (error) {
-                    this.toast.error(error.statusText);
+                    this.toast.error(error.message);
                 }
             } else {
                 // Cập nhật
@@ -156,10 +156,10 @@ export class CreateComponent implements OnInit {
                             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                         }
                     }, error => {
-                        this.toast.error(error.statusText);
+                        this.toast.error(error.message);
                     })
                 } catch (error) {
-                    this.toast.error(error.statusText);
+                    this.toast.error(error.message);
                 }
             }
         }
@@ -177,7 +177,6 @@ export class CreateComponent implements OnInit {
     }
 
     validate(data: any) {
-        console.log({ dataCheck: data });
         let check: boolean = true;
 
         if (!data.code || data.code == "") {

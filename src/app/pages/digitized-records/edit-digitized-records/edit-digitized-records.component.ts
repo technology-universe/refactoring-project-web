@@ -81,31 +81,17 @@ export class EditDigitizedRecordsComponent implements OnInit {
   }
 
   getListDepartment() {
-    try {
-      this.service.getListDepartment().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          // let newArr = result.data;
-          // let dataNull = {
-          //   name: "--- Chọn phòng ban ---",
-          //   code: ""
-          // }
-          // newArr.unshift(dataNull);
-          this.departmentList = result.data;
-          this.loadDataId();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.service.getListDepartment().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.departmentList = result.data;
+        this.loadDataId();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   back() {
     window.history.back();
@@ -115,49 +101,40 @@ export class EditDigitizedRecordsComponent implements OnInit {
 
   }
   loadDataId() {
-    try {
-      this.service.getDataDetail(this.id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.data = result.data;
-          this.idDoc = this.data?.code
-          this.businessCode = this.data?.businessCode
-          this.businessName = this.data?.businessName
-          this.fileAttach = this.data?.fileName
-          this.deparmantId = this.data?.department?.code
-          this.fileUrl = this.data.fileURL;
-          this.name = this.data?.name;
-          this.type = this.data?.docType;
-          this.issuedAgency = this.data?.issuedAgency;
-          this.textNumber = this.data?.textNumber;
-          this.expiredDate = this.data?.expiredDate;
-          this.issuedDate = this.data?.issuedDate;
-          this.chemicalName = this.data.chemicalName
-          this.cas = this.data.CAS
-          this.chemicalFormula = this.data.chemicalFormula
-          this.chemicalProperties = this.data.chemicalProperties
-          this.supplier = this.data.supplier
-          this.area = parseInt(this.data.area)
-          this.totalLabors = parseInt(this.data.totalLabors)
-          this.yearJointKeyEnt = parseInt(this.data.yearJointKeyEnt)
-          this.typeEnergy = this.data.typeEnergy
-          this.auditingAuthority = this.data.auditingAuthority
-          this.admstrProcedSectorCode = this.data?.admstrProcedSector?.code
-
-          this.checkShowOrHiden();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.service.getDataDetail(this.id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.data = result.data;
+        this.idDoc = this.data?.code
+        this.businessCode = this.data?.businessCode
+        this.businessName = this.data?.businessName
+        this.fileAttach = this.data?.fileName
+        this.deparmantId = this.data?.department?.code
+        this.fileUrl = this.data.fileURL;
+        this.name = this.data?.name;
+        this.type = this.data?.docType;
+        this.issuedAgency = this.data?.issuedAgency;
+        this.textNumber = this.data?.textNumber;
+        this.expiredDate = this.data?.expiredDate;
+        this.issuedDate = this.data?.issuedDate;
+        this.chemicalName = this.data.chemicalName
+        this.cas = this.data.CAS
+        this.chemicalFormula = this.data.chemicalFormula
+        this.chemicalProperties = this.data.chemicalProperties
+        this.supplier = this.data.supplier
+        this.area = parseInt(this.data.area)
+        this.totalLabors = parseInt(this.data.totalLabors)
+        this.yearJointKeyEnt = parseInt(this.data.yearJointKeyEnt)
+        this.typeEnergy = this.data.typeEnergy
+        this.auditingAuthority = this.data.auditingAuthority
+        this.admstrProcedSectorCode = this.data?.admstrProcedSector?.code
+        this.checkShowOrHiden();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
   cancel() {
     window.history.back();
@@ -225,26 +202,18 @@ export class EditDigitizedRecordsComponent implements OnInit {
     }
   }
   updateData(data) {
-    try {
-      this.service.updateDataDetail(this.id, data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(result.message);
-          window.history.back();
+    this.service.updateDataDetail(this.id, data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(result.message);
+        window.history.back();
 
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   updateURL(e) {
@@ -264,30 +233,17 @@ export class EditDigitizedRecordsComponent implements OnInit {
     this.yearJointKeyEnt = $event.target.value;
   }
   getAdmstrProcedSector() {
-    try {
-      this.service.getAdmstrProcedSector().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          // let newArr = result.data;
-          // let dataNull = {
-          //   name: "--- Lĩnh vực ---",
-          //   code: ""
-          // }
-          // newArr.unshift(dataNull);
-          this.admstrProcedSector = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
+    this.service.getAdmstrProcedSector().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.admstrProcedSector = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
 
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    })
   }
 
 }

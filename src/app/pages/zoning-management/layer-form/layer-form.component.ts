@@ -151,10 +151,10 @@ export class LayerFormComponent implements OnInit {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
-                this.toast.error(error.statusText);
+                this.toast.error(error.message);
             })
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
 
@@ -165,7 +165,7 @@ export class LayerFormComponent implements OnInit {
             this.services.getList(sortBy, sortOrder, searchKey, layerCode).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.listPlanning = result.data; // console.log({ listPlanning: this.listPlanning });
+                    this.listPlanning = result.data;
                     if (this.stage != '') {
                         this.listPlanning = this.listPlanning.filter(i => i.stageCode == this.stage);
                     }
@@ -174,10 +174,10 @@ export class LayerFormComponent implements OnInit {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
-                this.toast.error(error.statusText);
+                this.toast.error(error.message);
             });
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
 
@@ -204,10 +204,10 @@ export class LayerFormComponent implements OnInit {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
-                this.toast.error(error.statusText);
+                this.toast.error(error.message);
             })
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
     //#endregion
@@ -307,10 +307,10 @@ export class LayerFormComponent implements OnInit {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
-                this.toast.error(error.statusText);
+                this.toast.error(error.message);
             })
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
 
@@ -344,7 +344,6 @@ export class LayerFormComponent implements OnInit {
     }
 
     closeDetail($event) {
-        // console.log($event);
         this.isShowDetail = false
         this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.layerCode);
     }
@@ -364,7 +363,8 @@ export class LayerFormComponent implements OnInit {
 
     //#region detail list
     closeDetailList() {
-
+        this._create.loadData()
+        this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.layerCode);
     }
     //#endregion
 
@@ -394,10 +394,10 @@ export class LayerFormComponent implements OnInit {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
-                this.toast.error(error.statusText);
+                this.toast.error(error.message);
             })
         } catch (error) {
-            this.toast.error(error.statusText);
+            this.toast.error(error.message);
         }
     }
 
@@ -498,8 +498,8 @@ export class LayerFormComponent implements OnInit {
                 this.titleCreate = this.translate.instant('zoning-management-electricity-energy-create');
                 this.titleUpdate = this.translate.instant('zoning-management-electricity-energy-update');
                 this.services = this.elecEnergyService;
-                this.titleDetele = "zoning-management-electricity-energ-confirm-delete_title";
-                this.subTitleDelete = "zoning-management-electricity-energ-confirm_delete_subtitle";
+                this.titleDetele = "zoning-management-electricity-energy-confirm-delete_title";
+                this.subTitleDelete = "zoning-management-electricity-energy-confirm_delete_subtitle";
                 this.notifyDeteleSuccess = this.translate.instant('zoning-management-electricity-energy-delete-success');
                 this.objType = '';
                 break;

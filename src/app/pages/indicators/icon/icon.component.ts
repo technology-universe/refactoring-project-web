@@ -86,37 +86,29 @@ export class IconComponent implements OnInit {
 	}
 
 	loadIcon() {
-		try {
-			this.iconService.search(this.type, this.reportId, this.sortBy, this.sortOrder, this.searchKey).subscribe(rs => {
-				let result = rs as ApiReturnModel;
-				if (result.code == 0) {
-					this.icons = result.data;
-				} else {
-					this.toast.error(result.message);
-				}
-			}, error => {
-				this.toast.error(error.statusText);
-			})
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
+		this.iconService.search(this.type, this.reportId, this.sortBy, this.sortOrder, this.searchKey).subscribe(rs => {
+			let result = rs as ApiReturnModel;
+			if (result.code == 0) {
+				this.icons = result.data;
+			} else {
+				this.toast.error(result.message);
+			}
+		}, error => {
+			this.toast.error(error.message);
+		})
 	}
 
 	loadReport() {
-		try {
-			this.reportService.getList().subscribe(rs => {
-				let result = rs as ApiReturnModel;
-				if (result.code == 0) {
-					this.reports = result.data;
-				} else {
-					this.toast.error(result.message);
-				}
-			}, error => {
-				this.toast.error(error.statusText);
-			})
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
+		this.reportService.getList().subscribe(rs => {
+			let result = rs as ApiReturnModel;
+			if (result.code == 0) {
+				this.reports = result.data;
+			} else {
+				this.toast.error(result.message);
+			}
+		}, error => {
+			this.toast.error(error.message);
+		})
 	}
 
 	closeIconModal() {
@@ -150,21 +142,17 @@ export class IconComponent implements OnInit {
 	}
 
 	submitIconDelete($event) {
-		try {
-			this.iconService.delete($event).subscribe(rs => {
-				let result = rs as ApiReturnModel;
-				if (result.code == 0) {
-					this.toast.success(this.translate.instant("delete-success"));
-					this.loadIcon();
-				} else {
-					this.toast.error(result.message);
-				}
-			}, error => {
-				this.toast.error(error.statusText);
-			})
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}
+		this.iconService.delete($event).subscribe(rs => {
+			let result = rs as ApiReturnModel;
+			if (result.code == 0) {
+				this.toast.success(this.translate.instant("delete-success"));
+				this.loadIcon();
+			} else {
+				this.toast.error(result.message);
+			}
+		}, error => {
+			this.toast.error(error.message);
+		})
 
 		this.deleteIconModal.close();
 	}
@@ -181,8 +169,7 @@ export class IconComponent implements OnInit {
 	}
 
 	showHideIcon(id: string) {
-		try {
-			let iconModel = this.icons.find(x => x.id == id);
+		let iconModel = this.icons.find(x => x.id == id);
 
 			if(iconModel) {
 				iconModel.show = (iconModel.show == "1" ? "0" : "1");
@@ -196,11 +183,8 @@ export class IconComponent implements OnInit {
 						this.toast.error(result.message);
 					}
 				}, error => {
-					this.toast.error(error.statusText);
+					this.toast.error(error.message);
 				})
-			}
-		} catch (error) {
-			this.toast.error(error.statusText);
-		}	
+			}	
 	}
 }

@@ -80,7 +80,7 @@ export class DetailComponent implements OnInit {
       })
     } catch (error) {
       this.isShowLoading = false;
-      this.toast.error(error.statusText);
+      this.toast.error(error.message);
     }
   }
 

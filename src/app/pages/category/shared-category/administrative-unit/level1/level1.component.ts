@@ -84,19 +84,12 @@ export class Level1Component implements OnInit {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         }, error => {
-            if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-            else this.toast.error(error.statusText);
+            this.toast.error(error.message);
         })
     }
 
     loadData(sortOrder: string, sortBy: string, searchKey: string) {
-        try {
-            // this.changeUrl();
-            this.getProvince(sortBy, sortOrder, searchKey);
-
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        this.getProvince(sortBy, sortOrder, searchKey);
     }
 
     changeUrl() {

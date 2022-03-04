@@ -67,9 +67,6 @@ export class ModifyDataComponent implements OnInit, OnChanges, OnDestroy {
             this.showData = this.formDetail.value
             this.loadingSuccess = true;
             this.loadingDetail = true;
-          },
-          err => {
-            console.log(err)
           }
         )
     }
@@ -166,7 +163,6 @@ export class ModifyDataComponent implements OnInit, OnChanges, OnDestroy {
           this.subTitle = "";
           this.modalType = "warning";
           this.notifyModal.open();
-          console.log(err)
         }
       )
   }

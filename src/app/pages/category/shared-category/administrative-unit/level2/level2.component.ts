@@ -105,13 +105,8 @@ export class Level2Component implements OnInit {
     }
 
     async loadData(provinceCode: string) {
-        try {
-            this.page = 1;
-            await this.getDistrict(provinceCode);
-
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        this.page = 1;
+        await this.getDistrict(provinceCode);
     }
 
     changeUrl() {

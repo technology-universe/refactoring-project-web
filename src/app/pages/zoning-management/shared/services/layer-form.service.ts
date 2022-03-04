@@ -65,7 +65,6 @@ export class LayerFormService {
         const url = this.apiUrl.concat(Constant.ITP_LAYER_FORM_LIST).replace("{layer_code}", layerCode).replace("{searchKey}", searchKey)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder);
-        console.log(url);
         return this.http.get(url, { headers: headers });
     }
 

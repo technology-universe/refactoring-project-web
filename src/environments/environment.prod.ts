@@ -1,4 +1,5 @@
-const hostname: string = "http://113.161.160.168:7444";
+const hostname: string = "http://ct.binhduong.gov.vn";
+const arcgisServerHost: string = "https://ct.binhduong.gov.vn:6443";
 export const environment = {
   production: true,
   SYSTEM_API_URL: hostname + '/doit-api-system/v1/',
@@ -6,12 +7,12 @@ export const environment = {
   NOTIFICATION_API_URL: hostname + '/doit-api-notification/v1/',
   API_LGSP: 'https://api.binhduong.gov.vn:8687/',
   REPORT_API_URL: hostname + '/doit-api-report/v1/',
-  ARCGIS_SERVER_URL: 'https://vnptbinhduong.vn:6444/arcgis/rest/services',
+  ARCGIS_SERVER_URL: arcgisServerHost + '/arcgis/rest/services',
   ARCGIS_SXD_URL: 'http://gisxd.binhduong.gov.vn:81',
   MQTT: {
 		SERVER: '113.161.160.168',
 		PROTOCOL: 'ws',
 		PORT: 8083
 	},
-  VERSION: 'v1.0.19'
+  VERSION: 'v1.0.20'
 };

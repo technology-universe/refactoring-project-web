@@ -64,38 +64,32 @@ export class StateAgencyComponent implements OnInit {
     loadTreeTable() {
         this.loading = true;
         this.listStateAgency = []
-        try {
-            this.stateAgencyService.getAllStateAgencies(this.sortBy, this.sortOrder, this.searchKey).subscribe(async rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listStateAgency = result.data;
-                    this.treeService.nodeArray = []
-                    this.treeService.treeNodes = []
-                    for (let i = 0; i < this.listStateAgency.length; i++) {
-                        const stateAgency = this.listStateAgency[i];
-                        let treeNode = this.json2TreeNode(stateAgency);
-                        let treeNodeItem = new TreeNodeItem(stateAgency.id, stateAgency.parentId, treeNode);
-                        this.treeService.nodeArray.push(treeNodeItem);
-                    }
-
-                    this.treeService.buildTree();
-                    // this.treeNodes = this.treeService.treeNodes;
-                    this.trees = this.treeService.treeNodes
-
-                    this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
-                    this.treeService.nodeArray = []
-
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        this.stateAgencyService.getAllStateAgencies(this.sortBy, this.sortOrder, this.searchKey).subscribe(async rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.listStateAgency = result.data;
+                this.treeService.nodeArray = []
+                this.treeService.treeNodes = []
+                for (let i = 0; i < this.listStateAgency.length; i++) {
+                    const stateAgency = this.listStateAgency[i];
+                    let treeNode = this.json2TreeNode(stateAgency);
+                    let treeNodeItem = new TreeNodeItem(stateAgency.id, stateAgency.parentId, treeNode);
+                    this.treeService.nodeArray.push(treeNodeItem);
                 }
-            }, error => {
-                if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
-                else this.toast.error(error.statusText);
-            })
 
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+                this.treeService.buildTree();
+                // this.treeNodes = this.treeService.treeNodes;
+                this.trees = this.treeService.treeNodes
+
+                this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
+                this.treeService.nodeArray = []
+
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
         this.loading = false;
     }
 
