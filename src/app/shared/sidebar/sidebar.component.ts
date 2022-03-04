@@ -357,14 +357,14 @@ export class SidebarComponent implements OnInit {
         isExpand: false,
         isAdmin: false,
         child: []
-      },
-      {
-        name: "Báo cáo doanh nghiệp",
-        routerLink: `/${SystemRoutingEnum.BUSINESS_REPORT}`,
-        icon: "mdi mdi-table-edit",
-        isExpand: false,
-        isAdmin: false,
-        child: []
+      // },
+      // {
+      //   name: "Báo cáo doanh nghiệp",
+      //   routerLink: `/${SystemRoutingEnum.BUSINESS_REPORT}`,
+      //   icon: "mdi mdi-table-edit",
+      //   isExpand: false,
+      //   isAdmin: false,
+      //   child: []
       }
     ];
     this.showMenuData = this.sidebarData; //showMenu use for Search
