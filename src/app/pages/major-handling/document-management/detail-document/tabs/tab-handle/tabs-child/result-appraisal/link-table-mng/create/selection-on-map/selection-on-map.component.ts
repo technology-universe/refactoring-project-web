@@ -65,7 +65,6 @@ export class SelectionOnMapForDocComponent implements AfterViewInit {
   }
 
   getCurrentObjClass(layerCode, layerSubCode) {
-    try {
       this.layerListService.getObjClassByCodeAndSubCode(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -86,9 +85,7 @@ export class SelectionOnMapForDocComponent implements AfterViewInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
 
 }

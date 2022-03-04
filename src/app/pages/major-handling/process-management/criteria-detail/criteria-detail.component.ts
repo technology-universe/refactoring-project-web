@@ -85,7 +85,6 @@ export class CriteriaDetailComponent implements OnInit {
     }
 
     async loadAdmstrProcedCriterias(procId: string) {
-        try {
             await this.bpService.listAdmstrProcedCriterias(this.sortBy, this.sortOrder, this.searchKey, procId, "").toPromise().then(data => {
                 let result = data as ApiReturnModel;
                 if (result.code == 0) {
@@ -96,9 +95,7 @@ export class CriteriaDetailComponent implements OnInit {
             }, error => {
                 this.toast.error(error.message)
             })
-        } catch (error) {
-            this.toast.error(error.message);
-        }
+
     }
 
     listToTree(listItem: any, typeCode: string) {

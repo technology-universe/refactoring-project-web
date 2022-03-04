@@ -126,7 +126,6 @@ export class TabsRecordLicenseComponent implements OnInit {
   }
   async getdataPBCert(item) {
     let url = await this.statistictService.checkDataCallApiRecordPBCert(this.static, item.code);
-    try {
       this.statistictService.createStatisticPBCertRecord("code", "asc", "", url).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -142,13 +141,10 @@ export class TabsRecordLicenseComponent implements OnInit {
         this.toast.error(error.message);
 
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
   async getdataPBDoc(item) {
     let url = await this.statistictService.checkDataCallApiRecordPBDoc(this.static, item.code);
-    try {
       this.statistictService.createStatisticPBDocRecord("code", "asc", "", url).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -163,12 +159,9 @@ export class TabsRecordLicenseComponent implements OnInit {
         this.toast.error(error.message);
 
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
   getLayerFields(layerCode, layerSubCode) {
-    try {
       this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -182,9 +175,7 @@ export class TabsRecordLicenseComponent implements OnInit {
         this.toast.error(error.message);
 
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
 
   getData() {
@@ -250,7 +241,6 @@ export class TabsRecordLicenseComponent implements OnInit {
   }
   async saveExcel() {
     let typeExport = await this.checkTypeExport();
-    try {
       this.statistictService.exportExcelPBRecord(typeExport.url, typeExport.type).subscribe(res => {
 
         var file = new File([res], 'excel.xlsx', { type: res.type });
@@ -270,9 +260,7 @@ export class TabsRecordLicenseComponent implements OnInit {
         }, 100
         )
       });
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
   saveExcel1() {
 

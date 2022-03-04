@@ -147,27 +147,7 @@ export class MapAppraisalComponent implements AfterViewInit {
 
   }
 
-  // getClickData(e){
-  //   try {
-  //     this.mapService.getDataOnMapClick(e.Id, this.selectedLayersObjClass).subscribe(rs => {
-  //       let result = rs as ApiReturnModel;
-  //       if (result.code == 0) {
-  //         let data = result.data as ClickResultModel;
-  //         if (data.data) {
-  //           this.clickData = data.data;
-  //           this.clickLayerName = data.objClass.name;
-  //           this._popup.open(this.clickLayerName, this.clickData, data.objClass.code, data.objClass.subCode);
-  //         }
-  //       } else {
-  //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-  //       }
-  //     }, error => {
-  //       this.toast.error(error.message);
-  //     })
-  //   } catch (error) {
-  //     this.toast.error(error.message);
-  //   }
-  // }
+
 
   ngOnDestroy(): void {
     if (this.mapService.mapView) {

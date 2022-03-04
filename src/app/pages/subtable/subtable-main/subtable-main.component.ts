@@ -75,8 +75,6 @@ export class SubtableMainComponent implements OnInit {
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @ViewChild('searchBusinessId') _selectboxEnt: SelectboxWSearchComponent;
-  // @ViewChild('searchIndustry') _selectboxIndustry: SelectboxWSearchComponent;
-  // @ViewChild('searchLayer') _selectboxLayer: SelectboxWSearchComponent;
 
 
   constructor(
@@ -96,7 +94,6 @@ export class SubtableMainComponent implements OnInit {
   }
   checkToken() {
     this.notify = '';
-    try {
       this.subtableService.checkToken().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -150,9 +147,7 @@ export class SubtableMainComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
   onSelectLayer($event) {
 
@@ -196,7 +191,6 @@ export class SubtableMainComponent implements OnInit {
     this.businessCode = $event.data.entCode;
   }
   getListIndustrialCluster() {
-    try {
       this.subtableService.getListIndustrialCluster().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -207,12 +201,9 @@ export class SubtableMainComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
   getListEnt(code) {
-    try {
       this.subtableService.getListEnt(code).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -223,12 +214,9 @@ export class SubtableMainComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
   getListIndustrialPark() {
-    try {
       this.subtableService.getListIndustrialPark().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -239,12 +227,9 @@ export class SubtableMainComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
   loadListLayer() {
-    try {
       this.subtableService.getList("").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -257,12 +242,9 @@ export class SubtableMainComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
   loadObjFieldsData() {
-    try {
       this.subtableService.getListObjFieldsByCode(this.layerCode, this.layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -281,9 +263,7 @@ export class SubtableMainComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
   loadLinkTable() {
     this.linkTable = [];
@@ -378,7 +358,6 @@ export class SubtableMainComponent implements OnInit {
       layer = layer + '/' + this.layerSubCode
     }
     let code = this.checkCode();
-    try {
       this.subtableService.getInfoLayerById(layer, code).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -402,9 +381,7 @@ export class SubtableMainComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(this.translate.instant("global_system_error"));
-    }
+
 
   }
   checkCode() {
@@ -484,7 +461,6 @@ export class SubtableMainComponent implements OnInit {
 
   }
   createEnterprise(data) {
-    try {
       this.subtableService.registerEnt(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -500,12 +476,9 @@ export class SubtableMainComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(this.translate.instant("global_system_error"));
-    }
+
   }
   updateEnterprise(id, data) {
-    try {
       this.subtableService.updateEnt(id, data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -521,9 +494,7 @@ export class SubtableMainComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(this.translate.instant("global_system_error"));
-    }
+
   }
   isDisabled() {
     if (this.layerCode == 'IndustrialCluster') {

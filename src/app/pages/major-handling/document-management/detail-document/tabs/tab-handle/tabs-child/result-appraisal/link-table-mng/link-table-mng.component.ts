@@ -113,7 +113,6 @@ export class LinkTableMngForDocComponent implements OnInit {
   }
 
   getLayerFields(layerCode, layerSubCode){
-    try {
       this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -128,13 +127,10 @@ export class LinkTableMngForDocComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
 
   getCurrentObjClass(layerCode, layerSubCode) {
-    try {
       this.layerListService.getObjClassByCodeAndSubCode(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -151,15 +147,12 @@ export class LinkTableMngForDocComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
 
   loadData(childCode, parentCode, searchKey) {
     this.isShowLoading = true;
     if (this.parentLayer.subCode) childCode = childCode + "/" + this.parentLayer.subCode;
-    try {
       this.mapService.getLinkTableByCode(childCode, parentCode, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         this.isShowLoading = false;
@@ -173,10 +166,7 @@ export class LinkTableMngForDocComponent implements OnInit {
         this.isShowLoading = false;
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.isShowLoading = false;
-      this.toast.error(error.message);
-    }
+
   }
 
   returnFieldData(objField: LayerFieldsModel, data){
@@ -235,7 +225,6 @@ export class LinkTableMngForDocComponent implements OnInit {
     this._deleteModal.close();
     let code = this.childData.code;
     if (this.parentLayer.subCode) code = code + "/" + this.parentLayer.subCode;
-    try {
       this.mapService.deleteFeatureFromLayer(code, this.childData.subCode, id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -247,9 +236,7 @@ export class LinkTableMngForDocComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
 
   viewMap(data){

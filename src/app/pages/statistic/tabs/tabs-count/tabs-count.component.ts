@@ -460,7 +460,6 @@ export class TabsCountComponent implements OnInit {
     this.reported.generatePdf("exportTableCount");
   }
   saveExcel() {
-    try {
       this.reported.callExcel(this.dataStatistic).subscribe(res => {
 
         var file = new File([res], 'excel.xlsx', { type: res.type });
@@ -479,9 +478,7 @@ export class TabsCountComponent implements OnInit {
         }, 100
         )
       });
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
 
   }
 }
