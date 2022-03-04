@@ -239,7 +239,15 @@ export class DocumentService {
     const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_DOCPROCSTEP);
     return this.http.post(url, data);
   }
+  getListEform(admstrProcedSectorId,admstrProcedId){
+    const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_EFORM}?admstrProcedSectorId=${admstrProcedSectorId}&admstrProcedId=${admstrProcedId}`
+    return this.http.get(url);
+  }
   
+  getListProcStepEform(id){
+    const url = `${this.mainApiUrl}${BusiProcConstant.LIST_PROC_STEP_EFORM_DETAIL}`.replace('{procStepEFormId}',id)
+    return this.http.get(url);
+  }
   checkDataCallApiRecordPBDoc(data) {
     var url = "";
     if (data.deparmant != '' && data.deparmant != undefined) {
@@ -282,4 +290,5 @@ export class DocumentService {
     }
     return url;
   }
+
 }

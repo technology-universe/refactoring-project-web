@@ -154,4 +154,13 @@ export class CreateCertificateSampleComponent implements OnInit {
       this.isDisabledSubmitImport = true;
     }
   }
+  changeCode(e){
+    // console.log(e)
+  }
+  changeName(e){
+    // console.log(e)
+  }
+  changeDecription(e){
+    // console.log(e)
+  }
 }
