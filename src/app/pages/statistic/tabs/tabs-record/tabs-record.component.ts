@@ -8,6 +8,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { TranslateService } from '@ngx-translate/core';
+import { listCri } from '../../shared/sharemodles/models';
 
 @Component({
   selector: 'stats-tabs-record',
@@ -32,7 +33,6 @@ export class TabsRecordComponent implements OnInit {
   objClassCode: string;
   objClassSubCode: string = '';
   url: string;
-
   sort: string = "desc";
   sortBy: string = "createdAt";
 
@@ -42,36 +42,31 @@ export class TabsRecordComponent implements OnInit {
   scrollbarBody: PerfectScrollbarConfigInterface = {};
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   searchKey: string;
-
+  subCode: string;
+  isShowSelectbox: boolean = false
+  listCriterion: listCri[];
+  criterionUrl: string;
+  selectionCriterionCode: string = 'null'
   @Input()
   get statistic(): any { return this._statistic; }
   set statistic(data: any) {
     if (data != null) {
-      this.newData = [];
-      this.objectData = [];
+      this.isShowSelectbox = false;
+
+      if (data.criteriaCode) {
+        this.isShowSelectbox = true;
+        this.selectionCriterionCode = 'null'
+      }
+
       this.url = this.reported.checkDataCallApiRecord(data);
       this.objClassCode = data.objClassCode;
       this.objClassSubCode = '';
-      let subCode='';
+      this.subCode = '';
       if (data.objClassSubCode != null) {
         this.objClassSubCode = `/${data.objClassSubCode}`;
-        subCode = data.objClassSubCode;
+        this.subCode = data.objClassSubCode;
       }
-      this.reported.getDataTable(data.objClassCode, this.objClassSubCode, "code", "asc", "", this.url).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.page=1;
-          this.allDataTable = [];
-          this.allDataTable = result.data;
-          this.dataTableFilter = result.data;
-          this.getLayerFields(data.objClassCode, subCode);
-          this.show = true;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
+      this.getDataRecord("")
     }
     if (data == null) {
       this.dataTable = [];
@@ -84,6 +79,27 @@ export class TabsRecordComponent implements OnInit {
     }
   }
   private _statistic: any = null;
+
+
+  @Input()
+  get cri(): any { return this._crivalue }
+  set cri(criValue) {
+    if (criValue != null) {
+      this.isShowSelectbox = true;
+      if (criValue.code.toLowerCase() == 'status') {
+        this.criterionUrl = criValue.code + 'codes'
+
+      }
+      else {
+        this.criterionUrl = criValue.code + 'code'
+
+      }
+      this.listCriterion = criValue.values
+      // console.log(criValue)
+    }
+  }
+
+  private _crivalue: any = null;
 
   constructor(private reported: ReportService,
     public toast: ToastrService,
@@ -98,7 +114,34 @@ export class TabsRecordComponent implements OnInit {
 
 
   public ngOnInit() {
- 
+
+  }
+  getDataRecord(criUrl) {
+    this.newData = [];
+    this.objectData = [];
+    try {
+      this.reported.getDataTable(this.objClassCode, this.objClassSubCode, "code", "asc", "", this.url, criUrl).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.page = 1;
+          this.allDataTable = [];
+          this.allDataTable = result.data;
+          this.dataTableFilter = result.data;
+          this.getLayerFields(this.objClassCode, this.subCode);
+          this.show = true;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") {
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
   getLayerFields(layerCode, layerSubCode) {
     this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
@@ -118,25 +161,25 @@ export class TabsRecordComponent implements OnInit {
   FormatDateToDDMMYYY(date) {
     let newDate = "";
     let checkDate = / /.test(date);
-    if(date == undefined) return newDate = 'Không có thông tin'
+    if (date == undefined) return newDate = 'Không có thông tin'
 
-    if(checkDate){
+    if (checkDate) {
       let spliTime = date.split(" ");
       let arr = spliTime[0].split("-");
       newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
     }
-    else{
+    else {
       let arr = date.split("-");
       newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
     }
     return newDate
   }
   getData() {
-    this.objectData=[];
+    this.objectData = [];
 
     if (this.allDataTable.length > 0) {
       const valueToRemove = ["shape", "objectId", "status", "id"];
-      const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate","time","endingDate","startingDate","startingDate","year"]
+      const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate", "time", "endingDate", "startingDate", "startingDate", "year"]
       for (let a = 0; a < valueToRemove.length; a++) {
         this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
       }
@@ -155,7 +198,7 @@ export class TabsRecordComponent implements OnInit {
             this.allDataTable[i][key] = obj.name;
           }
 
-          
+
           if (b.length == 0) {
             _dataDetail[key] = this.allDataTable[i][key];
 
@@ -227,7 +270,19 @@ export class TabsRecordComponent implements OnInit {
       this.toast.error(error.message); 
     });
   }
+  onChangeCriterion(e) {
+    let criterionCode = e.target.value
+    if (criterionCode != 'null') {
+      // this.page=1;
 
+      let urlCri = `&${this.criterionUrl}=${criterionCode}`
+      this.getDataRecord(urlCri)
+    }
+    else {
+      this.getDataRecord("")
+
+    }
+  }
 }
 
 

@@ -155,12 +155,12 @@ export class AppraisalResult {
   objClass: string;
 }
 export class admstrProced {
-  admstrProcedSectorId: string;
-  code: string;
-  id: string;
-  name: string;
-  objClassCodeITD: string;
-  objClassSubCodeITD: string;
+  admstrProcedSectorId?: string;
+  code?: string;
+  id?: string;
+  name?: string;
+  objClassCodeITD?: string;
+  objClassSubCodeITD?: string;
 }
 export class ShapeModel {
   constructor() {
