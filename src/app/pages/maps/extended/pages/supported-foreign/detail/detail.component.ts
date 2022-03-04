@@ -62,7 +62,6 @@ export class DetailComponent implements OnInit {
   }
 
   loadData(layerCode: string, id: string) {
-    try {
       this.extendedDataService.getDetailById(layerCode, id).subscribe(rs => {
         this.isShowLoading = false;
         let result = rs as ApiReturnModel;
@@ -78,10 +77,7 @@ export class DetailComponent implements OnInit {
         this.isShowLoading = false;
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.isShowLoading = false;
-      this.toast.error(error.message);
-    }
+
   }
 
   getBaseEntByCode(code: string){

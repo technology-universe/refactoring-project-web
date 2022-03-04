@@ -34,7 +34,6 @@ export class ExtendedComponent implements OnInit {
   }
 
   loadData(){
-    try {
       this.layerListService.getListByFuncCode("FMITDE", "asc", "name", "").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -48,9 +47,7 @@ export class ExtendedComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
 
   viewDetail(layer: LayerListModel){

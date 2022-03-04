@@ -119,7 +119,6 @@ export class TabsRecordComponent implements OnInit {
   getDataRecord(criUrl) {
     this.newData = [];
     this.objectData = [];
-    try {
       this.reported.getDataTable(this.objClassCode, this.objClassSubCode, "code", "asc", "", this.url, criUrl).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -139,9 +138,7 @@ export class TabsRecordComponent implements OnInit {
         else this.toast.error(error.statusText);
 
       })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+
   }
   getLayerFields(layerCode, layerSubCode) {
     this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {

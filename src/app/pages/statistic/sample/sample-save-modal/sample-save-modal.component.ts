@@ -122,7 +122,6 @@ export class SampleSaveModalComponent implements OnInit {
     });
   }
   delete() {
-    try {
       this.reported.deleteReport(this.urlDelete).subscribe(res => {
         let result = res as ApiReturnModel;
         if (result.code == 0) {
@@ -134,10 +133,7 @@ export class SampleSaveModalComponent implements OnInit {
         this.toast.error(error.message);
 
       })
-    }
-    catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
   private getDismissReason(reason: any): string {
     if (reason === ModalDismissReasons.ESC) {
@@ -166,7 +162,6 @@ export class SampleSaveModalComponent implements OnInit {
       businessCode: this.businessCode,
     }
 
-    try {
       this.reported.getReportSample(data).subscribe(res => {
         let result = res as ApiReturnModel;
         if (result.code == 0) {
@@ -184,10 +179,7 @@ export class SampleSaveModalComponent implements OnInit {
         this.toast.error(error.message);
 
       })
-    }
-    catch (error) {
-      this.toast.error(error.message);
-    }
+
 
   }
   contentLoaded() {
@@ -211,7 +203,6 @@ export class SampleSaveModalComponent implements OnInit {
   }
 
   loadListDistrict() {
-    try {
       this.reported.getListDistrict("").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -223,12 +214,9 @@ export class SampleSaveModalComponent implements OnInit {
         this.toast.error(error.message);
 
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
   getListIndCluster() {
-    try {
       this.reported.getIndClus().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -240,9 +228,7 @@ export class SampleSaveModalComponent implements OnInit {
         this.toast.error(error.message);
 
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
   onChangeDistrict(event) {
     this.selectionDistrict = event.target.value;

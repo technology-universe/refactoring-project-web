@@ -129,7 +129,6 @@ export class ResultAppraisalComponent implements OnInit {
 
   }
   getLayerFields(layerCode, layerSubCode) {
-    try {
       this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -142,9 +141,7 @@ export class ResultAppraisalComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
   filterNotInputFields() {
     this._returnData = AutoFormProcess.FormatToShowing(this._data, this._isCreateNew, this.layerFields, this._notShowingEditorFields);
@@ -216,7 +213,6 @@ export class ResultAppraisalComponent implements OnInit {
   }
 
   getListObjClasses(layerCode, layerSubCode) {
-    try {
       this.layerListService.getList("").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -249,9 +245,7 @@ export class ResultAppraisalComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
 
   toggleBasicInfor() {
@@ -332,7 +326,6 @@ export class ResultAppraisalComponent implements OnInit {
       }
     }
 
-    try {
       this.mapService.addFeatureToLayer(this.layerCode, this.layerSubCode, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -346,12 +339,9 @@ export class ResultAppraisalComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(this.translate.instant("global_system_error"));
-    }
+
   }
   getDocumentID(id) {
-    try {
       this.documentService.getDocsByID(id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -365,9 +355,7 @@ export class ResultAppraisalComponent implements OnInit {
         this.toast.error(error.message);
 
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
   dataProcessingForActionObj(data) {
     let obj = {}
@@ -428,7 +416,6 @@ export class ResultAppraisalComponent implements OnInit {
     let data = {
       BusinessCode: this.businessCode
     }
-    try {
       this.documentService.updateDocumentId(this.documentDetail.id, data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -439,15 +426,12 @@ export class ResultAppraisalComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(this.translate.instant("global_system_error"));
-    }
+
   }
 
   // get data layer by code
 
   getdataObj(layerEditor) {
-    try {
       this.documentService.getInfoLayerById(layerEditor.code, this.businessCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -459,9 +443,7 @@ export class ResultAppraisalComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(this.translate.instant("global_system_error"));
-    }
+
   }
 
   //link table
@@ -571,7 +553,6 @@ export class ResultAppraisalComponent implements OnInit {
 
   updateFeature(layerCode: string, layerSubCode: string, featureId: string, data: object) {
     let obj = this.dataProcessingForActionObj(data) as any;
-    try {
       this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -586,9 +567,7 @@ export class ResultAppraisalComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(this.translate.instant("global_system_error"));
-    }
+
   }
 
   openLicense() {
@@ -623,7 +602,6 @@ export class ResultAppraisalComponent implements OnInit {
     else this._confirmSync.close();
   }
   getEnterpriseDpi(code: string) {
-    try {
       this.mapService.getEnterpriseDpiByCode(code).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -636,9 +614,7 @@ export class ResultAppraisalComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
   syncData() {
     for (const [key, value] of Object.entries(this._basicInforData)) {

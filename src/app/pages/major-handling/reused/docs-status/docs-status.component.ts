@@ -35,7 +35,6 @@ export class DocsStatusComponent implements OnInit {
   }
 
   getAPIDoc(data) {
-    try {
       this.documentService.createStatisticPBDoc(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -48,9 +47,7 @@ export class DocsStatusComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
 
   genderDataHeader(cri, data) {
