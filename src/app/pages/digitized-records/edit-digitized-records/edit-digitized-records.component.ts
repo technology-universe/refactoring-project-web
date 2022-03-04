@@ -191,7 +191,6 @@ export class EditDigitizedRecordsComponent implements OnInit {
     this.updateData(data);
   }
   onChangeAdmstrProcedSector(e) {
-    // debugger
     this.isShowChemical = false;
     this.isShowEnegy = false;
     this.admstrProcedSectorCode = e.target.value;

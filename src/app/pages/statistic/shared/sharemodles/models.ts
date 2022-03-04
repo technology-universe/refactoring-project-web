@@ -125,7 +125,10 @@ export interface statisticPBDoc{
 	admstrProcedCode: string
 }
 
-
+export interface listCri{
+	name:string,
+	code:string
+}[]
 
 
 
