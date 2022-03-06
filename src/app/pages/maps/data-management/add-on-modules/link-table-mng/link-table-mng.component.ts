@@ -87,6 +87,7 @@ export class LinkTableMngComponent implements OnInit {
     this.parentData = null;
     this.showingData = [];
     this.searchKey = "";
+    this.page = 1;
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title', 
       centered: this.centerPage,

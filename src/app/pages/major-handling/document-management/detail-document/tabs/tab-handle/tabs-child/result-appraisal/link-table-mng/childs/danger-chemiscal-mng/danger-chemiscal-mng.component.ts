@@ -111,7 +111,6 @@ export class DangerChemiscalMngForDocComponent implements OnInit {
   }
 
   getLayerFields(layerCode, layerSubCode){
-    try {
       this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -125,13 +124,10 @@ export class DangerChemiscalMngForDocComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
 
   getCurrentObjClass(layerCode, layerSubCode) {
-    try {
       this.layerListService.getObjClassByCodeAndSubCode(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -148,14 +144,11 @@ export class DangerChemiscalMngForDocComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
 
   loadData(tradeCode: string, searchKey: string) {
     this.isShowLoading = true;
-    try {
       this.mapService.getLinkTableByCode(this.dangerChemicalCode, tradeCode, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         this.isShowLoading = false;
@@ -170,10 +163,7 @@ export class DangerChemiscalMngForDocComponent implements OnInit {
         this.isShowLoading = false;
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.isShowLoading = false;
-      this.toast.error(error.message);
-    }
+
   }
 
   returnFieldData(objField: LayerFieldsModel, data){
@@ -230,7 +220,6 @@ export class DangerChemiscalMngForDocComponent implements OnInit {
   deleteData($event){
     let id = $event;
     this._deleteModal.close();
-    try {
       this.mapService.deleteFeatureFromLayer(this.dangerChemicalCode, "", id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -242,9 +231,7 @@ export class DangerChemiscalMngForDocComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
 
 }

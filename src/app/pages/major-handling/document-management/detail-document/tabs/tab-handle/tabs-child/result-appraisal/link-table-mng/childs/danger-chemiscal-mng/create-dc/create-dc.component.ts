@@ -107,7 +107,6 @@ export class CreateDcForDocComponent implements OnInit {
   }
   
   getCurrentObjClass(layerCode, layerSubCode) {
-    try {
       this.layerListService.getObjClassByCodeAndSubCode(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -124,13 +123,10 @@ export class CreateDcForDocComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
 
   getLayerFields(layerCode, layerSubCode){
-    try {
       this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -143,9 +139,7 @@ export class CreateDcForDocComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
 
   //#region Auto Form
@@ -175,7 +169,6 @@ export class CreateDcForDocComponent implements OnInit {
   }
 
   create(data){
-    try {
       this.mapService.addFeatureToLayer(this.dangerChemicalCode, "", data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -188,13 +181,10 @@ export class CreateDcForDocComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
 
   update(id: string, data){
-    try {
       this.mapService.updateFeatureToLayer(this.dangerChemicalCode, "", id, data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -207,9 +197,7 @@ export class CreateDcForDocComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
   //#endregion
 

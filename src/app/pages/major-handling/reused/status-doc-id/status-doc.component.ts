@@ -47,7 +47,6 @@ export class StatusDocIdComponent implements OnInit {
     this.getStatistic(data)
   }
   getStatistic(data) {
-    try {
       this.documentService.getStatisticId(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -60,9 +59,7 @@ export class StatusDocIdComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
   genderDataHeader(data :statisticProcStep) {
     let cri = data.structure.statuses;

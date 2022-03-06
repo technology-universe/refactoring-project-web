@@ -114,7 +114,6 @@ export class CreateForDocComponent implements OnInit {
   }
   
   getCurrentObjClass(layerCode, layerSubCode) {
-    try {
       this.layerListService.getObjClassByCodeAndSubCode(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -131,13 +130,10 @@ export class CreateForDocComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
 
   getLayerFields(layerCode, layerSubCode){
-    try {
       this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -163,9 +159,7 @@ export class CreateForDocComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
 
   //#region Auto Form
@@ -211,7 +205,6 @@ export class CreateForDocComponent implements OnInit {
   }
 
   create(data){
-    try {
       let code = this.childData.code;
       if (this.parentLayer.subCode) code = code + "/" + this.parentLayer.subCode;
       this.mapService.addFeatureToLayer(code, this.childData.subCode, data).subscribe(rs => {
@@ -226,13 +219,10 @@ export class CreateForDocComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
 
   update(id: string, data){
-    try {
       let code = this.childData.code;
       if (this.parentLayer.subCode) code = code + "/" + this.parentLayer.subCode;
       this.mapService.updateFeatureToLayer(code, this.childData.subCode, id, data).subscribe(rs => {
@@ -247,9 +237,7 @@ export class CreateForDocComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
   //#endregion
 

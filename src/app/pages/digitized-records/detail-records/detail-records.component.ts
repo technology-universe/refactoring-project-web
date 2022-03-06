@@ -268,8 +268,9 @@ export class DetailRecordsComponent implements OnInit {
     }).subscribe(response => {
       const file = new Blob([response], { type: 'application/pdf' });
       const fileURL = URL.createObjectURL(file);
-
       window.open(fileURL, '_blank');
+    }, error => {
+      this.toast.error(error.message);
     })
   }
 }

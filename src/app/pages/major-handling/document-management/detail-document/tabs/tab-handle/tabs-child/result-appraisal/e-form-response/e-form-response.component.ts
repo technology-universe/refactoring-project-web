@@ -48,7 +48,7 @@ export class EFormResponseComponent implements OnInit {
 
   }
   loadListEForm(admstrProcedSectorId, id) {
-    try {
+
       this.documentService.getListEform(admstrProcedSectorId, id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -59,16 +59,13 @@ export class EFormResponseComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+
   }
   loadListProcStepEForm(id) {
-    try {
+  
       this.documentService.getListProcStepEform(id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // debugger
           this.totalData = result.data.length
           this.showingData = result.data
         } else {
@@ -77,9 +74,7 @@ export class EFormResponseComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+
   }
   onChangeEForm(e) {
     this.fileTemplateURL = e.data.fileTemplateURL

@@ -66,7 +66,6 @@ export class ProcessManagementComponent implements OnInit {
 
   loadData(admstrProcedSectorId:string, page: number, sort: string, sortBy:string, searchKey: string){
     this.isShowLoading = true;
-    try {
       this.bpService.listPagingAdmstrProceds(admstrProcedSectorId, page, sort, sortBy, searchKey).subscribe(rs => {
         this.isShowLoading = false;
         let result = rs as ApiReturnModel;
@@ -82,10 +81,7 @@ export class ProcessManagementComponent implements OnInit {
         this.isShowLoading = false;
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.isShowLoading = false;
-      this.toast.error(error.message);
-    }
+
   }
 
   changePage($event) {
@@ -117,7 +113,6 @@ export class ProcessManagementComponent implements OnInit {
     let data = {
       name: $event.name
     } as UpdateProcessModel;
-    try {
       this.bpService.updateAdmstrProced(id, data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -130,8 +125,6 @@ export class ProcessManagementComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
 }

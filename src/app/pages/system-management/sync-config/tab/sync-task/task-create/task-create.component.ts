@@ -158,7 +158,6 @@ export class TaskCreateComponent implements OnInit {
                 data.execDate = this.today
                 data.execTime = null
             }
-            try {
                 this.taskService.create(data).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
@@ -176,9 +175,7 @@ export class TaskCreateComponent implements OnInit {
                 }, error => {
                     this.toast.error(error.message);
                 })
-            } catch (error) {
-                this.toast.error(error.message);
-            }
+
             // Chỉnh sửa
         } else {
             if (!this.listStatus.some(s => s.id == form.syncStatus)) {
@@ -220,7 +217,6 @@ export class TaskCreateComponent implements OnInit {
                 data.execDate = this.today
                 data.periodicMinute = this.data.periodicMinute
             }
-            try {
                 this.taskService.update(data).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
@@ -232,9 +228,7 @@ export class TaskCreateComponent implements OnInit {
                 }, error => {
                     this.toast.error(error.message);
                 })
-            } catch (error) {
-                this.toast.error(error.message);
-            }
+
         }
 
     }
@@ -246,7 +240,6 @@ export class TaskCreateComponent implements OnInit {
     }
 
     loadData() {
-        try {
             this.taskService.getById(this.taskId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
@@ -307,9 +300,7 @@ export class TaskCreateComponent implements OnInit {
             }, error => {
                 this.toast.error(error.message);
             })
-        } catch (error) {
-            this.toast.error(error.message);
-        }
+
     }
 
     getListJob() {

@@ -54,7 +54,6 @@ export class TabsCountLicenseComponent implements OnInit {
   }
   async saveExcel() {
     let typeExport = await this.checkTypeExport();
-    try {
       this.statistictService.exportExcelPB(this.static,typeExport).subscribe(res => {
 
         var file = new File([res], 'excel.xlsx', { type: res.type });
@@ -74,8 +73,6 @@ export class TabsCountLicenseComponent implements OnInit {
         }, 100
         )
       });
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
 }

@@ -142,7 +142,6 @@ export class MainComponent implements OnInit {
     return years;
   }
   getProcedure(code) {
-    try {
       this.statistictService.getListProcedure("code", "asc", "", code).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -165,9 +164,7 @@ export class MainComponent implements OnInit {
         this.toast.error(error.message);
 
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
   onModelChangeForm($event) {
     if (!moment($event, 'YYYY-MM-DD', true).isValid()) {
@@ -214,7 +211,7 @@ export class MainComponent implements OnInit {
     }
   }
   getListDepartment() {
-    try {
+
       this.statistictService.getListDepartment().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -237,9 +234,7 @@ export class MainComponent implements OnInit {
         this.toast.error(error.message);
 
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
   isDisabledProcedure() {
     if (this.selectionDepartmant != null) {
@@ -338,7 +333,7 @@ export class MainComponent implements OnInit {
     }
   }
   getAPICert(data) {
-    try {
+
       this.statistictService.createStatisticPB(data).subscribe(async rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -360,9 +355,7 @@ export class MainComponent implements OnInit {
         this.toast.error(error.message);
 
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
   generateTitle() {
     if (this.typeLicense == 'HS') {
@@ -431,7 +424,7 @@ export class MainComponent implements OnInit {
     return newDate
   }
   getAPIDoc(data) {
-    try {
+
       this.statistictService.createStatisticPBDoc(data).subscribe(async rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -453,9 +446,7 @@ export class MainComponent implements OnInit {
         this.toast.error(error.message);
 
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
 
   checkTime() {
@@ -514,7 +505,7 @@ export class MainComponent implements OnInit {
 
   }
   getTypeObjCert(code) {
-    try {
+
       this.statistictService.getListTypeObjCert(code).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -538,9 +529,7 @@ export class MainComponent implements OnInit {
         this.toast.error(error.message);
 
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
   isDisabledDepartment() {
     if (this.typeLicense == 'null') {

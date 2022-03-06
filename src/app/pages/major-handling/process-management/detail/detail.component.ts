@@ -47,7 +47,6 @@ export class DetailComponent implements OnInit {
   }
 
   getProcessById(id: string){
-    try {
       this.bpService.readAdmstrProced(id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -59,13 +58,10 @@ export class DetailComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
 
   getProcStep(proc: AdmstrProcedModel){
-    try {
       this.bpService.listProcSteps(proc.admstrProcedSectorId, proc.id, "").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -78,9 +74,7 @@ export class DetailComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
 
   back(){
@@ -91,7 +85,6 @@ export class DetailComponent implements OnInit {
     }
   }
   getProcStepDocumentLinkID(proc: AdmstrProcedModel) {
-    try {
       this.bpService.getProcStepLinkByID( proc.id,proc.admstrProcedSectorId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -103,9 +96,7 @@ export class DetailComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+
   }
 
 }
