@@ -12,6 +12,7 @@ import { EFormService } from '../../shared/services/e-form.service';
 import { ProcStepEFormModel, ProcStepEFormDetailModel } from '../../shared/models/e-form.model';
 import { ViewAttachFileModalComponent } from '@reused/view-attach-file-modal/view-attach-file-modal.component';
 import { CreateInputComponent } from './create-input/create-input.component';
+import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 
 @Component({
   selector: 'app-design',
@@ -42,6 +43,11 @@ export class DesignComponent implements OnInit {
   //sort
   sort: string = "desc";
   sortBy: string = "InputNameOnFile";
+  //delete
+  @ViewChild(ConfirmModalComponent) _confirmModal: ConfirmModalComponent;
+  title: string = "busi-proc-e_form_design_delete_title";
+  subTitle: string = "busi-proc-e_form_design_delete_subtitle";
+  modalType: string = "delete";
 
   constructor(private mainService: MainService, private authService: AuthService, private activatedRoute: ActivatedRoute, private routerService: Router,
     public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private eFormService: EFormService) { 
@@ -141,8 +147,23 @@ export class DesignComponent implements OnInit {
     this._actionModal.open(data, this.procStepEFormData, "update")
   }
 
-  delete(data){
-    
+  delete(data: ProcStepEFormDetailModel){
+    this._confirmModal.open(data);
+  }
+
+  onSubmitDelete(data: ProcStepEFormDetailModel){
+    this.eFormService.deleteProcStepEFormDetail(data.id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.loadData(this.dataId);
+        this._confirmModal.close();
+        this.toast.success(this.translate.instant("busi-proc-e_form_design_delete_success"));
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   create() {

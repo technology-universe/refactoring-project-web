@@ -112,3 +112,4 @@
 </div>
 <view-attach-file-modal [title]="'busi-proc-e_form_file_viewer_title'"></view-attach-file-modal>
 <design-input-modal (onActionSuccess)="onActionSuccess()"></design-input-modal>
+<confirm-modal (onClick)="onSubmitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
