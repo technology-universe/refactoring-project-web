@@ -528,7 +528,7 @@ export class SidebarComponent implements OnInit {
 
   //#region Notification
   getNotificationLog(){
-    this.notificationService.getListPagingCurrentUserNotificationLog(1).subscribe(rs => {
+    this.notificationService.getListPagingCurrentUserNotificationLog(1, "0").subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         let data = result.data as ListPagingModel;
