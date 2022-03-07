@@ -1,8 +1,8 @@
 <div class="card">
     <div *ngIf="isShowSelectbox" class="card-selectbox">
         <div class="row box-selectbox">
-            <label for="" class="col-md-3 col-lg-3 label-cri">{{"statistic-criterion- filter" | translate }} :</label>
-            <div class="col-lg-9 col-md-9">
+            <label for="" class="col-md-3 col-lg-3 label-cri">{{nameCri}} :</label>
+            <div class="col-lg-9 col-md-9 pl-3">
                 <select class="form-control custom-select mb-0" (change)="onChangeCriterion($event)" [(ngModel)]="selectionCriterionCode">
                     <option class="title" value=null>{{'statistic-select-criterion' | translate}}</option>
                     <option *ngFor="let item of listCriterion" value="{{item.code}}">{{item.name}}</option>
