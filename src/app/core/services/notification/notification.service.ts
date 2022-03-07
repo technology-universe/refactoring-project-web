@@ -70,8 +70,11 @@ export class NotificationService {
     return this.http.get(url);
   }
 
-  getListPagingCurrentUserNotificationLog(page: number){
-    const url = this.notificationApiUrl.concat(Constant.NOTIFICATION_LOG_OFMINE_LIST_PAGING).replace('{page}', page+"");
+  getListPagingCurrentUserNotificationLog(page: number, isRead?: string){
+    let url = this.notificationApiUrl.concat(Constant.NOTIFICATION_LOG_OFMINE_LIST_PAGING).replace('{page}', page+"");
+    if (isRead) url = url.replace('{isRead}', isRead);
+    else url = url.replace('&read={isRead}', "");
+
     return this.http.get(url);
   }
 

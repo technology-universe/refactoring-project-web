@@ -66,7 +66,8 @@ export class NotificationCenterComponent implements OnInit {
   }
 
   loadData(page: number){
-    this.notificationService.getListPagingAllNotificationLogWithin(30, page).subscribe(rs => {
+    // this.notificationService.getListPagingAllNotificationLogWithin(30, page).subscribe(rs => {
+    this.notificationService.getListPagingCurrentUserNotificationLog(page).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         let data = result.data as ListPagingModel;
