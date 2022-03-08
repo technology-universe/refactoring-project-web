@@ -48,7 +48,7 @@ export class EFormResponseComponent implements OnInit {
 
   }
   loadListEForm(admstrProcedSectorId, id) {
-
+      // debugger
       this.documentService.getListEform(admstrProcedSectorId, id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -62,7 +62,7 @@ export class EFormResponseComponent implements OnInit {
 
   }
   loadListProcStepEForm(id) {
-  
+    // debugger
       this.documentService.getListProcStepEform(id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -78,7 +78,7 @@ export class EFormResponseComponent implements OnInit {
   }
   onChangeEForm(e) {
     this.fileTemplateURL = e.data.fileTemplateURL
-    // this.srcUrl = e.data.fileTemplateURL
+    this.srcUrl = e.data.fileTemplateURL
     this.loadListProcStepEForm(e.id)
   }
   validate(type: string, value, maxSize: number, minSize: number, maxValue: string, minValue: string) {
