@@ -121,7 +121,8 @@ export class ResultAppraisalComponent implements OnInit {
       this._isPass = false;
       this.admstrProced ={
         id : res.admstrProced.id,
-        admstrProcedSectorId : res.admstrProced.admstrProcedSectorId
+        admstrProcedSectorId : res.admstrProced.admstrProcedSectorId,
+        documentId: this.documentId
       }
 
 

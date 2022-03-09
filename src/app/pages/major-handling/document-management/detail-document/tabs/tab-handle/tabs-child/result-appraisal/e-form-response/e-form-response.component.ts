@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { AutoFormRegex } from '@app/core/lib/auto-form-regex';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { admstrProced } from '@app/pages/major-handling/shared/models/document.model';
+import { admstrProced, eformData } from '@app/pages/major-handling/shared/models/document.model';
 import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
 import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
 import { ApiReturnModel } from '@app/shared/models/global.model';
@@ -21,11 +21,13 @@ export class EFormResponseComponent implements OnInit {
   fileTemplateURL: string;
   srcUrl: string;
   isLoading: boolean = false
-  title: string
+  title: string;
+  documentId: string;
   @Input()
   get admstrProced(): admstrProced { return this._admstrProced }
   set admstrProced(admstrProced: admstrProced) {
     if (admstrProced) {
+      this.documentId = admstrProced.documentId
       this.loadListEForm(admstrProced.admstrProcedSectorId, admstrProced.id);
       // console.log(admstrProced)
     }
@@ -48,44 +50,103 @@ export class EFormResponseComponent implements OnInit {
 
   }
   loadListEForm(admstrProcedSectorId, id) {
-      // debugger
-      this.documentService.getListEform(admstrProcedSectorId, id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.eform = result.data
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
+    // debugger
+    this.documentService.getListEform(admstrProcedSectorId, id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.eform = result.data
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
 
   }
   loadListProcStepEForm(id) {
     // debugger
-      this.documentService.getListProcStepEform(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.totalData = result.data.length
-          this.showingData = result.data
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
+    this.documentService.getListProcStepEform(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        // debugger
+        this.totalData = result.data.length
+        this.showingData = result.data
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
 
   }
   onChangeEForm(e) {
     this.fileTemplateURL = e.data.fileTemplateURL
     this.srcUrl = e.data.fileTemplateURL
     this.loadListProcStepEForm(e.id)
+    this.loadInfoEform(e.id)
   }
   validate(type: string, value, maxSize: number, minSize: number, maxValue: string, minValue: string) {
     return AutoFormRegex.AutoValidate(type, value, maxSize, minSize, maxValue, minValue);
   }
   submit() {
+    this.tranferData();
 
+  }
+  tranferData() {
+    let data = []
+
+    for (let i = 0; i < this.totalData; i++) {
+      let object: eformData = {
+        document: {
+          id: this.documentId
+        },
+        procStepEFormDetail: {
+          id: this.showingData[i].id
+        },
+        value: this.showingData[i].value
+      }
+      data.push(object)
+    }
+    this.saveInput(data);
+  }
+  saveInput(data) {
+    this.documentService.saveEformData(data).subscribe(rs => {
+      let result = rs as unknown as ApiReturnModel;
+      if (result.code == 0) {
+        // debugger
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+  loadInfoEform(id){
+    this.documentService.LoadInfoProcStepEform(id,this.documentId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let length = result.data.length
+        let data = result.data
+        if(length>0){
+          this.checkInsertValue(data)
+
+        }
+
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+  checkInsertValue(data){
+    for (let i = 0; i < this.totalData; i++) {
+      this.showingData.filter((item)=>{
+        if(item.id == data[i].procStepEFormDetail?.id){
+          item.value = data[i].value
+        }
+      })
+    }
   }
   openViewFile() {
     this._fileViewer.open(this.fileTemplateURL);
@@ -93,7 +154,7 @@ export class EFormResponseComponent implements OnInit {
   contentLoaded() {
     this.isLoading = false;
   }
-  download() { 
+  download() {
     // saveAs(row.fileURL, row.fileName);
 
   }

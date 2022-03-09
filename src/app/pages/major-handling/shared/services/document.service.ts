@@ -30,7 +30,7 @@ export class DocumentService {
     this.documentDetail.next(data);
   }
 
-  shareRefesDocumentDetail(boolean){
+  shareRefesDocumentDetail(boolean) {
     this.refesDocumentDetail.next(boolean)
   }
 
@@ -163,11 +163,11 @@ export class DocumentService {
     return this.http.get(url);
   }
 
-  downloadAttachmentByID(id: string){
+  downloadAttachmentByID(id: string) {
     const url = `${this.mainApiUrl}${BusiProcConstant.DOWNLOAD_ATTACHMENT_BY_ID}`
       .replace("{id}", id);
-      
-    return this.http.get(url, {observe: 'response', responseType: 'blob'});
+
+    return this.http.get(url, { observe: 'response', responseType: 'blob' });
   }
 
   getListDepartment(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
@@ -201,7 +201,7 @@ export class DocumentService {
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_ADMPROCEDSECTOR}`
     return this.http.get<any>(url)
   }
-  getAdmstrProced(admstrProcedSectorId){
+  getAdmstrProced(admstrProcedSectorId) {
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_ADMSTRPROCED}?admstrProcedSectorId=${admstrProcedSectorId}`
     return this.http.get<any>(url)
   }
@@ -239,14 +239,25 @@ export class DocumentService {
     const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_DOCPROCSTEP);
     return this.http.post(url, data);
   }
-  getListEform(admstrProcedSectorId,admstrProcedId){
+  getListEform(admstrProcedSectorId, admstrProcedId) {
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_EFORM}?admstrProcedSectorId=${admstrProcedSectorId}&admstrProcedId=${admstrProcedId}`
     return this.http.get(url);
   }
-  
-  getListProcStepEform(id){
-    const url = `${this.mainApiUrl}${BusiProcConstant.LIST_PROC_STEP_EFORM_DETAIL}`.replace('{procStepEFormId}',id)
+
+  LoadInfoProcStepEform(id, documentId) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.LOAD_INFO_PROC_STEP_EFORM_DETAIL}`
+      .replace('{documentId}', documentId)
+      .replace('{procStepEFormId}', id)
     return this.http.get(url);
+  }
+  // PBDocEFormData?documentId={documentId}&procStepEFormId={procStepEFormId}
+  getListProcStepEform(id) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.LIST_PROC_STEP_EFORM_DETAIL}`.replace('{procStepEFormId}', id)
+    return this.http.get(url);
+  }
+  saveEformData(data) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.EFORM_DATA}`
+    return this.http.post(url, data);
   }
   checkDataCallApiRecordPBDoc(data) {
     var url = "";
