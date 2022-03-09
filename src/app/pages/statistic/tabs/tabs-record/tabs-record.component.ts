@@ -46,7 +46,8 @@ export class TabsRecordComponent implements OnInit {
   isShowSelectbox: boolean = false
   listCriterion: listCri[];
   criterionUrl: string;
-  selectionCriterionCode: string = 'null'
+  selectionCriterionCode: string = 'null';
+  nameCri:string;
   @Input()
   get statistic(): any { return this._statistic; }
   set statistic(data: any) {
@@ -86,6 +87,7 @@ export class TabsRecordComponent implements OnInit {
   set cri(criValue) {
     if (criValue != null) {
       this.isShowSelectbox = true;
+      this.nameCri = criValue.name
       if (criValue.code.toLowerCase() == 'status') {
         this.criterionUrl = criValue.code + 'codes'
 

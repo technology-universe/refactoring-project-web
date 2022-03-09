@@ -59,6 +59,7 @@ export class ModalLicenseComponent implements OnInit {
   open(type, data) {
 
     if (type == 'LICENSE') {
+
       this.isShow = true;
       this.title = 'document-license';
       this.admstrProcedId = data?.admstrProced?.id;
@@ -115,10 +116,10 @@ export class ModalLicenseComponent implements OnInit {
     this.certService.deleteCertificateFileAfterView(this.currentCertificate.fileURL).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code != 0) {
-        this.toast.error(result.message);
+        // this.toast.error(result.message);
       }
     }, error => {
-      this.toast.error(error.message);
+      // this.toast.error(error.message);
     })
   }
 
@@ -155,46 +156,46 @@ export class ModalLicenseComponent implements OnInit {
     saveAs(this.srcUrl, this.nameDocx);
   }
 
-  upload() {
-    const formData = new FormData();
-    formData.append('file', this.fileUpload);
-    formData.append('code', this.code);
-    formData.append('name', this.name);
-    formData.append('admstrProcedId', this.admstrProcedId);
-    formData.append('objClassCode', this.ObjClassCode);
-    formData.append('objClasSubCode', this.ObjClasSubCode);
-    formData.append('decription', "");
+  // upload() {
+  //   const formData = new FormData();
+  //   formData.append('file', this.fileUpload);
+  //   formData.append('code', this.code);
+  //   formData.append('name', this.name);
+  //   formData.append('admstrProcedId', this.admstrProcedId);
+  //   formData.append('objClassCode', this.ObjClassCode);
+  //   formData.append('objClasSubCode', this.ObjClasSubCode);
+  //   formData.append('decription', "");
 
-    this.documentService.upLoadLicense(formData).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
+  //   this.documentService.upLoadLicense(formData).subscribe(rs => {
+  //     let result = rs as ApiReturnModel;
+  //     if (result.code == 0) {
 
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
-  }
+  //     } else {
+  //       if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  //     }
+  //   }, error => {
+  //     this.toast.error(error.message);
+  //   })
+  // }
 
   contentLoaded() {
     this.isLoading = false;
   }
 
-  onFileSelected($event) {
+  // onFileSelected($event) {
 
-    if (this.fileUpload) this.fileUpload = null;
+  //   if (this.fileUpload) this.fileUpload = null;
 
-    this.fileUpload = $event.target.files[0];
-    if (this.fileUpload.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document") this.isDisabledSubmitImport = false;
-    else {
-      this.toast.error(this.translate.instant("editor-widget-import_invalid_file"));
-      this.isDisabledSubmitImport = true;
-    }
+  //   this.fileUpload = $event.target.files[0];
+  //   if (this.fileUpload.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document") this.isDisabledSubmitImport = false;
+  //   else {
+  //     this.toast.error(this.translate.instant("editor-widget-import_invalid_file"));
+  //     this.isDisabledSubmitImport = true;
+  //   }
 
-    var fileName = this.fileUpload.name;
-    var nextSibling = $event.target.nextElementSibling;
-    nextSibling.innerText = fileName;
+  //   var fileName = this.fileUpload.name;
+  //   var nextSibling = $event.target.nextElementSibling;
+  //   nextSibling.innerText = fileName;
 
-  }
+  // }
 }
