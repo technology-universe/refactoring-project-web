@@ -23,6 +23,8 @@ export class EFormResponseComponent implements OnInit {
   isLoading: boolean = false
   title: string;
   documentId: string;
+  eFormId: string;
+  name:string
   @Input()
   get admstrProced(): admstrProced { return this._admstrProced }
   set admstrProced(admstrProced: admstrProced) {
@@ -81,7 +83,8 @@ export class EFormResponseComponent implements OnInit {
   }
   onChangeEForm(e) {
     this.fileTemplateURL = e.data.fileTemplateURL
-    this.srcUrl = e.data.fileTemplateURL
+    // this.srcUrl = e.data.fileTemplateURL
+    this.eFormId = e.id;
     this.loadListProcStepEForm(e.id)
     this.loadInfoEform(e.id)
   }
@@ -111,15 +114,34 @@ export class EFormResponseComponent implements OnInit {
   }
   saveInput(data) {
     this.documentService.saveEformData(data).subscribe(rs => {
-      let result = rs as unknown as ApiReturnModel;
+      let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        // debugger
+        this.createFile();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
     }, error => {
       this.toast.error(error.message);
     })
+  }
+  createFile() {
+    this.documentService.createEformData(this.eFormId,this.documentId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(result.message)
+        let data = result.data;
+        this.name= data.name
+        console.log(result.data)
+        this.getUrlSrc(data.url)
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+  getUrlSrc(path) {
+    this.srcUrl = this.documentService.getUrlSrc(path);
   }
   loadInfoEform(id){
     this.documentService.LoadInfoProcStepEform(id,this.documentId).subscribe(rs => {
@@ -155,7 +177,7 @@ export class EFormResponseComponent implements OnInit {
     this.isLoading = false;
   }
   download() {
-    // saveAs(row.fileURL, row.fileName);
+    saveAs(this.srcUrl, this.name);
 
   }
 }
