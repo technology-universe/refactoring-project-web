@@ -266,7 +266,6 @@ export class LayerFormDetailCreateComponent implements OnInit {
       shape = null;
       reqObjectData['shape'] = null
     }
-    // console.log({ reqObjectData: reqObjectData });
     if (this.isCreatePage) {
       // Tạo mới
       try {

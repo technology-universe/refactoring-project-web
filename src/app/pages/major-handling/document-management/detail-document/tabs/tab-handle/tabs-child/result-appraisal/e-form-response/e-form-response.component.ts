@@ -31,7 +31,6 @@ export class EFormResponseComponent implements OnInit {
     if (admstrProced) {
       this.documentId = admstrProced.documentId
       this.loadListEForm(admstrProced.admstrProcedSectorId, admstrProced.id);
-      // console.log(admstrProced)
     }
   }
   private _admstrProced: admstrProced = null
@@ -52,7 +51,6 @@ export class EFormResponseComponent implements OnInit {
 
   }
   loadListEForm(admstrProcedSectorId, id) {
-    // debugger
     this.documentService.getListEform(admstrProcedSectorId, id).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -66,11 +64,9 @@ export class EFormResponseComponent implements OnInit {
 
   }
   loadListProcStepEForm(id) {
-    // debugger
     this.documentService.getListProcStepEform(id).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        // debugger
         this.totalData = result.data.length
         this.showingData = result.data
       } else {
@@ -131,7 +127,6 @@ export class EFormResponseComponent implements OnInit {
         this.toast.success(result.message)
         let data = result.data;
         this.name= data.name
-        console.log(result.data)
         this.getUrlSrc(data.url)
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
