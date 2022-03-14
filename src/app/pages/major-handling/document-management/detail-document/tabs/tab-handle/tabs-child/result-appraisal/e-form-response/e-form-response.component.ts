@@ -93,7 +93,7 @@ export class EFormResponseComponent implements OnInit {
   }
   submit() {
     this.tranferData();
-
+    this.isLoading = true;
   }
   tranferData() {
     let data = []
@@ -178,6 +178,5 @@ export class EFormResponseComponent implements OnInit {
   }
   download() {
     saveAs(this.srcUrl, this.name);
-
   }
 }
