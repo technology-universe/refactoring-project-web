@@ -24,7 +24,7 @@ import { TranslateService } from '@ngx-translate/core';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 import WebTileLayer from '@arcgis/core/layers/WebTileLayer';
 import Locate from '@arcgis/core/widgets/Locate';
-import Query from '@arcgis/core/tasks/support/Query';
+import Query from '@arcgis/core/rest/support/Query';
 import QueryTask from '@arcgis/core/tasks/QueryTask';
 import * as projection from '@arcgis/core/geometry/projection';
 import { Basic } from '@app/core/lib/basic';
