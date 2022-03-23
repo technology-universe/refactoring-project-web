@@ -756,6 +756,8 @@ export const Constant = {
     UPLOAD_DOC_FILE_OLD:'File/uploadNew',
     CREATE_DOC_FILE_OLD:'PBOldDocFile',
 
-    
-
+    // Chemistry
+    CHEMISTRY_CRUD: 'Chemistry/{id}',
+    CHEMISTRY_LIST: "Chemistry?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    CHEMISTRY_LIST_PAGING: "Chemistry/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
 }

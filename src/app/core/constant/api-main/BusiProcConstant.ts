@@ -92,6 +92,8 @@ export const BusiProcConstant = {
     LOAD_INFO_PROC_STEP_EFORM_DETAIL: 'PBDocEFormData?documentId={documentId}&procStepEFormId={procStepEFormId}',
 
     EFORM_DATA: 'PBDocEFormData/many',
+    CREATE_EFORM_DATA: 'PBProcStepEForm/eform/importData/{eformId}/{documentId}',
+    GET_EFORM_PATH: 'PBProcStepEForm/eform/view',
 
     
     LIST_PAGING_PROC_STEP_EFORM_DETAIL: 'PBProcStepEFormDetail/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',

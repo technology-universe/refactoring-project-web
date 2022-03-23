@@ -259,6 +259,22 @@ export class DocumentService {
     const url = `${this.mainApiUrl}${BusiProcConstant.EFORM_DATA}`
     return this.http.post(url, data);
   }
+  createEformData(eId, documentId) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.CREATE_EFORM_DATA}`
+      .replace('{eformId}', eId)
+      .replace('{documentId}', documentId)
+
+
+    return this.http.get(url);
+  }
+  getUrlSrc(path) {
+    let encodePath = encodeURIComponent(path);
+    const url = `${this.mainApiUrl}${BusiProcConstant.GET_EFORM_PATH}?path=${path}`
+      .replace("{path}", encodePath);
+    return url
+    // return this.http.get(url);
+    
+  }
   checkDataCallApiRecordPBDoc(data) {
     var url = "";
     if (data.deparmant != '' && data.deparmant != undefined) {
