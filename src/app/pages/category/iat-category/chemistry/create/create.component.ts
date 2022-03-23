@@ -134,11 +134,11 @@ export class CreateComponent implements OnInit {
 
         if (data.id.toString() === '') {
             let reqObjectData = {
-                "name": data.name,
-                "nameEn": data.nameEn,
-                "hs": data.hs,
-                "cas": data.cas,
-                "chemicalFormula": data.chemicalFormula,
+                "name": data.name ? data.name : null,
+                "nameEn": data.nameEn ? data.nameEn : null,
+                "hs": data.hs ? data.hs : null,
+                "cas": data.cas ? data.cas : null,
+                "chemicalFormula": data.chemicalFormula ? data.chemicalFormula : null,
                 "type": {
                     "code": data.type ? data.type : null
                 }
@@ -158,11 +158,11 @@ export class CreateComponent implements OnInit {
         } else {
             let reqObjectData = {
                 "id": data.id,
-                "name": data.name,
-                "nameEn": data.nameEn,
-                "hs": data.hs,
-                "cas": data.cas,
-                "chemicalFormula": data.chemicalFormula,
+                "name": data.name ? data.name : null,
+                "nameEn": data.nameEn ? data.nameEn : null,
+                "hs": data.hs ? data.hs : null,
+                "cas": data.cas ? data.cas : null,
+                "chemicalFormula": data.chemicalFormula ? data.chemicalFormula : null,
                 "type": {
                     "code": data.type ? data.type : null
                 }

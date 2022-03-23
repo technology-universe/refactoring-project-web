@@ -33,12 +33,24 @@
                         </thead>
                         <tbody *ngIf="listChemistry.length > 0">
                             <tr *ngFor="let chemistry of listChemistry">
-                                <td style="height: 45px;">{{chemistry.name}}</td>
-                                <td>{{chemistry.nameEn}}</td>
-                                <td class="text-center">{{chemistry.hs}}</td>
-                                <td class="text-center">{{chemistry.cas}}</td>
-                                <td class="text-center">{{chemistry.chemicalFormula}}</td>
-                                <td>{{chemistry.type.name}}</td>
+                                <td *ngIf="chemistry.name" style="height: 45px;">{{chemistry.name}}</td>
+                                <td *ngIf="!chemistry.name" style="height: 45px;" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+
+                                <td *ngIf="chemistry.nameEn">{{chemistry.nameEn}}</td>
+                                <td *ngIf="!chemistry.nameEn" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+
+                                <td *ngIf="chemistry.hs"class="text-center">{{chemistry.hs}}</td>
+                                <td *ngIf="!chemistry.hs" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+
+                                <td *ngIf="chemistry.cas"class="text-center">{{chemistry.cas}}</td>
+                                <td *ngIf="!chemistry.cas" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+
+                                <td *ngIf="chemistry.chemicalFormula"class="text-center">{{chemistry.chemicalFormula}}</td>
+                                <td *ngIf="!chemistry.chemicalFormula" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+
+                                <td *ngIf="chemistry.type">{{chemistry.type.name}}</td>
+                                <td *ngIf="!chemistry.type" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+
                                 <td *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)"
                                     class="text-center">
                                     <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionUpdateType)"
