@@ -475,6 +475,15 @@ export class CategoryComponent implements OnInit {
         this.categorySubTitle = "category-commodity-market-create"
         this.activeUrl = "/category/industry-and-trade/24"
         break;
+      case "/category/industry-and-trade/25":
+        this.categoryTitle = "category-chemistry-title";
+        this.categorySubTitle = "";
+        break;
+      case "/category/industry-and-trade/25/create":
+        this.categoryTitle = "category-chemistry-title";
+        this.categorySubTitle = "category-chemistry-create"
+        this.activeUrl = "/category/industry-and-trade/25"
+        break;
     }
 
     if (this.activeUrl.includes("/category/shared/7/update/")) {
@@ -626,6 +635,11 @@ export class CategoryComponent implements OnInit {
       this.categoryTitle = "category-commodity-market-title";
       this.categorySubTitle = "category-commodity-market-update"
       this.activeUrl = "/category/industry-and-trade/24"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/25/update/")) {
+      this.categoryTitle = "category-chemistry-title";
+      this.categorySubTitle = "category-chemistry-update"
+      this.activeUrl = "/category/industry-and-trade/25"
     }
   }
 }
