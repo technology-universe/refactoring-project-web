@@ -14,7 +14,7 @@
                             <span class="mdi mdi-account-outline"></span>
                         </div>
                     </div>
-                    <div *ngIf="Username.invalid && (Username.dirty || Username.touched)" style="color:red; font-size:0.7rem; margin-left: 1.5rem; padding-bottom: .2rem; padding-top: .2rem;">
+                    <div *ngIf="Username.invalid && (Username.dirty || Username.touched)" class="error-status">
                         <div *ngIf="Username.errors.required">
                           {{'validate-username-mail-phone_require' | translate}}
                         </div>
@@ -27,7 +27,7 @@
                             <span class="mdi mdi-lock-outline "></span>
                         </div>
                     </div>
-                    <div *ngIf="Password.invalid && (Password.dirty || Password.touched)" style="color:red; font-size:0.7rem; margin-left: 1.5rem; padding-bottom: .2rem; padding-top: .2rem;">
+                    <div *ngIf="Password.invalid && (Password.dirty || Password.touched)" class="error-status">
                         <div *ngIf="Password.errors.required">
                           {{'validate-password_require' | translate}}
                         </div>
@@ -41,8 +41,8 @@
                     <a routerLink="/auth/forget-password" class="auth-link text-black">{{'auth_forget-password' | translate}}</a>
                 </div>
                 <div class="text-center mt-4 font-weight-light">
-                    <p style="font-size: .9rem; color: #aaa; word-wrap: break-word;" class="mb-0">{{'auth_not-have-account' | translate}}
-                        <br> <span style="font-size: .8rem;">({{'auth_contact-admin' | translate}})</span>
+                    <p class="mb-0 not-have-acc">{{'auth_not-have-account' | translate}}
+                        <br> <span class="font-size-sm">({{'auth_contact-admin' | translate}})</span>
                         <br><a routerLink="/auth/register">{{'auth_register' | translate}}</a>{{'auth_create_ent_user' | translate}}
                     </p>
                 </div>

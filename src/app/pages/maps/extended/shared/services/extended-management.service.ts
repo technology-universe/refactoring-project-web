@@ -17,6 +17,11 @@ export class ExtendedManagementService {
     return this.http.get(url);
   }
 
+  getBaseEntSelectbox(){
+    let url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_SELECTBOX);
+    return this.http.get(url);
+  }
+
   getListBaseEnt(layerCode: string, layerSubCode: string){
     let url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_LIST).replace("{layer_code}", layerCode);
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
