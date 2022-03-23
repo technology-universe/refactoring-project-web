@@ -1,6 +1,6 @@
 {
   "name": "csdl-congthuong-binhduong",
-  "version": "1.0.22",
+  "version": "1.0.23",
   "scripts": {
     "ng": "ng",
     "start": "ng serve --port 4567",
