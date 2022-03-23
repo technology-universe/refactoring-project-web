@@ -104,11 +104,11 @@ export class CreateComponent implements OnInit {
 
                 this.actionFormGroup.setValue({
                     id: this.chemistryDetail.id,
-                    name: this.chemistryDetail.name,
-                    nameEn: this.chemistryDetail.nameEn,
-                    hs: this.chemistryDetail.hs,
-                    cas: this.chemistryDetail.cas,
-                    chemicalFormula: this.chemistryDetail.chemicalFormula,
+                    name: this.chemistryDetail.name ? this.chemistryDetail.name : '',
+                    nameEn: this.chemistryDetail.nameEn ? this.chemistryDetail.nameEn : '',
+                    hs: this.chemistryDetail.hs ? this.chemistryDetail.hs : '',
+                    cas: this.chemistryDetail.cas ? this.chemistryDetail.cas : '',
+                    chemicalFormula: this.chemistryDetail.chemicalFormula ? this.chemistryDetail.chemicalFormula : '',
                     type: this.chemistryDetail.type ? this.chemistryDetail.type.code : '',
                 });
             } else {
