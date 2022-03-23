@@ -134,6 +134,11 @@ export class CategoryService {
       name: "Thị trường hàng hóa",
       url: "category/industry-and-trade",
       category: ""
+    },    {
+      id: 25,
+      name: "Hóa chất",
+      url: "category/industry-and-trade",
+      category: ""
     }];
 
     this.dataSharedCategoryMenu = [{

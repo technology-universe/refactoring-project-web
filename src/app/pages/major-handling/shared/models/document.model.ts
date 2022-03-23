@@ -131,7 +131,7 @@ export class Assignee {
 }
 
 export class Assign {
-  assignDocs: 
+  assignDocs:
     {
       documentId: string,
       nextProcStepLinkId: string
@@ -156,6 +156,7 @@ export class AppraisalResult {
 }
 export class admstrProced {
   admstrProcedSectorId?: string;
+  documentId?: string;
   code?: string;
   id?: string;
   name?: string;
@@ -200,7 +201,7 @@ export class PbDocument {
   document: { code: string, name: string, id: string, admstrProced: admstrProced }
   id: string
   status: { code: string, name: string, objClass: string }
-  nextProcStepLinks:{id:string,name:string}[]
+  nextProcStepLinks: { id: string, name: string }[]
 }
 export class nextProcStepLinks {
   id: string;
@@ -211,3 +212,12 @@ export class assignDocs {
   documentId: string;
   nextProcStepLinkId: string;
 }
+export class eformData {
+  document: {
+    id: string
+  };
+  procStepEFormDetail: {
+    id: string
+  };
+  value: string
+} 

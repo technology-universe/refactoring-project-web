@@ -97,7 +97,6 @@ export class TabsRecordComponent implements OnInit {
 
       }
       this.listCriterion = criValue.values
-      // console.log(criValue)
     }
   }
 
