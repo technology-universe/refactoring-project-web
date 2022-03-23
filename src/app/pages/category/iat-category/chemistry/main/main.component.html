@@ -1,0 +1,79 @@
+<div class="detail-page">
+    <div class="row">
+        <div class="col-12">
+            <div class="group-right-items row">
+                <form class="app-search mr-2">
+                    <div class="position-relative">
+                        <searchbox [id]='"searchChemistry"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                    </div>
+                </form>
+                <button class="btn btn-primary btnHeader" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><i class="mdi mdi-plus"></i>
+                    {{"global_create" |
+                    translate}}</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="table-responsive">
+                <perfect-scrollbar [config]="scrollbarConfig">
+                    <table class="table table-hover fixed-width">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="row-w-250">{{'category-chemistry-name' | translate}}</th>
+                                <th class="row-w-250">{{'category-chemistry-nameEn' | translate}}</th>
+                                <th class="text-center row-w-100">{{'category-chemistry-hs' | translate}}</th>
+                                <th class="text-center row-w-100">{{'category-chemistry-cas' | translate}}</th>
+                                <th class="text-center row-w-150">{{'category-chemistry-chemical-formula' | translate}}</th>
+                                <th class="text-center row-w-150">{{'category-chemistry-type' | translate}}</th>
+                                <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)"
+                                    class="text-center row-w-100">{{'global_action' | translate}}</th>
+                            </tr>
+                        </thead>
+                        <tbody *ngIf="listChemistry.length > 0">
+                            <tr *ngFor="let chemistry of listChemistry">
+                                <td *ngIf="chemistry.name" style="height: 45px;">{{chemistry.name}}</td>
+                                <td *ngIf="!chemistry.name" style="height: 45px;" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+
+                                <td *ngIf="chemistry.nameEn">{{chemistry.nameEn}}</td>
+                                <td *ngIf="!chemistry.nameEn" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+
+                                <td *ngIf="chemistry.hs"class="text-center">{{chemistry.hs}}</td>
+                                <td *ngIf="!chemistry.hs" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+
+                                <td *ngIf="chemistry.cas"class="text-center">{{chemistry.cas}}</td>
+                                <td *ngIf="!chemistry.cas" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+
+                                <td *ngIf="chemistry.chemicalFormula"class="text-center">{{chemistry.chemicalFormula}}</td>
+                                <td *ngIf="!chemistry.chemicalFormula" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+
+                                <td *ngIf="chemistry.type">{{chemistry.type.name}}</td>
+                                <td *ngIf="!chemistry.type" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+
+                                <td *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)"
+                                    class="text-center">
+                                    <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionUpdateType)"
+                                        title="{{'global_edit' | translate}}" (click)="edit(chemistry.id)"><span
+                                            class="mdi mdi-pencil text-primary"></span></button>
+                                    <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionDeleteType)"
+                                        title="{{'global_delete' | translate}}" (click)="delete(chemistry.id)"><span
+                                            class="mdi mdi-delete text-danger"></span></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </perfect-scrollbar>
+                <div class="mt-2" *ngIf="allPages == 0">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                </div>
+                <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="allPages"
+                    [boundaryLinks]="true" aria-label="Default pagination"
+                    class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
+                    [ellipses]="false"
+                    (pageChange)="changePage($event)"></ngb-pagination>
+            </div>
+        </div>
+    </div>
+</div>
+<confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

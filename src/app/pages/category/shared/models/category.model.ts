@@ -1,3 +1,5 @@
+import { ObjTypeModel } from "@app/shared/models/layerlist.model";
+
 export class CategoryMenuModel {
     id: number;
     name: string;
@@ -8,4 +10,14 @@ export class CategoryMenuModel {
 export class MenuModel {
     id: string;
     data: CategoryMenuModel[];
+}
+
+export class ChemistryModel {
+    id: string
+    name: string
+    nameEn: string
+    hs: string
+    cas: string
+    chemicalFormula: string
+    type: ObjTypeModel
 }

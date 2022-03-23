@@ -63,6 +63,7 @@ const routes: Routes = [
         { path: 'industry-and-trade/22', canLoad:[AuthGuard], loadChildren: () => import('./iat-category/legal-document/legal-document.module').then(m => m.LegalDocModule) },
         { path: 'industry-and-trade/23', canLoad:[AuthGuard], loadChildren: () => import('./iat-category/support-industry/support-industry.module').then(m => m.SupportIndustryModule) },
         { path: 'industry-and-trade/24', canLoad:[AuthGuard], loadChildren: () => import('./iat-category/commodity-market/commodity-market.module').then(m => m.CommodityMarketModule) },
+        { path: 'industry-and-trade/25', canLoad:[AuthGuard], loadChildren: () => import('./iat-category/chemistry/chemistry.module').then(m => m.ChemistryModule) },
 
         { path: 'industry-and-trade/:id', canActivate: [AuthGuard], component: IatCategoryComponent },
       ]
