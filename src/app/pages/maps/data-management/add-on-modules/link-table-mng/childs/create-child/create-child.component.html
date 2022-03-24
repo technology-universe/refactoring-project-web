@@ -11,6 +11,9 @@
             <div class="card-body p-0 pt-3">
                 <div class="detail-page">
                     <div class="pr-5 pl-5">
+                        <span class="text-right">
+                            <button *ngIf="isSyncData" (click)="openSyncDataByCAS()" class="btn btn-primary btn-rounded float-right p-1" title="{{'global_sync_data' | translate}}"><i class="mdi mdi-sync"></i></button>
+                        </span>
                         <perfect-scrollbar class="scrollView" style="width: 100%; height: calc(100vh - 16rem);" [config]="scrollbarConfig">
                             <div *ngIf="childFields" class="popup-content">
                                 <auto-form [data]="_returnData" [isCreatePage]="isCreateModal" (onFormChange)="onFormChange($event)"></auto-form>
@@ -27,3 +30,4 @@
         <button class="btn btn-secondary p-2 ml-2" (click)="modal.close('Save click')"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
     </div>
   </ng-template>
+  <confirm-input-modal (onClick)="submitSync($event)" [title]="syncTitle" [content]="syncContent" [type]="syncType"></confirm-input-modal>
