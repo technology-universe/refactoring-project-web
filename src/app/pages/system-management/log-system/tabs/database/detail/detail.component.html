@@ -85,7 +85,7 @@
                                                 </div>
                                                 <div class="col-9 p-0 pl-3">
                                                     <div class="content" *ngIf="item.value.componentUi == 'InputText' || item.value.componentUi == 'Time'">{{item.value.value}}</div>
-                                                    <div class="content" *ngIf="item.value.componentUi == 'TextView'">{{checkToShowTextView(item.value.value)}}</div>
+                                                    <div class="content" *ngIf="item.value.componentUi == 'TextView'">{{checkToShowTextView(item.value.dataType, item.value.value)}}</div>
                                                     <div class="content" *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'">{{checkToShowCombobox(item.value.value)}}</div>
                                                     <div class="content" *ngIf="item.value.componentUi == 'Calendar(Date)'">{{formatDate(item.value.value)}}</div>
                                                     <div class="content" *ngIf="item.value.componentUi == 'Calendar(DateTime)'">{{formatDateTime(item.value.value)}}</div>
@@ -117,7 +117,7 @@
                                                 </div>
                                                 <div class="col-9 p-0 pl-3">
                                                     <div class="content" *ngIf="item.value.componentUi == 'InputText' || item.value.componentUi == 'Calendar(Time)'">{{item.value.value}}</div>
-                                                    <div class="content" *ngIf="item.value.componentUi == 'TextView'">{{checkToShowTextView(item.value.value)}}</div>
+                                                    <div class="content" *ngIf="item.value.componentUi == 'TextView'">{{checkToShowTextView(item.value.dataType, item.value.value)}}</div>
                                                     <div class="content" *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'">{{checkToShowCombobox(item.value.value)}}</div>
                                                     <div class="content" *ngIf="item.value.componentUi == 'Calendar(Date)'">{{formatDate(item.value.value)}}</div>
                                                     <div class="content" *ngIf="item.value.componentUi == 'Calendar(DateTime)'">{{formatDateTime(item.value.value)}}</div>

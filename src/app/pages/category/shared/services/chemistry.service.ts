@@ -30,6 +30,11 @@ export class ChemistryService {
         return this.http.get(url)
     }
 
+    getByCAS(cas: string) {
+        const url = this.mainApiUrl.concat(Constant.CHEMISTRY_GET_BY_CAS).replace('{cas}', cas);
+        return this.http.get(url);
+    }
+
     getListPaging(page: number, pageSize: number, sortBy: string, sortOrder: string, searchKey: string) {
         const url = this.mainApiUrl.concat(Constant.CHEMISTRY_LIST_PAGING)
             .replace("{pageIndex}", '' + page)

@@ -138,6 +138,8 @@
     "global_datatype_date": "Kiểu ngày",
     "global_datatype_time": "Kiểu giờ",
     "global_number_placeholder": "Dạng số",
+    "global_sync_data": "Đồng bộ dữ liệu",
+    "global_sync_data-success": "Đồng bộ dữ liệu thành công",
 
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
@@ -1383,6 +1385,8 @@
     "map-infor_investor_representative_infor": "Ông Nguyễn Thanh Toàn - 0903 647 188",
     "map-infor_investor_representative": "Giám đốc Sở: ",
     "map-zoning_token_error": "Xảy ra lỗi trong quá trình lấy thông tin bản đồ Quy hoạch phân khu - Sử dụng đất",
+    "map-sync_data_cas-title": "Đồng bộ dữ liệu từ mã CAS", 
+    "map-sync_data_cas-content": "Nhập vào mã CAS để đồng bộ dữ liệu", 
 
     "category-shared_category_title": "Danh mục dùng chung",
     "category-iat_category_title": "Danh mục công thương",

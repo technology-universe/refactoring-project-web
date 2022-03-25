@@ -10,6 +10,10 @@ import { ApiReturnModel, KeyValueModel } from '@shared/models/global.model';
 import { AuthService } from '@core/services/auth/auth.service';
 import { AutoFormProcess } from "@core/lib/auto-form-process";
 import { AutoFormRegex } from '@core/lib/auto-form-regex';
+import { ChemistryService } from '@app/pages/category/shared/services/chemistry.service';
+import { ChemistryModel } from '@app/pages/category/shared/models/category.model';
+import { ConfirmInputModalComponent } from '@reused/confirm-input-modal/confirm-input-modal.component';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'action-child-modal',
@@ -45,8 +49,14 @@ export class CreateChildComponent implements OnInit {
   parentKeyValue: KeyValueModel = new KeyValueModel;
   childObjClassCode: string = "";
 
+  isSyncData: boolean = false;
+  syncTitle: string = "map-sync_data_cas-title";
+  syncContent: string = "map-sync_data_cas-content";
+  syncType: string = "update";
+  @ViewChild(ConfirmInputModalComponent) _syncModal: ConfirmInputModalComponent;
+
   constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
-    private authService: AuthService, private mapService: MapService) { }
+    private authService: AuthService, private mapService: MapService, private chemistryService: ChemistryService) { }
 
   ngOnInit(): void {
     if (!this.centerPage) this.centerPage = false;
@@ -60,12 +70,14 @@ export class CreateChildComponent implements OnInit {
     this.childFields = [];
     this.childObjClassCode = "";
     this.notShowingFields = ["id", "createdat", "code", "updatedat", "statusupdat", "shape", "objectid"];
+    this.isSyncData = false;
     //set data
     this.showingData = actionData;
     this.grandData = grandData;
     this.parentKeyValue = parentKeyValue;
     this.notShowingFields.push(this.parentKeyValue.key.toLowerCase()); //hide Key fields when update/create
     this.childObjClassCode = childObjClassCode;
+    if (this.childObjClassCode === "ChemicalDanger") this.isSyncData = true;
     this.actionType = actionType;
     this.checkActionType(this.actionType);
   }
@@ -208,6 +220,46 @@ export class CreateChildComponent implements OnInit {
   //#region Validate Input
   validate(type: string, value, maxSize: number, minSize: number, maxValue: string, minValue: string) {
     return AutoFormRegex.AutoValidate(type, value, maxSize, minSize, maxValue, minValue);
+  }
+  //#endregion
+
+  //#region Chemical Danger - Sync By CAS Code
+  openSyncDataByCAS(){
+    this._syncModal.open(null);
+  }
+
+  submitSync($event) {
+    let cas = $event.inputValue;
+    this.chemistryService.getByCAS(cas).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let data = result.data as ChemistryModel;
+        this.resetAndSyncData(data);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  resetAndSyncData(data: ChemistryModel) {
+    let i = 1;
+    for (const [key, value] of Object.entries(this._returnData)) { 
+      this._returnData[key].value = null;
+      i++;
+      if (i == Object.keys(this._returnData).length) this.syncData(data);
+    }
+  }
+
+  syncData(data: ChemistryModel){
+    for (const [key, value] of Object.entries(data)) {
+      if (this._returnData[Basic.uppercaseFirstLetter(key)]) {
+        this._returnData[Basic.uppercaseFirstLetter(key)].value = value;
+      } 
+    }
+    this._syncModal.close();
+    this.toast.success(this.translate.instant("global_sync_data-success"));
   }
   //#endregion
 
