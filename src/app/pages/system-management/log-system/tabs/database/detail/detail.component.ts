@@ -90,16 +90,19 @@ export class DetailComponent implements OnInit {
   getFieldsName(fieldCode: string) {
     let name = "";
     let componentUi = "";
+    let dataType = "";
     for (let field of this.listObjFields) {
       if (fieldCode.toLowerCase() === field.code.toLowerCase()) {
         name = field.name;
         componentUi = field.componentUI;
+        dataType = field.dataType;
         break;
       }
     }
     return {
       label: name,
-      componentUi: componentUi
+      componentUi: componentUi,
+      dataType: dataType
     };
   }
 
@@ -121,9 +124,10 @@ export class DetailComponent implements OnInit {
     return this.translate.instant('global_no-infor');
   }
 
-  checkToShowTextView(value){
-    if (typeof value === "string") return this.formatDateTime(value);
-    if (typeof value === "number") return value;
+  checkToShowTextView(dataType: string, value){
+    if (dataType === "string" || dataType === "float" || dataType === "int" || dataType === "double") return value;
+    if (dataType === "DateTime") return this.formatDateTime(value);
+    if (dataType === "Date") return this.formatDate(value);
     if (typeof value === "object") return value.name;
   }
 
