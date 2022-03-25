@@ -203,6 +203,10 @@ export class Basic {
         return string.charAt(0).toLowerCase() + string.slice(1);
     }
 
+    public static uppercaseFirstLetter(string: string) {
+        return string.charAt(0).toUpperCase() + string.slice(1);
+    }
+
     public static sortArrayByArray(arrTarget: any, arrSort: string[]) {
         
         let result = [];

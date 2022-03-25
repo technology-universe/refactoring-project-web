@@ -11,7 +11,9 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { AutoFormProcess } from "@core/lib/auto-form-process";
 import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { ChemistryService } from '@app/pages/category/shared/services/chemistry.service';
+import { ChemistryModel } from '@app/pages/category/shared/models/category.model';
 import { ConfirmInputModalComponent } from '@reused/confirm-input-modal/confirm-input-modal.component';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'action-child-modal',
@@ -145,7 +147,6 @@ export class CreateChildComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.childFields = result.data as LayerFieldsModel[];
-        console.log(this.childFields)
         this.openModal();
         this.filterNotInputFields();
       } else {
@@ -228,14 +229,12 @@ export class CreateChildComponent implements OnInit {
   }
 
   submitSync($event) {
-    console.log($event)
     let cas = $event.inputValue;
     this.chemistryService.getByCAS(cas).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        console.log(result)
-        this.toast.success(this.translate.instant("global_sync_data-success"));
-        //this._syncModal.close();
+        let data = result.data as ChemistryModel;
+        this.resetAndSyncData(data);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -244,8 +243,23 @@ export class CreateChildComponent implements OnInit {
     })
   }
 
-  syncData(){
+  resetAndSyncData(data: ChemistryModel) {
+    let i = 1;
+    for (const [key, value] of Object.entries(this._returnData)) { 
+      this._returnData[key].value = null;
+      i++;
+      if (i == Object.keys(this._returnData).length) this.syncData(data);
+    }
+  }
 
+  syncData(data: ChemistryModel){
+    for (const [key, value] of Object.entries(data)) {
+      if (this._returnData[Basic.uppercaseFirstLetter(key)]) {
+        this._returnData[Basic.uppercaseFirstLetter(key)].value = value;
+      } 
+    }
+    this._syncModal.close();
+    this.toast.success(this.translate.instant("global_sync_data-success"));
   }
   //#endregion
 
