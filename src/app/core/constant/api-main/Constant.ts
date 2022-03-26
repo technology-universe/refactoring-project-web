@@ -380,7 +380,7 @@ export const Constant = {
     // CONNECT LGSP
     CONNECT_LGSP_DVCQG: "ConnectLGSP/dvcqg?service={service}",
     CONNECT_LGSP_DVCMC: "ConnectLGSP/dvcmc",
-    CONNECT_LGSP_NGSP: "ConnectLGSP/ngsp?url={url}",
+    CONNECT_LGSP_NGSP: "ConnectLGSP/ngsp?type={type}",
     // ITP Industrial Cluster
     ITP_INDUSTRIAL_CLUSTER_LIST: 'ITPIndustrialCluster?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     ITP_INDUSTRIAL_CLUSTER_SEARCH: "ITPIndustrialCluster?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
