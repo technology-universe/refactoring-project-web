@@ -41,9 +41,8 @@ export class LgspService {
         return this.http.post(url, body, {headers: headers})
     }
 
-    getListFromNGSP(apiName: string){
-        let urlNgsp = this.apiNGSP.concat(apiName)
-        const url = this.mainApiUrl.concat(Constant.CONNECT_LGSP_NGSP).replace("{url}", urlNgsp)
+    getListFromNGSP(type: string){
+        const url = this.mainApiUrl.concat(Constant.CONNECT_LGSP_NGSP).replace("{type}", type)
         return this.http.get(url)
     }
 
