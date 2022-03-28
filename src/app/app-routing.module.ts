@@ -23,6 +23,7 @@ const routes: Routes = [
   { path: SystemRoutingEnum.DIGITIZED_RECORD, canLoad:[AuthGuard], loadChildren: () => import('./pages/digitized-records/digitized-records.module').then(m => m.DigitizedRecordsModule) },
   { path: SystemRoutingEnum.BUSINESS_REPORT, canLoad:[EntGuard], loadChildren: () => import('./pages/subtable/subtable.module').then(m => m.SubtableModule) },
   { path: SystemRoutingEnum.INSPECTION, canLoad:[AuthGuard], loadChildren: () => import('./pages/inspection/inspection.module').then(m => m.InspectionModule) },
+  { path: SystemRoutingEnum.FIELD_SURVEY, canLoad:[AuthGuard], loadChildren: () => import('./pages/field-survey/field-survey.module').then(m => m.FieldSurveyModule) },
   { path: '**', redirectTo: SystemRoutingEnum.ERROR},
 ];
 

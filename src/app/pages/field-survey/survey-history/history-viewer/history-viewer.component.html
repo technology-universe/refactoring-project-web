@@ -1,0 +1,18 @@
+<div class="card stretch-card search-widget" [ngClass]="{'expand': _widgetSize == 'lg'}">
+    <div class="card-header">
+        <h4>{{'field-survey-survey-history-viewer_title' | translate}}</h4> 
+        <button *ngIf="_widgetSize == 'md'" class="btn-toggle-size" title="{{'global_maximize' | translate}}" (click)="toggleWidgetSize('lg')"><i class="mdi mdi-arrow-expand mdi-18px"></i></button>
+        <button *ngIf="_widgetSize == 'lg'" class="btn-toggle-size" title="{{'global_maximize' | translate}}" (click)="toggleWidgetSize('md')"><i class="mdi mdi-arrow-collapse mdi-18px"></i></button>
+    </div>
+    <div class="card-body">
+        <perfect-scrollbar [config]="scrollbarBody">
+            <div class="mb-2">
+                <selectbox-w-search  [searchId]="'SurveyHistoryViewerId'" [data]="listLayers" [title]="selectboxTitle" (onSelect)="onSelectLayer($event)"></selectbox-w-search>
+            </div>
+            <div class="text-right">
+                <div *ngIf="isSearching" class="spinner-border spinner-border-sm text-primary"></div>
+                <button class="btn btn-primary" [disabled]="!selectedLayer" (click)="submitSearch()" title="{{'global_search' | translate}}"><i class="mdi mdi-magnify"></i></button>
+            </div>
+        </perfect-scrollbar>
+    </div>
+</div>

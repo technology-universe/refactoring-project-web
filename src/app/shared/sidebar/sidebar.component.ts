@@ -22,6 +22,7 @@ import { MainService } from '@core/services/main/main.service';
 import { ObjClassModel } from '../models/main.model';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { SystemRoutingEnum } from '@shared/enums/routing.enum';
+import { FieldSurveyRoutingEnum } from '@app/pages/field-survey/shared/enums/routing.enum';
 
 @Component({
   selector: 'app-sidebar',
@@ -365,6 +366,17 @@ export class SidebarComponent implements OnInit {
       //   isExpand: false,
       //   isAdmin: false,
       //   child: []
+      }, {
+        name: "Khảo sát thực địa",
+        routerLink: `/${SystemRoutingEnum.FIELD_SURVEY}`,
+        icon: "mdi-hiking",
+        isExpand: false,
+        isAdmin: false,
+        child: [{
+          name: "Lịch sử khảo sát",
+          routerLink: `/${SystemRoutingEnum.FIELD_SURVEY}/${FieldSurveyRoutingEnum.SURVEY_HISTORY}`,
+        },
+        ]
       }
     ];
     this.showMenuData = this.sidebarData; //showMenu use for Search
