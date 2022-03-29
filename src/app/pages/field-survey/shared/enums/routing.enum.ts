@@ -1,3 +1,4 @@
 export enum FieldSurveyRoutingEnum {
-  SURVEY_HISTORY = "surver-history"
+  SURVEY_HISTORY = "survey-history",
+  SURVEY_PLAN = "survey-plan"
 }

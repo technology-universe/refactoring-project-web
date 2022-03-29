@@ -250,6 +250,9 @@
     "sidebar-menu-major_handling_doc_check": "Lãnh Đạo Phòng kiểm tra",
     "sidebar-menu-major_handling_doc_approve": "Ban Giám Đốc phê duyệt",
     "sidebar-menu-major_handling_doc_return": "Chuyển trả hồ sơ",
+    "sidebar-menu-field_survey": "Khảo sát thực địa",
+    "sidebar-menu-field_survey_plan": "Kế hoạch khảo sát",
+    "sidebar-menu-field_survey_history": "Lịch sử khảo sát",
 
     "sidebar-menu-zoning": "Quản lý Quy hoạch",
     "sidebar-menu-indicators": "Quản lý chỉ tiêu",
@@ -1389,6 +1392,11 @@
     "map-sync_data_cas-content": "Nhập vào mã CAS để đồng bộ dữ liệu", 
 
     "field-survey-survey-history-viewer_title": "Lịch sử khảo sát",
+
+    "field-survey-survey-plan_title": "Kế hoạch khảo sát",
+    "field-survey-survey-plan-delete_title": "Chắc chắn xóa kế hoạch khảo sát",
+    "field-survey-survey-plan-delete_subtitle": "Sau khi xóa thành công, kế hoạch khảo sát này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
+    "field-survey-survey-plan-delete_success": "Xóa kế hoạch khảo sát thành công",
 
     "category-shared_category_title": "Danh mục dùng chung",
     "category-iat_category_title": "Danh mục công thương",
