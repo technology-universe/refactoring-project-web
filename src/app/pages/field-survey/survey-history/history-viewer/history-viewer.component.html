@@ -1,8 +1,8 @@
-<div class="card stretch-card search-widget" [ngClass]="{'expand': _widgetSize == 'lg'}">
+<div class="card stretch-card history-viewer" [ngClass]="{'expand': _widgetSize == 'lg'}">
     <div class="card-header">
         <h4>{{'field-survey-survey-history-viewer_title' | translate}}</h4> 
-        <button *ngIf="_widgetSize == 'md'" class="btn-toggle-size" title="{{'global_maximize' | translate}}" (click)="toggleWidgetSize('lg')"><i class="mdi mdi-arrow-expand mdi-18px"></i></button>
-        <button *ngIf="_widgetSize == 'lg'" class="btn-toggle-size" title="{{'global_maximize' | translate}}" (click)="toggleWidgetSize('md')"><i class="mdi mdi-arrow-collapse mdi-18px"></i></button>
+        <button *ngIf="_widgetSize == 'md'" class="btn-toggle-size right-btn" title="{{'global_maximize' | translate}}" (click)="toggleWidgetSize('lg')"><i class="mdi mdi-arrow-expand mdi-18px"></i></button>
+        <button *ngIf="_widgetSize == 'lg'" class="btn-toggle-size right-btn" title="{{'global_maximize' | translate}}" (click)="toggleWidgetSize('md')"><i class="mdi mdi-arrow-collapse mdi-18px"></i></button>
     </div>
     <div class="card-body">
         <perfect-scrollbar [config]="scrollbarBody">

@@ -200,6 +200,9 @@ button:disabled {
   &:hover {
     opacity: 1;
   }
+  &.right-btn {
+    right: .5rem!important;
+  }
 }
 
 .btn-minimize{
