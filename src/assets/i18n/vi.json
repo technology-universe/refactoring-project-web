@@ -1397,6 +1397,12 @@
     "field-survey-survey-plan-delete_title": "Chắc chắn xóa kế hoạch khảo sát",
     "field-survey-survey-plan-delete_subtitle": "Sau khi xóa thành công, kế hoạch khảo sát này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "field-survey-survey-plan-delete_success": "Xóa kế hoạch khảo sát thành công",
+    "field-survey-survey-plan-create_title": "Tạo mới kế hoạch khảo sát",
+    "field-survey-survey-plan-create_success": "Tạo mới kế hoạch khảo sát thành công",
+    "field-survey-survey-plan-update_title": "Chỉnh sửa kế hoạch khảo sát",
+    "field-survey-survey-plan-update_success": "Chỉnh sửa kế hoạch khảo sát thành công",
+    "field-survey-survey-plan-places_title": "Phân công địa điểm khảo sát",
+    "field-survey-survey-plan-surveyors_placeholder": "Phân công nhân sự khảo sát",
 
     "category-shared_category_title": "Danh mục dùng chung",
     "category-iat_category_title": "Danh mục công thương",

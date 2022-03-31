@@ -14,5 +14,5 @@ export const SearchWidgetConfig = {
     lasso: "freehand",
     hybrid: "hybrid"
   },
-  notShowingFields: ["StatusUpdAt", "CreatedAt", "UpdatedAt", "ObjectId", "Status"]
+  notShowingFields: ["StatusUpdAt", "CreatedAt", "UpdatedAt", "ObjectId", "Status", "Id"]
 }

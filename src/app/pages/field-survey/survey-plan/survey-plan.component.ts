@@ -3,9 +3,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { ToastrService } from 'ngx-toastr';
-import { Basic } from '@core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { ApiReturnModel, ListPagingModel, ChangeURLModel, KeyValueModel } from '@shared/models/global.model';
+import { ApiReturnModel, ListPagingModel, ChangeURLModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
 import { SurveyPlanService } from '../shared/services/survey-plan.service';
 import { SurveyPlanModel } from '../shared/models/survey-plan.model';
@@ -16,7 +15,6 @@ import { PermissionType } from '@core/services/permission/enums/permission.enum'
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
 import { BPService } from '@app/pages/system-management/business-process-config/shared/services/bp.service';
-import { AdmstrProcedSectorModel } from '@app/pages/system-management/business-process-config/shared/models/bp.model';
 
 @Component({
   selector: 'app-survey-plan',
@@ -176,6 +174,14 @@ export class SurveyPlanComponent implements OnInit {
 
   create(){
     this.routerService.navigate([`field-survey/survey-plan/create`], {queryParams: {}});
+  }
+
+  place(data: SurveyPlanModel){
+    this.routerService.navigate([`field-survey/survey-plan/place`, data.id], {queryParams: {}});
+  }
+
+  surveyor(data: SurveyPlanModel){
+    this.routerService.navigate([`field-survey/survey-plan/surveyor`, data.id], {queryParams: {}});
   }
 
   detail(data: SurveyPlanModel){

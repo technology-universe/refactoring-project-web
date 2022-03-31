@@ -1,3 +1,5 @@
+import { ObjClassModel } from "@app/shared/models/main.model";
+
 export class SurveyPlanModel {
 	"code": string;
 	"name": string;
@@ -12,4 +14,5 @@ export class SurveyPlanModel {
 		"objClass": string;
 	};
 	"id": string;
+	objClass: ObjClassModel;
 }

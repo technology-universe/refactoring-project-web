@@ -7,10 +7,15 @@ import { SurveyPlanRoutingModule } from './survey-plan-routing.module';
 import { SurveyPlanComponent } from './survey-plan.component';
 import { CreateComponent } from './create/create.component';
 import { DetailComponent } from './detail/detail.component';
+import { PlaceComponent } from './place/place.component';
+import { SurveyorComponent } from './surveyor/surveyor.component';
+import { MapComponent } from './place/map/map.component';
+import { PopupComponent } from './place/map/popup/popup.component';
+import { SelectionWidgetComponent } from './place/map/selection-widget/selection-widget.component';
 
 
 @NgModule({
-  declarations: [SurveyPlanComponent, CreateComponent, DetailComponent],
+  declarations: [SurveyPlanComponent, CreateComponent, DetailComponent, PlaceComponent, SurveyorComponent, MapComponent, PopupComponent, SelectionWidgetComponent],
   imports: [
     CommonModule,
     SurveyPlanRoutingModule,
