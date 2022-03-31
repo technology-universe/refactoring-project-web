@@ -16,6 +16,32 @@ export class LayerListModel {
     extra: string;
 }
 
+export class SurveyStatusModel {
+    name: string;
+    code: string;
+    objClass: string;
+} 
+
+export class SurveyListModel {
+    id: string;
+    code: string;
+    name: string;
+    description: string;
+    estStartDateTime: string;
+    estEndDateTime: string;
+    actStartDateTime: string;
+    actEndDateTime: string;
+    status: SurveyStatusModel;
+    createdAt: string;
+    updatedAt: string;
+}
+
+export class SurveyorListModel {
+    id: string;
+    code: string;
+    name: string;
+}
+
 export class LayerGroupModel {
     layerName?: string;
     code?: string;

@@ -12,6 +12,7 @@ export class LayerListService {
   //auth
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
+  surveyApiUrl = environment.SURVEY_API_URL;
   sampleLayerField: LayerFieldsModel = {
     allowShare: 0,
     code: "",
@@ -55,6 +56,42 @@ export class LayerListService {
 
   getListDetail(layerId: string){    
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_DETAIL).replace("{layer_id}", layerId);
+    return this.http.get(url);
+  }
+
+  getListSurvey(layerId: string, layerCode: string) {
+    let statusCode = "1";
+    let searchKey = ""
+    const url = this.surveyApiUrl.concat(LayerConstant.LAYER_LIST_GET_SURVEY)
+      .replace("{searchKey}", searchKey)
+      .replace("{layer_id}", layerId)
+      .replace("{layer_code}", layerCode)
+      .replace("{statusCode}", statusCode)
+    return this.http.get(url);
+  }
+
+  getListSurveyor(surveyCode: string, userId: string) {
+    let searchKey = ""
+    const url = this.surveyApiUrl.concat(LayerConstant.LAYER_LIST_GET_SURVEYOR)
+      .replace("{searchKey}", searchKey)
+      .replace("{surveyCode}", surveyCode)
+      .replace("{userId}", userId)
+    return this.http.get(url);
+  }
+
+  getListSurveyorPoint(surveyorId: string, surveyCode: string, layerCode: string, layerSubCode: string, sortBy: string, sortOrder: string) {
+    const url = this.surveyApiUrl.concat(LayerConstant.LAYER_LIST_GET_SURVEYPOINT)
+    .replace("{surveyorId}", "")
+    .replace("{surveyCode}", "")
+    .replace("{layerCode}", "")
+    .replace("{layerSubCode}", "")
+    .replace("{sortBy}", sortBy)
+    .replace("{sortOrder}", sortOrder)
+
+    // .replace("{surveyorId}", surveyorId)
+    // .replace("{surveyCode}", surveyCode)
+    // .replace("{layerCode}", layerCode)
+    // .replace("{layerSubCode}", layerSubCode)
     return this.http.get(url);
   }
 

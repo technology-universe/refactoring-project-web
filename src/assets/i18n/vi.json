@@ -1271,6 +1271,8 @@
     "search-widget-selectbox_title-industrial-park": "--- Chọn khu công nghiệp ---",
     "search-widget-selectbox_title-industrial-cluster": "--- Chọn cụm công nghiệp ---",
     "search-widget-selectbox_title-department": "--- Chọn phòng ban ---",
+    "search-widget-selectbox_title-survey": "--- Chọn cuộc khảo sát ---",
+    "search-widget-selectbox_title-personnel": "--- Chọn nhân sự khảo sát ---",
     "search-widget-selectbox_enterprise":"--- Chọn doanh nghiệp ---",
     "subtable-industrial-cluster":"Cụm công nghiệp",
     "subtable-enterprise":"Doanh nghiệp",

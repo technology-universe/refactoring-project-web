@@ -110,6 +110,7 @@ export class SearchWidgetComponent implements OnInit {
 
   getLayerFields(layerCode, layerSubCode){
     this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
+      debugger
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.selectedLayerFields = result.data as LayerFieldsModel[];
