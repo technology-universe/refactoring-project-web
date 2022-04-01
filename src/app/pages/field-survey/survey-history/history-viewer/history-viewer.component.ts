@@ -7,7 +7,6 @@ import {
 } from "@angular/core";
 import { TranslateService } from "@ngx-translate/core";
 import { PerfectScrollbarConfigInterface } from "ngx-perfect-scrollbar";
-import { PubSubService } from "@core/services/pub-sub/pub-sub.service";
 import { LayerListService } from "@core/services/layerlist/layerlist.service";
 import {
   LayerListModel,
@@ -20,13 +19,12 @@ import { SelectboxWSearchComponent } from "@reused/selectbox-w-search/selectbox-
 import { ToastrService } from "ngx-toastr";
 import { ApiReturnModel, ListPagingModel } from "@shared/models/global.model";
 import { MapService } from "@core/map/services/map.service";
-import { LayerEditorModel } from "@shared/models/layerlist.model";
 import { AuthService } from "@core/services/auth/auth.service";
-import { UserPermissionService } from "@core/services/permission/services/user-permission.service";
-import { PermissionType } from "@core/services/permission/enums/permission.enum";
 import { CacheAll } from "@app/core/lib/cache";
 import { CacheConst } from "@app/core/constant/AnyConstant";
-import { SearchService } from "@app/pages/zoning-management/shared/services/search.service";
+import { ListFeatureLayersModal, SelectedLayersModal } from "../../shared/models/map.model";
+import { environment } from "@env/environment";
+import { SearchStatusEnum } from "../../shared/enums/search-status.enum";
 
 @Component({
   selector: "history-viewer",
@@ -34,12 +32,19 @@ import { SearchService } from "@app/pages/zoning-management/shared/services/sear
   styleUrls: ["./history-viewer.component.scss"],
 })
 export class HistoryViewerComponent implements OnInit {
+  arcgisServerUrl: string = environment.ARCGIS_SERVER_URL;
+
+  @Output() onClickSearchRow = new EventEmitter<object>();//onSpatialSearch
+
   @ViewChild(SelectboxWSearchComponent) _selectbox;
+  @ViewChild('SurveyHistoryViewerSelectSearchBox') _surveyHistoryViewerSelectSearchBox;
+  @ViewChild('SurveyNameSelectSearchBox') _surveyNameSelectSearchBox;
+  @ViewChild('SurveyorSelectSearchBox') _surveyorSelectSearchBox;
 
   _widgetSize: string = "md";
 
   scrollbarBody: PerfectScrollbarConfigInterface = {};
-  scrollbarConfig: PerfectScrollbarConfigInterface =  { suppressScrollX: false };
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   listLayers: LayerListModel[] = [];
   selectedLayer: LayerListModel;
@@ -53,14 +58,17 @@ export class HistoryViewerComponent implements OnInit {
   selectedLayerFields: LayerFieldsModel[];
   showingResults: any = [];
 
-  allResults: number = 0;
   sort: string = "asc";
   sortBy: string = "objectId";
+  page: number = 1;
+  pageSize: number = 10;
 
-  isSearching: boolean = false;
+  allResults: number = 0;
   // Search Attributes
+  isSearching: SearchStatusEnum = SearchStatusEnum.Searching;
+  isSearched: SearchStatusEnum = SearchStatusEnum.Searched;
+  searchingStatus: SearchStatusEnum = SearchStatusEnum.None;
   searchKey: string = "";
-  searchKeyForDownload: string = "";
   selectboxTitle: string = "search-widget-selectbox_title";
   selectboxTitleSurvey: string = "search-widget-selectbox_title-survey";
   selectboxTitleSurveyor: string = "search-widget-selectbox_title-personnel";
@@ -68,11 +76,9 @@ export class HistoryViewerComponent implements OnInit {
 
   constructor(
     public translate: TranslateService,
-    private pubSubService: PubSubService,
     private layerListService: LayerListService,
     private toast: ToastrService,
     private mapService: MapService,
-    private searchService: SearchService,
     private authService: AuthService
   ) {
     this.userId = CacheAll.getCookie(CacheConst.USER_ID);
@@ -83,13 +89,11 @@ export class HistoryViewerComponent implements OnInit {
   }
 
   //#region Main Func
-  getLayerFields(layerCode, layerSubCode){
+  getLayerFields(layerCode, layerSubCode) {
     this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.selectedLayerFields = result.data as LayerFieldsModel[];
-        // if (this._currentRole === "LGSP") this.filterNotShowingAndSharingFields();
-        // else this.filterNotShowingFields();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -152,12 +156,14 @@ export class HistoryViewerComponent implements OnInit {
   transformSurveyorDataForSelectBox(surveyorData: any) {
     let results = [];
     for (let i = 0; i < surveyorData.length; i++) {
-      let surveyorItem = {
-        id: surveyorData[i].user.id,
-        code: surveyorData[i].user.code,
-        name: surveyorData[i].user.username
-      };
-      results.push(surveyorItem);
+      if (surveyorData[i].user) {
+        let surveyorItem = {
+          id: surveyorData[i].user.id,
+          code: surveyorData[i].user.code,
+          name: surveyorData[i].user.username
+        };
+        results.push(surveyorItem);
+      }
     }
     return results;
   }
@@ -166,32 +172,40 @@ export class HistoryViewerComponent implements OnInit {
     this._widgetSize = size;
   }
 
-  onSelectLayer($event) {
-    this.selectedLayer = $event.data as LayerListModel;
+  onSelectLayer(event) {
+    this.listSurveys = [];
+    this.listSurveyors = [];
+
+    this._surveyNameSelectSearchBox.refresh();
+    this._surveyorSelectSearchBox.refresh();
+
+    this.selectedLayer = event.data as LayerListModel;
     this.loadSurveyData(this.selectedLayer.id, this.selectedLayer.code);
     this.getLayerFields(this.selectedLayer.code, this.selectedLayer.subCode);
   }
 
   onSelectSurveyLayer($event) {
+    this.listSurveyors = [];
+
+    this._surveyorSelectSearchBox.refresh();
+
     this.selectedSurvey = $event.data as SurveyListModel;
     this.loadSurveyorData(this.selectedSurvey.code);
   }
 
   onSelectSurveyorLayer($event) {
     this.selectedSurveyor = $event.data as SurveyorListModel;
-    console.log(this.selectedSurveyor);
   }
 
   rowClick(data) {
-    console.log("rowclick: ", data);
-    // let obj = {
-    //   layer: this.selectedLayer,
-    //   data: data
-    // }
-    // this.onClickSearchRow.emit(obj);
+    let obj = {
+      layer: this.selectedLayer,
+      data: data
+    }
+    this.onClickSearchRow.emit(obj);
   }
 
-  originalOrder(){
+  originalOrder() {
     return 0;
   }
 
@@ -200,16 +214,28 @@ export class HistoryViewerComponent implements OnInit {
     let surveyCode = this.selectedSurvey.code;
     let layerCode = this.selectedLayer.code;
     let layerSubCode = this.selectedLayer.subCode;
+    this.searchingStatus = SearchStatusEnum.Searching;
+    this.allResults = 0;
+    this.showingResults = [];
 
-    this.layerListService.getListSurveyorPoint(surveyorId, surveyCode, layerCode, layerSubCode, this.sortBy, this.sort).subscribe(
+    this.layerListService.getListSurveyorPoint(this.page, surveyorId, surveyCode, layerCode, layerSubCode, this.searchKey, this.sortBy, this.sort).subscribe(
       (rs) => {
-        this.isSearching = false;
+        this.searchingStatus = SearchStatusEnum.Searched;
         let result = rs as ApiReturnModel;
+        let data = result.data as ListPagingModel;
+        this.allResults = data.totalElements;
+
         if (result.code == 0) {
-          this.allResults = result.data.length;
-          for (let item of result.data){
-            let obj = this.resultDataProcessing(item);
-            this.showingResults.push(obj);
+          if (data.content.length) {
+            const content = data.content;
+
+            const listShape = content.map(element => element.shape);
+            this.mapService.addListPointMarker(listShape, this.selectedLayer.iconUrl);
+
+            for (let item of content) {
+              let obj = this.resultDataProcessing(item);
+              this.showingResults.push(obj);
+            }
           }
         } else {
           if (!this.authService.checkInvalidResponse(result))
@@ -217,22 +243,15 @@ export class HistoryViewerComponent implements OnInit {
         }
       },
       (error) => {
+        this.searchingStatus = SearchStatusEnum.Searched;
         this.toast.error(error.message);
+        console.log(this.searchingStatus, this.showingResults);
       }
     )
   }
-
-  clearAttributesSearch(){
-    // this._selectbox.refresh();
-    // this.showingResults = [];
-    // this.allResults = 0;
-    // this.selectboxTitle = "search-widget-selectbox_title";
-    // this.selectboxTitleSurvey = "search-widget-selectbox_title-survey";
-    // this.selectboxTitleSurveyor = "search-widget-selectbox_title-personnel";
-  }
   //#endregion
 
-  resultDataProcessing(item){
+  resultDataProcessing(item) {
     let obj = {};
     for (let field of this.selectedLayerFields) {
       let code = Basic.lowercaseFirstLetter(field.code);
@@ -252,5 +271,19 @@ export class HistoryViewerComponent implements OnInit {
       }
     }
     return obj;
+  }
+
+  onKeyUpSearch($event) {
+    this.searchKey = $event.search_string;
+  }
+
+  submitSearchAttributes() {
+    this.page = 1;
+    this.submitSearch();
+  }
+
+  changePage($event) {
+    this.page = $event as number;
+    this.submitSearch();
   }
 }

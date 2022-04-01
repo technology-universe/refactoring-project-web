@@ -33,6 +33,7 @@ import * as watchUtils  from '@arcgis/core/core/watchUtils'
 import * as geometryEngine from "@arcgis/core/geometry/geometryEngine";
 import { MapLib } from '@app/core/lib/map';
 import Measurement from '@arcgis/core/widgets/Measurement';
+import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
 
 @Injectable({
   providedIn: 'root'
@@ -1259,6 +1260,39 @@ export class MapService {
       }); 
 
       this.mapView.graphics.add(this._pointMarkerGraphic);
+    }
+
+    public addListPointMarker(listShape: ShapeModel[], iconUrl?: string){
+
+      if (this._pointMarkerGraphic) this.mapView.graphics.remove(this._pointMarkerGraphic);
+      let graphicLayer = new GraphicsLayer();
+      for (const shape of listShape) {
+        let coordinates = shape.coordinates;
+        const point = {
+          type: 'point',
+          x: coordinates[0],
+          y: coordinates[1],
+          spatialReference: this.spatialReferenceVn2000BDG()
+        };
+
+        let symb;
+        if (iconUrl) {
+          symb = new PictureMarkerSymbol({
+            url: iconUrl,
+            height: 30,
+            width: 30
+          });
+        } else {
+          symb = MapDefaultConfig.drawGraphic.point;
+        }
+        
+        let pointMarkerGraphic = new Graphic({
+          geometry: point,
+          symbol: symb
+        });
+        graphicLayer.add(pointMarkerGraphic);      
+      }
+      this.map.layers.add(graphicLayer);
     }
   //#endregion
 

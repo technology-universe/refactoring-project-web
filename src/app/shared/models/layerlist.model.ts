@@ -27,6 +27,7 @@ export class SurveyListModel {
     code: string;
     name: string;
     description: string;
+    objClass: LayerListModel;
     estStartDateTime: string;
     estEndDateTime: string;
     actStartDateTime: string;

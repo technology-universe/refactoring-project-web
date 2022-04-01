@@ -1391,6 +1391,9 @@
     "map-sync_data_cas-content": "Nhập vào mã CAS để đồng bộ dữ liệu", 
 
     "field-survey-survey-history-viewer_title": "Lịch sử khảo sát",
+    "field-survey-survey-history-viewer_title_image": "Hình ảnh khảo sát",
+    "field-survey-survey-history-viewer_title_image-type": "Tất cả hình ảnh khảo sát",
+    "field-survey-survey-history-viewer_title_button-view-image": "Xem hình ảnh khảo sát",
 
     "category-shared_category_title": "Danh mục dùng chung",
     "category-iat_category_title": "Danh mục công thương",
