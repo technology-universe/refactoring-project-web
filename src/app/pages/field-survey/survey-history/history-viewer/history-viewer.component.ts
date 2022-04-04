@@ -119,8 +119,8 @@ export class HistoryViewerComponent implements OnInit {
     );
   }
 
-  loadSurveyData(layerId: string, layerCode: string) {
-    this.layerListService.getListSurvey(layerId, layerCode).subscribe(
+  loadSurveyData(layerCode: string) {
+    this.layerListService.getListSurvey(layerCode).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -180,7 +180,7 @@ export class HistoryViewerComponent implements OnInit {
     this._surveyorSelectSearchBox.refresh();
 
     this.selectedLayer = event.data as LayerListModel;
-    this.loadSurveyData(this.selectedLayer.id, this.selectedLayer.code);
+    this.loadSurveyData(this.selectedLayer.code);
     this.getLayerFields(this.selectedLayer.code, this.selectedLayer.subCode);
   }
 

@@ -59,12 +59,11 @@ export class LayerListService {
     return this.http.get(url);
   }
 
-  getListSurvey(layerId: string, layerCode: string) {
+  getListSurvey(layerCode: string) {
     let statusCode = "1";
     let searchKey = ""
     const url = this.surveyApiUrl.concat(LayerConstant.LAYER_LIST_GET_SURVEY)
       .replace("{searchKey}", searchKey)
-      .replace("{layer_id}", layerId)
       .replace("{layer_code}", layerCode)
       .replace("{statusCode}", statusCode)
     return this.http.get(url);
