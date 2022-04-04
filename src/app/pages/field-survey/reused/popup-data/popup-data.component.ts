@@ -138,9 +138,9 @@ export class PopupDataComponent implements OnInit {
 
     this.currentLayer = this.getCurrentLayerForPopup(this._layerCode, this._layerSubCode);
     this.linkTable = [];
-    if (Basic.checkValidJSONString(this.currentLayer.extra)) {
-      let extraData = JSON.parse(this.currentLayer.extra)
-      if (extraData.childs) {
+    if (Basic.checkValidJSONString(this.currentLayer?.extra)) {
+      let extraData = JSON.parse(this.currentLayer?.extra)
+      if (extraData?.childs) {
         for (let item of extraData.childs) {
           this.linkTable.push(this.processAndRenderColorAndIcon(item))
         }
