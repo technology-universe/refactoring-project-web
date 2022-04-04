@@ -1262,37 +1262,41 @@ export class MapService {
       this.mapView.graphics.add(this._pointMarkerGraphic);
     }
 
-    public addListPointMarker(listShape: ShapeModel[], iconUrl?: string){
+    public addPointMarkerWithCallback(data: any, iconUrl?: string, callback?: any){
+      let coordinates = data.shape.value.coordinates;
+      const point = {
+        type: 'point',
+        x: coordinates[0],
+        y: coordinates[1],
+        spatialReference: this.spatialReferenceVn2000BDG()
+      };
 
-      if (this._pointMarkerGraphic) this.mapView.graphics.remove(this._pointMarkerGraphic);
-      let graphicLayer = new GraphicsLayer();
-      for (const shape of listShape) {
-        let coordinates = shape.coordinates;
-        const point = {
-          type: 'point',
-          x: coordinates[0],
-          y: coordinates[1],
-          spatialReference: this.spatialReferenceVn2000BDG()
-        };
-
-        let symb;
-        if (iconUrl) {
-          symb = new PictureMarkerSymbol({
-            url: iconUrl,
-            height: 30,
-            width: 30
-          });
-        } else {
-          symb = MapDefaultConfig.drawGraphic.point;
-        }
-        
-        let pointMarkerGraphic = new Graphic({
-          geometry: point,
-          symbol: symb
+      let symb;
+      if (iconUrl) {
+        symb = new PictureMarkerSymbol({
+          url: iconUrl,
+          height: 30,
+          width: 30
         });
-        graphicLayer.add(pointMarkerGraphic);      
+      } else {
+        symb = MapDefaultConfig.drawGraphic.point;
       }
-      this.map.layers.add(graphicLayer);
+       
+      this._pointMarkerGraphic = new Graphic({
+        geometry: point,
+        symbol: symb,
+        attributes: data,
+        popupTemplate: new PopupTemplate({
+          content: data => {
+            this.mapView.popup.close();
+            if (callback instanceof Function) {
+              callback(data.graphic.attributes);
+            }
+          }
+        })
+      }); 
+
+      this.mapView.graphics.add(this._pointMarkerGraphic);
     }
   //#endregion
 

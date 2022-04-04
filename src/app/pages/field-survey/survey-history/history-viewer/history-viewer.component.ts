@@ -228,12 +228,11 @@ export class HistoryViewerComponent implements OnInit {
         if (result.code == 0) {
           if (data.content.length) {
             const content = data.content;
-
-            const listShape = content.map(element => element.shape);
-            this.mapService.addListPointMarker(listShape, this.selectedLayer.iconUrl);
+            this.mapService.mapView.graphics.removeAll();
 
             for (let item of content) {
               let obj = this.resultDataProcessing(item);
+              this.mapService.addPointMarkerWithCallback(obj, this.selectedLayer.iconUrl, this.rowClick.bind(this));
               this.showingResults.push(obj);
             }
           }
