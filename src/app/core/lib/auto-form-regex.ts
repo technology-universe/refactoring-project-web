@@ -3,6 +3,8 @@ export class AutoFormRegex {
 
   public static AutoValidate(type: string, value, maxSize?: number, minSize?: number, maxValue?: string, minValue?: string){
     switch (type) {
+      case RegexType.TEXT_EXT:
+        return this.TextExtValidate(value, maxSize, minSize);
       case RegexType.TEXT:
         return this.TextValidate(value, maxSize, minSize);
       case RegexType.CODE:
@@ -19,6 +21,26 @@ export class AutoFormRegex {
         return this.DecimalValidate(value, maxValue, minValue);
       default:
         return null;
+    }
+  }
+
+  public static TextExtValidate(value, maxSize?: number, minSize?: number) {
+    if (!value) return null;
+    else {
+      //check max-min size
+      if (typeof minSize === "number" && value.length < minSize) {
+        return ' phải chứa tối thiểu ' + minSize + ' ký tự.';
+      }
+      if (typeof maxSize === "number" && value.length > maxSize) {
+        return ' chỉ chứa tối đa ' + maxSize + ' ký tự.';
+      }
+      //validate regex
+      let pattern = new RegExp(/^[0-9a-zA-Z_ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂẾưăạảấầẩẫậắằẳẵặẹẻẽềềểếỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵýỷỹ&\s;:,.\/\-–_'\()\+]+$/);
+      let valid =  pattern.test(value);
+      if (!valid) {
+        return " không hợp lệ. (Gợi ý: chỉ chứa ký tự thường, ký tự in hoa có dấu, số, dấu chấm, dấu phẩy, gạch dưới _, gạch ngang -, dấu &, dấu ngoặc (), dấu cộng, dấu hai chấm, dấu chấm phẩy!";
+      }
+      return null;
     }
   }
 

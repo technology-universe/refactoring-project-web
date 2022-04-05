@@ -1,5 +1,6 @@
 export enum RegexType {
   PHONE = "PHONE_NUMBER",
+  TEXT_EXT = "ALPHA_DASH_VN_EXT",
   TEXT = "ALPHA_DASH_VN",
   CODE = "CODE",
   MAIL = "EMAIL",
