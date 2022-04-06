@@ -12,6 +12,7 @@ export class LayerListService {
   //auth
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
+  surveyApiUrl = environment.SURVEY_API_URL;
   sampleLayerField: LayerFieldsModel = {
     allowShare: 0,
     code: "",
@@ -39,114 +40,177 @@ export class LayerListService {
 
   constructor(private http: HttpClient) { }
 
-  getListByFuncCode(funcCode: string, sort: string, sortBy: string, searchKey:string){    
+  getListByFuncCode(funcCode: string, sort: string, sortBy: string, searchKey: string) {
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_LIST)
-                                  .replace("{searchKey}", searchKey)
-                                  .replace("{sort}", sort)
-                                  .replace("{sortBy}", sortBy)
-                                  .replace("{funcCode}", funcCode);
+      .replace("{searchKey}", searchKey)
+      .replace("{sort}", sort)
+      .replace("{sortBy}", sortBy)
+      .replace("{funcCode}", funcCode);
     return this.http.get(url);
   }
 
-  getList(searchKey:string){
+  getList(searchKey: string) {
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_ALL).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA");
     return this.http.get(url);
   }
 
-  getListDetail(layerId: string){    
+  getListDetail(layerId: string) {
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_DETAIL).replace("{layer_id}", layerId);
     return this.http.get(url);
   }
 
-  getLayerFields(layerCode: string, layerSubCode: string){
+  getListSurvey(layerCode: string) {
+    let statusCode = "1";
+    let searchKey = ""
+    const url = this.surveyApiUrl.concat(LayerConstant.LAYER_LIST_GET_SURVEY)
+      .replace("{searchKey}", searchKey)
+      .replace("{layer_code}", layerCode)
+      .replace("{statusCode}", statusCode)
+    return this.http.get(url);
+  }
+
+  getListSurveyor(surveyCode: string, userId: string) {
+    let searchKey = ""
+    const url = this.surveyApiUrl.concat(LayerConstant.LAYER_LIST_GET_SURVEYOR)
+      .replace("{searchKey}", searchKey)
+      .replace("{surveyCode}", surveyCode)
+      .replace("{userId}", userId)
+    return this.http.get(url);
+  }
+
+  getListSurveyorPoint(pageIndex: number, surveyorId: string, surveyCode: string, layerCode: string, layerSubCode: string, searchKey: string, sortBy: string, sortOrder: string) {
+    const url = this.surveyApiUrl.concat(LayerConstant.LAYER_PAGE_LIST_GET_SURVEYPOINT)
+      .replace("{pageIndex}", pageIndex.toString())
+      .replace("{surveyorId}", surveyorId)
+      .replace("{surveyCode}", surveyCode)
+      .replace("{layerCode}", layerCode)
+      .replace("{layerSubCode}", layerSubCode)
+      .replace("{searchKey}", searchKey)
+      .replace("{sortBy}", sortBy)
+      .replace("{sortOrder}", sortOrder)
+
+    return this.http.get(url);
+  }
+
+  getDetailSurveyPointByPlaceId(placeId: string) {
+    const url = this.surveyApiUrl.concat(LayerConstant.LAYER_LIST_GET_DETAIL_POINT)
+      .replace("{id}", placeId)
+    return this.http.get(url);
+  }
+
+  getLayerFields(layerCode: string, layerSubCode: string) {
     if (!layerSubCode) layerSubCode = ""
-    
+
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS).replace("{layer_code}", layerCode)
-                                                                        .replace("{layer_subCode}", layerSubCode);
+      .replace("{layer_subCode}", layerSubCode);
     return this.http.get(url);
   }
 
-  getLayerFieldsWithSearch(layerCode: string, layerSubCode: string, searchKey: string){
+  getLayerFieldsWithSearch(layerCode: string, layerSubCode: string, searchKey: string) {
     if (!layerSubCode) layerSubCode = ""
-    
+
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS_WITH_SEARCH).replace("{layer_code}", layerCode)
-                                                                        .replace("{layer_subCode}", layerSubCode)
-                                                                        .replace("{searchKey}", searchKey);
+      .replace("{layer_subCode}", layerSubCode)
+      .replace("{searchKey}", searchKey);
     return this.http.get(url);
   }
 
-  updateSharingLayerField(id: string, allowShare: boolean){
+  updateSharingLayerField(id: string, allowShare: boolean) {
     let data = {
       allowShare: allowShare ? 1 : 0
     }
-    
+
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_UPDATE_FIELDS).replace("{field_id}", id);
     return this.http.put(url, data);
   }
 
-  getLayerFieldDetail(id: string){
+  getLayerFieldDetail(id: string) {
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS_DETAILS).replace("{field_id}", id);
     return this.http.get(url);
   }
 
-  updateLayerFieldName(id: string, data: UpdateObjFieldModel){
+  updateLayerFieldName(id: string, data: UpdateObjFieldModel) {
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_UPDATE_FIELDS).replace("{field_id}", id);
     return this.http.put(url, data);
   }
 
-  updateObjField(id: string, data){
+  updateObjField(id: string, data) {
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_UPDATE_FIELDS).replace("{field_id}", id);
     return this.http.put(url, data);
   }
 
-  getListFuncModule(){
-    const url = this.systemApiUrl.concat(Constant.FUNC_MODULE_GET_LIST);    
+  getListFuncModule() {
+    const url = this.systemApiUrl.concat(Constant.FUNC_MODULE_GET_LIST);
     return this.http.get(url);
   }
 
   updateFuncModule(id, data) {
-    const url = this.systemApiUrl.concat(Constant.FUNC_MODULE_CRUD).replace("{id}", id);    
+    const url = this.systemApiUrl.concat(Constant.FUNC_MODULE_CRUD).replace("{id}", id);
     return this.http.put(url, data);
   }
 
   getObjClassByCodeAndSubCode(layerCode: string, layerSubCode: string) {
     let url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_LIST_BY_CODE)
-                              .replace("{code}", layerCode);
+      .replace("{code}", layerCode);
 
     if (layerSubCode) url = url.replace("{subCode}", layerSubCode)
     else url = url.replace("&subCode={subCode}", "")
-    
+
     return this.http.get(url);
   }
 
   //#region Group Layer
-  getListByGroup(searchKey:string){    
+  getListByGroup(searchKey: string) {
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_BY_GROUP).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA");
     return this.http.get(url);
   }
 
-  createGroupLayer(data: CreateLayerGroupModel){
+  createGroupLayer(data: CreateLayerGroupModel) {
     const url = this.mainApiUrl.concat(LayerConstant.GROUP_LAYER_CRUD).replace("/{id}", "");
     return this.http.post(url, data);
   }
 
-  updateGroupLayer(id: string, data: CreateLayerGroupModel){
+  updateGroupLayer(id: string, data: CreateLayerGroupModel) {
     const url = this.mainApiUrl.concat(LayerConstant.GROUP_LAYER_CRUD).replace("{id}", id);
     return this.http.put(url, data);
   }
 
-  deleteGroupLayer(id: string){
+  deleteGroupLayer(id: string) {
     const url = this.mainApiUrl.concat(LayerConstant.GROUP_LAYER_CRUD).replace("{id}", id);
     return this.http.delete(url);
   }
 
-  addLayerToGroupLayer(groupCode: string, objClassId: string){
+  addLayerToGroupLayer(groupCode: string, objClassId: string) {
     let data = {
       code: groupCode
     }
     const url = this.systemApiUrl.concat(LayerConstant.GROUP_LAYER_ADD_LAYER).replace("{id}", objClassId);
-    
+
     return this.http.put(url, data);
   }
-  //#endregion
+  //#endregion  
+
+  /**
+   * getListImageSurvey with sort
+   */
+  public getListImageSurvey(sortBy: string, sortOrder: string, placeId: string, imageTypeCode: string) {
+    const url = this.surveyApiUrl.concat(LayerConstant.SURVEY_GET_LIST_IMAGE)
+    .replace("{sortBy}", sortBy)
+    .replace("{sortOrder}", sortOrder)
+    .replace("{placeId}", placeId)
+    .replace("{imageTypeCode}", imageTypeCode);
+
+    return this.http.get(url);
+  }
+
+  /**
+   * getListImageSurvey without sort
+   */
+  public getListImageSurveyWithoutSort(placeId: string, imageTypeCode: string) {
+    const url = this.surveyApiUrl.concat(LayerConstant.SURVEY_GET_LIST_IMAGE_WITHOUT_SORT)
+    .replace("{placeId}", placeId)
+    .replace("{imageTypeCode}", imageTypeCode);
+
+    return this.http.get(url);
+  }
 }

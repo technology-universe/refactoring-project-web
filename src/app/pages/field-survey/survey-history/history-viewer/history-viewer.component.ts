@@ -1,55 +1,99 @@
-import { Component, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
-import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
-import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model';
-import { Basic } from '@core/lib/basic';
-import { SelectboxWSearchComponent } from '@reused/selectbox-w-search/selectbox-w-search.component';
-import { ToastrService } from 'ngx-toastr';
-import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
-import { MapService } from '@core/map/services/map.service';
-import { LayerEditorModel } from "@shared/models/layerlist.model";
-import { AuthService } from '@core/services/auth/auth.service';
-import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
-import { PermissionType } from '@core/services/permission/enums/permission.enum';
-import { SearchboxComponent } from '@reused/searchbox/searchbox.component';
+import {
+  Component,
+  OnInit,
+  Output,
+  EventEmitter,
+  ViewChild,
+} from "@angular/core";
+import { TranslateService } from "@ngx-translate/core";
+import { PerfectScrollbarConfigInterface } from "ngx-perfect-scrollbar";
+import { LayerListService } from "@core/services/layerlist/layerlist.service";
+import {
+  LayerListModel,
+  LayerFieldsModel,
+  SurveyListModel,
+  SurveyorListModel,
+} from "@shared/models/layerlist.model";
+import { Basic } from "@core/lib/basic";
+import { SelectboxWSearchComponent } from "@reused/selectbox-w-search/selectbox-w-search.component";
+import { ToastrService } from "ngx-toastr";
+import { ApiReturnModel, ListPagingModel } from "@shared/models/global.model";
+import { MapService } from "@core/map/services/map.service";
+import { AuthService } from "@core/services/auth/auth.service";
+import { CacheAll } from "@app/core/lib/cache";
+import { CacheConst } from "@app/core/constant/AnyConstant";
+import { ListFeatureLayersModal, SelectedLayersModal } from "../../shared/models/map.model";
+import { environment } from "@env/environment";
+import { SearchStatusEnum } from "../../shared/enums/search-status.enum";
 
 @Component({
-  selector: 'history-viewer',
-  templateUrl: './history-viewer.component.html',
-  styleUrls: ['./history-viewer.component.scss']
+  selector: "history-viewer",
+  templateUrl: "./history-viewer.component.html",
+  styleUrls: ["./history-viewer.component.scss"],
 })
 export class HistoryViewerComponent implements OnInit {
+  arcgisServerUrl: string = environment.ARCGIS_SERVER_URL;
+
+  @Output() onClickSearchRow = new EventEmitter<object>();//onSpatialSearch
+
+  @ViewChild(SelectboxWSearchComponent) _selectbox;
+  @ViewChild('SurveyHistoryViewerSelectSearchBox') _surveyHistoryViewerSelectSearchBox;
+  @ViewChild('SurveyNameSelectSearchBox') _surveyNameSelectSearchBox;
+  @ViewChild('SurveyorSelectSearchBox') _surveyorSelectSearchBox;
+
   _widgetSize: string = "md";
 
-   scrollbarBody: PerfectScrollbarConfigInterface =  {};
+  scrollbarBody: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
-   isHiddenSearchWidget: boolean = true;
-   isSearchAttributes: boolean = true;
-   
-   listLayers: LayerListModel[] = [];
-   selectedLayer: LayerListModel;
+  listLayers: LayerListModel[] = [];
+  selectedLayer: LayerListModel;
 
-   isSearching: boolean = false;
-   // Search Attributes
-   searchKey: string = "";
-   searchKeyForDownload: string = "";
-   selectboxTitle: string = "search-widget-selectbox_title";
+  listSurveys: SurveyListModel[] = [];
+  selectedSurvey: SurveyListModel;
 
-  constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService,
-    private toast:ToastrService, private mapService: MapService, private authService: AuthService) { 
+  listSurveyors: SurveyorListModel[] = [];
+  selectedSurveyor: SurveyorListModel;
+
+  selectedLayerFields: LayerFieldsModel[];
+  showingResults: any = [];
+
+  sort: string = "asc";
+  sortBy: string = "objectId";
+  page: number = 1;
+  pageSize: number = 10;
+
+  allResults: number = 0;
+  // Search Attributes
+  isSearching: SearchStatusEnum = SearchStatusEnum.Searching;
+  isSearched: SearchStatusEnum = SearchStatusEnum.Searched;
+  searchingStatus: SearchStatusEnum = SearchStatusEnum.None;
+  searchKey: string = "";
+  selectboxTitle: string = "search-widget-selectbox_title";
+  selectboxTitleSurvey: string = "search-widget-selectbox_title-survey";
+  selectboxTitleSurveyor: string = "search-widget-selectbox_title-personnel";
+  userId: string;
+
+  constructor(
+    public translate: TranslateService,
+    private layerListService: LayerListService,
+    private toast: ToastrService,
+    private mapService: MapService,
+    private authService: AuthService
+  ) {
+    this.userId = CacheAll.getCookie(CacheConst.USER_ID);
   }
- 
+
   ngOnInit(): void {
-     this.loadData();
+    this.loadData();
   }
+
   //#region Main Func
-  loadData(){
-    this.layerListService.getList("").subscribe(rs => {
+  getLayerFields(layerCode, layerSubCode) {
+    this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        this.listLayers = result.data as LayerListModel[];
+        this.selectedLayerFields = result.data as LayerFieldsModel[];
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -58,18 +102,187 @@ export class HistoryViewerComponent implements OnInit {
     })
   }
 
+  loadData() {
+    this.layerListService.getList("").subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listLayers = result.data as LayerListModel[];
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
+
+  loadSurveyData(layerCode: string) {
+    this.layerListService.getListSurvey(layerCode).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listSurveys = result.data as SurveyListModel[];
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
+
+  loadSurveyorData(surveyCode: string) {
+    this.layerListService.getListSurveyor(surveyCode, this.userId).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listSurveyors = this.transformSurveyorDataForSelectBox(result.data) as SurveyorListModel[];
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
+
+  transformSurveyorDataForSelectBox(surveyorData: any) {
+    let results = [];
+    for (let i = 0; i < surveyorData.length; i++) {
+      if (surveyorData[i].user) {
+        let surveyorItem = {
+          id: surveyorData[i].user.id,
+          code: surveyorData[i].user.code,
+          name: surveyorData[i].user.username
+        };
+        results.push(surveyorItem);
+      }
+    }
+    return results;
+  }
+
   toggleWidgetSize(size: string) {
     this._widgetSize = size;
   }
 
-  onSelectLayer( $event){
-    
+  onSelectLayer(event) {
+    this.listSurveys = [];
+    this.listSurveyors = [];
+
+    this._surveyNameSelectSearchBox.refresh();
+    this._surveyorSelectSearchBox.refresh();
+
+    this.selectedLayer = event.data as LayerListModel;
+    this.loadSurveyData(this.selectedLayer.code);
+    this.getLayerFields(this.selectedLayer.code, this.selectedLayer.subCode);
   }
 
-  submitSearch(){
+  onSelectSurveyLayer($event) {
+    this.listSurveyors = [];
 
+    this._surveyorSelectSearchBox.refresh();
+
+    this.selectedSurvey = $event.data as SurveyListModel;
+    this.loadSurveyorData(this.selectedSurvey.code);
   }
 
+  onSelectSurveyorLayer($event) {
+    this.selectedSurveyor = $event.data as SurveyorListModel;
+  }
+
+  rowClick(data) {
+    let obj = {
+      layer: this.selectedLayer,
+      data: data
+    }
+    this.onClickSearchRow.emit(obj);
+  }
+
+  originalOrder() {
+    return 0;
+  }
+
+  submitSearch() {
+    let surveyorId = this.selectedSurveyor.id;
+    let surveyCode = this.selectedSurvey.code;
+    let layerCode = this.selectedLayer.code;
+    let layerSubCode = this.selectedLayer.subCode;
+    this.searchingStatus = SearchStatusEnum.Searching;
+    this.allResults = 0;
+    this.showingResults = [];
+
+    this.layerListService.getListSurveyorPoint(this.page, surveyorId, surveyCode, layerCode, layerSubCode, this.searchKey, this.sortBy, this.sort).subscribe(
+      (rs) => {
+        this.searchingStatus = SearchStatusEnum.Searched;
+        let result = rs as ApiReturnModel;
+        let data = result.data as ListPagingModel;
+        this.allResults = data.totalElements;
+
+        if (result.code == 0) {
+          if (data.content.length) {
+            const content = data.content;
+            this.mapService.mapView.graphics.removeAll();
+
+            for (let item of content) {
+              let obj = this.resultDataProcessing(item);
+              this.mapService.addPointMarkerWithCallback(obj, this.selectedLayer.iconUrl, this.rowClick.bind(this));
+              this.showingResults.push(obj);
+            }
+          }
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.searchingStatus = SearchStatusEnum.Searched;
+        this.toast.error(error.message);
+        console.log(this.searchingStatus, this.showingResults);
+      }
+    )
+  }
   //#endregion
 
+  resultDataProcessing(item) {
+    let obj = {};
+    for (let field of this.selectedLayerFields) {
+      let code = Basic.lowercaseFirstLetter(field.code);
+      let value = "";
+      if (item[code]) {
+        if (typeof item[code] === "object" && code === "shape") value = item[code];
+        else if (typeof item[code] === "object" && item[code].name) value = item[code].name;
+        else if (typeof item[code] === "object" && item[code].length === 0) value = 'global_false';
+        else if (typeof item[code] === "object" && item[code].length > 0) value = 'global_true';
+        else if (typeof item[code] === "string" || typeof item[code] === "number") value = item[code];
+      } else {
+        value = 'global_no-infor';
+      }
+      obj[code] = {
+        name: field.name,
+        value: value
+      }
+    }
+    return obj;
+  }
+
+  onKeyUpSearch($event) {
+    this.searchKey = $event.search_string;
+  }
+
+  submitSearchAttributes() {
+    this.page = 1;
+    this.submitSearch();
+  }
+
+  changePage($event) {
+    this.page = $event as number;
+    this.submitSearch();
+  }
 }

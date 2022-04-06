@@ -33,6 +33,7 @@ import * as watchUtils  from '@arcgis/core/core/watchUtils'
 import * as geometryEngine from "@arcgis/core/geometry/geometryEngine";
 import { MapLib } from '@app/core/lib/map';
 import Measurement from '@arcgis/core/widgets/Measurement';
+import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
 
 @Injectable({
   providedIn: 'root'
@@ -1256,6 +1257,43 @@ export class MapService {
       this._pointMarkerGraphic = new Graphic({
         geometry: point,
         symbol: symb
+      }); 
+
+      this.mapView.graphics.add(this._pointMarkerGraphic);
+    }
+
+    public addPointMarkerWithCallback(data: any, iconUrl?: string, callback?: any){
+      let coordinates = data.shape.value.coordinates;
+      const point = {
+        type: 'point',
+        x: coordinates[0],
+        y: coordinates[1],
+        spatialReference: this.spatialReferenceVn2000BDG()
+      };
+
+      let symb;
+      if (iconUrl) {
+        symb = new PictureMarkerSymbol({
+          url: iconUrl,
+          height: 30,
+          width: 30
+        });
+      } else {
+        symb = MapDefaultConfig.drawGraphic.point;
+      }
+       
+      this._pointMarkerGraphic = new Graphic({
+        geometry: point,
+        symbol: symb,
+        attributes: data,
+        popupTemplate: new PopupTemplate({
+          content: data => {
+            this.mapView.popup.close();
+            if (callback instanceof Function) {
+              callback(data.graphic.attributes);
+            }
+          }
+        })
       }); 
 
       this.mapView.graphics.add(this._pointMarkerGraphic);
