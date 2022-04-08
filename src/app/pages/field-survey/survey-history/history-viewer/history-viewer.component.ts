@@ -158,8 +158,8 @@ export class HistoryViewerComponent implements OnInit {
     for (let i = 0; i < surveyorData.length; i++) {
       if (surveyorData[i].user) {
         let surveyorItem = {
-          id: surveyorData[i].user.id,
-          code: surveyorData[i].user.code,
+          id: surveyorData[i].id,
+          // code: surveyorData[i].user.code,
           name: surveyorData[i].user.username
         };
         results.push(surveyorItem);
@@ -194,7 +194,7 @@ export class HistoryViewerComponent implements OnInit {
   }
 
   onSelectSurveyorLayer($event) {
-    this.selectedSurveyor = $event.data as SurveyorListModel;
+    this.selectedSurveyor = $event.data;
   }
 
   rowClick(data) {

@@ -78,7 +78,7 @@ export class LayerListService {
     return this.http.get(url);
   }
 
-  getListSurveyorPoint(pageIndex: number, surveyorId: string, surveyCode: string, layerCode: string, layerSubCode: string, searchKey: string, sortBy: string, sortOrder: string) {
+  getListSurveyorPoint(pageIndex: number, surveyorId: string, surveyCode: string, layerCode: string, layerSubCode: string = "", searchKey: string, sortBy: string, sortOrder: string) {
     const url = this.surveyApiUrl.concat(LayerConstant.LAYER_PAGE_LIST_GET_SURVEYPOINT)
       .replace("{pageIndex}", pageIndex.toString())
       .replace("{surveyorId}", surveyorId)
