@@ -7,15 +7,15 @@
     <div class="card-body">
         <perfect-scrollbar [config]="scrollbarBody">
             <div class="mb-2">
-                <h5>Lớp dữ liệu: </h5>
+                <h5>{{'label-class_title' | translate}}:<span style="color: red;"> *</span> </h5>
                 <selectbox-w-search #SurveyHistoryViewerSelectSearchBox [searchId]="'SurveyHistoryViewerId'" [data]="listLayers" [title]="selectboxTitle" (onSelect)="onSelectLayer($event)"></selectbox-w-search>
             </div>
             <div class="mb-2">
-                <h5>Cuộc khảo sát: </h5>
+                <h5>{{'label-survey_title' | translate}}:<span style="color: red;"> *</span> </h5>
                 <selectbox-w-search #SurveyNameSelectSearchBox [searchId]="'SurveyNameId'" [data]="listSurveys" [title]="selectboxTitleSurvey" (onSelect)="onSelectSurveyLayer($event)"></selectbox-w-search>
             </div>
             <div class="mb-2">
-                <h5>Nhân sự khảo sát: </h5>
+                <h5>{{'label-surveyor_title' | translate}}:<span style="color: red;"> *</span> </h5>
                 <selectbox-w-search #SurveyorSelectSearchBox [searchId]="'SurveyorId'" [data]="listSurveyors" [title]="selectboxTitleSurveyor" (onSelect)="onSelectSurveyorLayer($event)"></selectbox-w-search>
             </div>
             <div class="text-right">

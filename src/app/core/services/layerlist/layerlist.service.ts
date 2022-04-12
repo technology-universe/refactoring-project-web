@@ -4,6 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { UpdateObjFieldModel, LayerFieldsModel, CreateLayerGroupModel } from '@shared/models/layerlist.model';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 import { Constant } from '@core/constant/api-system/Constant';
+import { FSTConstant } from '@app/core/constant/api-fst/Constant';
 
 @Injectable({
   providedIn: 'root'
@@ -56,45 +57,6 @@ export class LayerListService {
 
   getListDetail(layerId: string) {
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_DETAIL).replace("{layer_id}", layerId);
-    return this.http.get(url);
-  }
-
-  getListSurvey(layerCode: string) {
-    let statusCode = "1";
-    let searchKey = ""
-    const url = this.surveyApiUrl.concat(LayerConstant.LAYER_LIST_GET_SURVEY)
-      .replace("{searchKey}", searchKey)
-      .replace("{layer_code}", layerCode)
-      .replace("{statusCode}", statusCode)
-    return this.http.get(url);
-  }
-
-  getListSurveyor(surveyCode: string, userId: string) {
-    let searchKey = ""
-    const url = this.surveyApiUrl.concat(LayerConstant.LAYER_LIST_GET_SURVEYOR)
-      .replace("{searchKey}", searchKey)
-      .replace("{surveyCode}", surveyCode)
-      .replace("{userId}", userId)
-    return this.http.get(url);
-  }
-
-  getListSurveyorPoint(pageIndex: number, surveyorId: string, surveyCode: string, layerCode: string, layerSubCode: string = "", searchKey: string, sortBy: string, sortOrder: string) {
-    const url = this.surveyApiUrl.concat(LayerConstant.LAYER_PAGE_LIST_GET_SURVEYPOINT)
-      .replace("{pageIndex}", pageIndex.toString())
-      .replace("{surveyorId}", surveyorId)
-      .replace("{surveyCode}", surveyCode)
-      .replace("{layerCode}", layerCode)
-      .replace("{layerSubCode}", layerSubCode)
-      .replace("{searchKey}", searchKey)
-      .replace("{sortBy}", sortBy)
-      .replace("{sortOrder}", sortOrder)
-
-    return this.http.get(url);
-  }
-
-  getDetailSurveyPointByPlaceId(placeId: string) {
-    const url = this.surveyApiUrl.concat(LayerConstant.LAYER_LIST_GET_DETAIL_POINT)
-      .replace("{id}", placeId)
     return this.http.get(url);
   }
 
@@ -190,11 +152,51 @@ export class LayerListService {
   }
   //#endregion  
 
+  //#region survey layer
+  getListSurvey(layerCode: string) {
+    let statusCode = "1";
+    let searchKey = ""
+    const url = this.surveyApiUrl.concat(FSTConstant.LAYER_LIST_GET_SURVEY)
+      .replace("{searchKey}", searchKey)
+      .replace("{layer_code}", layerCode)
+      .replace("{statusCode}", statusCode)
+    return this.http.get(url);
+  }
+
+  getListSurveyor(surveyCode: string, userId: string) {
+    let searchKey = ""
+    const url = this.surveyApiUrl.concat(FSTConstant.LAYER_LIST_GET_SURVEYOR)
+      .replace("{searchKey}", searchKey)
+      .replace("{surveyCode}", surveyCode)
+      .replace("{userId}", userId)
+    return this.http.get(url);
+  }
+
+  getListSurveyorPoint(pageIndex: number, surveyorId: string, surveyCode: string, layerCode: string, layerSubCode: string = "", searchKey: string, sortBy: string, sortOrder: string) {
+    const url = this.surveyApiUrl.concat(FSTConstant.LAYER_PAGE_LIST_GET_SURVEYPOINT)
+      .replace("{pageIndex}", pageIndex.toString())
+      .replace("{surveyorId}", surveyorId)
+      .replace("{surveyCode}", surveyCode)
+      .replace("{layerCode}", layerCode)
+      .replace("{layerSubCode}", layerSubCode)
+      .replace("{searchKey}", searchKey)
+      .replace("{sortBy}", sortBy)
+      .replace("{sortOrder}", sortOrder)
+
+    return this.http.get(url);
+  }
+
+  getDetailSurveyPointByPlaceId(placeId: string) {
+    const url = this.surveyApiUrl.concat(FSTConstant.LAYER_LIST_GET_DETAIL_POINT)
+      .replace("{id}", placeId)
+    return this.http.get(url);
+  }
+
   /**
    * getListImageSurvey with sort
    */
   public getListImageSurvey(sortBy: string, sortOrder: string, placeId: string, imageTypeCode: string) {
-    const url = this.surveyApiUrl.concat(LayerConstant.SURVEY_GET_LIST_IMAGE)
+    const url = this.surveyApiUrl.concat(FSTConstant.SURVEY_GET_LIST_IMAGE)
     .replace("{sortBy}", sortBy)
     .replace("{sortOrder}", sortOrder)
     .replace("{placeId}", placeId)
@@ -207,10 +209,11 @@ export class LayerListService {
    * getListImageSurvey without sort
    */
   public getListImageSurveyWithoutSort(placeId: string, imageTypeCode: string) {
-    const url = this.surveyApiUrl.concat(LayerConstant.SURVEY_GET_LIST_IMAGE_WITHOUT_SORT)
+    const url = this.surveyApiUrl.concat(FSTConstant.SURVEY_GET_LIST_IMAGE_WITHOUT_SORT)
     .replace("{placeId}", placeId)
     .replace("{imageTypeCode}", imageTypeCode);
 
     return this.http.get(url);
   }
+  //#endregion
 }

@@ -71,7 +71,6 @@ export class SurveyHistoryComponent implements AfterViewInit {
   //#endregion
 
   //#region Click Infor
-
   highlightFeatureAndShowPopup(evt: any) {
     let featureId = evt.featureId;
     let layerInfor = evt.layer as LayerListModel;

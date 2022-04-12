@@ -34,12 +34,6 @@ export const LayerConstant = {
     LAYER_LIST_EXPORT_EXCEL: 'objClass/exportExcel',
     LAYER_LIST_BY_GROUP: 'objClass/layerGroup?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder=asc&sortBy=Code',
     
-    LAYER_LIST_GET_SURVEY: 'FSTSurvey?sortBy=name&sortOrder=asc&searchKey={searchKey}&objClassCode={layer_code}&statusCode={statusCode}&es=0',
-    LAYER_LIST_GET_SURVEYOR: 'FSTSurveyor?sortBy=name&sortOrder=asc&searchKey={searchKey}&surveyCode={surveyCode}&userId={userId}&es=0',
-    LAYER_LIST_GET_SURVEYPOINT: 'FSTPlace?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&surveyorId={surveyorId}&surveyCode={surveyCode}&objClassCode={layerCode}&objClassSubCode={layerSubCode}',
-    LAYER_PAGE_LIST_GET_SURVEYPOINT: 'FSTPlace/listPaging?pageIndex={pageIndex}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&surveyorId={surveyorId}&surveyCode={surveyCode}&objClassCode={layerCode}&objClassSubCode={layerSubCode}',
-    LAYER_LIST_GET_DETAIL_POINT: 'FSTPlace/{id}',
-
     GROUP_LAYER_CRUD: 'ObjType/LayerGroup/{id}',
     GROUP_LAYER_ADD_LAYER: 'objClass/layerGroup/{id}',
 
@@ -65,7 +59,4 @@ export const LayerConstant = {
     OBJ_TYPE_GET_LIST_BY_OBJ_CLASSS: "ObjType/byObjClass/{objClass}?searchKey={searchKey}",
     GET_LIST_SAMPLE_CERTIFICATE:"ManageCertSample",
     IMPORT_CERT_SAMPLE: "ManageCertSample/import",
-    
-    SURVEY_GET_LIST_IMAGE: "FSTImage?sortBy={sortBy}&sortOrder={sortOrder}&placeId={placeId}&imageTypeCode={imageTypeCode}",
-    SURVEY_GET_LIST_IMAGE_WITHOUT_SORT: "FSTImage?placeId={placeId}&imageTypeCode={imageTypeCode}",
 }

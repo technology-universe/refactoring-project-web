@@ -25,6 +25,7 @@ import { CacheConst } from "@app/core/constant/AnyConstant";
 import { ListFeatureLayersModal, SelectedLayersModal } from "../../shared/models/map.model";
 import { environment } from "@env/environment";
 import { SearchStatusEnum } from "../../shared/enums/search-status.enum";
+import { SearchWidgetConfig } from "@app/pages/zoning-management/widgets/search-widget/search-widget.config";
 
 @Component({
   selector: "history-viewer",
@@ -94,6 +95,7 @@ export class HistoryViewerComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.selectedLayerFields = result.data as LayerFieldsModel[];
+        this.selectedLayerFields = this.filterNotShowingFields(this.selectedLayerFields);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -250,6 +252,16 @@ export class HistoryViewerComponent implements OnInit {
   }
   //#endregion
 
+  filterNotShowingFields(dataFields: any){
+    for (let item of this.selectedLayerFields) { 
+      // SearchWidgetConfig.notShowingFields.push("Shape");
+      if (SearchWidgetConfig.notShowingFields.includes(item.code)) {
+        dataFields = Basic.removeObj(dataFields, item);
+      }
+    }
+    return dataFields;
+  }
+
   resultDataProcessing(item) {
     let obj = {};
     for (let field of this.selectedLayerFields) {
@@ -269,6 +281,7 @@ export class HistoryViewerComponent implements OnInit {
         value: value
       }
     }
+    console.log("resultDataProcessing", obj)
     return obj;
   }
 

@@ -1277,6 +1277,11 @@
     "search-widget-selectbox_title-survey": "--- Chọn cuộc khảo sát ---",
     "search-widget-selectbox_title-personnel": "--- Chọn nhân sự khảo sát ---",
     "search-widget-selectbox_enterprise":"--- Chọn doanh nghiệp ---",
+
+    "label-class_title": "Lớp dữ liệu",
+    "label-survey_title": "Cuộc khảo sát",
+    "label-surveyor_title": "Nhân sự khảo sát",
+
     "subtable-industrial-cluster":"Cụm công nghiệp",
     "subtable-enterprise":"Doanh nghiệp",
     
