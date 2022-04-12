@@ -139,11 +139,15 @@ export class HistoryViewerComponent implements OnInit {
   }
 
   loadSurveyorData(surveyCode: string) {
-    this.layerListService.getListSurveyor(surveyCode, this.userId).subscribe(
+    this.layerListService.getListSurveyor(surveyCode).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listSurveyors = this.transformSurveyorDataForSelectBox(result.data) as SurveyorListModel[];
+          this.listSurveyors.unshift({
+            id: undefined,
+            name: "Tất cả"
+          })
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -161,7 +165,6 @@ export class HistoryViewerComponent implements OnInit {
       if (surveyorData[i].user) {
         let surveyorItem = {
           id: surveyorData[i].id,
-          // code: surveyorData[i].user.code,
           name: surveyorData[i].user.username
         };
         results.push(surveyorItem);
@@ -182,6 +185,7 @@ export class HistoryViewerComponent implements OnInit {
     this._surveyorSelectSearchBox.refresh();
 
     this.selectedLayer = event.data as LayerListModel;
+    this.selectedSurvey = null;
     this.loadSurveyData(this.selectedLayer.code);
     this.getLayerFields(this.selectedLayer.code, this.selectedLayer.subCode);
   }
@@ -212,7 +216,7 @@ export class HistoryViewerComponent implements OnInit {
   }
 
   submitSearch() {
-    let surveyorId = this.selectedSurveyor.id;
+    let surveyorId = this.selectedSurveyor?.id;
     let surveyCode = this.selectedSurvey.code;
     let layerCode = this.selectedLayer.code;
     let layerSubCode = this.selectedLayer.subCode;

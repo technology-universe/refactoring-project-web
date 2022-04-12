@@ -15,12 +15,12 @@
                 <selectbox-w-search #SurveyNameSelectSearchBox [searchId]="'SurveyNameId'" [data]="listSurveys" [title]="selectboxTitleSurvey" (onSelect)="onSelectSurveyLayer($event)"></selectbox-w-search>
             </div>
             <div class="mb-2">
-                <h5>{{'label-surveyor_title' | translate}}:<span style="color: red;"> *</span> </h5>
+                <h5>{{'label-surveyor_title' | translate}}:</h5>
                 <selectbox-w-search #SurveyorSelectSearchBox [searchId]="'SurveyorId'" [data]="listSurveyors" [title]="selectboxTitleSurveyor" (onSelect)="onSelectSurveyorLayer($event)"></selectbox-w-search>
             </div>
             <div class="text-right">
                 <div *ngIf="searchingStatus === isSearching" class="spinner-border spinner-border-sm text-primary"></div>
-                <button class="btn btn-primary" [disabled]="!selectedLayer || !selectedSurvey || !selectedSurveyor" (click)="submitSearch()" title="{{'global_search' | translate}}"><i class="mdi mdi-magnify"></i></button>
+                <button class="btn btn-primary" [disabled]="!selectedLayer || !selectedSurvey" (click)="submitSearch()" title="{{'global_search' | translate}}"><i class="mdi mdi-magnify"></i></button>
             </div>
             <div  class="mt-2">
                 <i *ngIf="searchingStatus === isSearching" class="not-found-content text-primary">{{'search-widget-loading' | translate}}</i>

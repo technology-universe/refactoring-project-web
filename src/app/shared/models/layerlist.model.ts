@@ -38,8 +38,7 @@ export class SurveyListModel {
 }
 
 export class SurveyorListModel {
-    id: string;
-    code: string;
+    id: string | undefined;
     name: string;
 }
 
