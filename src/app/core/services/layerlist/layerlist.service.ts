@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { UpdateObjFieldModel, LayerFieldsModel, CreateLayerGroupModel } from '@shared/models/layerlist.model';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 import { Constant } from '@core/constant/api-system/Constant';
@@ -163,27 +163,26 @@ export class LayerListService {
     return this.http.get(url);
   }
 
-  getListSurveyor(surveyCode: string, userId: string) {
+  getListSurveyor(surveyCode: string) {
     let searchKey = ""
     const url = this.surveyApiUrl.concat(FSTConstant.LAYER_LIST_GET_SURVEYOR)
       .replace("{searchKey}", searchKey)
       .replace("{surveyCode}", surveyCode)
-      .replace("{userId}", userId)
     return this.http.get(url);
   }
 
-  getListSurveyorPoint(pageIndex: number, surveyorId: string, surveyCode: string, layerCode: string, layerSubCode: string = "", searchKey: string, sortBy: string, sortOrder: string) {
-    const url = this.surveyApiUrl.concat(FSTConstant.LAYER_PAGE_LIST_GET_SURVEYPOINT)
-      .replace("{pageIndex}", pageIndex.toString())
-      .replace("{surveyorId}", surveyorId)
-      .replace("{surveyCode}", surveyCode)
-      .replace("{layerCode}", layerCode)
-      .replace("{layerSubCode}", layerSubCode)
-      .replace("{searchKey}", searchKey)
-      .replace("{sortBy}", sortBy)
-      .replace("{sortOrder}", sortOrder)
-
-    return this.http.get(url);
+  getListSurveyorPoint(pageIndex: number, surveyorId: string | undefined, surveyCode: string, layerCode: string, layerSubCode: string | undefined, searchKey: string, sortBy: string, sortOrder: string) {
+    let url = this.surveyApiUrl.concat(FSTConstant.LAYER_PAGE_LIST_GET_SURVEYPOINT)
+    let params = new HttpParams()
+      .set('pageIndex', pageIndex.toString())
+      .set('sortBy', sortBy)
+      .set('sortOrder', sortOrder)
+      .set('searchKey', searchKey)
+      .set('surveyCode', surveyCode)
+      .set('objClassCode', layerCode);
+    if (layerSubCode) params = params.set('objClassSubCode', layerSubCode);
+    if (surveyorId) params = params.set('surveyorId', surveyorId);
+    return this.http.get(url, { params });
   }
 
   getDetailSurveyPointByPlaceId(placeId: string) {
