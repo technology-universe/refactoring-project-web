@@ -29,9 +29,28 @@
 
     .dropdown-items{
         font-size: .8rem;
-        &:hover {
-            background-color: #ccc;
-            cursor: pointer;
+        padding: 0 !important;
+        .item{
+            &:hover {
+                background-color: #ccc;
+                cursor: pointer;
+            }
+            margin-bottom: 5px;
+            margin-right: 20px;
+            padding: 5px;
+            border: 1px solid rgb(199, 199, 199);
+            border-radius: 5px;
+            .title{
+                font-weight: bold;
+            }
+            .subtitle{
+                p{
+                    font-size: 0.8rem;
+                    margin: 0;
+                    font-style: italic;
+                    color: rgb(143, 143, 143);
+                }
+            }
         }
     }
 }
@@ -42,10 +61,12 @@
 }
 
 .text-overflow {
-    // width: 250px!important;
     width: calc(100% - 10px)!important;
 }
 
 .perf-scrollbar{
     max-height: 300px!important; 
+}
+.mdi{
+    line-height: 20px !important;
 }

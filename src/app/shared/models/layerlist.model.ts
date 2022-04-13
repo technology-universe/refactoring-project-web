@@ -37,9 +37,11 @@ export class SurveyListModel {
     updatedAt: string;
 }
 
-export class SurveyorListModel {
+export class UserListModel {
     id: string | undefined;
     name: string;
+    content1: string;
+    content2: string;
 }
 
 export class LayerGroupModel {

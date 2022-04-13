@@ -12,7 +12,7 @@ import {
   LayerListModel,
   LayerFieldsModel,
   SurveyListModel,
-  SurveyorListModel,
+  UserListModel,
 } from "@shared/models/layerlist.model";
 import { Basic } from "@core/lib/basic";
 import { ToastrService } from "ngx-toastr";
@@ -21,7 +21,6 @@ import { MapService } from "@core/map/services/map.service";
 import { AuthService } from "@core/services/auth/auth.service";
 import { CacheAll } from "@app/core/lib/cache";
 import { CacheConst } from "@app/core/constant/AnyConstant";
-import { ListFeatureLayersModal, SelectedLayersModal } from "../../shared/models/map.model";
 import { environment } from "@env/environment";
 import { SearchStatusEnum } from "../../shared/enums/search-status.enum";
 import { SearchWidgetConfig } from "@app/pages/zoning-management/widgets/search-widget/search-widget.config";
@@ -39,6 +38,7 @@ export class HistoryViewerComponent implements OnInit {
   @ViewChild('SurveyHistoryViewerSelectSearchBox') _surveyHistoryViewerSelectSearchBox;
   @ViewChild('SurveyNameSelectSearchBox') _surveyNameSelectSearchBox;
   @ViewChild('SurveyorSelectSearchBox') _surveyorSelectSearchBox;
+  @ViewChild('SearchDataTable') _dataSearchBox;
 
   _widgetSize: string = "md";
 
@@ -51,8 +51,8 @@ export class HistoryViewerComponent implements OnInit {
   listSurveys: SurveyListModel[] = [];
   selectedSurvey: SurveyListModel;
 
-  listSurveyors: SurveyorListModel[] = [];
-  selectedSurveyor: SurveyorListModel;
+  listSurveyors: UserListModel[] = [];
+  selectedSurveyor: UserListModel;
 
   selectedLayerFields: LayerFieldsModel[];
   showingResults: any = [];
@@ -141,10 +141,12 @@ export class HistoryViewerComponent implements OnInit {
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.listSurveyors = this.transformSurveyorDataForSelectBox(result.data) as SurveyorListModel[];
+          this.listSurveyors = this.transformSurveyorDataForSelectBox(result.data) as UserListModel[];
           this.listSurveyors.unshift({
             id: undefined,
-            name: "Tất cả"
+            name: "Tất cả",
+            content1: null,
+            content2: null
           })
         } else {
           if (!this.authService.checkInvalidResponse(result))
@@ -158,12 +160,20 @@ export class HistoryViewerComponent implements OnInit {
   }
 
   transformSurveyorDataForSelectBox(surveyorData: any) {
-    let results = [];
+    let results: UserListModel[] = [];
     for (let i = 0; i < surveyorData.length; i++) {
       if (surveyorData[i].user) {
+        const EMPTY_STR = "";
+        let phone = (surveyorData[i].user?.phone) ? surveyorData[i].user.phone + " - " : EMPTY_STR;
+        let email = (surveyorData[i].user?.email) ? surveyorData[i].user.email : EMPTY_STR;
+        let fullname = surveyorData[i].user.firstName + " " + surveyorData[i].user.lastName;
+        let username = surveyorData[i].user.username;
+
         let surveyorItem = {
           id: surveyorData[i].id,
-          name: surveyorData[i].user.username
+          name: fullname,
+          content1: username,
+          content2: (phone + email) !== EMPTY_STR ? phone + email : null
         };
         results.push(surveyorItem);
       }
@@ -181,6 +191,10 @@ export class HistoryViewerComponent implements OnInit {
 
     this._surveyNameSelectSearchBox.refresh();
     this._surveyorSelectSearchBox.refresh();
+    this._dataSearchBox.refresh();
+    this.searchingStatus = SearchStatusEnum.None;
+    this.allResults = 0;
+    this.showingResults = [];
 
     this.selectedLayer = event.data as LayerListModel;
     this.selectedSurvey = null;
@@ -192,6 +206,10 @@ export class HistoryViewerComponent implements OnInit {
     this.listSurveyors = [];
 
     this._surveyorSelectSearchBox.refresh();
+    this._dataSearchBox.refresh();
+    this.searchingStatus = SearchStatusEnum.None;
+    this.allResults = 0;
+    this.showingResults = [];
 
     this.selectedSurvey = $event.data as SurveyListModel;
     this.loadSurveyorData(this.selectedSurvey.code);
@@ -199,10 +217,6 @@ export class HistoryViewerComponent implements OnInit {
 
   onSelectSurveyorLayer($event) {
     this.selectedSurveyor = $event.data;
-  }
-
-  onSelectCustom($event) {
-    debugger
   }
 
   rowClick(data) {
@@ -239,6 +253,7 @@ export class HistoryViewerComponent implements OnInit {
             this.mapService.mapView.graphics.removeAll();
 
             for (let item of content) {
+              console.log(content);
               let obj = this.resultDataProcessing(item);
               this.mapService.addPointMarkerWithCallback(obj, this.selectedLayer.iconUrl, this.rowClick.bind(this));
               this.showingResults.push(obj);
@@ -287,7 +302,6 @@ export class HistoryViewerComponent implements OnInit {
         value: value
       }
     }
-    console.log("resultDataProcessing", obj)
     return obj;
   }
 

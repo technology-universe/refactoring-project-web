@@ -8,30 +8,16 @@
             <searchbox [id]='searchId' [value]="searchKey" (onSearch)="onKeyUpSearch($event)"></searchbox>
         </div>
         <perfect-scrollbar class="scrollView perf-scrollbar" fxFlex="auto" [config]="scrollbarConfig">
-            <!-- <div *ngFor="let item of showingData">
-                <div ngbDropdownItem class="row ml-2 dropdown-items" (click)="selectedRow(item)">
-                    <div class="col-12 text-overflow" title="{{item.name}}">
-                        {{item.name}}
-                    </div>
-                </div>
-            </div> -->
             <div *ngFor="let item of showingData">
                 <div ngbDropdownItem class="row ml-2 mr-2 dropdown-items" (click)="selectedRow(item)">
                     <div class="item" >
-                        <div class="col-12 text-overflow title" title="{{item?.lastName}} {{item?.firstName}} ">
-                            Nguyễn Minh Hùng
+                        <div *ngIf="item.name" class="col-12 text-overflow title" title="{{item.name}}">
+                            {{item.name}}
                         </div>
                         <div class="subtitle">
-                            <p title="Hùng 01">Hùng 01</p>
-                            <p title="Hùng 02">Hùng 02</p>
+                            <p *ngIf="item.content1" title="{{item.content1}}">{{item.content1}}</p>
+                            <p *ngIf="item.content2" title="{{item.content2}}">{{item.content2}}</p>
                         </div>
-                        <!-- <div class="col-12 text-overflow title" title="{{item?.lastName}} {{item?.firstName}} ">
-                            {{item?.lastName}} {{item?.firstName}} 
-                        </div>
-                        <div class="subtitle">
-                            <p title="{{item?.sub1}}">{{item?.sub1 | limit35}}</p>
-                            <p title="{{item?.sub2}}">{{item?.sub2 | limit35}}</p>
-                        </div> -->
                     </div>
                 </div>
             </div>

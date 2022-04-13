@@ -15,7 +15,7 @@
                 <selectbox-w-search #SurveyNameSelectSearchBox [searchId]="'SurveyNameId'" [data]="listSurveys" [title]="selectboxTitleSurvey" (onSelect)="onSelectSurveyLayer($event)"></selectbox-w-search>
             </div>
             <div class="mb-2">
-                <h5>{{'label-surveyor_title' | translate}}:<span style="color: red;"> *</span> </h5>
+                <h5>{{'label-surveyor_title' | translate}}: </h5>
                 <!-- <selectbox-w-search #SurveyorSelectSearchBox [searchId]="'SurveyorId'" [data]="listSurveyors" [title]="selectboxTitleSurveyor" (onSelect)="onSelectSurveyorLayer($event)"></selectbox-w-search> -->
                 <selectbox-w-search-user #SurveyorSelectSearchBox [searchId]="'SurveyorId'" [data]="listSurveyors" [title]="selectboxTitleSurveyor" (onSelect)="onSelectSurveyorLayer($event)"></selectbox-w-search-user>
             </div>
@@ -23,7 +23,7 @@
                 <div *ngIf="searchingStatus === isSearching" class="spinner-border spinner-border-sm text-primary"></div>
                 <button class="btn btn-primary" [disabled]="!selectedLayer || !selectedSurvey" (click)="submitSearch()" title="{{'global_search' | translate}}"><i class="mdi mdi-magnify"></i></button>
             </div>
-            <div  class="mt-2">
+            <div class="mt-2">
                 <i *ngIf="searchingStatus === isSearching" class="not-found-content text-primary">{{'search-widget-loading' | translate}}</i>
                 <i *ngIf="showingResults.length == 0 && searchingStatus === isSearched" class="not-found-content">{{'global_not-found' | translate}}</i>
                 <i *ngIf="showingResults.length > 0 && searchingStatus === isSearched" class="success-found-content" 
@@ -32,7 +32,7 @@
             </div>
             <perfect-scrollbar [config]="scrollbarConfig">
                 <div class="mb-2">
-                    <searchbox [id]='"searchSurveyPoint"' [value]="searchKey" (onSearch)="onKeyUpSearch($event)" (keyup.enter)="submitSearchAttributes()"></searchbox>
+                    <searchbox #SearchDataTable [id]='"searchSurveyPoint"' [value]="searchKey" (onSearch)="onKeyUpSearch($event)" (keyup.enter)="submitSearchAttributes()"></searchbox>
                 </div>
                 <div *ngIf="selectedLayer && showingResults.length > 0" class="table-responsive">
                     <table class="table table-hover fixed-width">
