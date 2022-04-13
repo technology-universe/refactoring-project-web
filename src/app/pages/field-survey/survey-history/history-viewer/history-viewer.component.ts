@@ -15,7 +15,6 @@ import {
   SurveyorListModel,
 } from "@shared/models/layerlist.model";
 import { Basic } from "@core/lib/basic";
-import { SelectboxWSearchComponent } from "@reused/selectbox-w-search/selectbox-w-search.component";
 import { ToastrService } from "ngx-toastr";
 import { ApiReturnModel, ListPagingModel } from "@shared/models/global.model";
 import { MapService } from "@core/map/services/map.service";
@@ -37,7 +36,6 @@ export class HistoryViewerComponent implements OnInit {
 
   @Output() onClickSearchRow = new EventEmitter<object>();//onSpatialSearch
 
-  @ViewChild(SelectboxWSearchComponent) _selectbox;
   @ViewChild('SurveyHistoryViewerSelectSearchBox') _surveyHistoryViewerSelectSearchBox;
   @ViewChild('SurveyNameSelectSearchBox') _surveyNameSelectSearchBox;
   @ViewChild('SurveyorSelectSearchBox') _surveyorSelectSearchBox;
@@ -197,6 +195,10 @@ export class HistoryViewerComponent implements OnInit {
 
   onSelectSurveyorLayer($event) {
     this.selectedSurveyor = $event.data;
+  }
+
+  onSelectCustom($event) {
+    debugger
   }
 
   rowClick(data) {

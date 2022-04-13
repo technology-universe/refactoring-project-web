@@ -11,6 +11,7 @@ import { ConfirmInputModalComponent } from './confirm-input-modal/confirm-input-
 import { ChangeAvatarModalComponent } from './change-avatar-modal/change-avatar-modal.component';
 
 import { SelectboxWSearchComponent } from './selectbox-w-search/selectbox-w-search.component';
+import { SelectboxWSearchUserComponent } from './selectbox-w-search-user/selectbox-w-search-user.component';
 import { SearchableSelectboxComponent } from './searchable-selectbox/searchable-selectbox.component';
 
 import { RoleInfoModalComponent } from './role-info-modal/role-info-modal.component';
@@ -23,6 +24,7 @@ import { SelectboxMultiChoiceComponent } from './selectbox-multi-choice/selectbo
 import { ViewAttachFileModalComponent } from './view-attach-file-modal/view-attach-file-modal.component';
 import { NgxDocViewerModule } from 'ngx-doc-viewer';
 
+
 @NgModule({
   declarations: [
     ConfirmModalComponent, 
@@ -33,6 +35,7 @@ import { NgxDocViewerModule } from 'ngx-doc-viewer';
     ConfirmInputModalComponent, 
     ChangeAvatarModalComponent, 
     SelectboxWSearchComponent, 
+    SelectboxWSearchUserComponent,
     SearchableSelectboxComponent,
     RoleInfoModalComponent,
     ConfirmSyncModalComponent,
@@ -54,6 +57,7 @@ import { NgxDocViewerModule } from 'ngx-doc-viewer';
     NotifyModalComponent,
     SearchboxComponent, 
     SelectboxWSearchComponent,
+    SelectboxWSearchUserComponent,
     SearchableSelectboxComponent,
     CollapseListComponent,
     ConfirmInputModalComponent,
