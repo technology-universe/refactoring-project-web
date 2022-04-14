@@ -1,1 +1,42 @@
-<p>surveyor works!</p>
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                    class="mdi mdi-keyboard-backspace"></i></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-inspection" |
+                        translate}}</a></li>
+                <li class="breadcrumb-item" aria-current="page"><a
+                        routerLink="/inspection/plan">{{"sidebar-menu-inspection_plan" | translate}}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{"global_detail" | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="row" *ngIf="showingData.id">
+                <div class="col-8 pl-2 pr-2">
+                    <div class="card full-height border-blue">
+                        <div class="card-body">
+                            <div class="detail-page">
+                                <div class="title">
+                                    <span>{{"label-surveyor_title" | translate}}</span>
+                                </div>
+                                <view-detail [objFields]="objFields" [notShowFields]="notShowingFields"
+                                    [data]="showingData"></view-detail>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4 pl-2 pr-2">
+                    <div class="card full-height border-blue">
+                        <surveyor-list class="w-100"></surveyor-list>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
