@@ -16,7 +16,7 @@ import {
 } from "@shared/models/layerlist.model";
 import { Basic } from "@core/lib/basic";
 import { ToastrService } from "ngx-toastr";
-import { ApiReturnModel, ListPagingModel } from "@shared/models/global.model";
+import { ApiReturnModel, ListPagingModel, ShapeModel } from "@shared/models/global.model";
 import { MapService } from "@core/map/services/map.service";
 import { AuthService } from "@core/services/auth/auth.service";
 import { CacheAll } from "@app/core/lib/cache";
@@ -246,7 +246,15 @@ export class HistoryViewerComponent implements OnInit {
     this.layerListService.getListPointTracking(this.sortOrder, this.sortBy, searchKey, surveyCode, surveyorId).subscribe(
       (rs) => {
         this.trackingStatus = FeatureStatusEnum.Done;
-        console.log("tracking: ", rs);
+        let result = rs as ApiReturnModel;
+        let data = result.data;
+
+        let shapeResults: ShapeModel[] = [];
+        for (let item of data) {
+          shapeResults.push(item.shape)
+        }
+        this.mapService.addMultiPointMarker(shapeResults);    
+        // this.mapService.zoomToPolygon()
       },
       (error) => {
         this.trackingStatus = FeatureStatusEnum.Done;

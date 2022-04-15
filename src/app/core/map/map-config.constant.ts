@@ -106,7 +106,7 @@ export const MapDefaultConfig = {
             style: 'circle',
             color: 'red',
             size: '12px',
-          },
+        },
         polygon: {
             type: "simple-fill",
             size: "3px",
