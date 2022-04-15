@@ -8,6 +8,7 @@ export const FSTConstant = {
     LAYER_LIST_GET_SURVEYPOINT: 'FSTPlace?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&surveyorId={surveyorId}&surveyCode={surveyCode}&objClassCode={layerCode}&objClassSubCode={layerSubCode}',
     LAYER_PAGE_LIST_GET_SURVEYPOINT: 'FSTPlace/listPaging',
     LAYER_LIST_GET_DETAIL_POINT: 'FSTPlace/{id}',
+    LIST_POINT_TRACKING: 'FSTTracking',
     SURVEY_GET_LIST_IMAGE: "FSTImage?sortBy={sortBy}&sortOrder={sortOrder}&placeId={placeId}&imageTypeCode={imageTypeCode}",
     SURVEY_GET_LIST_IMAGE_WITHOUT_SORT: "FSTImage?placeId={placeId}&imageTypeCode={imageTypeCode}",
 }

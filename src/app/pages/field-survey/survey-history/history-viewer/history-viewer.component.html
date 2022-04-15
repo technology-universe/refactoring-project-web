@@ -19,7 +19,12 @@
                 <!-- <selectbox-w-search #SurveyorSelectSearchBox [searchId]="'SurveyorId'" [data]="listSurveyors" [title]="selectboxTitleSurveyor" (onSelect)="onSelectSurveyorLayer($event)"></selectbox-w-search> -->
                 <selectbox-w-search-user #SurveyorSelectSearchBox [searchId]="'SurveyorId'" [data]="listSurveyors" [title]="selectboxTitleSurveyor" (onSelect)="onSelectSurveyorLayer($event)"></selectbox-w-search-user>
             </div>
+            <div class="mb-2">
+                <searchbox #SearchDataTable [id]='"searchSurveyPoint"' [value]="searchKey" (onSearch)="onKeyUpSearch($event)" (keyup.enter)="submitSearchAttributes()"></searchbox>
+            </div>
             <div class="text-right">
+                <div *ngIf="trackingStatus === isTracking" class="spinner-border spinner-border-sm text-success"></div>
+                <button class="btn btn-success" [disabled]="!selectedLayer || !selectedSurvey" (click)="submitShowTracking()" title="{{'global_show-tracking' | translate}}"><i class="mdi mdi-vector-polyline"></i></button>
                 <div *ngIf="searchingStatus === isSearching" class="spinner-border spinner-border-sm text-primary"></div>
                 <button class="btn btn-primary" [disabled]="!selectedLayer || !selectedSurvey" (click)="submitSearch()" title="{{'global_search' | translate}}"><i class="mdi mdi-magnify"></i></button>
             </div>
@@ -31,9 +36,6 @@
                 </i>
             </div>
             <perfect-scrollbar [config]="scrollbarConfig">
-                <div class="mb-2">
-                    <searchbox #SearchDataTable [id]='"searchSurveyPoint"' [value]="searchKey" (onSearch)="onKeyUpSearch($event)" (keyup.enter)="submitSearchAttributes()"></searchbox>
-                </div>
                 <div *ngIf="selectedLayer && showingResults.length > 0" class="table-responsive">
                     <table class="table table-hover fixed-width">
                         <thead class="table-light">

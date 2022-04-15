@@ -185,6 +185,17 @@ export class LayerListService {
     return this.http.get(url, { params });
   }
 
+  getListPointTracking(sortBy: string, sortOrder: string, searchKey: string, surveyCode: string, surveyorId: string) {
+    let url = this.surveyApiUrl.concat(FSTConstant.LIST_POINT_TRACKING);
+    let params = new HttpParams()
+      .set('sortBy', sortBy)
+      .set('sortOrder', sortOrder)
+      .set('searchKey', searchKey)
+      .set('surveyCode', surveyCode);
+    if (surveyorId) params = params.set('surveyorId', surveyorId);
+    return this.http.get(url, { params });
+  }
+
   getDetailSurveyPointByPlaceId(placeId: string) {
     const url = this.surveyApiUrl.concat(FSTConstant.LAYER_LIST_GET_DETAIL_POINT)
       .replace("{id}", placeId)

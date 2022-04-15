@@ -24,6 +24,7 @@ import { CacheConst } from "@app/core/constant/AnyConstant";
 import { environment } from "@env/environment";
 import { SearchStatusEnum } from "../../shared/enums/search-status.enum";
 import { SearchWidgetConfig } from "@app/pages/zoning-management/widgets/search-widget/search-widget.config";
+import { FeatureStatusEnum } from "../../shared/enums/feature-status.enum";
 
 @Component({
   selector: "history-viewer",
@@ -57,7 +58,7 @@ export class HistoryViewerComponent implements OnInit {
   selectedLayerFields: LayerFieldsModel[];
   showingResults: any = [];
 
-  sort: string = "asc";
+  sortOrder: string = "asc";
   sortBy: string = "objectId";
   page: number = 1;
   pageSize: number = 10;
@@ -67,6 +68,11 @@ export class HistoryViewerComponent implements OnInit {
   isSearching: SearchStatusEnum = SearchStatusEnum.Searching;
   isSearched: SearchStatusEnum = SearchStatusEnum.Searched;
   searchingStatus: SearchStatusEnum = SearchStatusEnum.None;
+  
+  isTracking: FeatureStatusEnum = FeatureStatusEnum.Doing;
+  isTracked: FeatureStatusEnum = FeatureStatusEnum.Done;
+  trackingStatus: FeatureStatusEnum = FeatureStatusEnum.None;
+
   searchKey: string = "";
   selectboxTitle: string = "search-widget-selectbox_title";
   selectboxTitleSurvey: string = "search-widget-selectbox_title-survey";
@@ -231,6 +237,24 @@ export class HistoryViewerComponent implements OnInit {
     return 0;
   }
 
+  submitShowTracking() {
+    let searchKey = "";
+    let surveyorId = this.selectedSurveyor?.id;
+    let surveyCode = this.selectedSurvey.code;
+    this.trackingStatus = FeatureStatusEnum.Doing;
+
+    this.layerListService.getListPointTracking(this.sortOrder, this.sortBy, searchKey, surveyCode, surveyorId).subscribe(
+      (rs) => {
+        this.trackingStatus = FeatureStatusEnum.Done;
+        console.log("tracking: ", rs);
+      },
+      (error) => {
+        this.trackingStatus = FeatureStatusEnum.Done;
+        this.toast.error(error.message);
+      }
+    )
+  }
+
   submitSearch() {
     let surveyorId = this.selectedSurveyor?.id;
     let surveyCode = this.selectedSurvey.code;
@@ -240,7 +264,7 @@ export class HistoryViewerComponent implements OnInit {
     this.allResults = 0;
     this.showingResults = [];
 
-    this.layerListService.getListSurveyorPoint(this.page, surveyorId, surveyCode, layerCode, layerSubCode, this.searchKey, this.sortBy, this.sort).subscribe(
+    this.layerListService.getListSurveyorPoint(this.page, surveyorId, surveyCode, layerCode, layerSubCode, this.searchKey, this.sortBy, this.sortOrder).subscribe(
       (rs) => {
         this.searchingStatus = SearchStatusEnum.Searched;
         let result = rs as ApiReturnModel;
@@ -267,7 +291,6 @@ export class HistoryViewerComponent implements OnInit {
       (error) => {
         this.searchingStatus = SearchStatusEnum.Searched;
         this.toast.error(error.message);
-        console.log(this.searchingStatus, this.showingResults);
       }
     )
   }
