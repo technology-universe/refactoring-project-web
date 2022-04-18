@@ -57,7 +57,7 @@ export class LoginComponent implements OnInit {
       <a class="download" data-role="button" data-icon="arrow-d" data-mini="true" href="${this.androidAppUrl}">
         <img style="width:25%;height:auto" src="assets/images/icons/app-android.png">
       </a>
-      <a class="download" data-role="button" data-icon="arrow-d" data-mini="true" href="${this.iosAppUrl}">
+      <a class="download" data-role="button" data-icon="arrow-d" data-mini="true" href="itms-services://?action=download-manifest&url=https://demo-digitalization.vnptit.vn/appdownload/doit/DOIT_BDG.plist">
         <img style="width:25%;height:auto" src="assets/images/icons/app-ios.png">
       </a>`;
     document.getElementById("AppMoblieDownload").innerHTML = appDownloadHTML;
