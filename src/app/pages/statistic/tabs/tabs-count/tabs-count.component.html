@@ -1,6 +1,6 @@
 <div class="card">
     <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-        <div class=""  *ngIf="modelCode == 1 && dataTableGenerateAll.length > 0">
+        <!-- <div class=""  *ngIf="modelCode == 1 && dataTableGenerateAll.length > 0">
             <div class="col-12 mrtable">
                 <table class="table table-hover table-striped" #exportTableCount id="exportTableCount">
                     <thead class="table-light">
@@ -20,7 +20,7 @@
                 </table>
 
             </div>
-        </div>
+        </div> -->
         <div class=""  *ngIf="modelCode == 3 || modelCode == 4 && dataTableGenerateAll.length > 0">
 
             <div class="col=12 mrtable">
@@ -33,7 +33,7 @@
                         </tr>
                     </thead>
                     <tbody >
-                        <tr *ngFor="let row of dataTableGenerateAll">
+                        <tr *ngFor="let row of dataTableGenerateAll; let id = index;" [ngClass]="{'colTotal': id == dataTableGenerateAll.length-1 }">
                             <td *ngFor="let col of row" height="30" class="text-center p-2">{{col}}</td>
                         </tr>
                     </tbody>
@@ -43,7 +43,8 @@
         <div class=""  *ngIf="modelCode == 2 && dataTableGenerateAll.length > 0">
 
             <div class="col=12 mt-2 mrtable">
-                <table class="table-bordered table-hover table-striped" #exportTableCount
+                <!-- table-hover -->
+                <table class="table-bordered table-striped" #exportTableCount
                     id="exportTableCount">
                     <thead >
                         <tr class="bg-primary">
@@ -52,8 +53,8 @@
                         </tr>
                     </thead>
                     <tbody >
-                        <tr *ngFor="let row of dataTableGenerateAll">
-                            <td *ngFor="let col of row" height="30" class="text-center p-2">{{col}}</td>
+                        <tr *ngFor="let row of dataTableGenerateAll; let id = index;" [ngClass]="{'colTotal': id == dataTableGenerateAll.length-1 }">
+                            <td *ngFor="let col of row" height="30" class="text-center p-2" >{{col}}</td>
                         </tr>
                     </tbody>
                 </table>
