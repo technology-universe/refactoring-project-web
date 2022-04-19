@@ -46,7 +46,7 @@ export class ExtendedManagementService {
   }
 
   getBaseEntByCode(code: string){
-    const url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL_BY_CODE).replace("{code}", code);
+    const url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL_BY_BUSINESS_CODE).replace("{code}", code);
     return this.http.get(url);
   }
 
