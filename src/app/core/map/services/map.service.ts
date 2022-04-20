@@ -37,6 +37,8 @@ import * as geometryEngine from "@arcgis/core/geometry/geometryEngine";
 import { MapLib } from "@app/core/lib/map";
 import Measurement from "@arcgis/core/widgets/Measurement";
 import GraphicsLayer from "@arcgis/core/layers/GraphicsLayer";
+import SimpleMarkerSymbol from "@arcgis/core/symbols/SimpleMarkerSymbol";
+import LineSymbolMarker from "@arcgis/core/symbols/LineSymbolMarker";
 
 @Injectable({
   providedIn: "root",
@@ -1435,24 +1437,27 @@ export class MapService {
     this.clearRouteJourney();
 
     for (let i = 0; i < coordinateList.length; i++) {
+      let coordinate = coordinateList[i];
       let iconSymbol = {
         type: "simple-marker",
-        color: [0, 204, 153], // https://www.w3schools.com/colors/colors_picker.asp
+        color: [0, 204, 102],
         size: "12px", // pixels
+        // style: "circle",
         outline: {
-          color: [255, 255, 255], // White
+          color: [255, 255, 255],
           width: 1,
         },
       };
-      if (i === 0) { // start point
-        iconSymbol.color = [0, 204, 0];
+      // start point
+      if (i === 0) { 
+        iconSymbol.color = [26, 117, 255]; 
         iconSymbol.size = "20px";
       }
-      if (i === coordinateList.length - 1) { // end point
+      // end point
+      if (i === coordinateList.length - 1) { 
         iconSymbol.color = [255, 0, 0];
         iconSymbol.size = "20px";
       }
-      let coordinate = coordinateList[i];
       const point = {
         type: "point",
         x: coordinate[0],
@@ -1467,12 +1472,12 @@ export class MapService {
     }
 
     // add polyline
-    this.addPolylineForRouterJourney(coordinateList);
+    this.addPolylineByCoordinates(coordinateList);
 
     this.mapView.graphics.addMany(this._multiTypeGraphics);
   }
 
-  public addPolylineForRouterJourney(coordinateList: any) {
+  public addPolylineByCoordinates(coordinateList: any) {
     const polyline = {
       type: "polyline",
       paths: coordinateList,
@@ -1481,7 +1486,7 @@ export class MapService {
     const lineSymbol = {
       type: "simple-line",
       color: [0, 204, 102],
-      width: 2,
+      width: 3,
     };
     let polylineGraphic = new Graphic({
       geometry: polyline,
@@ -1498,29 +1503,24 @@ export class MapService {
     }
   }
 
-  // // start point
-  // this.addMarkerForRouteJourney(coordinateList[0], "/assets/icon-layer/new/tracking-start-1.png");
-  // // end point
-  // this.addMarkerForRouteJourney(coordinateList[coordinateList.length -1], "/assets/icon-layer/new/tracking-end.png");
-
-  // public addMarkerForRouteJourney(coordinate, iconUrl) {
-  //   let point = {
-  //     type: "point",
-  //     x: coordinate[0],
-  //     y: coordinate[1],
-  //     spatialReference: this.spatialReferenceVn2000BDG(),
-  //   };
-  //   let iconSymbol = new PictureMarkerSymbol({
-  //     url: iconUrl,
-  //     height: 30,
-  //     width: 30,
-  //   });
-  //   let pointGraphic = new Graphic({
-  //     geometry: point,
-  //     symbol: iconSymbol,
-  //   });
-  //   this._multiTypeGraphics.push(pointGraphic);
-  // }
+  public addPointIconUrl(coordinate, iconUrl) {
+    let point = {
+      type: "point",
+      x: coordinate[0],
+      y: coordinate[1],
+      spatialReference: this.spatialReferenceVn2000BDG(),
+    };
+    let iconSymbol = new PictureMarkerSymbol({
+      url: iconUrl,
+      height: 30,
+      width: 30,
+    });
+    let pointGraphic = new Graphic({
+      geometry: point,
+      symbol: iconSymbol,
+    });
+    this._multiTypeGraphics.push(pointGraphic);
+  }
   //#endregion
 
   public addPointMarkerWithCallback(
