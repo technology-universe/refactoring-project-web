@@ -20,6 +20,7 @@ export class ObjFieldModel {
 
 export class BaseEntModel {
     "code": string;
+    "businessCode": string;
     "name": string;
     "economicSectors": EconomicSectorModel[];
     "district": {
