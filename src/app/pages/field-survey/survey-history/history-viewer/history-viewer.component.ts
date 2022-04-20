@@ -249,12 +249,12 @@ export class HistoryViewerComponent implements OnInit {
         let result = rs as ApiReturnModel;
         let data = result.data;
 
-        let shapeResults: ShapeModel[] = [];
+        let coordinateList = [];
         for (let item of data) {
-          shapeResults.push(item.shape)
+          coordinateList.push(item.shape.coordinates)
         }
-        this.mapService.addMultiPointMarker(shapeResults);    
-        // this.mapService.zoomToPolygon()
+        this.mapService.showRouteJourney(coordinateList);    
+        this.mapService.zoomToPolygon(data[0].shape, 14);
       },
       (error) => {
         this.trackingStatus = FeatureStatusEnum.Done;
@@ -285,7 +285,6 @@ export class HistoryViewerComponent implements OnInit {
             this.mapService.mapView.graphics.removeAll();
 
             for (let item of content) {
-              console.log(content);
               let obj = this.resultDataProcessing(item);
               this.mapService.addPointMarkerWithCallback(obj, this.selectedLayer.iconUrl, this.rowClick.bind(this));
               this.showingResults.push(obj);
@@ -306,7 +305,6 @@ export class HistoryViewerComponent implements OnInit {
 
   filterNotShowingFields(dataFields: any){
     for (let item of this.selectedLayerFields) { 
-      // SearchWidgetConfig.notShowingFields.push("Shape");
       if (SearchWidgetConfig.notShowingFields.includes(item.code)) {
         dataFields = Basic.removeObj(dataFields, item);
       }

@@ -53,7 +53,7 @@ export class MapService {
   _drawGraphic?: Graphic;
   _searchSpatialGraphic?: Graphic[] = [];
   _importExcelDataGraphic?: Graphic[] = [];
-  _multiPointGraphic?: Graphic[] = [];
+  _multiTypeGraphics?: Graphic[] = [];
   _searchByRadiusGraphic?: Graphic;
   allImageLayers: MapImageLayer;
   highlightLayer?: Graphic;
@@ -1431,44 +1431,96 @@ export class MapService {
   }
 
   //#region MultiPointMarker
-  public clearMultiPointMarker() {
-    if (this._multiPointGraphic.length > 0) {
-      for (let item of this._multiPointGraphic) {
-        this.mapView.graphics.remove(item);
-      }
-    }
-  }
+  public showRouteJourney(coordinateList: any) {
+    this.clearRouteJourney();
 
-  public addMultiPointMarker(shapeResults: ShapeModel[], markerSymbol?: object) {
-    this.clearMultiPointMarker();
-    for (let shape of shapeResults) {
-      let coordinates = shape.coordinates;
-      const point = {
-        type: "point",
-        x: coordinates[0],
-        y: coordinates[1],
-        spatialReference: this.spatialReferenceVn2000BDG(),
-      };
-
-      const markerSymbolDefault = {
+    for (let i = 0; i < coordinateList.length; i++) {
+      let iconSymbol = {
         type: "simple-marker",
-        color: [0, 204, 102], // https://www.w3schools.com/colors/colors_picker.asp
+        color: [0, 204, 153], // https://www.w3schools.com/colors/colors_picker.asp
+        size: "12px", // pixels
         outline: {
           color: [255, 255, 255], // White
           width: 1,
         },
       };
-      // need to convert markerSymbol to constant in the form of list
-      let symbol = markerSymbol ? markerSymbol : markerSymbolDefault;
-      let graphic = new Graphic({
+      if (i === 0) { // start point
+        iconSymbol.color = [0, 204, 0];
+        iconSymbol.size = "20px";
+      }
+      if (i === coordinateList.length - 1) { // end point
+        iconSymbol.color = [255, 0, 0];
+        iconSymbol.size = "20px";
+      }
+      let coordinate = coordinateList[i];
+      const point = {
+        type: "point",
+        x: coordinate[0],
+        y: coordinate[1],
+        spatialReference: this.spatialReferenceVn2000BDG(),
+      };
+      let pointGraphic = new Graphic({
         geometry: point,
-        symbol: symbol,
+        symbol: iconSymbol,
       });
-
-      this._multiPointGraphic.push(graphic);
+      this._multiTypeGraphics.push(pointGraphic);
     }
-    this.mapView.graphics.addMany(this._multiPointGraphic);
+
+    // add polyline
+    this.addPolylineForRouterJourney(coordinateList);
+
+    this.mapView.graphics.addMany(this._multiTypeGraphics);
   }
+
+  public addPolylineForRouterJourney(coordinateList: any) {
+    const polyline = {
+      type: "polyline",
+      paths: coordinateList,
+      spatialReference: this.spatialReferenceVn2000BDG(),
+    };
+    const lineSymbol = {
+      type: "simple-line",
+      color: [0, 204, 102],
+      width: 2,
+    };
+    let polylineGraphic = new Graphic({
+      geometry: polyline,
+      symbol: lineSymbol,
+    });
+    this._multiTypeGraphics.unshift(polylineGraphic);
+  }
+
+  public clearRouteJourney() {
+    if (this._multiTypeGraphics.length > 0) {
+      for (let item of this._multiTypeGraphics) {
+        this.mapView.graphics.remove(item);
+      }
+    }
+  }
+
+  // // start point
+  // this.addMarkerForRouteJourney(coordinateList[0], "/assets/icon-layer/new/tracking-start-1.png");
+  // // end point
+  // this.addMarkerForRouteJourney(coordinateList[coordinateList.length -1], "/assets/icon-layer/new/tracking-end.png");
+
+  // public addMarkerForRouteJourney(coordinate, iconUrl) {
+  //   let point = {
+  //     type: "point",
+  //     x: coordinate[0],
+  //     y: coordinate[1],
+  //     spatialReference: this.spatialReferenceVn2000BDG(),
+  //   };
+  //   let iconSymbol = new PictureMarkerSymbol({
+  //     url: iconUrl,
+  //     height: 30,
+  //     width: 30,
+  //   });
+  //   let pointGraphic = new Graphic({
+  //     geometry: point,
+  //     symbol: iconSymbol,
+  //   });
+  //   this._multiTypeGraphics.push(pointGraphic);
+  // }
   //#endregion
 
   public addPointMarkerWithCallback(
