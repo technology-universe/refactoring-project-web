@@ -31,7 +31,9 @@ export class ViewDetailComponent implements OnInit {
             let str_val = value as string;
             item.value = AutoFormProcess.formatTextArea(str_val);
           }
-          else item.value = value;
+          else {
+            item.value = value;
+          }
         }
       }
     }

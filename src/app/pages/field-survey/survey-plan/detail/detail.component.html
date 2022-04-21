@@ -47,8 +47,9 @@
                                                 </span>
                                             </p>
                                         </td>
-                                        <td class="text-center" *ngIf="isFinishInsp(data.businessCode)"><label class="badge badge-pill badge-bg-success">{{'inspection-plan-status_finished' | translate}}</label></td>
-                                        <td class="text-center" *ngIf="!isFinishInsp(data.businessCode)"><label class="badge badge-pill badge-bg-danger">{{'inspection-plan-status_not_finished' | translate}}</label></td>
+                                        <td class="text-center" *ngIf="data.status.code === '0'"><label class="badge badge-pill badge-bg-danger">{{data.status.name}}</label></td>
+                                        <td class="text-center" *ngIf="data.status.code === '1'"><label class="badge badge-pill badge-bg-warning">{{data.status.name}}</label></td>
+                                        <td class="text-center" *ngIf="data.status.code === '2'"><label class="badge badge-pill badge-bg-success">{{data.status.name}}</label></td>
                                     </tr>
                                 </tbody> 
                             </table>
