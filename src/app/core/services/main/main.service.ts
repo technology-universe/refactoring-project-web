@@ -43,9 +43,7 @@ export class MainService {
   //#endregion
 
   //#region Object Field
-  getListObjFields(code: string, subCode: string, searchKey: string){
-    if (!subCode) subCode = ""
-    
+  getListObjFields(code: string, subCode: string = "", searchKey: string = "") {
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS_WITH_SEARCH).replace("{layer_code}", code)
                                                                         .replace("{layer_subCode}", subCode)
                                                                         .replace("{searchKey}", searchKey);

@@ -196,6 +196,19 @@ export class LayerListService {
     return this.http.get(url, { params });
   }
 
+  getListPointPlace(sortBy: string, sortOrder: string, searchKey: string, surveyCode: string) {
+    let url = this.surveyApiUrl.concat(FSTConstant.LAYER_LIST_GET_SURVEYPOINT);
+    let params = new HttpParams()
+      .set('sortBy', sortBy)
+      .set('sortOrder', sortOrder)
+      .set('searchKey', searchKey)
+      .set('surveyCode', surveyCode);
+    // if (surveyorId) params = params.set('surveyorId', surveyorId);
+    // if (objClassCode) params = params.set('objClassCode', objClassCode);
+    // if (objClassSubCode) params = params.set('objClassSubCode', objClassSubCode);
+    return this.http.get(url, { params });
+  }
+
   getDetailSurveyPointByPlaceId(placeId: string) {
     const url = this.surveyApiUrl.concat(FSTConstant.LAYER_LIST_GET_DETAIL_POINT)
       .replace("{id}", placeId)
