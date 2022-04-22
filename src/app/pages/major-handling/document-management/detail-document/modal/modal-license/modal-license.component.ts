@@ -71,6 +71,7 @@ export class ModalLicenseComponent implements OnInit {
       this.getFileToView();
     }
     if (type == 'ATTACH') {
+      debugger
       this.isShow = false;
       let fileAttach: fileAttach = data;
       this.title = fileAttach.document.name;
@@ -130,7 +131,10 @@ export class ModalLicenseComponent implements OnInit {
         debugger
         this.isLoading = true;
         this.currentCertificate = result.data
-        if (this.currentCertificate.fileURL) this.srcUrl = this.certService.viewCertificates(this.currentCertificate.fileURL);
+        if (this.currentCertificate.fileURL) {
+          this.srcUrl = this.certService.viewCertificates(this.currentCertificate.fileURL);
+          console.log(this.srcUrl);
+        }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }

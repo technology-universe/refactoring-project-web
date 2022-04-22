@@ -1,7 +1,7 @@
 
 import { Component, Input, OnInit } from '@angular/core';
 import { BasicService } from '@app/core/services/basic/basic.service';
-import {  ChangeURLModel } from '@app/shared/models/global.model';
+import { ChangeURLModel } from '@app/shared/models/global.model';
 
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
@@ -49,7 +49,7 @@ export class TabsCountComponent implements OnInit {
       this.titleStatictis = [];
       this.typeLocation = '';
       this.title = '';
-      this.dataStatistic= data.statistic;
+      this.dataStatistic = data.statistic;
       this.statistic = data.dataStatistic.statistic;
       this.location = data.dataStatistic.structure.districts;
       this.cri = data.dataStatistic.structure.criteria;
@@ -121,7 +121,7 @@ export class TabsCountComponent implements OnInit {
 
 
   public ngOnInit() {
-  
+
   }
   generateTitle() {
     this.title = "Thống kê số lượng";
@@ -272,6 +272,8 @@ export class TabsCountComponent implements OnInit {
         this.dataTableGenerateAll.push(dataTableGenerate);
       }
     }
+    this.addTotal(this.dataTableGenerateAll)
+    
   }
   checkValue(stringCode) {
     for (let i = 0; i < this.statistic.length; i++) {
@@ -306,6 +308,7 @@ export class TabsCountComponent implements OnInit {
         this.dataTableGenerateAll.push(dataTableGenerate);
       }
     }
+    this.addTotal(this.dataTableGenerateAll)
   }
   selectItem(time, idx) {
 
@@ -401,6 +404,8 @@ export class TabsCountComponent implements OnInit {
 
           this.dataTableGenerateAll.push(dataTableGenerate);
         }
+
+        // console.log(this.dataTableGenerateAll)
       }
       else {
         let cri = this.cri.values;
@@ -415,8 +420,10 @@ export class TabsCountComponent implements OnInit {
 
           this.dataTableGenerateAll.push(dataTableGenerate);
         }
+        // console.log(this.dataTableGenerateAll)
       }
     }
+    this.addTotal(this.dataTableGenerateAll)
 
 
   }
@@ -436,6 +443,8 @@ export class TabsCountComponent implements OnInit {
       }
       this.dataTableGenerateAll.push(dataTableGenerate);
     }
+    this.addTotal(this.dataTableGenerateAll)
+
   }
 
 
@@ -460,25 +469,40 @@ export class TabsCountComponent implements OnInit {
     this.reported.generatePdf("exportTableCount");
   }
   saveExcel() {
-      this.reported.callExcel(this.dataStatistic).subscribe(res => {
+    this.reported.callExcel(this.dataStatistic).subscribe(res => {
 
-        var file = new File([res], 'excel.xlsx', { type: res.type });
-        const url = window.URL.createObjectURL(file);
-        var link = document.createElement('a');
-        link.href = url;
-        link.download = this.title;
+      var file = new File([res], 'excel.xlsx', { type: res.type });
+      const url = window.URL.createObjectURL(file);
+      var link = document.createElement('a');
+      link.href = url;
+      link.download = this.title;
 
-        link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
-
-
-        setTimeout(() => {
-          window.URL.revokeObjectURL(url);
-          link.remove();
-
-        }, 100
-        )
-      });
+      link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
 
 
+      setTimeout(() => {
+        window.URL.revokeObjectURL(url);
+        link.remove();
+
+      }, 100
+      )
+    });
+
+
+  }
+  addTotal(data) {
+    let dataTableGenerate = [];
+    dataTableGenerate.push('Tổng')
+    let a = data[0].length;
+    for (let i = 1; i < a; i++) {
+      let total = 0;
+      for (let u = 0; u < data.length; u++) {
+        let b = data[u]
+        total = total + b[i]
+      }
+      dataTableGenerate.push(total)
+    }
+    this.dataTableGenerateAll.push(dataTableGenerate);
+    console.log(this.dataTableGenerateAll)
   }
 }
