@@ -209,6 +209,7 @@ export class DetailDocumentComponent implements OnInit {
     let title = item?.name;
     this.ModalAssign.open(title, this.selectedDocumentId, item);
   }
+
   getProcStepDocumentID() {
     this.documentService.getProcStepByID(this.admstrProced.id, this.admstrProcedSectorId).subscribe(rs => {
       let result = rs as ApiReturnModel;
@@ -226,6 +227,7 @@ export class DetailDocumentComponent implements OnInit {
 
     })
   }
+
   getProcStepDocumentLinkID() {
     this.documentService.getProcStepLinkByID(this.admstrProced.id, this.admstrProcedSectorId).subscribe(rs => {
       let result = rs as ApiReturnModel;
@@ -241,12 +243,15 @@ export class DetailDocumentComponent implements OnInit {
 
     })
   }
+
   back() {
     window.history.back();
   }
+
   openGraph() {
     this.ViewGraphModal.open(this.data)
   }
+
   checkUrl() {
     let url = this.routerService.parseUrl(this.routerService.url);
     url.queryParams = {};

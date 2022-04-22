@@ -420,7 +420,7 @@ export class ResultAppraisalComponent implements OnInit {
       this.documentService.updateDocumentId(this.documentDetail.id, data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-
+          debugger
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

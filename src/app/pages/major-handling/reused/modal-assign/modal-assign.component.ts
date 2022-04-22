@@ -95,7 +95,7 @@ export class ModalAssignComponent implements OnInit {
     this.nextProcStepLinkId = item.id;
     this.note = "";
     this.getAssignee();
-    this.createAssignDocs(this.documentId);
+    this.createAssignDocs([this.documentId]);
    
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',

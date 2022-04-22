@@ -7,13 +7,8 @@ import { TranslateService } from "@ngx-translate/core";
 import { BasicService } from "@core/services/basic/basic.service";
 import { MainService } from "@core/services/main/main.service";
 import { ObjectFieldModel, BaseEntModel } from "@app/shared/models/main.model";
-
-import { InspectionPlanModel } from "@app/pages/inspection/shared/models/plan.model";
-import { PlanService } from "@app/pages/inspection/shared/services/plan.service";
 import { SurveyPlanService } from "../../shared/services/survey-plan.service";
 import { LayerListService } from "@app/core/services/layerlist/layerlist.service";
-// import { InspectionPlanModel } from '../../shared/models/plan.model';
-// import { PlanService } from '../../shared/services/plan.service';
 
 @Component({
   selector: "app-detail",
@@ -25,7 +20,7 @@ export class DetailComponent implements OnInit {
   subCode: string = "";
   objFields: ObjectFieldModel[] = [];
   dataId: string = "";
-  showingData: InspectionPlanModel = new InspectionPlanModel();
+  showingData: any;
   notShowingFields: string[] = ["Id"];
   targets: BaseEntModel[] = [];
   finishTargets: string[] = [];
