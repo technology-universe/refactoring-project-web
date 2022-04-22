@@ -71,7 +71,6 @@ export class ModalLicenseComponent implements OnInit {
       this.getFileToView();
     }
     if (type == 'ATTACH') {
-      debugger
       this.isShow = false;
       let fileAttach: fileAttach = data;
       this.title = fileAttach.document.name;
@@ -128,7 +127,6 @@ export class ModalLicenseComponent implements OnInit {
     this.certService.getCertificateFileToView(this.admstrProcedId, this.code).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        debugger
         this.isLoading = true;
         this.currentCertificate = result.data
         if (this.currentCertificate.fileURL) {

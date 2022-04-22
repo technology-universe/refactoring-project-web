@@ -327,36 +327,33 @@ export class ResultAppraisalComponent implements OnInit {
       }
     }
 
-      this.mapService.addFeatureToLayer(this.layerCode, this.layerSubCode, obj).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("editor-widget-create_success") + this.selectedLayer.name);
-          this.businessCode = this._returnData?.Code?.value;
-          this.updateDocument();
-          this.getdataObj(this.layerEditor);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-
+    this.mapService.addFeatureToLayer(this.layerCode, this.layerSubCode, obj).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("editor-widget-create_success") + this.selectedLayer.name);
+        this.businessCode = this._returnData?.Code?.value;
+        this.updateDocument();
+        this.getdataObj(this.layerEditor);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
+  
   getDocumentID(id) {
       this.documentService.getDocsByID(id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.documentDetail = result.data;
-          this.loadData(this.documentDetail)
-
+          this.loadData(this.documentDetail);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.message);
-
       })
-
   }
   dataProcessingForActionObj(data) {
     let obj = {}
@@ -420,7 +417,7 @@ export class ResultAppraisalComponent implements OnInit {
       this.documentService.updateDocumentId(this.documentDetail.id, data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          debugger
+          this.getDocumentID(this.documentId);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
