@@ -1467,7 +1467,19 @@ export class MapService {
       let pointGraphic = new Graphic({
         geometry: point,
         symbol: iconSymbol,
+        // attributes: data,
+        popupTemplate: new PopupTemplate({
+          content: (data) => {
+            debugger
+            //TODO: add popup show more information.
+            // this.mapView.popup.close();
+            // if (callback instanceof Function) {
+            //   callback(data.graphic.attributes);
+            // }
+          },
+        }),
       });
+
       this._multiTypeGraphics.push(pointGraphic);
     }
 
