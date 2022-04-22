@@ -1,0 +1,157 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+       </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;"
+                        class="cursor-disabled">{{'sidebar-menu-certificate-example' | translate}}</a></li>
+                <li class="breadcrumb-item active">{{'sidebar-menu-certificate-example-create' | translate}}
+                </li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card full-height">
+        <div class="card-body">
+            <h4 class="header-register">{{'certificate-example-create-title' | translate}}</h4>
+            <div>
+                <div class="row form-group mb-0">
+                    <label for="code"
+                        class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2 my-auto">{{'certificate-sample-code' |
+                        translate}} <span style="color:red;">*</span></label>
+                    <div class="col-lg-8 col-md-6">
+                        <input type="text" [autofocus] class="form-control form-control-lg" id="code"
+                            placeholder="{{'certificate-sample-code' | translate}}" [(ngModel)]="code" (ngModelChange)="changeCode($event)">
+                        <!-- <div *ngIf="code.invalid && code.dirty" class="error-status">
+                                <div *ngIf="code.errors.required">
+                                    {{'validate-code_require' | translate}}
+                                </div>
+                                <div *ngIf="!code.errors.required && code.invalid">
+                                    {{'validate-code_invalid' | translate}}
+                                </div>
+                            </div> -->
+                    </div>
+                </div>
+                <div class="row form-group mb-0">
+                    <label for="name"
+                        class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2 my-auto">{{'certificate-sample-name' |
+                        translate}} <span style="color:red;">*</span></label>
+                    <div class="col-lg-8 col-md-6">
+                        <input type="text" class="form-control form-control-lg" id="name"
+                            placeholder="{{'certificate-sample-name' | translate}}" [(ngModel)]="name" (ngModelChange)="changeName($event)">
+                        <!-- <div *ngIf="name.invalid && name.dirty" class="error-status">
+                                <div *ngIf="name.errors.required">
+                                    {{'validate-name_require' | translate}}
+                                </div>
+                                <div *ngIf="!name.errors.required && name.invalid">
+                                    {{'validate-name_invalid' | translate}}
+                                </div>
+                            </div> -->
+                    </div>
+                </div>
+                <div class="row form-group mb-0">
+                    <label for="decription"
+                        class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2 my-auto">{{'certificate-sample-decription'
+                        | translate}} </label>
+                    <div class="col-lg-8 col-md-6">
+                        <input type="text" class="form-control form-control-lg" id="decription"
+                            placeholder="{{'certificate-sample-decription' | translate}}" [(ngModel)]="decription" (ngModelChange)="changeDecription($event)">
+                        <!-- <div *ngIf="decription.invalid && decription.dirty" class="error-status">
+                                <div *ngIf="decription.errors.required">
+                                    {{'validate-decription_require' | translate}}
+                                </div>
+                                <div *ngIf="!decription.errors.required && decription.invalid">
+                                    {{'validate-decription_invalid' | translate}}
+                                </div>
+                            </div> -->
+                    </div>
+                </div>
+                <div class="row form-group mb-0">
+                    <label for="admProcedSector"
+                        class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2 my-auto">{{'certificate-sample-admProcedSector'
+                        | translate}} <span style="color:red;">*</span></label>
+                    <div class="col-lg-8 col-md-6">
+                        <selectbox-w-search [searchId]="'searchAdmProcedSector'" [data]="admProcedSector"
+                            [title]="selectboxTitleAdmProcedSector" (onSelect)="selectEconomic($event)"
+                            class="col-lg-8 col-md-8 col-sm-12 boxwidth" >
+                        </selectbox-w-search>
+                        <!-- <div *ngIf="admstrProcedId.invalid && admstrProcedId.dirty" class="error-status">
+                                <div *ngIf="admstrProcedId.errors.required">
+                                    {{'validate-admstrProcedId_require' | translate}}
+                                </div>
+                                <div *ngIf="!admstrProcedId.errors.required && admstrProcedId.invalid">
+                                    {{'validate-admstrProcedId_invalid' | translate}}
+                                </div>
+                            </div> -->
+                    </div>
+                </div>
+                <div class="row form-group mb-0">
+                    <label for="admstrProcedId"
+                        class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2 my-auto">{{'certificate-sample-admstrProced'
+                        | translate}} <span style="color:red;">*</span></label>
+                    <div class="col-lg-8 col-md-6">
+                        <selectbox-w-search [searchId]="'searchAdmstrProcedId'" [data]="admstrProced"
+                            [title]="selectboxTitleAdmstrProced" (onSelect)="onSelectadmstrProcedId($event)"
+                            class="col-lg-8 col-md-8 col-sm-12 boxwidth" [disabled]="(selectionEconomic==null || selectionEconomic == '') ? true : null">
+                        </selectbox-w-search>
+                        <!-- <div *ngIf="admstrProcedId.invalid && admstrProcedId.dirty" class="error-status">
+                                <div *ngIf="admstrProcedId.errors.required">
+                                    {{'validate-admstrProcedId_require' | translate}}
+                                </div>
+                                <div *ngIf="!admstrProcedId.errors.required && admstrProcedId.invalid">
+                                    {{'validate-admstrProcedId_invalid' | translate}}
+                                </div>
+                            </div> -->
+                    </div>
+                </div>
+                <div class="row form-group mb-0">
+                    <label for="layer"
+                        class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2 my-auto">{{'certificate-sample-layer'
+                        | translate}} <span style="color:red;">*</span></label>
+                    <div class="col-lg-8 col-md-6">
+                        <selectbox-w-search [searchId]="'searchlayer'" [data]="layer" [title]="selectboxTitleLayer"
+                            (onSelect)="onSelectlayer($event)" class="col-lg-8 col-md-8 col-sm-12 boxwidth">
+                        </selectbox-w-search>
+                        <!-- <div *ngIf="layer.invalid && layer.dirty" class="error-status">
+                                <div *ngIf="layer.errors.required">
+                                    {{'validate-layer_require' | translate}}
+                                </div>
+                                <div *ngIf="!layer.errors.required && layer.invalid">
+                                    {{'validate-layer_invalid' | translate}}
+                                </div>
+                            </div> -->
+                    </div>
+                </div>
+                <div class="row form-group mb-0">
+                    <label for="file"
+                        class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2 my-auto">{{'certificate-sample-file'
+                        | translate}} <span style="color:red;">*</span></label>
+                    <div class="mb-2 custom-file col-lg-8 col-md-6">
+                        <input type="file" class="form-control custom-file-input" id="fileInput"
+                            (change)="onFileSelected($event)"
+                            accept="application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+                        <label class="custom-file-label" for="fileInput">{{"digitized-records_choosing_file" |
+                            translate}}</label>
+                    </div>
+                </div>
+                <!-- <div class="mb-2 custom-file">
+                    <input type="file" class="form-control mb-2 custom-file-input" id="fileInput" (change)="onFileSelected($event)" accept="application/vnd.openxmlformats-officedocument.wordprocessingml.document || application/pdf">
+                    <label class="custom-file-label" for="fileInput">{{"digitized-records_choosing_file" | translate}}</label>
+                </div> -->
+
+                <div class="card-footer text-right" style="height: 4rem; margin-right: 6%;">
+                    <button class="btn btn-success p-2" [disabled]='disabled()' (click)="onSubmit()"><span
+                            class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+                    <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span>
+                        {{'global_cancel' | translate}}</button>
+                </div>
+
+            </div>
+
+        </div>
+        <div class="card-footer">
+
+        </div>
+    </div>
+</div>

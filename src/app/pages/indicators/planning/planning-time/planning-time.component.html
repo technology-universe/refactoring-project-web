@@ -1,0 +1,90 @@
+<app-spinner *ngIf="isLoading"></app-spinner>
+
+<div *ngIf="!isLoading" class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-gauge mdi-18px"></i></span>
+            {{'sidebar-menu-indicators' | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-indicators' | translate}}</a></li>
+
+                <li *ngIf="module == 'planning'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/planning">{{'sidebar-menu-indicators_planning' | translate}}</a></li>
+                <li *ngIf="module == 'value'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/value-target">{{'sidebar-menu-indicators_valuetarget' | translate}}</a></li>
+                <li *ngIf="module == 'report'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/report">{{'sidebar-menu-indicators_report' | translate}}</a></li>
+
+                <li class="breadcrumb-item active" aria-current="page">{{'indicator-time' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="row">
+        <div class="col-12 stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <div class="detail-page">
+                    <div class="title">
+                        <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+                        <span>{{'indicator-valuetarget' | translate}}</span>
+
+                        <div *ngIf="allowEdit" class="group-right-items row">
+                            <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"indicator-report-addData" | translate}}</button>
+                        </div>
+                    </div>
+
+                    <br>
+                    
+
+
+        <div class="table-responsive">
+            
+            <div class="title">
+                <span>{{planDetail.name}}</span>
+            </div>
+            
+            <table class="table table-hover fixed-width">
+                <!-- <thead>
+                    <tr>
+                        <th>{{'indicator-time' | translate}}</th>
+                        <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
+                    </tr>
+                </thead> -->
+                <tbody>
+                    <tr *ngFor="let time of times | slice: (page-1) * pageSize : page * pageSize">
+                        <td>{{time.name}}</td>
+                        <td class="text-center" style="width: 10%">
+                            <button class="btn btn-action" title="{{'indicator-plan_buttonViewData' | translate}}"
+                                (click)="viewReport(time.id)"><span class="mdi mdi-format-list-bulleted
+                                mdi mdi-format-list-bulleted text-primary"></span></button>
+                            <button class="btn btn-action" title="{{'indicator-plan_buttonViewReport' | translate}}"
+                                (click)="viewReportFull(time.id)"><span class="mdi mdi-file-excel text-primary"></span></button>
+
+                            <button *ngIf="allowEdit" class="btn btn-action" title="{{'global_edit' | translate}}"
+                                (click)="edit(time.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                            <button *ngIf="allowEdit" class="btn btn-action" title="{{'global_delete' | translate}}"
+                                (click)="delete(time.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="mt-2" *ngIf="times.length == 0">
+                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+            </div>
+            <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="times.length"
+                [boundaryLinks]="true" aria-label="Default pagination"
+                class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
+                [ellipses]="false"></ngb-pagination>
+        </div>
+        <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

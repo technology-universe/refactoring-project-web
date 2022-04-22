@@ -1,0 +1,99 @@
+<div class="card full-height">
+    <div class="card-body">
+        <div class="detail-page">
+            <div class="title">
+                <span>{{'permission-perm-obj' | translate}}</span>
+            </div> 
+            <div class="mb-2">
+                <searchbox [id]='"searchPermissionId"' (onSearch)="searchObjClass($event)"></searchbox>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-borderless table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="p-0">
+                                <selectbox [selectedId]="''" [data]="listFuncModules" [title]="selectboxFuncModuleTitle" (onSelect)="onSelectFuncModule($event)"></selectbox>
+                            </th>
+                            <th class="w-20px pl-0 pr-0"></th>
+                            <th class="w-50px">{{'global_view_min' | translate}}</th>
+                            <th class="w-50px">{{'global_create_min' | translate}}</th>
+                            <th class="w-50px">{{'global_update_min' | translate}}</th>
+                            <th class="w-50px">{{'global_delete_min' | translate}}</th>
+                            <!-- <th class="w-80px">Đồng bộ</th>                         -->
+                        </tr>
+                      </thead>
+                    <tbody *ngIf="showingData.length > 0">
+                        <tr class="all-header">
+                            <td><b>{{'global_all' | translate}}</b></td>   
+                            <td class="middle-right"></td>                                  
+                            <td class="text-center">
+                                <input [disabled]="!groupPermissionId" type="checkbox" class="form-check-input my-auto" 
+                                #perm_view_all 
+                                [checked]="Perm_checkboxAll('view')"
+                                (change)="Perm_onCheckAll('view', perm_view_all.checked)" name="permissionCheckbox">
+                            </td>
+                             <td class="text-center">
+                                <input [disabled]="!groupPermissionId" type="checkbox" class="form-check-input my-auto" 
+                                #perm_create_all
+                                [checked]="Perm_checkboxAll('create')"
+                                (change)="Perm_onCheckAll('create', perm_create_all.checked)" name="permissionCheckbox">
+                            </td>
+                            <td class="text-center">
+                                <input [disabled]="!groupPermissionId" type="checkbox" class="form-check-input my-auto" 
+                                #perm_update_all
+                                [checked]="Perm_checkboxAll('update')"
+                                (change)="Perm_onCheckAll('update', perm_update_all.checked)" name="permissionCheckbox">
+                            </td>
+                            <td class="text-center">
+                                <input [disabled]="!groupPermissionId" type="checkbox" class="form-check-input my-auto" 
+                                #perm_delete_all
+                                [checked]="Perm_checkboxAll('delete')"
+                                (change)="Perm_onCheckAll('delete', perm_delete_all.checked)" name="permissionCheckbox">
+                            </td>
+                        </tr>
+                        <tr style="height: 45px!important;" *ngFor="let perm of showingData | slice: (page-1) * pageSize : page * pageSize">
+                            <td >
+                                {{perm.name}} 
+                                <br>
+                                <span class="pathname">{{perm.type}}</span>
+                            </td>   
+                            <td class="middle-right">
+                                <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="openUpdateObjClassModal(perm.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                            </td>                                  
+                            <td class="text-center">
+                                <input [disabled]="Perm_disabled(perm, perm.id, 'view')" type="checkbox" class="form-check-input my-auto" 
+                                [checked]="Perm_checkBox(perm, perm.id, 'view')" #perm_view 
+                                (change)="Perm_onCheck(perm, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)" name="permissionCheckbox">
+                            </td>
+                             <td class="text-center">
+                                <input [disabled]="Perm_disabled(perm, perm.id, 'create')" type="checkbox" class="form-check-input my-auto" 
+                                [checked]="Perm_checkBox(perm, perm.id, 'create')" #perm_create 
+                                (change)="Perm_onCheck(perm, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)" name="permissionCheckbox">
+                            </td>
+                            <td class="text-center">
+                                <input [disabled]="Perm_disabled(perm, perm.id, 'update')" type="checkbox" class="form-check-input my-auto" 
+                                [checked]="Perm_checkBox(perm, perm.id, 'update')" #perm_update 
+                                (change)="Perm_onCheck(perm, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)" name="permissionCheckbox">
+                            </td>
+                            <td class="text-center">
+                                <input [disabled]="Perm_disabled(perm, perm.id, 'delete')" type="checkbox" class="form-check-input my-auto" 
+                                [checked]="Perm_checkBox(perm, perm.id, 'delete')" #perm_delete 
+                                (change)="Perm_onCheck(perm, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)" name="permissionCheckbox">
+                            </td>
+                            <!-- <td class="text-center">
+                                <input [disabled]="!groupPermissionId || Perm_disabled(perm.permission_action.sync)" type="checkbox" class="form-check-input my-auto" [checked]="Perm_checkBox(perm.permission_action.sync)" #perm_sync (change)="Perm_onCheck(perm, 'sync', perm_sync.checked)" name="permissionCheckbox">
+                            </td> -->
+                        </tr>
+                    </tbody> 
+                </table>
+                <div class="mt-2" *ngIf="showingData.length == 0">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer">
+        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="showingData.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="3" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+    </div>
+</div>
+<create-permission-obj (onClick)="submitActionObjClass($event)"></create-permission-obj>

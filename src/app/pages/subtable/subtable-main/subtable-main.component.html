@@ -1,0 +1,197 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-chart-gantt mdi-18px"></i></span>
+            {{"subtable-enterprise-input" | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item active"><a class="cursor-disabled">{{"subtable-enterprise-input" | translate}}</a></li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card full-height">
+        <div class="card-body">
+            <div *ngIf="showOrHidenNotify" class="mt-2">
+                <div class="alert alert-success" *ngIf="notify=='subtable-register'">
+                    <span class="mdi mdi-progress-check text-success icon-img"></span>
+                    {{notify | translate}}
+                </div>
+                <div class="alert alert-info" *ngIf="notify=='subtable-wating-accept'">
+                    <span class="mdi mdi-information-outline text-info icon-img"></span>
+                    {{notify | translate}}
+                </div>
+                <div class="alert alert-danger" *ngIf="notify=='subtable-was-rejected'">
+                    <span class="mdi mdi-alert-outline text-danger icon-img"></span> {{notify | translate}}
+                </div>
+            </div>
+            <div *ngIf="showOrHidenHeader">
+                <div class="row">
+                    <div class="col-lg-6 col-md-6 col-sm-12">
+                        <div class="row">
+                            <label class="col-lg-3 col-md-3 col-sm-12 title-input">{{"subtable-data" | translate }}<span
+                                    class="require ml-2"> *</span></label>
+                            <selectbox-w-search [searchId]="'searchLayer'" [data]="layer" [title]="selectboxTitleLayer"
+                                (onSelect)="onSelectLayer($event)" class="col-lg-9 col-md-9 col-sm-12 boxwidth">
+                            </selectbox-w-search>
+                        </div>
+
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-12">
+                        <div class="row" *ngIf="!showIndustry">
+                            <label class="col-lg-4 col-md-4 col-sm-12 title-input">{{"subtable-business" | translate
+                                }}<span class="require ml-2"> *</span></label>
+                            <div class="container-input col-lg-8 col-md-8 col-sm-12">
+                                <input type="text" [(ngModel)]="businessCode"
+                                    placeholder='{{"subtable-business-code-branch-code" | translate}}'>
+                            </div>
+                        </div>
+                        <div class="row" *ngIf="showIndustry">
+                            <label class="col-lg-4 col-md-4 col-sm-12 title-input">{{"subtable-industrial-cluster" |
+                                translate }}<span class="require ml-2"> *</span></label>
+                            <selectbox-w-search [searchId]="'searchIndustry'" [data]="industry"
+                                [title]="selectboxTitleIndustry" (onSelect)="onSelectIndustry($event)"
+                                class="col-lg-8 col-md-8 col-sm-12 boxwidth">
+                            </selectbox-w-search>
+                        </div>
+                        <div class="row" *ngIf="showIndustry">
+                            <label class="col-lg-4 col-md-4 col-sm-12 title-input">{{"subtable-enterprise" | translate
+                                }}<span class="require ml-2"> *</span></label>
+                            <selectbox-w-search [searchId]="'searchBusinessId'" [data]="enterprise"
+                                [title]="selectboxTitleEnterprise" (onSelect)="onSelectEnterprise($event)"
+                                class="col-lg-8 col-md-8 col-sm-12 boxwidth" #searchBusinessId>
+                            </selectbox-w-search>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="container-button">
+                    <button class="btn btn-primary mr-2 p-2" (click)="getdataObj()" [disabled]="isDisabled()">
+                        <i class="mdi mdi-magnify"></i> {{"subtable-get-infomation-business" | translate }}
+                    </button>
+                </div>
+            </div>
+
+            <div *ngIf="showOrHidenCheckEnt">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="group-infor mt-3">
+                            <label class="group-label">{{"global-infor" | translate}} {{'subtable-data' |
+                                translate}}</label>
+                            <div class="group-content">
+                                <div *ngIf="showingData">
+                                    <div class="row" *ngFor="let item of currentObjFields">
+                                        <ng-container *ngIf="!isNotShowData(item.code)">
+                                            <div class="col-3">
+                                                <label class="title">{{item.name}}:</label>
+                                            </div>
+                                            <div class="col-9">
+                                                <div class="content"
+                                                    *ngIf="item.value && !item.dataType.includes('Date') && (checkType(item.value) === 'string' || checkType(item.value) === 'number')">
+                                                    {{item.value}}</div>
+                                                <div class="content"
+                                                    *ngIf="item.value && (checkType(item.value) === 'string' && item.dataType.includes('Date'))">
+                                                    {{formatDateTime(item.value)}}</div>
+                                                <div class="content"
+                                                    *ngIf="item.value && checkType(item.value) === 'object'">
+                                                    {{item.value.name}}</div>
+                                                <div class="content" *ngIf="!item.value"><i
+                                                        class="not-found-content">{{'global_no-infor' | translate}}</i>
+                                                </div>
+                                            </div>
+                                        </ng-container>
+                                    </div>
+                                </div>
+
+                                <div *ngIf="!showingData">
+                                    <i class="not-found-content">{{'global_no-infor' | translate}}</i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="container-button" *ngIf="showOrHidenButton">
+                    <button class="btn btn-success mr-2 p-2" (click)="updateUser()"><i class="mdi mdi-check"></i> {{"auth_register" | translate }}</button>
+                </div>
+            </div>
+
+            <div *ngIf="showOrHidenSubTable">
+                <div class="row">
+                    <div class="group-infor mt-3">
+                        <!-- <label class="group-label">{{"subtable-by-year" | translate}}</label> -->
+                        <!-- <label class="group-label">{{"subtable-enterprise-input" | translate}}</label>  -->
+                        <div class="d-flex flex-wrap justify-content-center col-12">
+                            <nav class="nav navTitle" *ngFor="let child of linkTable; let i = index">
+                                <a class="nav-link border" (click)="openLinkTableModal(child,i)" id="backColor0"
+                                    [ngClass]="{'itemClicked': itemClicked == i}">{{child.name}}</a>
+                            </nav>
+                        </div>
+
+                        <div class="row ml-auto col-lg-6 col-md-6 col-sm-12" *ngIf="showOrHidenCreatReport">
+                            <div class=" p-0 mr-2 ml-auto">
+                                <div class="search">
+                                    <div class="iconsearch">
+                                        <div class=""><i class="mdi mdi-magnify"></i></div>
+                                    </div>
+                                    <input class="searchInput" type="text" name="search" [(ngModel)]="searchKey"
+                                        autocomplete="off" placeholder="Tìm kiếm..." (ngModelChange)="search($event)">
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary ml-2" (click)="createReport()"><i class="mdi mdi-plus"></i>
+                                {{"global_create" | translate}}</button>
+                        </div>
+
+                        <!-- <div class="row btn-create-report" *ngIf="showOrHidenCreatReport">
+                            <button class="btn btn-primary ml-2" (click)="createReport()"><i class="mdi mdi-plus"></i>
+                                {{"global_create" | translate}}</button>
+                        </div> -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="table-responsive">
+                                    <perfect-scrollbar [config]="scrollbarConfig">
+                                        <table class="table table-hover fixed-width" *ngIf="allDataTable.length > 0">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th class="text-center" *ngFor="let item of objectData"
+                                                        style="min-width: 150px;">
+                                                        {{item}}
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let row of dataTable; let i=index;">
+                                                    <td class="pl-3 text-center" *ngFor="let col of objectData"
+                                                        style="min-width: 10px;">
+                                                        <p *ngIf="row[col]" class="mb-1">{{row[col]}}</p>
+                                                        <p *ngIf="!row[col]" class="not-found-content mb-1">
+                                                            <i>{{'global_no-infor' |
+                                                                translate}}</i>
+                                                        </p>
+                                                    </td>
+
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </perfect-scrollbar>
+                                    <div class="mt-2" *ngIf="allDataTable.length == 0">
+                                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <div *ngIf="allDataTable.length" class="foot">
+                <ngb-pagination [(page)]="page" (pageChange)="changePage()" [pageSize]="pageSize"
+                    [collectionSize]="collectionSize" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
+                    [ellipses]="false" aria-label="Default pagination"
+                    class="pt-3 pagination-rounded d-flex justify-content-end">
+                </ngb-pagination>
+            </div>
+        </div>
+    </div>
+</div>

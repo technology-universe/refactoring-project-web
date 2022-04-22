@@ -1,0 +1,53 @@
+/* IT2 Custom Esri Styles */
+.esri-view .esri-view-surface--inset-outline:focus::after {  outline: none !important;}
+
+.esri-attribution__sources {
+  display: none;
+}
+
+.esri-attribution__powered-by {
+  display: none;
+}
+
+.esri-scale-bar__line--bottom {
+  border-top: 1px solid #323232!important;
+  top: 0px!important;
+  &::before {
+    border-right: 1px solid #323232!important;
+    width: 1px!important;
+  }
+  &::after {
+    border-right: 1px solid #323232!important;
+    width: 1px!important;
+    height: calc(1.5em - 1px)!important;
+    top: -1px!important;
+  }
+}
+.esri-scale-bar__line--top {
+  border-bottom: 1px solid #323232!important;
+  &::before {
+    border-right: 1px solid #323232!important;
+    width: 1px!important;
+  }
+  &::after {
+    border-right: 1px solid #323232!important;
+    width: 1px!important;
+    height: calc(1.5em - 1px)!important;
+    bottom: -1px!important;
+  }
+}
+
+.esri-scale-bar__label {
+  font-size: .8rem!important;
+  color: #323232;
+  white-space: nowrap;
+  padding: 0 7px;
+  font-weight: 400!important;
+}
+
+.esri-basemap-toggle__container, .esri-basemap-toggle__image {
+  width: 50px!important;
+  height: 50px!important;
+  border-radius: 10px!important;
+  border: 1.5px #eee solid;
+}

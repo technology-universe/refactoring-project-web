@@ -1,0 +1,65 @@
+<div class="card full-height-tabs">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-12">
+                <div class="group-right-items row">
+                    <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary"></span>
+                    <form class="app-search mr-2">
+                        <searchbox [id]='"searchForDayOffSchedule"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="table-responsive">
+                    <table class="table table-hover fixed-width">
+                        <thead class="table-light">
+                            <tr >
+                                <th class="row-w-60 text-center">#</th>                            
+                                <th>{{'schedule-day_off_name' | translate}}</th>
+                                <th class="row-w-150 text-center">{{'schedule-day_off_start' | translate}}</th>
+                                <th class="row-w-150 text-center">{{'schedule-day_off_stop' | translate}}</th>
+                                <th class="row-w-250 text-center">{{'schedule-day_off_shift' | translate}}</th>
+                            </tr>
+                        </thead>
+                        <tbody *ngIf="showingDayOffSchedule.length > 0">
+                            <tr *ngFor="let dayOff of showingDayOffSchedule; let i = index">
+                                <td style="height: 45px !important;" class="text-center">{{formatIndex(i)}}</td>
+                                <td>
+                                    <p class="font-weight-bold mb-0">{{dayOff.name}}</p>
+                                </td>
+                                <td class="text-center">
+                                    <p class="mb-0">{{formatDate(dayOff.startDate)}}</p>
+                                </td>
+                                <td class="text-center">
+                                    <p class="mb-0">{{formatDate(dayOff.endDate)}}</p>
+                                </td>
+                                <td *ngIf="dayOff.shifts.length == 0"><p class="not-found-content"><i>{{'global_no-infor' | translate}}</i></p></td>
+                                <td class="text-center">
+                                    <ng-container *ngFor="let shift of dayOff.shifts">
+                                        <span *ngIf="shift === 'M'"><label class="badge badge-pill badge-bg-primary">{{'global-morning' | translate}}</label></span>
+                                        <span *ngIf="shift === 'A'"><label class="badge badge-pill badge-bg-warning">{{'global-afternoon' | translate}}</label></span>
+                                        <span *ngIf="shift === 'E'"><label class="badge badge-pill badge-bg-dark">{{'global-evening' | translate}}</label></span>
+                                    </ng-container>
+                                </td>
+                            </tr>
+                        </tbody> 
+                    </table>
+                    <div class="mt-2" *ngIf="showingDayOffSchedule.length == 0">
+                        <i class="not-found-content">{{'schedule-day_off_not_found' | translate}}</i>
+                    </div>  
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer">
+        <div *ngIf="listDayOffSchedule.length">
+            <ngb-pagination 
+                [(page)]="page" (pageChange)="changePage($event)"
+                [pageSize]="pageSize" [collectionSize]="listDayOffSchedule.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+            </ngb-pagination>
+        </div>
+    </div>
+</div>

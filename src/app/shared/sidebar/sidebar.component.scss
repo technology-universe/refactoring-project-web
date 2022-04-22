@@ -1,0 +1,664 @@
+/* Sidebar */
+
+@import '../../../styles.scss';
+.sidebar {
+  min-height: calc(100vh - #{$navbar-height});
+  background: $sidebar-bg;
+  font-family: $type1-regular;
+  padding: 0;
+  width: $sidebar-width-lg;
+  z-index: 999;
+  transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
+  -webkit-transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
+  -moz-transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
+  -ms-transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
+  height: 100%;
+
+  .nav {
+    overflow: hidden;
+    flex-wrap: nowrap;
+    flex-direction: column;
+    &:not(.sub-menu) {
+      // padding-bottom: 10px;
+      padding-bottom: 0;
+    }
+
+    .nav-item {
+      padding:0 $sidebar-menu-padding-x 0 1.5rem;
+      @include transition-duration(0.25s);
+      transition-property: background;
+      -webkit-transition-property: background;
+      .collapse {
+        z-index: 999;
+      }
+
+      .nav-link {
+        @include display-flex;
+        @include align-items(center);
+        white-space: nowrap;
+        padding:$sidebar-menu-padding-y 0 $sidebar-menu-padding-y 0;
+        color: $sidebar-menu-color;
+        @include transition-duration(0.45s);
+        transition-property: color;
+        -webkit-transition-property: color;
+        cursor: pointer;
+
+        i {
+          color: inherit;
+
+          &.menu-icon {
+            font-size: $sidebar-icon-font-size;
+            line-height: 1;
+            margin-left: auto;
+            .rtl & {
+              margin-left: 0;
+              margin-right: auto;
+            }
+            color: $sidebar-menu-icon-color;
+            &:before {
+              vertical-align: middle;
+            }
+          }
+
+          &.menu-arrow {
+            font: normal normal normal 24px/1 "Material Design Icons";
+            line-height: 1;
+            font-size: $sidebar-icon-font-size;
+            margin-left: auto;
+            .rtl & {
+              margin-left: 0;
+              margin-right: auto;
+            }
+            color: $sidebar-menu-arrow-color;
+            &:before{
+              font-family: FontAwesome;
+              content: "\f107";
+              font-size: .8rem;
+              color: inherit;
+              font-weight: 100;
+            }
+            + .menu-icon {
+              margin-left: .25rem;
+              margin-bottom: .25rem;
+              .rtl & {
+                margin-left: 0;
+                margin-right: .25rem;
+              }
+            }
+          }
+        }
+
+        .menu-title {
+          color: inherit;
+          display: inline-block;
+          font-size: $sidebar-menu-font-size;
+          line-height: 1;
+          vertical-align: middle;
+        }
+
+        .badge {
+          margin-right: auto;
+          margin-left: 1rem;
+        }
+
+        &[aria-expanded="true"]{
+          .menu-arrow{
+            &:before{
+              font-family: FontAwesome;
+              content: "\f106";
+              font-size: .8rem;
+            }
+          }
+        }
+      }
+
+      &.active {
+        .nav-link {
+          .menu-title {
+            color: $sidebar-menu-active-color;
+            font-family: $type1-medium;            
+          }
+          i {
+            color: theme-color(primary);
+          }
+        }
+      }
+
+      &:hover{
+        background: $sidebar-menu-hover-bg;
+      }
+      &.nav-profile {
+        .nav-link {
+          height: auto;
+          line-height: 1;
+          border-top: 0;
+          padding: 1.25rem 0;
+          .nav-profile-image {
+            width: 44px;
+            height: 44px;
+            img {
+              width: 44px;
+              height: 44px;
+              border-radius: 100%;
+            }
+          }
+          .nav-profile-text {
+            display: flex;
+            flex-direction: column;
+            margin-left: 1rem;
+            .rtl & {
+              margin-left: auto;
+              margin-right: 1rem;
+            }
+          }
+          .nav-profile-badge {
+            font-size: 1.125rem;
+            margin-left: auto;
+            .rtl & {
+              margin-left: 0;
+              margin-right: auto;
+            }
+          }
+        }
+      }
+      &.sidebar-actions {
+        margin-top: 1rem;
+        .nav-link {
+          border-top: 0;
+          display: block;
+          height: auto;
+        }
+        &:hover {
+          background: initial;
+          .nav-link {
+            color: initial;
+          }
+        }
+      }
+    }
+
+    &:not(.sub-menu) {
+      > .nav-item {
+        &:hover {
+          &:not(.nav-category):not(.nav-profile) {
+            > .nav-link {
+              color: #0091FE;
+            }
+          }
+        }
+      }
+    }
+    &.sub-menu {
+      margin-bottom: 20px;
+      margin-top:0;
+      list-style: none;
+
+      .nav-item {
+        padding: 0;
+        .nav-link {
+          color: $sidebar-submenu-color;
+          padding: $sidebar-submenu-item-padding;
+          position: relative;
+          font-size: $sidebar-submenu-font-size;
+          line-height: 1;
+          height: auto;
+          border-top: 0;
+          &:before {
+            font-family: FontAwesome;
+            content: "\F101";
+            display: block;
+            position: absolute;
+            left:0px;
+            .rtl & {
+              left: auto;
+              right: 0;
+            }
+            top:50%;
+            @include transform(translateY(-50%));
+            color: lighten($sidebar-submenu-color, 10%);
+            font-size: .75rem;
+          }
+          &.active {
+            color: $sidebar-menu-active-color;
+            background: transparent;
+          }
+          &:hover {
+            color: #0091FE; //$sidebar-submenu-hover-color;
+          }
+        }
+        &:hover {
+          background: transparent;
+        }
+      }
+    }
+  }
+}
+
+
+// Sidebar icon only layout start
+:host-context(.sidebar-icon-only) {
+  @media(min-width: 992px) {
+    .sidebar {
+      width: $sidebar-width-icon;
+      .nav {
+        overflow: visible;
+        margin-left: 0;
+        margin-right: 0;
+        .nav-item {
+          padding: 0 1rem;
+          position: relative;
+          .nav-link {
+            display: block;
+            padding-left: .5rem;
+            padding-right: .5rem;            
+            text-align: center;
+            position: static;
+            .menu-title,
+            .badge,.menu-sub-title {
+              display: none;
+            }
+            .menu-title {
+              @include border-radius(0 5px 5px 0px);
+              background: $sidebar-menu-hover-bg;
+            }
+            i {
+              &.menu-icon {
+                margin-right: 0;
+                margin-left: 0;
+                margin-bottom: 0;
+              }
+              &.menu-arrow {
+                display: none;
+              }
+            }
+            &[aria-expanded] {
+              .menu-title {
+                @include border-radius(0 5px 0 0px);
+              }
+            }
+          }
+          .collapse {
+            display: none;
+          }
+          &.hover-open {
+            .nav-link {
+              .menu-title {
+                @include display-flex;
+                @include align-items(center);
+                background: $sidebar-menu-hover-bg;
+                padding: 0.5rem 1.4rem;
+                left: $sidebar-width-icon;
+                position: absolute;
+                text-align: left;
+                top: 0;
+                bottom: 0;
+                width: $icon-only-collapse-width;
+                z-index: 1;
+                line-height: 1.8;
+                -webkit-box-shadow: 4px 0px 7px 0px rgba(182, 185, 189, 0.25);
+                        box-shadow: 4px 0px 7px 0px rgba(182, 185, 189, 0.25);              
+                &:after {
+                  display: none;
+                }
+              }
+            }
+            .collapse,
+            .collapsing {
+              display: block;
+              background: $icon-only-menu-bg-light;
+              @include border-radius(0 0 5px 0);
+              position: absolute;
+              left: $sidebar-width-icon;
+              width: $icon-only-collapse-width;
+              -webkit-box-shadow: 4px 4px 7px 0px rgba(182, 185, 189, 0.25);
+                      box-shadow: 4px 4px 7px 0px rgba(182, 185, 189, 0.25);
+            }
+          }
+          &.nav-profile {
+            padding: 0 .3rem;
+            .nav-link {
+              .nav-profile-text {
+                display: none;
+              }
+              .nav-profile-badge {
+                display: none;
+              }
+            }
+          }
+        }
+        &:not(.sub-menu) {
+          .nav-item {
+            &.active {
+              border-radius: 0;
+            }
+            &:hover {
+              .nav-link {
+                border-radius: 0;
+              }
+            }
+          }
+        }
+        &.sub-menu {
+          padding: $sidebar-icon-only-submenu-padding;
+          .nav-item {
+            .nav-link {
+              text-align: left;
+              padding-left: 20px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+// Sidebar icon only layout end
+
+
+/* style for off-canvas menu*/
+@media screen and (max-width: 991px) {
+  .sidebar-offcanvas {
+    position: fixed;
+    max-height: calc(100vh - #{$navbar-height});
+    top: $navbar-height;
+    bottom: 0;
+    overflow: auto;
+    right: -$sidebar-width-lg;
+    -webkit-transition: all 0.25s ease-out;
+    -o-transition: all 0.25s ease-out;
+    transition: all 0.25s ease-out;
+    &.active {
+      right: 0;
+    }
+  }
+}
+
+//logo
+.navbar {
+  font-family: $type1-light;
+  background: $navbar-bg;
+  transition:background $action-transition-duration $action-transition-timing-function;
+  -webkit-transition:background $action-transition-duration $action-transition-timing-function;
+  -moz-transition:background $action-transition-duration $action-transition-timing-function;
+  -ms-transition:background $action-transition-duration $action-transition-timing-function;
+  
+  .navbar-brand-wrapper {
+    transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
+    -webkit-transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
+    -moz-transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
+    -ms-transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
+    background: $navbar-bg;
+    width: $sidebar-width-lg;
+    height: $navbar-height;
+  
+    @media (max-width: 991px) {
+      width: 100%;
+    }
+    .navbar-brand {
+      color: lighten(color(gray-dark), 20%);
+      font-size: 1.5rem;
+      line-height: 48px;
+      margin-right: 0;
+      padding: .25rem 0;
+      width: 100%;
+  
+      &:active,
+      &:focus,
+      &:hover {
+        color: lighten(color(gray-dark), 10%);
+      }
+  
+      img {
+        width: 260px;
+        max-width: 100%;
+        height: 80px;
+        margin: auto;
+        vertical-align: middle;
+      }
+      &.brand-logo-mini {
+        display: none;
+        img {
+          width: 50px;
+          max-width: 100%;
+          height: 50px;
+          margin: auto;
+        }
+      }
+    }
+  }
+}
+
+.dropdown-menu {
+  @extend .dropdownAnimation;
+  border: none;
+  @include border-radius(5px);
+  -webkit-box-shadow: 0px 3px 21px 0px rgba(0, 0, 0, 0.2);
+  -moz-box-shadow: 0px 3px 21px 0px rgba(0, 0, 0, 0.2);
+  box-shadow: 0px 3px 21px 0px rgba(0, 0, 0, 0.2);
+  &.navbar-dropdown {
+    position: absolute;            
+    font-size: 0.9rem;
+    margin-top: 0;
+    left: 1rem;
+    .rtl & {
+      right: auto;
+      left: 0;
+    }
+    padding: 0;
+
+    .dropdown-item {
+      @extend .d-flex;
+      @extend .align-items-center;
+      margin-bottom: 0;
+      padding: 2px 4px;
+      cursor: pointer;
+      font-size: 0.8rem!important;
+
+      i {
+        font-size: 17px;
+      }
+
+      .ellipsis {
+        max-width: 200px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .rtl & {
+        i{
+          @extend .mr-0;
+          margin-left: 10px;
+        }
+      }
+    }
+
+    .dropdown-divider {
+      margin: 0;
+    }
+  }
+}
+
+.dropdown-config{
+  position: absolute;
+  top: 3rem !important;
+  left: 2rem !important;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19) !important;
+}
+
+@media (max-width:991px) {
+  .navbar {
+    flex-direction: row;
+    .navbar-brand-wrapper {
+      // width: 75px;
+      .navbar-brand {
+        &.brand-logo {
+          display: none;
+        }
+        &.brand-logo-mini {
+          display: inline-block;
+        }
+      }
+    }
+  }
+
+  .navbar-collapse {
+    display: flex;
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-width:480px) {
+  .navbar {
+    .navbar-brand-wrapper {
+      // width: 55px;
+      .brand-logo-mini{
+        padding-top: 0px;
+      }
+    }
+  }
+}
+
+:host-context(.sidebar-icon-only) {
+  @media(min-width: 992px) {
+    .navbar {
+      .navbar-brand-wrapper {
+        width: $sidebar-width-icon;
+        .brand-logo {
+          display: none;
+        }
+        .brand-logo-mini {
+          display: block;
+        }
+      }
+      .navbar-menu-wrapper {
+        width: calc(100% - #{$sidebar-width-icon});
+      }
+    }
+  }
+}
+
+
+@media (max-width:991px) {
+  .navbar {
+    flex-direction: row;
+    .navbar-brand-wrapper {
+      // width: 100%;
+      .navbar-brand {
+        &.brand-logo-mini {
+          display: none;
+        }
+        &.brand-logo {
+          display: block;
+        }
+      }
+    }
+  }
+
+  .navbar-collapse {
+    display: flex;
+    margin-top: 0.5rem;
+  }
+
+  .btn-toggle-sidebar {
+    display: none;
+  }
+}
+
+@media (max-width:480px) {
+  .navbar {
+    .navbar-brand-wrapper {
+      // width: 55px;
+      .brand-logo-mini{
+        padding-top: 0px;
+      }
+    }
+  }
+}
+
+:host-context(.sidebar-icon-only) {
+  @media(min-width: 992px) {
+    .navbar {
+      .navbar-brand-wrapper {
+        width: $sidebar-width-icon;
+        .brand-logo {
+          display: none;
+        }
+        .brand-logo-mini {
+          display: block;
+        }
+      }
+      .navbar-menu-wrapper {
+        width: calc(100% - #{$sidebar-width-icon});
+      }
+    }
+  }
+}
+
+.overflow-link{
+  max-width: 98%; 
+  overflow: hidden;
+  text-overflow: ellipsis; 
+}
+
+.overflow-title{
+  max-width: 200px; 
+  overflow: hidden;
+  line-height: 1.6!important;
+  text-overflow: ellipsis; 
+}
+
+.scrollbar-config {
+  height: calc(100vh - 165px);
+}
+
+.introduced-title {
+  padding: 0;
+  margin-bottom: 0;
+  width: 105%;
+  p {
+    font-size: .7rem !important;
+    margin-bottom: 0;
+    &.copyright {
+      font-size: .55rem !important;
+      font-weight: 600;
+    }
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .scrollbar-config {
+    height: calc(100vh - 150px)!important;
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  .scrollbar-config {
+    height: calc(100vh - 150px)!important;
+  }
+}
+
+@media screen and (min-width: 1366px) {
+  .scrollbar-config {
+    height: calc(100vh - 150px)!important;
+  }
+}
+
+// @media screen and (min-width: 1440px) {
+//   .scrollbar-config {
+//     height: calc(100vh - 150px)!important;
+//   }
+// }
+
+@media screen and (min-width: 1600px) {
+  .scrollbar-config {
+    height: calc(100vh - 165px)!important;
+  }
+}
+
+.notify-badge {
+  background-color: rgb(252, 23, 23);
+  display: block!important;
+  color: white!important;
+  z-index: 1001;
+  &.header-badge {
+    position: absolute; top: 8px; left: 30px;
+  }
+}

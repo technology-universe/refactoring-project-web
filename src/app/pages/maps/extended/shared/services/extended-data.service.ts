@@ -1,0 +1,152 @@
+import { Injectable } from '@angular/core';
+import { environment } from '@env/environment';
+import { HttpClient } from '@angular/common/http';
+import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ExtendedDataService {
+  systemApiUrl = environment.SYSTEM_API_URL;
+  mainApiUrl = environment.MAIN_API_URL;
+  
+  constructor(private http: HttpClient) { }
+
+  public getExtendedObjClassByCode(layerCode: string) {
+    let url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_LIST_BY_CODE)
+                              .replace("{code}", layerCode)
+                              .replace("&subCode={subCode}", "")
+    
+    return this.http.get(url);
+  }
+
+  public getObjClassByCodeAndSubCode(layerCode: string, layerSubCode: string) {
+    let url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_LIST_BY_CODE)
+                              .replace("{code}", layerCode);
+
+    if (layerSubCode) url = url.replace("{subCode}", layerSubCode)
+    else url = url.replace("&subCode={subCode}", "")
+    
+    return this.http.get(url);
+  }
+
+  public getListObjFieldsByCode(layerCode: string) {    
+    let url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS)
+                              .replace("{layer_code}", layerCode)
+                              .replace("&objClassSubCode={layer_subCode}", "")
+    
+    return this.http.get(url);
+  }
+
+  public getList(layerCode: string, searchKey: string) {
+    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA)
+                              .replace("{layer_code}", layerCode)
+                              .replace("/{layer_subCode}", "")
+                              .replace("{searchKey}", searchKey);
+    
+    return this.http.get(url);
+  }
+
+  public getListPaging(layerCode: string, page: number, sort: string, sortBy: string, searchKey: string) {
+    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_PAGING_DATA)
+                                        .replace("{layer_code}", layerCode)
+                                        .replace("/{layer_subCode}", "")
+                                        .replace("{page}", "" + page)
+                                        .replace("{sort}", sort)
+                                        .replace("{sortBy}", sortBy)
+                                        .replace("{searchKey}", searchKey);    
+
+    return this.http.get(url);
+  }
+
+  public getDetailById(layerCode: string, id: string) {
+    let url = this.mainApiUrl.concat(LayerConstant.LAYER_DETAIL_DATA)
+                             .replace("{layer_code}", layerCode)
+                             .replace("/{layer_subCode}", "")
+                             .replace("{data_id}", id);
+                             
+    
+    return this.http.get(url);
+  }
+
+  public createData(layerCode: string, data) {
+    let url = this.mainApiUrl.concat(LayerConstant.LAYER_CREATE_DATA)
+                              .replace("{layer_code}", layerCode)                             
+                              .replace("/{layer_subCode}", "");
+
+    return this.http.post(url, data);
+  }
+
+  public updateData(layerCode: string, id: string, data) {
+    let url = this.mainApiUrl.concat(LayerConstant.LAYER_UPDATE_DATA)
+                            .replace("{layer_code}", layerCode)
+                            .replace("{data_id}", id)
+                            .replace("/{layer_subCode}", "");
+
+    return this.http.put(url, data);
+  }
+
+  public deleteData(layerCode: string, id: string) {
+    let url = this.mainApiUrl.concat(LayerConstant.LAYER_DELETE_DATA)
+                              .replace("{layer_code}", layerCode)
+                              .replace("{data_id}", id)
+                              .replace("/{layer_subCode}", "");
+
+    return this.http.delete(url);
+  }
+
+  public getListLinkDataByCode(linkCode: string, code: string, sort?: string, sortBy?: string) {
+    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA_BY_CODE)
+                              .replace("{layer_code}", linkCode)
+                              .replace("/{layer_subCode}", "")
+                              .replace("{code}", code);
+    if (sort) url = url.concat("&sortOrder=" + sort);
+    if (sortBy) url = url.concat("&sortBy=" + sortBy);
+    
+    return this.http.get(url);
+  }
+
+  //#region Enterprise DPI
+  public getListPagingEntDPI(page: number, sort: string, sortBy: string, searchKey: string, 
+                            minCharterCapital: number, maxCharterCapital: number,
+                            typeCode: string, nationalityCode: string, mainSectorCode: string,
+                            group1: string, group2: string) {
+    let url = this.mainApiUrl.concat(LayerConstant.ENTERPRISE_DPI_LIST_PAGING)
+                                        .replace("{page}", "" + page)
+                                        .replace("{sort}", sort)
+                                        .replace("{sortBy}", sortBy)
+                                        .replace("{searchKey}", searchKey)
+                                        .replace("{minCharterCapital}", minCharterCapital + "")
+                                        .replace("{maxCharterCapital}", maxCharterCapital + "")
+                                        .replace("{typeCode}", typeCode)
+                                        .replace("{nationalityCode}", nationalityCode)
+                                        .replace("{mainSectorCode}", mainSectorCode)
+                                        .replace("{group1}", group1)
+                                        .replace("{group2}", group2);    
+
+    return this.http.get(url);
+  }
+
+  public exportExcelEntDPI(searchKey: string, 
+    minCharterCapital: number, maxCharterCapital: number,
+    typeCode: string, nationalityCode: string, mainSectorCode: string,
+    group1: string, group2: string) {
+    let url = this.mainApiUrl.concat(LayerConstant.ENTERPRISE_DPI_EXPORT_EXCEL)
+                    .replace("{searchKey}", searchKey)
+                    .replace("{minCharterCapital}", minCharterCapital + "")
+                    .replace("{maxCharterCapital}", maxCharterCapital + "")
+                    .replace("{typeCode}", typeCode)
+                    .replace("{nationalityCode}", nationalityCode)
+                    .replace("{mainSectorCode}", mainSectorCode)
+                    .replace("{group1}", group1)
+                    .replace("{group2}", group2);    
+
+    return this.http.get(url, {responseType: 'blob'});
+  }
+
+  public autoGroupingForEnterpriseDpi() {
+    let url = this.mainApiUrl.concat(LayerConstant.ENTERPRISE_DPI_AUTO_GROUPING);
+    return this.http.get(url);
+  }
+  //#endregion
+}

@@ -1,0 +1,105 @@
+export const BusiProcConstant = {
+    // Lĩnh vực
+    LIST_ADMSTR_PROCED_SECTOR: 'AdmstrProcedSector?searchKey={searchKey}',
+    LIST_PAGING_ADMSTR_PROCED_SECTOR: 'AdmstrProcedSector/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_ADMSTR_PROCED_SECTOR: 'AdmstrProcedSector/{id}',
+    // Thủ tục hành chính
+    LIST_ADMSTR_PROCED: 'AdmstrProced?searchKey={searchKey}',
+    LIST_ADMSTR_PROCED_BY_ADMSTR_PROCED_SECTOR_ID: 'AdmstrProced?admstrProcedSectorId={admstrProcedSectorId}',
+    LIST_PAGING_ADMSTR_PROCED: 'AdmstrProced/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_ADMSTR_PROCED: 'AdmstrProced/{id}',
+    // Quy trình nghiệp vụ
+    LIST_PROC: 'PBProcess?searchKey={searchKey}&admstrProcedSectorId={admstrProcedSectorId}&admstrProcedId={admstrProcedId}',
+    LIST_PAGING_PROC: 'PBProcess/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_PROC: 'PBProcess/{id}',
+    // Bước cơ bản trong quy trình nghiệp vụ
+    LIST_BASE_STEP: 'PBBaseStep?searchKey={searchKey}',
+    LIST_PAGING_BASE_STEP: 'PBBaseStep/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_BASE_STEP: 'PBBaseStep/{id}',
+    // Bước tổng hợp trong quy trình nghiệp vụ
+    LIST_PROC_STEP: 'PBProcStep?admstrProcedSectorId={admstrProcedSectorId}&admstrProcedId={admstrProcedId}&searchKey={searchKey}&sortOrder=asc&sortBy=seqNum',
+    LIST_PAGING_PROC_STEP: 'PBProcStep/listPaging?admstrProcedSectorId={admstrProcedSectorId}&admstrProcedId={admstrProcedId}&pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_PROC_STEP: 'PBProcStep/{id}',
+    // Liên kế bước tổng hợp
+    LIST_PROC_STEP_LINK: 'PBProcStepLink?admstrProcedSectorId={admstrProcedSectorId}&admstrProcedId={admstrProcedId}&searchKey={searchKey}',
+    LIST_PAGING_PROC_STEP_LINK: 'PBProcStepLink/listPaging?admstrProcedSectorId={admstrProcedSectorId}&admstrProcedId={admstrProcedId}&pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    SAVE_PROC_STEP_LINK: 'PBProcStepLink/save',
+    // Cấu hình nhóm quyền nhận hồ sơ trong bước tổng hợp của quy trình nghiệp vụ
+    LIST_PROC_STEP_RCPT_PERM_GROUP: 'PBProcStepRcptPermGroup?searchKey={searchKey}',
+    LIST_PAGING_PROC_STEP_RCPT_PERM_GROUP: 'PBProcStepRcptPermGroup/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_PROC_STEP_RCPT_PERM_GROUP: 'PBProcStepRcptPermGroup/{id}',
+    // Cấu hình người nhận hồ sơ trong bước tổng hợp của quy trình nghiệp vụ
+    LIST_PROC_STEP_RCPT_USER: 'PBProcStepRcptUser?searchKey={searchKey}',
+    LIST_PAGING_PROC_STEP_RCPT_USER: 'PBProcStepRcptUser/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_PROC_STEP_RCPT_USER: 'PBProcStepRcptUser/{id}',
+    // Tiêu chí thẩm định
+    LIST_CRITERIA: 'PBCriteria?admstrProcedSectorId={admstrProcedSectorId}&parentId={parentId}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    LIST_PAGING_CRITERIA: 'PBCriteria​/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&admstrProcedSectorId={admstrProcedSectorId}&parentId={parentId}',
+    CRUD_CRITERIA: 'PBCriteria/{id}',
+    // Loại tiêu chí thẩm định
+    LIST_CRITERIA_TYPE: 'PBCriteriaType?searchKey={searchKey}',
+    LIST_PAGING_CRITERIA_TYPE: 'PBCriteriaType/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_CRITERIA_TYPE: 'PBCriteriaType/{id}',
+    // Kết quả thẩm định theo tiêu chí
+    LIST_DOC_CRITERIA: 'PBDocCriteria?searchKey={searchKey}',
+    LIST_PAGING_DOC_CRITERIA: 'PBDocCriteria/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_DOC_CRITERIA: 'PBDocCriteria/{id}',
+    // Hồ sơ
+    LIST_PROC_STEP_DOCID: 'PBDocProcStep?documentId={documentId}&sortBy=assignedAt&sortOrder=desc',
+    LIST_BUTTON_DOC: 'PBDocProcStep?documentId={documentId}&sortBy=assignedAt&sortOrder=desc&isLatest=true',
+    LIST_DOCUMENT: 'PBDocument?searchKey={searchKey}',
+    LIST_DOCUMENT_PROC_STEP: 'PBDocProcStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy=code&sortOrder=desc&isLatest=true&searchKey={searchKey}',
+
+    LIST_PAGING_DOCUMENT: 'PBDocument/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    GET_LIST_APPRAISAL_RESULT: 'ObjType/byObjClass/PBAppraisalResult',
+    LIST_PAGING_DOCUMENT_SIZE: 'PBDocument/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_DOCUMENT: 'PBDocument/{id}',
+    GET_PROC_STEP_BY_ID: 'PBProcStep?admstrProcedId={admstrProcedId}&admstrProcedSectorId={admstrProcedSectorId}',
+    GET_PROC_STEP_LINK_BY_ID: 'PBProcStepLink?admstrProcedId={admstrProcedId}&admstrProcedSectorId={admstrProcedSectorId}',
+    GET_LIST_ASSIGNEE: 'PBDocProcStep/getAssignees?nextProcStepLinkId={nextProcStepLinkId}',
+    ASSIGN_DOCUMENT: 'PBDocProcStep/assign',
+    POST_APPRAISAL_DOCUMENT: 'PBDocCriteria',
+    PUT_APPRAISAL_DOCUMENT: 'PBDocCriteria/{id}',
+    UPDATE_DOCUMENT: 'PBDocument/{id}',
+    GET_INFO_BY_BUSINESSCODE: '{layer}/byCode/{code}',
+    GET_LIST_EFORM: 'PBProcStepEForm',
+    
+
+    
+    GET_LIST_CRITERIA_FILE: 'PBAdmstrProcedCriteria?sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&admstrProcedId={admstrProcedId}',
+    GET_OBJTYPE_BY_OBJCLASS: 'ObjType/byObjClass/PBActType',
+    GET_APPLICANT_BY_ID: 'PBDocApplicant?documentId={id}',
+    GET_ATTACHMENT_BY_ID: 'PBDocAttachment/listPaging?documentId={id}&pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    DOWNLOAD_ATTACHMENT_BY_ID: 'PBDocAttachment/download/{id}',
+    GET_LIST_CRITERIA_DOCUMENT: 'PBDocCriteria?documentId={documentId}',
+    OBJTYPE_BY_OBJCLASS: 'ObjType/byObjClass/{objClass}',
+    GET_FORM_OF_SUBM: 'ObjType/byObjClass/PBFormOfSubm',
+    GET_ADMSTR_PROCEDSECTOR_ID: 'AdmstrProcedSector/{id}',
+    GET_LIST_ADMSTRPROCED: 'AdmstrProced',
+
+    // Tiêu chí thẩm định của thủ tục hành chính
+    LIST_ADMSTR_PROCED_CRITERIA: 'PBAdmstrProcedCriteria?admstrProcedId={admstrProcedId}&criteriaId={criteriaId}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    LIST_PAGING_ADMSTR_PROCED_CRITERIA: 'PBAdmstrProcedCriteria/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&admstrProcedId={admstrProcedId}&criteriaId={criteriaId}',
+    CRUD_ADMSTR_PROCED_CRITERIA: 'PBAdmstrProcedCriteria/{id}',
+    GET_LIST_ADMPROCEDSECTOR: 'AdmstrProcedSector',
+    GET_LIST_ADMPROCEDSECTOR_OLD: 'ObjType/byObjClass/PBOldDocFileSector',
+    // Proc Step E-Form | EForm List manage
+    LIST_PROC_STEP_EFORM: 'PBProcStepEForm',
+    LIST_PAGING_PROC_STEP_EFORM: 'PBProcStepEForm/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_PROC_STEP_EFORM: 'PBProcStepEForm/{id}',
+    // Proc Step E-Form Detail | Design EForm
+    LIST_PROC_STEP_EFORM_DETAIL: 'PBProcStepEFormDetail?procStepEFormId={procStepEFormId}',
+    LOAD_INFO_PROC_STEP_EFORM_DETAIL: 'PBDocEFormData?documentId={documentId}&procStepEFormId={procStepEFormId}',
+
+    EFORM_DATA: 'PBDocEFormData/many',
+    CREATE_EFORM_DATA: 'PBProcStepEForm/eform/importData/{eformId}/{documentId}',
+    GET_EFORM_PATH: 'PBProcStepEForm/eform/view',
+
+    
+    LIST_PAGING_PROC_STEP_EFORM_DETAIL: 'PBProcStepEFormDetail/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_PROC_STEP_EFORM_DETAIL: 'PBProcStepEFormDetail/{id}',
+    // Doc E-Form Data | Filling EForm and Export file
+    LIST_DOC_EFORM_DATA: 'PBProcStepEFormDetail',
+    LIST_PAGING_DOC_EFORM_DATA: 'PBProcStepEFormDetail/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_DOC_EFORM_DATA: 'PBProcStepEFormDetail/{id}',
+    }

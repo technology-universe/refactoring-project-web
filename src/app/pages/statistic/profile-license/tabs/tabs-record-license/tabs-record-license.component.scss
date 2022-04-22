@@ -1,0 +1,163 @@
+.locationSearch {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+}
+.w-10 {
+    width: 30% !important;
+}
+.table-responsive {
+    height: 100%;
+}
+.tableStyle {
+    margin-right: 0px;
+}
+div.location {
+    position: fixed;
+    top: 5.7rem;
+    right: 1.5rem;
+}
+@media screen and (max-width: 980px) {
+    div.location {
+        position: fixed;
+        top: 5.1rem;
+        right: 1.5rem;
+    }
+}
+.fontDrop {
+    font-size: 0.8rem;
+}
+.dropdown .dropdown-menu .dropdown-item {
+    font-size: 0.8rem !important;
+    padding: 0.25rem;
+}
+.colorDown {
+    color: white;
+}
+.colorExcel {
+    color: rgb(56, 161, 56);
+}
+.dropdown-menu {
+    min-width: 8rem !important;
+}
+.dropdown .dropdown-menu {
+    margin-top: 0 !important;
+}
+table.table thead th {
+    vertical-align: middle !important;
+}
+
+table {
+    font-size: 0.9rem !important;
+    vertical-align: middle !important;
+    p,
+    th {
+        font-size: 0.9rem !important;
+        margin: 0;
+    }
+}
+
+div.tab-content {
+    height: 400px;
+}
+.card {
+    height: calc(100vh - 18.2rem);
+}
+perfect-scrollbar {
+    height: 90%;
+}
+.navTitle {
+    cursor: pointer;
+    padding-right: 0.5rem;
+    font-size: 0.8rem;
+}
+.border {
+    border: 1.4px solid #fff !important;
+    border-radius: 20px !important;
+    margin-bottom: 0.5rem;
+}
+
+.inputsearch {
+    border: none;
+}
+.search {
+    padding: 0;
+    padding-left: 5px;
+    background-color: #f3f3f9;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+div.search input.searchInput {
+    width: 100%;
+    border: none;
+    background-color: #f3f3f9;
+    border-bottom-right-radius: 20px;
+    border-top-right-radius: 20px;
+    font-size: 0.8rem;
+}
+
+$a: 0.3;
+$b: 1;
+
+@mixin color($i, $opa) {
+    @if $i == 0 {
+        background-color: hsla(105, 87%, 35%, $opa);
+        color: #33a90c;
+    } @else if $i == 1 {
+        background-color: hsla(30, 100%, 63%, $opa);
+        color: #ff9f40;
+    } @else if $i == 2 {
+        background-color: hsla(347, 100%, 69%, $opa);
+        color: #ff6384;
+    } @else if $i == 3 {
+        background-color: hsla(180, 48%, 52%, $opa);
+        color: #4bc0c0;
+    } @else if $i == 4 {
+        background-color: hsla(202, 100%, 38%, $opa);
+        color: #007cc3;
+    } @else if $i == 5 {
+        background-color: hsla(26, 91%, 54%, $opa);
+        color: #f47a1f;
+    } @else if $i == 6 {
+        background-color: hsla(0, 89%, 62%, $opa);
+        color: #f44747;
+    } @else if $i == 7 {
+        background-color: hsla(43, 89%, 62%, $opa);
+        color: #f4c448;
+    }
+    @else if $i == 8 {
+        background-color: hsla(344, 58%, 48%, $opa);
+        color: #c2345a;
+    }
+    @else if $i == 9 {
+        background-color: hsla(59, 66%, 56%, $opa);
+        color: #d9d643;
+    }
+    @else if $i == 10 {
+        background-color: hsla(94, 50%, 58%, $opa);
+        color: #8cc95d;
+    }
+    @else if $i == 11 {
+        background-color: hsla(283, 60%, 55%, $opa);
+        color: #a945d1;
+    }
+    @else if $i == 7 {
+        background-color: hsla(339, 64%, 38%, $opa);
+        color: #a1234f;
+    } @else {
+        background-color: hsla(256, 60%, 38%, $opa);
+        color: #46279c;
+    }
+}
+@for $i from 0 through 20 {
+    #backColor#{$i} {
+        @include color($i, $a);
+        font-family: "ubuntu-medium", sans-serif;
+        &.itemClicked {
+            @include color($i, $b);
+            color: white !important;
+        }
+    }
+}

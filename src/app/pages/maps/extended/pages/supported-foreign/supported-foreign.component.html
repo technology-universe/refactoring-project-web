@@ -1,0 +1,91 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <!-- <img src="{{currentLayer.iconUrl}}" class="img-fluid mr-2" height="30" width="30" alt=""> -->
+            <!-- <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-email mdi-18px"></i></span>  -->
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+            {{'extended-management-menu_supported_foreign' | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-data_management" | translate}}</a></li>
+                <li class="breadcrumb-item" aria-current="page"><a routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" | translate}}</a></li>
+                <li class="breadcrumb-item active breadcrumb-overflow" title="{{'extended-management-menu_supported_foreign' | translate}}" aria-current="page">{{'extended-management-menu_supported_foreign' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card full-height">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-12 pt-0 pb-0">
+                    <div class="group-right-items row">
+                        <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
+                        <form class="app-search mr-2">
+                            <searchbox [id]='"searchCapacityManagDomesticId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                        </form>
+                        <button class="btn btn-primary" *ngIf="checkPermission(currentLayer, _permissionCreateType)" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12 pt-0 pb-0">
+                    <div class="table-responsive">
+                        <perfect-scrollbar [config]="scrollbarConfig">
+                            <table class="table table-hover fixed-width">
+                                <thead class="table-light">
+                                    <tr >
+                                        <th class="text-left middle-vertical" style="width: 150px">{{renderTableNameByCode('Code')}}</th>                            
+                                        <th class="text-left middle-vertical">{{renderTableNameByCode('Name')}}</th>
+                                        <th class="text-left middle-vertical">{{renderTableNameByCode('Product')}}</th>
+                                        <th class="text-center middle-vertical">{{renderTableNameByCode('BusinessType')}}</th>
+                                        <th class="text-center middle-vertical">{{renderTableNameByCode('DistSystem')}}</th>                  
+                                        <th class="text-center middle-vertical" style="width: 150px">{{renderTableNameByCode('QualityStandards')}}</th>
+                                        <th class="text-center middle-vertical">{{renderTableNameByCode('MajorMarket')}}</th>                                    
+                                        <th class="text-center middle-vertical" style="width: 100px">{{'global_action' | translate}}</th>
+                                    </tr>
+                                </thead>
+                                <tbody *ngIf="showingData.length > 0">
+                                    <tr *ngFor="let data of showingData">
+                                        <td *ngIf="data.code" class="text-left pl-3">{{data.code}}</td>
+                                        <td *ngIf="!data.code" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.name" class="text-left pl-3">{{data.name}}</td>
+                                        <td *ngIf="!data.name" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.product" class="text-left pl-3">{{data.product.name}}</td>
+                                        <td *ngIf="!data.product" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.businessType" class="text-center">{{data.businessType.name}}</td>
+                                        <td *ngIf="!data.businessType" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.distSystem" class="text-center">{{data.distSystem}}</td>
+                                        <td *ngIf="!data.distSystem" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.qualityStandards" class="text-center">{{data.qualityStandards}}</td>
+                                        <td *ngIf="!data.qualityStandards" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.majorMarket" class="text-center">{{data.majorMarket.name}}</td>
+                                        <td *ngIf="!data.majorMarket" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td class="text-center">
+                                            <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionViewType)" title="{{'global_detail' | translate}}" (click)="detail(data.id)"><span class="mdi mdi-eye text-success"></span></button>
+                                            <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionViewType)" title="{{'extended-management-view_on_map-title' | translate}}" (click)="viewMap(data)"><span class="mdi mdi-earth text-info"></span></button>
+                                            <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                            <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                                        </td>
+                                    </tr>
+                                </tbody> 
+                            </table>
+                        </perfect-scrollbar>
+                        <div class="mt-2" *ngIf="totalData == 0">
+                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                        </div>  
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <div class="mt-2" *ngIf="totalData > 0">
+                <ngb-pagination 
+                    [(page)]="page" (pageChange)="changePage($event)"
+                    [pageSize]="pageSize" [collectionSize]="totalData" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                    aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                </ngb-pagination> 
+            </div>  
+        </div>
+    </div>
+</div>
+<confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

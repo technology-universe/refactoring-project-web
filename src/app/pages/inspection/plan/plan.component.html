@@ -1,0 +1,120 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-calendar-check mdi-18px"></i></span>
+            {{'sidebar-menu-inspection_plan' | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-inspection" | translate}}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{"sidebar-menu-inspection_plan" | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card full-height">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-7 pt-0 pb-0">
+                    <div class="row">
+                        <div class="col-md-6 col-xs-12 pl-2">
+                            <div class="row pt-0 pb-0">
+                                <div class="col-2 pt-0 pb-0 my-auto">
+                                    <label class="title-label">{{'global_year' | translate}}</label>
+                                </div>
+                                <div class="col-10 pt-0 pb-0 pl-2">
+                                    <selectbox class="custom-selectbox" [selectedId]="selectedYear" [data]="yearsList" [title]="'inspection-plan-selectbox_year_title'" (onSelect)="onChangeYear($event)"></selectbox>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-xs-12 pl-2">
+                            <div class="row pt-0 pb-0">
+                                <div class="col-2 pt-0 pb-0 my-auto">
+                                    <label class="title-label">{{'busi-proc-config-admstr_proced_sector' | translate}}</label>
+                                </div>
+                                <div class="col-10 pt-0 pb-0 pl-2">
+                                    <searchable-selectbox [selectedData]="selectedField" [data]="fieldsList" [title]="'inspection-plan-selectbox_field_title'" (onSelect)="onSelectField($event)"></searchable-selectbox>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-5 pl-2 pt-0 pb-0">
+                    <div class="group-right-items row">
+                        <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
+                        <form class="app-search mr-2">
+                            <searchbox [id]='"InspectionTeamSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                        </form>
+                        <button class="btn btn-primary" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12 pt-0 pb-0">
+                    <div class="table-responsive">
+                        <perfect-scrollbar [config]="scrollbarConfig">
+                            <table class="table table-bordered fixed-width">
+                                <thead style="border-bottom: 1px #ccc solid;">
+                                    <tr style="background-color: #fafafa;">
+                                        <th class="text-center middle-vertical" style="width: 50px;">{{'global_order_num-min' | translate}}</th>                                           
+                                        <th class="text-left middle-vertical" style="width: 20%">{{renderTableNameByCode('Targets')}}</th>   
+                                        <th class="text-center middle-vertical" style="width: 150px;">{{renderTableNameByCode('Type')}}</th>                                           
+                                        <th class="text-center middle-vertical">{{renderTableNameByCode('Fields')}}</th>  
+                                        <th class="text-center middle-vertical" style="width: 100px">{{renderTableNameByCode('Period')}}</th>
+                                        <th class="text-center middle-vertical" style="width: 100px">{{renderTableNameByCode('Start')}}</th>                                    
+                                        <th class="text-center middle-vertical" style="width: 100px">{{renderTableNameByCode('End')}}</th>  
+                                        <th class="text-center middle-vertical" style="width: 200px">{{renderTableNameByCode('Content')}}</th>                                    
+                                        <th class="text-center middle-vertical" style="width: 100px">{{'global_action' | translate}}</th>
+                                    </tr>
+                                </thead>
+                                <tbody *ngIf="totalData > 0">
+                                    <ng-container *ngFor="let data of showingData; let i = index;">
+                                        <tr>
+                                            <td class="text-center" [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1">{{calcOrderNum(i)}}</td>
+                                            <td *ngIf="data.targets && data.targets[0]" style="height: 45px;">{{data.targets[0].name}}</td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="!data.targets || (data.targets && data.targets.length == 0)" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="data.type" class="text-center">{{data.type.name}}</td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="!data.type" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="data.fields" class="text-center">{{data.fields.name}}</td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="!data.fields" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="data.period" class="text-center">{{data.period}}</td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="!data.period" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="data.start" class="text-center">{{formatDateTime(data.start)}}</td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="!data.start" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="data.end" class="text-center">{{formatDateTime(data.end)}}</td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="!data.end" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="data.content" class="text-center">{{data.content}}</td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="!data.content" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" class="text-center">
+                                                <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionViewType)" title="{{'global_detail' | translate}}" (click)="detail(data)"><span class="mdi mdi-eye text-success"></span></button>
+                                                <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                                <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data)"><span class="mdi mdi-delete text-danger"></span></button>
+                                            </td>
+                                        </tr>
+                                        <ng-container *ngFor="let target of data.targets; let i = index;">
+                                            <tr *ngIf="i!=0">
+                                                <td>{{target.name}}</td>
+                                            </tr>
+                                        </ng-container>
+                                    </ng-container>
+                                </tbody> 
+                            </table>
+                        </perfect-scrollbar>
+                        <div class="mt-2" *ngIf="totalData == 0">
+                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                        </div>  
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <div *ngIf="totalData > 0">
+                <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
+                    [collectionSize]="totalData" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
+                    [ellipses]="false" aria-label="Default pagination"
+                    class="pt-3 pagination-rounded d-flex justify-content-end">
+                </ngb-pagination>
+            </div>
+        </div>
+    </div>
+</div>
+<confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

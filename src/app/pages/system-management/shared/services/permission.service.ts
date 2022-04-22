@@ -1,0 +1,198 @@
+import { Injectable } from '@angular/core';
+import { 
+  GroupPermissionModel, GroupPermissionActionModel, 
+  PermissionObjectModel, PermissionObjectActionModel, 
+  PermissionActionModel,
+  UserPermissionActionModel,
+  ObjClassActionModel, ObjClassModel
+} from '../models/permission.model';
+import { environment } from '@env/environment';
+import { HttpClient } from '@angular/common/http';
+import { Constant } from '@core/constant/api-system/Constant';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class PermissionService {
+  systemApiUrl = environment.SYSTEM_API_URL;
+
+  GP_sampleData: GroupPermissionModel = {
+    code: "",
+    createdAt: "",
+    id: "",
+    name: "",
+    status: 0,
+    statusUpdAt: "",
+    updatedAt: ""
+  }
+
+  PO_sampleData : PermissionObjectModel = {
+    id: "",
+    createdAt: "",
+    updatedAt: "",
+    status: 0,
+    statusUpdAt: "",
+    name: "",
+    type: ""
+  }
+
+  OC_sampleData: ObjClassModel = {
+    code: "",
+    createdAt: "",
+    funcModuleCode: "",
+    hasPerm: 0,
+    hasShape: 0,
+    iconUrl: "",
+    id: "",
+    layerUrl: "", 
+    name: "",
+    nameEn: "",
+    shapeType: "",  
+    subCode: ""
+  }
+
+  constructor( private http: HttpClient) { }
+
+  //#region GP_Group Permission
+  GP_getListPaging(page: number, sort: string, sortBy:string, searchKey: string){
+    const url = this.systemApiUrl.concat(Constant.SM_GP_LIST_PAGING)
+                                        .replace("{page}", "" + page)
+                                        .replace("{sort}", sort)
+                                        .replace("{sortBy}", sortBy)
+                                        .replace("{searchKey}", searchKey);    
+    return this.http.get(url);
+  }
+
+  GP_getList(searchKey: string){
+    const url = this.systemApiUrl.concat(Constant.SM_GP_GET_LIST)
+                                        .replace("{searchKey}", searchKey);    
+    return this.http.get(url);
+  }
+
+  GP_detail(id: string){
+    const url = this.systemApiUrl.concat(Constant.SM_GP_DETAIL).replace("{id}", id);    
+    return this.http.get(url);
+  }
+
+  GP_create(data: GroupPermissionActionModel){
+    const url = this.systemApiUrl.concat(Constant.SM_GP_CREATE);    
+    return this.http.post(url, data);
+  }
+
+  GP_update(id: string, data: GroupPermissionActionModel){
+    const url = this.systemApiUrl.concat(Constant.SM_GP_UPDATE).replace("{id}", id);    
+    return this.http.put(url, data);
+  }
+
+  GP_delete(id: string){
+    const url = this.systemApiUrl.concat(Constant.SM_GP_DELETE).replace("{id}", id);    
+    return this.http.delete(url);
+  }
+
+  GP_changeStatus(id: string, status: boolean){
+    let data = {
+      status: status ? 1 : 0
+    }
+    const url = this.systemApiUrl.concat(Constant.SM_GP_UPDATE).replace("{id}", id); 
+
+    return this.http.put(url, data);
+  }
+  //#endregion
+  //#region PO_Permission Object
+  PO_getListPaging(page: number, sort: string, sortBy:string, searchKey: string){
+    const url = this.systemApiUrl.concat(Constant.SM_PO_LIST_PAGING)
+                                        .replace("{page}", "" + page)
+                                        .replace("{sort}", sort)
+                                        .replace("{sortBy}", sortBy)
+                                        .replace("{searchKey}", searchKey);    
+    return this.http.get(url);
+  }
+
+  PO_getList(searchKey: string){
+    const url = this.systemApiUrl.concat(Constant.SM_PO_GET_LIST)
+                                        .replace("{searchKey}", searchKey);    
+    return this.http.get(url);
+  }
+
+  PO_detail(id: string){
+    const url = this.systemApiUrl.concat(Constant.SM_PO_DETAIL).replace("{id}", id);    
+    return this.http.get(url);
+  }
+
+  PO_create(data: PermissionObjectActionModel){
+    const url = this.systemApiUrl.concat(Constant.SM_PO_CREATE);    
+    return this.http.post(url, data);
+  }
+
+  PO_update(id: string, data: PermissionObjectActionModel){
+    const url = this.systemApiUrl.concat(Constant.SM_PO_UPDATE).replace("{id}", id);    
+    return this.http.put(url, data);
+  }
+
+  PO_delete(id: string){
+    const url = this.systemApiUrl.concat(Constant.SM_PO_DELETE).replace("{id}", id);    
+    return this.http.delete(url);
+  }
+  //#endregion
+
+  //#region Object Class
+  OC_getList(searchKey: string, funcModuleCode: string){
+    const url = this.systemApiUrl.concat(Constant.OBJECT_CLASS_GET_LIST)
+                                        .replace("{searchKey}", searchKey)
+                                        .replace("{funcModuleCode}", funcModuleCode);    
+    return this.http.get(url);
+  }
+
+  OC_detail(id: string){
+    const url = this.systemApiUrl.concat(Constant.OBJECT_CLASS_DETAIL).replace("{id}", id);    
+    return this.http.get(url);
+  }
+
+  OC_update(id: string, data: ObjClassActionModel){
+    const url = this.systemApiUrl.concat(Constant.OBJECT_CLASS_UPDATE).replace("{id}", id);    
+    return this.http.put(url, data);
+  }
+
+  OC_getListFuncModule(){
+    const url = this.systemApiUrl.concat(Constant.FUNC_MODULE_GET_LIST);    
+    return this.http.get(url);
+  }
+  //#endregion
+  //#region Perm_Permission
+  Perm_getListByGroupPermission(id: string){
+    const url = this.systemApiUrl.concat(Constant.SM_PERM_GET_LIST_BY_GP).replace("{id}", id);    
+    return this.http.get(url);
+  }
+
+  Perm_getList(){
+    const url = this.systemApiUrl.concat(Constant.SM_PERM_GET_LIST);    
+    return this.http.get(url);
+  }
+
+  Perm_create(data: PermissionActionModel){
+    const url = this.systemApiUrl.concat(Constant.SM_PERM_CREATE);    
+    return this.http.post(url, data);
+  }
+
+  Perm_update( data: PermissionActionModel){
+    const url = this.systemApiUrl.concat(Constant.SM_PERM_UPDATE);    
+    return this.http.put(url, data);
+  }
+  //#endregion
+  //#region UP_User Permission
+  UP_getListByGroupPermission(id: string, searchKey: string){
+    const url = this.systemApiUrl.concat(Constant.SM_UP_GET_LIST_BY_GP).replace("{id}", id).replace("{searchKey}", searchKey);    
+    return this.http.get(url);
+  }
+
+  UP_create(data: UserPermissionActionModel){
+    const url = this.systemApiUrl.concat(Constant.SM_UP_CREATE);    
+    return this.http.post(url, data);
+  }
+
+  UP_deleteUserFromGroupPermission(groupPermissionId: string, userId: string){
+    const url = this.systemApiUrl.concat(Constant.SM_UP_DELETE_USER_FROM_GP).replace("{permGroupId}", groupPermissionId).replace("{userId}", userId);   
+    return this.http.delete(url);
+  }
+  //#endregion
+}

@@ -1,0 +1,119 @@
+<div class="d-flex align-items-center auth px-0">
+  <div class="row w-100 mx-0">
+    <div class="col-lg-4 mx-auto pr-0 pl-0">
+      <div class="auth-form-light text-left py-5 px-4 px-sm-5">
+        <div class="brand-logo">
+          <img class="mx-auto d-block" src="assets/images/logo/logo-sct-new.png" height="150" width="150" alt="logo">
+        </div>
+        <h4 class="header-register">{{'auth_register-title' | translate}}</h4>
+        <h6 class="font-weight-light bottom-line">
+          <i>{{'auth_register-desc' | translate}}</i>
+        </h6>
+        <form class="pt-3" [formGroup]='registerFormGroup'>
+          <div class="row form-group mb-0">
+            <label for="username" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2 my-auto">{{'user-username' | translate}} <span style="color:red;">*</span></label>
+            <div class="col-lg-8 col-md-6">
+                <input type="text" autocomplete="new-password" [autofocus] class="form-control form-control-lg" id="username" formControlName="username" placeholder="{{'user-username' | translate}}">
+                <div *ngIf="username.invalid && username.dirty" class="error-status">
+                    <div *ngIf="username.errors.required">
+                        {{'validate-username_require' | translate}}
+                    </div>
+                    <div *ngIf="!username.errors.required && username.invalid">
+                        {{'validate-username_invalid' | translate}}
+                    </div>
+                </div> 
+            </div>
+          </div> 
+          <div class="row form-group mb-0">
+              <label for="password" autocomplete="off" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2 my-auto">{{'user-password' | translate}} <span style="color:red;">*</span></label>
+              <div class="col-lg-8 col-md-6">
+                  <input [type]="isShowPassword ? 'text' : 'password'" autocomplete="new-password" class="form-control form-control-lg" id="password" formControlName="password" placeholder="{{'user-password' | translate}}">                           
+                  <div *ngIf="password.invalid && (password.dirty || password.touched)" class="error-status">
+                      <div *ngIf="password.errors.required">
+                          {{'validate-password_require' | translate}}
+                      </div>
+                      <div *ngIf="password.invalid && !password.errors.required">
+                          {{'validate-password_invalid' | translate}}
+                      </div>
+                  </div> 
+              </div>
+              <div class="col-lg-1 col-md-2">
+                  <button class="btn" (click)="togglePassword()">
+                      <i *ngIf="!isShowPassword" class="mdi mdi-eye-off text-danger"></i>
+                      <i *ngIf="isShowPassword" class="mdi mdi-eye text-success"></i>
+                  </button>
+              </div>
+          </div>  
+          <div class="row form-group mb-0">
+              <label for="lastName" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2 my-auto">{{'user-lastname' | translate}} <span style="color:red;">*</span></label>
+              <div class="col-lg-8 col-md-6">
+                  <input type="text" class="form-control form-control-lg" id="lastName" formControlName="lastName" placeholder="{{'user-lastname' | translate}}">
+                  <div *ngIf="lastName.invalid && (lastName.dirty || lastName.touched)" class="error-status">
+                      <div *ngIf="lastName.errors.required">
+                          {{'validate-lastname_require' | translate}}
+                      </div>
+                      <div *ngIf="!lastName.errors.required && lastName.invalid">
+                          {{'validate-lastname_invalid' | translate}}
+                      </div>
+                  </div> 
+              </div>
+            </div> 
+          <div class="row form-group mb-0">
+              <label for="firstName" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2 my-auto">{{'user-firstname' | translate}} <span style="color:red;">*</span></label>
+              <div class="col-lg-8 col-md-6">
+                  <input type="text" class="form-control form-control-lg" id="firstName" formControlName="firstName" placeholder="{{'user-firstname' | translate}}">
+                  <div *ngIf="firstName.invalid && (firstName.dirty || firstName.touched)" class="error-status">
+                        <div *ngIf="firstName.errors.required">
+                            {{'validate-firstname_require' | translate}}
+                        </div>
+                        <div *ngIf="!firstName.errors.required && firstName.invalid">
+                            {{'validate-firstname_invalid' | translate}}
+                        </div>
+                  </div> 
+              </div>
+          </div>  
+          <div class="row form-group mb-0">
+              <label for="email" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2 my-auto">{{'user-mail' | translate}} <span style="color:red;">*</span></label>
+              <div class="col-lg-8 col-md-6">
+                  <input type="text" class="form-control form-control-lg" id="email" formControlName="email" placeholder="{{'user-mail' | translate}}">
+                  <div *ngIf="email.invalid && (email.dirty || email.touched)" class="error-status">
+                      <div *ngIf="email.errors.required">
+                          {{'validate-mail_require' | translate}}
+                      </div>
+                      <div *ngIf="!email.errors.required && email.invalid">
+                          {{'validate-mail_invalid' | translate}}
+                      </div>
+                  </div> 
+              </div>
+          </div> 
+          <div class="row form-group mb-0">
+              <label for="phone" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2 my-auto">{{'user-phone' | translate}}</label>
+              <div class="col-lg-8 col-md-6">
+                  <input type="text" class="form-control form-control-lg" id="phone" formControlName="phone" placeholder="{{'user-phone' | translate}}">
+                  <div *ngIf="phone.value && phone.invalid" class="error-status">
+                      {{'validate-phone_invalid' | translate}}
+                  </div> 
+              </div>
+          </div> 
+          <div class="row form-group mb-0">
+              <label for="address" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2 my-auto">{{'user-address' | translate}}</label>
+              <div class="col-lg-8 col-md-6">
+                  <input type="text" class="form-control form-control-lg" id="address" formControlName="address" placeholder="{{'user-address' | translate}}">
+                  <div *ngIf="address.value && address.invalid" class="error-status">
+                        {{'validate-address_invalid' | translate}}
+                  </div> 
+              </div>
+          </div>
+          <div class="mt-5">
+            <button class="btn btn-block btn-primary btn-lg font-weight-medium auth-form-btn" [disabled]='registerFormGroup.invalid' (click)="onSubmit()">
+              {{'auth_signup' | translate}}
+            </button>
+          </div>
+          <div class="text-center mt-4 font-weight-light">
+            {{'auth_have-account' | translate}} <a routerLink="/auth/login" class="text-primary">{{'auth_login' |  translate}}</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

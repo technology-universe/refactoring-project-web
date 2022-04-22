@@ -1,0 +1,70 @@
+<div class="card full-height-tabs">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-12 pt-0 pb-0">
+                <div class="group-right-items row">
+                    <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
+                    <form class="app-search mr-2">
+                        <searchbox [id]='"logSystemSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                    </form>
+                    <button class="btn btn-info" (click)="openFilterAdv()"><i class="mdi mdi-filter-outline"></i> {{"global_filter" | translate}}</button>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive pt-3">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr >
+                        <th>{{'log_system-user' | translate}}</th>
+                        <th>{{'user-mail' | translate}}</th>
+                        <th>{{'user-username' | translate}}</th>
+                        <th class="text-center">{{'global_action' | translate}}</th>
+                        <th class="text-center">{{'log_system-last_update' | translate}}</th>
+                        <th class="text-center">{{'global_status' | translate}}</th>
+                    </tr>
+                </thead>
+                <tbody *ngIf="totalAccessLogs > 0">
+                    <tr class="pt-2" *ngFor="let item of showingAccessLogs">
+                        <td *ngIf="item.user" class="font-weight-bold">{{item.user.lastName}} {{item.user.firstName}}</td>
+                        <td *ngIf="!item.user" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                        <td *ngIf="item.user">{{item.user.email}}</td>
+                        <td *ngIf="!item.user" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                        <td *ngIf="item.user">{{item.user.username}}</td>
+                        <td *ngIf="!item.user" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                        <td class="text-center" *ngIf="item.action && actionMethod.includes(item.action.code)">
+                            <label class="badge badge-pill" 
+                                    [ngClass]="{'badge-bg-success': item.action.code === 'LOGIN', 'badge-bg-danger' : item.action.code === 'LOGOUT' }">
+                                    {{item.action.name}}
+                            </label>
+                        </td>
+                        <td *ngIf="item.action && !actionMethod.includes(item.action.code)"><label class="badge badge-pill badge-bg-info">{{item.action.name}}</label></td>
+                        <td *ngIf="!item.action" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                        <td *ngIf="item.createdAt" class="text-center">{{formatDateTime(item.createdAt)}}</td>                                                                              
+                        <td *ngIf="!item.createdAt" class="not-found-content text-center"><i>{{'global_no-infor' | translate}}</i></td>      
+                        <td class="text-center" *ngIf="item.result && resultMethod.includes(item.result.code)">
+                            <label class="badge badge-pill" 
+                                    [ngClass]="{'badge-bg-success': item.result.code === 'SUCCESS', 'badge-bg-danger' : item.result.code === 'FAILURE' }">
+                                    {{item.result.name}}
+                            </label>
+                        </td>
+                        <td *ngIf="item.result && !resultMethod.includes(item.result.code)"><label class="badge badge-pill badge-bg-info">{{item.result.name}}</label></td>
+                        <td *ngIf="!item.result" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>                                                    
+                    </tr>
+                </tbody> 
+            </table>
+            <div class="mt-2" *ngIf="totalAccessLogs == 0">
+                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer">
+        <div class="mt-2" *ngIf="totalAccessLogs > 0">
+            <ngb-pagination 
+                [(page)]="page" (pageChange)="changePage($event)"
+                [pageSize]="pageSize" [collectionSize]="totalAccessLogs" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+            </ngb-pagination> 
+        </div>
+    </div>
+</div>
+<log-filter-modal (onFilter)="submitFilter($event)"></log-filter-modal>

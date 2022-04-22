@@ -1,0 +1,28 @@
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { TranslateService } from '@ngx-translate/core';
+import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
+import { BPService } from '@app/pages/major-handling/shared/services/bp.service';
+
+@Component({
+  selector: 'app-doc-return',
+  templateUrl: './doc-return.component.html',
+  styleUrls: ['./doc-return.component.scss']
+})
+export class DocReturnComponent implements OnInit {
+  baseStepCode: string = "DOC_RETURN";
+
+  constructor(private userPermissionService: UserPermissionService, private authService: AuthService, public activatedRoute: ActivatedRoute, public toast: ToastrService, 
+    public translate: TranslateService, private bpService: BPService, private routerService: Router) { }
+
+  ngOnInit(): void {
+    this.checkPermission();
+  }
+
+  checkPermission() {
+    this.userPermissionService.checkPermissionToAccessBPPage(this.baseStepCode);
+  }
+
+}

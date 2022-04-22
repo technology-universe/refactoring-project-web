@@ -1,0 +1,51 @@
+.flex-shrink-0 {
+    -ms-flex-negative: 0 !important;
+    flex-shrink: 0 !important;
+}
+
+.align-self-center {
+    -ms-flex-item-align: center !important;
+    align-self: center !important;
+}
+
+.flex-grow-1 {
+    -webkit-box-flex: 1 !important;
+    -ms-flex-positive: 1 !important;
+    flex-grow: 1 !important;
+}
+
+.avatar-md {
+    height: 3.5rem;
+    width: 3.5rem;
+}
+
+.card .card-body {
+    padding: .5rem 1rem !important;
+    .text-recommend {
+        font-size: .8rem;
+        color: #aaa;
+    }
+    .title {
+        font-size: 1rem;
+        font-weight: bold;
+    }
+    .sub-title {
+        font-size: .8rem;
+        font-weight: bold;
+        font-style: italic;
+    }
+    .not-found-title {
+        font-size: .8rem;
+        font-style: italic;
+    }
+}
+
+.btn.btn-sm {
+    font-size: .7rem;
+    padding: .3rem .5rem;
+}
+
+.font-size-normal{
+    font-size: .8rem!important;
+}
+

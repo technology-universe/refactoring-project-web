@@ -1,0 +1,57 @@
+<div class="card">
+    <app-spinner *ngIf="isLoading"></app-spinner>
+    <div class="row">
+        <div class="col-12">
+            <div class="group-right-items row">
+                <form class="app-search mr-2">
+                    <div class="position-relative">
+                        <searchbox [id]='"searchAdmstrProced"' [value]="searchKey" (onSearch)="search($event)">
+                        </searchbox>
+                    </div>
+                </form>
+                <button *ngIf="isAdmin()" (click)="syncConfig()" class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i>
+                    {{"log_system-sync" | translate}}</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th style="width: 10%" class="text-center">{{'category-admstrproced-code' | translate}}</th>
+                    <th style="width: 45%" class="text-center">{{'category-admstrproced-name' | translate}}</th>
+                    <th class="text-center">{{'category-admstrproced-sector-name-1' | translate}}
+                    </th>
+                    <th class="text-center" style="width: 10%;">{{'category-admstrproced-resolved' | translate}}
+                    </th>
+                    <th style="width: 5%" class="text-center">{{'global_action' | translate}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let formality of listFormality | slice: (page-1) * pageSize : page * pageSize">
+                    <td class="text-center" style="height: 45px;">{{formality.code}}</td>
+                    <td>{{formality.name}}</td>
+                    <td *ngIf="formality.sectorName" class="text-center">{{formality.sectorName}}</td>
+                    <td *ngIf="!formality.sectorName" class="text-center not-found-content">{{'global_no-infor' |
+                        translate}}</td>
+                    <td class="text-center">{{formality.resolvedDate}}</td>
+                    <td class="text-center">
+                        <button class="btn btn-action" title="{{'category-attached-file-type-detail' | translate}}"
+                            (click)="detail(formality.id)"><span class="mdi mdi-eye text-success"></span></button>
+                    </td>
+
+                </tr>
+            </tbody>
+        </table>
+        <div class="mt-2" *ngIf="listFormality.length == 0">
+            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+        </div>
+        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="listFormality.length"
+            [boundaryLinks]="true" aria-label="Default pagination"
+            class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true" [ellipses]="false">
+        </ngb-pagination>
+    </div>
+</div>
+<confirm-sync-modal (onClick)="submit()" [title]="title" [content]="subTitle" [isHide]="isHide"></confirm-sync-modal>
+<attached-file-modal [size]="'lg'"></attached-file-modal>

@@ -1,0 +1,68 @@
+<div class="card-header">
+    <div class="row">
+        <h3>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                    class="mdi mdi-keyboard-backspace"></i></button>
+        </h3>
+        <h4 class="title font-weight-bold pt-2 pl-2">
+            <span>{{'category-exim-service-hide-title' | translate}}</span>
+        </h4>
+    </div>
+</div>
+<div class="col-12">
+    <p-treeTable #tt [value]="treeNodes"
+        styleClass="p-treetable-sm"
+        [resizableColumns]="true"
+        selectionMode="checkbox" [(selection)]="selectedNodes"
+        [scrollable]="true" scrollHeight="calc(60vh - 50px)"
+        [globalFilterFields]="['code','name']">
+        
+        <ng-template pTemplate="caption">
+            <div class="p-d-flex row">
+                <div class="justify-content-start">
+                    <p-treeTableHeaderCheckbox></p-treeTableHeaderCheckbox>
+                    <span class="p-ml-2">{{'global_toogle-select-all' | translate}}</span>
+                </div>
+                <div class="justify-content-end group-right-items">
+                    <div class="row">
+                        <form class="app-search mr-2">
+                            <div class="position-relative">
+                                <input class="form-control" pInputText type="text"
+                                    (input)="tt.filterGlobal($event.target.value, 'contains')"
+                                    placeholder="{{'global_search-placeholder' | translate}}" />
+                                    <span class="mdi mdi-magnify"></span>
+                            </div>
+                        </form>
+                        <button class="btnHeader btn btn-success" (click)="hide()">{{'global_submit' | translate}}</button>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th style="width: 5%">#</th>
+                <th style="width: 25%">{{'category-exim-service-code' | translate}}</th>
+                <th>{{'category-exim-service-name' | translate}}</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+            <tr>
+                <td style="width: 5% !important">
+                    <p-treeTableCheckbox [value]="rowNode" (click)="chooseNode(rowNode)"></p-treeTableCheckbox>
+                </td>
+                <td style="width: 25%">
+                    <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                    {{rowData.code}}
+                </td>
+                <td>{{rowData.name}}</td>
+
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+            <tr>
+                <td colspan="7"><i class="not-found-content">{{'global_not-found' | translate}}</i></td>
+            </tr>
+        </ng-template>
+    </p-treeTable>
+
+</div>

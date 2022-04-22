@@ -1,0 +1,279 @@
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { ToastrService } from 'ngx-toastr';
+import { Basic } from '@core/lib/basic';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { ApiReturnModel, ListPagingModel, ChangeURLModel, KeyValueModel } from '@shared/models/global.model';
+import { BasicService } from '@core/services/basic/basic.service';
+import { PlanService } from '../shared/services/plan.service';
+import { FilterPlanModel, InspectionPlanModel, SelectionYearModel } from '../shared/models/plan.model';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { MainService } from '@core/services/main/main.service';
+import { ObjClassModel } from '@app/shared/models/main.model';
+import { PermissionType } from '@core/services/permission/enums/permission.enum';
+import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
+import { ObjectFieldModel } from '@app/shared/models/main.model';
+import { BPService } from '@app/pages/system-management/business-process-config/shared/services/bp.service';
+import { AdmstrProcedSectorModel } from '@app/pages/system-management/business-process-config/shared/models/bp.model';
+
+@Component({
+  selector: 'app-plan',
+  templateUrl: './plan.component.html',
+  styleUrls: ['./plan.component.scss']
+})
+export class PlanComponent implements OnInit {
+  code: string = "InspectionPlan";
+  subCode: string = "";
+  objFields: ObjectFieldModel[] = [];
+
+  showingData: InspectionPlanModel[] = [];
+  totalData: number = null;
+  isShowLoading: boolean = false;
+  scrollbarConfig: PerfectScrollbarConfigInterface =  { suppressScrollX: false };
+
+  //pagination
+  page: number;
+  pageSize: number = 5;
+  //search
+  searchKey: string = "";
+  //sort
+  sort: string = "desc";
+  sortBy: string = "start";
+
+  //delete modal
+  @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
+  title: string;
+  subTitle: string;
+  modalType: string;
+
+  selectedField: KeyValueModel = {
+    key: "code",
+    value: ""
+  };
+  selectedYear: string = "";
+  yearsList: SelectionYearModel[] = [];
+  fieldsList: AdmstrProcedSectorModel[] = [];
+
+  currentObjClass: ObjClassModel = new ObjClassModel;
+  _permissionViewType: PermissionType = PermissionType.view;
+  _permissionUpdateType: PermissionType = PermissionType.update;
+  _permissionCreateType: PermissionType = PermissionType.create;
+  _permissionDeleteType: PermissionType = PermissionType.delete;
+
+  constructor(private routerService: Router, public activatedRoute: ActivatedRoute, private authService: AuthService, 
+    private toast: ToastrService, private translate: TranslateService,
+    private userPermService: UserPermissionService, private basicService: BasicService, 
+    private planService: PlanService, private mainService: MainService, private bpService: BPService) { 
+      this.activatedRoute.queryParams.subscribe(data => {
+        this.page = data.page ? parseInt(data.page) : 1;
+        this.searchKey = data.searchKey ? data.searchKey : "";
+        this.sort = data.sort ? data.sort : "desc";
+        this.sortBy = data.sortBy ? data.sortBy : "start";
+        this.selectedYear = data.year ? data.year : "";
+        this.selectedField = data.fieldCode ? {key: "code", value: data.fieldCode} : {key: "code", value: ""};
+      })
+    }
+
+  ngOnInit(): void {
+    this.loadFields();
+    this.loadYears();
+    this.loadObjFields();
+    this.loadObjClassData();
+    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.selectedYear, this.selectedField.value);
+  }
+  
+  //#region Permission
+  checkPermission(objClass: ObjClassModel, type: PermissionType){
+    return this.userPermService.checkPermission(objClass, type)
+  }
+
+  loadObjClassData(){
+    this.mainService.getObjClassByCodeAndSubCode(this.code, this.subCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.currentObjClass = result.data[0] as ObjClassModel;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+  //#endregion
+
+  changeUrl(){
+    let currentUrl = window.location.pathname;
+    let data = [{
+      key: "page",
+      value: this.page
+    },{
+      key: "sort",
+      value: this.sort
+    },{
+      key: "sortBy",
+      value: this.sortBy
+    },{
+      key: "searchKey",
+      value: this.searchKey
+    },{
+      key: "year",
+      value: this.selectedYear ? this.selectedYear : ""
+    },{
+      key: "fieldCode",
+      value: this.selectedField.value ? this.selectedField.value : ""
+    }] as ChangeURLModel[];
+    this.basicService.replaceUrlParams(currentUrl, data);
+  }
+
+  changePage($event) {
+    this.page = $event as number;
+    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.selectedYear, this.selectedField.value);  
+  }
+
+  search($event){
+    this.page = 1;
+    this.searchKey = $event.search_string;
+    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.selectedYear, this.selectedField.value);
+  }
+
+  loadData(page: number, pageSize: number, sort: string, sortBy:string, searchKey: string, year:string, fieldCode: string){
+    this.isShowLoading = true;
+    this.planService.getListPagingInspectionPlans(page, pageSize,  sort, sortBy, searchKey, year, fieldCode).subscribe(rs => {
+      this.isShowLoading = false;
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.changeUrl();
+        let data = result.data as ListPagingModel;
+        this.totalData = data.totalElements;
+        this.showingData = data.content as InspectionPlanModel[];
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.isShowLoading = false;
+      this.toast.error(error.message);
+    })
+  }
+
+  loadObjFields(){
+    this.mainService.getListObjFields(this.code, this.subCode, "").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.objFields = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  renderTableNameByCode(code: string) {
+    let objField = new ObjectFieldModel;
+    for (let field of this.objFields){
+      if (field.code === code) {
+        objField = field;
+        break;
+      }
+    }
+    if (objField.name) return objField.name;
+    else return code;
+  }
+
+  calcOrderNum(index: number) {
+    return (this.pageSize * (this.page - 1)) + (index + 1)
+  }
+
+  formatDateTime(date: string) {
+    return Basic.formatDateTime(date);
+  }
+
+  create(){
+    this.routerService.navigate([`inspection/plan/create`], {queryParams: {}});
+  }
+
+  detail(data: InspectionPlanModel){
+    this.routerService.navigate([`inspection/plan/detail`, data.id], {queryParams: {}});
+  }
+
+  edit(data: InspectionPlanModel){
+    this.routerService.navigate([`inspection/plan/update`, data.id], {queryParams: {}});
+  }
+
+  delete(data: InspectionPlanModel){
+    this.title = "inspection-plan-delete_title";
+    this.subTitle = "inspection-plan-delete_subtitle";
+    this.modalType = "delete";
+    this._deleteModal.open(data.id);
+  }
+
+  submitDelete($event){
+    let id = $event;
+    this.planService.deleteInspectionPlan(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("inspection-plan-delete_success"));
+        this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.selectedYear, this.selectedField.value);
+        this._deleteModal.close();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  //#region Filter
+  loadFields(){
+    this.bpService.listAdmstrProcedSectors("").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.fieldsList = result.data;
+        let data = {
+          code: "",
+          name: this.translate.instant("inspection-plan-selectbox_field_title"),
+          lgspId: "",
+          syncStatus: "",
+          syncDate: "",
+          id: ""
+        } as AdmstrProcedSectorModel;
+        this.fieldsList.unshift(data);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  loadYears(){
+    let date = new Date;
+    this.yearsList = [];
+    let currentYear = date.getFullYear();
+    for (let i = 0; i < 5; i++) {
+      let year =currentYear - i;
+      let data = {
+        name: year + "",
+        id: year + ""
+      } as SelectionYearModel;
+      this.yearsList.push(data);
+    }
+  }
+
+  onSelectField($event){
+    let data = $event.data as AdmstrProcedSectorModel
+    this.selectedField = {
+      key: "code",
+      value: data.code
+    };
+    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.selectedYear, this.selectedField.value);
+  }
+
+  onChangeYear($event){
+    this.selectedYear = $event.id;
+    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.selectedYear, this.selectedField.value);
+  }
+  //#endregion
+}

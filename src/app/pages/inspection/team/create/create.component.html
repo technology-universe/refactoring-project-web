@@ -1,0 +1,84 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-inspection" | translate}}</a></li>
+                <li class="breadcrumb-item" aria-current="page"><a routerLink="/inspection/team">{{"sidebar-menu-inspection_team" | translate}}</a></li>
+                <li class="breadcrumb-item active" *ngIf="isCreatePage" aria-current="page">{{"global_create" | translate}}</li>
+                <li class="breadcrumb-item active" *ngIf="!isCreatePage" aria-current="page">{{"global_edit" | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="detail-page">
+                <div class="title">
+                    <span *ngIf="isCreatePage">{{'inspection-team-create_title' | translate}}</span>
+                    <span *ngIf="!isCreatePage">{{'inspection-team-update_title' | translate}}</span>
+                </div> 
+                <div class="pr-5 pl-5">
+                    <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem);" [config]="scrollbarConfig">
+                        <div *ngIf="objFields" class="popup-content">
+                            <div class="row popup-row align-items-center">
+                                <div class="col-5 p-1">
+                                    <span class="popup-content-title font-weight-bold">{{'inspection-plan-title' | translate}}</span><span class="text-danger"> *</span>:
+                                </div>
+                                <div class="col-7 p-1 mb-2">
+                                    <selectbox [data]="listPlans" [title]="'inspection-plan-placeholder'" [selectedId]="selectedPlanId" (onSelect)="onSelectPlan($event)"></selectbox>
+                                </div>   
+                            </div>
+                            <div class="mb-2" *ngIf="selectedPlan.id">
+                                <table class="table table-bordered fixed-width">
+                                    <thead style="border-bottom: 1px #ccc solid;">
+                                        <tr >
+                                            <th class="text-left middle-vertical" style="width: 20%">{{renderTableNameByCode('Targets')}}</th>   
+                                            <th class="text-center middle-vertical" style="width: 150px;">{{renderTableNameByCode('Type')}}</th>                                           
+                                            <th class="text-center middle-vertical">{{renderTableNameByCode('Fields')}}</th>  
+                                            <th class="text-center middle-vertical" style="width: 100px">{{renderTableNameByCode('Period')}}</th>
+                                            <th class="text-center middle-vertical" style="width: 100px">{{renderTableNameByCode('Start')}}</th>                                    
+                                            <th class="text-center middle-vertical" style="width: 100px">{{renderTableNameByCode('End')}}</th>  
+                                            <th class="text-center middle-vertical" style="width: 200px">{{renderTableNameByCode('Content')}}</th>                                    
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                            <tr>
+                                                <td *ngIf="selectedPlan.targets && selectedPlan.targets[0]" style="height: 45px;">{{selectedPlan.targets[0].name}}</td>
+                                                <td [attr.rowspan]="(selectedPlan.targets && selectedPlan.targets.length > 0) ? selectedPlan.targets.length : 1" *ngIf="!selectedPlan.targets || (selectedPlan.targets && selectedPlan.targets.length == 0)" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                                <td [attr.rowspan]="(selectedPlan.targets && selectedPlan.targets.length > 0) ? selectedPlan.targets.length : 1" *ngIf="selectedPlan.type" class="text-center">{{selectedPlan.type.name}}</td>
+                                                <td [attr.rowspan]="(selectedPlan.targets && selectedPlan.targets.length > 0) ? selectedPlan.targets.length : 1" *ngIf="!selectedPlan.type" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                                <td [attr.rowspan]="(selectedPlan.targets && selectedPlan.targets.length > 0) ? selectedPlan.targets.length : 1" *ngIf="selectedPlan.fields" class="text-center">{{selectedPlan.fields.name}}</td>
+                                                <td [attr.rowspan]="(selectedPlan.targets && selectedPlan.targets.length > 0) ? selectedPlan.targets.length : 1" *ngIf="!selectedPlan.fields" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                                <td [attr.rowspan]="(selectedPlan.targets && selectedPlan.targets.length > 0) ? selectedPlan.targets.length : 1" *ngIf="selectedPlan.period" class="text-center">{{selectedPlan.period}}</td>
+                                                <td [attr.rowspan]="(selectedPlan.targets && selectedPlan.targets.length > 0) ? selectedPlan.targets.length : 1" *ngIf="!selectedPlan.period" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                                <td [attr.rowspan]="(selectedPlan.targets && selectedPlan.targets.length > 0) ? selectedPlan.targets.length : 1" *ngIf="selectedPlan.start" class="text-center">{{formatDateTime(selectedPlan.start)}}</td>
+                                                <td [attr.rowspan]="(selectedPlan.targets && selectedPlan.targets.length > 0) ? selectedPlan.targets.length : 1" *ngIf="!selectedPlan.start" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                                <td [attr.rowspan]="(selectedPlan.targets && selectedPlan.targets.length > 0) ? selectedPlan.targets.length : 1" *ngIf="selectedPlan.end" class="text-center">{{formatDateTime(selectedPlan.end)}}</td>
+                                                <td [attr.rowspan]="(selectedPlan.targets && selectedPlan.targets.length > 0) ? selectedPlan.targets.length : 1" *ngIf="!selectedPlan.end" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                                <td [attr.rowspan]="(selectedPlan.targets && selectedPlan.targets.length > 0) ? selectedPlan.targets.length : 1" *ngIf="selectedPlan.content" class="text-center">{{selectedPlan.content}}</td>
+                                                <td [attr.rowspan]="(selectedPlan.targets && selectedPlan.targets.length > 0) ? selectedPlan.targets.length : 1" *ngIf="!selectedPlan.content" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            </tr>
+                                            <ng-container *ngFor="let target of selectedPlan.targets; let i = index;">
+                                                <tr *ngIf="i!=0">
+                                                    <td>{{target.name}}</td>
+                                                </tr>
+                                            </ng-container>
+                                    </tbody> 
+                                </table>
+                            </div>
+                            <auto-form [data]="_returnData" [isCreatePage]="isCreatePage" (onFormChange)="onFormChange($event)"></auto-form>
+                        </div>
+                    </perfect-scrollbar>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer text-right" style="height: 4rem;">
+            <button *ngIf="isCreatePage" class="btn btn-success p-2" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+            <button *ngIf="!isCreatePage" class="btn btn-warning p-2" (click)="submit()"><span class="mdi mdi-check"></span> {{'global_update' | translate}}</button>
+            <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
+        </div>
+    </div>
+</div>

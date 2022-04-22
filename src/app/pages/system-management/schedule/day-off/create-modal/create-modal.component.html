@@ -1,0 +1,87 @@
+<ng-template #groupPermissionModal let-modal>
+    <div class="modal-header bg-white">
+        <h5 class="modal-title" *ngIf="isCreateModal">{{'schedule-day_off_create' | translate}}</h5>
+        <h5 class="modal-title" *ngIf="!isCreateModal">{{'schedule-day_off_update' | translate}}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+    <div class="modal-body bg-white pt-0 pb-0">
+        <form class="form" [formGroup]='actionFormGroup'>
+            <div class="row mb-1 pt-0 pb-0">
+                <div class="col-12 pr-2 pl-2">
+                    <div class="row pb-0">
+                        <label for="name">{{'schedule-day_off_name' | translate}}<required-notify></required-notify>:</label>
+                    </div>
+                    <div class="row pb-0">
+                        <textarea [autofocus] class="form-control edit-form" id="name" rows="2" formControlName="name" placeholder="{{'schedule-day_off_name' | translate}}"></textarea>
+                        <div *ngIf="name.invalid && name.dirty" class="error-status">
+                            <div *ngIf="name.errors.required">
+                                {{'validate-day_off_name_require' | translate}}
+                            </div>
+                            <div *ngIf="!name.errors.required && name.invalid">
+                                {{'validate-day_off_name_invalid' | translate}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-1 pt-0 pb-0">
+                <div class="col-6 pr-2 pl-2">
+                    <div class="row pb-0">
+                        <label for="startDate">{{'schedule-day_off_start' | translate}}<required-notify></required-notify>:</label>
+                    </div>
+                    <div class="row pb-0">
+                        <input type="date" class="form-control form-control-lg" id="startDate" formControlName="startDate" placeholder="{{'schedule-day_off_start' | translate}}">
+                        <div *ngIf="startDate.invalid && startDate.dirty" class="error-status">
+                            <div *ngIf="startDate.errors.required">
+                                {{'validate-start_date_require' | translate}}
+                            </div>
+                            <div *ngIf="!startDate.errors.required && startDate.invalid">
+                                {{'validate-start_date_invalid' | translate}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 pr-2 pl-2">
+                    <div class="row pb-0">
+                        <label for="endDate">{{'schedule-day_off_stop' | translate}}<required-notify></required-notify>:</label>
+                    </div>
+                    <div class="row pb-0">
+                        <input type="date" class="form-control form-control-lg" id="endDate" formControlName="endDate" placeholder="{{'schedule-day_off_stop' | translate}}">
+                        <div *ngIf="endDate.invalid && endDate.dirty" class="error-status">
+                            <div *ngIf="endDate.errors.required">
+                                {{'validate-end_date_require' | translate}}
+                            </div>
+                            <div *ngIf="!endDate.errors.required && endDate.invalid">
+                                {{'validate-end_date_invalid' | translate}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="row mb-1 pt-0 pb-0">
+            <div class="col-12">
+                <p class="mb-0 pl-1">{{'schedule-day_off_shift' | translate}}:</p>
+            </div>
+            
+            <div class="col-4 text-center">
+                <input type="checkbox" id="shiftMId" class="form-group form-check-input" [(ngModel)]="shiftM" title="{{'global-morning' | translate}}">
+                <label for="shiftMId">{{'global-morning' | translate}}</label>
+            </div>
+            <div class="col-4 text-center">
+                <input type="checkbox" id="shiftAId" class="form-group form-check-input" [(ngModel)]="shiftA" title="{{'global-afternoon' | translate}}">
+                <label for="shiftAId">{{'global-afternoon' | translate}}</label>
+            </div>
+            <div class="col-4 text-center">
+                <input type="checkbox" id="shiftEId" class="form-group form-check-input" [(ngModel)]="shiftE" title="{{'global-evening' | translate}}">
+                <label for="shiftEId">{{'global-evening' | translate}}</label>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer bg-white">
+        <button type="button" class="btn btn-success mr-2 p-2" [disabled]="actionFormGroup.invalid" (click)="clickLink()">{{'global_submit' | translate}}</button>
+        <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_cancel' | translate}}</button>
+    </div>
+</ng-template>

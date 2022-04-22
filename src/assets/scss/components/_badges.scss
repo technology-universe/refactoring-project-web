@@ -1,0 +1,42 @@
+/* Badges */
+
+.badge {
+  border-radius: .3rem;
+  font-size: .7rem;
+  font-weight: initial;
+  line-height: 1;
+  padding: .275rem .4625rem;
+  font-family: $type1-medium;
+  &.badge-pill {
+    border-radius: 10rem;
+  }
+}
+
+
+/*Badge variations*/
+@each $color, $value in $theme-colors {
+  .badge-#{$color} {
+    @include badge-variations($value);
+  }
+}
+
+/*Badge variations*/
+@each $color, $value in $theme-colors {
+  .badge-bg-#{$color} {
+    @include badge-bg($value);
+  }
+}
+
+/*Badge gradient variations*/
+@each $color, $value in $theme-gradient-colors {
+  .badge-gradient-#{$color} {
+    @include badge-gradient-variations($value);
+  }
+}
+
+/*Badge outlined variations*/
+@each $color, $value in $theme-colors {
+  .badge-outline-#{$color} {
+    @include badge-outline-variations($value);
+  }
+}

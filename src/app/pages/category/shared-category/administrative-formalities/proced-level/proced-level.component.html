@@ -1,0 +1,40 @@
+<div class="card">
+    <div class="row">
+        <div class="col-12">
+            <div class="group-right-items row">
+                <form class="app-search mr-2">
+                    <div class="position-relative">
+                        <searchbox [id]='"searchProcedLevel"' [value]="searchKey" (onSearch)="search($event)">
+                        </searchbox>
+                    </div>
+                </form>
+                <!-- <button class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i> {{"log_system-sync" |
+                    translate}}</button> -->
+            </div>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th scope="col" class="text-center" style="width: 50%;">{{'category-admstrproced-level-code' |
+                        translate}}
+                    </th>
+                    <th class="text-center">{{'category-admstrproced-level-name' | translate}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let level of listLevel | slice: (page-1) * pageSize : page * pageSize">
+                    <td class="text-center" style="height: 45px;">{{level.code}}</td>
+                    <td class="text-center">{{level.name}}</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="mt-2" *ngIf="listLevel.length == 0">
+            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+        </div>
+        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="listLevel.length" [boundaryLinks]="true"
+            aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5"
+            [rotate]="true" [ellipses]="false"></ngb-pagination>
+    </div>
+</div>

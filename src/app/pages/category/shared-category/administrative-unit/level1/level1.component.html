@@ -1,0 +1,46 @@
+
+<div class="card">
+    <app-spinner *ngIf="isLoading"></app-spinner>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="group-right-items row">
+                <form class="app-search mr-2">
+                    <div class="position-relative">
+                        <searchbox [id]='"searchLevel1"' [value]="searchKey" (onSearch)="search($event)">
+                        </searchbox>
+                    </div>
+                </form>
+                <button *ngIf="isAdmin()" (click)="syncConfig()" class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i>
+                    {{"log_system-sync" |
+                    translate}}</button>
+            </div>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th style="width: 50%" class="text-center">{{'category-province-code' | translate}}</th>
+                    <th class="text-center">{{'category-province-name' | translate}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let province of listProvince | slice: (page-1) * pageSize : page * pageSize">
+                    <td class="text-center" style="height: 45px;">{{province.code}}</td>
+                    <td class="text-center">{{province.name}}</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="mt-2" *ngIf="listProvince.length == 0">
+            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+        </div>
+        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="listProvince.length"
+            [boundaryLinks]="true" aria-label="Default pagination"
+            class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true" [ellipses]="false">
+        </ngb-pagination>
+    </div>
+</div>
+<confirm-sync-modal (onClick)="submit()" [title]="title" 
+                    [content]="subTitle"
+                    [isHide]="isHide"></confirm-sync-modal>

@@ -1,0 +1,145 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-system_management" | translate}}</a></li>
+            <li class="breadcrumb-item"><a routerLink="/system-management/log/database">{{"sidebar-menu-system_management_log" | translate}}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{"log_system-detail" | translate}}</li>
+          </ol>
+        </nav>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="detail-page">
+                <div class="row" *ngIf="logDetail.id">
+                    <div class="col-md-6 col-12 pl-2 pr-2 stretch-card">    
+                        <div class="group-infor mt-3">
+                            <label class="group-label">{{'log_system-detail' | translate}}</label>
+                            <div class="group-content pl-3">
+                                <div class="row mb-1">
+                                    <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'log_system-user' | translate}}:</p>
+                                    <div class="col-lg-9 col-md-8 col-8">
+                                        <span *ngIf="logDetail.user && (logDetail.user.firstName || logDetail.user.lastName)" class="font-weight-bold">{{logDetail.user.lastName}} {{logDetail.user.firstName}}</span>
+                                        <span *ngIf="!logDetail.user"><i>{{'global_no-infor' | translate}}</i></span>
+                                    </div>
+                                </div> 
+                                <div class="row mb-1">
+                                    <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-mail' | translate}}:</p>
+                                    <div class="col-lg-9 col-md-8 col-8">
+                                        <span *ngIf="logDetail.user && logDetail.user.email">{{logDetail.user.email}}</span>
+                                        <span *ngIf="!logDetail.user" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                    </div>
+                                </div> 
+                                <div class="row mb-1">
+                                    <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-username' | translate}}:</p>
+                                    <div class="col-lg-9 col-md-8 col-8">
+                                        <span *ngIf="logDetail.user && logDetail.user.username">{{logDetail.user.username}}</span>
+                                        <span *ngIf="!logDetail.user" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                    </div>
+                                </div> 
+                                <div class="row mb-1">
+                                    <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'global_action' | translate}}:</p>
+                                    <div class="col-lg-9 col-md-8 col-8">
+                                        <label *ngIf="logDetail.action && actionMethod.includes(logDetail.action.code)" class="badge badge-pill" 
+                                                    [ngClass]="{'badge-bg-success': logDetail.action.code === 'CREATE', 'badge-bg-warning' : logDetail.action.code === 'UPDATE', 'badge-bg-danger' : logDetail.action.code === 'DELETE' }">
+                                                    {{logDetail.action.name}}
+                                        </label>
+                                        <label  *ngIf="logDetail.action && !actionMethod.includes(logDetail.action.code)" class="badge badge-pill badge-bg-info">{{logDetail.action.name}}</label>
+                                        <span *ngIf="!logDetail.action" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                    </div>
+                                </div> 
+                                <div class="row mb-1">
+                                    <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'log_system-layer' | translate}}:</p>
+                                    <div class="col-lg-9 col-md-8 col-8">
+                                        <span *ngIf="logDetail.objClass && logDetail.objClass.name">{{logDetail.objClass.name}}</span>
+                                        <span *ngIf="!logDetail.objClass" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                    </div>
+                                </div>
+                                <div class="row mb-1">
+                                    <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'log_system-last_update' | translate}}:</p>
+                                    <div class="col-lg-9 col-md-8 col-8">
+                                        <span *ngIf="logDetail.timestamp">{{formatDateTime(logDetail.timestamp)}}</span>
+                                        <span *ngIf="!logDetail.timestamp" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-12 pl-2 pr-2 stretch-card">    
+                        <div class="group-infor mt-3">
+                            <label class="group-label">{{'log_system-detail_action' | translate}}</label>
+                            <div class="group-content pl-3" *ngIf="(currentAction == 'UPDATE' || currentAction == 'DELETE') && logDetail.dataBefore">
+                                <div class="row mb-1">
+                                    <p class="col-12 mb-0 font-weight-bold" *ngIf="currentAction == 'UPDATE'"><i>{{'log_system-detail_action_update-before' | translate}}:</i></p>
+                                    <p class="col-12 mb-0 font-weight-bold" *ngIf="currentAction == 'DELETE'"><i>{{'log_system-detail_action_delete' | translate}}:</i></p>
+                                    <span style="border-bottom: 1px #068ec4 solid; width: 100%"></span>
+                                    <div class="col-12 pl-3">                           
+                                        <div class="row" *ngFor="let item of showingBeforeData | keyvalue">
+                                            <ng-container *ngIf="item.value.componentUi">
+                                                <div class="col-3 p-0">
+                                                    <label class="title">{{item.value.label}}:</label>
+                                                </div>
+                                                <div class="col-9 p-0 pl-3">
+                                                    <div class="content" *ngIf="item.value.componentUi == 'InputText' || item.value.componentUi == 'Time'">{{item.value.value}}</div>
+                                                    <div class="content" *ngIf="item.value.componentUi == 'TextView'">{{checkToShowTextView(item.value.dataType, item.value.value)}}</div>
+                                                    <div class="content" *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'">{{checkToShowCombobox(item.value.value)}}</div>
+                                                    <div class="content" *ngIf="item.value.componentUi == 'Calendar(Date)'">{{formatDate(item.value.value)}}</div>
+                                                    <div class="content" *ngIf="item.value.componentUi == 'Calendar(DateTime)'">{{formatDateTime(item.value.value)}}</div>
+                                                    <div class="content" *ngIf="item.value.componentUi == 'GeoPoint' || item.value.componentUi == 'GeoPolygon'">{{checkToShowShape(item.value.value)}}</div>
+                                                    <div class="content" *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'">
+                                                        <div *ngIf="!item.value.value || (item.value.value && item.value.value.length == 0)">
+                                                            <div class="content">{{'global_no-infor' | translate}}</div>
+                                                        </div>
+                                                        <div *ngIf="item.value.value && item.value.value.length > 0">
+                                                            <div *ngFor="let i of item.value.value" class="content">{{i.name}}</div>
+                                                        </div>
+                                                    </div>
+                                                </div>  
+                                            </ng-container>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="group-content pl-3" *ngIf="(currentAction == 'UPDATE' || currentAction == 'CREATE') && logDetail.dataAfter">
+                                <div class="row mb-1">
+                                    <p class="col-12 mb-0 font-weight-bold" *ngIf="currentAction == 'UPDATE'"><i>{{'log_system-detail_action_update-after' | translate}}:</i></p>
+                                    <p class="col-12 mb-0 font-weight-bold" *ngIf="currentAction == 'CREATE'"><i>{{'log_system-detail_action_create' | translate}}:</i></p>
+                                    <span style="border-bottom: 1px #068ec4 solid; width: 100%"></span>
+                                    <div class="col-12 pl-3">                           
+                                        <div class="row group-content" *ngFor="let item of showingAfterData | keyvalue">
+                                            <ng-container *ngIf="item.value.componentUi">
+                                                <div class="col-3 p-0">
+                                                    <label class="title">{{item.value.label}}:</label>
+                                                </div>
+                                                <div class="col-9 p-0 pl-3">
+                                                    <div class="content" *ngIf="item.value.componentUi == 'InputText' || item.value.componentUi == 'Calendar(Time)'">{{item.value.value}}</div>
+                                                    <div class="content" *ngIf="item.value.componentUi == 'TextView'">{{checkToShowTextView(item.value.dataType, item.value.value)}}</div>
+                                                    <div class="content" *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'">{{checkToShowCombobox(item.value.value)}}</div>
+                                                    <div class="content" *ngIf="item.value.componentUi == 'Calendar(Date)'">{{formatDate(item.value.value)}}</div>
+                                                    <div class="content" *ngIf="item.value.componentUi == 'Calendar(DateTime)'">{{formatDateTime(item.value.value)}}</div>
+                                                    <div class="content" *ngIf="item.value.componentUi == 'GeoPoint' || item.value.componentUi == 'GeoPolygon'">{{checkToShowShape(item.value.value)}}</div>
+                                                    <div class="content" *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'">
+                                                        <div *ngIf="!item.value.value || (item.value.value && item.value.value.length == 0)">
+                                                            <div class="content">{{'global_no-infor' | translate}}</div>
+                                                        </div>
+                                                        <div *ngIf="item.value.value && item.value.value.length > 0">
+                                                            <div *ngFor="let i of item.value.value" class="content">{{i.name}}</div>
+                                                        </div>
+                                                    </div>
+                                                </div>  
+                                            </ng-container>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,6 @@
+<div class="esri-view">
+    <div class="map-view" #map>
+        <history-viewer #historyViewer (onClickSearchRow)="zoomToFeature($event)"></history-viewer>
+        <popup-data [position]="'top-right'" (onClose)="closePopupData()"></popup-data>
+    </div>
+</div>

@@ -1,0 +1,60 @@
+/* Auth */
+
+.auth {
+	background-image: url("../../../images/background/SmartCity_3.jpg");
+	height: 100%;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+
+	.lock-profile-img {
+		width: 90px;
+		height: 90px;
+		border-radius: 100%;
+	}
+	.auth-form-light {
+		// background: $white;
+		background: rgba(255,255,255, .95);
+		border-radius: 10px;
+		select {
+			color: $input-placeholder-color;
+		}
+		.input-group {
+			.form-control {
+				&:focus,
+				&:active {
+					border-color: $border-color;
+				}
+			}
+		}
+	}
+	.brand-logo {
+		margin-bottom: 2rem;
+		// img {
+		// 	width: 250px;
+		// }
+	}
+	form {
+		.form-group {
+			margin-bottom: 1.5rem;
+			label {
+				font-size: .8125rem;
+			}
+			.form-control {
+				background: transparent;
+				border-radius: 0;
+				font-size: .9375rem;
+			}
+		}
+		.auth-form-btn {
+			padding: 1rem 3rem;
+			line-height: 1.5;
+		}
+		.auth-link {
+			font-size: $default-font-size;
+			&:hover {
+				color: initial;
+			}
+		}
+	}
+}

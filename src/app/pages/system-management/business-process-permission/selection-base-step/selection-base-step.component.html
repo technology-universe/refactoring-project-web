@@ -1,0 +1,38 @@
+<div class="card full-height">
+    <div class="card-body">
+        <div class="detail-page">
+            <div class="title">
+                <span>{{'busi-proc-permission-selection_base_step_title' | translate}}</span>
+            </div> 
+            <div class="mb-2">
+                <searchbox [id]='"BaseStepSelectionForConfigSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-borderless table-hover">
+                    <tbody *ngIf="totalBaseSteps > 0">
+                        <tr *ngFor="let bs of listBaseSteps" 
+                            [ngClass]="{ 'active-row' : bs.id == selectedBaseStepId }" 
+                            style="cursor: pointer;" 
+                            (click)="onSelect(bs)">
+                            <td class="row">
+                                <div class="col-12 pl-2">
+                                    <p class="title text-overflow" title="{{bs.name}}">{{bs.name}}</p>
+                                    <p *ngIf="bs.code" class="sub-title text-overflow" title="{{bs.code}}">{{bs.code}}</p>
+                                </div>
+                            </td>                                     
+                        </tr>
+                    </tbody> 
+                </table>
+                <div class="mt-2" *ngIf="totalBaseSteps == 0">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer" *ngIf="totalBaseSteps > 0">
+        <ngb-pagination 
+            [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize" [collectionSize]="totalBaseSteps" 
+            [boundaryLinks]="true" [maxSize]="3" [rotate]="true" [ellipses]="false"
+            aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"></ngb-pagination>
+    </div>
+</div>

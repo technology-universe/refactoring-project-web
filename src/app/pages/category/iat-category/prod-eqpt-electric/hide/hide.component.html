@@ -1,0 +1,62 @@
+<div class="card-header">
+    <div class="row">
+        <h3>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                    class="mdi mdi-keyboard-backspace"></i></button>
+        </h3>
+        <h4 class="title font-weight-bold pt-2 pl-2">
+            <span>{{'category-prod-eqpt-electric-hide-title' | translate}}</span>
+        </h4>
+    </div>
+</div>
+
+<div class="col-12">
+    <p-table #dt [value]="products" [(selection)]="selectedNodes" dataKey="code"
+    [scrollable]="true" scrollHeight="calc(60vh - 50px)"
+    [globalFilterFields]="['code','name']">
+
+        <ng-template pTemplate="caption">
+            <div class="p-d-flex row">
+                <div class="justify-content-start">
+                    <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                    <span class="p-ml-2">{{'global_toogle-select-all' | translate}}</span>
+                </div>
+                <div class="justify-content-end group-right-items">
+                    <div class="row">
+                        <form class="app-search mr-2">
+                            <div class="position-relative">
+                                <input class="form-control" pInputText type="text"
+                                    (input)="dt.filterGlobal($event.target.value, 'contains')"
+                                    placeholder="{{'global_search-placeholder' | translate}}" />
+                                    <span class="mdi mdi-magnify"></span>
+                            </div>
+                        </form>
+                        <button class="btnHeader btn btn-success" (click)="hide()">{{'global_submit' | translate}}</button>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th style="width: 5% !important;">#</th>
+                <th style="width: 25% !important;">{{'category-prod-eqpt-electric-code_label' | translate}}</th>
+                <th>{{'category-prod-eqpt-electric-name_label' | translate}}</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-product>
+            <tr>
+                <td style="width: 5%">
+                    <p-tableCheckbox [value]="product"></p-tableCheckbox>
+                </td>
+                <td style="width: 25%">{{product.code}}</td>
+                <td>{{product.name}}</td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+            <tr>
+                <td colspan="7"><i class="not-found-content">{{'global_not-found' | translate}}</i></td>
+            </tr>
+        </ng-template>
+    </p-table>
+
+</div>

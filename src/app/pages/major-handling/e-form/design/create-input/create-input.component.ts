@@ -1,0 +1,252 @@
+import { Component, OnInit, ViewChild, Output, EventEmitter, Input } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Validator } from '@core/lib/validator';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { ToastrService } from 'ngx-toastr';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { TranslateService } from '@ngx-translate/core';
+import { BasicService } from '@core/services/basic/basic.service';
+import { MainService } from '@core/services/main/main.service';
+import { ObjectFieldModel } from '@app/shared/models/main.model';
+import { EFormService } from '../../../shared/services/e-form.service';
+import { ProcStepEFormModel, EFormDataTypeModel, ProcStepEFormDetailModel } from '../../../shared/models/e-form.model';
+import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { Basic } from '@app/core/lib/basic';
+
+
+@Component({
+  selector: 'design-input-modal',
+  templateUrl: './create-input.component.html',
+  styleUrls: ['./create-input.component.scss']
+})
+export class CreateInputComponent implements OnInit {
+  @Output() onActionSuccess = new EventEmitter<object>();
+  @Input() size: string;
+
+  actionFormGroup: FormGroup;
+
+  selectedDataType: EFormDataTypeModel = new EFormDataTypeModel;
+  code: string = "PBProcStepEFormDetail";
+  subCode: string = "";
+  objFields: ObjectFieldModel[] = [];
+  _notShowingEditorFields: string[] = ["createdat", "updatedat", "id", "filetemplateurl", "procstep"];
+
+  @ViewChild('actionEFormInputModal') modal: any;
+  closeResult: string;
+  modalReference: NgbModalRef;
+
+  isCreateModal: boolean = true;
+  actionType: string;  
+  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+
+  eFormInputData: ProcStepEFormDetailModel = new ProcStepEFormDetailModel;
+  eFormData: ProcStepEFormModel = new ProcStepEFormModel;
+  allDataTypes: EFormDataTypeModel[] = [];
+  allRequimentData: any[] = []
+
+  constructor(private mainService: MainService, private authService: AuthService, private modalService: NgbModal, 
+    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private eFormService: EFormService) { 
+      if (!this.size) this.size = "lg"
+      this.actionFormGroup = new FormGroup({
+        name: new FormControl('', [Validators.required]),
+        dataType: new FormControl('', [Validators.required]),
+        maxValue: new FormControl('', [Validator.NumberValidator]),
+        minValue: new FormControl('', [Validator.NumberValidator]),
+        maxSize: new FormControl('', [Validator.NumberValidator]),
+        minSize: new FormControl('', [Validator.NumberValidator]),
+        require: new FormControl('', []),
+        note: new FormControl('', [Validator.TextValidator]),
+      })
+    }
+
+  ngOnInit(): void {
+    this.loadObjFields();
+    this.getDataToRenderSelectbox();
+  }
+
+  get name() {
+    return this.actionFormGroup.get('name');
+  }
+  get dataType() {
+    return this.actionFormGroup.get('dataType');
+  }
+  get maxValue() {
+    return this.actionFormGroup.get('maxValue');
+  }
+  get minValue() {
+    return this.actionFormGroup.get('minValue');
+  }
+  get maxSize() {
+    return this.actionFormGroup.get('maxSize');
+  }
+  get minSize() {
+    return this.actionFormGroup.get('minSize');
+  }
+  get require() {
+    return this.actionFormGroup.get('require');
+  }
+  get note() {
+    return this.actionFormGroup.get('note');
+  }
+
+  clickLink(){
+    let form = this.actionFormGroup.value;
+    let dataType = this.getDataTypeDetail(form.dataType);
+    let data = {
+      appliedFields: ["inputDataType", "inputMinSize", "inputMaxSize", "inputMinValue", "inputMaxValue", "inputValidateRegex", "inputRequired", "inputNote", "inputComponentUI", "inputComponentUI", "inputNameOnFile"],
+      inputDataType: dataType.code,
+      inputMinSize: (form.dataType === "string" || form.dataType === "code"|| form.dataType === "mail") ? parseFloat(form.minSize) : null,
+      inputMaxSize: (form.dataType === "string" || form.dataType === "code"|| form.dataType === "mail") ? parseFloat(form.maxSize) : null,
+      inputMinValue: (form.dataType === "int" || form.dataType === "decimal") ? parseFloat(form.minValue) : null,
+      inputMaxValue: (form.dataType === "int" || form.dataType === "decimal") ? parseFloat(form.maxValue) : null,
+      inputValidateRegex: dataType.validateRegex,
+      inputRequired: form.require,
+      inputNote: form.note,
+      inputComponentUI: dataType.componentUi,
+      inputNameOnFile: form.name,
+      procStepEForm: {
+        id: this.eFormData.id
+      }
+    }
+    if (this.isCreateModal) this.create(data);
+    else this.update(this.eFormInputData.id, data);
+  }
+
+  open(eFormInputData: ProcStepEFormDetailModel, eFormData: ProcStepEFormModel, actionType: string) {
+    this.modalReference = this.modalService.open(this.modal, {
+      ariaLabelledBy: 'modal-basic-title', 
+      centered: false,
+      size: this.size
+    });
+    this.modalReference.result.then((result) => {
+      this.closeResult = `Closed with: ${result}`;
+    }, (reason) => {
+      this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
+    });
+    this.actionType = actionType;
+    this.eFormInputData = eFormInputData;
+    this.eFormData = eFormData;
+    this.checkActionType();
+  }
+
+  private getDismissReason(reason: any): string {
+    if (reason === ModalDismissReasons.ESC) {
+      return 'by pressing ESC';
+    } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
+      return 'by clicking on a backdrop';
+    } else {
+      return  `with: ${reason}`;
+    }
+  }
+
+  close(){
+    this.modalReference.close();
+  }
+
+  checkActionType(){
+    if (this.actionType == "create") {
+      this.isCreateModal = true;
+      this.eFormInputData = null;
+      this.actionFormGroup.reset({
+        "name": "",
+        "dataType": "",
+        "maxSize": null,
+        "minSize": null,
+        "maxValue": null,
+        "minValue": null,
+        "require": "",
+        "note": ""
+      });
+    }
+    else if (this.actionType == "update") {
+      this.isCreateModal = false;
+      this.actionFormGroup.setValue({
+        "name": this.eFormInputData.inputNameOnFile ? this.eFormInputData.inputNameOnFile : "",
+        "dataType":this.eFormInputData.inputDataType ? this.eFormInputData.inputDataType : "",
+        "maxSize": typeof this.eFormInputData.inputMaxSize == "number" ? this.eFormInputData.inputMaxSize : null,
+        "minSize": typeof this.eFormInputData.inputMinSize == "number" ? this.eFormInputData.inputMinSize : null,
+        "maxValue": typeof this.eFormInputData.inputMaxValue == "number" ? this.eFormInputData.inputMaxValue : null,
+        "minValue": typeof this.eFormInputData.inputMinValue == "number" ? this.eFormInputData.inputMinValue : null,
+        "require": this.eFormInputData.inputRequired ? this.eFormInputData.inputRequired : "",
+        "note": this.eFormInputData.inputNote ? this.eFormInputData.inputNote : ""
+      });
+    }
+  }
+
+  loadObjFields(){
+    this.mainService.getListObjFields(this.code, this.subCode, "").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.objFields = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  //#region Auto Form
+  renderTableNameByCode(code: string) {
+    let objField = new ObjectFieldModel;
+    for (let field of this.objFields){
+      if (field.code === code) {
+        objField = field;
+        break;
+      }
+    }
+    if (objField.name) return objField.name;
+    else return code;
+  }
+
+  getDataToRenderSelectbox(){
+    this.allDataTypes = this.eFormService.getEFormDataType();
+    this.allRequimentData = this.eFormService.getEFormRequiment();
+  }
+
+  getDataTypeDetail(code: string){
+    let dataType = new EFormDataTypeModel;
+    for (let item of this.allDataTypes) {
+      if (item.code == code) {
+        dataType = item;
+        break;
+      }
+    }
+    return dataType;
+  }
+  //#endregion
+
+  //#region submit data
+  create(data){
+    this.eFormService.createProcStepEFormDetail(data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("busi-proc-e_form_design_create_success"));
+        this.close();
+        this.onActionSuccess.emit();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  update(id: string, data){
+    this.eFormService.updateProcStepEFormDetail(id, data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("busi-proc-e_form_design_update_success"));
+        this.close();
+        this.onActionSuccess.emit();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+  //#endregion
+
+}

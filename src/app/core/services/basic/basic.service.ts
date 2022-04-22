@@ -1,0 +1,119 @@
+import { Injectable } from '@angular/core';
+import { Location } from '@angular/common'; 
+import { ChangeURLModel, DateTimeModel } from '@shared/models/global.model';
+import { Subscription } from 'rxjs';
+import { Router, NavigationEnd } from '@angular/router';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class BasicService {
+  history: string[] = [];
+  historyEvt: Subscription;
+  
+  constructor( private location: Location, private routerService: Router ) { 
+    this.historyEvt = this.routerService.events.subscribe((event) => {
+      if (event instanceof NavigationEnd) {
+        this.history.push(event.urlAfterRedirects);
+      }
+    })
+  }
+
+  ngOnDestroy(): void {
+    this.historyEvt.unsubscribe();
+  }
+
+  replaceUrlParams(currentUrl: string, params: ChangeURLModel[]){
+    let newUrl = currentUrl + "?";
+    for (let item of params){
+      newUrl += item.key + "=" + item.value + "&";
+    }
+    newUrl = newUrl.replace(/.$/,"");
+    
+    this.location.replaceState(newUrl);
+  }
+
+  replaceUrlAfterSearch(currentUrl, page, sort, sortBy, searchKey){
+    let data = [{
+      key: "page",
+      value: page
+    },{
+      key: "sort",
+      value: sort
+    },{
+      key: "sortBy",
+      value: sortBy
+    },{
+      key: "searchKey",
+      value: searchKey
+    }] as ChangeURLModel[];
+
+    this.replaceUrlParams(currentUrl, data);
+  }
+
+  generateMonthsOfYear(){
+    let data = [{
+      id: "january",
+      value: "1"
+    },{
+      id: "february",
+      value: "2"
+    },{
+      id: "match",
+      value: "3"
+    },{
+      id: "april",
+      value: "4"
+    },{
+      id: "may",
+      value: "5"
+    },{
+      id: "june",
+      value: "6"
+    },{
+      id: "july",
+      value: "7"
+    },{
+      id: "august",
+      value: "8"
+    },{
+      id: "september",
+      value: "9"
+    },{
+      id: "october",
+      value: "10"
+    },{
+      id: "november",
+      value: "11"
+    },{
+      id: "december",
+      value: "12"
+    }] as DateTimeModel[];
+    return data;
+  }
+
+  generateQuartersOfYear(){
+    let data = [{
+      id: "1stQuarter",
+      value: "1"
+    },{
+      id: "2ndQuarter",
+      value: "2"
+    },{
+      id: "3rdQuarter",
+      value: "3"
+    },{
+      id: "4thQuater",
+      value: "4"
+    }] as DateTimeModel[];
+    return data;
+  }
+
+  backToPreviousPage(replaceUrl: string){
+    if (this.history.length > 0) {
+      this.location.back();
+    } else {
+      this.routerService.navigate([replaceUrl], {queryParams: {}});
+    }
+  }
+}

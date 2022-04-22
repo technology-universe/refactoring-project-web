@@ -1,0 +1,36 @@
+export const ConstantReport = {
+  STATISTIC_GET_CREATEREPORT: "statistic",
+  STATISTIC_GET_CREATEREPORTPBCERT: "StatisticPBCert",
+  STATISTIC_GET_CREATEREPORTPBDOC: "StatisticPBDoc",
+
+  STATISTIC_GET_DOCPROCSTEP: "PBDocProcStep",
+  
+  STATISTIC_GET_CREATEEXCEL: "statistic/exportExcel",
+  STATISTIC_GET_CREATEEXCEL_PB: "{type}/exportExcel",
+
+  
+  STATISTIC_GET_CRITERION: 'ObjField/byCode?classCode={code}&classSubCode={subCode}',
+  STATISTIC_GET_REPORT: "savereport",
+  STATISTIC_DELETE_REPORT: "savereport/{id}",
+
+  STATISTIC_GET_LIST_SAMPLE: "ManagementFileReport",
+  STATISTIC_GET_SAMPLE_ID: "ManagementFileReport/download?path={path}",
+  STATISTIC_SAMPLE_REPORT: "SampleReport",
+
+  GET_LIST_WARD_OF_DISTRICT: 'ward/of/{districtCode}?sortBy={sortBy}&sortOrder={sortOrder}&&searchKey={searchKey}',
+
+  SAMPLE_REPORT_GET_DETAIL: 'managementFileReport/{id}',
+  SAMPLE_REPORT_VIEW_FILE: 'managementFileReport/download?path={path}',
+
+  CERTIFICATE_GET_LIST: 'manageCertificate',
+  CERTIFICATE_GET_FILE_TO_VIEW: 'manageCertificate/load/{code}/{id}',
+
+  CERTIFICATE_VIEW_FILE: 'manageCertificate/download?path={path}',
+  CERTIFICATE_DELETE_FILE_AFTER_VIEW: 'manageCertificate/delete/file?path={path}',
+
+  REPORT_SAMPLE_VIEW_FILE: 'ManagementFileReport/download?path={path}',
+  REPORT_DELETE_SAMPLE_VIEW_FILE: 'ManagementFileReport/file?path={path}',
+  GET_LIST_INDUSTRY_CLUSTER:'IndustrialCluster'
+
+
+}

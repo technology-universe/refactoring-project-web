@@ -1,0 +1,124 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                    class="mdi mdi-keyboard-backspace"></i></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;"
+                        class="cursor-disabled">{{"sidebar-menu-system_management" | translate}}</a></li>
+                <li class="breadcrumb-item"><a class="cursor-disabled">{{'sidebar-menu-system_management_sync-config' |
+                        translate}}</a></li>
+                <li class="breadcrumb-item"><a routerLink="/system-management/sync-config/job">{{'sync-config-job' |
+                        translate}}</a></li>
+                <li *ngIf="isCreatePage" class="breadcrumb-item active">{{'global_create' | translate}}</li>
+                <li *ngIf="!isCreatePage" class="breadcrumb-item active">{{'global_update' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="detail-page">
+                <div class="title">
+                    <span *ngIf="isCreatePage">{{'global_create' | translate}}</span>
+                    <span *ngIf="!isCreatePage">{{'global_update' | translate}}</span>
+                </div>
+                <div class="pr-5 pl-5">
+                    <form class="form" [formGroup]='actionFormGroup'>
+                        <div class="row mb-3">
+                            <label for="name"
+                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-job-name-detail'
+                                | translate}}: <span style="color:red;">*</span></label>
+                            <div class="col-lg-8 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="name" formControlName="name"
+                                    placeholder="{{'sync-config-job-name-detail' | translate}}">
+                                <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
+                                    <div *ngIf="name.errors.required">
+                                        {{'sync-config-job_name_require' | translate}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <label for="description"
+                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-job-description-detail'
+                                | translate}}:</label>
+                            <div class="col-lg-8 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="description"
+                                    formControlName="description"
+                                    placeholder="{{'sync-config-job-description-detail' | translate}}">
+                                <div *ngIf="description.invalid && (description.dirty || description.touched)"
+                                    class="error-status">
+                                    <div *ngIf="description.errors.required">
+                                        {{'sync-config-job_description_require' | translate}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <label for="objClass"
+                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-job-obj-class'
+                                | translate}}: <span style="color:red;">*</span></label>
+
+                            <div class="col-lg-8 col-md-7">
+                                <select class="form-control custom-select edit-form" formControlName="objClass">
+                                    <option value="" disabled selected>{{'sync-config-job-select-objclass' | translate}}</option>
+                                    <option *ngFor="let class of listObjClass" [value]="class.code">
+                                        {{class.code}}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <label for="syncURL"
+                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-job-URL' |
+                                translate}}: <span style="color:red;">*</span></label>
+                            <div class="col-lg-8 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="syncURL"
+                                    formControlName="syncURL" placeholder="{{'sync-config-job-URL' | translate}}">
+                                <div *ngIf="syncURL.invalid && (syncURL.dirty || syncURL.touched)" class="error-status">
+                                    <div *ngIf="syncURL.errors.required">
+                                        {{'sync-config-job_syncURL_require' | translate}}
+                                    </div>
+                                    <div *ngIf="syncURL.value && syncURL.invalid" class="error-status">
+                                        {{'validate-url_invalid' | translate}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <div class="row mb-3">
+                            <label for="apiMain"
+                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-job-api-main'
+                                | translate}}: <span style="color:red;">*</span></label>
+                            <div class="col-lg-8 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="apiMain"
+                                    formControlName="apiMain" placeholder="{{'sync-config-job-api-main' | translate}}">
+                                <div *ngIf="apiMain.invalid && (apiMain.dirty || apiMain.touched)" class="error-status">
+                                    <div *ngIf="apiMain.errors.required">
+                                        {{'sync-config-job_api_main_require' | translate}}
+                                    </div>
+                                    <div *ngIf="apiMain.value && apiMain.invalid" class="error-status">
+                                        {{'validate-url_invalid' | translate}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+                    </form>
+                    <div class="row mb-3">
+                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
+                        <div class="col-lg-8 col-md-7">
+                            <button class="btn btn-success p-2" (click)="submit()" [disabled]="actionFormGroup.invalid">
+                                <span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}
+                            </button>
+                            <button class="btn btn-secondary p-2 ml-2" (click)="back()">
+                                <span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,52 @@
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { Basic } from '@app/core/lib/basic';
+
+@Component({
+  selector: 'app-selectbox-multi-choice',
+  templateUrl: './selectbox-multi-choice.component.html',
+  styleUrls: ['./selectbox-multi-choice.component.scss']
+})
+export class SelectboxMultiChoiceComponent implements OnInit {
+
+  @Input() currentValue: any;
+  @Input() title: string;
+  @Input() dropdownData;
+  @Output() onSelect = new EventEmitter<any>();
+
+  scrollbarConfig: PerfectScrollbarConfigInterface =  {};
+  
+  showingData: any = [];
+  returnData: any = [];
+
+  constructor() {
+  }
+
+  ngOnInit(): void {
+    if (!this.title) this.title = "global_selectbox-multichoice-title";
+  }
+
+  checkCheckbox(code: string){
+    let data;
+    this.returnData = this.currentValue ? this.currentValue : [];
+    for (let i of this.returnData) {
+      if (code === i.code) data = code
+    }
+    if (data) return true;
+    else return false;
+  }
+
+  onCheck(data, isCheck: boolean){
+    if (isCheck) {
+      this.returnData.push(data)
+    } else {
+      this.returnData = this.returnData.filter(i => i.code != data.code);
+    }
+    this.currentValue = this.returnData
+    this.onSelect.emit(this.returnData);
+  }
+
+  onClickDropdown(){
+    this.showingData = this.dropdownData;
+  }
+}

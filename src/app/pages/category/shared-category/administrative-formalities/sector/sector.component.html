@@ -1,0 +1,45 @@
+<div class="card">
+    <app-spinner *ngIf="isLoading"></app-spinner>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="group-right-items row">
+                <form class="app-search mr-2">
+                    <div class="position-relative">
+                        <searchbox [id]='"searchAdmstrProcedSector"' [value]="searchKey" (onSearch)="search($event)">
+                        </searchbox>
+                    </div>
+                </form>
+                <button *ngIf="isAdmin()" (click)="syncConfig()" class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i>
+                    {{"log_system-sync" | translate}}</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th scope="col" style="width: 30%;">{{'category-admstrproced-sector-code' | translate}}
+                    </th>
+                    <th>{{'category-admstrproced-sector-name' | translate}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let sector of listSector | slice: (page-1) * pageSize : page * pageSize">
+                    <td style="height: 45px;">{{sector.code}}</td>
+                    <td>{{sector.name}}</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="mt-2" *ngIf="listSector.length == 0">
+            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+        </div>
+        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="listSector.length"
+            [boundaryLinks]="true" aria-label="Default pagination"
+            class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true" [ellipses]="false">
+        </ngb-pagination>
+    </div>
+</div>
+<confirm-sync-modal (onClick)="submit()" [title]="title" [content]="subTitle"
+                    [isHide]="isHide"></confirm-sync-modal>

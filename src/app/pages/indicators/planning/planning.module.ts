@@ -1,0 +1,54 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { SharedModule } from '@shared/shared.module';
+import { ReusedModule } from '@reused/reused.module';
+import { TreeModule } from 'primeng/tree';
+import { TreeTableModule } from 'primeng/treetable';
+import { TreeNode } from 'primeng/api';
+import { UtilsModule } from '../shared/utils/utils.module';
+
+import { PlanningRoutingModule } from './planning-routing.module';
+
+import { PlanningComponent } from './planning.component';
+import { CreateComponent } from './create/create.component';
+import { AddDataComponent } from './add-data/add-data.component';
+import { TargetCreateModalComponent } from './target-create-modal/target-create-modal.component';
+import { PlanningSelectModalComponent } from './planning-select-modal/planning-select-modal.component';
+import { PlanningForecastModalComponent } from './planning-forecast-modal/planning-forecast-modal.component';
+import { PlanningTimeComponent } from './planning-time/planning-time.component';
+import { Report1Component } from './view-report/report1/report1.component';
+import { Report2Component } from './view-report/report2/report2.component';
+import { Report3Component } from './view-report/report3/report3.component';
+import { Report1FullComponent } from './view-report/report1/report1-full.component';
+import { Report2FullComponent } from './view-report/report2/report2-full.component';
+import { Report3FullComponent } from './view-report/report3/report3-full.component';
+
+
+@NgModule({
+  declarations: [PlanningComponent,
+    CreateComponent,
+    AddDataComponent,
+    TargetCreateModalComponent,
+    PlanningSelectModalComponent,
+    PlanningForecastModalComponent,
+    PlanningTimeComponent,
+    Report1Component,
+    Report2Component,
+    Report3Component,
+    Report1FullComponent,
+    Report2FullComponent,
+    Report3FullComponent
+    
+  ],
+  imports: [
+    CommonModule,
+    PlanningRoutingModule,
+    SharedModule,
+    ReusedModule,
+
+    TreeModule,
+    TreeTableModule,
+    UtilsModule
+  ]
+})
+export class PlanningModule { }

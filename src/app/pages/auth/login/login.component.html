@@ -1,0 +1,65 @@
+<div class="d-flex align-items-center auth px-0">
+    <div class="row w-100 mx-0">
+        <div class="col-lg-4 mx-auto pr-0 pl-0">
+            <div class="auth-form-light text-left py-5 px-4 px-sm-5">
+                <div class="brand-logo">
+                    <img class="mx-auto d-block" src="assets/images/logo/logo-sct-new.png" height="150" width="150"
+                        alt="logo">
+                </div>
+                <h3 class="text-center text-primary">{{'auth_login' | translate}}</h3>
+                <form class="form pt-3" [formGroup]='loginFormGroup'>
+                    <div class="form-group">
+                        <div class="app-search nav-profile-text">
+                            <div class="position-relative">
+                                <input type="text" [autofocus] class="form-control form-control-lg border-solid"
+                                    formControlName="Username"
+                                    placeholder="{{'auth_username_placeholder' | translate}}">
+                                <span class="mdi mdi-account-outline"></span>
+                            </div>
+                        </div>
+                        <div *ngIf="Username.invalid && (Username.dirty || Username.touched)" class="error-status">
+                            <div *ngIf="Username.errors.required">
+                                {{'validate-username-mail-phone_require' | translate}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="app-search nav-profile-text">
+                            <div class="position-relative">
+                                <input type="password" class="form-control form-control-lg border-solid"
+                                    formControlName="Password" placeholder="{{'auth_password' | translate}}">
+                                <span class="mdi mdi-lock-outline "></span>
+                            </div>
+                        </div>
+                        <div *ngIf="Password.invalid && (Password.dirty || Password.touched)" class="error-status">
+                            <div *ngIf="Password.errors.required">
+                                {{'validate-password_require' | translate}}
+                            </div>
+                        </div>
+                    </div>
+                    <div id="loginStatus"></div>
+                    <div class="mt-5">
+                        <button class="btn btn-block btn-primary btn-lg font-weight-medium auth-form-btn"
+                            [disabled]='loginFormGroup.invalid' (click)="submitLogin()">{{'auth_signin' |
+                            translate}}</button>
+                    </div>
+                    <div class="my-2 d-flex justify-content-between align-items-center">
+                        <a routerLink="/auth/forget-password" class="auth-link text-black">{{'auth_forget-password' |
+                            translate}}</a>
+                    </div>
+                    <div class="text-center mt-4 font-weight-light">
+                        <p class="mb-0 not-have-acc">{{'auth_not-have-account' | translate}}
+                            <br> <span class="font-size-sm">({{'auth_contact-admin' | translate}})</span>
+                            <br><a routerLink="/auth/register">{{'auth_register' |
+                                translate}}</a>{{'auth_create_ent_user' | translate}}
+                        </p>
+                    </div>
+                    <div class="text-center mt-4 font-weight-light">
+                        <div *ngIf="isShowLoading" class="spinner-border text-primary"></div>
+                    </div>
+                    <p id="AppMoblieDownload" class="text-center"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
