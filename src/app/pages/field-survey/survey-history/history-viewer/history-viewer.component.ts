@@ -253,11 +253,11 @@ export class HistoryViewerComponent implements OnInit {
           this.toast.error(this.translate.instant('field-survey-survey-history-tracking_error'));
           return;
         }
-        let coordinateList = [];
-        for (let item of data) {
-          coordinateList.push(item.shape.coordinates)
-        }
-        this.mapService.showRouteJourney(coordinateList);
+        // let coordinateList = [];
+        // for (let item of data) {
+        //   coordinateList.push(item.shape.coordinates)
+        // }
+        this.mapService.showRouteJourney(data);
         this.mapService.zoomToPolygon(data[0].shape, 14);
       },
       (error) => {

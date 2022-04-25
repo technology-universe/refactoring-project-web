@@ -122,7 +122,7 @@ export class MapService {
       },
       ui: {
         components: ["attribution"],
-      },
+      }
     });
 
     this.mapView.constraints = {
@@ -1433,16 +1433,20 @@ export class MapService {
   }
 
   //#region MultiPointMarker
-  public showRouteJourney(coordinateList: any) {
+  public showRouteJourney(trackingResults: any) {
     this.clearRouteJourney();
+    let coordinateList = [];
+    this.mapView.popup.dockOptions.buttonEnabled = false;
 
-    for (let i = 0; i < coordinateList.length; i++) {
-      let coordinate = coordinateList[i];
+    for (let i = 0; i < trackingResults.length; i++) {
+      let item = trackingResults[i];
+      let coordinate = item.shape.coordinates;
+      coordinateList.push(coordinate);
+
       let iconSymbol = {
         type: "simple-marker",
         color: [0, 204, 102],
-        size: "12px", // pixels
-        // style: "circle",
+        size: "12px",
         outline: {
           color: [255, 255, 255],
           width: 1,
@@ -1454,7 +1458,7 @@ export class MapService {
         iconSymbol.size = "20px";
       }
       // end point
-      if (i === coordinateList.length - 1) { 
+      if (i === trackingResults.length - 1) { 
         iconSymbol.color = [255, 0, 0];
         iconSymbol.size = "20px";
       }
@@ -1467,15 +1471,19 @@ export class MapService {
       let pointGraphic = new Graphic({
         geometry: point,
         symbol: iconSymbol,
-        // attributes: data,
+        attributes: item,
         popupTemplate: new PopupTemplate({
+          title: "Thông tin khảo sát",
           content: (data) => {
-            debugger
-            //TODO: add popup show more information.
-            // this.mapView.popup.close();
-            // if (callback instanceof Function) {
-            //   callback(data.graphic.attributes);
-            // }
+            let userItem = data.graphic.attributes;
+            this.zoomToPolygon(userItem.shape, 14);
+            let contentHTML = `
+              <p class="mb-1"><b>Tên:</b> ${userItem.surveyor.user.firstName} ${userItem.surveyor.user.lastName}</p>
+              <p class="mb-1"><b>Ngày & giờ:</b> ${userItem.time}</p>
+              <p class="mb-1"><b>Tốc độ:</b> ${userItem.speed}</p>
+              <p class="mb-1"><b>Tọa độ:</b> ${userItem.shape.coordinates}</p>
+            `;
+            return contentHTML;
           },
         }),
       });
