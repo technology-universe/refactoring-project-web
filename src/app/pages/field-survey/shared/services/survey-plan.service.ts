@@ -7,7 +7,7 @@ import { FSTConstant } from "@core/constant/api-fst/Constant";
   providedIn: "root",
 })
 export class SurveyPlanService {
-  fstApiUrl = environment.FST_API_URL;
+  fstApiUrl = environment.SURVEY_API_URL;
 
   constructor(private http: HttpClient) {}
 
