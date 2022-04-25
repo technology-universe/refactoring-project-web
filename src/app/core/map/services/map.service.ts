@@ -1433,8 +1433,8 @@ export class MapService {
   }
 
   //#region MultiPointMarker
-  public showRouteJourney(trackingResults: any) {
-    this.clearRouteJourney();
+  public showSurveyTrackingJourney(trackingResults: any) {
+    this.clearSurveyTrackingJourney();
     let coordinateList = [];
     this.mapView.popup.dockOptions.buttonEnabled = false;
 
@@ -1472,7 +1472,7 @@ export class MapService {
         geometry: point,
         symbol: iconSymbol,
         attributes: item,
-        popupTemplate: new PopupTemplate({
+        popupTemplate: new PopupTemplate({ // TODO i18ndev
           title: "Thông tin khảo sát",
           content: (data) => {
             let userItem = data.graphic.attributes;
@@ -1515,7 +1515,7 @@ export class MapService {
     this._multiTypeGraphics.unshift(polylineGraphic);
   }
 
-  public clearRouteJourney() {
+  public clearSurveyTrackingJourney() {
     if (this._multiTypeGraphics.length > 0) {
       for (let item of this._multiTypeGraphics) {
         this.mapView.graphics.remove(item);
