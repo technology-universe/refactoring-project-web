@@ -366,20 +366,21 @@ export class SidebarComponent implements OnInit {
       //   isExpand: false,
       //   isAdmin: false,
       //   child: []
-      }, {
-        name: "Khảo sát thực địa",
-        routerLink: `/${SystemRoutingEnum.FIELD_SURVEY}`,
-        icon: "mdi-hiking",
-        isExpand: false,
-        isAdmin: false,
-        child: [{
-          name: "Kế hoạch khảo sát",
-          routerLink: `/${SystemRoutingEnum.FIELD_SURVEY}/${FieldSurveyRoutingEnum.SURVEY_PLAN}`,
-        },{
-          name: "Lịch sử khảo sát",
-          routerLink: `/${SystemRoutingEnum.FIELD_SURVEY}/${FieldSurveyRoutingEnum.SURVEY_HISTORY}`,
-        }]
       }
+      // {
+      //   name: "Khảo sát thực địa",
+      //   routerLink: `/${SystemRoutingEnum.FIELD_SURVEY}`,
+      //   icon: "mdi-hiking",
+      //   isExpand: false,
+      //   isAdmin: false,
+      //   child: [{
+      //     name: "Kế hoạch khảo sát",
+      //     routerLink: `/${SystemRoutingEnum.FIELD_SURVEY}/${FieldSurveyRoutingEnum.SURVEY_PLAN}`,
+      //   },{
+      //     name: "Lịch sử khảo sát",
+      //     routerLink: `/${SystemRoutingEnum.FIELD_SURVEY}/${FieldSurveyRoutingEnum.SURVEY_HISTORY}`,
+      //   }]
+      // }
     ];
     this.showMenuData = this.sidebarData; //showMenu use for Search
   }
