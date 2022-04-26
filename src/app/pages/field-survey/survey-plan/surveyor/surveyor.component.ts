@@ -8,6 +8,7 @@ import { BasicService } from "@core/services/basic/basic.service";
 import { MainService } from "@core/services/main/main.service";
 import { ObjectFieldModel, BaseEntModel } from "@app/shared/models/main.model";
 import { SurveyPlanService } from "../../shared/services/survey-plan.service";
+import { SurveyModel } from "@app/shared/models/survey.model";
 
 @Component({
   selector: 'app-surveyor',
@@ -20,7 +21,7 @@ export class SurveyorComponent implements OnInit {
   subCode: string = "";
   objFields: ObjectFieldModel[] = [];
   dataId: string = "";
-  showingData: any;
+  showingData: SurveyModel[] = [];
   notShowingFields: string[] = ["Id", "CreatedAt", "UpdatedAt", "Notify"];
   targets: BaseEntModel[] = [];
   finishTargets: string[] = [];
@@ -49,7 +50,7 @@ export class SurveyorComponent implements OnInit {
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.showingData = result.data;
+          this.showingData = result.data as SurveyModel[];;
           this.loadObjFields();
         } else {
           if (!this.authService.checkInvalidResponse(result))

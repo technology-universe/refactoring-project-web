@@ -17,7 +17,7 @@
 
     <div class="card">
         <div class="card-body">
-            <div class="row" *ngIf="showingData.id">
+            <div class="row" *ngIf="showingData.length > 0">
                 <div class="col-8 pl-2 pr-2">
                     <div class="group-infor">
                         <label class="group-label">{{"survey-plan-detail_title" | translate}}</label>
@@ -30,8 +30,7 @@
                     <div class="group-infor">
                         <label class="group-label">{{"label-surveyor_title" | translate}}</label>
                         <div class="group-content">
-                            do somethings
-                            <!-- <view-detail [objFields]="objFields" [notShowFields]="notShowingFields" [data]="showingData"></view-detail> -->
+                            <user-permission class="w-100"></user-permission>
                         </div>
                     </div>
                 </div>
