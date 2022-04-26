@@ -21,7 +21,7 @@ export class DetailComponent implements OnInit {
   objFields: ObjectFieldModel[] = [];
   dataId: string = "";
   showingData: any;
-  notShowingFields: string[] = ["Id"];
+  notShowingFields: string[] = ["Id", "CreatedAt", "UpdatedAt", "Notify"];
   targets: BaseEntModel[] = [];
   finishTargets: string[] = [];
 

@@ -19,21 +19,20 @@
         <div class="card-body">
             <div class="row" *ngIf="showingData.id">
                 <div class="col-8 pl-2 pr-2">
-                    <div class="card full-height border-blue">
-                        <div class="card-body">
-                            <div class="detail-page">
-                                <div class="title">
-                                    <span>{{"label-surveyor_title" | translate}}</span>
-                                </div>
-                                <view-detail [objFields]="objFields" [notShowFields]="notShowingFields"
-                                    [data]="showingData"></view-detail>
-                            </div>
+                    <div class="group-infor">
+                        <label class="group-label">{{"survey-plan-detail_title" | translate}}</label>
+                        <div class="group-content">
+                            <view-detail [objFields]="objFields" [notShowFields]="notShowingFields" [data]="showingData"></view-detail>
                         </div>
                     </div>
                 </div>
                 <div class="col-4 pl-2 pr-2">
-                    <div class="card full-height border-blue">
-                        <surveyor-list class="w-100"></surveyor-list>
+                    <div class="group-infor">
+                        <label class="group-label">{{"label-surveyor_title" | translate}}</label>
+                        <div class="group-content">
+                            do somethings
+                            <!-- <view-detail [objFields]="objFields" [notShowFields]="notShowingFields" [data]="showingData"></view-detail> -->
+                        </div>
                     </div>
                 </div>
             </div>

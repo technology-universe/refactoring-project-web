@@ -12,7 +12,6 @@ import { SurveyorComponent } from "./surveyor/surveyor.component";
 import { MapComponent } from "./place/map/map.component";
 import { PopupComponent } from "./place/map/popup/popup.component";
 import { SelectionWidgetComponent } from "./place/map/selection-widget/selection-widget.component";
-import { SurveyorListComponent } from "./surveyor/surveyor-list/surveyor-list.component";
 
 @NgModule({
   declarations: [
@@ -23,8 +22,7 @@ import { SurveyorListComponent } from "./surveyor/surveyor-list/surveyor-list.co
     SurveyorComponent,
     MapComponent,
     PopupComponent,
-    SelectionWidgetComponent,
-    SurveyorListComponent
+    SelectionWidgetComponent
   ],
   imports: [
     CommonModule,

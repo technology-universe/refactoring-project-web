@@ -128,6 +128,7 @@ export class SurveyPlanComponent implements OnInit {
         let data = result.data as ListPagingModel;
         this.totalData = data.totalElements;
         this.showingData = data.content as SurveyPlanModel[];
+        console.log(this.showingData);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
