@@ -24,7 +24,6 @@ export class ModalAssignComponent implements OnInit {
   listAssignee: Assignee[] = [];
   selectAssignee: Assignee;
   assigneeId: string = '';
-  documentId: string;
   nextProcStepLinkId: string;
   assignDocs: assignDocs[] = [];
   @Output() onClick = new EventEmitter<object>();
@@ -88,14 +87,13 @@ export class ModalAssignComponent implements OnInit {
     return false
   }
 
-  open(name, docID, item) {
+  open(name, documentIdList, item) {
     this.assignDocs=[];
     this.title = name;
-    this.documentId = docID;
     this.nextProcStepLinkId = item.id;
     this.note = "";
     this.getAssignee();
-    this.createAssignDocs([this.documentId]);
+    this.createAssignDocs(documentIdList);
    
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',

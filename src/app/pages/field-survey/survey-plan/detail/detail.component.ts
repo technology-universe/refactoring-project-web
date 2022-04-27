@@ -9,6 +9,8 @@ import { MainService } from "@core/services/main/main.service";
 import { ObjectFieldModel, BaseEntModel } from "@app/shared/models/main.model";
 import { SurveyPlanService } from "../../shared/services/survey-plan.service";
 import { LayerListService } from "@app/core/services/layerlist/layerlist.service";
+import { SurveyModel } from "@app/shared/models/survey.model";
+
 
 @Component({
   selector: "app-detail",
@@ -20,8 +22,8 @@ export class DetailComponent implements OnInit {
   subCode: string = "";
   objFields: ObjectFieldModel[] = [];
   dataId: string = "";
-  showingData: any;
-  notShowingFields: string[] = ["Id"];
+  showingData: SurveyModel[] = [];
+  notShowingFields: string[] = ["Id", "CreatedAt", "UpdatedAt", "Notify"];
   targets: BaseEntModel[] = [];
   finishTargets: string[] = [];
 
@@ -56,7 +58,7 @@ export class DetailComponent implements OnInit {
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.showingData = result.data;
+          this.showingData = result.data as SurveyModel[];
           let surveyCode = result.data.code;
           this.loadPointPlace(surveyCode);
           this.loadObjFields();

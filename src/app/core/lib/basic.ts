@@ -50,7 +50,12 @@ export class Basic {
         if (datetimeLocal) {
             let returnData = "";
             let arr = datetimeLocal.split("T");
-            returnData = arr[0] + " " + arr[1] + ":00"
+            // returnData = arr[0] + " " + arr[1] + ":00"
+            if (arr[1].split(":").length === 2) {
+                returnData = arr[0] + " " + arr[1] + ":00"
+            } else {
+                returnData = arr[0] + " " + arr[1]
+            }
             return returnData;
         } 
         else return null;

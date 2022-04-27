@@ -167,7 +167,7 @@ export class CreateComponent implements OnInit {
 
   //#region Auto Form
   filterNotInputFields() {
-    this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreateModal, this.childFields, this.notShowingFields);
+    this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreateModal, this.childFields, this.notShowingFields, true);
   }
 
   onFormChange($event){

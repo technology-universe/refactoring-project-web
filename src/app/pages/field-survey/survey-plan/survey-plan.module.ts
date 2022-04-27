@@ -12,7 +12,7 @@ import { SurveyorComponent } from "./surveyor/surveyor.component";
 import { MapComponent } from "./place/map/map.component";
 import { PopupComponent } from "./place/map/popup/popup.component";
 import { SelectionWidgetComponent } from "./place/map/selection-widget/selection-widget.component";
-import { SurveyorListComponent } from "./surveyor/surveyor-list/surveyor-list.component";
+import { PermissionModule } from "@app/pages/system-management/permission/permission.module";
 
 @NgModule({
   declarations: [
@@ -24,11 +24,11 @@ import { SurveyorListComponent } from "./surveyor/surveyor-list/surveyor-list.co
     MapComponent,
     PopupComponent,
     SelectionWidgetComponent,
-    SurveyorListComponent
   ],
   imports: [
     CommonModule,
     SurveyPlanRoutingModule,
+    PermissionModule,
     SharedModule,
     ReusedModule,
     AutoFormModule,
