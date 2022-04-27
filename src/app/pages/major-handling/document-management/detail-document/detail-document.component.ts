@@ -207,7 +207,8 @@ export class DetailDocumentComponent implements OnInit {
 
   actionDoc(id, item) {
     let title = item?.name;
-    this.ModalAssign.open(title, this.selectedDocumentId, item);
+    let documentIdList = [this.selectedDocumentId];
+    this.ModalAssign.open(title, documentIdList, item);
   }
 
   getProcStepDocumentID() {

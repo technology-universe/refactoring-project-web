@@ -28,13 +28,17 @@
                         <td *ngFor="let col of objectData" class="text-center"
                             style="min-width: 150px;min-height: 30px;">
                             <p *ngIf="!row[col]" class="not-found-content mb-1">{{'global_no-infor' | translate}}</p>
-                            <p *ngIf="row[col]">{{row[col]}}</p>
+                            <p *ngIf="row[col] && !row[col].type">{{row[col]}}</p>
+                            <ng-container *ngIf="row[col] && row[col].type === 'array'">
+                                <ng-container *ngFor="let item of row[col].data;"> 
+                                    <p >- {{item.name}}</p>
+                                </ng-container>
+                            </ng-container>
                         </td>
                     </tr>
                 </tbody>
             </table>
         </div>
-
     </perfect-scrollbar>
     <div *ngIf="dataTable.length" class="foot">
         <ngb-pagination [(page)]="page" (pageChange)="changePage()" [pageSize]="pageSize"

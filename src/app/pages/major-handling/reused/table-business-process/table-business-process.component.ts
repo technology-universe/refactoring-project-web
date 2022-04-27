@@ -197,7 +197,7 @@ export class TableBusinessProcessComponent implements OnInit {
 
   actionDoc(docId, item) {
     let docIds = [];
-    docIds.push(docId)
+    docIds.push(docId);
     let title = item?.name;
     this.ModalAssign.open(title, docIds, item);
   }
@@ -295,6 +295,7 @@ export class TableBusinessProcessComponent implements OnInit {
     else this.isShowButtonMulti = false
   }
   multiDoc(item) {
+    debugger
     let title = item.name;
     this.ModalAssign.open(title, this.selectDoc, item);
   }
