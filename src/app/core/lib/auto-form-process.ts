@@ -10,10 +10,16 @@ export class AutoFormProcess {
     data: any,
     isCreateForm: boolean,
     objFields: LayerFieldsModel[],
-    notShowingFields: string[]
+    notShowingFields: string[],
+    notShowingTextView: boolean = false
   ) {
     let returnData = {};
     for (let field of objFields) {
+      if (notShowingTextView) {
+        if (field.componentUI === "TextView") {
+          notShowingFields.push(field.code.toLowerCase());
+        }
+      }
       if (checkShowingField(field.code, notShowingFields)) {
         if (field.dataType === "string")
           returnData[field.code] = {
