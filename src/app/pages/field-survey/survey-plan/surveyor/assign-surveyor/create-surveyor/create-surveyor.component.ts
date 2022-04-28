@@ -22,9 +22,9 @@ import { Constant } from "@core/constant/AnyConstant";
 import { AuthService } from "@app/core/services/auth/auth.service";
 import { UsersModel } from "@app/pages/system-management/shared/models/user.model";
 import { PermissionService } from "@app/pages/system-management/shared/services/permission.service";
-import { UserService } from "@app/pages/user/shared/services/user.service";
 import { SurveyorService } from "../shared/services/surveyor.services";
 import { SurveyModel } from "@app/shared/models/survey.model";
+import { UserService } from "@app/pages/system-management/shared/services/user.service";
 
 @Component({
   selector: "create-surveyor",
@@ -48,7 +48,7 @@ export class CreateSurveyorComponent implements OnInit {
 
   allUsers: UsersModel[] = [];
   permUsers: UsersModel[] = [];
-  showingSurveyors: UsersModel[] = [];
+  showingUsers: UsersModel[] = [];
   selectionUsers: UsersModel[] = [];
 
   constructor(
@@ -56,7 +56,8 @@ export class CreateSurveyorComponent implements OnInit {
     private surveyorService: SurveyorService,
     public toast: ToastrService,
     public translate: TranslateService,
-    private modalService: NgbModal
+    private modalService: NgbModal,
+    private userService: UserService
   ) {
     if (!this.size) this.size = "md"; //size: sm, md, lg
   }
@@ -107,27 +108,42 @@ export class CreateSurveyorComponent implements OnInit {
   loadData(searchKey: string) {
     debugger
     // let surveyCode = this.surveyData.code;
-    let surveyCode = "";
-    this.getAllUser(searchKey, surveyCode);
+    this.getAllUser(searchKey);
     // this.getUserPermission(groupPermissionId);
   }
 
-  getAllUser(searchKey: string, surveyCode: string) {
-    this.surveyorService.getListAssigningSurveyor(surveyCode).subscribe((rs) => {
+  // getAllUser(searchKey: string, surveyCode: string) {
+  //   this.surveyorService.getListAssigningSurveyor(surveyCode).subscribe((rs) => {
+  //     let result = rs as ApiReturnModel;
+  //     if (result.code == 0) {
+  //       this.showingSurveyors = result.data;
+  //       // this.allUsers = [];
+  //       // for (let user of result.data) {
+  //       //   if (user.role.code != "ADMIN") this.allUsers.push(user);
+  //       // }
+  //       // this.getUserPermission(this.groupPermissionId);
+  //     } else {
+  //       if (!this.authService.checkInvalidResponse(result))
+  //         this.toast.error(result.message);
+  //     }
+  //   },
+  //   (error) => {
+  //     this.toast.error(error.message);
+  //   })
+  // }
+
+  getAllUser(searchKey: string){
+    this.userService.getListUsers(searchKey).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        this.showingSurveyors = result.data;
-        // this.allUsers = [];
-        // for (let user of result.data) {
-        //   if (user.role.code != "ADMIN") this.allUsers.push(user);
-        // }
-        // this.getUserPermission(this.groupPermissionId);
+        this.showingUsers = [];
+        for (let user of result.data) {
+          if (user.role.code != "ADMIN") this.showingUsers.push(user);
+        }
       } else {
-        if (!this.authService.checkInvalidResponse(result))
-          this.toast.error(result.message);
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
-    },
-    (error) => {
+    }, error => {
       this.toast.error(error.message);
     })
   }
