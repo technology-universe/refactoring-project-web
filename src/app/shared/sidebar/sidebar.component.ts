@@ -340,18 +340,18 @@ export class SidebarComponent implements OnInit {
             name: "Quản lý hồ sơ",
             routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/document-management`,
           },
-          // {
-          //   name: "Quản lý dữ liệu cấp phép",
-          //   routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/certificate`,
-          // },
+          {
+            name: "Quản lý dữ liệu cấp phép",
+            routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/certificate`,
+          },
           {
             name: "E-Form",
             routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/e-form`,
           },
-          // {
-          //   name: "Quản lý GCN",
-          //   routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/certificate-management`,
-          // }
+          {
+            name: "Quản lý GCN",
+            routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/certificate-management`,
+          }
         ],
       },
       {
