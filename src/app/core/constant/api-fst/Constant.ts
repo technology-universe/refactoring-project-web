@@ -4,7 +4,7 @@ export const FSTConstant = {
     LIST_PAGING_SURVEY: 'FSTSurvey/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_SURVEY: 'FSTSurvey/{id}',
     SURVEYOR_BY_ID: 'FSTSurveyor/{id}',
-    LAYER_LIST_GET_SURVEY: 'FSTSurvey?sortBy=name&sortOrder=asc&searchKey={searchKey}&objClassCode={layer_code}&statusCode={statusCode}&es=0',
+    LAYER_LIST_GET_SURVEY: 'FSTSurvey?sortBy=name&sortOrder=asc&searchKey={searchKey}&objClassCode={layer_code}&statusCodes={statusCodes}&es=0',
     LAYER_LIST_GET_SURVEYOR: 'FSTSurveyor?sortBy=name&sortOrder=asc&searchKey={searchKey}&surveyCode={surveyCode}&es=0',
     LAYER_LIST_GET_SURVEYPOINT: 'FSTPlace',
     LAYER_PAGE_LIST_GET_SURVEYPOINT: 'FSTPlace/listPaging',
