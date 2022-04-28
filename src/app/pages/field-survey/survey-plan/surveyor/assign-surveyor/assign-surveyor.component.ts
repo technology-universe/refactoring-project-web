@@ -26,7 +26,7 @@ import { SurveyModel } from "@app/shared/models/survey.model";
   styleUrls: ["./assign-surveyor.component.scss"],
 })
 export class AssignSurveyorComponent implements OnInit {
-  @Input() surveyData: SurveyModel;
+  @Input() surveyData: SurveyModel[] = [];
 
   //delete modal
   @ViewChild(ConfirmModalComponent) deleteModal;
@@ -76,10 +76,10 @@ export class AssignSurveyorComponent implements OnInit {
   //   this.selectedUser = [];
   // }
 
-  // onDeleteGroupPermission() {
-  //   this.selectedGroupPermission = null;
-  //   this.groupPermissionId = "";
-  // }
+  onDeleteGroupPermission() {
+    this.selectedGroupPermission = null;
+    this.groupPermissionId = "";
+  }
 
   loadData(GP_id: string, searchKey: string) {
     // this.permService.UP_getListByGroupPermission(GP_id, searchKey).subscribe(rs => {

@@ -49,6 +49,7 @@ export class CreateSurveyorComponent implements OnInit {
   allUsers: UsersModel[] = [];
   permUsers: UsersModel[] = [];
   showingUsers: UsersModel[] = [];
+  selectionSurveyors: SurveyModel[] = []; // let surveyId = this.surveyData.id;
   selectionUsers: UsersModel[] = [];
 
   constructor(
@@ -66,6 +67,7 @@ export class CreateSurveyorComponent implements OnInit {
 
   clickLink() {
     let data = {
+      selectionSurveyors: this.selectionSurveyors,
       selectionUsers: this.selectionUsers,
     };
     this.onClick.emit(data);
@@ -134,6 +136,7 @@ export class CreateSurveyorComponent implements OnInit {
 
   getAllUser(searchKey: string){
     this.userService.getListUsers(searchKey).subscribe(rs => {
+      debugger
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.showingUsers = [];
