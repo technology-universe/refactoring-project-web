@@ -154,12 +154,12 @@ export class LayerListService {
 
   //#region survey layer
   getListSurvey(layerCode: string) {
-    let statusCode = "1";
+    let statusCodes = "1,2";
     let searchKey = ""
     const url = this.surveyApiUrl.concat(FSTConstant.LAYER_LIST_GET_SURVEY)
       .replace("{searchKey}", searchKey)
       .replace("{layer_code}", layerCode)
-      .replace("{statusCode}", statusCode)
+      .replace("{statusCodes}", statusCodes)
     return this.http.get(url);
   }
 
