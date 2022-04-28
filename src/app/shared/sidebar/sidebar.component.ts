@@ -336,14 +336,14 @@ export class SidebarComponent implements OnInit {
             name: "Tiêu chí thẩm định",
             routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/criteria-management`,
           },
-          // {
-          //   name: "Quản lý hồ sơ",
-          //   routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/document-management`,
-          // },
           {
-            name: "Quản lý dữ liệu cấp phép",
-            routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/certificate`,
+            name: "Quản lý hồ sơ",
+            routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/document-management`,
           },
+          // {
+          //   name: "Quản lý dữ liệu cấp phép",
+          //   routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/certificate`,
+          // },
           {
             name: "E-Form",
             routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/e-form`,
@@ -390,14 +390,6 @@ export class SidebarComponent implements OnInit {
         isExpand: false,
         isAdmin: false,
         child: [],
-        // },
-        // {
-        //   name: "Báo cáo doanh nghiệp",
-        //   routerLink: `/${SystemRoutingEnum.BUSINESS_REPORT}`,
-        //   icon: "mdi mdi-table-edit",
-        //   isExpand: false,
-        //   isAdmin: false,
-        //   child: []
       },
       {
         name: "Khảo sát thực địa",
