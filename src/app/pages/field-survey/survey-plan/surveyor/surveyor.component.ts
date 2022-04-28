@@ -50,7 +50,7 @@ export class SurveyorComponent implements OnInit {
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.showingData = result.data as SurveyModel[];;
+          this.showingData = result.data as SurveyModel[];
           this.loadObjFields();
         } else {
           if (!this.authService.checkInvalidResponse(result))
