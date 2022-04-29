@@ -13,6 +13,7 @@ import { MapComponent } from "./place/map/map.component";
 import { PopupComponent } from "./place/map/popup/popup.component";
 import { SelectionWidgetComponent } from "./place/map/selection-widget/selection-widget.component";
 import { PermissionModule } from "@app/pages/system-management/permission/permission.module";
+import { AssignSurveyorModule } from "./surveyor/assign-surveyor/assign-surveyor.module";
 
 @NgModule({
   declarations: [
@@ -28,6 +29,7 @@ import { PermissionModule } from "@app/pages/system-management/permission/permis
   imports: [
     CommonModule,
     SurveyPlanRoutingModule,
+    AssignSurveyorModule,
     PermissionModule,
     SharedModule,
     ReusedModule,

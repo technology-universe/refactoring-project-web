@@ -60,9 +60,4 @@ export class SurveyPlanService {
       .replace("{id}", id);
     return this.http.delete(url);
   }
-
-  getSurveyorById(id: string) {
-    const url = this.fstApiUrl.concat(FSTConstant.SURVEYOR_BY_ID).replace("{id}", id);
-    return this.http.get(url);
-  }
 }
