@@ -1,9 +1,4 @@
 import { Component, Input, OnInit, ViewChild } from "@angular/core";
-// import { PermissionService } from '../../shared/services/permission.service';
-// import { _PermissionModel, UserPermissionModel } from '../../shared/models/permission.model';
-// import { UserService } from '../../shared/services/user.service';
-// import { UsersModel } from '../../shared/models/user.model';
-// import { CreateUserPermissionComponent } from '../create-user-permission/create-user-permission.component';
 import { ApiReturnModel } from "@shared/models/global.model";
 import { BasicService } from "@core/services/basic/basic.service";
 import { ConfirmModalComponent } from "@reused/confirm-modal/confirm-modal.component";
@@ -15,10 +10,10 @@ import { AuthService } from "@app/core/services/auth/auth.service";
 import { GroupPermissionModel } from "@app/shared/models/user-permission.model";
 import { UserPermissionModel } from "@app/pages/system-management/shared/models/permission.model";
 import { UsersModel } from "@app/pages/system-management/shared/models/user.model";
-import { PermissionService } from "@app/pages/system-management/shared/services/permission.service";
 import { UserService } from "@app/pages/user/shared/services/user.service";
 import { CreateSurveyorComponent } from "./create-surveyor/create-surveyor.component";
 import { SurveyModel } from "@app/shared/models/survey.model";
+import { SurveyorService } from "@app/pages/field-survey/shared/services/surveyor.services";
 
 @Component({
   selector: "assign-surveyor",
@@ -33,6 +28,7 @@ export class AssignSurveyorComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
+  dataId: string;
 
   sort: string = "desc";
   sortBy: string = "createdAt";
@@ -43,7 +39,7 @@ export class AssignSurveyorComponent implements OnInit {
   searchKey: string = "";
 
   //group permission
-  groupPermissionId: string;
+  surveyCode: string;
   selectedGroupPermission: GroupPermissionModel;
 
   //User permission
@@ -57,41 +53,48 @@ export class AssignSurveyorComponent implements OnInit {
 
   constructor(
     public authService: AuthService,
-    private permService: PermissionService,
     public userService: UserService,
+    public surveyorService: SurveyorService,
     private routerService: Router,
     public activatedRoute: ActivatedRoute,
     public toast: ToastrService,
     public translate: TranslateService,
     public basicService: BasicService
-  ) {}
+  ) {
+    this.activatedRoute.params.subscribe((params) => {
+      this.dataId = params.id;
+    });
+  }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    console.log(this.surveyData);
+  }
 
   // onSelectedGroupPermission(groupPermission: GroupPermissionModel) {
   //   this.selectedGroupPermission = groupPermission;
-  //   this.groupPermissionId = this.selectedGroupPermission.id;
-  //   this.loadData(this.groupPermissionId, this.searchKey);
+  //   this.surveyCode = this.selectedGroupPermission.id;
+  //   this.loadData(this.surveyCode, this.searchKey);
   //   this.isCheckAll = false;
   //   this.selectedUser = [];
   // }
 
   onDeleteGroupPermission() {
     this.selectedGroupPermission = null;
-    this.groupPermissionId = "";
+    this.surveyCode = "";
   }
 
-  loadData(GP_id: string, searchKey: string) {
-    // this.permService.UP_getListByGroupPermission(GP_id, searchKey).subscribe(rs => {
-    //   let result = rs as ApiReturnModel;
-    //   if (result.code == 0) {
-    //     this.showingData = result.data  as UserPermissionModel[];
-    //   } else {
-    //     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-    //   }
-    // }, error => {
-    //   this.toast.error(error.message);
-    // })
+  loadData(surveyCode: string) {
+    this.surveyorService.getListAssigningSurveyor(surveyCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      debugger
+      if (result.code == 0) {
+        this.showingData = result.data  as UserPermissionModel[];
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   checkBox(data: UserPermissionModel) {
@@ -127,42 +130,34 @@ export class AssignSurveyorComponent implements OnInit {
   onSearch($event) {
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData(this.groupPermissionId, this.searchKey);
+    this.loadData(this.surveyCode);
   }
 
   openCreateModal() {
-    this.actionModal.open(this.groupPermissionId);
+    this.actionModal.open(this.surveyCode);
   }
 
   submitAction($event) {
-    if ($event.groupPermissionId === this.selectedGroupPermission.id) {
-      this.actionModal.close();
-      for (let user of $event.selectionUsers) {
-        let data = {
-          permissionGroup: this.selectedGroupPermission,
-          user: user,
-        };
-        this.permService.UP_create(data).subscribe(
-          (rs) => {
-            let result = rs as ApiReturnModel;
-            if (result.code == 0) {
-              this.toast.success(
-                this.translate.instant("permission-user_perm_create_success")
-              );
-              this.loadData(this.groupPermissionId, this.searchKey);
-            } else {
-              if (!this.authService.checkInvalidResponse(result))
-                this.toast.error(result.message);
-            }
-          },
-          (error) => {
-            this.toast.error(error.message);
+    this.actionModal.close();
+    for (let itemUser of $event.selectionUsers) {
+      let data = {
+        survey: { id: $event.selectionSurveyors.id },
+        user: { id: itemUser.id },
+      };
+      this.surveyorService.createSurveyor(this.dataId, data).subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.toast.success(this.translate.instant("surveyor_create_success"));
+            this.loadData(this.surveyCode);
+          } else {
+            if (!this.authService.checkInvalidResponse(result))
+              this.toast.error(result.message);
           }
-        );
-      }
-    } else {
-      this.toast.error(
-        this.translate.instant("permission-user_perm_create_fail")
+        },
+        (error) => {
+          this.toast.error(error.message);
+        }
       );
     }
   }
@@ -197,29 +192,29 @@ export class AssignSurveyorComponent implements OnInit {
 
   onDelete($event) {
     for (let userId of $event) {
-      this.permService
-        .UP_deleteUserFromGroupPermission(
-          this.selectedGroupPermission.id,
-          userId
-        )
-        .subscribe(
-          (rs) => {
-            let result = rs as ApiReturnModel;
-            if (result.code == 0) {
-              this.toast.success(
-                this.translate.instant("permission-user_perm_delete_success")
-              );
-              this.loadData(this.groupPermissionId, this.searchKey);
-              this.selectedUser = [];
-            } else {
-              if (!this.authService.checkInvalidResponse(result))
-                this.toast.error(result.message);
-            }
-          },
-          (error) => {
-            this.toast.error(error.message);
-          }
-        );
+      // this.permService
+      //   .UP_deleteUserFromGroupPermission(
+      //     this.selectedGroupPermission.id,
+      //     userId
+      //   )
+      //   .subscribe(
+      //     (rs) => {
+      //       let result = rs as ApiReturnModel;
+      //       if (result.code == 0) {
+      //         this.toast.success(
+      //           this.translate.instant("permission-user_perm_delete_success")
+      //         );
+      //         this.loadData(this.surveyCode, this.searchKey);
+      //         this.selectedUser = [];
+      //       } else {
+      //         if (!this.authService.checkInvalidResponse(result))
+      //           this.toast.error(result.message);
+      //       }
+      //     },
+      //     (error) => {
+      //       this.toast.error(error.message);
+      //     }
+      //   );
     }
   }
 }
