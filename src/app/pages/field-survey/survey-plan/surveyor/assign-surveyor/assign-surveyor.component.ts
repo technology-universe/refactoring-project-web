@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild } from "@angular/core";
+import { Component, OnInit, ViewChild } from "@angular/core";
 import { ApiReturnModel } from "@shared/models/global.model";
 import { BasicService } from "@core/services/basic/basic.service";
 import { ConfirmModalComponent } from "@reused/confirm-modal/confirm-modal.component";
@@ -8,12 +8,13 @@ import { TranslateService } from "@ngx-translate/core";
 import { Basic } from "@core/lib/basic";
 import { AuthService } from "@app/core/services/auth/auth.service";
 import { GroupPermissionModel } from "@app/shared/models/user-permission.model";
-import { UserPermissionModel } from "@app/pages/system-management/shared/models/permission.model";
 import { UsersModel } from "@app/pages/system-management/shared/models/user.model";
 import { UserService } from "@app/pages/user/shared/services/user.service";
 import { CreateSurveyorComponent } from "./create-surveyor/create-surveyor.component";
-import { SurveyModel } from "@app/shared/models/survey.model";
+import { SurveyModel, SurveyorModel } from "@app/shared/models/survey.model";
 import { SurveyorService } from "@app/pages/field-survey/shared/services/surveyor.services";
+import { SurveyPlanService } from "@app/pages/field-survey/shared/services/survey-plan.service";
+import { PerfectScrollbarConfigInterface } from "ngx-perfect-scrollbar";
 
 @Component({
   selector: "assign-surveyor",
@@ -21,14 +22,14 @@ import { SurveyorService } from "@app/pages/field-survey/shared/services/surveyo
   styleUrls: ["./assign-surveyor.component.scss"],
 })
 export class AssignSurveyorComponent implements OnInit {
-  @Input() surveyData: SurveyModel[] = [];
+  surveyData: SurveyModel;
 
   //delete modal
   @ViewChild(ConfirmModalComponent) deleteModal;
   title: string;
   subTitle: string;
   modalType: string;
-  dataId: string;
+  surveyId: string;
 
   sort: string = "desc";
   sortBy: string = "createdAt";
@@ -37,13 +38,15 @@ export class AssignSurveyorComponent implements OnInit {
 
   //search
   searchKey: string = "";
-
+  // scrollbarBody: PerfectScrollbarConfigInterface = {};
+  // scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+  
   //group permission
   surveyCode: string;
   selectedGroupPermission: GroupPermissionModel;
 
   //User permission
-  showingData: UserPermissionModel[] = [];
+  showingData: SurveyorModel[] = [];
   usersData: UsersModel[];
   @ViewChild(CreateSurveyorComponent) actionModal;
 
@@ -59,36 +62,39 @@ export class AssignSurveyorComponent implements OnInit {
     public activatedRoute: ActivatedRoute,
     public toast: ToastrService,
     public translate: TranslateService,
-    public basicService: BasicService
+    public basicService: BasicService,
+    public surveyPlanService: SurveyPlanService
   ) {
     this.activatedRoute.params.subscribe((params) => {
-      this.dataId = params.id;
+      this.surveyId = params.id;
     });
   }
 
   ngOnInit(): void {
-    console.log(this.surveyData);
+    this.surveyPlanService.readSurvey(this.surveyId).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.surveyData = result.data as SurveyModel;
+          this.surveyCode = this.surveyData.code;
+          this.loadData(this.surveyCode, this.searchKey);
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
   }
 
-  // onSelectedGroupPermission(groupPermission: GroupPermissionModel) {
-  //   this.selectedGroupPermission = groupPermission;
-  //   this.surveyCode = this.selectedGroupPermission.id;
-  //   this.loadData(this.surveyCode, this.searchKey);
-  //   this.isCheckAll = false;
-  //   this.selectedUser = [];
-  // }
-
-  onDeleteGroupPermission() {
-    this.selectedGroupPermission = null;
-    this.surveyCode = "";
-  }
-
-  loadData(surveyCode: string) {
-    this.surveyorService.getListAssigningSurveyor(surveyCode).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      debugger
+  loadData(surveyCode: string, searchKey: string) {
+    this.surveyorService.getListAssigningSurveyor(surveyCode, searchKey).subscribe(rs => {
+      let result = rs as ApiReturnModel;      
       if (result.code == 0) {
-        this.showingData = result.data  as UserPermissionModel[];
+        this.showingData = result.data as SurveyorModel[];
+        this.isCheckAll = false;
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -97,20 +103,17 @@ export class AssignSurveyorComponent implements OnInit {
     })
   }
 
-  checkBox(data: UserPermissionModel) {
+  checkBox(surveyorData: SurveyorModel) {
     if (this.isCheckAll) return this.isCheckAll;
     else {
-      return Basic.isArrayIncludesObject(this.selectedUser, data.user);
+      let isChecked = Basic.isArrayIncludesObject(this.selectedUser, surveyorData.id);
+      console.log(isChecked);
+      return isChecked;
     }
   }
 
-  onCheck(data: UserPermissionModel, $event: boolean) {
-    if ($event) {
-      this.selectedUser = Basic.pushData(this.selectedUser, data.user.id);
-    } else {
-      this.selectedUser = Basic.removeData(this.selectedUser, data.user.id);
-    }
-
+  onCheck(surveyorData: SurveyModel, $event: boolean) {
+    this.selectedUser.push(surveyorData.id)
     if (this.selectedUser.length === this.showingData.length)
       this.isCheckAll = true;
     else this.isCheckAll = false;
@@ -119,8 +122,8 @@ export class AssignSurveyorComponent implements OnInit {
   onCheckAll() {
     if (this.isCheckAll) {
       this.selectedUser = [];
-      for (let user of this.showingData) {
-        this.selectedUser.push(user.user.id);
+      for (let surveyor of this.showingData) {
+        this.selectedUser.push(surveyor.id);
       }
     } else {
       this.selectedUser = [];
@@ -130,7 +133,7 @@ export class AssignSurveyorComponent implements OnInit {
   onSearch($event) {
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData(this.surveyCode);
+    this.loadData(this.surveyCode, this.searchKey);
   }
 
   openCreateModal() {
@@ -141,15 +144,15 @@ export class AssignSurveyorComponent implements OnInit {
     this.actionModal.close();
     for (let itemUser of $event.selectionUsers) {
       let data = {
-        survey: { id: $event.selectionSurveyors.id },
+        survey: { id: this.surveyData.id, code: this.surveyData.code },
         user: { id: itemUser.id },
       };
-      this.surveyorService.createSurveyor(this.dataId, data).subscribe(
+      this.surveyorService.createSurveyor(data).subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
-            this.toast.success(this.translate.instant("surveyor_create_success"));
-            this.loadData(this.surveyCode);
+            this.toast.success(this.translate.instant("surveyor-user_create_success"));
+            this.loadData(this.surveyData.code, this.searchKey);
           } else {
             if (!this.authService.checkInvalidResponse(result))
               this.toast.error(result.message);
@@ -166,15 +169,15 @@ export class AssignSurveyorComponent implements OnInit {
     this.modalType = "delete";
     let data;
     if (type === "user") {
-      this.title = "permission-user_perm_delete_title";
-      this.subTitle = "permission-user_perm_delete_subtitle";
+      this.title = "surveyor-user_delete_subtitle";
+      this.subTitle = "surveyor-user_delete_subtitle";
       data = {
         type: type,
         id: [id],
       };
     } else if (type === "multi-users") {
-      this.title = "permission-user_perm_delete_title";
-      this.subTitle = "permission-user_perm_delete_subtitle";
+      this.title = "surveyor-user_delete_subtitle";
+      this.subTitle = "surveyor-user_delete_subtitle";
       data = {
         type: type,
         id: this.selectedUser,
@@ -190,31 +193,26 @@ export class AssignSurveyorComponent implements OnInit {
     }
   }
 
-  onDelete($event) {
-    for (let userId of $event) {
-      // this.permService
-      //   .UP_deleteUserFromGroupPermission(
-      //     this.selectedGroupPermission.id,
-      //     userId
-      //   )
-      //   .subscribe(
-      //     (rs) => {
-      //       let result = rs as ApiReturnModel;
-      //       if (result.code == 0) {
-      //         this.toast.success(
-      //           this.translate.instant("permission-user_perm_delete_success")
-      //         );
-      //         this.loadData(this.surveyCode, this.searchKey);
-      //         this.selectedUser = [];
-      //       } else {
-      //         if (!this.authService.checkInvalidResponse(result))
-      //           this.toast.error(result.message);
-      //       }
-      //     },
-      //     (error) => {
-      //       this.toast.error(error.message);
-      //     }
-      //   );
+  onDelete(surveyorIdList) {
+    for (let surveyorId of surveyorIdList) {
+      this.surveyorService.deleteSurveyor(surveyorId).subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.toast.success(
+              this.translate.instant("surveyor-user_delete_success")
+            );
+            this.loadData(this.surveyCode, this.searchKey);
+            this.selectedUser = [];
+          } else {
+            if (!this.authService.checkInvalidResponse(result))
+              this.toast.error(result.message);
+          }
+        },
+        (error) => {
+          this.toast.error(error.message);
+        }
+      );
     }
   }
 }

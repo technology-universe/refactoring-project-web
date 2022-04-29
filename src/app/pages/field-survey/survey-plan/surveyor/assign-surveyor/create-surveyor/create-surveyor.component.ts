@@ -18,10 +18,10 @@ import { Basic } from '@core/lib/basic';
 import { Constant } from '@core/constant/AnyConstant';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { UsersModel } from '@app/pages/system-management/shared/models/user.model';
-import { PermissionService } from '@app/pages/system-management/shared/services/permission.service';
 import { SurveyorService } from '../../../../shared/services/surveyor.services';
-import { SurveyModel } from '@app/shared/models/survey.model';
+import { SurveyorModel } from '@app/shared/models/survey.model';
 import { UserService } from '@app/pages/system-management/shared/services/user.service';
+import { ppid } from 'process';
 
 @Component({
   selector: 'create-surveyor',
@@ -33,7 +33,7 @@ export class CreateSurveyorComponent implements OnInit {
 
   @Output() onClick = new EventEmitter<object>();
   @Input() size: string;
-  @Input() surveyData: SurveyModel[] = [];
+  @Input() surveyData: SurveyorModel[];
 
   @ViewChild('userPermissionModal') modal: any;
   closeResult: string;
@@ -43,7 +43,6 @@ export class CreateSurveyorComponent implements OnInit {
   pageSize = 5;
   searchKey = '';
 
-  allUsers: UsersModel[] = [];
   showingUsers: UsersModel[] = [];
   selectionUsers: UsersModel[] = [];
 
@@ -58,7 +57,7 @@ export class CreateSurveyorComponent implements OnInit {
     if (!this.size) { this.size = 'md'; } // size: sm, md, lg
   }
 
-  ngOnInit(): void {}
+  ngOnInit(): void { }
 
   clickLink() {
     const data = {
@@ -69,6 +68,7 @@ export class CreateSurveyorComponent implements OnInit {
   }
 
   open() {
+    console.log(this.surveyData);
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,
@@ -136,9 +136,15 @@ export class CreateSurveyorComponent implements OnInit {
     this.loadData(this.searchKey);
   }
 
+  disableCheckbox(user: UsersModel) {
+    let element = this.surveyData.find((el) => el.user.id === user.id);
+    if (element) return true;
+    else return false;
+  }
+
   checkBox(user: UsersModel) {
-    return this.selectionUsers.some(function(el) {
-      return el.id === user.id;
+    return this.surveyData.some(function(el) {
+      return el.user.id === user.id;
     });
   }
 

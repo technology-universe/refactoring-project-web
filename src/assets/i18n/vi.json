@@ -587,7 +587,13 @@
 
     "survey-plan-detail_title": "Kế hoạch khảo sát" ,
     "surveyor-detail_title": "Danh sách đối tượng khảo sát",
-    "surveyor_create_title": "Thêm người khảo sát",
+    "surveyor-create_title": "Thêm người khảo sát",
+    "surveyor-user_delete_title": "Chắc chắn xóa người khảo sát?",
+    "surveyor-user_delete_subtitle": "Sau khi xóa thành công, người khảo sát sẽ xóa khỏi danh sách đối tượng khảo sát.",
+    "surveyor-user_notify_user_1": "Click vào nút",
+    "surveyor-user_notify_user_2": "để thêm người người khảo sát vào danh sách.",
+    "surveyor-user_delete_success": "Xóa người khảo sát khỏi nhóm quyền thành công",
+    "surveyor-user_create_success": "Thêm người khảo sát thành công",
 
     "process-management-title": "Quản lý quy trình",
     "process-management-name": "Tên quy trình",

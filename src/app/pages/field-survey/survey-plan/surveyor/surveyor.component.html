@@ -19,18 +19,28 @@
         <div class="card-body">
             <div class="row">
                 <div class="col-8 pl-2 pr-2">
-                    <div class="group-infor">
+                    <div class="group-infor h-100">
                         <label class="group-label">{{"survey-plan-detail_title" | translate}}</label>
                         <div class="group-content">
                             <view-detail [objFields]="objFields" [notShowFields]="notShowingFields" [data]="showingData"></view-detail>
+                            <!-- <div *ngIf="surveyorData.length > 0" class="row">
+                                <div class="col-3">
+                                    <label class="title">{{"label-surveyor_title" | translate}}:</label>
+                                </div>
+                                <div class="col-9 pl-3">
+                                    <span *ngFor="let surveyor of surveyorData" class="badge rounded-pill bg-secondary mr-1">
+                                        {{surveyor.user.firstName}} {{surveyor.user.lastName}}
+                                    </span>
+                                </div>
+                            </div> -->
                         </div>
                     </div>
                 </div>
                 <div class="col-4 pl-2 pr-2">
-                    <div class="group-infor">
+                    <div class="group-infor h-100">
                         <label class="group-label">{{"label-surveyor_title" | translate}}</label>
                         <div class="group-content">
-                            <assign-surveyor [surveyData]="showingData" class="w-100"></assign-surveyor>
+                            <assign-surveyor class="w-100"></assign-surveyor>
                         </div>
                     </div>
                 </div>

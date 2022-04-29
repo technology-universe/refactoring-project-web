@@ -12,16 +12,15 @@ export class SurveyorService {
 
   constructor(private http: HttpClient) { }
 
-  getListAssigningSurveyor(surveyCode: string) {
-    let searchKey = ""
+  getListAssigningSurveyor(surveyCode: string, searchKey: string) {
     const url = this.fstApiUrl.concat(FSTConstant.LAYER_LIST_GET_SURVEYOR)
       .replace("{searchKey}", searchKey)
       .replace("{surveyCode}", surveyCode);
     return this.http.get(url);
   }
 
-  createSurveyor(id: string, data: any) {
-    const url = this.fstApiUrl.concat(FSTConstant.CRUD_SURVEYOR).replace("{id}", id);
+  createSurveyor(data: any) {
+    const url = this.fstApiUrl.concat(FSTConstant.CREATE_SURVEYOR);
     return this.http.post(url, data);
   }
 

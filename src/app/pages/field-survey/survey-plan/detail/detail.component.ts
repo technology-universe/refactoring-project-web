@@ -9,7 +9,8 @@ import { MainService } from "@core/services/main/main.service";
 import { ObjectFieldModel, BaseEntModel } from "@app/shared/models/main.model";
 import { SurveyPlanService } from "../../shared/services/survey-plan.service";
 import { LayerListService } from "@app/core/services/layerlist/layerlist.service";
-import { SurveyModel } from "@app/shared/models/survey.model";
+import { SurveyModel, SurveyorModel } from "@app/shared/models/survey.model";
+import { SurveyorService } from "../../shared/services/surveyor.services";
 
 
 @Component({
@@ -23,6 +24,7 @@ export class DetailComponent implements OnInit {
   objFields: ObjectFieldModel[] = [];
   dataId: string = "";
   showingData: SurveyModel[] = [];
+  surveyorData: SurveyorModel[] = []; 
   notShowingFields: string[] = ["Id", "CreatedAt", "UpdatedAt", "Notify"];
   targets: BaseEntModel[] = [];
   finishTargets: string[] = [];
@@ -42,7 +44,8 @@ export class DetailComponent implements OnInit {
     public basicService: BasicService,
     public translate: TranslateService,
     private layerListService: LayerListService,
-    private surveyPlanService: SurveyPlanService
+    private surveyPlanService: SurveyPlanService,
+    private surveyorService: SurveyorService
   ) {
     this.activatedRoute.params.subscribe((params) => {
       this.dataId = params.id;
@@ -62,6 +65,7 @@ export class DetailComponent implements OnInit {
           let surveyCode = result.data.code;
           this.loadPointPlace(surveyCode);
           this.loadObjFields();
+          this.loadsurveyorData(surveyCode);
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -71,6 +75,19 @@ export class DetailComponent implements OnInit {
         this.toast.error(error.message);
       }
     );
+  }
+
+  loadsurveyorData(surveyCode) {
+    this.surveyorService.getListAssigningSurveyor(surveyCode, "").subscribe(rs => {
+      let result = rs as ApiReturnModel;      
+      if (result.code == 0) {
+        this.surveyorData = result.data as SurveyorModel[];
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   loadPointPlace(surveyCode: string) {
