@@ -45,4 +45,3 @@ Thumbs.db
 
 #Environment
 src/environments/environment.dev.ts
-src/environments/environment.prod.ts
