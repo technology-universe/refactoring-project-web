@@ -1,52 +1,123 @@
-def version = env.TAG_NAME
-def agentLabel = "js"
+def remoteUrl = env.remoteRepo
+def gitCredentials = "SCM"
+def service = "doit"
+def project = "vnptit.kv2.doit.web_v2"
+def agentLabel = "gp2"
 
 pipeline {
     agent { label agentLabel }
     options { disableConcurrentBuilds() }
     environment {
-        project = "vnptit.kv2.doit.web"
+        SERVICE_NAME = "${service}"
+        PROJECT_NAME = "${project}"
+        NEXUS_PUBLIC_URL = "https://nexus.vdc2.com.vn/repository/it2-projects"
+        NEXUS_PUBLIC_DIR = "csdl-bdg"
     }
     stages {
-        stage('SonarQube Analysis') {
+        stage('Prepare') {
             steps {
-                script{
-                    if (env.BRANCH_NAME == 'master' || env.TAG_NAME != null){
-                        echo '##### Start SonarQube Scan'
-                        withSonarQubeEnv('SonarQube_master') {
-                        sh '''
-                            /opt/sonar-scanner/bin/sonar-scanner -Dsonar.projectKey=${project} -Dsonar.projectVersion="${BRANCH_NAME}" \
-                                -Dsonar.sources="./" -Dsonar.language=js -Dsonar.exclusions="**/node_modules/**, src/assets/**, dist/**"
-                        '''
-                        }
+                script {
+                    echo 'Prepare from source: ' + env.WORKSPACE
+                    if (env.BRANCH_NAME == 'master') {
+                        env.VERSION="latest"
+                    } else if (env.BRANCH_NAME == 'release') {
+                        env.VERSION="stable"
+                    } else if (env.TAG_NAME != null) {
+                        env.VERSION=env.TAG_NAME
                     } else {
-                        echo '##### Skip SonarQube Scan'
+                        env.VERSION=env.BRANCH_NAME
                     }
+                    echo 'Prepare version: ' + env.VERSION
+                    // Copy config file
+                    echo "No config to copy!"
                 }
             }
         }
-        stage('Build') {
+        stage('SonarQube Analysic') {
             steps {
-                script {
-                    sh '''
-                        docker run --rm -v ${WORKSPACE}:/app node:12-alpine /bin/sh -c "cd /app;npm install;npm run build --configuration=production --optimization --aot=true  --build-optimizer --output-hashing=all"
+                script{
+                    sh '''#! /bin/bash
+                        ${SONAR_BIN} -Dsonar.projectKey=${PROJECT_NAME} -Dsonar.projectVersion=${BRANCH_NAME} -Dsonar.host.url=${SONAR_HOST_URL} -Dsonar.login=${SONAR_TOKEN} \
+                            -Dsonar.sources="./" -Dsonar.language=js -Dsonar.exclusions="**/node_modules/**, src/assets/**, dist/**"
                     '''
                 }
             }
         }
-        stage('Upload') {
+        stage('Build Binary') {
             steps {
-                script {
-                    echo 'Upload source code to Nexus Repository Manager ' + project
+                script{
+                    sh '''#! /bin/bash
+                        echo "Build binary release"
+                        docker run --rm -v ${WORKSPACE}:/app node:12-alpine /bin/sh -c "cd /app;npm install;npm run build --prod --aot=true --output-hashing=all --source-map=false"
+                    '''
+                }
+            }
+        }
+        stage('Nexus') {
+            steps {
+                script{
+                    echo 'Upload binary to Nexus Repository Manager ' + project
                     sh '''#!/bin/bash
                         cp web.config ./dist/
                         cd dist
-                        tar -zcf "/tmp/${project}-$BRANCH_NAME.tar.gz" .
-                        curl -u "$nexus_auth" --upload-file "/tmp/${project}-$BRANCH_NAME.tar.gz" "https://nexus.vdc2.com.vn/repository/it2-projects/csdl-bdg/${project}-$BRANCH_NAME.tar.gz"
-                        rm -f "/tmp/${project}-$BRANCH_NAME.tar.gz"
-                        echo "Download link: https://nexus.vdc2.com.vn/repository/it2-projects/csdl-bdg/${project}-$BRANCH_NAME.tar.gz"
+                        tar -zcf "/tmp/$PROJECT_NAME-$BRANCH_NAME.tar.gz" .
+                        curl -u "$NEXUS_AUTHEN" --upload-file "/tmp/$PROJECT_NAME-$BRANCH_NAME.tar.gz" "$NEXUS_URL/$SERVICE_NAME/$PROJECT_NAME-$BRANCH_NAME.tar.gz"
+                        echo "Download link: $NEXUS_URL/$SERVICE_NAME/$PROJECT_NAME-$BRANCH_NAME.tar.gz"
                     '''
+                    withCredentials([string(credentialsId: 'NEXUS_PUBLIC_AUTHEN', variable: 'NEXUS_PUBLIC_AUTHEN')]) {
+                        sh '''
+                            if [ ! -z  $NEXUS_PUBLIC_URL ]; then
+                                curl -k -u "$NEXUS_PUBLIC_AUTHEN" --upload-file "/tmp/$PROJECT_NAME-$BRANCH_NAME.tar.gz" "$NEXUS_PUBLIC_URL/$NEXUS_PUBLIC_DIR/$PROJECT_NAME-$BRANCH_NAME.tar.gz"
+                                link="$NEXUS_PUBLIC_URL/$NEXUS_PUBLIC_DIR/$PROJECT_NAME-$BRANCH_NAME.tar.gz"
+                                echo "Download link: $link"
+                            fi
+                        '''
+                    }
+                    sh 'rm -f "/tmp/$PROJECT_NAME-$BRANCH_NAME.tar.gz"'
                 }
+            }
+        }
+        stage('Re-Deploy') {
+            steps {
+                script {
+                    echo "Skip deploy!"
+                }
+            }
+        }
+        stage('Test') {
+            steps {
+                echo "Skip test stage!"
+            }
+        }
+        stage('Push Message') {
+            steps {
+                echo "Notify to telegram:"
+            }
+        }
+    }
+    post {
+        success {            
+            withCredentials([string(credentialsId: 'TOKEN', variable: 'TOKEN_TELEGRAM'), string(credentialsId: 'CHAT_ID', variable: 'CHAT_ID_TELEGRAM'), usernamePassword(credentialsId: 'jenkinslog', passwordVariable: 'PASSWORD_JENKINS', usernameVariable: 'USER_JENKINS')]) {
+                sh ("""
+                    curl -s -X POST "https://api.telegram.org/bot${TOKEN_TELEGRAM}/sendMessage?chat_id=${CHAT_ID_TELEGRAM}&text=${env.JOB_NAME}: POC Branch: ${env.GIT_BRANCH} Build : $BUILD_URL Published = OK"
+                """)
+            }
+        }
+        aborted {     
+            withCredentials([string(credentialsId: 'TOKEN', variable: 'TOKEN_TELEGRAM'), string(credentialsId: 'CHAT_ID', variable: 'CHAT_ID_TELEGRAM'), usernamePassword(credentialsId: 'jenkinslog', passwordVariable: 'PASSWORD_JENKINS', usernameVariable: 'USER_JENKINS')]) {
+                sh ("""
+                    curl -s -X POST "https://api.telegram.org/bot${TOKEN_TELEGRAM}/sendMessage?chat_id=${CHAT_ID_TELEGRAM}&text=${env.JOB_NAME}: POC Branch: ${env.GIT_BRANCH} Build : $BUILD_URL Published = Aborted"
+                """)
+            }
+        }
+        failure {  
+            withCredentials([string(credentialsId: 'TOKEN', variable: 'TOKEN_TELEGRAM'), string(credentialsId: 'CHAT_ID', variable: 'CHAT_ID_TELEGRAM'), usernamePassword(credentialsId: 'jenkinslog', passwordVariable: 'PASSWORD_JENKINS', usernameVariable: 'USER_JENKINS')]) {
+                sh ("""
+                    curl -s -S  -u $USER_JENKINS:$PASSWORD_JENKINS ${env.BUILD_URL}/logText/progressiveText?start=0 -o tmp.txt
+                    cat tmp.txt | grep ERROR > ${PROJECT_NAME}_${env.BRANCH_NAME}.txt
+                    curl -s -X POST "https://api.telegram.org/bot${TOKEN_TELEGRAM}/sendMessage?chat_id=${CHAT_ID_TELEGRAM}&text=${env.JOB_NAME}: POC Branch: ${env.GIT_BRANCH} Build : $BUILD_URL Published = Failure"
+                    curl -F document=@${PROJECT_NAME}_${env.BRANCH_NAME}.txt https://api.telegram.org/bot${TOKEN_TELEGRAM}/sendDocument?chat_id=${CHAT_ID_TELEGRAM}
+                """)
             }
         }
     }
