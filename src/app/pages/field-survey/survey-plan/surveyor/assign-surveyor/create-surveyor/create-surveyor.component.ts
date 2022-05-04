@@ -112,7 +112,7 @@ export class CreateSurveyorComponent implements OnInit {
       if (result.code === 0) {
         this.showingUsers = [];
         for (const user of result.data) {
-          if (user.role.code !== 'ADMIN') { this.showingUsers.push(user); }
+          this.showingUsers.push(user);
         }
       } else {
         if (!this.authService.checkInvalidResponse(result)) { this.toast.error(result.message); }
