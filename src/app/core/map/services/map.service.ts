@@ -1513,7 +1513,7 @@ export class MapService {
             this.zoomToPolygon(userItem.shape, 14);
             let contentHTML = `
               <div style="font-family: Arial,sans-serif;">
-                <p class="mb-1"><b>Điểm bắt đầu khảo sát</b></p>
+                <p class="mb-1 text-danger"><b>Điểm kết thúc khảo sát</b></p>
                 <p class="mb-1"><b>Tên:</b> ${userItem.surveyor.user.firstName} ${userItem.surveyor.user.lastName}</p>
                 <p class="mb-1"><b>Ngày & giờ:</b> ${userItem.time}</p>
                 <p class="mb-1"><b>Tốc độ:</b> ${(userItem.speed) ? userItem.speed : "Không xác định"}</p>
@@ -1558,7 +1558,7 @@ export class MapService {
             this.zoomToPolygon(userItem.shape, 14);
             let contentHTML = `
               <div style="font-family: Arial,sans-serif;">
-                <p class="mb-1"><b>Điểm kết thúc khảo sát</b></p>
+                <p class="mb-1 text-primary"><b>Điểm bắt đầu khảo sát</b></p>
                 <p class="mb-1"><b>Tên:</b> ${userItem.surveyor.user.firstName} ${userItem.surveyor.user.lastName}</p>
                 <p class="mb-1"><b>Ngày & giờ:</b> ${userItem.time}</p>
                 <p class="mb-1"><b>Tốc độ:</b> ${(userItem.speed) ? userItem.speed : "Không xác định"}</p>
