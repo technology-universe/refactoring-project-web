@@ -24,6 +24,8 @@ export class DetailRecordsComponent implements OnInit {
   id: string;
   totalDocs: number = 0;
   businessCode: string;
+  objClassCode: string;
+  objClassSubCode: string;
   page: number = 1;
   pageSize: number = 10;
   layerFields: LayerFieldsModel[] = []
@@ -57,7 +59,6 @@ export class DetailRecordsComponent implements OnInit {
     private http: HttpClient
 
   ) {
-
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
       this.searchKey = data.searchKey ? data.searchKey : "";
@@ -65,6 +66,8 @@ export class DetailRecordsComponent implements OnInit {
       this.sortBy = data.sortBy ? data.sortBy : "id";
       this.typeCode = data.typeCode ? data.typeCode : "file";
       this.businessCode = data.businessCode ? data.businessCode : "";
+      this.objClassCode = data.objClassCode;
+      this.objClassSubCode = data.objClassSubCode;
       if (this.searchKey) {
         this.searchInput = decodeURIComponent(this.searchKey)
       }
@@ -74,6 +77,7 @@ export class DetailRecordsComponent implements OnInit {
   ngOnInit(): void {
     this.loadField()
   }
+
   changeUrl() {
     let currentUrl = window.location.pathname;
     let data = [
@@ -97,9 +101,23 @@ export class DetailRecordsComponent implements OnInit {
         key: "businessCode",
         value: this.businessCode
       }] as ChangeURLModel[];
+    if (this.objClassCode !== undefined && this.objClassSubCode !== undefined) {
+      console.log("3.", this.objClassCode, JSON.stringify(this.objClassSubCode));
+      let dataExtends = [
+        {
+          key: "objClassCode",
+          value: this.objClassCode
+        },{
+          key: "objClassSubCode",
+          value: this.objClassSubCode
+        }
+      ] as ChangeURLModel[];
+      data = data.concat(dataExtends);
+    }
+    console.log("4.", data);
     this.BasicService.replaceUrlParams(currentUrl, data);
-
   }
+
   loadField() {
     this.service.getLayerFields("PBOldDocFile", "").subscribe(rs => {
       let result = rs as ApiReturnModel;
@@ -117,6 +135,7 @@ export class DetailRecordsComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
+
   loadDataId() {
     this.service.getDataDetail(this.id).subscribe(rs => {
       let result = rs as ApiReturnModel;
@@ -130,19 +149,20 @@ export class DetailRecordsComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
-  search($event) {
 
+  search($event) {
     this.page = 1;
     this.searchKey = encodeURIComponent($event)
     this.loadData();
   }
+
   changePage(e) {
     this.page = e as number;
     this.loadData();
   }
 
   loadData() {
-    this.service.getFile(this.page, this.sortBy, this.sort, this.searchKey, this.typeCode, this.businessCode).subscribe(rs => {
+    this.service.getFile(this.page, this.sortBy, this.sort, this.searchKey, this.typeCode, this.businessCode, this.objClassCode, this.objClassSubCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         let data = result.data as ListPagingModel;

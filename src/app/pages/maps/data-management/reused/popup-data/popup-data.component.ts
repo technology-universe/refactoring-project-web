@@ -140,7 +140,7 @@ export class PopupDataComponent implements OnInit {
   //#endregion
 
   //#region open & close popup
-  open(title: string, data: object, code: string, subCode: string){
+  open(title: string, data: object, code: string = "", subCode: string = ""){
     this._popupExtend.close();
     this.isHiddenPopup = false;
     this._isMinimizePopup = false;
@@ -502,7 +502,7 @@ export class PopupDataComponent implements OnInit {
   redirectToAttachFile(){
     // let businessCode = this._data.businessCode ? this._data.businessCode : this._data.code;
     let businessCode = this._data.code;
-    let url = `/digitized-records/detail?page=1&sortOrder=asc&sortBy=id&searchKey=&typeCode=file&businessCode=${businessCode}`;
+    let url = `/digitized-records/detail?page=1&sortOrder=asc&sortBy=id&searchKey=&typeCode=file&businessCode=${businessCode}&objClassCode=${this._layerCode}&objClassSubCode=${this._layerSubCode}`;
     window.open(url, '_blank');
   }
   //#endregion

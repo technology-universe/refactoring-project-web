@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { ElementRef, Injectable, ViewChild } from '@angular/core';
 import { environment } from '@env/environment';
 import { CacheAll } from '@core/lib/cache';
@@ -156,16 +156,17 @@ export class ReportService {
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
         url = url.replace(/&+/g, '&');
+        debugger
         return this.http.get<any>(url)
     }
-    getDataExcel(layer: string, subCode: string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
-
-        const url = `${this.mainApiUrl}${Constant.GET_EXCELL_BY_LAYER}${urlj}`
+    getDataExcel(layer: string, subCode: string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string, criUrl:string) {
+        let url = `${this.mainApiUrl}${Constant.GET_EXCELL_BY_LAYER}${urlj}${criUrl}`
             .replace('{layer}', layer)
             .replace('{subCode}', subCode)
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
+        url = url.replace(/&+/g, '&');
         return this.http.get(url, { responseType: 'blob' });
     }
 
