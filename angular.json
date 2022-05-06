@@ -6,7 +6,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "demo1": {
+    "doit": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -83,7 +83,33 @@
                 {
                   "type": "initial",
                   "maximumWarning": "5mb",
-                  "maximumError": "12mb"
+                  "maximumError": "20mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "1mb"
+                }
+              ]
+            },
+            "development": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.dev.ts"
+                }
+              ],
+              "optimization": true,
+              "outputHashing": "all",
+              "namedChunks": false,
+              "aot": true,
+              "extractLicenses": true,
+              "vendorChunk": false,
+              "buildOptimizer": true,
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "5mb",
+                  "maximumError": "20mb"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -96,18 +122,21 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "demo1:build"
+            "browserTarget": "doit:build"
           },
           "configurations": {
             "production": {
-              "browserTarget": "demo1:build:production"
+              "browserTarget": "doit:build:production"
+            },
+            "development": {
+              "browserTarget": "doit:build:development"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "demo1:build"
+            "browserTarget": "doit:build"
           }
         },
         "test": {
@@ -144,16 +173,16 @@
           "builder": "@angular-devkit/build-angular:protractor",
           "options": {
             "protractorConfig": "e2e/protractor.conf.js",
-            "devServerTarget": "demo1:serve"
+            "devServerTarget": "doit:serve"
           },
           "configurations": {
             "production": {
-              "devServerTarget": "demo1:serve:production"
+              "devServerTarget": "doit:serve:production"
             }
           }
         }
       }
     }
   },
-  "defaultProject": "demo1"
+  "defaultProject": "doit"
 }
