@@ -49,4 +49,8 @@ export class SelectboxMultiChoiceTableComponent implements OnInit {
   onClickDropdown(){
     this.showingData = this.dropdownData;
   }
+
+  refresh() {
+    this.currentValue = [];
+  }
 }

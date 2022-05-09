@@ -191,7 +191,11 @@ export class PlanComponent implements OnInit {
   }
 
   create(){
-    this.routerService.navigate([`inspection/plan/create`], {queryParams: {}});
+    this.routerService.navigate([`inspection/plan/create`], {
+      queryParams: {
+        fieldCode: this.selectedField.value ? this.selectedField.value : ""
+      }
+    });
   }
 
   detail(data: InspectionPlanModel){

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, QueryList, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from "@angular/router";
 import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
@@ -13,6 +13,8 @@ import { PlanService } from '../../shared/services/plan.service';
 import { BaseEntModel, ObjectFieldModel } from '@app/shared/models/main.model';
 import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { FieldsService } from '@core/services/fields/fields.service';
+import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
+import { SelectboxMultiChoiceTableComponent } from '@app/reused/selectbox-multi-choice-table/selectbox-multi-choice-table.component';
 
 @Component({
   selector: 'app-create',
@@ -20,8 +22,12 @@ import { FieldsService } from '@core/services/fields/fields.service';
   styleUrls: ['./create.component.scss']
 })
 export class CreateComponent implements OnInit {
+  @ViewChild('selectboxFieldId') _selectboxField: SelectboxWSearchComponent;
+  @ViewChild('selectboxMultiTargetId') _selectboxTarget: SelectboxMultiChoiceTableComponent;
+
   code: string = "InspectionPlan";
   subCode: string = "";
+  fieldCode: string = "";
   objFields: ObjectFieldModel[] = [];
   entsData: BaseEntModel[] = [];
 
@@ -41,12 +47,22 @@ export class CreateComponent implements OnInit {
   targetsData: any; // {id, name}
   targetsApiUrl: string;
 
-  constructor(private mainService: MainService, private authService: AuthService, private activatedRoute: ActivatedRoute, 
-    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, 
-    private planService: PlanService, private fieldsService: FieldsService) { 
+  constructor(
+    private mainService: MainService, 
+    private authService: AuthService, 
+    private activatedRoute: ActivatedRoute, 
+    public toast: ToastrService, 
+    public basicService: BasicService, 
+    public translate: TranslateService, 
+    private planService: PlanService, 
+    private route: ActivatedRoute,
+    private fieldsService: FieldsService) { 
       this.activatedRoute.params.subscribe(params => {
         this.dataId = params.id;
       })
+      this.route.queryParams.subscribe(params => {
+        this.fieldCode = params.fieldCode;
+      });
     }
 
   ngOnInit(): void {
@@ -61,14 +77,6 @@ export class CreateComponent implements OnInit {
       this.isCreatePage = true;
     }
     this.loadObjFields();
-    this.loadEntData(this.fieldsApiUrl, (data) => {
-      this.fieldsData = data;
-      console.log("fieldsData: ", this.fieldsData)
-    });
-    // this.loadEntData(field.apiURL, (data) => {
-    //   this.targetsData = data;
-    //   console.log("targetsData: ", this.targetsData)
-    // })
   }
 
   loadObjFields(){
@@ -77,6 +85,7 @@ export class CreateComponent implements OnInit {
       if (result.code == 0) {
         this.objFields = result.data;
         this.getApiUrlDataCombobox();
+        this.loadDataForComboboxFieldAndTarget();
 
         if (this.isCreatePage) {
           this.showingData = new InspectionPlanModel;
@@ -93,6 +102,16 @@ export class CreateComponent implements OnInit {
     })
   }
 
+  loadDataForComboboxFieldAndTarget() {
+    this.loadEntData(this.fieldsApiUrl, (data) => {
+      this.fieldsData = data;
+      let selectedField = this.fieldsData.filter((item) => item.code === this.fieldCode)[0];
+      this._selectboxField.selectedRow(selectedField);
+
+      this.loadDataComboboxTarget(this.fieldCode);
+    });
+  }
+
   getApiUrlDataCombobox() {
     for (let field of this.objFields) {
       if (field.code == "Fields") { 
@@ -104,7 +123,19 @@ export class CreateComponent implements OnInit {
     }
   }
 
+  loadDataComboboxTarget(selectedFieldCode: string = "") {
+    let queryParamsTarget = "";
+    if (selectedFieldCode !== "") {
+      queryParamsTarget = `?sector=${selectedFieldCode}`;
+    }
+    this.loadEntData(this.targetsApiUrl + queryParamsTarget, (data) => {
+      this.targetsData = data;
+    })
+  }
+
   onSelectField($event) {
+    this._selectboxTarget.refresh();
+    this.loadDataComboboxTarget($event.data.code);
     console.log("select field: ", $event);
   }
 
@@ -130,7 +161,6 @@ export class CreateComponent implements OnInit {
       if (result.code == 0) {
         this.entsData = result.data;
         callback(result.data);
-        debugger
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -175,7 +205,6 @@ export class CreateComponent implements OnInit {
 
   filterNotInputFields() {
     this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreatePage, this.objFields, this._notShowingEditorFields);
-    debugger
   }
   //#endregion
 

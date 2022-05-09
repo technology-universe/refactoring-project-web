@@ -8,14 +8,17 @@
         <!-- <div class="dropdown-input pl-2 pr-2 mb-2">
             <searchbox [id]="searchId" [value]="searchKey" (onSearch)="onKeyUpSearch($event)"></searchbox>
         </div> -->
-        <perfect-scrollbar class="scrollView perf-scrollbar" [config]="scrollbarConfig">
+        <perfect-scrollbar class="scrollView perf-scrollbar" fxFlex="auto" [config]="scrollbarConfig">
             <div *ngFor="let item of showingData">
                 <div class="row ml-2 dropdown-items">
-                    <div class="col-1">
+                    <div class="col-1 h-center">
                         <input type="checkbox" [checked]="checkCheckbox(item.code)" id="{{item.code}}" class="form-check-input my-auto" #checkMultiple (change)="onCheck(item, checkMultiple.checked)">
                     </div>
-                    <div class="col-11" title="{{item.name}}">
-                        <label class="text-overflow" for="{{item.code}}">{{item.name}}</label>
+                    <div class="col-5 px-2" title="{{item.name}}">
+                        <label class="mt-1" for="{{item.code}}">{{item.name}}</label>
+                    </div>
+                    <div class="col-6 px-2" title="{{item.objClass.name}}">
+                        <label class="mt-1" for="{{item.code}}">{{item.objClass.name}}</label>
                     </div>
                 </div>
             </div>
