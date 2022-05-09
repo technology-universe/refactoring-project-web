@@ -30,11 +30,16 @@ export class CreateComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   _returnData: object = {};
 
-
-  _notShowingEditorFields: string[] = ["createdat", "updatedat", "id", "district", "ward"];
+  _notShowingEditorFields: string[] = ["createdat", "updatedat", "id", "district", "ward", "fields", "targets"];
 
   dataId: string = "";
   showingData: InspectionPlanModel = new InspectionPlanModel;
+
+  fieldsData: any; // {id, name}
+  fieldsApiUrl: string;
+
+  targetsData: any; // {id, name}
+  targetsApiUrl: string;
 
   constructor(private mainService: MainService, private authService: AuthService, private activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, 
@@ -56,6 +61,14 @@ export class CreateComponent implements OnInit {
       this.isCreatePage = true;
     }
     this.loadObjFields();
+    this.loadEntData(this.fieldsApiUrl, (data) => {
+      this.fieldsData = data;
+      console.log("fieldsData: ", this.fieldsData)
+    });
+    // this.loadEntData(field.apiURL, (data) => {
+    //   this.targetsData = data;
+    //   console.log("targetsData: ", this.targetsData)
+    // })
   }
 
   loadObjFields(){
@@ -63,14 +76,8 @@ export class CreateComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.objFields = result.data;
-        let apiUrl = "";
-        for (let field of this.objFields) {
-          if (field.code == "Targets")  {
-            apiUrl = field.apiURL;
-            break;
-          }
-        }
-        if (apiUrl) this.loadEntData(apiUrl)
+        this.getApiUrlDataCombobox();
+
         if (this.isCreatePage) {
           this.showingData = new InspectionPlanModel;
           this.filterNotInputFields();
@@ -86,11 +93,44 @@ export class CreateComponent implements OnInit {
     })
   }
 
-  loadEntData(apiUrl: string){
+  getApiUrlDataCombobox() {
+    for (let field of this.objFields) {
+      if (field.code == "Fields") { 
+        this.fieldsApiUrl = field.apiURL;
+      }
+      if (field.code == "Targets") {
+        this.targetsApiUrl = field.apiURL;
+      }
+    }
+  }
+
+  onSelectField($event) {
+    console.log("select field: ", $event);
+  }
+
+  onSelectTarget($event) {
+    console.log("select target: ", $event);
+  }
+
+  renderNameByCode(code: string) {
+    let objField = new ObjectFieldModel;
+    for (let field of this.objFields){
+      if (field.code === code) {
+        objField = field;
+        break;
+      }
+    }
+    if (objField.name) return objField.name;
+    else return code;
+  }
+
+  loadEntData(apiUrl: string, callback: any){
     this.fieldsService.getSelectboxForPopupEditor(apiUrl).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.entsData = result.data;
+        callback(result.data);
+        debugger
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -135,6 +175,7 @@ export class CreateComponent implements OnInit {
 
   filterNotInputFields() {
     this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreatePage, this.objFields, this._notShowingEditorFields);
+    debugger
   }
   //#endregion
 
@@ -152,8 +193,10 @@ export class CreateComponent implements OnInit {
           target["BusinessCode"] = ent.businessCode ? ent.businessCode : ent.code;
         }
       }
-      if (this.isCreatePage) this.create(data);
-      else this.update(this.dataId, data);
+      debugger
+
+      // if (this.isCreatePage) this.create(data);
+      // else this.update(this.dataId, data);
     } else {
       let fields = requirementData.invalidFields.join(", ");
       this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
