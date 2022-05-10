@@ -31,6 +31,9 @@ export class CreateComponent implements OnInit {
   objFields: ObjectFieldModel[] = [];
   entsData: BaseEntModel[] = [];
 
+  selectboxFieldTitle: string = "global_selectbox-title";
+  selectboxMultiTargetTitle: string = "inspection-plan-placeholder_target";
+
   isCreatePage: boolean = true;
   isShowLoading: boolean = false;
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
@@ -41,11 +44,13 @@ export class CreateComponent implements OnInit {
   dataId: string = "";
   showingData: InspectionPlanModel = new InspectionPlanModel;
 
-  fieldsData: any; // {id, name}
+  fieldsData: any; // [{id, name},...]
   fieldsApiUrl: string;
+  selectedField: any; // {id, data: {code,...}}
 
-  targetsData: any; // {id, name}
+  targetsData: any; // [{id, name, objClass: {name}},...]
   targetsApiUrl: string;
+  selectedTarget: any = [];
 
   constructor(
     private mainService: MainService, 
@@ -106,8 +111,9 @@ export class CreateComponent implements OnInit {
     this.loadEntData(this.fieldsApiUrl, (data) => {
       this.fieldsData = data;
       let selectedField = this.fieldsData.filter((item) => item.code === this.fieldCode)[0];
-      this._selectboxField.selectedRow(selectedField);
-
+      if (selectedField) {
+        this._selectboxField.selectedRow(selectedField);
+      }
       this.loadDataComboboxTarget(this.fieldCode);
     });
   }
@@ -124,22 +130,25 @@ export class CreateComponent implements OnInit {
   }
 
   loadDataComboboxTarget(selectedFieldCode: string = "") {
-    let queryParamsTarget = "";
     if (selectedFieldCode !== "") {
-      queryParamsTarget = `?sector=${selectedFieldCode}`;
+      // this.selectboxMultiTargetTitle = "inspection-plan-placeholder_target_loading";
+      let queryParamsTarget = `?sector=${selectedFieldCode}`;
+      this.loadEntData(this.targetsApiUrl + queryParamsTarget, (data) => {
+        this.selectboxMultiTargetTitle = "global_selectbox-multichoice-title";
+        this.targetsData = data;
+      })
     }
-    this.loadEntData(this.targetsApiUrl + queryParamsTarget, (data) => {
-      this.targetsData = data;
-    })
   }
 
   onSelectField($event) {
+    this.selectedField = $event;
     this._selectboxTarget.refresh();
     this.loadDataComboboxTarget($event.data.code);
     console.log("select field: ", $event);
   }
 
   onSelectTarget($event) {
+    this.selectedTarget = $event;
     console.log("select target: ", $event);
   }
 
@@ -214,18 +223,18 @@ export class CreateComponent implements OnInit {
     if (requirementData.isValid) { 
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
       //reformat data to use BusinessCode instead Code
-      if (data["Targets"] && data["Targets"].length > 0) {
-        for (let target of data["Targets"]) {
-          let code = target["code"];
-          let ent = this.getEntData(code);
-          delete  target["code"]; 
-          target["BusinessCode"] = ent.businessCode ? ent.businessCode : ent.code;
-        }
-      }
-      debugger
+      data["Fields"] = { "code": this.selectedField.data.code };
+      data["Targets"] = [];
+      this.selectedTarget.forEach(element => {
+        let ent = this.getEntData(element.code);
+        let objBusinessCode = { 
+          "BusinessCode": ent.businessCode ? ent.businessCode : ent.code
+        };
+        data["Targets"].push(objBusinessCode);
+      });
 
-      // if (this.isCreatePage) this.create(data);
-      // else this.update(this.dataId, data);
+      if (this.isCreatePage) this.create(data);
+      else this.update(this.dataId, data);
     } else {
       let fields = requirementData.invalidFields.join(", ");
       this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
@@ -261,9 +270,7 @@ export class CreateComponent implements OnInit {
   }
   //#endregion
 
-  //#region Validate Input
   validate(type: string, value, maxSize: number, minSize: number, maxValue: string, minValue: string) {
     return AutoFormRegex.AutoValidate(type, value, maxSize, minSize, maxValue, minValue);
   }
-  //#endregion
 }

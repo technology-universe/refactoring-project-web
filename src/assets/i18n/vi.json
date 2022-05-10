@@ -927,6 +927,8 @@
     "inspection-plan-status_finished": "Đã thanh tra",
     "inspection-plan-title": "Kế hoạch thanh tra kiểm tra",
     "inspection-plan-placeholder": "--- Lựa chọn Kế hoạch thanh tra kiểm tra---",
+    "inspection-plan-placeholder_target": "--- Chọn 'Lĩnh vực' để lấy dữ liệu đối tượng thanh tra ---",
+    "inspection-plan-placeholder_target_loading": "Đang tải dữ liệu đối tượng thanh tra...",
     
     "log_system-system": "Truy cập hệ thống",
     "log_system-user": "Người thực hiện",

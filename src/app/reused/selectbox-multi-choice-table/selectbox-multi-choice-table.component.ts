@@ -9,15 +9,15 @@ import { Basic } from '@app/core/lib/basic';
 })
 export class SelectboxMultiChoiceTableComponent implements OnInit {
 
-  @Input() currentValue: any;
+  @Input() currentValue: Array<any>;
   @Input() title: string;
   @Input() dropdownData;
   @Output() onSelect = new EventEmitter<any>();
 
   scrollbarConfig: PerfectScrollbarConfigInterface =  {};
   
-  showingData: any = [];
-  returnData: any = [];
+  showingData: Array<any> = [];
+  returnData: Array<any> = [];
 
   constructor() {
   }
@@ -30,7 +30,8 @@ export class SelectboxMultiChoiceTableComponent implements OnInit {
     let data;
     this.returnData = this.currentValue ? this.currentValue : [];
     for (let i of this.returnData) {
-      if (code === i.code) data = code
+      let codeExtend = i.code + i.objClass.code;
+      if (code === codeExtend) data = code
     }
     if (data) return true;
     else return false;
