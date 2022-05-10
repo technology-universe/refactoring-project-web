@@ -144,12 +144,10 @@ export class CreateComponent implements OnInit {
     this.selectedField = $event;
     this._selectboxTarget.refresh();
     this.loadDataComboboxTarget($event.data.code);
-    console.log("select field: ", $event);
   }
 
   onSelectTarget($event) {
     this.selectedTarget = $event;
-    console.log("select target: ", $event);
   }
 
   renderNameByCode(code: string) {
