@@ -18,6 +18,8 @@
     "global_edit": "Edit",
     "global_delete": "Delete",
     "global_delete-all": "Delete all",
+    "global_manage-product": "Manage product",
+    "global_manage-fund": "Manage funding support",
     "global_toogle-select-all": "Select/Unselect all",
     "global_copy": "Copy",
     "global_copy-success": "Successfully copied",

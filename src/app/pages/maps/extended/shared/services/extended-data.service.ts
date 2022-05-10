@@ -59,6 +59,19 @@ export class ExtendedDataService {
     return this.http.get(url);
   }
 
+  public getListPagingByCode(layerCode: string, code: string, page: number, sort: string, sortBy: string, searchKey: string) {
+    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_PAGING_DATA_BY_CODE)
+                                        .replace("{layer_code}", layerCode)
+                                        .replace("/{layer_subCode}", "")
+                                        .replace("{code}", code)
+                                        .replace("{page}", "" + page)
+                                        .replace("{sort}", sort)
+                                        .replace("{sortBy}", sortBy)
+                                        .replace("{searchKey}", searchKey);    
+
+    return this.http.get(url);
+  }
+
   public getDetailById(layerCode: string, id: string) {
     let url = this.mainApiUrl.concat(LayerConstant.LAYER_DETAIL_DATA)
                              .replace("{layer_code}", layerCode)
