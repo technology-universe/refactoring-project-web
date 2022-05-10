@@ -4,7 +4,7 @@ export const PopupConfig = {
     notShowingExtendedFields: ["id", "code", "name", "statusupdat", "updatedat", "createdat"],
     notShowingExtendedFieldsFairsEvt: ["id", "statusupdat", "updatedat", "createdat", "status", "numofentparticipate"],
     notShowingExtendedFieldsSupported: ["id", "code", "name", "statusupdat", "updatedat", "createdat", "status", "capacity", "exportturnover"],
-    notShowingExtendedFieldsForPopup: ["id", "statusupdat", "updateddat", "createdat", "status"],
+    notShowingExtendedFieldsForPopup: ["objectid", "id", "statusupdat", "updateddat", "createdat", "status"],
     notShowingExtendedFieldsAgriIndFacility: ["id", "statusupdat", "updatedat", "createdat", "district", "districtcode", "ward", "wardcode"],
     notShowingExtendedFieldsAgriProductManage: ["id", "code", "name", "statusupdat", "updatedat", "createdat", "status"],
     basicInforFields: ["name", "abbrname", "code", "address", "businessname", "businesscode", "businessaddress", "email", "phonenumber", "contact", "establishyear", "ward", "district", "area", "updatedat", "createdat", "note", "economicsectors"],

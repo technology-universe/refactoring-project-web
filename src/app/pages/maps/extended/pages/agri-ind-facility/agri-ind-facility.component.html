@@ -121,6 +121,11 @@
                       <i>{{ "global_no-infor" | translate }}</i>
                     </td>
                     <td class="text-center">
+                      <button class="btn btn-action"
+                        title="{{'extended-management-view_on_map-title' | translate}}"
+                        (click)="viewMap(data.code)">
+                        <span class="mdi mdi-earth text-info"></span>
+                      </button>
                       <button class="btn btn-action" *ngIf="
                           checkPermission(currentLayer, _permissionViewType)
                         " title="{{ 'global_manage-product' | translate }}" (click)="manageProduct(data.code)">

@@ -206,6 +206,10 @@ export class AgrialIndustrialFacilityComponent implements OnInit {
     })
   }
 
+  viewMap(code: string){
+    this.routerService.navigate([`data-management/extended/map-viewer`, this.extendedCode, code], {queryParams: {returnPage: this.page, returnSearch: this.searchKey}});
+  }
+
   manageProduct(code: string) {
     this.routerService.navigate([`data-management/extended/${this.extendedCode}/AgrialProductManage`, code], { queryParams: {} });
   }
