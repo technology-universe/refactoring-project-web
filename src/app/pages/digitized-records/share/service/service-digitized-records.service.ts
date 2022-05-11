@@ -1,110 +1,160 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { CacheConst } from '@app/core/constant/AnyConstant';
-import { CacheAll } from '@app/core/lib/cache';
-import { environment } from '@env/environment';
-import { TranslateService } from '@ngx-translate/core';
-import { Constant as ContantDepartment } from '@app/core/constant/api-main/Constant';
-import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
-import { BusiProcConstant } from '@app/core/constant/api-main/BusiProcConstant';
+import { HttpClient, HttpParams } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { CacheConst } from "@app/core/constant/AnyConstant";
+import { CacheAll } from "@app/core/lib/cache";
+import { environment } from "@env/environment";
+import { TranslateService } from "@ngx-translate/core";
+import { Constant as ContantDepartment } from "@app/core/constant/api-main/Constant";
+import { LayerConstant } from "@core/constant/api-main/Layer_Constant";
+import { BusiProcConstant } from "@app/core/constant/api-main/BusiProcConstant";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class ServiceDigitizedRecordsService {
   token: string;
 
-  constructor(private http: HttpClient,
-    public translate: TranslateService
-  ) {
+  constructor(private http: HttpClient, public translate: TranslateService) {
     this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
   }
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
   reportAPI = environment.REPORT_API_URL;
 
-  getListDepartment(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
-    const url = this.mainApiUrl.concat(ContantDepartment.DEPARTMENT_LIST)
+  getListDepartment(
+    sortBy: string = "code",
+    sortOrder: string = "asc",
+    searchKey: string = ""
+  ) {
+    const url = this.mainApiUrl
+      .concat(ContantDepartment.DEPARTMENT_LIST)
       .replace("{sortBy}", sortBy)
       .replace("{sortOrder}", sortOrder)
       .replace("{searchKey}", searchKey);
     return this.http.get(url);
   }
-  getAdmstrProcedSector(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
-    const url = this.mainApiUrl.concat(BusiProcConstant.GET_LIST_ADMPROCEDSECTOR_OLD)
-      .replace("{sortBy}", sortBy)
-      .replace("{sortOrder}", sortOrder)
-      .replace("{searchKey}", searchKey);
-    return this.http.get(url);
-  }
-  getData(page, sortBy: string = 'id', sortOrder: string = 'asc', searchKey: string = '', departmentCode: string, typeCode: string,admsProcedSectorCode:string) {
 
-    let url = this.mainApiUrl.concat(ContantDepartment.GET_LIST_DOC_ENT_OLD)
+  getAdmstrProcedSector(
+    sortBy: string = "code",
+    sortOrder: string = "asc",
+    searchKey: string = ""
+  ) {
+    const url = this.mainApiUrl
+      .concat(BusiProcConstant.GET_LIST_ADMPROCEDSECTOR_OLD)
+      .replace("{sortBy}", sortBy)
+      .replace("{sortOrder}", sortOrder)
+      .replace("{searchKey}", searchKey);
+    return this.http.get(url);
+  }
+
+  getData(
+    page,
+    sortBy: string = "id",
+    sortOrder: string = "asc",
+    searchKey: string = "",
+    departmentCode: string,
+    typeCode: string,
+    admsProcedSectorCode: string
+  ) {
+    let url = this.mainApiUrl
+      .concat(ContantDepartment.GET_LIST_DOC_ENT_OLD)
       .replace("{page}", page)
       .replace("{sortBy}", sortBy)
       .replace("{sort}", sortOrder)
       .replace("{searchKey}", searchKey)
       .replace("{typeCode}", typeCode)
       .replace("{departmentCode}", encodeURIComponent(departmentCode))
-      .replace("{admsProcedSectorCode}", encodeURIComponent(admsProcedSectorCode))
+      .replace(
+        "{admsProcedSectorCode}",
+        encodeURIComponent(admsProcedSectorCode)
+      );
 
     return this.http.get(url);
   }
-  getFile(page, sortBy: string = 'id', sortOrder: string = 'asc', searchKey: string = '', typeCode: string, businessCode: string) {
 
+  getFile(
+    page,
+    sortBy: string = "id",
+    sortOrder: string = "asc",
+    searchKey: string = "",
+    typeCode: string,
+    businessCode: string,
+    objClassCode: string,
+    objClassSubCode: string
+  ) {
     let url = this.mainApiUrl.concat(ContantDepartment.GET_LIST_DOC_FILE_OLD)
-      .replace("{page}", page)
-      .replace("{sortBy}", sortBy)
-      .replace("{sort}", sortOrder)
-      .replace("{searchKey}", searchKey)
-      .replace("{typeCode}", typeCode)
-      .replace("{businessCode}", businessCode)
-
-    return this.http.get(url);
+    let params = new HttpParams()
+      .set('pageIndex', page)
+      .set('sortBy', sortBy)
+      .set('sortOrder', sortOrder)
+      .set('searchKey', searchKey)
+      .set('typeCode', typeCode)
+      .set('businessCode', businessCode)
+    if (objClassCode) params = params.set('objClassCode', objClassCode);
+    if (objClassSubCode) params = params.set('objClassSubCode', objClassSubCode);
+    return this.http.get(url, { params });
   }
+
   getDataNotPag(departmentCode) {
-
-    let url = this.mainApiUrl.concat(ContantDepartment.GET_LIST_DOC_FILE_OLD_NOT_PAG)
-      .replace("{departmentCode}", encodeURIComponent(departmentCode))
+    let url = this.mainApiUrl
+      .concat(ContantDepartment.GET_LIST_DOC_FILE_OLD_NOT_PAG)
+      .replace("{departmentCode}", encodeURIComponent(departmentCode));
 
     return this.http.get(url);
   }
+
   getDataDetail(id) {
-
-    const url = this.mainApiUrl.concat(ContantDepartment.GET_DOC_By_ID_OLD).replace("{id}", id)
+    const url = this.mainApiUrl
+      .concat(ContantDepartment.GET_DOC_By_ID_OLD)
+      .replace("{id}", id);
     return this.http.get(url);
   }
+
   updateDataDetail(id, data) {
-    const url = this.mainApiUrl.concat(ContantDepartment.GET_DOC_By_ID_OLD).replace("{id}", id)
+    const url = this.mainApiUrl
+      .concat(ContantDepartment.GET_DOC_By_ID_OLD)
+      .replace("{id}", id);
     return this.http.put(url, data);
   }
+
   createOldFile(data) {
-    const url = this.mainApiUrl.concat(ContantDepartment.CREATE_DOC_FILE_OLD)
+    const url = this.mainApiUrl.concat(ContantDepartment.CREATE_DOC_FILE_OLD);
     return this.http.post(url, data);
   }
+
   delete(id) {
-    const url = this.mainApiUrl.concat(ContantDepartment.GET_DOC_By_ID_OLD).replace("{id}", id)
+    const url = this.mainApiUrl
+      .concat(ContantDepartment.GET_DOC_By_ID_OLD)
+      .replace("{id}", id);
     return this.http.delete(url);
   }
+
   uploadFile(file) {
     const formData = new FormData();
-    formData.append('Files', file);
-    formData.append('FileType', 'PBOldDocFile');
+    formData.append("Files", file);
+    formData.append("FileType", "PBOldDocFile");
 
-    const url = this.systemApiUrl.concat(ContantDepartment.UPLOAD_DOC_FILE_OLD)
+    const url = this.systemApiUrl.concat(ContantDepartment.UPLOAD_DOC_FILE_OLD);
     return this.http.post(url, formData);
   }
-  getLayerFields(layerCode: string, layerSubCode: string) {
-    if (!layerSubCode) layerSubCode = ""
 
-    const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS).replace("{layer_code}", layerCode)
+  getLayerFields(layerCode: string, layerSubCode: string) {
+    if (!layerSubCode) layerSubCode = "";
+
+    const url = this.systemApiUrl
+      .concat(LayerConstant.LAYER_GET_FIELDS)
+      .replace("{layer_code}", layerCode)
       .replace("{layer_subCode}", layerSubCode);
     return this.http.get(url);
   }
-  downloadAttachmentByID(id: string){
-    const url = `${this.mainApiUrl}${BusiProcConstant.DOWNLOAD_ATTACHMENT_BY_ID}`
-      .replace("{id}", id);
-      
-    return this.http.get(url, {observe: 'response', responseType: 'blob'});
+
+  downloadAttachmentByID(id: string) {
+    const url =
+      `${this.mainApiUrl}${BusiProcConstant.DOWNLOAD_ATTACHMENT_BY_ID}`.replace(
+        "{id}",
+        id
+      );
+
+    return this.http.get(url, { observe: "response", responseType: "blob" });
   }
 }

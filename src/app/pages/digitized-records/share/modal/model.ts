@@ -1,6 +1,7 @@
 export class department {
     code: string;
     name: string;
+    show: string;
 }
 export class DataOld {
     id:string;

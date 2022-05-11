@@ -13,7 +13,6 @@ import { SystemRoutingEnum } from '@shared/enums/routing.enum';
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent implements OnInit{
-  title = 'demo1';
   showSidebar: boolean = true;
   showNavbar: boolean = false;
   showFooter: boolean = false;

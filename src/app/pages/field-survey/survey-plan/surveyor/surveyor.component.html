@@ -6,31 +6,41 @@
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-inspection" |
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-field_survey" |
                         translate}}</a></li>
                 <li class="breadcrumb-item" aria-current="page"><a
-                        routerLink="/inspection/plan">{{"sidebar-menu-inspection_plan" | translate}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">{{"global_detail" | translate}}</li>
+                        routerLink="/inspection/plan">{{"sidebar-menu-field_survey_plan" | translate}}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{"field-survey-survey-plan-surveyors_placeholder" | translate}}</li>
             </ol>
         </nav>
     </div>
 
     <div class="card">
         <div class="card-body">
-            <div class="row" *ngIf="showingData.length > 0">
+            <div class="row">
                 <div class="col-8 pl-2 pr-2">
-                    <div class="group-infor">
+                    <div class="group-infor h-100">
                         <label class="group-label">{{"survey-plan-detail_title" | translate}}</label>
                         <div class="group-content">
                             <view-detail [objFields]="objFields" [notShowFields]="notShowingFields" [data]="showingData"></view-detail>
+                            <!-- <div *ngIf="surveyorData.length > 0" class="row">
+                                <div class="col-3">
+                                    <label class="title">{{"label-surveyor_title" | translate}}:</label>
+                                </div>
+                                <div class="col-9 pl-3">
+                                    <span *ngFor="let surveyor of surveyorData" class="badge rounded-pill bg-secondary mr-1">
+                                        {{surveyor.user.firstName}} {{surveyor.user.lastName}}
+                                    </span>
+                                </div>
+                            </div> -->
                         </div>
                     </div>
                 </div>
                 <div class="col-4 pl-2 pr-2">
-                    <div class="group-infor">
+                    <div class="group-infor h-100">
                         <label class="group-label">{{"label-surveyor_title" | translate}}</label>
                         <div class="group-content">
-                            <user-permission class="w-100"></user-permission>
+                            <assign-surveyor class="w-100"></assign-surveyor>
                         </div>
                     </div>
                 </div>

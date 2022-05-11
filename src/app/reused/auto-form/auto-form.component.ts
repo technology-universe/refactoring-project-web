@@ -13,6 +13,7 @@ export class AutoFormComponent implements OnInit {
   @Input() data: object;
   @Input() isCreatePage: boolean;
   @Output() onFormChange = new EventEmitter<object>();
+  @Output() onClickGeoPoint = new EventEmitter<object>();
   
   constructor(private pubSubService: PubSubService) {
   }
@@ -45,6 +46,10 @@ export class AutoFormComponent implements OnInit {
   onChangeSelectbox(){
     this.onFormChange.emit(this.data);
     this.pubSubService.onSelectSelectboxPub(this.data);
+  }
+
+  onClick(){
+    this.onClickGeoPoint.emit();
   }
 
   checkConstraintFieldByAnother(parent: string, condition: string) :boolean{

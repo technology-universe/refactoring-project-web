@@ -130,6 +130,7 @@ export class AutoFormProcess {
         }
 
         if (
+          field.dataType === "Shape<double[]>" ||
           field.dataType === "double" ||
           field.dataType === "int" ||
           field.dataType === "float"

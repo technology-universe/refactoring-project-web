@@ -48,6 +48,7 @@ export class TabsRecordComponent implements OnInit {
   criterionUrl: string;
   selectionCriterionCode: string = 'null';
   nameCri:string;
+  urlCri: string;
   @Input()
   get statistic(): any { return this._statistic; }
   set statistic(data: any) {
@@ -246,7 +247,7 @@ export class TabsRecordComponent implements OnInit {
     this.reported.generatePdf("exportTable");
   }
   saveExcel() {
-    this.reported.getDataExcel(this.objClassCode, this.objClassSubCode, "code", "asc", "", this.url).subscribe(res => {
+    this.reported.getDataExcel(this.objClassCode, this.objClassSubCode, "code", "asc", "", this.url, this.urlCri).subscribe(res => {
       var file = new File([res], 'excel.xlsx', { type: res.type });
       const url = window.URL.createObjectURL(file);
 
@@ -270,8 +271,8 @@ export class TabsRecordComponent implements OnInit {
     if (criterionCode != 'null') {
       // this.page=1;
 
-      let urlCri = `&${this.criterionUrl}=${criterionCode}`
-      this.getDataRecord(urlCri)
+      this.urlCri = `&${this.criterionUrl}=${criterionCode}`
+      this.getDataRecord(this.urlCri)
     }
     else {
       this.getDataRecord("")

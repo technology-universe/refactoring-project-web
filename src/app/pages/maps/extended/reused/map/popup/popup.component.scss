@@ -114,3 +114,15 @@
 .text-overflow{
     width: 90%!important;
 }
+
+.geo-point-grid {
+    display: grid;
+    grid-template-columns: 2fr 8fr;
+}
+
+.geo-point-grid>span {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 0.5rem !important;
+    // justify-content: center;
+}

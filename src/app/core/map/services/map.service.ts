@@ -1438,7 +1438,7 @@ export class MapService {
     let coordinateList = [];
     this.mapView.popup.dockOptions.buttonEnabled = false;
 
-    for (let i = 0; i < trackingResults.length; i++) {
+    for (let i = 1; i < trackingResults.length - 1; i++) {
       let item = trackingResults[i];
       let coordinate = item.shape.coordinates;
       coordinateList.push(coordinate);
@@ -1446,22 +1446,12 @@ export class MapService {
       let iconSymbol = {
         type: "simple-marker",
         color: [0, 204, 102],
-        size: "12px",
+        size: "10px",
         outline: {
           color: [255, 255, 255],
           width: 1,
         },
       };
-      // start point
-      if (i === 0) { 
-        iconSymbol.color = [26, 117, 255]; 
-        iconSymbol.size = "20px";
-      }
-      // end point
-      if (i === trackingResults.length - 1) { 
-        iconSymbol.color = [255, 0, 0];
-        iconSymbol.size = "20px";
-      }
       const point = {
         type: "point",
         x: coordinate[0],
@@ -1478,22 +1468,115 @@ export class MapService {
             let userItem = data.graphic.attributes;
             this.zoomToPolygon(userItem.shape, 14);
             let contentHTML = `
-              <p class="mb-1"><b>Tên:</b> ${userItem.surveyor.user.firstName} ${userItem.surveyor.user.lastName}</p>
-              <p class="mb-1"><b>Ngày & giờ:</b> ${userItem.time}</p>
-              <p class="mb-1"><b>Tốc độ:</b> ${userItem.speed}</p>
-              <p class="mb-1"><b>Tọa độ:</b> ${userItem.shape.coordinates}</p>
+              <div style="font-family: Arial,sans-serif;">
+                <p class="mb-1"><b>Tên:</b> ${userItem.surveyor.user.firstName} ${userItem.surveyor.user.lastName}</p>
+                <p class="mb-1"><b>Ngày & giờ:</b> ${userItem.time}</p>
+                <p class="mb-1"><b>Tốc độ:</b> ${(userItem.speed) ? userItem.speed : "Không xác định"}</p>
+                <p class="mb-1"><b>Tọa độ:</b> ${userItem.shape.coordinates}</p>
+              </div>
             `;
             return contentHTML;
           },
         }),
       });
-
       this._multiTypeGraphics.push(pointGraphic);
     }
 
+    let addEndPoint = () => {
+      let item = trackingResults[0];
+      let coordinate = item.shape.coordinates;
+      coordinateList.unshift(coordinate);
+
+      let iconSymbol = {
+        type: "simple-marker",
+        color: [255, 0, 0],
+        size: "18px",
+        outline: {
+          color: [255, 255, 255],
+          width: 1,
+        },
+      };
+      const point = {
+        type: "point",
+        x: coordinate[0],
+        y: coordinate[1],
+        spatialReference: this.spatialReferenceVn2000BDG(),
+      };
+      let pointGraphic = new Graphic({
+        geometry: point,
+        symbol: iconSymbol,
+        attributes: item,
+        popupTemplate: new PopupTemplate({ // TODO i18ndev
+          title: "Thông tin khảo sát",
+          content: (data) => {
+            let userItem = data.graphic.attributes;
+            this.zoomToPolygon(userItem.shape, 14);
+            let contentHTML = `
+              <div style="font-family: Arial,sans-serif;">
+                <p class="mb-1 text-danger"><b>Điểm kết thúc khảo sát</b></p>
+                <p class="mb-1"><b>Tên:</b> ${userItem.surveyor.user.firstName} ${userItem.surveyor.user.lastName}</p>
+                <p class="mb-1"><b>Ngày & giờ:</b> ${userItem.time}</p>
+                <p class="mb-1"><b>Tốc độ:</b> ${(userItem.speed) ? userItem.speed : "Không xác định"}</p>
+                <p class="mb-1"><b>Tọa độ:</b> ${userItem.shape.coordinates}</p>
+              </div>
+            `;
+            return contentHTML;
+          },
+        }),
+      });
+      this._multiTypeGraphics.push(pointGraphic);
+    }
+
+    let addStartPoint = () => {
+      let item = trackingResults[trackingResults.length - 1];
+      let coordinate = item.shape.coordinates;
+      coordinateList.push(coordinate);
+
+      let iconSymbol = {
+        type: "simple-marker",
+        color: [26, 117, 255],
+        size: "18px",
+        outline: {
+          color: [255, 255, 255],
+          width: 1,
+        },
+      };
+      const point = {
+        type: "point",
+        x: coordinate[0],
+        y: coordinate[1],
+        spatialReference: this.spatialReferenceVn2000BDG(),
+      };
+      let pointGraphic = new Graphic({
+        geometry: point,
+        symbol: iconSymbol,
+        attributes: item,
+        popupTemplate: new PopupTemplate({ // TODO i18ndev
+          title: "Thông tin khảo sát",
+          content: (data) => {
+            let userItem = data.graphic.attributes;
+            this.zoomToPolygon(userItem.shape, 14);
+            let contentHTML = `
+              <div style="font-family: Arial,sans-serif;">
+                <p class="mb-1 text-primary"><b>Điểm bắt đầu khảo sát</b></p>
+                <p class="mb-1"><b>Tên:</b> ${userItem.surveyor.user.firstName} ${userItem.surveyor.user.lastName}</p>
+                <p class="mb-1"><b>Ngày & giờ:</b> ${userItem.time}</p>
+                <p class="mb-1"><b>Tốc độ:</b> ${(userItem.speed) ? userItem.speed : "Không xác định"}</p>
+                <p class="mb-1"><b>Tọa độ:</b> ${userItem.shape.coordinates}</p>
+              </div>
+            `;
+            return contentHTML;
+          },
+        }),
+      });
+      this._multiTypeGraphics.push(pointGraphic);
+    }
+
+    addEndPoint();
+    addStartPoint();
+
     // add polyline
     this.addPolylineByCoordinates(coordinateList);
-
     this.mapView.graphics.addMany(this._multiTypeGraphics);
   }
 
