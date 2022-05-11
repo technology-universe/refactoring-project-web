@@ -14,6 +14,8 @@ import { ChildsComponent } from './childs/childs.component';
 import { CreateChildComponent } from './childs/create-child/create-child.component';
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 import { FillCoordinatesInputComponent } from './tools/fill-coordinates-input/fill-coordinates-input.component';
+import { PetrolCategoryComponent } from './petrol-category/petrol-category.component';
+import { CreatePetrolCategoryComponent } from './petrol-category/create-petrol-category/create-petrol-category.component';
 
 @NgModule({
   declarations: [
@@ -25,7 +27,7 @@ import { FillCoordinatesInputComponent } from './tools/fill-coordinates-input/fi
     DetailModalComponent, 
     ChildsComponent, 
     CreateChildComponent, 
-    FillCoordinatesInputComponent
+    FillCoordinatesInputComponent, PetrolCategoryComponent, CreatePetrolCategoryComponent
   ],
   imports: [
     CommonModule,

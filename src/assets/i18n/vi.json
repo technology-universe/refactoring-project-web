@@ -866,6 +866,7 @@
     "extended-management-cleaner_ent-placeholder": "--- Loại hình đánh giá ---",
     "extended-management-selection_recommend": "Vui lòng chọn Loại và Tên Doanh nghiệp/Cơ sở để xem thông tin",
     "extended-management-view_on_map-title": "Xem trực quan trên bản đồ",
+    "extended-management-tank_detail-title": "Quản lý chi tiết bồn chứa",
     "extended-management-danger_chemical-title": "Danh sách thành phần hóa chất",
     "extended-management-cluster_ent_log-title": "Quản lý biến động doanh nghiệp",
     "extended-management-danger_chemical-error": "Dữ liệu không tồn tại Mã thương mại",
@@ -1407,6 +1408,7 @@
     "map-infor": "Thông tin dự án",
     "map-locate": "Vị trí của bạn",
     "map-locate_cancel": "Hủy định vị",
+    "map-petrol-category-management_title": "Công cụ tìm kiếm",
     "map-infor_project_infor": "Dự án xây dựng cơ sở dữ liệu ngành công thương tỉnh Bình Dương",
     "map-infor_investor_title": "Tổ chức chủ trì dự án",
     "map-infor_investor_name": "Sở công thương tỉnh Bình Dương",
@@ -3093,5 +3095,5 @@
     "zoning-management-required": "Vui lòng nhập ",
     "zoning-management-statistical": "Loại thống kê",
     "zoning-management-done": "Tổng hợp thực hiện quy hoạch"
-    
+
 }

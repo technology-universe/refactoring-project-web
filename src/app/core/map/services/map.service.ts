@@ -1825,7 +1825,7 @@ export class MapService {
       .replace("{table_code}", tableCode)
       .replace("{code}", code)
       .replace("{searchKey}", searchKey);
-
+    console.log(url);
     return this.http.get(url);
   }
 

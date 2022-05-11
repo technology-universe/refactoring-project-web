@@ -18,6 +18,7 @@ import { ImportExcelComponent } from './tools/import-excel/import-excel.componen
 import { DetailModalComponent } from './tools/detail-modal/detail-modal.component';
 import { ChildsComponent } from './childs/childs.component';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
+import { PetrolCategoryComponent } from './petrol-category/petrol-category.component';
 
 @Component({
   selector: 'link-table-mng',
@@ -33,6 +34,7 @@ export class LinkTableMngComponent implements OnInit {
   @ViewChild(CreateComponent) _actionModal: CreateComponent;
   @ViewChild(MapModalComponent) _mapModal: MapModalComponent;
   @ViewChild(ChildsComponent) _childsMngModal: ChildsComponent;
+  @ViewChild(PetrolCategoryComponent) _petrolCategoryModal: PetrolCategoryComponent;
   @ViewChild(ImportExcelComponent) _importExcelModal: ImportExcelComponent;
   @ViewChild(DetailModalComponent) _detailModal: DetailModalComponent;
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
@@ -166,6 +168,7 @@ export class LinkTableMngComponent implements OnInit {
       this.isShowLoading = false;
       if (result.code == 0) {
         this.showingData = result.data;
+        console.log(this.showingData);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -261,6 +264,18 @@ export class LinkTableMngComponent implements OnInit {
       value: data.entCode
     }
     this._childsMngModal.open(childObjClassCode, this.childData, parentKeyValue, this.parentData, this.parentLayer)
+  }
+
+  //TODO: write code for petrol category component (folder: petrol-category)
+  goToPetrolCategoryModal(childObjClassCode: string, data:any){
+    debugger
+    let parentKeyValue = new KeyValueModel;
+    if (childObjClassCode == "PetrolStationTank")
+    parentKeyValue = {
+      key: "tradeCode",
+      value: data.tradeCode
+    }
+    this._petrolCategoryModal.open(childObjClassCode, this.childData, parentKeyValue, this.parentData, this.parentLayer)
   }
 
   //#region Import Excel && View Detail only for Chemical Detail 
