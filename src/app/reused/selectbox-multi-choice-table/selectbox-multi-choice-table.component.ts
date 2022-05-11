@@ -8,7 +8,7 @@ import { Basic } from '@app/core/lib/basic';
   styleUrls: ['./selectbox-multi-choice-table.component.scss']
 })
 export class SelectboxMultiChoiceTableComponent implements OnInit {
-
+  @Input() searchId: any;
   @Input() currentValue: Array<any>;
   @Input() title: string;
   @Input() dropdownData;
@@ -16,6 +16,7 @@ export class SelectboxMultiChoiceTableComponent implements OnInit {
 
   scrollbarConfig: PerfectScrollbarConfigInterface =  {};
   
+  searchKey: string;
   showingData: Array<any> = [];
   returnData: Array<any> = [];
 
@@ -24,6 +25,8 @@ export class SelectboxMultiChoiceTableComponent implements OnInit {
 
   ngOnInit(): void {
     if (!this.title) this.title = "global_selectbox-multichoice-title";
+    if (!this.searchId) this.searchId = Basic.uuidGenerator();
+    else this.searchId = this.searchId + Basic.uuidGenerator();
   }
 
   checkCheckbox(code: string){
@@ -53,5 +56,19 @@ export class SelectboxMultiChoiceTableComponent implements OnInit {
 
   refresh() {
     this.currentValue = [];
+  }
+
+  onKeyUpSearch($event){
+    this.searchKey = decodeURIComponent($event.search_string);
+    if (this.searchKey !== "") this.searchData(this.searchKey);
+    else this.showingData = this.dropdownData;
+  }
+
+  searchData(key: string){
+    this.showingData = [];
+    for (let item of this.dropdownData){
+      let name = item.name as string;
+      if (name.toLowerCase().includes(key.toLowerCase())) this.showingData.push(item);
+    }
   }
 }

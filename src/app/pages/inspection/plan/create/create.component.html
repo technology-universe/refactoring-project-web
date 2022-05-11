@@ -37,8 +37,7 @@
                                     <span class="popup-content-title font-weight-bold">{{renderNameByCode('Targets')}}</span><span class="text-danger"> *</span>:
                                 </div>
                                 <div class="col-7 p-1">
-                                    <selectbox-multi-choice-table #selectboxMultiTargetId [dropdownData]="targetsData" [title]="selectboxMultiTargetTitle" (onSelect)="onSelectTarget($event)">
-                                    </selectbox-multi-choice-table>
+                                    <selectbox-multi-choice-table #selectboxMultiTargetId [dropdownData]="targetsData" [title]="selectboxMultiTargetTitle" [searchId]="'selectboxMultiTargetsId'" (onSelect)="onSelectTarget($event)"></selectbox-multi-choice-table>
                                 </div>
                             </div>
                             <auto-form [data]="_returnData" [isCreatePage]="isCreatePage" (onFormChange)="onFormChange($event)"></auto-form>

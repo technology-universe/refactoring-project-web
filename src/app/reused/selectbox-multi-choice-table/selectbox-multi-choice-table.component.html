@@ -5,9 +5,9 @@
         <i class="mdi mdi-chevron-down dropdown-icon"></i>
     </button>
     <div ngbDropdownMenu aria-labelledby="dropdownSelectbox">
-        <!-- <div class="dropdown-input pl-2 pr-2 mb-2">
+        <div class="dropdown-input pl-2 pr-2 mb-2">
             <searchbox [id]="searchId" [value]="searchKey" (onSearch)="onKeyUpSearch($event)"></searchbox>
-        </div> -->
+        </div>
         <perfect-scrollbar class="scrollView perf-scrollbar" fxFlex="auto" [config]="scrollbarConfig">
             <ng-container></ng-container>
             
@@ -16,11 +16,14 @@
                     <div class="col-1 h-center">
                         <input type="checkbox" [checked]="checkCheckbox(item.code + item.objClass.code)" id="{{item.code + item.objClass.code}}" class="form-check-input my-auto" #checkMultiple (change)="onCheck(item, checkMultiple.checked)">
                     </div>
-                    <div class="col-5 px-2" title="{{item.name}}">
-                        <label class="mt-1" for="{{item.code}}">{{item.name}}</label>
+                    <div class="col-2 px-2" title="{{item.code}}">
+                        <label class="mt-1" for="{{item.code}}">{{item.code}}</label>
                     </div>
-                    <div class="col-6 px-2" title="{{item.objClass.name}}">
-                        <label class="mt-1" for="{{item.code}}">{{item.objClass.name}}</label>
+                    <div class="col-5 px-2" title="{{item.name}}">
+                        <label class="mt-1" for="{{item.name}}">{{item.name}}</label>
+                    </div>
+                    <div class="col-4 px-2" title="{{item.objClass.name}}">
+                        <label class="mt-1" for="{{item.objClass.name}}">{{item.objClass.name}}</label>
                     </div>
                 </div>
             </div>
