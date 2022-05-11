@@ -9,6 +9,7 @@ import { LayerListService } from '@app/core/services/layerlist/layerlist.service
 import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { TranslateService } from '@ngx-translate/core';
 import { listCri } from '../../shared/sharemodles/models';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'stats-tabs-record',
@@ -121,13 +122,13 @@ export class TabsRecordComponent implements OnInit {
   getDataRecord(criUrl) {
     this.newData = [];
     this.objectData = [];
-      this.reported.getDataTable(this.objClassCode, this.objClassSubCode, "code", "asc", "", this.url, criUrl).subscribe(rs => {
+      this.reported.getDataTableListPaging(this.objClassCode, this.objClassSubCode, this.page, this.pageSize, "code", "asc", "", this.url, criUrl).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.page = 1;
-          this.allDataTable = [];
-          this.allDataTable = result.data;
-          this.dataTableFilter = result.data;
+          this.allDataTable = result.data.content;
+          this.dataTableFilter = result.data.content;
+          this.dataTable = this.allDataTable;
+          this.collectionSize = result.data.totalElements;
           this.getLayerFields(this.objClassCode, this.subCode);
           this.show = true;
         } else {
@@ -181,7 +182,11 @@ export class TabsRecordComponent implements OnInit {
       for (let a = 0; a < valueToRemove.length; a++) {
         this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
       }
-      this.layerFields.forEach(item => this.objectData.push(item.name));
+      this.layerFields.forEach(item => {
+        const newItem = { ...item };
+        newItem.code = Basic.lowercaseFirstLetter(newItem.code);
+        this.objectData.push(newItem);
+      });
       for (let i = 0; i < this.allDataTable.length; i++) {
         let objectData = Object.keys(this.allDataTable[i]);
         let _dataDetail = {}
@@ -207,15 +212,15 @@ export class TabsRecordComponent implements OnInit {
       }
       this.dataTableFilter = this.newData;
     }
-    this.changePage();
+    // this.changePage();
   }
 
-  changePage() {
-    this.collectionSize = this.dataTableFilter.length;
-    this.dataTable = this.dataTableFilter.map((user, i) => ({ id: i + 1, ...user }))
-      .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
-    
-    console.log(this.dataTable);
+  changePage($event) {
+    // this.collectionSize = this.dataTableFilter.length;
+    // this.dataTable = this.dataTableFilter.map((user, i) => ({ id: i + 1, ...user }))
+    //   .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
+      this.page = $event as number;
+      this.getDataRecord(this.urlCri);
   }
 
   onModelChangeForm(event) {
@@ -239,7 +244,7 @@ export class TabsRecordComponent implements OnInit {
       });
       this.dataTableFilter = this.filterData;
     }
-    this.changePage();
+    // this.changePage();
   }
 
 
@@ -268,16 +273,9 @@ export class TabsRecordComponent implements OnInit {
   }
   onChangeCriterion(e) {
     let criterionCode = e.target.value
-    if (criterionCode != 'null') {
-      // this.page=1;
-
-      this.urlCri = `&${this.criterionUrl}=${criterionCode}`
-      this.getDataRecord(this.urlCri)
-    }
-    else {
-      this.getDataRecord("")
-
-    }
+    this.page = 1;
+    this.urlCri = criterionCode != 'null' ? `&${this.criterionUrl}=${criterionCode}` : "";
+    this.getDataRecord(this.urlCri);
   }
 }
 

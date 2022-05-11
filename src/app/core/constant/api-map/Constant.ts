@@ -4,9 +4,12 @@ export const Constant = {
     GET_MARKET: 'Market/{id}',
 
     GET_RECORD_BY_LAYER: '{layer}{subCode}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&',
+    GET_RECORD_BY_LAYER_LIST_PAGING: '{layer}{subCode}/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&',
     GET_EXCELL_BY_LAYER: '{layer}{subCode}/exportExcel?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&',
     GET_RECORD_BY_PBCERT:'PBCertificate?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&',
+    GET_RECORD_BY_PBCERT_LIST_PAGING:'PBCertificate/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&',
     GET_RECORD_BY_PBDOC:'PBDocument?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&',
+    GET_RECORD_BY_PBDOC_LIST_PAGING:'PBDocument/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&',
     EXPORT_RECORD_BY_PBDOC:'{type}/exportExcel',
 
     UPLOAD_LICENSE:'ManagementFileReport',
