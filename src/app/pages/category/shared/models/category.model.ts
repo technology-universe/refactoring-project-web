@@ -21,3 +21,10 @@ export class ChemistryModel {
     chemicalFormula: string
     type: ObjTypeModel
 }
+
+export class ImportExcelResultModel {
+    data: any;   
+    totalElements: number;   
+    totalFail: number;
+    totalSuccess: number;
+}
