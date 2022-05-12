@@ -192,6 +192,19 @@ export class CreateComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.showingData = result.data;
+
+        // selectField: setValue for field combobox single choice
+        this._selectboxField.selectedRow(result.data.fields);
+
+        // selectTarget: setValue for target combobox multi choice
+        let targetList = [];
+        for (let target of result.data.targets) {
+          target["code_"] = target.code;
+          target["code"] = target.businessCode;
+          targetList.push(target);
+        }
+        this.selectedTarget = targetList;
+
         this.filterNotInputFields();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -230,7 +243,6 @@ export class CreateComponent implements OnInit {
         };
         data["Targets"].push(objBusinessCode);
       });
-
       if (this.isCreatePage) this.create(data);
       else this.update(this.dataId, data);
     } else {
