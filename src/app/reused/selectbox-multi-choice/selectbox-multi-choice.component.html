@@ -5,17 +5,21 @@
         <i class="mdi mdi-chevron-down dropdown-icon"></i>
     </button>
     <div ngbDropdownMenu aria-labelledby="dropdownSelectbox">
-        <!-- <div class="dropdown-input pl-2 pr-2 mb-2">
+        <div class="dropdown-input pl-2 pr-2 mb-2">
             <searchbox [id]="searchId" [value]="searchKey" (onSearch)="onKeyUpSearch($event)"></searchbox>
-        </div> -->
+        </div>
         <perfect-scrollbar class="scrollView perf-scrollbar" [config]="scrollbarConfig">
             <div *ngFor="let item of showingData">
                 <div class="row ml-2 dropdown-items">
                     <div class="col-1">
                         <input type="checkbox" [checked]="checkCheckbox(item.code)" id="{{item.code}}" class="form-check-input my-auto" #checkMultiple (change)="onCheck(item, checkMultiple.checked)">
                     </div>
-                    <div class="col-11" title="{{item.name}}">
+                    <div *ngIf="showingColumn == 'name'" class="col-11" title="{{item.name}}">
                         <label class="text-overflow" for="{{item.code}}">{{item.name}}</label>
+                    </div>
+
+                    <div *ngIf="showingColumn == 'code'" class="col-11" title="{{item.code}}">
+                        <label class="text-overflow" for="{{item.code}}">{{item.code}}</label>
                     </div>
                 </div>
             </div>

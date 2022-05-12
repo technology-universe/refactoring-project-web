@@ -12,6 +12,7 @@ export const Constant = {
 
     SORT_BY: '?sortBy={sortby}',
     SEARCH_KEY: '?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    CATEGORY_IMPORT_EXCEL: '{category}/ImportExcel',
     // ADMINISTRATIVE UNIT CATEGORY
     PROVINCE: 'Province?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     PROVINCE_CREATE: 'Province',
@@ -89,7 +90,6 @@ export const Constant = {
     ADMSTRDOCTYPE_DETAIL: 'AdmstrDocType/{id}',
     ADMSTRDOCTYPE_CRUD: 'AdmstrDocType/{id}',
 
-
     //STATEAGENCY CATEGORY
     STATEAGENCY_LIST: "StateAgency?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     STATEAGENCY_DETAIL: 'StateAgency/{id}',
@@ -99,9 +99,6 @@ export const Constant = {
     LEGALDOC_LIST: "LegalDoc?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     LEGALDOC_LIST_PAGING: "LegalDoc/listPaging?pageIndex={page}&sortOrder={sortOrder}&sortBy={sortBy}&searchKey={searchKey}",
     LEGALDOC_CRUD: 'LegalDoc/{id}',
-    LEGALDOC_ADMSTRPROCED_CRUD: "LegalDocAdmstrproced/{id}",
-    LEGALDOC_ADMSTRPROCED_LIST: "LegalDocAdmstrproced?legalDocId={legalDocId}",
-    LEGALDOC_ADMSTRPROCED_DELETE_LEGAL_DOC: "LegalDocAdmstrproced/legalDoc/{legalDocId}",
 
     //LEGALDOC CATEGORY
     PROMULGATE_AGENCY_LIST: "PromulgateAgency?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",

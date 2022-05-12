@@ -14,6 +14,7 @@ import { LegalDocModel } from '@app/pages/category/shared/models/legal-doc.model
 import { ObjTypeModel } from '@app/shared/models/main.model';
 import { SearchBoxComponent } from '../search-box/search-box.component';
 import { animate, style, transition, trigger } from '@angular/animations';
+import { ImportExcelComponent } from '@app/pages/category/reused/import-excel/import-excel.component';
 
 @Component({
     selector: 'app-main',
@@ -39,8 +40,9 @@ import { animate, style, transition, trigger } from '@angular/animations';
 })
 export class MainComponent implements OnInit {
     @ViewChild(SearchBoxComponent) _searchbox
+    @ViewChild(ImportExcelComponent) _importExcel
     //pagination
-    page: number
+    page: number = 1
     pageSize: number = 10;
     listLegalDocs: LegalDocModel[] = []
     searchKey: string = ""
@@ -116,6 +118,7 @@ export class MainComponent implements OnInit {
                 let data = result.data
                 if (data.content) {
                     this.listLegalDocs = data.content
+                    console.log(this.listLegalDocs)
                     this.totalLegalDocs = data.totalElements;
                 }
             }
@@ -193,5 +196,13 @@ export class MainComponent implements OnInit {
     back(){
         localStorage.clear();
         this.router.navigateByUrl(this.fileAppraisalUrl)
+    }
+
+    importExcel(){
+        this._importExcel.open()
+    }
+
+    onActionSuccess(){
+        this.getListLegalDocs(this.page, this.sortBy, this.sortOrder, this.searchKey, this.url);
     }
 }

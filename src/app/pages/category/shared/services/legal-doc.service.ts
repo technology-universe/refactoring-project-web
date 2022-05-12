@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
-import { LegalDocumentTypeModel } from '../models/legal-document-type';
 import { environment } from '@env/environment';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { CacheAll } from '@core/lib/cache';
 import { Constant } from '@core/constant/api-main/Constant';
 import { CacheConst } from '@app/core/constant/AnyConstant';

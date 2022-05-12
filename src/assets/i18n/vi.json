@@ -1940,7 +1940,9 @@
     "category-legal-document-form-type-select": "--- Chọn hình thức ---",
     "category-advance-search": "Tìm kiếm nâng cao",
     "back-to-major-handling": "Trở về trang Xử lí nghiệp vụ",
-    "category-legal-document-replace-doc": "Văn bản được thay thế, điều chỉnh bổ sung",
+    "category-legal-document-replace-doc": "Văn bản được thay thế",
+    "category-legal-document-replace-doc-select": "--- Chọn văn bản được thay thế ---",
+    "category-import-excel": "Nhập excel",
 
     "category-promulgate-agency-title": "Cơ quan ban hành văn bản",
     "category-promulgate-agency-create-title": "Tạo mới cơ quan ban hành văn bản",

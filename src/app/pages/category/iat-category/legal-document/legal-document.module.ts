@@ -9,7 +9,7 @@ import { DetailComponent } from './detail/detail.component';
 import { ViewFileComponent } from './view-file/view-file.component';
 import { NgxDocViewerModule } from 'ngx-doc-viewer';
 import { SearchBoxComponent } from './search-box/search-box.component';
-
+import { CategoryReusedModule } from '../../reused/category-reused.module';
 @NgModule({
   declarations: [MainComponent, CreateComponent, DetailComponent, ViewFileComponent, SearchBoxComponent],
   imports: [
@@ -18,6 +18,7 @@ import { SearchBoxComponent } from './search-box/search-box.component';
     ReusedModule,
     LegalDocRoutingModule,
     NgxDocViewerModule,
+    CategoryReusedModule
   ]
 })
 export class LegalDocModule { }
