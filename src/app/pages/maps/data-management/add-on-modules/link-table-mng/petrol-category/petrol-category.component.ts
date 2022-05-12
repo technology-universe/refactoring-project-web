@@ -14,6 +14,8 @@ import { UserPermissionService } from '@core/services/permission/services/user-p
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { CreatePetrolCategoryComponent } from './create-petrol-category/create-petrol-category.component';
+import { ActivatedRoute } from '@angular/router';
+import { debug } from 'console';
 
 @Component({
   selector: 'petrol-category',
@@ -25,7 +27,7 @@ export class PetrolCategoryComponent implements OnInit {
   @Input() size: string;
   @Output() onLoadData = new EventEmitter<object>();
 
-  @ViewChild('linkTableChildMngModal') modal: any;
+  @ViewChild('linkPetrolCategoryModal') modal: any;
   @ViewChild(CreatePetrolCategoryComponent) _actionModal: CreatePetrolCategoryComponent;
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
   title: string = "global_delete_title";
@@ -42,7 +44,6 @@ export class PetrolCategoryComponent implements OnInit {
   grandLayer: LayerListModel = new LayerListModel;
   //link table data
   parentKeyValue: KeyValueModel = new KeyValueModel;
-  parentTableModel: ChildTableModel = new ChildTableModel;
   //child of link table
   childLayer: LayerListModel = new LayerListModel;
   childFields: LayerFieldsModel[] = [];
@@ -52,8 +53,11 @@ export class PetrolCategoryComponent implements OnInit {
 
   showingData: any = [];
   page: number = 1;
-  pageSize: number = 5;
+  pageSize: number = 2;
+  sortOrder: string = "asc";
+  sortBy: string = "objectId";
   searchKey: string = "";
+  eqptId: string = "";
 
   isShowLoading: boolean = false;
 
@@ -61,8 +65,19 @@ export class PetrolCategoryComponent implements OnInit {
   _permissionUpdateType: PermissionType = PermissionType.update;
   _permissionDeleteType: PermissionType = PermissionType.delete;
 
-  constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
-    private authService: AuthService, private mapService: MapService, private userPermService: UserPermissionService) { }
+  constructor(
+    private modalService: NgbModal, 
+    private toast: ToastrService, 
+    public translate: TranslateService, 
+    private layerListService: LayerListService, 
+    private authService: AuthService, 
+    private mapService: MapService, 
+    private userPermService: UserPermissionService,
+    private route: ActivatedRoute) {
+      this.route.queryParams.subscribe(params => {
+        this.eqptId = params.eqptId;
+      });
+    }
 
   ngOnInit(): void {
     if (!this.centerPage) this.centerPage = false;
@@ -70,18 +85,18 @@ export class PetrolCategoryComponent implements OnInit {
   }
 
   checkPermission(objClass: LayerListModel, type: PermissionType){
+    // console.log("checkPermission", objClass, "-", type);
     return this.userPermService.checkPermission(objClass, type)
   }
 
-  open(childObjClassCode: string, parentTableModel: ChildTableModel, parentKeyValue: KeyValueModel, grandData: any, grandLayer: LayerListModel) {
+  open(childObjClassCode: string, parentKeyValue: KeyValueModel, grandData: any, grandLayer: LayerListModel) {
     debugger
     this.showingData = [];
     this.searchKey = "";
     this.childFields = [];
     this.childObjClassCode = "";
     this.grandLayer = new LayerListModel;
-    this.grandData = null;
-    this.parentTableModel = new ChildTableModel;
+    this.grandData = null; // 
     this.parentKeyValue = new KeyValueModel;
 
     this.modalReference = this.modalService.open(this.modal, {
@@ -97,10 +112,9 @@ export class PetrolCategoryComponent implements OnInit {
     //binding data
     this.grandData = grandData;
     this.grandLayer = grandLayer;
-    this.parentTableModel = parentTableModel;
     this.childObjClassCode = childObjClassCode;
     this.parentKeyValue = parentKeyValue;
-    this.loadData(this.grandData.code, this.parentKeyValue.value, this.searchKey);
+    this.loadData();
     this.getLayerFields(this.childObjClassCode, "");
     this.getCurrentObjClass(this.childObjClassCode, "");
   }
@@ -111,7 +125,7 @@ export class PetrolCategoryComponent implements OnInit {
     } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
       return 'by clicking on a backdrop';
     } else {
-      return  `with: ${reason}`;
+      return `with: ${reason}`;
     }
   }
 
@@ -124,6 +138,7 @@ export class PetrolCategoryComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.childFields = result.data as LayerFieldsModel[];
+        console.log("childFields: ", this.childFields);
         for (let field of this.childFields){
           if (this.notShowingFields.includes(field.code.toLowerCase()) || !field.componentUI) this.childFields = Basic.removeObj(this.childFields, field);
         }
@@ -143,7 +158,7 @@ export class PetrolCategoryComponent implements OnInit {
         for (let oc of data) {
           if (oc.code.toLowerCase() === layerCode.toLowerCase()) {
             this.childLayer = oc;
-            console.log("child layer: ", this.childLayer);
+            // console.log("child layer: ", this.childLayer);
             break;
           }
         }
@@ -155,13 +170,15 @@ export class PetrolCategoryComponent implements OnInit {
     })
   }
 
-  loadData(parentCode: string, tradeCode: string, searchKey: string) {
+  loadData(searchKey: string = "") {
     this.isShowLoading = true;
-    this.mapService.getLinkTableChildByCode(this.childObjClassCode, parentCode, tradeCode, searchKey).subscribe(rs => {
+    let eqptId = "60d638f6-3d17-4318-7ac9-08d9f75fd8f9"; // this.grandData.id;
+    this.mapService.getPetrolStationListPaging(eqptId, this.page, this.pageSize, this.sortBy, this.sortOrder, searchKey).subscribe(rs => {
       let result = rs as ApiReturnModel;
       this.isShowLoading = false;
       if (result.code == 0) {
-        this.showingData = result.data;
+        this.showingData = result.data.content;
+        console.log("showing data: ", this.showingData);
       } else if (result.code == 4) {
         this.showingData = [];
       } else {
@@ -173,15 +190,18 @@ export class PetrolCategoryComponent implements OnInit {
     })
   }
 
-  returnFieldData(objField: LayerFieldsModel, data){
+  returnFieldData(objField: LayerFieldsModel, data) {
     let returnData;
     let returnVal = "";
     for (const [key, value] of Object.entries(data)) {
-      if (key.toLowerCase() === objField.code.toLowerCase()) returnData = value;
+      if (key.toLowerCase() === objField.code.toLowerCase()) {
+        returnData = value;
+        break;
+      }
     } 
     if (returnData) {
       let checkTypeReturnString = ["string", "double", "int", "number", "float"];
-      if (checkTypeReturnString.includes(objField.dataType))  returnVal = returnData;
+      if (checkTypeReturnString.includes(objField.dataType)) returnVal = returnData;
       if (objField.componentUI == "TextArea") returnVal = AutoFormProcess.formatTextArea(returnData);
       if (objField.componentUI == "Combobox(SingleChoice)") returnVal = returnData.name;
       if (objField.componentUI == "Combobox(MultiChoice)") {
@@ -195,7 +215,6 @@ export class PetrolCategoryComponent implements OnInit {
       } 
       if (objField.dataType === "Date") returnVal = Basic.formatDate(returnData);
       if (objField.dataType === "DateTime") returnVal = Basic.formatDateTime(returnData);
-
       if (returnVal) return returnVal;
       else return null;  
     } else {
@@ -203,26 +222,26 @@ export class PetrolCategoryComponent implements OnInit {
     }
   }
 
-  search($event){
+  search($event) {
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData(this.grandData.code, this.parentKeyValue.value, this.searchKey);
+    this.loadData(this.searchKey);
   }
 
   create() {
     this._actionModal.open(this.childObjClassCode, this.parentKeyValue, this.grandData, "create", null);
   }
 
-  update(data){
+  update(data) {
     this._actionModal.open(this.childObjClassCode, this.parentKeyValue, this.grandData, "update", data);
   }
 
-  delete(data){
+  delete(data) {
     this._deleteModal.open(data.id)
   }
 
-  onActionSuccess(){
-    this.loadData(this.grandData.code, this.parentKeyValue.value, this.searchKey);
+  onActionSuccess() {
+    this.loadData(this.searchKey);
     this.onLoadData.emit();
   }
 

@@ -105,6 +105,7 @@ export class LinkTableMngComponent implements OnInit {
     this.childData = data;
     if (this.parentData.businessCode) this.usedCode = this.parentData.businessCode;
     else this.usedCode = this.parentData.code;
+    debugger
     this.loadData(this.childData.code, this.usedCode, this.searchKey);
     this.getCurrentObjClass(this.childData.code, this.childData.subCode);
     this.getLayerFields(this.childData.code, this.childData.subCode);
@@ -116,7 +117,7 @@ export class LinkTableMngComponent implements OnInit {
     } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
       return 'by clicking on a backdrop';
     } else {
-      return  `with: ${reason}`;
+      return `with: ${reason}`;
     }
   }
 
@@ -164,6 +165,7 @@ export class LinkTableMngComponent implements OnInit {
     this.isShowLoading = true;
     if (this.parentLayer.subCode) childCode = childCode + "/" + this.parentLayer.subCode;
     this.mapService.getLinkTableByCode(childCode, parentCode, searchKey).subscribe(rs => {
+      debugger
       let result = rs as ApiReturnModel;
       this.isShowLoading = false;
       if (result.code == 0) {
@@ -251,31 +253,31 @@ export class LinkTableMngComponent implements OnInit {
     this._mapModal.open(data.shape, this.childData, data);
   }
 
-  viewChild(childObjClassCode: string, data:any){
+  viewChild(childObjClassCode: string, data:any) {
     let parentKeyValue = new KeyValueModel;
-    if (childObjClassCode == "ChemicalDanger")
-    parentKeyValue = {
-      key: "tradeCode",
-      value: data.tradeCode
+    if (childObjClassCode == "ChemicalDanger") {
+      parentKeyValue = {
+        key: "tradeCode",
+        value: data.tradeCode
+      }
+      this._childsMngModal.open(childObjClassCode, this.childData, parentKeyValue, this.parentData, this.parentLayer);
     }
-    if (childObjClassCode == "IndustrialClusterEntLog")
-    parentKeyValue = {
-      key: "entCode",
-      value: data.entCode
+    if (childObjClassCode == "IndustrialClusterEntLog") {
+      parentKeyValue = {
+        key: "entCode",
+        value: data.entCode
+      }
+      this._childsMngModal.open(childObjClassCode, this.childData, parentKeyValue, this.parentData, this.parentLayer);
     }
-    this._childsMngModal.open(childObjClassCode, this.childData, parentKeyValue, this.parentData, this.parentLayer)
-  }
-
-  //TODO: write code for petrol category component (folder: petrol-category)
-  goToPetrolCategoryModal(childObjClassCode: string, data:any){
-    debugger
-    let parentKeyValue = new KeyValueModel;
-    if (childObjClassCode == "PetrolStationTank")
-    parentKeyValue = {
-      key: "tradeCode",
-      value: data.tradeCode
+    //TODO: write code for petrol category component (folder: petrol-category)
+    if (childObjClassCode == "PetrolStationTank") {
+      parentKeyValue = {
+        key: "tradeCode",
+        value: data.tradeCode
+      }
+      console.log("data: ", data);
+      this._petrolCategoryModal.open(childObjClassCode, parentKeyValue, this.parentData, this.parentLayer);
     }
-    this._petrolCategoryModal.open(childObjClassCode, this.childData, parentKeyValue, this.parentData, this.parentLayer)
   }
 
   //#region Import Excel && View Detail only for Chemical Detail 

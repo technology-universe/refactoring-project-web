@@ -24,7 +24,7 @@ export class CreatePetrolCategoryComponent implements OnInit {
   @Input() centerPage:boolean;
   @Input() size: string;
   @Output() onActionSuccess = new EventEmitter<object>();
-  @ViewChild('actionLinkTableChildMngModal') modal: any;
+  @ViewChild('actionLinkPetrolCategoryModal') modal: any;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   closeResult: string;
@@ -88,7 +88,7 @@ export class CreatePetrolCategoryComponent implements OnInit {
     } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
       return 'by clicking on a backdrop';
     } else {
-      return  `with: ${reason}`;
+      return `with: ${reason}`;
     }
   }
 
@@ -175,8 +175,8 @@ export class CreatePetrolCategoryComponent implements OnInit {
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
       data[this.parentKeyValue.key] = this.parentKeyValue.value;
       data['code'] = this.grandData.code;
-      if (this.isCreateModal) this.create(data);
-      else this.update(this.updateDataId, data);
+      // if (this.isCreateModal) this.create(data);
+      // else this.update(this.updateDataId, data);
     } else {
       let fields = requirementData.invalidFields.join(", ");
       this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))

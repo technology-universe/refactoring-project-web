@@ -761,4 +761,8 @@ export const Constant = {
     CHEMISTRY_GET_BY_CAS: 'Chemistry/byCAS/{cas}',
     CHEMISTRY_LIST: "Chemistry?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     CHEMISTRY_LIST_PAGING: "Chemistry/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+
+    // PetrolStation
+    PETROL_STATION_LIST_PAGING: "PetrolStationTank/listPaging",
+    
 }
