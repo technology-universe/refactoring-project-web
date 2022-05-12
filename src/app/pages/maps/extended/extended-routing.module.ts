@@ -14,6 +14,7 @@ const routes: Routes = [
   { path: 'FairsEventsTradePromoDomestic', canLoad:[AuthGuard], loadChildren: () => import('./pages/fairs-evt-domestic/fairs-evt-domestic.module').then(m => m.FairsEvtDomesticModule) },
   { path: 'FairsEventsTradePromoForeign', canLoad:[AuthGuard], loadChildren: () => import('./pages/fairs-evt-foreign/fairs-evt-foreign.module').then(m => m.FairsEvtForeignModule) },
   { path: 'EnterprisesDPI', canLoad:[AuthGuard], loadChildren: () => import('./pages/enterprise-dpi/enterprise-dpi.module').then(m => m.EnterpriseDpiModule) },
+  { path: 'AgrialIndustrialFacility', canLoad:[AuthGuard], loadChildren: () => import('./pages/agri-ind-facility/agri-ind-facility.module').then(m => m.AgrialIndustrialFacilityModule) },
 ];
 
 @NgModule({

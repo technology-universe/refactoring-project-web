@@ -23,3 +23,8 @@ export const CacheConst = {
     SIDEBAR_COLLAPSED: "sidebar:collapsed",
     DICTIONARY_FIELDS: "dictionary:fields"
 }
+
+export const LocalStorageKey = {
+    DATA_GEO_POINT_KEY: "DATA_GEO_POINT_KEY",
+    PREVIOUS_URL_GEO_POINT_KEY: "PREVIOUS_URL_GEO_POINT_KEY",
+}

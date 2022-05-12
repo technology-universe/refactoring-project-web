@@ -3,7 +3,8 @@
         <div [hidden]="!checkConstraintFieldByAnother(item.value.parentCode, item.value.parentCondition)">
             <div *ngIf="isCreatePage || (!isCreatePage && item.key != 'Code')" class="row popup-row align-items-center">
                 <div class="col-5 p-1">
-                    <span class="popup-content-title font-weight-bold">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>:
+                    <span class="popup-content-title font-weight-bold">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>: 
+                    <span *ngIf="item.value.componentUi == 'GeoPoint'" class="mdi mdi-map-marker-check text-info geo-point" (click)="onClick()"></span>
                 </div>
                 <div class="col-7 p-1">
                     <!-- <input *ngIf="item.value.componentUi == 'InputText' && item.value.type == 'string'" 
@@ -35,6 +36,18 @@
                             [searchId]="'searchForSelectMultiChoice'" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
                             (onSelect)="item.value.value = $event; onChangeInput()">
                         </auto-form-multi-choice>
+                    </div>
+                    <div *ngIf="item.value.componentUi == 'GeoPoint'" class="mb-2 geo-point-grid">
+                        <span class="popup-content-title font-weight-bold">{{ 'global_longitude' | translate }}: </span>
+                        <input [value]="item?.value?.value?.coordinates?.length ? item.value.value.coordinates[0] : ''"
+                                type="text"
+                                class="form-control mb-2 pt-0 pb-0"
+                                disabled="disabled">                  
+                        <span class="popup-content-title font-weight-bold">{{ 'global_latitude' | translate }}: </span>
+                        <input [value]="item?.value?.value?.coordinates?.length ? item.value.value.coordinates[1] : ''"
+                                type="text"
+                                class="form-control mb-2 pt-0 pb-0"
+                                disabled="disabled">      
                     </div>
                     <div *ngIf="validate(item.value.regex, item.value.value, item.value.maxSize, item.value.minSize, item.value.maxValue, item.value.minValue)" class="error-status">
                         {{item.value.name}} {{validate(item.value.regex, item.value.value, item.value.maxSize, item.value.minSize, item.value.maxValue, item.value.minValue)}}

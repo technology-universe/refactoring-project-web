@@ -23,6 +23,7 @@ import { AttachedFileModalComponent } from './attached-file-modal/attached-file-
 import { SelectboxMultiChoiceComponent } from './selectbox-multi-choice/selectbox-multi-choice.component';
 import { ViewAttachFileModalComponent } from './view-attach-file-modal/view-attach-file-modal.component';
 import { NgxDocViewerModule } from 'ngx-doc-viewer';
+import { SelectboxMultiChoiceTableComponent } from './selectbox-multi-choice-table/selectbox-multi-choice-table.component';
 
 
 @NgModule({
@@ -44,7 +45,8 @@ import { NgxDocViewerModule } from 'ngx-doc-viewer';
     RequiredNotifyComponent,
     AttachedFileModalComponent,
     SelectboxMultiChoiceComponent,
-    ViewAttachFileModalComponent
+    ViewAttachFileModalComponent,
+    SelectboxMultiChoiceTableComponent
   ],
   imports: [
     CommonModule,
@@ -69,7 +71,8 @@ import { NgxDocViewerModule } from 'ngx-doc-viewer';
     RequiredNotifyComponent,
     AttachedFileModalComponent,
     SelectboxMultiChoiceComponent,
-    ViewAttachFileModalComponent
+    ViewAttachFileModalComponent,
+    SelectboxMultiChoiceTableComponent
   ]
 })
 export class ReusedModule { }

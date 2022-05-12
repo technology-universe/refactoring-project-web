@@ -22,7 +22,24 @@
                 </div> 
                 <div class="pr-5 pl-5">
                     <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem);" [config]="scrollbarConfig">
+                        <!-- [data]="listDocumentScope" [searchId]="'selectedDocumentScopeId'" [title]="titleDocumentScope" (onSelect)="onSelectDocumentScope($event)" -->
                         <div *ngIf="objFields" class="popup-content">
+                            <div class="row popup-row align-items-center">
+                                <div class="col-5 p-1">
+                                    <span class="popup-content-title font-weight-bold">{{renderNameByCode('Fields')}}</span><span class="text-danger"> *</span>:
+                                </div>
+                                <div class="col-7 p-1">
+                                    <selectbox-w-search #selectboxFieldId [data]="fieldsData" [title]="selectboxFieldTitle" [searchId]="'selectedFieldsId'" (onSelect)="onSelectField($event)"></selectbox-w-search>
+                                </div>
+                            </div>
+                            <div class="row popup-row align-items-center">
+                                <div class="col-5 p-1">
+                                    <span class="popup-content-title font-weight-bold">{{renderNameByCode('Targets')}}</span><span class="text-danger"> *</span>:
+                                </div>
+                                <div class="col-7 p-1">
+                                    <selectbox-multi-choice-table #selectboxMultiTargetId [dropdownData]="targetsData" [currentValue]="selectedTarget" [title]="selectboxMultiTargetTitle" [searchId]="'selectboxMultiTargetsId'" (onSelect)="onSelectTarget($event)"></selectbox-multi-choice-table>
+                                </div>
+                            </div>
                             <auto-form [data]="_returnData" [isCreatePage]="isCreatePage" (onFormChange)="onFormChange($event)"></auto-form>
                         </div>
                     </perfect-scrollbar>
