@@ -17,9 +17,15 @@ export class AutoFormDataModel {
     maxValue: string;
     minValue: string;
     parentCmbUI: ParentCmbUIModel;
+    parentMeasureCmbUI: ParentMeasureCmbUIModel;
 }
 
 export class ParentCmbUIModel {
     code: string;
     queryParam: string;
+}
+
+export class ParentMeasureCmbUIModel {
+    isMeasureUnit: boolean;
+    parentComponentUI: string;
 }

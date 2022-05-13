@@ -28,16 +28,21 @@
                 <table class="table table-borderless table-hover">
                      <thead class="table-light">
                         <tr>
-                            <th *ngFor="let field of childFields" class="text-center">{{field.name}}</th>
+                            <ng-container *ngFor="let field of childFields">
+                                <th *ngIf="!checkUnitField(field)" class="text-center">{{field.name}}</th>
+                            </ng-container>
                             <th class="text-center" style="width: 100px!important">{{'global_action' | translate}}</th>
                         </tr>
                     </thead>
                     <tbody *ngIf="showingData.length > 0">
                         <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize">
-                            <td style="height: 40px; font-size: .8rem;" *ngFor="let field of childFields" class="text-center">
-                                <span *ngIf="returnFieldData(field, data)" [innerHTML]="returnFieldData(field, data)"></span>
-                                <i class="not-found-content" *ngIf="!returnFieldData(field, data)"> {{'global_no-infor'| translate}} </i>    
-                            </td>
+                            <ng-container *ngFor="let field of childFields">
+                                <td style="height: 40px; font-size: .8rem;" *ngIf="!checkUnitField(field)" class="text-center">
+                                    <span *ngIf="returnFieldData(field, data)" [innerHTML]="returnFieldData(field, data)"></span>
+                                    <span [innerHTML]="returnFieldData(getUnitField(field), data) ? '(' + returnFieldData(getUnitField(field), data) + ')' : ''"></span>
+                                    <i class="not-found-content" *ngIf="!returnFieldData(field, data)"> {{'global_no-infor'| translate}} </i>
+                                </td>
+                            </ng-container>
                             <td class="text-center">
                                 <!-- Chủng loại: xăng dầu A101 -->
                                 <button class="btn btn-action" *ngIf="data?.kind?.code === 'A101'" title="{{'extended-management-tank_detail-title' | translate}}" (click)="viewChild('PetrolStationTank', data)">

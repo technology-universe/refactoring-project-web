@@ -179,6 +179,7 @@ export class LinkTableMngComponent implements OnInit {
   }
 
   returnFieldData(objField: LayerFieldsModel, data){
+    if (!objField) return null;
     let returnData;
     let returnVal = "";
     for (const [key, value] of Object.entries(data)) {
@@ -282,4 +283,30 @@ export class LinkTableMngComponent implements OnInit {
     this._detailModal.open(this.childData, this.parentData)
   }
   //#endregion
+
+  checkUnitField(field: LayerFieldsModel): boolean {
+    if (!field) return false;
+    const extra = field?.extra;
+    if(extra && Basic.checkValidJSONString(extra)) {
+      const jsonExtra = JSON.parse(extra);
+      return jsonExtra?.isMeasureUnit;
+    }
+    return false;
+  }
+
+  getUnitField(field: LayerFieldsModel): LayerFieldsModel {
+    if (!field) return null;
+
+    for (const childField of this.childFields) {
+      const extra = childField?.extra;
+      if(extra && Basic.checkValidJSONString(extra)) {
+        const jsonExtra = JSON.parse(extra);
+        if(jsonExtra?.parentComponentUI === field.code) {
+          return childField;
+        }
+      }
+    }
+
+    return null;
+  }
 }

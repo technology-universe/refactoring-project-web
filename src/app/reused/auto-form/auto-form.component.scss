@@ -8,6 +8,20 @@
   min-height: 30px;
 }
 
+.div-unit-field {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+}
+
+.div-unit-field .unit-field {
+  display: inline-flex;
+  align-items: stretch;
+}
+
+.div-unit-field .unit-field .col-5.p-1 {
+  text-align: end;
+}
+
 .geo-point-grid {
   display: grid;
   grid-template-columns: 2fr 8fr;
