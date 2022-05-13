@@ -15,12 +15,17 @@ export class AutoFormComponent implements OnInit {
   @Output() onFormChange = new EventEmitter<object>();
   @Output() onClickGeoPoint = new EventEmitter<object>();
   
+  dataKeyValuePairs: any = [];
+  unitField: any = {};
+
   constructor(private pubSubService: PubSubService) {
   }
 
   ngOnInit(): void {
     if (!this.data) this.data = {};
     if (typeof this.isCreatePage != "boolean") this.isCreatePage = true;
+
+    this.dataKeyValuePairs = Object.entries(this.data).map(([key, value]) => ({key, value}));
   }
 
   orderBySeqNumber = (old, nw) => {
@@ -69,5 +74,10 @@ export class AutoFormComponent implements OnInit {
         return bool;
       }
     }
+  }
+
+  getUnitField(key: string): boolean {
+    this.unitField = this.dataKeyValuePairs.find(subItem => subItem?.value?.parentMeasureCmbUI?.parentComponentUI === key);
+    return this.unitField;
   }
 }
