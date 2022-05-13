@@ -215,6 +215,7 @@ export class TabsRecordComponent implements OnInit {
     // this.changePage();
   }
 
+  // NOTE: fix config when merge "dev_hung" to "dev"
   changePage($event) {
     // this.collectionSize = this.dataTableFilter.length;
     // this.dataTable = this.dataTableFilter.map((user, i) => ({ id: i + 1, ...user }))

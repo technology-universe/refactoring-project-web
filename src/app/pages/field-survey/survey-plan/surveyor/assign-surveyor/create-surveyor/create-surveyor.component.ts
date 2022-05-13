@@ -68,7 +68,6 @@ export class CreateSurveyorComponent implements OnInit {
   }
 
   open() {
-    console.log(this.surveyData);
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,

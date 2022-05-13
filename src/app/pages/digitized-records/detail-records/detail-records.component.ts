@@ -102,7 +102,6 @@ export class DetailRecordsComponent implements OnInit {
         value: this.businessCode
       }] as ChangeURLModel[];
     if (this.objClassCode !== undefined && this.objClassSubCode !== undefined) {
-      console.log("3.", this.objClassCode, JSON.stringify(this.objClassSubCode));
       let dataExtends = [
         {
           key: "objClassCode",
@@ -114,7 +113,6 @@ export class DetailRecordsComponent implements OnInit {
       ] as ChangeURLModel[];
       data = data.concat(dataExtends);
     }
-    console.log("4.", data);
     this.BasicService.replaceUrlParams(currentUrl, data);
   }
 

@@ -107,7 +107,6 @@ export class AssignSurveyorComponent implements OnInit {
     if (this.isCheckAll) return this.isCheckAll;
     else {
       let isChecked = Basic.isArrayIncludesObject(this.selectedUser, surveyorData.id);
-      console.log(isChecked);
       return isChecked;
     }
   }

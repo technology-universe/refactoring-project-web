@@ -1,6 +1,6 @@
 import { ElementRef, Injectable } from "@angular/core";
 import { environment } from "@env/environment";
-import { HttpClient } from "@angular/common/http";
+import { HttpClient, HttpParams } from "@angular/common/http";
 import { ShapeModel } from "@shared/models/global.model";
 import { LayerConstant } from "@core/constant/api-main/Layer_Constant";
 import { MapDefaultConfig } from "../map-config.constant";
@@ -39,6 +39,7 @@ import Measurement from "@arcgis/core/widgets/Measurement";
 import GraphicsLayer from "@arcgis/core/layers/GraphicsLayer";
 import SimpleMarkerSymbol from "@arcgis/core/symbols/SimpleMarkerSymbol";
 import LineSymbolMarker from "@arcgis/core/symbols/LineSymbolMarker";
+import { Constant } from "@app/core/constant/api-main/Constant";
 
 @Injectable({
   providedIn: "root",
@@ -1825,7 +1826,6 @@ export class MapService {
       .replace("{table_code}", tableCode)
       .replace("{code}", code)
       .replace("{searchKey}", searchKey);
-
     return this.http.get(url);
   }
 
@@ -1861,6 +1861,7 @@ export class MapService {
     return this.http.get(url);
   }
   //#endregion
+
   //#region Ditagis Basemap
   public loginToGetToken() {
     const url = this.ditagisApiUrl.concat("/auth/login");
@@ -1869,6 +1870,47 @@ export class MapService {
       password: MapDefaultConfig.basemapSettings.password,
     };
     return this.http.post(url, data);
+  }
+  //#endregion
+
+  //#region petrol category
+  public getPetrolStationTankListPaging(
+    eqptId: string,
+    pageIndex: number,
+    pageSize: number,
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+  ) {
+    const url = this.mainApiUrl.concat(Constant.PETROL_STATION_LIST_PAGING)
+    let params = new HttpParams()
+      .set("pageIndex", pageIndex.toString())
+      .set("pageSize", pageSize.toString())
+      .set("sortBy", sortBy)
+      .set("sortOrder", sortOrder)
+      .set("searchKey", searchKey)
+      .set("eqptId", eqptId)
+    return this.http.get(url, { params });
+  }
+
+  public createPetrolStationTank(data: any) {
+    const url = this.mainApiUrl.concat(Constant.PETROL_STATION_CREATE);
+    return this.http.post(url, data);
+  }
+
+  public getDetailPetrolStationTank(id: string) {
+    const url = this.mainApiUrl.concat(Constant.PETROL_STATION_DETAIL).replace("{id}", id);
+    return this.http.get(url);
+  }
+
+  public updatePetrolStationTank(id: string, data: any) {
+    const url = this.mainApiUrl.concat(Constant.PETROL_STATION_UPDATE).replace("{id}", id)
+    return this.http.put(url, data);
+  }
+
+  public deletePetrolStationTank(id: string) {
+    const url = this.mainApiUrl.concat(Constant.PETROL_STATION_DELETE).replace("{id}", id)
+    return this.http.delete(url);
   }
   //#endregion
 }

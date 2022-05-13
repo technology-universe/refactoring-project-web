@@ -18,6 +18,8 @@ import { ImportExcelComponent } from './tools/import-excel/import-excel.componen
 import { DetailModalComponent } from './tools/detail-modal/detail-modal.component';
 import { ChildsComponent } from './childs/childs.component';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
+import { PetrolCategoryComponent } from './petrol-category/petrol-category.component';
+import { PetrolStationEqptModel } from './shared/models/link-table-mng.model';
 
 @Component({
   selector: 'link-table-mng',
@@ -33,6 +35,7 @@ export class LinkTableMngComponent implements OnInit {
   @ViewChild(CreateComponent) _actionModal: CreateComponent;
   @ViewChild(MapModalComponent) _mapModal: MapModalComponent;
   @ViewChild(ChildsComponent) _childsMngModal: ChildsComponent;
+  @ViewChild(PetrolCategoryComponent) _petrolCategoryModal: PetrolCategoryComponent;
   @ViewChild(ImportExcelComponent) _importExcelModal: ImportExcelComponent;
   @ViewChild(DetailModalComponent) _detailModal: DetailModalComponent;
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
@@ -114,7 +117,7 @@ export class LinkTableMngComponent implements OnInit {
     } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
       return 'by clicking on a backdrop';
     } else {
-      return  `with: ${reason}`;
+      return `with: ${reason}`;
     }
   }
 
@@ -248,19 +251,26 @@ export class LinkTableMngComponent implements OnInit {
     this._mapModal.open(data.shape, this.childData, data);
   }
 
-  viewChild(childObjClassCode: string, data:any){
+  viewChild(childObjClassCode: string, data:any) {
     let parentKeyValue = new KeyValueModel;
-    if (childObjClassCode == "ChemicalDanger")
-    parentKeyValue = {
-      key: "tradeCode",
-      value: data.tradeCode
+    if (childObjClassCode == "ChemicalDanger") {
+      parentKeyValue = {
+        key: "tradeCode",
+        value: data.tradeCode
+      }
+      this._childsMngModal.open(childObjClassCode, this.childData, parentKeyValue, this.parentData, this.parentLayer);
     }
-    if (childObjClassCode == "IndustrialClusterEntLog")
-    parentKeyValue = {
-      key: "entCode",
-      value: data.entCode
+    if (childObjClassCode == "IndustrialClusterEntLog") {
+      parentKeyValue = {
+        key: "entCode",
+        value: data.entCode
+      }
+      this._childsMngModal.open(childObjClassCode, this.childData, parentKeyValue, this.parentData, this.parentLayer);
     }
-    this._childsMngModal.open(childObjClassCode, this.childData, parentKeyValue, this.parentData, this.parentLayer)
+    if (childObjClassCode == "PetrolStationTank") {
+      let petrolStationEqpt = data as PetrolStationEqptModel;
+      this._petrolCategoryModal.open(childObjClassCode, petrolStationEqpt, this.parentLayer);
+    }
   }
 
   //#region Import Excel && View Detail only for Chemical Detail 
