@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 
 @Injectable({
@@ -81,12 +81,12 @@ export class ExtendedManagementService {
     return this.http.get(url);
   }
 
-  getListEnterprisesGroupCode(layerCode: string, layerSubCode: string, searchKey: string, code: string) {
+  getListEnterprisesGroupCode(layerCode: string, layerSubCode: string, searchKey: string, code: string, urlParams: string = "") {
     let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA_BY_GROUP_CODE)
                               .replace("{layer_code}", layerCode)
                               .replace("{code}", code)
-                              .replace("{searchKey}", searchKey);
-                              
+                              .replace("{searchKey}", searchKey).concat(urlParams);
+
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
 
@@ -118,13 +118,12 @@ export class ExtendedManagementService {
   }
 
   getExtendLayerByCode(layerCode: string, layerSubCode: string, code: string){
-    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA_BY_CODE)
-                              .replace("{layer_code}", layerCode)
-                              .replace("{code}", code);
-
+    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA_BY_CODE).replace("{layer_code}", layerCode);
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
 
+    let params = new HttpParams();
+    if (code === "all") params = params.set("code", code);
     return this.http.get(url);
   }
   ///#endregion
