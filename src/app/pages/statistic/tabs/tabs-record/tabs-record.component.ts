@@ -214,8 +214,6 @@ export class TabsRecordComponent implements OnInit {
     this.collectionSize = this.dataTableFilter.length;
     this.dataTable = this.dataTableFilter.map((user, i) => ({ id: i + 1, ...user }))
       .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
-    
-    console.log(this.dataTable);
   }
 
   onModelChangeForm(event) {

@@ -26,7 +26,7 @@
                         </tr>
                     </thead>
                     <tbody *ngIf="showingData.length > 0">
-                        <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize">
+                        <tr *ngFor="let data of showingData">
                             <td style="height: 40px; font-size: .8rem;" *ngFor="let field of childFields"
                                 class="text-center">
                                 <span *ngIf="returnFieldData(field, data)" [innerHTML]="returnFieldData(field, data)"></span>
@@ -54,7 +54,7 @@
     </div>
     <div class="modal-footer bg-white pt-0 pb-0">
         <div *ngIf="showingData.length">
-            <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="showingData.length"
+            <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="totalPage" (pageChange)="changePage($event)"
                 [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false" aria-label="Default pagination"
                 class="mt-2 pagination-rounded d-flex justify-content-end"></ngb-pagination>
         </div>

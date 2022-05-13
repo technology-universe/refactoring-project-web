@@ -68,7 +68,6 @@ export class CreateComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.objFields = result.data;
-          console.log(this.objFields);
           if (this.isCreatePage) {
             this.showingData = new SurveyPlanModel();
             this.filterNotInputFields();

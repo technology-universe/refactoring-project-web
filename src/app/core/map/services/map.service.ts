@@ -1826,7 +1826,6 @@ export class MapService {
       .replace("{table_code}", tableCode)
       .replace("{code}", code)
       .replace("{searchKey}", searchKey);
-    console.log(url);
     return this.http.get(url);
   }
 
@@ -1875,7 +1874,7 @@ export class MapService {
   //#endregion
 
   //#region petrol category
-  public getPetrolStationListPaging(
+  public getPetrolStationTankListPaging(
     eqptId: string,
     pageIndex: number,
     pageSize: number,
@@ -1892,6 +1891,26 @@ export class MapService {
       .set("searchKey", searchKey)
       .set("eqptId", eqptId)
     return this.http.get(url, { params });
+  }
+
+  public createPetrolStationTank(data: any) {
+    const url = this.mainApiUrl.concat(Constant.PETROL_STATION_CREATE);
+    return this.http.post(url, data);
+  }
+
+  public getDetailPetrolStationTank(id: string) {
+    const url = this.mainApiUrl.concat(Constant.PETROL_STATION_DETAIL).replace("{id}", id);
+    return this.http.get(url);
+  }
+
+  public updatePetrolStationTank(id: string, data: any) {
+    const url = this.mainApiUrl.concat(Constant.PETROL_STATION_UPDATE).replace("{id}", id)
+    return this.http.put(url, data);
+  }
+
+  public deletePetrolStationTank(id: string) {
+    const url = this.mainApiUrl.concat(Constant.PETROL_STATION_DELETE).replace("{id}", id)
+    return this.http.delete(url);
   }
   //#endregion
 }

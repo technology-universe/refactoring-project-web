@@ -156,7 +156,6 @@ export class ReportService {
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
         url = url.replace(/&+/g, '&');
-        debugger
         return this.http.get<any>(url)
     }
     getDataExcel(layer: string, subCode: string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string, criUrl:string) {

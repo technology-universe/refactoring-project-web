@@ -764,5 +764,8 @@ export const Constant = {
 
     // PetrolStation
     PETROL_STATION_LIST_PAGING: "PetrolStationTank/listPaging",
-    
+    PETROL_STATION_CREATE: "PetrolStationTank",
+    PETROL_STATION_DETAIL: "PetrolStationTank/{id}", 
+    PETROL_STATION_UPDATE: "PetrolStationTank/{id}",
+    PETROL_STATION_DELETE: "PetrolStationTank/{id}",
 }

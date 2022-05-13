@@ -19,6 +19,7 @@ import { DetailModalComponent } from './tools/detail-modal/detail-modal.componen
 import { ChildsComponent } from './childs/childs.component';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { PetrolCategoryComponent } from './petrol-category/petrol-category.component';
+import { PetrolStationEqptModel } from './shared/models/link-table-mng.model';
 
 @Component({
   selector: 'link-table-mng',
@@ -105,7 +106,6 @@ export class LinkTableMngComponent implements OnInit {
     this.childData = data;
     if (this.parentData.businessCode) this.usedCode = this.parentData.businessCode;
     else this.usedCode = this.parentData.code;
-    debugger
     this.loadData(this.childData.code, this.usedCode, this.searchKey);
     this.getCurrentObjClass(this.childData.code, this.childData.subCode);
     this.getLayerFields(this.childData.code, this.childData.subCode);
@@ -165,12 +165,10 @@ export class LinkTableMngComponent implements OnInit {
     this.isShowLoading = true;
     if (this.parentLayer.subCode) childCode = childCode + "/" + this.parentLayer.subCode;
     this.mapService.getLinkTableByCode(childCode, parentCode, searchKey).subscribe(rs => {
-      debugger
       let result = rs as ApiReturnModel;
       this.isShowLoading = false;
       if (result.code == 0) {
         this.showingData = result.data;
-        console.log(this.showingData);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -269,14 +267,9 @@ export class LinkTableMngComponent implements OnInit {
       }
       this._childsMngModal.open(childObjClassCode, this.childData, parentKeyValue, this.parentData, this.parentLayer);
     }
-    //TODO: write code for petrol category component (folder: petrol-category)
     if (childObjClassCode == "PetrolStationTank") {
-      parentKeyValue = {
-        key: "tradeCode",
-        value: data.tradeCode
-      }
-      console.log("data: ", data);
-      this._petrolCategoryModal.open(childObjClassCode, parentKeyValue, this.parentData, this.parentLayer);
+      let petrolStationEqpt = data as PetrolStationEqptModel;
+      this._petrolCategoryModal.open(childObjClassCode, petrolStationEqpt, this.parentLayer);
     }
   }
 

@@ -503,6 +503,5 @@ export class TabsCountComponent implements OnInit {
       dataTableGenerate.push(total)
     }
     this.dataTableGenerateAll.push(dataTableGenerate);
-    console.log(this.dataTableGenerateAll)
   }
 }

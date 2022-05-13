@@ -1,19 +1,16 @@
 import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { LayerFieldsModel, LayerListModel, ChildTableModel } from '@shared/models/layerlist.model';
+import { LayerFieldsModel, LayerListModel } from '@shared/models/layerlist.model';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { MapService } from '@core/map/services/map.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { ApiReturnModel, KeyValueModel } from '@shared/models/global.model';
+import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@core/services/auth/auth.service';
 import { AutoFormProcess } from "@core/lib/auto-form-process";
 import { AutoFormRegex } from '@core/lib/auto-form-regex';
-import { ChemistryService } from '@app/pages/category/shared/services/chemistry.service';
-import { ChemistryModel } from '@app/pages/category/shared/models/category.model';
-import { ConfirmInputModalComponent } from '@reused/confirm-input-modal/confirm-input-modal.component';
-import { Basic } from '@app/core/lib/basic';
+import { PetrolStationEqptModel } from '../../shared/models/link-table-mng.model';
 
 @Component({
   selector: 'create-petrol-category',
@@ -30,56 +27,52 @@ export class CreatePetrolCategoryComponent implements OnInit {
   closeResult: string;
   modalReference: NgbModalRef;
 
-  childData: ChildTableModel = new ChildTableModel;
   childLayer: LayerListModel = new LayerListModel;
   childFields: LayerFieldsModel[] = [];
   notShowingFields: string[] = [];
 
-  showingData: any;
-  updateDataId: string = "";
+  selectedRowData: any;
+  petrolStationEqpt: PetrolStationEqptModel = new PetrolStationEqptModel();
 
-  grandData: any;
-
-  actionType: string = "create";
   isCreateModal: boolean = true;
   isShowLoading: boolean = false;
 
   _returnData: object = {};
 
-  parentKeyValue: KeyValueModel = new KeyValueModel;
   childObjClassCode: string = "";
 
-  isSyncData: boolean = false;
-  syncTitle: string = "map-sync_data_cas-title";
-  syncContent: string = "map-sync_data_cas-content";
-  syncType: string = "update";
-  @ViewChild(ConfirmInputModalComponent) _syncModal: ConfirmInputModalComponent;
-
-  constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
-    private authService: AuthService, private mapService: MapService, private chemistryService: ChemistryService) { }
+  constructor(
+    private modalService: NgbModal, 
+    private toast: ToastrService, 
+    public translate: TranslateService, 
+    private layerListService: LayerListService, 
+    private authService: AuthService, 
+    private mapService: MapService
+  ) { }
 
   ngOnInit(): void {
     if (!this.centerPage) this.centerPage = false;
     if (!this.size) this.size = 'lg'; //size: sm, md, lg
   }
 
-  open(childObjClassCode: string, parentKeyValue: KeyValueModel, grandData:any, actionType: string, actionData: any) {
+  open(childObjClassCode: string, petrolStationEqpt: PetrolStationEqptModel, actionType: string, actionData: any) {
     //reset data
-    this.childData = new ChildTableModel;
     this.childLayer = new LayerListModel;
     this.childFields = [];
-    this.childObjClassCode = "";
-    this.notShowingFields = ["id", "createdat", "code", "updatedat", "statusupdat", "shape", "objectid"];
-    this.isSyncData = false;
+    this.notShowingFields = ["id", "updatedat", "eqptid"];
     //set data
-    this.showingData = actionData;
-    this.grandData = grandData;
-    this.parentKeyValue = parentKeyValue;
-    this.notShowingFields.push(this.parentKeyValue.key.toLowerCase()); //hide Key fields when update/create
     this.childObjClassCode = childObjClassCode;
-    if (this.childObjClassCode === "ChemicalDanger") this.isSyncData = true;
-    this.actionType = actionType;
-    this.checkActionType(this.actionType);
+    this.petrolStationEqpt = petrolStationEqpt;
+    if (actionType == "create") {
+      this.isCreateModal = true;
+      this.selectedRowData = null;
+    }
+    if (actionType == "update") {
+      this.isCreateModal = false;
+      this.selectedRowData = actionData;
+    }
+    this.getCurrentObjClass(this.childObjClassCode, "");
+    this.getLayerFields(this.childObjClassCode, "");
   }
 
   private getDismissReason(reason: any): string {
@@ -107,20 +100,6 @@ export class CreatePetrolCategoryComponent implements OnInit {
 
   close(){
     this.modalReference.close();
-  }
-
-  checkActionType(actionType){
-    if (actionType == "create") {
-      this.isCreateModal = true;
-      this.showingData = null;
-    }
-    
-    if (actionType == "update") {
-      this.isCreateModal = false;
-      if (this.showingData) this.updateDataId = this.showingData.id;
-    }
-    this.getCurrentObjClass(this.childObjClassCode, "");
-    this.getLayerFields(this.childObjClassCode, "");
   }
   
   getCurrentObjClass(layerCode, layerSubCode) {
@@ -159,8 +138,7 @@ export class CreatePetrolCategoryComponent implements OnInit {
 
   //#region Auto Form
   filterNotInputFields() {
-    this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreateModal, this.childFields, this.notShowingFields);
-    console.log(this._returnData);
+    this._returnData = AutoFormProcess.FormatToShowing(this.selectedRowData, this.isCreateModal, this.childFields, this.notShowingFields, true);
   }
 
   onFormChange($event) {
@@ -173,10 +151,10 @@ export class CreatePetrolCategoryComponent implements OnInit {
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     if (requirementData.isValid) { 
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-      data[this.parentKeyValue.key] = this.parentKeyValue.value;
-      data['code'] = this.grandData.code;
-      // if (this.isCreateModal) this.create(data);
-      // else this.update(this.updateDataId, data);
+      data["eqptId"] = this.petrolStationEqpt.id;
+      
+      if (this.isCreateModal) this.create(data);
+      else this.update(this.selectedRowData.id, data);
     } else {
       let fields = requirementData.invalidFields.join(", ");
       this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
@@ -184,7 +162,7 @@ export class CreatePetrolCategoryComponent implements OnInit {
   }
 
   create(data){
-    this.mapService.addFeatureToLayer(this.childObjClassCode, "", data).subscribe(rs => {
+    this.mapService.createPetrolStationTank(data).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("global_create_success"));
@@ -199,7 +177,7 @@ export class CreatePetrolCategoryComponent implements OnInit {
   }
 
   update(id: string, data){
-    this.mapService.updateFeatureToLayer(this.childObjClassCode, "", id, data).subscribe(rs => {
+    this.mapService.updatePetrolStationTank(id, data).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("global_update_success"));
@@ -223,45 +201,4 @@ export class CreatePetrolCategoryComponent implements OnInit {
     return AutoFormRegex.AutoValidate(type, value, maxSize, minSize, maxValue, minValue);
   }
   //#endregion
-
-  //#region Chemical Danger - Sync By CAS Code
-  openSyncDataByCAS(){
-    this._syncModal.open(null);
-  }
-
-  submitSync($event) {
-    let cas = $event.inputValue;
-    this.chemistryService.getByCAS(cas).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        let data = result.data as ChemistryModel;
-        this.resetAndSyncData(data);
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
-  }
-
-  resetAndSyncData(data: ChemistryModel) {
-    let i = 1;
-    for (const [key, value] of Object.entries(this._returnData)) { 
-      this._returnData[key].value = null;
-      i++;
-      if (i == Object.keys(this._returnData).length) this.syncData(data);
-    }
-  }
-
-  syncData(data: ChemistryModel){
-    for (const [key, value] of Object.entries(data)) {
-      if (this._returnData[Basic.uppercaseFirstLetter(key)]) {
-        this._returnData[Basic.uppercaseFirstLetter(key)].value = value;
-      } 
-    }
-    this._syncModal.close();
-    this.toast.success(this.translate.instant("global_sync_data-success"));
-  }
-  //#endregion
-
 }

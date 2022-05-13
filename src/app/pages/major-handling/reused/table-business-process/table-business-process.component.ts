@@ -295,7 +295,6 @@ export class TableBusinessProcessComponent implements OnInit {
     else this.isShowButtonMulti = false
   }
   multiDoc(item) {
-    debugger
     let title = item.name;
     this.ModalAssign.open(title, this.selectDoc, item);
   }
