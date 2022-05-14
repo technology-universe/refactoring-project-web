@@ -7,6 +7,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../../shared/services/report.service';
 import { TranslateService } from '@ngx-translate/core';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'app-tabs-record-license',
@@ -17,6 +18,7 @@ export class TabsRecordLicenseComponent implements OnInit {
   page: number = 1;
   pageSize: number = 5;
   collectionSize = 0; 
+  item: any;
   itemClicked: number = -1;
 
   dataTable = [];
@@ -94,12 +96,14 @@ export class TabsRecordLicenseComponent implements OnInit {
         }
       });
     }
-    this.changePage();
+    // this.changePage();
   }
-  changePage() {
-    this.collectionSize = this.dataTableFilter.length;
-    this.dataTable = this.dataTableFilter.map((user, i) => ({ id: i + 1, ...user }))
-      .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
+  changePage($event) {
+    // this.collectionSize = this.dataTableFilter.length;
+    // this.dataTable = this.dataTableFilter.map((user, i) => ({ id: i + 1, ...user }))
+    //   .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
+    this.page = $event as number;
+    this.getdataPBCert(this.item);
   }
   genderDataHeader(cri, data) {
     for (let i = 0; i < data.length; i++) {
@@ -113,6 +117,7 @@ export class TabsRecordLicenseComponent implements OnInit {
   selectItem(item, id) {
     this.page = 1;
     this.itemClicked = -1;
+    this.item = item;
     if (this.type == 'GP') {
       this.getdataPBCert(item);
       if (this.itemClicked === id) { this.itemClicked = -1; }
@@ -124,31 +129,35 @@ export class TabsRecordLicenseComponent implements OnInit {
       else { this.itemClicked = id; }
     }
   }
+
   async getdataPBCert(item) {
     let url = await this.statistictService.checkDataCallApiRecordPBCert(this.static, item.code);
-      this.statistictService.createStatisticPBCertRecord("code", "asc", "", url).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allDataTable = result.data;
-          this.getData();
+    this.statistictService.createStatisticPBCertRecordListPaging(this.page, this.pageSize, "code", "asc", "", url).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code === 0) {
+        this.allDataTable = result.data.content;
+        this.dataTable = this.allDataTable;
+        this.collectionSize = result.data.totalElements;
+        this.getData();
 
-          return
+        return
 
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
 
-      })
-
+    })
   }
   async getdataPBDoc(item) {
     let url = await this.statistictService.checkDataCallApiRecordPBDoc(this.static, item.code);
-      this.statistictService.createStatisticPBDocRecord("code", "asc", "", url).subscribe(rs => {
+      this.statistictService.createStatisticPBDocRecordListPaging(this.page, this.pageSize, "code", "asc", "", url).subscribe(rs => {
         let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allDataTable = result.data;
+        if (result.code === 0) {
+          this.allDataTable = result.data.content;
+          this.dataTable = this.allDataTable;
+          this.collectionSize = result.data.totalElements;
           this.getData();
 
           return
@@ -188,7 +197,11 @@ export class TabsRecordLicenseComponent implements OnInit {
       for (let a = 0; a < valueToRemove.length; a++) {
         this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
       }
-      this.layerFields.forEach(item => this.objectData.push(item.name))
+      this.layerFields.forEach(item => {
+        const newItem = { ...item };
+        newItem.code = Basic.lowercaseFirstLetter(newItem.code);
+        this.objectData.push(newItem);
+      });
       for (let i = 0; i < this.allDataTable.length; i++) {
         let objectData = Object.keys(this.allDataTable[i]);
         let _dataDetail = {}
@@ -216,7 +229,7 @@ export class TabsRecordLicenseComponent implements OnInit {
 
     }
 
-    this.changePage();
+    // this.changePage();
 
   }
   FormatDateToDDMMYYY(date) {

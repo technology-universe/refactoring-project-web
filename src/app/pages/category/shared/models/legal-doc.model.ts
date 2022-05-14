@@ -20,7 +20,7 @@ export class LegalDocModel {
     admstrProceds: AdmstrProcedModel[]
     admstrProcedSectors: AdmstrProcedSectorModel[]
     kindMissions: ObjTypeModel[]
-    replaceDoc: string
+    replacedDocs: LegalDocModel[]
 }
 
 export class PromulgateAgencyModel {

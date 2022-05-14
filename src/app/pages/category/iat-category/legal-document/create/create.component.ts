@@ -30,36 +30,41 @@ export class CreateComponent implements OnInit {
     @ViewChild(ViewFileComponent) viewFileModal;
     @ViewChild('admstrProced') _selectboxAdmstrProced;
     @ViewChild('admstrProcedSector') _selectboxAdmstrProcedSector;
+    @ViewChild('replacedDoc') _selectboxReplacedDoc;
+
     _id: string;
     _detail: LegalDocModel;
     activeUrl: string = "";
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
 
-    listLegalDocTypes: LegalDocumentTypeModel[] = []
-    listAdmstrProcedSectors: AdmstrProcedSectorModel[] = []
-    listPromugateAgencys: PromulgateAgencyModel[] = []
-
     titleAdmstrProcedSector = 'category-legal-document-admstr-proced-sector-select'
     titleLegalDocType = 'category-legal-document-legal-doc-type-select'
     titleDocumentScope = 'category-legal-document-scope-select'
+
+    fileUpload: any;
+    downloadFileURI: string
+    // selected option 
+    listAdmstrProced: AdmstrProcedModel[] = []
+    selectedAdmstrProced: AdmstrProcedModel[];
+    selectedReplacedDoc: LegalDocModel[] = [];
     selectedLegalDocType: any = ""
     selectedPromulgateAgency: any = ""
     selectedAdmstrProcedSector: any
     selectedDocumentScope: any
     selectedDocFormType: any
-    fileUpload: any;
-    downloadFileURI: string
-    listDocumentScope: ObjTypeModel[] = []
-    listDocFormTypes: ObjTypeModel[] = []
-    // 
-    listAdmstrProced: AdmstrProcedModel[] = []
-    selectedAdmstrProced: AdmstrProcedModel[];
 
+    listLegalDocTypes: LegalDocumentTypeModel[] = []
+    listAdmstrProcedSectors: AdmstrProcedSectorModel[] = []
+    listPromugateAgencys: PromulgateAgencyModel[] = []
     listJoinAdmstrProcedSector: any
     listAdmstrProcedSector: any
     listMission: any
-    listLegalDocAdmstrProced: any
+    listReplacedLegalDocsAdmstrProced: any
+    listDocumentScope: ObjTypeModel[] = []
+    listDocFormTypes: ObjTypeModel[] = []
+    listReplacedLegalDocs: LegalDocModel[] = []
+
     DOC_FORM_TYPE = 'DocFormType'
 
     constructor(public authService: AuthService, public service: LegalDocService, public toast: ToastrService
@@ -83,12 +88,13 @@ export class CreateComponent implements OnInit {
         })
     }
 
-    ngOnInit():void {
+    ngOnInit(): void {
         this.getAdmstrProcedSectors()
         this.getLegalDocTypes()
         this.getPromugateAgencys()
         this.getDocumentScopeList()
         this.getDocumentFormTypeList()
+        this.getReplacedLegalDocs('code', 'asc', '')
         this.checkUrl();
 
         this.actionFormGroup = new FormGroup({
@@ -99,11 +105,10 @@ export class CreateComponent implements OnInit {
             promulgateAgency: new FormControl('', [Validators.required]),
             promulgateDate: new FormControl('', [Validators.required]),
             effectDate: new FormControl(''),
-            effect: new FormControl('1', [Validators.required]),
             attachedFile: new FormControl(''),
+            docFormType: new FormControl('', [Validators.required]),
+            effect: new FormControl('1', [Validators.required]),
             note: new FormControl(''),
-            docFormType: new FormControl(''),
-            replaceDoc: new FormControl(''),
         });
         this.selectedAdmstrProced = [];
         this.selectedAdmstrProcedSector = []
@@ -145,24 +150,20 @@ export class CreateComponent implements OnInit {
         return this.actionFormGroup.get('effectDate');
     }
 
-    get effect() {
-        return this.actionFormGroup.get('effect');
-    }
-
     get attachedFile() {
         return this.actionFormGroup.get('attachedFile');
-    }
-
-    get note() {
-        return this.actionFormGroup.get('note');
     }
 
     get docFormType() {
         return this.actionFormGroup.get('docFormType');
     }
 
-    get replaceDoc() {
-        return this.actionFormGroup.get('replaceDoc');
+    get effect() {
+        return this.actionFormGroup.get('effect');
+    }
+
+    get note() {
+        return this.actionFormGroup.get('note');
     }
 
     get actionFormGroupControl() {
@@ -179,18 +180,12 @@ export class CreateComponent implements OnInit {
         this.service.read(this._id).subscribe(rs => {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
-                this._detail = result.data;                    
+                this._detail = result.data;
                 let admstrProcedSectors = this._detail.admstrProcedSectors.length > 0 ? this._detail.admstrProcedSectors : null
-                if (admstrProcedSectors != null) {
-                    admstrProcedSectors = this.removeDuplicated(admstrProcedSectors)
-                }
                 let kindMissions = this._detail.kindMissions.length > 0 ? this._detail.kindMissions : null
-                if (kindMissions != null) {
-                    kindMissions = this.removeDuplicated(kindMissions)
-                }
                 let listJoin;
                 if (admstrProcedSectors != null && kindMissions != null) {
-                    listJoin = [ ...admstrProcedSectors, ...kindMissions]
+                    listJoin = [...admstrProcedSectors, ...kindMissions]
                 }
                 else if (admstrProcedSectors != null) {
                     listJoin = admstrProcedSectors
@@ -216,11 +211,9 @@ export class CreateComponent implements OnInit {
                     "attachedFile": this._detail.attachedFile ? this._detail.attachedFile : "",
                     "note": this._detail.note ? this._detail.note : "",
                     "docFormType": this._detail.docFormType ? this._detail.docFormType.code : '',
-                    "replaceDoc": this._detail.replaceDoc ? this._detail.replaceDoc : null
                 });
                 // TTHC
                 let admstrProcedDetail = this._detail.admstrProceds
-                admstrProcedDetail = this.removeDuplicated(admstrProcedDetail)
                 this._selectboxAdmstrProced.currentValue = admstrProcedDetail.length > 0 ? admstrProcedDetail : null
                 // Phạm vi
                 this.selectedDocumentScope = {
@@ -228,6 +221,9 @@ export class CreateComponent implements OnInit {
                     data: this._detail.scope
                 }
                 this.titleDocumentScope = this._detail.scope.name
+                
+                let replacedDocsDetail = this._detail.replacedDocs
+                this._selectboxReplacedDoc.currentValue = replacedDocsDetail.length > 0 ? replacedDocsDetail : null
             } else {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
@@ -238,7 +234,6 @@ export class CreateComponent implements OnInit {
 
     back() {
         this.basicService.backToPreviousPage('category/industry-and-trade/22');
-        //this.routerService.navigate(['category/industry-and-trade/22/'], { queryParams: {} });
     }
 
     submit() {
@@ -247,12 +242,11 @@ export class CreateComponent implements OnInit {
         let agency = this.listPromugateAgencys.find(s => s.code == this.selectedPromulgateAgency)
         let legalDocType = this.listLegalDocTypes.find(s => s.code == this.selectedLegalDocType)
 
-
         let admstrProcedSectorsValue = [];
         let kindMissionValue = [];
         let sele = this.selectedAdmstrProcedSector
         for (let i = 0; i < sele.length; i++) {
-            let checkAdmstrProcedSector = this.listAdmstrProcedSector.some(function(el) {
+            let checkAdmstrProcedSector = this.listAdmstrProcedSector.some(function (el) {
                 return el.code == sele[i].code;
             });
             if (checkAdmstrProcedSector == true) {
@@ -264,6 +258,7 @@ export class CreateComponent implements OnInit {
         }
         if (data.id.toString() === '') {
             // Tạo mới
+            console.log(this.selectedReplacedDoc)
             let reqObjectData = {
                 "code": Basic.trimAndRemoveDoubleSpace(data.code),
                 "abstract": Basic.trimAndRemoveDoubleSpace(data.abstract),
@@ -273,7 +268,7 @@ export class CreateComponent implements OnInit {
                 "promulgateDate": data.promulgateDate,
                 "effectDate": data.effectDate ? data.effectDate : null,
                 "scope": {
-                    code: this.selectedDocumentScope.data.code
+                    code: this.selectedDocumentScope ? this.selectedDocumentScope.data.code : null
                 },
                 "legalDocType": {
                     id: legalDocType.id
@@ -287,7 +282,7 @@ export class CreateComponent implements OnInit {
                 'admstrProceds': this.selectedAdmstrProced != [] ? this.selectedAdmstrProced : null,
                 'admstrProcedSectors': admstrProcedSectorsValue != [] ? admstrProcedSectorsValue : null,
                 'kindMissions': kindMissionValue != [] ? kindMissionValue : null,
-                "replaceDoc": data.replaceDoc ? Basic.trimAndRemoveDoubleSpace(data.replaceDoc) : null
+                "replacedDocs": this.selectedReplacedDoc != [] ? this.selectedReplacedDoc : null
             }
             this.service.create(reqObjectData).subscribe(rs => {
                 let result = rs as ApiReturnModel;
@@ -298,8 +293,8 @@ export class CreateComponent implements OnInit {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
-            this.toast.error(error.message);
-        })
+                this.toast.error(error.message);
+            })
         } else {
             // Cập nhật
             let reqObjectData = {
@@ -326,7 +321,7 @@ export class CreateComponent implements OnInit {
                 'admstrProceds': this.selectedAdmstrProced != [] ? this.selectedAdmstrProced : null,
                 'admstrProcedSectors': admstrProcedSectorsValue != [] ? admstrProcedSectorsValue : null,
                 'kindMissions': kindMissionValue != [] ? kindMissionValue : null,
-                "replaceDoc": data.replaceDoc ? Basic.trimAndRemoveDoubleSpace(data.replaceDoc) : null
+                "replacedDocs": this.selectedReplacedDoc != [] ? this.selectedReplacedDoc : null
             }
             this.service.update(reqObjectData).subscribe(rs => {
                 let result = rs as ApiReturnModel;
@@ -368,13 +363,13 @@ export class CreateComponent implements OnInit {
             this.toast.error(error.message);
         })
     }
-    
+
     getMissionList() {
         this.service.objType_list_by_objClass("KindMission").subscribe(rs => {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
                 this.listMission = result.data;
-                this.listJoinAdmstrProcedSector = [ ...this.listAdmstrProcedSector, ...this.listMission];
+                this.listJoinAdmstrProcedSector = [...this.listAdmstrProcedSector, ...this.listMission];
                 // selectbox admstrProcedSector
                 this._selectboxAdmstrProcedSector.dropdownData = this.listJoinAdmstrProcedSector
             } else {
@@ -428,7 +423,7 @@ export class CreateComponent implements OnInit {
         this.admstrProcedSvc.getAdmstrProcedByAdmstrProcedSector(admstrProcedSector, 'name', 'asc', '').subscribe(rs => {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
-                this.listAdmstrProced = [ ...this.listAdmstrProced, ...result.data];
+                this.listAdmstrProced = [...this.listAdmstrProced, ...result.data];
                 this._selectboxAdmstrProced.dropdownData = this.listAdmstrProced
             } else {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -454,6 +449,20 @@ export class CreateComponent implements OnInit {
 
     onSelectAgency(event) {
         this.selectedPromulgateAgency = event
+    }
+
+    getReplacedLegalDocs(sortBy: string, sortOrder: string, searchKey: string) {
+        this.service.listLegalDocs(sortBy, sortOrder, searchKey, '').subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.listReplacedLegalDocs = result.data
+                this._selectboxReplacedDoc.dropdownData = this.listReplacedLegalDocs
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
 
     openUploadFileModal() {
@@ -522,7 +531,7 @@ export class CreateComponent implements OnInit {
             })
         }
         // Cơ quan ban hành
-        if(stringAfterDash != '') {
+        if (stringAfterDash != '') {
             this.listPromugateAgencys.forEach(item => {
                 if (item.code == stringAfterDash.toUpperCase()) {
                     this.selectedPromulgateAgency = item.code
@@ -536,26 +545,19 @@ export class CreateComponent implements OnInit {
             return true;
         }
         if (this.isCreatePage) {
-            //if (!this.selectedDocFormType) return true;
             if (!this.selectedDocumentScope) return true;
             if (!this.selectedAdmstrProcedSector) return true;
         }
     }
 
-    formatDate(date: string){
+    formatDate(date: string) {
         const [day, month, year] = date.split('/');
         return `${year}-${month}-${day}`;
     }
 
     removeDuplicated(arr) {
         let ids = arr.map(o => o.id)
-        arr = arr.filter(({id}, index) => !ids.includes(id, index + 1))
+        arr = arr.filter(({ id }, index) => !ids.includes(id, index + 1))
         return arr
-    }
-
-    disableAdmstrProced() {
-        if (this.isCreatePage) {
-            
-        }
     }
 }
