@@ -165,12 +165,12 @@ export class TabsRecordComponent implements OnInit {
 
     if (checkDate) {
       let spliTime = date.split(" ");
-      let arr = spliTime[0].split("-");
-      newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
+      let dateArrays = spliTime[0].split("-");
+      newDate = dateArrays.join("-");
     }
     else {
-      let arr = date.split("-");
-      newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
+      let dateArrays = date.split("-");
+      newDate = dateArrays.join("-");
     }
     return newDate
   }
@@ -200,6 +200,7 @@ export class TabsRecordComponent implements OnInit {
           if (obj instanceof Object) {
             let valueTable = (obj.name) ? obj.name : { type: "array", data: obj };
             this.allDataTable[i][key] = valueTable;
+            console.log(valueTable);
           }
           if (b.length == 0) {
             _dataDetail[key] = this.allDataTable[i][key];
@@ -208,6 +209,7 @@ export class TabsRecordComponent implements OnInit {
             _dataDetail[b[0].name] = this.allDataTable[i][key];
           }
         }
+
         this.newData.push(_dataDetail);
       }
       this.dataTableFilter = this.newData;
@@ -269,7 +271,7 @@ export class TabsRecordComponent implements OnInit {
         link.remove();
       }, 100)
     }, error => {
-      this.toast.error(error.message); 
+      this.toast.error(error.message);
     });
   }
   onChangeCriterion(e) {

@@ -9,7 +9,7 @@ import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 export class ExtendedManagementService {
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
-  
+
   constructor(private http: HttpClient) { }
   //#region BaseEnt
   getAllBaseEnt(){
@@ -30,7 +30,7 @@ export class ExtendedManagementService {
     return this.http.get(url);
   }
 
-  getListPagingBaseEnt(page: number, sort: string, sortBy: string, searchKey: string){    
+  getListPagingBaseEnt(page: number, sort: string, sortBy: string, searchKey: string){
     const url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_LIST_PAGING)
                                   .replace("{page}", "" + page)
                                   .replace("{sort}", sort)
@@ -63,7 +63,7 @@ export class ExtendedManagementService {
                                         .replace("{page}", "" + page)
                                         .replace("{sort}", sort)
                                         .replace("{sortBy}", sortBy)
-                                        .replace("{searchKey}", searchKey);    
+                                        .replace("{searchKey}", searchKey);
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
 
@@ -74,10 +74,10 @@ export class ExtendedManagementService {
     let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA)
                               .replace("{layer_code}", layerCode)
                               .replace("{searchKey}", searchKey);
-                              
+
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
-    
+
     return this.http.get(url);
   }
 
@@ -122,9 +122,9 @@ export class ExtendedManagementService {
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
 
-    let params = new HttpParams();
-    if (code === "all") params = params.set("code", code);
-    return this.http.get(url);
+    let params = new HttpParams()
+      .set("code", code);
+    return this.http.get(url, { params });
   }
   ///#endregion
 }
