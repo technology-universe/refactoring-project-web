@@ -38,8 +38,10 @@
                         <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize">
                             <ng-container *ngFor="let field of childFields">
                                 <td style="height: 40px; font-size: .8rem;" *ngIf="!checkUnitField(field)" class="text-center">
-                                    <span *ngIf="returnFieldData(field, data)" [innerHTML]="returnFieldData(field, data)"></span>
-                                    <span [innerHTML]="returnFieldData(getUnitField(field), data) ? '(' + returnFieldData(getUnitField(field), data) + ')' : ''"></span>
+                                    <ng-container *ngIf="returnFieldData(field, data)">
+                                        <span [innerHTML]="returnFieldData(field, data)"></span>
+                                        <span [innerHTML]="returnFieldData(getUnitField(field), data) ? '(' + returnFieldData(getUnitField(field), data) + ')' : ''"></span>
+                                    </ng-container>
                                     <i class="not-found-content" *ngIf="!returnFieldData(field, data)"> {{'global_no-infor'| translate}} </i>
                                 </td>
                             </ng-container>
