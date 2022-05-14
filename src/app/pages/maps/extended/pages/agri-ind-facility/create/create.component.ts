@@ -26,6 +26,7 @@ import { LocalStorageKey } from '@app/core/constant/AnyConstant';
 export class CreateComponent implements OnInit {
   isCreatePage: boolean = true;
   isShowLoading: boolean = false;
+  isEditCoord: boolean = false;
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   _returnData: object = {};
 
@@ -37,7 +38,7 @@ export class CreateComponent implements OnInit {
   entsData: BaseEntModel[] = [];
   extendedCode: string = "";
 
-  private _cachedData: AgriIndFacilityModel;
+  cachedData: AgriIndFacilityModel;
   private _subscription: Subscription;
 
   constructor(
@@ -62,16 +63,8 @@ export class CreateComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    const cachedData = localStorage.getItem(LocalStorageKey.DATA_GEO_POINT_KEY);
-
-    if (cachedData) {
-      this._cachedData = JSON.parse(cachedData);
-      localStorage.removeItem(LocalStorageKey.DATA_GEO_POINT_KEY);
-    }
-
     this.checkPageType();
   }
-  
 
   checkPageType() {
     if (this.dataId) {
@@ -96,29 +89,12 @@ export class CreateComponent implements OnInit {
           this.loadEntData(field.apiURL);
         }
 
-        if (this._cachedData) {
-
+        if (this.isCreatePage) {
           this.showingData = new AgriIndFacilityModel;
-
-          const keys = Object.keys(this._cachedData);
-
-          for (const key of keys) {
-            const newKey = Basic.lowercaseFirstLetter(key);
-            this.showingData[newKey] = this._cachedData[key];
-          }
-
-          const isCreatePage = this.isCreatePage;
-          this.isCreatePage = false;
           this.filterNotInputFields();
-          this.isCreatePage = isCreatePage;
-        } else {
-          if (this.isCreatePage) {
-            this.showingData = new AgriIndFacilityModel;
-            this.filterNotInputFields();
-          }
-          else {
-            this.loadData(this.extendedCode, this.dataId);
-          }
+        }
+        else {
+          this.loadData(this.extendedCode, this.dataId);
         }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -153,17 +129,18 @@ export class CreateComponent implements OnInit {
     this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreatePage, this.currentObjFields, this._notShowingEditorFields, true);
   }
 
-  onFormChange($event) {
+  onFormChange($event) {    
     this._returnData = $event;
   }
 
   onClickGeoPoint() {
-    const id = this.dataId || "-1";
-    const data = this.getFormData();
-    localStorage.setItem(LocalStorageKey.DATA_GEO_POINT_KEY, JSON.stringify(data));
-    localStorage.setItem(LocalStorageKey.PREVIOUS_URL_GEO_POINT_KEY, window.location.pathname);
-    
-    this.router.navigate([`data-management/extended/${this.extendedCode}/place/${id}`], { queryParams: {} });
+    this.isEditCoord = true;
+  }
+
+  onGetCoord(event: AgriIndFacilityModel) {
+    this.showingData = event;
+    this._returnData["Shape"].value = event.shape;
+    this.isEditCoord = false;
   }
   //#endregion
 
