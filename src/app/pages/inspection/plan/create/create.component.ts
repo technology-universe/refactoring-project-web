@@ -15,6 +15,7 @@ import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { FieldsService } from '@core/services/fields/fields.service';
 import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
 import { SelectboxMultiChoiceTableComponent } from '@app/reused/selectbox-multi-choice-table/selectbox-multi-choice-table.component';
+import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 
 @Component({
   selector: 'app-create',
@@ -24,6 +25,7 @@ import { SelectboxMultiChoiceTableComponent } from '@app/reused/selectbox-multi-
 export class CreateComponent implements OnInit {
   @ViewChild('selectboxFieldId') _selectboxField: SelectboxWSearchComponent;
   @ViewChild('selectboxMultiTargetId') _selectboxTarget: SelectboxMultiChoiceTableComponent;
+  @ViewChild(FileUploadModalComponent) _uploadFileModal: FileUploadModalComponent;
 
   code: string = "InspectionPlan";
   subCode: string = "";
@@ -52,6 +54,11 @@ export class CreateComponent implements OnInit {
   targetsApiUrl: string;
   selectedTarget: any = [];
 
+  modalTitle: string = 'Tải tập tin';
+  title: string = "Chọn tập tin:";
+  subTitle: string = "Chỉ hỗ trợ các tập tin Excel";
+  fileLenght: string = "0 tập tin";
+
   constructor(
     private mainService: MainService, 
     private authService: AuthService, 
@@ -72,6 +79,14 @@ export class CreateComponent implements OnInit {
 
   ngOnInit(): void {
     this.checkPageType();
+  }
+
+  openUploadFileModal() {
+    this._uploadFileModal.open(this.modalTitle, this.title, this.subTitle);
+  }
+
+  updateURL($event) {
+    console.log("upload file URL: ", $event);
   }
 
   checkPageType(){
@@ -148,6 +163,10 @@ export class CreateComponent implements OnInit {
 
   onSelectTarget($event) {
     this.selectedTarget = $event;
+  }
+
+  selectFiles($event) {
+    console.log("File Upload", $event);
   }
 
   renderNameByCode(code: string) {

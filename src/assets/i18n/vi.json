@@ -144,6 +144,7 @@
     "global_sync_data": "Đồng bộ dữ liệu",
     "global_sync_data-success": "Đồng bộ dữ liệu thành công",
     "global_show-tracking": "Hiển thị hành trình",
+    "global_records-choosing-file":"Chọn file tải lên",
 
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
@@ -1211,7 +1212,6 @@
     "digitized-records-issued-date":"Ngày ban hành",
     "digitized-records-expired-date":"Thời hạn hiệu lực",
     "digitized-records-issued-agency":"Cơ quan ban hành",
-    "digitized-records_choosing_file":"Chọn file tải lên",
     "digitized-records-create":"Tạo mới file đính kèm",
     "digitized-records-not-file":"Không có thông tin file đính kèm",
     "digitized-records_upload_file":"Tải lên file đính kèm",
