@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { MapService } from '@core/map/services/map.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
@@ -7,13 +7,14 @@ import { LayerListModel, LayerFieldsModel, LayerEditorModel } from '@shared/mode
 import { FormSubscribedModel } from '@app/pages/maps/extended/shared/models/extended-management.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { PopupConfig } from '@reused/shared/config/popup.config';
-import { Basic } from '@app/core/lib/basic';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { Router } from "@angular/router";
 import { BasicService } from '@core/services/basic/basic.service';
 import { AutoFormProcess } from "@core/lib/auto-form-process";
-import { AutoFormRegex } from '@core/lib/auto-form-regex';
+import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
+import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
+import { PlanService } from '@app/pages/inspection/shared/services/plan.service';
 
 @Component({
   selector: 'extended-form',
@@ -21,7 +22,6 @@ import { AutoFormRegex } from '@core/lib/auto-form-regex';
   styleUrls: ['./form.component.scss']
 })
 export class FormComponent implements OnInit {
-  // @Output() onMapView = new EventEmitter<any>();
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   _data: any = {};
@@ -44,8 +44,17 @@ export class FormComponent implements OnInit {
   allFields: LayerFieldsModel[] = [];
   codeField: LayerFieldsModel = new LayerFieldsModel;
 
+  //TODO i18ndev
+  @ViewChild(FileUploadModalComponent) _uploadFileModal: FileUploadModalComponent;
+  inspectionFileType: string = "InspectionDoc"
+  modalTitle: string = 'Tải tập tin';
+  title: string = "";
+  subTitle: string = "";
+  fileInfoUploaded: FilesUploadModel[] = [];
+
   constructor(public translate: TranslateService, private router: Router, private mapService: MapService, private toast: ToastrService,
-    private layerListService: LayerListService, private authService: AuthService, private basicService : BasicService) {
+    private layerListService: LayerListService, private authService: AuthService, private basicService : BasicService,
+    private planService: PlanService) {
     this._iscreateByCode = this.router.url.includes("/createByCode")
   }
 
@@ -106,9 +115,18 @@ export class FormComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
-
   //#endregion
   
+  //#region upload file
+  openUploadFileModal() {
+    this._uploadFileModal.open(this.modalTitle, this.title, this.subTitle);
+  }
+
+  updateURL($event) {
+    this.fileInfoUploaded = [...$event];
+  }
+  //#endregion
+
   //#region Auto Form
   getCodeField() {
     this.codeField = new LayerFieldsModel;
@@ -133,6 +151,7 @@ export class FormComponent implements OnInit {
       if (result.code == 0) {
         this.allFields = result.data as LayerFieldsModel[];
         this.getCodeField();
+        debugger
         this.filterNotInputFields();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -149,6 +168,20 @@ export class FormComponent implements OnInit {
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
       data["Code"] = this.baseEntData.code;
       data["Name"] = this.baseEntData.name;
+
+      let filesUpload = [];
+      for (let item of this.fileInfoUploaded) {
+        let itemFile = {
+          "InspectionCode": data["Code"],
+          "FileName": item.fileName,
+          "Name": item.name,
+          "FileSize": item.fileSize.toString(),
+          "FileType": this.inspectionFileType,
+          "FileURL": item.downloadFileURI
+        };
+        filesUpload.push(itemFile);
+      }
+      data["Files"] = filesUpload;
       if (this._isCreateExtened) this.createExtend(data)
       else this.updateExtend(this._data.id, data);
     } else {

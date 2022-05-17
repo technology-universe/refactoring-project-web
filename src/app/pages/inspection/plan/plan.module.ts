@@ -8,6 +8,7 @@ import { ReusedModule } from '@reused/reused.module';
 import { DetailComponent } from './detail/detail.component';
 import { CreateComponent } from './create/create.component';
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
+import { NgxDocViewerModule } from 'ngx-doc-viewer';
 
 @NgModule({
   declarations: [PlanComponent, DetailComponent, CreateComponent],
@@ -16,7 +17,8 @@ import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
     PlanRoutingModule,
     SharedModule,
     ReusedModule,
-    AutoFormModule
+    AutoFormModule,
+    NgxDocViewerModule
   ]
 })
 export class PlanModule { }
