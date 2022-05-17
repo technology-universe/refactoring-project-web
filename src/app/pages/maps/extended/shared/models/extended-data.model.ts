@@ -221,7 +221,9 @@ export class FilterEntDPIModel {
   maxCharterCapital: number;
   typeCode: string;
   nationalityCode: string;
+  typeSectorCode: string;
   mainSectorCode: string;
+  supportIndustryId: string;
   group1: string;
   group2: string;
 }

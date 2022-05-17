@@ -101,6 +101,13 @@ export class MainService {
                                                 .replace("{level}", level);
     return this.http.get(url);
   }
+  
+  getListSupportSectors(sortBy: string, sortOrder: string, searchKey: string) {
+    const url = this.mainApiUrl.concat(MainConst.SUPPORT_INDUSTRY_PARENT_LIST).replace("{sortBy}", sortBy)
+                                                .replace("{sortOrder}", sortOrder)
+                                                .replace("{searchKey}", searchKey);
+    return this.http.get(url);
+  }
 
   getListEconomicSectorChilds(sortBy: string, sortOrder: string, searchKey: string, parentId: string) {
     const url = this.mainApiUrl.concat(MainConst.EC_GET_CHILDREN).replace("{sortBy}", sortBy)
