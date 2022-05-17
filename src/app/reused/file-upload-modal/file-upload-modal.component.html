@@ -12,21 +12,34 @@
         </div> -->
         <div class="mb-2 custom-file">
             <input type="file" class="form-control mb-2 custom-file-input" id="fileInputMulti"
+                [attr.accept] = "acceptFilesInput"
                 multiple (change)="onFileSelected($event)">
-            <label class="custom-file-label" for="fileInputMulti" id="fileInputMultiLabel">{{"global_records-choosing-file" | translate}}</label>
+            <label class="custom-file-label" for="fileInputMulti">
+                {{fileUploaded.length}} {{"global_selected-file-name" | translate}}
+            </label>
         </div>
-        <div class="mb-2" *ngIf="filesUpload.length > 0">
+        <div class="mb-2" *ngIf="fileUploaded.length > 0">
             <table class="table table-striped">
                 <thead>
                     <tr>
-                        <th scope="col">STT</th>
-                        <th scope="col">Tên tập tin</th>
+                        <th class="text-center" scope="col">{{"global_order_num-min" | translate}}</th>
+                        <th class="text-center" scope="col">{{"global_file-name" | translate}}</th>
+                        <th class="text-center" scope="col">{{"global_action" | translate}}</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let item of filesUpload; index as i">
-                        <th scope="row">{{ i + 1 }}</th>
-                        <td>{{ item.name }}</td>
+                    <tr *ngFor="let item of fileUploaded; index as i">
+                        <th class="text-center" scope="row">{{ i + 1 }}</th>
+                        <td class="text-center">{{ item.name }}</td>
+                        <td class="text-center">
+                            <a *ngIf="item.downloadFileURI" (click)="openDocViewer(item.downloadFileURI)" class="btn btn-action"><i class="mdi mdi-eye text-success"></i></a>
+                            <a *ngIf="item.downloadFileURI" href="{{ item.downloadFileURI }}" class="btn btn-action">
+                                <i class="mdi mdi-download text-info"></i>
+                            </a>
+                            <a (click)="deleteFile(item.fileName)" class="btn btn-action">
+                                <i class="mdi mdi-delete text-danger"></i>
+                            </a>
+                        </td>
                     </tr>
                 </tbody>
             </table>
@@ -39,3 +52,5 @@
             translate}}</button>
     </div>
 </ng-template>
+
+<view-attach-file-modal [title]="'global_view_attach_file'"></view-attach-file-modal>

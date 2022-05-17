@@ -5,7 +5,8 @@ import { ApiReturnModel } from '@app/shared/models/global.model';
 import { ModalDismissReasons, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
-// import { filesUpload } from '../../share/modal/model';
+import { FilesUploadModel } from '../shared/models/reused.model';
+import { ViewAttachFileModalComponent } from '../view-attach-file-modal/view-attach-file-modal.component';
 
 @Component({ 
   selector: 'file-upload-modal',
@@ -13,27 +14,26 @@ import { ToastrService } from 'ngx-toastr';
   styleUrls: ['./file-upload-modal.component.scss']
 })
 export class FileUploadModalComponent implements OnInit {
-
+  // TODO i18ndev
   @ViewChild('multiUploadFileModal') modalLicense: any;
-  @Output() submit= new EventEmitter<string>()
+  @ViewChild(ViewAttachFileModalComponent) _viewAttachFileModal: ViewAttachFileModalComponent;
+  @Output() submit = new EventEmitter<any>()
   @Input() size: string;
-
-  filesUpload: any[] = [];
-  fileType: string = "OBJIMAGES";
+  @Input() fileType: string = "";
+  @Input() fileData: FilesUploadModel[] = [];
 
   actionType: string;
   modalReference: NgbModalRef;
   closeResult: string;
-  file: any;
-  isDisabledSubmitImport: boolean = true;
+  isDisabledSubmitImport: boolean = false;
 
   modalTitle:string;
   title:string;
   subTitle:string;
   uploadElement: any;
 
-  imageTypes: string[] = ["image/jpeg", "image/jpg", "image/png", "image/gif"];
-  videoTypes: string[] = ["video/mp4", "video/webm"];
+  // imageTypes: string[] = ["image/jpeg", "image/jpg", "image/png", "image/gif"];
+  // videoTypes: string[] = ["video/mp4", "video/webm"];
   officeTypes: string[] = [
     "application/pdf",
     "application/msword",
@@ -41,6 +41,10 @@ export class FileUploadModalComponent implements OnInit {
     "application/vnd.ms-excel",
     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
   ];
+  acceptFilesInput: string;
+  allowedFileList: string[] = [];
+  filesUpload: any[] = [];
+  fileUploaded: FilesUploadModel[] = [];
 
   constructor(
     public toast: ToastrService,
@@ -53,51 +57,78 @@ export class FileUploadModalComponent implements OnInit {
     if (!this.actionType) this.actionType = 'create';
   }
 
-  ngOnInit() {
-    let acceptFilesArray = [...this.imageTypes, ...this.videoTypes, ...this.officeTypes];
-    let acceptFilesString = acceptFilesArray.toString();
-    document.getElementById("fileInputMulti").setAttribute("accept", acceptFilesString);
+  ngOnInit(): void {
+    this.allowedFileList = this.officeTypes;
+    this.acceptFilesInput = this.allowedFileList.toString();
   }
 
-  // ngAfterViewInit(): void {
-  //   let acceptFilesArray = [...this.imageTypes, ...this.videoTypes, ...this.officeTypes];
-  //   let acceptFilesString = acceptFilesArray.toString();
-  //   document.getElementById("fileInputMulti").setAttribute("accept", acceptFilesString);
-  // }
-
   clickLink() {
+    console.log("---> clickLink")
+    console.log("filesUpload", this.filesUpload)
+    console.log("fileUploaded", this.fileUploaded)
+
+    //----
+    for (let item of this.filesUpload) {
+      if (!this.allowedFileList.includes(item.type)) {
+        this.toast.error(`Tập tin ${item.name} chưa đúng định dạng.`);
+        return;
+      }
+    }
+
+    //----
+    if (this.filesUpload.length === 0) {
+      this.submit.emit(this.fileUploaded);
+      this.modalReference.close();
+      return;
+    }
+
+    //----
+    this.isDisabledSubmitImport = true;
     this.planService.uploadFile(this.filesUpload, this.fileType).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        this.file = result.data[0];
-        console.log(this.file);
-        this.submit.emit(this.file.downloadFileURI);
+        this.fileUploaded = this.fileUploaded.filter((item) => item.downloadFileURI !== null);
+        this.fileUploaded = this.fileUploaded.concat(result.data);
+        console.log("clickLink", this.fileUploaded)
+        this.submit.emit(this.fileUploaded);
         this.modalReference.close();
 
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        this.toast.success(`${this.fileUploaded.length} tập tin tải lên thành công.`);
+        this.isDisabledSubmitImport = false;
+
+      } else if (!this.authService.checkInvalidResponse(result)) {
+
+        this.toast.error(result.message);
+        this.isDisabledSubmitImport = false;
       }
     }, error => {
       this.toast.error(error.message);
+      this.isDisabledSubmitImport = false;
     })
   }
 
   open(modalTitle, title, subTitle) {
     this.modalTitle = modalTitle;
-    this.title=title;
-    this.subTitle=subTitle
+    this.title = title;
+    this.subTitle = subTitle
     this.modalReference = this.modalService.open(this.modalLicense, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,
       size: this.size
     });
     this.modalReference.result.then((result) => {
-      this.isDisabledSubmitImport = true;
       this.closeResult = `Closed with: ${result}`;
     }, (reason) => {
       this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
     });
-    this.showNumberOfFiles();
+    this.resetAttrValueUpload();
+    if (this.fileData.length > 0) {
+      this.fileUploaded = [...this.fileData];
+      this.filesUpload = [];
+    }
+    console.log("---> open")
+    console.log("upload", this.filesUpload);
+    console.log("fileUploaded", this.fileUploaded);
   }
 
   private getDismissReason(reason: any): string {
@@ -112,40 +143,60 @@ export class FileUploadModalComponent implements OnInit {
 
   refresh() {
     this.filesUpload = [];
-    this.isDisabledSubmitImport = true;
-    this.showNumberOfFiles();
-    // this.modalReference.close();
+    this.fileUploaded = [];
+    this.resetAttrValueUpload();
+    console.log("---> refresh")
+    console.log("upload", this.filesUpload);
+    console.log("fileUploaded", this.fileUploaded);
   }
 
   close() {
-    // this.isDisabledSubmitImport = true;
+    this.filesUpload = [];
+    this.fileUploaded = [];
     this.modalReference.close();
+    console.log("---> close")
+    console.log("upload", this.filesUpload);
+    console.log("fileUploaded", this.fileUploaded);
+  }
+
+  deleteFile(fileName: string) {
+    this.fileUploaded = this.fileUploaded.filter((item) => item.fileName !== fileName);
+    this.filesUpload = this.filesUpload.filter((item => item.name !== fileName));
+    console.log("---> deleteFile")
+    console.log("upload", this.filesUpload);
+    console.log("fileUploaded", this.fileUploaded);
   }
 
   onFileSelected($event) {
-    if (this.filesUpload) this.filesUpload = [];
-    this.filesUpload = $event.target.files;
-
-    for (let item of this.filesUpload) {
-      if (item.type === "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" || item.type ==='application/vnd.ms-excel') {
-        this.isDisabledSubmitImport = false;
-      }
-      else {
-        // this.toast.error(this.translate.instant("digitized-records-import_invalid_file"));
-        this.toast.error(`Tập tin ${item.name} chưa đúng định dạng Excel.`);
-        this.isDisabledSubmitImport = true;
-        break;
-      }
+    for (let item of $event.target.files) {
+      let fileInfo = {
+        downloadFileURI: null,
+        fileName: this.randomId() + '_' + item.name.replace(/\s/g, '_'),
+        type: item.type,
+        name: this.randomId() + '_' + item.name.replace(/\s/g, '_'),
+        fileSize: item.size
+      } as FilesUploadModel;
+      this.fileUploaded.push(fileInfo);
+      this.filesUpload.push(new File([item], fileInfo.fileName, { type: fileInfo.type }));
     }
-    this.showNumberOfFiles();
+    console.log("---> onFileSelected")
+    console.log("upload", this.filesUpload);
+    console.log("fileUploaded", this.fileUploaded);
+    this.resetAttrValueUpload();
   }
 
-  showNumberOfFiles() {
-    let uploadElement = document.getElementById("fileInputMultiLabel");
-    if (this.filesUpload.length > 0) {
-      uploadElement.innerText = this.filesUpload.length + " tập tin được chọn.";
-    } else {
-      uploadElement.innerText = "0 tập tin được chọn.";
-    }
+  resetAttrValueUpload() {
+    let inputElement = document.getElementById("fileInputMulti") as HTMLInputElement;
+    inputElement.value = "";
+  }
+
+  // generate unique id
+  randomId(): string {
+    const uint32 = window.crypto.getRandomValues(new Uint32Array(1))[0];
+    return uint32.toString(16);
+  }
+
+  openDocViewer(srcUrl: string) {
+    this._viewAttachFileModal.open(srcUrl);
   }
 }

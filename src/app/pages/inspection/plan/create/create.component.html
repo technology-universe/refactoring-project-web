@@ -46,7 +46,7 @@
                                     <span class="popup-content-title font-weight-bold">{{renderNameByCode('Files')}}:</span>
                                 </div>
                                 <div class="col-7 p-1">
-                                    <span>{{fileLenght}}</span>
+                                    <span class="ml-4">{{fileInfoUploaded.length}} {{'global_view_uploaded_file' | translate}}</span>
                                     <button (click)="openUploadFileModal()" class="btn btn-icon text-info"
                                     title="{{'digitized-records_upload_file' | translate}}"><i
                                         class="mdi mdi-upload"></i></button>
@@ -64,4 +64,4 @@
         </div>
     </div>
 </div>
-<file-upload-modal (submit)="updateURL($event)"></file-upload-modal>
+<file-upload-modal [fileType]="inspectionFileType" [fileData]="fileInfoUploaded" (submit)="updateURL($event)"></file-upload-modal>

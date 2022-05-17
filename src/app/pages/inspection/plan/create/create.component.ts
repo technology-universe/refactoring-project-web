@@ -16,6 +16,7 @@ import { FieldsService } from '@core/services/fields/fields.service';
 import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
 import { SelectboxMultiChoiceTableComponent } from '@app/reused/selectbox-multi-choice-table/selectbox-multi-choice-table.component';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
+import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
 
 @Component({
   selector: 'app-create',
@@ -25,8 +26,8 @@ import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upl
 export class CreateComponent implements OnInit {
   @ViewChild('selectboxFieldId') _selectboxField: SelectboxWSearchComponent;
   @ViewChild('selectboxMultiTargetId') _selectboxTarget: SelectboxMultiChoiceTableComponent;
-  @ViewChild(FileUploadModalComponent) _uploadFileModal: FileUploadModalComponent;
 
+  inspectionFileType: string = "InspectionDoc"
   code: string = "InspectionPlan";
   subCode: string = "";
   fieldCode: string = "";
@@ -54,10 +55,11 @@ export class CreateComponent implements OnInit {
   targetsApiUrl: string;
   selectedTarget: any = [];
 
-  modalTitle: string = 'Tải tập tin';
-  title: string = "Chọn tập tin:";
-  subTitle: string = "Chỉ hỗ trợ các tập tin Excel";
-  fileLenght: string = "0 tập tin";
+  @ViewChild(FileUploadModalComponent) _uploadFileModal: FileUploadModalComponent;
+  modalTitle: string = "Tải tập tin";
+  title: string = "";
+  subTitle: string = "";
+  fileInfoUploaded: FilesUploadModel[] = [];
 
   constructor(
     private mainService: MainService, 
@@ -81,12 +83,33 @@ export class CreateComponent implements OnInit {
     this.checkPageType();
   }
 
+  loadAttachFile(inspectionPlanCode) {
+    this.planService.getDocByInspectionPlanCode(inspectionPlanCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        for (let item of result.data) {
+          this.fileInfoUploaded.push({
+            downloadFileURI: item.fileURL,
+            fileName: item.fileName,
+            name: item.name,
+            type: item.fileType,
+            fileSize: item.fileSize,
+          });
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
   openUploadFileModal() {
     this._uploadFileModal.open(this.modalTitle, this.title, this.subTitle);
   }
 
   updateURL($event) {
-    console.log("upload file URL: ", $event);
+    this.fileInfoUploaded = [...$event];
   }
 
   checkPageType(){
@@ -165,10 +188,6 @@ export class CreateComponent implements OnInit {
     this.selectedTarget = $event;
   }
 
-  selectFiles($event) {
-    console.log("File Upload", $event);
-  }
-
   renderNameByCode(code: string) {
     let objField = new ObjectFieldModel;
     for (let field of this.objFields){
@@ -223,6 +242,7 @@ export class CreateComponent implements OnInit {
           targetList.push(target);
         }
         this.selectedTarget = targetList;
+        this.loadAttachFile(result.data.code);
 
         this.filterNotInputFields();
       } else {
@@ -262,6 +282,20 @@ export class CreateComponent implements OnInit {
         };
         data["Targets"].push(objBusinessCode);
       });
+      let filesUpload = [];
+      for (let item of this.fileInfoUploaded) {
+        let itemFile = {
+          "InspectionPlanCode": data["Code"],
+          "FileName": item.fileName,
+          "Name": item.name,
+          "FileSize": item.fileSize.toString(),
+          "FileType": this.inspectionFileType,
+          "FileURL": item.downloadFileURI
+        };
+        filesUpload.push(itemFile);
+      }
+      data["Files"] = filesUpload;
+
       if (this.isCreatePage) this.create(data);
       else this.update(this.dataId, data);
     } else {

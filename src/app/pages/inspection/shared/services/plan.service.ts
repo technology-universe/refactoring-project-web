@@ -64,4 +64,19 @@ import { Constant as ContantDepartment } from "@app/core/constant/api-main/Const
         const url = this.systemApiUrl.concat(ContantDepartment.UPLOAD_DOC_FILE_OLD);
         return this.http.post(url, formData);
     }
+
+    getListInspectionPlanDoc(){
+        const url = this.mainApiUrl.concat(InspectionConstant.LIST_INSPECTION_PLAN_DOC);    
+        return this.http.get(url);
+    }
+
+    getDocByInspectionPlanCode(inspectionPlanCode: string){
+        const url = this.mainApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN_DOC).replace("{inspectionPlanCode}", inspectionPlanCode);    
+        return this.http.get(url);
+    }
+
+    getDocByInspectionCode(inspectionCode: string){
+        const url = this.mainApiUrl.concat(InspectionConstant.CRUD_INSPECTION_DOC).replace("{inspectionCode}", inspectionCode);    
+        return this.http.get(url);
+    }
 }
