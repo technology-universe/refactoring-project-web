@@ -80,4 +80,9 @@ export class AutoFormComponent implements OnInit {
     this.unitField = this.dataKeyValuePairs.find(subItem => subItem?.value?.parentMeasureCmbUI?.parentComponentUI === key);
     return this.unitField;
   }
+
+  onSelectUnitField(event, unitField): void {
+    if (!unitField?.key) return;
+    this.data[unitField.key].value = event;
+  }
 }

@@ -56,12 +56,12 @@
                       </div>
                       <div class="col-7 p-1">
                           <div *ngIf="unitField.value.componentUi ==='Combobox(SingleChoice)'" class="mb-2"> 
-                              <auto-form-single-choice [apiUrl]="unitField.value.apiUrl" [formData]="data" [parentCmbUI]="unitField.value.parentCmbUI" [currentValue]="unitField.value.value" (onSelect)="unitField.value.value = $event; onChangeSelectbox()"></auto-form-single-choice>
+                              <auto-form-single-choice [apiUrl]="unitField.value.apiUrl" [formData]="data" [parentCmbUI]="unitField.value.parentCmbUI" [currentValue]="unitField.value.value" (onSelect)="onSelectUnitField($event, getUnitField(item.key)); onChangeSelectbox()"></auto-form-single-choice>
                           </div>
                           <div *ngIf="unitField.value.componentUi ==='Combobox(MultiChoice)'" class="mb-2"> 
                               <auto-form-multi-choice 
                                   [searchId]="'searchForSelectMultiChoice'" [apiUrl]="unitField.value.apiUrl" [currentValue]="unitField.value.value" 
-                                  (onSelect)="unitField.value.value = $event; onChangeInput()">
+                                  (onSelect)="onSelectUnitField($event, getUnitField(item.key)); onChangeInput()">
                               </auto-form-multi-choice>
                           </div>
                       </div>

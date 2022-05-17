@@ -122,7 +122,7 @@ export class ExtendedDataService {
   //#region Enterprise DPI
   public getListPagingEntDPI(page: number, sort: string, sortBy: string, searchKey: string, 
                             minCharterCapital: number, maxCharterCapital: number,
-                            typeCode: string, nationalityCode: string, mainSectorCode: string,
+                            typeCode: string, nationalityCode: string, mainSectorCode: string, supportIndustryId: string,
                             group1: string, group2: string) {
     let url = this.mainApiUrl.concat(LayerConstant.ENTERPRISE_DPI_LIST_PAGING)
                                         .replace("{page}", "" + page)
@@ -134,6 +134,7 @@ export class ExtendedDataService {
                                         .replace("{typeCode}", typeCode)
                                         .replace("{nationalityCode}", nationalityCode)
                                         .replace("{mainSectorCode}", mainSectorCode)
+                                        .replace("{supportIndustryId}", supportIndustryId)
                                         .replace("{group1}", group1)
                                         .replace("{group2}", group2);    
 
@@ -142,7 +143,7 @@ export class ExtendedDataService {
 
   public exportExcelEntDPI(searchKey: string, 
     minCharterCapital: number, maxCharterCapital: number,
-    typeCode: string, nationalityCode: string, mainSectorCode: string,
+    typeCode: string, nationalityCode: string, mainSectorCode: string, supportIndustryId: string,
     group1: string, group2: string) {
     let url = this.mainApiUrl.concat(LayerConstant.ENTERPRISE_DPI_EXPORT_EXCEL)
                     .replace("{searchKey}", searchKey)
@@ -151,6 +152,7 @@ export class ExtendedDataService {
                     .replace("{typeCode}", typeCode)
                     .replace("{nationalityCode}", nationalityCode)
                     .replace("{mainSectorCode}", mainSectorCode)
+                    .replace("{supportIndustryId}", supportIndustryId)
                     .replace("{group1}", group1)
                     .replace("{group2}", group2);    
 

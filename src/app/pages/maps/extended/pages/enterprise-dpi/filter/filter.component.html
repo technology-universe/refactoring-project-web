@@ -21,12 +21,34 @@
         
             <div class="row pt-0 pb-0">
                 <div class="col-3 my-auto">
-                    <label class="title-label">{{'extended-management-ent_dpi_filter-main_sector' | translate}}</label>
+                    <label class="title-label">{{'extended-management-ent_dpi_filter-type_sector' | translate}}</label>
                 </div>
                 <div class="col-9 pl-2">
-                    <searchable-selectbox #selectboxForMainSector [selectedData]="selectedMainSector" [data]="mainSectors" [title]="'extended-management-ent_dpi_filter-main_sector-placeholder'" (onSelect)="onSelectMainSector($event)"></searchable-selectbox>
+                    <searchable-selectbox #selectboxForTypeSector [selectedData]="selectedTypeSector" [data]="typeSectors" [title]="'extended-management-ent_dpi_filter-type_sector-placeholder'" (onSelect)="onSelectTypeSector($event)"></searchable-selectbox>
                 </div>
             </div>
+        
+            <ng-container *ngIf="selectedTypeSector?.key === 'main'">
+                <div class="row pt-0 pb-0">
+                    <div class="col-3 my-auto">
+                        <label class="title-label">{{'extended-management-ent_dpi_filter-main_sector' | translate}}</label>
+                    </div>
+                    <div class="col-9 pl-2">
+                        <searchable-selectbox #selectboxForMainSector [selectedData]="selectedMainSector" [data]="mainSectors" [title]="'extended-management-ent_dpi_filter-main_sector-placeholder'" (onSelect)="onSelectMainSector($event)"></searchable-selectbox>
+                    </div>
+                </div>
+            </ng-container>
+        
+            <ng-container *ngIf="selectedTypeSector?.key === 'support'">
+                <div class="row pt-0 pb-0">
+                    <div class="col-3 my-auto">
+                        <label class="title-label">{{'extended-management-ent_dpi_filter-support_sector' | translate}}</label>
+                    </div>
+                    <div class="col-9 pl-2">
+                        <searchable-selectbox #selectboxForMainSector [selectedData]="selectedSupportSector" [data]="supportSectors" [title]="'extended-management-ent_dpi_filter-support_sector-placeholder'" (onSelect)="onSelectSupportSector($event)"></searchable-selectbox>
+                    </div>
+                </div>
+            </ng-container>
         </div>
         <div class="col-6 pr-3">
             <div class="row pt-0 pb-0">

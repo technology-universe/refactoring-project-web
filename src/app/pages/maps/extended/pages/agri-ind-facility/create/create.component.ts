@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { LayerFieldsModel } from '@shared/models/layerlist.model';
 import { ActivatedRoute, Router } from "@angular/router";
-import { ApiReturnModel } from '@shared/models/global.model';
+import { ApiReturnModel, ShapeModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
@@ -37,6 +37,7 @@ export class CreateComponent implements OnInit {
   currentObjFields: LayerFieldsModel[] = [];
   entsData: BaseEntModel[] = [];
   extendedCode: string = "";
+  mapShape: ShapeModel = new ShapeModel;
 
   cachedData: AgriIndFacilityModel;
   private _subscription: Subscription;
@@ -110,6 +111,7 @@ export class CreateComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.showingData = result.data;
+        this.mapShape = this.showingData.shape;
         this.filterNotInputFields();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -171,8 +173,14 @@ export class CreateComponent implements OnInit {
 
   getFormData() {
     const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-    data["District"] = this.showingData.district;
-    data["Ward"] = this.showingData.ward;
+
+    if(this.mapShape.coordinates[0] === data["Shape"].coordinates[0] &&
+    this.mapShape.coordinates[1] === data["Shape"].coordinates[1]) {
+      delete data["Shape"]
+    } else {
+      data["District"] = this.showingData.district;
+      data["Ward"] = this.showingData.ward;
+    }
     
     return data;
   }
