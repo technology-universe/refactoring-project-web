@@ -24,6 +24,7 @@ import { SelectboxMultiChoiceComponent } from './selectbox-multi-choice/selectbo
 import { ViewAttachFileModalComponent } from './view-attach-file-modal/view-attach-file-modal.component';
 import { NgxDocViewerModule } from 'ngx-doc-viewer';
 import { SelectboxMultiChoiceTableComponent } from './selectbox-multi-choice-table/selectbox-multi-choice-table.component';
+import { FileUploadModalComponent } from './file-upload-modal/file-upload-modal.component';
 
 
 @NgModule({
@@ -46,7 +47,8 @@ import { SelectboxMultiChoiceTableComponent } from './selectbox-multi-choice-tab
     AttachedFileModalComponent,
     SelectboxMultiChoiceComponent,
     ViewAttachFileModalComponent,
-    SelectboxMultiChoiceTableComponent
+    SelectboxMultiChoiceTableComponent,
+    FileUploadModalComponent
   ],
   imports: [
     CommonModule,
@@ -72,7 +74,8 @@ import { SelectboxMultiChoiceTableComponent } from './selectbox-multi-choice-tab
     AttachedFileModalComponent,
     SelectboxMultiChoiceComponent,
     ViewAttachFileModalComponent,
-    SelectboxMultiChoiceTableComponent
+    SelectboxMultiChoiceTableComponent,
+    FileUploadModalComponent
   ]
 })
 export class ReusedModule { }
