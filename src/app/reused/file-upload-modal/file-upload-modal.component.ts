@@ -18,7 +18,7 @@ export class FileUploadModalComponent implements OnInit {
   @ViewChild('multiUploadFileModal') modalLicense: any;
   @ViewChild(ViewAttachFileModalComponent) _viewAttachFileModal: ViewAttachFileModalComponent;
   @Output() submit = new EventEmitter<any>()
-  @Input() size: string;
+  @Input() size: string = "md";
   @Input() fileType: string = "";
   @Input() fileData: FilesUploadModel[] = [];
 
@@ -53,7 +53,6 @@ export class FileUploadModalComponent implements OnInit {
     private planService: PlanService,
     private authService: AuthService,
   ) {
-    if (!this.size) this.size = 'md'; 
     if (!this.actionType) this.actionType = 'create';
   }
 
