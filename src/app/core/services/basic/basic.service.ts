@@ -118,12 +118,11 @@ export class BasicService {
     }
   }
 
-  getYearsList(hasItemAll: boolean){
-    const NUMBER_YEAR = 5;
+  getYearsList(hasItemAll: boolean, numberYear: number = 5){
     let date = new Date;
     let yearsList = [];
     let currentYear = date.getFullYear();
-    for (let i = 0; i < NUMBER_YEAR; i++) {
+    for (let i = 0; i < numberYear; i++) {
       let year = currentYear - i;
       let data = {
         name: year + "",

@@ -18,15 +18,14 @@ import { Constant as ContantDepartment } from "@app/core/constant/api-main/Const
         return this.http.get(url);
     }
   
-    getListPagingInspectionPlans(page: number, pageSize: number, sort: string, sortBy:string, searchKey: string, year: string, fieldCode: string){
+    getListPagingInspectionPlans(page: number, pageSize: number, sort: string, sortBy:string, searchKey: string, year: string, extendUrl: string){
         const url = this.mainApiUrl.concat(InspectionConstant.LIST_PAGING_INSPECTION_PLAN)
                                               .replace("{page}", "" + page)
                                               .replace("{pageSize}", "" + pageSize)
                                               .replace("{sort}", sort)
                                               .replace("{sortBy}", sortBy)
                                               .replace("{searchKey}", searchKey)
-                                              .replace("{year}", year)
-                                              .replace("{fieldsCode}", fieldCode);    
+                                              .replace("{year}", year).concat(extendUrl);    
         return this.http.get(url);
     }
 
