@@ -8,4 +8,9 @@ export const InspectionConstant = {
     LIST_INSPECTION_PLAN: "InspectionPlan",
     LIST_PAGING_INSPECTION_PLAN: "InspectionPlan/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&year={year}&fieldsCode={fieldsCode}",
     CRUD_INSPECTION_PLAN: "InspectionPlan/{id}",
+
+    LIST_INSPECTION_PLAN_DOC: "InspectionPlanDoc",
+    CRUD_INSPECTION_PLAN_DOC: "InspectionPlanDoc?inspectionPlanCode={inspectionPlanCode}",
+    LIST_INSPECTION_DOC: "InspectionDoc",
+    CRUD_INSPECTION_DOC: "InspectionDoc?inspectionCode={inspectionCode}",
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from "@angular/router";
 import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
@@ -9,6 +9,8 @@ import { MainService } from '@core/services/main/main.service';
 import { InspectionPlanModel } from '../../shared/models/plan.model';
 import { ObjectFieldModel, BaseEntModel } from '@app/shared/models/main.model';
 import { PlanService } from '../../shared/services/plan.service';
+import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
+import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
 
 @Component({
   selector: 'app-detail',
@@ -16,6 +18,7 @@ import { PlanService } from '../../shared/services/plan.service';
   styleUrls: ['./detail.component.scss']
 })
 export class DetailComponent implements OnInit {
+  @ViewChild(ViewAttachFileModalComponent) _viewAttachFileModal: ViewAttachFileModalComponent;
 
   code: string = "InspectionPlan";
   subCode: string = "";
@@ -25,6 +28,7 @@ export class DetailComponent implements OnInit {
   notShowingFields: string[] = ["Id", "Targets", "FinishTargets"];
   targets: BaseEntModel[] = [];
   finishTargets: string[] = [];
+  attachFiles: FilesUploadModel[] = [];
 
   constructor(private mainService: MainService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private planService: PlanService) { 
@@ -37,6 +41,19 @@ export class DetailComponent implements OnInit {
       this.loadData(this.dataId);
     }
   
+    loadAttachFile(inspectionPlanCode: string) {
+      this.planService.getDocByInspectionPlanCode(inspectionPlanCode).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.attachFiles = result.data;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.message);
+      })
+    }
+
     loadData(id: string) {
       this.planService.readInspectionPlan(id).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -45,6 +62,7 @@ export class DetailComponent implements OnInit {
           this.targets = this.showingData["targets"] ? this.showingData["targets"] : [];
           this.finishTargets = this.showingData["finishTargets"] ? this.showingData["finishTargets"] : [];
           this.loadObjFields();
+          this.loadAttachFile(result.data.code);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -75,4 +93,7 @@ export class DetailComponent implements OnInit {
       else return false;
     }
 
+    openDocViewer(srcUrl: string) {
+      this._viewAttachFileModal.open(srcUrl);
+    }
 }
