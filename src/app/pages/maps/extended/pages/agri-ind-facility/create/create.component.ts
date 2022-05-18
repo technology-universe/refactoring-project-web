@@ -174,8 +174,10 @@ export class CreateComponent implements OnInit {
   getFormData() {
     const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
 
-    if(this.mapShape.coordinates[0] === data["Shape"].coordinates[0] &&
-    this.mapShape.coordinates[1] === data["Shape"].coordinates[1]) {
+    if(this.mapShape &&
+      this.mapShape.coordinates &&
+      this.mapShape.coordinates[0] === data["Shape"].coordinates[0] &&
+      this.mapShape.coordinates[1] === data["Shape"].coordinates[1]) {
       delete data["Shape"]
     } else {
       data["District"] = this.showingData.district;
