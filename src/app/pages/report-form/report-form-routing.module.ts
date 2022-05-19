@@ -1,0 +1,19 @@
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { AdminGuard } from '@app/core/guard/admin.guard';
+import { EntGuard } from '@app/core/guard/enterprise.guard';
+import { AuthGuard } from '@core/guard/auth.guard';
+
+const routes: Routes = [
+  { path: '', redirectTo: 'report-form', pathMatch: 'full' },
+  { path: 'management', canLoad: [AdminGuard], loadChildren: () => import('./management/management.module').then(m => m.ManagementModule) },
+  { path: 'publication', canLoad: [AuthGuard], loadChildren: () => import('./publication/publication.module').then(m => m.PublicationModule) },
+  { path: 'provision', canLoad: [EntGuard], loadChildren: () => import('./provision/provision.module').then(m => m.ProvisionModule) },
+  { path: 'aggregation', canLoad: [AuthGuard], loadChildren: () => import('./aggregation/aggregation.module').then(m => m.AggregationModule) },
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule]
+})
+export class ReportFormRoutingModule { }

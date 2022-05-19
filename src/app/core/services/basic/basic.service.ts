@@ -119,17 +119,17 @@ export class BasicService {
   }
 
   getYearsList(hasItemAll: boolean){
-    const NUMBER_YEAR = 5;
     let date = new Date;
     let yearsList = [];
-    let currentYear = date.getFullYear();
-    for (let i = 0; i < NUMBER_YEAR; i++) {
-      let year = currentYear - i;
+    let currentYear = 2000;
+    let numberYearLength = date.getFullYear() - 2000;
+    for (let i = 0; i <= numberYearLength + 1; i++) {
+      let year = currentYear + i;
       let data = {
         name: year + "",
         id: year + ""
       };
-      yearsList.push(data);
+      yearsList.unshift(data);
     }
     if (hasItemAll) yearsList.unshift({ id: "", name: "Tất cả các năm" });
     return yearsList;

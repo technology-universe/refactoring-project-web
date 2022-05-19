@@ -1,5 +1,5 @@
-import { Component, ElementRef, OnInit, QueryList, ViewChild } from '@angular/core';
-import { ActivatedRoute, Router } from "@angular/router";
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { ActivatedRoute } from "@angular/router";
 import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
@@ -30,7 +30,10 @@ export class CreateComponent implements OnInit {
   inspectionFileType: string = "InspectionDoc"
   code: string = "InspectionPlan";
   subCode: string = "";
-  fieldCode: string = "";
+  objClassData: any = {
+    code: "",
+    subCode: "" 
+  };
   objFields: ObjectFieldModel[] = [];
   entsData: BaseEntModel[] = [];
 
@@ -75,7 +78,8 @@ export class CreateComponent implements OnInit {
         this.dataId = params.id;
       })
       this.route.queryParams.subscribe(params => {
-        this.fieldCode = params.fieldCode;
+        this.objClassData.code = params.objClassCode;
+        this.objClassData.subCode = params.objClassSubCode;
       });
     }
 
@@ -148,40 +152,43 @@ export class CreateComponent implements OnInit {
   loadDataForComboboxFieldAndTarget() {
     this.loadEntData(this.fieldsApiUrl, (data) => {
       this.fieldsData = data;
-      let selectedField = this.fieldsData.filter((item) => item.code === this.fieldCode)[0];
+
+      // auto select value with selectbox Lĩnh vực 
+      let selectedField = this.fieldsData.filter((item) => item.code === this.objClassData.code)[0];
       if (selectedField) {
         this._selectboxField.selectedRow(selectedField);
       }
-      this.loadDataComboboxTarget(this.fieldCode);
+      this.loadDataComboboxTarget(this.objClassData);
     });
   }
 
   getApiUrlDataCombobox() {
     for (let field of this.objFields) {
-      if (field.code == "Fields") { 
+      if (field.code == "Fields") {
         this.fieldsApiUrl = field.apiURL;
       }
       if (field.code == "Targets") {
-        this.targetsApiUrl = field.apiURL;
+        this.targetsApiUrl = "{MainApiURL}/BaseEnt"; // field.apiURL;
       }
     }
   }
 
-  loadDataComboboxTarget(selectedFieldCode: string = "") {
-    if (selectedFieldCode !== "") {
-      // this.selectboxMultiTargetTitle = "inspection-plan-placeholder_target_loading";
-      let queryParamsTarget = `?sector=${selectedFieldCode}`;
-      this.loadEntData(this.targetsApiUrl + queryParamsTarget, (data) => {
-        this.selectboxMultiTargetTitle = "global_selectbox-multichoice-title";
-        this.targetsData = data;
-      })
-    }
+  loadDataComboboxTarget(objClassData: any) {
+    let queryParamsTarget = "";
+    if (objClassData.code) queryParamsTarget += `?objClassCode=${objClassData.code}`;
+    if (objClassData.subCode) queryParamsTarget += `&objClassSubCode=${objClassData.subCode}`;
+
+    this.loadEntData(this.targetsApiUrl + queryParamsTarget, (data) => {
+      this.selectboxMultiTargetTitle = "global_selectbox-multichoice-title";
+      this.targetsData = data;
+    });
   }
 
   onSelectField($event) {
-    this.selectedField = $event;
+    this.selectedField = $event.data;
     this._selectboxTarget.refresh();
-    this.loadDataComboboxTarget($event.data.code);
+    console.log("onSelectField", this.selectedField)
+    this.loadDataComboboxTarget($event.data);
   }
 
   onSelectTarget($event) {
@@ -272,8 +279,12 @@ export class CreateComponent implements OnInit {
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     if (requirementData.isValid) { 
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-      //reformat data to use BusinessCode instead Code
-      data["Fields"] = { "code": this.selectedField.data.code };
+
+      data["Fields"] = { code: this.selectedField.code };
+      if (this.selectedField.subCode) {
+        data["Fields"].subCode = this.selectedField.subCode;
+      }
+
       data["Targets"] = [];
       this.selectedTarget.forEach(element => {
         let ent = this.getEntData(element.code);
@@ -282,6 +293,7 @@ export class CreateComponent implements OnInit {
         };
         data["Targets"].push(objBusinessCode);
       });
+
       let filesUpload = [];
       for (let item of this.fileInfoUploaded) {
         let itemFile = {

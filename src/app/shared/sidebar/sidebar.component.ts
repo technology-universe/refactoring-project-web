@@ -376,6 +376,31 @@ export class SidebarComponent implements OnInit {
         ],
       },
       {
+        name: "Mẫu báo cáo doanh nghiệp",
+        routerLink: `/${SystemRoutingEnum.REPORT_FORM}`,
+        icon: "mdi-file-document",
+        isExpand: false,
+        isAdmin: false,
+        child: [
+          {
+            name: "Quản lý mẫu báo cáo",
+            routerLink: `/${SystemRoutingEnum.REPORT_FORM}/management`,
+          },
+          {
+            name: "Công khai mẫu báo cáo",
+            routerLink: `/${SystemRoutingEnum.REPORT_FORM}/publication`,
+          },
+          {
+            name: "Cung cấp thông tin",
+            routerLink: `/${SystemRoutingEnum.REPORT_FORM}/provision`,
+          },
+          {
+            name: "Tổng hợp số liệu",
+            routerLink: `/${SystemRoutingEnum.REPORT_FORM}/aggregation`,
+          },
+        ],
+      },
+      {
         name: "Chia sẻ dữ liệu",
         routerLink: `/${SystemRoutingEnum.DATA_SHARING}`,
         icon: "mdi-share-variant",

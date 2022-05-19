@@ -22,7 +22,9 @@
                                     <label class="title-label">{{'global_year' | translate}}</label>
                                 </div>
                                 <div class="col-10 pt-0 pb-0 pl-2">
-                                    <selectbox class="custom-selectbox" [selectedId]="selectedYear" [data]="yearsList" [title]="'inspection-plan-selectbox_year_title'" (onSelect)="onChangeYear($event)"></selectbox>
+                                    <selectbox-w-search #selectboxYearListId [searchId]="'searchSelectboxYearId'"
+                                    [title]="'inspection-plan-selectbox_year_title'" [data]="yearsList"
+                                    (onSelect)="onChangeYear($event)"></selectbox-w-search>
                                 </div>
                             </div>
                         </div>
@@ -32,7 +34,11 @@
                                     <label class="title-label">{{'busi-proc-config-admstr_proced_sector' | translate}}</label>
                                 </div>
                                 <div class="col-10 pt-0 pb-0 pl-2">
-                                    <searchable-selectbox [selectedData]="selectedField" [data]="fieldsList" [title]="'inspection-plan-selectbox_field_title'" (onSelect)="onSelectField($event)"></searchable-selectbox>
+                                    <!-- <searchable-selectbox [selectedData]="selectedField" [data]="objClassList" [title]="'inspection-plan-selectbox_field_title'" (onSelect)="onSelectField($event)"></searchable-selectbox> -->
+                                    <selectbox-w-search #selectboxObjClass class="selectbox col-lg-7 col-md-7 boxwidth"
+                                        [searchId]="'searchWidgetAttributesId'" [data]="objClassList" [title]="'inspection-plan-selectbox_field_title'"
+                                        (onSelect)="onSelectField($event)">
+                                    </selectbox-w-search>
                                 </div>
                             </div>
                         </div>
