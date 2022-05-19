@@ -22,7 +22,9 @@
                                     <label class="title-label">{{'global_year' | translate}}</label>
                                 </div>
                                 <div class="col-10 pt-0 pb-0 pl-2">
-                                    <selectbox class="custom-selectbox" [selectedId]="selectedYear" [data]="yearsList" [title]="'inspection-plan-selectbox_year_title'" (onSelect)="onChangeYear($event)"></selectbox>
+                                    <selectbox-w-search #selectboxYearListId [searchId]="'searchSelectboxYearId'"
+                                    [title]="'inspection-plan-selectbox_year_title'" [data]="yearsList"
+                                    (onSelect)="onChangeYear($event)"></selectbox-w-search>
                                 </div>
                             </div>
                         </div>

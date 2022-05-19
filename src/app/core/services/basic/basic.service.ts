@@ -118,17 +118,18 @@ export class BasicService {
     }
   }
 
-  getYearsList(hasItemAll: boolean, numberYear: number = 5){
+  getYearsList(hasItemAll: boolean){
     let date = new Date;
     let yearsList = [];
-    let currentYear = date.getFullYear();
-    for (let i = 0; i < numberYear; i++) {
-      let year = currentYear - i;
+    let currentYear = 2000;
+    let numberYearLength = date.getFullYear() - 2000;
+    for (let i = 0; i <= numberYearLength + 1; i++) {
+      let year = currentYear + i;
       let data = {
         name: year + "",
         id: year + ""
       };
-      yearsList.push(data);
+      yearsList.unshift(data);
     }
     if (hasItemAll) yearsList.unshift({ id: "", name: "Tất cả các năm" });
     return yearsList;
