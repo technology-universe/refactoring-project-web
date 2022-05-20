@@ -24,6 +24,27 @@ export class AdmstrProcedModel {
   id: string;
 }
 
+
+export class EnterpriseReportTemplateModel {
+  id: string;
+  code: string;
+  name: string;
+  description: string;
+  dueDate: string;
+  status: string;
+  // syncDate: string;
+  // sectorName: string;
+  // admstrSectorLgspId: string;
+  // resolvedDate: string;
+  // attachedFile: any;
+}
+
+
+
+
+
+
+
 export class OpenSelectionModalModel {
   admstrProcedSectorId: string;
   admstrProcedId: string;

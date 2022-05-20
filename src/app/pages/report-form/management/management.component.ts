@@ -3,7 +3,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@shared/models/global.model';
-import { AdmstrProcedSectorModel, AdmstrProcedModel, UpdateProcessModel } from '../shared/models/bp.model';
+import { EnterpriseReportTemplateModel, AdmstrProcedSectorModel, AdmstrProcedModel, UpdateProcessModel } from '../shared/models/bp.model';
 import { BPService } from '../shared/services/bp.service';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -16,7 +16,8 @@ import { UpdateComponent } from './update/update.component';
   styleUrls: ['./management.component.scss']
 })
 export class ManagementComponent implements OnInit {
-  listProcesses: AdmstrProcedModel[] = [];
+  //listProcesses: AdmstrProcedModel[] = [];
+  listProcesses: EnterpriseReportTemplateModel[] = [];
   totalProcesses: number = 0;
   selectedAdmstrProcedSectorId: string = "";
   scrollbarConfig: PerfectScrollbarConfigInterface =  { suppressScrollX: false };
@@ -66,21 +67,26 @@ export class ManagementComponent implements OnInit {
 
   loadData(admstrProcedSectorId:string, page: number, sort: string, sortBy:string, searchKey: string){
     this.isShowLoading = true;
-      this.bpService.listPagingAdmstrProceds(admstrProcedSectorId, page, sort, sortBy, searchKey).subscribe(rs => {
-        this.isShowLoading = false;
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let data = result.data as ListPagingModel;
-          this.changeUrl();
-          if (data.content) this.listProcesses = data.content as AdmstrProcedModel[];
-          this.totalProcesses = data.totalElements;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.isShowLoading = false;
-        this.toast.error(error.message);
-      })
+    // this.bpService.listPagingAdmstrProceds(admstrProcedSectorId, page, sort, sortBy, searchKey).subscribe(rs => {
+    //   this.isShowLoading = false;
+    //   let result = rs as ApiReturnModel;
+    //   if (result.code == 0) {
+    //     let data = result.data as ListPagingModel;
+    //     this.changeUrl();
+    //     if (data.content) this.listProcesses = data.content as AdmstrProcedModel[];
+    //     this.totalProcesses = data.totalElements;
+    //   } else {
+    //     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    //   }
+    // }, error => {
+    //   this.isShowLoading = false;
+    //   this.toast.error(error.message);
+    // })
+
+    // Test
+    // this.isShowLoading = false;
+    // this.listProcesses = this.tmpDataList;
+    // this.totalProcesses = 2;
 
   }
 

@@ -3,12 +3,12 @@
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-folder-table mdi-18px"></i></span>
-            {{"sidebar-menu-major_handling_process_management" | translate}}
+            {{"sidebar-menu-major_simple_report_management" | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-major_handling' | translate}}</a></li>
-                <li class="breadcrumb-item active">{{'sidebar-menu-major_handling_process_management' | translate}}</li>
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-enterprise_report' | translate}}</a></li>
+                <li class="breadcrumb-item active">{{'sidebar-menu-major_simple_report_management' | translate}}</li>
             </ol>
         </nav>
     </div>
@@ -26,11 +26,15 @@
                 <div class="col-12 pt-0 pb-0">
                     <div class="table-responsive">
                         <perfect-scrollbar [config]="scrollbarConfig">
-                            <table class="table table-hover fixed-width">
+                            <app-report-table></app-report-table>
+                            <!-- <table class="table table-hover fixed-width">
                                 <thead class="table-light">
                                     <tr >
-                                        <th class="row-w-150">{{'process-management-code' | translate}}</th>                            
-                                        <th >{{'process-management-name' | translate}}</th>              
+                                        <th class="row-w-150">{{'enterprise-simple-report-management-code' | translate}}</th>                            
+                                        <th >{{'enterprise-simple-report-management-name' | translate}}</th>          
+                                        <th >{{'enterprise-simple-report-management-description' | translate}}</th>       
+                                        <th class="row-w-150">{{'enterprise-simple-report-management-dueDate' | translate}}</th>              
+                                        <th class="row-w-150">{{'enterprise-simple-report-management-status' | translate}}</th>                  
                                         <th class="text-center row-w-100">{{'global_action' | translate}}</th>
                                     </tr>
                                 </thead>
@@ -44,6 +48,18 @@
                                             <p *ngIf="proc.name" class="mb-1">{{proc.name}}</p>
                                             <p *ngIf="!proc.name" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i></p>
                                         </td>
+                                        <td>
+                                            <p *ngIf="proc.description" class="mb-1">{{proc.description}}</p>
+                                            <p *ngIf="!proc.description" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td>
+                                            <p *ngIf="proc.dueDate" class="mb-1">{{proc.status}}</p>
+                                            <p *ngIf="!proc.dueDate" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
+                                        <td>
+                                            <p *ngIf="proc.status" class="mb-1">{{proc.status}}</p>
+                                            <p *ngIf="!proc.status" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i></p>
+                                        </td>
                                         <td class="text-center">
                                             <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(proc)"><span class="mdi mdi-eye text-success"></span></button>
                                             <button class="btn btn-action" title="{{'process-management-detail_criteria_btn' | translate}}" (click)="criteriaDetail(proc)"><span class="mdi mdi-file-star text-warning"></span></button>
@@ -51,7 +67,7 @@
                                         </td>
                                     </tr>
                                 </tbody> 
-                            </table>
+                            </table> -->
                         </perfect-scrollbar>
                         <div class="mt-2" *ngIf="totalProcesses == 0">
                             <i class="not-found-content">{{'global_not-found' | translate}}</i>
