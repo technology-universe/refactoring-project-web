@@ -14,7 +14,13 @@ import { CriteriaDetailComponent } from './criteria-detail/criteria-detail.compo
 import { TreeTableModule } from 'primeng/treetable';
 
 @NgModule({
-  declarations: [ManagementComponent, UpdateComponent, DetailComponent, GraphComponent, CriteriaDetailComponent],
+  declarations: [
+    ManagementComponent,
+    UpdateComponent,
+    DetailComponent,
+    GraphComponent,
+    CriteriaDetailComponent,
+  ],
   imports: [
     CommonModule,
     ManagementRoutingModule,

@@ -108,6 +108,10 @@ export class ManagementComponent implements OnInit {
     this._updateModal.open(proc);
   }
 
+  create(){
+    this.routerService.navigate(['report-form/management/design'], {queryParams: {}});
+  }
+
   submitUpdateProcess($event){
     let id = $event.id;
     let data = {

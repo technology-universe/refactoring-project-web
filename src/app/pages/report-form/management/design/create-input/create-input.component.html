@@ -1,0 +1,111 @@
+<ng-template #actionEFormInputModal let-modal>
+    <div class="modal-header bg-white">
+        <h5 class="modal-title" *ngIf="isCreateModal">{{'busi-proc-e_form_design_create_title' | translate}}</h5>
+        <h5 class="modal-title" *ngIf="!isCreateModal">{{'busi-proc-e_form_design_update_title' | translate}}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+    <div class="modal-body bg-white">
+        <form class="form" [formGroup]='actionFormGroup'>
+            <div class="row mb-1 pt-0 pb-0">
+                <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{renderTableNameByCode('InputNameOnFile')}}<required-notify></required-notify>:</label>
+                <div class="col-lg-8 col-md-7">
+                    <input type="text" [autofocus] class="form-control form-control-lg" id="name" formControlName="name" placeholder="{{'busi-proc-e_form_replace_name' | translate}}">
+                    <div *ngIf="name.invalid && name.dirty" class="error-status">
+                        <div *ngIf="name.errors.required">
+                            {{'validate-name_require' | translate}}
+                        </div>
+                        <div *ngIf="!name.errors.required && name.invalid">
+                            {{'validate-name_invalid' | translate}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="row mb-1 pt-0 pb-0">
+                <label for="dataType" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{renderTableNameByCode('InputDataType')}}<required-notify></required-notify>:</label>
+                <div class="col-lg-8 col-md-7">
+                    <select formControlName="dataType" class="form-control custom-select edit-form" name="dataType">
+                        <option value="">{{'busi-proc-e_form_design_select_datatype_placeholder' | translate}}</option> 
+                        <option *ngFor="let item of allDataTypes" value="{{item.code}}">{{item.name | translate}}</option>                
+                    </select> 
+                    <div *ngIf="dataType.invalid && dataType.dirty" class="error-status">
+                        <div *ngIf="dataType.errors.required">
+                            {{'validate_require' | translate}} {{renderTableNameByCode('InputDataType')}}
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+            <div class="row mb-1 pt-0 pb-0" *ngIf="dataType.code == 'int' || dataType.code == 'decimal'">
+                <label for="minValue" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{renderTableNameByCode('InputMinValue')}}:</label>
+                <div class="col-lg-8 col-md-7">
+                    <input type="text" class="form-control form-control-lg" id="minValue" formControlName="minValue" placeholder="{{'global_number_placeholder' | translate}}">
+                    <div *ngIf="minValue.invalid && minValue.dirty" class="error-status">
+                        <div *ngIf="!minValue.errors.required && minValue.invalid">
+                            {{renderTableNameByCode('InputMinValue')}} {{'validate_invalid' | translate}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-1 pt-0 pb-0" *ngIf="dataType.code == 'int' || dataType.code == 'decimal'">
+                <label for="maxValue" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{renderTableNameByCode('InputMaxValue')}}:</label>
+                <div class="col-lg-8 col-md-7">
+                    <input type="text" class="form-control form-control-lg" id="maxValue" formControlName="maxValue" placeholder="{{'global_number_placeholder' | translate}}">
+                    <div *ngIf="maxValue.invalid && maxValue.dirty" class="error-status">
+                        <div *ngIf="!maxValue.errors.required && maxValue.invalid">
+                            {{renderTableNameByCode('InputMaxValue')}} {{'validate_invalid' | translate}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-1 pt-0 pb-0" *ngIf="dataType.code == 'string' || dataType.code == 'code' || dataType.code == 'mail'">
+                <label for="minSize" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{renderTableNameByCode('InputMinSize')}}:</label>
+                <div class="col-lg-8 col-md-7">
+                    <input type="text" class="form-control form-control-lg" id="minSize" formControlName="minSize" placeholder="{{'global_number_placeholder' | translate}}">
+                    <div *ngIf="minSize.invalid && minSize.dirty" class="error-status">
+                        <div *ngIf="!minSize.errors.required && minSize.invalid">
+                            {{renderTableNameByCode('InputMinSize')}} {{'validate_invalid' | translate}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-1 pt-0 pb-0" *ngIf="dataType.code == 'string' || dataType.code == 'code' || dataType.code == 'mail'">
+                <label for="maxSize" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{renderTableNameByCode('InputMaxSize')}}:</label>
+                <div class="col-lg-8 col-md-7">
+                    <input type="text" class="form-control form-control-lg" id="maxSize" formControlName="maxSize" placeholder="{{'global_number_placeholder' | translate}}">
+                    <div *ngIf="maxSize.invalid && maxSize.dirty" class="error-status">
+                        <div *ngIf="!maxSize.errors.required && maxSize.invalid">
+                            {{renderTableNameByCode('InputMaxSize')}} {{'validate_invalid' | translate}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-1 pt-0 pb-0">
+                <label for="require" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'data_sharing-required' | translate}}:</label>
+                <div class="col-lg-8 col-md-7">
+                    <select formControlName="require" class="form-control custom-select edit-form" name="require">
+                        <option value="">{{'data_sharing-select_required' | translate}}</option> 
+                        <option value="0">{{'global_optional' | translate}}</option>                
+                        <option value="1">{{'global_required' | translate}}</option>                
+                    </select>
+                </div>
+            </div>
+            <div class="row mb-1 pt-0 pb-0">
+                <label for="note" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{renderTableNameByCode('InputNote')}}:</label>
+                <div class="col-lg-8 col-md-7">
+                    <input type="text" class="form-control form-control-lg" id="note" formControlName="note" placeholder="{{renderTableNameByCode('InputNote')}}">
+                    <div *ngIf="note.invalid && note.dirty" class="error-status">
+                        <div *ngIf="!note.errors.required && note.invalid">
+                            {{renderTableNameByCode('InputNote')}} {{'validate_invalid' | translate}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer bg-white">
+        <button type="button" *ngIf="isCreateModal" [disabled]="actionFormGroup.invalid" class="btn btn-success mr-2 p-2" (click)="clickLink()">{{'global_submit' | translate}}</button>
+        <button type="button" *ngIf="!isCreateModal" [disabled]="actionFormGroup.invalid" class="btn btn-warning mr-2 p-2" (click)="clickLink()">{{'global_update' | translate}}</button>
+        <button type="button" class="btn btn-secondary p-2" (click)="close()">{{'global_cancel' | translate}}</button>
+    </div>
+</ng-template>

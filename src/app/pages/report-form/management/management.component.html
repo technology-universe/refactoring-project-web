@@ -18,7 +18,12 @@
                 <div class="col-12 pt-0 pb-0">
                     <div class="group-right-items row">
                         <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
-                        <searchbox [id]='"processManagementSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                        <form class="app-search mr-2">
+                            <searchbox [id]='"processManagementSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                        </form>
+                        <button class="btn btn-primary" (click)="create()">
+                        <i class="mdi mdi-plus"></i> {{ "global_create" | translate }}
+                        </button>
                     </div>
                 </div>
             </div>
