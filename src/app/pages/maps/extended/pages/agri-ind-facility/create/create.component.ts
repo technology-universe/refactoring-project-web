@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { LayerFieldsModel } from '@shared/models/layerlist.model';
 import { ActivatedRoute, Router } from "@angular/router";
-import { ApiReturnModel } from '@shared/models/global.model';
+import { ApiReturnModel, ShapeModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
@@ -26,6 +26,7 @@ import { LocalStorageKey } from '@app/core/constant/AnyConstant';
 export class CreateComponent implements OnInit {
   isCreatePage: boolean = true;
   isShowLoading: boolean = false;
+  isEditCoord: boolean = false;
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   _returnData: object = {};
 
@@ -36,8 +37,9 @@ export class CreateComponent implements OnInit {
   currentObjFields: LayerFieldsModel[] = [];
   entsData: BaseEntModel[] = [];
   extendedCode: string = "";
+  mapShape: ShapeModel = new ShapeModel;
 
-  private _cachedData: AgriIndFacilityModel;
+  cachedData: AgriIndFacilityModel;
   private _subscription: Subscription;
 
   constructor(
@@ -62,16 +64,8 @@ export class CreateComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    const cachedData = localStorage.getItem(LocalStorageKey.DATA_GEO_POINT_KEY);
-
-    if (cachedData) {
-      this._cachedData = JSON.parse(cachedData);
-      localStorage.removeItem(LocalStorageKey.DATA_GEO_POINT_KEY);
-    }
-
     this.checkPageType();
   }
-  
 
   checkPageType() {
     if (this.dataId) {
@@ -96,29 +90,12 @@ export class CreateComponent implements OnInit {
           this.loadEntData(field.apiURL);
         }
 
-        if (this._cachedData) {
-
+        if (this.isCreatePage) {
           this.showingData = new AgriIndFacilityModel;
-
-          const keys = Object.keys(this._cachedData);
-
-          for (const key of keys) {
-            const newKey = Basic.lowercaseFirstLetter(key);
-            this.showingData[newKey] = this._cachedData[key];
-          }
-
-          const isCreatePage = this.isCreatePage;
-          this.isCreatePage = false;
           this.filterNotInputFields();
-          this.isCreatePage = isCreatePage;
-        } else {
-          if (this.isCreatePage) {
-            this.showingData = new AgriIndFacilityModel;
-            this.filterNotInputFields();
-          }
-          else {
-            this.loadData(this.extendedCode, this.dataId);
-          }
+        }
+        else {
+          this.loadData(this.extendedCode, this.dataId);
         }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -134,6 +111,7 @@ export class CreateComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.showingData = result.data;
+        this.mapShape = this.showingData.shape;
         this.filterNotInputFields();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -153,17 +131,18 @@ export class CreateComponent implements OnInit {
     this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreatePage, this.currentObjFields, this._notShowingEditorFields, true);
   }
 
-  onFormChange($event) {
+  onFormChange($event) {    
     this._returnData = $event;
   }
 
   onClickGeoPoint() {
-    const id = this.dataId || "-1";
-    const data = this.getFormData();
-    localStorage.setItem(LocalStorageKey.DATA_GEO_POINT_KEY, JSON.stringify(data));
-    localStorage.setItem(LocalStorageKey.PREVIOUS_URL_GEO_POINT_KEY, window.location.pathname);
-    
-    this.router.navigate([`data-management/extended/${this.extendedCode}/place/${id}`], { queryParams: {} });
+    this.isEditCoord = true;
+  }
+
+  onGetCoord(event: AgriIndFacilityModel) {
+    this.showingData = event;
+    this._returnData["Shape"].value = event.shape;
+    this.isEditCoord = false;
   }
   //#endregion
 
@@ -194,8 +173,16 @@ export class CreateComponent implements OnInit {
 
   getFormData() {
     const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-    data["District"] = this.showingData.district;
-    data["Ward"] = this.showingData.ward;
+
+    if(this.mapShape &&
+      this.mapShape.coordinates &&
+      this.mapShape.coordinates[0] === data["Shape"].coordinates[0] &&
+      this.mapShape.coordinates[1] === data["Shape"].coordinates[1]) {
+      delete data["Shape"]
+    } else {
+      data["District"] = this.showingData.district;
+      data["Ward"] = this.showingData.ward;
+    }
     
     return data;
   }

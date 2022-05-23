@@ -21,7 +21,7 @@ export class ModalChangeUrlComponent implements OnInit {
   actionType: string;
   modalReference: NgbModalRef;
   closeResult: string;
-  file:fileUpload;
+  file: fileUpload;
   isDisabledSubmitImport: boolean = true;
 
   modalTitle:string;

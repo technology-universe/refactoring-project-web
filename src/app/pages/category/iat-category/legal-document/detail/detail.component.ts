@@ -35,6 +35,12 @@ export class DetailComponent implements OnInit {
     _permissionDeleteType: PermissionType = PermissionType.delete;
     _permissionCreateType: PermissionType = PermissionType.create;
 
+    listAdmstrProceds: string
+    listAdmstrProcedSector: string
+    listKindMissions: string
+    listReplacedDocs: string
+    listJoin: string
+
     constructor(public authService: AuthService, public toast: ToastrService,
         private routerService: Router, public translate: TranslateService,
         private service: LegalDocService, private activatedRoute: ActivatedRoute, private userPermService: UserPermissionService) {
@@ -77,6 +83,14 @@ export class DetailComponent implements OnInit {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
                 this.legalDocDetail = result.data;
+
+                this.listAdmstrProceds = this.flattenList(this.legalDocDetail.admstrProceds)
+                this.listAdmstrProcedSector = this.flattenList(this.legalDocDetail.admstrProcedSectors)
+                this.listKindMissions = this.flattenList(this.legalDocDetail.kindMissions)
+                this.listJoin = this.listAdmstrProcedSector + this.listKindMissions
+
+                this.listReplacedDocs = this.flattenList(this.legalDocDetail.replacedDocs, 'code')
+                
             } else {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
@@ -127,5 +141,14 @@ export class DetailComponent implements OnInit {
                 this.viewFileModal.open(this.legalDocDetail.code)    
             }
         }
+    }
+
+    flattenList(list: any, showingData?: string) {
+        let result: string = ""
+        list.forEach(data => {
+            if (showingData == 'code') result += "- " + data.code + "\r\n"
+            else result += "- " + data.name + "\r\n"
+        })
+        return result
     }
 }

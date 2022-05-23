@@ -1,5 +1,5 @@
-import { Component, ElementRef, OnInit, QueryList, ViewChild } from '@angular/core';
-import { ActivatedRoute, Router } from "@angular/router";
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { ActivatedRoute } from "@angular/router";
 import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
@@ -15,6 +15,8 @@ import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { FieldsService } from '@core/services/fields/fields.service';
 import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
 import { SelectboxMultiChoiceTableComponent } from '@app/reused/selectbox-multi-choice-table/selectbox-multi-choice-table.component';
+import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
+import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
 
 @Component({
   selector: 'app-create',
@@ -25,9 +27,13 @@ export class CreateComponent implements OnInit {
   @ViewChild('selectboxFieldId') _selectboxField: SelectboxWSearchComponent;
   @ViewChild('selectboxMultiTargetId') _selectboxTarget: SelectboxMultiChoiceTableComponent;
 
+  inspectionFileType: string = "InspectionDoc"
   code: string = "InspectionPlan";
   subCode: string = "";
-  fieldCode: string = "";
+  objClassData: any = {
+    code: "",
+    subCode: "" 
+  };
   objFields: ObjectFieldModel[] = [];
   entsData: BaseEntModel[] = [];
 
@@ -52,6 +58,12 @@ export class CreateComponent implements OnInit {
   targetsApiUrl: string;
   selectedTarget: any = [];
 
+  @ViewChild(FileUploadModalComponent) _uploadFileModal: FileUploadModalComponent;
+  modalTitle: string = "Tải tập tin";
+  title: string = "";
+  subTitle: string = "";
+  fileInfoUploaded: FilesUploadModel[] = [];
+
   constructor(
     private mainService: MainService, 
     private authService: AuthService, 
@@ -66,12 +78,42 @@ export class CreateComponent implements OnInit {
         this.dataId = params.id;
       })
       this.route.queryParams.subscribe(params => {
-        this.fieldCode = params.fieldCode;
+        this.objClassData.code = params.objClassCode;
+        this.objClassData.subCode = params.objClassSubCode;
       });
     }
 
   ngOnInit(): void {
     this.checkPageType();
+  }
+
+  loadAttachFile(inspectionPlanCode) {
+    this.planService.getDocByInspectionPlanCode(inspectionPlanCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        for (let item of result.data) {
+          this.fileInfoUploaded.push({
+            downloadFileURI: item.fileURL,
+            fileName: item.fileName,
+            name: item.name,
+            type: item.fileType,
+            fileSize: item.fileSize,
+          });
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  openUploadFileModal() {
+    this._uploadFileModal.open(this.modalTitle, this.title, this.subTitle);
+  }
+
+  updateURL($event) {
+    this.fileInfoUploaded = [...$event];
   }
 
   checkPageType(){
@@ -110,40 +152,43 @@ export class CreateComponent implements OnInit {
   loadDataForComboboxFieldAndTarget() {
     this.loadEntData(this.fieldsApiUrl, (data) => {
       this.fieldsData = data;
-      let selectedField = this.fieldsData.filter((item) => item.code === this.fieldCode)[0];
+
+      // auto select value with selectbox Lĩnh vực 
+      let selectedField = this.fieldsData.filter((item) => item.code === this.objClassData.code)[0];
       if (selectedField) {
         this._selectboxField.selectedRow(selectedField);
       }
-      this.loadDataComboboxTarget(this.fieldCode);
+      this.loadDataComboboxTarget(this.objClassData);
     });
   }
 
   getApiUrlDataCombobox() {
     for (let field of this.objFields) {
-      if (field.code == "Fields") { 
+      if (field.code == "Fields") {
         this.fieldsApiUrl = field.apiURL;
       }
       if (field.code == "Targets") {
-        this.targetsApiUrl = field.apiURL;
+        this.targetsApiUrl = "{MainApiURL}/BaseEnt"; // field.apiURL;
       }
     }
   }
 
-  loadDataComboboxTarget(selectedFieldCode: string = "") {
-    if (selectedFieldCode !== "") {
-      // this.selectboxMultiTargetTitle = "inspection-plan-placeholder_target_loading";
-      let queryParamsTarget = `?sector=${selectedFieldCode}`;
-      this.loadEntData(this.targetsApiUrl + queryParamsTarget, (data) => {
-        this.selectboxMultiTargetTitle = "global_selectbox-multichoice-title";
-        this.targetsData = data;
-      })
-    }
+  loadDataComboboxTarget(objClassData: any) {
+    let queryParamsTarget = "";
+    if (objClassData.code) queryParamsTarget += `?objClassCode=${objClassData.code}`;
+    if (objClassData.subCode) queryParamsTarget += `&objClassSubCode=${objClassData.subCode}`;
+
+    this.loadEntData(this.targetsApiUrl + queryParamsTarget, (data) => {
+      this.selectboxMultiTargetTitle = "global_selectbox-multichoice-title";
+      this.targetsData = data;
+    });
   }
 
   onSelectField($event) {
-    this.selectedField = $event;
+    this.selectedField = $event.data;
     this._selectboxTarget.refresh();
-    this.loadDataComboboxTarget($event.data.code);
+    console.log("onSelectField", this.selectedField)
+    this.loadDataComboboxTarget($event.data);
   }
 
   onSelectTarget($event) {
@@ -204,6 +249,7 @@ export class CreateComponent implements OnInit {
           targetList.push(target);
         }
         this.selectedTarget = targetList;
+        this.loadAttachFile(result.data.code);
 
         this.filterNotInputFields();
       } else {
@@ -233,8 +279,12 @@ export class CreateComponent implements OnInit {
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     if (requirementData.isValid) { 
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-      //reformat data to use BusinessCode instead Code
-      data["Fields"] = { "code": this.selectedField.data.code };
+
+      data["Fields"] = { code: this.selectedField.code };
+      if (this.selectedField.subCode) {
+        data["Fields"].subCode = this.selectedField.subCode;
+      }
+
       data["Targets"] = [];
       this.selectedTarget.forEach(element => {
         let ent = this.getEntData(element.code);
@@ -243,6 +293,21 @@ export class CreateComponent implements OnInit {
         };
         data["Targets"].push(objBusinessCode);
       });
+
+      let filesUpload = [];
+      for (let item of this.fileInfoUploaded) {
+        let itemFile = {
+          "InspectionPlanCode": data["Code"],
+          "FileName": item.fileName,
+          "Name": item.name,
+          "FileSize": item.fileSize.toString(),
+          "FileType": this.inspectionFileType,
+          "FileURL": item.downloadFileURI
+        };
+        filesUpload.push(itemFile);
+      }
+      data["Files"] = filesUpload;
+
       if (this.isCreatePage) this.create(data);
       else this.update(this.dataId, data);
     } else {

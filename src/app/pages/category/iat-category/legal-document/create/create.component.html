@@ -31,6 +31,7 @@
                                 </div>
                             </div>
                         </div>
+
                         <div class="row mb-3">
                             <label for="abstract"
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-abstract'
@@ -46,6 +47,7 @@
                                 </div>
                             </div>
                         </div>
+
                         <div class="row mb-3">
                             <label for="legalDocType"
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-legal-doc-type'
@@ -61,6 +63,7 @@
                                 </select>
                             </div>
                         </div>
+
                         <div class="row mb-3">
                             <label for="promulgateAgency"
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-promulgate-agency'
@@ -111,9 +114,11 @@
                         <div class="row mb-3">
                             <label for="admstrProcedSector"
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-admstr-proced-sector'
-                                | translate}}: <required-notify></required-notify></label>
+                                | translate}}: </label>
                             <div class="col-lg-8 col-md-7">
-                                <app-selectbox-multi-choice #admstrProcedSector [title]="'category-legal-document-admstr-proced-sector-select'"
+                                <app-selectbox-multi-choice #admstrProcedSector 
+                                    [title]="'category-legal-document-admstr-proced-sector-select'"
+                                    [data]="listJoinAdmstrProcedSector"
                                     (onSelect)="onSelectAdmstrProcedSector($event)">
                                 </app-selectbox-multi-choice>
                             </div>
@@ -124,44 +129,18 @@
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-admstr-proced'
                                 | translate}}: </label>
                             <div class="col-lg-8 col-md-7">
-                                <app-selectbox-multi-choice #admstrProced [title]="'category-legal-document-admstr-proced-select'" 
+                                <app-selectbox-multi-choice #admstrProced 
+                                    [title]="'category-legal-document-admstr-proced-select'" 
+                                    [data]="listAdmstrProced"
                                     (onSelect)="selectedAdmstrProced = $event">
                                 </app-selectbox-multi-choice>
                             </div>
                         </div>
 
                         <div class="row mb-3">
-                            <label for="docFormType"
-                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-form-type'
-                                | translate}}:</label>
-                            <div class="col-lg-8 col-md-7">
-                                    <select [(ngModel)]="selectedDocFormType" formControlName="docFormType"
-                                        class="form-control custom-select edit-form" name="promulgateAgency">
-                                        <option value="" selected>{{'category-legal-document-form-type-select' | translate}}
-                                        </option>
-                                        <option *ngFor="let item of listDocFormTypes" [value]="item.code">
-                                            {{item.name}}
-                                        </option>
-                                    </select>
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="effect"
-                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-effect'
-                                | translate}}: <required-notify></required-notify></label>
-                            <div class="col-lg-8 col-md-7">
-                                <select formControlName="effect"
-                                    class="form-control custom-select edit-form" name="effect">
-                                    <option value="1">{{'category-legal-document-effect-1' | translate}}</option>
-                                    <option value="0">{{'category-legal-document-effect-0' | translate}}</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="row mb-3">
                             <label for="attachedFile"
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2-weight-bold pt-2">{{'category-legal-document-attached-file'
-                                | translate}}:</label>
+                                | translate}}: </label>
                             <div class="col-lg-8 col-md-7">
                                 <div class="input-group">
                                     <input type="text" class="form-control form-control-lg" id="attachedFile"
@@ -186,12 +165,47 @@
                         </div>
 
                         <div class="row mb-3">
+                            <label for="docFormType"
+                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-form-type'
+                                | translate}}: <required-notify></required-notify></label>
+                            <div class="col-lg-8 col-md-7">
+                                <select [(ngModel)]="selectedDocFormType" formControlName="docFormType"
+                                    class="form-control custom-select edit-form" name="promulgateAgency">
+                                    <option value="" selected>{{'category-legal-document-form-type-select' | translate}}
+                                    </option>
+                                    <option *ngFor="let item of listDocFormTypes" [value]="item.code">
+                                        {{item.name}}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
                             <label for="replaceDoc"
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-replace-doc'
                                 | translate}}: </label>
                             <div class="col-lg-8 col-md-7">
-                                <textarea class="form-control form-control-lg" id="note" formControlName="replaceDoc"
-                                    placeholder="{{'category-legal-document-replace-doc' | translate}}"></textarea>
+                                <!-- <textarea class="form-control form-control-lg" id="note" formControlName="replaceDoc"
+                                                                placeholder="{{'category-legal-document-replace-doc' | translate}}"></textarea> -->
+                            
+                                <app-selectbox-multi-choice #replacedDoc [title]="'category-legal-document-replace-doc-select'" 
+                                    [showingColumn]="'code'"
+                                    [data]="listReplacedLegalDocs"
+                                    (onSelect)="selectedReplacedDoc = $event">
+                                </app-selectbox-multi-choice>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <label for="effect"
+                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-effect'
+                                | translate}}: <required-notify></required-notify></label>
+                            <div class="col-lg-8 col-md-7">
+                                <select formControlName="effect"
+                                    class="form-control custom-select edit-form" name="effect">
+                                    <option value="1">{{'category-legal-document-effect-1' | translate}}</option>
+                                    <option value="0">{{'category-legal-document-effect-0' | translate}}</option>
+                                </select>
                             </div>
                         </div>
 

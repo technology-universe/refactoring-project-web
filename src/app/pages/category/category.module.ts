@@ -4,12 +4,9 @@ import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
 import { TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
-import { TreeNode } from 'primeng/api';
-import {TableModule} from 'primeng/table';
-
+import { TableModule} from 'primeng/table';
 import { CategoryRoutingModule } from './category-routing.module';
 import { CategoryComponent } from './category.component';
-
 import { SharedCategoryComponent } from './shared-category/shared-category.component';
 import { IatCategoryComponent } from './iat-category/iat-category.component';
 import { TranslateModule} from '@ngx-translate/core';
@@ -24,6 +21,7 @@ import { AdministrativeDocumentTypeComponent } from './shared-category/document-
 import { ProcessTimeComponent } from './shared-category/process-time/process-time.component';
 import { AttachedFileTypeComponent } from './shared-category/attached-file-type/attached-file-type.component';
 import { FileStatusComponent } from './shared-category/file-status/file-status.component';
+import { CategoryReusedModule } from './reused/category-reused.module';
 
 @NgModule({
   declarations: [CategoryComponent, SharedCategoryComponent, IatCategoryComponent, EthnicComponent, ReligionComponent, GenderComponent, NationalityComponent, StateAgencyComponent, DocumentTypeComponent, LegalDocumentTypeComponent, AdministrativeDocumentTypeComponent, ProcessTimeComponent, AttachedFileTypeComponent, FileStatusComponent],
@@ -35,7 +33,8 @@ import { FileStatusComponent } from './shared-category/file-status/file-status.c
     TranslateModule.forChild(),
     TreeModule,
     TreeTableModule,
-    TableModule
+    TableModule,
+    CategoryReusedModule
   ]
 })
 export class CategoryModule { }

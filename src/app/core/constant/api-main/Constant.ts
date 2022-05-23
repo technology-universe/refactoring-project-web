@@ -12,6 +12,7 @@ export const Constant = {
 
     SORT_BY: '?sortBy={sortby}',
     SEARCH_KEY: '?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    CATEGORY_IMPORT_EXCEL: '{category}/ImportExcel',
     // ADMINISTRATIVE UNIT CATEGORY
     PROVINCE: 'Province?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     PROVINCE_CREATE: 'Province',
@@ -89,7 +90,6 @@ export const Constant = {
     ADMSTRDOCTYPE_DETAIL: 'AdmstrDocType/{id}',
     ADMSTRDOCTYPE_CRUD: 'AdmstrDocType/{id}',
 
-
     //STATEAGENCY CATEGORY
     STATEAGENCY_LIST: "StateAgency?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     STATEAGENCY_DETAIL: 'StateAgency/{id}',
@@ -99,9 +99,6 @@ export const Constant = {
     LEGALDOC_LIST: "LegalDoc?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     LEGALDOC_LIST_PAGING: "LegalDoc/listPaging?pageIndex={page}&sortOrder={sortOrder}&sortBy={sortBy}&searchKey={searchKey}",
     LEGALDOC_CRUD: 'LegalDoc/{id}',
-    LEGALDOC_ADMSTRPROCED_CRUD: "LegalDocAdmstrproced/{id}",
-    LEGALDOC_ADMSTRPROCED_LIST: "LegalDocAdmstrproced?legalDocId={legalDocId}",
-    LEGALDOC_ADMSTRPROCED_DELETE_LEGAL_DOC: "LegalDocAdmstrproced/legalDoc/{legalDocId}",
 
     //LEGALDOC CATEGORY
     PROMULGATE_AGENCY_LIST: "PromulgateAgency?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -740,6 +737,7 @@ export const Constant = {
     ENTERPRISE_GET_BY_ID: 'EnterprisesDPI/{id}',
 
     SUPPORT_INDUSTRY_LIST: 'SupportIndustry?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    SUPPORT_INDUSTRY_PARENT_LIST: 'SupportIndustry/parent?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     SUPPORT_INDUSTRY_CRUD: 'SupportIndustry/{id}',
     SUPPORT_INDUSTRY_GET_CHILDREN: 'SupportIndustry/children/{parentId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
@@ -761,4 +759,11 @@ export const Constant = {
     CHEMISTRY_GET_BY_CAS: 'Chemistry/byCAS/{cas}',
     CHEMISTRY_LIST: "Chemistry?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     CHEMISTRY_LIST_PAGING: "Chemistry/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+
+    // PetrolStation
+    PETROL_STATION_LIST_PAGING: "PetrolStationTank/listPaging",
+    PETROL_STATION_CREATE: "PetrolStationTank",
+    PETROL_STATION_DETAIL: "PetrolStationTank/{id}", 
+    PETROL_STATION_UPDATE: "PetrolStationTank/{id}",
+    PETROL_STATION_DELETE: "PetrolStationTank/{id}",
 }

@@ -15,6 +15,8 @@ import { ObjClassModel } from '@app/shared/models/main.model';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
+import { SelectionYearModel } from '../shared/models/plan.model';
+import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
 
 @Component({
   selector: 'app-team',
@@ -22,6 +24,8 @@ import { ObjectFieldModel } from '@app/shared/models/main.model';
   styleUrls: ['./team.component.scss']
 })
 export class TeamComponent implements OnInit {
+  @ViewChild("selectboxYearListId") _selectboxYearList: SelectboxWSearchComponent;
+  
   code: string = "InspectionTeam";
   planCode: string = "InspectionPlan";
   subCode: string = "";
@@ -31,6 +35,9 @@ export class TeamComponent implements OnInit {
   totalData: number = null;
   isShowLoading: boolean = false;
   scrollbarConfig: PerfectScrollbarConfigInterface =  { suppressScrollX: false };
+
+  selectedYear: string = "";
+  yearsList: SelectionYearModel[] = [];
 
   //pagination
   page: number;
@@ -67,7 +74,25 @@ export class TeamComponent implements OnInit {
   ngOnInit(): void {
     this.loadObjFields();
     this.loadObjClassData();
+    this.loadYears();
+  }
+
+  ngAfterViewInit(): void {
+    this._selectboxYearList.selectedRow(this.yearsList[0]);
     this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey);
+  }
+
+  loadYears(){
+    this.yearsList = this.basicService.getYearsList(true);
+  }
+
+  onChangeYear($event){
+    this.selectedYear = $event.id;
+    let extendUrl = "";
+    if (this.selectedYear !== "") {
+      extendUrl = `&foundedYear=${this.selectedYear}`;
+    }
+    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, extendUrl);
   }
 
   //#region Permission
@@ -118,9 +143,9 @@ export class TeamComponent implements OnInit {
     this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey);
   }
 
-  loadData(page: number, pageSize: number,sort: string, sortBy:string, searchKey: string){
+  loadData(page: number, pageSize: number,sort: string, sortBy:string, searchKey: string, extendUrl: string = ""){
     this.isShowLoading = true;
-    this.teamService.getListPagingInspectionTeams(page, pageSize, sort, sortBy, searchKey).subscribe(rs => {
+    this.teamService.getListPagingInspectionTeams(page, pageSize, sort, sortBy, searchKey, extendUrl).subscribe(rs => {
       this.isShowLoading = false;
       let result = rs as ApiReturnModel;
       if (result.code == 0) {

@@ -28,22 +28,43 @@
                 <table class="table table-borderless table-hover">
                      <thead class="table-light">
                         <tr>
-                            <th *ngFor="let field of childFields" class="text-center">{{field.name}}</th>
+                            <ng-container *ngFor="let field of childFields">
+                                <th *ngIf="!checkUnitField(field)" class="text-center">{{field.name}}</th>
+                            </ng-container>
                             <th class="text-center" style="width: 100px!important">{{'global_action' | translate}}</th>
                         </tr>
                     </thead>
                     <tbody *ngIf="showingData.length > 0">
                         <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize">
-                            <td style="height: 40px; font-size: .8rem;" *ngFor="let field of childFields" class="text-center">
-                                <span *ngIf="returnFieldData(field, data)" [innerHTML]="returnFieldData(field, data)"></span>
-                                <i class="not-found-content" *ngIf="!returnFieldData(field, data)"> {{'global_no-infor'| translate}} </i>    
-                            </td>
+                            <ng-container *ngFor="let field of childFields">
+                                <td style="height: 40px; font-size: .8rem;" *ngIf="!checkUnitField(field)" class="text-center">
+                                    <ng-container *ngIf="returnFieldData(field, data)">
+                                        <span [innerHTML]="returnFieldData(field, data)"></span>
+                                        <span [innerHTML]="returnFieldData(getUnitField(field), data) ? '(' + returnFieldData(getUnitField(field), data) + ')' : ''"></span>
+                                    </ng-container>
+                                    <i class="not-found-content" *ngIf="!returnFieldData(field, data)"> {{'global_no-infor'| translate}} </i>
+                                </td>
+                            </ng-container>
                             <td class="text-center">
-                                <button class="btn btn-action" *ngIf="isShowMap" title="{{'extended-management-view_on_map-title' | translate}}" (click)="viewMap(data)"><span class="mdi mdi-earth text-info"></span></button>
-                                <button class="btn btn-action" *ngIf="childData.code ==='ChemicalOfEnt'" title="{{'extended-management-danger_chemical-title' | translate}}" (click)="viewChild('ChemicalDanger', data)"><span class="mdi mdi-bottle-tonic-skull text-warning"></span></button>
-                                <button class="btn btn-action" *ngIf="childData.code ==='IndustrialClusterEnt'" title="{{'extended-management-cluster_ent_log-title' | translate}}" (click)="viewChild('IndustrialClusterEntLog', data)"><span class="mdi mdi-chart-box text-warning"></span></button>
-                                <button class="btn btn-action" *ngIf="checkPermission(parentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="update(data)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                <button class="btn btn-action" *ngIf="checkPermission(parentLayer, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data)"><span class="mdi mdi-delete text-danger"></span></button>    
+                                <!-- Chủng loại: xăng dầu A101 -->
+                                <button class="btn btn-action" *ngIf="data?.kind?.code === 'A101'" title="{{'extended-management-tank_detail-title' | translate}}" (click)="viewChild('PetrolStationTank', data)">
+                                    <span class="mdi mdi-shape-circle-plus text-success"></span>
+                                </button>
+                                <button class="btn btn-action" *ngIf="isShowMap" title="{{'extended-management-view_on_map-title' | translate}}" (click)="viewMap(data)">
+                                    <span class="mdi mdi-earth text-info"></span>
+                                </button>
+                                <button class="btn btn-action" *ngIf="childData.code ==='ChemicalOfEnt'" title="{{'extended-management-danger_chemical-title' | translate}}" (click)="viewChild('ChemicalDanger', data)">
+                                    <span class="mdi mdi-bottle-tonic-skull text-warning"></span>
+                                </button>
+                                <button class="btn btn-action" *ngIf="childData.code ==='IndustrialClusterEnt'" title="{{'extended-management-cluster_ent_log-title' | translate}}" (click)="viewChild('IndustrialClusterEntLog', data)">
+                                    <span class="mdi mdi-chart-box text-warning"></span>
+                                </button>
+                                <button class="btn btn-action" *ngIf="checkPermission(parentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="update(data)">
+                                    <span class="mdi mdi-pencil text-primary"></span>
+                                </button>
+                                <button class="btn btn-action" *ngIf="checkPermission(parentLayer, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data)">
+                                    <span class="mdi mdi-delete text-danger"></span>
+                                </button>    
                             </td>
                         </tr>
                     </tbody> 
@@ -64,9 +85,10 @@
         </div> 
     </div>
   </ng-template>
-  <action-link-table (onActionSuccess)="onActionSuccess()"></action-link-table>
-  <confirm-modal (onClick)="deleteData($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
-  <map-modal></map-modal>
-  <detail-modal></detail-modal>
-  <childs-modal (onLoadData)="onActionSuccess()"></childs-modal>
-  <import-excel-modal *ngIf="childData.code && childData.code == 'ChemicalOfEnt'" (onActionSuccess)="onActionSuccess()"></import-excel-modal>
+<action-link-table (onActionSuccess)="onActionSuccess()"></action-link-table>
+<confirm-modal (onClick)="deleteData($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<map-modal></map-modal>
+<detail-modal></detail-modal>
+<childs-modal (onLoadData)="onActionSuccess()"></childs-modal>
+<petrol-category (onLoadData)="onActionSuccess()"></petrol-category>
+<import-excel-modal *ngIf="childData.code && childData.code == 'ChemicalOfEnt'" (onActionSuccess)="onActionSuccess()"></import-excel-modal>

@@ -4,7 +4,7 @@ import { AgrialIndustrialFacilityComponent } from './agri-ind-facility.component
 import { DetailComponent } from './detail/detail.component';
 import { CreateComponent } from './create/create.component';
 import { AuthGuard } from '@core/guard/auth.guard';
-import { PlaceComponent } from './place/place.component';
+import { PlaceComponent } from './place-integrated/place.component';
 
 const routes: Routes = [
   { path: '', canActivate: [AuthGuard], component: AgrialIndustrialFacilityComponent },

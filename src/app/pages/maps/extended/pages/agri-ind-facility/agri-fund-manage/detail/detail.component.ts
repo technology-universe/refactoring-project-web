@@ -108,7 +108,7 @@ export class DetailComponent implements OnInit {
   }
 
   isShowData(key: string) {
-    let showingData = ["code", "content", "year"];
+    let showingData = ["code", "yearSupport", "contentSupport", "beneficiaries", "address", "number", "numberUnit", "price", "localFunding", "nationFunding", "otherSourse", "supportEffect", "content", "target"];
     if (showingData.includes(key)) return true;
     else return false;
   }

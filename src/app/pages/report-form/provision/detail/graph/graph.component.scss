@@ -1,0 +1,58 @@
+.scroll {
+  height: 100%;
+}
+.line {
+  width: 5px;
+}
+.text {
+  fill: #fff;
+  font-size: 1rem;
+}
+
+
+.labelitem {
+  display: flex;
+  margin-bottom: 5px;
+  align-items: center;
+  .a{
+    height: 15px;
+    width: 15px;
+  }
+  p {
+    font-size: 0.8rem;
+    margin-left: 5px;
+    margin-bottom: 0;
+  }
+}
+
+.page {
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  position: relative;
+}
+.backSpin {
+  z-index: 9999;
+  position: absolute;
+  width: 96%;
+  height: 93%;
+  background-color: rgb(121, 121, 121);
+  opacity: 0.4;
+  // margin: 1rem;
+}
+.backSpin {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.spinner-border {
+  display: inline-block;
+  width: 4rem;
+  height: 4rem;
+  vertical-align: text-bottom;
+  border: 0.5em solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  -webkit-animation: spinner-border 0.75s linear infinite;
+  animation: spinner-border 0.75s linear infinite;
+}

@@ -28,8 +28,13 @@ export class FilterModalComponent implements OnInit {
   //Group lv 1-2-4(MainSectors)
   ecLevel1Data: EconomicSectorModel[] = []; 
   selectedECLevel1Data: EconomicSectorModel = new EconomicSectorModel;
-  ecLevel2Data: EconomicSectorModel[] = []; 
-  mainSectors: EconomicSectorModel[] = []; 
+  ecLevel2Data: EconomicSectorModel[] = [];
+  typeSectors: EconomicSectorModel[] = [
+    { code: "main", name: "Ngành nghề chính" } as EconomicSectorModel,
+    { code: "support", name: "Ngành nghề hỗ trợ" } as EconomicSectorModel,
+  ];
+  mainSectors: EconomicSectorModel[] = [];
+  supportSectors: EconomicSectorModel[] = [];
   //Ent Type
   typeCodeApiUrl: string = "{MainApiURL}/ObjType/byObjClass/EnterpriseDPI";
   typeData: ObjTypeModel[] = [];
@@ -40,9 +45,13 @@ export class FilterModalComponent implements OnInit {
   selectedGroupLv1: KeyValueModel = new KeyValueModel;
   selectedGroupLv2: KeyValueModel = new KeyValueModel;
   selectedNationality: KeyValueModel = new KeyValueModel;
+  selectedTypeSector: KeyValueModel = new KeyValueModel;
   selectedMainSector: KeyValueModel = new KeyValueModel;
+  selectedSupportSector: KeyValueModel = new KeyValueModel;
   selectedMaxCC: number = null;
   selectedMinCC: number = null;
+  
+  labelSelectAll: string = "--- Chọn tất cả ---";
 
   constructor(public authService: AuthService, public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal,
     private mainService: MainService, private nationService: NationalityService) { 
@@ -53,6 +62,7 @@ export class FilterModalComponent implements OnInit {
     this.loadEconomicSectorsByLevel("1");
     this.loadEconomicSectorsByLevel("2");
     this.loadEconomicSectorsByLevel("4");
+    this.loadSupportSector();
     this.loadNationality();
     this.loadType();
   }
@@ -125,21 +135,67 @@ export class FilterModalComponent implements OnInit {
       key: "code",
       value: filterData.nationalityCode
     }
+    this.selectedTypeSector = {
+      key: "code",
+      value: filterData.typeSectorCode
+    }
     this.selectedMainSector = {
       key: "code",
       value: filterData.mainSectorCode
+    }
+    this.selectedSupportSector = {
+      key: "id",
+      value: filterData.supportIndustryId
     }
     this.selectedMaxCC = filterData.maxCharterCapital;
     this.selectedMinCC = filterData.minCharterCapital;
   }
 
   loadEconomicSectorsByLevel(level: string) {
-    this.mainService.getListEconomicSectors("name", "asc", "", level).subscribe(rs => {
+    this.mainService.getListEconomicSectors("code", "asc", "", level).subscribe(rs => {
       let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        if (level === "1") this.ecLevel1Data = result.data;
-        if (level === "2") this.ecLevel2Data = result.data;
-        if (level === "4") this.mainSectors = result.data;
+      if (result.code == 0) {const data = result.data.map(item => {
+        item.name = item.code + ' - ' + item.name;
+        return item;
+      });
+
+      if (level === "1") {
+        this.ecLevel1Data = data;
+
+        const selectAllItem = new EconomicSectorModel()
+        selectAllItem.level = level;
+        selectAllItem.name = this.labelSelectAll;
+
+        this.ecLevel1Data.unshift(selectAllItem);
+      }
+      if (level === "2") {
+        this.ecLevel2Data = data;
+
+        const selectAllItem = new EconomicSectorModel()
+        selectAllItem.level = level;
+        selectAllItem.name = this.labelSelectAll;
+
+        this.ecLevel2Data.unshift(selectAllItem);
+      }
+      if (level === "4") {
+        this.mainSectors = data;
+      }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  loadSupportSector() {
+    this.mainService.getListSupportSectors("name", "asc", "").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code === 0) {
+        this.supportSectors = result.data.map(item => {
+          item.name = item.code + ' - ' + item.name;
+          return item;
+        });
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -160,14 +216,24 @@ export class FilterModalComponent implements OnInit {
   }
 
   loadEconomicSectorsChilds(parentId: string) {
-    this.mainService.getListEconomicSectorChilds("name", "asc", "", parentId).subscribe(rs => {
+    this.mainService.getListEconomicSectorChilds("code", "asc", "", parentId).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.ecLevel2Data = [];
-        let allData = result.data as EconomicSectorModel[]
+        const level = "2";
+        const allData = result.data.map(item => {
+          item.name = item.code + " - " + item.name;
+          return item;
+        })
         for (let item of allData) {
-          if (item.level === "2") this.ecLevel2Data.push(item);
+          if (item.level === level) this.ecLevel2Data.push(item);
         }
+
+        const selectAllItem = new EconomicSectorModel()
+        selectAllItem.level = level;
+        selectAllItem.name = this.labelSelectAll;
+
+        this.ecLevel2Data.unshift(selectAllItem);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -218,9 +284,33 @@ export class FilterModalComponent implements OnInit {
     this.filterData.group2 = data.code;
   }
 
+  onSelectTypeSector($event) {
+    let data = $event.data as EconomicSectorModel;
+    this.selectedTypeSector.key = data.code;
+    this.selectedMainSector = new KeyValueModel;
+    this.selectedSupportSector = new KeyValueModel;
+
+    this.filterData.typeSectorCode = data.code;
+    this.filterData.supportIndustryId = "";
+    this.filterData.mainSectorCode = "";
+  }
+
   onSelectMainSector($event) {
     let data = $event.data as EconomicSectorModel;
+    this.selectedMainSector.key = data.code;
+    this.selectedSupportSector = new KeyValueModel;
+
     this.filterData.mainSectorCode = data.code;
+    this.filterData.supportIndustryId = "";
+  }
+
+  onSelectSupportSector($event) {
+    let data = $event.data as EconomicSectorModel;
+    this.selectedSupportSector.key = data.id;
+    this.selectedMainSector = new KeyValueModel;
+    
+    this.filterData.supportIndustryId = data.id;
+    this.filterData.mainSectorCode = "";
   }
 
   onSelectNationality($event){
@@ -238,7 +328,9 @@ export class FilterModalComponent implements OnInit {
       maxCharterCapital: null,
       minCharterCapital: null,
       typeCode: "",
+      typeSectorCode: "",
       mainSectorCode: "",
+      supportIndustryId: "",
       group1: "",
       group2: "",
       nationalityCode: ""
@@ -250,7 +342,9 @@ export class FilterModalComponent implements OnInit {
     if (typeof this.filterData.maxCharterCapital === "number" || typeof this.selectedMaxCC === "number") return true;
     if (typeof this.filterData.minCharterCapital === "number" || typeof this.selectedMinCC === "number") return true;
     if (this.filterData.typeCode) return true;
+    if (this.filterData.typeSectorCode) return true;
     if (this.filterData.mainSectorCode) return true;
+    if (this.filterData.supportIndustryId) return true;
     if (this.filterData.group1) return true;
     if (this.filterData.group2) return true;
     if (this.filterData.nationalityCode) return true;

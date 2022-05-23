@@ -148,6 +148,7 @@ export class ReportService {
 
         return urlExample
     }
+
     getDataTable(layer: string, subCode: string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string,criUrl:string) {
         var url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_LAYER}${urlj}${criUrl}`
             .replace('{layer}', layer)
@@ -156,9 +157,22 @@ export class ReportService {
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
         url = url.replace(/&+/g, '&');
-        debugger
         return this.http.get<any>(url)
     }
+
+    getDataTableListPaging(layer: string, subCode: string, pageIndex: number, pageSize: number, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string,criUrl:string) {
+        var url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_LAYER_LIST_PAGING}${urlj}${criUrl}`
+            .replace('{layer}', layer)
+            .replace('{subCode}', subCode)
+            .replace('{pageIndex}', pageIndex.toString())
+            .replace('{pageSize}', pageSize.toString())
+            .replace('{sortBy}', sortBy)
+            .replace('{sortOrder}', sortOrder)
+            .replace('{searchKey}', searchKey)
+        url = url.replace(/&+/g, '&');
+        return this.http.get<any>(url)
+    }
+
     getDataExcel(layer: string, subCode: string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string, criUrl:string) {
         let url = `${this.mainApiUrl}${Constant.GET_EXCELL_BY_LAYER}${urlj}${criUrl}`
             .replace('{layer}', layer)
@@ -183,8 +197,31 @@ export class ReportService {
         url = url.replace(/&+/g, '&')
         return this.http.get<any>(url)
     }
+
+    createStatisticPBCertRecordListPaging(pageIndex: number, pageSize: number, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
+        var url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_PBCERT_LIST_PAGING}${urlj}`
+            .replace('{pageIndex}', pageIndex.toString())
+            .replace('{pageSize}', pageSize.toString())
+            .replace('{sortBy}', sortBy)
+            .replace('{sortOrder}', sortOrder)
+            .replace('{searchKey}', searchKey)
+        url = url.replace(/&+/g, '&')
+        return this.http.get<any>(url)
+    }
+
     createStatisticPBDocRecord(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
         var url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_PBDOC}${urlj}`
+            .replace('{sortBy}', sortBy)
+            .replace('{sortOrder}', sortOrder)
+            .replace('{searchKey}', searchKey)
+        url = url.replace(/&+/g, '&')
+        return this.http.get<any>(url)
+    }
+
+    createStatisticPBDocRecordListPaging(pageIndex: number, pageSize: number, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
+        var url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_PBDOC_LIST_PAGING}${urlj}`
+            .replace('{pageIndex}', pageIndex.toString())
+            .replace('{pageSize}', pageSize.toString())    
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
