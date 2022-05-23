@@ -126,4 +126,6 @@ export const Constant = {
     SM_ACCESS_LOG_EXPORT_EXCEL_OFMINE: 'accessLog/ofMine/exportExcel',
     //DOCUMENT
     GET_STATUS_OF_DOC:'SysStatus/byObjClass/PBDocument',
+    GET_STATUS_BY_OBJCLASS:'SysStatus/byObjClass/{typeCode}',
+
 }

@@ -63,9 +63,9 @@ export const BusiProcConstant = {
     UPDATE_DOCUMENT: 'PBDocument/{id}',
     GET_INFO_BY_BUSINESSCODE: '{layer}/byCode/{code}',
     GET_LIST_EFORM: 'PBProcStepEForm',
-    
 
-    
+
+
     GET_LIST_CRITERIA_FILE: 'PBAdmstrProcedCriteria?sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&admstrProcedId={admstrProcedId}',
     GET_OBJTYPE_BY_OBJCLASS: 'ObjType/byObjClass/PBActType',
     GET_APPLICANT_BY_ID: 'PBDocApplicant?documentId={id}',
@@ -95,11 +95,14 @@ export const BusiProcConstant = {
     CREATE_EFORM_DATA: 'PBProcStepEForm/eform/importData/{eformId}/{documentId}',
     GET_EFORM_PATH: 'PBProcStepEForm/eform/view',
 
-    
+
     LIST_PAGING_PROC_STEP_EFORM_DETAIL: 'PBProcStepEFormDetail/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_PROC_STEP_EFORM_DETAIL: 'PBProcStepEFormDetail/{id}',
     // Doc E-Form Data | Filling EForm and Export file
     LIST_DOC_EFORM_DATA: 'PBProcStepEFormDetail',
     LIST_PAGING_DOC_EFORM_DATA: 'PBProcStepEFormDetail/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_DOC_EFORM_DATA: 'PBProcStepEFormDetail/{id}',
+
+    // ESRReportTemplate
+    LIST_PAGING_ESRReportTemplate : 'ESRReportTemplate/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}'
     }
