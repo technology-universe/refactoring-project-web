@@ -11,7 +11,7 @@ import { ObjectFieldModel } from '@app/shared/models/main.model';
 import { EFormService } from '../../shared/services/e-form.service';
 import { ProcStepEFormModel, ProcStepEFormDetailModel } from '../../shared/models/e-form.model';
 import { ViewAttachFileModalComponent } from '@reused/view-attach-file-modal/view-attach-file-modal.component';
-import { CreateInputComponent } from './create-input/create-input.component';
+import { CreateInputComponent } from './create/create-input/create-input.component';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 
 @Component({

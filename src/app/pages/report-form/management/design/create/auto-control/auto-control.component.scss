@@ -1,0 +1,11 @@
+.draggable {
+  padding: 1rem;
+  background-color: white;
+  border: 1px solid black;
+  cursor: pointer;
+  z-index: 0;
+}
+
+.draggable.dragging {
+  opacity: .5;
+}

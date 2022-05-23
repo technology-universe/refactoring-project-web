@@ -1,7 +1,6 @@
-{{ data | json }}
-<div *ngFor="let item of data | keyvalue: orderBySeqNumber">
-    <div *ngIf="!item?.value?.parentMeasureCmbUI?.isMeasureUnit && item.value.componentUi">
-        <div [hidden]="!checkConstraintFieldByAnother(item.value.parentCode, item.value.parentCondition)">
+<ng-container *ngFor="let item of data | keyvalue: orderBySeqNumber">
+    <ng-container *ngIf="!item?.value?.parentMeasureCmbUI?.isMeasureUnit && item.value.componentUi">
+        <div [hidden]="!checkConstraintFieldByAnother(item.value.parentCode, item.value.parentCondition)" class="draggable" draggable="true" (dragstart)="handleControlDragStart($event)" (dragend)="handleControlDragEnd($event)">
             <div *ngIf="isCreatePage || (!isCreatePage && item.key != 'Code')" class="row popup-row align-items-center">
                 <div class="col-5 p-1">
                     <span class="popup-content-title font-weight-bold">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>: 
@@ -74,5 +73,5 @@
                 </div>
             </div> 
         </div> 
-    </div>
-</div>
+    </ng-container>
+</ng-container>

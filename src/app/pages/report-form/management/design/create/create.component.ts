@@ -17,7 +17,7 @@ import { LocalStorageKey } from '@app/core/constant/AnyConstant';
 import { AutoFormComponent } from '@app/reused/auto-form/auto-form.component';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 import { AgriIndFacilityModel } from '@app/pages/maps/extended/shared/models/extended-data.model';
-import { CreateInputComponent } from '../create-input/create-input.component';
+import { CreateInputComponent } from './create-input/create-input.component';
 import { EFormDataTypeModel } from '@app/pages/report-form/shared/models/e-form.model';
 import { RegexType } from '@app/shared/enums/auto-form-regex.enum';
 
@@ -27,7 +27,7 @@ import { RegexType } from '@app/shared/enums/auto-form-regex.enum';
   styleUrls: ['./create.component.scss']
 })
 export class CreateComponent implements OnInit {
-  @ViewChild('container') container: ViewContainerRef;  
+  @ViewChild('container') container: ViewContainerRef;
   @ViewChild(CreateInputComponent) _actionModal: CreateInputComponent;
   isCreatePage: boolean = true;
   isShowLoading: boolean = false;
@@ -44,47 +44,7 @@ export class CreateComponent implements OnInit {
   extendedCode: string = "";
   mapShape: ShapeModel = new ShapeModel;
 
-  dataTypes = [{
-    name: 'global_datatype_string',
-    code: 'string',
-    componentUi: 'InputText',
-    validateRegex: RegexType.TEXT
-  }, {
-    name: 'global_datatype_int',
-    code: 'int',
-    componentUi: 'InputText',
-    validateRegex: RegexType.NUM_INT
-  }, {
-    name: 'global_datatype_decimal',
-    code: 'decimal',
-    componentUi: 'InputText',
-    validateRegex: RegexType.NUM_DEC
-  }, {
-    name: 'global_datatype_code',
-    code: 'code',
-    componentUi: 'InputText',
-    validateRegex: RegexType.CODE
-  }, {
-    name: 'global_datatype_mail',
-    code: 'mail',
-    componentUi: 'InputText',
-    validateRegex: RegexType.MAIL
-  }, {
-    name: 'global_datatype_phone',
-    code: 'phone',
-    componentUi: 'InputText',
-    validateRegex: RegexType.PHONE
-  }, {
-    name: 'global_datatype_date',
-    code: 'date',
-    componentUi: 'Calendar(Date)',
-    validateRegex: RegexType.DATE
-  }, {
-    name: 'global_datatype_time',
-    code: 'time',
-    componentUi: 'Calendar(Time)',
-    validateRegex: RegexType.NONE
-  }] as EFormDataTypeModel[];
+  dataTypes;
 
   private _cloneDraggable;
 
@@ -890,7 +850,7 @@ export class CreateComponent implements OnInit {
   }
 
   handleContainerDragOver(event) {
-    console.log('handleDragOver', event.target);
+    // console.log('handleDragOver', event.target);
     event.preventDefault();
     const draggable = document.querySelector('.dragging');
     this._cloneDraggable = this._cloneDraggable ? this._cloneDraggable : draggable.cloneNode(true);
@@ -900,112 +860,34 @@ export class CreateComponent implements OnInit {
   handleContainerDragEnd(event) {
     console.log('handleDragEnd', event.target);
     event.preventDefault();
-    const container = document.querySelector('.container:not(.controls)');
-
-    const draggables = document.querySelectorAll('.container:not(.controls) .draggable');
-
-    draggables.forEach((element) => {
-      const cloneElement = element.cloneNode(true) as HTMLElement;
-      const action = cloneElement.children.namedItem('action');
-      const increase = action.children.namedItem('increase');
-      const decrease = action.children.namedItem('decrease');
-
-      cloneElement.addEventListener('dragstart', (e) => {
-        // e.target.classList.add('dragging');
-        console.log(e.target);
-
-      });
-
-      cloneElement.addEventListener('dragend', (e) => {
-        // e.target.classList.remove('dragging');
-        console.log(e.target);
-      });
-
-      // action.addEventListener('click', (e) => {
-      //   const actions = document.querySelectorAll('.container:not(.controls) .action');
-      //   actions.forEach(action => {
-      //     action.classList.remove('expand');
-      //   });
-      //   e.target.classList.toggle('expand');
-      // });
-
-      // increase.addEventListener('click', (e) => {
-      //   e.preventDefault();
-      //   e.stopPropagation();
-      //   const parent = e.target.closest(".draggable");
-      //   const classList = parent.classList;
-      //   const regex = /\d+/g;
-      //   for (const classItem of classList) {
-      //     if (classItem.includes('col-')) {
-      //       const matches = classItem.match(regex);
-
-      //       if (!matches?.length) break;
-
-      //       const oldSize = Number(matches[0]);
-
-      //       if (oldSize >= 12) break;
-
-      //       const newSize = Number(matches[0]) + 1;
-      //       const newClassItem = classItem.replace(oldSize.toString(), newSize.toString());
-      //       parent.classList.replace(classItem, newClassItem);
-      //       break;
-      //     }
-      //   }
-      // });
-
-      // decrease.addEventListener('click', (e) => {
-      //   e.preventDefault();
-      //   e.stopPropagation();
-      //   const parent = e.target.closest(".draggable");
-      //   const classList = parent.classList;
-      //   const regex = /\d+/g;
-      //   for (const classItem of classList) {
-      //     if (classItem.includes('col-')) {
-      //       const matches = classItem.match(regex);
-
-      //       if (!matches?.length) break;
-
-      //       const oldSize = Number(matches[0]);
-
-      //       if (oldSize <= 3) break;
-
-      //       const newSize = Number(matches[0]) - 1;
-      //       const newClassItem = classItem.replace(oldSize.toString(), newSize.toString());
-      //       parent.classList.replace(classItem, newClassItem);
-      //       break;
-      //     }
-      //   }
-      // });
-
-      container.replaceChild(cloneElement, element);
-    });
-
-    this._cloneDraggable = undefined;
   }
 
   handleFormDragOver(event) {
-    console.log('handleDragOver', event.target);
+    // console.log('handleDragOver', event.target);
     event.preventDefault();
     const container = document.querySelector('.container:not(.controls)');
-    const afterElement = this.getDragAfterElement(container, event.clientY);
-    const draggable = document.querySelector('.dragging');
-    this._cloneDraggable = this._cloneDraggable ? this._cloneDraggable : draggable;
+    if (!container?.children?.length) return;
 
-    this._actionModal.dataType = this.dataTypes[1];
-    this._actionModal.open(null, null, "create");
-    if (afterElement === null) {
-      
-      // this.container.createComponent<AutoFormComponent>(element.)
-      // container.appendChild(element);
+    const autoFormComponent = container.children.item(0);
+    const afterElement = this.getDragAfterElement(container, event.clientY);
+    const draggable = document.querySelector('.container:not(.controls) .dragging');
+    if (!draggable) return;
+
+    if (!afterElement) {
+      autoFormComponent.appendChild(draggable);
     } else {
-      // container.insertBefore(element, afterElement);
+      autoFormComponent.insertBefore(draggable, afterElement);
     }
   }
 
-  handleFormDragEnd(event) {
-    console.log('handleDragEnd', event.target);
-    event.preventDefault();
-    this._cloneDraggable = undefined;
+  handleFormDrop(event) {
+    if (this.dataTypes) {
+      this._actionModal.modalInfor = this.dataTypes;
+      this._actionModal.dataType = this.dataTypes.code;
+      this._actionModal.open(null, null, "create");
+
+      this.dataTypes = undefined;
+    }
   }
 
   handleActionClick(event) {
@@ -1035,7 +917,52 @@ export class CreateComponent implements OnInit {
     }, { offset: Number.NEGATIVE_INFINITY }).element;
   }
 
-  onActionSuccess(event) {
+  onSelectControl(event) {
+    this.dataTypes = event;
+  }
 
+  onActionSuccess(event) {
+    // {
+    //   "code": "Id",
+    //   "name": "Id cơ sở Công nghiệp nông thôn",
+    //   "nameEn": "Id",
+    //   "dataType": "string",
+    //   "allowShare": 1,
+    //   "objClassCode": "AgrialIndustrialFacility",
+    //   "codeOnDb": "Id",
+    //   "seqNum": 1,
+    //   "required": 2,
+    //   "allowStatistic": 0,
+    //   "preventEdit": 0,
+    //   "validateRegex": "UUID",
+    //   "id": "91b0551b-de2b-49e1-8320-677194f27023"
+    // }
+
+    console.log(event, this.currentObjFields, this._returnData);
+    const field: LayerFieldsModel = new LayerFieldsModel;
+    field.id = this.generateGUID();
+    // field.code = event.inputCode;
+    field.code = event.inputNameOnFile.toUpperCase();
+    field.name = event.inputNameOnFile;
+    field.dataType = event.inputDataType;
+    field.seqNum = event.inputSeqNum;
+    field.required = event.inputRequired;
+    field.validateRegex = event.inputValidateRegex;
+    field.componentUI = event.inputComponentUI;
+    field.maxSize = event.inputMaxSize;
+    field.maxValue = event.inputMaxValue;
+    field.minSize = event.inputMinSize;
+    field.minValue = event.inputMinValue;
+    if (field.apiURL) this.loadEntData(field.apiURL);
+
+    this.currentObjFields.push(field);
+    this.filterNotInputFields();
+  }
+
+  generateGUID() {
+    function S4() {
+      return (((1 + Math.random()) * 0x10000) | 0).toString(16).substring(1);
+    }
+    return (S4() + S4() + "-" + S4() + "-4" + S4().substr(0, 3) + "-" + S4() + "-" + S4() + S4() + S4()).toLowerCase();
   }
 }

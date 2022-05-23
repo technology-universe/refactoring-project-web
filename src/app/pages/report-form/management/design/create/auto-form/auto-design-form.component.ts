@@ -14,7 +14,7 @@ export class AutoDesignFormComponent implements OnInit {
   @Input() isCreatePage: boolean;
   @Output() onFormChange = new EventEmitter<object>();
   @Output() onClickGeoPoint = new EventEmitter<object>();
-  
+
   dataKeyValuePairs: any = [];
   unitField: any = {};
 
@@ -25,18 +25,18 @@ export class AutoDesignFormComponent implements OnInit {
     if (!this.data) this.data = {};
     if (typeof this.isCreatePage != "boolean") this.isCreatePage = true;
 
-    this.dataKeyValuePairs = Object.entries(this.data).map(([key, value]) => ({key, value}));
+    this.dataKeyValuePairs = Object.entries(this.data).map(([key, value]) => ({ key, value }));
   }
 
   orderBySeqNumber = (old, nw) => {
-    if( old.value.seqNumber > nw.value.seqNumber){
+    if (old.value.seqNumber > nw.value.seqNumber) {
       return 1
     } else {
       return -1
     }
   }
 
-  checkFirstInputKey(key: string){
+  checkFirstInputKey(key: string) {
     return AutoFormProcess.checkFirstInputKey(key, this.data);
   }
 
@@ -44,20 +44,20 @@ export class AutoDesignFormComponent implements OnInit {
     return AutoFormRegex.AutoValidate(type, value, maxSize, minSize, maxValue, minValue);
   }
 
-  onChangeInput(){
+  onChangeInput() {
     this.onFormChange.emit(this.data);
   }
 
-  onChangeSelectbox(){
+  onChangeSelectbox() {
     this.onFormChange.emit(this.data);
     this.pubSubService.onSelectSelectboxPub(this.data);
   }
 
-  onClick(){
+  onClick() {
     this.onClickGeoPoint.emit();
   }
 
-  checkConstraintFieldByAnother(parent: string, condition: string) :boolean{
+  checkConstraintFieldByAnother(parent: string, condition: string): boolean {
     if (!parent) return true;
     else {
       let checkValueArr = []
@@ -84,5 +84,15 @@ export class AutoDesignFormComponent implements OnInit {
   onSelectUnitField(event, unitField): void {
     if (!unitField?.key) return;
     this.data[unitField.key].value = event;
+  }
+
+  handleControlDragStart(event) {
+    console.log('handleDragStart', event.target);
+    event.target.classList.add('dragging');
+  }
+
+  handleControlDragEnd(event) {
+    console.log('handleDragEnd', event.target);
+    event.target.classList.remove('dragging');
   }
 }

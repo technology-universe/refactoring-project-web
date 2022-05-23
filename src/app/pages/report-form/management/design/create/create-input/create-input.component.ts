@@ -9,24 +9,24 @@ import { TranslateService } from '@ngx-translate/core';
 import { BasicService } from '@core/services/basic/basic.service';
 import { MainService } from '@core/services/main/main.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
-import { EFormService } from '../../../shared/services/e-form.service';
-import { ProcStepEFormModel, EFormDataTypeModel, ProcStepEFormDetailModel } from '../../../shared/models/e-form.model';
+import { EFormService } from '../../../../shared/services/e-form.service';
+import { ProcStepEFormModel, EFormDataTypeModel, ProcStepEFormDetailModel } from '../../../../shared/models/e-form.model';
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { Basic } from '@app/core/lib/basic';
 
 
 @Component({
-  selector: 'design-input-modal',
+  selector: 'create-input-modal',
   templateUrl: './create-input.component.html',
   styleUrls: ['./create-input.component.scss']
 })
 export class CreateInputComponent implements OnInit {
   @Output() onActionSuccess = new EventEmitter<object>();
   @Input() size: string;
-  @Input() dataType: EFormDataTypeModel;
 
   actionFormGroup: FormGroup;
 
+  modalInfor: any;
   selectedDataType: EFormDataTypeModel = new EFormDataTypeModel;
   code: string = "PBProcStepEFormDetail";
   subCode: string = "";
@@ -38,7 +38,7 @@ export class CreateInputComponent implements OnInit {
   modalReference: NgbModalRef;
 
   isCreateModal: boolean = true;
-  actionType: string;  
+  actionType: string;
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
 
   eFormInputData: ProcStepEFormDetailModel = new ProcStepEFormDetailModel;
@@ -46,20 +46,20 @@ export class CreateInputComponent implements OnInit {
   allDataTypes: EFormDataTypeModel[] = [];
   allRequimentData: any[] = []
 
-  constructor(private mainService: MainService, private authService: AuthService, private modalService: NgbModal, 
-    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private eFormService: EFormService) { 
-      if (!this.size) this.size = "lg"
-      this.actionFormGroup = new FormGroup({
-        name: new FormControl('', [Validators.required]),
-        dataType: new FormControl('', [Validators.required]),
-        maxValue: new FormControl('', [Validator.NumberValidator]),
-        minValue: new FormControl('', [Validator.NumberValidator]),
-        maxSize: new FormControl('', [Validator.NumberValidator]),
-        minSize: new FormControl('', [Validator.NumberValidator]),
-        require: new FormControl('', []),
-        note: new FormControl('', [Validator.TextValidator]),
-      })
-    }
+  constructor(private mainService: MainService, private authService: AuthService, private modalService: NgbModal,
+    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private eFormService: EFormService) {
+    if (!this.size) this.size = "lg"
+    this.actionFormGroup = new FormGroup({
+      name: new FormControl('', [Validators.required]),
+      dataType: new FormControl('', [Validators.required]),
+      maxValue: new FormControl('', [Validator.NumberValidator]),
+      minValue: new FormControl('', [Validator.NumberValidator]),
+      maxSize: new FormControl('', [Validator.NumberValidator]),
+      minSize: new FormControl('', [Validator.NumberValidator]),
+      require: new FormControl('', []),
+      note: new FormControl('', [Validator.TextValidator]),
+    })
+  }
 
   ngOnInit(): void {
     this.loadObjFields();
@@ -69,9 +69,12 @@ export class CreateInputComponent implements OnInit {
   get name() {
     return this.actionFormGroup.get('name');
   }
-  // get dataType() {
-  //   return this.actionFormGroup.get('dataType');
-  // }
+  get dataType() {
+    return this.actionFormGroup.get('dataType');
+  }
+  set dataType(value) {
+    this.actionFormGroup.get('dataType').setValue(value);
+  }
   get maxValue() {
     return this.actionFormGroup.get('maxValue');
   }
@@ -91,14 +94,14 @@ export class CreateInputComponent implements OnInit {
     return this.actionFormGroup.get('note');
   }
 
-  clickLink(){
+  clickLink() {
     let form = this.actionFormGroup.value;
     let dataType = this.getDataTypeDetail(form.dataType);
     let data = {
       appliedFields: ["inputDataType", "inputMinSize", "inputMaxSize", "inputMinValue", "inputMaxValue", "inputValidateRegex", "inputRequired", "inputNote", "inputComponentUI", "inputComponentUI", "inputNameOnFile"],
       inputDataType: dataType.code,
-      inputMinSize: (form.dataType === "string" || form.dataType === "code"|| form.dataType === "mail") ? parseFloat(form.minSize) : null,
-      inputMaxSize: (form.dataType === "string" || form.dataType === "code"|| form.dataType === "mail") ? parseFloat(form.maxSize) : null,
+      inputMinSize: (form.dataType === "string" || form.dataType === "code" || form.dataType === "mail") ? parseFloat(form.minSize) : null,
+      inputMaxSize: (form.dataType === "string" || form.dataType === "code" || form.dataType === "mail") ? parseFloat(form.maxSize) : null,
       inputMinValue: (form.dataType === "int" || form.dataType === "decimal") ? parseFloat(form.minValue) : null,
       inputMaxValue: (form.dataType === "int" || form.dataType === "decimal") ? parseFloat(form.maxValue) : null,
       inputValidateRegex: dataType.validateRegex,
@@ -107,8 +110,7 @@ export class CreateInputComponent implements OnInit {
       inputComponentUI: dataType.componentUi,
       inputNameOnFile: form.name,
       procStepEForm: {
-        // id: this.eFormData.id
-        id: ""
+        id: this.eFormData.id
       }
     }
     if (this.isCreateModal) this.create(data);
@@ -117,7 +119,7 @@ export class CreateInputComponent implements OnInit {
 
   open(eFormInputData: ProcStepEFormDetailModel, eFormData: ProcStepEFormModel, actionType: string) {
     this.modalReference = this.modalService.open(this.modal, {
-      ariaLabelledBy: 'modal-basic-title', 
+      ariaLabelledBy: 'modal-basic-title',
       centered: false,
       size: this.size
     });
@@ -138,15 +140,15 @@ export class CreateInputComponent implements OnInit {
     } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
       return 'by clicking on a backdrop';
     } else {
-      return  `with: ${reason}`;
+      return `with: ${reason}`;
     }
   }
 
-  close(){
+  close() {
     this.modalReference.close();
   }
 
-  checkActionType(){
+  checkActionType() {
     if (this.actionType == "create") {
       this.isCreateModal = true;
       this.eFormInputData = null;
@@ -165,7 +167,7 @@ export class CreateInputComponent implements OnInit {
       this.isCreateModal = false;
       this.actionFormGroup.setValue({
         "name": this.eFormInputData.inputNameOnFile ? this.eFormInputData.inputNameOnFile : "",
-        "dataType":this.eFormInputData.inputDataType ? this.eFormInputData.inputDataType : "",
+        "dataType": this.eFormInputData.inputDataType ? this.eFormInputData.inputDataType : "",
         "maxSize": typeof this.eFormInputData.inputMaxSize == "number" ? this.eFormInputData.inputMaxSize : null,
         "minSize": typeof this.eFormInputData.inputMinSize == "number" ? this.eFormInputData.inputMinSize : null,
         "maxValue": typeof this.eFormInputData.inputMaxValue == "number" ? this.eFormInputData.inputMaxValue : null,
@@ -176,7 +178,7 @@ export class CreateInputComponent implements OnInit {
     }
   }
 
-  loadObjFields(){
+  loadObjFields() {
     this.mainService.getListObjFields(this.code, this.subCode, "").subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -192,7 +194,7 @@ export class CreateInputComponent implements OnInit {
   //#region Auto Form
   renderTableNameByCode(code: string) {
     let objField = new ObjectFieldModel;
-    for (let field of this.objFields){
+    for (let field of this.objFields) {
       if (field.code === code) {
         objField = field;
         break;
@@ -202,12 +204,12 @@ export class CreateInputComponent implements OnInit {
     else return code;
   }
 
-  getDataToRenderSelectbox(){
+  getDataToRenderSelectbox() {
     this.allDataTypes = this.eFormService.getEFormDataType();
     this.allRequimentData = this.eFormService.getEFormRequiment();
   }
 
-  getDataTypeDetail(code: string){
+  getDataTypeDetail(code: string) {
     let dataType = new EFormDataTypeModel;
     for (let item of this.allDataTypes) {
       if (item.code == code) {
@@ -220,24 +222,22 @@ export class CreateInputComponent implements OnInit {
   //#endregion
 
   //#region submit data
-  create(data){
-    
-    this.onActionSuccess.emit(data);
-    // this.eFormService.createProcStepEFormDetail(data).subscribe(rs => {
-    //   let result = rs as ApiReturnModel;
-    //   if (result.code == 0) {
-    //     this.toast.success(this.translate.instant("busi-proc-e_form_design_create_success"));
-    //     this.close();
-    //     this.onActionSuccess.emit();
-    //   } else {
-    //     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-    //   }
-    // }, error => {
-    //   this.toast.error(error.message);
-    // })
+  create(data) {
+    this.eFormService.createProcStepEFormDetail(data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("busi-proc-e_form_design_create_success"));
+        this.close();
+        this.onActionSuccess.emit();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
-  update(id: string, data){
+  update(id: string, data) {
     this.eFormService.updateProcStepEFormDetail(id, data).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {

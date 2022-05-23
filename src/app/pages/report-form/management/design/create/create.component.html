@@ -27,84 +27,13 @@
                         (dragover)="handleContainerDragOver($event)"
                         (dragend)="handleContainerDragEnd($event)"
                         >
-                        <div
-                            class="draggable mdi mdi-pencil col-12"
-                            draggable="true"
-                            (dragstart)="handleControlDragStart($event)"
-                            (dragend)="handleControlDragEnd($event)"
-                            >
-                            <span>Text Box</span>  
-                            <div class="action" name="action" (click)="handleActionClick($event)">
-                                <div class="decrease" name="decrease" (click)="handleDecreaseClick($event)">Decrease</div>
-                                <div class="increase" name="increase" (click)="handleIncreaseClick($event)">Increase</div>
-                            </div>
-                        </div>
-                        <div
-                            class="draggable mdi mdi-format-align-justify col-12"
-                            draggable="true"
-                            (dragstart)="handleControlDragStart($event)"
-                            (dragend)="handleControlDragEnd($event)"
-                            >
-                            <span>Text Area</span>
-                            <div class="action" name="action" (click)="handleActionClick($event)">
-                                <div class="decrease" name="decrease" (click)="handleDecreaseClick($event)">Decrease</div>
-                                <div class="increase" name="increase" (click)="handleIncreaseClick($event)">Increase</div>
-                            </div>
-                        </div>
-                        <div
-                            class="draggable mdi mdi-phone-classic col-12"
-                            draggable="true"
-                            (dragstart)="handleControlDragStart($event)"
-                            (dragend)="handleControlDragEnd($event)"
-                            >
-                            <span>Phone</span>
-                            <div class="action" name="action" (click)="handleActionClick($event)">
-                                <div class="decrease" name="decrease" (click)="handleDecreaseClick($event)">Decrease</div>
-                                <div class="increase" name="increase" (click)="handleIncreaseClick($event)">Increase</div>
-                            </div>
-                        </div>
-                        <div
-                            class="draggable mdi mdi-at col-12"
-                            draggable="true"
-                            (dragstart)="handleControlDragStart($event)"
-                            (dragend)="handleControlDragEnd($event)"
-                            >
-                            <span>Email</span>
-                            <div class="action" name="action" (click)="handleActionClick($event)">
-                                <div class="decrease" name="decrease" (click)="handleDecreaseClick($event)">Decrease</div>
-                                <div class="increase" name="increase" (click)="handleIncreaseClick($event)">Increase</div>
-                            </div>
-                        </div>
-                        <div
-                            class="draggable mdi mdi-checkbox-marked-outline col-12"
-                            draggable="true"
-                            (dragstart)="handleControlDragStart($event)"
-                            (dragend)="handleControlDragEnd($event)"
-                            >
-                            <span>Checkbox</span>
-                            <div class="action" name="action" (click)="handleActionClick($event)">
-                                <div class="decrease" name="decrease" (click)="handleDecreaseClick($event)">Decrease</div>
-                                <div class="increase" name="increase" (click)="handleIncreaseClick($event)">Increase</div>
-                            </div>
-                        </div>
-                        <div
-                            class="draggable mdi mdi-radiobox-marked col-12"
-                            draggable="true"
-                            (dragstart)="handleControlDragStart($event)"
-                            (dragend)="handleControlDragEnd($event)"
-                            >
-                            <span>Radio</span>
-                            <div class="action" name="action" (click)="handleActionClick($event)">
-                                <div class="decrease" name="decrease" (click)="handleDecreaseClick($event)">Decrease</div>
-                                <div class="increase" name="increase" (click)="handleIncreaseClick($event)">Increase</div>
-                            </div>
-                        </div>
+                        <auto-control (onSelectControl)="onSelectControl($event)"></auto-control>
                     </div>
                     <div
                         #container
                         class="container row col-10"
                         (dragover)="handleFormDragOver($event)"
-                        (dragend)="handleFormDragEnd($event)"
+                        (drop)="handleFormDrop($event)"
                         >
                         <auto-design-form [data]="_returnData" [isCreatePage]="isCreatePage" (onFormChange)="onFormChange($event)"></auto-design-form>
                         <!-- <div class="draggable col-12" draggable="true">
@@ -139,4 +68,4 @@
     </div>
 </div>
 
-<design-input-modal (onActionSuccess)="onActionSuccess($event)"></design-input-modal>
+<create-input-modal (onActionSuccess)="onActionSuccess($event)"></create-input-modal>

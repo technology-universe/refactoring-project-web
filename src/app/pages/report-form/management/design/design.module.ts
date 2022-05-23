@@ -6,9 +6,10 @@ import { DesignRoutingModule } from './design-routing.module';
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 import { DesignComponent } from './design.component';
 import { ViewComponent } from './view/view.component';
-import { CreateInputComponent } from './create-input/create-input.component';
+import { CreateInputComponent } from './create/create-input/create-input.component';
 import { CreateComponent } from './create/create.component';
-import { AutoDesignFormComponent } from './auto-form/auto-design-form.component';
+import { AutoDesignFormComponent } from './create/auto-form/auto-design-form.component';
+import { AutoControlComponent } from './create/auto-control/auto-control.component';
 
 @NgModule({
   declarations: [
@@ -16,7 +17,8 @@ import { AutoDesignFormComponent } from './auto-form/auto-design-form.component'
     ViewComponent,
     CreateComponent,
     CreateInputComponent,
-    AutoDesignFormComponent
+    AutoDesignFormComponent,
+    AutoControlComponent
   ],
   imports: [
     CommonModule,
