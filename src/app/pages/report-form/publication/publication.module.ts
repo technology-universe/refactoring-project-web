@@ -12,9 +12,11 @@ import { DetailComponent } from './detail/detail.component';
 import { GraphComponent } from './detail/graph/graph.component';
 import { CriteriaDetailComponent } from './criteria-detail/criteria-detail.component';
 import { TreeTableModule } from 'primeng/treetable';
+import { ReportFormReusedModule } from '../reused/report-form-reused.module';
+import { PublicReportFormComponent } from './public-report-form/public-report-form.component';
 
 @NgModule({
-  declarations: [PublicationComponent, UpdateComponent, DetailComponent, GraphComponent, CriteriaDetailComponent],
+  declarations: [PublicationComponent, UpdateComponent, DetailComponent, GraphComponent, CriteriaDetailComponent, PublicReportFormComponent],
   imports: [
     CommonModule,
     PublicationRoutingModule,
@@ -22,7 +24,8 @@ import { TreeTableModule } from 'primeng/treetable';
     ReusedModule,
     NgxGraphModule,
     NgxChartsModule,
-    TreeTableModule
+    TreeTableModule,
+    ReportFormReusedModule
   ]
 })
 export class PublicationModule { }

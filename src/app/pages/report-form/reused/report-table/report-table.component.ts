@@ -16,8 +16,9 @@ export class ReportTableComponent implements OnInit {
   @Output() onLoad = new EventEmitter<object>();
   @Output() onEdit = new EventEmitter<object>();
   @Output() onShow = new EventEmitter<object>();
+  @Output() onPublic = new EventEmitter<object>();
 
-  constructor() {}
+  constructor() { }
 
   ngOnInit(): void {
     this.tableData = this.dataSource;
@@ -42,5 +43,11 @@ export class ReportTableComponent implements OnInit {
   convertKey(item) {
     let code = item.code[0].toLowerCase() + item.code.substring(1);
     return code;
+  }
+
+  publicForm() {
+    this.onPublic.emit({
+      name: "publicForm",
+    });
   }
 }
