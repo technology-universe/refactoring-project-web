@@ -3,6 +3,7 @@ import { AutoFormProcess } from '@core/lib/auto-form-process';
 import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { Basic } from '@core/lib/basic';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
+import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 
 @Component({
   selector: 'auto-design-form',
@@ -14,6 +15,8 @@ export class AutoDesignFormComponent implements OnInit {
   @Input() isCreatePage: boolean;
   @Output() onFormChange = new EventEmitter<object>();
   @Output() onClickGeoPoint = new EventEmitter<object>();
+  @Output() onCustomField = new EventEmitter<object>();
+  @Output() onDeleteField = new EventEmitter<object>();
 
   dataKeyValuePairs: any = [];
   unitField: any = {};
@@ -26,6 +29,10 @@ export class AutoDesignFormComponent implements OnInit {
     if (typeof this.isCreatePage != "boolean") this.isCreatePage = true;
 
     this.dataKeyValuePairs = Object.entries(this.data).map(([key, value]) => ({ key, value }));
+  }
+
+  ngOnChanges() {
+    console.log(this.data);
   }
 
   orderBySeqNumber = (old, nw) => {
@@ -87,12 +94,50 @@ export class AutoDesignFormComponent implements OnInit {
   }
 
   handleControlDragStart(event) {
-    console.log('handleDragStart', event.target);
     event.target.classList.add('dragging');
   }
 
   handleControlDragEnd(event) {
-    console.log('handleDragEnd', event.target);
     event.target.classList.remove('dragging');
+  }
+
+  edit(data) {
+    this.onCustomField.emit(data.key);    
+  }
+
+  delete(data) {
+    this.onDeleteField.emit(data.key);
+  }
+
+  handleIncreaseClick(event, data) {
+    const parentElement = event.target.closest('.draggable');
+    this.resizeColGrid(parentElement, true, 1);
+  }
+
+  handleDecreaseClick(event, data) {
+    const parentElement = event.target.closest('.draggable');
+    this.resizeColGrid(parentElement, false, -1);
+  }
+
+  resizeColGrid(element: HTMLElement, increase: boolean, delta: number) {
+    if (!delta) return;
+    const classList = element.classList;
+    const regex = /\d+/g;
+    classList.forEach(classItem => {
+      if (classItem.includes('col-')) {
+        const matches = classItem.match(regex);
+
+        if (!matches?.length) return;
+
+        const oldSize = Number(matches[0]);
+
+        if (increase && oldSize >= 12) return;
+        if (!increase && oldSize <= 3) return;
+
+        const newSize = Number(matches[0]) + delta;
+        const newClassItem = classItem.replace(oldSize.toString(), newSize.toString());
+        element.classList.replace(classItem, newClassItem);
+      }
+    });
   }
 }

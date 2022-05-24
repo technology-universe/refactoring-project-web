@@ -1,0 +1,65 @@
+import { ProcStepModel, AdmstrProcedSectorModel, AdmstrProcedModel } from "./bp.model";
+import { RegexType } from '@shared/enums/auto-form-regex.enum';
+
+export class ProcStepReportFormModel {
+  procStep: ProcStepModel;
+  admstrProcedSector: AdmstrProcedSectorModel;
+  admstrProced: AdmstrProcedModel;
+  name: string;
+  description: string;
+  fileTemplateURL: string;
+  id: string;
+}
+
+export class ProcStepReportFormDetailModel {
+	"procStepEForm": ProcStepReportFormModel;
+  "inputDataType": string;
+  "inputMinSize": number;
+  "inputMaxSize": number;
+  "inputMinValue": number;
+  "inputMaxValue": number;
+  "inputValidateRegex": string;
+  "inputRequired": string;
+  "inputComponentUI": string;
+  "inputNote": string;
+  "inputNameOnFile": string;
+  "id": string;
+  value?: string;
+}
+
+export class ReportFormDataTypeModel {
+  name: string;
+  code: string;
+  componentUi: string;
+  validateRegex: RegexType;  
+  draggable: boolean;
+  classIcon: string;
+}
+
+export class ReportFormFieldsModel {
+  allowShare: number;
+  allowStatistic?: number;
+  value?: any;
+  code: string;
+  createdAt: string;
+  dataType: string;
+  id: string;
+  name: string;
+  nameEn: string;
+  objClassCode: string;
+  objClassSubCode: string;
+  apiURL: string;
+  componentUI: string;
+  seqNum: number;
+  required: number;
+  parentCode: string;
+  parentCondition: string;
+  preventEdit?: number;
+  minSize?: number;
+  maxSize?: number;
+  minValue?: string;
+  maxValue?: string;
+  validateRegex?: string;
+  extra: string;
+  inputField: ProcStepReportFormDetailModel;
+}

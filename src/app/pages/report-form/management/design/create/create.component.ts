@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
+import { Component, Input, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
 import { LayerFieldsModel } from '@shared/models/layerlist.model';
 import { ActivatedRoute, Router } from "@angular/router";
 import { ApiReturnModel, ShapeModel } from '@shared/models/global.model';
@@ -18,8 +18,10 @@ import { AutoFormComponent } from '@app/reused/auto-form/auto-form.component';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 import { AgriIndFacilityModel } from '@app/pages/maps/extended/shared/models/extended-data.model';
 import { CreateInputComponent } from './create-input/create-input.component';
-import { EFormDataTypeModel } from '@app/pages/report-form/shared/models/e-form.model';
+import { EFormDataTypeModel, ProcStepEFormDetailModel } from '@app/pages/report-form/shared/models/e-form.model';
 import { RegexType } from '@app/shared/enums/auto-form-regex.enum';
+import { ReportFormFieldsModel } from '@app/pages/report-form/shared/models/report-form.model';
+import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 
 @Component({
   selector: 'app-create',
@@ -29,11 +31,18 @@ import { RegexType } from '@app/shared/enums/auto-form-regex.enum';
 export class CreateComponent implements OnInit {
   @ViewChild('container') container: ViewContainerRef;
   @ViewChild(CreateInputComponent) _actionModal: CreateInputComponent;
+  @Input() idForm: string;
   isCreatePage: boolean = true;
   isShowLoading: boolean = false;
   isEditCoord: boolean = false;
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   _returnData: object = {};
+  
+  //delete
+  @ViewChild(ConfirmModalComponent) _confirmModal: ConfirmModalComponent;
+  title: string = "report_form-delete_title";
+  subTitle: string = "report_form-delete_subtitle";
+  modalType: string = "delete";
 
   _notShowingEditorFields: string[] = PopupConfig.notShowingExtendedFieldsAgriIndFacility;
 
@@ -45,8 +54,9 @@ export class CreateComponent implements OnInit {
   mapShape: ShapeModel = new ShapeModel;
 
   dataTypes;
-
-  private _cloneDraggable;
+  selectedDataType;
+  elementIndex: number;
+  draggingElementControl;
 
   private _subscription: Subscription;
 
@@ -82,637 +92,6 @@ export class CreateComponent implements OnInit {
   }
 
   loadObjFieldsData() {
-    const fields = [
-      {
-        "code": "Id",
-        "name": "Id cơ sở Công nghiệp nông thôn",
-        "nameEn": "Id",
-        "dataType": "string",
-        "allowShare": 1,
-        "objClassCode": "AgrialIndustrialFacility",
-        "codeOnDb": "Id",
-        "seqNum": 1,
-        "required": 2,
-        "allowStatistic": 0,
-        "preventEdit": 0,
-        "validateRegex": "UUID",
-        "id": "91b0551b-de2b-49e1-8320-677194f27023"
-      },
-      {
-        "code": "ObjectId",
-        "name": "ObjectId",
-        "nameEn": "ObjectId",
-        "dataType": "string",
-        "allowShare": 1,
-        "objClassCode": "AgrialIndustrialFacility",
-        "componentUI": "TextView",
-        "codeOnDb": "OBJECTID",
-        "seqNum": 2,
-        "required": 2,
-        "allowStatistic": 0,
-        "preventEdit": 0,
-        "id": "ea15f8b2-3566-4665-9d64-efcf4943f634"
-      },
-      {
-        "code": "Name",
-        "name": "Cơ sở Công nghiệp nông thôn",
-        "nameEn": "Name",
-        "dataType": "string",
-        "allowShare": 1,
-        "objClassCode": "AgrialIndustrialFacility",
-        "componentUI": "InputText",
-        "codeOnDb": "Name",
-        "seqNum": 3,
-        "required": 3,
-        "allowStatistic": 0,
-        "preventEdit": 0,
-        "maxSize": 255,
-        "validateRegex": "ALPHA_DASH_VN",
-        "id": "b3b0eaba-609a-4177-a26d-2dc0f7d8f4ce"
-      },
-      {
-        "code": "Address",
-        "name": "Địa chỉ",
-        "nameEn": "Address",
-        "dataType": "string",
-        "allowShare": 1,
-        "objClassCode": "AgrialIndustrialFacility",
-        "componentUI": "InputText",
-        "codeOnDb": "Address",
-        "seqNum": 4,
-        "required": 3,
-        "allowStatistic": 0,
-        "preventEdit": 0,
-        "maxSize": 255,
-        "validateRegex": "ALPHA_DASH_VN",
-        "id": "8e1cae08-cee9-44c4-9485-1d75ad9082ca"
-      },
-      {
-        "code": "Code",
-        "name": "Mã số cơ sở Công nghiệp - Mã số thuế",
-        "nameEn": "Code",
-        "dataType": "string",
-        "allowShare": 1,
-        "objClassCode": "AgrialIndustrialFacility",
-        "componentUI": "InputText",
-        "codeOnDb": "Code",
-        "seqNum": 5,
-        "required": 3,
-        "allowStatistic": 0,
-        "preventEdit": 1,
-        "maxSize": 20,
-        "id": "0736b9d6-295a-47f6-9b13-97386d72452e"
-      },
-      {
-        "code": "PhoneNumber",
-        "name": "Số điện thoại liên hệ",
-        "nameEn": "PhoneNumber",
-        "dataType": "string",
-        "allowShare": 1,
-        "objClassCode": "AgrialIndustrialFacility",
-        "componentUI": "InputText",
-        "codeOnDb": "PhoneNumber",
-        "seqNum": 6,
-        "required": 0,
-        "allowStatistic": 0,
-        "preventEdit": 0,
-        "minSize": 10,
-        "maxSize": 11,
-        "validateRegex": "PHONE_NUMBER",
-        "id": "272acda1-8b4d-46b5-a910-e411c58d4c00"
-      },
-      {
-        "code": "Email",
-        "name": "Địa chỉ Email liên hệ",
-        "nameEn": "Email",
-        "dataType": "string",
-        "allowShare": 1,
-        "objClassCode": "AgrialIndustrialFacility",
-        "componentUI": "InputText",
-        "codeOnDb": "Email",
-        "seqNum": 7,
-        "required": 0,
-        "allowStatistic": 0,
-        "preventEdit": 0,
-        "minSize": 3,
-        "maxSize": 100,
-        "validateRegex": "EMAIL",
-        "id": "d7e47fd6-025f-42c2-aad3-cdd6314a87ff"
-      },
-      {
-        "code": "Website",
-        "name": "Tên website",
-        "nameEn": "Website",
-        "dataType": "string",
-        "allowShare": 1,
-        "objClassCode": "AgrialIndustrialFacility",
-        "componentUI": "InputText",
-        "codeOnDb": "Website",
-        "seqNum": 8,
-        "required": 0,
-        "allowStatistic": 0,
-        "preventEdit": 0,
-        "maxSize": 255,
-        "id": "7b8f5abf-64b4-4381-92ee-b95cb8d958ed"
-      },
-      {
-        "code": "EconomicSectors",
-        "name": "Ngành nghề kinh doanh",
-        "nameEn": "EconomicSectors",
-        "dataType": "List<EconomicSector>",
-        "allowShare": 1,
-        "objClassCode": "AgrialIndustrialFacility",
-        "apiURL": "{MainApiURL}/EconomicSector?level=4",
-        "componentUI": "Combobox(MultiChoice)",
-        "codeOnDb": "EconomicSectors",
-        "seqNum": 9,
-        "required": 0,
-        "allowStatistic": 0,
-        "preventEdit": 0,
-        "maxSize": 255,
-        "id": "ac83fedf-64ce-4383-8c30-87412d6125b8"
-      },
-      {
-        "code": "LegalRep",
-        "name": "Người đại diện pháp luật",
-        "nameEn": "LegalRep",
-        "dataType": "string",
-        "allowShare": 1,
-        "objClassCode": "AgrialIndustrialFacility",
-        "componentUI": "InputText",
-        "codeOnDb": "LegalRep",
-        "seqNum": 10,
-        "required": 0,
-        "allowStatistic": 0,
-        "preventEdit": 0,
-        "maxSize": 255,
-        "validateRegex": "ALPHA_DASH_VN",
-        "id": "79b0e98b-bdc8-4250-aa28-23a1224919ec"
-      },
-      {
-        "code": "District",
-        "name": "Huyện/thị xã/thành phố",
-        "nameEn": "District",
-        "dataType": "District",
-        "allowShare": 1,
-        "objClassCode": "AgrialIndustrialFacility",
-        "apiURL": "{MainApiURL}/District/of/74",
-        "componentUI": "Combobox(SingleChoice)",
-        "codeOnDb": "DistrictCode",
-        "seqNum": 12,
-        "required": 0,
-        "allowStatistic": 1,
-        "preventEdit": 0,
-        "id": "d7d999e8-d18d-40fb-970f-7f0a4e6e527a"
-      },
-      {
-        "code": "Ward",
-        "name": "Phường/xã/thị trấn",
-        "nameEn": "Ward",
-        "dataType": "Ward",
-        "allowShare": 1,
-        "objClassCode": "AgrialIndustrialFacility",
-        "apiURL": "{MainApiURL}/Ward/of/{districtCode}",
-        "componentUI": "Combobox(SingleChoice)",
-        "codeOnDb": "WardCode",
-        "seqNum": 14,
-        "required": 0,
-        "allowStatistic": 1,
-        "preventEdit": 0,
-        "id": "acf51869-2a27-49b6-b907-4da60c62753d"
-      },
-      {
-        "code": "Note",
-        "name": "Ghi chú",
-        "nameEn": "Note",
-        "dataType": "string",
-        "allowShare": 1,
-        "objClassCode": "AgrialIndustrialFacility",
-        "componentUI": "InputText",
-        "codeOnDb": "Note",
-        "seqNum": 15,
-        "required": 0,
-        "allowStatistic": 0,
-        "preventEdit": 0,
-        "maxSize": 300,
-        "validateRegex": "ALPHA_DASH_VN",
-        "id": "fcb1f5e3-5ff5-49ac-a66e-55e4e2befc12"
-      },
-      {
-        "code": "CreatedAt",
-        "name": "Thời điểm tạo",
-        "nameEn": "CreatedAt",
-        "dataType": "DateTime",
-        "allowShare": 1,
-        "objClassCode": "AgrialIndustrialFacility",
-        "componentUI": "TextView",
-        // "codeOnDb": "CreatedAt",
-        "seqNum": 16,
-        "required": 2,
-        "allowStatistic": 0,
-        "preventEdit": 1,
-        "validateRegex": "DATE_TIME",
-        "id": "830a1969-6808-4d84-817a-cdcf77744872"
-      },
-      {
-        "code": "UpdatedAt",
-        "name": "Thời điểm cập nhật",
-        "nameEn": "UpdatedAt",
-        "dataType": "DateTime",
-        "allowShare": 1,
-        "objClassCode": "AgrialIndustrialFacility",
-        "componentUI": "TextView",
-        "codeOnDb": "UpdatedAt",
-        "seqNum": 17,
-        "required": 2,
-        "allowStatistic": 0,
-        "preventEdit": 1,
-        "validateRegex": "DATE_TIME",
-        "id": "2499a026-4bc9-499e-8986-10ec9f441fac"
-      },
-      {
-        "code": "Status",
-        "name": "Trạng thái",
-        "nameEn": "Status",
-        "dataType": "BaseStatus",
-        "allowShare": 1,
-        "objClassCode": "AgrialIndustrialFacility",
-        "apiURL": "{SystemApiURL}/SysStatus/byObjClass/BaseClass",
-        "componentUI": "Combobox(SingleChoice)",
-        "codeOnDb": "Status",
-        "seqNum": 19,
-        "required": 3,
-        "allowStatistic": 1,
-        "preventEdit": 0,
-        "id": "8655e0e0-30f0-41be-8e3b-29b0ffd8923b"
-      },
-      {
-        "code": "StatusUpdAt",
-        "name": "Thời điểm trạng thái",
-        "nameEn": "StatusUpdAt",
-        "dataType": "DateTime",
-        "allowShare": 1,
-        "objClassCode": "AgrialIndustrialFacility",
-        "componentUI": "TextView",
-        "codeOnDb": "StatusUpdAt",
-        "seqNum": 20,
-        "required": 2,
-        "allowStatistic": 1,
-        "preventEdit": 1,
-        "validateRegex": "DATE_TIME",
-        "id": "25935f65-e8a5-416e-bbbb-a62bde0fc73a"
-      },
-      {
-        "code": "Shape",
-        "name": "Tọa độ không gian",
-        "nameEn": "Shape",
-        "dataType": "Shape<double[]>",
-        "allowShare": 1,
-        "objClassCode": "AgrialIndustrialFacility",
-        "componentUI": "GeoPoint",
-        "codeOnDb": "SHAPE",
-        "seqNum": 21,
-        "required": 3,
-        "allowStatistic": 0,
-        "preventEdit": 0,
-        "id": "b0958bd0-0b4d-4921-b5af-5ca8ada6ed67"
-      }
-    ] as LayerFieldsModel[];
-    this.currentObjFields = fields;
-    for (let field of this.currentObjFields) {
-      if (!field.apiURL) continue;
-
-      this.loadEntData(field.apiURL);
-    }
-
-    if (this.isCreatePage) {
-      this.showingData = new AgriIndFacilityModel;
-      this.filterNotInputFields();
-    }
-    else {
-      this.loadData(this.extendedCode, this.dataId);
-    }
-
-    // this.showingData = [
-    //   {
-    //     "code": "Id",
-    //     "name": "Id cơ sở Công nghiệp nông thôn",
-    //     "nameEn": "Id",
-    //     "dataType": "string",
-    //     "allowShare": 1,
-    //     "objClassCode": "AgrialIndustrialFacility",
-    //     "codeOnDb": "Id",
-    //     "seqNum": 1,
-    //     "required": 2,
-    //     "allowStatistic": 0,
-    //     "preventEdit": 0,
-    //     "validateRegex": "UUID",
-    //     "id": "91b0551b-de2b-49e1-8320-677194f27023"
-    //   },
-    //   {
-    //     "code": "ObjectId",
-    //     "name": "ObjectId",
-    //     "nameEn": "ObjectId",
-    //     "dataType": "string",
-    //     "allowShare": 1,
-    //     "objClassCode": "AgrialIndustrialFacility",
-    //     "componentUI": "TextView",
-    //     "codeOnDb": "OBJECTID",
-    //     "seqNum": 2,
-    //     "required": 2,
-    //     "allowStatistic": 0,
-    //     "preventEdit": 0,
-    //     "id": "ea15f8b2-3566-4665-9d64-efcf4943f634"
-    //   },
-    //   {
-    //     "code": "Name",
-    //     "name": "Cơ sở Công nghiệp nông thôn",
-    //     "nameEn": "Name",
-    //     "dataType": "string",
-    //     "allowShare": 1,
-    //     "objClassCode": "AgrialIndustrialFacility",
-    //     "componentUI": "InputText",
-    //     "codeOnDb": "Name",
-    //     "seqNum": 3,
-    //     "required": 3,
-    //     "allowStatistic": 0,
-    //     "preventEdit": 0,
-    //     "maxSize": 255,
-    //     "validateRegex": "ALPHA_DASH_VN",
-    //     "id": "b3b0eaba-609a-4177-a26d-2dc0f7d8f4ce"
-    //   },
-    //   {
-    //     "code": "Address",
-    //     "name": "Địa chỉ",
-    //     "nameEn": "Address",
-    //     "dataType": "string",
-    //     "allowShare": 1,
-    //     "objClassCode": "AgrialIndustrialFacility",
-    //     "componentUI": "InputText",
-    //     "codeOnDb": "Address",
-    //     "seqNum": 4,
-    //     "required": 3,
-    //     "allowStatistic": 0,
-    //     "preventEdit": 0,
-    //     "maxSize": 255,
-    //     "validateRegex": "ALPHA_DASH_VN",
-    //     "id": "8e1cae08-cee9-44c4-9485-1d75ad9082ca"
-    //   },
-    //   {
-    //     "code": "Code",
-    //     "name": "Mã số cơ sở Công nghiệp - Mã số thuế",
-    //     "nameEn": "Code",
-    //     "dataType": "string",
-    //     "allowShare": 1,
-    //     "objClassCode": "AgrialIndustrialFacility",
-    //     "componentUI": "InputText",
-    //     "codeOnDb": "Code",
-    //     "seqNum": 5,
-    //     "required": 3,
-    //     "allowStatistic": 0,
-    //     "preventEdit": 1,
-    //     "maxSize": 20,
-    //     "id": "0736b9d6-295a-47f6-9b13-97386d72452e"
-    //   },
-    //   {
-    //     "code": "PhoneNumber",
-    //     "name": "Số điện thoại liên hệ",
-    //     "nameEn": "PhoneNumber",
-    //     "dataType": "string",
-    //     "allowShare": 1,
-    //     "objClassCode": "AgrialIndustrialFacility",
-    //     "componentUI": "InputText",
-    //     "codeOnDb": "PhoneNumber",
-    //     "seqNum": 6,
-    //     "required": 0,
-    //     "allowStatistic": 0,
-    //     "preventEdit": 0,
-    //     "minSize": 10,
-    //     "maxSize": 11,
-    //     "validateRegex": "PHONE_NUMBER",
-    //     "id": "272acda1-8b4d-46b5-a910-e411c58d4c00"
-    //   },
-    //   {
-    //     "code": "Email",
-    //     "name": "Địa chỉ Email liên hệ",
-    //     "nameEn": "Email",
-    //     "dataType": "string",
-    //     "allowShare": 1,
-    //     "objClassCode": "AgrialIndustrialFacility",
-    //     "componentUI": "InputText",
-    //     "codeOnDb": "Email",
-    //     "seqNum": 7,
-    //     "required": 0,
-    //     "allowStatistic": 0,
-    //     "preventEdit": 0,
-    //     "minSize": 3,
-    //     "maxSize": 100,
-    //     "validateRegex": "EMAIL",
-    //     "id": "d7e47fd6-025f-42c2-aad3-cdd6314a87ff"
-    //   },
-    //   {
-    //     "code": "Website",
-    //     "name": "Tên website",
-    //     "nameEn": "Website",
-    //     "dataType": "string",
-    //     "allowShare": 1,
-    //     "objClassCode": "AgrialIndustrialFacility",
-    //     "componentUI": "InputText",
-    //     "codeOnDb": "Website",
-    //     "seqNum": 8,
-    //     "required": 0,
-    //     "allowStatistic": 0,
-    //     "preventEdit": 0,
-    //     "maxSize": 255,
-    //     "id": "7b8f5abf-64b4-4381-92ee-b95cb8d958ed"
-    //   },
-    //   {
-    //     "code": "EconomicSectors",
-    //     "name": "Ngành nghề kinh doanh",
-    //     "nameEn": "EconomicSectors",
-    //     "dataType": "List<EconomicSector>",
-    //     "allowShare": 1,
-    //     "objClassCode": "AgrialIndustrialFacility",
-    //     "apiURL": "{MainApiURL}/EconomicSector?level=4",
-    //     "componentUI": "Combobox(MultiChoice)",
-    //     "codeOnDb": "EconomicSectors",
-    //     "seqNum": 9,
-    //     "required": 0,
-    //     "allowStatistic": 0,
-    //     "preventEdit": 0,
-    //     "maxSize": 255,
-    //     "id": "ac83fedf-64ce-4383-8c30-87412d6125b8"
-    //   },
-    //   {
-    //     "code": "LegalRep",
-    //     "name": "Người đại diện pháp luật",
-    //     "nameEn": "LegalRep",
-    //     "dataType": "string",
-    //     "allowShare": 1,
-    //     "objClassCode": "AgrialIndustrialFacility",
-    //     "componentUI": "InputText",
-    //     "codeOnDb": "LegalRep",
-    //     "seqNum": 10,
-    //     "required": 0,
-    //     "allowStatistic": 0,
-    //     "preventEdit": 0,
-    //     "maxSize": 255,
-    //     "validateRegex": "ALPHA_DASH_VN",
-    //     "id": "79b0e98b-bdc8-4250-aa28-23a1224919ec"
-    //   },
-    //   {
-    //     "code": "District",
-    //     "name": "Huyện/thị xã/thành phố",
-    //     "nameEn": "District",
-    //     "dataType": "District",
-    //     "allowShare": 1,
-    //     "objClassCode": "AgrialIndustrialFacility",
-    //     "apiURL": "{MainApiURL}/District/of/74",
-    //     "componentUI": "Combobox(SingleChoice)",
-    //     "codeOnDb": "DistrictCode",
-    //     "seqNum": 12,
-    //     "required": 0,
-    //     "allowStatistic": 1,
-    //     "preventEdit": 0,
-    //     "id": "d7d999e8-d18d-40fb-970f-7f0a4e6e527a"
-    //   },
-    //   {
-    //     "code": "Ward",
-    //     "name": "Phường/xã/thị trấn",
-    //     "nameEn": "Ward",
-    //     "dataType": "Ward",
-    //     "allowShare": 1,
-    //     "objClassCode": "AgrialIndustrialFacility",
-    //     "apiURL": "{MainApiURL}/Ward/of/{districtCode}",
-    //     "componentUI": "Combobox(SingleChoice)",
-    //     "codeOnDb": "WardCode",
-    //     "seqNum": 14,
-    //     "required": 0,
-    //     "allowStatistic": 1,
-    //     "preventEdit": 0,
-    //     "id": "acf51869-2a27-49b6-b907-4da60c62753d"
-    //   },
-    //   {
-    //     "code": "Note",
-    //     "name": "Ghi chú",
-    //     "nameEn": "Note",
-    //     "dataType": "string",
-    //     "allowShare": 1,
-    //     "objClassCode": "AgrialIndustrialFacility",
-    //     "componentUI": "InputText",
-    //     "codeOnDb": "Note",
-    //     "seqNum": 15,
-    //     "required": 0,
-    //     "allowStatistic": 0,
-    //     "preventEdit": 0,
-    //     "maxSize": 300,
-    //     "validateRegex": "ALPHA_DASH_VN",
-    //     "id": "fcb1f5e3-5ff5-49ac-a66e-55e4e2befc12"
-    //   },
-    //   {
-    //     "code": "CreatedAt",
-    //     "name": "Thời điểm tạo",
-    //     "nameEn": "CreatedAt",
-    //     "dataType": "DateTime",
-    //     "allowShare": 1,
-    //     "objClassCode": "AgrialIndustrialFacility",
-    //     "componentUI": "TextView",
-    //     "codeOnDb": "CreatedAt",
-    //     "seqNum": 16,
-    //     "required": 2,
-    //     "allowStatistic": 0,
-    //     "preventEdit": 1,
-    //     "validateRegex": "DATE_TIME",
-    //     "id": "830a1969-6808-4d84-817a-cdcf77744872"
-    //   },
-    //   {
-    //     "code": "UpdatedAt",
-    //     "name": "Thời điểm cập nhật",
-    //     "nameEn": "UpdatedAt",
-    //     "dataType": "DateTime",
-    //     "allowShare": 1,
-    //     "objClassCode": "AgrialIndustrialFacility",
-    //     "componentUI": "TextView",
-    //     "codeOnDb": "UpdatedAt",
-    //     "seqNum": 17,
-    //     "required": 2,
-    //     "allowStatistic": 0,
-    //     "preventEdit": 1,
-    //     "validateRegex": "DATE_TIME",
-    //     "id": "2499a026-4bc9-499e-8986-10ec9f441fac"
-    //   },
-    //   {
-    //     "code": "Status",
-    //     "name": "Trạng thái",
-    //     "nameEn": "Status",
-    //     "dataType": "BaseStatus",
-    //     "allowShare": 1,
-    //     "objClassCode": "AgrialIndustrialFacility",
-    //     "apiURL": "{SystemApiURL}/SysStatus/byObjClass/BaseClass",
-    //     "componentUI": "Combobox(SingleChoice)",
-    //     "codeOnDb": "Status",
-    //     "seqNum": 19,
-    //     "required": 3,
-    //     "allowStatistic": 1,
-    //     "preventEdit": 0,
-    //     "id": "8655e0e0-30f0-41be-8e3b-29b0ffd8923b"
-    //   },
-    //   {
-    //     "code": "StatusUpdAt",
-    //     "name": "Thời điểm trạng thái",
-    //     "nameEn": "StatusUpdAt",
-    //     "dataType": "DateTime",
-    //     "allowShare": 1,
-    //     "objClassCode": "AgrialIndustrialFacility",
-    //     "componentUI": "TextView",
-    //     "codeOnDb": "StatusUpdAt",
-    //     "seqNum": 20,
-    //     "required": 2,
-    //     "allowStatistic": 1,
-    //     "preventEdit": 1,
-    //     "validateRegex": "DATE_TIME",
-    //     "id": "25935f65-e8a5-416e-bbbb-a62bde0fc73a"
-    //   },
-    //   {
-    //     "code": "Shape",
-    //     "name": "Tọa độ không gian",
-    //     "nameEn": "Shape",
-    //     "dataType": "Shape<double[]>",
-    //     "allowShare": 1,
-    //     "objClassCode": "AgrialIndustrialFacility",
-    //     "componentUI": "GeoPoint",
-    //     "codeOnDb": "SHAPE",
-    //     "seqNum": 21,
-    //     "required": 3,
-    //     "allowStatistic": 0,
-    //     "preventEdit": 0,
-    //     "id": "b0958bd0-0b4d-4921-b5af-5ca8ada6ed67"
-    //   }
-    // ];
-    // this.filterNotInputFields();
-    // this.extendedDataService.getListObjFieldsByCode(this.extendedCode).subscribe(rs => {
-    //   let result = rs as ApiReturnModel;
-    //   if (result.code == 0) {
-    //     this.currentObjFields = result.data;
-    //     for (let field of this.currentObjFields) {
-    //       if (!field.apiURL) continue;
-
-    //       this.loadEntData(field.apiURL);
-    //     }
-
-    //     if (this.isCreatePage) {
-    //       this.showingData = new AgriIndFacilityModel;
-    //       this.filterNotInputFields();
-    //     }
-    //     else {
-    //       this.loadData(this.extendedCode, this.dataId);
-    //     }
-    //   } else {
-    //     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-    //   }
-    // }, error => {
-    //   this.toast.error(error.message);
-    // })
   }
 
   loadData(layerCode: string, id: string) {
@@ -744,6 +123,8 @@ export class CreateComponent implements OnInit {
 
   onFormChange($event) {
     this._returnData = $event;
+    console.log(this._returnData);
+
   }
 
   onClickGeoPoint() {
@@ -840,21 +221,37 @@ export class CreateComponent implements OnInit {
   //#endregion
 
   handleControlDragStart(event) {
-    console.log('handleDragStart', event.target);
-    event.target.classList.add('dragging');
+    this.draggingElementControl = event.target.cloneNode(true);
   }
 
   handleControlDragEnd(event) {
-    console.log('handleDragEnd', event.target);
-    event.target.classList.remove('dragging');
+    const container = document.querySelector('.container:not(.controls)');
+    if (!container?.children?.length) return;
+
+    const autoFormComponent = container.children.item(0);
+
+    this.elementIndex = Array.prototype.findIndex.call(autoFormComponent.children, component => component === this.draggingElementControl);
+
+    autoFormComponent.removeChild(this.draggingElementControl);
+
+    this.draggingElementControl = undefined;
   }
 
   handleContainerDragOver(event) {
-    // console.log('handleDragOver', event.target);
     event.preventDefault();
-    const draggable = document.querySelector('.dragging');
-    this._cloneDraggable = this._cloneDraggable ? this._cloneDraggable : draggable.cloneNode(true);
-    this._cloneDraggable.classList.remove('dragging');
+
+    const container = document.querySelector('.container:not(.controls)');
+    if (!container?.children?.length) return;
+
+    const autoFormComponent = container.children.item(0);
+    const afterElement = this.getDragAfterElement(container, event.clientY);
+    if (!this.draggingElementControl) return;
+
+    if (!afterElement) {
+      autoFormComponent.appendChild(this.draggingElementControl);
+    } else {
+      autoFormComponent.insertBefore(this.draggingElementControl, afterElement);
+    }
   }
 
   handleContainerDragEnd(event) {
@@ -863,7 +260,6 @@ export class CreateComponent implements OnInit {
   }
 
   handleFormDragOver(event) {
-    // console.log('handleDragOver', event.target);
     event.preventDefault();
     const container = document.querySelector('.container:not(.controls)');
     if (!container?.children?.length) return;
@@ -882,8 +278,7 @@ export class CreateComponent implements OnInit {
 
   handleFormDrop(event) {
     if (this.dataTypes) {
-      this._actionModal.modalInfor = this.dataTypes;
-      this._actionModal.dataType = this.dataTypes.code;
+      this.selectedDataType = { ...this.dataTypes };
       this._actionModal.open(null, null, "create");
 
       this.dataTypes = undefined;
@@ -892,14 +287,6 @@ export class CreateComponent implements OnInit {
 
   handleActionClick(event) {
     console.log('handleActionClick', event.target);
-  }
-
-  handleIncreaseClick(event) {
-    console.log('handleIncreaseClick', event.target);
-  }
-
-  handleDecreaseClick(event) {
-    console.log('handleDecreaseClick', event.target);
   }
 
   getDragAfterElement(container, y) {
@@ -921,41 +308,59 @@ export class CreateComponent implements OnInit {
     this.dataTypes = event;
   }
 
-  onActionSuccess(event) {
-    // {
-    //   "code": "Id",
-    //   "name": "Id cơ sở Công nghiệp nông thôn",
-    //   "nameEn": "Id",
-    //   "dataType": "string",
-    //   "allowShare": 1,
-    //   "objClassCode": "AgrialIndustrialFacility",
-    //   "codeOnDb": "Id",
-    //   "seqNum": 1,
-    //   "required": 2,
-    //   "allowStatistic": 0,
-    //   "preventEdit": 0,
-    //   "validateRegex": "UUID",
-    //   "id": "91b0551b-de2b-49e1-8320-677194f27023"
-    // }
+  onCustomField(event) {
+    if (event) {
+      const editField = this.currentObjFields.find(element => element.code === event);
+      const data: ProcStepEFormDetailModel = (editField as ReportFormFieldsModel).inputField;
+      this.selectedDataType = { name: editField.name, code: editField.dataType };
+      this._actionModal.open(data, null, "update", event);
+    }
+  }
 
-    console.log(event, this.currentObjFields, this._returnData);
-    const field: LayerFieldsModel = new LayerFieldsModel;
-    field.id = this.generateGUID();
+  onActionSuccess(event) {
+    const isExist = this.currentObjFields.some(element => element.name === event.inputNameOnFile);
+    if (isExist) {
+      this.toast.error("Tên trường dữ liệu đã tồn tại");
+      return;    
+    }
+
+    const field: ReportFormFieldsModel = new ReportFormFieldsModel;
     // field.code = event.inputCode;
-    field.code = event.inputNameOnFile.toUpperCase();
+    field.code = event.idField || this.generateGUID();
     field.name = event.inputNameOnFile;
     field.dataType = event.inputDataType;
-    field.seqNum = event.inputSeqNum;
-    field.required = event.inputRequired;
+    field.seqNum = Number(this.elementIndex);
+    field.required = Number(event.inputRequired);
     field.validateRegex = event.inputValidateRegex;
     field.componentUI = event.inputComponentUI;
-    field.maxSize = event.inputMaxSize;
+    field.maxSize = Number(event.inputMaxSize);
     field.maxValue = event.inputMaxValue;
-    field.minSize = event.inputMinSize;
+    field.minSize = Number(event.inputMinSize);
     field.minValue = event.inputMinValue;
+    field.apiURL = event.apiURL;
+    field.inputField = event;
     if (field.apiURL) this.loadEntData(field.apiURL);
 
-    this.currentObjFields.push(field);
+    if (event.idField) {
+      const index = this.currentObjFields.findIndex(element => element.code === event.idField);
+      this.currentObjFields[index] = field;
+    } else {
+      this.currentObjFields.push(field);
+      for (let index = 0; index < this.currentObjFields.length; index++) {
+        const element = this.currentObjFields[index];
+        if (element.seqNum >= field.seqNum) element.seqNum++;
+      }
+    }
+    this.filterNotInputFields();
+  }
+
+  onDeleteField(data) {    
+    this._confirmModal.open(data);
+  }
+
+  onSubmitDelete(data) {
+    this.currentObjFields = this.currentObjFields.filter(element => element.code !== data);
+    this._confirmModal.close();
     this.filterNotInputFields();
   }
 

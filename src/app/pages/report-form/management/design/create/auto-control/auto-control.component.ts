@@ -8,6 +8,8 @@ import { RegexType } from '@app/shared/enums/auto-form-regex.enum';
 })
 export class AutoControlComponent implements OnInit {
   @Output() onSelectControl = new EventEmitter<object>();
+  @Output() onDragStart = new EventEmitter<object>();
+  @Output() onDragEnd = new EventEmitter<object>();
   data: any = [];
 
   constructor() {}
@@ -23,7 +25,7 @@ export class AutoControlComponent implements OnInit {
         classIcon: 'mdi mdi-pencil'
       }, {
         name: 'global_datatype_textarea',
-        code: 'text',
+        code: 'string',
         componentUi: 'TextArea',
         validateRegex: RegexType.TEXT,
         draggable: true,
@@ -37,42 +39,42 @@ export class AutoControlComponent implements OnInit {
         classIcon: 'mdi mdi-pencil'
       }, {
         name: 'global_datatype_decimal',
-        code: 'decimal',
+        code: 'double',
         componentUi: 'InputText',
         validateRegex: RegexType.NUM_DEC,
         draggable: true,
         classIcon: 'mdi mdi-pencil'
       }, {
         name: 'global_datatype_code',
-        code: 'code',
+        code: 'string',
         componentUi: 'InputText',
         validateRegex: RegexType.CODE,
         draggable: true,
         classIcon: 'mdi mdi-pencil'
       }, {
         name: 'global_datatype_mail',
-        code: 'mail',
+        code: 'string',
         componentUi: 'InputText',
         validateRegex: RegexType.MAIL,
         draggable: true,
         classIcon: 'mdi mdi-pencil'
       }, {
         name: 'global_datatype_phone',
-        code: 'phone',
+        code: 'string',
         componentUi: 'InputText',
         validateRegex: RegexType.PHONE,
         draggable: true,
         classIcon: 'mdi mdi-pencil'
       }, {
         name: 'global_datatype_date',
-        code: 'date',
+        code: 'Date',
         componentUi: 'Calendar(Date)',
         validateRegex: RegexType.DATE,
         draggable: true,
         classIcon: 'mdi mdi-pencil'
       }, {
         name: 'global_datatype_time',
-        code: 'time',
+        code: 'DateTime',
         componentUi: 'Calendar(Time)',
         validateRegex: RegexType.NONE,
         draggable: true,
@@ -97,10 +99,12 @@ export class AutoControlComponent implements OnInit {
 
   handleControlDragStart(event, data) {
     event.target.classList.add('dragging');
+    this.onDragStart.emit(event);
     this.onSelectControl.emit(data);
   }
 
   handleControlDragEnd(event, data) {
+    this.onDragEnd.emit(event);
     event.target.classList.remove('dragging');
   }
 }

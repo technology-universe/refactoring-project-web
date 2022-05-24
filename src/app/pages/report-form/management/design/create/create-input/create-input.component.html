@@ -1,10 +1,12 @@
 <ng-template #actionEFormInputModal let-modal>
   <div class="modal-header bg-white">
     <h5 class="modal-title" *ngIf="isCreateModal">
-      {{ "report_form_design_create_title" | translate }} {{ modalInfor.value }}
+      {{ "report_form-create_title" | translate }}
+      {{ selectedDataType?.name | translate }}
     </h5>
     <h5 class="modal-title" *ngIf="!isCreateModal">
-      {{ "report_form_design_update_title" | translate }} {{ modalInfor.value }}
+      {{ "report_form-update_title" | translate }}
+      {{ selectedDataType?.name | translate }}
     </h5>
     <button
       type="button"
@@ -157,7 +159,7 @@
         </div>
       </div>
 
-      <!-- Begin: Combobox Control -->
+      <!-- Begin: Combobox Data Source -->
       <div
         class="row mb-1 pt-0 pb-0"
         *ngIf="
@@ -186,8 +188,9 @@
           </select>
         </div>
       </div>
-      <!-- End: Combobox Control -->
+      <!-- End: Combobox Data Source -->
 
+      <!-- Begin: Required -->
       <div class="row mb-1 pt-0 pb-0">
         <label for="require" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
           >{{ "data_sharing-required" | translate }}:</label
@@ -206,6 +209,8 @@
           </select>
         </div>
       </div>
+      <!-- End: Required -->
+
       <div class="row mb-1 pt-0 pb-0">
         <label for="note" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
           >{{ renderTableNameByCode("InputNote") }}:</label
