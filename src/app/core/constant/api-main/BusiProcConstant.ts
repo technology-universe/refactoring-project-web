@@ -103,6 +103,4 @@ export const BusiProcConstant = {
     LIST_PAGING_DOC_EFORM_DATA: 'PBProcStepEFormDetail/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_DOC_EFORM_DATA: 'PBProcStepEFormDetail/{id}',
 
-    // ESRReportTemplate
-    LIST_PAGING_ESRReportTemplate : 'ESRReportTemplate/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}'
     }

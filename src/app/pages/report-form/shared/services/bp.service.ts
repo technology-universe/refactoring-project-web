@@ -66,15 +66,6 @@ export class BPService {
     return this.http.get(url);
   }
 
-
-  listPagingESRReportTemplate(page: number, sort: string, sortBy:string, searchKey: string, urlExtend: string = ""){
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PAGING_ESRReportTemplate)
-                                .replace("{page}", "" + page)
-                                .replace("{sort}", sort)
-                                .replace("{sortBy}", sortBy)
-                                .replace("{searchKey}", searchKey).concat(urlExtend);
-    return this.http.get(url);
-  }
   // listPagingAdmstrDocs(admstrDocId: string, page: number, sort: string, sortBy:string, searchKey: string){
   //   const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PAGING_DOCUMENT)
   //                               .replace("{page}", "" + page)
