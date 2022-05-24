@@ -19,22 +19,6 @@ import { FieldsModelColumn, LayerFieldsModel } from '@app/shared/models/layerlis
 })
 export class PublicationComponent implements OnInit {
   currentMenuRoute: string = window.location.pathname;
-  // listProcesses: AdmstrProcedModel[] = [];
-  // totalProcesses: number = 0;
-  // selectedAdmstrProcedSectorId: string = "";
-  // scrollbarConfig: PerfectScrollbarConfigInterface =  { suppressScrollX: false };
-  // isShowLoading: boolean = false;
-  // //pagination
-  // page: number;
-  // pageSize: number = 10;
-  // //search
-  // searchKey: string = "";
-  // //sort
-  // sort: string = "asc";
-  // sortBy: string = "code";
-
-  // @ViewChild(UpdateComponent) _updateModal: UpdateComponent;
-
   listProcesses: EnterpriseReportTemplateModel[] = [];
   totalProcesses: number = 0;
 
@@ -75,7 +59,6 @@ export class PublicationComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    console.log(this.currentMenuRoute);
     this.getObjFields(this.objClassCode, this.objClassSubCode);
     this.loadData(this.page, this.sort, this.sortBy, this.searchKey)
   }
