@@ -16,8 +16,9 @@ export class ReportTableComponent implements OnInit {
   @Output() onLoad = new EventEmitter<object>();
   @Output() onEdit = new EventEmitter<object>();
   @Output() onShow = new EventEmitter<object>();
+  @Output() onPublic = new EventEmitter<object>();
 
-  constructor() {}
+  constructor() { }
 
   ngOnInit(): void {
     this.tableData = this.dataSource;
@@ -44,6 +45,12 @@ export class ReportTableComponent implements OnInit {
   showToggle() {
     this.onShow.emit({
       name: "showToggle",
+    });
+  }
+
+  publicForm() {
+    this.onPublic.emit({
+      name: "publicForm",
     });
   }
 }

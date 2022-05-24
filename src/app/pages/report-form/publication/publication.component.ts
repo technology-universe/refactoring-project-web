@@ -18,6 +18,7 @@ import { FieldsModelColumn, LayerFieldsModel } from '@app/shared/models/layerlis
   styleUrls: ['./publication.component.scss']
 })
 export class PublicationComponent implements OnInit {
+  currentMenuRoute: string = window.location.pathname;
   // listProcesses: AdmstrProcedModel[] = [];
   // totalProcesses: number = 0;
   // selectedAdmstrProcedSectorId: string = "";
@@ -74,8 +75,18 @@ export class PublicationComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    console.log(this.currentMenuRoute);
     this.getObjFields(this.objClassCode, this.objClassSubCode);
     this.loadData(this.page, this.sort, this.sortBy, this.searchKey)
+  }
+
+  publicForm($event)
+  {
+    console.log("publicForm");
+    this.routerService.navigate(["report-form/publication/public-report-form"], {
+      queryParams: {},
+    });
+
   }
 
 
