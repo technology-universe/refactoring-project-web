@@ -2,12 +2,13 @@
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-folder-table mdi-18px"></i></span>
-            {{"sidebar-menu-major_handling_process_management" | translate}}
+            {{"sidebar-menu-enterprise_report"| translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-major_handling' | translate}}</a></li>
-                <li class="breadcrumb-item active">{{'sidebar-menu-major_handling_process_management' | translate}}</li>
+
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-enterprise_report' | translate}}</a></li>
+                <li class="breadcrumb-item active">{{'sidebar-menu-major_simple_report_management' | translate}}</li>
             </ol>
         </nav>
     </div>
@@ -22,8 +23,8 @@
                                     <label class="title-label">{{'enterprise-simple-report-management-status' | translate}}</label>
                                 </div>
                                 <div class="col-9 pt-0 pb-0 pl-2">
-                                    <selectbox-w-search #managementReportStatusTypeId [data]="statusReportData" 
-                                        [searchId]="'selectboxReportDataId'" 
+                                    <selectbox-w-search #managementReportStatusTypeId [data]="statusReportData"
+                                        [searchId]="'selectboxReportDataId'"
                                         (onSelect)="onChangeStatusSelectbox($event)"></selectbox-w-search>
                                 </div>
                             </div>
@@ -47,32 +48,35 @@
                     <div class="table-responsive">
                         <perfect-scrollbar [config]="scrollbarConfig">
 
-                            <app-report-table 
+                            <app-report-table
                                 [menuRoute]="currentMenuRoute"
-                                [dataField]="dataField" 
-                                [dataSource]="listProcesses" 
-                                (onDesign)="designFormReport($event)" 
+                                [dataField]="dataField"
+                                [dataSource]="listProcesses"
+                                (onDesign)="designFormReport($event)"
                                 (onLoad)="loadFormReport($event)"
                                 (onEdit)="editForm($event)"
+                                (onDelete)="deleteForm($event)"
+                                (onView)="viewForm($event)"
                                 (onShow)="showOrHide($event)">
                             </app-report-table>
 
                         </perfect-scrollbar>
                         <div class="mt-2" *ngIf="totalProcesses == 0">
                             <i class="not-found-content">{{'global_not-found' | translate}}</i>
-                        </div>  
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
         <div class="card-footer">
             <div class="mt-2" *ngIf="totalProcesses > 0">
-                <ngb-pagination 
+                <ngb-pagination
                     [(page)]="page" (pageChange)="changePage($event)"
                     [pageSize]="pageSize" [collectionSize]="totalProcesses" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
                     aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
-                </ngb-pagination> 
-            </div>  
+                </ngb-pagination>
+            </div>
         </div>
     </div>
 </div>
+<confirm-modal  (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

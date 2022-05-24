@@ -14,12 +14,14 @@ import { FormReportLoadComponent } from './form-report-load/form-report-load.com
 import { CreateComponent } from './create/create.component';
 import { AutoFormModule } from "@app/reused/auto-form/auto-form.module";
 
+
 @NgModule({
   declarations: [
     ManagementComponent,
     FormReportDesignComponent,
     FormReportLoadComponent,
     CreateComponent,
+
   ],
   imports: [
     CommonModule,

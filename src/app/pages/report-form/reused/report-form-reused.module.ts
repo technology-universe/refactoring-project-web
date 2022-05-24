@@ -3,10 +3,11 @@ import { CommonModule } from '@angular/common';
 import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
 import { ReportTableComponent } from './report-table/report-table.component';
+import { DetailReportComponent } from './detail-report/detail-report.component';
 
 @NgModule({
-  declarations: [ 
-    ReportTableComponent
+  declarations: [
+    ReportTableComponent, DetailReportComponent
   ],
   imports: [
     CommonModule,
@@ -14,7 +15,8 @@ import { ReportTableComponent } from './report-table/report-table.component';
     ReusedModule,
   ],
   exports: [
-    ReportTableComponent
+    ReportTableComponent,
+    DetailReportComponent
   ]
 })
 export class ReportFormReusedModule { }

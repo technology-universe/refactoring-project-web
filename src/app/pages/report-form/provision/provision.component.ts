@@ -11,6 +11,7 @@ import { BasicService } from '@core/services/basic/basic.service';
 import { UpdateComponent } from './update/update.component';
 import { FieldsModelColumn, LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
+import { ReportManagementService } from '../shared/services/report-management.service';
 
 @Component({
   selector: 'app-provision',
@@ -48,6 +49,7 @@ export class ProvisionComponent implements OnInit {
 
   constructor(public authService: AuthService,private bpService: BPService, public toast: ToastrService, public translate: TranslateService,
     private layerListService: LayerListService,
+    private reportManagementService: ReportManagementService,
     private routerService: Router, public activatedRoute: ActivatedRoute, public basicService: BasicService) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
@@ -115,7 +117,7 @@ export class ProvisionComponent implements OnInit {
   loadData(page: number, sort: string, sortBy:string, searchKey: string){
     let urlParams = `&statusCodes=,${this.statusShow}`;
     this.isShowLoading = true;
-    this.bpService.listPagingESRReportTemplate(page, sort, sortBy, searchKey, urlParams).subscribe(rs => {
+    this.reportManagementService.listPagingESRReportTemplate(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, urlParams).subscribe(rs => {
       this.isShowLoading = false;
       let result = rs as ApiReturnModel;
       if (result.code == 0) {

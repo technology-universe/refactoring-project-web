@@ -43,4 +43,10 @@ export class ReportManagementService {
         .replace('{id}', id);
     return this.http.get(url);
   }
+
+  deleteReportTemplateById(id) {
+    const url = this.mainApiUrl.concat(`${ConstantReport.ESR_CRUD_REPORT_TEMPLATE}`)
+        .replace('{id}', id);
+    return this.http.delete(url);
+  }
 }

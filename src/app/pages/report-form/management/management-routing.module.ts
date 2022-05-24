@@ -5,6 +5,7 @@ import { AdminGuard } from '@app/core/guard/admin.guard';
 import { FormReportDesignComponent } from './form-report-design/form-report-design.component';
 import { FormReportLoadComponent } from './form-report-load/form-report-load.component';
 import { CreateComponent } from './create/create.component';
+import { DetailReportComponent } from '../reused/detail-report/detail-report.component';
 
 const routes: Routes = [
   { path: '', canActivate: [AdminGuard], component: ManagementComponent },
@@ -12,6 +13,8 @@ const routes: Routes = [
   { path: 'form-report-load/:id', canActivate:[AdminGuard], component: FormReportLoadComponent },
   { path: 'create', canActivate:[AdminGuard], component: CreateComponent },
   { path: 'update/:id', canActivate:[AdminGuard], component: CreateComponent },
+  { path: 'detail/:id', canActivate:[AdminGuard], component: DetailReportComponent },
+
 ];
 
 @NgModule({
