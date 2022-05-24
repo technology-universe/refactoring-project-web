@@ -21,10 +21,10 @@ export const LayerConstant = {
 
     FIELDS_GET_DROPDOWN: '{code}/{parent_id}',
 
-    LAYER_GET_ALL_FIELDS: 'objField', 
-    LAYER_GET_FIELDS: 'objField?objClassCode={layer_code}&objClassSubCode={layer_subCode}&sortOrder=asc&sortBy=seqNum', 
-    LAYER_GET_FIELDS_WITH_SEARCH: 'objField?objClassCode={layer_code}&objClassSubCode={layer_subCode}&searchKey={searchKey}&sortOrder=asc&sortBy=seqNum', 
-    LAYER_GET_FIELDS_DETAILS: 'objField/{field_id}', 
+    LAYER_GET_ALL_FIELDS: 'objField',
+    LAYER_GET_FIELDS: 'objField?objClassCode={layer_code}&objClassSubCode={layer_subCode}&sortOrder=asc&sortBy=seqNum',
+    LAYER_GET_FIELDS_WITH_SEARCH: 'objField?objClassCode={layer_code}&objClassSubCode={layer_subCode}&searchKey={searchKey}&sortOrder=asc&sortBy=seqNum',
+    LAYER_GET_FIELDS_DETAILS: 'objField/{field_id}',
     LAYER_UPDATE_FIELDS: 'objField/{field_id}',
 
     LAYER_LIST_GET_ALL: 'objClass?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder=asc&sortBy=layerGroup',
@@ -34,7 +34,7 @@ export const LayerConstant = {
     LAYER_LIST_UPDATE: 'objClass/{layer_id}',
     LAYER_LIST_EXPORT_EXCEL: 'objClass/exportExcel',
     LAYER_LIST_BY_GROUP: 'objClass/layerGroup?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder=asc&sortBy=Code',
-    
+
     GROUP_LAYER_CRUD: 'ObjType/LayerGroup/{id}',
     GROUP_LAYER_ADD_LAYER: 'objClass/layerGroup/{id}',
 
@@ -60,4 +60,5 @@ export const LayerConstant = {
     OBJ_TYPE_GET_LIST_BY_OBJ_CLASSS: "ObjType/byObjClass/{objClass}?searchKey={searchKey}",
     GET_LIST_SAMPLE_CERTIFICATE:"ManageCertSample",
     IMPORT_CERT_SAMPLE: "ManageCertSample/import",
+    
 }

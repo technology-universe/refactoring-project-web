@@ -35,19 +35,19 @@ export class BPService {
     return this.http.post(url, data);
   }
 
-  readAdmstrProcedSector(id: string){ 
+  readAdmstrProcedSector(id: string){
     const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_ADMSTR_PROCED_SECTOR).replace("{id}", id);
     return this.http.get(url);
   }
 
-  updateAdmstrProcedSector(id: string, data: any){ 
+  updateAdmstrProcedSector(id: string, data: any){
     const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_ADMSTR_PROCED_SECTOR).replace("{id}", id);
     return this.http.put(url, data);
   }
   //#endregion
 
   //#region Thủ tục hành chính
-  listAdmstrProceds(searchKey: string){    
+  listAdmstrProceds(searchKey: string){
     const url = this.mainApiUrl.concat(BusiProcConstant.LIST_ADMSTR_PROCED).replace("{searchKey}", searchKey);
     return this.http.get(url);
   }
@@ -63,6 +63,16 @@ export class BPService {
                                 .replace("{sort}", sort)
                                 .replace("{sortBy}", sortBy)
                                 .replace("{searchKey}", searchKey);
+    return this.http.get(url);
+  }
+
+
+  listPagingESRReportTemplate(page: number, sort: string, sortBy:string, searchKey: string, urlExtend: string = ""){
+    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PAGING_ESRReportTemplate)
+                                .replace("{page}", "" + page)
+                                .replace("{sort}", sort)
+                                .replace("{sortBy}", sortBy)
+                                .replace("{searchKey}", searchKey).concat(urlExtend);
     return this.http.get(url);
   }
   // listPagingAdmstrDocs(admstrDocId: string, page: number, sort: string, sortBy:string, searchKey: string){
@@ -96,14 +106,14 @@ export class BPService {
 
     if (admstrProcedSectorId) url = url.replace("{admstrProcedSectorId}", admstrProcedSectorId)
     else url = url.replace("&admstrProcedSectorId={admstrProcedSectorId}", "");
-    
+
     if (admstrProcedId) url = url.replace("{admstrProcedId}", admstrProcedId)
     else url = url.replace("&admstrProcedId={admstrProcedId}", "");
-    
+
     return this.http.get(url);
   }
 
-  listPagingProcs(page: number, sort: string, sortBy:string, searchKey: string){ 
+  listPagingProcs(page: number, sort: string, sortBy:string, searchKey: string){
     const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PAGING_PROC)
                                 .replace("{page}", "" + page)
                                 .replace("{sort}", sort)
@@ -152,7 +162,7 @@ export class BPService {
                                 .replace("{searchKey}", searchKey);
     if (admstrProcedId) url = url.replace("{admstrProcedId}", admstrProcedId);
     else url = url.replace("&admstrProcedId={admstrProcedId}", "");
-    
+
     return this.http.get(url);
   }
 
@@ -215,7 +225,7 @@ export class BPService {
     return this.http.put(url, data);
   }
 
-  deleteBaseStep(id: string){  
+  deleteBaseStep(id: string){
     const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_BASE_STEP).replace("{id}", id);
     return this.http.delete(url);
   }
@@ -229,7 +239,7 @@ export class BPService {
       .replace("{searchKey}", searchKey)
       .replace("{admstrProcedSectorId}", procedSectorId)
       .replace("{parentId}", parentId)
-    
+
     return this.http.get(url);
   }
 

@@ -249,7 +249,11 @@
     "sidebar-menu-data_management_extended": "Quản lý dữ liệu mở rộng",
     "sidebar-menu-data_management_extended-inspection": "Thanh tra - kiểm tra",
     "sidebar-menu-major_handling": "Xử lý nghiệp vụ",
+
+    "sidebar-menu-enterprise_report": "Mẫu báo cáo doanh nghiệp",
     "sidebar-menu-major_handling_process_management": "Quản lý quy trình",
+    "sidebar-menu-major_simple_report_management": "Quản lý mẫu báo cáo",
+
     "sidebar-menu-major_handling_certificate": " Quản lý dữ liệu cấp phép",
     "sidebar-menu-major_handling_e-form": "E-Form",
     "sidebar-menu-major_handling_document_management": "Quản lý hồ sơ",
@@ -617,6 +621,17 @@
     "process-management-detail_criteria-appraisal-doc": "Tiêu chí thẩm định hồ sơ, giấy tờ",
     "process-management-detail_criteria-appraisal-actual": "Tiêu chí thẩm định thực tế",
     "process-management-detail_criteria_title": "Chi tiết tiêu chí thẩm định",
+
+
+    "enterprise-simple-report-management-code": "Mã",
+    "enterprise-simple-report-management-name": "Tên báo cáo",
+    "enterprise-simple-report-management-description": "Mô tả",
+    "enterprise-simple-report-management-dueDate": "Ngày hết hạn báo cáo",
+    "enterprise-simple-report-management-status": "Trạng thái",
+    "enterprise-simple-report-management-status-placeholder":"Trạng thái mẫu báo cáo",
+    "enterprise-simple-report-management-design-report": "Thiết kế mẫu báo cáo",
+    "enterprise-simple-report-form-designed": "Hiển thị mẫu thiết kế",
+
 
     "busi-proc-criteria-mng_title": "Quản lý tiêu chí thẩm định",
     "busi-proc-criteria-config_title": "Cấu hình tiêu chí thẩm định",

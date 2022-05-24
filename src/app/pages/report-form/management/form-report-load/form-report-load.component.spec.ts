@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CriteriaDetailComponent } from './criteria-detail.component';
+import { FormReportLoadComponent } from './form-report-load.component';
 
-describe('CriteriaDetailComponent', () => {
-  let component: CriteriaDetailComponent;
-  let fixture: ComponentFixture<CriteriaDetailComponent>;
+describe('FormReportLoadComponent', () => {
+  let component: FormReportLoadComponent;
+  let fixture: ComponentFixture<FormReportLoadComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ CriteriaDetailComponent ]
+      declarations: [ FormReportLoadComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(CriteriaDetailComponent);
+    fixture = TestBed.createComponent(FormReportLoadComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
