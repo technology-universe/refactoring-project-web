@@ -50,7 +50,7 @@ export class PublicationComponent implements OnInit {
     sort: string = "asc";
     sortBy: string = "code";
 
-    layerFields: LayerFieldsModel[];
+    layerFields: any[] = [];
 
     typeCode: string = "ESRReportTemplateStatus";
     objClassCode: string = "ESRReportTemplate";
@@ -64,9 +64,9 @@ export class PublicationComponent implements OnInit {
 
     constructor(public authService: AuthService, public toast: ToastrService, public translate: TranslateService,
         private layerListService: LayerListService,
-        private routerService: Router, 
+        private routerService: Router,
         public reportManagementService: ReportManagementService,
-        public activatedRoute: ActivatedRoute, 
+        public activatedRoute: ActivatedRoute,
         public basicService: BasicService) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
@@ -96,7 +96,7 @@ export class PublicationComponent implements OnInit {
             (rs) => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.layerFields = result.data as FieldsModelColumn[];
+                    this.layerFields = result.data ;
                     this.layerFields.forEach((element) => {
                         let convertExtra = JSON.parse(element.extra);
                         if (convertExtra.isColumn > 0) {
@@ -109,6 +109,14 @@ export class PublicationComponent implements OnInit {
                             this.dataField.push(objTmp);
                         }
                     });
+
+                    this.dataField.push({
+                      code: "ActionButton",
+                      name: "Thao tác",
+                      className: "",
+                      dataType: "Button",
+                  });
+
                 } else {
                     if (!this.authService.checkInvalidResponse(result))
                         this.toast.error(result.message);

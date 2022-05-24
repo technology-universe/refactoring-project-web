@@ -52,6 +52,20 @@
                                                 <span class="mdi mdi-delete text-danger"></span>
                                             </button>
                                         </ng-container>
+                                        <ng-container *ngSwitchCase="'/report-form/publication'">
+                                          <button class="btn btn-action" title="{{'global_show_hide' | translate}}"
+                                              (click)="viewForm(proc)">
+                                              <span class="mdi mdi-eye text-success"></span>
+                                          </button>
+                                          <button class="btn btn-action" title="{{'global_edit' | translate}}"
+                                              (click)="editForm(proc)">
+                                              <span class="mdi mdi-pencil text-primary"></span>
+                                          </button>
+                                          <button class="btn btn-action" title="{{'global_delete' | translate}}"
+                                              (click)="deleteForm(proc)">
+                                              <span class="mdi mdi-delete text-danger"></span>
+                                          </button>
+                                      </ng-container>
                                         <ng-container *ngSwitchDefault>
 
                                         </ng-container>
