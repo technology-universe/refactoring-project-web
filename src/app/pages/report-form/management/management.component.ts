@@ -54,7 +54,7 @@ export class ManagementComponent implements OnInit {
     objClassCode: string = "ESRReportTemplate";
     objClassSubCode: string = "";
 
-    objectData: any[] = [];
+    dataField: any[] = [];
     statusReportData: any[] = [];
     statusReportCode:string = "";
 
@@ -120,7 +120,7 @@ export class ManagementComponent implements OnInit {
                                 className: convertExtra?.name ? convertExtra.name : "",
                                 dataType: element.dataType,
                             };
-                            this.objectData.push(objTmp);
+                            this.dataField.push(objTmp);
                         }
                     });
                 } else {
@@ -203,39 +203,52 @@ export class ManagementComponent implements OnInit {
         this.loadData(this.statusReportCode);
     }
 
-    // detail(proc: AdmstrProcedModel) {
-    //     this.routerService.navigate(
-    //         ["major-handling/process-management/detail", proc.id],
-    //         { queryParams: {} }
-    //     );
-    // }
+    designFormReport($event) {
+        console.log("designFormReport", $event);
+        this.routerService.navigate(
+            ["report-form/management/form-report-design"],
+            { queryParams: {} }
+        );
+    }
+
+    loadFormReport($event) {
+        console.log("loadFormReport", $event);
+        this.routerService.navigate(
+            ["report-form/management/form-report-load"],
+            { queryParams: {} }
+        );
+    }
+
+    create() {
+        console.log("create")
+    }
 
     edit(proc: AdmstrProcedModel) {
         //open modal edit name
-        console.log("edit")
+        // console.log("edit")
     }
 
     submitUpdateProcess($event) {
-        let id = $event.id;
-        let data = {
-            name: $event.name,
-        } as UpdateProcessModel;
-        this.bpService.updateAdmstrProced(id, data).subscribe(
-            (rs) => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.loadData(this.statusReportCode);
-                    this.toast.success(
-                        this.translate.instant("process-management-edit_success")
-                    );
-                } else {
-                    if (!this.authService.checkInvalidResponse(result))
-                        this.toast.error(result.message);
-                }
-            },
-            (error) => {
-                this.toast.error(error.message);
-            }
-        );
+        // let id = $event.id;
+        // let data = {
+        //     name: $event.name,
+        // } as UpdateProcessModel;
+        // this.bpService.updateAdmstrProced(id, data).subscribe(
+        //     (rs) => {
+        //         let result = rs as ApiReturnModel;
+        //         if (result.code == 0) {
+        //             this.loadData(this.statusReportCode);
+        //             this.toast.success(
+        //                 this.translate.instant("process-management-edit_success")
+        //             );
+        //         } else {
+        //             if (!this.authService.checkInvalidResponse(result))
+        //                 this.toast.error(result.message);
+        //         }
+        //     },
+        //     (error) => {
+        //         this.toast.error(error.message);
+        //     }
+        // );
     }
 }

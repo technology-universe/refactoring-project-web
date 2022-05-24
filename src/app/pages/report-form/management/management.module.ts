@@ -9,10 +9,14 @@ import { NgxChartsModule } from "@swimlane/ngx-charts";
 import { ManagementComponent } from "./management.component";
 import { TreeTableModule } from "primeng/treetable";
 import { ReportFormReusedModule } from "../reused/report-form-reused.module";
+import { FormReportDesignComponent } from './form-report-design/form-report-design.component';
+import { FormReportLoadComponent } from './form-report-load/form-report-load.component';
 
 @NgModule({
   declarations: [
     ManagementComponent,
+    FormReportDesignComponent,
+    FormReportLoadComponent,
   ],
   imports: [
     CommonModule,
