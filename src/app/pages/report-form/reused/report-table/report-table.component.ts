@@ -9,7 +9,7 @@ import { EnterpriseReportTemplateModel } from "../../shared/models/bp.model";
 export class ReportTableComponent implements OnInit {
   tableData: EnterpriseReportTemplateModel[] = [];
 
-  @Input() dataField: [];
+  @Input() dataField: any[] = [];
   @Input() dataSource: EnterpriseReportTemplateModel[] = [];
   @Input() menuRoute: string = "";
   @Output() onDesign = new EventEmitter<object>();
@@ -23,27 +23,24 @@ export class ReportTableComponent implements OnInit {
     this.tableData = this.dataSource;
   }
 
-  designForm() {
-    this.onDesign.emit({
-      name: "designForm",
-    });
+  designForm($event) {
+    this.onDesign.emit($event);
   }
 
-  loadForm() {
-    this.onLoad.emit({
-      name: "loadForm",
-    });
+  loadForm($event) {
+    this.onLoad.emit($event);
   }
 
-  editForm() {
-    this.onEdit.emit({
-      name: "editForm",
-    });
+  editForm($event) {
+    this.onEdit.emit($event);
   }
 
-  showToggle() {
-    this.onShow.emit({
-      name: "showToggle",
-    });
+  showToggle($event) {
+    this.onShow.emit($event);
+  }
+
+  convertKey(item) {
+    let code = item.code[0].toLowerCase() + item.code.substring(1);
+    return code;
   }
 }

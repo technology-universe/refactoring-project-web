@@ -32,6 +32,7 @@ export class FileUploadModalComponent implements OnInit {
   title:string;
   subTitle:string;
   uploadElement: any;
+  inputValue: string = "";
 
   // imageTypes: string[] = ["image/jpeg", "image/jpg", "image/png", "image/gif"];
   // videoTypes: string[] = ["video/mp4", "video/webm"];
@@ -151,7 +152,11 @@ export class FileUploadModalComponent implements OnInit {
     this.filesUpload = this.filesUpload.filter((item => item.name !== fileName));
   }
 
-  onFileSelected($event) {
+  onFileSelected($event) {    
+    if (!this.multiple) {
+        this.refresh();
+        // this.resetAttrValueUpload();
+    }
     for (let item of $event.target.files) {
       let fileInfo = {
         downloadFileURI: null,
@@ -167,8 +172,7 @@ export class FileUploadModalComponent implements OnInit {
   }
 
   resetAttrValueUpload() {
-    let inputElement = document.getElementById("fileInputMulti") as HTMLInputElement;
-    inputElement.value = "";
+    this.inputValue = "";
   }
 
   // generate unique id
