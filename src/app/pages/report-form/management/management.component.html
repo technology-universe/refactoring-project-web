@@ -31,13 +31,6 @@
                     </div>
                 </div>
                 <div class="col-6 pt-0 pb-0">
-                    <!-- <div class="group-right-items row">
-                        <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
-                        <searchbox [id]='"processManagementSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
-
-                        <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i>
-                        {{"global_create" | translate}}</button>
-                    </div> -->
                     <div class="group-right-items row">
                         <form class="app-search mr-2">
                             <div class="position-relative">
@@ -53,8 +46,17 @@
                 <div class="col-12 pt-0 pb-0">
                     <div class="table-responsive">
                         <perfect-scrollbar [config]="scrollbarConfig">
-                            <app-report-table [dataField]="dataField" [dataSource]="listProcesses" 
-                                (onDesign)="designFormReport($event)" (onLoad)="loadFormReport($event)"></app-report-table>
+
+                            <app-report-table 
+                                [menuRoute]="currentMenuRoute"
+                                [dataField]="dataField" 
+                                [dataSource]="listProcesses" 
+                                (onDesign)="designFormReport($event)" 
+                                (onLoad)="loadFormReport($event)"
+                                (onEdit)="editForm($event)"
+                                (onShow)="showOrHide($event)">
+                            </app-report-table>
+
                         </perfect-scrollbar>
                         <div class="mt-2" *ngIf="totalProcesses == 0">
                             <i class="not-found-content">{{'global_not-found' | translate}}</i>

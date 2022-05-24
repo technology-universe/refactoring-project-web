@@ -11,13 +11,16 @@ export class ReportTableComponent implements OnInit {
 
   @Input() dataField: [];
   @Input() dataSource: EnterpriseReportTemplateModel[] = [];
+  @Input() menuRoute: string = "";
   @Output() onDesign = new EventEmitter<object>();
   @Output() onLoad = new EventEmitter<object>();
+  @Output() onEdit = new EventEmitter<object>();
+  @Output() onShow = new EventEmitter<object>();
 
   constructor() {}
 
   ngOnInit(): void {
-		this.tableData = this.dataSource
+    this.tableData = this.dataSource;
   }
 
   designForm() {
@@ -29,6 +32,18 @@ export class ReportTableComponent implements OnInit {
   loadForm() {
     this.onLoad.emit({
       name: "loadForm",
+    });
+  }
+
+  editForm() {
+    this.onEdit.emit({
+      name: "editForm",
+    });
+  }
+
+  showToggle() {
+    this.onShow.emit({
+      name: "showToggle",
     });
   }
 }

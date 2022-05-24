@@ -13,8 +13,7 @@
                 <ng-container *ngFor="let item of dataField">
                     <ng-container *ngIf="item.dataType ==='BaseStatus'">
                         <td class="text-center" *ngIf="proc[item.code.toLowerCase()].code" class="text-center">
-                            <label class="badge badge-pill badge-bg-danger"
-                            [ngClass]="{'badge-bg-secondary': proc[item.code.toLowerCase()].code == '0',
+                            <label class="badge badge-pill badge-bg-danger" [ngClass]="{'badge-bg-secondary': proc[item.code.toLowerCase()].code == '0',
                                         'badge-bg-success': proc[item.code.toLowerCase()].code == '1',
                                         'badge-bg-warning': proc[item.code.toLowerCase()].code == '2',
                                         'badge-bg-danger': proc[item.code.toLowerCase()].code == '3'}">
@@ -29,24 +28,30 @@
                     </ng-container>
                 </ng-container>
                 <td class="text-center">
-                  <button class="btn btn-action" title="{{'enterprise-simple-report-management-design-report' | translate}}"
-                    (click)="designForm()">
-                      <span class="mdi mdi-grease-pencil text-success"></span>
-                    </button>
-                <button class="btn btn-action" title="{{'enterprise-simple-report-form-designed' | translate}}"
-                    (click)="loadForm()"><span class="mdi mdi-note-plus text-info"></span>
-                </button>
-
-                  <button class="btn btn-action"
-                      title="{{'field-survey-survey-plan-surveyors_placeholder' | translate}}"><span
-                          class="mdi mdi-account-check text-warning"></span></button>
-                  <button class="btn btn-action" title="{{'global_detail' | translate}}"><span
-                          class="mdi mdi-eye text-success"></span></button>
-                  <button class="btn btn-action" title="{{'global_edit' | translate}}"><span
-                          class="mdi mdi-pencil text-primary"></span></button>
-              </td>
+                    <ng-container *ngIf="menuRoute === '/report-form/management'">
+                        <button class="btn btn-action"
+                            title="{{'enterprise-simple-report-management-design-report' | translate}}"
+                            (click)="designForm()">
+                            <span class="mdi mdi-note-plus-outline text-danger"></span>
+                        </button>
+                        <button class="btn btn-action" 
+                            title="{{'enterprise-simple-report-form-designed' | translate}}"
+                            (click)="loadForm()">
+                            <span class="mdi mdi-note-plus text-info"></span>
+                        </button>
+                        <button class="btn btn-action" 
+                            title="{{'global_show_hide' | translate}}"
+                            (click)="showToggle()">
+                            <span class="mdi mdi-eye text-success"></span>
+                        </button>
+                        <button class="btn btn-action" 
+                            title="{{'global_edit' | translate}}"
+                            (click)="editForm()">
+                            <span class="mdi mdi-pencil text-primary"></span>
+                        </button>
+                    </ng-container>
+                </td>
             </tr>
         </tbody>
     </table>
 </div>
-
