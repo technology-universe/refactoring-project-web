@@ -11,9 +11,16 @@
             <p class="sub-title mt-3">{{ subTitle | translate}}</p>
         </div> -->
         <div class="mb-2 custom-file">
-            <input type="file" class="form-control mb-2 custom-file-input" id="fileInputMulti"
+            <ng-container *ngIf="multiple === true">
+                <input type="file" class="form-control mb-2 custom-file-input" id="fileInputMulti"
                 [attr.accept] = "acceptFilesInput"
                 multiple (change)="onFileSelected($event)">
+            </ng-container>
+            <ng-container *ngIf="multiple === false">
+                <input type="file" class="form-control mb-2 custom-file-input" id="fileInputMulti"
+                [attr.accept] = "acceptFilesInput"
+                (change)="onFileSelected($event)">
+            </ng-container>
             <label class="custom-file-label" for="fileInputMulti">
                 {{fileUploaded.length}} {{"global_selected-file-name" | translate}}
             </label>
