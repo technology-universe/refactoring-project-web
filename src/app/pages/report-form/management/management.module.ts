@@ -11,12 +11,15 @@ import { TreeTableModule } from "primeng/treetable";
 import { ReportFormReusedModule } from "../reused/report-form-reused.module";
 import { FormReportDesignComponent } from './form-report-design/form-report-design.component';
 import { FormReportLoadComponent } from './form-report-load/form-report-load.component';
+import { CreateComponent } from './create/create.component';
+import { AutoFormModule } from "@app/reused/auto-form/auto-form.module";
 
 @NgModule({
   declarations: [
     ManagementComponent,
     FormReportDesignComponent,
     FormReportLoadComponent,
+    CreateComponent,
   ],
   imports: [
     CommonModule,
@@ -27,6 +30,7 @@ import { FormReportLoadComponent } from './form-report-load/form-report-load.com
     NgxChartsModule,
     TreeTableModule,
     ReportFormReusedModule,
+    AutoFormModule,
   ],
 })
 export class ManagementModule {}
