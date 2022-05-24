@@ -12,16 +12,17 @@
         </div> -->
         <div class="mb-2 custom-file">
             <ng-container *ngIf="multiple === true">
-                <input type="file" class="form-control mb-2 custom-file-input" id="fileInputMulti"
+                <input type="file" class="form-control mb-2 custom-file-input"
                 [attr.accept] = "acceptFilesInput"
                 multiple (change)="onFileSelected($event)">
             </ng-container>
             <ng-container *ngIf="multiple === false">
-                <input type="file" class="form-control mb-2 custom-file-input" id="fileInputMulti"
+                <input type="file" class="form-control mb-2 custom-file-input"
                 [attr.accept] = "acceptFilesInput"
+                [attr.value] = "inputValue"
                 (change)="onFileSelected($event)">
             </ng-container>
-            <label class="custom-file-label" for="fileInputMulti">
+            <label class="custom-file-label">
                 {{fileUploaded.length}} {{"global_selected-file-name" | translate}}
             </label>
         </div>

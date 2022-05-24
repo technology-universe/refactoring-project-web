@@ -10,7 +10,6 @@ import {
 import {
   EnterpriseReportTemplateModel
 } from "../shared/models/bp.model";
-import { BPService } from "../shared/services/bp.service";
 import { AuthService } from "@app/core/services/auth/auth.service";
 import { ActivatedRoute, Router } from "@angular/router";
 import { BasicService } from "@core/services/basic/basic.service";
@@ -21,6 +20,7 @@ import {
 } from "@app/shared/models/layerlist.model";
 import { FieldsService } from "@app/core/services/fields/fields.service";
 import { SelectboxWSearchComponent } from "@app/reused/selectbox-w-search/selectbox-w-search.component";
+import { ReportManagementService } from "../shared/services/report-management.service";
 
 @Component({
   selector: "app-management",
@@ -40,7 +40,7 @@ export class ManagementComponent implements OnInit {
   isShowLoading: boolean = false;
   //pagination
   page: number;
-  pageSize: number = 10;
+  pageSize: number = 5;
   //search
   searchKey: string = "";
   //sort
@@ -59,7 +59,7 @@ export class ManagementComponent implements OnInit {
 
   constructor(
     public authService: AuthService,
-    private bpService: BPService,
+    private reportManagementService: ReportManagementService,
     public toast: ToastrService,
     public translate: TranslateService,
     private layerListService: LayerListService,
@@ -122,6 +122,12 @@ export class ManagementComponent implements OnInit {
               this.dataField.push(objTmp);
             }
           });
+          this.dataField.push({
+            code: "ActionButton",
+            name: "Thao tác",
+            className: "",
+            dataType: "Button",
+          });
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -148,7 +154,6 @@ export class ManagementComponent implements OnInit {
             code: "all",
             name: "Tất cả trạng thái",
           });
-          console.log(this.statusReportData);
           this._selectboxStatus.selectedRow(this.statusReportData[0]);
         } else {
           if (!this.authService.checkInvalidResponse(result))
@@ -167,14 +172,16 @@ export class ManagementComponent implements OnInit {
       urlParams += `&statusCodes=${statusReportCode}`;
 
     this.isShowLoading = true;
-    this.bpService.listPagingESRReportTemplate(this.page, this.sort, this.sortBy, this.searchKey, urlParams)
+    this.reportManagementService.listPagingESRReportTemplate(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, urlParams)
       .subscribe(
         (rs) => {
           this.isShowLoading = false;
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             let data = result.data as ListPagingModel;
-            if (data.content) this.listProcesses = data.content as EnterpriseReportTemplateModel[];
+            if (data.content) {
+              this.listProcesses = data.content;
+            }
             this.totalProcesses = data.totalElements;
           } else {
             if (!this.authService.checkInvalidResponse(result))
@@ -196,30 +203,34 @@ export class ManagementComponent implements OnInit {
   search($event) {
     this.page = 1;
     this.searchKey = $event.search_string;
-    console.log(this.searchKey);
     this.loadData(this.statusReportCode);
   }
 
   designFormReport($event) {
-    console.log("designFormReport", $event);
-    this.routerService.navigate(["report-form/management/form-report-design"], {
+    let id = $event.id;
+    this.routerService.navigate(["report-form/management/form-report-design", id], {
       queryParams: {},
     });
   }
 
   loadFormReport($event) {
-    console.log("loadFormReport", $event);
-    this.routerService.navigate(["report-form/management/form-report-load"], {
+    let id = $event.id;
+    this.routerService.navigate(["report-form/management/form-report-load", id], {
       queryParams: {},
     });
   }
 
   create() {
-    console.log("create");
+    this.routerService.navigate(["report-form/management/create"], {
+      queryParams: {},
+    });
   }
 
   editForm($event) {
-    console.log("edit", $event);
+    let id = $event.id;
+    this.routerService.navigate(["report-form/management/update", id], {
+      queryParams: {},
+    });
   }
 
   showOrHide($event) {

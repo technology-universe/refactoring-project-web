@@ -33,6 +33,7 @@ export class EnterpriseReportTemplateModel {
   description: string;
   dueDate: string;
   status: string;
+  actionButton: string
   // syncDate: string;
   // sectorName: string;
   // admstrSectorLgspId: string;
