@@ -24,51 +24,24 @@
             </div>
             <div class="row mt-4">
                 <div class="col-12 pt-0 pb-0">
-                    <app-report-table></app-report-table>
-                    <!-- <div class="table-responsive">
-                        <perfect-scrollbar [config]="scrollbarConfig">
-                            <table class="table table-hover fixed-width">
-                                <thead class="table-light">
-                                    <tr >
-                                        <th class="row-w-150">{{'process-management-code' | translate}}</th>                            
-                                        <th >{{'process-management-name' | translate}}</th>              
-                                        <th class="text-center row-w-100">{{'global_action' | translate}}</th>
-                                    </tr>
-                                </thead>
-                                <tbody *ngIf="totalProcesses > 0">
-                                    <tr *ngFor="let proc of listProcesses">
-                                        <td class="pl-3">
-                                            <p *ngIf="proc.code" class="mb-1">{{proc.code}}</p>
-                                            <p *ngIf="!proc.code" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i></p>
-                                        </td>
-                                        <td>
-                                            <p *ngIf="proc.name" class="mb-1">{{proc.name}}</p>
-                                            <p *ngIf="!proc.name" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i></p>
-                                        </td>
-                                        <td class="text-center">
-                                            <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(proc)"><span class="mdi mdi-eye text-success"></span></button>
-                                            <button class="btn btn-action" title="{{'process-management-detail_criteria_btn' | translate}}" (click)="criteriaDetail(proc)"><span class="mdi mdi-file-star text-warning"></span></button>
-                                            <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="edit(proc)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                        </td>
-                                    </tr>
-                                </tbody> 
-                            </table>
-                        </perfect-scrollbar>
-                        <div class="mt-2" *ngIf="totalProcesses == 0">
-                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
-                        </div>  
-                    </div> -->
-                </div>
+
+                    <app-report-table
+                    [menuRoute]="currentMenuRoute"
+                    [dataField]="dataField"
+                    [dataSource]="listProcesses">
+                    ></app-report-table>
+
+                  </div>
             </div>
         </div>
         <div class="card-footer">
             <div class="mt-2" *ngIf="totalProcesses > 0">
-                <ngb-pagination 
+                <ngb-pagination
                     [(page)]="page" (pageChange)="changePage($event)"
                     [pageSize]="pageSize" [collectionSize]="totalProcesses" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
                     aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
-                </ngb-pagination> 
-            </div>  
+                </ngb-pagination>
+            </div>
         </div>
     </div>
 </div>

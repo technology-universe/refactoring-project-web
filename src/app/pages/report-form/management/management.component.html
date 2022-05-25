@@ -22,8 +22,8 @@
                                     <label class="title-label">{{'enterprise-simple-report-management-status' | translate}}</label>
                                 </div>
                                 <div class="col-9 pt-0 pb-0 pl-2">
-                                    <selectbox-w-search #managementReportStatusTypeId [data]="statusReportData" 
-                                        [searchId]="'selectboxReportDataId'" 
+                                    <selectbox-w-search #managementReportStatusTypeId [data]="statusReportData"
+                                        [searchId]="'selectboxReportDataId'"
                                         (onSelect)="onChangeStatusSelectbox($event)"></selectbox-w-search>
                                 </div>
                             </div>
@@ -47,32 +47,35 @@
                     <div class="table-responsive">
                         <perfect-scrollbar [config]="scrollbarConfig">
 
-                            <app-report-table 
+                            <app-report-table
                                 [menuRoute]="currentMenuRoute"
-                                [dataField]="dataField" 
-                                [dataSource]="listProcesses" 
-                                (onDesign)="designFormReport($event)" 
+                                [dataField]="dataField"
+                                [dataSource]="listProcesses"
+                                (onDesign)="designFormReport($event)"
                                 (onLoad)="loadFormReport($event)"
                                 (onEdit)="editForm($event)"
+                                (onDelete)="deleteForm($event)"
+                                (onView)="viewForm($event)"
                                 (onShow)="showOrHide($event)">
                             </app-report-table>
 
                         </perfect-scrollbar>
                         <div class="mt-2" *ngIf="totalProcesses == 0">
                             <i class="not-found-content">{{'global_not-found' | translate}}</i>
-                        </div>  
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
         <div class="card-footer">
             <div class="mt-2" *ngIf="totalProcesses > 0">
-                <ngb-pagination 
+                <ngb-pagination
                     [(page)]="page" (pageChange)="changePage($event)"
                     [pageSize]="pageSize" [collectionSize]="totalProcesses" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
                     aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
-                </ngb-pagination> 
-            </div>  
+                </ngb-pagination>
+            </div>
         </div>
     </div>
 </div>
+<confirm-modal  (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

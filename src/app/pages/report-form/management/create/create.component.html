@@ -12,14 +12,14 @@
             </ol>
         </nav>
     </div>
-    
+
     <div class="card">
         <div class="card-body">
             <div class="detail-page">
                 <div class="title">
                     <span *ngIf="isCreatePage">{{'field-survey-survey-plan-create_title' | translate}}</span>
                     <span *ngIf="!isCreatePage">{{'field-survey-survey-plan-update_title' | translate}}</span>
-                </div> 
+                </div>
                 <div class="pr-5 pl-5">
                     <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem);" [config]="scrollbarConfig">
                         <div *ngIf="objFields" class="popup-content">
@@ -60,15 +60,15 @@
 </div>
 
 <file-upload-modal #fileInfoExcelChild
-    [fileType]="reportFileType" 
+    [fileType]="reportFileType"
     [fileData]="fileInfoExcel"
-    [multiple]="false" 
+    [multiple]="false"
     (submit)="updateExcelURL($event)">
 </file-upload-modal>
 
-<file-upload-modal #fileInfoWordChild 
-    [fileType]="reportFileType" 
-    [fileData]="fileInfoWord" 
-    [multiple]="false" 
+<file-upload-modal #fileInfoWordChild
+    [fileType]="reportFileType"
+    [fileData]="fileInfoWord"
+    [multiple]="false"
     (submit)="updateWordURL($event)">
 </file-upload-modal>
