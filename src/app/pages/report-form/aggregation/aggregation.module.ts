@@ -12,9 +12,15 @@ import { DetailComponent } from './detail/detail.component';
 import { GraphComponent } from './detail/graph/graph.component';
 import { CriteriaDetailComponent } from './criteria-detail/criteria-detail.component';
 import { TreeTableModule } from 'primeng/treetable';
+import { MainComponent } from './main/main.component';
+import { SampleDetailComponent } from './sample-detail/sample-detail.component';
+import { SampleSaveModalComponent } from './sample-save-modal/sample-save-modal.component';
+import { ViewSampleComponent } from './view-sample/view-sample.component';
+import { NgxDocViewerModule } from 'ngx-doc-viewer';
+import { ReportService } from '../shared/services/report.service';
 
 @NgModule({
-  declarations: [AggregationComponent, UpdateComponent, DetailComponent, GraphComponent, CriteriaDetailComponent],
+  declarations: [AggregationComponent, UpdateComponent, DetailComponent, GraphComponent, CriteriaDetailComponent, MainComponent, SampleDetailComponent, SampleSaveModalComponent, ViewSampleComponent],
   imports: [
     CommonModule,
     AggregationRoutingModule,
@@ -22,7 +28,11 @@ import { TreeTableModule } from 'primeng/treetable';
     ReusedModule,
     NgxGraphModule,
     NgxChartsModule,
-    TreeTableModule
+    TreeTableModule,
+    NgxDocViewerModule
+  ],
+  providers: [
+    ReportService
   ]
 })
 export class AggregationModule { }
