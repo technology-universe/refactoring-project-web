@@ -34,6 +34,7 @@
                             [menuRoute]="currentMenuRoute"
                             [dataField]="dataField"
                             (onPublic)="publicForm($event)"
+                            (onStop)="StopForm($event)"
                             [dataSource]="listProcesses">
                             </app-report-table>
                         </perfect-scrollbar>

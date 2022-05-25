@@ -7,7 +7,7 @@ import { AuthGuard } from '@app/core/guard/auth.guard';
 
 const routes: Routes = [
   { path: '', canActivate: [AuthGuard], component: PublicationComponent },
-  { path: 'public-report-form',canActivate:[AuthGuard], component: PublicReportFormComponent },
+  { path: 'public-report-form/:id',canActivate:[AuthGuard], component: PublicReportFormComponent },
   // { path: 'detail/:id', canActivate: [AuthGuard], component: DetailComponent },
   // { path: 'criteria-detail/:id', canActivate: [AuthGuard], component: CriteriaDetailComponent },
 ];
