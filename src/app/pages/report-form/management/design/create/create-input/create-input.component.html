@@ -159,36 +159,89 @@
         </div>
       </div>
 
-      <!-- Begin: Combobox Data Source -->
-      <div
-        class="row mb-1 pt-0 pb-0"
+      <!-- Begin: Combobox -->
+      <ng-container
         *ngIf="
           dataType.value === 'single-combobox' ||
           dataType.value === 'multi-combobox'
         "
       >
-        <label for="require" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
-          >{{ "data_sharing-resource_type" | translate }}:</label
-        >
-        <div class="col-lg-8 col-md-7">
-          <select
-            formControlName="require"
-            class="form-control custom-select edit-form"
-            name="require"
+      
+        <!-- Begin: Combobox Data Source Type -->
+        <div class="row mb-1 pt-0 pb-0">
+          <label
+            for="dataSourceType"
+            class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+            >{{ "data_sharing-resource_type" | translate }}:</label
           >
-            <option value="">
-              {{ "data_sharing-select_resource_type" | translate }}
-            </option>
-            <option value="0">
-              {{ "global_resource_type_local" | translate }}
-            </option>
-            <option value="1">
-              {{ "global_resource_type_remote" | translate }}
-            </option>
-          </select>
+          <div class="col-lg-8 col-md-7">
+            <select
+              formControlName="dataSourceType"
+              class="form-control custom-select edit-form"
+              name="dataSourceType"
+            >
+              <option value="">
+                {{ "data_sharing-select_resource_type" | translate }}
+              </option>
+              <ng-container *ngFor="let dataSourceApi of dataSourceApis">
+                <option [value]="dataSourceApi.id">
+                  {{ dataSourceApi.name | translate }}
+                </option>
+              </ng-container>
+            </select>
+          </div>
         </div>
-      </div>
-      <!-- End: Combobox Data Source -->
+        <!-- End: Combobox Data Source Type -->
+
+        <!-- Begin: Combobox Data Source General (0), SCT (1), General ObjType (2) -->
+        <div class="row mb-1 pt-0 pb-0" *ngIf="dataSourceType.value !== '3'">
+          <label
+            for="dataSourceApi"
+            class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+            >{{ "data_sharing-resource_type" | translate }}:</label
+          >
+          <div class="col-lg-8 col-md-7">
+            <auto-form-single-choice
+              formControlName="dataSourceApi"
+              name="dataSourceApi"
+              [apiUrl]="dataSourceApis[dataSourceType.value]?.apiUrl"
+              [currentValue]="dataSourceApi.value"
+              (onSelect)="onChangeSelectbox($event)"
+            ></auto-form-single-choice>
+            <!-- <auto-form-single-choice
+            [apiUrl]="item.value.apiUrl"
+            [formData]="data"
+            [parentCmbUI]="item.value.parentCmbUI"
+            [currentValue]="item.value.value"
+            (onSelect)="item.value.value = $event; onChangeSelectbox()"
+          ></auto-form-single-choice> -->
+          </div>
+        </div>
+        <!-- End: Combobox Data Source General (0), SCT (1), General ObjType (2) -->
+
+        <!-- Begin: Combobox Data Source Custom (3) -->
+        <div class="row mb-1 pt-0 pb-0" *ngIf="dataSourceType.value === '3'">
+          <label
+            for="dataSourceType"
+            class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+            >{{ "data_sharing-resource_type" | translate }}:</label
+          >
+          <div class="col-lg-8 col-md-7">
+            <ngx-tags-input
+              class="form-control input-lg"
+              (onTagsChanged)="onTagsChanged($event)"
+              [canAddTags]="true"
+              [canDeleteTags]="true"
+              [(ngModel)]="tagList"
+              [ngModelOptions]="{ standalone: true }"
+              [minLengthBeforeOptions]="5"
+            ></ngx-tags-input>
+          </div>
+        </div>
+        <!-- End: Combobox Data Source Custom (3) -->
+
+      </ng-container>
+      <!-- End: Combobox -->
 
       <!-- Begin: Required -->
       <div class="row mb-1 pt-0 pb-0">

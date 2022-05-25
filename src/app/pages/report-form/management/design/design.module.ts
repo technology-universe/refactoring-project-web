@@ -10,6 +10,7 @@ import { CreateInputComponent } from './create/create-input/create-input.compone
 import { CreateComponent } from './create/create.component';
 import { AutoDesignFormComponent } from './create/auto-form/auto-design-form.component';
 import { AutoControlComponent } from './create/auto-control/auto-control.component';
+import { NgxTagsInputModule } from 'ngx-tags-input';
 
 @NgModule({
   declarations: [
@@ -18,14 +19,15 @@ import { AutoControlComponent } from './create/auto-control/auto-control.compone
     CreateComponent,
     CreateInputComponent,
     AutoDesignFormComponent,
-    AutoControlComponent
+    AutoControlComponent,    
   ],
   imports: [
     CommonModule,
     DesignRoutingModule,
     SharedModule,
     ReusedModule,
-    AutoFormModule
+    AutoFormModule,
+    NgxTagsInputModule
   ]
 })
 export class DesignModule { }

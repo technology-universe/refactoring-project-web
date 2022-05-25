@@ -37,7 +37,7 @@ export class CreateComponent implements OnInit {
   isEditCoord: boolean = false;
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   _returnData: object = {};
-  
+
   //delete
   @ViewChild(ConfirmModalComponent) _confirmModal: ConfirmModalComponent;
   title: string = "report_form-delete_title";
@@ -48,7 +48,7 @@ export class CreateComponent implements OnInit {
 
   dataId: string = "";
   showingData;
-  currentObjFields: LayerFieldsModel[] = [];
+  currentObjFields: ReportFormFieldsModel[] = [];
   entsData: BaseEntModel[] = [];
   extendedCode: string = "";
   mapShape: ShapeModel = new ShapeModel;
@@ -57,6 +57,9 @@ export class CreateComponent implements OnInit {
   selectedDataType;
   elementIndex: number;
   draggingElementControl;
+  fieldDefaultSize = 12;
+  fieldMinSize = 3;
+  fieldMaxSize = 12;
 
   private _subscription: Subscription;
 
@@ -311,7 +314,7 @@ export class CreateComponent implements OnInit {
   onCustomField(event) {
     if (event) {
       const editField = this.currentObjFields.find(element => element.code === event);
-      const data: ProcStepEFormDetailModel = (editField as ReportFormFieldsModel).inputField;
+      const data = (editField as ReportFormFieldsModel).inputField;
       this.selectedDataType = { name: editField.name, code: editField.dataType };
       this._actionModal.open(data, null, "update", event);
     }
@@ -321,7 +324,7 @@ export class CreateComponent implements OnInit {
     const isExist = this.currentObjFields.some(element => element.name === event.inputNameOnFile);
     if (isExist) {
       this.toast.error("Tên trường dữ liệu đã tồn tại");
-      return;    
+      return;
     }
 
     const field: ReportFormFieldsModel = new ReportFormFieldsModel;
@@ -337,14 +340,19 @@ export class CreateComponent implements OnInit {
     field.maxValue = event.inputMaxValue;
     field.minSize = Number(event.inputMinSize);
     field.minValue = event.inputMinValue;
-    field.apiURL = event.apiURL;
+    field.dataSourceType = event.inputDataSourceType;
+    field.apiURL = event.inputDataSourceApi;
     field.inputField = event;
     if (field.apiURL) this.loadEntData(field.apiURL);
 
     if (event.idField) {
+      this.isCreatePage = false;
       const index = this.currentObjFields.findIndex(element => element.code === event.idField);
+      field.fieldSize = this.currentObjFields[index].fieldSize;
       this.currentObjFields[index] = field;
     } else {
+      this.isCreatePage = true;
+      field.fieldSize = this.fieldDefaultSize;
       this.currentObjFields.push(field);
       for (let index = 0; index < this.currentObjFields.length; index++) {
         const element = this.currentObjFields[index];
@@ -354,7 +362,7 @@ export class CreateComponent implements OnInit {
     this.filterNotInputFields();
   }
 
-  onDeleteField(data) {    
+  onDeleteField(data) {
     this._confirmModal.open(data);
   }
 
@@ -362,6 +370,20 @@ export class CreateComponent implements OnInit {
     this.currentObjFields = this.currentObjFields.filter(element => element.code !== data);
     this._confirmModal.close();
     this.filterNotInputFields();
+  }
+
+  onResizeField(data) {
+    const key = data.data.key;
+    const step = data.step;
+    const fieldSize = this._returnData[key].fieldSize;
+
+    if (fieldSize <= this.fieldMinSize && step < 0) return;
+    if (fieldSize >= this.fieldMaxSize && step > 0) return;
+
+    this._returnData[key].fieldSize += step;
+
+    const index = this.currentObjFields.findIndex(element => element.code === key);
+    this.currentObjFields[index].fieldSize += step;
   }
 
   generateGUID() {

@@ -10,7 +10,7 @@ import { BasicService } from '@core/services/basic/basic.service';
 import { MainService } from '@core/services/main/main.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
 import { ReportFormService } from '../../../../shared/services/report-form.service';
-import { ProcStepEFormModel, EFormDataTypeModel, ProcStepEFormDetailModel } from '../../../../shared/models/e-form.model';
+import { ProcStepReportFormModel, ReportFormDataTypeModel, ProcStepReportFormDetailModel } from '../../../../shared/models/report-form.model';
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { Basic } from '@app/core/lib/basic';
 
@@ -24,10 +24,17 @@ export class CreateInputComponent implements OnInit, OnChanges {
   @Output() onActionSuccess = new EventEmitter<object>();
   @Input() idForm: string;
   @Input() size: string;
-  @Input() selectedDataType: EFormDataTypeModel;
+  @Input() selectedDataType: ReportFormDataTypeModel;
 
   actionFormGroup: FormGroup;
   idField: string;
+  tagList = [];
+  dataSourceApis = [
+    { id: "0", name: "global_resource_type_general", apiUrl: "{SystemApiURL}/objClass?funcModuleCodes=FMCCA&sortBy=name"},
+    { id: "1", name: "global_resource_type_sct", apiUrl: "{SystemApiURL}/objClass?funcModuleCodes=FMITCA&sortBy=name"},
+    { id: "2", name: "global_resource_type_general_objtype", apiUrl: ""},
+    { id: "3", name: "global_resource_type_custom", apiUrl: ""},
+  ];
 
   code: string = "PBProcStepEFormDetail";
   subCode: string = "";
@@ -42,9 +49,9 @@ export class CreateInputComponent implements OnInit, OnChanges {
   actionType: string;
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
 
-  eFormInputData: ProcStepEFormDetailModel = new ProcStepEFormDetailModel;
-  eFormData: ProcStepEFormModel = new ProcStepEFormModel;
-  allDataTypes: EFormDataTypeModel[] = [];
+  eFormInputData: ProcStepReportFormDetailModel = new ProcStepReportFormDetailModel;
+  eFormData: ProcStepReportFormModel = new ProcStepReportFormModel;
+  allDataTypes: ReportFormDataTypeModel[] = [];
   allRequimentData: any[] = []
 
   constructor(private mainService: MainService, private authService: AuthService, private modalService: NgbModal,
@@ -60,6 +67,8 @@ export class CreateInputComponent implements OnInit, OnChanges {
       minSize: new FormControl('', [Validator.NumberValidator]),
       require: new FormControl('', []),
       note: new FormControl('', [Validator.TextValidator]),
+      dataSourceType: new FormControl('', []),
+      dataSourceApi: new FormControl('', []),
     })
   }
 
@@ -98,6 +107,12 @@ export class CreateInputComponent implements OnInit, OnChanges {
   get note() {
     return this.actionFormGroup.get('note');
   }
+  get dataSourceType() {
+    return this.actionFormGroup.get('dataSourceType');
+  }
+  get dataSourceApi() {
+    return this.actionFormGroup.get('dataSourceApi');
+  }
 
   clickLink() {
     let form = this.actionFormGroup.value;
@@ -115,6 +130,8 @@ export class CreateInputComponent implements OnInit, OnChanges {
       inputNote: form.note,
       inputComponentUI: dataType.componentUi,
       inputNameOnFile: form.name,
+      inputDataSourceType: form.dataSourceType,
+      inputDataSourceApi: form.dataSourceApi,
       procStepEForm: {
         id: this.idForm
       }
@@ -126,7 +143,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
     // else this.update(this.eFormInputData.id, data);
   }
 
-  open(eFormInputData: ProcStepEFormDetailModel, eFormData: ProcStepEFormModel, actionType: string, idField: string = "") {
+  open(eFormInputData: ProcStepReportFormDetailModel, eFormData: ProcStepReportFormModel, actionType: string, idField: string = "") {
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,
@@ -171,7 +188,9 @@ export class CreateInputComponent implements OnInit, OnChanges {
         "maxValue": null,
         "minValue": null,
         "require": "",
-        "note": ""
+        "note": "",
+        "dataSourceType": "",
+        "dataSourceApi": "",
       });
     }
     else if (this.actionType == "update") {
@@ -185,7 +204,9 @@ export class CreateInputComponent implements OnInit, OnChanges {
         "maxValue": typeof this.eFormInputData.inputMaxValue == "number" ? this.eFormInputData.inputMaxValue : null,
         "minValue": typeof this.eFormInputData.inputMinValue == "number" ? this.eFormInputData.inputMinValue : null,
         "require": this.eFormInputData.inputRequired ? this.eFormInputData.inputRequired : "",
-        "note": this.eFormInputData.inputNote ? this.eFormInputData.inputNote : ""
+        "note": this.eFormInputData.inputNote ? this.eFormInputData.inputNote : "",
+        "dataSourceType": this.eFormInputData.dataSourceType ? this.eFormInputData.dataSourceType : "",
+        "dataSourceApi": this.eFormInputData.dataSourceApi ? this.eFormInputData.dataSourceApi : ""
       });
     }
   }
@@ -222,7 +243,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
   }
 
   getDataTypeDetail(code: string) {
-    let dataType = new EFormDataTypeModel;
+    let dataType = new ReportFormDataTypeModel;
     for (let item of this.allDataTypes) {
       if (item.code == code) {
         dataType = item;
@@ -265,4 +286,10 @@ export class CreateInputComponent implements OnInit, OnChanges {
   }
   //#endregion
 
+  onTagsChanged(event) {}
+
+  onChangeSelectbox(event) {
+    this.actionFormGroup.get('dataSourceApi').setValue(`{MainApiURL}/${event}?sortBy=name`);
+  }
+  
 }

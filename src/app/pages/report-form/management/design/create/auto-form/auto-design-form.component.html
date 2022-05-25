@@ -13,7 +13,7 @@
             item.value.parentCondition
           )
         "
-        class="draggable col-12"
+        class="draggable col-{{ item.value.fieldSize }}"
         draggable="true"
         (dragstart)="handleControlDragStart($event)"
         (dragend)="handleControlDragEnd($event)"

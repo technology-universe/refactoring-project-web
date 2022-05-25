@@ -17,6 +17,7 @@ export class AutoDesignFormComponent implements OnInit {
   @Output() onClickGeoPoint = new EventEmitter<object>();
   @Output() onCustomField = new EventEmitter<object>();
   @Output() onDeleteField = new EventEmitter<object>();
+  @Output() onResizeField = new EventEmitter<object>();
 
   dataKeyValuePairs: any = [];
   unitField: any = {};
@@ -27,6 +28,7 @@ export class AutoDesignFormComponent implements OnInit {
   ngOnInit(): void {
     if (!this.data) this.data = {};
     if (typeof this.isCreatePage != "boolean") this.isCreatePage = true;
+    console.log(this.data);
 
     this.dataKeyValuePairs = Object.entries(this.data).map(([key, value]) => ({ key, value }));
   }
@@ -102,7 +104,7 @@ export class AutoDesignFormComponent implements OnInit {
   }
 
   edit(data) {
-    this.onCustomField.emit(data.key);    
+    this.onCustomField.emit(data.key);
   }
 
   delete(data) {
@@ -110,13 +112,15 @@ export class AutoDesignFormComponent implements OnInit {
   }
 
   handleIncreaseClick(event, data) {
-    const parentElement = event.target.closest('.draggable');
-    this.resizeColGrid(parentElement, true, 1);
+    // const parentElement = event.target.closest('.draggable');
+    // this.resizeColGrid(parentElement, true, 1);
+    this.onResizeField.emit({ data: data, step: 1 });
   }
 
   handleDecreaseClick(event, data) {
-    const parentElement = event.target.closest('.draggable');
-    this.resizeColGrid(parentElement, false, -1);
+    // const parentElement = event.target.closest('.draggable');
+    // this.resizeColGrid(parentElement, false, -1);
+    this.onResizeField.emit({ data: data, step: -1 });
   }
 
   resizeColGrid(element: HTMLElement, increase: boolean, delta: number) {

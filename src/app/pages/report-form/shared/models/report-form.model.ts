@@ -24,6 +24,8 @@ export class ProcStepReportFormDetailModel {
   "inputNote": string;
   "inputNameOnFile": string;
   "id": string;
+  "dataSourceType": string;
+  "dataSourceApi": string;
   value?: string;
 }
 
@@ -62,4 +64,6 @@ export class ReportFormFieldsModel {
   validateRegex?: string;
   extra: string;
   inputField: ProcStepReportFormDetailModel;
+  dataSourceType: string;
+  fieldSize: number;
 }

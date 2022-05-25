@@ -90,6 +90,7 @@ export class LayerFieldsModel {
     maxValue?: string;
     validateRegex?: string;
     extra: string;
+    fieldSize?: number;
 }
 
 

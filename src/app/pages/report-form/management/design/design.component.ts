@@ -168,7 +168,7 @@ export class DesignComponent implements OnInit {
 
   create() {
     // this._actionModal.open(null, this.procStepEFormData, "create")
-    this.routerService.navigate([`report-form/management/design/create`], {queryParams: {}});
+    this.routerService.navigate([`${this.routerService.url}/create`], {queryParams: {}});
   }
 
   viewFile(){
