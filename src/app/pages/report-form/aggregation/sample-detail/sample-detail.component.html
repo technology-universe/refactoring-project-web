@@ -1,0 +1,93 @@
+<div class="btn-group location d-flex justify-content-end" role="group">
+    <div class="col-lg-4 col-md-4 col-sm-2 p-0">
+        <div class="">
+            <form class="app-search mr-2">
+                <div>
+                    <searchbox [id]='"searchReportId"' [value]="searchKey" (onSearch)="search($event)">
+                    </searchbox>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+<div class="card">
+    <div class="row mt-1">
+        <div class="col-12">
+            <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+                <div class="table-responsive">
+                    <table class="table table-hover" id="exportTable" #exportTable>
+                        <thead class="table-light">
+                            <tr *ngIf="dataTable.length > 0">
+                                <th class="text-center" style="min-width: 150px;" scope="col">
+                                    {{'business-report-name-sample' | translate}}</th>
+                                <th class="text-center" style="min-width: 150px;" scope="col">
+                                    {{'business-report-decription' | translate}}</th>
+                                <th class="text-center" style="min-width: 150px;" scope="col">
+                                    {{'business-report-submitted' | translate}}</th>
+                                <th class="text-center" style="width: 100px;" scope="col">{{'global_action' |
+                                    translate}}</th>
+                            </tr>
+                        </thead>
+                        <tbody *ngIf="dataTable.length > 0">
+                            <tr *ngFor="let row of dataTable">
+                                <td style="min-width: 150px;" height="30">
+                                    <p *ngIf="row.name">{{row.name}}</p>
+                                    <p *ngIf="!row.name" class="not-found-content mb-1">
+                                        <i>{{'global_no-infor' | translate}}</i>
+                                    </p>
+                                </td>
+                                <td class="text-center" style="min-width: 150px;" height="30">
+                                    <p *ngIf="row.decription">{{row.decription}}</p>
+                                    <p *ngIf="!row.decription" class="not-found-content mb-1">
+                                        <i>{{'global_no-infor' | translate}}</i>
+                                    </p>
+                                </td>
+                                <td class="text-center text-success font-weight-bold" style="min-width: 150px;"
+                                    height="30">
+                                    <p *ngIf="row.decription">{{row.businessSubmitted}}</p>
+                                    <p *ngIf="!row.decription" class="not-found-content mb-1">
+                                        <i>{{'global_no-infor' | translate}}</i>
+                                    </p>
+                                </td>
+                                <td class="text-center" style="max-width: 100px;" height="30">
+
+                                    <button class="btn btn-action"
+                                        title="{{'business-report-submitted-list' | translate}}"
+                                        (click)="getBusinessSubmittedList(row)"><span class="fa fa-list-ol text-success"
+                                            aria-hidden="true"></span></button>
+                                    <button class="btn btn-action"
+                                        title="{{'business-report-submitted-list' | translate}}"
+                                        (click)="detailSample(row)"><span class="fa fa-check-square text-primary"
+                                            aria-hidden="true"></span></button>
+
+                                    <!-- <button class="btn btn-action" title="{{'global_detail' | translate}}"
+                                        (click)="detailSample(row)"><span
+                                            class="mdi mdi-eye text-success"></span></button>
+                                    <button class="btn btn-action" title="{{'statistic-export' | translate}}"
+                                        (click)="openModal(row.code,row.name)"><span
+                                            class="mdi mdi-download text-primary"></span></button> -->
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="mt-2" *ngIf="dataTable.length == 0">
+                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                    </div>
+                </div>
+            </perfect-scrollbar>
+
+        </div>
+    </div>
+</div>
+<div class="card-footer border-top text-center">
+    <div *ngIf="dataTable.length">
+        <ngb-pagination [(page)]="page" (pageChange)="changePage()" [pageSize]="pageSize"
+            [collectionSize]="collectionSize" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+            aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+        </ngb-pagination>
+    </div>
+</div>
+<sample-save-modal></sample-save-modal>
+
+<view-sample [size]="size"></view-sample>

@@ -285,6 +285,7 @@
     "sidebar-menu-business_report_sample": "Mẫu báo cáo",
     "sidebar-menu-business_report_provide_infor": "Cung cấp thông tin",
     "sidebar-menu-business_report_data_synthesis": "Tổng hợp số liệu",
+    "sidebar-menu-business_report_template": "Mẫu báo cáo doanh nghiệp",
     "sidebar-menu-data_sharing": "Chia sẻ dữ liệu",
     "sidebar-menu-zoning-management": "Quản lý quy hoạch",
     "sidebar-menu-zoning-management-stage": "Danh mục giai đoạn",
@@ -3128,6 +3129,11 @@
 
     "zoning-management-required": "Vui lòng nhập ",
     "zoning-management-statistical": "Loại thống kê",
-    "zoning-management-done": "Tổng hợp thực hiện quy hoạch"
+    "zoning-management-done": "Tổng hợp thực hiện quy hoạch",
+
+    "business-report-name-sample" : "Tên mẫu báo cáo",
+    "business-report-decription" : "Mô tả",
+    "business-report-submitted" : "Số doanh nghiệp đã gửi báo cáo",
+    "business-report-submitted-list":"Danh sách doanh nghiệp đã gửi báo cáo"
 
 }
