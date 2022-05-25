@@ -5,21 +5,21 @@ import { ReusedModule } from "@reused/reused.module";
 import { ReportTableComponent } from "./report-table/report-table.component";
 import { DetailReportComponent } from "./detail-report/detail-report.component";
 import { EnterpriseModalComponent } from "./enterprise-modal/enterprise-modal.component";
-import { SelectboxMultiChoiceTableComponent } from "./selectbox-multi-choice-table/selectbox-multi-choice-table.component";
+import { SelectboxMultiChoiceV1Component } from "./selectbox-multi-choice-v1/selectbox-multi-choice-v1.component";
 
 @NgModule({
   declarations: [
     ReportTableComponent,
     DetailReportComponent,
     EnterpriseModalComponent,
-    SelectboxMultiChoiceTableComponent,
+    SelectboxMultiChoiceV1Component,
   ],
   imports: [CommonModule, SharedModule, ReusedModule],
   exports: [
     ReportTableComponent,
     DetailReportComponent,
     EnterpriseModalComponent,
-    SelectboxMultiChoiceTableComponent,
+    SelectboxMultiChoiceV1Component,
   ],
 })
 export class ReportFormReusedModule {}

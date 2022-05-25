@@ -7,7 +7,7 @@ import { ApiReturnModel } from '@app/shared/models/global.model';
 import { LayerListModel } from '@app/shared/models/layerlist.model';
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
-import { SelectboxMultiChoiceTableComponent } from '../selectbox-multi-choice-table/selectbox-multi-choice-table.component';
+import { SelectboxMultiChoiceV1Component } from '../selectbox-multi-choice-v1/selectbox-multi-choice-v1.component';
 
 @Component({
 	selector: 'app-enterprise-modal',
@@ -16,17 +16,13 @@ import { SelectboxMultiChoiceTableComponent } from '../selectbox-multi-choice-ta
 })
 export class EnterpriseModalComponent implements OnInit {
 	@ViewChild('selectboxObjClassId') _selectboxField: SelectboxWSearchComponent;
-	@ViewChild('selectboxEnterpriseId') _selectboxEnterprise: SelectboxMultiChoiceTableComponent;
+	@ViewChild('selectboxEnterpriseId') _selectboxEnterprise: SelectboxMultiChoiceV1Component;
+	@ViewChild('confirmModal') modal: any;
 
 	@Output() onClick = new EventEmitter<string>();
 	@Input() title: string;
 	@Input() centerPage: boolean;
 	@Input() size: string;
-
-	@ViewChild('confirmModal') modal: any;
-
-	code: string = "InspectionPlan";
-	subCode: string = "";
 
 	closeResult: string;
 	modalReference: NgbModalRef;

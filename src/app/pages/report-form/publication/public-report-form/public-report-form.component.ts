@@ -3,7 +3,6 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { ExtendedManagementService } from '@app/pages/maps/extended/shared/services/extended-management.service';
-import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { LayerListModel } from '@app/shared/models/layerlist.model';
 import { ToastrService } from 'ngx-toastr';
@@ -34,8 +33,6 @@ export class PublicReportFormComponent implements OnInit {
     }
 
     loadObjClassData() {
-
-
         this.layerListService.getList("").subscribe(rs => {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
@@ -50,11 +47,6 @@ export class PublicReportFormComponent implements OnInit {
 
     onSelectDataLayer($event) {
         this.selectionDataLayer = $event.data;
-        this.refreshEnterpriseDisplay();
-    }
-
-    refreshEnterpriseDisplay() {
-        // this._selectboxEnterprise.refresh();
         this.getListEnterprises(this.selectionDataLayer.code, this.selectionDataLayer.subCode);
     }
 

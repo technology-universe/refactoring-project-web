@@ -3,11 +3,11 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { Basic } from '@app/core/lib/basic';
 
 @Component({
-  selector: 'selectbox-multi-choice-v2',
-  templateUrl: './selectbox-multi-choice-table.component.html',
-  styleUrls: ['./selectbox-multi-choice-table.component.scss']
+  selector: 'selectbox-multi-choice-v1',
+  templateUrl: './selectbox-multi-choice-v1.component.html',
+  styleUrls: ['./selectbox-multi-choice-v1.component.scss']
 })
-export class SelectboxMultiChoiceTableComponent implements OnInit {
+export class SelectboxMultiChoiceV1Component implements OnInit {
   @Input() searchId: any;
   @Input() currentValue: Array<any>;
   @Input() title: string;
