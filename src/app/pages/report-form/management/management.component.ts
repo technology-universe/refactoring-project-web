@@ -31,9 +31,9 @@ import { ConfirmModalComponent } from "@app/reused/confirm-modal/confirm-modal.c
 export class ManagementComponent implements OnInit {
     @ViewChild("managementReportStatusTypeId") _selectboxStatus: SelectboxWSearchComponent;
     @ViewChild(ConfirmModalComponent) deleteModal;
-    public title: string;
-    public subTitle: string;
-    public modalType: string;
+    title: string;
+    subTitle: string;
+    modalType: string;
 
     currentMenuRoute: string = window.location.pathname;
     listProcesses: EnterpriseReportTemplateModel[] = [];
@@ -253,7 +253,6 @@ export class ManagementComponent implements OnInit {
 
     submit(event) {
         this.deleteModal.close();
-        console.log(this.id);
         this.reportManagementService.deleteReportTemplateById(this.id).subscribe(rs => {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {

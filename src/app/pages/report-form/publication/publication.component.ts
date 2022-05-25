@@ -3,13 +3,14 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@shared/models/global.model';
-import { AdmstrProcedModel,EnterpriseReportTemplateModel } from '../shared/models/bp.model';
+import { AdmstrProcedModel, EnterpriseReportTemplateModel } from '../shared/models/bp.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BasicService } from '@core/services/basic/basic.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { FieldsModelColumn, LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { ReportManagementService } from '../shared/services/report-management.service';
+import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 
 @Component({
     selector: 'app-publication',
@@ -18,24 +19,14 @@ import { ReportManagementService } from '../shared/services/report-management.se
 })
 export class PublicationComponent implements OnInit {
     currentMenuRoute: string = window.location.pathname;
-    // listProcesses: AdmstrProcedModel[] = [];
-    // totalProcesses: number = 0;
-    // selectedAdmstrProcedSectorId: string = "";
-    // scrollbarConfig: PerfectScrollbarConfigInterface =  { suppressScrollX: false };
-    // isShowLoading: boolean = false;
-    // //pagination
-    // page: number;
-    // pageSize: number = 10;
-    // //search
-    // searchKey: string = "";
-    // //sort
-    // sort: string = "asc";
-    // sortBy: string = "code";
-
-    // @ViewChild(UpdateComponent) _updateModal: UpdateComponent;
+    title: string;
+    subTitle: string;
+    modalType: string;
+    @ViewChild(ConfirmModalComponent) stopModal;
 
     listProcesses: EnterpriseReportTemplateModel[] = [];
     totalProcesses: number = 0;
+    id: string = "";
 
     selectedAdmstrProcedSectorId: string = "";
     scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -84,16 +75,41 @@ export class PublicationComponent implements OnInit {
 
     publicForm($event) {
         let id = $event.id;
-        this.routerService.navigate(["report-form/publication/public-report-form",id], {
+        this.routerService.navigate(["report-form/publication/public-report-form", id], {
             queryParams: {},
         });
     }
 
     StopForm($event) {
-      let id = $event.id;
-      console.log(id);
+        let id = $event.id;
+        this.id = id;
+        this.title = "enterprise-simple-report-management-confirm-stop-report";
+        // this.subTitle = "extended-management-delete-confirm";
+        this.modalType = "normal";
+        this.stopModal.open(id);
+    }
 
-  }
+    submit($event)
+    {
+        this.stopModal.close();
+        let data = {
+            "status": {
+                "code": "0"
+            }
+        }
+        this.reportManagementService.stopReportTemplateById(this.id,data).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.toast.success(this.translate.instant('enterprise-simple-report-management-confirm-stop-report-success'));
+                this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey)
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
+
+    }
 
 
     getObjFields(layerCode, layerSubCode) {
@@ -101,7 +117,7 @@ export class PublicationComponent implements OnInit {
             (rs) => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.layerFields = result.data ;
+                    this.layerFields = result.data;
                     this.layerFields.forEach((element) => {
                         let convertExtra = JSON.parse(element.extra);
                         if (convertExtra.isColumn > 0) {
@@ -116,11 +132,11 @@ export class PublicationComponent implements OnInit {
                     });
 
                     this.dataField.push({
-                      code: "ActionButton",
-                      name: "Thao tác",
-                      className: "",
-                      dataType: "Button",
-                  });
+                        code: "ActionButton",
+                        name: "Thao tác",
+                        className: "",
+                        dataType: "Button",
+                    });
 
                 } else {
                     if (!this.authService.checkInvalidResponse(result))
@@ -171,7 +187,7 @@ export class PublicationComponent implements OnInit {
             this.toast.error(error.message);
         })
 
-  }
+    }
 
     changePage($event) {
         this.page = $event as number;

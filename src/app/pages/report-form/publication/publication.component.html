@@ -52,4 +52,6 @@
         </div>
     </div>
 </div>
-<update-process-modal (onSubmit)="submitUpdateProcess($event)"></update-process-modal>
+<!-- <update-process-modal (onSubmit)="submitUpdateProcess($event)"></update-process-modal> -->
+<confirm-modal  (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+
