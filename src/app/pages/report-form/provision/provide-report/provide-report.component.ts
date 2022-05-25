@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { BasicService } from '@app/core/services/basic/basic.service';
 
 @Component({
   selector: 'app-provide-report',
@@ -7,9 +8,15 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ProvideReportComponent implements OnInit {
 
-  constructor() { }
+  constructor(
+    private basicService: BasicService,
+  ) { }
 
   ngOnInit(): void {
   }
+
+  back() {
+    this.basicService.backToPreviousPage(`report-form/publication`);
+}
 
 }
