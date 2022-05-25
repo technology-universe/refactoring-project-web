@@ -76,13 +76,14 @@
           <div
             #container
             class="container row col-10"
-            (dragover)="handleFormDragOver($event)"
             (drop)="handleFormDrop($event)"
           >
             <auto-design-form
               [data]="_returnData"
               [isCreatePage]="isCreatePage"
               (onFormChange)="onFormChange($event)"
+              (onMoveField)="onMoveField($event)"
+              (onDragEndField)="onDragEndField($event)"
               (onCustomField)="onCustomField($event)"
               (onDeleteField)="onDeleteField($event)"
               (onResizeField)="onResizeField($event)"

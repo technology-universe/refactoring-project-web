@@ -15,6 +15,8 @@ export class AutoDesignFormComponent implements OnInit {
   @Input() isCreatePage: boolean;
   @Output() onFormChange = new EventEmitter<object>();
   @Output() onClickGeoPoint = new EventEmitter<object>();
+  @Output() onMoveField = new EventEmitter<object>();
+  @Output() onDragEndField = new EventEmitter<object>();
   @Output() onCustomField = new EventEmitter<object>();
   @Output() onDeleteField = new EventEmitter<object>();
   @Output() onResizeField = new EventEmitter<object>();
@@ -55,15 +57,21 @@ export class AutoDesignFormComponent implements OnInit {
 
   onChangeInput() {
     this.onFormChange.emit(this.data);
+    console.log(this.data);
   }
 
   onChangeSelectbox() {
     this.onFormChange.emit(this.data);
     this.pubSubService.onSelectSelectboxPub(this.data);
+    console.log(this.data);
   }
 
   onClick() {
     this.onClickGeoPoint.emit();
+  }
+
+  handleFormDragOver(event) {
+    this.onMoveField.emit(event);
   }
 
   checkConstraintFieldByAnother(parent: string, condition: string): boolean {
@@ -95,12 +103,13 @@ export class AutoDesignFormComponent implements OnInit {
     this.data[unitField.key].value = event;
   }
 
-  handleControlDragStart(event) {
+  handleControlDragStart(event, index) {
     event.target.classList.add('dragging');
   }
 
-  handleControlDragEnd(event) {
+  handleControlDragEnd(event, index) {
     event.target.classList.remove('dragging');
+    this.onDragEndField.emit({ event, index });
   }
 
   edit(data) {
@@ -143,5 +152,9 @@ export class AutoDesignFormComponent implements OnInit {
         element.classList.replace(classItem, newClassItem);
       }
     });
+  }
+
+  identify(index, item) {
+    return item.key;
   }
 }

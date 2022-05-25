@@ -24,8 +24,9 @@ export class ProcStepReportFormDetailModel {
   "inputNote": string;
   "inputNameOnFile": string;
   "id": string;
-  "dataSourceType": string;
-  "dataSourceApi": string;
+  "inputDataSourceType": string;
+  "inputDataSourceApi": string;
+  "inputDataSourceCode": string;
   value?: string;
 }
 
@@ -45,12 +46,14 @@ export class ReportFormFieldsModel {
   code: string;
   createdAt: string;
   dataType: string;
+  type: string;
   id: string;
   name: string;
   nameEn: string;
   objClassCode: string;
   objClassSubCode: string;
   apiURL: string;
+  apiUrl: string;
   componentUI: string;
   seqNum: number;
   required: number;

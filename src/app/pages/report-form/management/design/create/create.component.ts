@@ -79,6 +79,7 @@ export class CreateComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.showingData = {};
     this.checkPageType();
   }
 
@@ -112,7 +113,6 @@ export class CreateComponent implements OnInit {
     //   this.isShowLoading = false;
     //   this.toast.error(error.message);
     // })
-
   }
 
   back() {
@@ -121,13 +121,14 @@ export class CreateComponent implements OnInit {
 
   //#region Auto Form
   filterNotInputFields() {
+    // for (const [key, value] of Object.entries(this._returnData)) {
+    //   this.showingData[Basic.lowercaseFirstLetter(key)] = value.value;
+    // }
     this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreatePage, this.currentObjFields, this._notShowingEditorFields, true);
   }
 
   onFormChange($event) {
     this._returnData = $event;
-    console.log(this._returnData);
-
   }
 
   onClickGeoPoint() {
@@ -232,10 +233,11 @@ export class CreateComponent implements OnInit {
     if (!container?.children?.length) return;
 
     const autoFormComponent = container.children.item(0);
+    const formDesignContainer = autoFormComponent.children.namedItem('formDesignContainer');
 
-    this.elementIndex = Array.prototype.findIndex.call(autoFormComponent.children, component => component === this.draggingElementControl);
+    this.elementIndex = Array.prototype.findIndex.call(formDesignContainer.children, component => component === this.draggingElementControl);
 
-    autoFormComponent.removeChild(this.draggingElementControl);
+    formDesignContainer.removeChild(this.draggingElementControl);
 
     this.draggingElementControl = undefined;
   }
@@ -247,13 +249,14 @@ export class CreateComponent implements OnInit {
     if (!container?.children?.length) return;
 
     const autoFormComponent = container.children.item(0);
+    const formDesignContainer = autoFormComponent.children.namedItem('formDesignContainer');
     const afterElement = this.getDragAfterElement(container, event.clientY);
     if (!this.draggingElementControl) return;
 
     if (!afterElement) {
-      autoFormComponent.appendChild(this.draggingElementControl);
+      formDesignContainer.appendChild(this.draggingElementControl);
     } else {
-      autoFormComponent.insertBefore(this.draggingElementControl, afterElement);
+      formDesignContainer.insertBefore(this.draggingElementControl, afterElement);
     }
   }
 
@@ -262,21 +265,47 @@ export class CreateComponent implements OnInit {
     event.preventDefault();
   }
 
-  handleFormDragOver(event) {
+  onMoveField(event) {
     event.preventDefault();
-    const container = document.querySelector('.container:not(.controls)');
+    // const container = document.querySelector('.container:not(.controls)');
+    const container = event.currentTarget;
     if (!container?.children?.length) return;
 
-    const autoFormComponent = container.children.item(0);
+    // const autoFormComponent = container.children.item(0);
+    // const formDesignContainer = autoFormComponent.children.namedItem('formDesignContainer');
     const afterElement = this.getDragAfterElement(container, event.clientY);
     const draggable = document.querySelector('.container:not(.controls) .dragging');
     if (!draggable) return;
 
     if (!afterElement) {
-      autoFormComponent.appendChild(draggable);
+      container.appendChild(draggable);
     } else {
-      autoFormComponent.insertBefore(draggable, afterElement);
+      container.insertBefore(draggable, afterElement);
     }
+  }
+
+  onDragEndField(event) {
+    const target = event.event.currentTarget;
+    const newOrdinal = [...target.parentElement.children].findIndex(element => element === target);
+    const item = event.index;
+
+    const index = this.currentObjFields.findIndex(element => element.code === item.key);
+    const currentField = this.currentObjFields[index];
+    currentField.seqNum = newOrdinal;
+    
+    this.currentObjFields = this.currentObjFields.sort((a,b) => a.seqNum - b.seqNum);
+    let delta = 1;
+    for (let index = 0; index < this.currentObjFields.length; index++) {
+      const element = this.currentObjFields[index];
+      if (element.code === currentField.code) {
+        delta = 0;
+        continue;
+      }
+      element.seqNum = index >= newOrdinal ? index + delta : index;
+      this._returnData[element.code].seqNum = element.seqNum;
+    }
+    
+    // this.filterNotInputFields();
   }
 
   handleFormDrop(event) {
@@ -321,45 +350,52 @@ export class CreateComponent implements OnInit {
   }
 
   onActionSuccess(event) {
-    const isExist = this.currentObjFields.some(element => element.name === event.inputNameOnFile);
-    if (isExist) {
+    const data = event.data;
+    const actionType = event.actionType;
+    const isExist = this.currentObjFields.some(element => element.name === data.inputNameOnFile);
+    if (isExist && actionType === "create") {
       this.toast.error("Tên trường dữ liệu đã tồn tại");
       return;
     }
 
     const field: ReportFormFieldsModel = new ReportFormFieldsModel;
     // field.code = event.inputCode;
-    field.code = event.idField || this.generateGUID();
-    field.name = event.inputNameOnFile;
-    field.dataType = event.inputDataType;
+    field.code = data.idField || this.generateGUID();
+    field.name = data.inputNameOnFile;
+    field.dataType = data.inputDataType;
+    field.type = data.inputDataType;
     field.seqNum = Number(this.elementIndex);
-    field.required = Number(event.inputRequired);
-    field.validateRegex = event.inputValidateRegex;
-    field.componentUI = event.inputComponentUI;
-    field.maxSize = Number(event.inputMaxSize);
-    field.maxValue = event.inputMaxValue;
-    field.minSize = Number(event.inputMinSize);
-    field.minValue = event.inputMinValue;
-    field.dataSourceType = event.inputDataSourceType;
-    field.apiURL = event.inputDataSourceApi;
-    field.inputField = event;
+    field.required = Number(data.inputRequired);
+    field.validateRegex = data.inputValidateRegex;
+    field.componentUI = data.inputComponentUI;
+    field.maxSize = Number(data.inputMaxSize);
+    field.maxValue = data.inputMaxValue;
+    field.minSize = Number(data.inputMinSize);
+    field.minValue = data.inputMinValue;
+    field.dataSourceType = data.inputDataSourceType;
+    field.apiURL = data.inputDataSourceApi;
+    field.apiUrl = data.inputDataSourceApi;
+    field.inputField = data;
     if (field.apiURL) this.loadEntData(field.apiURL);
 
-    if (event.idField) {
+    if (data.idField) {
       this.isCreatePage = false;
-      const index = this.currentObjFields.findIndex(element => element.code === event.idField);
+      const index = this.currentObjFields.findIndex(element => element.code === data.idField);
       field.fieldSize = this.currentObjFields[index].fieldSize;
       this.currentObjFields[index] = field;
     } else {
       this.isCreatePage = true;
       field.fieldSize = this.fieldDefaultSize;
-      this.currentObjFields.push(field);
+      
+      this.currentObjFields = this.currentObjFields.sort((a,b) => a.seqNum - b.seqNum);
       for (let index = 0; index < this.currentObjFields.length; index++) {
-        const element = this.currentObjFields[index];
-        if (element.seqNum >= field.seqNum) element.seqNum++;
+        this.currentObjFields[index].seqNum = index >= field.seqNum ? index + 1 : index;
       }
+      
+      this.currentObjFields.push(field);
+      this._returnData[field.code] = field;
     }
-    this.filterNotInputFields();
+    // this.filterNotInputFields();
   }
 
   onDeleteField(data) {
@@ -369,7 +405,9 @@ export class CreateComponent implements OnInit {
   onSubmitDelete(data) {
     this.currentObjFields = this.currentObjFields.filter(element => element.code !== data);
     this._confirmModal.close();
-    this.filterNotInputFields();
+
+    delete(this._returnData[data]);
+    // this.filterNotInputFields();
   }
 
   onResizeField(data) {

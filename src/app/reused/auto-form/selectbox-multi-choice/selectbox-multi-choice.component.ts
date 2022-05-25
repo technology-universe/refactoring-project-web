@@ -31,6 +31,13 @@ export class SelectboxMultiChoiceComponent implements OnInit {
     this.returnData = this.currentValue ? this.currentValue : [];
   }
 
+  ngOnChanges(): void {    
+    if (this.mainApiUrl !== this.apiUrl) {
+      this.mainApiUrl = this.apiUrl;
+      this.loadData(this.searchKey);
+    }
+  }
+
   ngAfterViewInit(){
     this.mainApiUrl = this.apiUrl;
     this.loadData(this.searchKey);

@@ -69,6 +69,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
       note: new FormControl('', [Validator.TextValidator]),
       dataSourceType: new FormControl('', []),
       dataSourceApi: new FormControl('', []),
+      dataSourceCode: new FormControl('', []),
     })
   }
 
@@ -113,6 +114,9 @@ export class CreateInputComponent implements OnInit, OnChanges {
   get dataSourceApi() {
     return this.actionFormGroup.get('dataSourceApi');
   }
+  get dataSourceCode() {
+    return this.actionFormGroup.get('dataSourceCode');
+  }
 
   clickLink() {
     let form = this.actionFormGroup.value;
@@ -132,12 +136,13 @@ export class CreateInputComponent implements OnInit, OnChanges {
       inputNameOnFile: form.name,
       inputDataSourceType: form.dataSourceType,
       inputDataSourceApi: form.dataSourceApi,
+      inputDataSourceCode: form.dataSourceCode,
       procStepEForm: {
         id: this.idForm
       }
     }
     
-    this.onActionSuccess.emit(data);
+    this.onActionSuccess.emit({data, actionType: this.actionType});
     this.close();
     // if (this.isCreateModal) this.create(data);
     // else this.update(this.eFormInputData.id, data);
@@ -159,6 +164,8 @@ export class CreateInputComponent implements OnInit, OnChanges {
     this.eFormData = eFormData;
     this.idField = idField;
     this.checkActionType();
+    console.log(this.eFormInputData);
+    
   }
 
   private getDismissReason(reason: any): string {
@@ -191,6 +198,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
         "note": "",
         "dataSourceType": "",
         "dataSourceApi": "",
+        "dataSourceCode": "",
       });
     }
     else if (this.actionType == "update") {
@@ -205,8 +213,9 @@ export class CreateInputComponent implements OnInit, OnChanges {
         "minValue": typeof this.eFormInputData.inputMinValue == "number" ? this.eFormInputData.inputMinValue : null,
         "require": this.eFormInputData.inputRequired ? this.eFormInputData.inputRequired : "",
         "note": this.eFormInputData.inputNote ? this.eFormInputData.inputNote : "",
-        "dataSourceType": this.eFormInputData.dataSourceType ? this.eFormInputData.dataSourceType : "",
-        "dataSourceApi": this.eFormInputData.dataSourceApi ? this.eFormInputData.dataSourceApi : ""
+        "dataSourceType": this.eFormInputData.inputDataSourceType ? this.eFormInputData.inputDataSourceType : "",
+        "dataSourceApi": this.eFormInputData.inputDataSourceApi ? this.eFormInputData.inputDataSourceApi : "",
+        "dataSourceCode": this.eFormInputData.inputDataSourceCode ? this.eFormInputData.inputDataSourceCode : ""
       });
     }
   }
@@ -289,6 +298,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
   onTagsChanged(event) {}
 
   onChangeSelectbox(event) {
+    this.actionFormGroup.get('dataSourceCode').setValue(event);
     this.actionFormGroup.get('dataSourceApi').setValue(`{MainApiURL}/${event}?sortBy=name`);
   }
   
