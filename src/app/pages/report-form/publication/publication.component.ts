@@ -83,11 +83,18 @@ export class PublicationComponent implements OnInit {
     }
 
     publicForm($event) {
-        console.log("publicForm");
-        this.routerService.navigate(["report-form/publication/public-report-form"], {
+        let id = $event.id;
+        this.routerService.navigate(["report-form/publication/public-report-form",id], {
             queryParams: {},
         });
     }
+
+    StopForm($event) {
+      let id = $event.id;
+      console.log(id);
+
+  }
+
 
     getObjFields(layerCode, layerSubCode) {
         this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(
