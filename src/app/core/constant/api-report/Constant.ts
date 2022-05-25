@@ -30,7 +30,9 @@ export const ConstantReport = {
 
   REPORT_SAMPLE_VIEW_FILE: 'ManagementFileReport/download?path={path}',
   REPORT_DELETE_SAMPLE_VIEW_FILE: 'ManagementFileReport/file?path={path}',
-  GET_LIST_INDUSTRY_CLUSTER:'IndustrialCluster'
+  GET_LIST_INDUSTRY_CLUSTER:'IndustrialCluster',
 
-
+  ESR_LIST_PAGING_REPORT_TEMPLATE : 'ESRReportTemplate/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+  ESR_CREATE_REPORT_TEMPLATE: 'ESRReportTemplate',
+  ESR_CRUD_REPORT_TEMPLATE: 'ESRReportTemplate/{id}',
 }

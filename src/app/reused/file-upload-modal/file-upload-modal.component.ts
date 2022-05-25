@@ -21,6 +21,7 @@ export class FileUploadModalComponent implements OnInit {
   @Input() size: string = "md";
   @Input() fileType: string = "";
   @Input() fileData: FilesUploadModel[] = [];
+  @Input() multiple: boolean = true;
 
   actionType: string;
   modalReference: NgbModalRef;
@@ -31,6 +32,7 @@ export class FileUploadModalComponent implements OnInit {
   title:string;
   subTitle:string;
   uploadElement: any;
+  inputValue: string = "";
 
   // imageTypes: string[] = ["image/jpeg", "image/jpg", "image/png", "image/gif"];
   // videoTypes: string[] = ["video/mp4", "video/webm"];
@@ -62,10 +64,6 @@ export class FileUploadModalComponent implements OnInit {
   }
 
   clickLink() {
-    console.log("---> clickLink")
-    console.log("filesUpload", this.filesUpload)
-    console.log("fileUploaded", this.fileUploaded)
-
     //----
     for (let item of this.filesUpload) {
       if (!this.allowedFileList.includes(item.type)) {
@@ -88,7 +86,7 @@ export class FileUploadModalComponent implements OnInit {
       if (result.code == 0) {
         this.fileUploaded = this.fileUploaded.filter((item) => item.downloadFileURI !== null);
         this.fileUploaded = this.fileUploaded.concat(result.data);
-        console.log("clickLink", this.fileUploaded)
+
         this.submit.emit(this.fileUploaded);
         this.modalReference.close();
 
@@ -125,9 +123,6 @@ export class FileUploadModalComponent implements OnInit {
       this.fileUploaded = [...this.fileData];
       this.filesUpload = [];
     }
-    console.log("---> open")
-    console.log("upload", this.filesUpload);
-    console.log("fileUploaded", this.fileUploaded);
   }
 
   private getDismissReason(reason: any): string {
@@ -144,29 +139,24 @@ export class FileUploadModalComponent implements OnInit {
     this.filesUpload = [];
     this.fileUploaded = [];
     this.resetAttrValueUpload();
-    console.log("---> refresh")
-    console.log("upload", this.filesUpload);
-    console.log("fileUploaded", this.fileUploaded);
   }
 
   close() {
     this.filesUpload = [];
     this.fileUploaded = [];
     this.modalReference.close();
-    console.log("---> close")
-    console.log("upload", this.filesUpload);
-    console.log("fileUploaded", this.fileUploaded);
   }
 
   deleteFile(fileName: string) {
     this.fileUploaded = this.fileUploaded.filter((item) => item.fileName !== fileName);
     this.filesUpload = this.filesUpload.filter((item => item.name !== fileName));
-    console.log("---> deleteFile")
-    console.log("upload", this.filesUpload);
-    console.log("fileUploaded", this.fileUploaded);
   }
 
-  onFileSelected($event) {
+  onFileSelected($event) {    
+    if (!this.multiple) {
+        this.refresh();
+        // this.resetAttrValueUpload();
+    }
     for (let item of $event.target.files) {
       let fileInfo = {
         downloadFileURI: null,
@@ -178,15 +168,11 @@ export class FileUploadModalComponent implements OnInit {
       this.fileUploaded.push(fileInfo);
       this.filesUpload.push(new File([item], fileInfo.fileName, { type: fileInfo.type }));
     }
-    console.log("---> onFileSelected")
-    console.log("upload", this.filesUpload);
-    console.log("fileUploaded", this.fileUploaded);
     this.resetAttrValueUpload();
   }
 
   resetAttrValueUpload() {
-    let inputElement = document.getElementById("fileInputMulti") as HTMLInputElement;
-    inputElement.value = "";
+    this.inputValue = "";
   }
 
   // generate unique id

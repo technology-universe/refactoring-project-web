@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { GraphComponent } from './graph.component';
+import { FormReportLoadComponent } from './form-report-load.component';
 
-describe('GraphComponent', () => {
-  let component: GraphComponent;
-  let fixture: ComponentFixture<GraphComponent>;
+describe('FormReportLoadComponent', () => {
+  let component: FormReportLoadComponent;
+  let fixture: ComponentFixture<FormReportLoadComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ GraphComponent ]
+      declarations: [ FormReportLoadComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(GraphComponent);
+    fixture = TestBed.createComponent(FormReportLoadComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
