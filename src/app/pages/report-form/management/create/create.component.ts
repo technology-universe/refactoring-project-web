@@ -95,7 +95,7 @@ export class CreateComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.showingData = result.data;
-          if (this.showingData.excelTemplateURL !== "") {
+          if (this.showingData.excelTemplateURL && this.showingData.excelTemplateURL !== "") {
             this.fileInfoExcel.push({
               downloadFileURI: this.showingData.excelTemplateURL,
               fileName: this.showingData.excelTemplateURL,
@@ -104,7 +104,7 @@ export class CreateComponent implements OnInit {
               fileSize: 0,
             });
           }
-          if (this.showingData.wordTemplateURL !== "") {
+          if (this.showingData.wordTemplateURL && this.showingData.wordTemplateURL !== "") {
             this.fileInfoWord.push({
               downloadFileURI: this.showingData.wordTemplateURL,
               fileName: this.showingData.wordTemplateURL,
