@@ -1,14 +1,20 @@
-<h1>Cung cấp thông tin cho các báo cáo thống kê</h1>
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-folder-table mdi-18px"></i></span>
-            {{"sidebar-menu-major_handling_process_management" | translate}}
+            <span class="page-title-icon bg-primary text-white mr-2"><i
+                    class="mdi mdi-folder-table mdi-18px"></i></span>
+            {{ "sidebar-menu-business_report_provide_infor" | translate }}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-major_handling' | translate}}</a></li>
-                <li class="breadcrumb-item active">{{'sidebar-menu-major_handling_process_management' | translate}}</li>
+                <li class="breadcrumb-item">
+                    <a href="javascript:;" class="cursor-disabled">{{
+                        "sidebar-menu-enterprise_report" | translate
+                        }}</a>
+                </li>
+                <li class="breadcrumb-item active">
+                    {{ "sidebar-menu-business_report_provide_infor" | translate }}
+                </li>
             </ol>
         </nav>
     </div>
@@ -18,28 +24,25 @@
                 <div class="col-12 pt-0 pb-0">
                     <div class="group-right-items row">
                         <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
-                        <searchbox [id]='"processManagementSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                        <searchbox [id]="'processManagementSearchId'" [value]="searchKey" (onSearch)="search($event)">
+                        </searchbox>
                     </div>
                 </div>
             </div>
             <div class="row mt-4">
                 <div class="col-12 pt-0 pb-0">
-
-                    <app-report-table
-                    [menuRoute]="currentMenuRoute"
-                    [dataField]="dataField"
-                    [dataSource]="listProcesses">
-                    ></app-report-table>
-
-                  </div>
+                    <app-report-table [menuRoute]="currentMenuRoute" [dataField]="dataField"
+                        [dataSource]="listProcesses">
+                        ></app-report-table>
+                </div>
             </div>
         </div>
         <div class="card-footer">
             <div class="mt-2" *ngIf="totalProcesses > 0">
-                <ngb-pagination
-                    [(page)]="page" (pageChange)="changePage($event)"
-                    [pageSize]="pageSize" [collectionSize]="totalProcesses" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
-                    aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
+                    [collectionSize]="totalProcesses" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
+                    [ellipses]="false" aria-label="Default pagination"
+                    class="pt-3 pagination-rounded d-flex justify-content-end">
                 </ngb-pagination>
             </div>
         </div>

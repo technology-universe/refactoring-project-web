@@ -87,9 +87,7 @@ export class PublicationComponent implements OnInit {
         this.routerService.navigate(["report-form/publication/public-report-form"], {
             queryParams: {},
         });
-
     }
-
 
     getObjFields(layerCode, layerSubCode) {
         this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(
