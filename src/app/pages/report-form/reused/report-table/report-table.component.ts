@@ -27,6 +27,8 @@ export class ReportTableComponent implements OnInit {
     @Output() onDelete = new EventEmitter<object>();
     @Output() onView = new EventEmitter<object>();
     @Output() onStop = new EventEmitter<object>();
+    @Output() onProvide = new EventEmitter<object>();
+
 
 
 
@@ -74,5 +76,10 @@ export class ReportTableComponent implements OnInit {
 
     viewForm($event) {
         this.onView.emit($event);
+    }
+
+    provideForm($event)
+    {
+        this.onProvide.emit($event);
     }
 }

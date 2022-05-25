@@ -31,7 +31,9 @@
             </div>
             <div class="row mt-4">
                 <div class="col-12 pt-0 pb-0">
-                    <app-report-table [menuRoute]="currentMenuRoute" [dataField]="dataField"
+                    <app-report-table
+                        [menuRoute]="currentMenuRoute" [dataField]="dataField"
+                        (onProvide)="provide($event)"
                         [dataSource]="listProcesses">
                         ></app-report-table>
                 </div>
