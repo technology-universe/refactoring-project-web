@@ -9,6 +9,7 @@ import { Basic } from '@core/lib/basic';
   styleUrls: ['./view-detail.component.scss']
 })
 export class ViewDetailComponent implements OnInit {
+  
   @Input() objFields: ObjectFieldModel[];
   @Input() notShowFields: string[];
   @Input() data;
@@ -42,5 +43,4 @@ export class ViewDetailComponent implements OnInit {
   formatDateTime(date: string) {
     return Basic.formatDateTime(date);
   }
-
 }
