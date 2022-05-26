@@ -36,7 +36,7 @@ export const ConstantReport = {
   ESR_CREATE_REPORT_TEMPLATE: 'ESRReportTemplate',
   ESR_CRUD_REPORT_TEMPLATE: 'ESRReportTemplate/{id}',
   ESR_CRUD_BESE_ENT_BUSINESSOCDE : 'BaseEnt/byBusinessCode/{code}',
-  ESR_CRUD_ESRReportAssignment : 'ESRReportAssignment?businessCode=3700149018-002',
+  ESR_CRUD_ESRReportAssignment : 'ESRReportAssignment/Ent',
   ESR_IMPORT_EXCEL_REPORT_ASSIGNMENT: 'ESRReportAssignment/importExcel',
   ESR_CRUD_REPORT_ASSIGNMENT: 'ESRReportAssignment/{id}',
 }
