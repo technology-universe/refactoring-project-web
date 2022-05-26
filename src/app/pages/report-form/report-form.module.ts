@@ -5,13 +5,9 @@ import { ReusedModule } from '@reused/reused.module';
 import { ReportFormRoutingModule } from './report-form-routing.module';
 import { NgxGraphModule } from '@swimlane/ngx-graph';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
-import { FormatDatePipe, LimitText35 } from './shared/services/format-date.pipe';
 
 @NgModule({
-  declarations: [ 
-    FormatDatePipe,
-    LimitText35,
-  ],
+  declarations: [],
   imports: [
     CommonModule,
     ReportFormRoutingModule,
@@ -20,9 +16,6 @@ import { FormatDatePipe, LimitText35 } from './shared/services/format-date.pipe'
     NgxChartsModule,
     NgxGraphModule,
   ],
-  exports: [
-    FormatDatePipe,
-    LimitText35,
-  ]
+  exports: []
 })
 export class ReportFormModule { }

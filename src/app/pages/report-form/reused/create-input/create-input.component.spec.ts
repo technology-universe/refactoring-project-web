@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { EnterpriseModalComponent } from './enterprise-modal.component';
+import { CreateInputComponent } from './create-input.component';
 
-describe('EnterpriseModalComponent', () => {
-  let component: EnterpriseModalComponent;
-  let fixture: ComponentFixture<EnterpriseModalComponent>;
+describe('CreateInputComponent', () => {
+  let component: CreateInputComponent;
+  let fixture: ComponentFixture<CreateInputComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ EnterpriseModalComponent ]
+      declarations: [ CreateInputComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(EnterpriseModalComponent);
+    fixture = TestBed.createComponent(CreateInputComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

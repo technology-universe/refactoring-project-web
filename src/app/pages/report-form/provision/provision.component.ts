@@ -2,26 +2,11 @@ import { Component, OnInit, ViewChild } from "@angular/core";
 import { PerfectScrollbarConfigInterface } from "ngx-perfect-scrollbar";
 import { ToastrService } from "ngx-toastr";
 import { TranslateService } from "@ngx-translate/core";
-import {
-    ApiReturnModel,
-    ChangeURLModel,
-    ListPagingModel,
-} from "@shared/models/global.model";
-import {
-    AdmstrProcedSectorModel,
-    AdmstrProcedModel,
-    UpdateProcessModel,
-    EnterpriseReportTemplateModel,
-} from "../shared/models/bp.model";
-import { BPService } from "../shared/services/bp.service";
+import { ApiReturnModel, ChangeURLModel } from "@shared/models/global.model";
 import { AuthService } from "@app/core/services/auth/auth.service";
 import { ActivatedRoute, Router } from "@angular/router";
 import { BasicService } from "@core/services/basic/basic.service";
-import {
-    FieldsModelColumn,
-    LayerFieldsModel,
-} from "@app/shared/models/layerlist.model";
-import { LayerListService } from "@app/core/services/layerlist/layerlist.service";
+import { LayerFieldsModel } from "@app/shared/models/layerlist.model";
 import { ReportManagementService } from "../shared/services/report-management.service";
 
 @Component({
@@ -62,10 +47,8 @@ export class ProvisionComponent implements OnInit {
 
     constructor(
         public authService: AuthService,
-        private bpService: BPService,
         public toast: ToastrService,
         public translate: TranslateService,
-        private layerListService: LayerListService,
         private reportManagementService: ReportManagementService,
         private routerService: Router,
         public activatedRoute: ActivatedRoute,
@@ -82,7 +65,6 @@ export class ProvisionComponent implements OnInit {
     ngOnInit(): void {
         this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
     }
-
 
     changeUrl() {
         let currentUrl = window.location.pathname;
@@ -108,7 +90,6 @@ export class ProvisionComponent implements OnInit {
     }
 
     loadData(page: number, sort: string, sortBy: string, searchKey: string) {
-        let urlParams = `&statusCodes=${this.statusShow}`;
         this.isShowLoading = true;
         this.reportManagementService.getESRReportAssignment().subscribe(
             (rs) => {
@@ -117,10 +98,8 @@ export class ProvisionComponent implements OnInit {
                 if (result.code == 0) {
                     let data = result.data;
                     this.changeUrl();
-                    if (data.length > 0)
-                        this.listProcesses = data;
+                    if (data.length > 0) this.listProcesses = data;
                     this.totalProcesses = data.length;
-                    console.log(this.listProcesses);
                 } else {
                     if (!this.authService.checkInvalidResponse(result))
                         this.toast.error(result.message);
@@ -144,10 +123,8 @@ export class ProvisionComponent implements OnInit {
         this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
     }
 
-
     provide($event) {
         let id = $event.id;
-        console.log(id);
         this.routerService.navigate(["report-form/provision/provide", id], {
             queryParams: {},
         });

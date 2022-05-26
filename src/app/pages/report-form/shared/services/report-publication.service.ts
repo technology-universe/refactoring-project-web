@@ -33,5 +33,8 @@ export class ReportPublicationService {
         return this.http.put(url, data);
     }
 
-    
+    createMultiEnterprisePublic(data) {
+        const url = this.mainApiUrl.concat(ConstantReport.ESR_CREAD_MULTI_REPORT_ASSIGNMENT)
+        return this.http.post(url, data);
+    }
 }

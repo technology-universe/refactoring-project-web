@@ -39,4 +39,6 @@ export const ConstantReport = {
   ESR_CRUD_ESRReportAssignment : 'ESRReportAssignment/Ent',
   ESR_IMPORT_EXCEL_REPORT_ASSIGNMENT: 'ESRReportAssignment/importExcel',
   ESR_CRUD_REPORT_ASSIGNMENT: 'ESRReportAssignment/{id}',
+  ESR_CREAD_MULTI_REPORT_ASSIGNMENT: 'ESRReportAssignment/save'
+  
 }

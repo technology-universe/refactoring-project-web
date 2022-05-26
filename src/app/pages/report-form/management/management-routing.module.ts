@@ -14,7 +14,6 @@ const routes: Routes = [
   { path: 'create', canActivate:[AdminGuard], component: CreateComponent },
   { path: 'update/:id', canActivate:[AdminGuard], component: CreateComponent },
   { path: 'detail/:id', canActivate:[AdminGuard], component: DetailReportComponent },
-
 ];
 
 @NgModule({
