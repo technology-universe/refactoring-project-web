@@ -305,7 +305,7 @@ export class SidebarComponent implements OnInit {
           },
           {
             name: this.translate.instant("sidebar-menu-indicators"),
-            routerLink: `/${SystemRoutingEnum.INDICATOR}/targets`,
+            routerLink: `/${SystemRoutingEnum.INDICATOR}/planning`,
           },
           {
             name: this.translate.instant("sidebar-menu-indicators_valuetarget"),
