@@ -56,11 +56,15 @@ export class ReportManagementService {
         return this.http.get(url);
     }
 
-
-
     getEnterpriseByBussinessCode(businessCode) {
         const url = this.mainApiUrl.concat(`${ConstantReport.ESR_CRUD_BESE_ENT_BUSINESSOCDE}`)
         .replace('{code}', businessCode);
+        return this.http.get(url);
+    }
+
+    getESRReportAssignment()
+    {
+        const url = this.mainApiUrl.concat(`${ConstantReport.ESR_CRUD_ESRReportAssignment}`);
         return this.http.get(url);
     }
 }

@@ -626,7 +626,7 @@
     "process-management-detail_criteria_title": "Chi tiết tiêu chí thẩm định",
 
 
-    "enterprise-simple-report-management-code": "Mã",
+    "enterprise-simple-report-management-code": "Mã báo cáo",
     "enterprise-simple-report-management-name": "Tên báo cáo",
     "enterprise-simple-report-management-description": "Mô tả",
     "enterprise-simple-report-management-dueDate": "Ngày hết hạn báo cáo",
@@ -639,6 +639,14 @@
     "enterprise-simple-report-management-confirm-stop-report": "Xác nhận ngừng yêu cầu báo cáo và gửi mail thông báo cho doanh nghiệp",
     "enterprise-simple-report-management-confirm-stop-report-success": "Xác nhận ngừng yêu cầu báo cáo và gửi mail thông báo cho doanh nghiệp thành công",
     "enterprise-simple-report-management-provide-report": "Cung cấp mẫu báo cáo",
+    "enterprise-simple-report-management-date-update-status-report": "Ngày cập nhật trạng thái template gần nhất",
+    "enterprise-simple-report-management-status-assignment": "Trạng thái Assignment",
+    "enterprise-simple-report-management-date-update-status-assignment": "Ngày cập nhật trạng thái assignment gần nhất",
+    "enterprise-simple-report-management-action": "Thao tác",
+
+
+
+
 
 
 

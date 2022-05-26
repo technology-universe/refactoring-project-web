@@ -42,11 +42,6 @@ export class ProvideReportComponent implements OnInit {
 
     getdataObj() {
 
-
-
-        // alert("ahihi");
-        // this.businessCode = '3702485696';
-
         this.reportManagementService.getEnterpriseByBussinessCode(this.businessCode)
             .subscribe(
                 (rs) => {
@@ -58,24 +53,17 @@ export class ProvideReportComponent implements OnInit {
                         console.log(data);
                         this.isSelectedEnterprise = false;
                         this._formComponent.setData(data);
-                        // if (data.content) {
-                        //     this.listProcesses = data.content;
-                        // }
-                        // this.totalProcesses = data.totalElements;
                     } else {
-
+                        this.isSelectedEnterprise = true;
                         if (!this.authService.checkInvalidResponse(result))
                             this.toast.error(result.message);
                     }
                 },
                 (error) => {
+                    this.isSelectedEnterprise = true;
                     this.toast.error(error.message);
                 }
             );
-
-
-
-
     }
 
 }

@@ -27,22 +27,17 @@
                             <div class="title">
                                 <span>{{'subtable-business' | translate}}</span>
                             </div>
-                            <div class="container-input col-lg-8 col-md-8 col-sm-12">
+                            <div class="container-input col-lg-12 col-md-12 col-sm-12">
                                 <input [(ngModel)]="businessCode" type="text"
                                     placeholder='{{"subtable-business-code-branch-code" | translate}}'>
                             </div>
                         </div>
-                        <!-- <div class="col-md-6 col-12 pl-3 pr-3">
-
-                        </div> -->
                     </div>
-                    <div class="container-button">
+                    <div class="text-center pb-2">
                         <button [disabled]="isDisabled()" (click)="getdataObj()" class="btn btn-primary mr-2 p-2">
                             <i class="mdi mdi-magnify"></i> {{"subtable-get-infomation-business" | translate }}
                         </button>
                     </div>
-
-
                 </div>
                 <app-extended-form [hidden]="isSelectedEnterprise" class="w-100"></app-extended-form>
             </div>
