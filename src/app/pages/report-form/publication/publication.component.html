@@ -1,8 +1,7 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-folder-table mdi-18px"></i></span>
-            {{"sidebar-menu-major_simple_public_report_management" | translate}}
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-folder-table mdi-18px"></i></span> {{"sidebar-menu-major_simple_public_report_management" | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -26,12 +25,7 @@
                 <div class="col-12 pt-0 pb-0">
                     <div class="table-responsive">
                         <perfect-scrollbar [config]="scrollbarConfig">
-                            <app-report-table
-                            [menuRoute]="currentMenuRoute"
-                            [dataField]="dataField"
-                            (onPublic)="publicForm($event)"
-                            (onStop)="StopForm($event)"
-                            [dataSource]="listProcesses">
+                            <app-report-table [menuRoute]="currentMenuRoute" [dataField]="dataField" (onPublic)="publicForm($event)" (onStop)="stopForm($event)" [dataSource]="listProcesses">
                             </app-report-table>
                         </perfect-scrollbar>
                         <div class="mt-2" *ngIf="totalProcesses == 0">
@@ -43,15 +37,10 @@
         </div>
         <div class="card-footer">
             <div class="mt-2" *ngIf="totalProcesses > 0">
-                <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
-                    [collectionSize]="totalProcesses" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
-                    [ellipses]="false" aria-label="Default pagination"
-                    class="pt-3 pagination-rounded d-flex justify-content-end">
+                <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize" [collectionSize]="totalProcesses" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
                 </ngb-pagination>
             </div>
         </div>
     </div>
 </div>
-<!-- <update-process-modal (onSubmit)="submitUpdateProcess($event)"></update-process-modal> -->
-<confirm-modal  (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
-
+<confirm-modal (onClick)="submit()" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

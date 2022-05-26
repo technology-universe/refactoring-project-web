@@ -3,12 +3,11 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@shared/models/global.model';
-import { AdmstrProcedModel, EnterpriseReportTemplateModel } from '../shared/models/bp.model';
+import { EnterpriseReportTemplateModel } from '../shared/models/bp.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BasicService } from '@core/services/basic/basic.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
-import { FieldsModelColumn, LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { ReportManagementService } from '../shared/services/report-management.service';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 
@@ -68,7 +67,6 @@ export class PublicationComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        console.log(this.currentMenuRoute);
         this.getObjFields(this.objClassCode, this.objClassSubCode);
         this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey)
     }
@@ -80,7 +78,7 @@ export class PublicationComponent implements OnInit {
         });
     }
 
-    StopForm($event) {
+    stopForm($event) {
         let id = $event.id;
         this.id = id;
         this.title = "enterprise-simple-report-management-confirm-stop-report";
@@ -89,15 +87,14 @@ export class PublicationComponent implements OnInit {
         this.stopModal.open(id);
     }
 
-    submit($event)
-    {
+    submit() {
         this.stopModal.close();
         let data = {
             "status": {
                 "code": "0"
             }
-        }
-        this.reportManagementService.stopReportTemplateById(this.id,data).subscribe(rs => {
+        };
+        this.reportManagementService.stopReportTemplateById(this.id, data).subscribe(rs => {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
                 this.toast.success(this.translate.instant('enterprise-simple-report-management-confirm-stop-report-success'));
@@ -108,9 +105,7 @@ export class PublicationComponent implements OnInit {
         }, error => {
             this.toast.error(error.message);
         })
-
     }
-
 
     getObjFields(layerCode, layerSubCode) {
         this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(
@@ -198,38 +193,5 @@ export class PublicationComponent implements OnInit {
         this.page = 1;
         this.searchKey = $event.search_string;
         this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey);
-    }
-
-    detail(proc: AdmstrProcedModel) {
-        this.routerService.navigate(['major-handling/process-management/detail', proc.id], { queryParams: {} });
-    }
-
-    criteriaDetail(proc: AdmstrProcedModel) {
-        this.routerService.navigate(['major-handling/process-management/criteria-detail', proc.id], { queryParams: {} });
-    }
-
-    edit(proc: AdmstrProcedModel) {
-        //open modal edit name
-        // this._updateModal.open(proc);
-    }
-
-    submitUpdateProcess($event) {
-        // let id = $event.id;
-        // let data = {
-        //     name: $event.name
-        // } as UpdateProcessModel;
-        // this.bpService.updateAdmstrProced(id, data).subscribe(rs => {
-        //     let result = rs as ApiReturnModel;
-        //     if (result.code == 0) {
-        //         this._updateModal.close();
-        //         this.loadData(this.selectedAdmstrProcedSectorId, this.page, this.sort, this.sortBy, this.searchKey);
-        //         this.toast.success(this.translate.instant("process-management-edit_success"));
-        //     } else {
-        //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        //     }
-        // }, error => {
-        //     this.toast.error(error.message);
-        // })
-
     }
 }

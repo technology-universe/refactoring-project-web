@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { UpdateComponent } from './update.component';
+import { EnterpriseModalComponent } from './enterprise-modal.component';
 
-describe('UpdateComponent', () => {
-  let component: UpdateComponent;
-  let fixture: ComponentFixture<UpdateComponent>;
+describe('EnterpriseModalComponent', () => {
+  let component: EnterpriseModalComponent;
+  let fixture: ComponentFixture<EnterpriseModalComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ UpdateComponent ]
+      declarations: [ EnterpriseModalComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(UpdateComponent);
+    fixture = TestBed.createComponent(EnterpriseModalComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

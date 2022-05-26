@@ -1,12 +1,12 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-field_survey" | translate}}</a></li>
-                <li class="breadcrumb-item" aria-current="page"><a routerLink="/field-survey/survey-plan">{{"sidebar-menu-field_survey_plan" | translate}}</a></li>
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-enterprise_report" | translate}}</a></li>
+                <li class="breadcrumb-item" aria-current="page"><a routerLink="/report-form/management">{{"sidebar-menu-major_simple_report_management" | translate}}</a></li>
                 <li class="breadcrumb-item active" *ngIf="isCreatePage" aria-current="page">{{"global_create" | translate}}</li>
                 <li class="breadcrumb-item active" *ngIf="!isCreatePage" aria-current="page">{{"global_edit" | translate}}</li>
             </ol>
@@ -30,8 +30,7 @@
                                 </div>
                                 <div class="col-7 p-1">
                                     <span class="ml-4">{{fileInfoExcel.length}} {{'global_view_uploaded_file' | translate}}</span>
-                                    <button (click)="openUploadFileExcel()" class="btn btn-icon text-info"
-                                    title="{{'digitized-records_upload_file' | translate}}"><i
+                                    <button (click)="openUploadFileExcel()" class="btn btn-icon text-info" title="{{'digitized-records_upload_file' | translate}}"><i
                                         class="mdi mdi-upload"></i></button>
                                 </div>
                             </div>
@@ -41,8 +40,7 @@
                                 </div>
                                 <div class="col-7 p-1">
                                     <span class="ml-4">{{fileInfoWord.length}} {{'global_view_uploaded_file' | translate}}</span>
-                                    <button (click)="openUploadFileWord()" class="btn btn-icon text-info"
-                                        title="{{'digitized-records_upload_file' | translate}}"><i
+                                    <button (click)="openUploadFileWord()" class="btn btn-icon text-info" title="{{'digitized-records_upload_file' | translate}}"><i
                                             class="mdi mdi-upload"></i></button>
                                 </div>
                             </div>
@@ -59,16 +57,8 @@
     </div>
 </div>
 
-<file-upload-modal #fileInfoExcelChild
-    [fileType]="reportFileType"
-    [fileData]="fileInfoExcel"
-    [multiple]="false"
-    (submit)="updateExcelURL($event)">
+<file-upload-modal #fileInfoExcelChild [fileType]="reportFileType" [fileData]="fileInfoExcel" [multiple]="false" (submit)="updateExcelURL($event)">
 </file-upload-modal>
 
-<file-upload-modal #fileInfoWordChild
-    [fileType]="reportFileType"
-    [fileData]="fileInfoWord"
-    [multiple]="false"
-    (submit)="updateWordURL($event)">
+<file-upload-modal #fileInfoWordChild [fileType]="reportFileType" [fileData]="fileInfoWord" [multiple]="false" (submit)="updateWordURL($event)">
 </file-upload-modal>

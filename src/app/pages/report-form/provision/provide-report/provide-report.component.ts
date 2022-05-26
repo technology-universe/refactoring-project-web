@@ -14,7 +14,7 @@ import { ExtendedFormComponent } from './extended-form/extended-form.component';
 export class ProvideReportComponent implements OnInit {
 
     businessCode: string;
-    isSelectedEnterprise : boolean;
+    isSelectedEnterprise: boolean;
     @ViewChild(ExtendedFormComponent) _formComponent: ExtendedFormComponent;
 
     constructor(

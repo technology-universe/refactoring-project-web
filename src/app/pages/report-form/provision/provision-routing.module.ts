@@ -7,7 +7,6 @@ import { ProvideReportComponent } from './provide-report/provide-report.componen
 const routes: Routes = [
   { path: '', canActivate: [EntGuard], component: ProvisionComponent },
   { path: 'provide/:id', canActivate: [EntGuard], component: ProvideReportComponent },
-//   { path: 'criteria-detail/:id', canActivate: [EntGuard], component: CriteriaDetailComponent },
 ];
 
 @NgModule({

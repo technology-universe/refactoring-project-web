@@ -2,8 +2,7 @@
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <span class="page-title-icon bg-primary text-white mr-2"><i
-                    class="mdi mdi-folder-table mdi-18px"></i></span>
-            {{ "sidebar-menu-business_report_provide_infor" | translate }}
+                    class="mdi mdi-folder-table mdi-18px"></i></span> {{ "sidebar-menu-business_report_provide_infor" | translate }}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -30,13 +29,6 @@
                 </div>
             </div>
             <div class="row mt-4">
-                <!-- <div class="col-12 pt-0 pb-0">
-                    <app-report-table
-                        [menuRoute]="currentMenuRoute" [dataField]="dataField"
-                        (onProvide)="provide($event)"
-                        [dataSource]="listProcesses">
-                        ></app-report-table>
-                </div> -->
                 <div class="col-12 pt-0 pb-0">
                     <div class="table-responsive">
                         <perfect-scrollbar [config]="scrollbarConfig">
@@ -76,8 +68,8 @@
                                             </p>
                                         </td>
                                         <td>
-                                            <p *ngIf="proc.reportTemplate.name " class="mb-1">{{proc.reportTemplate.name
-                                                }}</p>
+                                            <p *ngIf="proc.reportTemplate.name " class="mb-1">{{proc.reportTemplate.name }}
+                                            </p>
                                             <p *ngIf="!proc?.reportTemplate?.name " class="not-found-content mb-1">
                                                 <i>{{'global_no-infor' | translate}}</i>
                                             </p>
@@ -85,15 +77,13 @@
                                         <td>
                                             <p *ngIf="proc.reportTemplate.description" class="mb-1">
                                                 {{proc.reportTemplate.description}}</p>
-                                            <p *ngIf="!proc?.reportTemplate?.description"
-                                                class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i>
+                                            <p *ngIf="!proc?.reportTemplate?.description" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i>
                                             </p>
                                         </td>
                                         <td>
                                             <p *ngIf="proc.reportTemplate.statusUpdAt" class="mb-1">
                                                 {{proc.reportTemplate.statusUpdAt}}</p>
-                                            <p *ngIf="!proc?.reportTemplate?.statusUpdAt"
-                                                class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i>
+                                            <p *ngIf="!proc?.reportTemplate?.statusUpdAt" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i>
                                             </p>
                                         </td>
                                         <td class="text-center text-break">
@@ -102,7 +92,6 @@
                                             'badge-bg-danger': proc?.status?.code== '2'}">
                                                 {{proc.status.name}}
                                             </label>
-                                            <!-- <p *ngIf="proc.status.code" class="mb-1">{{proc.status.name}}</p> -->
                                             <p *ngIf="!proc?.status?.code" class="not-found-content mb-1">
                                                 <i>{{'global_no-infor' | translate}}</i>
                                             </p>
@@ -114,8 +103,7 @@
                                             </p>
                                         </td>
                                         <td class="text-center">
-                                            <button (click)="provide(proc)" class="btn btn-action"
-                                                title="{{'global_detail' | translate}}"><span
+                                            <button (click)="provide(proc)" class="btn btn-action" title="{{'subtable-get-infomation-business' | translate}}"><span
                                                     class="mdi mdi-file-send text-success"></span></button>
                                         </td>
                                     </tr>
@@ -131,10 +119,7 @@
         </div>
         <div class="card-footer">
             <div class="mt-2" *ngIf="totalProcesses > 0">
-                <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
-                    [collectionSize]="totalProcesses" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
-                    [ellipses]="false" aria-label="Default pagination"
-                    class="pt-3 pagination-rounded d-flex justify-content-end">
+                <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize" [collectionSize]="totalProcesses" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
                 </ngb-pagination>
             </div>
         </div>

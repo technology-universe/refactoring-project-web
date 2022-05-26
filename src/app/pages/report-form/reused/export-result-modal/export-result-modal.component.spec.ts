@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import {  SearchBoxDocumentComponent } from './search-box.component';
+import { ExportResultModalComponent } from './export-result-modal.component';
 
-describe('SearchBoxDocumentComponent', () => {
-  let component: SearchBoxDocumentComponent;
-  let fixture: ComponentFixture<SearchBoxDocumentComponent>;
+describe('ExportResultModalComponent', () => {
+  let component: ExportResultModalComponent;
+  let fixture: ComponentFixture<ExportResultModalComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ SearchBoxDocumentComponent ]
+      declarations: [ ExportResultModalComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(SearchBoxDocumentComponent);
+    fixture = TestBed.createComponent(ExportResultModalComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
