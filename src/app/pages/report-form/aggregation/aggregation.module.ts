@@ -10,7 +10,6 @@ import { AggregationComponent } from './aggregation.component';
 import { UpdateComponent } from './update/update.component';
 import { DetailComponent } from './detail/detail.component';
 import { GraphComponent } from './detail/graph/graph.component';
-import { CriteriaDetailComponent } from './criteria-detail/criteria-detail.component';
 import { TreeTableModule } from 'primeng/treetable';
 import { MainComponent } from './main/main.component';
 import { SampleDetailComponent } from './sample-detail/sample-detail.component';
@@ -23,7 +22,7 @@ import { TranslateModule } from '@ngx-translate/core';
 
 
 @NgModule({
-  declarations: [AggregationComponent, UpdateComponent, DetailComponent, GraphComponent, CriteriaDetailComponent, MainComponent, SampleDetailComponent, SampleSaveModalComponent, ViewSampleComponent],
+  declarations: [AggregationComponent, UpdateComponent, DetailComponent, GraphComponent, MainComponent, SampleDetailComponent, SampleSaveModalComponent, ViewSampleComponent],
   imports: [
     CommonModule,
     AggregationRoutingModule,

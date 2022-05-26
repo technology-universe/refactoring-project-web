@@ -12,128 +12,145 @@ import { ViewSampleComponent } from '../view-sample/view-sample.component';
 
 
 @Component({
-  selector: 'sample-detail',
-  templateUrl: './sample-detail.component.html',
-  styleUrls: ['./sample-detail.component.scss']
+    selector: 'sample-detail',
+    templateUrl: './sample-detail.component.html',
+    styleUrls: ['./sample-detail.component.scss']
 })
 export class SampleDetailComponent implements OnInit {
-  dataTable = [];
-  allDataTable = [];
-  dataTableFilter = [];
-  filterData = [];
+    dataTable = [];
+    allDataTable = [];
+    dataTableFilter = [];
+    filterData = [];
 
-  boolen = false;
-  objectData = ["name","decription"];
-  page: number = 1;
-  pageSize: number = 7;
-  collectionSize: number;
-  size = 'lg';
-  src: any;
-  searchKey: string = "";
-  sort: string = "desc";
-  sortBy: string = "createdAt";
+    boolen = false;
+    objectData = ["name", "decription"];
+    page: number = 1;
+    pageSize: number = 7;
+    collectionSize: number;
+    size = 'lg';
+    src: any;
+    searchKey: string = "";
+    sort: string = "desc";
+    sortBy: string = "createdAt";
 
-  scrollbarBody: PerfectScrollbarConfigInterface = {};
-  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
-  @ViewChild(SampleSaveModalComponent) saveModal;
-  @ViewChild(ViewSampleComponent) ViewSampleModal;
+    scrollbarBody: PerfectScrollbarConfigInterface = {};
+    scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+    @ViewChild(SampleSaveModalComponent) saveModal;
+    @ViewChild(ViewSampleComponent) ViewSampleModal;
 
 
-  constructor(
-    private reported: ReportService,
-    public toast: ToastrService,
-    public basicService: BasicService,
-    private authService: AuthService,
-    public translate: TranslateService,
+    constructor(
+        private reported: ReportService,
+        public toast: ToastrService,
+        public basicService: BasicService,
+        private authService: AuthService,
+        public translate: TranslateService) { }
 
-  ) { }
-
-  public ngOnInit() {
-    this.getListSample();
-    this.getBusinessSubmitted();
-  }
-  openModal(code, name) {
-    this.saveModal.open(code, name);
-  }
-  getListSample() {
-    this.reported.getListSample().subscribe((res: ApiReturnModel) => {
-      if (res.code == 0) {
-        this.allDataTable = res.data;
-        this.dataTableFilter = res.data;
+    public ngOnInit() {
+        // this.getListSample();
         this.getBusinessSubmitted();
-      }
-      else {
-        if (!this.authService.checkInvalidResponse(res)) this.toast.error(res.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    });
-  }
-
-  detailSample(data) {
-    this.ViewSampleModal.open(data);
-  }
-
-  changePage() {
-    this.collectionSize = this.dataTableFilter.length;
-    this.dataTable = this.dataTableFilter.map((user, i) => ({ id: i + 1, ...user }))
-      .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
-  }
-
-  search(event) {
-    let a = decodeURI(event.search_string);
-    let sear = a.trim().toLowerCase();
-    if (a == '') {
-      this.dataTableFilter = this.allDataTable;
+        this.getReportList();
     }
-    else {
-      this.filterData = this.allDataTable.filter(x => {
-        let row = x;
-        for (let key of this.objectData) {
-          let cell = row[key];
-          if (cell != null) {
-            let cell = row[key].toString().toLowerCase()
-            if (cell.includes(sear)) {
-              return row
+
+    openModal(code, name) {
+        this.saveModal.open(code, name);
+    }
+
+    getListSample() {
+        this.reported.getListSample().subscribe((res: ApiReturnModel) => {
+            if (res.code == 0) {
+                this.allDataTable = res.data;
+                this.dataTableFilter = res.data;
+                this.getBusinessSubmitted();
             }
-          }
-        }
-      });
-      this.dataTableFilter = this.filterData;
+            else {
+                if (!this.authService.checkInvalidResponse(res)) this.toast.error(res.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        });
     }
-    this.changePage();
-  }
 
-  getBusinessSubmitted() {
-    this.allDataTable.forEach(function(e){
-      if (typeof e === "object" ){
-        e["businessSubmitted"] = 0;
-      }
-    });
-    this.changePage();
-    console.log("allDataTable", this.allDataTable);
-    // this.reported.getListSample().subscribe((res: ApiReturnModel) => {
-    //   if (res.code == 0) {
-    //     this.allDataTable = res.data;
-    //     this.dataTableFilter = res.data;
-    //     console.log("dataTableFilter", this.dataTableFilter);
-    //     this.changePage();
-    //   }
-    //   else {
-    //     if (!this.authService.checkInvalidResponse(res)) this.toast.error(res.message);
-    //   }
-    // }, error => {
-    //   this.toast.error(error.message);
-    // });
-  }
+    getReportList() {
+        this.reported.getReportList().subscribe((res: ApiReturnModel) => {
+            if (res.code == 0) {
+                console.log('reportlist', res.data);
+                this.allDataTable = res.data;
+                this.dataTableFilter = res.data;
+                this.getBusinessSubmitted();
+            }
+            else {
+                if (!this.authService.checkInvalidResponse(res)) this.toast.error(res.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        });
+    }
 
-  getBusinessSubmittedList(row) {
-    console.log('getBusinessSubmittedList', row);
-  }
+    detailSample(data) {
+        this.ViewSampleModal.open(data);
+    }
 
-  choseReportAggregation(row) {
-    console.log('choseReportAggregation', row);
-  }
+    changePage() {
+        this.collectionSize = this.dataTableFilter.length;
+        this.dataTable = this.dataTableFilter.map((user, i) => ({ id: i + 1, ...user }))
+            .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
+    }
+
+    search(event) {
+        let a = decodeURI(event.search_string);
+        let sear = a.trim().toLowerCase();
+        if (a == '') {
+            this.dataTableFilter = this.allDataTable;
+        }
+        else {
+            this.filterData = this.allDataTable.filter(x => {
+                let row = x;
+                for (let key of this.objectData) {
+                    let cell = row[key];
+                    if (cell != null) {
+                        let cell = row[key].toString().toLowerCase()
+                        if (cell.includes(sear)) {
+                            return row
+                        }
+                    }
+                }
+            });
+            this.dataTableFilter = this.filterData;
+        }
+        this.changePage();
+    }
+
+    getBusinessSubmitted() {
+        this.allDataTable.forEach(function (e) {
+            if (typeof e === "object") {
+                e["businessSubmitted"] = 0;
+            }
+        });
+        this.changePage();
+        console.log("allDataTable", this.allDataTable);
+        // this.reported.getListSample().subscribe((res: ApiReturnModel) => {
+        //   if (res.code == 0) {
+        //     this.allDataTable = res.data;
+        //     this.dataTableFilter = res.data;
+        //     console.log("dataTableFilter", this.dataTableFilter);
+        //     this.changePage();
+        //   }
+        //   else {
+        //     if (!this.authService.checkInvalidResponse(res)) this.toast.error(res.message);
+        //   }
+        // }, error => {
+        //   this.toast.error(error.message);
+        // });
+    }
+
+    getBusinessSubmittedList(row) {
+        console.log('getBusinessSubmittedList', row);
+    }
+
+    choseReportAggregation(row) {
+        console.log('choseReportAggregation', row);
+    }
 
 
 }

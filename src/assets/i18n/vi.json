@@ -3144,9 +3144,11 @@
     "zoning-management-statistical": "Loại thống kê",
     "zoning-management-done": "Tổng hợp thực hiện quy hoạch",
 
-    "business-report-name-sample": "Tên mẫu báo cáo",
+    "business-report-create_enterprise": "Doanh nghiệp công khai",
+    "business-report-name-sample": "Tên mẫu báo cáo doanh nghiệp",
     "business-report-decription": "Mô tả",
     "business-report-submitted": "Số doanh nghiệp đã gửi báo cáo",
     "business-report-submitted-list": "Danh sách doanh nghiệp đã gửi báo cáo",
-    "business-report-create_enterprise": "Doanh nghiệp công khai"
+    "business-report-due-date": "Ngày hết hạn báo cáo"
+
 }

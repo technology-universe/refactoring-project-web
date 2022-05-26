@@ -126,6 +126,11 @@ export class ReportService {
         return this.http.get(url);
     }
 
+    getReportList() {
+        const url = this.mainApiUrl.concat(ConstantReport.ESR_CREATE_REPORT_TEMPLATE);
+        return this.http.get(url);
+    }
+
     getReportSample(data) {
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_SAMPLE_REPORT);
         return this.http.post(url, data);
