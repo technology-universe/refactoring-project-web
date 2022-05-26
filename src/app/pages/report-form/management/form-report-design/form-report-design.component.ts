@@ -405,7 +405,8 @@ export class FormReportDesignComponent implements OnInit {
 
     this.elementIndex = Array.prototype.findIndex.call(formDesignContainer.children, component => component === this.draggingElementControl);
 
-    formDesignContainer.removeChild(this.draggingElementControl);
+    // formDesignContainer.removeChild(this.draggingElementControl);
+    this.draggingElementControl.remove();
 
     this.draggingElementControl = undefined;
 

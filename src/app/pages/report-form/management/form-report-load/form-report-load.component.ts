@@ -17,7 +17,6 @@ import { LocalStorageKey } from '@app/core/constant/AnyConstant';
 import { AutoFormComponent } from '@app/reused/auto-form/auto-form.component';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 import { AgriIndFacilityModel } from '@app/pages/maps/extended/shared/models/extended-data.model';
-import { EFormDataTypeModel, ProcStepEFormDetailModel } from '@app/pages/report-form/shared/models/e-form.model';
 import { RegexType } from '@app/shared/enums/auto-form-regex.enum';
 import { ProcStepReportFormDetailModel, ReportFormFieldsModel } from '@app/pages/report-form/shared/models/report-form.model';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
