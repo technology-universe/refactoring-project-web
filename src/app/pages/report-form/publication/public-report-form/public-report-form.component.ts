@@ -10,10 +10,14 @@ import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/select
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { LayerListModel } from '@app/shared/models/layerlist.model';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
+import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
-import { EnterpriseModalComponent } from '../../reused/enterprise-modal/enterprise-modal.component';
+import { SelectboxMultiChoiceV1Component } from '../../reused/selectbox-multi-choice-v1/selectbox-multi-choice-v1.component';
 import { ReportManagementService } from '../../shared/services/report-management.service';
+import { ReportPublicationService } from '../../shared/services/report-publication.service';
+import * as XLSX from 'xlsx';
+import { ExportResultModalComponent } from '../../reused/export-result-modal/export-result-modal.component';
 
 @Component({
     selector: 'app-public-report-form',
@@ -21,15 +25,27 @@ import { ReportManagementService } from '../../shared/services/report-management
     styleUrls: ['./public-report-form.component.scss']
 })
 export class PublicReportFormComponent implements OnInit {
-    @ViewChild(EnterpriseModalComponent) _enterpriseModal: EnterpriseModalComponent;
+    @ViewChild('selectboxObjClassId') _selectboxField: SelectboxWSearchComponent;
+    @ViewChild('selectboxEnterpriseId') _selectboxEnterprise: SelectboxMultiChoiceV1Component;
+    @ViewChild(ExportResultModalComponent) _resultModal: ExportResultModalComponent;
 
-    objClassList: any[] = [];
-    selectionDataLayer: LayerListModel = new LayerListModel;
-    selectionEnterprise: any = {};
-    listEnterprises: any = [];
-    selectboxTitle: string = "search-widget-selectbox_title";
+    enterpriseButton: any = {
+        handmade: "handmade",
+        importExcel: "importExcel",
+    };
+    selectedAddingMode: string = "handmade";
 
-    @ViewChild("selectboxEnterpriseId") _selectboxEnterprise;
+    isAddingDataByExcel: boolean = false;
+    isDisabledSubmitImport: boolean = true;
+    elementInputFile: any;
+    fileUpload: any;
+    excelFileData: any;
+
+    selectedDataLayer: LayerListModel = new LayerListModel;
+    objClassList: any;
+
+    selectedEnterprise: any[] = [];
+    listEnterprises: any;
 
     scrollbarConfig: PerfectScrollbarConfigInterface = {};
     objFields: ObjectFieldModel[] = [];
@@ -38,6 +54,7 @@ export class PublicReportFormComponent implements OnInit {
     dataId: string = "";
     showingData: any;
 
+    fileCode: string = "ESRReportAssignment";
     code: string = "ESRReportTemplate";
     subCode: string = "";
     isCreatePage: boolean;
@@ -48,7 +65,11 @@ export class PublicReportFormComponent implements OnInit {
         private activatedRoute: ActivatedRoute,
         private authService: AuthService,
         private toast: ToastrService,
-        public reportManagementService: ReportManagementService
+        private extMgntService: ExtendedManagementService,
+        private layerListService: LayerListService,
+        public reportManagementService: ReportManagementService,
+        public reportPublicationService: ReportPublicationService,
+        public translate: TranslateService
     ) {
         this.activatedRoute.params.subscribe((params) => {
             this.dataId = params.id;
@@ -62,6 +83,7 @@ export class PublicReportFormComponent implements OnInit {
             this.isCreatePage = true;
         }
         this.loadObjFields();
+        this.loadObjClassData();
     }
 
     loadObjFields() {
@@ -105,10 +127,88 @@ export class PublicReportFormComponent implements OnInit {
         );
     }
 
-    openEnterpriseModal() {
-        console.log("openEnterpriseModal");
-        this._enterpriseModal.open("")
+    //#region Enterprise
+    onSelectAddingType(mode: string) {
+        this.selectedAddingMode = mode;
+        if (mode == this.enterpriseButton.handmade) {
+            // do somethings
+        }
+        if (mode == this.enterpriseButton.importExcel) {
+            this.isDisabledSubmitImport = true;
+        }
     }
+    //#endregion
+
+    //#region IMPORT EXCEL
+    cancelAdd() {
+        if (this.elementInputFile) {
+            this.elementInputFile.value = "";
+            this.elementInputFile.nextElementSibling.innerText = this.translate.instant("editor-widget-import_choosing_file");;
+        }
+        this.fileUpload = null;
+        this.isAddingDataByExcel = false;
+        this.isDisabledSubmitImport = true;
+    }
+
+    onFileSelected($event) {
+        if (this.fileUpload) this.fileUpload = null;
+        this.elementInputFile = $event.target;
+
+        //get and check file
+        this.fileUpload = $event.target.files[0];
+        if (this.fileUpload.type === "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") this.isDisabledSubmitImport = false;
+        else {
+            this.toast.error(this.translate.instant("editor-widget-import_invalid_file"));
+            this.isDisabledSubmitImport = true;
+        }
+
+        //review file name
+        var fileName = this.fileUpload.name;
+        var nextSibling = $event.target.nextElementSibling;
+        nextSibling.innerText = fileName;
+
+        //read excel  with file reader & xlsx
+        const reader: FileReader = new FileReader();
+        reader.readAsBinaryString(this.fileUpload);
+        reader.onload = (e: any) => {
+            const binarystr: string = e.target.result;
+            const wb: XLSX.WorkBook = XLSX.read(binarystr, { type: 'binary' });
+            const wsname: string = wb.SheetNames[0];
+            const ws: XLSX.WorkSheet = wb.Sheets[wsname];
+            const data = XLSX.utils.sheet_to_json(ws);
+            this.excelFileData = data;
+            this.excelFileData.shift();
+        };
+    }
+
+    reviewImportExcel() {
+        console.log("reviewImportExcel");
+    }
+
+    submitImportExcel() {
+        this.isAddingDataByExcel = true;
+        this.reportPublicationService.importEnterpriseEmailExcel(this.fileUpload.name, this.fileUpload).subscribe(rs => {
+            this.isAddingDataByExcel = false;
+            let result = rs as ApiReturnModel;
+            if (!this.authService.checkInvalidResponse(result)) {
+                this._resultModal.open(this.excelFileData, result.data);
+            }
+        }, error => {
+            this.isAddingDataByExcel = false;
+            this.toast.error(error.message);
+        })
+    }
+
+    downloadSampleFile() {
+        let tmp = new Date().getTime();
+        let fileName = this.fileCode + tmp;
+        let url = "assets/file/ExcelImport_New/ExcelImport_" + this.fileCode + ".xlsx"
+        let link = document.createElement("a");
+        link.download = fileName;
+        link.href = url;
+        link.click();
+    }
+    //#endregion
 
     //#region Auto Form
     renderNameByCode(code: string) {
@@ -135,51 +235,72 @@ export class PublicReportFormComponent implements OnInit {
             this._notShowingEditorFields,
             true
         );
-        console.log("_returnData", this._returnData);
     }
     //#endregion
 
-    // loadObjClassData() {
-    //     this.layerListService.getList("").subscribe(rs => {
-    //         let result = rs as ApiReturnModel;
-    //         if (result.code == 0) {
-    //             this.objClassList = result.data;
-    //         } else {
-    //             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-    //         }
-    //     }, error => {
-    //         this.toast.error(error.message);
-    //     })
-    // }
-
-    submit() {
-        // /ESRReportTemplate/{id}
+    submitPublicEnterprise() {
+        // add
     }
 
-    // onSelectDataLayer($event) {
-    //     this.selectionDataLayer = $event.data;
-    //     this.getListEnterprises(this.selectionDataLayer.code, this.selectionDataLayer.subCode);
-    // }
+    submit() {
+        let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+        this.reportPublicationService.updateEnterpriseReportAssignment(this.dataId, data).subscribe(
+            (rs) => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.showingData = result.data;
+                    this.filterNotInputFields();
+                    this.toast.success(this.translate.instant("create-success"));
+                    this.back();
+                } else {
+                    if (!this.authService.checkInvalidResponse(result))
+                        this.toast.error(result.message);
+                }
+            },
+            (error) => {
+                this.toast.error(error.message);
+            }
+        );
+    }
 
-    // refreshEnterpriseDisplay() {
-    //     this.getListEnterprises(this.selectionDataLayer.code, this.selectionDataLayer.subCode);
-    // }
+    //#region enterprise
+    loadObjClassData() {
+        this.layerListService.getList("").subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.objClassList = result.data;
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
+    }
 
-    // getListEnterprises(layerCode: string, layerSubCode: string) {
-    //     this.extMgntService.getListBaseEnt(layerCode, layerSubCode).subscribe(rs => {
-    //         let result = rs as ApiReturnModel;
-    //         if (result.code == 0) {
-    //             this.listEnterprises = result.data;
-    //             this._selectboxEnterprise.dropdownData = this.listEnterprises;
+    getListEnterprises(layerCode: string, layerSubCode: string) {
+        this.extMgntService.getListBaseEnt(layerCode, layerSubCode).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.listEnterprises = result.data;
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
+    }
 
-    //             console.log(this.listEnterprises);
-    //         } else {
-    //             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-    //         }
-    //     }, error => {
-    //         this.toast.error(error.message);
-    //     })
-    // }
+    onSelectDataLayer($event) {
+        this.selectedDataLayer = $event.data;
+        console.log("onSelectDataLayer", $event)
+        this.getListEnterprises(this.selectedDataLayer.code, this.selectedDataLayer.subCode);
+    }
+
+    onSelectEnterprise($event) {
+        this.selectedEnterprise = $event.data;
+        console.log("onSelectEnterprise", $event);
+    }
+    //#endregion
 
     back() {
         this.basicService.backToPreviousPage(`report-form/publication`);

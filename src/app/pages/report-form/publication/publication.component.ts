@@ -1,14 +1,13 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@shared/models/global.model';
-import { AdmstrProcedModel,EnterpriseReportTemplateModel } from '../shared/models/bp.model';
+import { EnterpriseReportTemplateModel } from '../shared/models/bp.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BasicService } from '@core/services/basic/basic.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
-import { FieldsModelColumn, LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { ReportManagementService } from '../shared/services/report-management.service';
 
 @Component({
@@ -62,31 +61,29 @@ export class PublicationComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        console.log(this.currentMenuRoute);
         this.getObjFields(this.objClassCode, this.objClassSubCode);
         this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey)
     }
 
     publicForm($event) {
         let id = $event.id;
-        this.routerService.navigate(["report-form/publication/public-report-form",id], {
+        this.routerService.navigate(["report-form/publication/public-report-form", id], {
             queryParams: {},
         });
     }
 
     StopForm($event) {
-      let id = $event.id;
-      console.log(id);
+        let id = $event.id;
+        console.log(id);
 
-  }
-
+    }
 
     getObjFields(layerCode, layerSubCode) {
         this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(
             (rs) => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.layerFields = result.data ;
+                    this.layerFields = result.data;
                     this.layerFields.forEach((element) => {
                         let convertExtra = JSON.parse(element.extra);
                         if (convertExtra.isColumn > 0) {
@@ -101,11 +98,11 @@ export class PublicationComponent implements OnInit {
                     });
 
                     this.dataField.push({
-                      code: "ActionButton",
-                      name: "Thao tác",
-                      className: "",
-                      dataType: "Button",
-                  });
+                        code: "ActionButton",
+                        name: "Thao tác",
+                        className: "",
+                        dataType: "Button",
+                    });
 
                 } else {
                     if (!this.authService.checkInvalidResponse(result))
@@ -156,7 +153,7 @@ export class PublicationComponent implements OnInit {
             this.toast.error(error.message);
         })
 
-  }
+    }
 
     changePage($event) {
         this.page = $event as number;
@@ -167,38 +164,5 @@ export class PublicationComponent implements OnInit {
         this.page = 1;
         this.searchKey = $event.search_string;
         this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey);
-    }
-
-    detail(proc: AdmstrProcedModel) {
-        this.routerService.navigate(['major-handling/process-management/detail', proc.id], { queryParams: {} });
-    }
-
-    criteriaDetail(proc: AdmstrProcedModel) {
-        this.routerService.navigate(['major-handling/process-management/criteria-detail', proc.id], { queryParams: {} });
-    }
-
-    edit(proc: AdmstrProcedModel) {
-        //open modal edit name
-        // this._updateModal.open(proc);
-    }
-
-    submitUpdateProcess($event) {
-        // let id = $event.id;
-        // let data = {
-        //     name: $event.name
-        // } as UpdateProcessModel;
-        // this.bpService.updateAdmstrProced(id, data).subscribe(rs => {
-        //     let result = rs as ApiReturnModel;
-        //     if (result.code == 0) {
-        //         this._updateModal.close();
-        //         this.loadData(this.selectedAdmstrProcedSectorId, this.page, this.sort, this.sortBy, this.searchKey);
-        //         this.toast.success(this.translate.instant("process-management-edit_success"));
-        //     } else {
-        //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        //     }
-        // }, error => {
-        //     this.toast.error(error.message);
-        // })
-
     }
 }

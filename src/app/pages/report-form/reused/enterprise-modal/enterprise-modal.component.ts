@@ -71,7 +71,6 @@ export class EnterpriseModalComponent implements OnInit {
 			let result = rs as ApiReturnModel;
 			if (result.code == 0) {
 				this.objClassList = result.data;
-				debugger
 			} else {
 				if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
 			}
@@ -85,7 +84,6 @@ export class EnterpriseModalComponent implements OnInit {
 			let result = rs as ApiReturnModel;
 			if (result.code == 0) {
 				this.listEnterprises = result.data;
-				debugger
 			} else {
 				if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
 			}
