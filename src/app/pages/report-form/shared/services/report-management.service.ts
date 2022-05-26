@@ -50,9 +50,17 @@ export class ReportManagementService {
         return this.http.delete(url);
     }
 
-    stopReportTemplateById(id,data) {
+    stopReportTemplateById(id, data) {
         const url = this.mainApiUrl.concat(`${ConstantReport.ESR_CRUD_REPORT_TEMPLATE}`)
             .replace('{id}', id);
-        return this.http.put(url,data);
+        return this.http.get(url);
+    }
+
+
+
+    getEnterpriseByBussinessCode(businessCode) {
+        const url = this.mainApiUrl.concat(`${ConstantReport.ESR_CRUD_BESE_ENT_BUSINESSOCDE}`)
+        .replace('{code}', businessCode);
+        return this.http.get(url);
     }
 }

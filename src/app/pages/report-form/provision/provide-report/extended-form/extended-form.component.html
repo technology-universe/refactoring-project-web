@@ -1,0 +1,79 @@
+<div class="card stretch-card popup-data full-height">
+    <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem - 7rem);" [config]="scrollbarConfig">
+        <div class="card-header pr-1">
+            <div class="group-infor">
+                <label class="group-label">{{"global_basic_infor" | translate}}</label>
+                <div class="group-content">
+                    <div class="row">
+                        <div class="col-3">
+                            <label class="title">{{"category-enterprise-code" | translate}}:</label>
+                        </div>
+                        <div class="col-9">
+                            <div class="content"><b>{{baseEntData.businessCode}}</b></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-3">
+                            <label class="title">{{"extended-management-supported_foreign_name" |
+                                translate}}:</label>
+                        </div>
+                        <div class="col-9">
+                            <div class="content">{{baseEntData.name}}</div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-3">
+                            <label class="title">{{"global_address" | translate}}:</label>
+                        </div>
+                        <div class="col-9">
+                            <div class="content" *ngIf="baseEntData.address">{{baseEntData.address}}</div>
+                            <div class="content" *ngIf="!baseEntData.address"><i
+                                    class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-3">
+                            <label class="title">{{"extended-management-supported_foreign_type" |
+                                translate}}:</label>
+                        </div>
+                        <div class="col-9">
+                            <div class="content" *ngIf="baseEntData.objClass">{{baseEntData.objClass.name}}</div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-3">
+                            <label class="title">{{"extended-management-supported_foreign_type" |
+                                translate}}:</label>
+                        </div>
+                        <div class="col-9">
+                            <!-- <div class="content" *ngIf="baseEntData.objClass">{{baseEntData.objClass.name}} -->
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-3">
+                            <label class="title">{{"extended-management-supported_foreign_type" |
+                                translate}}:</label>
+                        </div>
+                        <div class="col-9">
+                            <!-- <div class="content" *ngIf="baseEntData.objClass">{{baseEntData.objClass.name}} -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body pr-0">
+            <!-- <div *ngIf="allFields" class="popup-content">
+                <auto-form [data]="_returnData" [isCreatePage]="_isCreateExtened" (onFormChange)="onFormChange($event)"></auto-form>
+            </div> -->
+        </div>
+    </perfect-scrollbar>
+    <!-- <div class="card-footer text-right" style="height: 4rem;">
+        <button *ngIf="_isCreateExtened" class="btn btn-success p-2" (click)="submit()"><span
+                class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+        <button *ngIf="!_isCreateExtened" class="btn btn-warning p-2" (click)="submit()"><span
+                class="mdi mdi-check"></span> {{'global_update' | translate}}</button>
+        <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span>
+            {{'global_cancel' | translate}}</button>
+    </div> -->
+</div>

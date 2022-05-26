@@ -4,11 +4,11 @@ export const ConstantReport = {
   STATISTIC_GET_CREATEREPORTPBDOC: "StatisticPBDoc",
 
   STATISTIC_GET_DOCPROCSTEP: "PBDocProcStep",
-  
+
   STATISTIC_GET_CREATEEXCEL: "statistic/exportExcel",
   STATISTIC_GET_CREATEEXCEL_PB: "{type}/exportExcel",
 
-  
+
   STATISTIC_GET_CRITERION: 'ObjField/byCode?classCode={code}&classSubCode={subCode}',
   STATISTIC_GET_REPORT: "savereport",
   STATISTIC_DELETE_REPORT: "savereport/{id}",
@@ -35,4 +35,5 @@ export const ConstantReport = {
   ESR_LIST_PAGING_REPORT_TEMPLATE : 'ESRReportTemplate/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
   ESR_CREATE_REPORT_TEMPLATE: 'ESRReportTemplate',
   ESR_CRUD_REPORT_TEMPLATE: 'ESRReportTemplate/{id}',
+  ESR_CRUD_BESE_ENT_BUSINESSOCDE : 'BaseEnt/byBusinessCode/{code}',
 }
