@@ -9,8 +9,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { BasicService } from '@core/services/basic/basic.service';
 import { MainService } from '@core/services/main/main.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
-import { ReportFormService } from '../../../../shared/services/report-form.service';
-import { ProcStepReportFormModel, ReportFormDataTypeModel, ProcStepReportFormDetailModel } from '../../../../shared/models/report-form.model';
+import { ReportFormService } from '../../shared/services/report-form.service';
+import { ProcStepReportFormModel, ReportFormDataTypeModel, ProcStepReportFormDetailModel } from '../../shared/models/report-form.model';
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { Basic } from '@app/core/lib/basic';
 
@@ -148,7 +148,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
     // else this.update(this.eFormInputData.id, data);
   }
 
-  open(eFormInputData: ProcStepReportFormDetailModel, eFormData: ProcStepReportFormModel, actionType: string, idField: string = "") {
+  open(eFormInputData, eFormData: ProcStepReportFormModel, actionType: string, idField: string = "") {
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,

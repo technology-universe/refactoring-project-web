@@ -37,6 +37,8 @@ export class ReportFormDataTypeModel {
   validateRegex: RegexType;  
   draggable: boolean;
   classIcon: string;
+  dataTypeCode: string;
+  componentUiCode: string;
 }
 
 export class ReportFormFieldsModel {
@@ -55,6 +57,7 @@ export class ReportFormFieldsModel {
   apiURL: string;
   apiUrl: string;
   componentUI: string;
+  componentUi: string;
   seqNum: number;
   required: number;
   parentCode: string;

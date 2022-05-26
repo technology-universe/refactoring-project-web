@@ -552,6 +552,7 @@ export const Constant = {
 
     //
     OBJ_TYPE_GET_LIST: 'ObjType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    OBJ_TYPE_GET_LIST_BY_CLASS: 'ObjType?sortBy={sortBy}&sortOrder={sortOrder}&objClass={objClass}',
     OBJ_TYPE_OBJ_CLASS: 'ObjType/byObjClass/{objClass}',
 
     // Ẩn hiện

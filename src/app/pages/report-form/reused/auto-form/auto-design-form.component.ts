@@ -154,7 +154,7 @@ export class AutoDesignFormComponent implements OnInit {
     });
   }
 
-  identify(index, item) {
-    return item.key;
+  isEmpty(object) {
+    return Object.keys(object).length === 0
   }
 }

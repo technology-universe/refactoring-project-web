@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
 import { TranslateService } from '@ngx-translate/core';
 import { ConstantReport } from '@app/core/constant/api-report/Constant';
+import { Constant } from '@app/core/constant/api-main/Constant';
 
 @Injectable({
   providedIn: 'root'
@@ -17,36 +18,50 @@ export class ReportManagementService {
     public translate: TranslateService
   ) { }
 
-  listPagingESRReportTemplate(page: number, pageSize: number, sort: string, sortBy:string, searchKey: string, urlExtend: string = ""){
+  listPagingESRReportTemplate(page: number, pageSize: number, sort: string, sortBy: string, searchKey: string, urlExtend: string = "") {
     const url = this.mainApiUrl.concat(ConstantReport.ESR_LIST_PAGING_REPORT_TEMPLATE)
-                                .replace("{page}", "" + page)
-                                .replace("{pageSize}", "" + pageSize)
-                                .replace("{sort}", sort)
-                                .replace("{sortBy}", sortBy)
-                                .replace("{searchKey}", searchKey).concat(urlExtend);
+      .replace("{page}", "" + page)
+      .replace("{pageSize}", "" + pageSize)
+      .replace("{sort}", sort)
+      .replace("{sortBy}", sortBy)
+      .replace("{searchKey}", searchKey).concat(urlExtend);
     return this.http.get(url);
   }
 
   createReportTemplate(data) {
     const url = this.mainApiUrl.concat(`${ConstantReport.ESR_CREATE_REPORT_TEMPLATE}`);
-    return this.http.post(url,data)
+    return this.http.post(url, data)
   }
 
   editReportTemplate(id, data) {
     const url = this.mainApiUrl.concat(`${ConstantReport.ESR_CRUD_REPORT_TEMPLATE}`)
-        .replace('{id}', id);
+      .replace('{id}', id);
     return this.http.put(url, data);
+  }
+
+  getReportTemplate(id) {
+    const url = this.mainApiUrl.concat(`${ConstantReport.ESR_CRUD_REPORT_TEMPLATE}`)
+      .replace('{id}', id);
+    return this.http.get(url);
+  }
+
+  getTypeByObjClass(type: string) {
+    const url = this.mainApiUrl.concat(Constant.OBJ_TYPE_GET_LIST_BY_CLASS)
+      .replace('{sortBy}', 'name')
+      .replace('{sortOrder}', '')
+      .replace('{objClass}', type)
+    return this.http.get(url);
   }
 
   getReportTemplateById(id) {
     const url = this.mainApiUrl.concat(`${ConstantReport.ESR_CRUD_REPORT_TEMPLATE}`)
-        .replace('{id}', id);
+      .replace('{id}', id);
     return this.http.get(url);
   }
 
   deleteReportTemplateById(id) {
     const url = this.mainApiUrl.concat(`${ConstantReport.ESR_CRUD_REPORT_TEMPLATE}`)
-        .replace('{id}', id);
+      .replace('{id}', id);
     return this.http.delete(url);
   }
 }
