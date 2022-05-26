@@ -367,6 +367,7 @@ export class MainComponent implements AfterViewInit {
   }
 
   toggleLayer($event, expression?) {
+    console.log($event);
     if ($event.data[0].hasShape === 0) {
       // this.openTradeSector();
     } else {

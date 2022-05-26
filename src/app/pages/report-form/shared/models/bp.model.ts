@@ -1,5 +1,4 @@
 import { ObjTypeModel } from "@app/shared/models/layerlist.model";
-import { NoSubstitutionTemplateLiteral } from "typescript";
 
 //#region Lĩnh vực + Thủ tục
 export class AdmstrProcedSectorModel {
@@ -24,7 +23,6 @@ export class AdmstrProcedModel {
   attachedFile: any;
   id: string;
 }
-
 
 export class EnterpriseReportTemplateModel {
   id: string;
@@ -51,12 +49,6 @@ export class ObjDataTest {
   cot2 : string;
   cot3 : string;
 }
-
-
-
-
-
-
 
 export class OpenSelectionModalModel {
   admstrProcedSectorId: string;

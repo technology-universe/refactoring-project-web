@@ -39,6 +39,35 @@ export class ReportManagementService {
     return this.http.put(url, data);
   }
 
+  getReportTemplateById(id) {
+    const url = this.mainApiUrl.concat(`${ConstantReport.ESR_CRUD_REPORT_TEMPLATE}`)
+      .replace('{id}', id);
+    return this.http.get(url);
+  }
+
+  deleteReportTemplateById(id) {
+    const url = this.mainApiUrl.concat(`${ConstantReport.ESR_CRUD_REPORT_TEMPLATE}`)
+      .replace('{id}', id);
+    return this.http.delete(url);
+  }
+
+  stopReportTemplateById(id, data) {
+    const url = this.mainApiUrl.concat(`${ConstantReport.ESR_CRUD_REPORT_TEMPLATE}`)
+      .replace('{id}', id);
+    return this.http.put(url, data);
+  }
+
+  getEnterpriseByBussinessCode(businessCode) {
+    const url = this.mainApiUrl.concat(`${ConstantReport.ESR_CRUD_BESE_ENT_BUSINESSOCDE}`)
+      .replace('{code}', businessCode);
+    return this.http.get(url);
+  }
+
+  getESRReportAssignment() {
+    const url = this.mainApiUrl.concat(`${ConstantReport.ESR_CRUD_ESRReportAssignment}`);
+    return this.http.get(url);
+  }
+
   getReportTemplate(id) {
     const url = this.mainApiUrl.concat(`${ConstantReport.ESR_CRUD_REPORT_TEMPLATE}`)
       .replace('{id}', id);
@@ -51,17 +80,5 @@ export class ReportManagementService {
       .replace('{sortOrder}', '')
       .replace('{objClass}', type)
     return this.http.get(url);
-  }
-
-  getReportTemplateById(id) {
-    const url = this.mainApiUrl.concat(`${ConstantReport.ESR_CRUD_REPORT_TEMPLATE}`)
-      .replace('{id}', id);
-    return this.http.get(url);
-  }
-
-  deleteReportTemplateById(id) {
-    const url = this.mainApiUrl.concat(`${ConstantReport.ESR_CRUD_REPORT_TEMPLATE}`)
-      .replace('{id}', id);
-    return this.http.delete(url);
   }
 }

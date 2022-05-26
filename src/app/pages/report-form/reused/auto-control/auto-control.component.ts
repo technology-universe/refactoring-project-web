@@ -1,5 +1,4 @@
 import { Component, OnInit, Output, EventEmitter } from '@angular/core';
-import { RegexType } from '@app/shared/enums/auto-form-regex.enum';
 import { ReportFormService } from '../../shared/services/report-form.service';
 
 @Component({

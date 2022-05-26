@@ -1,14 +1,19 @@
-<h1>Cung cấp thông tin cho các báo cáo thống kê</h1>
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-folder-table mdi-18px"></i></span>
-            {{"sidebar-menu-major_handling_process_management" | translate}}
+            <span class="page-title-icon bg-primary text-white mr-2"><i
+                    class="mdi mdi-folder-table mdi-18px"></i></span> {{ "sidebar-menu-business_report_provide_infor" | translate }}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-major_handling' | translate}}</a></li>
-                <li class="breadcrumb-item active">{{'sidebar-menu-major_handling_process_management' | translate}}</li>
+                <li class="breadcrumb-item">
+                    <a href="javascript:;" class="cursor-disabled">{{
+                        "sidebar-menu-enterprise_report" | translate
+                        }}</a>
+                </li>
+                <li class="breadcrumb-item active">
+                    {{ "sidebar-menu-business_report_provide_infor" | translate }}
+                </li>
             </ol>
         </nav>
     </div>
@@ -18,31 +23,106 @@
                 <div class="col-12 pt-0 pb-0">
                     <div class="group-right-items row">
                         <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
-                        <searchbox [id]='"processManagementSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                        <searchbox [id]="'processManagementSearchId'" [value]="searchKey" (onSearch)="search($event)">
+                        </searchbox>
                     </div>
                 </div>
             </div>
             <div class="row mt-4">
                 <div class="col-12 pt-0 pb-0">
-
-                    <app-report-table
-                    [menuRoute]="currentMenuRoute"
-                    [dataField]="dataField"
-                    [dataSource]="listProcesses">
-                    ></app-report-table>
-
-                  </div>
+                    <div class="table-responsive">
+                        <perfect-scrollbar [config]="scrollbarConfig">
+                            <table class="table table-hover fixed-width">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>{{'ent-management-ent_code' | translate}}</th>
+                                        <th>{{'busi-proc-config-admstr_proced_sector' | translate}}</th>
+                                        <th>{{'enterprise-simple-report-management-code' | translate}}</th>
+                                        <th>{{'enterprise-simple-report-management-name' | translate}}</th>
+                                        <th>{{'enterprise-simple-report-management-description' | translate}}</th>
+                                        <th>{{'enterprise-simple-report-management-date-update-status-report' | translate}}</th>
+                                        <th class="text-center text-break">{{'enterprise-simple-report-management-status-assignment' | translate}}</th>
+                                        <th>{{'enterprise-simple-report-management-date-update-status-assignment' | translate}}</th>
+                                        <th>{{'enterprise-simple-report-management-action' | translate}}</th>
+                                    </tr>
+                                </thead>
+                                <tbody *ngIf="totalProcesses > 0">
+                                    <tr *ngFor="let proc of listProcesses">
+                                        <td>
+                                            <p *ngIf="proc.businessCode" class="mb-1">{{proc.businessCode}}</p>
+                                            <p *ngIf="!proc.businessCode" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i>
+                                            </p>
+                                        </td>
+                                        <td>
+                                            <p *ngIf="proc.objClassITD.code" class="mb-1">{{proc.objClassITD.name}}</p>
+                                            <p *ngIf="!proc?.objClassITD?.code" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i>
+                                            </p>
+                                        </td>
+                                        <td>
+                                            <p *ngIf="proc.reportTemplate.code" class="mb-1">
+                                                {{proc.reportTemplate.code}}</p>
+                                            <p *ngIf="!proc?.reportTemplate?.code" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i>
+                                            </p>
+                                        </td>
+                                        <td>
+                                            <p *ngIf="proc.reportTemplate.name " class="mb-1">{{proc.reportTemplate.name }}
+                                            </p>
+                                            <p *ngIf="!proc?.reportTemplate?.name " class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i>
+                                            </p>
+                                        </td>
+                                        <td>
+                                            <p *ngIf="proc.reportTemplate.description" class="mb-1">
+                                                {{proc.reportTemplate.description}}</p>
+                                            <p *ngIf="!proc?.reportTemplate?.description" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i>
+                                            </p>
+                                        </td>
+                                        <td>
+                                            <p *ngIf="proc.reportTemplate.statusUpdAt" class="mb-1">
+                                                {{proc.reportTemplate.statusUpdAt}}</p>
+                                            <p *ngIf="!proc?.reportTemplate?.statusUpdAt" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i>
+                                            </p>
+                                        </td>
+                                        <td class="text-center text-break">
+                                            <label class="badge badge-pill badge-bg-danger" [ngClass]="{'badge-bg-primary': proc?.status?.code == '0',
+                                            'badge-bg-success': proc?.status?.code == '1',
+                                            'badge-bg-danger': proc?.status?.code== '2'}">
+                                                {{proc.status.name}}
+                                            </label>
+                                            <p *ngIf="!proc?.status?.code" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i>
+                                            </p>
+                                        </td>
+                                        <td>
+                                            <p *ngIf="proc.statusUpdAt" class="mb-1">{{proc.statusUpdAt}}</p>
+                                            <p *ngIf="!proc?.statusUpdAt" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i>
+                                            </p>
+                                        </td>
+                                        <td class="text-center">
+                                            <button (click)="provide(proc)" class="btn btn-action" title="{{'subtable-get-infomation-business' | translate}}"><span
+                                                    class="mdi mdi-file-send text-success"></span></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </perfect-scrollbar>
+                        <div class="mt-2" *ngIf="totalProcesses == 0">
+                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="card-footer">
             <div class="mt-2" *ngIf="totalProcesses > 0">
-                <ngb-pagination
-                    [(page)]="page" (pageChange)="changePage($event)"
-                    [pageSize]="pageSize" [collectionSize]="totalProcesses" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
-                    aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize" [collectionSize]="totalProcesses" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
                 </ngb-pagination>
             </div>
         </div>
     </div>
 </div>
-<update-process-modal (onSubmit)="submitUpdateProcess($event)"></update-process-modal>
+<!-- <update-process-modal (onSubmit)="submitUpdateProcess($event)"></update-process-modal> -->
