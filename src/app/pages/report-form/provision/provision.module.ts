@@ -14,9 +14,10 @@ import { CriteriaDetailComponent } from './criteria-detail/criteria-detail.compo
 import { TreeTableModule } from 'primeng/treetable';
 import { ReportFormReusedModule } from '../reused/report-form-reused.module';
 import { ProvideReportComponent } from './provide-report/provide-report.component';
+import { ExtendedFormComponent } from './provide-report/extended-form/extended-form.component';
 
 @NgModule({
-    declarations: [ProvisionComponent, UpdateComponent, DetailComponent, GraphComponent, CriteriaDetailComponent, ProvideReportComponent],
+    declarations: [ExtendedFormComponent,ProvisionComponent, UpdateComponent, DetailComponent, GraphComponent, CriteriaDetailComponent, ProvideReportComponent, ExtendedFormComponent],
     imports: [
         CommonModule,
         ProvisionRoutingModule,
@@ -25,7 +26,8 @@ import { ProvideReportComponent } from './provide-report/provide-report.componen
         NgxGraphModule,
         NgxChartsModule,
         TreeTableModule,
-        ReportFormReusedModule
+        ReportFormReusedModule,
+
     ]
 })
 export class ProvisionModule { }

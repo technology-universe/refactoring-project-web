@@ -81,7 +81,6 @@ export class AggregationComponent implements OnInit {
         this.isShowLoading = false;
         this.toast.error(error.message);
       })
-
   }
 
   changePage($event) {
