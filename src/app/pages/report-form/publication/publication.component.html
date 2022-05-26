@@ -27,11 +27,11 @@
                     <div class="table-responsive">
                         <perfect-scrollbar [config]="scrollbarConfig">
                             <app-report-table
-                            [menuRoute]="currentMenuRoute"
-                            [dataField]="dataField"
-                            (onPublic)="publicForm($event)"
-                            (onStop)="StopForm($event)"
-                            [dataSource]="listProcesses">
+                                [menuRoute]="currentMenuRoute"
+                                [dataField]="dataField"
+                                (onPublic)="publicForm($event)"
+                                (onStop)="StopForm($event)"
+                                [dataSource]="listProcesses">
                             </app-report-table>
                         </perfect-scrollbar>
                         <div class="mt-2" *ngIf="totalProcesses == 0">

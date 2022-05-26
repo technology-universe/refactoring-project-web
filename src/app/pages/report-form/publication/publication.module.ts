@@ -14,6 +14,7 @@ import { CriteriaDetailComponent } from "./criteria-detail/criteria-detail.compo
 import { TreeTableModule } from "primeng/treetable";
 import { ReportFormReusedModule } from "../reused/report-form-reused.module";
 import { PublicReportFormComponent } from "./public-report-form/public-report-form.component";
+import { AutoFormModule } from "@app/reused/auto-form/auto-form.module";
 
 @NgModule({
   declarations: [
@@ -33,6 +34,7 @@ import { PublicReportFormComponent } from "./public-report-form/public-report-fo
     NgxChartsModule,
     TreeTableModule,
     ReportFormReusedModule,
+    AutoFormModule,
   ],
 })
 export class PublicationModule {}

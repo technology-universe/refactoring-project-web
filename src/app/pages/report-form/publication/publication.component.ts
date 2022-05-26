@@ -18,21 +18,6 @@ import { ReportManagementService } from '../shared/services/report-management.se
 })
 export class PublicationComponent implements OnInit {
     currentMenuRoute: string = window.location.pathname;
-    // listProcesses: AdmstrProcedModel[] = [];
-    // totalProcesses: number = 0;
-    // selectedAdmstrProcedSectorId: string = "";
-    // scrollbarConfig: PerfectScrollbarConfigInterface =  { suppressScrollX: false };
-    // isShowLoading: boolean = false;
-    // //pagination
-    // page: number;
-    // pageSize: number = 10;
-    // //search
-    // searchKey: string = "";
-    // //sort
-    // sort: string = "asc";
-    // sortBy: string = "code";
-
-    // @ViewChild(UpdateComponent) _updateModal: UpdateComponent;
 
     listProcesses: EnterpriseReportTemplateModel[] = [];
     totalProcesses: number = 0;
