@@ -161,12 +161,12 @@ export class ReportFormService {
         componentUiCode: 'InputText',
       }, {
         name: 'global_datatype_phone',
-        code: 'string',
+        code: 'double',
         componentUi: 'InputText',
         validateRegex: RegexType.PHONE,
         draggable: true,
         classIcon: 'mdi mdi-phone',
-        dataTypeCode: 'STRING',
+        dataTypeCode: 'DOUBLE',
         componentUiCode: 'InputText',
       }, {
         name: 'global_datatype_date',

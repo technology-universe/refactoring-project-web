@@ -53,6 +53,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
   eFormData: ProcStepReportFormModel = new ProcStepReportFormModel;
   allDataTypes: ReportFormDataTypeModel[] = [];
   allRequimentData: any[] = []
+  seqNum;
 
   constructor(private mainService: MainService, private authService: AuthService, private modalService: NgbModal,
     public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private reportFormService: ReportFormService) {
@@ -137,6 +138,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
       inputDataSourceType: form.dataSourceType,
       inputDataSourceApi: form.dataSourceApi,
       inputDataSourceCode: form.dataSourceCode,
+      inputSeqNum: this.seqNum,
       procStepEForm: {
         id: this.idForm
       }
@@ -148,7 +150,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
     // else this.update(this.eFormInputData.id, data);
   }
 
-  open(eFormInputData, eFormData: ProcStepReportFormModel, actionType: string, idField: string = "") {
+  open(eFormInputData, eFormData: ProcStepReportFormModel, actionType: string, idField: string = "", seqNum: number) {
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,
@@ -163,9 +165,8 @@ export class CreateInputComponent implements OnInit, OnChanges {
     this.eFormInputData = eFormInputData;
     this.eFormData = eFormData;
     this.idField = idField;
-    this.checkActionType();
-    console.log(this.eFormInputData);
-    
+    this.seqNum = seqNum;
+    this.checkActionType();    
   }
 
   private getDismissReason(reason: any): string {
