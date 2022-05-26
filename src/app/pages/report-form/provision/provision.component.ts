@@ -17,7 +17,6 @@ import { BPService } from "../shared/services/bp.service";
 import { AuthService } from "@app/core/services/auth/auth.service";
 import { ActivatedRoute, Router } from "@angular/router";
 import { BasicService } from "@core/services/basic/basic.service";
-import { UpdateComponent } from "./update/update.component";
 import {
     FieldsModelColumn,
     LayerFieldsModel,
