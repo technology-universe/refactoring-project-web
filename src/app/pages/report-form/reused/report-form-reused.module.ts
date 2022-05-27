@@ -10,16 +10,18 @@ import { AutoDesignFormComponent } from './auto-form/auto-design-form.component'
 import { AutoControlComponent } from './auto-control/auto-control.component';
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 import { NgxTagsInputModule } from 'ngx-tags-input';
+import { SelectboxSingleChoiceComponent } from './selectbox-single-choice/selectbox-single-choice.component';
 
 @NgModule({
   declarations: [
     ReportTableComponent,
     SelectboxMultiChoiceV1Component,
     ExportResultModalComponent,
-    ReportTableComponent, 
+    ReportTableComponent,
     CreateInputComponent,
     AutoDesignFormComponent,
     AutoControlComponent,
+    SelectboxSingleChoiceComponent,
   ],
   imports: [
     CommonModule,
@@ -35,6 +37,7 @@ import { NgxTagsInputModule } from 'ngx-tags-input';
     CreateInputComponent,
     AutoDesignFormComponent,
     AutoControlComponent,
+    SelectboxSingleChoiceComponent
   ]
 })
 export class ReportFormReusedModule {}
