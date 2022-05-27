@@ -1,4 +1,4 @@
-<div ngbDropdown  class="d-inline-block custom-dropdown-menu">
+<div ngbDropdown class="d-inline-block custom-dropdown-menu">
     <button class="dropdown-menu-toggle" id="dropdownSelectbox" (click)="onClickDropdown()" ngbDropdownToggle>
         <span *ngIf="!currentValue" class="text-overflow pl-09" title="{{ title | translate}}">{{ title | translate}}</span>
         <span *ngIf="currentValue" class="text-overflow pl-09" title="{{currentValue.length}}{{ 'popup-editor-multi_select_title' | translate}}">{{currentValue.length}}{{ 'popup-editor-multi_select_title' | translate}}</span>

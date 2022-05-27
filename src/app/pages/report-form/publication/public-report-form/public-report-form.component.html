@@ -30,7 +30,6 @@
                                     <span class="popup-content-title font-weight-bold">{{'business-report-create_enterprise' | translate}}:</span>
                                 </div>
                                 <div class="col-7 p-1">
-
                                     <div class="mb-2 text-center">
                                         <div class="btn-action-group">
                                             <button class="btn-action-popup" title="{{'editor-widget-create_by_handmade' | translate}}" [ngClass]="{'active': selectedAddingMode === enterpriseButton.handmade}" (click)="onSelectAddingType(enterpriseButton.handmade)">
@@ -58,7 +57,7 @@
                                                     <span class="popup-content-title font-weight-bold">{{'extended-management-enterprise-title' | translate}}</span><span class="text-danger"> *</span>:
                                                 </div>
                                                 <div class="col-8 p-1">
-                                                    <selectbox-multi-choice-v1 #selectboxEnterpriseId [dropdownData]="listEnterprises" [currentValue]="selectedEnterprise" [title]="'extended-management-enterprise-placeholder'" [searchId]="'searchSelectboxEnterpriseId'" (onSelect)="onSelectEnterprise($event)"></selectbox-multi-choice-v1>
+                                                    <selectbox-multi-choice-v1 #selectboxEnterpriseId [dropdownData]="listEnterprises" [currentValue]="selectedEnterprise" [searchId]="'searchSelectboxEnterpriseId'" (onSelect)="onSelectEnterprise($event)"></selectbox-multi-choice-v1>
                                                 </div>
                                             </div>
                                         </div>
@@ -74,17 +73,47 @@
                                             <div class="text-right mb-2">
                                                 <span *ngIf="isAddingDataByExcel" class="spinner-border spinner-border-sm text-primary mt-2"></span>
                                                 <button class="btn btn-success" [disabled]="isDisabledSubmitImport" (click)="submitImportExcel()" title="{{'global_submit' | translate}}"><i class="mdi mdi-check"></i></button>
-                                                <button class="btn btn-primary" *ngIf="excelFileData" (click)="reviewImportExcel()" title="{{'editor-widget-import_file_review' | translate}}"><i class="mdi mdi-eye"></i></button>
+                                                <!-- <button class="btn btn-primary" *ngIf="excelFileData" (click)="reviewImportExcel()" title="{{'editor-widget-import_file_review' | translate}}"><i class="mdi mdi-eye"></i></button> -->
                                                 <button class="btn btn-info" (click)="downloadSampleFile()" title="{{'editor-widget-download_sample_file' | translate}}"><i class="mdi mdi-file-download"></i></button>
                                                 <button class="btn btn-secondary" (click)="cancelAdd()" title="{{'editor-widget-cancel_add' | translate}}"><i class="mdi mdi-close"></i></button>
                                             </div>
                                         </div>
                                     </div>
-
+                                </div>
+                                <div class="col-12 p-1">
+                                    <table *ngIf="selectedEnterprise.length > 0" class="table">
+                                        <thead>
+                                            <tr>
+                                                <th class="col-md-2 text-center">{{'category-enterprise-code' | translate}}</th>
+                                                <th class="col-md-3 text-center">{{'category-enterprise-name' | translate}}</th>
+                                                <th class="col-md-7 text-center">{{'business-report-emails' | translate}}</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let item of selectedEnterprise">
+                                                <td class="text-center">{{item.code}}</td>
+                                                <td class="text-center">{{item.name}}</td>
+                                                <td class="text-center">
+                                                    <ngx-tags-input
+                                                        [removeLastOnBackspace]="true"
+                                                        [placeholder]="'business-report-emails_placeholder'| translate"
+                                                        (onTagsChanged)="onTagsChanged($event)"
+                                                        [canAddTags]="true"
+                                                        [canDeleteTags]="true"
+                                                        [(ngModel)]="emailTagList[getBussinessCode(item)]"
+                                                        [ngModelOptions]="{ standalone: true }"
+                                                        [minLengthBeforeOptions]="5"
+                                                    ></ngx-tags-input>
+                                                    <!-- <tag-input [ngModel]="emailTagList[getBussinessCode(item)]" (onTextChange)="onTagsChanged($event)" [placeholder]="'business-report-emails_placeholder'| translate"></tag-input> -->
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="col-12 p-1">
                                     <div class="mb-2 text-right">
                                         <button class="btn btn-primary p-2" (click)="submitPublicEnterprise()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
                                     </div>
-
                                 </div>
                             </div>
                         </div>

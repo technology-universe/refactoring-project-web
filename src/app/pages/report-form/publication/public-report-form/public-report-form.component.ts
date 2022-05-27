@@ -18,6 +18,7 @@ import { ReportManagementService } from "../../shared/services/report-management
 import { ReportPublicationService } from "../../shared/services/report-publication.service";
 import * as XLSX from "xlsx";
 import { ExportResultModalComponent } from "../../reused/export-result-modal/export-result-modal.component";
+import { AutoFormRegex } from "@app/core/lib/auto-form-regex";
 
 @Component({
   selector: "app-public-report-form",
@@ -66,6 +67,8 @@ export class PublicReportFormComponent implements OnInit {
   ];
   dataId: string = "";
   showingData: any;
+
+  emailTagList: any = {};
 
   fileCode: string = "ESRReportAssignment";
   code: string = "ESRReportTemplate";
@@ -355,6 +358,7 @@ export class PublicReportFormComponent implements OnInit {
 
   onSelectDataLayer($event) {
     this.selectedDataLayer = $event.data;
+    this._selectboxEnterprise.refresh();
     console.log("onSelectDataLayer", $event);
     this.getListEnterprises(
       this.selectedDataLayer.code,
@@ -362,9 +366,33 @@ export class PublicReportFormComponent implements OnInit {
     );
   }
 
+  getBussinessCode(item) {
+    return item.code + item.objClass.code;
+  }
+
   onSelectEnterprise($event) {
-    this.selectedEnterprise = $event.data;
+    this.selectedEnterprise = $event;
+
+    // init Taglist container
+    for (let item of this.selectedEnterprise) {
+      this.emailTagList[this.getBussinessCode(item)] = [];
+    }
     console.log("onSelectEnterprise", $event);
+  }
+
+  onTagsChanged($event) {
+    console.log("onTagsChanged", $event);
+    console.log("emailTagList", this.emailTagList);
+    debugger
+    let enterValue = $event.tag.displayValue;
+    let msgError = AutoFormRegex.MailValidate(enterValue);
+    if (!msgError) this.toast.error(enterValue + msgError);
+    
+    for (let item of this.selectedEnterprise) {
+      let tagList = this.emailTagList[this.getBussinessCode(item)];
+      this.emailTagList[this.getBussinessCode(item)] = tagList.filter((item) => item.displayValue !== enterValue);
+    }
+    console.log("emailTagList", this.emailTagList);
   }
   //#endregion
 
