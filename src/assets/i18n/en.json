@@ -16,6 +16,8 @@
     "global_detail": "Detail",
     "global_update" : "Update",
     "global_edit": "Edit",
+    "global_preview": "Preview",
+    "global_design": "Design",
     "global_delete": "Delete",
     "global_delete-all": "Delete all",
     "global_manage-product": "Manage product",

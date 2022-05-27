@@ -59,6 +59,7 @@ export class ReportFormFieldsModel {
   componentUI: string;
   componentUi: string;
   seqNum: number;
+  seqNumber: string;
   required: number;
   parentCode: string;
   parentCondition: string;
@@ -71,5 +72,7 @@ export class ReportFormFieldsModel {
   extra: string;
   inputField: ProcStepReportFormDetailModel;
   dataSourceType: string;
+  dataSourceCode: string;
   fieldSize: number;
+  note: string;
 }

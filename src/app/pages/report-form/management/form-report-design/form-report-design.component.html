@@ -13,36 +13,16 @@
       <ol class="breadcrumb">
         <li class="breadcrumb-item">
           <a href="javascript:;" class="cursor-disabled">{{
-            "sidebar-menu-data_management" | translate
+            "sidebar-menu-enterprise_report" | translate
           }}</a>
         </li>
         <li class="breadcrumb-item" aria-current="page">
           <a routerLink="/data-management/extended">{{
-            "sidebar-menu-data_management_extended" | translate
+            "sidebar-menu-major_simple_report_management" | translate
           }}</a>
         </li>
-        <li
-          class="breadcrumb-item breadcrumb-overflow"
-          title="{{ 'extended-management-menu_agri_ind_facility' | translate }}"
-          aria-current="page"
-        >
-          <a routerLink="/data-management/extended/{{ extendedCode }}">{{
-            "extended-management-menu_agri_ind_facility" | translate
-          }}</a>
-        </li>
-        <li
-          class="breadcrumb-item active"
-          *ngIf="isCreatePage"
-          aria-current="page"
-        >
-          {{ "global_create" | translate }}
-        </li>
-        <li
-          class="breadcrumb-item active"
-          *ngIf="!isCreatePage"
-          aria-current="page"
-        >
-          {{ "global_edit" | translate }}
+        <li class="breadcrumb-item active" aria-current="page">
+          {{ "global_design" | translate }}
         </li>
       </ol>
     </nav>
@@ -52,13 +32,9 @@
     <div class="card-body">
       <div class="detail-page">
         <div class="title">
-          <span *ngIf="isCreatePage"
-            >{{ "global_create" | translate }}
-            {{ "extended-management-menu_agri_ind_facility" | translate }}</span
-          >
-          <span *ngIf="!isCreatePage"
-            >{{ "global_edit" | translate }}
-            {{ "extended-management-menu_agri_ind_facility" | translate }}</span
+          <span
+            >{{ "global_design" | translate }}
+            {{ "sidebar-menu-enterprise_report" | translate }}</span
           >
         </div>
         <div class="pr-5 pl-5 row">
@@ -80,7 +56,6 @@
           >
             <auto-design-form
               [data]="_returnData"
-              [isCreatePage]="isCreatePage"
               (onFormChange)="onFormChange($event)"
               (onMoveField)="onMoveField($event)"
               (onDragEndField)="onDragEndField($event)"
@@ -108,37 +83,43 @@
                             <auto-form [data]="_returnData" [isCreatePage]="isCreatePage" (onFormChange)="onFormChange($event)" (onClickGeoPoint)="onClickGeoPoint()"></auto-form>
                         </div>
                     </perfect-scrollbar> -->
+          </div>
+          <!-- <app-place-agri-ind-facility-integrated [cachedData]="showingData" [isEditCoord]="isEditCoord" (onClick)="onGetCoord($event)"></app-place-agri-ind-facility-integrated> -->
         </div>
-        <!-- <app-place-agri-ind-facility-integrated [cachedData]="showingData" [isEditCoord]="isEditCoord" (onClick)="onGetCoord($event)"></app-place-agri-ind-facility-integrated> -->
+      </div>
+      <div class="card-footer text-right" style="height: 4rem">
+        <button
+          *ngIf="isCreatePage"
+          class="btn btn-success p-2"
+          (click)="submit()"
+        >
+          <span class="mdi mdi-content-save"></span>
+          {{ "global_submit" | translate }}
+        </button>
+        <button
+          *ngIf="!isCreatePage"
+          class="btn btn-warning p-2"
+          (click)="submit()"
+        >
+          <span class="mdi mdi-check"></span> {{ "global_update" | translate }}
+        </button>
+        <button class="btn btn-secondary p-2 ml-2" (click)="back()">
+          <span class="mdi mdi-cancel"></span> {{ "global_cancel" | translate }}
+        </button>
       </div>
     </div>
-    <div class="card-footer text-right" style="height: 4rem">
-      <button
-        *ngIf="isCreatePage"
-        class="btn btn-success p-2"
-        (click)="submit()"
-      >
-        <span class="mdi mdi-content-save"></span>
-        {{ "global_submit" | translate }}
-      </button>
-      <button
-        *ngIf="!isCreatePage"
-        class="btn btn-warning p-2"
-        (click)="submit()"
-      >
-        <span class="mdi mdi-check"></span> {{ "global_update" | translate }}
-      </button>
-      <button class="btn btn-secondary p-2 ml-2" (click)="back()">
-        <span class="mdi mdi-cancel"></span> {{ "global_cancel" | translate }}
-      </button>
-    </div>
   </div>
+
+  <create-input-modal
+    [idForm]="idForm"
+    [selectedDataType]="selectedDataType"
+    (onActionSuccess)="onActionSuccess($event)"
+  ></create-input-modal>
+
+  <confirm-modal
+    (onClick)="onSubmitDelete($event)"
+    [title]="title"
+    [content]="subTitle"
+    [type]="modalType"
+  ></confirm-modal>
 </div>
-
-<create-input-modal
-  [idForm]="idForm"
-  [selectedDataType]="selectedDataType"
-  (onActionSuccess)="onActionSuccess($event)"
-></create-input-modal>
-
-<confirm-modal (onClick)="onSubmitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

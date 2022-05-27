@@ -12,7 +12,7 @@ import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.c
 })
 export class AutoDesignFormComponent implements OnInit {
   @Input() data: object;
-  @Input() isCreatePage: boolean;
+  @Input() isDesign: boolean = true;
   @Output() onFormChange = new EventEmitter<object>();
   @Output() onClickGeoPoint = new EventEmitter<object>();
   @Output() onMoveField = new EventEmitter<object>();
@@ -29,8 +29,7 @@ export class AutoDesignFormComponent implements OnInit {
 
   ngOnInit(): void {
     if (!this.data) this.data = {};
-    if (typeof this.isCreatePage != "boolean") this.isCreatePage = true;
-    console.log(this.data);
+    if (typeof this.isDesign != "boolean") this.isDesign = true;
 
     this.dataKeyValuePairs = Object.entries(this.data).map(([key, value]) => ({ key, value }));
   }
@@ -40,10 +39,18 @@ export class AutoDesignFormComponent implements OnInit {
   }
 
   orderBySeqNumber = (old, nw) => {
-    if (old.value.seqNumber > nw.value.seqNumber) {
-      return 1
+    if (old.value.seqNumber) {
+      if (old.value.seqNumber > nw.value.seqNumber) {
+        return 1
+      } else {
+        return -1
+      }
     } else {
-      return -1
+      if (old.value.seqNum > nw.value.seqNum) {
+        return 1
+      } else {
+        return -1
+      }
     }
   }
 
