@@ -6,16 +6,22 @@
         <div class="col-9 pl-3">
             <div class="content" *ngIf="item.value && item.componentUI === 'InputText'">{{item.value}}</div>
             <div class="content" *ngIf="item.value && item.componentUI === 'TextArea'" [innerHTML]="item.value"></div>
-            <div class="content" *ngIf="item.value && (item.componentUI === 'Calendar(Date)' || item.componentUI === 'Calendar(DateTime)' || item.code === 'CreatedAt' || item.code === 'UpdatedAt')">{{formatDateTime(item.value)}}</div>
+            <div class="content" *ngIf="item.value && (item.componentUI === 'Calendar(Date)' || item.componentUI === 'Calendar(DateTime)' || item.dataType === 'DateTime')">{{formatDateTime(item.value)}}</div>
             <div class="content" *ngIf="item.value && item.componentUI === 'File'">
-                <a href="{{item.value}}">{{item.value}}</a>
+                <span>{{renderFileName(item.value)}} |</span>
+                <a *ngIf="item.value" (click)="openDocViewer(item.value)" class="btn btn-action p-0">
+                    <i class="mdi mdi-eye text-success"></i>
+                </a>
+                <a *ngIf="item.value" href="{{ item.value }}" class="btn btn-action p-0">
+                    <i class="mdi mdi-download text-info"></i>
+                </a>
             </div>
             <div class="content" *ngIf="item.value && item.componentUI === 'Combobox(SingleChoice)'">{{item.value.name}}</div>
             <div class="content" *ngIf="item.value && item.componentUI === 'Combobox(MultiChoice)'">
                 <table class="table">
                     <thead>
                         <tr>
-                            <th class="p-0" style="width: 30%;">{{'global_code' | translate}}</th>   
+                            <th class="p-0" style="width: 30%;">{{'global_code' | translate}}</th>
                             <th class="p-0" style="width: 70%;">{{'global_name' | translate}}</th>
                         </tr>
                     </thead>
@@ -24,10 +30,12 @@
                             <td style="height: 40px;">{{data.code}}</td>
                             <td *ngIf="data.name" class="p-1">{{data.name}}</td>
                         </tr>
-                    </tbody> 
+                    </tbody>
                 </table>
             </div>
             <div class="content" *ngIf="!item.value"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
-        </div>  
+        </div>
     </ng-container>
 </div>
+
+<view-attach-file-modal></view-attach-file-modal>
