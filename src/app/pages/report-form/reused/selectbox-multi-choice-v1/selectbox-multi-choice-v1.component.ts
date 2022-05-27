@@ -50,6 +50,11 @@ export class SelectboxMultiChoiceV1Component implements OnInit {
     this.onSelect.emit(this.returnData);
   }
 
+  selectedMulti(dataList) {
+    this.currentValue = dataList;
+    this.onSelect.emit(dataList);
+  }
+
   onClickDropdown(){
     this.showingData = this.dropdownData;
   }
