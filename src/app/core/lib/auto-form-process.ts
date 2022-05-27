@@ -73,6 +73,7 @@ export class AutoFormProcess {
             minValue: field.minValue ? field.minValue : "",
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
+            fieldSize: field.fieldSize,
           } as AutoFormDataModel;
 
         if (field.componentUI == "Combobox(SingleChoice)") {
@@ -102,6 +103,7 @@ export class AutoFormProcess {
             minValue: field.minValue ? field.minValue : "",
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
+            fieldSize: field.fieldSize,
           } as AutoFormDataModel;
         }
 
@@ -142,6 +144,7 @@ export class AutoFormProcess {
             minValue: field.minValue ? field.minValue : "",
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
+            fieldSize: field.fieldSize,
           } as AutoFormDataModel;
         }
 
@@ -172,6 +175,7 @@ export class AutoFormProcess {
             minValue: field.minValue ? field.minValue : "",
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
+            fieldSize: field.fieldSize,
           } as AutoFormDataModel;
 
         if (field.dataType === "Date")
@@ -196,6 +200,7 @@ export class AutoFormProcess {
             minValue: field.minValue ? field.minValue : "",
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
+            fieldSize: field.fieldSize,
           } as AutoFormDataModel;
 
         if (field.dataType === "DateTime")
@@ -222,6 +227,7 @@ export class AutoFormProcess {
             minValue: field.minValue ? field.minValue : "",
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
+            fieldSize: field.fieldSize,
           } as AutoFormDataModel;
       }
     }

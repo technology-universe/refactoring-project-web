@@ -8,13 +8,6 @@ import { EnterpriseReportTemplateModel } from "../../shared/models/bp.model";
 })
 export class ReportTableComponent implements OnInit {
     tableData: EnterpriseReportTemplateModel[] = [];
-    // Delete Modal
-    // public title: string;
-    // public subTitle: string;
-    // public modalType: string;
-    // @ViewChild(ConfirmModalComponent) deleteModal;
-
-
 
     @Input() dataField: any[] = [];
     @Input() dataSource: EnterpriseReportTemplateModel[] = [];
@@ -26,9 +19,8 @@ export class ReportTableComponent implements OnInit {
     @Output() onPublic = new EventEmitter<object>();
     @Output() onDelete = new EventEmitter<object>();
     @Output() onView = new EventEmitter<object>();
-
-
-
+    @Output() onStop = new EventEmitter<object>();
+    @Output() onProvide = new EventEmitter<object>();
 
 
     constructor() { }
@@ -62,13 +54,21 @@ export class ReportTableComponent implements OnInit {
         return code;
     }
 
-    publicForm() {
-        this.onPublic.emit({
-            name: "publicForm",
-        });
+    publicForm($event) {
+        this.onPublic.emit($event);
+    }
+
+
+    stopForm($event) {
+      this.onStop.emit($event);
     }
 
     viewForm($event) {
         this.onView.emit($event);
+    }
+
+    provideForm($event)
+    {
+        this.onProvide.emit($event);
     }
 }
