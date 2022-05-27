@@ -27,6 +27,8 @@ export class ProcStepReportFormDetailModel {
   "inputDataSourceType": string;
   "inputDataSourceApi": string;
   "inputDataSourceCode": string;
+  "inputDataSourceApiL1": string;
+  "inputDataSourceCodeL1": string;
   value?: string;
 }
 
@@ -73,6 +75,8 @@ export class ReportFormFieldsModel {
   inputField: ProcStepReportFormDetailModel;
   dataSourceType: string;
   dataSourceCode: string;
+  dataSourceApiL1: string;
+  dataSourceCodeL1: string;
   fieldSize: number;
   note: string;
 }

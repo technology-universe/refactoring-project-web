@@ -109,7 +109,8 @@
         *ngIf="
           dataType.value === 'string' ||
           dataType.value === 'code' ||
-          dataType.value === 'mail'
+          dataType.value === 'mail' ||
+          dataType.value === 'phone'
         "
       >
         <label for="minSize" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
@@ -136,7 +137,8 @@
         *ngIf="
           dataType.value === 'string' ||
           dataType.value === 'code' ||
-          dataType.value === 'mail'
+          dataType.value === 'mail' ||
+          dataType.value === 'phone'
         "
       >
         <label for="maxSize" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
@@ -203,7 +205,7 @@
             <auto-form-single-choice
               [apiUrl]="dataSourceApis[dataSourceType.value]?.apiUrl"
               [currentValue]="dataSourceCode.value"
-              (onSelect)="onChangeSelectbox($event)"
+              (onSelect)="onChangeSelectbox($event, dataSourceType.value)"
             ></auto-form-single-choice>
             <!-- <auto-form-single-choice
             [apiUrl]="item.value.apiUrl"
@@ -215,6 +217,22 @@
           </div>
         </div>
         <!-- End: Combobox Data Source General (0), SCT (1), General ObjType (2) -->
+
+        <!-- Begin: Combobox Data Source General ObjType (2) -->
+        <div class="row mb-1 pt-0 pb-0" *ngIf="dataSourceType.value === '2' && dataSourceApiL1.value">
+          <label
+            class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+            >{{ 'global_resource_type_criteria' | translate }}:</label
+          >
+          <div class="col-lg-8 col-md-7">
+            <auto-form-single-choice
+              [apiUrl]="dataSourceApi.value"
+              [currentValue]="dataSourceCodeL1.value"
+              (onSelect)="onChangeSelectboxL1($event)"
+            ></auto-form-single-choice>
+          </div>
+        </div>
+        <!-- End: Combobox Data Source General ObjType (2) -->
 
         <!-- Begin: Combobox Data Source Custom (3) -->
         <div class="row mb-1 pt-0 pb-0" *ngIf="dataSourceType.value === '3'">

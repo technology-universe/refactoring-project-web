@@ -51,7 +51,10 @@ export class AutoFormProcess {
 
         }
 
-        if (field.dataType === "string")
+        if (field.dataType === "string" ||
+            field.dataType === "code" ||
+            field.dataType === "mail" ||
+            field.dataType === "phone")
           returnData[field.code] = {
             type: field.dataType,
             name: field.name,
@@ -150,6 +153,7 @@ export class AutoFormProcess {
 
         if (
           field.dataType === "Shape<double[]>" ||
+          field.dataType === "decimal" ||
           field.dataType === "double" ||
           field.dataType === "int" ||
           field.dataType === "float"
@@ -178,7 +182,8 @@ export class AutoFormProcess {
             fieldSize: field.fieldSize,
           } as AutoFormDataModel;
 
-        if (field.dataType === "Date")
+        if (field.dataType === "Date" ||
+            field.dataType === "date")
           returnData[field.code] = {
             type: field.dataType,
             name: field.name,
@@ -203,7 +208,9 @@ export class AutoFormProcess {
             fieldSize: field.fieldSize,
           } as AutoFormDataModel;
 
-        if (field.dataType === "DateTime")
+        if (field.dataType === "DateTime" ||
+            field.dataType === "time" ||
+            field.dataType === "Time")
           returnData[field.code] = {
             type: field.dataType,
             name: field.name,

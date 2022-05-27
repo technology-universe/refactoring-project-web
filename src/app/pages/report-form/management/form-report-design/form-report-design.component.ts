@@ -234,7 +234,7 @@ export class FormReportDesignComponent implements OnInit {
   }
 
   submit() {
-    const listNotSubmitKey = ['componentUi', 'fieldSize', 'type', 'inputField', 'apiUrl', 'dataSourceType'];
+    const listNotSubmitKey = ['componentUi', 'fieldSize', 'type', 'inputField', 'apiUrl', 'dataSourceType', 'seqNumber', 'dataSourceCode', 'dataSourceCodeL1', 'dataSourceApi'];
     const listField = [];
     for (const [key, value] of Object.entries(this._returnData)) {
       const newValue = value;
@@ -243,6 +243,8 @@ export class FormReportDesignComponent implements OnInit {
       newValue.extra = JSON.stringify({
         dataSourceType: value.dataSourceType,
         dataSourceCode: value.dataSourceCode,
+        dataSourceApiL1: value.dataSourceApiL1,
+        dataSourceCodeL1: value.dataSourceCodeL1,
         fieldSize: value.fieldSize,
         note: value.note
       });
@@ -257,8 +259,8 @@ export class FormReportDesignComponent implements OnInit {
       newValue.minSize = value.minValue ? value.minValue?.toString() : value.minSize?.toString();
       newValue.maxValue = value.maxValue ? value.maxValue?.toString() : value.maxSize?.toString();
       newValue.minValue = value.minValue ? value.minValue?.toString() : value.minSize?.toString();
-      newValue.componentUI = this.listComponentUI.find(element => element.code === value.componentUI);
-      newValue.dataType = this.listDataType.find(element => element.code === value.dataType) || this.listDataType.find(element => element.code === 'double');
+      newValue.componentUI = this.listComponentUI.find(element => element.code?.toLowerCase() === value.componentUI?.toLowerCase());
+      newValue.dataType = this.listDataType.find(element => element.code?.toLowerCase() === value.dataType?.toLowerCase());
 
       listField.push(newValue);
     }
@@ -445,8 +447,8 @@ export class FormReportDesignComponent implements OnInit {
     if (event) {
       const editField = this.currentObjFields.find(element => element.code === event);
       const data = (editField as ReportFormFieldsModel).inputField;
+      this.selectedDataType = { name: editField.name, code: editField.dataType };
       if (data) {
-        this.selectedDataType = { name: editField.name, code: editField.dataType };
         this._actionModal.open(data, null, "update", event, this.convertToNumber(editField.seqNum));
       } else {
         const extra = JSON.parse(editField.extra);
@@ -464,6 +466,8 @@ export class FormReportDesignComponent implements OnInit {
           inputDataSourceType: extra.dataSourceType,
           inputDataSourceApi: editField.apiURL,
           inputDataSourceCode: extra.dataSourceCode,
+          inputDataSourceApiL1: extra.dataSourceApiL1,
+          inputDataSourceCodeL1: extra.dataSourceCodeL1,
         };
         if (editField.componentUI === 'Combobox(SingleChoice)') {
           renderData.inputDataType = 'single-combobox';
@@ -510,6 +514,10 @@ export class FormReportDesignComponent implements OnInit {
 
     field.dataSourceType = data.inputDataSourceType;
     field.dataSourceCode = data.inputDataSourceCode;
+
+    field.dataSourceApiL1 = data.inputDataSourceApiL1;
+    field.dataSourceCodeL1 = data.inputDataSourceCodeL1;
+
     field.apiURL = data.inputDataSourceApi;
     field.apiUrl = data.inputDataSourceApi;
     field.inputField = data;
@@ -536,6 +544,7 @@ export class FormReportDesignComponent implements OnInit {
           continue;
         }
         this.currentObjFields[index].seqNum = index >= field.seqNum ? index + delta : index;
+        this.currentObjFields[index].seqNumber = this.currentObjFields[index].seqNum.toString();
       }
 
     this._returnData[field.code] = field;
@@ -576,6 +585,6 @@ export class FormReportDesignComponent implements OnInit {
   }
 
   convertToNumber(value) {
-    return !isNaN(Number(value)) ? Number(value) : undefined;
+    return typeof value === 'number' ? value : (typeof value === 'string' && !isNaN(Number(value)) ? Number(value) : undefined);
   }
 }

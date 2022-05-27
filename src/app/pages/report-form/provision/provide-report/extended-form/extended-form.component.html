@@ -79,52 +79,26 @@
                 <div class="group-infor">
                     <label class="group-label">{{"Form thiết kế" | translate}}</label>
                     <div class="group-content">
-                        <h1>Doing here</h1>
-                        <div class="row">
-                            <div class="col-3">
-                                <label class="title">{{"category-enterprise-code" | translate}}:</label>
-                            </div>
-                            <div class="col-9">
-                                <div class="content"><b>{{baseEntData.businessCode}}</b></div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-3">
-                                <label class="title">{{"extended-management-supported_foreign_name" |
-                                    translate}}:</label>
-                            </div>
-                            <div class="col-9">
-                                <div class="content">{{baseEntData.name}}</div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-3">
-                                <label class="title">{{"global_address" | translate}}:</label>
-                            </div>
-                            <div class="col-9">
-                                <div class="content" *ngIf="baseEntData.address">{{baseEntData.address}}</div>
-                                <div class="content" *ngIf="!baseEntData.address"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-3">
-                                <label class="title">{{"extended-management-supported_foreign_type" |
-                                    translate}}:</label>
-                            </div>
-                            <div class="col-9">
-                                <div class="content" *ngIf="baseEntData.objClass">{{baseEntData.objClass.name}}</div>
-                            </div>
-                        </div>
+                                            
+                      <auto-design-form
+                        [data]="_returnData"
+                        [isDesign]="false"
+                      ></auto-design-form>
+
                     </div>
                 </div>
             </div>
         </div>
     </perfect-scrollbar>
     <div class="card-footer text-right" style="height: 4rem;">
-        <button class="btn btn-success p-2"><span class="mdi mdi-content-save"></span> {{'global_submit' |
-            translate}}</button>
-        <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span>
-            {{'global_cancel' | translate}}</button>
+        <button class="btn btn-success p-2" (click)="onSubmit($event)">
+          <span class="mdi mdi-content-save"></span>
+          {{'global_submit' | translate}}
+        </button>
+        <button class="btn btn-secondary p-2 ml-2" (click)="back()">
+          <span class="mdi mdi-cancel"></span>
+          {{'global_cancel' | translate}}
+        </button>
     </div>
 </div>
 

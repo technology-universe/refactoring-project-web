@@ -263,8 +263,8 @@ export class FormReportLoadComponent implements OnInit {
       newValue.minSize = value.minValue ? value.minValue?.toString() : value.minSize?.toString();
       newValue.maxValue = value.maxValue ? value.maxValue?.toString() : value.maxSize?.toString();
       newValue.minValue = value.minValue ? value.minValue?.toString() : value.minSize?.toString();
-      newValue.componentUI = this.listComponentUI.find(element => element.code === value.componentUI);
-      newValue.dataType = this.listDataType.find(element => element.code === value.dataType) || this.listDataType.find(element => element.code === 'double');
+      newValue.componentUI = this.listComponentUI.find(element => element.code.toLowerCase() === value.componentUI.toLowerCase());
+      newValue.dataType = this.listDataType.find(element => element.code.toLowerCase() === value.dataType.toLowerCase());
 
       listField.push(newValue);
     }

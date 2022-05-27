@@ -21,21 +21,12 @@ export class AutoDesignFormComponent implements OnInit {
   @Output() onDeleteField = new EventEmitter<object>();
   @Output() onResizeField = new EventEmitter<object>();
 
-  dataKeyValuePairs: any = [];
-  unitField: any = {};
-
   constructor(private pubSubService: PubSubService) {
   }
 
   ngOnInit(): void {
     if (!this.data) this.data = {};
     if (typeof this.isDesign != "boolean") this.isDesign = true;
-
-    this.dataKeyValuePairs = Object.entries(this.data).map(([key, value]) => ({ key, value }));
-  }
-
-  ngOnChanges() {
-    console.log(this.data);
   }
 
   orderBySeqNumber = (old, nw) => {
@@ -64,13 +55,11 @@ export class AutoDesignFormComponent implements OnInit {
 
   onChangeInput() {
     this.onFormChange.emit(this.data);
-    console.log(this.data);
   }
 
   onChangeSelectbox() {
     this.onFormChange.emit(this.data);
     this.pubSubService.onSelectSelectboxPub(this.data);
-    console.log(this.data);
   }
 
   onClick() {
@@ -98,16 +87,6 @@ export class AutoDesignFormComponent implements OnInit {
         return bool;
       }
     }
-  }
-
-  getUnitField(key: string): boolean {
-    this.unitField = this.dataKeyValuePairs.find(subItem => subItem?.value?.parentMeasureCmbUI?.parentComponentUI === key);
-    return this.unitField;
-  }
-
-  onSelectUnitField(event, unitField): void {
-    if (!unitField?.key) return;
-    this.data[unitField.key].value = event;
   }
 
   handleControlDragStart(event, index) {

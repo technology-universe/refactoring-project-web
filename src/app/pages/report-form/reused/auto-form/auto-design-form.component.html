@@ -1,6 +1,6 @@
 <div class="row" name="formDesignContainer" (dragover)="handleFormDragOver($event)">
-  <div *ngIf="isEmpty(data)">Kéo thả vào đây</div>
-  <ng-container *ngFor="let item of data | keyvalue: orderBySeqNumber">
+  <div *ngIf="isDesign && isEmpty(data)">Kéo thả vào đây</div>
+  <ng-container *ngFor="let item of data | keyvalue: orderBySeqNumber;">
     <ng-container
       *ngIf="
         !item?.value?.parentMeasureCmbUI?.isMeasureUnit &&
@@ -15,7 +15,7 @@
           )
         "
         class="draggable col-{{ item.value.fieldSize }}"
-        draggable="true"
+        [draggable]="isDesign"
         (dragstart)="handleControlDragStart($event, item)"
         (dragend)="handleControlDragEnd($event, item)"
       >
@@ -40,9 +40,7 @@
             ></span>
           </div>
           <div
-            class="col-7 p-1 {{
-              getUnitField(item.key) ? 'div-unit-field' : ''
-            }}"
+            class="col-7 p-1"
           >
             <!-- <input *ngIf="item.value.componentUI =='InputText' && item.value.type =='string'" 
                             [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
@@ -142,60 +140,7 @@
                 disabled="disabled"
               />
             </div>
-
-            <div *ngIf="unitField" class="row unit-field">
-              <div class="col-5 p-1">
-                <span class="popup-content-title font-weight-bold">{{
-                  unitField.value.name
-                }}</span
-                ><span
-                  *ngIf="
-                    unitField.value.required == 1 ||
-                    unitField.value.required == 3
-                  "
-                  class="text-danger"
-                >
-                  *</span
-                >:
-              </div>
-              <div class="col-7 p-1">
-                <div
-                  *ngIf="
-                    unitField.value.componentUI == 'Combobox(SingleChoice)'
-                  "
-                  class="mb-2"
-                >
-                  <auto-form-single-choice
-                    [apiUrl]="unitField.value.apiUrl"
-                    [formData]="data"
-                    [parentCmbUI]="unitField.value.parentCmbUI"
-                    [currentValue]="unitField.value.value"
-                    (onSelect)="
-                      onSelectUnitField($event, getUnitField(item.key));
-                      onChangeSelectbox()
-                    "
-                  ></auto-form-single-choice>
-                </div>
-                <div
-                  *ngIf="
-                    unitField.value.componentUI == 'Combobox(MultiChoice)'
-                  "
-                  class="mb-2"
-                >
-                  <auto-form-multi-choice
-                    [searchId]="'searchForSelectMultiChoice'"
-                    [apiUrl]="unitField.value.apiUrl"
-                    [currentValue]="unitField.value.value"
-                    (onSelect)="
-                      onSelectUnitField($event, getUnitField(item.key));
-                      onChangeInput()
-                    "
-                  >
-                  </auto-form-multi-choice>
-                </div>
-              </div>
-            </div>
-
+            
             <div
               *ngIf="
                 validate(

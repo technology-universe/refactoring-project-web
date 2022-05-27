@@ -32,7 +32,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
   dataSourceApis = [
     { id: "0", name: "global_resource_type_general", apiUrl: "{SystemApiURL}/objClass?funcModuleCodes=FMCCA&sortBy=name"},
     { id: "1", name: "global_resource_type_sct", apiUrl: "{SystemApiURL}/objClass?funcModuleCodes=FMITCA&sortBy=name"},
-    { id: "2", name: "global_resource_type_general_objtype", apiUrl: ""},
+    { id: "2", name: "global_resource_type_objClass", apiUrl: "{SystemApiURL}/objClass?funcModuleCodes=FMITDE,FMITDA,FMITDL,FMINSP&sortOrder=asc&sortBy=funcModuleCode"},
     { id: "3", name: "global_resource_type_custom", apiUrl: ""},
   ];
 
@@ -71,6 +71,8 @@ export class CreateInputComponent implements OnInit, OnChanges {
       dataSourceType: new FormControl('', []),
       dataSourceApi: new FormControl('', []),
       dataSourceCode: new FormControl('', []),
+      dataSourceApiL1: new FormControl('', []),
+      dataSourceCodeL1: new FormControl('', []),
     })
   }
 
@@ -118,6 +120,12 @@ export class CreateInputComponent implements OnInit, OnChanges {
   get dataSourceCode() {
     return this.actionFormGroup.get('dataSourceCode');
   }
+  get dataSourceApiL1() {
+    return this.actionFormGroup.get('dataSourceApiL1');
+  }
+  get dataSourceCodeL1() {
+    return this.actionFormGroup.get('dataSourceCodeL1');
+  }
 
   clickLink() {
     let form = this.actionFormGroup.value;
@@ -126,8 +134,8 @@ export class CreateInputComponent implements OnInit, OnChanges {
       idField: this.idField,
       appliedFields: ["inputDataType", "inputMinSize", "inputMaxSize", "inputMinValue", "inputMaxValue", "inputValidateRegex", "inputRequired", "inputNote", "inputComponentUI", "inputComponentUI", "inputNameOnFile"],
       inputDataType: dataType.code,
-      inputMinSize: (form.dataType === "string" || form.dataType === "code" || form.dataType === "mail") ? parseFloat(form.minSize) : null,
-      inputMaxSize: (form.dataType === "string" || form.dataType === "code" || form.dataType === "mail") ? parseFloat(form.maxSize) : null,
+      inputMinSize: (form.dataType === "string" || form.dataType === "code" || form.dataType === "mail"|| form.dataType === "phone" ) ? parseFloat(form.minSize) : null,
+      inputMaxSize: (form.dataType === "string" || form.dataType === "code" || form.dataType === "mail"|| form.dataType === "phone" ) ? parseFloat(form.maxSize) : null,
       inputMinValue: (form.dataType === "int" || form.dataType === "decimal") ? parseFloat(form.minValue) : null,
       inputMaxValue: (form.dataType === "int" || form.dataType === "decimal") ? parseFloat(form.maxValue) : null,
       inputValidateRegex: dataType.validateRegex,
@@ -138,6 +146,8 @@ export class CreateInputComponent implements OnInit, OnChanges {
       inputDataSourceType: form.dataSourceType,
       inputDataSourceApi: form.dataSourceApi,
       inputDataSourceCode: form.dataSourceCode,
+      inputDataSourceApiL1: form.dataSourceApiL1,
+      inputDataSourceCodeL1: form.dataSourceCodeL1,
       inputSeqNum: this.seqNum,
       procStepEForm: {
         id: this.idForm
@@ -200,6 +210,8 @@ export class CreateInputComponent implements OnInit, OnChanges {
         "dataSourceType": "",
         "dataSourceApi": "",
         "dataSourceCode": "",
+        "dataSourceApiL1": "",
+        "dataSourceCodeL1": "",
       });
     }
     else if (this.actionType == "update") {
@@ -216,7 +228,9 @@ export class CreateInputComponent implements OnInit, OnChanges {
         "note": this.eFormInputData.inputNote ? this.eFormInputData.inputNote : "",
         "dataSourceType": this.eFormInputData.inputDataSourceType ? this.eFormInputData.inputDataSourceType : "",
         "dataSourceApi": this.eFormInputData.inputDataSourceApi ? this.eFormInputData.inputDataSourceApi : "",
-        "dataSourceCode": this.eFormInputData.inputDataSourceCode ? this.eFormInputData.inputDataSourceCode : ""
+        "dataSourceCode": this.eFormInputData.inputDataSourceCode ? this.eFormInputData.inputDataSourceCode : "",
+        "dataSourceApiL1": this.eFormInputData.inputDataSourceApiL1 ? this.eFormInputData.inputDataSourceApiL1 : "",
+        "dataSourceCodeL1": this.eFormInputData.inputDataSourceCodeL1 ? this.eFormInputData.inputDataSourceCodeL1 : ""
       });
     }
   }
@@ -248,7 +262,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
   }
 
   getDataToRenderSelectbox() {
-    this.allDataTypes = this.reportFormService.getEFormDataType();
+    this.allDataTypes = this.reportFormService.getReportFormDataType();
     this.allRequimentData = this.reportFormService.getEFormRequiment();
   }
 
@@ -298,9 +312,22 @@ export class CreateInputComponent implements OnInit, OnChanges {
 
   onTagsChanged(event) {}
 
-  onChangeSelectbox(event) {
-    this.actionFormGroup.get('dataSourceCode').setValue(event);
-    this.actionFormGroup.get('dataSourceApi').setValue(`{MainApiURL}/${event}?sortBy=name`);
+  onChangeSelectbox(event, dataSourceType) {
+    if (dataSourceType == '2') {
+      // http://113.161.160.168:7444/doit-api-report/v1/objField/byCode?classCode=InspectionPlan&searchKey=&sortOrder=asc&sortBy=name&level=1
+      this.actionFormGroup.get('dataSourceCode').setValue(event);
+      this.actionFormGroup.get('dataSourceApi').setValue(`{ReportApiURL}/objField/byCode?classCode=${event}&sortBy=name&level=1`);
+      this.actionFormGroup.get('dataSourceApiL1').setValue(`{MainApiURL}/ObjType/byObjClass/${event}?sortBy=name`);
+    } else {
+      this.actionFormGroup.get('dataSourceCode').setValue(event);
+      this.actionFormGroup.get('dataSourceApi').setValue(`{MainApiURL}/${event}?sortBy=name`);
+    }
+  }
+
+  onChangeSelectboxL1(event) {
+    // http://113.161.160.168:7444/doit-api-main/v1/ObjType/byObjClass/CoordinateAgency?searchKey=&sortOrder=asc&sortBy=name
+    this.actionFormGroup.get('dataSourceCodeL1').setValue(event);
+    this.actionFormGroup.get('dataSourceApiL1').setValue(`{MainApiURL}/ObjType/byObjClass/${event}?sortBy=name`);
   }
   
 }
