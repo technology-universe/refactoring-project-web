@@ -19,7 +19,6 @@ import { ReportPublicationService } from "../../shared/services/report-publicati
 import * as XLSX from "xlsx";
 import { ExportResultModalComponent } from "../../reused/export-result-modal/export-result-modal.component";
 import { AutoFormRegex } from "@app/core/lib/auto-form-regex";
-import { THIS_EXPR } from "@angular/compiler/src/output/output_ast";
 
 @Component({
   selector: "app-public-report-form",
@@ -427,11 +426,12 @@ export class PublicReportFormComponent implements OnInit {
           let enterpriseList = [];
           this.publicEnterpriseData.forEach(item => {
             let enterpriseItem = this.listEnterprises.filter(el => el.businessCode === item.businessCode)[0];
-            enterpriseItem["emailTags"] = item.emails.split(";");
-            enterpriseList.push(enterpriseItem);  
+            if (enterpriseItem) {
+              enterpriseItem["emailTags"] = item.emails.split(";");
+              enterpriseList.push(enterpriseItem);  
+            }
           });
           this.selectedEnterprise = enterpriseList;
-          console.log(this.selectedEnterprise);
           // this._selectboxEnterprise.selectedMulti(enterpriseList);
 
           if (this.publicEnterpriseData.length > 0) {
