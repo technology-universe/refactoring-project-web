@@ -12,6 +12,7 @@ export class SelectboxMultiChoiceV1Component implements OnInit {
   @Input() currentValue: Array<any>;
   @Input() title: string;
   @Input() dropdownData;
+  @Input() disabled: boolean = false;
   @Output() onSelect = new EventEmitter<any>();
 
   scrollbarConfig: PerfectScrollbarConfigInterface =  {};

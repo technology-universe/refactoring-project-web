@@ -427,9 +427,20 @@ export class PublicReportFormComponent implements OnInit {
           let enterpriseList = [];
           this.publicEnterpriseData.forEach(item => {
             let enterpriseItem = this.listEnterprises.filter(el => el.businessCode === item.businessCode)[0];
+            enterpriseItem["emailTags"] = item.emails.split(";");
             enterpriseList.push(enterpriseItem);  
           });
-          this._selectboxEnterprise.selectedMulti(enterpriseList);
+          this.selectedEnterprise = enterpriseList;
+          console.log(this.selectedEnterprise);
+          // this._selectboxEnterprise.selectedMulti(enterpriseList);
+
+          if (this.publicEnterpriseData.length > 0) {
+            this._selectboxEnterprise.disabled = true;
+            this._selectboxField.disabled = true;
+          } else {
+            this._selectboxEnterprise.disabled = false;
+            this._selectboxField.disabled = false;
+          }
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -456,15 +467,22 @@ export class PublicReportFormComponent implements OnInit {
 
   onSelectEnterprise($event) {
     this.selectedEnterprise = $event;
+
     // init Taglist container
     for (let item of this.selectedEnterprise) {
       this.emailTagList[this.getBusinessCode(item)] = [];
     }
 
-    for (let item of this.publicEnterpriseData) {
-      this.emailTagList[item.businessCode + "_" + item.objClassITD.code] = item.emails.split(";");
-    }
-    console.log("onSelectEnterprise",  this.emailTagList)
+    // set value email when click edit
+    // if (this.publicEnterpriseData.length > 0) {
+    //   for (let item of this.publicEnterpriseData) {
+    //     let emailArray = item.emails.split(";");
+    //     this.emailTagList[item.businessCode + "_" + item.objClassITD.code] = emailArray.pop();
+    //   }
+    //   this.emailTagReadonly = true;
+    // } else {
+    //   this.emailTagReadonly = false;
+    // }
   }
 
   onTagsChanged($event) {
@@ -479,8 +497,6 @@ export class PublicReportFormComponent implements OnInit {
       }
       this.toast.error(enterValue + msgError);
     }
-
-    console.log("onTagsChanged",  this.emailTagList)
 
     // validate duplicate
     // let itemExsist = [];

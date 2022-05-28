@@ -73,18 +73,27 @@
                                                         <tr *ngFor="let item of selectedEnterprise">
                                                             <td class="text-center">{{item.code}}</td>
                                                             <td class="text-center">{{item.name}}</td>
-                                                            <td class="text-center">
-                                                                <ngx-tags-input
-                                                                    [removeLastOnBackspace]="true"
-                                                                    [placeholder]="'business-report-emails_placeholder'| translate"
-                                                                    (onTagsChanged)="onTagsChanged($event)"
-                                                                    [canAddTags]="true"
-                                                                    [canDeleteTags]="true"
-                                                                    [(ngModel)]="emailTagList[getBusinessCode(item)]"
-                                                                    [ngModelOptions]="{ standalone: true }"
-                                                                    [minLengthBeforeOptions]="5"
-                                                                    name="{{getBusinessCode(item)}}"
-                                                                ></ngx-tags-input>
+                                                            <td class="">
+                                                                <ng-container *ngIf="this.showingData?.status?.code !== '0'">
+                                                                    <ng-container *ngFor="let email of item.emailTags">
+                                                                        <span *ngIf="email !== ''" class="label-primary badge badge-primary">
+                                                                            {{email}}
+                                                                        </span>
+                                                                    </ng-container>
+                                                                </ng-container>
+                                                                <ng-container *ngIf="this.showingData?.status?.code === '0'">
+                                                                    <ngx-tags-input
+                                                                        [removeLastOnBackspace]="true"
+                                                                        [placeholder]="'business-report-emails_placeholder'| translate"
+                                                                        (onTagsChanged)="onTagsChanged($event)"
+                                                                        [canAddTags]="true"
+                                                                        [canDeleteTags]="true"
+                                                                        [(ngModel)]="emailTagList[getBusinessCode(item)]"
+                                                                        [ngModelOptions]="{ standalone: true }"
+                                                                        [minLengthBeforeOptions]="5"
+                                                                        name="{{getBusinessCode(item)}}"
+                                                                    ></ngx-tags-input>
+                                                                </ng-container>
                                                             </td>
                                                         </tr>
                                                     </tbody>
