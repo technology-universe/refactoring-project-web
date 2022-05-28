@@ -1,20 +1,24 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { ToastrService } from 'ngx-toastr';
-import { TranslateService } from '@ngx-translate/core';
-import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@shared/models/global.model';
-import { EnterpriseReportTemplateModel } from '../shared/models/bp.model';
-import { AuthService } from '@app/core/services/auth/auth.service';
-import { ActivatedRoute, Router } from '@angular/router';
-import { BasicService } from '@core/services/basic/basic.service';
-import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
-import { ReportManagementService } from '../shared/services/report-management.service';
-import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
+import { Component, OnInit, ViewChild } from "@angular/core";
+import { PerfectScrollbarConfigInterface } from "ngx-perfect-scrollbar";
+import { ToastrService } from "ngx-toastr";
+import { TranslateService } from "@ngx-translate/core";
+import {
+    ApiReturnModel,
+    ChangeURLModel,
+    ListPagingModel,
+} from "@shared/models/global.model";
+import { EnterpriseReportTemplateModel } from "../shared/models/bp.model";
+import { AuthService } from "@app/core/services/auth/auth.service";
+import { ActivatedRoute, Router } from "@angular/router";
+import { BasicService } from "@core/services/basic/basic.service";
+import { LayerListService } from "@app/core/services/layerlist/layerlist.service";
+import { ReportManagementService } from "../shared/services/report-management.service";
+import { ConfirmModalComponent } from "@app/reused/confirm-modal/confirm-modal.component";
 
 @Component({
-    selector: 'app-publication',
-    templateUrl: './publication.component.html',
-    styleUrls: ['./publication.component.scss']
+    selector: "app-publication",
+    templateUrl: "./publication.component.html",
+    styleUrls: ["./publication.component.scss"],
 })
 export class PublicationComponent implements OnInit {
     currentMenuRoute: string = window.location.pathname;
@@ -28,7 +32,9 @@ export class PublicationComponent implements OnInit {
     id: string = "";
 
     selectedAdmstrProcedSectorId: string = "";
-    scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+    scrollbarConfig: PerfectScrollbarConfigInterface = {
+        suppressScrollX: false,
+    };
 
     isShowLoading: boolean = false;
     //pagination
@@ -52,30 +58,43 @@ export class PublicationComponent implements OnInit {
     statusShow: number = 1;
     statusDesgin: number = 0;
 
-    constructor(public authService: AuthService, public toast: ToastrService, public translate: TranslateService,
+    constructor(
+        public authService: AuthService,
+        public toast: ToastrService,
+        public translate: TranslateService,
         private layerListService: LayerListService,
         private routerService: Router,
         public reportManagementService: ReportManagementService,
         public activatedRoute: ActivatedRoute,
-        public basicService: BasicService) {
-        this.activatedRoute.queryParams.subscribe(data => {
+        public basicService: BasicService
+    ) {
+        this.activatedRoute.queryParams.subscribe((data) => {
             this.page = data.page ? parseInt(data.page) : 1;
             this.searchKey = data.searchKey ? data.searchKey : "";
             this.sort = data.sort ? data.sort : "asc";
             this.sortBy = data.sortBy ? data.sortBy : "code";
-        })
+        });
     }
 
     ngOnInit(): void {
         this.getObjFields(this.objClassCode, this.objClassSubCode);
-        this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey)
+        this.loadData(
+            this.page,
+            this.pageSize,
+            this.sort,
+            this.sortBy,
+            this.searchKey
+        );
     }
 
     publicForm($event) {
         let id = $event.id;
-        this.routerService.navigate(["report-form/publication/public-report-form", id], {
-            queryParams: {},
-        });
+        this.routerService.navigate(
+            ["report-form/publication/public-report-form", id],
+            {
+                queryParams: {},
+            }
+        );
     }
 
     stopForm($event) {
@@ -90,21 +109,37 @@ export class PublicationComponent implements OnInit {
     submit() {
         this.stopModal.close();
         let data = {
-            "status": {
-                "code": "0"
-            }
+            status: {
+                code: "0",
+            },
         };
-        this.reportManagementService.stopReportTemplateById(this.id, data).subscribe(rs => {
-            let result = rs as ApiReturnModel;
-            if (result.code == 0) {
-                this.toast.success(this.translate.instant('enterprise-simple-report-management-confirm-stop-report-success'));
-                this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey)
-            } else {
-                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-            }
-        }, error => {
-            this.toast.error(error.message);
-        })
+        this.reportManagementService
+            .stopReportTemplateById(this.id, data)
+            .subscribe(
+                (rs) => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(
+                            this.translate.instant(
+                                "enterprise-simple-report-management-confirm-stop-report-success"
+                            )
+                        );
+                        this.loadData(
+                            this.page,
+                            this.pageSize,
+                            this.sort,
+                            this.sortBy,
+                            this.searchKey
+                        );
+                    } else {
+                        if (!this.authService.checkInvalidResponse(result))
+                            this.toast.error(result.message);
+                    }
+                },
+                (error) => {
+                    this.toast.error(error.message);
+                }
+            );
     }
 
     getObjFields(layerCode, layerSubCode) {
@@ -119,7 +154,9 @@ export class PublicationComponent implements OnInit {
                             let objTmp = {
                                 code: element.code,
                                 name: element.name,
-                                className: convertExtra?.name ? convertExtra.name : "",
+                                className: convertExtra?.name
+                                    ? convertExtra.name
+                                    : "",
                                 dataType: element.dataType,
                             };
                             this.dataField.push(objTmp);
@@ -132,7 +169,6 @@ export class PublicationComponent implements OnInit {
                         className: "",
                         dataType: "Button",
                     });
-
                 } else {
                     if (!this.authService.checkInvalidResponse(result))
                         this.toast.error(result.message);
@@ -144,54 +180,90 @@ export class PublicationComponent implements OnInit {
         );
     }
 
-
     changeUrl() {
         let currentUrl = window.location.pathname;
-        let data = [{
-            key: "page",
-            value: this.page
-        }, {
-            key: "sort",
-            value: this.sort
-        }, {
-            key: "sortBy",
-            value: this.sortBy
-        }, {
-            key: "searchKey",
-            value: this.searchKey
-        }] as ChangeURLModel[];
+        let data = [
+            {
+                key: "page",
+                value: this.page,
+            },
+            {
+                key: "sort",
+                value: this.sort,
+            },
+            {
+                key: "sortBy",
+                value: this.sortBy,
+            },
+            {
+                key: "searchKey",
+                value: this.searchKey,
+            },
+        ] as ChangeURLModel[];
         this.basicService.replaceUrlParams(currentUrl, data);
     }
 
-    loadData(page: number, pageSize: number, sort: string, sortBy: string, searchKey: string) {
+    loadData(
+        page: number,
+        pageSize: number,
+        sort: string,
+        sortBy: string,
+        searchKey: string
+    ) {
         let urlParams = `&statusCodes=${this.statusDesgin},${this.statusShow}`;
         this.isShowLoading = true;
-        this.reportManagementService.listPagingESRReportTemplate(page, pageSize, sort, sortBy, searchKey, urlParams).subscribe(rs => {
-            this.isShowLoading = false;
-            let result = rs as ApiReturnModel;
-            if (result.code == 0) {
-                let data = result.data as ListPagingModel;
-                this.changeUrl();
-                if (data.content) this.listProcesses = data.content as EnterpriseReportTemplateModel[];
-                this.totalProcesses = data.totalElements;
-            } else {
-                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-            }
-        }, error => {
-            this.isShowLoading = false;
-            this.toast.error(error.message);
-        })
-
+        this.reportManagementService
+            .listPagingESRReportTemplate(
+                page,
+                pageSize,
+                sort,
+                sortBy,
+                searchKey,
+                urlParams
+            )
+            .subscribe(
+                (rs) => {
+                    this.isShowLoading = false;
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        let data = result.data as ListPagingModel;
+                        this.changeUrl();
+                        if (data.content)
+                            this.listProcesses =
+                                data.content as EnterpriseReportTemplateModel[];
+                        this.totalProcesses = data.totalElements;
+                    } else {
+                        if (!this.authService.checkInvalidResponse(result))
+                            this.toast.error(result.message);
+                    }
+                },
+                (error) => {
+                    this.isShowLoading = false;
+                    this.toast.error(error.message);
+                }
+            );
     }
 
     changePage($event) {
         this.page = $event as number;
-        this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey);
+        this.loadData(
+            this.page,
+            this.pageSize,
+            this.sort,
+            this.sortBy,
+            this.searchKey
+        );
     }
 
     search($event) {
         this.page = 1;
         this.searchKey = $event.search_string;
-        this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey);
+        this.loadData(
+            this.page,
+            this.pageSize,
+            this.sort,
+            this.sortBy,
+            this.searchKey
+        );
     }
 }

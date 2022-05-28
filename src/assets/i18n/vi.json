@@ -3173,6 +3173,8 @@
     "business-report-submitted": "Số doanh nghiệp đã gửi báo cáo",
     "business-report-submitted-list": "Danh sách doanh nghiệp đã gửi báo cáo",
     "business-report-due-date": "Ngày hết hạn báo cáo",
-    "business-report-sample_detail": "Chi tiết mẫu báo cáo doanh nghiệp"
+    "business-report-sample_detail": "Chi tiết mẫu báo cáo doanh nghiệp",
+    "business-report-emails": "Nhập danh sách email",
+    "business-report-emails_placeholder": "Nhập emails. Ví dụ: abc@gmail.com"
 
 }
