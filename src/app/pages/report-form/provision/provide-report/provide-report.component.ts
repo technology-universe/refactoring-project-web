@@ -1,4 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
@@ -22,11 +23,19 @@ export class ProvideReportComponent implements OnInit {
         private basicService: BasicService,
         public toast: ToastrService,
         private reportManagementService: ReportManagementService,
-    ) { }
+        private routerActive: ActivatedRoute
+
+        ) {
+
+        this.routerActive.queryParams.subscribe(param => {
+            this.businessCode = param.businessCode;
+          })
+
+
+    }
 
     ngOnInit(): void {
-        this.isSelectedEnterprise = true;
-        console.log(this.isDisabled());
+        this.getdataObj(this.businessCode);
     }
 
     back() {
@@ -40,17 +49,14 @@ export class ProvideReportComponent implements OnInit {
         return true;
     }
 
-    getdataObj() {
-
-        this.reportManagementService.getEnterpriseByBussinessCode(this.businessCode)
+    getdataObj(businessCode) {
+        this.reportManagementService.getEnterpriseByBussinessCode(businessCode)
             .subscribe(
                 (rs) => {
 
                     let result = rs as ApiReturnModel;
-                    console.log(result);
                     if (result.code == 0) {
                         let data = result.data;
-                        console.log(data);
                         this.isSelectedEnterprise = false;
                         this._formComponent.setData(data);
                     } else {

@@ -40,7 +40,7 @@
                                         <th class="text-center">{{'enterprise-simple-report-management-code' | translate}}</th>
                                         <th class="text-center">{{'enterprise-simple-report-management-name' | translate}}</th>
                                         <th class="text-center">{{'enterprise-simple-report-management-description' | translate}}</th>
-                                        <th class="text-center">{{'enterprise-simple-report-management-date-update-status-report' | translate}}</th>
+                                        <!-- <th class="text-center">{{'enterprise-simple-report-management-date-update-status-report' | translate}}</th> -->
                                         <th class="text-center">{{'enterprise-simple-report-management-status-assignment' | translate}}</th>
                                         <th class="text-center">{{'enterprise-simple-report-management-date-update-status-assignment' | translate}}</th>
                                         <th class="text-center">{{'enterprise-simple-report-management-action' | translate}}</th>
@@ -80,12 +80,12 @@
                                             <p *ngIf="!proc?.reportTemplate?.description" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i>
                                             </p>
                                         </td>
-                                        <td class="text-center" class="text-center">
+                                        <!-- <td class="text-center" class="text-center">
                                             <p *ngIf="proc.reportTemplate.statusUpdAt" class="mb-1">
                                                 {{proc.reportTemplate.statusUpdAt}}</p>
                                             <p *ngIf="!proc?.reportTemplate?.statusUpdAt" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i>
                                             </p>
-                                        </td>
+                                        </td> -->
                                         <td class="text-center">
                                             <label class="badge badge-pill badge-bg-danger" [ngClass]="{'badge-bg-primary': proc?.status?.code == '0',
                                             'badge-bg-success': proc?.status?.code == '1',

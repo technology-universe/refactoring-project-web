@@ -651,8 +651,8 @@
     "enterprise-simple-report-management-confirm-stop-report-success": "Xác nhận ngừng yêu cầu báo cáo và gửi mail thông báo cho doanh nghiệp thành công",
     "enterprise-simple-report-management-provide-report": "Cung cấp mẫu báo cáo",
     "enterprise-simple-report-management-date-update-status-report": "Ngày cập nhật trạng thái template gần nhất",
-    "enterprise-simple-report-management-status-assignment": "Trạng thái Assignment",
-    "enterprise-simple-report-management-date-update-status-assignment": "Ngày cập nhật trạng thái assignment gần nhất",
+    "enterprise-simple-report-management-status-assignment": "Trạng thái",
+    "enterprise-simple-report-management-date-update-status-assignment": "Thời điểm trạng thái",
     "enterprise-simple-report-management-action": "Thao tác",
 
 
