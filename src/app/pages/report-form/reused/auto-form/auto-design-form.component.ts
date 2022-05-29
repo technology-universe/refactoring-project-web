@@ -1,14 +1,14 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, ViewEncapsulation } from '@angular/core';
 import { AutoFormProcess } from '@core/lib/auto-form-process';
 import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { Basic } from '@core/lib/basic';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
-import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 
 @Component({
   selector: 'auto-design-form',
   templateUrl: './auto-design-form.component.html',
-  styleUrls: ['./auto-design-form.component.scss']
+  styleUrls: ['./auto-design-form.component.scss'],
+  encapsulation: ViewEncapsulation.None,
 })
 export class AutoDesignFormComponent implements OnInit {
   @Input() data: object;
@@ -27,6 +27,54 @@ export class AutoDesignFormComponent implements OnInit {
   ngOnInit(): void {
     if (!this.data) this.data = {};
     if (typeof this.isDesign != "boolean") this.isDesign = true;
+  }
+
+  //#region Events
+
+  onChangeInput() {
+    this.onFormChange.emit(this.data);
+  }
+
+  onChangeSelectbox() {
+    this.onFormChange.emit(this.data);
+    this.pubSubService.onSelectSelectboxPub(this.data);
+  }
+
+  onClick() {
+    this.onClickGeoPoint.emit();
+  }
+
+  handleFormDragOver(event) {
+    this.onMoveField.emit(event);
+  }
+
+  handleControlDragStart(event, index) {
+    event.target.classList.add('dragging');
+  }
+
+  handleControlDragEnd(event, index) {
+    event.target.classList.remove('dragging');
+    this.onDragEndField.emit({ event, index });
+  }
+
+  handleIncreaseClick(event, data) {
+    this.onResizeField.emit({ data: data, step: 1 });
+  }
+
+  handleDecreaseClick(event, data) {
+    this.onResizeField.emit({ data: data, step: -1 });
+  }
+
+  //#endregion
+
+  //#region Methods
+
+  edit(data) {
+    this.onCustomField.emit(data.key);
+  }
+
+  delete(data) {
+    this.onDeleteField.emit(data.key);
   }
 
   orderBySeqNumber = (old, nw) => {
@@ -53,23 +101,6 @@ export class AutoDesignFormComponent implements OnInit {
     return AutoFormRegex.AutoValidate(type, value, maxSize, minSize, maxValue, minValue);
   }
 
-  onChangeInput() {
-    this.onFormChange.emit(this.data);
-  }
-
-  onChangeSelectbox() {
-    this.onFormChange.emit(this.data);
-    this.pubSubService.onSelectSelectboxPub(this.data);
-  }
-
-  onClick() {
-    this.onClickGeoPoint.emit();
-  }
-
-  handleFormDragOver(event) {
-    this.onMoveField.emit(event);
-  }
-
   checkConstraintFieldByAnother(parent: string, condition: string): boolean {
     if (!parent) return true;
     else {
@@ -87,35 +118,6 @@ export class AutoDesignFormComponent implements OnInit {
         return bool;
       }
     }
-  }
-
-  handleControlDragStart(event, index) {
-    event.target.classList.add('dragging');
-  }
-
-  handleControlDragEnd(event, index) {
-    event.target.classList.remove('dragging');
-    this.onDragEndField.emit({ event, index });
-  }
-
-  edit(data) {
-    this.onCustomField.emit(data.key);
-  }
-
-  delete(data) {
-    this.onDeleteField.emit(data.key);
-  }
-
-  handleIncreaseClick(event, data) {
-    // const parentElement = event.target.closest('.draggable');
-    // this.resizeColGrid(parentElement, true, 1);
-    this.onResizeField.emit({ data: data, step: 1 });
-  }
-
-  handleDecreaseClick(event, data) {
-    // const parentElement = event.target.closest('.draggable');
-    // this.resizeColGrid(parentElement, false, -1);
-    this.onResizeField.emit({ data: data, step: -1 });
   }
 
   resizeColGrid(element: HTMLElement, increase: boolean, delta: number) {
@@ -143,4 +145,6 @@ export class AutoDesignFormComponent implements OnInit {
   isEmpty(object) {
     return Object.keys(object).length === 0
   }
+
+  //#endregion
 }

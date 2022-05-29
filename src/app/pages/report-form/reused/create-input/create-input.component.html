@@ -195,7 +195,7 @@
         </div>
         <!-- End: Combobox Data Source Type -->
 
-        <!-- Begin: Combobox Data Source General (0), SCT (1), General ObjType (2) -->
+        <!-- Begin: Combobox Data Source General (0), SCT (1), ObjClass (2) -->
         <div class="row mb-1 pt-0 pb-0" *ngIf="dataSourceType.value !== '' && dataSourceType.value !== '3'">
           <label
             class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
@@ -216,30 +216,30 @@
           ></auto-form-single-choice> -->
           </div>
         </div>
-        <!-- End: Combobox Data Source General (0), SCT (1), General ObjType (2) -->
+        <!-- End: Combobox Data Source General (0), SCT (1), ObjClass (2) -->
 
-        <!-- Begin: Combobox Data Source General ObjType (2) -->
-        <div class="row mb-1 pt-0 pb-0" *ngIf="dataSourceType.value === '2' && dataSourceApiL1.value">
+        <!-- Begin: Combobox Data Source ObjClass (2) -->
+        <div class="row mb-1 pt-0 pb-0" *ngIf="dataSourceType.value === '2' && dataSourceApi.value">
           <label
             class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
             >{{ 'global_resource_type_criteria' | translate }}:</label
           >
           <div class="col-lg-8 col-md-7">
-            <auto-form-single-choice
+            <dynamic-form-single-choice
               [apiUrl]="dataSourceApi.value"
               [currentValue]="dataSourceCodeL1.value"
-              (onSelect)="onChangeSelectboxL1($event)"
-            ></auto-form-single-choice>
+              (onSelectItem)="onChangeSelectboxL1($event)"
+            ></dynamic-form-single-choice>
           </div>
         </div>
-        <!-- End: Combobox Data Source General ObjType (2) -->
+        <!-- End: Combobox Data Source ObjClass (2) -->
 
         <!-- Begin: Combobox Data Source Custom (3) -->
         <div class="row mb-1 pt-0 pb-0" *ngIf="dataSourceType.value === '3'">
           <label
             for="dataSourceType"
             class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
-            >{{ "data_sharing-resource_type" | translate }}:</label
+            >{{ "report_form-data_source_custom" | translate }}:</label
           >
           <div class="col-lg-8 col-md-7">
             <ngx-tags-input
@@ -249,7 +249,7 @@
               [canDeleteTags]="true"
               [(ngModel)]="tagList"
               [ngModelOptions]="{ standalone: true }"
-              [minLengthBeforeOptions]="5"
+              [scrollableOptionsInView]="10"
             ></ngx-tags-input>
           </div>
         </div>

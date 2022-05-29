@@ -148,6 +148,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
       inputDataSourceCode: form.dataSourceCode,
       inputDataSourceApiL1: form.dataSourceApiL1,
       inputDataSourceCodeL1: form.dataSourceCodeL1,
+      inputDataSourceCustom: this.tagList,
       inputSeqNum: this.seqNum,
       procStepEForm: {
         id: this.idForm
@@ -213,6 +214,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
         "dataSourceApiL1": "",
         "dataSourceCodeL1": "",
       });
+      this.tagList = [];
     }
     else if (this.actionType == "update") {
       this.isCreateModal = false;
@@ -230,8 +232,9 @@ export class CreateInputComponent implements OnInit, OnChanges {
         "dataSourceApi": this.eFormInputData.inputDataSourceApi ? this.eFormInputData.inputDataSourceApi : "",
         "dataSourceCode": this.eFormInputData.inputDataSourceCode ? this.eFormInputData.inputDataSourceCode : "",
         "dataSourceApiL1": this.eFormInputData.inputDataSourceApiL1 ? this.eFormInputData.inputDataSourceApiL1 : "",
-        "dataSourceCodeL1": this.eFormInputData.inputDataSourceCodeL1 ? this.eFormInputData.inputDataSourceCodeL1 : ""
+        "dataSourceCodeL1": this.eFormInputData.inputDataSourceCodeL1 ? this.eFormInputData.inputDataSourceCodeL1 : "",
       });
+      this.tagList = this.eFormInputData.inputDataSourceCustom ? this.eFormInputData.inputDataSourceCustom : []
     }
   }
 
@@ -310,14 +313,22 @@ export class CreateInputComponent implements OnInit, OnChanges {
   }
   //#endregion
 
-  onTagsChanged(event) {}
+  onTagsChanged(event) {
+    if (event.change === 'add') {
+      const sameTags = this.tagList.filter(element => element.displayValue === event.tag.displayValue);
+      if(sameTags.length > 1) {
+        const index = this.tagList.map(element => element.displayValue).lastIndexOf(event.tag.displayValue);
+        this.tagList.splice(index, 1);
+      }
+    }
+  }
 
   onChangeSelectbox(event, dataSourceType) {
     if (dataSourceType == '2') {
       // http://113.161.160.168:7444/doit-api-report/v1/objField/byCode?classCode=InspectionPlan&searchKey=&sortOrder=asc&sortBy=name&level=1
       this.actionFormGroup.get('dataSourceCode').setValue(event);
       this.actionFormGroup.get('dataSourceApi').setValue(`{ReportApiURL}/objField/byCode?classCode=${event}&sortBy=name&level=1`);
-      this.actionFormGroup.get('dataSourceApiL1').setValue(`{MainApiURL}/ObjType/byObjClass/${event}?sortBy=name`);
+      // this.actionFormGroup.get('dataSourceApi').setValue(`{MainApiURL}/ObjType/byObjClass/${event}?sortBy=name`);
     } else {
       this.actionFormGroup.get('dataSourceCode').setValue(event);
       this.actionFormGroup.get('dataSourceApi').setValue(`{MainApiURL}/${event}?sortBy=name`);
@@ -326,8 +337,8 @@ export class CreateInputComponent implements OnInit, OnChanges {
 
   onChangeSelectboxL1(event) {
     // http://113.161.160.168:7444/doit-api-main/v1/ObjType/byObjClass/CoordinateAgency?searchKey=&sortOrder=asc&sortBy=name
-    this.actionFormGroup.get('dataSourceCodeL1').setValue(event);
-    this.actionFormGroup.get('dataSourceApiL1').setValue(`{MainApiURL}/ObjType/byObjClass/${event}?sortBy=name`);
+    this.actionFormGroup.get('dataSourceCodeL1').setValue(event.code);
+    this.actionFormGroup.get('dataSourceApiL1').setValue(event.apiURL);
   }
   
 }

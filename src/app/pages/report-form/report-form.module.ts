@@ -10,11 +10,11 @@ import { NgxChartsModule } from '@swimlane/ngx-charts';
   declarations: [],
   imports: [
     CommonModule,
-    ReportFormRoutingModule,
     SharedModule,
     ReusedModule,
     NgxChartsModule,
     NgxGraphModule,
+    ReportFormRoutingModule,
   ],
   exports: []
 })

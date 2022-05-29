@@ -17,6 +17,10 @@
   transition: 0.4s;
 }
 
+.draggable:last-child {
+  margin-bottom: 0;
+}
+
 .draggable:hover {
   background-color: #aaa;
   color: #eee;

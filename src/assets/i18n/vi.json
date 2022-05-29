@@ -39,6 +39,8 @@
     "global_save": "Lưu",
     "global_delete": "Xóa",
     "global_delete-all": "Xóa tất cả ",
+    "global_increase": "Tăng kích thước",
+    "global_decrease": "Giảm kích thước",
     "global_manage-product": "Quản lý sản phẩm",
     "global_manage-fund": "Quản lý kinh phí hỗ trợ",
     "global_toogle-select-all": "Chọn/Bỏ chọn tất cả",
@@ -745,6 +747,7 @@
     "report_form-view": "Chi tiết thiết kế trường dữ liệu nhập của",
     "report_form-view_fill_input": "Nhập liệu cho trường dữ liệu của",
     "report_form-view_doc_view": "Xem tệp đính kèm của",
+    "report_form-data_source_custom": "Nhập dữ liệu",
 
     "doc-management-name": "Tên hồ sơ",
     "doc-management-index": "Số thứ tự",
