@@ -17,6 +17,16 @@ export class ReportPublicationService {
         public translate: TranslateService
     ) { }
 
+    
+
+    getReportAssignment(reportTemplateCode: string) {
+        const url = this.mainApiUrl.concat(ConstantReport.ESR_GET_REPORT_ASSIGNMENT)
+            .replace("{reportTemplateCode}", reportTemplateCode)
+
+        return this.http.get(url);
+    }
+
+
     importEnterpriseEmailExcel(name: string, file: any) {
         const url = this.mainApiUrl.concat(ConstantReport.ESR_IMPORT_EXCEL_REPORT_ASSIGNMENT);
         const formData = new FormData();

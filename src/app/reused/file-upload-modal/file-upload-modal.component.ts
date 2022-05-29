@@ -17,7 +17,7 @@ export class FileUploadModalComponent implements OnInit {
   // TODO i18ndev
   @ViewChild('multiUploadFileModal') modalLicense: any;
   @ViewChild(ViewAttachFileModalComponent) _viewAttachFileModal: ViewAttachFileModalComponent;
-  @Output() submit = new EventEmitter<any>()
+  @Output() submit = new EventEmitter<any>();
   @Input() size: string = "md";
   @Input() fileType: string = "";
   @Input() fileData: FilesUploadModel[] = [];

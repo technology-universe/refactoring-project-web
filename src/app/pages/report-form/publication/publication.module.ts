@@ -11,6 +11,8 @@ import { TreeTableModule } from "primeng/treetable";
 import { ReportFormReusedModule } from "../reused/report-form-reused.module";
 import { PublicReportFormComponent } from "./public-report-form/public-report-form.component";
 import { AutoFormModule } from "@app/reused/auto-form/auto-form.module";
+import { NgxTagsInputModule } from "ngx-tags-input";
+// import { TagInputModule } from "ngx-chips";
 
 @NgModule({
   declarations: [
@@ -27,6 +29,8 @@ import { AutoFormModule } from "@app/reused/auto-form/auto-form.module";
     TreeTableModule,
     ReportFormReusedModule,
     AutoFormModule,
+    NgxTagsInputModule,
+    // TagInputModule
   ],
 })
 export class PublicationModule {}

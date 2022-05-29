@@ -13,7 +13,7 @@ import { FormReportDesignComponent } from './form-report-design/form-report-desi
 import { FormReportLoadComponent } from './form-report-load/form-report-load.component';
 import { CreateComponent } from './create/create.component';
 import { AutoFormModule } from "@app/reused/auto-form/auto-form.module";
-
+import { DetailComponent } from './detail/detail.component';
 
 @NgModule({
   declarations: [
@@ -21,7 +21,7 @@ import { AutoFormModule } from "@app/reused/auto-form/auto-form.module";
     FormReportDesignComponent,
     FormReportLoadComponent,
     CreateComponent,
-
+    DetailComponent
   ],
   imports: [
     CommonModule,

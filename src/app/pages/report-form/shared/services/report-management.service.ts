@@ -63,8 +63,13 @@ export class ReportManagementService {
     return this.http.get(url);
   }
 
-  getESRReportAssignment() {
-    const url = this.mainApiUrl.concat(`${ConstantReport.ESR_CRUD_ESRReportAssignment}`);
+  getESRReportAssignment(page: number, pageSize: number, sort: string, sortBy: string, searchKey: string) {
+    const url = this.mainApiUrl.concat(`${ConstantReport.ESR_CRUD_ESRReportAssignment}`)
+    .replace("{page}", "" + page)
+    .replace("{pageSize}", "" + pageSize)
+    .replace("{sort}", sort)
+    .replace("{sortBy}", sortBy)
+    .replace("{searchKey}", searchKey);
     return this.http.get(url);
   }
 
