@@ -125,9 +125,10 @@ export class ProvisionComponent implements OnInit {
 
     provide($event) {
         let id = $event.id;
-        let businessCode = $event.businessCode;
+        let businessCode = $event?.businessCode;
+        let reportFormTemplateCode = $event?.reportTemplate?.code;
         this.routerService.navigate(["report-form/provision/provide", id], {
-            queryParams: { reportFormTemplateCode: $event.reportTemplate.code, businessCode : businessCode },
+            queryParams: { reportFormTemplateCode: reportFormTemplateCode, businessCode : businessCode },
         });
     }
 }
