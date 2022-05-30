@@ -65,7 +65,7 @@ export class SelectboxMultiChoiceComponent implements OnInit {
   }
 
   loadData(searchKey: string){
-    if (this.mainApiUrl.includes("?")) this.apiUrl = this.mainApiUrl + "&searchKey=" + searchKey;
+    if (this.mainApiUrl?.includes("?")) this.apiUrl = this.mainApiUrl + "&searchKey=" + searchKey;
     else this.apiUrl = this.mainApiUrl + "?searchKey=" + searchKey;
     
     this.fieldsService.getSelectboxForPopupEditor(this.apiUrl).subscribe(rs => {

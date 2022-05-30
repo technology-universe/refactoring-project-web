@@ -71,7 +71,7 @@ export class DynamicSelectboxMultiChoiceComponent implements OnInit {
       return;
     }
 
-    if (this.mainApiUrl.includes("?")) this.apiUrl = this.mainApiUrl + "&searchKey=" + searchKey;
+    if (this.mainApiUrl?.includes("?")) this.apiUrl = this.mainApiUrl + "&searchKey=" + searchKey;
     else this.apiUrl = this.mainApiUrl + "?searchKey=" + searchKey;
 
     this.fieldsService.getSelectboxForPopupEditor(this.apiUrl).subscribe(rs => {
