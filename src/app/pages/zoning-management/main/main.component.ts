@@ -142,7 +142,7 @@ export class MainComponent implements AfterViewInit {
         this._objectId = e.attributes.OBJECTID;
         this.clickAttributes = e.attributes;
         if (this.clickLayer) {
-          this.clickObjClass = this.selectedLayersObjClass.filter(x => x.code == this.clickLayer.code)[0];
+          this.clickObjClass = this.selectedLayersObjClass.filter(x => x.code == this.clickLayer.code && x.subCode == this.clickLayer.subCode)[0];
         }
         this.getClickData(e.attributes);
         const shape = new ShapeModel();
