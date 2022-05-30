@@ -45,7 +45,7 @@ export class ManagementComponent implements OnInit {
     isShowLoading: boolean = false;
     //pagination
     page: number;
-    pageSize: number = 10;
+    pageSize: number = 5;
     //search
     searchKey: string = "";
     //sort

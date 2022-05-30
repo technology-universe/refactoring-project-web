@@ -184,6 +184,8 @@ export class PublicReportFormComponent implements OnInit {
     }
     if (mode == this.enterpriseButton.importExcel) {
       this.isDisabledSubmitImport = true;
+      this._selectboxEnterprise.refresh();
+      this.selectedEnterprise = [];
     }
   }
   //#endregion

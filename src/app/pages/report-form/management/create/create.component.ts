@@ -26,7 +26,7 @@ export class CreateComponent implements OnInit {
     code: string = "ESRReportTemplate";
     subCode: string = "";
     objFields: ObjectFieldModel[] = [];
-    reportFileType: string = "InspectionDoc";
+    reportFileType: string = "ESRReportTemplate";
 
     isCreatePage: boolean = true;
     isShowLoading: boolean = false;

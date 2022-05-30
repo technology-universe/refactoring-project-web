@@ -20,6 +20,7 @@ export class FileUploadModalComponent implements OnInit {
   @Output() submit = new EventEmitter<any>();
   @Input() size: string = "md";
   @Input() fileType: string = "";
+  @Input() type: string = "";
   @Input() fileData: FilesUploadModel[] = [];
   @Input() multiple: boolean = true;
 
@@ -34,15 +35,6 @@ export class FileUploadModalComponent implements OnInit {
   uploadElement: any;
   inputValue: string = "";
 
-  // imageTypes: string[] = ["image/jpeg", "image/jpg", "image/png", "image/gif"];
-  // videoTypes: string[] = ["video/mp4", "video/webm"];
-  officeTypes: string[] = [
-    "application/pdf",
-    "application/msword",
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    "application/vnd.ms-excel",
-    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-  ];
   acceptFilesInput: string;
   allowedFileList: string[] = [];
   filesUpload: any[] = [];
@@ -59,8 +51,34 @@ export class FileUploadModalComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.allowedFileList = this.officeTypes;
+    this.validateFileType();
+  }
+
+  validateFileType() {
+    const fileTypeDict = {
+      "office" : [
+        "application/pdf",
+        "application/msword",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "application/vnd.ms-excel",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      ],
+      "word": [
+        "application/msword",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      ],
+      "excel": [
+        "application/vnd.ms-excel",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      ],
+      "pdf": [
+        "application/pdf",
+      ]
+    };
+    this.allowedFileList = fileTypeDict[this.type];
     this.acceptFilesInput = this.allowedFileList.toString();
+    // imageTypes: string[] = ["image/jpeg", "image/jpg", "image/png", "image/gif"];
+    // videoTypes: string[] = ["video/mp4", "video/webm"];
   }
 
   clickLink() {

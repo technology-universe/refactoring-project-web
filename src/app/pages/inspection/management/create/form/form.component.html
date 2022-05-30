@@ -70,4 +70,4 @@
             {{'global_cancel' | translate}}</button>
     </div>
 </div>
-<file-upload-modal [fileType]="inspectionFileType" (submit)="updateURL($event)"></file-upload-modal>
+<file-upload-modal [fileType]="inspectionFileType" [type]="'office'" (submit)="updateURL($event)"></file-upload-modal>
