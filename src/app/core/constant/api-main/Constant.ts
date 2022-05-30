@@ -651,12 +651,12 @@ export const Constant = {
     ITP_ELECTRICITY_ENERGY_DELETE: "ITPElectricityEnergy/{id}",
 
     // ITP Electricity Energy Detail
-    ITP_ELECTRICITY_ENERGY_DET_LIST: 'ITPElectricityEnergyDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningCode={planningCode}&planningType={planningType}',
+    ITP_ELECTRICITY_ENERGY_DET_LIST: 'ITPElectricityEnergyDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningCode={planningCode}',
     ITP_ELECTRICITY_ENERGY_DET_SEARCH: "ITPElectricityEnergyDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
-    ITP_ELECTRICITY_ENERGY_DET_DETAIL: 'ITPElectricityEnergyDetail/{id}',
-    ITP_ELECTRICITY_ENERGY_DET_CREATE: "ITPElectricityEnergyDetail",
-    ITP_ELECTRICITY_ENERGY_DET_UPDATE: "ITPElectricityEnergyDetail/{id}",
-    ITP_ELECTRICITY_ENERGY_DET_DELETE: "ITPElectricityEnergyDetail/{id}",
+    ITP_ELECTRICITY_ENERGY_DET_DETAIL: 'ITPElectricityEnergyDetail/byId/{id}',
+    ITP_ELECTRICITY_ENERGY_DET_CREATE: "ITPElectricityEnergyDetail/{subClass}",
+    ITP_ELECTRICITY_ENERGY_DET_UPDATE: "ITPElectricityEnergyDetail/{subClass}/{id}",
+    ITP_ELECTRICITY_ENERGY_DET_DELETE: "ITPElectricityEnergyDetail/byId/{id}",
 
     // ITP Logistic
     ITP_LOGISTIC_LIST: "ITPLogistic?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -681,7 +681,7 @@ export const Constant = {
     ITP_FOOD_DELETE: "ITPFood/{id}",
 
     // ITP Food Detail
-    ITP_FOOD_DET_LIST: 'ITPFoodDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningCode={planningCode}&planningType={planningType}',
+    ITP_FOOD_DET_LIST: 'ITPFoodDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningCode={planningCode}',
     ITP_FOOD_DET_SEARCH: "ITPFoodDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_FOOD_DET_DETAIL: 'ITPFoodDetail/{id}',
     ITP_FOOD_DET_CREATE: "ITPFoodDetail",
@@ -696,7 +696,7 @@ export const Constant = {
     ITP_MINING_MINERAL_DELETE: "ITPMiningMineral/{id}",
 
     // ITP Mining Mieral Detail
-    ITP_MINING_MINERAL_DET_LIST: 'ITPMiningMineralDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningCode={planningCode}&planningType={planningType}',
+    ITP_MINING_MINERAL_DET_LIST: 'ITPMiningMineralDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningCode={planningCode}',
     ITP_MINING_MINERAL_DET_SEARCH: "ITPMiningMineralDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_MINING_MINERAL_DET_DETAIL: 'ITPMiningMineralDetail/{id}',
     ITP_MINING_MINERAL_DET_CREATE: "ITPMiningMineralDetail",
@@ -711,7 +711,7 @@ export const Constant = {
     ITP_CHEMISTRY_EXPLOSIVE_DELETE: "ITPChemistryExplosive/{id}",
 
     // ITP Chemistry Explosive Detail
-    ITP_CHEMISTRY_EXPLOSIVE_DET_LIST: 'ITPChemistryExplosiveDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningCode={planningCode}&planningType={planningType}',
+    ITP_CHEMISTRY_EXPLOSIVE_DET_LIST: 'ITPChemistryExplosiveDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningCode={planningCode}',
     ITP_CHEMISTRY_EXPLOSIVE_DET_SEARCH: "ITPChemistryExplosiveDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_CHEMISTRY_EXPLOSIVE_DET_DETAIL: 'ITPChemistryExplosiveDetail/{id}',
     ITP_CHEMISTRY_EXPLOSIVE_DET_CREATE: "ITPChemistryExplosiveDetail",
@@ -726,7 +726,7 @@ export const Constant = {
     ITP_MECH_METAL_DELETE: "ITPMechMetal/{id}",
 
     // ITP Logistic Detail
-    ITP_MECH_METAL_DET_LIST: 'ITPMechMetalDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningCode={planningCode}&planningType={planningType}',
+    ITP_MECH_METAL_DET_LIST: 'ITPMechMetalDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningCode={planningCode}',
     ITP_MECH_METAL_DET_SEARCH: "ITPMechMetalDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_MECH_METAL_DET_DETAIL: 'ITPMechMetalDetail/{id}',
     ITP_MECH_METAL_DET_CREATE: "ITPMechMetalDetail",
