@@ -54,7 +54,7 @@
                                     type="datetime-local" class="form-control mb-2">
                                 <div
                                     *ngIf="item.value.type == 'ObjType' && item.value.componentUi == 'Combobox(SingleChoice)'">
-                                    <selecbox-single-choice [apiUrl]="item.value.apiUrl"
+                                    <selecbox-single-choice [apiUrl]="item.value.apiUrl" [subCode]="subCode"
                                         [currentValue]="item.value.value" (onSelect)="item.value.value = $event">
                                     </selecbox-single-choice>
                                 </div>
@@ -118,7 +118,7 @@
                                     type="datetime-local" class="form-control mb-2">
                                 <div
                                     *ngIf="item.value.type == 'ObjType' && item.value.componentUi == 'Combobox(SingleChoice)'">
-                                    <selecbox-single-choice [apiUrl]="item.value.apiUrl"
+                                    <selecbox-single-choice [apiUrl]="item.value.apiUrl" [subCode]="subCode"
                                         [currentValue]="item.value.value" [planningType]="planningType" (onSelect)="item.value.value = $event">
                                     </selecbox-single-choice>
                                 </div>
