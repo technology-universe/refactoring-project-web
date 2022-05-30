@@ -127,7 +127,7 @@ export class ReportService {
     }
 
     getReportList() {
-        const url = this.mainApiUrl.concat(ConstantReport.ESR_CREATE_REPORT_TEMPLATE);
+        const url = this.mainApiUrl.concat(ConstantReport.ESR_LIST_AGGRE_REPORT);
         return this.http.get(url);
     }
 

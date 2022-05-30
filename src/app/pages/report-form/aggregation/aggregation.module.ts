@@ -8,8 +8,6 @@ import { NgxChartsModule } from "@swimlane/ngx-charts";
 
 import { AggregationComponent } from './aggregation.component';
 import { UpdateComponent } from './update/update.component';
-import { DetailComponent } from './detail/detail.component';
-import { GraphComponent } from './detail/graph/graph.component';
 import { TreeTableModule } from 'primeng/treetable';
 import { MainComponent } from './main/main.component';
 import { SampleDetailComponent } from './sample-detail/sample-detail.component';
@@ -18,11 +16,12 @@ import { ViewSampleComponent } from './view-sample/view-sample.component';
 import { NgxDocViewerModule } from 'ngx-doc-viewer';
 import { ReportService } from '../shared/services/report.service';
 import { ReportFormReusedModule } from "../reused/report-form-reused.module";
-import { TranslateModule } from '@ngx-translate/core'; 
+import { TranslateModule } from '@ngx-translate/core';
+import { BusinessListComponent } from './business-list/business-list.component'; 
 
 
 @NgModule({
-  declarations: [AggregationComponent, UpdateComponent, DetailComponent, GraphComponent, MainComponent, SampleDetailComponent, SampleSaveModalComponent, ViewSampleComponent],
+  declarations: [AggregationComponent, UpdateComponent, MainComponent, SampleDetailComponent, SampleSaveModalComponent, ViewSampleComponent, BusinessListComponent],
   imports: [
     CommonModule,
     AggregationRoutingModule,
