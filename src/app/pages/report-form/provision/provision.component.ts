@@ -96,9 +96,13 @@ export class ProvisionComponent implements OnInit {
                 this.isShowLoading = false;
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    let data = result.data;
+                    let data = result.data.content ;
                     this.changeUrl();
-                    if (data.length > 0) this.listProcesses = data;
+                    if (data.length > 0) {
+                        console.log(data);
+                        this.listProcesses = data;
+                    }
+                    console.log(this.listProcesses);
                     this.totalProcesses = data.length;
                 } else {
                     if (!this.authService.checkInvalidResponse(result))
