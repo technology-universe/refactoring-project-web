@@ -109,25 +109,32 @@ export class FormReportDesignComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.currentObjFields = result.data.map(element => {
+              const newElement = { ...element };
               const extra = JSON.parse(element.extra);
-              element.componentUI = element.componentUI.code;
-              element.dataType = element.dataType.name;
-              element.maxValue = element.maxSize;
-              element.minValue = element.minSize;
-              element.fieldSize = extra.fieldSize;
-              return element;
+              newElement.componentUI = element.componentUI.code;
+              newElement.dataType = element.dataType.name;
+              newElement.maxValue = element.maxSize;
+              newElement.minValue = element.minSize;
+              newElement.fieldSize = extra.fieldSize;
+              return newElement;
             });
             this.filterNotInputFields();
             result.data.forEach(element => {
               const extra = JSON.parse(element.extra);
               this._returnData[element.code].componentUI = this._returnData[element.code].componentUi;
+              this._returnData[element.code].dataType = element.dataType.name;
               this._returnData[element.code].required = element.required;
               this._returnData[element.code].maxSize = this.convertToNumber(element.maxValue);
               this._returnData[element.code].minSize = this.convertToNumber(element.minValue);
               this._returnData[element.code].seqNum = this.convertToNumber(element.seqNum);
-              this._returnData[element.code].note = element.note;
+              this._returnData[element.code].note = extra.note;
               this._returnData[element.code].fieldSize = extra.fieldSize;
-              this._returnData[element.code].dataSourceCustom = this.convertToDynamicDataSource(extra.dataSourceCustom);
+              this._returnData[element.code].dataSourceApi = extra.dataSourceApi;
+              this._returnData[element.code].dataSourceCode = extra.dataSourceCode;
+              this._returnData[element.code].dataSourceCodeL1 = extra.dataSourceCodeL1;
+              this._returnData[element.code].dataSourceApiL1 = extra.dataSourceApiL1;
+              this._returnData[element.code].dataSourceCustom = extra.dataSourceCustom;
+              this._returnData[element.code].apiUrl = extra.dataSourceApi;
             });
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -236,13 +243,25 @@ export class FormReportDesignComponent implements OnInit {
 
   submit() {
     const listField = [];
+
+    this.currentObjFields = this.currentObjFields.sort((a, b) => a.seqNum - b.seqNum);
+    for (let index = 0; index < this.currentObjFields.length; index++) {
+      this.currentObjFields[index].seqNum = index;
+      this.currentObjFields[index].seqNumber = index.toString();
+
+      this._returnData[this.currentObjFields[index].code].seqNum = this.currentObjFields[index].seqNum;
+      this._returnData[this.currentObjFields[index].code].seqNumber = this.currentObjFields[index].seqNumber;
+    }
+
     for (const [key, value] of Object.entries(this._returnData)) {
       const newValue = {
         code: key,
+        name: value?.name,
 
         extra: JSON.stringify({
           dataSourceType: value.dataSourceType,
           dataSourceCode: value.dataSourceCode,
+          dataSourceApi: value.apiURL,
           dataSourceApiL1: value.dataSourceApiL1,
           dataSourceCodeL1: value.dataSourceCodeL1,
           dataSourceCustom: value.dataSourceCustom,
@@ -258,7 +277,7 @@ export class FormReportDesignComponent implements OnInit {
         minValue: value.minValue ? value.minValue?.toString() : value.minSize?.toString(),
         componentUI: this.listComponentUI.find(element => element.code?.toLowerCase() === value.componentUI?.toLowerCase()),
         dataType: this.listDataType.find(element => element.code?.toLowerCase() === value.dataType?.toLowerCase()),
-
+        validateRegex: value.validateRegex,
       };
 
       listField.push(newValue);
@@ -339,7 +358,7 @@ export class FormReportDesignComponent implements OnInit {
     const formDesignContainer = autoFormComponent.children.namedItem('formDesignContainer');
     const afterElement = this.getDragAfterElement(formDesignContainer, event.clientY);
     if (!this.draggingElementControl) return;
-    
+
     if (!afterElement) {
       formDesignContainer.appendChild(this.draggingElementControl);
     } else {
@@ -419,6 +438,7 @@ export class FormReportDesignComponent implements OnInit {
   }
 
   handleFormDrop(event) {
+    if (!this.draggingElementControl) return;
 
     const container = document.querySelector('.container:not(.controls)');
     if (!container?.children?.length) return;
@@ -428,6 +448,8 @@ export class FormReportDesignComponent implements OnInit {
 
     this.elementIndex = Array.prototype.findIndex.call(formDesignContainer.children, component => component === this.draggingElementControl);
 
+    if (this.elementIndex < 0) return;
+
     // formDesignContainer.removeChild(this.draggingElementControl);
     this.draggingElementControl?.remove();
 
@@ -435,7 +457,7 @@ export class FormReportDesignComponent implements OnInit {
 
     if (this.dataTypes) {
       this.selectedDataType = { ...this.dataTypes };
-      this._actionModal.open(null, null, "create", "", this.elementIndex);
+      this._actionModal.open(null, null, this.selectedDataType.code, "create", "", this.elementIndex);
 
       this.dataTypes = undefined;
     }
@@ -469,7 +491,7 @@ export class FormReportDesignComponent implements OnInit {
       const data = (editField as ReportFormFieldsModel).inputField;
       this.selectedDataType = { name: editField.name, code: editField.dataType };
       if (data) {
-        this._actionModal.open(data, null, "update", event, this.convertToNumber(editField.seqNum));
+        this._actionModal.open(data, null, "update", null, event, this.convertToNumber(editField.seqNum));
       } else {
         const extra = JSON.parse(editField.extra);
         const renderData = {
@@ -496,7 +518,7 @@ export class FormReportDesignComponent implements OnInit {
         if (editField.componentUI === 'Combobox(MultiChoice)') {
           renderData.inputDataType = 'multi-combobox';
         }
-        this._actionModal.open(renderData, null, "update", event, this.convertToNumber(editField.seqNum));
+        this._actionModal.open(renderData, null, "update", null, event, this.convertToNumber(editField.seqNum));
       }
     }
   }
@@ -520,6 +542,7 @@ export class FormReportDesignComponent implements OnInit {
     field.seqNumber = data.inputSeqNum;
     field.required = data.inputRequired;
     field.validateRegex = data.inputValidateRegex;
+    field.regex = data.inputValidateRegex;
     field.componentUI = data.inputComponentUI;
     field.componentUi = data.inputComponentUI;
 
@@ -565,8 +588,12 @@ export class FormReportDesignComponent implements OnInit {
         delta = 0;
         continue;
       }
+      if (index === field.seqNum) delta = 1;
       this.currentObjFields[index].seqNum = index >= field.seqNum ? index + delta : index;
       this.currentObjFields[index].seqNumber = this.currentObjFields[index].seqNum.toString();
+
+      this._returnData[this.currentObjFields[index].code].seqNum = this.currentObjFields[index].seqNum;
+      this._returnData[this.currentObjFields[index].code].seqNumber = this.currentObjFields[index].seqNumber;
     }
 
     this._returnData[field.code] = field;

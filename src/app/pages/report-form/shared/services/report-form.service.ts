@@ -40,6 +40,11 @@ export class ReportFormService {
     return this.http.post(url, data);
   }
 
+  createReportFormData(data) {
+    const url = this.mainApiUrl.concat(BusiProcConstant.CREATE_REPORT_FORM_DATA);
+    return this.http.post(url, data);
+  }
+
   getReportForm(reportTemplateCode: string) {
     const url = this.mainApiUrl.concat(BusiProcConstant.GET_REPORT_FORM).replace("{reportTemplateCode}", reportTemplateCode);
     return this.http.get(url);

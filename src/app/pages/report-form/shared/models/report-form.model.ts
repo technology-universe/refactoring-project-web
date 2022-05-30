@@ -81,4 +81,5 @@ export class ReportFormFieldsModel {
   dataSourceCustom: string;
   fieldSize: number;
   note: string;
+  regex: string;
 }

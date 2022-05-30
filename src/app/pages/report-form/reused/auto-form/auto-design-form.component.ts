@@ -79,7 +79,9 @@ export class AutoDesignFormComponent implements OnInit {
 
   orderBySeqNumber = (old, nw) => {
     if (old.value.seqNumber) {
-      if (old.value.seqNumber > nw.value.seqNumber) {
+      const oldValue = Number(old.value.seqNumber);
+      const newValue = Number(nw.value.seqNumber);
+      if (oldValue > newValue) {
         return 1
       } else {
         return -1

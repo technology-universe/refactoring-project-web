@@ -38,6 +38,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
 
   code: string = "PBProcStepEFormDetail";
   subCode: string = "";
+  dataTypeCode: string = "";
   objFields: ObjectFieldModel[] = [];
   _notShowingEditorFields: string[] = ["createdat", "updatedat", "id", "filetemplateurl", "procstep"];
 
@@ -161,7 +162,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
     // else this.update(this.eFormInputData.id, data);
   }
 
-  open(eFormInputData, eFormData: ProcStepReportFormModel, actionType: string, idField: string = "", seqNum: number) {
+  open(eFormInputData, eFormData: ProcStepReportFormModel, dataTypeCode: string, actionType: string, idField: string = "", seqNum: number) {
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,
@@ -172,6 +173,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
     }, (reason) => {
       this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
     });
+    this.dataTypeCode = dataTypeCode;
     this.actionType = actionType;
     this.eFormInputData = eFormInputData;
     this.eFormData = eFormData;
@@ -201,7 +203,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
       this.actionFormGroup.reset({
         "idField": "",
         "name": "",
-        "dataType": "",
+        "dataType": this.dataTypeCode,
         "maxSize": null,
         "minSize": null,
         "maxValue": null,
@@ -272,7 +274,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
   getDataTypeDetail(code: string) {
     let dataType = new ReportFormDataTypeModel;
     for (let item of this.allDataTypes) {
-      if (item.code == code) {
+      if (item.code?.toLowerCase() == code?.toLowerCase()) {
         dataType = item;
         break;
       }

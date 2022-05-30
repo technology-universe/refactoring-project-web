@@ -44,12 +44,16 @@ div.row[name="formDesignContainer"] {
   height: 100%;
   position: relative;
   transition: 0.4s;
-  border: 1px solid #aaa;
-  border-radius: .5rem;
-  margin-left: .5rem !important;
   display: flex;
   align-items: flex-start;
   align-content: flex-start;
+  overflow: hidden;
+}
+
+div.row[name="formDesignContainer"].design {
+  border: 1px solid #aaa;
+  border-radius: .5rem;
+  margin-left: .5rem !important;
 }
 
 div.row[name="formDesignContainer"].design:before {
@@ -73,6 +77,7 @@ div.row[name="formDesignContainer"] .draggable.dragging {
 
 div[name="formDesignContainer"] .draggable {
   position: relative;
+  background-color: white;
 }
 
 div[name="formDesignContainer"] .draggable .action {

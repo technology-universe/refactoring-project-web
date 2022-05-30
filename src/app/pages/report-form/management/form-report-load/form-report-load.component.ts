@@ -99,10 +99,6 @@ export class FormReportLoadComponent implements OnInit {
       this.isCreatePage = true;
       this.extendedCode = window.location.pathname.replace("/data-management/extended/", "").replace("/create", "");
     }
-    this.loadObjFieldsData();
-  }
-
-  loadObjFieldsData() {
   }
 
   loadData() {
@@ -115,24 +111,32 @@ export class FormReportLoadComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.currentObjFields = result.data.map(element => {
+              const newElement = { ...element };
               const extra = JSON.parse(element.extra);
-              element.componentUI = element.componentUI.code;
-              element.dataType = element.dataType.name;
-              element.maxValue = element.maxSize;
-              element.minValue = element.minSize;
-              element.fieldSize = extra.fieldSize;
-              return element;
+              newElement.componentUI = element.componentUI.code;
+              newElement.dataType = element.dataType.name;
+              newElement.maxValue = element.maxSize;
+              newElement.minValue = element.minSize;
+              newElement.fieldSize = extra.fieldSize;
+              return newElement;
             });
             this.filterNotInputFields();
             result.data.forEach(element => {
               const extra = JSON.parse(element.extra);
               this._returnData[element.code].componentUI = this._returnData[element.code].componentUi;
+              this._returnData[element.code].dataType = element.dataType.name;
               this._returnData[element.code].required = element.required;
               this._returnData[element.code].maxSize = this.convertToNumber(element.maxValue);
               this._returnData[element.code].minSize = this.convertToNumber(element.minValue);
               this._returnData[element.code].seqNum = this.convertToNumber(element.seqNum);
-              this._returnData[element.code].note = element.note;
+              this._returnData[element.code].note = extra.note;
               this._returnData[element.code].fieldSize = extra.fieldSize;
+              this._returnData[element.code].dataSourceApi = extra.dataSourceApi;
+              this._returnData[element.code].dataSourceCode = extra.dataSourceCode;
+              this._returnData[element.code].dataSourceCodeL1 = extra.dataSourceCodeL1;
+              this._returnData[element.code].dataSourceApiL1 = extra.dataSourceApiL1;
+              this._returnData[element.code].dataSourceCustom = extra.dataSourceCustom;
+              this._returnData[element.code].apiUrl = extra.dataSourceApi;
             });
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -221,356 +225,6 @@ export class FormReportLoadComponent implements OnInit {
       }
     }
     return entData;
-  }
-
-  getFormData() {
-    const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-
-    if (this.mapShape &&
-      this.mapShape.coordinates &&
-      this.mapShape.coordinates[0] === data["Shape"].coordinates[0] &&
-      this.mapShape.coordinates[1] === data["Shape"].coordinates[1]) {
-      delete data["Shape"]
-    } else {
-      data["District"] = this.showingData.district;
-      data["Ward"] = this.showingData.ward;
-    }
-
-    return data;
-  }
-
-  submit() {
-    const listNotSubmitKey = ['componentUi', 'fieldSize', 'type', 'inputField', 'apiUrl', 'dataSourceType'];
-    const listField = [];
-    for (const [key, value] of Object.entries(this._returnData)) {
-      const newValue = value;
-      newValue.code = key;
-
-      newValue.extra = JSON.stringify({
-        dataSourceType: value.dataSourceType,
-        dataSourceCode: value.dataSourceCode,
-        fieldSize: value.fieldSize,
-        note: value.note
-      });
-
-      for (const notSubmitKey of listNotSubmitKey) {
-        delete (value[notSubmitKey]);
-      }
-
-      newValue.seqNum = value.seqNum?.toString();
-      newValue.required = value.required?.toString();
-      newValue.maxSize = value.maxValue ? value.maxValue?.toString() : value.maxSize?.toString();
-      newValue.minSize = value.minValue ? value.minValue?.toString() : value.minSize?.toString();
-      newValue.maxValue = value.maxValue ? value.maxValue?.toString() : value.maxSize?.toString();
-      newValue.minValue = value.minValue ? value.minValue?.toString() : value.minSize?.toString();
-      newValue.componentUI = this.listComponentUI.find(element => element.code.toLowerCase() === value.componentUI.toLowerCase());
-      newValue.dataType = this.listDataType.find(element => element.code.toLowerCase() === value.dataType.toLowerCase());
-
-      listField.push(newValue);
-    }
-
-    const data = {
-      ReportTemplate: this.reportTemplate,
-      ESRReportDesigns: listField
-    }
-
-    this.update(data);
-
-    // let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
-    // if (requirementData.isValid) {
-    //   let data = this.getFormData();      
-    //   if (this.isCreatePage) this.create(data);
-    //   else this.update(this.dataId, data);
-    // } else {
-    //   let fields = requirementData.invalidFields.join(", ");
-    //   this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
-    // }
-  }
-
-  create(data) {
-    // this.extendedDataService.createData(this.extendedCode, data).subscribe(rs => {
-    //   let result = rs as ApiReturnModel;
-    //   if (result.code == 0) {
-    //     this.toast.success(this.translate.instant("global_create_success"));
-    //     this.back();
-    //   } else {
-    //     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-    //   }
-    // }, error => {
-    //   this.toast.error(error.message);
-    // })
-  }
-
-  update(data) {
-    this.reportFormService.updateReportForm(data).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.toast.success(this.translate.instant("global_update_success"));
-        this.back();
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
-  }
-  //#endregion
-
-  handleControlDragStart(event) {
-    this.draggingElementControl = event.target.cloneNode(true);
-  }
-
-  handleControlDragEnd(event) {
-    // const container = document.querySelector('.container:not(.controls)');
-    // if (!container?.children?.length) return;
-
-    // const autoFormComponent = container.children.item(0);
-    // const formDesignContainer = autoFormComponent.children.namedItem('formDesignContainer');
-
-    // this.elementIndex = Array.prototype.findIndex.call(formDesignContainer.children, component => component === this.draggingElementControl);
-
-    // formDesignContainer.removeChild(this.draggingElementControl);
-
-    // this.draggingElementControl = undefined;
-  }
-
-  handleContainerDragOver(event) {
-    event.preventDefault();
-
-    const container = document.querySelector('.container:not(.controls)');
-    if (!container?.children?.length) return;
-
-    const autoFormComponent = container.children.item(0);
-    const formDesignContainer = autoFormComponent.children.namedItem('formDesignContainer');
-    const afterElement = this.getDragAfterElement(container, event.clientY);
-    if (!this.draggingElementControl) return;
-
-    if (!afterElement) {
-      formDesignContainer.appendChild(this.draggingElementControl);
-    } else {
-      formDesignContainer.insertBefore(this.draggingElementControl, afterElement);
-    }
-  }
-
-  handleContainerDragEnd(event) {
-    console.log('handleDragEnd', event.target);
-    event.preventDefault();
-  }
-
-  onMoveField(event) {
-    event.preventDefault();
-    // const container = document.querySelector('.container:not(.controls)');
-    const container = event.currentTarget;
-    if (!container?.children?.length) return;
-
-    // const autoFormComponent = container.children.item(0);
-    // const formDesignContainer = autoFormComponent.children.namedItem('formDesignContainer');
-    const afterElement = this.getDragAfterElement(container, event.clientY);
-    const draggable = document.querySelector('.container:not(.controls) .dragging');
-    if (!draggable) return;
-
-    if (!afterElement) {
-      container.appendChild(draggable);
-    } else {
-      container.insertBefore(draggable, afterElement);
-    }
-  }
-
-  onDragEndField(event) {
-    const target = event.event.currentTarget;
-    const newOrdinal = [...target.parentElement.children].findIndex(element => element === target);
-    const item = event.index;
-
-    const index = this.currentObjFields.findIndex(element => element.code === item.key);
-    const currentField = this.currentObjFields[index];
-    currentField.seqNum = newOrdinal;
-
-    this.currentObjFields = this.currentObjFields.sort((a, b) => a.seqNum - b.seqNum);
-    let delta = 1;
-    for (let index = 0; index < this.currentObjFields.length; index++) {
-      const element = this.currentObjFields[index];
-      if (element.code === currentField.code) {
-        this._returnData[element.code].seqNum = newOrdinal;
-        delta = 0;
-        continue;
-      }
-      element.seqNum = index >= newOrdinal ? index + delta : index;
-      this._returnData[element.code].seqNum = element.seqNum;
-    }
-
-    // this.filterNotInputFields();
-  }
-
-  handleFormDrop(event) {
-
-    const container = document.querySelector('.container:not(.controls)');
-    if (!container?.children?.length) return;
-
-    const autoFormComponent = container.children.item(0);
-    const formDesignContainer = autoFormComponent.children.namedItem('formDesignContainer');
-
-    this.elementIndex = Array.prototype.findIndex.call(formDesignContainer.children, component => component === this.draggingElementControl);
-
-    formDesignContainer.removeChild(this.draggingElementControl);
-
-    this.draggingElementControl = undefined;
-
-    if (this.dataTypes) {
-      this.selectedDataType = { ...this.dataTypes };
-      this._actionModal.open(null, null, "create", "", this.elementIndex);
-
-      this.dataTypes = undefined;
-    }
-  }
-
-  handleActionClick(event) {
-    console.log('handleActionClick', event.target);
-  }
-
-  getDragAfterElement(container, y) {
-    const draggableElements = [...container.querySelectorAll('.draggable:not(.dragging)')];
-
-    return draggableElements.reduce((closest, child) => {
-      const box = child.getBoundingClientRect();
-      const offset = y - box.top - box.height / 2;
-
-      if (offset < 0 && offset > closest.offset) {
-        return { offset: offset, element: child };
-      } else {
-        return closest;
-      }
-    }, { offset: Number.NEGATIVE_INFINITY }).element;
-  }
-
-  onSelectControl(event) {
-    this.dataTypes = event;
-  }
-
-  onCustomField(event) {
-    if (event) {
-      const editField = this.currentObjFields.find(element => element.code === event);
-      const data = (editField as ReportFormFieldsModel).inputField;
-      if (data) {
-        this.selectedDataType = { name: editField.name, code: editField.dataType };
-        this._actionModal.open(data, null, "update", event, this.convertToNumber(editField.seqNum));
-      } else {
-        const extra = JSON.parse(editField.extra);
-        const renderData = {
-          inputDataType: editField.dataType,
-          inputMinSize: this.convertToNumber(editField.minSize),
-          inputMaxSize: this.convertToNumber(editField.maxSize),
-          inputMinValue: this.convertToNumber(editField.minValue),
-          inputMaxValue: this.convertToNumber(editField.maxValue),
-          inputValidateRegex: editField.validateRegex,
-          inputRequired: editField.required,
-          inputNote: extra.note,
-          inputComponentUI: editField.componentUI,
-          inputNameOnFile: editField.name,
-          inputDataSourceType: extra.dataSourceType,
-          inputDataSourceApi: editField.apiURL,
-          inputDataSourceCode: extra.dataSourceCode,
-        };
-        if (editField.componentUI === 'Combobox(SingleChoice)') {
-          renderData.inputDataType = 'single-combobox';
-        }
-        if (editField.componentUI === 'Combobox(MultiChoice)') {
-          renderData.inputDataType = 'multi-combobox';
-        }
-        this._actionModal.open(renderData, null, "update", event, this.convertToNumber(editField.seqNum));
-      }
-    }
-  }
-
-  onActionSuccess(event) {
-    const data = event.data;
-    const actionType = event.actionType;
-    const isExist = this.currentObjFields.some(element => element.name === data.inputNameOnFile);
-    if (isExist && actionType === "create") {
-      this.toast.error("Tên trường dữ liệu đã tồn tại");
-      return;
-    }
-
-    const field: ReportFormFieldsModel = new ReportFormFieldsModel;
-    // field.code = event.inputCode;
-    field.code = data.idField || this.generateGUID();
-    field.name = data.inputNameOnFile;
-    field.dataType = data.inputDataType;
-    field.type = data.inputDataType;
-    field.seqNum = data.inputSeqNum;
-    field.seqNumber = data.inputSeqNum;
-    field.required = data.inputRequired;
-    field.validateRegex = data.inputValidateRegex;
-    field.componentUI = data.inputComponentUI;
-    field.componentUi = data.inputComponentUI;
-
-    field.maxSize = this.convertToNumber(data.inputMaxSize);
-    field.maxValue = data.inputMaxValue || undefined;
-    field.minSize = this.convertToNumber(data.inputMinSize);
-    field.minValue = data.inputMinValue || undefined;
-
-    data.inputMaxSize = this.convertToNumber(data.inputMaxSize);
-    data.inputMaxValue = data.inputMaxValue || undefined;
-    data.inputMinSize = this.convertToNumber(data.inputMinSize);
-    data.inputMinValue = data.inputMinValue || undefined;
-
-    field.dataSourceType = data.inputDataSourceType;
-    field.dataSourceCode = data.inputDataSourceCode;
-    field.apiURL = data.inputDataSourceApi;
-    field.apiUrl = data.inputDataSourceApi;
-    field.inputField = data;
-    field.note = data.inputNote;
-    if (field.apiURL) this.loadEntData(field.apiURL);
-
-    if (data.idField) {
-      this.isCreatePage = false;
-      const index = this.currentObjFields.findIndex(element => element.code === data.idField);
-      field.fieldSize = this.currentObjFields[index].fieldSize;
-      this.currentObjFields[index] = field;
-    } else {
-      this.isCreatePage = true;
-      field.fieldSize = this.fieldDefaultSize;
-
-      this.currentObjFields.push(field);
-    }
-
-    this.currentObjFields = this.currentObjFields.sort((a, b) => a.seqNum - b.seqNum);
-    let delta = 1;
-    for (let index = 0; index < this.currentObjFields.length; index++) {
-      if (this.currentObjFields[index].code === field.code) {
-        delta = 0;
-        continue;
-      }
-      this.currentObjFields[index].seqNum = index >= field.seqNum ? index + delta : index;
-    }
-
-    this._returnData[field.code] = field;
-    // this.filterNotInputFields();
-  }
-
-  onDeleteField(data) {
-    this._confirmModal.open(data);
-  }
-
-  onSubmitDelete(data) {
-    this.currentObjFields = this.currentObjFields.filter(element => element.code !== data);
-    this._confirmModal.close();
-
-    delete (this._returnData[data]);
-    // this.filterNotInputFields();
-  }
-
-  onResizeField(data) {
-    const key = data.data.key;
-    const step = data.step;
-    const fieldSize = this._returnData[key].fieldSize;
-
-    if (fieldSize <= this.fieldMinSize && step < 0) return;
-    if (fieldSize >= this.fieldMaxSize && step > 0) return;
-
-    this._returnData[key].fieldSize += step;
-
-    const index = this.currentObjFields.findIndex(element => element.code === key);
-    this.currentObjFields[index].fieldSize += step;
   }
 
   generateGUID() {

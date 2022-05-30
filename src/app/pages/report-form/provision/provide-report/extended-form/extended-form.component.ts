@@ -78,24 +78,32 @@ export class ExtendedFormComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.currentObjFields = result.data.map(element => {
+          const newElement = { ...element };
           const extra = JSON.parse(element.extra);
-          element.componentUI = element.componentUI.code;
-          element.dataType = element.dataType.name;
-          element.maxValue = element.maxSize;
-          element.minValue = element.minSize;
-          element.fieldSize = extra.fieldSize;
-          return element;
+          newElement.componentUI = element.componentUI.code;
+          newElement.dataType = element.dataType.name;
+          newElement.maxValue = element.maxSize;
+          newElement.minValue = element.minSize;
+          newElement.fieldSize = extra.fieldSize;
+          return newElement;
         });
         this.filterNotInputFields();
         result.data.forEach(element => {
           const extra = JSON.parse(element.extra);
           this._returnData[element.code].componentUI = this._returnData[element.code].componentUi;
+          this._returnData[element.code].dataType = element.dataType.name;
           this._returnData[element.code].required = element.required;
           this._returnData[element.code].maxSize = this.convertToNumber(element.maxValue);
           this._returnData[element.code].minSize = this.convertToNumber(element.minValue);
           this._returnData[element.code].seqNum = this.convertToNumber(element.seqNum);
-          this._returnData[element.code].note = element.note;
+          this._returnData[element.code].note = extra.note;
           this._returnData[element.code].fieldSize = extra.fieldSize;
+          this._returnData[element.code].dataSourceApi = extra.dataSourceApi;
+          this._returnData[element.code].dataSourceCode = extra.dataSourceCode;
+          this._returnData[element.code].dataSourceCodeL1 = extra.dataSourceCodeL1;
+          this._returnData[element.code].dataSourceApiL1 = extra.dataSourceApiL1;
+          this._returnData[element.code].dataSourceCustom = extra.dataSourceCustom;
+          this._returnData[element.code].apiUrl = extra.dataSourceApi;
         });
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -128,7 +136,7 @@ export class ExtendedFormComponent implements OnInit {
         "businessCode": this.baseEntData.businessCode,
         "reportTemplateCode": this.reportFormTemplateCode,
         "reportDesignCode": key,
-        "value": value
+        "value": typeof value === 'string' ? value : JSON.stringify(value),
       });
     }
     this.create(postData);
@@ -136,10 +144,10 @@ export class ExtendedFormComponent implements OnInit {
   }
 
   create(data) {
-    this.reportFormService.updateReportForm(data).subscribe(rs => {
+    this.reportFormService.createReportFormData(data).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        this.toast.success(this.translate.instant("global_update_success"));
+        this.toast.success(this.translate.instant("global_create_success"));
         this.back();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

@@ -20,13 +20,13 @@ export class DynamicSelectboxSingleChoiceComponent implements OnInit {
   @Input() dataSource: any;
   @Output() onSelect = new EventEmitter<any>();
   @Output() onSelectItem = new EventEmitter<any>();
-   //{MainApiURL}/Ward/of?parentCode={parentCode}
+  //{MainApiURL}/Ward/of?parentCode={parentCode}
   dropdownData: any = [];
   url: string = "";
   subscription: Subscription;
-  selectedValue;
+  selectedValue: any = "";
   constructor(private fieldsService: FieldsService, private pubSubService: PubSubService) {
-    this.subscription = this.pubSubService.onSelectSelectboxSubjectEvent.subscribe(data=>{
+    this.subscription = this.pubSubService.onSelectSelectboxSubjectEvent.subscribe(data => {
       this.formData = data;
       this.url = this.apiUrl;
       if (this.parentCmbUI.code && this.formData[this.parentCmbUI.code]) {
@@ -57,14 +57,14 @@ export class DynamicSelectboxSingleChoiceComponent implements OnInit {
     this.subscription.unsubscribe();
   }
 
-  onChange($event){
+  onChange($event) {
     // let id = $event.target.value;
-    let id = this.selectedValue.code;    
+    let id = this.selectedValue.code;
     this.onSelect.emit(id);
     this.onSelectItem.emit(this.selectedValue);
   }
 
-  loadData(){
+  loadData() {
     if (this.dataSource) {
       this.dropdownData = this.dataSource;
       return;
