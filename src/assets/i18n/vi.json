@@ -3178,24 +3178,15 @@
     "business-report-submitted-list": "Danh sách doanh nghiệp đã gửi báo cáo",
     "business-report-due-date": "Ngày hết hạn báo cáo",
     "business-report-sample_detail": "Chi tiết mẫu báo cáo doanh nghiệp",
-<<<<<<< HEAD
-    "business-report-business-list": "Thông tin chi tiết doanh nghiệp đã gửi báo cáo",
-=======
     "business-report-emails": "Nhập danh sách email",
     "business-report-emails_placeholder": "Nhập emails. Ví dụ: abc@gmail.com",
     "business-report-business-list": "Thông tin chi tiết doanh nghiệp đã báo cáo",
->>>>>>> e2bd40963708e299619ea278d39b02058e05256b
     "business-report-business-name": "Tên doanh nghiệp",
     "business-report-business-code": "Mã doanh nghiệp",
     "business-report-business-address": "Địa chỉ doanh nghiệp",
     "business-report-business-phonenumber": "Số điện thoại doanh nghiệp",
     "business-report-business-detail-report": "Chi tiết nội dung báo cáo",
-<<<<<<< HEAD
     "business-report-business-aggregation": "Kết quả tổng hợp các số liệu",
     "business-report-code": "Mã báo cáo doanh nghiệp",
     "business-report-aggregate": "Tổng hợp số liệu"
 }
-=======
-    "business-report-business-aggregation": "Kết quả tổng hợp các số liệu"
-}
->>>>>>> e2bd40963708e299619ea278d39b02058e05256b
