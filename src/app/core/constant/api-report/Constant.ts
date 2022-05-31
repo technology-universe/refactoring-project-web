@@ -40,13 +40,9 @@ export const ConstantReport = {
   ESR_IMPORT_EXCEL_REPORT_ASSIGNMENT: 'ESRReportAssignment/importExcel',
   ESR_CRUD_REPORT_ASSIGNMENT: 'ESRReportAssignment/{id}',
   ESR_CREAD_MULTI_REPORT_ASSIGNMENT: 'ESRReportAssignment/save',
-<<<<<<< HEAD
-  ESR_LIST_AGGRE_REPORT: '/ESRReportData/businessReportGeneral?sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}',
   ESR_LIST_AGGRE_BUSINESS_LIST: '/ESRReportData/businessReportedList?sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}&reportTemplateCode={reportTemplateCode}',
-  ESR_LIST_AGGRE_REPORT_TOTAL: '/ESRReportData/SynthesiseReport?sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}&reportTemplateCode={reportTemplateCode}'
+  ESR_LIST_AGGRE_REPORT_TOTAL: '/ESRReportData/SynthesiseReport?sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}&reportTemplateCode={reportTemplateCode}',
   
-=======
   ESR_GET_REPORT_ASSIGNMENT: 'ESRReportAssignment?reportTemplateCode={reportTemplateCode}',
   ESR_LIST_AGGRE_REPORT: '/ESRReportData/businessReportGeneral?sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}'
->>>>>>> e2bd40963708e299619ea278d39b02058e05256b
 }
