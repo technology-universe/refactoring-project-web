@@ -49,7 +49,7 @@ export class EditorWidgetComponent implements OnInit {
 
   loadData() {
     try {
-      this.layerListService.getList("").subscribe(rs => {
+      this.layerListService.getList("name", "asc", "").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];

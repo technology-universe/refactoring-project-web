@@ -40,7 +40,6 @@ export const ConstantReport = {
   ESR_IMPORT_EXCEL_REPORT_ASSIGNMENT: 'ESRReportAssignment/importExcel',
   ESR_CRUD_REPORT_ASSIGNMENT: 'ESRReportAssignment/{id}',
   ESR_CREAD_MULTI_REPORT_ASSIGNMENT: 'ESRReportAssignment/save',
-  ESR_GET_REPORT_ASSIGNMENT: 'ESRReportAssignment?reportTemplateCode={reportTemplateCode}'
-
-
+  ESR_GET_REPORT_ASSIGNMENT: 'ESRReportAssignment?reportTemplateCode={reportTemplateCode}',
+  ESR_LIST_AGGRE_REPORT: '/ESRReportData/businessReportGeneral?sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}'
 }

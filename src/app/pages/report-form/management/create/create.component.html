@@ -83,10 +83,10 @@
     </div>
 </div>
 
-<file-upload-modal #fileInfoExcelChild [fileType]="reportFileType" [fileData]="fileInfoExcel" [multiple]="false"
+<file-upload-modal #fileInfoExcelChild [fileType]="reportFileType" [type]="'excel'" [fileData]="fileInfoExcel" [multiple]="false"
     (submit)="updateExcelURL($event)">
 </file-upload-modal>
 
-<file-upload-modal #fileInfoWordChild [fileType]="reportFileType" [fileData]="fileInfoWord" [multiple]="false"
+<file-upload-modal #fileInfoWordChild [fileType]="reportFileType" [type]="'word'" [fileData]="fileInfoWord" [multiple]="false"
     (submit)="updateWordURL($event)">
 </file-upload-modal>

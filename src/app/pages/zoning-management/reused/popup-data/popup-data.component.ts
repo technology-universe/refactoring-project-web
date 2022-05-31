@@ -116,7 +116,7 @@ export class PopupDataComponent implements OnInit {
   //#region load layer list
   loadData() {
     try {
-      this.layerListService.getList("").subscribe(rs => {
+      this.layerListService.getList("name", "asc", "").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];
@@ -287,31 +287,31 @@ export class PopupDataComponent implements OnInit {
         break;
 
       case "ITPElectricityEnergyDetail":
-        this.loadDataPetrol(res.petrolsCode);
+        this.loadElectricityEnergy(res.electricityAndEnergyCode);
         break;
 
       case "ITPLogisticDetail":
-        this.loadLogisticService(res.petrolsCode);
+        this.loadLogisticService(res.logisticsServiceCode);
         break;
 
       case "ITPFoodDetail":
-        this.loadFood(res.petrolsCode);
+        this.loadFood(res.foodCode);
         break;
 
       case "ITPMiningMineralDetail":
-        this.loadMiningMineral(res.petrolsCode);
+        this.loadMiningMineral(res.miningAndMineralCode);
         break;
 
       case "ITPMechMetalDetail":
-        this.loadMechMetal(res.petrolsCode);
+        this.loadMechMetal(res.mechanicalAndMetallurgicalCode);
         break;
 
       case "ITPTradeSectorDetail":
-        this.loadTradeSector(res.petrolsCode);
+        this.loadTradeSector(res.tradeSectorCode);
         break;
 
       case "ITPChemistryExplosiveDetail":
-        this.loadChemistryExplosive(res.petrolsCode);
+        this.loadChemistryExplosive(res.chemistryAndExplosivesCode);
         break;
 
       default:

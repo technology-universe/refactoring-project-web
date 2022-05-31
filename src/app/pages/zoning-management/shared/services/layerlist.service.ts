@@ -20,13 +20,17 @@ export class LayerListService {
     this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
   }
 
-  getList(searchKey:string){
+  getList(sortBy: string, sort: string, searchKey:string){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_ALL).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDP");
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_LIST)
+        .replace("{searchKey}", searchKey)
+        .replace("{funcCode}", "FMITDP")
+        .replace("{sortBy}", sortBy)
+        .replace("{sort}", sort)
     return this.http.get(url, {headers: headers});
   }
 

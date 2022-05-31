@@ -3,6 +3,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
+import { ActivatedRoute, Router } from "@angular/router";
 
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
@@ -23,7 +24,7 @@ export class SampleDetailComponent implements OnInit {
     filterData = [];
 
     boolen = false;
-    objectData = ["name", "decription"];
+    objectData = ["reportTemplateName", "description"];
     page: number = 1;
     pageSize: number = 7;
     collectionSize: number;
@@ -44,10 +45,11 @@ export class SampleDetailComponent implements OnInit {
         public toast: ToastrService,
         public basicService: BasicService,
         private authService: AuthService,
-        public translate: TranslateService) { }
+        public translate: TranslateService,
+        private routerService: Router,
+        public activatedRoute: ActivatedRoute,) { }
 
     public ngOnInit() {
-        // this.getListSample();
         this.getBusinessSubmitted();
         this.getReportList();
     }
@@ -56,28 +58,13 @@ export class SampleDetailComponent implements OnInit {
         this.saveModal.open(code, name);
     }
 
-    getListSample() {
-        this.reported.getListSample().subscribe((res: ApiReturnModel) => {
-            if (res.code == 0) {
-                this.allDataTable = res.data;
-                this.dataTableFilter = res.data;
-                this.getBusinessSubmitted();
-            }
-            else {
-                if (!this.authService.checkInvalidResponse(res)) this.toast.error(res.message);
-            }
-        }, error => {
-            this.toast.error(error.message);
-        });
-    }
-
     getReportList() {
         this.reported.getReportList().subscribe((res: ApiReturnModel) => {
             if (res.code == 0) {
-                console.log('reportlist', res.data);
                 this.allDataTable = res.data;
-                this.dataTableFilter = res.data;
                 this.getBusinessSubmitted();
+                this.dataTableFilter = this.allDataTable;
+                this.changePage();
             }
             else {
                 if (!this.authService.checkInvalidResponse(res)) this.toast.error(res.message);
@@ -124,11 +111,9 @@ export class SampleDetailComponent implements OnInit {
     getBusinessSubmitted() {
         this.allDataTable.forEach(function (e) {
             if (typeof e === "object") {
-                e["businessSubmitted"] = 0;
+                e["businessSubmitted"] = '0';
             }
         });
-        this.changePage();
-        console.log("allDataTable", this.allDataTable);
         // this.reported.getListSample().subscribe((res: ApiReturnModel) => {
         //   if (res.code == 0) {
         //     this.allDataTable = res.data;
@@ -146,6 +131,9 @@ export class SampleDetailComponent implements OnInit {
 
     getBusinessSubmittedList(row) {
         console.log('getBusinessSubmittedList', row);
+        this.routerService.navigate(["report-form/aggregation/business-list"], {
+            queryParams: {},
+        });
     }
 
     choseReportAggregation(row) {

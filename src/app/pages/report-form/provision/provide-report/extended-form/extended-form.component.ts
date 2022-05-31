@@ -7,6 +7,7 @@ import { ReportFormFieldsModel } from '@app/pages/report-form/shared/models/repo
 import { ReportFormService } from '@app/pages/report-form/shared/services/report-form.service';
 import { ReportManagementService } from '@app/pages/report-form/shared/services/report-management.service';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
+import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { BaseEntModel } from '@app/shared/models/main.model';
 import { TranslateService } from '@ngx-translate/core';
@@ -27,6 +28,10 @@ export class ExtendedFormComponent implements OnInit {
   reportFormTemplateCode: string = "";
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  reportFileType: string = "ESRReportAttachFile";
+  fileInfoWord: FilesUploadModel[] = [];
+  fileInfoPDF: FilesUploadModel[] = [];
+
   constructor(
     private authService: AuthService,
     private activatedRoute: ActivatedRoute,
@@ -113,7 +118,16 @@ export class ExtendedFormComponent implements OnInit {
     })
   }
 
-  //#region Auto Form
+  updateWordURL($event) {
+    console.log("updateWordURL", $event);
+    this.fileInfoWord = [...$event];
+  }
+
+  updatePdfURL($event) {
+    console.log("updatePdfURL", $event);
+    this.fileInfoPDF = [...$event];
+  }
+
   filterNotInputFields() {
     this._returnData = AutoFormProcess.FormatToShowing({}, true, this.currentObjFields, [], true);
   }

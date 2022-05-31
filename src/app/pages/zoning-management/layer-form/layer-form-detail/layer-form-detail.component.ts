@@ -502,63 +502,43 @@ export class LayerFormDetailComponent implements OnInit {
       default:
         break;
     }
+    this.titleDelete = "global_delete_title";
+    this.subTitleDelete = "global_delete_subtitle";
+    this.notifyDeteleSuccess = this.translate.instant('global_delete_success');
+
     switch (layerCode) {
       case "ITPIndustrialClusterDetail":
         this.services = this.industrialClustersDetailService;
-        this.titleDelete = "zoning-management-ind-cluster-confirmdelete_title";
-        this.subTitleDelete = "zoning-management-ind-cluster-confirmdelete_subtitle";
-        this.notifyDeteleSuccess = this.translate.instant('zoning-management-ind-cluster-delete-success');
         this.objType = 'IndustrialClustersType';
         break;
       case "ITPIndustrialParkDetail":
         this.services = this.industrialParkDetailService;
-        this.titleDelete = "zoning-management-ind-park-confirmdelete_title";
-        this.subTitleDelete = "zoning-management-ind-park-confirmdelete_subtitle";
-        this.notifyDeteleSuccess = this.translate.instant('zoning-management-ind-park-delete-success');
         this.objType = 'IndustrialParksType';
         break;
       case "ITPMarketDetail":
         this.services = this.marketDetailService;
-        this.titleDelete = "zoning-management-market-confirmdelete_title";
-        this.subTitleDelete = "zoning-management-market-confirmdelete_subtitle";
-        this.notifyDeteleSuccess = this.translate.instant('zoning-management-market-delete-success');
         this.objType = 'MarketTypeDetail';
         break;
       case "ITPSuperMarketDetail":
         this.services = this.supermarketDetailService;
-        this.titleDelete = "zoning-management-supermarket-confirmdelete_title";
-        this.subTitleDelete = "zoning-management-supermarket-confirmdelete_subtitle";
-        this.notifyDeteleSuccess = this.translate.instant('zoning-management-supermarket-delete-success');
         this.objType = 'SuperMarketTypeDetail';
         break;
       case "ITPMallDetail":
         this.services = this.mallDetailService;
-        this.titleDelete = "zoning-management-mall-confirmdelete_title";
-        this.subTitleDelete = "zoning-management-mall-confirmdelete_subtitle";
-        this.notifyDeteleSuccess = this.translate.instant('zoning-management-mall-delete-success');
         this.objType = 'MallType';
         break;
       case "ITPBusinessLPGDetail":
         this.services = this.lpgDetailService;
-        this.titleDelete = "zoning-management-lpg-confirmdelete_title";
-        this.subTitleDelete = "zoning-management-lpg-confirmdelete_subtitle";
-        this.notifyDeteleSuccess = this.translate.instant('zoning-management-lpg-delete-success');
         this.objType = '';
         break;
       case "ITPPetrolDetail":
         this.services = this.petrolDetailService;
-        this.titleDelete = "zoning-management-petrol-confirmdelete_title";
-        this.subTitleDelete = "zoning-management-petrol-confirmdelete_subtitle";
-        this.notifyDeteleSuccess = this.translate.instant('zoning-management-petrol-delete-success');
         this.objType = 'PetrolTypeDetail';
         break;
       case "ITPTradeSectorDetail":
         this.title = this.translate.instant('zoning-management-trade-sector-planning');
         this.titleDetail = this.translate.instant('zoning-management-trade-sector-det');
         this.services = this.tradeSectorDetailService;
-        this.titleDelete = "zoning-management-trade-sector-confirm-delete_title";
-        this.subTitleDelete = "zoning-management-trade-sector-confirm_delete_subtitle";
-        this.notifyDeteleSuccess = this.translate.instant('zoning-management-trade-sector-delete-success');
         this.objType = '';
         this.titleCreate = this.translate.instant('zoning-management-trade-sector-create');
         this.titleUpdate = this.translate.instant('zoning-management-trade-sector-update');
@@ -567,9 +547,6 @@ export class LayerFormDetailComponent implements OnInit {
         this.title = this.translate.instant('zoning-management-electricity-energy-planning');
         this.titleDetail = this.translate.instant('zoning-management-electricity-energy-det');
         this.services = this.elecEnergyDetailService;
-        this.titleDelete = "zoning-management-electricity-energ-confirm-delete_title";
-        this.subTitleDelete = "zoning-management-electricity-energ-confirm_delete_subtitle";
-        this.notifyDeteleSuccess = this.translate.instant('zoning-management-electricity-energy-delete-success');
         this.objType = '';
         this.titleCreate = this.translate.instant('zoning-management-electricity-energy-det-create');
         this.titleUpdate = this.translate.instant('zoning-management-electricity-energy-det-update');
@@ -578,9 +555,6 @@ export class LayerFormDetailComponent implements OnInit {
         this.title = this.translate.instant('zoning-management-logistics-service-planning');
         this.titleDetail = this.translate.instant('zoning-management-logistics-service-det');
         this.services = this.logisticDetailService;
-        this.titleDelete = "zoning-management-logistics-service-confirm-delete_title";
-        this.subTitleDelete = "zoning-management-logistics-service-confirm_delete_subtitle";
-        this.notifyDeteleSuccess = this.translate.instant('zoning-management-logistics-service-delete-success');
         this.objType = '';
         this.titleCreate = this.translate.instant('zoning-management-logistics-service-det-create');
         this.titleUpdate = this.translate.instant('zoning-management-logistics-service-det-update');
@@ -589,9 +563,6 @@ export class LayerFormDetailComponent implements OnInit {
         this.title = this.translate.instant('zoning-management-mechanical-metallurgical-planning');
         this.titleDetail = this.translate.instant('zoning-management-mechanical-metallurgical-det');
         this.services = this.mechMetalDetailService;
-        this.titleDelete = "zoning-management-logistics-service-confirm-delete_title";
-        this.subTitleDelete = "zoning-management-logistics-service-confirm_delete_subtitle";
-        this.notifyDeteleSuccess = this.translate.instant('zoning-management-mechanical-metallurgical-delete-success');
         this.objType = '';
         this.titleCreate = this.translate.instant('zoning-management-mechanical-metallurgical-det-create');
         this.titleUpdate = this.translate.instant('zoning-management-mechanical-metallurgical-det-update');
@@ -600,9 +571,6 @@ export class LayerFormDetailComponent implements OnInit {
         this.title = this.translate.instant('zoning-management-food-planning');
         this.titleDetail = this.translate.instant('zoning-management-food-det');
         this.services = this.foodDetailService;
-        this.titleDelete = "zoning-management-food-confirm-delete_title";
-        this.subTitleDelete = "zoning-management-food-confirm_delete_subtitle";
-        this.notifyDeteleSuccess = this.translate.instant('zoning-management-food-delete-success');
         this.objType = '';
         this.titleCreate = this.translate.instant('zoning-management-food-det-create');
         this.titleUpdate = this.translate.instant('zoning-management-food-det-update');
@@ -611,9 +579,6 @@ export class LayerFormDetailComponent implements OnInit {
         this.title = this.translate.instant('zoning-management-mining-mineral-planning');
         this.titleDetail = this.translate.instant('zoning-management-mining-mineral-det');
         this.services = this.miningMineralDetailService;
-        this.titleDelete = "zoning-management-mining-mineral-confirm-delete_title";
-        this.subTitleDelete = "zoning-management-mining-mineral-confirm_delete_subtitle";
-        this.notifyDeteleSuccess = this.translate.instant('zoning-management-mining-mineral-delete-success');
         this.objType = '';
         this.titleCreate = this.translate.instant('zoning-management-mining-mineral-det-create');
         this.titleUpdate = this.translate.instant('zoning-management-mining-mineral-det-update');
@@ -622,9 +587,6 @@ export class LayerFormDetailComponent implements OnInit {
         this.title = this.translate.instant('zoning-management-chemistry-explosives-planning');
         this.titleDetail = this.translate.instant('zoning-management-chemistry-explosives-det');
         this.services = this.chemistryExplosiveDetailService;
-        this.titleDelete = "zoning-management-chemistry-explosives-confirm-delete_title";
-        this.subTitleDelete = "zoning-management-chemistry-explosives-confirm_delete_subtitle";
-        this.notifyDeteleSuccess = this.translate.instant('zoning-management-chemistry-explosives-delete-success');
         this.objType = '';
         this.titleCreate = this.translate.instant('zoning-management-chemistry-explosives-det-create');
         this.titleUpdate = this.translate.instant('zoning-management-chemistry-explosives-det-update');
