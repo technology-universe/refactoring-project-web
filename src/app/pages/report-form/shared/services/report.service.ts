@@ -131,6 +131,29 @@ export class ReportService {
         return this.http.get(url);
     }
 
+    getBusinessList(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', reportTemplateCode: string) {
+        var url = this.mainApiUrl.concat(ConstantReport.ESR_LIST_AGGRE_BUSINESS_LIST)
+            .replace('{sortBy}', sortBy)
+            .replace('{sort}', sortOrder)
+            .replace('{searchKey}', searchKey)
+            .replace('{reportTemplateCode}', reportTemplateCode);
+        url = url.replace(/&+/g, '&');
+        console.log(url);
+        return this.http.get<any>(url);
+    }
+
+    getAggregationDetail(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', reportTemplateCode: string, businessCodes: string) {
+        var url = this.mainApiUrl.concat(ConstantReport.ESR_LIST_AGGRE_BUSINESS_LIST)
+            .replace('{sortBy}', sortBy)
+            .replace('{sort}', sortOrder)
+            .replace('{searchKey}', searchKey)
+            .replace('{reportTemplateCode}', reportTemplateCode)
+            .replace('{businessCodes}', businessCodes);
+        url = url.replace(/&+/g, '&');
+        console.log(url);
+        return this.http.get<any>(url);
+    }
+
     getReportSample(data) {
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_SAMPLE_REPORT);
         return this.http.post(url, data);

@@ -17,11 +17,12 @@ import { NgxDocViewerModule } from 'ngx-doc-viewer';
 import { ReportService } from '../shared/services/report.service';
 import { ReportFormReusedModule } from "../reused/report-form-reused.module";
 import { TranslateModule } from '@ngx-translate/core';
-import { BusinessListComponent } from './business-list/business-list.component'; 
+import { BusinessListComponent } from './business-list/business-list.component';
+import { AggregationDetailComponent } from './aggregation-detail/aggregation-detail.component'; 
 
 
 @NgModule({
-  declarations: [AggregationComponent, UpdateComponent, MainComponent, SampleDetailComponent, SampleSaveModalComponent, ViewSampleComponent, BusinessListComponent],
+  declarations: [AggregationComponent, UpdateComponent, MainComponent, SampleDetailComponent, SampleSaveModalComponent, ViewSampleComponent, BusinessListComponent, AggregationDetailComponent],
   imports: [
     CommonModule,
     AggregationRoutingModule,
