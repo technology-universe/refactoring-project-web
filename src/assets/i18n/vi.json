@@ -735,6 +735,8 @@
     "busi-proc-e_form_design_view_doc_view": "Xem tệp đính kèm của E-Form",
 
     "appraisal_license_choosing_file": "Chọn file để tải lên",
+    "report_form_business-create_title": "Tạo mới mẫu báo cáo doanh nghiệp",
+    "report_form_business-update_title": "Chỉnh sửa mẫu báo cáo doanh nghiệp",
     "report_form-create_title": "Tạo mới trường nhập dữ liệu cho",
     "report_form-create_success": "Tạo mới trường nhập dữ liệu thành công",
     "report_form-update_title": "Chỉnh sửa trường nhập dữ liệu của",
