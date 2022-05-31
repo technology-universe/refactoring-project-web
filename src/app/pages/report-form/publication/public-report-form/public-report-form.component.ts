@@ -77,7 +77,6 @@ export class PublicReportFormComponent implements OnInit {
   subCode: string = "";
   isCreatePage: boolean;
 
-  isDisabledEnterprise: boolean = true;
   isDisabledPublic: boolean = true;
 
   constructor(
@@ -157,7 +156,7 @@ export class PublicReportFormComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.publicEnterpriseData = result.data;
-          if (this.publicEnterpriseData.length > 0) {
+          if (this.hasEnterpriseData()) {
             // set value selectbox 01
             let objClassItem = this.objClassList.filter(el => el.code === this.publicEnterpriseData[0].objClassITD.code)[0];
             this._selectboxField.selectedRow(objClassItem);
@@ -353,7 +352,6 @@ export class PublicReportFormComponent implements OnInit {
         (rs) => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
-            this.isDisabledEnterprise = true;
             this.isDisabledPublic = false;
             this.filterNotInputFields();
             this.toast.success(
@@ -426,24 +424,13 @@ export class PublicReportFormComponent implements OnInit {
           this.publicEnterpriseData.forEach(item => {
             let enterpriseItem = this.listEnterprises.filter(el => el.businessCode === item.businessCode)[0];
             if (enterpriseItem) {
-              enterpriseItem["emailTags"] = item.emails.split(";");
+              enterpriseItem["emailTags"] = this.convertStrToArrEmails(item.emails);
               enterpriseList.push(enterpriseItem);  
             }
           });
-          this.selectedEnterprise = enterpriseList;
-          // this._selectboxEnterprise.selectedMulti(enterpriseList);
-
-          if (this.publicEnterpriseData.length > 0) {
-            this._selectboxEnterprise.disabled = true;
-            this._selectboxField.disabled = true;
-            this.isDisabledEnterprise = true;
-            this.isDisabledPublic = false;
-          } else {
-            this._selectboxEnterprise.disabled = false;
-            this._selectboxField.disabled = false;
-            this.isDisabledEnterprise = false;
-            this.isDisabledPublic = true;
-          }
+          // this.selectedEnterprise = enterpriseList;
+          this._selectboxEnterprise.selectedMulti(enterpriseList);
+          this.setButtonStatus();
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -453,6 +440,24 @@ export class PublicReportFormComponent implements OnInit {
         this.toast.error(error.message);
       }
     );
+  }
+
+  setButtonStatus() {
+    // button xác nhận
+    if (this.isEditorStatus()) {
+      this._selectboxEnterprise.disabled = false;
+      this._selectboxField.disabled = false;
+    } else {
+      this._selectboxEnterprise.disabled = true;
+      this._selectboxField.disabled = true;
+    }
+
+    // button công khai
+    if (this.hasEnterpriseData()) {
+      this.isDisabledPublic = false;
+    } else {
+      this.isDisabledPublic = true;
+    }
   }
 
   onSelectDataLayer($event) {
@@ -477,15 +482,16 @@ export class PublicReportFormComponent implements OnInit {
     }
 
     // set value email when click edit
-    // if (this.publicEnterpriseData.length > 0) {
-    //   for (let item of this.publicEnterpriseData) {
-    //     let emailArray = item.emails.split(";");
-    //     this.emailTagList[item.businessCode + "_" + item.objClassITD.code] = emailArray.pop();
-    //   }
-    //   this.emailTagReadonly = true;
-    // } else {
-    //   this.emailTagReadonly = false;
-    // }
+    if (this.hasEnterpriseData()) {
+      for (let item of this.publicEnterpriseData) {
+        let results = [];
+        let emailArray = this.convertStrToArrEmails(item.emails);
+        for (let email of emailArray) {
+          results.push({ displayValue: email });
+        }
+        this.emailTagList[item.businessCode + "_" + item.objClassITD.code] = results;
+      }
+    }
   }
 
   onTagsChanged($event) {
@@ -515,5 +521,17 @@ export class PublicReportFormComponent implements OnInit {
 
   back() {
     this.basicService.backToPreviousPage(`report-form/publication`);
+  }
+
+  isEditorStatus() {
+    return this.showingData?.status?.code === '0';
+  }
+
+  hasEnterpriseData() {
+    return this.publicEnterpriseData.length > 0;
+  }
+
+  convertStrToArrEmails(emails: string) {
+    return emails.split(";").filter((item) => item !== "");
   }
 }

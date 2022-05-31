@@ -35,7 +35,7 @@
                                             <button class="btn-action-popup" title="{{'editor-widget-create_by_handmade' | translate}}" [ngClass]="{'active': selectedAddingMode === enterpriseButton.handmade}" (click)="onSelectAddingType(enterpriseButton.handmade)">
                                                 <i class="mdi mdi-hand-pointing-up"></i> <span class="btn-title">{{"editor-widget-add_by_hand" | translate}}</span>
                                             </button>
-                                            <button *ngIf="publicEnterpriseData.length === 0" class="btn-action-popup" title="{{'editor-widget-create_by_import' | translate}}" [ngClass]="{'active': selectedAddingMode === enterpriseButton.importExcel}" (click)="onSelectAddingType(enterpriseButton.importExcel)">
+                                            <button *ngIf="!hasEnterpriseData()" class="btn-action-popup" title="{{'editor-widget-create_by_import' | translate}}" [ngClass]="{'active': selectedAddingMode === enterpriseButton.importExcel}" (click)="onSelectAddingType(enterpriseButton.importExcel)">
                                                 <i class="mdi mdi-microsoft-excel"></i> <span class="btn-title">{{"editor-widget-add_by_excel" | translate}}</span>
                                             </button>
                                         </div>
@@ -74,15 +74,15 @@
                                                             <td class="text-center">{{item.code}}</td>
                                                             <td class="text-center">{{item.name}}</td>
                                                             <td class="">
-                                                                <ng-container *ngIf="publicEnterpriseData.length > 0">
+                                                                <ng-container *ngIf="!isEditorStatus()">
                                                                     <ng-container *ngFor="let email of item.emailTags">
-                                                                        <span *ngIf="email !== ''" class="label-primary badge badge-primary">
+                                                                        <span class="label-primary badge badge-primary">
                                                                             {{email}}
                                                                         </span>
                                                                     </ng-container>
                                                                 </ng-container>
-                                                                <ng-container *ngIf="publicEnterpriseData.length === 0">
-                                                                    <ngx-tags-input
+                                                                <ng-container *ngIf="isEditorStatus()">
+                                                                    <tags-input-v
                                                                         [removeLastOnBackspace]="true"
                                                                         [placeholder]="'business-report-emails_placeholder'| translate"
                                                                         (onTagsChanged)="onTagsChanged($event)"
@@ -92,7 +92,7 @@
                                                                         [ngModelOptions]="{ standalone: true }"
                                                                         [minLengthBeforeOptions]="5"
                                                                         name="{{getBusinessCode(item)}}"
-                                                                    ></ngx-tags-input>
+                                                                    ></tags-input-v>
                                                                 </ng-container>
                                                             </td>
                                                         </tr>
@@ -100,7 +100,7 @@
                                                 </table>
                                             </div>  
                                             <div class="mb-2 text-right pt-2">
-                                                <button [disabled]="isDisabledEnterprise" class="btn btn-primary p-2" (click)="submitPublicEnterprise()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+                                                <button [disabled]="!isEditorStatus()" class="btn btn-primary p-2" (click)="submitPublicEnterprise()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
                                             </div>
                                         </div>
                                     </div>
@@ -130,7 +130,7 @@
         </div>
         <div class="card-footer text-right" style="height: 4rem;">
             <button *ngIf="isCreatePage" class="btn btn-success p-2" (click)="submit('')"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
-            <ng-container *ngIf="showingData?.status?.code === '0'">
+            <ng-container *ngIf="isEditorStatus()">
                 <button *ngIf="!isCreatePage" [disabled]="isDisabledPublic" class="btn btn-success p-2" (click)="submit('public')">
                     <span class="mdi mdi-check"></span>{{'global_public' | translate}}
                 </button>
@@ -138,7 +138,7 @@
                     <span class="mdi mdi-check"></span>{{'global_update' | translate}}
                 </button>
             </ng-container>
-            <ng-container *ngIf="showingData?.status?.code !== '0'">
+            <ng-container *ngIf="!isEditorStatus()">
                 <button *ngIf="!isCreatePage" class="btn btn-warning p-2" (click)="submit('update')">
                     <span class="mdi mdi-check"></span>{{'global_update' | translate}}
                 </button>
