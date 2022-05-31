@@ -1,4 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
@@ -42,6 +43,7 @@ export class BusinessListComponent implements OnInit {
     public toast: ToastrService,
     public basicService: BasicService,
     private authService: AuthService,
+    private routerService: Router,
     public translate: TranslateService) { }
 
   public ngOnInit() {
@@ -126,6 +128,9 @@ export class BusinessListComponent implements OnInit {
 
   getBusinessSubmittedList(row) {
     console.log('getBusinessSubmittedList', row);
+    this.routerService.navigate(["report-form/aggregation/business-list", row.id], {
+        queryParams: { reportFormTemplateCode: "BCDN_XD_01_TEST", businessCode : "0310071402-001" },
+    });
   }
 
   choseReportAggregation(row) {

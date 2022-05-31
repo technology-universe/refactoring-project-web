@@ -134,5 +134,9 @@ export class ProvisionComponent implements OnInit {
         this.routerService.navigate(["report-form/provision/provide", id], {
             queryParams: { reportFormTemplateCode: reportFormTemplateCode, businessCode : businessCode },
         });
+    }    
+
+    submit($event) {
+      
     }
 }

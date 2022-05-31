@@ -36,7 +36,7 @@ export class DynamicSelectboxMultiChoiceComponent implements OnInit {
     if (this.mainApiUrl !== this.apiUrl) {
       this.dropdownData = [];
       this.showingData = [];
-      this.returnData = [];
+      this.returnData = this.currentValue ? this.currentValue : [];
       this.mainApiUrl = this.apiUrl;
       this.loadData(this.searchKey);
     }
@@ -63,7 +63,11 @@ export class DynamicSelectboxMultiChoiceComponent implements OnInit {
     if (isCheck) {
       this.returnData.push(code)
     } else {
-      this.returnData = Basic.removeItem(this.returnData, code)
+      const index = this.returnData.findIndex(element => element === code);
+      if (index >= 0) {
+        this.returnData.splice(index, 1);
+      }
+      // this.returnData = Basic.removeItem(this.returnData, code)
     }
     this.onSelect.emit(this.returnData);
   }
@@ -74,8 +78,10 @@ export class DynamicSelectboxMultiChoiceComponent implements OnInit {
       return;
     }
 
-    if (this.mainApiUrl?.includes("?")) this.apiUrl = this.mainApiUrl + "&searchKey=" + searchKey;
-    else this.apiUrl = this.mainApiUrl + "?searchKey=" + searchKey;
+    if (!this.mainApiUrl?.includes("searchKey=")) {
+      if (this.mainApiUrl?.includes("?")) this.apiUrl = this.mainApiUrl + "&searchKey=" + searchKey;
+      else this.apiUrl = this.mainApiUrl + "?searchKey=" + searchKey;
+    }
 
     this.fieldsService.getSelectboxForPopupEditor(this.apiUrl).subscribe(rs => {
       let result = rs as ApiReturnModel;

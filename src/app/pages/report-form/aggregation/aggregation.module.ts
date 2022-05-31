@@ -18,10 +18,11 @@ import { ReportService } from '../shared/services/report.service';
 import { ReportFormReusedModule } from "../reused/report-form-reused.module";
 import { TranslateModule } from '@ngx-translate/core';
 import { BusinessListComponent } from './business-list/business-list.component'; 
+import { ReportFormComponent } from "./business-list/report-form/report-form.component";
 
 
 @NgModule({
-  declarations: [AggregationComponent, UpdateComponent, MainComponent, SampleDetailComponent, SampleSaveModalComponent, ViewSampleComponent, BusinessListComponent],
+  declarations: [AggregationComponent, UpdateComponent, MainComponent, SampleDetailComponent, SampleSaveModalComponent, ViewSampleComponent, BusinessListComponent, ReportFormComponent],
   imports: [
     CommonModule,
     AggregationRoutingModule,

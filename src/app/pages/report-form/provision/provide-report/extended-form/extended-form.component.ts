@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, AfterViewChecked } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { AuthService } from '@app/core/services/auth/auth.service';
@@ -19,13 +19,16 @@ import { ToastrService } from 'ngx-toastr';
   templateUrl: './extended-form.component.html',
   styleUrls: ['./extended-form.component.scss']
 })
-export class ExtendedFormComponent implements OnInit {
+export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   @ViewChild("fileInfoScanChild") _uploadFileScan: FileUploadModalComponent;
   @ViewChild("fileInfoPdfChild") _uploadFilePdf: FileUploadModalComponent;
+  @ViewChild("formInput") _formInput: ElementRef<HTMLElement>;
   _returnData: object = {};
   currentObjFields: ReportFormFieldsModel[] = [];
   dataId: string = "";
   reportFormTemplateCode: string = "";
+  businessCode: string = "";
+  isDisabledForm: boolean = true;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   reportFileType: string = "ESRReportAttachFile";
@@ -47,6 +50,7 @@ export class ExtendedFormComponent implements OnInit {
 
     this.activatedRoute.queryParams.subscribe(params => {
       this.reportFormTemplateCode = params.reportFormTemplateCode;
+      this.businessCode = params.businessCode;
     })
   }
   baseEntData: BaseEntModel = new BaseEntModel;
@@ -54,6 +58,10 @@ export class ExtendedFormComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadData();
+  }
+
+  ngAfterViewChecked() {    
+    this.disableForm(this.isDisabledForm);
   }
 
   setData(data) {
@@ -110,6 +118,30 @@ export class ExtendedFormComponent implements OnInit {
           this._returnData[element.code].dataSourceCustom = extra.dataSourceCustom;
           this._returnData[element.code].apiUrl = extra.dataSourceApi;
         });
+
+        this.reportFormService.getReportFormData(this.reportFormTemplateCode, this.businessCode).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            result.data.forEach(element => {
+              try {
+                const json = JSON.parse(element.value);
+                if (this._returnData[element.reportDesignCode].componentUI === 'Combobox(SingleChoice)') {
+                  this._returnData[element.reportDesignCode].value = json.code;
+                } else if (this._returnData[element.reportDesignCode].componentUI === 'Combobox(MultiChoice)') {
+                  this._returnData[element.reportDesignCode].value = json.map(ele => ele.code);
+                } else {
+                  this._returnData[element.reportDesignCode].value = json;
+                }
+              } catch (error) {
+                this._returnData[element.reportDesignCode].value = element.value;
+              }
+            });
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.message);
+        })
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -137,6 +169,10 @@ export class ExtendedFormComponent implements OnInit {
   }
 
   onSubmit(event) {
+    if (this.isDisabledForm) {
+      this.toast.error("Vui lòng chuyển trạng thái chỉnh sửa");
+      return;
+    }
     const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
     const postData = {
       "objClassITDCode": this.baseEntData.objClass.code,
@@ -150,7 +186,7 @@ export class ExtendedFormComponent implements OnInit {
         "businessCode": this.baseEntData.businessCode,
         "reportTemplateCode": this.reportFormTemplateCode,
         "reportDesignCode": key,
-        "value": typeof value === 'string' ? value : JSON.stringify(value),
+        "value": typeof value === 'string' ? value : (value !== null ? JSON.stringify(value) : undefined),
       });
     }
     this.create(postData);
@@ -169,5 +205,12 @@ export class ExtendedFormComponent implements OnInit {
     }, error => {
       this.toast.error(error.message);
     })
+  }
+
+  disableForm(disabled: boolean) {
+    const elements = (this._formInput.nativeElement as any).elements;    
+    for (var i = 0, len = elements.length; i < len; ++i) {
+      elements[i].disabled = disabled;
+    }
   }
 }
