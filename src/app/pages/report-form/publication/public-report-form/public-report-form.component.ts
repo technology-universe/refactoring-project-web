@@ -77,7 +77,7 @@ export class PublicReportFormComponent implements OnInit {
   subCode: string = "";
   isCreatePage: boolean;
 
-  isDisabledEnterprise: boolean = false;
+  isDisabledEnterprise: boolean = true;
   isDisabledPublic: boolean = true;
 
   constructor(
@@ -138,10 +138,7 @@ export class PublicReportFormComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.showingData = result.data;
-          if (this.showingData.status.code !== '0') {
-            this.loadDataPublicEnterprise(this.showingData.code);
-            this.isDisabledEnterprise = true;
-          }
+          this.loadDataPublicEnterprise(this.showingData.code);
           this.filterNotInputFields();
         } else {
           if (!this.authService.checkInvalidResponse(result))
@@ -439,9 +436,13 @@ export class PublicReportFormComponent implements OnInit {
           if (this.publicEnterpriseData.length > 0) {
             this._selectboxEnterprise.disabled = true;
             this._selectboxField.disabled = true;
+            this.isDisabledEnterprise = true;
+            this.isDisabledPublic = false;
           } else {
             this._selectboxEnterprise.disabled = false;
             this._selectboxField.disabled = false;
+            this.isDisabledEnterprise = false;
+            this.isDisabledPublic = true;
           }
         } else {
           if (!this.authService.checkInvalidResponse(result))

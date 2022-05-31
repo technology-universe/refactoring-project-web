@@ -35,7 +35,7 @@
                                             <button class="btn-action-popup" title="{{'editor-widget-create_by_handmade' | translate}}" [ngClass]="{'active': selectedAddingMode === enterpriseButton.handmade}" (click)="onSelectAddingType(enterpriseButton.handmade)">
                                                 <i class="mdi mdi-hand-pointing-up"></i> <span class="btn-title">{{"editor-widget-add_by_hand" | translate}}</span>
                                             </button>
-                                            <button *ngIf="showingData?.status?.code === '0'" class="btn-action-popup" title="{{'editor-widget-create_by_import' | translate}}" [ngClass]="{'active': selectedAddingMode === enterpriseButton.importExcel}" (click)="onSelectAddingType(enterpriseButton.importExcel)">
+                                            <button *ngIf="publicEnterpriseData.length === 0" class="btn-action-popup" title="{{'editor-widget-create_by_import' | translate}}" [ngClass]="{'active': selectedAddingMode === enterpriseButton.importExcel}" (click)="onSelectAddingType(enterpriseButton.importExcel)">
                                                 <i class="mdi mdi-microsoft-excel"></i> <span class="btn-title">{{"editor-widget-add_by_excel" | translate}}</span>
                                             </button>
                                         </div>
@@ -74,14 +74,14 @@
                                                             <td class="text-center">{{item.code}}</td>
                                                             <td class="text-center">{{item.name}}</td>
                                                             <td class="">
-                                                                <ng-container *ngIf="this.showingData?.status?.code !== '0'">
+                                                                <ng-container *ngIf="publicEnterpriseData.length > 0">
                                                                     <ng-container *ngFor="let email of item.emailTags">
                                                                         <span *ngIf="email !== ''" class="label-primary badge badge-primary">
                                                                             {{email}}
                                                                         </span>
                                                                     </ng-container>
                                                                 </ng-container>
-                                                                <ng-container *ngIf="this.showingData?.status?.code === '0'">
+                                                                <ng-container *ngIf="publicEnterpriseData.length === 0">
                                                                     <ngx-tags-input
                                                                         [removeLastOnBackspace]="true"
                                                                         [placeholder]="'business-report-emails_placeholder'| translate"
