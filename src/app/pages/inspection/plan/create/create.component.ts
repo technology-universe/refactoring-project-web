@@ -187,7 +187,6 @@ export class CreateComponent implements OnInit {
   onSelectField($event) {
     this.selectedField = $event.data;
     this._selectboxTarget.refresh();
-    console.log("onSelectField", this.selectedField)
     this.loadDataComboboxTarget($event.data);
   }
 

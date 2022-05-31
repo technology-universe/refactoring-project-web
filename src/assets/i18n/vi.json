@@ -39,6 +39,8 @@
     "global_save": "Lưu",
     "global_delete": "Xóa",
     "global_delete-all": "Xóa tất cả ",
+    "global_increase": "Tăng kích thước",
+    "global_decrease": "Giảm kích thước",
     "global_manage-product": "Quản lý sản phẩm",
     "global_manage-fund": "Quản lý kinh phí hỗ trợ",
     "global_toogle-select-all": "Chọn/Bỏ chọn tất cả",
@@ -92,7 +94,8 @@
     "global_optional": "Không bắt buộc",
     "global_resource_type_general": "Danh mục dùng chung",
     "global_resource_type_sct": "Danh mục sở công thương",
-    "global_resource_type_general_objtype": "Danh mục chung",
+    "global_resource_type_objClass": "Danh mục lớp dữ liệu",
+    "global_resource_type_criteria": "Danh sách tiêu chí",
     "global_resource_type_custom": "Danh mục tự tạo",
     "global-monday": "Thứ hai",
     "global-tuesday": "Thứ ba",
@@ -651,8 +654,8 @@
     "enterprise-simple-report-management-confirm-stop-report-success": "Xác nhận ngừng yêu cầu báo cáo và gửi mail thông báo cho doanh nghiệp thành công",
     "enterprise-simple-report-management-provide-report": "Cung cấp mẫu báo cáo",
     "enterprise-simple-report-management-date-update-status-report": "Ngày cập nhật trạng thái template gần nhất",
-    "enterprise-simple-report-management-status-assignment": "Trạng thái Assignment",
-    "enterprise-simple-report-management-date-update-status-assignment": "Ngày cập nhật trạng thái assignment gần nhất",
+    "enterprise-simple-report-management-status-assignment": "Trạng thái",
+    "enterprise-simple-report-management-date-update-status-assignment": "Thời điểm trạng thái",
     "enterprise-simple-report-management-action": "Thao tác",
 
 
@@ -744,6 +747,7 @@
     "report_form-view": "Chi tiết thiết kế trường dữ liệu nhập của",
     "report_form-view_fill_input": "Nhập liệu cho trường dữ liệu của",
     "report_form-view_doc_view": "Xem tệp đính kèm của",
+    "report_form-data_source_custom": "Nhập dữ liệu",
 
     "doc-management-name": "Tên hồ sơ",
     "doc-management-index": "Số thứ tự",
@@ -3174,13 +3178,24 @@
     "business-report-submitted-list": "Danh sách doanh nghiệp đã gửi báo cáo",
     "business-report-due-date": "Ngày hết hạn báo cáo",
     "business-report-sample_detail": "Chi tiết mẫu báo cáo doanh nghiệp",
+<<<<<<< HEAD
     "business-report-business-list": "Thông tin chi tiết doanh nghiệp đã gửi báo cáo",
+=======
+    "business-report-emails": "Nhập danh sách email",
+    "business-report-emails_placeholder": "Nhập emails. Ví dụ: abc@gmail.com",
+    "business-report-business-list": "Thông tin chi tiết doanh nghiệp đã báo cáo",
+>>>>>>> e2bd40963708e299619ea278d39b02058e05256b
     "business-report-business-name": "Tên doanh nghiệp",
     "business-report-business-code": "Mã doanh nghiệp",
     "business-report-business-address": "Địa chỉ doanh nghiệp",
     "business-report-business-phonenumber": "Số điện thoại doanh nghiệp",
     "business-report-business-detail-report": "Chi tiết nội dung báo cáo",
+<<<<<<< HEAD
     "business-report-business-aggregation": "Kết quả tổng hợp các số liệu",
     "business-report-code": "Mã báo cáo doanh nghiệp",
     "business-report-aggregate": "Tổng hợp số liệu"
 }
+=======
+    "business-report-business-aggregation": "Kết quả tổng hợp các số liệu"
+}
+>>>>>>> e2bd40963708e299619ea278d39b02058e05256b

@@ -12,6 +12,7 @@ export class SelectboxMultiChoiceV1Component implements OnInit {
   @Input() currentValue: Array<any>;
   @Input() title: string;
   @Input() dropdownData;
+  @Input() disabled: boolean = false;
   @Output() onSelect = new EventEmitter<any>();
 
   scrollbarConfig: PerfectScrollbarConfigInterface =  {};
@@ -40,14 +41,19 @@ export class SelectboxMultiChoiceV1Component implements OnInit {
     else return false;
   }
 
-  onCheck(data, isCheck: boolean){
+  onCheck(data, isCheck: boolean){    
     if (isCheck) {
       this.returnData.push(data)
     } else {
       this.returnData = this.returnData.filter(i => i.code != data.code);
     }
-    this.currentValue = this.returnData
+    this.currentValue = this.returnData;
     this.onSelect.emit(this.returnData);
+  }
+
+  selectedMulti(dataList) {
+    this.currentValue = dataList;
+    this.onSelect.emit(dataList);
   }
 
   onClickDropdown(){

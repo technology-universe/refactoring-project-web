@@ -12,231 +12,270 @@ import { ObjectFieldModel } from "@app/shared/models/main.model";
 import { FilesUploadModel } from "@app/reused/shared/models/reused.model";
 import { FileUploadModalComponent } from "@app/reused/file-upload-modal/file-upload-modal.component";
 import { ReportManagementService } from "../../shared/services/report-management.service";
+import { FieldsService } from "@app/core/services/fields/fields.service";
 
 @Component({
-  selector: 'app-create',
-  templateUrl: './create.component.html',
-  styleUrls: ['./create.component.scss']
+    selector: 'app-create',
+    templateUrl: './create.component.html',
+    styleUrls: ['./create.component.scss']
 })
 export class CreateComponent implements OnInit {
-  @ViewChild("fileInfoExcelChild") _uploadFileExcel: FileUploadModalComponent;
-  @ViewChild("fileInfoWordChild") _uploadFileWord: FileUploadModalComponent;
+    @ViewChild("fileInfoExcelChild") _uploadFileExcel: FileUploadModalComponent;
+    @ViewChild("fileInfoWordChild") _uploadFileWord: FileUploadModalComponent;
 
-  code: string = "ESRReportTemplate";
-  subCode: string = "";
-  objFields: ObjectFieldModel[] = [];
-  reportFileType: string = "InspectionDoc";
+    code: string = "ESRReportTemplate";
+    subCode: string = "";
+    objFields: ObjectFieldModel[] = [];
+    reportFileType: string = "ESRReportTemplate";
 
-  isCreatePage: boolean = true;
-  isShowLoading: boolean = false;
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
-  _returnData: object = {};
+    isCreatePage: boolean = true;
+    isShowLoading: boolean = false;
+    scrollbarConfig: PerfectScrollbarConfigInterface = {};
+    _returnData: object = {};
+    _statusData: [] = [];
+    _statusUrl: string = ""
+    selectedStatusData: string = "";
 
-  _notShowingEditorFields: string[] = ["createdat", "updatedat", "id", "wordtemplateurl", "exceltemplateurl"];
+    _notShowingEditorFields: string[] = ["createdat", "updatedat", "id", "wordtemplateurl", "exceltemplateurl","status"];
 
-  dataId: string = "";
-  showingData: any;
-  fileInfoExcel: FilesUploadModel[] = [];
-  fileInfoWord: FilesUploadModel[] = [];
+    dataId: string = "";
+    showingData: any;
+    fileInfoExcel: FilesUploadModel[] = [];
+    fileInfoWord: FilesUploadModel[] = [];
 
-  constructor(
-    private mainService: MainService,
-    private authService: AuthService,
-    private activatedRoute: ActivatedRoute,
-    public toast: ToastrService,
-    public basicService: BasicService,
-    public translate: TranslateService,
-    public reportManagementService: ReportManagementService
-  ) {
-    this.activatedRoute.params.subscribe((params) => {
-      this.dataId = params.id;
-    });
-  }
-
-  ngOnInit(): void {
-    this.checkPageType();
-  }
-
-  checkPageType() {
-    if (this.dataId) {
-      this.isCreatePage = false;
-    } else {
-      this.isCreatePage = true;
+    constructor(
+        private mainService: MainService,
+        private authService: AuthService,
+        private activatedRoute: ActivatedRoute,
+        public toast: ToastrService,
+        public basicService: BasicService,
+        public fieldsService: FieldsService,
+        public translate: TranslateService,
+        public reportManagementService: ReportManagementService
+    ) {
+        this.activatedRoute.params.subscribe((params) => {
+            this.dataId = params.id;
+        });
     }
-    this.loadObjFields();
-  }
 
-  loadObjFields() {
-    this.mainService.getListObjFields(this.code, this.subCode, "").subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.objFields = result.data;
-          if (this.isCreatePage) {
-            this.showingData = null; // new SurveyPlanModel();
-            this.filterNotInputFields();
-          } else {
-            this.loadData(this.dataId);
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
-        }
-      },
-      (error) => {
-        this.toast.error(error.message);
-      }
-    );
-  }
-
-  loadData(id: string) {
-    this.reportManagementService.getReportTemplateById(id).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.showingData = result.data;
-          if (this.showingData.excelTemplateURL && this.showingData.excelTemplateURL !== "") {
-            this.fileInfoExcel.push({
-              downloadFileURI: this.showingData.excelTemplateURL,
-              fileName: this.showingData.excelTemplateURL,
-              name: this.showingData.excelTemplateURL,
-              type: "",
-              fileSize: 0,
-            });
-          }
-          if (this.showingData.wordTemplateURL && this.showingData.wordTemplateURL !== "") {
-            this.fileInfoWord.push({
-              downloadFileURI: this.showingData.wordTemplateURL,
-              fileName: this.showingData.wordTemplateURL,
-              name: this.showingData.wordTemplateURL,
-              type: "",
-              fileSize: 0,
-            });
-          }
-          this.filterNotInputFields();
-        } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
-        }
-      },
-      (error) => {
-        this.toast.error(error.message);
-      }
-    );
-  }
-
-  back() {
-    this.basicService.backToPreviousPage(`report-form/management`);
-  }
-
-  openUploadFileExcel() {
-    let modalTitle = "Tải tập tin mẫu Excel";
-    let title = "";
-    let subTitle = "";
-    this._uploadFileExcel.open(modalTitle, title, subTitle);
-  }
-
-  openUploadFileWord() {
-    let modalTitle = "Tải tập tin mẫu Word";
-    let title = "";
-    let subTitle = "";
-    this._uploadFileWord.open(modalTitle, title, subTitle);
-  }
-
-  updateExcelURL($event) {
-    this.fileInfoExcel = [...$event];
-  }
-
-  updateWordURL($event) {
-    this.fileInfoWord = [...$event];
-  }
-
-  //#region Auto Form
-  renderNameByCode(code: string) {
-    let objField = new ObjectFieldModel;
-    for (let field of this.objFields) {
-      if (field.code === code) {
-        objField = field;
-        break;
-      }
+    ngOnInit(): void {
+        this.checkPageType();
     }
-    if (objField.name) return objField.name;
-    else return code;
-  }
 
-  onFormChange($event) {
-    this._returnData = $event;
-  }
-
-  filterNotInputFields() {
-    this._returnData = AutoFormProcess.FormatToShowing(
-      this.showingData,
-      this.isCreatePage,
-      this.objFields,
-      this._notShowingEditorFields,
-      true
-    );
-  }
-  //#endregion
-
-  //#region submit data
-  submit() {
-    let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
-    if (requirementData.isValid) {
-      let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-      data["wordTemplateURL"] = (this.fileInfoWord.length > 0) ? this.fileInfoWord[0].downloadFileURI : "";
-      data["excelTemplateURL"] = (this.fileInfoExcel.length > 0) ? this.fileInfoExcel[0].downloadFileURI : "";
-
-      if (this.isCreatePage) this.create(data);
-      else this.update(this.dataId, data);
-    } else {
-      let fields = requirementData.invalidFields.join(", ");
-      this.toast.error(
-        this.translate
-          .instant("popup-editor-error_required")
-          .replace("{fields}", fields)
-      );
+    checkPageType() {
+        if (this.dataId) {
+            this.isCreatePage = false;
+        } else {
+            this.isCreatePage = true;
+        }
+        this.loadObjFields();
     }
-  }
 
-  create(data) {
-    this.reportManagementService.createReportTemplate(data).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(
-            this.translate.instant("inspection-plan-create_success")
-          );
-          this.back();
-        } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
-        }
-      },
-      (error) => {
-        this.toast.error(error.message);
-      }
-    );
-  }
+    loadObjFields() {
+        this.mainService.getListObjFields(this.code, this.subCode, "").subscribe(
+            (rs) => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.objFields = result.data;
 
-  update(id: string, data) {
-    this.reportManagementService.editReportTemplate(id, data).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(
-            this.translate.instant("inspection-plan-update_success")
-          );
-          this.back();
-        } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
+                    if(!this.isCreatePage)
+                    {
+                        let indexStatus = this.objFields.findIndex(x => x.code === 'Status');
+                        let dataStatustmp = this.objFields[indexStatus];
+                        this._statusUrl = dataStatustmp.apiURL;
+                        this.loadStatusData(this._statusUrl);
+
+                    }
+
+                    if (this.isCreatePage) {
+                        this.showingData = null; // new SurveyPlanModel();
+                        this.filterNotInputFields();
+                    } else {
+                        this.loadData(this.dataId);
+                    }
+                } else {
+                    if (!this.authService.checkInvalidResponse(result))
+                        this.toast.error(result.message);
+                }
+            },
+            (error) => {
+                this.toast.error(error.message);
+            }
+        );
+    }
+
+    loadStatusData(apiUrl) {
+        this.fieldsService.getSelectboxForPopupEditor(apiUrl).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                let tmpLst = result.data.filter(function (item) {
+                    return item.code !== "1";
+                });
+                this._statusData = tmpLst;
+            }
+        })
+    }
+
+    loadData(id: string) {
+        this.reportManagementService.getReportTemplateById(id).subscribe(
+            (rs) => {
+                let result = rs as ApiReturnModel;
+
+                if (result.code == 0) {
+                    this.showingData = result.data;
+                    if (this.showingData.excelTemplateURL && this.showingData.excelTemplateURL !== "") {
+                        this.fileInfoExcel.push({
+                            downloadFileURI: this.showingData.excelTemplateURL,
+                            fileName: this.showingData.excelTemplateURL,
+                            name: this.showingData.excelTemplateURL,
+                            type: "",
+                            fileSize: 0,
+                        });
+                    }
+                    if (this.showingData.wordTemplateURL && this.showingData.wordTemplateURL !== "") {
+                        this.fileInfoWord.push({
+                            downloadFileURI: this.showingData.wordTemplateURL,
+                            fileName: this.showingData.wordTemplateURL,
+                            name: this.showingData.wordTemplateURL,
+                            type: "",
+                            fileSize: 0,
+                        });
+                    }
+                    this.selectedStatusData = this.showingData.status.code;
+                    this.filterNotInputFields();
+
+                } else {
+                    if (!this.authService.checkInvalidResponse(result))
+                        this.toast.error(result.message);
+                }
+            },
+            (error) => {
+                this.toast.error(error.message);
+            }
+        );
+    }
+
+    back() {
+        this.basicService.backToPreviousPage(`report-form/management`);
+    }
+
+    openUploadFileExcel() {
+        let modalTitle = "Tải tập tin mẫu Excel";
+        let title = "";
+        let subTitle = "";
+        this._uploadFileExcel.open(modalTitle, title, subTitle);
+    }
+
+    openUploadFileWord() {
+        let modalTitle = "Tải tập tin mẫu Word";
+        let title = "";
+        let subTitle = "";
+        this._uploadFileWord.open(modalTitle, title, subTitle);
+    }
+
+    updateExcelURL($event) {
+        this.fileInfoExcel = [...$event];
+    }
+
+    updateWordURL($event) {
+        this.fileInfoWord = [...$event];
+    }
+
+    //#region Auto Form
+    renderNameByCode(code: string) {
+        let objField = new ObjectFieldModel;
+        for (let field of this.objFields) {
+            if (field.code === code) {
+                objField = field;
+                break;
+            }
         }
-      },
-      (error) => {
-        this.toast.error(error.message);
-      }
-    );
-  }
-  //#endregion
+        if (objField.name) return objField.name;
+        else return code;
+    }
+
+    onFormChange($event) {
+        this._returnData = $event;
+    }
+
+    filterNotInputFields() {
+
+        this._returnData = AutoFormProcess.FormatToShowing(
+            this.showingData,
+            this.isCreatePage,
+            this.objFields,
+            this._notShowingEditorFields,
+            true
+        );
+
+    }
+    //#endregion
+    onChangeDataStatus($event) {
+        this.selectedStatusData = $event;
+    }
+
+
+    //#region submit data
+    submit() {
+
+        let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
+        if (requirementData.isValid) {
+            let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+            data["wordTemplateURL"] = (this.fileInfoWord.length > 0) ? this.fileInfoWord[0].downloadFileURI : "";
+            data["excelTemplateURL"] = (this.fileInfoExcel.length > 0) ? this.fileInfoExcel[0].downloadFileURI : "";
+            data['Status'] =  {
+                code: this.selectedStatusData === "" ? "0" : this.selectedStatusData
+            }
+            if (this.isCreatePage) this.create(data);
+            else this.update(this.dataId, data);
+        } else {
+            let fields = requirementData.invalidFields.join(", ");
+            this.toast.error(
+                this.translate
+                    .instant("popup-editor-error_required")
+                    .replace("{fields}", fields)
+            );
+        }
+    }
+
+    create(data) {
+        this.reportManagementService.createReportTemplate(data).subscribe(
+            (rs) => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.toast.success(
+                        this.translate.instant("inspection-plan-create_success")
+                    );
+                    this.back();
+                } else {
+                    if (!this.authService.checkInvalidResponse(result))
+                        this.toast.error(result.message);
+                }
+            },
+            (error) => {
+                this.toast.error(error.message);
+            }
+        );
+    }
+
+    update(id: string, data) {
+        this.reportManagementService.editReportTemplate(id, data).subscribe(
+            (rs) => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.toast.success(
+                        this.translate.instant("inspection-plan-update_success")
+                    );
+                    this.back();
+                } else {
+                    if (!this.authService.checkInvalidResponse(result))
+                        this.toast.error(result.message);
+                }
+            },
+            (error) => {
+                this.toast.error(error.message);
+            }
+        );
+    }
+    //#endregion
 }

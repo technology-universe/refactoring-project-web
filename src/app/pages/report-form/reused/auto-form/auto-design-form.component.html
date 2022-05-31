@@ -1,6 +1,5 @@
-<div class="row" name="formDesignContainer" (dragover)="handleFormDragOver($event)">
-  <div *ngIf="isEmpty(data)">Kéo thả vào đây</div>
-  <ng-container *ngFor="let item of data | keyvalue: orderBySeqNumber">
+<div class="row {{ isDesign ? 'design' : '' }}" name="formDesignContainer" (dragover)="handleFormDragOver($event)">
+  <ng-container *ngFor="let item of data | keyvalue: orderBySeqNumber;">
     <ng-container
       *ngIf="
         !item?.value?.parentMeasureCmbUI?.isMeasureUnit &&
@@ -15,14 +14,14 @@
           )
         "
         class="draggable col-{{ item.value.fieldSize }}"
-        draggable="true"
+        [draggable]="isDesign"
         (dragstart)="handleControlDragStart($event, item)"
         (dragend)="handleControlDragEnd($event, item)"
       >
         <div
           class="row popup-row align-items-center"
         >
-          <div class="col-5 p-1">
+          <div class="col-5 p-1" draggable="false">
             <span class="popup-content-title font-weight-bold">{{
               item.value.name
             }}</span
@@ -40,16 +39,8 @@
             ></span>
           </div>
           <div
-            class="col-7 p-1 {{
-              getUnitField(item.key) ? 'div-unit-field' : ''
-            }}"
+            class="col-7 p-1" draggable="false"
           >
-            <!-- <input *ngIf="item.value.componentUI =='InputText' && item.value.type =='string'" 
-                            [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
-                            class="form-control mb-2" type="text">      
-                    <input *ngIf="item.value.componentUI =='InputText' && (item.value.type =='double' || item.value.type =='int' || item.value.type =='float')" 
-                            [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
-                            type="number" class="form-control mb-2"> -->
             <textarea
               *ngIf="item.value.componentUI == 'TextArea'"
               [autofocus]="checkFirstInputKey(item.key)"
@@ -91,25 +82,49 @@
               *ngIf="item.value.componentUI == 'Combobox(SingleChoice)'"
               class="mb-2"
             >
-              <auto-form-single-choice
-                [apiUrl]="item.value.apiUrl"
-                [formData]="data"
-                [parentCmbUI]="item.value.parentCmbUI"
-                [currentValue]="item.value.value"
-                (onSelect)="item.value.value = $event; onChangeSelectbox()"
-              ></auto-form-single-choice>
+              <ng-container *ngIf="!item.value.dataSourceCustom?.length">
+                <auto-form-single-choice
+                  [apiUrl]="item.value.dataSourceApiL1 || item.value.apiUrl"
+                  [formData]="data"
+                  [parentCmbUI]="item.value.parentCmbUI"
+                  [currentValue]="item.value.value"
+                  (onSelect)="item.value.value = $event; onChangeSelectbox()"
+                ></auto-form-single-choice>
+              </ng-container>
+              
+              <ng-container *ngIf="item.value.dataSourceCustom?.length">
+                <dynamic-form-single-choice
+                  [dataSource]="item.value.dataSourceCustom"
+                  [formData]="data"
+                  [parentCmbUI]="item.value.parentCmbUI"
+                  [currentValue]="item.value.value"
+                  (onSelect)="item.value.value = $event; onChangeSelectbox()"
+                ></dynamic-form-single-choice>
+              </ng-container>
             </div>
             <div
               *ngIf="item.value.componentUI == 'Combobox(MultiChoice)'"
               class="mb-2"
             >
-              <auto-form-multi-choice
-                [searchId]="'searchForSelectMultiChoice'"
-                [apiUrl]="item.value.apiUrl"
-                [currentValue]="item.value.value"
-                (onSelect)="item.value.value = $event; onChangeInput()"
-              >
-              </auto-form-multi-choice>
+              <ng-container *ngIf="!item.value.dataSourceCustom?.length">
+                <auto-form-multi-choice
+                  [searchId]="'searchForSelectMultiChoice'"
+                  [apiUrl]="item.value.dataSourceApiL1 || item.value.apiUrl"
+                  [currentValue]="item.value.value"
+                  (onSelect)="item.value.value = $event; onChangeInput()"
+                >
+                </auto-form-multi-choice>
+              </ng-container>
+              
+              <ng-container *ngIf="item.value.dataSourceCustom?.length">
+                <dynamic-form-multi-choice
+                  [dataSource]="item.value.dataSourceCustom"
+                  [searchId]="'searchForSelectMultiChoice'"
+                  [apiUrl]="item.value.dataSourceApiL1 || item.value.apiUrl"
+                  [currentValue]="item.value.value"
+                  (onSelect)="item.value.value = $event; onChangeSelectbox()"
+                ></dynamic-form-multi-choice>
+              </ng-container>
             </div>
             <div
               *ngIf="item.value.componentUI == 'GeoPoint'"
@@ -142,60 +157,6 @@
                 disabled="disabled"
               />
             </div>
-
-            <div *ngIf="unitField" class="row unit-field">
-              <div class="col-5 p-1">
-                <span class="popup-content-title font-weight-bold">{{
-                  unitField.value.name
-                }}</span
-                ><span
-                  *ngIf="
-                    unitField.value.required == 1 ||
-                    unitField.value.required == 3
-                  "
-                  class="text-danger"
-                >
-                  *</span
-                >:
-              </div>
-              <div class="col-7 p-1">
-                <div
-                  *ngIf="
-                    unitField.value.componentUI == 'Combobox(SingleChoice)'
-                  "
-                  class="mb-2"
-                >
-                  <auto-form-single-choice
-                    [apiUrl]="unitField.value.apiUrl"
-                    [formData]="data"
-                    [parentCmbUI]="unitField.value.parentCmbUI"
-                    [currentValue]="unitField.value.value"
-                    (onSelect)="
-                      onSelectUnitField($event, getUnitField(item.key));
-                      onChangeSelectbox()
-                    "
-                  ></auto-form-single-choice>
-                </div>
-                <div
-                  *ngIf="
-                    unitField.value.componentUI == 'Combobox(MultiChoice)'
-                  "
-                  class="mb-2"
-                >
-                  <auto-form-multi-choice
-                    [searchId]="'searchForSelectMultiChoice'"
-                    [apiUrl]="unitField.value.apiUrl"
-                    [currentValue]="unitField.value.value"
-                    (onSelect)="
-                      onSelectUnitField($event, getUnitField(item.key));
-                      onChangeInput()
-                    "
-                  >
-                  </auto-form-multi-choice>
-                </div>
-              </div>
-            </div>
-
             <div
               *ngIf="
                 validate(
@@ -240,14 +201,14 @@
           </button>
           <button
             class="btn btn-action"
-            title="{{ 'global_delete' | translate }}"
+            title="{{ 'global_decrease' | translate }}"
             (click)="handleDecreaseClick($event, item)"
           >
             <span class="mdi mdi-chevron-left text-info"></span>
           </button>
           <button
             class="btn btn-action"
-            title="{{ 'global_delete' | translate }}"
+            title="{{ 'global_increase' | translate }}"
             (click)="handleIncreaseClick($event, item)"
           >
             <span class="mdi mdi-chevron-right text-info"></span>

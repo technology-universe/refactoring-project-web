@@ -17,7 +17,7 @@ export class AutoControlComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.data = this.reportFormService.getEFormDataType();
+    this.data = this.reportFormService.getReportFormDataType();
   }
 
   handleControlDragStart(event, data) {

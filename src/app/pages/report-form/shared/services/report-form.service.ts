@@ -40,6 +40,11 @@ export class ReportFormService {
     return this.http.post(url, data);
   }
 
+  createReportFormData(data) {
+    const url = this.mainApiUrl.concat(BusiProcConstant.CREATE_REPORT_FORM_DATA);
+    return this.http.post(url, data);
+  }
+
   getReportForm(reportTemplateCode: string) {
     const url = this.mainApiUrl.concat(BusiProcConstant.GET_REPORT_FORM).replace("{reportTemplateCode}", reportTemplateCode);
     return this.http.get(url);
@@ -103,7 +108,7 @@ export class ReportFormService {
     return this.http.delete(url);
   }
 
-  getEFormDataType() {
+  getReportFormDataType() {
     let data = [
       {
         name: 'global_datatype_string',
@@ -112,8 +117,6 @@ export class ReportFormService {
         validateRegex: RegexType.TEXT,
         draggable: true,
         classIcon: 'mdi mdi-pencil',
-        dataTypeCode: 'STRING',
-        componentUiCode: 'InputText',
       }, {
         name: 'global_datatype_textarea',
         code: 'string',
@@ -121,8 +124,6 @@ export class ReportFormService {
         validateRegex: RegexType.TEXT,
         draggable: true,
         classIcon: 'mdi mdi-format-align-left',
-        dataTypeCode: 'STRING',
-        componentUiCode: 'TextArea',
       }, {
         name: 'global_datatype_int',
         code: 'int',
@@ -130,62 +131,48 @@ export class ReportFormService {
         validateRegex: RegexType.NUM_INT,
         draggable: true,
         classIcon: 'mdi mdi-numeric',
-        dataTypeCode: 'INT',
-        componentUiCode: 'InputText',
       }, {
         name: 'global_datatype_decimal',
-        code: 'double',
+        code: 'decimal',
         componentUi: 'InputText',
         validateRegex: RegexType.NUM_DEC,
         draggable: true,
         classIcon: 'mdi mdi-numeric-9-plus-box-multiple-outline',
-        dataTypeCode: 'DOUBLE',
-        componentUiCode: 'InputText',
       }, {
         name: 'global_datatype_code',
-        code: 'string',
+        code: 'code',
         componentUi: 'InputText',
         validateRegex: RegexType.CODE,
         draggable: true,
         classIcon: 'mdi mdi-code-array',
-        dataTypeCode: 'STRING',
-        componentUiCode: 'InputText',
       }, {
         name: 'global_datatype_mail',
-        code: 'string',
+        code: 'mail',
         componentUi: 'InputText',
         validateRegex: RegexType.MAIL,
         draggable: true,
         classIcon: 'mdi mdi-at',
-        dataTypeCode: 'STRING',
-        componentUiCode: 'InputText',
       }, {
         name: 'global_datatype_phone',
-        code: 'double',
+        code: 'phone',
         componentUi: 'InputText',
         validateRegex: RegexType.PHONE,
         draggable: true,
         classIcon: 'mdi mdi-phone',
-        dataTypeCode: 'DOUBLE',
-        componentUiCode: 'InputText',
       }, {
         name: 'global_datatype_date',
-        code: 'Date',
+        code: 'date',
         componentUi: 'Calendar(Date)',
         validateRegex: RegexType.DATE,
         draggable: true,
         classIcon: 'mdi mdi-calendar-multiple',
-        dataTypeCode: 'DATE',
-        componentUiCode: 'Calendar(Date)',
       }, {
         name: 'global_datatype_time',
-        code: 'DateTime',
+        code: 'time',
         componentUi: 'Calendar(Time)',
         validateRegex: RegexType.NONE,
         draggable: true,
         classIcon: 'mdi mdi-calendar-clock',
-        dataTypeCode: 'DATETIME',
-        componentUiCode: 'Calendar(Time)',
       }, {
         name: 'global_datatype_single-combobox',
         code: 'single-combobox',
@@ -193,8 +180,6 @@ export class ReportFormService {
         validateRegex: RegexType.NONE,
         draggable: true,
         classIcon: 'mdi mdi-equal',
-        dataTypeCode: 'STRING',
-        componentUiCode: 'Combobox(SingleChoice)',
       }, {
         name: 'global_datatype_multi-combobox',
         code: 'multi-combobox',
@@ -202,8 +187,6 @@ export class ReportFormService {
         validateRegex: RegexType.NONE,
         draggable: true,
         classIcon: 'mdi mdi-format-list-bulleted',
-        dataTypeCode: 'STRING',
-        componentUiCode: 'Combobox(MultiChoice)',
       }
     ] as ReportFormDataTypeModel[];
 

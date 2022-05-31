@@ -269,13 +269,13 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
                     if (this._isCreatePopup) value = null
                     else value = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)].code : null;
 
-                    if (this._layerData.code == "ITPElectricityEnergyDetail" && this._layerData.subCode == "110KV") {
-                        value = "110KV";
-                    } else if (this._layerData.code == "ITPElectricityEnergyDetail" && this._layerData.subCode == "220KV") {
-                        value = "220KV";
-                    } else if (this._layerData.code == "ITPElectricityEnergyDetail" && this._layerData.subCode == "550KV") {
-                        value = "550KV";
-                    } 
+                    // if (this._layerData.code == "ITPElectricityEnergyDetail" && this._layerData.subCode == "110KV") {
+                    //     value = "110KV";
+                    // } else if (this._layerData.code == "ITPElectricityEnergyDetail" && this._layerData.subCode == "220KV") {
+                    //     value = "220KV";
+                    // } else if (this._layerData.code == "ITPElectricityEnergyDetail" && this._layerData.subCode == "550KV") {
+                    //     value = "550KV";
+                    // } 
                     this.subCode = this._layerData.subCode;
                     
                     this._returnData[field.code] = {

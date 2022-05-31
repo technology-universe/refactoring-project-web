@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { AutoDesignFormComponent } from './auto-design-form.component';
 
-describe('AutoFormComponent', () => {
+describe('AutoDesignFormComponent', () => {
   let component: AutoDesignFormComponent;
   let fixture: ComponentFixture<AutoDesignFormComponent>;
 

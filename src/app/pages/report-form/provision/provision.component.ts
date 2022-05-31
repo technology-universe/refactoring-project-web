@@ -63,7 +63,7 @@ export class ProvisionComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+        this.loadData(this.page,this.pageSize, this.sort, this.sortBy, this.searchKey);
     }
 
     changeUrl() {
@@ -89,16 +89,20 @@ export class ProvisionComponent implements OnInit {
         this.basicService.replaceUrlParams(currentUrl, data);
     }
 
-    loadData(page: number, sort: string, sortBy: string, searchKey: string) {
+    loadData(page: number,pageSize: number,sort: string, sortBy: string, searchKey: string) {
         this.isShowLoading = true;
-        this.reportManagementService.getESRReportAssignment().subscribe(
+        this.reportManagementService.getESRReportAssignment(page,pageSize,sort,sortBy,searchKey).subscribe(
             (rs) => {
                 this.isShowLoading = false;
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    let data = result.data;
+                    let data = result.data.content ;
                     this.changeUrl();
-                    if (data.length > 0) this.listProcesses = data;
+                    if (data.length > 0) {
+                        console.log(data);
+                        this.listProcesses = data;
+                    }
+                    console.log(this.listProcesses);
                     this.totalProcesses = data.length;
                 } else {
                     if (!this.authService.checkInvalidResponse(result))
@@ -114,19 +118,21 @@ export class ProvisionComponent implements OnInit {
 
     changePage($event) {
         this.page = $event as number;
-        this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+        this.loadData(this.page, this.pageSize,this.sort, this.sortBy, this.searchKey);
     }
 
     search($event) {
         this.page = 1;
         this.searchKey = $event.search_string;
-        this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+        this.loadData(this.page,this.pageSize, this.sort, this.sortBy, this.searchKey);
     }
 
     provide($event) {
         let id = $event.id;
+        let businessCode = $event?.businessCode;
+        let reportFormTemplateCode = $event?.reportTemplate?.code;
         this.routerService.navigate(["report-form/provision/provide", id], {
-            queryParams: {},
+            queryParams: { reportFormTemplateCode: reportFormTemplateCode, businessCode : businessCode },
         });
     }
 }

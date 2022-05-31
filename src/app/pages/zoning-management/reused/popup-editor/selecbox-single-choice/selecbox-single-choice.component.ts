@@ -40,14 +40,14 @@ export class SelecboxSingleChoiceComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.dropdownData = result.data;
-        if (this.subCode == "110KV" || this.subCode == "220KV" || this.subCode == "500KV") {
-            result.data.forEach(element => {
-                if (element.code == this.subCode) {
-                    this.dropdownData = [];
-                    this.dropdownData.push(element);
-                }
-            });
-        }
+        // if (this.subCode == "110KV" || this.subCode == "220KV" || this.subCode == "500KV") {
+        //     result.data.forEach(element => {
+        //         if (element.code == this.subCode) {
+        //             this.dropdownData = [];
+        //             this.dropdownData.push(element);
+        //         }
+        //     });
+        // }
       }
     })
   }

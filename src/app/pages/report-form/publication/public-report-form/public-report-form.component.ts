@@ -18,6 +18,7 @@ import { ReportManagementService } from "../../shared/services/report-management
 import { ReportPublicationService } from "../../shared/services/report-publication.service";
 import * as XLSX from "xlsx";
 import { ExportResultModalComponent } from "../../reused/export-result-modal/export-result-modal.component";
+import { AutoFormRegex } from "@app/core/lib/auto-form-regex";
 
 @Component({
   selector: "app-public-report-form",
@@ -50,6 +51,8 @@ export class PublicReportFormComponent implements OnInit {
   selectedEnterprise: any[] = [];
   listEnterprises: any;
 
+  publicEnterpriseData: any[] = [];
+
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   objFields: ObjectFieldModel[] = [];
   _returnData: object = {};
@@ -67,10 +70,15 @@ export class PublicReportFormComponent implements OnInit {
   dataId: string = "";
   showingData: any;
 
+  emailTagList: any = {};
+
   fileCode: string = "ESRReportAssignment";
   code: string = "ESRReportTemplate";
   subCode: string = "";
   isCreatePage: boolean;
+
+  isDisabledEnterprise: boolean = false;
+  isDisabledPublic: boolean = true;
 
   constructor(
     private basicService: BasicService,
@@ -130,7 +138,33 @@ export class PublicReportFormComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.showingData = result.data;
+          if (this.showingData.status.code !== '0') {
+            this.loadDataPublicEnterprise(this.showingData.code);
+            this.isDisabledEnterprise = true;
+          }
           this.filterNotInputFields();
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
+
+  loadDataPublicEnterprise(reportTemplateCode: string) {
+    this.reportPublicationService.getReportAssignment(reportTemplateCode).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.publicEnterpriseData = result.data;
+          if (this.publicEnterpriseData.length > 0) {
+            // set value selectbox 01
+            let objClassItem = this.objClassList.filter(el => el.code === this.publicEnterpriseData[0].objClassITD.code)[0];
+            this._selectboxField.selectedRow(objClassItem);
+          }
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -150,6 +184,8 @@ export class PublicReportFormComponent implements OnInit {
     }
     if (mode == this.enterpriseButton.importExcel) {
       this.isDisabledSubmitImport = true;
+      this._selectboxEnterprise.refresh();
+      this.selectedEnterprise = [];
     }
   }
   //#endregion
@@ -203,9 +239,9 @@ export class PublicReportFormComponent implements OnInit {
     };
   }
 
-  reviewImportExcel() {
-    console.log("reviewImportExcel");
-  }
+  // reviewImportExcel() {
+  //   console.log("reviewImportExcel");
+  // }
 
   submitImportExcel() {
     this.isAddingDataByExcel = true;
@@ -217,6 +253,7 @@ export class PublicReportFormComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (!this.authService.checkInvalidResponse(result)) {
             this._resultModal.open(this.excelFileData, result.data);
+            this.isDisabledPublic = false;
           }
         },
         (error) => {
@@ -268,20 +305,63 @@ export class PublicReportFormComponent implements OnInit {
   }
   //#endregion
 
+  getReportAssignments() {
+    let eSRReportAssignments = [];
+    for (let item of this.selectedEnterprise) {
+      let businessKey = this.getBusinessCode(item);
+      let emailList = [];
+      for (let itemTag of this.emailTagList[businessKey]) {
+        let email = itemTag.displayValue;
+        emailList.push(email)
+      }
+      let itemReportAssignment = {
+        "businessCode": (item.businessCode && item.businessCode !== "") ? item.businessCode : item.code,
+        "emails": emailList.join(";")
+      }
+      eSRReportAssignments.push(itemReportAssignment);
+    }
+    return eSRReportAssignments;
+  }
+
   submitPublicEnterprise() {
-    let data = null;
+    let data = {
+      "reportTemplate": {
+        "code": this.showingData.code,
+        "name": this.showingData.name,
+        "description": this.showingData.description,
+        "wordTemplateURL": this.showingData.wordTemplateURL,
+        "excelTemplateURL": this.showingData.excelTemplateURL,
+        "dueDate": this.showingData.dueDate,
+        "status": {
+          "code": "1",
+          "name": "Công khai",
+          "objClass": "ESRReportTemplateStatus"
+        }
+      },
+      "objClassITD": {
+        "code": this.selectedDataLayer.code,
+        "name": this.selectedDataLayer.name,
+        "nameEn": this.selectedDataLayer.nameEn
+      },
+      "eSRReportAssignments": this.getReportAssignments()
+    };
+
+    this.createEnterprisePublic(data);
+  }
+
+  createEnterprisePublic(data) {
     this.reportPublicationService
       .createMultiEnterprisePublic(data)
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
-            // this.showingData = result.data;
+            this.isDisabledEnterprise = true;
+            this.isDisabledPublic = false;
             this.filterNotInputFields();
             this.toast.success(
               this.translate.instant("create-success")
             );
-            this.back();
           } else {
             if (!this.authService.checkInvalidResponse(result))
               this.toast.error(result.message);
@@ -293,8 +373,10 @@ export class PublicReportFormComponent implements OnInit {
       );
   }
 
-  submit() {
+  submit(status) {
     let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+    if (status === 'public') data["status"] = { code: "1" };
+
     this.reportManagementService
       .editReportTemplate(this.dataId, data)
       .subscribe(
@@ -342,6 +424,25 @@ export class PublicReportFormComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listEnterprises = result.data;
+          // set value selectbox 02
+          let enterpriseList = [];
+          this.publicEnterpriseData.forEach(item => {
+            let enterpriseItem = this.listEnterprises.filter(el => el.businessCode === item.businessCode)[0];
+            if (enterpriseItem) {
+              enterpriseItem["emailTags"] = item.emails.split(";");
+              enterpriseList.push(enterpriseItem);  
+            }
+          });
+          this.selectedEnterprise = enterpriseList;
+          // this._selectboxEnterprise.selectedMulti(enterpriseList);
+
+          if (this.publicEnterpriseData.length > 0) {
+            this._selectboxEnterprise.disabled = true;
+            this._selectboxField.disabled = true;
+          } else {
+            this._selectboxEnterprise.disabled = false;
+            this._selectboxField.disabled = false;
+          }
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -355,16 +456,59 @@ export class PublicReportFormComponent implements OnInit {
 
   onSelectDataLayer($event) {
     this.selectedDataLayer = $event.data;
-    console.log("onSelectDataLayer", $event);
+    this._selectboxEnterprise.refresh();
     this.getListEnterprises(
       this.selectedDataLayer.code,
       this.selectedDataLayer.subCode
     );
   }
 
+  getBusinessCode(item) {
+    return item.code + "_" + item.objClass.code;
+  }
+
   onSelectEnterprise($event) {
-    this.selectedEnterprise = $event.data;
-    console.log("onSelectEnterprise", $event);
+    this.selectedEnterprise = $event;
+
+    // init Taglist container
+    for (let item of this.selectedEnterprise) {
+      this.emailTagList[this.getBusinessCode(item)] = [];
+    }
+
+    // set value email when click edit
+    // if (this.publicEnterpriseData.length > 0) {
+    //   for (let item of this.publicEnterpriseData) {
+    //     let emailArray = item.emails.split(";");
+    //     this.emailTagList[item.businessCode + "_" + item.objClassITD.code] = emailArray.pop();
+    //   }
+    //   this.emailTagReadonly = true;
+    // } else {
+    //   this.emailTagReadonly = false;
+    // }
+  }
+
+  onTagsChanged($event) {
+    let enterValue = $event.tag.displayValue;
+
+    // validate email
+    let msgError = AutoFormRegex.MailValidate(enterValue);
+    if (msgError) {
+      for (let item of this.selectedEnterprise) {
+        let tagList = this.emailTagList[this.getBusinessCode(item)];
+        this.emailTagList[this.getBusinessCode(item)] = tagList.filter((item) => item.displayValue !== enterValue);
+      }
+      this.toast.error(enterValue + msgError);
+    }
+
+    // validate duplicate
+    // let itemExsist = [];
+    // for (let item of this.selectedEnterprise) {
+    //   let tagList = this.emailTagList[this.getBusinessCode(item)];
+    //   itemExsist = tagList.filter((item) => item.displayValue === enterValue);
+    // }
+    // if (itemExsist.length > 1) {
+    //   this.toast.error(enterValue + " đã tồn tại.");
+    // }
   }
   //#endregion
 
