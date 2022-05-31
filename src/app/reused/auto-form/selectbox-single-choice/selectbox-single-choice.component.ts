@@ -45,6 +45,7 @@ export class SelectboxSingleChoiceComponent implements OnInit {
 
   ngOnChanges(): void {
     if (this.url !== this.apiUrl) {
+      this.dropdownData = [];
       this.url = this.apiUrl;
       this.loadData();
     }

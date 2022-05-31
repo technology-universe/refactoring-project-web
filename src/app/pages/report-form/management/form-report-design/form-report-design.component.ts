@@ -93,10 +93,6 @@ export class FormReportDesignComponent implements OnInit {
       this.isCreatePage = true;
       this.extendedCode = window.location.pathname.replace("/data-management/extended/", "").replace("/create", "");
     }
-    this.loadObjFieldsData();
-  }
-
-  loadObjFieldsData() {
   }
 
   loadData() {
@@ -129,12 +125,14 @@ export class FormReportDesignComponent implements OnInit {
               this._returnData[element.code].seqNum = this.convertToNumber(element.seqNum);
               this._returnData[element.code].note = extra.note;
               this._returnData[element.code].fieldSize = extra.fieldSize;
+              this._returnData[element.code].dataSourceType = extra.dataSourceType;
               this._returnData[element.code].dataSourceApi = extra.dataSourceApi;
               this._returnData[element.code].dataSourceCode = extra.dataSourceCode;
               this._returnData[element.code].dataSourceCodeL1 = extra.dataSourceCodeL1;
               this._returnData[element.code].dataSourceApiL1 = extra.dataSourceApiL1;
               this._returnData[element.code].dataSourceCustom = extra.dataSourceCustom;
               this._returnData[element.code].apiUrl = extra.dataSourceApi;
+              this._returnData[element.code].apiURL = extra.dataSourceApi;
             });
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -289,30 +287,6 @@ export class FormReportDesignComponent implements OnInit {
     }
 
     this.update(data);
-
-    // let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
-    // if (requirementData.isValid) {
-    //   let data = this.getFormData();      
-    //   if (this.isCreatePage) this.create(data);
-    //   else this.update(this.dataId, data);
-    // } else {
-    //   let fields = requirementData.invalidFields.join(", ");
-    //   this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
-    // }
-  }
-
-  create(data) {
-    // this.extendedDataService.createData(this.extendedCode, data).subscribe(rs => {
-    //   let result = rs as ApiReturnModel;
-    //   if (result.code == 0) {
-    //     this.toast.success(this.translate.instant("global_create_success"));
-    //     this.back();
-    //   } else {
-    //     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-    //   }
-    // }, error => {
-    //   this.toast.error(error.message);
-    // })
   }
 
   update(data) {
@@ -335,17 +309,7 @@ export class FormReportDesignComponent implements OnInit {
   }
 
   handleControlDragEnd(event) {
-    // const container = document.querySelector('.container:not(.controls)');
-    // if (!container?.children?.length) return;
-
-    // const autoFormComponent = container.children.item(0);
-    // const formDesignContainer = autoFormComponent.children.namedItem('formDesignContainer');
-
-    // this.elementIndex = Array.prototype.findIndex.call(formDesignContainer.children, component => component === this.draggingElementControl);
-
-    // formDesignContainer.removeChild(this.draggingElementControl);
-
-    // this.draggingElementControl = undefined;
+    this.draggingElementControl?.remove();
   }
 
   handleContainerDragOver(event) {
@@ -366,34 +330,7 @@ export class FormReportDesignComponent implements OnInit {
     }
   }
 
-  handleContainerDragEnd(event) {
-  }
-
   onMoveField(event) {
-    // event.preventDefault();
-    // // const container = document.querySelector('.container:not(.controls)');
-    // const container = event.currentTarget;
-    // const children = container.children;
-    // if (!children?.length) return;
-
-    // // const autoFormComponent = container.children.item(0);
-    // // const formDesignContainer = autoFormComponent.children.namedItem('formDesignContainer');
-    // const afterElement = this.getDragAfterElement(container, event.clientY);
-    // const draggable = container.querySelector('.dragging');
-    // if (!draggable) return;
-
-    // const draggableIndex = [...children].findIndex(child => child === draggable);
-    // const afterElementIndex = [...children].findIndex(child => child === afterElement);
-
-    // if (!afterElement) {
-    //   // container.appendChild(draggable);
-    // } else {
-    //   console.log(draggableIndex, afterElementIndex);
-
-    //   container.insertBefore(draggable, afterElement);
-    // }
-
-
     event.preventDefault();
 
     const container = document.querySelector('.container:not(.controls)');
@@ -491,7 +428,7 @@ export class FormReportDesignComponent implements OnInit {
       const data = (editField as ReportFormFieldsModel).inputField;
       this.selectedDataType = { name: editField.name, code: editField.dataType };
       if (data) {
-        this._actionModal.open(data, null, "update", null, event, this.convertToNumber(editField.seqNum));
+        this._actionModal.open(data, null, null, "update", event, this.convertToNumber(editField.seqNum));
       } else {
         const extra = JSON.parse(editField.extra);
         const renderData = {
@@ -506,7 +443,7 @@ export class FormReportDesignComponent implements OnInit {
           inputComponentUI: editField.componentUI,
           inputNameOnFile: editField.name,
           inputDataSourceType: extra.dataSourceType,
-          inputDataSourceApi: editField.apiURL,
+          inputDataSourceApi: extra.dataSourceApi,
           inputDataSourceCode: extra.dataSourceCode,
           inputDataSourceApiL1: extra.dataSourceApiL1,
           inputDataSourceCodeL1: extra.dataSourceCodeL1,
@@ -518,7 +455,7 @@ export class FormReportDesignComponent implements OnInit {
         if (editField.componentUI === 'Combobox(MultiChoice)') {
           renderData.inputDataType = 'multi-combobox';
         }
-        this._actionModal.open(renderData, null, "update", null, event, this.convertToNumber(editField.seqNum));
+        this._actionModal.open(renderData, null, null, "update", event, this.convertToNumber(editField.seqNum));
       }
     }
   }
@@ -526,8 +463,8 @@ export class FormReportDesignComponent implements OnInit {
   onActionSuccess(event) {
     const data = event.data;
     const actionType = event.actionType;
-    const isExist = this.currentObjFields.some(element => element.name === data.inputNameOnFile);
-    if (isExist && actionType === "create") {
+    const isExist = this.currentObjFields.some(element => element.name === data.inputNameOnFile && element.code !== data.idField);
+    if (isExist) {
       this.toast.error("Tên trường dữ liệu đã tồn tại");
       return;
     }
