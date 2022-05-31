@@ -27,7 +27,9 @@ import { SelectboxMultiChoiceTableComponent } from './selectbox-multi-choice-tab
 import { FileUploadModalComponent } from './file-upload-modal/file-upload-modal.component';
 import { DynamicSelectboxSingleChoiceComponent } from './dynamic-form/selectbox-single-choice/selectbox-single-choice.component';
 import { DynamicSelectboxMultiChoiceComponent } from './dynamic-form/selectbox-multi-choice/selectbox-multi-choice.component';
-
+import { TagsInputVComponent } from './tags-input-v/tags-input-v.component';
+import { FormsModule } from '@angular/forms';
+import { TypeaheadModule } from 'ngx-bootstrap/typeahead'
 
 @NgModule({
   declarations: [
@@ -52,12 +54,15 @@ import { DynamicSelectboxMultiChoiceComponent } from './dynamic-form/selectbox-m
     SelectboxMultiChoiceTableComponent,
     FileUploadModalComponent,
     DynamicSelectboxSingleChoiceComponent,
-    DynamicSelectboxMultiChoiceComponent
+    DynamicSelectboxMultiChoiceComponent,
+    TagsInputVComponent
   ],
   imports: [
     CommonModule,
     SharedModule,
-    NgxDocViewerModule
+    NgxDocViewerModule,
+    FormsModule,
+    TypeaheadModule.forRoot()
   ],
   exports: [
     ConfirmModalComponent,
@@ -81,7 +86,8 @@ import { DynamicSelectboxMultiChoiceComponent } from './dynamic-form/selectbox-m
     SelectboxMultiChoiceTableComponent,
     FileUploadModalComponent,
     DynamicSelectboxSingleChoiceComponent,
-    DynamicSelectboxMultiChoiceComponent
+    DynamicSelectboxMultiChoiceComponent,
+    TagsInputVComponent
   ]
 })
 export class ReusedModule { }
