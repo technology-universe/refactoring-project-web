@@ -91,7 +91,11 @@
         </div>
     </perfect-scrollbar>
     <div class="card-footer text-right" style="height: 4rem;">
-        <button class="btn btn-success p-2" (click)="onSubmit($event)">
+        <button class="btn btn-danger p-2" (click)="onCancel()">
+            <span class="mdi mdi-close-circle-outline"></span>
+            {{'business-report-cancel' | translate}}
+          </button>
+        <button class="btn btn-success p-2" (click)="onSubmit()">
           <span class="mdi mdi-content-save"></span>
           {{'global_submit' | translate}}
         </button>
