@@ -30,10 +30,10 @@ export class CreateInputComponent implements OnInit, OnChanges {
   idField: string;
   tagList = [];
   dataSourceApis = [
-    { id: "0", name: "global_resource_type_general", apiUrl: "{SystemApiURL}/objClass?funcModuleCodes=FMCCA&sortBy=name"},
-    { id: "1", name: "global_resource_type_sct", apiUrl: "{SystemApiURL}/objClass?funcModuleCodes=FMITCA&sortBy=name"},
-    { id: "2", name: "global_resource_type_objClass", apiUrl: "{SystemApiURL}/objClass?funcModuleCodes=FMITDE,FMITDA,FMITDL,FMINSP&sortOrder=asc&sortBy=funcModuleCode"},
-    { id: "3", name: "global_resource_type_custom", apiUrl: ""},
+    { id: "0", name: "global_resource_type_general", apiUrl: "{SystemApiURL}/objClass?funcModuleCodes=FMCCA&sortBy=name" },
+    { id: "1", name: "global_resource_type_sct", apiUrl: "{SystemApiURL}/objClass?funcModuleCodes=FMITCA&sortBy=name" },
+    { id: "2", name: "global_resource_type_objClass", apiUrl: "{SystemApiURL}/objClass?funcModuleCodes=FMITDE,FMITDA,FMITDL,FMINSP&sortOrder=asc&sortBy=funcModuleCode" },
+    { id: "3", name: "global_resource_type_custom", apiUrl: "" },
   ];
 
   code: string = "PBProcStepEFormDetail";
@@ -135,8 +135,8 @@ export class CreateInputComponent implements OnInit, OnChanges {
       idField: this.idField,
       appliedFields: ["inputDataType", "inputMinSize", "inputMaxSize", "inputMinValue", "inputMaxValue", "inputValidateRegex", "inputRequired", "inputNote", "inputComponentUI", "inputComponentUI", "inputNameOnFile"],
       inputDataType: dataType.code,
-      inputMinSize: (form.dataType === "string" || form.dataType === "code" || form.dataType === "mail"|| form.dataType === "phone" ) ? parseFloat(form.minSize) : null,
-      inputMaxSize: (form.dataType === "string" || form.dataType === "code" || form.dataType === "mail"|| form.dataType === "phone" ) ? parseFloat(form.maxSize) : null,
+      inputMinSize: (form.dataType === "string" || form.dataType === "code" || form.dataType === "mail" || form.dataType === "phone") ? parseFloat(form.minSize) : null,
+      inputMaxSize: (form.dataType === "string" || form.dataType === "code" || form.dataType === "mail" || form.dataType === "phone") ? parseFloat(form.maxSize) : null,
       inputMinValue: (form.dataType === "int" || form.dataType === "decimal") ? parseFloat(form.minValue) : null,
       inputMaxValue: (form.dataType === "int" || form.dataType === "decimal") ? parseFloat(form.maxValue) : null,
       inputValidateRegex: dataType.validateRegex,
@@ -155,8 +155,8 @@ export class CreateInputComponent implements OnInit, OnChanges {
         id: this.idForm
       }
     }
-    
-    this.onActionSuccess.emit({data, actionType: this.actionType});
+
+    this.onActionSuccess.emit({ data, actionType: this.actionType });
     this.close();
     // if (this.isCreateModal) this.create(data);
     // else this.update(this.eFormInputData.id, data);
@@ -179,7 +179,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
     this.eFormData = eFormData;
     this.idField = idField;
     this.seqNum = seqNum;
-    this.checkActionType();    
+    this.checkActionType();
   }
 
   private getDismissReason(reason: any): string {
@@ -315,10 +315,20 @@ export class CreateInputComponent implements OnInit, OnChanges {
   }
   //#endregion
 
+  onChangeSelectboxResourceType($event, dataTypeCode) {
+    if (dataTypeCode == '2') {
+      this.actionFormGroup.get('dataSourceApi').setValue('');
+    }
+    this.actionFormGroup.get('dataSourceCode').setValue('');
+    this.actionFormGroup.get('dataSourceApiL1').setValue('');
+    this.actionFormGroup.get('dataSourceCodeL1').setValue('');
+    this.tagList = [];
+  }
+
   onTagsChanged(event) {
     if (event.change === 'add') {
       const sameTags = this.tagList.filter(element => element.displayValue === event.tag.displayValue);
-      if(sameTags.length > 1) {
+      if (sameTags.length > 1) {
         const index = this.tagList.map(element => element.displayValue).lastIndexOf(event.tag.displayValue);
         this.tagList.splice(index, 1);
       }
@@ -331,6 +341,8 @@ export class CreateInputComponent implements OnInit, OnChanges {
       this.actionFormGroup.get('dataSourceCode').setValue(event);
       this.actionFormGroup.get('dataSourceApi').setValue(`{ReportApiURL}/objField/byCode?classCode=${event}&sortBy=name&level=1`);
       // this.actionFormGroup.get('dataSourceApi').setValue(`{MainApiURL}/ObjType/byObjClass/${event}?sortBy=name`);
+      this.actionFormGroup.get('dataSourceCodeL1').setValue('');
+      this.actionFormGroup.get('dataSourceApiL1').setValue('');
     } else {
       this.actionFormGroup.get('dataSourceCode').setValue(event);
       this.actionFormGroup.get('dataSourceApi').setValue(`{MainApiURL}/${event}?sortBy=name`);
@@ -342,5 +354,5 @@ export class CreateInputComponent implements OnInit, OnChanges {
     this.actionFormGroup.get('dataSourceCodeL1').setValue(event.code);
     this.actionFormGroup.get('dataSourceApiL1').setValue(event.apiURL);
   }
-  
+
 }

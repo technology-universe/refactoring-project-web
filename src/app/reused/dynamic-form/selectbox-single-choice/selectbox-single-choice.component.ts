@@ -48,6 +48,7 @@ export class DynamicSelectboxSingleChoiceComponent implements OnInit {
 
   ngOnChanges(): void {
     if (this.url !== this.apiUrl) {
+      this.dropdownData = [];
       this.url = this.apiUrl;
       this.loadData();
     }
@@ -67,6 +68,7 @@ export class DynamicSelectboxSingleChoiceComponent implements OnInit {
   loadData() {
     if (this.dataSource) {
       this.dropdownData = this.dataSource;
+      this.selectedValue = this.currentValue == '' ? this.currentValue : this.dropdownData.find(element => element.code == this.currentValue);
       return;
     }
 
@@ -79,7 +81,7 @@ export class DynamicSelectboxSingleChoiceComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.dropdownData = result.data;
-        this.selectedValue = this.dropdownData.find(element => element.code == this.currentValue);
+        this.selectedValue = this.currentValue == '' ? this.currentValue : this.dropdownData.find(element => element.code == this.currentValue);
       }
     })
   }

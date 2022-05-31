@@ -181,6 +181,7 @@
               formControlName="dataSourceType"
               class="form-control custom-select edit-form"
               name="dataSourceType"
+              (change)="onChangeSelectboxResourceType($event, dataSourceType.value)"
             >
               <option value="">
                 {{ "data_sharing-select_resource_type" | translate }}

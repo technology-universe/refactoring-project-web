@@ -40,8 +40,6 @@
         <div class="pr-5 pl-5 row">
           <div
             class="container col-2 controls"
-            (dragover)="handleContainerDragOver($event)"
-            (dragend)="handleContainerDragEnd($event)"
           >
             <auto-control
               (onSelectControl)="onSelectControl($event)"
@@ -52,6 +50,7 @@
           <div
             #container
             class="container col-10"
+            (dragover)="handleContainerDragOver($event)"
             (drop)="handleFormDrop($event)"
           >
             <auto-design-form
