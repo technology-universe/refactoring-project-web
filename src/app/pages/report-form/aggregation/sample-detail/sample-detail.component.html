@@ -20,6 +20,8 @@
                         <thead class="table-light">
                             <tr *ngIf="dataTable.length > 0">
                                 <th class="text-center" style="min-width: 150px;" scope="col">
+                                    {{'business-report-code' | translate}}</th>
+                                <th class="text-center" style="min-width: 150px;" scope="col">
                                     {{'business-report-name-sample' | translate}}</th>
                                 <th class="text-center" style="min-width: 150px;" scope="col">
                                     {{'business-report-decription' | translate}}</th>
@@ -31,6 +33,12 @@
                         </thead>
                         <tbody *ngIf="dataTable.length > 0">
                             <tr *ngFor="let row of dataTable">
+                                <td style="min-width: 150px;" height="30">
+                                    <p *ngIf="row.reportTemplateCode">{{row.reportTemplateCode}}</p>
+                                    <p *ngIf="!row.reportTemplateCode" class="not-found-content mb-1">
+                                        <i>{{'global_no-infor' | translate}}</i>
+                                    </p>
+                                </td>
                                 <td style="min-width: 150px;" height="30">
                                     <p *ngIf="row.reportTemplateName">{{row.reportTemplateName}}</p>
                                     <p *ngIf="!row.reportTemplateName" class="not-found-content mb-1">
@@ -45,28 +53,22 @@
                                 </td>
                                 <td class="text-center text-success font-weight-bold" style="min-width: 150px;"
                                     height="30">
+                                    <p *ngIf="row.reportedAmount === 0" class="text-danger">{{row.reportedAmount}}</p>
                                     <p *ngIf="row.reportedAmount">{{row.reportedAmount}}</p>
-                                    <p *ngIf="!row.reportedAmount" class="not-found-content mb-1">
+                                    <p *ngIf="!row.reportedAmount && row.reportedAmount !== 0"
+                                        class="not-found-content mb-1">
                                         <i>{{'global_no-infor' | translate}}</i>
                                     </p>
                                 </td>
                                 <td class="text-center" style="max-width: 100px;" height="30">
-
                                     <button class="btn btn-action"
                                         title="{{'business-report-submitted-list' | translate}}"
                                         (click)="getBusinessSubmittedList(row)"><span class="fa fa-list-ol text-success"
                                             aria-hidden="true"></span></button>
                                     <button class="btn btn-action"
                                         title="{{'business-report-business-aggregation' | translate}}"
-                                        (click)="detailSample(row)"><span class="fa fa-check-square text-primary"
-                                            aria-hidden="true"></span></button>
-
-                                    <!-- <button class="btn btn-action" title="{{'global_detail' | translate}}"
-                                        (click)="detailSample(row)"><span
-                                            class="mdi mdi-eye text-success"></span></button>
-                                    <button class="btn btn-action" title="{{'statistic-export' | translate}}"
-                                        (click)="openModal(row.code,row.name)"><span
-                                            class="mdi mdi-download text-primary"></span></button> -->
+                                        (click)="choseReportAggregation(row)"><span
+                                            class="fa fa-check-square text-primary" aria-hidden="true"></span></button>
                                 </td>
                             </tr>
                         </tbody>

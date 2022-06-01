@@ -1,9 +1,8 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
-import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
+import { ActivatedRoute, Router } from "@angular/router";
 
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
@@ -33,6 +32,9 @@ export class BusinessListComponent implements OnInit {
   sort: string = "desc";
   sortBy: string = "createdAt";
 
+  disableAggregate: boolean = true;
+  reportTemplateCode: string = '';
+
   scrollbarBody: PerfectScrollbarConfigInterface = {};
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @ViewChild(SampleSaveModalComponent) saveModal;
@@ -40,26 +42,30 @@ export class BusinessListComponent implements OnInit {
 
   constructor(
     private reported: ReportService,
-    public toast: ToastrService,
     public basicService: BasicService,
     private authService: AuthService,
     private routerService: Router,
-    public translate: TranslateService) { }
+    public toast: ToastrService,
+    public translate: TranslateService,
+    public activatedRoute: ActivatedRoute) {
+    this.activatedRoute.queryParams.subscribe(params => {
+      this.reportTemplateCode = params.reportTemplateCode;
+    });
+  }
 
   public ngOnInit() {
-    this.getBusinessSubmitted();
-    this.getReportList();
+    this.getBusinessList();
   }
 
   openModal(code, name) {
     this.saveModal.open(code, name);
   }
 
-  getReportList() {
-    this.reported.getReportList().subscribe((res: ApiReturnModel) => {
+  getBusinessList() {
+    this.disableAggregate = false;
+    this.reported.getBusinessList('code', 'asc', '', this.reportTemplateCode).subscribe(res => {
       if (res.code == 0) {
         this.allDataTable = res.data;
-        this.getBusinessSubmitted();
         this.dataTableFilter = this.allDataTable;
         this.changePage();
       }
@@ -105,36 +111,33 @@ export class BusinessListComponent implements OnInit {
     this.changePage();
   }
 
-  getBusinessSubmitted() {
-    this.allDataTable.forEach(function (e) {
-      if (typeof e === "object") {
-        e["businessSubmitted"] = '0';
-      }
-    });
-    // this.reported.getListSample().subscribe((res: ApiReturnModel) => {
-    //   if (res.code == 0) {
-    //     this.allDataTable = res.data;
-    //     this.dataTableFilter = res.data;
-    //     console.log("dataTableFilter", this.dataTableFilter);
-    //     this.changePage();
-    //   }
-    //   else {
-    //     if (!this.authService.checkInvalidResponse(res)) this.toast.error(res.message);
-    //   }
-    // }, error => {
-    //   this.toast.error(error.message);
-    // });
-  }
-
   getBusinessSubmittedList(row) {
     console.log('getBusinessSubmittedList', row);
     this.routerService.navigate(["report-form/aggregation/business-list", row.id], {
         queryParams: { reportFormTemplateCode: "BCDN_XD_01_TEST", businessCode : "0310071402-001" },
     });
+    // console.log('getBusinessSubmittedList', row);
   }
 
   choseReportAggregation(row) {
-    console.log('choseReportAggregation', row);
+    // console.log('choseReportAggregation', row);
+  }
+
+  onCheckValue(row, checkValue) {
+    console.log("row", row);
+    // console.log("checkValue", checkValue);
+  }
+
+  isCheckValue(val) {
+    // console.log("isCheckValue", val);
+  }
+
+  aggregateData() {
+    this.getBusinessList();
+  }
+
+  back() {
+    this.basicService.backToPreviousPage('');
   }
 
 }

@@ -3179,6 +3179,7 @@
     "business-report-create_enterprise": "Doanh nghiệp công khai",
     "business-report-name-sample": "Tên mẫu báo cáo doanh nghiệp",
     "business-report-decription": "Mô tả",
+    "business-report-cancel": "Từ chối",
     "business-report-submitted": "Số doanh nghiệp đã gửi báo cáo",
     "business-report-submitted-list": "Danh sách doanh nghiệp đã gửi báo cáo",
     "business-report-due-date": "Ngày hết hạn báo cáo",
@@ -3188,8 +3189,12 @@
     "business-report-business-list": "Thông tin chi tiết doanh nghiệp đã báo cáo",
     "business-report-business-name": "Tên doanh nghiệp",
     "business-report-business-code": "Mã doanh nghiệp",
-    "business-report-business-address": "Mã doanh nghiệp",
+    "business-report-business-address": "Địa chỉ doanh nghiệp",
     "business-report-business-phonenumber": "Số điện thoại doanh nghiệp",
     "business-report-business-detail-report": "Chi tiết nội dung báo cáo",
-    "business-report-business-aggregation": "Kết quả tổng hợp các số liệu"
+    "business-report-business-aggregation": "Kết quả tổng hợp các số liệu",
+    "business-report-sign_paper_documents_scan": "Trường hợp ký văn bản giấy thì đính kèm file scan báo cáo đã",
+    "business-report-signed_digital_documents": "Trường hợp ký số văn bản thì đính kèm file pdf báo cáo đã ký số",
+    "business-report-code": "Mã báo cáo doanh nghiệp",
+    "business-report-aggregate": "Tổng hợp số liệu"
 }

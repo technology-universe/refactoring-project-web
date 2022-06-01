@@ -151,12 +151,10 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   }
 
   updateWordURL($event) {
-    console.log("updateWordURL", $event);
     this.fileInfoWord = [...$event];
   }
 
   updatePdfURL($event) {
-    console.log("updatePdfURL", $event);
     this.fileInfoPDF = [...$event];
   }
 
@@ -168,7 +166,46 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
     return !isNaN(Number(value)) ? Number(value) : undefined;
   }
 
-  onSubmit(event) {
+  onCancel() {
+    this.updateReportAssignment('2').then((rs) => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(result.message);
+        this.back();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  onSubmit() {
+    Promise.all([
+      this.create(),
+      this.uploadAttachFile(),
+      this.updateReportAssignment('1')
+    ]).then((response) => {
+      let successAll = true;
+      for (let rs of response) {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(result.message);
+        } else {
+          successAll = false;
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }
+      if (successAll) {
+        // this.toast.success(this.translate.instant("global_create_success"));
+        this.back();
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  create() {
     if (this.isDisabledForm) {
       this.toast.error("Vui lòng chuyển trạng thái chỉnh sửa");
       return;
@@ -179,7 +216,8 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
       "businessCode": this.baseEntData.businessCode,
       "reportTemplateCode": this.reportFormTemplateCode,
       "ESRReportDatas": []
-    }
+    };
+
     for (const [key, value] of Object.entries(data)) {
       postData.ESRReportDatas.push({
         "objClassITDCode": this.baseEntData.objClass.code,
@@ -189,22 +227,50 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
         "value": typeof value === 'string' ? value : (value !== null ? JSON.stringify(value) : undefined),
       });
     }
-    this.create(postData);
 
+    return this.reportFormService.createReportFormData(postData).toPromise();
   }
 
-  create(data) {
-    this.reportFormService.createReportFormData(data).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.toast.success(this.translate.instant("global_create_success"));
-        this.back();
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  uploadAttachFile() {
+    let bodyData = {
+      "objClassITDCode": this.baseEntData.objClass.code,
+      "businessCode": this.baseEntData.businessCode,
+      "reportTemplateCode": this.reportFormTemplateCode,
+      "type": {
+        "code": "ReportData",
+        "name": "word",
+        "objClass": "ESRReportAttachFileType"
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    };
+    let getFileInfo = (fileInfo: FilesUploadModel) => {
+      return {
+        "name": fileInfo.fileName,
+        "fileName": fileInfo.fileName,
+        "fileType": this.reportFileType,
+        "fileSize": fileInfo.fileSize.toString(),
+        "fileURL": fileInfo.downloadFileURI
+      }
+    };
+
+    if (this.fileInfoWord.length > 0) {
+      bodyData = Object.assign(bodyData, getFileInfo(this.fileInfoWord[0]));
+    }
+    if (this.fileInfoPDF.length > 0) {
+      bodyData = Object.assign(bodyData, getFileInfo(this.fileInfoPDF[0]));
+    }
+    if (this.fileInfoPDF.length === 0 && this.fileInfoWord.length === 0) return;
+
+    return this.reportFormService.reportAttachFile(bodyData).toPromise()
+  }
+
+  updateReportAssignment(code: string) {
+    // code: 1. xác nhận.  code: 2. từ chối.
+    let bodyData = {
+      "status": {
+        "code": code
+      }
+    };
+    return this.reportFormService.updateReportAssignment(this.dataId, bodyData).toPromise();
   }
 
   disableForm(disabled: boolean) {

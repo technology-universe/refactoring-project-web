@@ -249,4 +249,14 @@ export class ReportFormService {
     return this.http.delete(url);
   }
   //#endregion
+
+  reportAttachFile(data) {
+    const url = this.mainApiUrl.concat(BusiProcConstant.ESR_REPORT_ATTACH_FILE);
+    return this.http.post(url, data);
+  }
+
+  updateReportAssignment(id: string, data) {
+    const url = this.mainApiUrl.concat(BusiProcConstant.ESR_CRUD_REPORT_ASSIGNMENT).replace("{id}", id);
+    return this.http.put(url, data);
+  }
 }
