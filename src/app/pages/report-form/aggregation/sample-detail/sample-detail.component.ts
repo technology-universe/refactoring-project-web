@@ -50,7 +50,6 @@ export class SampleDetailComponent implements OnInit {
         public activatedRoute: ActivatedRoute,) { }
 
     public ngOnInit() {
-        this.getBusinessSubmitted();
         this.getReportList();
     }
 
@@ -62,7 +61,6 @@ export class SampleDetailComponent implements OnInit {
         this.reported.getReportList().subscribe((res: ApiReturnModel) => {
             if (res.code == 0) {
                 this.allDataTable = res.data;
-                this.getBusinessSubmitted();
                 this.dataTableFilter = this.allDataTable;
                 this.changePage();
             }
@@ -108,36 +106,16 @@ export class SampleDetailComponent implements OnInit {
         this.changePage();
     }
 
-    getBusinessSubmitted() {
-        this.allDataTable.forEach(function (e) {
-            if (typeof e === "object") {
-                e["businessSubmitted"] = '0';
-            }
-        });
-        // this.reported.getListSample().subscribe((res: ApiReturnModel) => {
-        //   if (res.code == 0) {
-        //     this.allDataTable = res.data;
-        //     this.dataTableFilter = res.data;
-        //     console.log("dataTableFilter", this.dataTableFilter);
-        //     this.changePage();
-        //   }
-        //   else {
-        //     if (!this.authService.checkInvalidResponse(res)) this.toast.error(res.message);
-        //   }
-        // }, error => {
-        //   this.toast.error(error.message);
-        // });
-    }
-
     getBusinessSubmittedList(row) {
-        console.log('getBusinessSubmittedList', row);
         this.routerService.navigate(["report-form/aggregation/business-list"], {
-            queryParams: {},
+            queryParams: {reportTemplateCode: row.reportTemplateCode},
         });
     }
 
     choseReportAggregation(row) {
-        console.log('choseReportAggregation', row);
+        this.routerService.navigate(["report-form/aggregation/aggregation-detail"], {
+            queryParams: {reportTemplateCode: row.reportTemplateCode},
+        });
     }
 
 
