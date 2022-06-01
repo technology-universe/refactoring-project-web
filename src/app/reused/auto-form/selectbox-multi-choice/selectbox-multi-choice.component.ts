@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, ViewChild, SimpleChanges } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FieldsService } from '@core/services/fields/fields.service';
 import { ApiReturnModel } from '@shared/models/global.model';
@@ -31,7 +31,7 @@ export class SelectboxMultiChoiceComponent implements OnInit {
     this.returnData = this.currentValue ? this.currentValue : [];
   }
 
-  ngOnChanges(): void {    
+  ngOnChanges(changes: SimpleChanges): void {    
     if (this.mainApiUrl !== this.apiUrl) {
       this.dropdownData = [];
       this.showingData = [];
@@ -42,7 +42,7 @@ export class SelectboxMultiChoiceComponent implements OnInit {
   }
 
   ngAfterViewInit(){
-    this.mainApiUrl = this.apiUrl;
+    // this.mainApiUrl = this.apiUrl;
     this.loadData(this.searchKey);
   }
 
@@ -72,6 +72,7 @@ export class SelectboxMultiChoiceComponent implements OnInit {
   }
 
   loadData(searchKey: string){
+    this.mainApiUrl = this.mainApiUrl?.replace("&searchKey=", "")?.replace("?searchKey=", "");
     if (this.mainApiUrl?.includes("?")) this.apiUrl = this.mainApiUrl + "&searchKey=" + searchKey;
     else this.apiUrl = this.mainApiUrl + "?searchKey=" + searchKey;
     
