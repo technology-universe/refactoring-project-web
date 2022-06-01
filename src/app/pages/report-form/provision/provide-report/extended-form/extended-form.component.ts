@@ -188,16 +188,17 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
     ]).then((response) => {
       let successAll = true;
       for (let rs of response) {
+        if (rs) continue;
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(result.message);
+          // this.toast.success(result.message);
         } else {
           successAll = false;
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }
       if (successAll) {
-        // this.toast.success(this.translate.instant("global_create_success"));
+        this.toast.success(this.translate.instant("global_create_success"));
         this.back();
       }
     }, error => {

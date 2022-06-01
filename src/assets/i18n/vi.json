@@ -3195,5 +3195,6 @@
     "business-report-sign_paper_documents_scan": "Trường hợp ký văn bản giấy thì đính kèm file scan báo cáo đã",
     "business-report-signed_digital_documents": "Trường hợp ký số văn bản thì đính kèm file pdf báo cáo đã ký số",
     "business-report-code": "Mã báo cáo doanh nghiệp",
-    "business-report-aggregate": "Tổng hợp số liệu"
+    "business-report-aggregate": "Tổng hợp số liệu",
+    "business-report-successful_submission": "Trình sở thành công"
 }
