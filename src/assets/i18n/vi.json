@@ -3189,5 +3189,9 @@
     "business-report-business-address": "Mã doanh nghiệp",
     "business-report-business-phonenumber": "Số điện thoại doanh nghiệp",
     "business-report-business-detail-report": "Chi tiết nội dung báo cáo",
-    "business-report-business-aggregation": "Kết quả tổng hợp các số liệu"
+    "business-report-business-aggregation": "Kết quả tổng hợp các số liệu",
+    "business-report-sign_paper_documents_scan": "Trường hợp ký văn bản giấy thì đính kèm file scan báo cáo đã",
+    "business-report-signed_digital_documents": "Trường hợp ký số văn bản thì đính kèm file pdf báo cáo đã ký số"
+
+
 }
