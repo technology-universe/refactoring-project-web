@@ -18,20 +18,38 @@
                     <label for="deparmant" class="col-form-p col-lg-2 col-md-2 col-sm-4 pl-4 font-weight-bold mb-2 ">{{'deparmant'|
                         translate}}
                         :</label>
-                    <select class="col-lg-4 col-md-4 col-sm-8 boxwidth mb-2" (change)="onChangeDepartment($event)"
+                    <!-- <select class="col-lg-4 col-md-4 col-sm-8 boxwidth mb-2" (change)="onChangeDepartment($event)"
                         [(ngModel)]="departmentID">
                         <ng-container *ngFor="let item of department">
                             <option *ngIf="item.show === '1'"  value="{{item.code}}">{{item.name}}</option>
                         </ng-container>
-                    </select>
+                    </select> -->
+                    <div class="col-lg-4 col-md-4 col-sm-8 boxwidth mb-2">
+                      <selectbox-w-search
+                          [data]="department"
+                          [searchId]="'deparmant'"
+                          [title]="('deparmant'|
+                          translate)"
+                          (onSelect)="onChangeDepartmentSearchbox($event)"
+                      ></selectbox-w-search>
+                    </div>
                     
                     <label for="admsProcedSector" class="col-form-p col-lg-2 col-md-2 col-sm-4 pl-4 font-weight-bold mb-2 ">{{'digitized-records-adms-proced-sector'|
                         translate}}
                         :</label>
-                    <select class="col-lg-4 col-md-4 col-sm-8 boxwidth mb-2" (change)="onChangeAdmsProcedSector($event)"
+                    <!-- <select class="col-lg-4 col-md-4 col-sm-8 boxwidth mb-2" (change)="onChangeAdmsProcedSector($event)"
                         [(ngModel)]="admsProcedSectorCode">
                         <option *ngFor="let adm of admstrProcedSector" value="{{adm.code}}">{{adm.name}}</option>
-                    </select>
+                    </select> -->
+                    <div class="col-lg-4 col-md-4 col-sm-8 boxwidth mb-2">
+                      <selectbox-w-search
+                          [data]="admstrProcedSector"
+                          [searchId]="'digitized-records-adms-proced-sector'"
+                          [title]="('digitized-records-adms-proced-sector'|
+                          translate)"
+                          (onSelect)="onChangeAdmsProcedSectorSearchbox($event)"
+                      ></selectbox-w-search>
+                    </div>
                 </div>
                 <div class="row ml-auto col-lg-5 col-md-5 col-sm-12">
                     <div class=" p-0 mr-2 ml-auto">
