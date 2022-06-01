@@ -10,8 +10,8 @@ pipeline {
     environment {
         SERVICE_NAME = "${service}"
         PROJECT_NAME = "${project}"
-        NEXUS_PUBLIC_URL = "https://nexus.vdc2.com.vn/repository/it2-projects"
-        NEXUS_PUBLIC_DIR = "csdl-bdg"
+        //NEXUS_PUBLIC_URL = "https://nexus.vdc2.com.vn/repository/it2-projects"
+        //NEXUS_PUBLIC_DIR = "csdl-bdg"
     }
     stages {
         stage('Prepare') {
