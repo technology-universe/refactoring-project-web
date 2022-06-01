@@ -35,7 +35,7 @@ export class SelectboxMultiChoiceComponent implements OnInit {
     if (this.mainApiUrl !== this.apiUrl) {
       this.dropdownData = [];
       this.showingData = [];
-      this.returnData = [];
+      this.returnData = this.currentValue ? this.currentValue : [];
       this.mainApiUrl = this.apiUrl;
       this.loadData(this.searchKey);
     }
@@ -62,7 +62,11 @@ export class SelectboxMultiChoiceComponent implements OnInit {
     if (isCheck) {
       this.returnData.push(code)
     } else {
-      this.returnData = Basic.removeItem(this.returnData, code)
+      const index = this.returnData.findIndex(element => element === code);
+      if (index >= 0) {
+        this.returnData.splice(index, 1);
+      }
+      // this.returnData = Basic.removeItem(this.returnData, code)
     }
     this.onSelect.emit(this.returnData);
   }

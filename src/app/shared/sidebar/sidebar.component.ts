@@ -376,7 +376,7 @@ export class SidebarComponent implements OnInit {
         ],
       },
       {
-        name: "sidebar-menu-enterprise_report",
+        name: "sidebar-menu-business_report",
         routerLink: `/${SystemRoutingEnum.REPORT_FORM}`,
         icon: "mdi-file-document",
         isExpand: false,

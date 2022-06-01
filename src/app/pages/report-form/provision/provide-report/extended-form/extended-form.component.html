@@ -77,22 +77,26 @@
                 <div class="group-infor">
                     <label class="group-label">{{"Form thiết kế" | translate}}</label>
                     <div class="group-content">
-                                            
-                      <auto-design-form
-                        [data]="_returnData"
-                        [isDesign]="false"
-                      ></auto-design-form>
-
+                        <form #formInput>
+                            <auto-design-form
+                              [data]="_returnData"
+                              [isDesign]="false"
+                            ></auto-design-form>
+                        </form>
                     </div>
                 </div>
             </div>
         </div>
     </perfect-scrollbar>
     <div class="card-footer text-right" style="height: 4rem;">
-        <button class="btn btn-danger p-2" (click)="onCancel()">
+        <!-- <button class="btn btn-danger p-2" (click)="onCancel()">
             <span class="mdi mdi-close-circle-outline"></span>
             {{'business-report-cancel' | translate}}
-          </button>
+        </button> -->
+        <button class="btn btn-primary p-2" (click)="isDisabledForm = !isDisabledForm; disableForm(isDisabledForm)">
+          <span class="mdi mdi-pencil"></span>
+          {{'global_edit' | translate}}
+        </button>
         <button class="btn btn-success p-2" (click)="onSubmit()">
           <span class="mdi mdi-content-save"></span>
           {{'global_submit' | translate}}

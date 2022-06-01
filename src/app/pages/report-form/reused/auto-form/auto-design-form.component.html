@@ -106,6 +106,7 @@
               *ngIf="item.value.componentUI == 'Combobox(MultiChoice)'"
               class="mb-2"
             >
+            
               <ng-container *ngIf="!item.value.dataSourceCustom?.length">
                 <auto-form-multi-choice
                   [searchId]="'searchForSelectMultiChoice'"
