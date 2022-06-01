@@ -48,7 +48,6 @@ export class BusinessListComponent implements OnInit {
     private routerService: Router,
     public toast: ToastrService,
     public translate: TranslateService,
-    private routerService: Router,
     public activatedRoute: ActivatedRoute) {
     this.activatedRoute.queryParams.subscribe(params => {
       this.reportTemplateCode = params.reportTemplateCode;
