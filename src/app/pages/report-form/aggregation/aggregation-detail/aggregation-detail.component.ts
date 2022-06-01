@@ -85,15 +85,15 @@ export class AggregationDetailComponent implements OnInit {
   }
 
   getAggregationDetail() {
-    
-    this.reported.getAggregationDetail('code', 'asc', '', this.reportTemplateCode, '').subscribe(res => {
+    if(!this.businessCodeArr) {
+      this.businessCodeArr = '';
+    }
+    this.reported.getAggregationDetail('code', 'asc', '', this.reportTemplateCode, this.businessCodeArr).subscribe(res => {
       if (res.code == 0) {
         // console.log(res.data);
         this.allDataTable = res.data;
         this.dataTableFilter = this.allDataTable;
         this.convertDatasource();
-        // this.changePage();
-
       }
       else {
         if (!this.authService.checkInvalidResponse(res)) this.toast.error(res.message);
