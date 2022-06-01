@@ -3197,5 +3197,6 @@
     "business-report-signed_digital_documents": "Trường hợp ký số văn bản thì đính kèm file pdf báo cáo đã ký số",
     "business-report-code": "Mã báo cáo doanh nghiệp",
     "business-report-aggregate": "Tổng hợp số liệu",
-    "business-report-successful_submission": "Trình sở thành công"
+    "business-report-successful_submission": "Trình sở thành công",
+    "business-report-download": "Tải mẫu báo cáo"
 }
