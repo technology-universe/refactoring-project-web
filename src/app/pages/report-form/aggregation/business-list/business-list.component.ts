@@ -34,6 +34,7 @@ export class BusinessListComponent implements OnInit {
 
   disableAggregate: boolean = true;
   reportTemplateCode: string = '';
+  businessCodeArr = '';
 
   scrollbarBody: PerfectScrollbarConfigInterface = {};
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -46,6 +47,7 @@ export class BusinessListComponent implements OnInit {
     public basicService: BasicService,
     private authService: AuthService,
     public translate: TranslateService,
+    private routerService: Router,
     public activatedRoute: ActivatedRoute) {
     this.activatedRoute.queryParams.subscribe(params => {
       this.reportTemplateCode = params.reportTemplateCode;
@@ -114,13 +116,9 @@ export class BusinessListComponent implements OnInit {
     // console.log('getBusinessSubmittedList', row);
   }
 
-  choseReportAggregation(row) {
-    // console.log('choseReportAggregation', row);
-  }
-
   onCheckValue(row, checkValue) {
-    console.log("row", row);
-    // console.log("checkValue", checkValue);
+    this.businessCodeArr = this.businessCodeArr + ',' + row.businessCode;
+    console.log("businessCodeArr", this.businessCodeArr);
   }
 
   isCheckValue(val) {
@@ -128,7 +126,9 @@ export class BusinessListComponent implements OnInit {
   }
 
   aggregateData() {
-    this.getBusinessList();
+    this.routerService.navigate(["report-form/aggregation/aggregation-detail"], {
+      queryParams: { businessCodeArr: this.businessCodeArr, reportTemplateCode: this.reportTemplateCode },
+    });
   }
 
   back() {

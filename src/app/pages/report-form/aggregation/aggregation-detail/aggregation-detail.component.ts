@@ -35,6 +35,9 @@ export class AggregationDetailComponent implements OnInit {
 
   disableAggregate: boolean = true;
   reportTemplateCode: string = '';
+  businessCodeArr: string = '';
+  dsHeader: any = [];
+  dsValue: any = [];
 
   scrollbarBody: PerfectScrollbarConfigInterface = {};
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -49,7 +52,10 @@ export class AggregationDetailComponent implements OnInit {
     public translate: TranslateService,
     public activatedRoute: ActivatedRoute) {
     this.activatedRoute.queryParams.subscribe(params => {
+      this.reportTemplateCode = '';
+      this.businessCodeArr = '';
       this.reportTemplateCode = params.reportTemplateCode;
+      this.businessCodeArr = params.businessCodeArr;
     });
   }
 
@@ -79,13 +85,15 @@ export class AggregationDetailComponent implements OnInit {
   }
 
   getAggregationDetail() {
-    this.disableAggregate = false;
+    
     this.reported.getAggregationDetail('code', 'asc', '', this.reportTemplateCode, '').subscribe(res => {
       if (res.code == 0) {
-        console.log(res.data);
-        // this.allDataTable = res.data;
-        // this.dataTableFilter = this.allDataTable;
+        // console.log(res.data);
+        this.allDataTable = res.data;
+        this.dataTableFilter = this.allDataTable;
+        this.convertDatasource();
         // this.changePage();
+
       }
       else {
         if (!this.authService.checkInvalidResponse(res)) this.toast.error(res.message);
@@ -146,13 +154,46 @@ export class AggregationDetailComponent implements OnInit {
     // console.log("isCheckValue", val);
   }
 
-  aggregateData() {
-    this.getBusinessList();
+  aggregateDownloadFile() {
+    // this.getAggregationDetail();
+    this.disableAggregate = false;
+    this.reported.getAggregationFile('code', 'asc', '', this.reportTemplateCode, 'doc', '').subscribe(res => {
+      var blobURL = URL.createObjectURL(res);
+      window.open(blobURL);
+    }, error => {
+      this.toast.error(error.message);
+    });
+
   }
 
   back() {
     this.basicService.backToPreviousPage('');
   }
 
-}
+  convertDatasource() {
+    let obj: any = {};
+    let obj1: any = {};
+    this.dsValue = [];
+    this.dsHeader = [];
+    for (let i = 0; i < this.dataTableFilter.length; i++) {
+      // get value
+      obj1 = {};
+      obj1.businessCode = this.dataTableFilter[i][0].businessCode;
+      obj1.businessName = this.dataTableFilter[i][0].businessName;
+      this.dataTableFilter[i].forEach(e => {
+        obj1[e.nameFieldCode.toString()] = e.valueField;
+        // get header
+        if (i == 0) {
+          obj = {};
+          obj.nameField = e.nameField;
+          obj.nameFieldCode = e.nameFieldCode;
+          this.dsHeader.push(obj);
+        }
+      });
+      this.dsValue.push(obj1);
+    }
 
+    // console.log("dsValue", this.dsValue);
+    // console.log("dsHeader", this.dsHeader);
+  }
+}

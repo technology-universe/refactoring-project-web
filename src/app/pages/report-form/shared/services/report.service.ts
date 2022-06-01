@@ -138,21 +138,31 @@ export class ReportService {
             .replace('{searchKey}', searchKey)
             .replace('{reportTemplateCode}', reportTemplateCode);
         url = url.replace(/&+/g, '&');
-        console.log(url);
         return this.http.get<any>(url);
     }
 
     getAggregationDetail(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', reportTemplateCode: string, businessCodes: string) {
-        var url = this.mainApiUrl.concat(ConstantReport.ESR_LIST_AGGRE_BUSINESS_LIST)
+        var url = this.mainApiUrl.concat(ConstantReport.ESR_LIST_AGGRE_REPORT_TOTAL)
             .replace('{sortBy}', sortBy)
             .replace('{sort}', sortOrder)
             .replace('{searchKey}', searchKey)
             .replace('{reportTemplateCode}', reportTemplateCode)
             .replace('{businessCodes}', businessCodes);
         url = url.replace(/&+/g, '&');
-        console.log(url);
         return this.http.get<any>(url);
     }
+
+    getAggregationFile(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', reportTemplateCode: string, docType: string, businessCodes: string) {
+        var url = this.mainApiUrl.concat(ConstantReport.ESR_LIST_AGGRE_REPORT_DOWNLOAD)
+            .replace('{sortBy}', sortBy)
+            .replace('{sort}', sortOrder)
+            .replace('{searchKey}', searchKey)
+            .replace('{reportTemplateCode}', reportTemplateCode)
+            .replace('{docType}', docType)
+            .replace('{businessCodes}', businessCodes);
+        url = url.replace(/&+/g, '&');
+        return this.http.get(url,  { responseType: 'blob' } );
+    }  
 
     getReportSample(data) {
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_SAMPLE_REPORT);

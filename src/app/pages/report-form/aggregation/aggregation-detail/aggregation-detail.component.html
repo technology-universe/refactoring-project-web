@@ -18,7 +18,8 @@
         <div class="card-body">
             <div class="btn-group location d-flex justify-content-end" role="group">
                 <div class="col-lg-6 col-md-6 col-sm-2 p-0">
-                    <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+                    <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                            class="mdi mdi-keyboard-backspace"></i></button>
                 </div>
                 <div class="col-lg-4 col-md-4 col-sm-2 p-0">
                     <div class="">
@@ -32,8 +33,9 @@
                     </div>
                 </div>
                 <div class="col-lg-2 col-md-2 col-sm-2 p-0">
-                    <button class="btn btn-primary" [disabled]="disableAggregate" (click)="aggregateData()"><i class="mdi mdi-plus"></i>
-                        {{"business-report-aggregate" | translate}}</button>
+                    <button class="btn btn-primary" [disabled]="disableAggregate" (click)="aggregateDownloadFile()"><i
+                            class="mdi mdi-download"></i>
+                        {{"business-report-download" | translate}}</button>
                 </div>
             </div>
             <div class="card">
@@ -43,60 +45,25 @@
                             <div class="table-responsive">
                                 <table class="table table-hover" id="exportTable" #exportTable>
                                     <thead class="table-light">
-                                        <tr *ngIf="dataTable.length > 0">
-                                            <th class="text-center" style="min-width: 150px;" scope="col">#</th>
-                                            <th class="text-center" style="min-width: 150px;" scope="col">
-                                                {{'business-report-business-code' | translate}}</th>
+                                        <tr *ngIf="dsHeader.length > 0">
                                             <th class="text-center" style="min-width: 150px;" scope="col">
                                                 {{'business-report-business-name' | translate}}</th>
-                                            <th class="text-center" style="min-width: 150px;" scope="col">
-                                                {{'business-report-business-address' | translate}}</th>
-                                            <th class="text-center" style="min-width: 150px;" scope="col">
-                                                {{'business-report-business-phonenumber' | translate}}</th>
-                                            <th class="text-center" style="width: 100px;" scope="col">{{'global_action'
-                                                | translate}}</th>
+                                            <th *ngFor="let header of dsHeader" class="text-center"
+                                                style="min-width: 150px;" scope="col">
+                                                {{header.nameField}}</th>
                                         </tr>
                                     </thead>
                                     <tbody *ngIf="dataTable.length > 0">
-                                        <tr *ngFor="let row of dataTable">
-                                            <td class="text-center" style="min-width: 150px;" height="30">
-                                                <input type="checkbox" id="{{row.code}}" class="form-group"
-                                                    #checkedValue (change)="onCheckValue(row, checkedValue.checked)"
-                                                    [checked]="isCheckValue(row)" title="{{row.code}}">
-                                            </td>
+                                        <tr *ngFor="let row of dsValue">
                                             <td style="min-width: 150px;" height="30">
-                                                <p *ngIf="row.code">{{row.code}}</p>
-                                                <p *ngIf="!row.code" class="not-found-content mb-1">
+                                                <p *ngIf="row">{{row.businessName}}</p>
+                                                <p *ngIf="!row.businessName" class="not-found-content mb-1">
                                                     <i>{{'global_no-infor' | translate}}</i>
                                                 </p>
                                             </td>
-                                            <td class="text-center" style="min-width: 150px;" height="30">
-                                                <p *ngIf="row.name">{{row.name}}</p>
-                                                <p *ngIf="!row.name" class="not-found-content mb-1">
-                                                    <i>{{'global_no-infor' | translate}}</i>
-                                                </p>
-                                            </td>
-                                            <td class="text-center" style="min-width: 150px;" height="30">
-                                                <p *ngIf="row.businessAddress">{{row.businessAddress}}</p>
-                                                <p *ngIf="!row.businessAddress" class="not-found-content mb-1">
-                                                    <i>{{'global_no-infor' | translate}}</i>
-                                                </p>
-                                            </td>
-                                            <td class="text-center" style="min-width: 150px;" height="30">
-                                                <p *ngIf="row.phoneNumber">{{row.phoneNumber}}</p>
-                                                <p *ngIf="!row.phoneNumber" class="not-found-content mb-1">
-                                                    <i>{{'global_no-infor' | translate}}</i>
-                                                </p>
-                                            </td>
-                                            <td class="text-center" style="max-width: 100px;" height="30">
-
-                                                <button class="btn btn-action"
-                                                    title="{{'business-report-business-detail-report' | translate}}"
-                                                    (click)="getBusinessSubmittedList(row)"><span
-                                                        class="fa fa-list-ol text-primary"
-                                                        aria-hidden="true"></span></button>
-
-                                            </td>
+                                            <td *ngFor="let r of row | keyvalue" class="text-center" style="min-width: 150px;" height="30">
+                                                <p *ngIf="r.key != 'businessName' && r.key != 'businessCode'">{{r.value}}</p>
+                                            </td> 
                                         </tr>
                                     </tbody>
                                 </table>
