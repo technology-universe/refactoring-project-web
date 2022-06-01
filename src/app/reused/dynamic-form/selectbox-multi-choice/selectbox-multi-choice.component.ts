@@ -43,7 +43,7 @@ export class DynamicSelectboxMultiChoiceComponent implements OnInit {
   }
 
   ngAfterViewInit() {
-    this.mainApiUrl = this.apiUrl;
+    // this.mainApiUrl = this.apiUrl;
     this.loadData(this.searchKey);
   }
 
@@ -78,10 +78,9 @@ export class DynamicSelectboxMultiChoiceComponent implements OnInit {
       return;
     }
 
-    if (!this.mainApiUrl?.includes("searchKey=")) {
-      if (this.mainApiUrl?.includes("?")) this.apiUrl = this.mainApiUrl + "&searchKey=" + searchKey;
-      else this.apiUrl = this.mainApiUrl + "?searchKey=" + searchKey;
-    }
+    this.mainApiUrl = this.mainApiUrl?.replace("&searchKey=", "")?.replace("?searchKey=", "");
+    if (this.mainApiUrl?.includes("?")) this.apiUrl = this.mainApiUrl + "&searchKey=" + searchKey;
+    else this.apiUrl = this.mainApiUrl + "?searchKey=" + searchKey;
 
     this.fieldsService.getSelectboxForPopupEditor(this.apiUrl).subscribe(rs => {
       let result = rs as ApiReturnModel;
