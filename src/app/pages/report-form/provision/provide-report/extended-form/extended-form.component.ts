@@ -14,6 +14,9 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 
+const REPORT_FILE_PDF = "ReportDataDigital";
+const REPORT_FILE_SCAN = "ReportDataText";
+
 @Component({
   selector: 'app-extended-form',
   templateUrl: './extended-form.component.html',
@@ -31,8 +34,9 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   isDisabledForm: boolean = true;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  baseEntData: BaseEntModel = new BaseEntModel;
   reportFileType: string = "ESRReportAttachFile";
-  fileInfoWord: FilesUploadModel[] = [];
+  fileInfoScan: FilesUploadModel[] = [];
   fileInfoPDF: FilesUploadModel[] = [];
 
   constructor(
@@ -53,11 +57,41 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
       this.businessCode = params.businessCode;
     })
   }
-  baseEntData: BaseEntModel = new BaseEntModel;
-
 
   ngOnInit(): void {
     this.loadData();
+    this.loadAttachFile();
+  }
+
+  loadAttachFile() {
+    this.reportFormService.getReportAttachFile(this.reportFormTemplateCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let getFileValue = (item) => {
+          return {
+            id: item.id,
+            downloadFileURI: item.fileURL,
+            fileName: item.fileName,
+            type: item.fileType,
+            fileSize: item.fileSize,
+            name: item.name
+          }
+        };
+        for (let item of result.data) {
+          let fileInfo = getFileValue(item);
+          if (item.type.code === REPORT_FILE_SCAN) {
+            this.fileInfoScan.push(fileInfo);
+          }
+          if (item.type.code === REPORT_FILE_PDF) {
+            this.fileInfoPDF.push(fileInfo);
+          }
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   ngAfterViewChecked() {    
@@ -150,12 +184,39 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
     })
   }
 
-  updateWordURL($event) {
-    this.fileInfoWord = [...$event];
+  updateScanURL($event) {
+    this.deleteReportAttachFile(this.fileInfoScan);
+    this.fileInfoScan = [...$event];
+  }
+
+  deleteScanURL($event) {
+    this.deleteReportAttachFile($event);
   }
 
   updatePdfURL($event) {
+    this.deleteReportAttachFile(this.fileInfoPDF);
     this.fileInfoPDF = [...$event];
+  }
+
+  deletePdfURL($event) {
+    this.deleteReportAttachFile($event);
+  }
+
+  deleteReportAttachFile(fileList) {
+    if (fileList.length === 0) return;
+    if (!fileList[0].id) return;
+
+    this.reportFormService.deleteReportAttachFile(fileList[0].id).subscribe((rs) => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        // this.toast.success(result.message);
+        // this.back();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   filterNotInputFields() {
@@ -183,8 +244,8 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   onSubmit() {
     Promise.all([
       this.create(),
-      this.uploadAttachFile(),
-      this.updateReportAssignment('1')
+      this.updateReportAssignment('1'),
+      ...this.uploadAttachFile()
     ]).then((response) => {
       let successAll = true;
       for (let rs of response) {
@@ -238,30 +299,35 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
       "businessCode": this.baseEntData.businessCode,
       "reportTemplateCode": this.reportFormTemplateCode,
       "type": {
-        "code": "ReportData",
-        "name": "word",
+        "code": "",
+        "name": "pdf",
         "objClass": "ESRReportAttachFileType"
       }
     };
     let getFileInfo = (fileInfo: FilesUploadModel) => {
       return {
-        "name": fileInfo.fileName,
+        "name": fileInfo.name,
         "fileName": fileInfo.fileName,
         "fileType": this.reportFileType,
         "fileSize": fileInfo.fileSize.toString(),
         "fileURL": fileInfo.downloadFileURI
       }
     };
-
-    if (this.fileInfoWord.length > 0) {
-      bodyData = Object.assign(bodyData, getFileInfo(this.fileInfoWord[0]));
-    }
-    if (this.fileInfoPDF.length > 0) {
-      bodyData = Object.assign(bodyData, getFileInfo(this.fileInfoPDF[0]));
-    }
-    if (this.fileInfoPDF.length === 0 && this.fileInfoWord.length === 0) return;
-
-    return this.reportFormService.reportAttachFile(bodyData).toPromise()
+    let responseUploadList = [];
+    let updateAttachFile = (fileInfoList, typeCode) => {
+      if (fileInfoList.length > 0) {
+        this.deleteReportAttachFile(fileInfoList);
+        bodyData["type"].code = typeCode;
+        bodyData = Object.assign(bodyData, getFileInfo(fileInfoList[0]));
+        let promsieScran = this.reportFormService.reportAttachFile(bodyData).toPromise();
+        responseUploadList.push(promsieScran);
+      }
+    };
+    updateAttachFile(this.fileInfoScan, REPORT_FILE_SCAN);
+    updateAttachFile(this.fileInfoPDF, REPORT_FILE_PDF);
+    
+    if (this.fileInfoPDF.length === 0 && this.fileInfoScan.length === 0) return [];
+    return responseUploadList;
   }
 
   updateReportAssignment(code: string) {

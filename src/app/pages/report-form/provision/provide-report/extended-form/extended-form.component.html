@@ -53,7 +53,7 @@
                                 <label class="title">{{'business-report-sign_paper_documents_scan' | translate}}:</label>
                             </div>
                             <div class="col-7 p-1">
-                                <span class="content ml-4">{{fileInfoWord.length}} {{'global_view_uploaded_file' | translate}}</span>
+                                <span class="content ml-4">{{fileInfoScan.length}} {{'global_view_uploaded_file' | translate}}</span>
                                 <button class="btn btn-icon text-info" (click)="openUploadFileScan()" title="{{'digitized-records_upload_file' | translate}}"><i
                                         class="mdi mdi-upload"></i></button>
                             </div>
@@ -108,10 +108,10 @@
     </div>
 </div>
 
-<file-upload-modal #fileInfoScanChild [fileType]="reportFileType" [type]="'word'" [fileData]="fileInfoWord" [multiple]="false"
-    (submit)="updateWordURL($event)">
+<file-upload-modal #fileInfoScanChild [fileType]="reportFileType" [type]="'pdf'" [fileData]="fileInfoScan" [multiple]="false"
+    (submit)="updateScanURL($event)" (onDelete)="deleteScanURL($event)">
 </file-upload-modal>
 
 <file-upload-modal #fileInfoPdfChild [fileType]="reportFileType" [type]="'pdf'" [fileData]="fileInfoPDF" [multiple]="false"
-    (submit)="updatePdfURL($event)">
+    (submit)="updatePdfURL($event)" (onDelete)="deletePdfURL($event)">
 </file-upload-modal>

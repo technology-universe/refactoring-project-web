@@ -251,12 +251,26 @@ export class ReportFormService {
   //#endregion
 
   reportAttachFile(data) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.ESR_REPORT_ATTACH_FILE);
+    const url = this.mainApiUrl.concat(BusiProcConstant.ESR_REPORT_ATTACH_FILE)
+      .replace("/{reportTemplateCode}", "");
     return this.http.post(url, data);
   }
 
+  getReportAttachFile(reportTemplateCode: string) {
+    const url = this.mainApiUrl.concat(BusiProcConstant.ESR_REPORT_ATTACH_FILE)
+      .replace("{reportTemplateCode}", reportTemplateCode);
+    return this.http.get(url);
+  }
+
+  deleteReportAttachFile(id: string) {
+    const url = this.mainApiUrl.concat(BusiProcConstant.ESR_CRUD_REPORT_ATTACH_FILE)
+      .replace("{id}", id);
+    return this.http.delete(url);
+  }
+
   updateReportAssignment(id: string, data) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.ESR_CRUD_REPORT_ASSIGNMENT).replace("{id}", id);
+    const url = this.mainApiUrl.concat(BusiProcConstant.ESR_CRUD_REPORT_ASSIGNMENT)
+      .replace("{id}", id);
     return this.http.put(url, data);
   }
 }
