@@ -93,9 +93,9 @@
     <div class="card-footer text-right" style="height: 4rem;">
         <button class="btn btn-primary p-2" (click)="isDisabledForm = !isDisabledForm; disableForm(isDisabledForm)">
           <span class="mdi mdi-pencil"></span>
-          {{'global_edit' | translate}}
+          {{ (isDisabledForm ? 'global_edit' : 'global_cancel_editing') | translate}}
         </button>
-        <button class="btn btn-success p-2" (click)="onSubmit($event)">
+        <button class="btn btn-success p-2" (click)="onSubmit($event)" [disabled]="isDisabledForm">
           <span class="mdi mdi-content-save"></span>
           {{'global_submit' | translate}}
         </button>

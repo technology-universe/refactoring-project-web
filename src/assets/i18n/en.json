@@ -16,6 +16,7 @@
     "global_detail": "Detail",
     "global_update" : "Update",
     "global_edit": "Edit",
+    "global_cancel_editing": "Cancel Editing",
     "global_preview": "Preview",
     "global_design": "Design",
     "global_delete": "Delete",
