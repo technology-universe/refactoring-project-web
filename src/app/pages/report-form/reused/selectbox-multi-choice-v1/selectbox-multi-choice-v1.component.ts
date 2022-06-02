@@ -2,24 +2,42 @@ import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { Basic } from '@app/core/lib/basic';
 
+export interface ItemSelectboxModel {
+  code: string
+  name: string
+  objClass: ObjClassModel
+}
+
+export interface ObjClassModel {
+  code: string
+}
+
 @Component({
   selector: 'selectbox-multi-choice-v1',
   templateUrl: './selectbox-multi-choice-v1.component.html',
   styleUrls: ['./selectbox-multi-choice-v1.component.scss']
 })
 export class SelectboxMultiChoiceV1Component implements OnInit {
-  @Input() searchId: any;
-  @Input() currentValue: Array<any>;
+  @Input() searchId: string;
+  @Input() currentValue: Array<ItemSelectboxModel>;
   @Input() title: string;
-  @Input() dropdownData;
+  @Input() dropdownData: Array<ItemSelectboxModel>;
   @Input() disabled: boolean = false;
-  @Output() onSelect = new EventEmitter<any>();
+  @Output() onSelect = new EventEmitter<Array<ItemSelectboxModel>>();
 
   scrollbarConfig: PerfectScrollbarConfigInterface =  {};
   
   searchKey: string;
-  showingData: Array<any> = [];
-  returnData: Array<any> = [];
+  showingData: Array<ItemSelectboxModel> = [];
+  returnData: Array<ItemSelectboxModel> = [];
+  
+  private itemAllValue: ItemSelectboxModel = {
+    code: "ALL",
+    name: "Tất cả",
+    objClass: {
+      code: "CLASS_ALL"
+    }
+  };
 
   constructor() {
   }
@@ -42,10 +60,14 @@ export class SelectboxMultiChoiceV1Component implements OnInit {
   }
 
   onCheck(data, isCheck: boolean){    
-    if (isCheck) {
-      this.returnData.push(data)
+    if (data.code === this.itemAllValue.code) {
+      this.returnData = (isCheck) ? this.showingData.filter(i => i.code != data.code) : [];
     } else {
-      this.returnData = this.returnData.filter(i => i.code != data.code);
+      if (isCheck) {
+        this.returnData.push(data);
+      } else {
+        this.returnData = this.returnData.filter(i => i.code != data.code);
+      }
     }
     this.currentValue = this.returnData;
     this.onSelect.emit(this.returnData);
@@ -57,7 +79,7 @@ export class SelectboxMultiChoiceV1Component implements OnInit {
   }
 
   onClickDropdown(){
-    this.showingData = this.dropdownData;
+    this.showingData = [this.itemAllValue, ...this.dropdownData];
   }
 
   refresh() {
