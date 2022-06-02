@@ -81,9 +81,11 @@
                                                     <i>{{'global_no-infor' | translate}}</i>
                                                 </p>
                                             </td>
-                                            <td *ngFor="let r of row | keyvalue" class="text-center" style="min-width: 150px;" height="30">
-                                                <p *ngIf="r.key != 'businessName' && r.key != 'businessCode'">{{r.value}}</p>
-                                            </td> 
+                                            <td *ngFor="let r of row | keyvalue" class="text-center"
+                                                style="min-width: 150px;" height="30">
+                                                <p *ngIf="(r.key != 'businessName' && r.key != 'businessCode')">
+                                                    {{r.value}}</p>
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
