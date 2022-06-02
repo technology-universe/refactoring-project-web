@@ -381,7 +381,7 @@ export class PublicReportFormComponent implements OnInit {
             this.showingData = result.data;
             this.filterNotInputFields();
             this.toast.success(
-              this.translate.instant("global_public_success")
+              this.translate.instant("business-report-enterprise_public_success")
             );
             this.back();
           } else {
