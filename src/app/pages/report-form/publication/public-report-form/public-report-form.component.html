@@ -35,7 +35,7 @@
                                             <button class="btn-action-popup" title="{{'editor-widget-create_by_handmade' | translate}}" [ngClass]="{'active': selectedAddingMode === enterpriseButton.handmade}" (click)="onSelectAddingType(enterpriseButton.handmade)">
                                                 <i class="mdi mdi-hand-pointing-up"></i> <span class="btn-title">{{"editor-widget-add_by_hand" | translate}}</span>
                                             </button>
-                                            <button *ngIf="!hasEnterpriseData()" class="btn-action-popup" title="{{'editor-widget-create_by_import' | translate}}" [ngClass]="{'active': selectedAddingMode === enterpriseButton.importExcel}" (click)="onSelectAddingType(enterpriseButton.importExcel)">
+                                            <button *ngIf="isEditorStatus()" class="btn-action-popup" title="{{'editor-widget-create_by_import' | translate}}" [ngClass]="{'active': selectedAddingMode === enterpriseButton.importExcel}" (click)="onSelectAddingType(enterpriseButton.importExcel)">
                                                 <i class="mdi mdi-microsoft-excel"></i> <span class="btn-title">{{"editor-widget-add_by_excel" | translate}}</span>
                                             </button>
                                         </div>

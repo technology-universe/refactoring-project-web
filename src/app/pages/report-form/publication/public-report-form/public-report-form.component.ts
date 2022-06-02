@@ -176,7 +176,7 @@ export class PublicReportFormComponent implements OnInit {
   onSelectAddingType(mode: string) {
     this.selectedAddingMode = mode;
     if (mode == this.enterpriseButton.handmade) {
-      // do somethings
+      this.loadData(this.dataId);
     }
     if (mode == this.enterpriseButton.importExcel) {
       this.isDisabledSubmitImport = true;
@@ -353,9 +353,9 @@ export class PublicReportFormComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.isDisabledPublic = false;
-            this.filterNotInputFields();
+            this.loadData(this.dataId);
             this.toast.success(
-              this.translate.instant("create-success")
+              this.translate.instant("global_confirm_success")
             );
           } else {
             if (!this.authService.checkInvalidResponse(result))
@@ -381,7 +381,7 @@ export class PublicReportFormComponent implements OnInit {
             this.showingData = result.data;
             this.filterNotInputFields();
             this.toast.success(
-              this.translate.instant("create-success")
+              this.translate.instant("global_public_success")
             );
             this.back();
           } else {
