@@ -155,9 +155,11 @@ export class AggregationDetailComponent implements OnInit {
   }
 
   aggregateDownloadFile() {
-    // this.getAggregationDetail();
+    if(!this.businessCodeArr) {
+      this.businessCodeArr = '';
+    }
     this.disableAggregate = false;
-    this.reported.getAggregationFile('code', 'asc', '', this.reportTemplateCode, 'doc', '').subscribe(res => {
+    this.reported.getAggregationFile('code', 'asc', '', this.reportTemplateCode, 'doc', this.businessCodeArr).subscribe(res => {
       var blobURL = URL.createObjectURL(res);
       window.open(blobURL);
     }, error => {
