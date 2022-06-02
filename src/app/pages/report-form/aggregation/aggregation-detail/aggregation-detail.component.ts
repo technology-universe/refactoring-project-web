@@ -185,7 +185,7 @@ export class AggregationDetailComponent implements OnInit {
       // get value
       obj1 = {};
       //obj1.businessCode = this.dataTableFilter[i][0].businessCode;
-      // obj1.businessName = this.dataTableFilter[i][0].businessName;
+      obj1["00businessName"] = this.dataTableFilter[i][0].businessName;
       this.dataTableFilter[i].forEach(e => {
         obj1[e.nameFieldCode.toString()] = e.valueField;
         // get header
@@ -193,13 +193,15 @@ export class AggregationDetailComponent implements OnInit {
           obj = {};
           obj.nameField = e.nameField;
           obj.nameFieldCode = e.nameFieldCode;
+          
           this.dsHeader.push(obj);
         }
       });
       this.dsValue.push(obj1);
+      this.dsHeader.sort((a, b) => (a.nameFieldCode < b.nameFieldCode) ? -1 : 1);
+      this.dsValue.sort((a, b) => (a.nameFieldCode < b.nameFieldCode) ? -1 : 1);
     }
-    this.dsHeader.sort((a, b) => (a.nameFieldCode < b.nameFieldCode) ? -1 : 1);
-    this.dsValue.sort((a, b) => (a.nameFieldCode < b.nameFieldCode) ? -1 : 1);
+   
     // let obj3: any = {};
     // for (let i = 0; i < this.dsHeader.length; i++) {
     //   for (let j = 0; j < this.dataTableFilter.length; j++) {
@@ -214,7 +216,7 @@ export class AggregationDetailComponent implements OnInit {
     //   }
     // }
     //console.log("obj3", obj3);
-    //console.log("dsValue", this.dsValue);
+    console.log("dsValue", this.dsValue);
     //console.log("dsHeader", this.dsHeader);
   }
   
