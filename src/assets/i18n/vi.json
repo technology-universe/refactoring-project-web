@@ -9,6 +9,8 @@
     "global_minimize": "Thu nhỏ",
     "global_maximize": "Mở rộng",
     "global_download": "Tải về",
+    "global_confirm_success": "Xác nhận thành công",
+    "global_public_success": "Công khai thành công",
     "global_view_attach_file": "Xem tệp đính kèm",
     "global_view_uploaded_file": " tập tin được tải lên.",
     "global_view_attach_file-min": "Xem tệp",
