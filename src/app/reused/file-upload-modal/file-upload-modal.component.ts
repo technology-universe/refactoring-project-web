@@ -18,6 +18,7 @@ export class FileUploadModalComponent implements OnInit {
   @ViewChild('multiUploadFileModal') modalLicense: any;
   @ViewChild(ViewAttachFileModalComponent) _viewAttachFileModal: ViewAttachFileModalComponent;
   @Output() submit = new EventEmitter<any>();
+  @Output() onDelete = new EventEmitter<any>();
   @Input() size: string = "md";
   @Input() fileType: string = "";
   @Input() type: string = "";
@@ -168,6 +169,7 @@ export class FileUploadModalComponent implements OnInit {
   deleteFile(fileName: string) {
     this.fileUploaded = this.fileUploaded.filter((item) => item.fileName !== fileName);
     this.filesUpload = this.filesUpload.filter((item => item.name !== fileName));
+    this.onDelete.emit(this.fileUploaded);
   }
 
   onFileSelected($event) {    

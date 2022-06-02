@@ -6,6 +6,7 @@ export class SelectboxModel {
 }
 
 export class FilesUploadModel {
+    id?: string
     downloadFileURI: string;
     fileName: string;
     type: string;
