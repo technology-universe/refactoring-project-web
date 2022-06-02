@@ -100,6 +100,11 @@ export class TabsCountComponent implements OnInit {
         this.getObjectKey(this.cri);
         this.generateData21();
       }
+      if (this.cri == null && this.location == null && this.times == null) {
+        this.modelCode = 2;
+        this.getObjectKey(null);
+        this.generateDataAll();
+      }
       this.generateTitle();
     }
     if (data == null) {
@@ -445,6 +450,14 @@ export class TabsCountComponent implements OnInit {
     }
     this.addTotal(this.dataTableGenerateAll)
 
+  }
+  generateDataAll() {
+    this.dataTableGenerateAll = [];
+    const dataTableGenerate = [];
+    dataTableGenerate.push('Tất cả');
+    var value = this.checkValue('_');
+    dataTableGenerate.push(value);
+    this.dataTableGenerateAll.push(dataTableGenerate);
   }
 
 

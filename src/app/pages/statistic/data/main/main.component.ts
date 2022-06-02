@@ -464,33 +464,33 @@ export class MainComponent implements OnInit {
     return true
   }
   isDisabledStatisticBtn() {
-    if (this.selectionDataId != '' && this.selectionCriterionId != null) {
-      return false
-    }
-    else if (this.selectionDataId != '' && this.selectionDistrict != null) {
-      return false
-    }
+    // if (this.selectionDataId != '' && this.selectionCriterionId != null) {
+    //   return false
+    // }
+    // else if (this.selectionDataId != '' && this.selectionDistrict != null) {
+    //   return false
+    // }
 
-    else {
-      switch (this.statisticByTimeId) {
-        case "Date2Date":
-          if (this.selectionFromDate && this.selectionToDate) return false;
-          else return true;
-        case "Month":
-          if (this.selectionYear) return false;
-          else return true;
-        case "Quarter":
-          if (this.selectionYear) return false;
-          else return true;
-        case "Year":
-          return false;
+    // else {
+    //   switch (this.statisticByTimeId) {
+    //     case "Date2Date":
+    //       if (this.selectionFromDate && this.selectionToDate) return false;
+    //       else return true;
+    //     case "Month":
+    //       if (this.selectionYear) return false;
+    //       else return true;
+    //     case "Quarter":
+    //       if (this.selectionYear) return false;
+    //       else return true;
+    //     case "Year":
+    //       return false;
 
-        default:
-          return true;
-      }
-    }
+    //     default:
+    //       return true;
+    //   }
+    // }
 
-    return false;
+    return !this.selectionDataId;
   }
 
   open() {
