@@ -278,25 +278,34 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
       this.toast.error("Vui lòng chuyển trạng thái chỉnh sửa");
       return;
     }
-    const data = AutoFormProcess.ProcessingDataToObjectReportForm(this._returnData);
-    const postData = {
-      "objClassITDCode": this.baseEntData.objClass.code,
-      "businessCode": this.baseEntData.businessCode,
-      "reportTemplateCode": this.reportFormTemplateCode,
-      "ESRReportDatas": []
-    };
 
-    for (const [key, value] of Object.entries(data)) {
-      postData.ESRReportDatas.push({
+    let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
+    if (requirementData.isValid) {
+      const data = AutoFormProcess.ProcessingDataToObjectReportForm(this._returnData);
+      const postData = {
         "objClassITDCode": this.baseEntData.objClass.code,
         "businessCode": this.baseEntData.businessCode,
         "reportTemplateCode": this.reportFormTemplateCode,
-        "reportDesignCode": key,
-        "value": typeof value === 'string' ? value : (value !== null ? JSON.stringify(value) : undefined),
-      });
+        "ESRReportDatas": []
+      };
+  
+      for (const [key, value] of Object.entries(data)) {
+        postData.ESRReportDatas.push({
+          "objClassITDCode": this.baseEntData.objClass.code,
+          "businessCode": this.baseEntData.businessCode,
+          "reportTemplateCode": this.reportFormTemplateCode,
+          "reportDesignCode": key,
+          "value": typeof value === 'string' ? value : (value !== null ? JSON.stringify(value) : undefined),
+        });
+      }
+  
+      return this.reportFormService.createReportFormData(postData).toPromise();
+      
+    } else {
+      let fields = requirementData.invalidFields.join(", ");
+      this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
+      return;
     }
-
-    return this.reportFormService.createReportFormData(postData).toPromise();
   }
 
   uploadAttachFile() {
