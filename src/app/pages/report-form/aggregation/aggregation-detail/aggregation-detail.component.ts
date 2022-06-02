@@ -192,8 +192,10 @@ export class AggregationDetailComponent implements OnInit {
       });
       this.dsValue.push(obj1);
     }
-
+    this.dsHeader.sort((a, b) => (a.nameFieldCode < b.nameFieldCode) ? -1 : 1);
+    this.dsValue.sort((a, b) => (a.nameFieldCode < b.nameFieldCode) ? -1 : 1);
     // console.log("dsValue", this.dsValue);
     // console.log("dsHeader", this.dsHeader);
   }
+  
 }
