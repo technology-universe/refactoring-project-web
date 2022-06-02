@@ -40,6 +40,11 @@ export class DynamicSelectboxMultiChoiceComponent implements OnInit {
       this.mainApiUrl = this.apiUrl;
       this.loadData(this.searchKey);
     }
+
+    if (this.dataSource?.length && !this.apiUrl) {
+      this.returnData = this.currentValue ? this.currentValue : [];
+      this.loadData(this.searchKey);
+    }
   }
 
   ngAfterViewInit() {
@@ -73,7 +78,7 @@ export class DynamicSelectboxMultiChoiceComponent implements OnInit {
   }
 
   loadData(searchKey: string) {
-    if (this.dataSource) {
+    if (this.dataSource?.length && !this.apiUrl) {
       this.dropdownData = this.showingData = this.dataSource;
       return;
     }

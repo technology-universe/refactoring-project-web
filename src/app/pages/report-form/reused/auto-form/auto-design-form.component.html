@@ -122,7 +122,15 @@
               class="mb-2"
             >
             
-              <ng-container *ngIf="!item.value.dataSourceCustom?.length">
+              <dynamic-form-multi-choice
+                [dataSource]="item.value.dataSourceCustom"
+                [searchId]="'searchForSelectMultiChoice'"
+                [apiUrl]="item.value.dataSourceApiL1 || item.value.apiUrl"
+                [currentValue]="item.value.value"
+                (onSelect)="item.value.value = $event; onChangeSelectbox()"
+              ></dynamic-form-multi-choice>
+            
+              <!-- <ng-container *ngIf="!item.value.dataSourceCustom?.length">
                 <auto-form-multi-choice
                   [searchId]="'searchForSelectMultiChoice'"
                   [apiUrl]="item.value.dataSourceApiL1 || item.value.apiUrl"
@@ -140,7 +148,7 @@
                   [currentValue]="item.value.value"
                   (onSelect)="item.value.value = $event; onChangeSelectbox()"
                 ></dynamic-form-multi-choice>
-              </ng-container>
+              </ng-container> -->
             </div>
             <div
               *ngIf="item.value.componentUI == 'GeoPoint'"

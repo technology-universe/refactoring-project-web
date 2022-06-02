@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewChild, SimpleChanges } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FieldsService } from '@core/services/fields/fields.service';
 import { ApiReturnModel } from '@shared/models/global.model';
@@ -31,18 +31,8 @@ export class SelectboxMultiChoiceComponent implements OnInit {
     this.returnData = this.currentValue ? this.currentValue : [];
   }
 
-  ngOnChanges(changes: SimpleChanges): void {    
-    if (this.mainApiUrl !== this.apiUrl) {
-      this.dropdownData = [];
-      this.showingData = [];
-      this.returnData = this.currentValue ? this.currentValue : [];
-      this.mainApiUrl = this.apiUrl;
-      this.loadData(this.searchKey);
-    }
-  }
-
   ngAfterViewInit(){
-    // this.mainApiUrl = this.apiUrl;
+    this.mainApiUrl = this.apiUrl;
     this.loadData(this.searchKey);
   }
 
@@ -62,18 +52,13 @@ export class SelectboxMultiChoiceComponent implements OnInit {
     if (isCheck) {
       this.returnData.push(code)
     } else {
-      const index = this.returnData.findIndex(element => element === code);
-      if (index >= 0) {
-        this.returnData.splice(index, 1);
-      }
-      // this.returnData = Basic.removeItem(this.returnData, code)
+      this.returnData = Basic.removeItem(this.returnData, code)
     }
     this.onSelect.emit(this.returnData);
   }
 
   loadData(searchKey: string){
-    this.mainApiUrl = this.mainApiUrl?.replace("&searchKey=", "")?.replace("?searchKey=", "");
-    if (this.mainApiUrl?.includes("?")) this.apiUrl = this.mainApiUrl + "&searchKey=" + searchKey;
+    if (this.mainApiUrl.includes("?")) this.apiUrl = this.mainApiUrl + "&searchKey=" + searchKey;
     else this.apiUrl = this.mainApiUrl + "?searchKey=" + searchKey;
     
     this.fieldsService.getSelectboxForPopupEditor(this.apiUrl).subscribe(rs => {
