@@ -82,24 +82,39 @@
               *ngIf="item.value.componentUI == 'Combobox(SingleChoice)'"
               class="mb-2"
             >
+            
               <ng-container *ngIf="!item.value.dataSourceCustom?.length">
-                <auto-form-single-choice
+                <!-- <auto-form-single-choice
                   [apiUrl]="item.value.dataSourceApiL1 || item.value.apiUrl"
                   [formData]="data"
                   [parentCmbUI]="item.value.parentCmbUI"
                   [currentValue]="item.value.value"
                   (onSelect)="item.value.value = $event; onChangeSelectbox()"
-                ></auto-form-single-choice>
+                ></auto-form-single-choice> -->
+                <dynamic-selectbox-w-search
+                  [data]="getDataSource(item.value.dataSourceApiL1 || item.value.apiUrl)"
+                  [searchId]="item.value.code"
+                  [title]="item.value.name"
+                  [selectedData]="item.value.value"
+                  (onSelect)="item.value.value = $event?.data; onChangeSelectbox()"
+                ></dynamic-selectbox-w-search>
               </ng-container>
               
               <ng-container *ngIf="item.value.dataSourceCustom?.length">
-                <dynamic-form-single-choice
+                <!-- <dynamic-form-single-choice
                   [dataSource]="item.value.dataSourceCustom"
                   [formData]="data"
                   [parentCmbUI]="item.value.parentCmbUI"
                   [currentValue]="item.value.value"
                   (onSelect)="item.value.value = $event; onChangeSelectbox()"
-                ></dynamic-form-single-choice>
+                ></dynamic-form-single-choice> -->
+                <dynamic-selectbox-w-search
+                  [data]="item.value.dataSourceCustom"
+                  [searchId]="item.value.code"
+                  [title]="item.value.name"
+                  [selectedData]="item.value.value"
+                  (onSelect)="item.value.value = $event?.data; onChangeSelectbox()"
+                ></dynamic-selectbox-w-search>
               </ng-container>
             </div>
             <div

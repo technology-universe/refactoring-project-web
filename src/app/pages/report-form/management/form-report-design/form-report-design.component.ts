@@ -58,6 +58,7 @@ export class FormReportDesignComponent implements OnInit {
   fieldDefaultSize = 12;
   fieldMinSize = 3;
   fieldMaxSize = 12;
+  dataSourceStore = [];
 
   private _subscription: Subscription;
 
@@ -133,6 +134,9 @@ export class FormReportDesignComponent implements OnInit {
               this._returnData[element.code].dataSourceCustom = extra.dataSourceCustom;
               this._returnData[element.code].apiUrl = extra.dataSourceApi;
               this._returnData[element.code].apiURL = extra.dataSourceApi;
+
+              this.getDataSource(extra.dataSourceApi);
+              this.getDataSource(extra.dataSourceApiL1);
             });
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -535,6 +539,23 @@ export class FormReportDesignComponent implements OnInit {
 
     this._returnData[field.code] = field;
     // this.filterNotInputFields();
+    this.getDataSource(data.inputDataSourceApi);
+    this.getDataSource(data.inputDataSourceApiL1);
+  }
+
+  async getDataSource(url: string) {
+    if (!url) return;
+
+    const dataSource = this.dataSourceStore.find(element => element.url === url);
+    if (dataSource?.data) return dataSource;
+
+    const result = await this.fieldsService.getSelectboxForPopupEditor(url).toPromise();    
+    if (result['code'] !== 0) return;
+    
+    this.dataSourceStore.push({
+      url: url,
+      data: result['data'],
+    });
   }
 
   onDeleteField(data) {

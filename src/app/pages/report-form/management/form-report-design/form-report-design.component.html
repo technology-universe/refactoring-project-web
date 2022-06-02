@@ -54,6 +54,7 @@
             (drop)="handleFormDrop($event)"
           >
             <auto-design-form
+              [dataSourceStore]="dataSourceStore"
               [data]="_returnData"
               (onFormChange)="onFormChange($event)"
               (onMoveField)="onMoveField($event)"

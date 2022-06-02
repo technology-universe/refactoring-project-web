@@ -3,6 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
+import { FieldsService } from '@app/core/services/fields/fields.service';
 import { ReportFormFieldsModel } from '@app/pages/report-form/shared/models/report-form.model';
 import { ReportFormService } from '@app/pages/report-form/shared/services/report-form.service';
 import { ReportManagementService } from '@app/pages/report-form/shared/services/report-management.service';
@@ -34,10 +35,12 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   reportFileType: string = "ESRReportAttachFile";
   fileInfoWord: FilesUploadModel[] = [];
   fileInfoPDF: FilesUploadModel[] = [];
+  dataSourceStore = [];
 
   constructor(
     private authService: AuthService,
     private activatedRoute: ActivatedRoute,
+    private fieldsService: FieldsService,
     public translate: TranslateService,
     public toast: ToastrService,
     public basicService: BasicService,
@@ -117,6 +120,9 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
           this._returnData[element.code].dataSourceApiL1 = extra.dataSourceApiL1;
           this._returnData[element.code].dataSourceCustom = extra.dataSourceCustom;
           this._returnData[element.code].apiUrl = extra.dataSourceApi;
+
+          this.getDataSource(extra.dataSourceApi);
+          this.getDataSource(extra.dataSourceApiL1);
         });
 
         this.reportFormService.getReportFormData(this.reportFormTemplateCode, this.businessCode).subscribe(rs => {
@@ -126,7 +132,7 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
               try {
                 const json = JSON.parse(element.value);
                 if (this._returnData[element.reportDesignCode].componentUI === 'Combobox(SingleChoice)') {
-                  this._returnData[element.reportDesignCode].value = json.code;
+                  this._returnData[element.reportDesignCode].value = json;
                 } else if (this._returnData[element.reportDesignCode].componentUI === 'Combobox(MultiChoice)') {
                   this._returnData[element.reportDesignCode].value = json.map(ele => ele.code);
                 } else {
@@ -189,7 +195,7 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
       let successAll = true;
       for (let rs of response) {
         let result = rs as ApiReturnModel;
-        if (result.code == 0) {
+        if (result?.code == 0) {
           this.toast.success(result.message);
         } else {
           successAll = false;
@@ -210,7 +216,7 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
       this.toast.error("Vui lòng chuyển trạng thái chỉnh sửa");
       return;
     }
-    const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+    const data = AutoFormProcess.ProcessingDataToObjectReportForm(this._returnData);
     const postData = {
       "objClassITDCode": this.baseEntData.objClass.code,
       "businessCode": this.baseEntData.businessCode,
@@ -271,6 +277,21 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
       }
     };
     return this.reportFormService.updateReportAssignment(this.dataId, bodyData).toPromise();
+  }
+
+  async getDataSource(url: string) {
+    if (!url) return;
+
+    const dataSource = this.dataSourceStore.find(element => element.url === url);
+    if (dataSource?.data) return dataSource;
+
+    const result = await this.fieldsService.getSelectboxForPopupEditor(url).toPromise();    
+    if (result['code'] !== 0) return;
+    
+    this.dataSourceStore.push({
+      url: url,
+      data: result['data'],
+    });
   }
 
   disableForm(disabled: boolean) {

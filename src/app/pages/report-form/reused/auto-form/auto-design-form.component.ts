@@ -12,6 +12,7 @@ import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 })
 export class AutoDesignFormComponent implements OnInit {
   @Input() data: object;
+  @Input() dataSourceStore: any;
   @Input() isDesign: boolean = true;
   @Output() onFormChange = new EventEmitter<object>();
   @Output() onClickGeoPoint = new EventEmitter<object>();
@@ -146,6 +147,12 @@ export class AutoDesignFormComponent implements OnInit {
 
   isEmpty(object) {
     return Object.keys(object).length === 0
+  }
+
+  getDataSource(url) {
+    if (!this.dataSourceStore) return [];
+    const result = this.dataSourceStore.find(element => element.url === url);
+    return result?.data;
   }
 
   //#endregion

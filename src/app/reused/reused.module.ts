@@ -30,6 +30,7 @@ import { DynamicSelectboxMultiChoiceComponent } from './dynamic-form/selectbox-m
 import { TagsInputVComponent } from './tags-input-v/tags-input-v.component';
 import { FormsModule } from '@angular/forms';
 import { TypeaheadModule } from 'ngx-bootstrap/typeahead'
+import { DynamicSelectboxWSearchComponent } from './dynamic-form/selectbox-w-search/selectbox-w-search.component';
 
 @NgModule({
   declarations: [
@@ -55,7 +56,8 @@ import { TypeaheadModule } from 'ngx-bootstrap/typeahead'
     FileUploadModalComponent,
     DynamicSelectboxSingleChoiceComponent,
     DynamicSelectboxMultiChoiceComponent,
-    TagsInputVComponent
+    TagsInputVComponent,
+    DynamicSelectboxWSearchComponent,
   ],
   imports: [
     CommonModule,
@@ -87,7 +89,8 @@ import { TypeaheadModule } from 'ngx-bootstrap/typeahead'
     FileUploadModalComponent,
     DynamicSelectboxSingleChoiceComponent,
     DynamicSelectboxMultiChoiceComponent,
-    TagsInputVComponent
+    TagsInputVComponent,
+    DynamicSelectboxWSearchComponent,
   ]
 })
 export class ReusedModule { }

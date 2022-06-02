@@ -285,6 +285,44 @@ export class AutoFormProcess {
     }
     return obj;
   }
+  
+  public static ProcessingDataToObjectReportForm(data) {
+    let obj = {};
+    for (const [key, value] of Object.entries(data)) {
+      let _value = value as any;
+      if (_value.componentUi == "Combobox(SingleChoice)") {
+        if (_value.value) {
+          obj[key] = _value.value;
+        } else {
+          obj[key] = null;
+        }
+      } else if (
+        _value.type == "ArrayObjType" &&
+        _value.componentUi == "Combobox(MultiChoice)"
+      ) {
+        if (_value.value) {
+          let stringArr = _value.value as string[];
+          let arr = [];
+          for (let i of stringArr) {
+            arr.push({
+              code: i,
+            });
+          }
+          obj[key] = arr;
+        } else {
+          obj[key] = null;
+        }
+      } else if (_value.type == "string" && _value.componentUi == "InputText") {
+        obj[key] = Basic.trimAndRemoveDoubleSpace(_value.value);
+      } else if (_value.type == "DateTime") {
+        obj[key] = Basic.DateTimeLocalToDateTime(_value.value);
+      } else {
+        // obj[key] = _value.value ? _value.value + "" : "";
+        obj[key] = _value.value;
+      }
+    }
+    return obj;
+  }
 
   public static checkFirstInputKey(key: string, data: any) {
     let focusInput: string[] = ["string", "double", "int", "float"];
