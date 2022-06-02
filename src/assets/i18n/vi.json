@@ -1248,6 +1248,7 @@
     "statistic-export": "Xuất báo cáo",
     "statistic-export-excel": "Xuất Excel .xlsx",
     "statistic-export-pdf": "Xuất PDF .pdf",
+    "statistic-export-word": "Xuất Word .docx",
     "statistic-select-date": "Chọn ngày ...",
     "statistic-select-this-month": "Tháng hiện tại",
     "statistic-select-quarter-1": "Quý 1",
@@ -3200,5 +3201,5 @@
     "business-report-code": "Mã báo cáo doanh nghiệp",
     "business-report-aggregate": "Tổng hợp số liệu",
     "business-report-successful_submission": "Trình sở thành công",
-    "business-report-download": "Tải mẫu báo cáo"
+    "business-report-download": "Tải báo cáo"
 }

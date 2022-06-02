@@ -154,16 +154,20 @@ export class AggregationDetailComponent implements OnInit {
     // console.log("isCheckValue", val);
   }
 
-  aggregateDownloadFile() {
-    // this.getAggregationDetail();
+  aggregateDownloadFile(type) {
+    if(!this.businessCodeArr) {
+      this.businessCodeArr = '';
+    }
+    if (!type || type == '') {
+      type = 'doc';
+    }
     this.disableAggregate = false;
-    this.reported.getAggregationFile('code', 'asc', '', this.reportTemplateCode, 'doc', '').subscribe(res => {
+    this.reported.getAggregationFile('code', 'asc', '', this.reportTemplateCode, type, this.businessCodeArr).subscribe(res => {
       var blobURL = URL.createObjectURL(res);
       window.open(blobURL);
     }, error => {
       this.toast.error(error.message);
     });
-
   }
 
   back() {
