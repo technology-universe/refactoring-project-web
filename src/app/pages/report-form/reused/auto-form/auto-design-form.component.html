@@ -89,14 +89,14 @@
                   [formData]="data"
                   [parentCmbUI]="item.value.parentCmbUI"
                   [currentValue]="item.value.value"
-                  (onSelect)="item.value.value = $event; onChangeSelectbox()"
+                  (onSelect)="item.value.value = $event; onChangeSelectbox($event?.data)"
                 ></auto-form-single-choice> -->
                 <dynamic-selectbox-w-search
-                  [data]="getDataSource(item.value.dataSourceApiL1 || item.value.apiUrl)"
+                  [data]="getDataSource(item.value.dataSourceApiL1 || item.value.apiUrl, item.value.idFieldParent)"
                   [searchId]="item.value.code"
                   [title]="item.value.name"
                   [selectedData]="item.value.value"
-                  (onSelect)="item.value.value = $event?.data; onChangeSelectbox()"
+                  (onSelect)="item.value.value = $event?.data; onChangeSelectbox(item.key)"
                 ></dynamic-selectbox-w-search>
               </ng-container>
               
@@ -106,14 +106,14 @@
                   [formData]="data"
                   [parentCmbUI]="item.value.parentCmbUI"
                   [currentValue]="item.value.value"
-                  (onSelect)="item.value.value = $event; onChangeSelectbox()"
+                  (onSelect)="item.value.value = $event; onChangeSelectbox($event?.data)"
                 ></dynamic-form-single-choice> -->
                 <dynamic-selectbox-w-search
                   [data]="item.value.dataSourceCustom"
                   [searchId]="item.value.code"
                   [title]="item.value.name"
                   [selectedData]="item.value.value"
-                  (onSelect)="item.value.value = $event?.data; onChangeSelectbox()"
+                  (onSelect)="item.value.value = $event?.data; onChangeSelectbox($event?.data)"
                 ></dynamic-selectbox-w-search>
               </ng-container>
             </div>
@@ -127,7 +127,7 @@
                 [searchId]="'searchForSelectMultiChoice'"
                 [apiUrl]="item.value.dataSourceApiL1 || item.value.apiUrl"
                 [currentValue]="item.value.value"
-                (onSelect)="item.value.value = $event; onChangeSelectbox()"
+                (onSelect)="item.value.value = $event; onChangeSelectbox($event?.data)"
               ></dynamic-form-multi-choice>
             
               <!-- <ng-container *ngIf="!item.value.dataSourceCustom?.length">
@@ -146,7 +146,7 @@
                   [searchId]="'searchForSelectMultiChoice'"
                   [apiUrl]="item.value.dataSourceApiL1 || item.value.apiUrl"
                   [currentValue]="item.value.value"
-                  (onSelect)="item.value.value = $event; onChangeSelectbox()"
+                  (onSelect)="item.value.value = $event; onChangeSelectbox($event?.data)"
                 ></dynamic-form-multi-choice>
               </ng-container> -->
             </div>

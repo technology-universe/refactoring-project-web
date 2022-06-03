@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, ViewChild, SimpleChanges } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { Basic } from '@core/lib/basic';
 
@@ -15,6 +15,7 @@ export class DynamicSelectboxWSearchComponent implements OnInit {
   @Input() title: string;
   @Input() disabled: boolean;
   @Output() onSelect = new EventEmitter<any>();
+  @Output() onReload = new EventEmitter<any>();
 
   searchKey: string = "";
   scrollbarConfig: PerfectScrollbarConfigInterface =  {};
@@ -31,7 +32,11 @@ export class DynamicSelectboxWSearchComponent implements OnInit {
     else this.searchId = this.searchId + Basic.uuidGenerator();
   }
 
-  ngOnChanges(): void {
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes.selectedData && changes.selectedData.currentValue?.code === changes.selectedData?.previousValue?.code) {
+      this.title = this.firstTitle;
+    }
+
     if (this.selectedData) {
       const selectedItem = this.data.find(element => element.code === this.selectedData || element.code === this.selectedData?.code);
       this.title = selectedItem?.name || this.firstTitle;

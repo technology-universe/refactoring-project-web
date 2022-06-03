@@ -25,6 +25,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
   @Input() idForm: string;
   @Input() size: string;
   @Input() selectedDataType: ReportFormDataTypeModel;
+  @Input() listField: any;
 
   actionFormGroup: FormGroup;
   idField: string;
@@ -55,6 +56,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
   allDataTypes: ReportFormDataTypeModel[] = [];
   allRequimentData: any[] = []
   seqNum;
+  listFieldSingleCombobox = [];
 
   constructor(private mainService: MainService, private authService: AuthService, private modalService: NgbModal,
     public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private reportFormService: ReportFormService) {
@@ -68,6 +70,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
       maxSize: new FormControl('', [Validator.NumberValidator]),
       minSize: new FormControl('', [Validator.NumberValidator]),
       require: new FormControl('', []),
+      idFieldParent: new FormControl('', []),
       note: new FormControl('', [Validator.TextValidator]),
       dataSourceType: new FormControl('', []),
       dataSourceApi: new FormControl('', []),
@@ -86,6 +89,8 @@ export class CreateInputComponent implements OnInit, OnChanges {
     if (this.selectedDataType) {
       this.actionFormGroup.get('dataType').setValue(this.selectedDataType.code);
     }
+
+    this.getListFieldSingleCombobox();
   }
 
   get name() {
@@ -108,6 +113,9 @@ export class CreateInputComponent implements OnInit, OnChanges {
   }
   get require() {
     return this.actionFormGroup.get('require');
+  }
+  get idFieldParent() {
+    return this.actionFormGroup.get('idFieldParent');
   }
   get note() {
     return this.actionFormGroup.get('note');
@@ -140,6 +148,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
       inputMinValue: (form.dataType === "int" || form.dataType === "decimal") ? parseFloat(form.minValue) : null,
       inputMaxValue: (form.dataType === "int" || form.dataType === "decimal") ? parseFloat(form.maxValue) : null,
       inputValidateRegex: dataType.validateRegex,
+      inputIdFieldParent: form.idFieldParent,
       inputRequired: form.require,
       inputNote: form.note,
       inputComponentUI: dataType.componentUi,
@@ -209,6 +218,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
         "maxValue": null,
         "minValue": null,
         "require": "",
+        "idFieldParent": "",
         "note": "",
         "dataSourceType": "",
         "dataSourceApi": "",
@@ -229,6 +239,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
         "maxValue": typeof this.eFormInputData.inputMaxValue == "number" ? this.eFormInputData.inputMaxValue : null,
         "minValue": typeof this.eFormInputData.inputMinValue == "number" ? this.eFormInputData.inputMinValue : null,
         "require": this.eFormInputData.inputRequired ? this.eFormInputData.inputRequired : "",
+        "idFieldParent": this.eFormInputData.inputIdFieldParent ? this.eFormInputData.inputIdFieldParent : "",
         "note": this.eFormInputData.inputNote ? this.eFormInputData.inputNote : "",
         "dataSourceType": this.eFormInputData.inputDataSourceType ? this.eFormInputData.inputDataSourceType : "",
         "dataSourceApi": this.eFormInputData.inputDataSourceApi ? this.eFormInputData.inputDataSourceApi : "",
@@ -319,6 +330,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
     if (dataTypeCode == '2') {
       this.actionFormGroup.get('dataSourceApi').setValue('');
     }
+    this.actionFormGroup.get('idFieldParent').setValue('');
     this.actionFormGroup.get('dataSourceCode').setValue('');
     this.actionFormGroup.get('dataSourceApiL1').setValue('');
     this.actionFormGroup.get('dataSourceCodeL1').setValue('');
@@ -336,14 +348,18 @@ export class CreateInputComponent implements OnInit, OnChanges {
   }
 
   onChangeSelectbox(event, dataSourceType) {
-    if (dataSourceType == '2') {
+    if (dataSourceType == 'parent') {
+      this.actionFormGroup.get('idFieldParent').setValue(event);
+    } else if (dataSourceType == '2') {
       // http://113.161.160.168:7444/doit-api-report/v1/objField/byCode?classCode=InspectionPlan&searchKey=&sortOrder=asc&sortBy=name&level=1
       this.actionFormGroup.get('dataSourceCode').setValue(event);
       this.actionFormGroup.get('dataSourceApi').setValue(`{ReportApiURL}/objField/byCode?classCode=${event}&sortBy=name&level=1`);
       // this.actionFormGroup.get('dataSourceApi').setValue(`{MainApiURL}/ObjType/byObjClass/${event}?sortBy=name`);
+      this.actionFormGroup.get('idFieldParent').setValue('');
       this.actionFormGroup.get('dataSourceCodeL1').setValue('');
       this.actionFormGroup.get('dataSourceApiL1').setValue('');
     } else {
+      this.actionFormGroup.get('idFieldParent').setValue('');
       this.actionFormGroup.get('dataSourceCode').setValue(event);
       this.actionFormGroup.get('dataSourceApi').setValue(`{MainApiURL}/${event}?sortBy=name`);
     }
@@ -351,8 +367,19 @@ export class CreateInputComponent implements OnInit, OnChanges {
 
   onChangeSelectboxL1(event) {
     // http://113.161.160.168:7444/doit-api-main/v1/ObjType/byObjClass/CoordinateAgency?searchKey=&sortOrder=asc&sortBy=name
+    this.actionFormGroup.get('idFieldParent').setValue('');
     this.actionFormGroup.get('dataSourceCodeL1').setValue(event.code);
     this.actionFormGroup.get('dataSourceApiL1').setValue(event.apiURL);
+  }
+
+  getListFieldSingleCombobox() {
+    if (!this.listField) return;
+    this.listFieldSingleCombobox = [];
+    for (const key in this.listField) {
+      if (key === this.actionFormGroup.get('idField').value) continue;
+      if (this.listField[key].type !== 'single-combobox') continue;
+      this.listFieldSingleCombobox.push({ ...this.listField[key], code: key });
+    }
   }
 
 }

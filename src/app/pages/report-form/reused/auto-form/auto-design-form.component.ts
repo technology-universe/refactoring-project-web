@@ -1,8 +1,9 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, ViewEncapsulation, SimpleChanges } from '@angular/core';
 import { AutoFormProcess } from '@core/lib/auto-form-process';
 import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { Basic } from '@core/lib/basic';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
+import { FieldsService } from '@app/core/services/fields/fields.service';
 
 @Component({
   selector: 'auto-design-form',
@@ -22,12 +23,19 @@ export class AutoDesignFormComponent implements OnInit {
   @Output() onDeleteField = new EventEmitter<object>();
   @Output() onResizeField = new EventEmitter<object>();
 
-  constructor(private pubSubService: PubSubService) {
+  constructor(
+    private fieldsService: FieldsService,
+    private pubSubService: PubSubService
+  ) {
   }
 
   ngOnInit(): void {
     if (!this.data) this.data = {};
     if (typeof this.isDesign != "boolean") this.isDesign = true;
+  }
+
+  ngOnChanges(change: SimpleChanges): void {
+    this.getAllDataSource();
   }
 
   //#region Events
@@ -36,7 +44,14 @@ export class AutoDesignFormComponent implements OnInit {
     this.onFormChange.emit(this.data);
   }
 
-  onChangeSelectbox() {
+  onChangeSelectbox(event) {
+    for (const key in this.data) {
+      if (Object.prototype.hasOwnProperty.call(this.data, key)) {
+        const element = this.data[key];
+        if(element.idFieldParent === event) element.value = "";
+      }
+    }
+    this.getAllDataSource();
     this.onFormChange.emit(this.data);
     this.pubSubService.onSelectSelectboxPub(this.data);
   }
@@ -149,10 +164,58 @@ export class AutoDesignFormComponent implements OnInit {
     return Object.keys(object).length === 0
   }
 
-  getDataSource(url) {
+  getDataSource(url: string, idFieldParent: string = '') {
     if (!this.dataSourceStore) return [];
+
+    if (idFieldParent) {
+      const result = this.dataSourceStore.find(element => element.idFieldParent === idFieldParent);
+      return result?.data;
+    }
+
     const result = this.dataSourceStore.find(element => element.url === url);
     return result?.data;
+  }
+
+  async getAllDataSource() {
+    for (const key in this.data) {
+      if (Object.prototype.hasOwnProperty.call(this.data, key)) {
+        const element = this.data[key];
+
+        if (element.type === 'single-combobox') {
+          let apiUrl = element.dataSourceApiL1 || element.apiUrl;
+
+          let item;
+          if (element.idFieldParent) {            
+            item = this.dataSourceStore.find(ele => ele.idFieldParent === element.idFieldParent);
+
+            const valueFieldParent = this.data[element.idFieldParent]?.value?.code;
+            apiUrl = apiUrl
+              .replace('District', 'District/of/' + valueFieldParent)
+              .replace('Ward', 'Ward/of/' + valueFieldParent);
+          }
+
+          if (!apiUrl || this.dataSourceStore.some(element => element.url === apiUrl)) continue;
+
+          try {
+            const result = await this.fieldsService.getSelectboxForPopupEditor(apiUrl).toPromise();
+            if (result['code'] !== 0) continue;
+
+            if (item) {
+              item.data = result['data'];
+              item.url = apiUrl;
+            } else {
+              this.dataSourceStore.push({
+                url: apiUrl,
+                data: result['data'],
+                idFieldParent: element.idFieldParent
+              });
+            }  
+          } catch (error) {
+            
+          }
+        }
+      }
+    }
   }
 
   //#endregion

@@ -99,6 +99,7 @@
     "global_resource_type_sct": "Danh mục sở công thương",
     "global_resource_type_objClass": "Danh mục lớp dữ liệu",
     "global_resource_type_criteria": "Danh sách tiêu chí",
+    "global_resource_type_parent": "Danh mục phụ thuộc",
     "global_resource_type_custom": "Danh mục tự tạo",
     "global-monday": "Thứ hai",
     "global-tuesday": "Thứ ba",
