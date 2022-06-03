@@ -24,6 +24,32 @@ export class AdmstrProcedModel {
   id: string;
 }
 
+export class EnterpriseReportTemplateModel {
+  id: string;
+  code: string;
+  name: string;
+  description: string;
+  dueDate: string;
+  status: string;
+  actionButton: string
+  // syncDate: string;
+  // sectorName: string;
+  // admstrSectorLgspId: string;
+  // resolvedDate: string;
+  // attachedFile: any;
+}
+
+export class ObjField {
+  name : string;
+  isShow : number;
+}
+
+export class ObjDataTest {
+  cot1 : string;
+  cot2 : string;
+  cot3 : string;
+}
+
 export class OpenSelectionModalModel {
   admstrProcedSectorId: string;
   admstrProcedId: string;
@@ -92,7 +118,7 @@ export class ActionProcStepModel {
 //#endregion
 
 //Process Management
-export class UpdateProcessModel { 
+export class UpdateProcessModel {
   name: string;
 }
 

@@ -1,11 +1,16 @@
-.group-infor {
-    .group-title {
-        padding-left: 1rem;
-        font-weight: bold;
-
+td {
+    p.title {
+        font-size: .8rem;
+        margin-bottom: 0!important;
     }
-    .group-content {
-        padding-left: 2.4rem;
-
+    p.row {
+        span {
+            font-size: .7rem;
+            color: #aaa;
+            &.col-12 {
+                padding-top: 0!important;
+                padding-bottom: 0!important;
+            }
+        }
     }
 }

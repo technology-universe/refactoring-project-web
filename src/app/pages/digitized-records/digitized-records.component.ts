@@ -109,8 +109,17 @@ export class DigitizedRecordsComponent implements OnInit {
     this.admsProcedSectorCode = e.target.value;
     this.loadData();
   }
+  onChangeAdmsProcedSectorSearchbox(e){
+    this.admsProcedSectorCode = e.data.code;
+    this.loadData();
+  }
   onChangeDepartment(e) {
     this.departmentID = e.target.value;
+    this.loadData();
+
+  }
+  onChangeDepartmentSearchbox(e) {
+    this.departmentID = e.data.code;
     this.loadData();
 
   }

@@ -51,7 +51,10 @@ export class AutoFormProcess {
 
         }
 
-        if (field.dataType === "string")
+        if (field.dataType === "string" ||
+            field.dataType === "code" ||
+            field.dataType === "mail" ||
+            field.dataType === "phone")
           returnData[field.code] = {
             type: field.dataType,
             name: field.name,
@@ -73,6 +76,7 @@ export class AutoFormProcess {
             minValue: field.minValue ? field.minValue : "",
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
+            fieldSize: field.fieldSize,
           } as AutoFormDataModel;
 
         if (field.componentUI == "Combobox(SingleChoice)") {
@@ -102,6 +106,7 @@ export class AutoFormProcess {
             minValue: field.minValue ? field.minValue : "",
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
+            fieldSize: field.fieldSize,
           } as AutoFormDataModel;
         }
 
@@ -142,11 +147,13 @@ export class AutoFormProcess {
             minValue: field.minValue ? field.minValue : "",
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
+            fieldSize: field.fieldSize,
           } as AutoFormDataModel;
         }
 
         if (
           field.dataType === "Shape<double[]>" ||
+          field.dataType === "decimal" ||
           field.dataType === "double" ||
           field.dataType === "int" ||
           field.dataType === "float"
@@ -172,9 +179,11 @@ export class AutoFormProcess {
             minValue: field.minValue ? field.minValue : "",
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
+            fieldSize: field.fieldSize,
           } as AutoFormDataModel;
 
-        if (field.dataType === "Date")
+        if (field.dataType === "Date" ||
+            field.dataType === "date")
           returnData[field.code] = {
             type: field.dataType,
             name: field.name,
@@ -196,9 +205,12 @@ export class AutoFormProcess {
             minValue: field.minValue ? field.minValue : "",
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
+            fieldSize: field.fieldSize,
           } as AutoFormDataModel;
 
-        if (field.dataType === "DateTime")
+        if (field.dataType === "DateTime" ||
+            field.dataType === "time" ||
+            field.dataType === "Time")
           returnData[field.code] = {
             type: field.dataType,
             name: field.name,
@@ -222,6 +234,7 @@ export class AutoFormProcess {
             minValue: field.minValue ? field.minValue : "",
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
+            fieldSize: field.fieldSize,
           } as AutoFormDataModel;
       }
     }
@@ -242,6 +255,44 @@ export class AutoFormProcess {
           obj[key] = {
             code: _value.value,
           };
+        } else {
+          obj[key] = null;
+        }
+      } else if (
+        _value.type == "ArrayObjType" &&
+        _value.componentUi == "Combobox(MultiChoice)"
+      ) {
+        if (_value.value) {
+          let stringArr = _value.value as string[];
+          let arr = [];
+          for (let i of stringArr) {
+            arr.push({
+              code: i,
+            });
+          }
+          obj[key] = arr;
+        } else {
+          obj[key] = null;
+        }
+      } else if (_value.type == "string" && _value.componentUi == "InputText") {
+        obj[key] = Basic.trimAndRemoveDoubleSpace(_value.value);
+      } else if (_value.type == "DateTime") {
+        obj[key] = Basic.DateTimeLocalToDateTime(_value.value);
+      } else {
+        // obj[key] = _value.value ? _value.value + "" : "";
+        obj[key] = _value.value;
+      }
+    }
+    return obj;
+  }
+  
+  public static ProcessingDataToObjectReportForm(data) {
+    let obj = {};
+    for (const [key, value] of Object.entries(data)) {
+      let _value = value as any;
+      if (_value.componentUi == "Combobox(SingleChoice)") {
+        if (_value.value) {
+          obj[key] = _value.value;
         } else {
           obj[key] = null;
         }

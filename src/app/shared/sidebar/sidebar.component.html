@@ -55,7 +55,8 @@
                 </div>   
             </li>
             <perfect-scrollbar [hidden]="isCollapsedSidebar" class="scrollbar-config" [config]="scrollbarConfigSidebar">
-                <ng-container *ngIf="!isEnt">
+                <!-- <ng-container *ngIf="!isEnt"> -->
+                <ng-container>
                     <div *ngFor="let data of showMenuData">
                         <div *ngIf="data.child.length == 0">
                             <li class="nav-item" *ngIf="isAdmin || (!isAdmin && !data.isAdmin)" [ngClass]="{'active': activeUrl.includes(data.routerLink)}">
@@ -85,14 +86,14 @@
                         </div>
                     </div>
                 </ng-container>
-                <ng-container *ngIf="isEnt">
+                <!-- <ng-container *ngIf="isEnt">
                     <li class="nav-item" [ngClass]="{'active': activeUrl.includes(sidebarEntData.routerLink)}">
                         <a class="nav-link" routerLink="{{sidebarEntData.routerLink}}">
                             <span class="menu-title">{{sidebarEntData.name | translate}}</span>
                             <i class="mdi {{sidebarEntData.icon}} menu-icon"></i>
                         </a>
                     </li>
-                </ng-container>
+                </ng-container> -->
             </perfect-scrollbar>
             <div [hidden]="!isCollapsedSidebar" style="height: calc(100vh - 165px);">
                 <ng-container *ngIf="!isEnt">

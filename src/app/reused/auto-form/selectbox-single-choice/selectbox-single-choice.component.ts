@@ -37,10 +37,18 @@ export class SelectboxSingleChoiceComponent implements OnInit {
     if (!this.title) this.title = "global_selectbox-title";
     if (!this.currentValue) this.currentValue = "";
     this.url = this.apiUrl;
-    if (this.parentCmbUI.code && this.formData[this.parentCmbUI.code]) {
+    if (this.parentCmbUI?.code && this.formData[this.parentCmbUI?.code]) {
       this.url = this.apiUrl.replace(`{${this.parentCmbUI.queryParam}}`, this.formData[this.parentCmbUI.code].value);
     }
     this.loadData();
+  }
+
+  ngOnChanges(): void {
+    if (this.url !== this.apiUrl) {
+      this.dropdownData = [];
+      this.url = this.apiUrl;
+      this.loadData();
+    }
   }
 
   ngOnDestroy() {
@@ -53,6 +61,11 @@ export class SelectboxSingleChoiceComponent implements OnInit {
   }
 
   loadData(){
+    if (!this.url) {
+      this.dropdownData = [];
+      return;
+    }
+
     this.fieldsService.getSelectboxForPopupEditor(this.url).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {

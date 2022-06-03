@@ -1,0 +1,8 @@
+<div class="form-group optionbox mb-0">
+    <select class="form-control custom-select pl-125" (change)="onChange($event)" [(ngModel)]="selectedValue">
+        <option class="title" value="">{{ title | translate}}</option>  
+        <option *ngFor="let item of dropdownData" [ngValue]="item"> 
+            {{item.name}}
+        </option>                        
+    </select>
+</div>

@@ -25,7 +25,12 @@ import { ViewAttachFileModalComponent } from './view-attach-file-modal/view-atta
 import { NgxDocViewerModule } from 'ngx-doc-viewer';
 import { SelectboxMultiChoiceTableComponent } from './selectbox-multi-choice-table/selectbox-multi-choice-table.component';
 import { FileUploadModalComponent } from './file-upload-modal/file-upload-modal.component';
-
+import { DynamicSelectboxSingleChoiceComponent } from './dynamic-form/selectbox-single-choice/selectbox-single-choice.component';
+import { DynamicSelectboxMultiChoiceComponent } from './dynamic-form/selectbox-multi-choice/selectbox-multi-choice.component';
+import { TagsInputVComponent } from './tags-input-v/tags-input-v.component';
+import { FormsModule } from '@angular/forms';
+import { TypeaheadModule } from 'ngx-bootstrap/typeahead'
+import { DynamicSelectboxWSearchComponent } from './dynamic-form/selectbox-w-search/selectbox-w-search.component';
 
 @NgModule({
   declarations: [
@@ -48,12 +53,18 @@ import { FileUploadModalComponent } from './file-upload-modal/file-upload-modal.
     SelectboxMultiChoiceComponent,
     ViewAttachFileModalComponent,
     SelectboxMultiChoiceTableComponent,
-    FileUploadModalComponent
+    FileUploadModalComponent,
+    DynamicSelectboxSingleChoiceComponent,
+    DynamicSelectboxMultiChoiceComponent,
+    TagsInputVComponent,
+    DynamicSelectboxWSearchComponent,
   ],
   imports: [
     CommonModule,
     SharedModule,
-    NgxDocViewerModule
+    NgxDocViewerModule,
+    FormsModule,
+    TypeaheadModule.forRoot()
   ],
   exports: [
     ConfirmModalComponent,
@@ -75,7 +86,11 @@ import { FileUploadModalComponent } from './file-upload-modal/file-upload-modal.
     SelectboxMultiChoiceComponent,
     ViewAttachFileModalComponent,
     SelectboxMultiChoiceTableComponent,
-    FileUploadModalComponent
+    FileUploadModalComponent,
+    DynamicSelectboxSingleChoiceComponent,
+    DynamicSelectboxMultiChoiceComponent,
+    TagsInputVComponent,
+    DynamicSelectboxWSearchComponent,
   ]
 })
 export class ReusedModule { }
