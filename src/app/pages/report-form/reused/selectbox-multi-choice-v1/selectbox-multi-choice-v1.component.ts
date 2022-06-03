@@ -5,6 +5,7 @@ import { Basic } from '@app/core/lib/basic';
 export interface ItemSelectboxModel {
   code: string
   name: string
+  businessCode: string
   objClass: ObjClassModel
 }
 
@@ -34,6 +35,7 @@ export class SelectboxMultiChoiceV1Component implements OnInit {
   private itemAllValue: ItemSelectboxModel = {
     code: "ALL",
     name: "Tất cả",
+    businessCode: "ALL",
     objClass: {
       code: "CLASS_ALL"
     }
@@ -52,7 +54,7 @@ export class SelectboxMultiChoiceV1Component implements OnInit {
     let data;
     this.returnData = this.currentValue ? this.currentValue : [];
     for (let i of this.returnData) {
-      let codeExtend = i.code + i.objClass.code;
+      let codeExtend = this.getBusinessCode(i) + i.objClass.code;
       if (code === codeExtend) data = code
     }
     if (data) return true;
@@ -61,12 +63,12 @@ export class SelectboxMultiChoiceV1Component implements OnInit {
 
   onCheck(data, isCheck: boolean){    
     if (data.code === this.itemAllValue.code) {
-      this.returnData = (isCheck) ? this.showingData.filter(i => i.code != data.code) : [];
+      this.returnData = (isCheck) ? this.showingData.filter(i => this.getBusinessCode(i) != data.code) : [];
     } else {
       if (isCheck) {
         this.returnData.push(data);
       } else {
-        this.returnData = this.returnData.filter(i => i.code != data.code);
+        this.returnData = this.returnData.filter(i => this.getBusinessCode(i) != data.code);
       }
     }
     this.currentValue = this.returnData;
@@ -90,6 +92,10 @@ export class SelectboxMultiChoiceV1Component implements OnInit {
     this.searchKey = decodeURIComponent($event.search_string);
     if (this.searchKey !== "") this.searchData(this.searchKey);
     else this.showingData = this.dropdownData;
+  }
+
+  getBusinessCode(item) {
+    return (item.businessCode) ? item.businessCode : item.code;
   }
 
   searchData(key: string){
