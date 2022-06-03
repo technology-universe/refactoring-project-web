@@ -211,29 +211,29 @@ export class MainComponent implements OnInit {
     }
   }
   getListDepartment() {
-
-      this.statistictService.getListDepartment().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let newArr = result.data;
-          let dataNull = {
-            name: "--- Chọn phòng ban ---",
-            code: null
-          }
-          let dataAll = {
-            name: "Tất cả phòng ban",
-            code: "all"
-          }
-          newArr.unshift(dataAll);
-          newArr.unshift(dataNull);
-          this.department = newArr;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    let extendUrl = "&show=1";
+    this.statistictService.getListDepartment('code', 'asc', '', extendUrl).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let newArr = result.data;
+        let dataNull = {
+          name: "--- Chọn phòng ban ---",
+          code: null
         }
-      }, error => {
-        this.toast.error(error.message);
+        let dataAll = {
+          name: "Tất cả phòng ban",
+          code: "all"
+        }
+        newArr.unshift(dataAll);
+        newArr.unshift(dataNull);
+        this.department = newArr;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
 
-      })
+    })
 
   }
   isDisabledProcedure() {
