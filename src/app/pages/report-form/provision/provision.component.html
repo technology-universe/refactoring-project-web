@@ -104,9 +104,9 @@
                                             </p>
                                         </td>
                                         <td class="text-center">
-                                            <button *ngIf="proc?.status?.code === '0'" (click)="provide(proc)" class="btn btn-action" title="{{'report_form-data_source_custom' | translate}}"><span
-                                                    class="mdi mdi-pencil text-primary"></span></button>
-                                            <button (click)="submit(proc)" class="btn btn-action" title="{{'report_form-submit_form' | translate}}"><span
+                                            <button (click)="provide(proc)" class="btn btn-action" title="{{'report_form-data_source_custom' | translate}}"><span
+                                                [ngClass]="proc?.status?.code === '0' ? 'mdi mdi-pencil text-primary': 'mdi mdi-eye text-success'"></span></button>
+                                            <button *ngIf="proc?.status?.code === '0'" (click)="submit(proc)" class="btn btn-action" title="{{'report_form-submit_form' | translate}}"><span
                                                     class="mdi mdi-file-send text-success"></span></button>
                                         </td>
                                     </tr>
