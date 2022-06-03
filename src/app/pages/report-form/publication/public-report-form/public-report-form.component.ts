@@ -475,10 +475,12 @@ export class PublicReportFormComponent implements OnInit {
 
   onSelectEnterprise($event) {
     this.selectedEnterprise = $event;
+    console.log("selectedEnterprise", this.selectedEnterprise);
 
     // init Taglist container
     for (let item of this.selectedEnterprise) {
-      this.emailTagList[this.getBusinessCode(item)] = [];
+      let contactEmailList = (item.email && item.email != '') ? [{ displayValue: item.email }] : [];
+      this.emailTagList[this.getBusinessCode(item)] = contactEmailList;
     }
 
     // set value email when click edit
