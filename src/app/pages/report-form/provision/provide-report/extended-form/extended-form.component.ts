@@ -66,7 +66,7 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   }
 
   ngOnInit(): void {
-    this.loadData();
+    this.loadReportForm();
     this.loadAttachFile();
     this.getReportAssignmentData();
   }
@@ -145,24 +145,6 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
     let title = "";
     let subTitle = "";
     this._uploadFilePdf.open(modalTitle, title, subTitle);
-  }
-
-  loadData() {
-    this.loadReportAssignment();
-    this.loadReportForm();
-  }
-
-  loadReportAssignment() {
-    this.reportFormService.getReportAssignment(this.dataId).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.reportAssignment = result.data;
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
   }
 
   loadReportForm() {
