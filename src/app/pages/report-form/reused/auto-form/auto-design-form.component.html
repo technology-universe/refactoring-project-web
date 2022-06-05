@@ -82,17 +82,23 @@
               *ngIf="item.value.componentUI == 'Combobox(SingleChoice)'"
               class="mb-2"
             >
-            
-              <ng-container *ngIf="!item.value.dataSourceCustom?.length">
-                <!-- <auto-form-single-choice
+            <dynamic-selectbox-w-search
+              [data]="!item.value.dataSourceCustom?.length ? getDataSource(item.value.dataSourceApiL1 || item.value.apiUrl, item.value.idFieldParent) : item.value.dataSourceCustom"
+              [searchId]="item.value.code"
+              [title]="item.value.name"
+              [selectedData]="item.value.value"
+              (onSelect)="item.value.value = $event?.data; onChangeSelectbox(item.key)"
+            ></dynamic-selectbox-w-search>
+              <!-- <ng-container *ngIf="!item.value.dataSourceCustom?.length">
+                <auto-form-single-choice
                   [apiUrl]="item.value.dataSourceApiL1 || item.value.apiUrl"
                   [formData]="data"
                   [parentCmbUI]="item.value.parentCmbUI"
                   [currentValue]="item.value.value"
                   (onSelect)="item.value.value = $event; onChangeSelectbox($event?.data)"
-                ></auto-form-single-choice> -->
+                ></auto-form-single-choice>
                 <dynamic-selectbox-w-search
-                  [data]="getDataSource(item.value.dataSourceApiL1 || item.value.apiUrl, item.value.idFieldParent)"
+                  [data]="!item.value.dataSourceCustom?.length ? getDataSource(item.value.dataSourceApiL1 || item.value.apiUrl, item.value.idFieldParent) : item.value.dataSourceCustom"
                   [searchId]="item.value.code"
                   [title]="item.value.name"
                   [selectedData]="item.value.value"
@@ -101,13 +107,13 @@
               </ng-container>
               
               <ng-container *ngIf="item.value.dataSourceCustom?.length">
-                <!-- <dynamic-form-single-choice
+                <dynamic-form-single-choice
                   [dataSource]="item.value.dataSourceCustom"
                   [formData]="data"
                   [parentCmbUI]="item.value.parentCmbUI"
                   [currentValue]="item.value.value"
                   (onSelect)="item.value.value = $event; onChangeSelectbox($event?.data)"
-                ></dynamic-form-single-choice> -->
+                ></dynamic-form-single-choice>
                 <dynamic-selectbox-w-search
                   [data]="item.value.dataSourceCustom"
                   [searchId]="item.value.code"
@@ -115,19 +121,18 @@
                   [selectedData]="item.value.value"
                   (onSelect)="item.value.value = $event?.data; onChangeSelectbox($event?.data)"
                 ></dynamic-selectbox-w-search>
-              </ng-container>
+              </ng-container> -->
             </div>
             <div
               *ngIf="item.value.componentUI == 'Combobox(MultiChoice)'"
               class="mb-2"
             >
-            
               <dynamic-form-multi-choice
-                [dataSource]="item.value.dataSourceCustom"
+                [dataSource]="!item.value.dataSourceCustom?.length ? getDataSource(item.value.dataSourceApiL1 || item.value.apiUrl, item.value.idFieldParent) : item.value.dataSourceCustom"
                 [searchId]="'searchForSelectMultiChoice'"
-                [apiUrl]="item.value.dataSourceApiL1 || item.value.apiUrl"
                 [currentValue]="item.value.value"
-                (onSelect)="item.value.value = $event; onChangeSelectbox($event?.data)"
+                [apiUrl]="''"
+                (onSelect)="item.value.value = $event; onChangeMultiSelectbox($event?.data)"
               ></dynamic-form-multi-choice>
             
               <!-- <ng-container *ngIf="!item.value.dataSourceCustom?.length">

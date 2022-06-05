@@ -552,19 +552,27 @@ export class FormReportDesignComponent implements OnInit {
     if (!apiUrl) return;
 
     if (idFieldParent) {
-      const valueFieldParent = this._returnData[idFieldParent].value;
+      const value = this._returnData[idFieldParent].value;
+      const valueFieldParent = typeof value === 'string' ? value : value?.code;
+      if (!valueFieldParent) return;
       apiUrl = apiUrl
-                    .replace('District', 'District/of/' + valueFieldParent)
-                    .replace('Ward', 'Ward/of/' + valueFieldParent);
+        .replace('District', 'District/of/' + valueFieldParent)
+        .replace('Ward', 'Ward/of/' + valueFieldParent);
+
+      const result = await this.fieldsService.getSelectboxForPopupEditor(apiUrl).toPromise();
+      if (result['code'] !== 0) return;
+
+      this.dataSourceStore.push({
+        url: apiUrl,
+        data: result['data'],
+        idFieldParent: idFieldParent
+      });
     } else {
       const dataSource = this.dataSourceStore.find(element => element.url === apiUrl);
       if (dataSource?.data) return dataSource;
     }
 
 
-    const result = await this.fieldsService.getSelectboxForPopupEditor(apiUrl).toPromise();    
-    if (result['code'] !== 0) return;
-    
     // this.dataSourceStore.push({
     //   url: apiUrl,
     //   data: result['data'],

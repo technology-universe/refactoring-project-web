@@ -126,6 +126,7 @@ export class FormReportLoadComponent implements OnInit {
               const extra = JSON.parse(element.extra);
               this._returnData[element.code].componentUI = this._returnData[element.code].componentUi;
               this._returnData[element.code].dataType = element.dataType.name;
+              this._returnData[element.code].idFieldParent = extra.idFieldParent;
               this._returnData[element.code].required = element.required;
               this._returnData[element.code].maxSize = this.convertToNumber(element.maxValue);
               this._returnData[element.code].minSize = this.convertToNumber(element.minValue);
@@ -138,8 +139,8 @@ export class FormReportLoadComponent implements OnInit {
               this._returnData[element.code].dataSourceApiL1 = extra.dataSourceApiL1;
               this._returnData[element.code].dataSourceCustom = extra.dataSourceCustom;
               this._returnData[element.code].apiUrl = extra.dataSourceApi;
-              
-              this.getDataSource(extra.dataSourceApi);
+
+              this.getDataSource(extra.dataSourceApi, this._returnData[element.code].idFieldParent);
               this.getDataSource(extra.dataSourceApiL1);
             });
           } else {
@@ -208,19 +209,26 @@ export class FormReportLoadComponent implements OnInit {
 
   //#region submit data
 
-  async getDataSource(url: string) {
-    if (!url) return;
+  async getDataSource(url: string, idFieldParent: string = '') {
+    let apiUrl = url;
+    if (!apiUrl) return;
 
-    const dataSource = this.dataSourceStore.find(element => element.url === url);
-    if (dataSource?.data) return dataSource;
+    if (idFieldParent) {
+      const valueFieldParent = this._returnData[idFieldParent]?.value?.code || this._returnData[idFieldParent]?.value;
 
-    const result = await this.fieldsService.getSelectboxForPopupEditor(url).toPromise();    
+      if (!valueFieldParent) return;
+
+      apiUrl = apiUrl
+        .replace('District', 'District/of/' + valueFieldParent)
+        .replace('Ward', 'Ward/of/' + valueFieldParent);
+    } else {
+      const dataSource = this.dataSourceStore.find(element => element.url === apiUrl);
+      if (dataSource?.data) return dataSource;
+    }
+
+
+    const result = await this.fieldsService.getSelectboxForPopupEditor(apiUrl).toPromise();
     if (result['code'] !== 0) return;
-    
-    this.dataSourceStore.push({
-      url: url,
-      data: result['data'],
-    });
   }
 
   loadEntData(apiUrl: string) {

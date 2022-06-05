@@ -45,13 +45,19 @@ export class AutoDesignFormComponent implements OnInit {
   }
 
   onChangeSelectbox(event) {
-    for (const key in this.data) {
-      if (Object.prototype.hasOwnProperty.call(this.data, key)) {
-        const element = this.data[key];
-        if(element.idFieldParent === event) element.value = "";
-      }
-    }
+    // for (const key in this.data) {
+    //   if (Object.prototype.hasOwnProperty.call(this.data, key)) {
+    //     const element = this.data[key];
+    //     if (element.idFieldParent === event) element.value = "";
+    //   }
+    // }
+    this.clearValueChild(event);
     this.getAllDataSource();
+    this.onFormChange.emit(this.data);
+    this.pubSubService.onSelectSelectboxPub(this.data);
+  }
+
+  onChangeMultiSelectbox(event) {
     this.onFormChange.emit(this.data);
     this.pubSubService.onSelectSelectboxPub(this.data);
   }
@@ -176,6 +182,31 @@ export class AutoDesignFormComponent implements OnInit {
     return result?.data;
   }
 
+  clearValueChild(idFieldParent: string) {
+    for (const key in this.data) {
+      if (Object.prototype.hasOwnProperty.call(this.data, key)) {
+        const element = this.data[key];
+        if (element.idFieldParent === idFieldParent) {
+          element.value = "";
+          this.clearValueChild(key);
+        }
+      }
+    }
+  }
+
+  getApiUrl(url: string, idFieldParent) {
+    if (!idFieldParent) return url;
+
+    const valueFieldParent = this.data[idFieldParent]?.value?.code || this.data[idFieldParent]?.value;
+
+    if (!valueFieldParent) return '';
+
+    const apiUrl = url
+      .replace('District', 'District/of/' + valueFieldParent)
+      .replace('Ward', 'Ward/of/' + valueFieldParent);
+    return apiUrl;
+  }
+
   async getAllDataSource() {
     for (const key in this.data) {
       if (Object.prototype.hasOwnProperty.call(this.data, key)) {
@@ -185,10 +216,17 @@ export class AutoDesignFormComponent implements OnInit {
           let apiUrl = element.dataSourceApiL1 || element.apiUrl;
 
           let item;
-          if (element.idFieldParent) {            
+          if (element.idFieldParent) {
             item = this.dataSourceStore.find(ele => ele.idFieldParent === element.idFieldParent);
 
             const valueFieldParent = this.data[element.idFieldParent]?.value?.code;
+
+            if (!valueFieldParent && item) {
+              item.data = [];
+              item.url = apiUrl;
+              continue;
+            }
+
             apiUrl = apiUrl
               .replace('District', 'District/of/' + valueFieldParent)
               .replace('Ward', 'Ward/of/' + valueFieldParent);
@@ -209,9 +247,9 @@ export class AutoDesignFormComponent implements OnInit {
                 data: result['data'],
                 idFieldParent: element.idFieldParent
               });
-            }  
+            }
           } catch (error) {
-            
+
           }
         }
       }

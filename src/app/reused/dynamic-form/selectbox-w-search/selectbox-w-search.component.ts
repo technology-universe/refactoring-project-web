@@ -20,6 +20,7 @@ export class DynamicSelectboxWSearchComponent implements OnInit {
   searchKey: string = "";
   scrollbarConfig: PerfectScrollbarConfigInterface =  {};
   showingData: any = [];
+  showingTitle: string = "";
   firstTitle: string = "";
 
   constructor() {
@@ -27,19 +28,21 @@ export class DynamicSelectboxWSearchComponent implements OnInit {
 
   ngOnInit(): void {
     if (typeof this.disabled != "boolean") this.disabled = false;
-    this.firstTitle = this.title;
+    this.showingTitle = this.firstTitle = this.title;
     if (!this.searchId) this.searchId = Basic.uuidGenerator();
     else this.searchId = this.searchId + Basic.uuidGenerator();
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes.selectedData && changes.selectedData.currentValue?.code === changes.selectedData?.previousValue?.code) {
-      this.title = this.firstTitle;
-    }
+    // if (changes.selectedData && changes.selectedData.currentValue?.code === changes.selectedData?.previousValue?.code) {
+    //   this.title = this.firstTitle;
+    // }
 
     if (this.selectedData) {
-      const selectedItem = this.data.find(element => element.code === this.selectedData || element.code === this.selectedData?.code);
-      this.title = selectedItem?.name || this.firstTitle;
+      const selectedItem = this.data?.find(element => element.code === this.selectedData || element.code === this.selectedData?.code);
+      this.showingTitle = selectedItem?.name || this.firstTitle;
+    } else {
+      this.showingTitle = this.firstTitle;
     }
   }
 
@@ -63,7 +66,7 @@ export class DynamicSelectboxWSearchComponent implements OnInit {
   }
 
   selectedRow(data){
-    this.title = data.name;
+    this.showingTitle = data.name;
     this.onSelect.emit({
       id: data.id,
       data: data
@@ -85,6 +88,6 @@ export class DynamicSelectboxWSearchComponent implements OnInit {
   }
 
   refresh(){
-    this.title = this.firstTitle;
+    this.showingTitle = this.firstTitle;
   }
 }
