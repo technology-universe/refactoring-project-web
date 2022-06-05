@@ -33,9 +33,29 @@
                     </div>
                 </div>
                 <div class="col-lg-2 col-md-2 col-sm-2 p-0">
-                    <button class="btn btn-primary" [disabled]="disableAggregate" (click)="aggregateDownloadFile()"><i
+                    <!-- <button class="btn btn-primary" [disabled]="disableAggregate" (click)="aggregateDownloadFile()"><i
                             class="mdi mdi-download"></i>
-                        {{"business-report-download" | translate}}</button>
+                        {{"business-report-download" | translate}}</button> -->
+                    <div class="btn-group location" role="group">
+                        <div ngbDropdown>
+                            <button class="btn btn-primary fontDrop" type="button" id="dropdownMenuOutlineButton6"
+                                ngbDropdownToggle>
+                                <i class="mdi mdi-download"></i>
+                                {{"business-report-download" | translate}}
+                            </button>
+                            <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2">
+                                <a class="dropdown-item fontDrop" (click)="aggregateDownloadFile('doc')">
+                                    <i class="mdi mdi-file-excel mr-2 colorExcel"></i>
+                                    {{"statistic-export-word" | translate}}</a>
+                                <a class="dropdown-item fontDrop" (click)="aggregateDownloadFile('excel')">
+                                    <i class="mdi mdi-file-excel mr-2 colorExcel"></i>
+                                    {{"statistic-export-excel" | translate}}</a>
+                                <a class="dropdown-item fontDrop" (click)="aggregateDownloadFile('pdf')">
+                                    <i class="mdi mdi-file-pdf mr-2 colorPdf"></i>
+                                    {{"statistic-export-pdf"| translate}}</a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="card">
@@ -55,15 +75,17 @@
                                     </thead>
                                     <tbody *ngIf="dataTable.length > 0">
                                         <tr *ngFor="let row of dsValue">
-                                            <td style="min-width: 150px;" height="30">
-                                                <p *ngIf="row">{{row.businessName}}</p>
-                                                <p *ngIf="!row.businessName" class="not-found-content mb-1">
+                                            <!-- <td style="min-width: 150px;" height="30">
+                                                <p *ngIf="row">{{row["00businessName"]}}</p>
+                                                <p *ngIf="!row['00businessName']" class="not-found-content mb-1">
                                                     <i>{{'global_no-infor' | translate}}</i>
                                                 </p>
+                                            </td> -->
+                                            <td *ngFor="let r of row | keyvalue" class="text-center"
+                                                style="min-width: 150px;" height="30">
+                                                <p>
+                                                    {{r.value}}</p>
                                             </td>
-                                            <td *ngFor="let r of row | keyvalue" class="text-center" style="min-width: 150px;" height="30">
-                                                <p *ngIf="r.key != 'businessName' && r.key != 'businessCode'">{{r.value}}</p>
-                                            </td> 
                                         </tr>
                                     </tbody>
                                 </table>

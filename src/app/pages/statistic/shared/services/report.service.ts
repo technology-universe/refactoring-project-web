@@ -38,11 +38,11 @@ export class ReportService {
     systemApiUrl = environment.SYSTEM_API_URL;
 
 
-    getListDepartment(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
+    getListDepartment(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', extendUrl: string = '') {
         const url = this.mainApiUrl.concat(ContantDepartment.DEPARTMENT_LIST)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
-            .replace("{searchKey}", searchKey);
+            .replace("{searchKey}", searchKey).concat(extendUrl);
 
         return this.http.get(url);
     }

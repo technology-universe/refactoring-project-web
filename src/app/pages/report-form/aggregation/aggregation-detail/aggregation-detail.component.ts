@@ -38,6 +38,7 @@ export class AggregationDetailComponent implements OnInit {
   businessCodeArr: string = '';
   dsHeader: any = [];
   dsValue: any = [];
+  ds: any = [];
 
   scrollbarBody: PerfectScrollbarConfigInterface = {};
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -154,16 +155,20 @@ export class AggregationDetailComponent implements OnInit {
     // console.log("isCheckValue", val);
   }
 
-  aggregateDownloadFile() {
-    // this.getAggregationDetail();
+  aggregateDownloadFile(type) {
+    if(!this.businessCodeArr) {
+      this.businessCodeArr = '';
+    }
+    if (!type || type == '') {
+      type = 'doc';
+    }
     this.disableAggregate = false;
-    this.reported.getAggregationFile('code', 'asc', '', this.reportTemplateCode, 'doc', '').subscribe(res => {
+    this.reported.getAggregationFile('code', 'asc', '', this.reportTemplateCode, type, this.businessCodeArr).subscribe(res => {
       var blobURL = URL.createObjectURL(res);
       window.open(blobURL);
     }, error => {
       this.toast.error(error.message);
     });
-
   }
 
   back() {
@@ -175,11 +180,12 @@ export class AggregationDetailComponent implements OnInit {
     let obj1: any = {};
     this.dsValue = [];
     this.dsHeader = [];
+    //console.log(this.dataTableFilter);
     for (let i = 0; i < this.dataTableFilter.length; i++) {
       // get value
       obj1 = {};
-      obj1.businessCode = this.dataTableFilter[i][0].businessCode;
-      obj1.businessName = this.dataTableFilter[i][0].businessName;
+      //obj1.businessCode = this.dataTableFilter[i][0].businessCode;
+      obj1["00businessName"] = this.dataTableFilter[i][0].businessName;
       this.dataTableFilter[i].forEach(e => {
         obj1[e.nameFieldCode.toString()] = e.valueField;
         // get header
@@ -187,15 +193,31 @@ export class AggregationDetailComponent implements OnInit {
           obj = {};
           obj.nameField = e.nameField;
           obj.nameFieldCode = e.nameFieldCode;
+          
           this.dsHeader.push(obj);
         }
       });
       this.dsValue.push(obj1);
+      this.dsHeader.sort((a, b) => (a.nameFieldCode < b.nameFieldCode) ? -1 : 1);
+      this.dsValue.sort((a, b) => (a.nameFieldCode < b.nameFieldCode) ? -1 : 1);
     }
-    this.dsHeader.sort((a, b) => (a.nameFieldCode < b.nameFieldCode) ? -1 : 1);
-    this.dsValue.sort((a, b) => (a.nameFieldCode < b.nameFieldCode) ? -1 : 1);
-    // console.log("dsValue", this.dsValue);
-    // console.log("dsHeader", this.dsHeader);
+   
+    // let obj3: any = {};
+    // for (let i = 0; i < this.dsHeader.length; i++) {
+    //   for (let j = 0; j < this.dataTableFilter.length; j++) {
+    //     // add tên doanh nghiệp
+    //     this.dataTableFilter[j].sort((a, b) => (a.nameFieldCode < b.nameFieldCode) ? -1 : 1);
+    //     this.dataTableFilter[j].forEach(e => {
+    //       if (e.nameFieldCode == this.dsHeader[i].nameFieldCode) {
+    //         obj3.value = e.valueField;
+    //       }
+    //     });
+        
+    //   }
+    // }
+    //console.log("obj3", obj3);
+    console.log("dsValue", this.dsValue);
+    //console.log("dsHeader", this.dsHeader);
   }
   
 }

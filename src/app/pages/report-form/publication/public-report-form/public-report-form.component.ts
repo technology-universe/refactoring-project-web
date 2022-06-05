@@ -310,10 +310,12 @@ export class PublicReportFormComponent implements OnInit {
         let email = itemTag.displayValue;
         emailList.push(email)
       }
+      console.log("emailList", emailList)
       let itemReportAssignment = {
         "businessCode": (item.businessCode && item.businessCode !== "") ? item.businessCode : item.code,
         "emails": emailList.join(";")
       }
+      console.log("itemReportAssignment", itemReportAssignment)
       eSRReportAssignments.push(itemReportAssignment);
     }
     return eSRReportAssignments;
@@ -470,7 +472,8 @@ export class PublicReportFormComponent implements OnInit {
   }
 
   getBusinessCode(item) {
-    return item.code + "_" + item.objClass.code;
+    let businessCodeValue = (item.businessCode) ? item.businessCode: item.code;
+    return businessCodeValue + "_" + item.objClass.code;
   }
 
   onSelectEnterprise($event) {
@@ -478,7 +481,8 @@ export class PublicReportFormComponent implements OnInit {
 
     // init Taglist container
     for (let item of this.selectedEnterprise) {
-      this.emailTagList[this.getBusinessCode(item)] = [];
+      let contactEmailList = (item.email && item.email != '') ? [{ displayValue: item.email }] : [];
+      this.emailTagList[this.getBusinessCode(item)] = contactEmailList;
     }
 
     // set value email when click edit

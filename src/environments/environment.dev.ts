@@ -15,7 +15,7 @@ export const environment = {
 		PROTOCOL: 'ws',
 		PORT: 8083
 	},
-  VERSION: 'v1.0.24-dev-environment',
+  VERSION: 'v1.0.25-dev-environment',
   PROJCS: {
     NAME: "BINHDUONG_VN2000",
     CENTRAL_MERIDIAN: 105.75
