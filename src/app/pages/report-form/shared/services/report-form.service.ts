@@ -65,7 +65,7 @@ export class ReportFormService {
     return this.http.put(url, data);
   }
 
-  getReportAssignment(id: string) {
+  getReportAssignmentById(id: string) {
     const url = this.mainApiUrl.concat(BusiProcConstant.ESR_CRUD_REPORT_ASSIGNMENT)
       .replace("{id}", id);
     return this.http.get(url);

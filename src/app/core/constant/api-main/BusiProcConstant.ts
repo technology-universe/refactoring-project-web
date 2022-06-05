@@ -111,5 +111,5 @@ export const BusiProcConstant = {
 
     ESR_REPORT_ATTACH_FILE: 'ESRReportAttachFile?reportTemplateCode={reportTemplateCode}',
     ESR_CRUD_REPORT_ATTACH_FILE: 'ESRReportAttachFile/{id}',
-    ESR_CRUD_REPORT_ASSIGNMENT:'ESRReportAssignment/{id}',
+    ESR_CRUD_REPORT_ASSIGNMENT:'ESRReportAssignment/{id}'
 }
