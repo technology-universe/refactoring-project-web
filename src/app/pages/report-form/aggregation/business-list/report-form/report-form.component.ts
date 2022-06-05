@@ -150,6 +150,7 @@ export class ReportFormComponent implements OnInit, AfterViewChecked {
   disableForm(disabled: boolean) {
     const elements = (this._formInput.nativeElement as any).elements;    
     for (var i = 0, len = elements.length; i < len; ++i) {
+      if (elements[i].id === 'dropdownMultiSelectbox') continue;
       elements[i].disabled = disabled;
     }
   }

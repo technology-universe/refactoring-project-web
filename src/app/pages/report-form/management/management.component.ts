@@ -212,8 +212,8 @@ export class ManagementComponent implements OnInit {
     }
 
     designFormReport($event) {
-        let code = $event.code;
-        this.routerService.navigate(["report-form/management/form-report-design", code], {
+        let id = $event.id;
+        this.routerService.navigate(["report-form/management/form-report-design", id], {
             queryParams: {},
         });
     }

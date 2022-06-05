@@ -94,11 +94,13 @@
             <span class="mdi mdi-close-circle-outline"></span>
             {{'business-report-cancel' | translate}}
         </button> -->
-        <button class="btn btn-primary p-2" (click)="isDisabledForm = !isDisabledForm; disableForm(isDisabledForm)">
+        <button class="btn btn-primary p-2" (click)="isDisabledForm = !isDisabledForm; disableForm(isDisabledForm)"
+        *ngIf="this.reportAssignment?.status?.code != '1'">
           <span class="mdi mdi-pencil"></span>
           {{ (isDisabledForm ? 'global_edit' : 'global_cancel_editing') | translate}}
         </button>
-        <button class="btn btn-success p-2" (click)="onSubmit()" [disabled]="isDisabledForm">
+        <button class="btn btn-success p-2" (click)="onSubmit()" [disabled]="isDisabledForm"
+        *ngIf="this.reportAssignment?.status?.code != '1'">
           <span class="mdi mdi-content-save"></span>
           {{'global_submit' | translate}}
         </button>

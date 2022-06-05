@@ -35,21 +35,13 @@
                     class="scrollView"
                     [config]="scrollbarConfig"
                 >
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="group-infor">
-                                <div class="group-content">
-                                    <form #formInput>
-                                        <auto-design-form
-                                            [dataSourceStore]="dataSourceStore"
-                                            [data]="_returnData"
-                                            [isDesign]="false"
-                                        ></auto-design-form>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <form #formInput>
+                        <auto-design-form
+                            [dataSourceStore]="dataSourceStore"
+                            [data]="_returnData"
+                            [isDesign]="false"
+                        ></auto-design-form>
+                    </form>
                 </perfect-scrollbar>
                 <div class="card-footer text-right" style="height: 4rem">
                     <button class="btn btn-secondary p-2 ml-2" (click)="back()">

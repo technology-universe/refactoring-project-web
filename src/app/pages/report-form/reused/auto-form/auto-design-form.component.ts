@@ -205,8 +205,8 @@ export class AutoDesignFormComponent implements OnInit {
     for (const key in this.data) {
       if (Object.prototype.hasOwnProperty.call(this.data, key)) {
         const element = this.data[key];
-
-        if (element.type === 'single-combobox') {
+        
+        if (element.type === 'single-combobox' || element.type === 'multi-combobox' || element.type === 'ArrayObjType') {
           let apiUrl = element.dataSourceApiL1 || element.apiUrl;
 
           let item;

@@ -13,22 +13,6 @@ export class ReportFormService {
   systemApiUrl = environment.SYSTEM_API_URL;
 
   constructor(private http: HttpClient) { }
-  //#region List ProcStep EForm
-  getListProcStepEForm() {
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PROC_STEP_EFORM);
-    return this.http.get(url);
-  }
-
-  getListPagingProcStepEForm(page: number, pageSize: number, sort: string, sortBy: string, searchKey: string) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PAGING_PROC_STEP_EFORM)
-      .replace("{page}", "" + page)
-      .replace("{pageSize}", "" + pageSize)
-      .replace("{sort}", sort)
-      .replace("{sortBy}", sortBy)
-      .replace("{searchKey}", searchKey);
-
-    return this.http.get(url);
-  }
 
   createReportForm(data) {
     const url = this.mainApiUrl.concat(BusiProcConstant.CREATE_REPORT_FORM);
@@ -57,62 +41,34 @@ export class ReportFormService {
     return this.http.get(url);
   }
 
-  createProcStepEForm(data) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP_EFORM).replace("/{id}", "");
+  reportAttachFile(data) {
+    const url = this.mainApiUrl.concat(BusiProcConstant.ESR_REPORT_ATTACH_FILE)
+      .replace("/{reportTemplateCode}", "");
     return this.http.post(url, data);
   }
 
-  readProcStepEForm(id: string) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP_EFORM).replace("{id}", id);
+  getReportAttachFile(reportTemplateCode: string) {
+    const url = this.mainApiUrl.concat(BusiProcConstant.ESR_REPORT_ATTACH_FILE)
+      .replace("{reportTemplateCode}", reportTemplateCode);
     return this.http.get(url);
   }
 
-  updateProcStepEForm(id: string, data) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP_EFORM).replace("{id}", id);
+  deleteReportAttachFile(id: string) {
+    const url = this.mainApiUrl.concat(BusiProcConstant.ESR_CRUD_REPORT_ATTACH_FILE)
+      .replace("{id}", id);
+    return this.http.delete(url);
+  }
+
+  updateReportAssignment(id: string, data) {
+    const url = this.mainApiUrl.concat(BusiProcConstant.ESR_CRUD_REPORT_ASSIGNMENT)
+      .replace("{id}", id);
     return this.http.put(url, data);
   }
 
-  deleteProcStepEForm(id: string) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP_EFORM).replace("{id}", id);
-    return this.http.delete(url);
-  }
-  //#endregion
-
-  //#region List ProcStep EForm Detail
-  getListProcStepEFormDetailByProcStepEForm(ProcStepEFormId: string) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PROC_STEP_EFORM_DETAIL).replace("{procStepEFormId}", ProcStepEFormId);
+  getReportAssignment(id: string) {
+    const url = this.mainApiUrl.concat(BusiProcConstant.ESR_CRUD_REPORT_ASSIGNMENT)
+      .replace("{id}", id);
     return this.http.get(url);
-  }
-
-  getListPagingProcStepEFormDetail(page: number, pageSize: number, sort: string, sortBy: string, searchKey: string) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PAGING_PROC_STEP_EFORM_DETAIL)
-      .replace("{page}", "" + page)
-      .replace("{pageSize}", "" + pageSize)
-      .replace("{sort}", sort)
-      .replace("{sortBy}", sortBy)
-      .replace("{searchKey}", searchKey);
-
-    return this.http.get(url);
-  }
-
-  createProcStepEFormDetail(data) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP_EFORM_DETAIL).replace("/{id}", "");
-    return this.http.post(url, data);
-  }
-
-  readProcStepEFormDetail(id: string) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP_EFORM_DETAIL).replace("{id}", id);
-    return this.http.get(url);
-  }
-
-  updateProcStepEFormDetail(id: string, data) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP_EFORM_DETAIL).replace("{id}", id);
-    return this.http.put(url, data);
-  }
-
-  deleteProcStepEFormDetail(id: string) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP_EFORM_DETAIL).replace("{id}", id);
-    return this.http.delete(url);
   }
 
   getReportFormDataType() {
@@ -200,7 +156,7 @@ export class ReportFormService {
     return data;
   }
 
-  getEFormRequiment() {
+  getReportFormRequiment() {
     let data = [{
       name: "Bắt buộc",
       code: "1"
@@ -210,69 +166,8 @@ export class ReportFormService {
     }]
     return data;
   }
-  //#endregion
 
-  //#region Doc EForm Data
-  getListDocEFormData() {
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_DOC_EFORM_DATA);
-    return this.http.get(url);
-  }
-
-  getListPagingDocEFormData(page: number, pageSize: number, sort: string, sortBy: string, searchKey: string) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PAGING_DOC_EFORM_DATA)
-      .replace("{page}", "" + page)
-      .replace("{pageSize}", "" + pageSize)
-      .replace("{sort}", sort)
-      .replace("{sortBy}", sortBy)
-      .replace("{searchKey}", searchKey);
-
-    return this.http.get(url);
-  }
-
-  createDocEFormData(data) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_DOC_EFORM_DATA).replace("/{id}", "");
-    return this.http.post(url, data);
-  }
-
-  readDocEFormData(id: string) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_DOC_EFORM_DATA).replace("{id}", id);
-    return this.http.get(url);
-  }
-
-  updateDocEFormData(id: string, data) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_DOC_EFORM_DATA).replace("{id}", id);
-    return this.http.put(url, data);
-  }
-
-  deleteDocEFormData(id: string) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_DOC_EFORM_DATA).replace("{id}", id);
-    return this.http.delete(url);
-  }
-  //#endregion
-
-  reportAttachFile(data) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.ESR_REPORT_ATTACH_FILE)
-      .replace("/{reportTemplateCode}", "");
-    return this.http.post(url, data);
-  }
-
-  getReportAttachFile(reportTemplateCode: string) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.ESR_REPORT_ATTACH_FILE)
-      .replace("{reportTemplateCode}", reportTemplateCode);
-    return this.http.get(url);
-  }
-
-  deleteReportAttachFile(id: string) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.ESR_CRUD_REPORT_ATTACH_FILE)
-      .replace("{id}", id);
-    return this.http.delete(url);
-  }
-
-  updateReportAssignment(id: string, data) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.ESR_CRUD_REPORT_ASSIGNMENT)
-      .replace("{id}", id);
-    return this.http.put(url, data);
-  }
+  //#region Utilities
 
   customFieldReportForm(data) {
     const customFields = data.map(element => {
@@ -329,4 +224,6 @@ export class ReportFormService {
     }))
     return dynamicDataSource;
   }
+
+  //#endregion
 }

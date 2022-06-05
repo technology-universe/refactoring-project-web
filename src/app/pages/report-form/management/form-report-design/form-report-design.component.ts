@@ -38,7 +38,7 @@ export class FormReportDesignComponent implements OnInit {
 
   _notShowingEditorFields: string[] = PopupConfig.notShowingFields;
 
-  reportFormTemplateCode: string = "";
+  dataId: string = "";
   showingData;
   reportTemplate;
   listDataType;
@@ -66,7 +66,7 @@ export class FormReportDesignComponent implements OnInit {
     public reportManagementService: ReportManagementService,
   ) {
     this.activatedRoute.params.subscribe(params => {
-      this.reportFormTemplateCode = params.code;
+      this.dataId = params.id;
     })
   }
 
@@ -79,7 +79,7 @@ export class FormReportDesignComponent implements OnInit {
   }
 
   checkPageType() {
-    if (this.reportFormTemplateCode) {
+    if (this.dataId) {
       this.isCreatePage = false;
     }
     else {
@@ -90,11 +90,24 @@ export class FormReportDesignComponent implements OnInit {
   loadData() {
     this.loadDataType();
     this.loadComponentUI();
-    this.loadReportForm();
+    this.loadReportTemplate();
   }
 
-  loadReportForm() {
-    this.reportFormService.getReportForm(this.reportFormTemplateCode).subscribe(rs => {
+  loadReportTemplate() {
+    this.reportManagementService.getReportTemplate(this.dataId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.reportTemplate = result.data;
+        this.loadReportForm(result.data.code);
+      }
+    }, error => {
+      this.isShowLoading = false;
+      this.toast.error(error.message);
+    })
+  }
+
+  loadReportForm(templateCode) {
+    this.reportFormService.getReportForm(templateCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.currentObjFields = this.reportFormService.customFieldReportForm(result.data);

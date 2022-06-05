@@ -167,8 +167,6 @@ export class CreateInputComponent implements OnInit, OnChanges {
 
     this.onActionSuccess.emit({ data, actionType: this.actionType });
     this.close();
-    // if (this.isCreateModal) this.create(data);
-    // else this.update(this.eFormInputData.id, data);
   }
 
   open(eFormInputData, eFormData: ProcStepReportFormModel, dataTypeCode: string, actionType: string, idField: string = "", seqNum: number) {
@@ -279,7 +277,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
 
   getDataToRenderSelectbox() {
     this.allDataTypes = this.reportFormService.getReportFormDataType();
-    this.allRequimentData = this.reportFormService.getEFormRequiment();
+    this.allRequimentData = this.reportFormService.getReportFormRequiment();
   }
 
   getDataTypeDetail(code: string) {
@@ -291,38 +289,6 @@ export class CreateInputComponent implements OnInit, OnChanges {
       }
     }
     return dataType;
-  }
-  //#endregion
-
-  //#region submit data
-  create(data) {
-    this.reportFormService.createProcStepEFormDetail(data).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.toast.success(this.translate.instant("busi-proc-e_form_design_create_success"));
-        this.close();
-        this.onActionSuccess.emit();
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
-  }
-
-  update(id: string, data) {
-    this.reportFormService.updateProcStepEFormDetail(id, data).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.toast.success(this.translate.instant("busi-proc-e_form_design_update_success"));
-        this.close();
-        this.onActionSuccess.emit();
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
   }
   //#endregion
 
