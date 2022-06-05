@@ -273,4 +273,60 @@ export class ReportFormService {
       .replace("{id}", id);
     return this.http.put(url, data);
   }
+
+  customFieldReportForm(data) {
+    const customFields = data.map(element => {
+      const newElement = { ...element };
+      const extra = JSON.parse(element.extra);
+      newElement.componentUI = element.componentUI.code;
+      newElement.dataType = element.dataType.name;
+      newElement.maxValue = element.maxSize;
+      newElement.minValue = element.minSize;
+      newElement.fieldSize = extra.fieldSize;
+      return newElement;
+    });
+
+    return customFields;
+  }
+
+  customDataReportForm(data, element) {
+    const extra = JSON.parse(element.extra);
+
+    data[element.code].componentUI = data[element.code].componentUi;
+    data[element.code].dataType = element.dataType.name;
+    data[element.code].idFieldParent = extra.idFieldParent;
+    data[element.code].required = element.required;
+    data[element.code].maxSize = this.convertToNumber(element.maxValue);
+    data[element.code].minSize = this.convertToNumber(element.minValue);
+    data[element.code].seqNum = this.convertToNumber(element.seqNum);
+    data[element.code].note = extra.note;
+    data[element.code].fieldSize = extra.fieldSize;
+    data[element.code].dataSourceType = extra.dataSourceType;
+    data[element.code].dataSourceApi = extra.dataSourceApi;
+    data[element.code].dataSourceCode = extra.dataSourceCode;
+    data[element.code].dataSourceCodeL1 = extra.dataSourceCodeL1;
+    data[element.code].dataSourceApiL1 = extra.dataSourceApiL1;
+    data[element.code].dataSourceCustom = extra.dataSourceCustom;
+    data[element.code].apiUrl = extra.dataSourceApi;
+    data[element.code].apiURL = extra.dataSourceApi;
+  }
+
+  generateGUID() {
+    function S4() {
+      return (((1 + Math.random()) * 0x10000) | 0).toString(16).substring(1);
+    }
+    return (S4() + S4() + "-" + S4() + "-4" + S4().substr(0, 3) + "-" + S4() + "-" + S4() + S4() + S4()).toLowerCase();
+  }
+
+  convertToNumber(value) {
+    return (typeof value === 'number' && !isNaN(value)) ? value : (typeof value === 'string' && !isNaN(Number(value)) ? Number(value) : undefined);
+  }
+
+  convertToDynamicDataSource(dataSourceCustom) {
+    const dynamicDataSource = dataSourceCustom.map(element => ({
+      code: element.displayValue,
+      name: element.displayValue
+    }))
+    return dynamicDataSource;
+  }
 }

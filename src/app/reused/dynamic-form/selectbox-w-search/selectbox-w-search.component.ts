@@ -34,10 +34,6 @@ export class DynamicSelectboxWSearchComponent implements OnInit {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    // if (changes.selectedData && changes.selectedData.currentValue?.code === changes.selectedData?.previousValue?.code) {
-    //   this.title = this.firstTitle;
-    // }
-
     if (this.selectedData) {
       const selectedItem = this.data?.find(element => element.code === this.selectedData || element.code === this.selectedData?.code);
       this.showingTitle = selectedItem?.name || this.firstTitle;

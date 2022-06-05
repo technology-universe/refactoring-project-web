@@ -9,8 +9,8 @@ import { DetailComponent } from './detail/detail.component';
 
 const routes: Routes = [
   { path: '', canActivate: [AdminGuard], component: ManagementComponent },
-  { path: 'form-report-design/:id', canActivate:[AdminGuard], component: FormReportDesignComponent },
-  { path: 'form-report-load/:id', canActivate:[AdminGuard], component: FormReportLoadComponent },
+  { path: 'form-report-design/:code', canActivate:[AdminGuard], component: FormReportDesignComponent },
+  { path: 'form-report-load/:code', canActivate:[AdminGuard], component: FormReportLoadComponent },
   { path: 'create', canActivate:[AdminGuard], component: CreateComponent },
   { path: 'update/:id', canActivate:[AdminGuard], component: CreateComponent },
   { path: 'detail/:id', canActivate:[AdminGuard], component: DetailComponent },

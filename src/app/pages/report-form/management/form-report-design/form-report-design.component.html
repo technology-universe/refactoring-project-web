@@ -59,32 +59,11 @@
               (onFormChange)="onFormChange($event)"
               (onMoveField)="onMoveField($event)"
               (onDragEndField)="onDragEndField($event)"
-              (onCustomField)="onCustomField($event)"
+              (onEditField)="onEditField($event)"
               (onDeleteField)="onDeleteField($event)"
               (onResizeField)="onResizeField($event)"
             ></auto-design-form>
-            <!-- <div class="draggable col-12" draggable="true">
-                            <input type="text" name="txt3" id="txt3" value="Text Box 3">
-                            <div class="action" name="action" (click)="handleActionClick($event)">
-                                <div class="decrease" name="decrease" (click)="handleDecreaseClick($event)">Decrease</div>
-                                <div class="increase" name="increase" (click)="handleIncreaseClick($event)">Increase</div>
-                            </div>
-                        </div>
-                        <div class="draggable col-12" draggable="true">
-                            <input type="text" name="txt4" id="txt4" value="Text Box 4">
-                            <div class="action" name="action" (click)="handleActionClick($event)">
-                                <div class="decrease" name="decrease" (click)="handleDecreaseClick($event)">Decrease</div>
-                                <div class="increase" name="increase" (click)="handleIncreaseClick($event)">Increase</div>
-                            </div>
-                        </div>
           </div>
-          <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem);" [config]="scrollbarConfig">
-                        <div *ngIf="currentObjFields" class="popup-content">
-                            <auto-form [data]="_returnData" [isCreatePage]="isCreatePage" (onFormChange)="onFormChange($event)" (onClickGeoPoint)="onClickGeoPoint()"></auto-form>
-                        </div>
-                    </perfect-scrollbar> -->
-          </div>
-          <!-- <app-place-agri-ind-facility-integrated [cachedData]="showingData" [isEditCoord]="isEditCoord" (onClick)="onGetCoord($event)"></app-place-agri-ind-facility-integrated> -->
         </div>
       </div>
       <div class="card-footer text-right" style="height: 4rem">

@@ -113,11 +113,9 @@ export class BusinessListComponent implements OnInit {
   }
 
   getBusinessSubmittedList(row) {
-    console.log('getBusinessSubmittedList', row);
     this.routerService.navigate(["report-form/aggregation/business-list", row.id], {
-        queryParams: { reportFormTemplateCode: "BCDN_XD_01_TEST", businessCode : "0310071402-001" },
+        queryParams: { reportFormTemplateCode: this.reportTemplateCode, businessCode : row.businessCode },
     });
-    // console.log('getBusinessSubmittedList', row);
   }
 
   onCheckValue(row, checkValue) {

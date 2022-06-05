@@ -124,65 +124,50 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   }
 
   loadData() {
+    this.loadReportForm();
+  }
+
+  loadReportForm() {
     this.reportFormService.getReportForm(this.reportFormTemplateCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        this.currentObjFields = result.data.map(element => {
-          const newElement = { ...element };
-          const extra = JSON.parse(element.extra);
-          newElement.componentUI = element.componentUI.code;
-          newElement.dataType = element.dataType.name;
-          newElement.maxValue = element.maxSize;
-          newElement.minValue = element.minSize;
-          newElement.fieldSize = extra.fieldSize;
-          return newElement;
-        });
+        this.currentObjFields = this.reportFormService.customFieldReportForm(result.data);
+
         this.filterNotInputFields();
         result.data.forEach(element => {
+          this.reportFormService.customDataReportForm(this._returnData, element);
           const extra = JSON.parse(element.extra);
-          this._returnData[element.code].componentUI = this._returnData[element.code].componentUi;
-          this._returnData[element.code].dataType = element.dataType.name;
-          this._returnData[element.code].idFieldParent = extra.idFieldParent;
-          this._returnData[element.code].required = element.required;
-          this._returnData[element.code].maxSize = this.convertToNumber(element.maxValue);
-          this._returnData[element.code].minSize = this.convertToNumber(element.minValue);
-          this._returnData[element.code].seqNum = this.convertToNumber(element.seqNum);
-          this._returnData[element.code].note = extra.note;
-          this._returnData[element.code].fieldSize = extra.fieldSize;
-          this._returnData[element.code].dataSourceApi = extra.dataSourceApi;
-          this._returnData[element.code].dataSourceCode = extra.dataSourceCode;
-          this._returnData[element.code].dataSourceCodeL1 = extra.dataSourceCodeL1;
-          this._returnData[element.code].dataSourceApiL1 = extra.dataSourceApiL1;
-          this._returnData[element.code].dataSourceCustom = extra.dataSourceCustom;
-          this._returnData[element.code].apiUrl = extra.dataSourceApi;
-
           this.getDataSource(extra.dataSourceApi, this._returnData[element.code].idFieldParent);
           this.getDataSource(extra.dataSourceApiL1);
         });
 
-        this.reportFormService.getReportFormData(this.reportFormTemplateCode, this.businessCode).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            result.data.forEach(element => {
-              try {
-                const json = JSON.parse(element.value);
-                if (this._returnData[element.reportDesignCode].componentUI === 'Combobox(SingleChoice)') {
-                  this._returnData[element.reportDesignCode].value = json;
-                } else if (this._returnData[element.reportDesignCode].componentUI === 'Combobox(MultiChoice)') {
-                  this._returnData[element.reportDesignCode].value = json.map(ele => ele.code);
-                } else {
-                  this._returnData[element.reportDesignCode].value = json;
-                }
-              } catch (error) {
-                this._returnData[element.reportDesignCode].value = element.value;
-              }
-            });
-          } else {
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        this.loadReportFormData();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  loadReportFormData() {
+    this.reportFormService.getReportFormData(this.reportFormTemplateCode, this.businessCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        result.data.forEach(element => {
+          try {
+            const json = JSON.parse(element.value);
+            if (this._returnData[element.reportDesignCode].componentUI === 'Combobox(SingleChoice)') {
+              this._returnData[element.reportDesignCode].value = json;
+            } else if (this._returnData[element.reportDesignCode].componentUI === 'Combobox(MultiChoice)') {
+              this._returnData[element.reportDesignCode].value = json.map(ele => ele.code);
+            } else {
+              this._returnData[element.reportDesignCode].value = json;
+            }
+          } catch (error) {
+            this._returnData[element.reportDesignCode].value = element.value;
           }
-        }, error => {
-          this.toast.error(error.message);
-        })
+        });
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -228,10 +213,6 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
 
   filterNotInputFields() {
     this._returnData = AutoFormProcess.FormatToShowing({}, true, this.currentObjFields, [], true);
-  }
-
-  convertToNumber(value) {
-    return !isNaN(Number(value)) ? Number(value) : undefined;
   }
 
   onCancel() {

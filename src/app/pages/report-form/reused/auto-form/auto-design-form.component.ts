@@ -19,7 +19,7 @@ export class AutoDesignFormComponent implements OnInit {
   @Output() onClickGeoPoint = new EventEmitter<object>();
   @Output() onMoveField = new EventEmitter<object>();
   @Output() onDragEndField = new EventEmitter<object>();
-  @Output() onCustomField = new EventEmitter<object>();
+  @Output() onEditField = new EventEmitter<object>();
   @Output() onDeleteField = new EventEmitter<object>();
   @Output() onResizeField = new EventEmitter<object>();
 
@@ -45,12 +45,6 @@ export class AutoDesignFormComponent implements OnInit {
   }
 
   onChangeSelectbox(event) {
-    // for (const key in this.data) {
-    //   if (Object.prototype.hasOwnProperty.call(this.data, key)) {
-    //     const element = this.data[key];
-    //     if (element.idFieldParent === event) element.value = "";
-    //   }
-    // }
     this.clearValueChild(event);
     this.getAllDataSource();
     this.onFormChange.emit(this.data);
@@ -92,7 +86,7 @@ export class AutoDesignFormComponent implements OnInit {
   //#region Methods
 
   edit(data) {
-    this.onCustomField.emit(data.key);
+    this.onEditField.emit(data.key);
   }
 
   delete(data) {
