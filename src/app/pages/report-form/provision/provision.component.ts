@@ -101,10 +101,8 @@ export class ProvisionComponent implements OnInit {
           let data = result.data.content;
           this.changeUrl();
           if (data.length > 0) {
-            console.log(data);
             this.listProcesses = data;
           }
-          console.log(this.listProcesses);
           this.totalProcesses = data.length;
         } else {
           if (!this.authService.checkInvalidResponse(result))
