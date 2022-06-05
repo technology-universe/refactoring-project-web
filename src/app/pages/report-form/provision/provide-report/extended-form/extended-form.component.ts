@@ -41,6 +41,9 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   fileInfoPDF: FilesUploadModel[] = [];
   dataSourceStore = [];
 
+  isEditorStatus: boolean = false;
+  isViewerStatus: boolean = false;
+
   constructor(
     private authService: AuthService,
     private activatedRoute: ActivatedRoute,
@@ -64,6 +67,26 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   ngOnInit(): void {
     this.loadData();
     this.loadAttachFile();
+    this.getReportAssignmentData();
+  }
+
+  getReportAssignmentData() {
+    this.reportFormService.getReportAssignmentById(this.dataId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        if (result.data.status.code === '0') { // soạn thảo
+          this.isViewerStatus = false;
+          this.isEditorStatus = true;
+        } else {
+          this.isViewerStatus = true;
+          this.isEditorStatus = false;
+        } 
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   loadAttachFile() {
@@ -110,14 +133,14 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   }
 
   openUploadFileScan() {
-    let modalTitle = "Tải tập tin scan";
+    let modalTitle = "Tập tin scan";
     let title = "";
     let subTitle = "";
     this._uploadFileScan.open(modalTitle, title, subTitle);
   }
 
   openUploadFilePdf() {
-    let modalTitle = "Tải tập tin pdf";
+    let modalTitle = "Tập tin pdf";
     let title = "";
     let subTitle = "";
     this._uploadFilePdf.open(modalTitle, title, subTitle);
@@ -251,6 +274,31 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
     Promise.all([
       this.create(),
       this.updateReportAssignment('1'),
+      ...this.uploadAttachFile()
+    ]).then((response) => {
+      let successAll = true;
+      for (let rs of response) {
+        if (rs) continue;
+        let result = rs as ApiReturnModel;
+        if (result?.code == 0) {
+          // this.toast.success(result.message);
+        } else {
+          successAll = false;
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }
+      if (successAll) {
+        this.toast.success(this.translate.instant("global_create_success"));
+        this.back();
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  onUpdate() {
+    Promise.all([
+      this.create(),
       ...this.uploadAttachFile()
     ]).then((response) => {
       let successAll = true;

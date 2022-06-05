@@ -24,6 +24,7 @@ export class FileUploadModalComponent implements OnInit {
   @Input() type: string = "";
   @Input() fileData: FilesUploadModel[] = [];
   @Input() multiple: boolean = true;
+  @Input() isViewer: boolean = false;
 
   actionType: string;
   modalReference: NgbModalRef;
