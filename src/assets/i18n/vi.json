@@ -167,6 +167,8 @@
     "global_sync_data-success": "Đồng bộ dữ liệu thành công",
     "global_show-tracking": "Hiển thị hành trình",
     "global_records-choosing-file": "Chọn file tải lên",
+    "global_delete-file": "Xóa tập tin",
+
 
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
@@ -3203,5 +3205,6 @@
     "business-report-code": "Mã báo cáo doanh nghiệp",
     "business-report-aggregate": "Tổng hợp số liệu",
     "business-report-successful_submission": "Trình sở thành công",
-    "business-report-download": "Tải báo cáo"
+    "business-report-download": "Tải báo cáo",
+    "business-report-form_report": "Mẫu báo cáo"
 }
