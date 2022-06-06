@@ -267,7 +267,7 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
         }
       }
       if (successAll) {
-        this.toast.success(this.translate.instant("global_create_success"));
+        this.toast.success(this.translate.instant("business-report-successful_submission"));
         this.back();
       }
     }, error => {
@@ -292,7 +292,7 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
         }
       }
       if (successAll) {
-        this.toast.success(this.translate.instant("global_create_success"));
+        this.toast.success(this.translate.instant("global_edit_success"));
         this.back();
       }
     }, error => {
