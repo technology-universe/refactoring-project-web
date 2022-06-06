@@ -91,7 +91,7 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   }
 
   loadAttachFile() {
-    this.reportFormService.getReportAttachFile(this.reportFormTemplateCode).subscribe(rs => {
+    this.reportFormService.getReportAttachFile(this.reportFormTemplateCode, this.businessCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         let getFileValue = (item) => {
@@ -267,7 +267,7 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
         }
       }
       if (successAll) {
-        this.toast.success(this.translate.instant("global_create_success"));
+        this.toast.success(this.translate.instant("business-report-successful_submission"));
         this.back();
       }
     }, error => {
@@ -292,7 +292,7 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
         }
       }
       if (successAll) {
-        this.toast.success(this.translate.instant("global_create_success"));
+        this.toast.success(this.translate.instant("global_edit_success"));
         this.back();
       }
     }, error => {

@@ -42,14 +42,14 @@ export class ReportFormService {
   }
 
   reportAttachFile(data) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.ESR_REPORT_ATTACH_FILE)
-      .replace("/{reportTemplateCode}", "");
+    const url = this.mainApiUrl.concat(BusiProcConstant.ESR_UPLOAD_REPORT_ATTACH_FILE);
     return this.http.post(url, data);
   }
 
-  getReportAttachFile(reportTemplateCode: string) {
+  getReportAttachFile(reportTemplateCode: string, businessCode: string) {
     const url = this.mainApiUrl.concat(BusiProcConstant.ESR_REPORT_ATTACH_FILE)
-      .replace("{reportTemplateCode}", reportTemplateCode);
+      .replace("{reportTemplateCode}", reportTemplateCode)
+      .replace("{businessCode}", businessCode);
     return this.http.get(url);
   }
 
