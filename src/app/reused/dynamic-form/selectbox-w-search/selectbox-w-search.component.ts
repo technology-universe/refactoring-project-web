@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, ViewChild, SimpleChanges } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { Basic } from '@core/lib/basic';
 
@@ -15,10 +15,12 @@ export class DynamicSelectboxWSearchComponent implements OnInit {
   @Input() title: string;
   @Input() disabled: boolean;
   @Output() onSelect = new EventEmitter<any>();
+  @Output() onReload = new EventEmitter<any>();
 
   searchKey: string = "";
   scrollbarConfig: PerfectScrollbarConfigInterface =  {};
   showingData: any = [];
+  showingTitle: string = "";
   firstTitle: string = "";
 
   constructor() {
@@ -26,15 +28,17 @@ export class DynamicSelectboxWSearchComponent implements OnInit {
 
   ngOnInit(): void {
     if (typeof this.disabled != "boolean") this.disabled = false;
-    this.firstTitle = this.title;
+    this.showingTitle = this.firstTitle = this.title;
     if (!this.searchId) this.searchId = Basic.uuidGenerator();
     else this.searchId = this.searchId + Basic.uuidGenerator();
   }
 
-  ngOnChanges(): void {
+  ngOnChanges(changes: SimpleChanges): void {
     if (this.selectedData) {
-      const selectedItem = this.data.find(element => element.code === this.selectedData || element.code === this.selectedData?.code);
-      this.title = selectedItem?.name || this.firstTitle;
+      const selectedItem = this.data?.find(element => element.code === this.selectedData || element.code === this.selectedData?.code);
+      this.showingTitle = selectedItem?.name || this.firstTitle;
+    } else {
+      this.showingTitle = this.firstTitle;
     }
   }
 
@@ -58,7 +62,7 @@ export class DynamicSelectboxWSearchComponent implements OnInit {
   }
 
   selectedRow(data){
-    this.title = data.name;
+    this.showingTitle = data.name;
     this.onSelect.emit({
       id: data.id,
       data: data
@@ -80,6 +84,6 @@ export class DynamicSelectboxWSearchComponent implements OnInit {
   }
 
   refresh(){
-    this.title = this.firstTitle;
+    this.showingTitle = this.firstTitle;
   }
 }

@@ -203,11 +203,11 @@
             >{{ dataSourceApis[dataSourceType.value]?.name | translate }}:</label
           >
           <div class="col-lg-8 col-md-7">
-            <auto-form-single-choice
+            <dynamic-form-single-choice
               [apiUrl]="dataSourceApis[dataSourceType.value]?.apiUrl"
               [currentValue]="dataSourceCode.value"
               (onSelect)="onChangeSelectbox($event, dataSourceType.value)"
-            ></auto-form-single-choice>
+            ></dynamic-form-single-choice>
             <!-- <auto-form-single-choice
             [apiUrl]="item.value.apiUrl"
             [formData]="data"
@@ -218,6 +218,23 @@
           </div>
         </div>
         <!-- End: Combobox Data Source General (0), SCT (1), ObjClass (2) -->
+
+        <!-- Begin: Combobox Data Source District, Ward -->
+        <div class="row mb-1 pt-0 pb-0" *ngIf="dataSourceCode.value === 'District' || dataSourceCode.value === 'Ward'">
+          <label
+            class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+            >{{ 'global_resource_type_parent' | translate }}:</label
+          >
+          <div class="col-lg-8 col-md-7">
+            <dynamic-form-single-choice
+              [apiUrl]="dataSourceApi.value"
+              [currentValue]="idFieldParent.value"
+              [dataSource]="listFieldSingleCombobox"
+              (onSelect)="onChangeSelectbox($event, 'parent')"
+            ></dynamic-form-single-choice>
+          </div>
+        </div>
+        <!-- End: Combobox Data Source District, Ward -->
 
         <!-- Begin: Combobox Data Source ObjClass (2) -->
         <div class="row mb-1 pt-0 pb-0" *ngIf="dataSourceType.value === '2' && dataSourceApi.value">

@@ -1,8 +1,9 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, ViewEncapsulation, SimpleChanges } from '@angular/core';
 import { AutoFormProcess } from '@core/lib/auto-form-process';
 import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { Basic } from '@core/lib/basic';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
+import { FieldsService } from '@app/core/services/fields/fields.service';
 
 @Component({
   selector: 'auto-design-form',
@@ -18,16 +19,23 @@ export class AutoDesignFormComponent implements OnInit {
   @Output() onClickGeoPoint = new EventEmitter<object>();
   @Output() onMoveField = new EventEmitter<object>();
   @Output() onDragEndField = new EventEmitter<object>();
-  @Output() onCustomField = new EventEmitter<object>();
+  @Output() onEditField = new EventEmitter<object>();
   @Output() onDeleteField = new EventEmitter<object>();
   @Output() onResizeField = new EventEmitter<object>();
 
-  constructor(private pubSubService: PubSubService) {
+  constructor(
+    private fieldsService: FieldsService,
+    private pubSubService: PubSubService
+  ) {
   }
 
   ngOnInit(): void {
     if (!this.data) this.data = {};
     if (typeof this.isDesign != "boolean") this.isDesign = true;
+  }
+
+  ngOnChanges(change: SimpleChanges): void {
+    this.getAllDataSource();
   }
 
   //#region Events
@@ -36,7 +44,14 @@ export class AutoDesignFormComponent implements OnInit {
     this.onFormChange.emit(this.data);
   }
 
-  onChangeSelectbox() {
+  onChangeSelectbox(event) {
+    this.clearValueChild(event);
+    this.getAllDataSource();
+    this.onFormChange.emit(this.data);
+    this.pubSubService.onSelectSelectboxPub(this.data);
+  }
+
+  onChangeMultiSelectbox(event) {
     this.onFormChange.emit(this.data);
     this.pubSubService.onSelectSelectboxPub(this.data);
   }
@@ -71,7 +86,7 @@ export class AutoDesignFormComponent implements OnInit {
   //#region Methods
 
   edit(data) {
-    this.onCustomField.emit(data.key);
+    this.onEditField.emit(data.key);
   }
 
   delete(data) {
@@ -149,10 +164,90 @@ export class AutoDesignFormComponent implements OnInit {
     return Object.keys(object).length === 0
   }
 
-  getDataSource(url) {
+  getDataSource(url: string, idFieldParent: string = '') {
     if (!this.dataSourceStore) return [];
+
+    if (idFieldParent) {
+      const result = this.dataSourceStore.find(element => element.idFieldParent === idFieldParent);
+      return result?.data;
+    }
+
     const result = this.dataSourceStore.find(element => element.url === url);
     return result?.data;
+  }
+
+  clearValueChild(idFieldParent: string) {
+    for (const key in this.data) {
+      if (Object.prototype.hasOwnProperty.call(this.data, key)) {
+        const element = this.data[key];
+        if (element.idFieldParent === idFieldParent) {
+          element.value = "";
+          this.clearValueChild(key);
+        }
+      }
+    }
+  }
+
+  getApiUrl(url: string, idFieldParent) {
+    if (!idFieldParent) return url;
+
+    const valueFieldParent = this.data[idFieldParent]?.value?.code || this.data[idFieldParent]?.value;
+
+    if (!valueFieldParent) return '';
+
+    const apiUrl = url
+      .replace('District', 'District/of/' + valueFieldParent)
+      .replace('Ward', 'Ward/of/' + valueFieldParent);
+    return apiUrl;
+  }
+
+  async getAllDataSource() {
+    for (const key in this.data) {
+      if (Object.prototype.hasOwnProperty.call(this.data, key)) {
+        const element = this.data[key];
+        
+        if (element.type === 'single-combobox' || element.type === 'multi-combobox' || element.type === 'ArrayObjType') {
+          let apiUrl = element.dataSourceApiL1 || element.apiUrl;
+
+          let item;
+          if (element.idFieldParent) {
+            item = this.dataSourceStore.find(ele => ele.idFieldParent === element.idFieldParent);
+
+            const valueFieldParent = this.data[element.idFieldParent]?.value?.code;
+
+            if (!valueFieldParent && item) {
+              item.data = [];
+              item.url = apiUrl;
+              continue;
+            }
+
+            apiUrl = apiUrl
+              .replace('District', 'District/of/' + valueFieldParent)
+              .replace('Ward', 'Ward/of/' + valueFieldParent);
+          }
+
+          if (!apiUrl || this.dataSourceStore.some(element => element.url === apiUrl)) continue;
+
+          try {
+            const result = await this.fieldsService.getSelectboxForPopupEditor(apiUrl).toPromise();
+            if (result['code'] !== 0) continue;
+
+            if (item) {
+              item.data = result['data'];
+              item.url = apiUrl;
+            } else {
+              this.dataSourceStore.push({
+                url: apiUrl,
+                data: result['data'],
+                idFieldParent: element.idFieldParent
+              });
+            }
+          } catch (error) {
+
+          }
+        }
+      }
+    }
   }
 
   //#endregion

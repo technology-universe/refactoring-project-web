@@ -19,6 +19,7 @@ export class ProcStepReportFormDetailModel {
   "inputMinValue": number;
   "inputMaxValue": number;
   "inputValidateRegex": string;
+  "inputIdFieldParent": string;
   "inputRequired": string;
   "inputComponentUI": string;
   "inputNote": string;
@@ -63,6 +64,7 @@ export class ReportFormFieldsModel {
   componentUi: string;
   seqNum: number;
   seqNumber: string;
+  idFieldParent: string;
   required: number;
   parentCode: string;
   parentCondition: string;
