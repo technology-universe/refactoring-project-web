@@ -306,6 +306,16 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
       return;
     }
 
+    for (const key in this._returnData) {
+      if (Object.prototype.hasOwnProperty.call(this._returnData, key)) {
+        const element = this._returnData[key];
+        if (element.errorMessage) {
+          this.toast.error(element.errorMessage);
+          return;
+        }
+      }
+    }
+
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     if (requirementData.isValid) {
       const data = AutoFormProcess.ProcessingDataToObjectReportForm(this._returnData);

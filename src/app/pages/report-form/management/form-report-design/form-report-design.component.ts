@@ -226,7 +226,7 @@ export class FormReportDesignComponent implements OnInit {
         minValue: value.minValue ? value.minValue?.toString() : value.minSize?.toString(),
         componentUI: this.listComponentUI.find(element => element.code?.toLowerCase() === value.componentUI?.toLowerCase()),
         dataType: this.listDataType.find(element => element.code?.toLowerCase() === value.dataType?.toLowerCase()),
-        validateRegex: value.validateRegex,
+        validateRegex: value.validateRegex || value.regex,
       };
 
       listField.push(newValue);
