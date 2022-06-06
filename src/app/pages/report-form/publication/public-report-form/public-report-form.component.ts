@@ -382,9 +382,15 @@ export class PublicReportFormComponent implements OnInit {
           if (result.code == 0) {
             this.showingData = result.data;
             this.filterNotInputFields();
-            this.toast.success(
-              this.translate.instant("global_public_success")
-            );
+            if (status === 'public') {
+              this.toast.success(
+                this.translate.instant("global_public_success")
+              );
+            } else {
+              this.toast.success(
+                this.translate.instant("global_edit_success")
+              );
+            }
             this.back();
           } else {
             if (!this.authService.checkInvalidResponse(result))

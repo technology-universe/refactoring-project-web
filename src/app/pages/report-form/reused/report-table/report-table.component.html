@@ -40,12 +40,16 @@
                                             </button>
                                 </ng-container>
                                 <ng-container *ngSwitchCase="'/report-form/publication'">
-                                    <button class="btn btn-action" title="{{'global_public' | translate}}" (click)="publicForm(proc)">
-                                                <span [ngClass]="proc?.status?.code != 0 ? 'mdi mdi-pencil text-primary' : 'mdi mdi-lock-open-outline text-success'"></span>
-                                            </button>
+                                    <button *ngIf="proc?.status?.code != 0" class="btn btn-action" title="{{'global_edit' | translate}}" (click)="publicForm(proc)">
+                                        <span class="mdi mdi-pencil text-primary"></span>
+                                    </button>
+                                    <button *ngIf="proc?.status?.code == 0" class="btn btn-action" title="{{'global_public' | translate}}" (click)="publicForm(proc)">
+                                        <span class="mdi mdi-lock-open-outline text-success"></span>
+                                    </button>
+
                                     <button *ngIf="proc?.status?.code != 0" class="btn btn-action" title="{{'enterprise-simple-report-management-stop-report' | translate}}" (click)="stopForm(proc)">
-                                                <span class="mdi mdi-stop-circle text-danger"></span>
-                                            </button>
+                                        <span class="mdi mdi-stop-circle text-danger"></span>
+                                    </button>
                                 </ng-container>
                                 <ng-container *ngSwitchDefault>
 

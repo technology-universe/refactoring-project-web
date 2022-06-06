@@ -40,11 +40,13 @@
                         <th class="text-center" scope="row">{{ i + 1 }}</th>
                         <td class="text-center text-break">{{ item.name }}</td>
                         <td class="text-center">
-                            <a *ngIf="item.downloadFileURI" (click)="openDocViewer(item.downloadFileURI)" class="btn btn-action"><i class="mdi mdi-eye text-success"></i></a>
-                            <a *ngIf="item.downloadFileURI" href="{{ item.downloadFileURI }}" class="btn btn-action">
+                            <a *ngIf="item.downloadFileURI" (click)="openDocViewer(item.downloadFileURI)" title="{{'global_view-file' | translate}}" class="btn btn-action">
+                                <i class="mdi mdi-eye text-success"></i>
+                            </a>
+                            <a *ngIf="item.downloadFileURI" href="{{ item.downloadFileURI }}" title="{{'document-download-license' | translate}}" class="btn btn-action">
                                 <i class="mdi mdi-download text-info"></i>
                             </a>
-                            <a *ngIf="!isViewer" (click)="deleteFile(item.fileName)" class="btn btn-action">
+                            <a *ngIf="!isViewer" (click)="deleteFile(item.fileName)" title="{{'global_delete-file' | translate}}" class="btn btn-action">
                                 <i class="mdi mdi-delete text-danger"></i>
                             </a>
                         </td>
