@@ -186,6 +186,17 @@
                 disabled="disabled"
               />
             </div>
+            {{ 
+              validateSubmit(
+                item.value,
+                item.value.regex,
+                item.value.value,
+                item.value.maxSize,
+                item.value.minSize,
+                item.value.maxValue,
+                item.value.minValue
+              )
+            }}
             <div
               *ngIf="
                 validate(

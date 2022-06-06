@@ -119,6 +119,11 @@ export class AutoDesignFormComponent implements OnInit {
     return AutoFormRegex.AutoValidate(type, value, maxSize, minSize, maxValue, minValue);
   }
 
+  validateSubmit(target, type: string, value, maxSize: number, minSize: number, maxValue: string, minValue: string) {
+    const errorMessage = this.validate(type, value, maxSize, minSize, maxValue, minValue);
+    target.errorMessage = errorMessage ? `${target.name} ${errorMessage}` : undefined;
+  }
+
   checkConstraintFieldByAnother(parent: string, condition: string): boolean {
     if (!parent) return true;
     else {
