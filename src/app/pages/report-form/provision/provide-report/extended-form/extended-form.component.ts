@@ -91,7 +91,7 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   }
 
   loadAttachFile() {
-    this.reportFormService.getReportAttachFile(this.reportFormTemplateCode).subscribe(rs => {
+    this.reportFormService.getReportAttachFile(this.reportFormTemplateCode, this.businessCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         let getFileValue = (item) => {
