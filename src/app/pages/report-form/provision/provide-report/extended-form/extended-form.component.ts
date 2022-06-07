@@ -44,6 +44,7 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
 
   isEditorStatus: boolean = false;
   isViewerStatus: boolean = false;
+  isEnterprise: boolean = true;
 
   constructor(
     private authService: AuthService,
@@ -69,6 +70,16 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
     this.loadReportForm();
     this.loadAttachFile();
     this.getReportAssignmentData();
+    this.getAccountRole();
+  }
+
+  getAccountRole() {
+    let role = this.authService.getCurrentRole();
+    if (role !== "ENTERPRISE") {
+      this.isEnterprise = false;
+    } else {
+      this.isEnterprise = true;
+    }
   }
 
   getReportAssignmentData() {
