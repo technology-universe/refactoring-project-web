@@ -54,11 +54,13 @@
                 <div class="row ml-auto col-lg-5 col-md-5 col-sm-12">
                     <div class=" p-0 mr-2 ml-auto">
                         <div class="search">
-                            <div class="iconsearch">
+                            <!-- <div class="iconsearch">
                                 <div class=""><i class="mdi mdi-magnify"></i></div>
                             </div>
                             <input class="searchInput" type="text" name="search" [(ngModel)]="searchInput"
-                                autocomplete="off" placeholder="Tìm kiếm..." (ngModelChange)="search($event)">
+                                autocomplete="off" placeholder="Tìm kiếm..." (change)="search($event)"> -->
+                            <searchbox [id]='"processManagementSearchId"' [value]="searchKey" (onSearch)="search($event)">
+                            </searchbox>
                         </div>
                     </div>
 

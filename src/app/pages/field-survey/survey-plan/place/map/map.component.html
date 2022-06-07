@@ -1,4 +1,6 @@
-<div class="map-view" #map>
-    <!-- <popup-sharing (onClose)="closePopupData()"></popup-sharing> -->
-    <selection-widget (onClickSearchRow)="onSelectionWidgetRowClick($event)"></selection-widget>
+<div class="esri-view">
+    <div class="map-view" #map>
+        <selection-widget (onClickSearchRow)="onSelectionWidgetRowClick($event)"></selection-widget>
+        <app-popup [position]="'top-right'" (onClose)="closePopupData()"></app-popup>
+    </div>
 </div>

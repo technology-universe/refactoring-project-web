@@ -14,6 +14,7 @@ import { PopupComponent } from "./place/map/popup/popup.component";
 import { SelectionWidgetComponent } from "./place/map/selection-widget/selection-widget.component";
 import { PermissionModule } from "@app/pages/system-management/permission/permission.module";
 import { AssignSurveyorModule } from "./surveyor/assign-surveyor/assign-surveyor.module";
+import { LinkTableMngModule } from "../add-on-modules/link-table-mng/link-table-mng.module";
 
 @NgModule({
   declarations: [
@@ -34,6 +35,7 @@ import { AssignSurveyorModule } from "./surveyor/assign-surveyor/assign-surveyor
     SharedModule,
     ReusedModule,
     AutoFormModule,
+    LinkTableMngModule,
   ],
 })
 export class SurveyPlanModule {}
