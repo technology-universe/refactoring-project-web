@@ -138,7 +138,11 @@ export class SelectionWidgetComponent implements OnInit {
   }
 
   rowClick(data) {
-    this.onClickSearchRow.emit(data);
+    let obj = {
+      layer: this.selectedLayer,
+      data: data
+    };
+    this.onClickSearchRow.emit(obj);
   }
 
   changePage($event){

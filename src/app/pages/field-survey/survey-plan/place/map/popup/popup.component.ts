@@ -198,6 +198,7 @@ export class PopupComponent implements OnInit {
   }
 
   getLayerFields(layerCode, layerSubCode){
+    debugger
     this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {

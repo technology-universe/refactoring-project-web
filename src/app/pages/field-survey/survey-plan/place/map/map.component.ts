@@ -173,9 +173,11 @@ export class MapComponent implements AfterViewInit {
     this.mapService.removeHighlightFeature();
   }
 
-  onSelectionWidgetRowClick(data: any) {
-    // this.getDetailSurveyPointByPlaceId(data.id.value, this.selectedLayer);
-    let layer = this.selectedLayer;
+  onSelectionWidgetRowClick($event: any) {
+    let data = $event.data;
+    let layer = $event.layer as LayerListModel;
+    // let layerCode = (this.selectedLayer.code) ? this.selectedLayer.code : '';
+    // let layerSubCode = (this.selectedLayer.subCode) ? this.selectedLayer.subCode : '';
     this.openPopupDataAndHighlight(layer.name, layer.code, layer.subCode, data);
     if (data.shape) {
       let shape = data.shape.value as ShapeModel;
@@ -198,7 +200,7 @@ export class MapComponent implements AfterViewInit {
     data: any
   ) {
     this._popup.open(layerName, data, layerCode, layerSubCode);
-    this.mapService.highlightFeatureByShape(data.shape);
+    this.mapService.highlightFeatureByShape(data.shape.value);
   }
 
   // getDetailSurveyPointByPlaceId(placeId: string, layer: LayerListModel) {
