@@ -55,7 +55,7 @@ export class DigitizedRecordsComponent implements OnInit {
   ) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
-      this.searchKey = data.searchKey ? data.searchKey : "";
+      // this.searchKey = data.searchKey ? data.searchKey : "";
       this.sort = data.sortOrder ? data.sortOrder : "asc";
       this.sortBy = data.sortBy ? data.sortBy : "id";
       
@@ -64,9 +64,9 @@ export class DigitizedRecordsComponent implements OnInit {
       }
       this.admsProcedSectorCode = data.admsProcedSectorCode ? data.admsProcedSectorCode : "";
 
-      if (this.searchKey) {
-        this.searchInput = decodeURIComponent(this.searchKey)
-      }
+      // if (this.searchKey) {
+      //   this.searchInput = decodeURIComponent(this.searchKey)
+      // }
       this.changeUrl()
     })
 
@@ -82,11 +82,11 @@ export class DigitizedRecordsComponent implements OnInit {
 
 
   search($event) {
-
     this.page = 1;
-    this.searchKey = $event;
+    this.searchKey = $event.search_string;
     this.loadData();
   }
+
   getListDepartment() {
     this.service.getListDepartment().subscribe(rs => {
       let result = rs as ApiReturnModel;
@@ -206,10 +206,12 @@ export class DigitizedRecordsComponent implements OnInit {
       }, {
         key: "sortBy",
         value: this.sortBy
-      }, {
-        key: "searchKey",
-        value: this.searchKey
-      }, {
+      }, 
+      // {
+      //   key: "searchKey",
+      //   value: this.searchKey
+      // },
+      {
         key: "departmentCode",
         value: this.departmentID
       },
