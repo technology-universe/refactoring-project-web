@@ -148,6 +148,7 @@ export class SelectionHeaderZoningComponent implements OnInit {
     let layerObjClass = new LayerEditorModel();
     layerObjClass.code = this.selectionLayer.code;
     layerObjClass.name = this.selectionLayer.name;
+    layerObjClass.subCode = this.selectionLayer.subCode
     // Số lượng quy hoạch có trên hiện trạng
     // Số lượng quy hoạch chưa đưa vào sử dụng
     if (this.statisticType == 1) {
