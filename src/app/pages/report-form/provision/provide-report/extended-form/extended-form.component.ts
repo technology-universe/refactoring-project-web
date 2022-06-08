@@ -14,7 +14,6 @@ import { BaseEntModel } from '@app/shared/models/main.model';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
-import { callbackify } from 'util';
 
 const REPORT_FILE_PDF = "ReportDataDigital";
 const REPORT_FILE_SCAN = "ReportDataText";
