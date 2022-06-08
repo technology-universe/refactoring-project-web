@@ -222,47 +222,35 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   }
 
   submitUpdateScanURL($event) {
-    console.log("fileInfoScan", this.fileInfoScan)
-    console.log("submit", $event);
-
     if ($event.length === 0) {
       this.isNewFileScan = false;
       this.deleteReportAttachFile(this.fileInfoScan, (result) => {
         this.fileInfoScan = [];
-        console.log("fileInfoPDF1", this.fileInfoScan)
       });
     } else {
       this.isNewFileScan = true;
       this.fileInfoScan = [...$event];
-      console.log("fileInfoPDF2", this.fileInfoScan)
     }
   }
 
   submitUpdatePdfURL($event) {
-    console.log("fileInfoPDF", this.fileInfoPDF)
-    console.log("submit", $event);
-
     if ($event.length === 0) {
       this.isNewFilePDF = false;
       this.deleteReportAttachFile(this.fileInfoPDF, (result) => {
-        this.fileInfoPDF = [...$event];
-        console.log("fileInfoPDF1", this.fileInfoPDF)
+        this.fileInfoPDF = [];
       });
     } else {
       this.isNewFilePDF = true;
       this.fileInfoPDF = [...$event];
-      console.log("fileInfoPDF2", this.fileInfoPDF)
     }
   }
 
   deleteScanURL($event) {
     console.log("deleteSCAN", $event);
-    // this.deleteReportAttachFile($event);
   }
 
   deletePdfURL($event) {
     console.log("deletePDF", $event);
-    // this.deleteReportAttachFile($event);
   }
 
   deleteReportAttachFile(fileList, callbackSuccess) {

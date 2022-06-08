@@ -90,15 +90,14 @@ export class AuthService {
   }
 
   getCurrentRole(): string{
-    return "ENTERPRISE"
-    // if (this.userDetail == null) {
-    //   this.userDetail = this.getCurrentUser();
-    // }
-    // if (this.userDetail && this.userDetail.role) {
-    //   return this.userDetail.role.code;
-    // } else {
-    //   return null
-    // }
+    if (this.userDetail == null) {
+      this.userDetail = this.getCurrentUser();
+    }
+    if (this.userDetail && this.userDetail.role) {
+      return this.userDetail.role.code;
+    } else {
+      return null
+    }
   }
 
   getCurrentUser(){
