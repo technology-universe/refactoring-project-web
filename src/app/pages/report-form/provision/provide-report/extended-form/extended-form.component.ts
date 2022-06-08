@@ -14,6 +14,7 @@ import { BaseEntModel } from '@app/shared/models/main.model';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
+import { callbackify } from 'util';
 
 const REPORT_FILE_PDF = "ReportDataDigital";
 const REPORT_FILE_SCAN = "ReportDataText";
@@ -39,12 +40,17 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   reportFileType: string = "ESRReportAttachFile";
   fileInfoScan: FilesUploadModel[] = [];
   fileInfoPDF: FilesUploadModel[] = [];
+  isNewFileScan: boolean = false;
+  isNewFilePDF: boolean = false;
+
   dataSourceStore = [];
   reportAssignment;
 
   isEditorStatus: boolean = false;
   isViewerStatus: boolean = false;
   isEnterprise: boolean = true;
+
+  
 
   constructor(
     private authService: AuthService,
@@ -216,31 +222,56 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   }
 
   submitUpdateScanURL($event) {
-    console.log("scan", $event);
-    // this.deleteReportAttachFile(this.fileInfoScan);
-    this.fileInfoScan = [...$event];
-  }
+    console.log("fileInfoScan", this.fileInfoScan)
+    console.log("submit", $event);
 
-  deleteScanURL($event) {
-    this.deleteReportAttachFile($event);
+    if ($event.length === 0) {
+      this.isNewFileScan = false;
+      this.deleteReportAttachFile(this.fileInfoScan, (result) => {
+        this.fileInfoScan = [];
+        console.log("fileInfoPDF1", this.fileInfoScan)
+      });
+    } else {
+      this.isNewFileScan = true;
+      this.fileInfoScan = [...$event];
+      console.log("fileInfoPDF2", this.fileInfoScan)
+    }
   }
 
   submitUpdatePdfURL($event) {
-    console.log("pdf", $event);
-    // this.deleteReportAttachFile(this.fileInfoPDF);
-    this.fileInfoPDF = [...$event];
+    console.log("fileInfoPDF", this.fileInfoPDF)
+    console.log("submit", $event);
+
+    if ($event.length === 0) {
+      this.isNewFilePDF = false;
+      this.deleteReportAttachFile(this.fileInfoPDF, (result) => {
+        this.fileInfoPDF = [...$event];
+        console.log("fileInfoPDF1", this.fileInfoPDF)
+      });
+    } else {
+      this.isNewFilePDF = true;
+      this.fileInfoPDF = [...$event];
+      console.log("fileInfoPDF2", this.fileInfoPDF)
+    }
+  }
+
+  deleteScanURL($event) {
+    console.log("deleteSCAN", $event);
+    // this.deleteReportAttachFile($event);
   }
 
   deletePdfURL($event) {
-    this.deleteReportAttachFile($event);
+    console.log("deletePDF", $event);
+    // this.deleteReportAttachFile($event);
   }
 
-  deleteReportAttachFile(fileList) {
+  deleteReportAttachFile(fileList, callbackSuccess) {
     for (let item of fileList) { // fileList has only lenght = 1
       if (item.id) {
         this.reportFormService.deleteReportAttachFile(item.id).subscribe((rs) => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
+            callbackSuccess(result);
             // this.toast.success(result.message);
             // this.back();
           } else {
@@ -368,7 +399,6 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   }
 
   uploadAttachFile() {
-    debugger
     let bodyData = {
       "objClassITDCode": this.baseEntData.objClass.code,
       "businessCode": this.baseEntData.businessCode,
@@ -389,17 +419,16 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
       }
     };
     let responseUploadList = [];
-    let updateAttachFile = (fileInfoList, typeCode) => {
-      if (fileInfoList.length > 0) {
-        this.deleteReportAttachFile(fileInfoList);
+    let updateAttachFile = (isNewFile, fileInfoList, typeCode) => {
+      if (isNewFile && fileInfoList.length > 0) {
         bodyData["type"].code = typeCode;
         bodyData = Object.assign(bodyData, getFileInfo(fileInfoList[0]));
         let promsieScran = this.reportFormService.reportAttachFile(bodyData).toPromise();
         responseUploadList.push(promsieScran);
       }
     };
-    updateAttachFile(this.fileInfoScan, REPORT_FILE_SCAN);
-    updateAttachFile(this.fileInfoPDF, REPORT_FILE_PDF);
+    updateAttachFile(this.isNewFileScan, this.fileInfoScan, REPORT_FILE_SCAN);
+    updateAttachFile(this.isNewFilePDF, this.fileInfoPDF, REPORT_FILE_PDF);
 
     if (this.fileInfoPDF.length === 0 && this.fileInfoScan.length === 0) return [];
     return responseUploadList;
