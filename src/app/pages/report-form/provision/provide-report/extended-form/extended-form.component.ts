@@ -75,7 +75,7 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
 
   getAccountRole() {
     let role = this.authService.getCurrentRole();
-    if (role !== "ENTERPRISE") {
+    if (role != "ENTERPRISE") {
       this.isEnterprise = false;
     } else {
       this.isEnterprise = true;
@@ -86,13 +86,21 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
     this.reportFormService.getReportAssignmentById(this.dataId).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        if (result.data.status.code === '0') { // soạn thảo
-          this.isViewerStatus = false;
-          this.isEditorStatus = true;
+        if (this.isEnterprise) { // account Enterprise
+          if (result.data.status.code === '0') { 
+            // edit
+            this.isViewerStatus = false;
+            this.isEditorStatus = true;
+          } else {
+            // view
+            this.isViewerStatus = true;
+            this.isEditorStatus = false;
+          }
         } else {
+          // view
           this.isViewerStatus = true;
           this.isEditorStatus = false;
-        } 
+        }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -207,8 +215,9 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
     })
   }
 
-  updateScanURL($event) {
-    this.deleteReportAttachFile(this.fileInfoScan);
+  submitUpdateScanURL($event) {
+    console.log("scan", $event);
+    // this.deleteReportAttachFile(this.fileInfoScan);
     this.fileInfoScan = [...$event];
   }
 
@@ -216,8 +225,9 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
     this.deleteReportAttachFile($event);
   }
 
-  updatePdfURL($event) {
-    this.deleteReportAttachFile(this.fileInfoPDF);
+  submitUpdatePdfURL($event) {
+    console.log("pdf", $event);
+    // this.deleteReportAttachFile(this.fileInfoPDF);
     this.fileInfoPDF = [...$event];
   }
 
@@ -226,20 +236,21 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   }
 
   deleteReportAttachFile(fileList) {
-    if (fileList.length === 0) return;
-    if (!fileList[0].id) return;
-
-    this.reportFormService.deleteReportAttachFile(fileList[0].id).subscribe((rs) => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        // this.toast.success(result.message);
-        // this.back();
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    for (let item of fileList) { // fileList has only lenght = 1
+      if (item.id) {
+        this.reportFormService.deleteReportAttachFile(item.id).subscribe((rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            // this.toast.success(result.message);
+            // this.back();
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.message);
+        })
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    }
   }
 
   filterNotInputFields() {
@@ -357,6 +368,7 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   }
 
   uploadAttachFile() {
+    debugger
     let bodyData = {
       "objClassITDCode": this.baseEntData.objClass.code,
       "businessCode": this.baseEntData.businessCode,

@@ -90,6 +90,7 @@ export class AuthService {
   }
 
   getCurrentRole(): string{
+    // return "ENTERPRISE"
     if (this.userDetail == null) {
       this.userDetail = this.getCurrentUser();
     }

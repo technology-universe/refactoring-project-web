@@ -104,17 +104,22 @@
                                             </p>
                                         </td>
                                         <td class="text-center">
-                                            <button *ngIf="!isEnterprise && proc?.status?.code !== '0'" (click)="provide(proc)" class="btn btn-action" title="{{'global_view-detail' | translate}}">
-                                                <span class="mdi mdi-eye text-success"></span>
-                                            </button>
-                                            <button *ngIf="!isEnterprise && proc?.status?.code === '0'" (click)="provide(proc)" class="btn btn-action" title="{{'report_form-data_source_custom' | translate}}">
-                                                <span class="mdi mdi-pencil text-primary"></span>
-                                            </button>
-
-                                            <button *ngIf="!isEnterprise && proc?.status?.code === '0'" (click)="submit(proc)" class="btn btn-action" title="{{'report_form-submit_form' | translate}}">
-                                                <span class="mdi mdi-file-send text-success"></span>
-                                            </button>
-                                        
+                                            <ng-container *ngIf="isEnterprise">
+                                                <button *ngIf="proc?.status?.code !== '0'" (click)="provide(proc)" class="btn btn-action" title="{{'global_view-detail' | translate}}">
+                                                    <span class="mdi mdi-eye text-success"></span>
+                                                </button>
+                                                <button *ngIf="proc?.status?.code === '0'" (click)="provide(proc)" class="btn btn-action" title="{{'report_form-data_source_custom' | translate}}">
+                                                    <span class="mdi mdi-pencil text-primary"></span>
+                                                </button>
+                                                <button *ngIf="proc?.status?.code === '0'" (click)="submit(proc)" class="btn btn-action" title="{{'report_form-submit_form' | translate}}">
+                                                    <span class="mdi mdi-file-send text-success"></span>
+                                                </button>
+                                            </ng-container>
+                                            <ng-container *ngIf="!isEnterprise">
+                                                <button (click)="provide(proc)" class="btn btn-action" title="{{'global_view-detail' | translate}}">
+                                                    <span class="mdi mdi-eye text-success"></span>
+                                                </button>
+                                            </ng-container>
                                         </td>
                                     </tr>
                                 </tbody>

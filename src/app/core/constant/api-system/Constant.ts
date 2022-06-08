@@ -29,6 +29,7 @@ export const Constant = {
 
     //SYSTEM MANAGEMENT USER
     SM_USER_CREATE: 'user',
+    SM_ENTERPRISE_USER_CREATE: 'user/enterprise',
     SM_USER_DELETE: 'user/{user_id}',
     SM_USER_UPDATE: 'user/{user_id}',
     SM_USER_DETAIL: 'user/{user_id}',
