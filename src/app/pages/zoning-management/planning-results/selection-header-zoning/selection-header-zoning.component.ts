@@ -90,8 +90,8 @@ export class SelectionHeaderZoningComponent implements OnInit {
 
   initStatis() {
     this.listStatistical = [{ code: 1, name: "Tổng hợp thực hiện quy hoạch" },
-    { code: 2, name: "Số lượng quy hoạch đã có trên hiện trạng" },
-    { code: 3, name: "Số lượng quy hoạch chưa đưa vào sử dụng" }
+    //{ code: 2, name: "Số lượng quy hoạch đã có trên hiện trạng" },
+    //{ code: 3, name: "Số lượng quy hoạch chưa đưa vào sử dụng" }
     ]
   }
 

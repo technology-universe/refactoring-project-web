@@ -218,9 +218,9 @@ export class LayerFormDetailComponent implements OnInit {
 
   //#region event emitter
   async open(planningType: string, planningCode: string, layerCode: string, currentObjClass: any) {
+    planningCode = encodeURIComponent(planningCode)
     this.objClass = layerCode;
     this.currentObjClass = currentObjClass
-    // await this.getCurrentObjClass();
     this.isHidden = false;
     this.planningType = planningType;
     this.planningCode = planningCode;
