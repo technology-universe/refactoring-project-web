@@ -12,6 +12,7 @@ import { FormComponent } from './form/form.component';
 import { ActivatedRoute, Router } from "@angular/router";
 import { TranslateService } from '@ngx-translate/core';
 import { BasicService } from '@core/services/basic/basic.service';
+import { SelectboxWSearchBusinessComponent } from '../../reused/selectbox-w-search/selectbox-w-search.component';
 
 @Component({
   selector: 'app-create',
@@ -20,9 +21,8 @@ import { BasicService } from '@core/services/basic/basic.service';
 })
 export class CreateComponent implements OnInit {
   @ViewChild("selectboxDataLayerId") _selectboxDataLayer: SelectboxWSearchComponent;
-  @ViewChild("selectboxEnterpriseId") _selectboxEnterprise: SelectboxWSearchComponent;
+  @ViewChild("selectboxEnterpriseId") _selectboxEnterprise: SelectboxWSearchBusinessComponent;
   @ViewChild(FormComponent) _formComponent: FormComponent;
-  // @ViewChild(MapsComponent) _mapComponent: MapsComponent;
 
   isHiddenMap: boolean = true;
   isSelectedEnterprise: boolean = false;
