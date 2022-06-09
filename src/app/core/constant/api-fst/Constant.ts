@@ -13,4 +13,6 @@ export const FSTConstant = {
     LIST_POINT_TRACKING: 'FSTTracking',
     SURVEY_GET_LIST_IMAGE: "FSTImage?sortBy={sortBy}&sortOrder={sortOrder}&placeId={placeId}&imageTypeCode={imageTypeCode}",
     SURVEY_GET_LIST_IMAGE_WITHOUT_SORT: "FSTImage?placeId={placeId}&imageTypeCode={imageTypeCode}",
+    CREATE_SURVEY_PLACE: 'FSTPlace',
+    CRUD_SURVEY_PLACE: 'FSTPlace/{id}'
 }

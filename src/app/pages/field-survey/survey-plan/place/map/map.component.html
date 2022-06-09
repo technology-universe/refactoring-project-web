@@ -1,6 +1,6 @@
 <div class="esri-view">
     <div class="map-view" #map>
         <selection-widget (onClickSearchRow)="onSelectionWidgetRowClick($event)"></selection-widget>
-        <app-popup [position]="'top-right'" (onClose)="closePopupData()"></app-popup>
+        <popup-data-survey [position]="'top-right'" (onClose)="closePopupData()"></popup-data-survey>
     </div>
 </div>

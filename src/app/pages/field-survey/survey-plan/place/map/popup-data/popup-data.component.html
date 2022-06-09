@@ -21,6 +21,12 @@
     </div>
     <div class="card-body pr-0" [hidden]="_isMinimizePopup">
         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+            <div class="text-center">
+                <!-- <ng-container *ngFor="let child of linkTable" >
+                    <button class="btn btn-{{child.btnColor}} p-1" title="Xem liên kết {{child.name}}" (click)="openLinkTableModal(child)"><span class="{{child.iconCode}}"></span></button>
+                </ng-container> -->
+                <button class="btn btn-primary p-1" title="Thêm điểm khảo sát" (click)="addSurveyPoint()"><span class="mdi mdi-map-marker-plus"></span></button>
+            </div>
             <div *ngIf="_data" class="popup-content">
                 <div>
                     <p class="title-group-data bg-title-basic p-2"> {{'popup-data-title_basic' | translate}} 
@@ -112,6 +118,9 @@
                                                             </div>
                                                         </div>
                                                     </div>
+                                                    <div class="col-2 pr-3 text-right my-auto">
+                                                        <button class="btn btn-success p-1" title="{{'global_view-list' | translate}}" (click)="openLinkTable('global-incident', item.value.dataType, _data.code)"><i class="mdi mdi-format-list-bulleted"></i></button>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </ng-template>
@@ -147,9 +156,9 @@
     </div>
     <div class="card-footer text-right" [hidden]="_isMinimizePopup">
         <div class="btn-action-group">
-            <button class="btn-action-popup text-success" (click)="openLinkTableModal($event)" title="{{'field-survey-survey-history-viewer_title_button-view-image' | translate}}"><i class="mdi mdi-folder-multiple-image"></i></button>
             <button  class="btn-action-popup text-dark" (click)="close()" title="{{'global_close' | translate}}"><i class="mdi mdi-cancel"></i></button>
         </div>
     </div>
 </div>
+<popup-extend-survey [position]="position"></popup-extend-survey>
 <link-table-mng (onActionLinkTable)="onActionLinkTable()"></link-table-mng>
