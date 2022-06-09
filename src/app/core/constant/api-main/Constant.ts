@@ -436,6 +436,7 @@ export const Constant = {
 
     //DEPARTMENT CATEGORY
     DEPARTMENT_LIST: "Department?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DEPARTMENT_LIST_SHOW: "Department?sortBy={sortBy}&sortOrder={sortOrder}&show=1&searchKey={searchKey}",
     DEPARTMENT_DETAIL: 'Department/{id}',
     DEPARTMENT_GET_BY_PARENTID: "Department/of/{id}",
     DEPARTMENT_CREATE: 'Department',

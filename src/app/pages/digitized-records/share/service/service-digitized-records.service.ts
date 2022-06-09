@@ -27,7 +27,7 @@ export class ServiceDigitizedRecordsService {
     searchKey: string = ""
   ) {
     const url = this.mainApiUrl
-      .concat(ContantDepartment.DEPARTMENT_LIST)
+      .concat(ContantDepartment.DEPARTMENT_LIST_SHOW)
       .replace("{sortBy}", sortBy)
       .replace("{sortOrder}", sortOrder)
       .replace("{searchKey}", searchKey);
