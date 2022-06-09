@@ -6,7 +6,7 @@
         </button>
     </div>
     <div class="modal-body bg-white">
-        <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem);" [config]="scrollbarConfig">
+        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
             <div *ngIf="objFields" class="popup-content">
                 <auto-form [data]="_returnData" [isCreatePage]="isCreatePage" (onFormChange)="onFormChange($event)"></auto-form>
             </div>

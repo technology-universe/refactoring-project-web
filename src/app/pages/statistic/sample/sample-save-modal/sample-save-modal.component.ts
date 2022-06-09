@@ -78,6 +78,11 @@ export class SampleSaveModalComponent implements OnInit {
   }
 
   loadObjFields(requiredColumn) {
+    if (!requiredColumn) {
+      this.objFields = [];
+      this.filterNotInputFields();
+      return;
+    }
     let showField = requiredColumn.split(";").filter(item => item !== "");
     this.mainService.getListObjFields(this.layerCode, this.layerSubCode, "").subscribe(
       (rs) => {
@@ -107,7 +112,6 @@ export class SampleSaveModalComponent implements OnInit {
   }
 
   filterNotInputFields() {
-    debugger
     let data = null;
     this._returnData = AutoFormProcess.FormatToShowing(
       data,
@@ -236,23 +240,15 @@ export class SampleSaveModalComponent implements OnInit {
   }
 
   view() {
-    debugger
-    let requirementData = AutoFormProcess.checkDataRequirement(
-      this._returnData
-    );
+    let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
 
     if (requirementData.isValid) {
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-      // let data = {
-      //   fileCode: this.fileCode,
-      //   fileName: this.fileName,
-      //   yearReport: this.yearReport,
-      //   periodType: this.typeReport,
-      //   districtCode: this.selectionDistrict,
-      //   businessCode: this.businessCode,
-      // };
-      data["fileCode"] = this.fileCode;
-      data["fileName"] = this.fileName;
+      let getValueByKey = (key) => (data[key]) ? data[key] : null;
+      data["FileCode"] = this.fileCode;
+      data["FileName"] = this.fileName;
+      data["YearReport"] = getValueByKey("YearReport");
+      
       this.viewReportSample(data);
     } else {
       let fields = requirementData.invalidFields.join(", ");
