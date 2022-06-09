@@ -47,7 +47,7 @@ export class LayerListService {
       .replace("{sort}", sort)
       .replace("{sortBy}", sortBy)
       .replace("{funcCode}", funcCode);
-    console.log("url: ",url)
+
     return this.http.get(url);
   }
 

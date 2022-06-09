@@ -384,7 +384,8 @@ export class MainComponent implements OnInit {
   }
 
   getListCriterion(code,subCode) {
-    this.statistictService.getListCriterion(code,subCode).subscribe(rs => {
+    let urlExtend = `&level=1`;
+    this.statistictService.getListCriterion(code,subCode, urlExtend).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.listCriterion = result.data;

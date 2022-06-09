@@ -6,15 +6,6 @@
     </nav>
 </div>
 <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
-    <ngb-tab id="dataTable">
-        <ng-template ngbTabTitle>
-            {{"statistic-record" | translate}}
-            <i class="mdi mdi-table-large text-info ml-2 colorrecord"></i>
-        </ng-template>
-        <ng-template ngbTabContent>
-            <stats-tabs-record [statistic]="statisticAPI" [cri]="cri"></stats-tabs-record>
-        </ng-template>
-    </ngb-tab>
     <ngb-tab id="countData">
         <ng-template ngbTabTitle>
             {{"statistic-count-record" | translate}}
@@ -31,6 +22,15 @@
         </ng-template>
         <ng-template ngbTabContent>
             <stats-tabs-chart [data]="outData"></stats-tabs-chart>
+        </ng-template>
+    </ngb-tab>
+    <ngb-tab id="dataTable">
+        <ng-template ngbTabTitle>
+            {{"statistic-record" | translate}}
+            <i class="mdi mdi-table-large text-info ml-2 colorrecord"></i>
+        </ng-template>
+        <ng-template ngbTabContent>
+            <stats-tabs-record [statistic]="statisticAPI" [cri]="cri"></stats-tabs-record>
         </ng-template>
     </ngb-tab>
 </ngb-tabset>

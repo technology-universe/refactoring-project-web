@@ -106,7 +106,6 @@ export class SurveyHistoryComponent implements AfterViewInit {
   zoomToFeature($event) {
     let data = $event.data;
     let layer = $event.layer as LayerListModel;
-    // this.getFeatureDataOfLayer(data.id.value, layer);
     this.getDetailSurveyPointByPlaceId(data.id.value, layer);
     if (data.shape) {
       let shape = data.shape.value as ShapeModel;

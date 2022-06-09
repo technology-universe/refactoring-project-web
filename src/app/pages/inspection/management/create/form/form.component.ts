@@ -151,7 +151,6 @@ export class FormComponent implements OnInit {
       if (result.code == 0) {
         this.allFields = result.data as LayerFieldsModel[];
         this.getCodeField();
-        debugger
         this.filterNotInputFields();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

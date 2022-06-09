@@ -2,23 +2,35 @@ import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { Basic } from '@app/core/lib/basic';
 
+export interface ItemSelectboxModel {
+  code: string
+  name: string
+  businessCode: string
+  objClass: ObjClassModel
+}
+
+export interface ObjClassModel {
+  code: string
+}
+
 @Component({
   selector: 'selectbox-multi-choice-table',
   templateUrl: './selectbox-multi-choice-table.component.html',
   styleUrls: ['./selectbox-multi-choice-table.component.scss']
 })
 export class SelectboxMultiChoiceTableComponent implements OnInit {
-  @Input() searchId: any;
-  @Input() currentValue: Array<any>;
+  @Input() searchId: string;
+  @Input() currentValue: Array<ItemSelectboxModel>;
   @Input() title: string;
-  @Input() dropdownData;
-  @Output() onSelect = new EventEmitter<any>();
+  @Input() dropdownData: Array<ItemSelectboxModel>;
+  @Input() disabled: boolean = false;
+  @Output() onSelect = new EventEmitter<Array<ItemSelectboxModel>>();
 
   scrollbarConfig: PerfectScrollbarConfigInterface =  {};
   
   searchKey: string;
-  showingData: Array<any> = [];
-  returnData: Array<any> = [];
+  showingData: Array<ItemSelectboxModel> = [];
+  returnData: Array<ItemSelectboxModel> = [];
 
   constructor() {
   }
@@ -33,25 +45,31 @@ export class SelectboxMultiChoiceTableComponent implements OnInit {
     let data;
     this.returnData = this.currentValue ? this.currentValue : [];
     for (let i of this.returnData) {
-      let codeExtend = i.code + i.objClass.code;
+      let codeExtend = this.getBusinessCode(i) + i.objClass.code;
       if (code === codeExtend) data = code
     }
     if (data) return true;
     else return false;
   }
 
-  onCheck(data, isCheck: boolean){
+  onCheck(data, isCheck: boolean){    
     if (isCheck) {
-      this.returnData.push(data)
+      this.returnData.push(data);
     } else {
-      this.returnData = this.returnData.filter(i => i.code != data.code);
+      this.returnData = this.returnData.filter(i => this.getBusinessCode(i) != data.code);
     }
-    this.currentValue = this.returnData
+    this.currentValue = this.returnData;
     this.onSelect.emit(this.returnData);
+  }
+
+  selectedMulti(dataList) {
+    this.currentValue = dataList;
+    this.onSelect.emit(dataList);
   }
 
   onClickDropdown(){
     this.showingData = this.dropdownData;
+    console.log(this.dropdownData);
   }
 
   refresh() {
@@ -62,6 +80,10 @@ export class SelectboxMultiChoiceTableComponent implements OnInit {
     this.searchKey = decodeURIComponent($event.search_string);
     if (this.searchKey !== "") this.searchData(this.searchKey);
     else this.showingData = this.dropdownData;
+  }
+
+  getBusinessCode(item) {
+    return (item.businessCode) ? item.businessCode : item.code;
   }
 
   searchData(key: string){

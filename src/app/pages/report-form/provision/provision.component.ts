@@ -45,6 +45,7 @@ export class ProvisionComponent implements OnInit {
   statusReportData: any[] = [];
   statusReportCode: string = "";
   statusShow: number = 1;
+  isEnterprise: boolean = true;
 
   constructor(
     public authService: AuthService,
@@ -66,6 +67,16 @@ export class ProvisionComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey);
+    this.getAccountRole();
+  }
+
+  getAccountRole() {
+    let role = this.authService.getCurrentRole();
+    if (role !== "ENTERPRISE") {
+      this.isEnterprise = false;
+    } else {
+      this.isEnterprise = true;
+    }
   }
 
   changeUrl() {
