@@ -73,7 +73,12 @@ export class UserService {
   }
 
   createUser(data: CreateUserModel){
-    const url = this.systemApiUrl.concat(Constant.SM_USER_CREATE);
+    const url = this.systemApiUrl.concat(Constant.SM_USER_CREATE);  
+    return this.http.post(url, data);
+  }
+
+  createEnterpriseUser(data: CreateUserModel){
+    const url = this.systemApiUrl.concat(Constant.SM_ENTERPRISE_USER_CREATE); 
     return this.http.post(url, data);
   }
 

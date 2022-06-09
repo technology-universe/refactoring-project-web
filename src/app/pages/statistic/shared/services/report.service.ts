@@ -53,10 +53,11 @@ export class ReportService {
             .replace("{searchKey}", searchKey);
         return this.http.get(url);
     }
-    getListCriterion(code: string, subCode: string = '') {
+    getListCriterion(code: string, subCode: string = '', urlExtend: string = '') {
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CRITERION)
             .replace("{code}", code)
             .replace("{subCode}", subCode)
+            .concat(urlExtend)
         return this.http.get(url);
     }
     getListTypeObjCert(code: string) {

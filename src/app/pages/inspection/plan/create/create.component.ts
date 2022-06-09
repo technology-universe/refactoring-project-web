@@ -54,7 +54,7 @@ export class CreateComponent implements OnInit {
   fieldsApiUrl: string;
   selectedField: any; // {id, data: {code,...}}
 
-  targetsData: any; // [{id, name, objClass: {name}},...]
+  targetsDataList: any; // [{id, name, objClass: {name}},...]
   targetsApiUrl: string;
   selectedTarget: any = [];
 
@@ -180,7 +180,7 @@ export class CreateComponent implements OnInit {
 
     this.loadEntData(this.targetsApiUrl + queryParamsTarget, (data) => {
       this.selectboxMultiTargetTitle = "global_selectbox-multichoice-title";
-      this.targetsData = data;
+      this.targetsDataList = data;
     });
   }
 
