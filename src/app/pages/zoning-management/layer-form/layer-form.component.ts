@@ -162,7 +162,7 @@ export class LayerFormComponent implements OnInit {
     searchData(sortBy: string, sortOrder: string, searchKey: string, layerCode: string) {
         try {
             this.listPlanning = [];
-            this.services.getList(sortBy, sortOrder, searchKey, layerCode).subscribe(rs => {
+            this.services.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listPlanning = result.data;

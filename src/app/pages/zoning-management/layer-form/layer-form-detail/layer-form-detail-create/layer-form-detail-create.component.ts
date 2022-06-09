@@ -213,7 +213,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
                                 if (control.componentUI === "Combobox(SingleChoice)") {
                                     let va: any = value
                                     if (va === null) va = '';
-                                    this.form.controls[control.code].setValue(va.code ? va.code : va);
+                                    this.form.controls[control.code].setValue(va ? va.code : va);
                                 }
                             }
                             if (control.code === "StageCode") {

@@ -1,7 +1,7 @@
 
 export const PopupConfig = {
     notShowingFields: ["objectid", "id", "shape", "status", "statusUpdAt", "districtcode", "wardcode", "stagecode"],
-    notShowingEditorFields: ["objectid", "id", "shape", "status", "stage", "updatedat", "createdat", "typedetail", "mallcode",
+    notShowingEditorFields: ["objectid", "id", "shape", "status", "stage", "updatedat", "createdat", "typedetail", "type", "mallcode",
         "supermarketcode", "marketscode", "industrialclusterscode", "industrialparkscode", "businesslpgcode", "petrolscode", "tradesectorcode", "electricityandenergycode",
         "miningandmineralcode", "chemistryandexplosivescode", "mallcode", "mechanicalandmetallurgicalcode", "logisticsservicecode", "tradesectorcode", "businesslpgcode", "foodcode"],
     basicInforFields: ["name", "abbrname", "code", "address", "email", "phonenumber", "contact", "establishyear", "ward", "district", "area", "updatedat", "createdat", "note"],
@@ -55,7 +55,7 @@ export const PopupConfig = {
         { layer: "ITPIndustrialPark", col: "Code" },
         { layer: "ITPIndustrialPark", col: "NumOfNewIndPark" },
         { layer: "ITPIndustrialPark", col: "NumOfUpgIndPark" },
-        { layer: "ITPIndustrialPark", col: "NumOfNewIndCltExp" },
+        { layer: "ITPIndustrialPark", col: "NumOfNewIndParkExp" },
         { layer: "ITPChemistryExplosives", col: "Code" },
         { layer: "ITPChemistryExplosives", col: "NumOfPlanning" },
         { layer: "ITPChemistryExplosives", col: "UpdatedAt" },

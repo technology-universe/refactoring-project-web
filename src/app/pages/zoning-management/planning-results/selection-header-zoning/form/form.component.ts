@@ -13,7 +13,6 @@ import { AuthService } from '@core/services/auth/auth.service';
   styleUrls: ['./form.component.scss']
 })
 export class FormComponent implements OnInit {
-  @Output() onMapView = new EventEmitter<any>();
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   layerFields: LayerFieldsModel[] = [];
@@ -52,12 +51,4 @@ export class FormComponent implements OnInit {
       this.toast.error(error.message);
     }
   }
-  viewInMap() {
-    this.onMapView.emit();
-  }
-
-  viewDetail($event) {
-
-  }
-
 }

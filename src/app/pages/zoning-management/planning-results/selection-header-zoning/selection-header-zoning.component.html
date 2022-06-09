@@ -6,7 +6,7 @@
                     <span>{{'zoning-management-statistical' | translate}}</span>
                 </div>
                 <div>
-                    <app-selectbox-w-search #selectboxDataLayerId [searchId]="'searchSelectboxStatisticalId'" [data]="listStatistical" [title]="'zoning-management-done'" (onSelect)="onSelectStatistical($event)"></app-selectbox-w-search>
+                    <app-selectbox-w-search #selectboxStatisticalId [searchId]="'searchSelectboxStatisticalId'" [data]="listStatistical" [title]="'zoning-management-done'" (onSelect)="onSelectStatistical($event)"></app-selectbox-w-search>
                 </div>
             </div>
         </div>
@@ -16,7 +16,7 @@
                     <span>{{'zoning-management-stage-stage' | translate}}</span>
                 </div>
                 <div>
-                    <app-selectbox-w-search #selectboxDataLayerId [searchId]="'searchSelectboxDataLayerId'" [data]="listStage" [title]="'zoning-management-selectbox_stage'" (onSelect)="onSelectStage($event)"></app-selectbox-w-search>
+                    <app-selectbox-w-search #selectboxStage [searchId]="'searchSelectboxStageId'" [data]="listStage" [title]="'zoning-management-selectbox_stage'" (onSelect)="onSelectStage($event)"></app-selectbox-w-search>
                 </div>
             </div>
             <div class="col-md-6 col-12 pl-3 pr-3">
@@ -24,7 +24,7 @@
                     <span>{{'zoning-management-code' | translate}}</span>
                 </div>
                 <div>
-                    <app-selectbox-w-search #selectboxEnterpriseId [searchId]="'searchSelectboxEnterpriseId'" [data]="listPlanning" [title]="'zoning-management-code'" (onSelect)="onSelectPlanning($event)"></app-selectbox-w-search>
+                    <app-selectbox-w-search #selectboxZoning [searchId]="'searchSelectboxZoningId'" [data]="listPlanning" [title]="'zoning-management-code'" (onSelect)="onSelectPlanning($event)"></app-selectbox-w-search>
                 </div>
             </div>
             <p *ngIf="!selectionStage.id && !selectionPlanning.id"
@@ -34,6 +34,5 @@
             </p>
         </div>
     </div>
-    <extended-zoning-form [hidden]="!isHiddenMap || !isSelectedEnterprise" (onMapView)="showMap($event)" class="w-100"></extended-zoning-form>
-    <planning-results-map [hidden]="isHiddenMap || !isSelectedEnterprise" (onBackToForm)="backToForm($event)" class="w-100"></planning-results-map>
+    <extended-zoning-form [hidden]="!isSelectedZoning" class="w-100"></extended-zoning-form>
 </div>
