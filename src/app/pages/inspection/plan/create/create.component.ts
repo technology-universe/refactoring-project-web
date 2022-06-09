@@ -132,7 +132,7 @@ export class CreateComponent implements OnInit {
       if (result.code == 0) {
         this.objFields = result.data;
         this.getApiUrlDataCombobox();
-        this.loadDataForComboboxFieldAndTarget();
+        this.loadDataForFieldCombobox();
 
         if (this.isCreatePage) {
           this.showingData = new InspectionPlanModel;
@@ -149,7 +149,7 @@ export class CreateComponent implements OnInit {
     })
   }
 
-  loadDataForComboboxFieldAndTarget() {
+  loadDataForFieldCombobox() {
     this.loadEntData(this.fieldsApiUrl, (data) => {
       this.fieldsData = data;
 
@@ -158,7 +158,6 @@ export class CreateComponent implements OnInit {
       if (selectedField) {
         this._selectboxField.selectedRow(selectedField);
       }
-      this.loadDataComboboxTarget(this.objClassData);
     });
   }
 
