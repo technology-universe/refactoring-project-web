@@ -50,7 +50,10 @@
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let item of listPlanningDetail | slice: (page-1) * pageSize : page * pageSize">
-                                        <td *ngFor="let data of listDataShow" class="text-center">{{item[data]}}</td>
+                                        <td *ngFor="let data of listDataShow" class="text-center">
+                                            <span *ngIf="item[data]">{{item[data]}}</span>
+                                            <span *ngIf="!item[data]" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                        </td>
                                         <td class="text-center">
                                             <button class="btn btn-action" title="{{'global_view-detail' | translate}}" *ngIf="checkPermission(currentObjClass, _permissionViewType)"
                                                 (click)="openDetailComponent(item.id)">
