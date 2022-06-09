@@ -168,9 +168,9 @@ export class FileUploadModalComponent implements OnInit {
   }
 
   deleteFile(fileName: string) {
+    this.onDelete.emit(this.fileUploaded);
     this.fileUploaded = this.fileUploaded.filter((item) => item.fileName !== fileName);
     this.filesUpload = this.filesUpload.filter((item => item.name !== fileName));
-    this.onDelete.emit(this.fileUploaded);
   }
 
   onFileSelected($event) {    

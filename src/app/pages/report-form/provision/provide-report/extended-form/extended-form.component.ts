@@ -39,11 +39,17 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   reportFileType: string = "ESRReportAttachFile";
   fileInfoScan: FilesUploadModel[] = [];
   fileInfoPDF: FilesUploadModel[] = [];
+  isNewFileScan: boolean = false;
+  isNewFilePDF: boolean = false;
+
   dataSourceStore = [];
   reportAssignment;
 
   isEditorStatus: boolean = false;
   isViewerStatus: boolean = false;
+  isEnterprise: boolean = true;
+
+  
 
   constructor(
     private authService: AuthService,
@@ -69,19 +75,37 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
     this.loadReportForm();
     this.loadAttachFile();
     this.getReportAssignmentData();
+    this.getAccountRole();
+  }
+
+  getAccountRole() {
+    let role = this.authService.getCurrentRole();
+    if (role != "ENTERPRISE") {
+      this.isEnterprise = false;
+    } else {
+      this.isEnterprise = true;
+    }
   }
 
   getReportAssignmentData() {
     this.reportFormService.getReportAssignmentById(this.dataId).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        if (result.data.status.code === '0') { // soạn thảo
-          this.isViewerStatus = false;
-          this.isEditorStatus = true;
+        if (this.isEnterprise) { // account Enterprise
+          if (result.data.status.code === '0') { 
+            // edit
+            this.isViewerStatus = false;
+            this.isEditorStatus = true;
+          } else {
+            // view
+            this.isViewerStatus = true;
+            this.isEditorStatus = false;
+          }
         } else {
+          // view
           this.isViewerStatus = true;
           this.isEditorStatus = false;
-        } 
+        }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -196,39 +220,55 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
     })
   }
 
-  updateScanURL($event) {
-    this.deleteReportAttachFile(this.fileInfoScan);
-    this.fileInfoScan = [...$event];
+  submitUpdateScanURL($event) {
+    if ($event.length === 0) {
+      this.isNewFileScan = false;
+      this.deleteReportAttachFile(this.fileInfoScan, (result) => {
+        this.fileInfoScan = [];
+      });
+    } else {
+      this.isNewFileScan = true;
+      this.fileInfoScan = [...$event];
+    }
+  }
+
+  submitUpdatePdfURL($event) {
+    if ($event.length === 0) {
+      this.isNewFilePDF = false;
+      this.deleteReportAttachFile(this.fileInfoPDF, (result) => {
+        this.fileInfoPDF = [];
+      });
+    } else {
+      this.isNewFilePDF = true;
+      this.fileInfoPDF = [...$event];
+    }
   }
 
   deleteScanURL($event) {
-    this.deleteReportAttachFile($event);
-  }
-
-  updatePdfURL($event) {
-    this.deleteReportAttachFile(this.fileInfoPDF);
-    this.fileInfoPDF = [...$event];
+    console.log("deleteSCAN", $event);
   }
 
   deletePdfURL($event) {
-    this.deleteReportAttachFile($event);
+    console.log("deletePDF", $event);
   }
 
-  deleteReportAttachFile(fileList) {
-    if (fileList.length === 0) return;
-    if (!fileList[0].id) return;
-
-    this.reportFormService.deleteReportAttachFile(fileList[0].id).subscribe((rs) => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        // this.toast.success(result.message);
-        // this.back();
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  deleteReportAttachFile(fileList, callbackSuccess) {
+    for (let item of fileList) { // fileList has only lenght = 1
+      if (item.id) {
+        this.reportFormService.deleteReportAttachFile(item.id).subscribe((rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            callbackSuccess(result);
+            // this.toast.success(result.message);
+            // this.back();
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.message);
+        })
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    }
   }
 
   filterNotInputFields() {
@@ -366,17 +406,16 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
       }
     };
     let responseUploadList = [];
-    let updateAttachFile = (fileInfoList, typeCode) => {
-      if (fileInfoList.length > 0) {
-        this.deleteReportAttachFile(fileInfoList);
+    let updateAttachFile = (isNewFile, fileInfoList, typeCode) => {
+      if (isNewFile && fileInfoList.length > 0) {
         bodyData["type"].code = typeCode;
         bodyData = Object.assign(bodyData, getFileInfo(fileInfoList[0]));
         let promsieScran = this.reportFormService.reportAttachFile(bodyData).toPromise();
         responseUploadList.push(promsieScran);
       }
     };
-    updateAttachFile(this.fileInfoScan, REPORT_FILE_SCAN);
-    updateAttachFile(this.fileInfoPDF, REPORT_FILE_PDF);
+    updateAttachFile(this.isNewFileScan, this.fileInfoScan, REPORT_FILE_SCAN);
+    updateAttachFile(this.isNewFilePDF, this.fileInfoPDF, REPORT_FILE_PDF);
 
     if (this.fileInfoPDF.length === 0 && this.fileInfoScan.length === 0) return [];
     return responseUploadList;

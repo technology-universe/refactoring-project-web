@@ -27,7 +27,7 @@ export const LayerConstant = {
     LAYER_GET_FIELDS_DETAILS: 'objField/{field_id}',
     LAYER_UPDATE_FIELDS: 'objField/{field_id}',
 
-    LAYER_LIST_GET_ALL: 'objClass?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder=asc&sortBy=layerGroup',
+    LAYER_LIST_GET_ALL: 'objClass?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder=asc&sortBy=name',
     LAYER_LIST_GET_LIST: 'objClass?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder={sort}&sortBy={sortBy}',
     LAYER_LIST_GET_LIST_BY_CODE: 'objClass?code={code}&subCode={subCode}',
     LAYER_LIST_GET_DETAIL: 'objClass/{layer_id}',

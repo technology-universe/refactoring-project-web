@@ -54,7 +54,7 @@ export class CreateComponent implements OnInit {
   fieldsApiUrl: string;
   selectedField: any; // {id, data: {code,...}}
 
-  targetsData: any; // [{id, name, objClass: {name}},...]
+  targetsDataList: any; // [{id, name, objClass: {name}},...]
   targetsApiUrl: string;
   selectedTarget: any = [];
 
@@ -132,7 +132,7 @@ export class CreateComponent implements OnInit {
       if (result.code == 0) {
         this.objFields = result.data;
         this.getApiUrlDataCombobox();
-        this.loadDataForComboboxFieldAndTarget();
+        this.loadDataForFieldCombobox();
 
         if (this.isCreatePage) {
           this.showingData = new InspectionPlanModel;
@@ -149,7 +149,7 @@ export class CreateComponent implements OnInit {
     })
   }
 
-  loadDataForComboboxFieldAndTarget() {
+  loadDataForFieldCombobox() {
     this.loadEntData(this.fieldsApiUrl, (data) => {
       this.fieldsData = data;
 
@@ -158,7 +158,6 @@ export class CreateComponent implements OnInit {
       if (selectedField) {
         this._selectboxField.selectedRow(selectedField);
       }
-      this.loadDataComboboxTarget(this.objClassData);
     });
   }
 
@@ -180,7 +179,7 @@ export class CreateComponent implements OnInit {
 
     this.loadEntData(this.targetsApiUrl + queryParamsTarget, (data) => {
       this.selectboxMultiTargetTitle = "global_selectbox-multichoice-title";
-      this.targetsData = data;
+      this.targetsDataList = data;
     });
   }
 

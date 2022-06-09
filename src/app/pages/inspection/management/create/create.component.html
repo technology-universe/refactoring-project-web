@@ -39,10 +39,10 @@
                                 <span>{{'extended-management-enterprise-title' | translate}}</span>
                             </div>
                             <div>
-                                <selectbox-w-search #selectboxEnterpriseId [disabled]="!selectionDataLayer.id"
+                                <selectbox-w-search-business #selectboxEnterpriseId [disabled]="!selectionDataLayer.id"
                                     [searchId]="'searchSelectboxEnterpriseId'" [data]="listEnterprises"
                                     [title]="'extended-management-enterprise-placeholder'"
-                                    (onSelect)="onSelectEnterprise($event)"></selectbox-w-search>
+                                    (onSelect)="onSelectEnterprise($event)"></selectbox-w-search-business>
                             </div>
                         </div>
                     </div>
