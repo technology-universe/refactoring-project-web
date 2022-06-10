@@ -1,4 +1,4 @@
-const hostname: string = "http://ct.binhduong.gov.vn";
+const hostname: string = "https://ct.binhduong.gov.vn";
 const arcgisServerHost: string = "https://ct.binhduong.gov.vn:6443";
 export const environment = {
   production: true,
