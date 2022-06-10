@@ -34,6 +34,7 @@ export class SearchService {
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
 
+    console.log("searchListPaging", url);
     return this.http.get(url);
   }
 }
