@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PopupComponent } from './popup.component';
+import { PopupDataSurveyComponent } from './popup-data.component';
 
-describe('PopupComponent', () => {
-  let component: PopupComponent;
-  let fixture: ComponentFixture<PopupComponent>;
+describe('PopupDataSurveyComponent', () => {
+  let component: PopupDataSurveyComponent;
+  let fixture: ComponentFixture<PopupDataSurveyComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PopupComponent ]
+      declarations: [ PopupDataSurveyComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(PopupComponent);
+    fixture = TestBed.createComponent(PopupDataSurveyComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

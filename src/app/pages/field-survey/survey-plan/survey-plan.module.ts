@@ -10,11 +10,13 @@ import { DetailComponent } from "./detail/detail.component";
 import { PlaceComponent } from "./place/place.component";
 import { SurveyorComponent } from "./surveyor/surveyor.component";
 import { MapComponent } from "./place/map/map.component";
-import { PopupComponent } from "./place/map/popup/popup.component";
 import { SelectionWidgetComponent } from "./place/map/selection-widget/selection-widget.component";
 import { PermissionModule } from "@app/pages/system-management/permission/permission.module";
 import { AssignSurveyorModule } from "./surveyor/assign-surveyor/assign-surveyor.module";
 import { LinkTableMngModule } from "../add-on-modules/link-table-mng/link-table-mng.module";
+import { SurveyDataTableComponent } from './place/map/survey-data-table/survey-data-table.component';
+import { PopupDataSurveyComponent } from "./place/map/popup-data/popup-data.component";
+import { PopupExtendSurveyComponent } from "./place/map/popup-data/popup-extend/popup-extend.component";
 
 @NgModule({
   declarations: [
@@ -24,8 +26,10 @@ import { LinkTableMngModule } from "../add-on-modules/link-table-mng/link-table-
     PlaceComponent,
     SurveyorComponent,
     MapComponent,
-    PopupComponent,
+    PopupExtendSurveyComponent,
+    PopupDataSurveyComponent,
     SelectionWidgetComponent,
+    SurveyDataTableComponent,
   ],
   imports: [
     CommonModule,

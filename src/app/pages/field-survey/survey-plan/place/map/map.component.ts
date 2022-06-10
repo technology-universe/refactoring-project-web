@@ -13,7 +13,6 @@ import {
   ClickResultModel,
   LayerListModel,
 } from "@shared/models/layerlist.model";
-import { PopupComponent } from "./popup/popup.component";
 import { ToastrService } from "ngx-toastr";
 import MapImageLayer from "@arcgis/core/layers/MapImageLayer";
 import FeatureLayer from "@arcgis/core/layers/FeatureLayer";
@@ -23,6 +22,9 @@ import { ActivatedRoute } from "@angular/router";
 import { ObjClassModel } from "@app/shared/models/main.model";
 import { SurveyPlanService } from "../../../shared/services/survey-plan.service";
 import { SurveyPlanModel } from "../../../shared/models/survey-plan.model";
+import { PopupDataSurveyComponent } from "./popup-data/popup-data.component";
+import { surveyActiveTab } from "@app/pages/field-survey/shared/enums/feature-status.enum";
+import { SelectionWidgetComponent } from "./selection-widget/selection-widget.component";
 
 @Component({
   selector: "survey-plan-maps",
@@ -32,7 +34,8 @@ import { SurveyPlanModel } from "../../../shared/models/survey-plan.model";
 export class MapComponent implements AfterViewInit {
   @ViewChild("map", { static: false })
   mapElementRef?: ElementRef;
-  @ViewChild(PopupComponent) _popup;
+  @ViewChild(SelectionWidgetComponent) _selectionWidget;
+  @ViewChild(PopupDataSurveyComponent) _popup;
   @Input() data: any;
 
   _map: any;
@@ -77,10 +80,8 @@ export class MapComponent implements AfterViewInit {
     this.mapService.initDefaultMap(this.mapElementRef, {
       showZoom: false,
     });
-    this.mapService.addAllMapWidgets();
     this._map = this.mapService.map;
     this._view = this.mapService.mapView;
-    //this._basemapImage = this.mapService.initDistrictBasemapImage();
 
     this.mapService.onClick((e) => {
       if (e) {
@@ -173,22 +174,61 @@ export class MapComponent implements AfterViewInit {
     this.mapService.removeHighlightFeature();
   }
 
-  onSelectionWidgetRowClick(data: any) {
-    // this.getDetailSurveyPointByPlaceId(data.id.value, this.selectedLayer);
-    let layer = this.selectedLayer;
-    this.openPopupDataAndHighlight(layer.name, layer.code, layer.subCode, data);
+  onSelectionWidgetRowClick($event: any) {
+    let data = $event.data;
+    let layer = $event.layer as LayerListModel;
+    let activeTab = $event.activeTab;
+    if (activeTab === surveyActiveTab.CURRENT_DATA) {
+      this.getFeatureDataOfLayer(data.id.value, layer);
+    } else {
+      this.getSurveyPlaceData(data.id.value, layer);
+    }
     if (data.shape) {
       let shape = data.shape.value as ShapeModel;
-      if (shape.type === "Point") {
+      if (shape.type === "Point"){
         this.mapService.zoomToPoint(shape, 17);
       } else if (shape.type === "Polygon") {
         this.mapService.zoomToPolygon(shape, 15);
       }
     } else {
-      this.toast.warning(
-        this.translate.instant("search-widget-coordinates_not_sharing")
-      );
+      this.toast.warning(this.translate.instant("search-widget-coordinates_not_sharing"));
     }
+  }
+
+  getSurveyPlaceData(id: string, layer: LayerListModel) {
+    this.planService.getSurveyPlaceById(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let data = result.data as ClickResultModel;
+        if (data) {
+          this.clickData = data;
+          this.clickLayerName = layer.name;
+          this.openPopupDataAndHighlight(this.clickLayerName, layer.code, layer.subCode, this.clickData)
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  getFeatureDataOfLayer(featureId: string, layer: LayerListModel){
+    this.mapService.getFeatureOfLayerById(featureId, layer.code, layer.subCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let data = result.data as ClickResultModel;
+        if (data) {
+          this.clickData = data;
+          this.clickLayerName = layer.name;
+          this.openPopupDataAndHighlight(this.clickLayerName, layer.code, layer.subCode, this.clickData)
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   openPopupDataAndHighlight(
@@ -197,34 +237,20 @@ export class MapComponent implements AfterViewInit {
     layerSubCode: string,
     data: any
   ) {
+    data["survey"] = this.selectedSurvey;
     this._popup.open(layerName, data, layerCode, layerSubCode);
     this.mapService.highlightFeatureByShape(data.shape);
   }
 
-  // getDetailSurveyPointByPlaceId(placeId: string, layer: LayerListModel) {
-  //   this.layerListService.getDetailSurveyPointByPlaceId(placeId).subscribe(
-  //     (rs) => {
-  //       let result = rs as ApiReturnModel;
-  //       if (result.code == 0) {
-  //         let data = result.data as ClickResultModel;
-  //         if (data) {
-  //           this.clickData = data;
-  //           this.clickLayerName = layer.name;
-  //           this.openPopupDataAndHighlight(
-  //             this.clickLayerName,
-  //             layer.code,
-  //             layer.subCode,
-  //             this.clickData
-  //           );
-  //         }
-  //       } else {
-  //         if (!this.authService.checkInvalidResponse(result))
-  //           this.toast.error(result.message);
-  //       }
-  //     },
-  //     (error) => {
-  //       this.toast.error(error.message);
-  //     }
-  //   );
-  // }
+  onReloadAfterSubmitPopup($event) {
+    let tabId = $event.value;
+    if (tabId === surveyActiveTab.SURVEY_DATA) {
+      this._selectionWidget.selectSurveyDataTab();
+    }
+    this._popup.close();
+  }
+
+  onChangeTabTable($event) {
+    this._popup.close();
+  }
 }

@@ -26,7 +26,7 @@ import { HeaderInterceptorProvider } from './core/interceptor/header-config.inte
   declarations: [
     AppComponent,
     SidebarComponent,
-    ContentAnimateDirective,
+    ContentAnimateDirective
   ],
   imports: [
     BrowserModule,
