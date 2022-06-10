@@ -1,5 +1,5 @@
 <div class="mb-2">
-    <searchbox [id]='"selectionWidgetSearchId"' [value]="searchKey" (onSearch)="onKeyUpSearch($event)" (keyup.enter)="submitSearchAttributes()"></searchbox>
+    <searchbox [id]='searchId' [value]="searchKey" (onSearch)="onKeyUpSearch($event)" (keyup.enter)="submitSearchAttributes()"></searchbox>
 </div>
 <div class="text-right">
     <div *ngIf="isSearching" class="spinner-border spinner-border-sm text-primary"></div>

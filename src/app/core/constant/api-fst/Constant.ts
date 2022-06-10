@@ -14,6 +14,6 @@ export const FSTConstant = {
     SURVEY_GET_LIST_IMAGE: "FSTImage?sortBy={sortBy}&sortOrder={sortOrder}&placeId={placeId}&imageTypeCode={imageTypeCode}",
     SURVEY_GET_LIST_IMAGE_WITHOUT_SORT: "FSTImage?placeId={placeId}&imageTypeCode={imageTypeCode}",
     CREATE_SURVEY_PLACE: 'FSTPlace',
-    LIST_SURVEY_PLACE: 'FSTPlace?surveyCode={surveyCode}',
+    LIST_PAGING_SURVEY_PLACE: 'FSTPlace/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&surveyCode={surveyCode}',
     CRUD_SURVEY_PLACE: 'FSTPlace/{id}'
 }

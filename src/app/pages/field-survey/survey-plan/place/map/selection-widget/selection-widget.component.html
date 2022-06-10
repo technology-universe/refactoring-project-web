@@ -30,6 +30,7 @@
                     </ng-template>
                     <ng-template ngbTabContent>
                         <survey-data-table 
+                            [searchId] = "'searchIdCurrentSurveyData'"
                             [selectedLayer] = "selectedLayer"
                             [selectedLayerFields] = "selectedLayerFields"
                             [isSearching]="isSearching"
@@ -46,6 +47,7 @@
                     </ng-template>
                     <ng-template ngbTabContent>
                         <survey-data-table 
+                            [searchId] = "'searchIdSurveyData'"
                             [selectedLayer] = "selectedLayer"
                             [selectedLayerFields] = "selectedLayerFields"
                             [isSearching]="isSearching"

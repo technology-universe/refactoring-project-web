@@ -1,19 +1,9 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewEncapsulation } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
-import { Basic } from "@app/core/lib/basic";
-import { AuthService } from "@app/core/services/auth/auth.service";
-import { LayerListService } from "@app/core/services/layerlist/layerlist.service";
-import { UserPermissionService } from "@app/core/services/permission/services/user-permission.service";
-import { SurveyPlanModel } from "@app/pages/field-survey/shared/models/survey-plan.model";
-import { SearchService } from "@app/pages/field-survey/shared/services/search.service";
-import { SurveyPlanService } from "@app/pages/field-survey/shared/services/survey-plan.service";
-import { SearchWidgetConfig } from "@app/pages/maps/data-management/widgets/search-widget/search-widget.config";
-import { ApiReturnModel, ListPagingModel } from "@app/shared/models/global.model";
 import { LayerFieldsModel } from "@app/shared/models/layerlist.model";
 import { ObjClassModel } from "@app/shared/models/main.model";
 import { TranslateService } from "@ngx-translate/core";
 import { PerfectScrollbarConfigInterface } from "ngx-perfect-scrollbar";
-import { ToastrService } from "ngx-toastr";
 
 @Component({
   selector: "survey-data-table",
@@ -25,6 +15,7 @@ export class SurveyDataTableComponent implements OnInit {
   @Output() onClickRow = new EventEmitter<object>();
   @Output() onSubmitSearch = new EventEmitter<object>();
   @Input() showingResults: any[] = [];
+  @Input() searchId: string = "selectionWidgetSearchId";
   @Input() isSearching: boolean = false;
   @Input() selectedLayer: ObjClassModel = new ObjClassModel();
   @Input() selectedLayerFields: LayerFieldsModel[] = [];
@@ -41,12 +32,6 @@ export class SurveyDataTableComponent implements OnInit {
 
   constructor(
     public translate: TranslateService,
-    private layerListService: LayerListService,
-    private userPermService: UserPermissionService,
-    private searchService: SearchService,
-    private toast: ToastrService,
-    private authService: AuthService,
-    private planService: SurveyPlanService,
     private activatedRoute: ActivatedRoute
   ) {
     this.activatedRoute.params.subscribe((params) => {

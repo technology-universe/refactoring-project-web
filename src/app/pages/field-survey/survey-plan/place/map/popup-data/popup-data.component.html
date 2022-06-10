@@ -163,3 +163,4 @@
 </div>
 <popup-extend-survey [position]="position"></popup-extend-survey>
 <link-table-mng (onActionLinkTable)="onActionLinkTable()"></link-table-mng>
+<confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

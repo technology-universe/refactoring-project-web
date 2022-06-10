@@ -35,31 +35,14 @@ import { surveyActiveTab } from "@app/pages/field-survey/shared/enums/feature-st
 @Component({
   selector: "popup-data-survey",
   templateUrl: "./popup-data.component.html",
-  styleUrls: ["./popup-data.component.scss"],
-  animations: [
-    trigger("popupAnimations", [
-      transition(":enter", [
-        style({ transform: "translateY(-100%)" }),
-        animate(
-          "200ms ease-in",
-          style({ transform: "translateY(0%)" })
-        ),
-      ]),
-      transition(":leave", [
-        animate(
-          "200ms ease-in",
-          style({ transform: "translateY(-100%)" })
-        ),
-      ]),
-    ]),
-  ],
+  styleUrls: ["./popup-data.component.scss"]
 })
 export class PopupDataSurveyComponent implements OnInit {
   /********************************
    **Component hiển thị giao diện**
    **popup cho các lớp dữ liệu*****
    ********************************/
-  
+
   //permission
   _isAdmin: boolean = false;
   _currentRole: string = "";
@@ -92,16 +75,13 @@ export class PopupDataSurveyComponent implements OnInit {
   @Input() position: string;
 
   @Output() onClose = new EventEmitter<object>();
-  @Output() onDeleteFeature = new EventEmitter<object>();
-  @Output() onUpdateFeature = new EventEmitter<object>();
-
-  @Output() onAfterSubmit = new EventEmitter<object>();
+  @Output() onSubmit = new EventEmitter<object>();
 
   @ViewChild(PopupExtendSurveyComponent)
   _popupExtend: PopupExtendSurveyComponent;
 
   //delete modal
-  @ViewChild(ConfirmModalComponent) deleteModal;
+  @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
   title: string;
   subTitle: string;
   modalType: string;
@@ -237,8 +217,8 @@ export class PopupDataSurveyComponent implements OnInit {
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.onAfterSubmit.emit({ name: "addSurveyPoint", value: surveyActiveTab.SURVEY_DATA });
           this.toast.success(this.translate.instant("field-survey-survey-plan-create_survey_place"));
+          this.onSubmit.emit({ name: "addSurveyPoint", value: surveyActiveTab.CURRENT_DATA });
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -250,14 +230,22 @@ export class PopupDataSurveyComponent implements OnInit {
     )
   }
 
-  deleteSurveyPoint() {
-    let id = this._data.id;
+  deleteSurveyPoint(){
+    this.title = "field-survey-survey-plan-delete_survey_title";
+    this.subTitle = "field-survey-survey-plan-delete_survey_subtitle";
+    this.modalType = "delete";
+    this._deleteModal.open(this._data.id);
+  }
+
+  submitDelete($event){
+    let id = $event;
     this.surveyPlanService.deleteSurveyPlace(id).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.onAfterSubmit.emit({ name: "deleteSurveyPoint", value: surveyActiveTab.SURVEY_DATA });
           this.toast.success(this.translate.instant("field-survey-survey-plan-delete_survey_place"));
+          this._deleteModal.close()
+          this.onSubmit.emit({ name: "deleteSurveyPoint", value: surveyActiveTab.SURVEY_DATA });
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -459,87 +447,6 @@ export class PopupDataSurveyComponent implements OnInit {
   //#endregion
 
   //#region CRUD
-  openDeleteModal() {
-    this.title = "popup-info-modal-confirm_delete_title";
-    this.subTitle = "popup-info-modal-confirm_delete_subtitle";
-    this.modalType = "delete";
-    this.deleteModal.open(this._data);
-  }
-
-  deleteFeature($event) {
-    this.mapService
-      .deleteFeatureFromLayer(
-        this._layerCode,
-        this._layerSubCode,
-        $event.id
-      )
-      .subscribe(
-        (rs) => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.toast.success(
-              this.translate.instant(
-                "popup-info-modal-delete_success"
-              )
-            );
-            // remove modal and popup
-            this.deleteModal.close();
-            this.close();
-            // publish add success to Main Component
-            this.onDeleteFeature.emit({
-              code: this._layerCode,
-              subCode: this._layerSubCode,
-            });
-          } else {
-            if (!this.authService.checkInvalidResponse(result))
-              this.toast.error(result.message);
-          }
-        },
-        (error) => {
-          this.toast.error(error.message);
-        }
-      );
-  }
-
-  updateFeature() {
-    this._popupExtend.close();
-    this.onUpdateFeature.emit({
-      layer: this.currentLayer,
-      data: this._data,
-      size: this._popupSize,
-    });
-  }
-  //#endregion
-
-  //#region Link Table
-  // openLinkTableModal(child: ChildTableModel) {
-  //   this.getListImageSurvey(this._data.id);
-  // }
-
-  // getListImageSurvey(placeId: string, imageTypeCode: string = "") {
-  //   this.layerListService
-  //     .getListImageSurveyWithoutSort(placeId, imageTypeCode)
-  //     .subscribe(
-  //       (rs) => {
-  //         let result = rs as ApiReturnModel;
-  //         if (result.code == 0) {
-  //           const data = result.data;
-  //           if (data && data.length > 0) {
-  //             this._linkTableModal.open(data);
-  //           } else {
-  //             this.toast.error("Không có hình ảnh khảo sát");
-  //           }
-  //         } else {
-  //           if (!this.authService.checkInvalidResponse(result))
-  //             this.toast.error(result.message);
-  //         }
-  //       },
-  //       (error) => {
-  //         this.toast.error(error.message);
-  //       }
-  //     );
-  // }
-
   onActionLinkTable() {
     this.reloadPopupData();
   }

@@ -24,6 +24,7 @@ import { SurveyPlanService } from "../../../shared/services/survey-plan.service"
 import { SurveyPlanModel } from "../../../shared/models/survey-plan.model";
 import { PopupDataSurveyComponent } from "./popup-data/popup-data.component";
 import { surveyActiveTab } from "@app/pages/field-survey/shared/enums/feature-status.enum";
+import { SelectionWidgetComponent } from "./selection-widget/selection-widget.component";
 
 @Component({
   selector: "survey-plan-maps",
@@ -33,6 +34,7 @@ import { surveyActiveTab } from "@app/pages/field-survey/shared/enums/feature-st
 export class MapComponent implements AfterViewInit {
   @ViewChild("map", { static: false })
   mapElementRef?: ElementRef;
+  @ViewChild(SelectionWidgetComponent) _selectionWidget;
   @ViewChild(PopupDataSurveyComponent) _popup;
   @Input() data: any;
 
@@ -54,8 +56,6 @@ export class MapComponent implements AfterViewInit {
   surveyId: string = "";
   selectedSurvey: SurveyPlanModel = new SurveyPlanModel();
   selectedLayer: ObjClassModel = new ObjClassModel();
-
-  activeDataTab: string = surveyActiveTab.CURRENT_DATA;
 
   constructor(
     public authService: AuthService,
@@ -242,8 +242,15 @@ export class MapComponent implements AfterViewInit {
     this.mapService.highlightFeatureByShape(data.shape);
   }
 
-  onSetActiveTabAfterSubmit($event) {
-    debugger
-    this.activeDataTab = $event.value;
+  onReloadAfterSubmitPopup($event) {
+    let tabId = $event.value;
+    if (tabId === surveyActiveTab.SURVEY_DATA) {
+      this._selectionWidget.selectSurveyDataTab();
+    }
+    this._popup.close();
+  }
+
+  onChangeTabTable($event) {
+    this._popup.close();
   }
 }
