@@ -2,7 +2,9 @@ import {
   Component,
   OnInit,
   Output,
-  EventEmitter
+  EventEmitter,
+  Input,
+  ViewChild
 } from "@angular/core";
 import { TranslateService } from "@ngx-translate/core";
 import { PerfectScrollbarConfigInterface } from "ngx-perfect-scrollbar";
@@ -20,6 +22,8 @@ import { SurveyPlanService } from "../../../../shared/services/survey-plan.servi
 import { SurveyPlanModel } from "../../../../shared/models/survey-plan.model";
 import { ActivatedRoute } from "@angular/router";
 import { ObjClassModel } from "@app/shared/models/main.model";
+import { surveyActiveTab } from "@app/pages/field-survey/shared/enums/feature-status.enum";
+import { NgbTabset } from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
   selector: "selection-widget",
@@ -27,7 +31,9 @@ import { ObjClassModel } from "@app/shared/models/main.model";
   styleUrls: ["./selection-widget.component.scss"],
 })
 export class SelectionWidgetComponent implements OnInit {
-  @Output() onClickSearchRow = new EventEmitter<object>();
+  @ViewChild(NgbTabset) _tableTab: NgbTabset;
+  @Output() onClickRowTable = new EventEmitter<object>();
+  @Input() activeTab: string;
 
   _widgetSize: string = "md";
 
@@ -69,16 +75,34 @@ export class SelectionWidgetComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    //check permission
-    this.loadData(this.surveyId);
+    // this.loadData(this.surveyId, surveyActiveTab.CURRENT_DATA);
+  }
+
+  ngOnChanges(changes: any): void {
+    debugger
+    this.activeTab = changes.activeTab.currentValue;
+  }
+
+  ngAfterViewInit(): void {
+    this._tableTab.select(this.activeTab);
+    this.loadDataByTabId(this.activeTab);
   }
 
   changeTab($event) {
+    this.loadDataByTabId($event.nextId);
+  }
 
+  loadDataByTabId(tabId) {
+    if (tabId === surveyActiveTab.CURRENT_DATA) {
+      this.loadData(this.surveyId, surveyActiveTab.CURRENT_DATA);
+    } else {
+      this.loadData(this.surveyId, surveyActiveTab.SURVEY_DATA);
+    }
   }
 
   //#region Main Func
-  loadData(id: string) {
+  loadData(id: string, activeTab: string) {
+    this.isSearching = true;
     this.planService.readSurvey(id).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
@@ -87,7 +111,8 @@ export class SelectionWidgetComponent implements OnInit {
           this.selectedLayer = this.selectedSurvey.objClass;
           this.getLayerFields(
             this.selectedLayer.code,
-            this.selectedLayer.subCode
+            this.selectedLayer.subCode,
+            activeTab
           );
         } else {
           if (!this.authService.checkInvalidResponse(result))
@@ -100,14 +125,20 @@ export class SelectionWidgetComponent implements OnInit {
     );
   }
 
-  getLayerFields(layerCode, layerSubCode) {
+  getLayerFields(layerCode, layerSubCode, activeTab) {
     this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.selectedLayerFields = result.data as LayerFieldsModel[];
           this.filterNotShowingFields();
-          this.reloadDataTable();
+          if (activeTab === surveyActiveTab.CURRENT_DATA) {
+            this.activeTab = surveyActiveTab.CURRENT_DATA;
+            this.loadCurrentSurveyData();
+          } else {
+            this.activeTab = surveyActiveTab.SURVEY_DATA;
+            this.getListSurveyPlace(this.selectedSurvey.code);
+          }
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -117,6 +148,44 @@ export class SelectionWidgetComponent implements OnInit {
         this.toast.error(error.message);
       }
     );
+  }
+
+  getListSurveyPlace(surveyCode) {
+    this.isSearching = true;
+    this.planService.getListSurveyPlace(surveyCode).subscribe(
+      (rs) => {
+        this.isSearching = false;
+        let result = rs as ApiReturnModel;
+        this.allResults = result.data.length;
+        this.showingResults = [];
+        if (result.code == 0) {
+          for (let item of result.data) {
+            let obj = this.resultDataProcessing(item);
+            this.showingResults.push(obj);
+          }
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.isSearching = false;
+        this.toast.error(error.message);
+      }
+    )
+  }
+
+  loadCurrentSurveyData() {
+    this.page = 1;
+    if (this.selectedLayer)
+      this.loadSearchData(
+        this.selectedLayer.code,
+        this.selectedLayer.subCode,
+        this.page,
+        this.sort,
+        this.sortBy,
+        this.searchKey
+      );
   }
 
   filterNotShowingFields() {
@@ -142,12 +211,10 @@ export class SelectionWidgetComponent implements OnInit {
     return 0;
   }
 
-  rowClick(data) {
-    let obj = {
-      layer: this.selectedLayer,
-      data: data,
-    };
-    this.onClickSearchRow.emit(obj);
+  onClickRowTableData($event) {
+    let emitterData = $event;
+    emitterData.activeTab = this.activeTab;
+    this.onClickRowTable.emit(emitterData);
   }
 
   changePage($event) {
@@ -170,20 +237,7 @@ export class SelectionWidgetComponent implements OnInit {
 
   submitSearchAttributes($event) {
     this.searchKey = $event.value;
-    this.reloadDataTable();
-  }
-
-  reloadDataTable() {
-    this.page = 1;
-    if (this.selectedLayer)
-      this.loadSearchData(
-        this.selectedLayer.code,
-        this.selectedLayer.subCode,
-        this.page,
-        this.sort,
-        this.sortBy,
-        this.searchKey
-      );
+    this.loadCurrentSurveyData();
   }
 
   loadSearchData(

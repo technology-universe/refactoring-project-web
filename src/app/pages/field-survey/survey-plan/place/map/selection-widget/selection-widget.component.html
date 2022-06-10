@@ -36,7 +36,7 @@
                             [allResults]="allResults"
                             [showingResults] = "showingResults"
                             (onSubmitSearch) = "submitSearchAttributes($event)"
-                            (onClickRow)="onClickSearchRow.emit($event)">
+                            (onClickRow)="onClickRowTableData($event)">
                         </survey-data-table>
                     </ng-template>
                 </ngb-tab>
@@ -52,7 +52,7 @@
                             [allResults]="allResults"
                             [showingResults] = "showingResults"
                             (onSubmitSearch) = "submitSearchAttributes($event)"
-                            (onClickRow)="onClickSearchRow.emit($event)">
+                            (onClickRow)="onClickRowTableData($event)">
                         </survey-data-table>
                     </ng-template>
                 </ngb-tab>

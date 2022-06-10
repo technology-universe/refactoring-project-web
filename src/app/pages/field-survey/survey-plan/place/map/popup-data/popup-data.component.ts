@@ -30,6 +30,7 @@ import { AutoFormProcess } from "@app/core/lib/auto-form-process";
 import { LinkTableMngComponent } from "@app/pages/field-survey/add-on-modules/link-table-mng/link-table-mng.component";
 import { PopupExtendSurveyComponent } from "./popup-extend/popup-extend.component";
 import { SurveyPlanService } from "@app/pages/field-survey/shared/services/survey-plan.service";
+import { surveyActiveTab } from "@app/pages/field-survey/shared/enums/feature-status.enum";
 
 @Component({
   selector: "popup-data-survey",
@@ -58,6 +59,7 @@ export class PopupDataSurveyComponent implements OnInit {
    **Component hiển thị giao diện**
    **popup cho các lớp dữ liệu*****
    ********************************/
+  
   //permission
   _isAdmin: boolean = false;
   _currentRole: string = "";
@@ -66,6 +68,7 @@ export class PopupDataSurveyComponent implements OnInit {
   listLayers: LayerListModel[] = [];
   currentLayer: LayerListModel;
   linkTable: ChildTableModel[] = [];
+
   //popup
   _data: any = {};
   _title: string = "";
@@ -92,13 +95,17 @@ export class PopupDataSurveyComponent implements OnInit {
   @Output() onDeleteFeature = new EventEmitter<object>();
   @Output() onUpdateFeature = new EventEmitter<object>();
 
+  @Output() onAfterSubmit = new EventEmitter<object>();
+
   @ViewChild(PopupExtendSurveyComponent)
   _popupExtend: PopupExtendSurveyComponent;
+
   //delete modal
   @ViewChild(ConfirmModalComponent) deleteModal;
   title: string;
   subTitle: string;
   modalType: string;
+
   //link mng
   @ViewChild(LinkTableMngComponent) _linkTableModal: LinkTableMngComponent;
 
@@ -230,8 +237,8 @@ export class PopupDataSurveyComponent implements OnInit {
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // this.listLayers = result.data as LayerListModel[];
-          debugger
+          this.onAfterSubmit.emit({ name: "addSurveyPoint", value: surveyActiveTab.SURVEY_DATA });
+          this.toast.success(this.translate.instant("field-survey-survey-plan-create_survey_place"));
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -243,13 +250,14 @@ export class PopupDataSurveyComponent implements OnInit {
     )
   }
 
-  deleteSurveyPoint(id: string) {
+  deleteSurveyPoint() {
+    let id = this._data.id;
     this.surveyPlanService.deleteSurveyPlace(id).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // this.listLayers = result.data as LayerListModel[];
-          debugger
+          this.onAfterSubmit.emit({ name: "deleteSurveyPoint", value: surveyActiveTab.SURVEY_DATA });
+          this.toast.success(this.translate.instant("field-survey-survey-plan-delete_survey_place"));
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);

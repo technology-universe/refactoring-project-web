@@ -1529,6 +1529,8 @@
     "field-survey-survey-plan-tab_survey_data": "Dữ liệu khảo sát",
     "field-survey-survey-plan-survey_label": "Cuộc khảo sát",
     "field-survey-survey-plan-data_class_label": "Lớp dữ liệu",
+    "field-survey-survey-plan-create_survey_place": "Thêm địa điểm khảo sát",
+    "field-survey-survey-plan-delete_survey_place": "Xóa địa điểm khảo sát",
 
     "category-shared_category_title": "Danh mục dùng chung",
     "category-iat_category_title": "Danh mục công thương",

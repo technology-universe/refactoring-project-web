@@ -72,5 +72,15 @@ export class SurveyPlanService {
     return this.http.delete(url)
   }
 
-  
+  getListSurveyPlace(surveyCode: string) {
+    const url = this.fstApiUrl.concat(FSTConstant.LIST_SURVEY_PLACE)
+      .replace("{surveyCode}", surveyCode);
+    return this.http.get(url)
+  }
+
+  getSurveyPlaceById(id: string) {
+    const url = this.fstApiUrl.concat(FSTConstant.CRUD_SURVEY_PLACE)
+      .replace("{id}", id);
+    return this.http.get(url)
+  }
 }

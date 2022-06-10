@@ -25,7 +25,8 @@
                 <!-- <ng-container *ngFor="let child of linkTable" >
                     <button class="btn btn-{{child.btnColor}} p-1" title="Xem liên kết {{child.name}}" (click)="openLinkTableModal(child)"><span class="{{child.iconCode}}"></span></button>
                 </ng-container> -->
-                <button class="btn btn-primary p-1" title="Thêm điểm khảo sát" (click)="addSurveyPoint()"><span class="mdi mdi-map-marker-plus"></span></button>
+                <button *ngIf="_data.status.objClass === 'FSTSurveyStatus'" class="btn btn-danger p-1" title="Xóa điểm khảo sát" (click)="deleteSurveyPoint()"><span class="mdi mdi-delete"></span></button>
+                <button *ngIf="_data.status.objClass === 'BaseClass'" class="btn btn-primary p-1" title="Thêm điểm khảo sát" (click)="addSurveyPoint()"><span class="mdi mdi-map-marker-plus"></span></button>
             </div>
             <div *ngIf="_data" class="popup-content">
                 <div>

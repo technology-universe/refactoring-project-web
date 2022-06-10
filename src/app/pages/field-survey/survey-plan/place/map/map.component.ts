@@ -23,6 +23,7 @@ import { ObjClassModel } from "@app/shared/models/main.model";
 import { SurveyPlanService } from "../../../shared/services/survey-plan.service";
 import { SurveyPlanModel } from "../../../shared/models/survey-plan.model";
 import { PopupDataSurveyComponent } from "./popup-data/popup-data.component";
+import { surveyActiveTab } from "@app/pages/field-survey/shared/enums/feature-status.enum";
 
 @Component({
   selector: "survey-plan-maps",
@@ -53,6 +54,8 @@ export class MapComponent implements AfterViewInit {
   surveyId: string = "";
   selectedSurvey: SurveyPlanModel = new SurveyPlanModel();
   selectedLayer: ObjClassModel = new ObjClassModel();
+
+  activeDataTab: string = surveyActiveTab.CURRENT_DATA;
 
   constructor(
     public authService: AuthService,
@@ -174,7 +177,12 @@ export class MapComponent implements AfterViewInit {
   onSelectionWidgetRowClick($event: any) {
     let data = $event.data;
     let layer = $event.layer as LayerListModel;
-    this.getFeatureDataOfLayer(data.id.value, layer);
+    let activeTab = $event.activeTab;
+    if (activeTab === surveyActiveTab.CURRENT_DATA) {
+      this.getFeatureDataOfLayer(data.id.value, layer);
+    } else {
+      this.getSurveyPlaceData(data.id.value, layer);
+    }
     if (data.shape) {
       let shape = data.shape.value as ShapeModel;
       if (shape.type === "Point"){
@@ -185,6 +193,24 @@ export class MapComponent implements AfterViewInit {
     } else {
       this.toast.warning(this.translate.instant("search-widget-coordinates_not_sharing"));
     }
+  }
+
+  getSurveyPlaceData(id: string, layer: LayerListModel) {
+    this.planService.getSurveyPlaceById(id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let data = result.data as ClickResultModel;
+        if (data) {
+          this.clickData = data;
+          this.clickLayerName = layer.name;
+          this.openPopupDataAndHighlight(this.clickLayerName, layer.code, layer.subCode, this.clickData)
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   getFeatureDataOfLayer(featureId: string, layer: LayerListModel){
@@ -211,9 +237,13 @@ export class MapComponent implements AfterViewInit {
     layerSubCode: string,
     data: any
   ) {
-    debugger
     data["survey"] = this.selectedSurvey;
     this._popup.open(layerName, data, layerCode, layerSubCode);
     this.mapService.highlightFeatureByShape(data.shape);
+  }
+
+  onSetActiveTabAfterSubmit($event) {
+    debugger
+    this.activeDataTab = $event.value;
   }
 }
