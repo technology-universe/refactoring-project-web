@@ -134,7 +134,8 @@ export class MainComponent implements AfterViewInit {
     this.measurementWidget = this.mapService.initMeasurement();
     this._map = this.mapService.map;
     this._view = this.mapService.mapView;
-    this.getTokenAndAddLayers();
+    // this.getTokenAndAddLayers(); //TODO: 13/06/2022
+    this.addAllLayersToMap();
   }
 
   getTokenAndAddLayers(){
