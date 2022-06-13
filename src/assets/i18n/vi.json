@@ -1016,6 +1016,7 @@
     "inspection-plan-detail_targets_null": "Không có thông tin đối tượng được thanh tra",
     "inspection-plan-code": "Mã doanh nghiệp",
     "inspection-plan-business_code": "Mã chi nhánh",
+    "inspection-plan-business_name": "Tên cửa hàng",
     "inspection-plan-name": "Tên doanh nghiệp",
     "inspection-plan-status": "Tình trạng",
     "inspection-plan-status_not_finished": "Chưa thanh tra",
