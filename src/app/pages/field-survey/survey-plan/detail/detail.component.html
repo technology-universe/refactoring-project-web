@@ -55,6 +55,9 @@
                                                 <span class="col-12">
                                                     <span>{{'inspection-plan-business_code' | translate}}:</span> {{data.businessCode}}
                                                 </span>
+                                                <span class="col-12">
+                                                    <span>{{'inspection-plan-business_name' | translate}}:</span> {{data.businessName}}
+                                                </span>
                                             </p>
                                         </td>
                                         <td class="text-center" *ngIf="data.status.code === '0'"><label class="badge badge-pill badge-bg-danger">{{data.status.name}}</label></td>
