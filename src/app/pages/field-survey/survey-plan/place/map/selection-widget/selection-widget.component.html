@@ -31,6 +31,7 @@
                     <ng-template ngbTabContent>
                         <survey-data-table 
                             [searchId] = "'searchIdCurrentSurveyData'"
+                            [searchKey] = "searchKey.currentSurveyTab"
                             [selectedLayer] = "selectedLayer"
                             [selectedLayerFields] = "selectedLayerFields"
                             [isSearching]="isSearching"
@@ -48,6 +49,7 @@
                     <ng-template ngbTabContent>
                         <survey-data-table 
                             [searchId] = "'searchIdSurveyData'"
+                            [searchKey]="searchKey.surveyDataTab"
                             [selectedLayer] = "selectedLayer"
                             [selectedLayerFields] = "selectedLayerFields"
                             [isSearching]="isSearching"
