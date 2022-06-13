@@ -80,6 +80,7 @@ export class LayerFormDetailComponent implements OnInit {
   objType: string;
   services: any;
   layerCode: string;
+  layerSubCode: string
 
   isCreatePage: boolean;
   layerFields: LayerFieldsModel[] = [];
@@ -217,10 +218,10 @@ export class LayerFormDetailComponent implements OnInit {
   //#endregion
 
   //#region event emitter
-  async open(planningType: string, planningCode: string, layerCode: string, currentObjClass: any) {
-    planningCode = encodeURIComponent(planningCode)
+  async open(planningType: string, planningCode: string, layerCode: string, currentObjClass: any, layerSubCode: string) {
     this.objClass = layerCode;
     this.currentObjClass = currentObjClass
+    this.layerSubCode = layerSubCode
     this.isHidden = false;
     this.planningType = planningType;
     this.planningCode = planningCode;
@@ -266,6 +267,7 @@ export class LayerFormDetailComponent implements OnInit {
         subTitleDelete: this.subTitleDelete,
         objType: this.objType,
         layerCode: this.layerCode,
+        layerSubCode: this.layerSubCode,
         titleDetail: this.titleDetail,
         planningId: planning.id,
         planningCodeDetail: planning.code,
@@ -275,7 +277,6 @@ export class LayerFormDetailComponent implements OnInit {
         titleUpdate: this.titleUpdate,
         isCreatePage: isCreatePage,
         currentObjClass: this.currentObjClass
-        // formCall: formCall
       }
       this._detailCreate.open(data);
       this.isShowIndCltDetailCreate = !this.isShowIndCltDetailCreate;
@@ -298,6 +299,7 @@ export class LayerFormDetailComponent implements OnInit {
       subTitleDelete: this.subTitleDelete,
       notifyDeteleSuccess: this.notifyDeteleSuccess,
       layerCode: this.layerCode,
+      layerSubCode: this.layerSubCode,
       layerFields: this.layerFields,
       currentObjClass: this.currentObjClass
     }
