@@ -216,9 +216,10 @@ export class PopupDataSurveyComponent implements OnInit {
       "objclass": this._data.survey.objClass,
       "abbrName": (this._data.abbrName) ? this._data.abbrName : null,
       "phoneNumber": (this._data.phoneNumber) ? this._data.phoneNumber: null,
-      "note": this._data.note,
-      "surveyor": { "id": surveyor.id }
+      "note": this._data.note
     };
+    if (surveyor) data["surveyor"] = { "id": surveyor.id };
+
     this.surveyPlanService.createSurveyPlace(data).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
