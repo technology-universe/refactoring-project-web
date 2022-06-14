@@ -219,10 +219,10 @@ export class CreateComponent implements OnInit {
     })
   }
 
-  getEntData(code: string){
+  getEntData(el: any){
     let entData = new BaseEntModel;
     for (let ent of this.entsData) {
-      if (ent.code === code) {
+      if (ent.businessCode === el.businessCode) {
         entData = ent;
         break;
       }
@@ -285,7 +285,7 @@ export class CreateComponent implements OnInit {
 
       data["Targets"] = [];
       this.selectedTarget.forEach(element => {
-        let ent = this.getEntData(element.code);
+        let ent = this.getEntData(element);
         let objBusinessCode = { 
           "BusinessCode": ent.businessCode ? ent.businessCode : ent.code
         };
