@@ -52,11 +52,23 @@ export class SelectboxMultiChoiceTableComponent implements OnInit {
     else return false;
   }
 
-  onCheck(data, isCheck: boolean){    
+  onCheck(data, isCheck: boolean){  
     if (isCheck) {
       this.returnData.push(data);
     } else {
-      this.returnData = this.returnData.filter(i => this.getBusinessCode(i) != data.code);
+      this.returnData.forEach((element: any,index)=>{
+        if (element.code_) {
+          if(element.code_.toString() === data.code.toString()) {
+            this.returnData.splice(index,1);
+          } 
+        } else {
+          if(element.code.toString() === data.code.toString()) {
+            this.returnData.splice(index,1);
+          } 
+        }
+        
+     });
+      // this.returnData = this.returnData.filter(i => this.getBusinessCode(i) != data.code);
     }
     this.currentValue = this.returnData;
     this.onSelect.emit(this.returnData);
@@ -69,7 +81,6 @@ export class SelectboxMultiChoiceTableComponent implements OnInit {
 
   onClickDropdown(){
     this.showingData = this.dropdownData;
-    console.log(this.dropdownData);
   }
 
   refresh() {
