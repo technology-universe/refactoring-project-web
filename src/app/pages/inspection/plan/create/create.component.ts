@@ -35,7 +35,6 @@ export class CreateComponent implements OnInit {
     subCode: "" 
   };
   objFields: ObjectFieldModel[] = [];
-  entsData: BaseEntModel[] = [];
 
   selectboxFieldTitle: string = "global_selectbox-title";
   selectboxMultiTargetTitle: string = "inspection-plan-placeholder_target";
@@ -209,7 +208,6 @@ export class CreateComponent implements OnInit {
     this.fieldsService.getSelectboxForPopupEditor(apiUrl).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        this.entsData = result.data;
         callback(result.data);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -217,17 +215,6 @@ export class CreateComponent implements OnInit {
     }, error => {
       this.toast.error(error.message);
     })
-  }
-
-  getEntData(el: any){
-    let entData = new BaseEntModel;
-    for (let ent of this.entsData) {
-      if (ent.businessCode === el.businessCode) {
-        entData = ent;
-        break;
-      }
-    }
-    return entData;
   }
 
   loadData(id: string) {
@@ -285,9 +272,8 @@ export class CreateComponent implements OnInit {
 
       data["Targets"] = [];
       this.selectedTarget.forEach(element => {
-        let ent = this.getEntData(element);
         let objBusinessCode = { 
-          "BusinessCode": ent.businessCode ? ent.businessCode : ent.code
+          "BusinessCode": element.businessCode ? element.businessCode : element.code
         };
         data["Targets"].push(objBusinessCode);
       });

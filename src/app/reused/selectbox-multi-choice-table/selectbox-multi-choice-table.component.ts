@@ -79,10 +79,6 @@ export class SelectboxMultiChoiceTableComponent implements OnInit {
     else this.showingData = this.dropdownData;
   }
 
-  getBusinessCode(item) {
-    return (item.businessCode) ? item.businessCode : item.code;
-  }
-
   searchData(key: string){
     this.showingData = [];
     for (let item of this.dropdownData){
