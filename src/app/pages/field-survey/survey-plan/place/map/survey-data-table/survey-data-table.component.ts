@@ -20,9 +20,9 @@ export class SurveyDataTableComponent implements OnInit {
   @Input() selectedLayer: ObjClassModel = new ObjClassModel();
   @Input() selectedLayerFields: LayerFieldsModel[] = [];
   @Input() allResults: number = 0;
+  @Input() searchKey: string = "";
 
   // Search Attributes
-  searchKey: string = "";
   selectboxTitle: string = "search-widget-selectbox_title";
 
   scrollbarBody: PerfectScrollbarConfigInterface = {};

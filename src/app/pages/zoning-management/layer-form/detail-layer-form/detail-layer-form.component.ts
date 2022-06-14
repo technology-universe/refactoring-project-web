@@ -38,6 +38,7 @@ export class DetailLayerFormComponent implements OnInit {
     objType: string;
     listTypes: any[] = [];
     layerCode: string;
+    layerSubCode: string
 
     listCareer: string;
     planningId: string;
@@ -116,6 +117,7 @@ export class DetailLayerFormComponent implements OnInit {
         this.title = data.titleDetail;
         this.objType = data.objType;
         this.layerCode = data.layerCode;
+        this.layerSubCode = data.layerSubCode
         this.formCall = data.formCall;
         this.separateFields();
         this.getDetail();
@@ -266,7 +268,8 @@ export class DetailLayerFormComponent implements OnInit {
             planningType: type,
             planningId: this.planningId,
             planningCode: this.planningCode,
-            layerCode: this.layerCode
+            layerCode: this.layerCode,
+            layerSubCode: this.layerSubCode
         });
         this.isHidden = true;
     }

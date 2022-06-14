@@ -31,6 +31,7 @@ import { LinkTableMngComponent } from "@app/pages/field-survey/add-on-modules/li
 import { PopupExtendSurveyComponent } from "./popup-extend/popup-extend.component";
 import { SurveyPlanService } from "@app/pages/field-survey/shared/services/survey-plan.service";
 import { surveyActiveTab } from "@app/pages/field-survey/shared/enums/feature-status.enum";
+import { AddSurveyorComponent } from "./add-surveyor/add-surveyor.component";
 
 @Component({
   selector: "popup-data-survey",
@@ -88,6 +89,9 @@ export class PopupDataSurveyComponent implements OnInit {
 
   //link mng
   @ViewChild(LinkTableMngComponent) _linkTableModal: LinkTableMngComponent;
+
+  // surveyor modal
+  @ViewChild(AddSurveyorComponent) _surveyorModal: AddSurveyorComponent;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   content: string = "";
@@ -193,7 +197,8 @@ export class PopupDataSurveyComponent implements OnInit {
     }
   }
 
-  addSurveyPoint() {
+  submitAddSurveyPoint($event) {
+    let surveyor = $event;
     let data = {
       "code": this._data.code,
       "businessCode": (this._data.businessCode) ? this._data.businessCode : this._data.code,
@@ -211,16 +216,18 @@ export class PopupDataSurveyComponent implements OnInit {
       "objclass": this._data.survey.objClass,
       "abbrName": (this._data.abbrName) ? this._data.abbrName : null,
       "phoneNumber": (this._data.phoneNumber) ? this._data.phoneNumber: null,
-      "note": this._data.note
+      "note": this._data.note,
+      "surveyor": { "id": surveyor.id }
     };
     this.surveyPlanService.createSurveyPlace(data).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          this._surveyorModal.close();
           this.toast.success(this.translate.instant("field-survey-survey-plan-create_survey_place"));
           this.onSubmit.emit({ name: "addSurveyPoint", value: surveyActiveTab.CURRENT_DATA });
         } else {
-          if (!this.authService.checkInvalidResponse(result))
+          if (!this.authService.checkInvalidResponse(result)) 
             this.toast.error(result.message);
         }
       },
@@ -228,6 +235,10 @@ export class PopupDataSurveyComponent implements OnInit {
         this.toast.error(error.message);
       }
     )
+  }
+
+  openAddSurveyPointModal() {
+    this._surveyorModal.open()
   }
 
   deleteSurveyPoint(){

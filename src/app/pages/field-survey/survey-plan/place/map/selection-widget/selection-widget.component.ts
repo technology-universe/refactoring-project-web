@@ -53,7 +53,10 @@ export class SelectionWidgetComponent implements OnInit {
 
   // Search Attributes
   isSearching: boolean = false;
-  searchKey: string = "";
+  searchKey = {
+    currentSurveyTab: "",
+    surveyDataTab: ""
+  };
 
   //survey
   surveyId: string = "";
@@ -150,7 +153,7 @@ export class SelectionWidgetComponent implements OnInit {
     );
   }
 
-  getListSurveyPlace(surveyCode) {
+  getListSurveyPlace(surveyCode, searchKey) {
     this.isSearching = true;
     this.planService
       .getListSurveyPlace(
@@ -159,7 +162,7 @@ export class SelectionWidgetComponent implements OnInit {
         this.pageSize,
         this.sort,
         this.sortBy,
-        this.searchKey
+        searchKey
       )
       .subscribe(
         (rs) => {
@@ -192,16 +195,13 @@ export class SelectionWidgetComponent implements OnInit {
     this.getListSurveyData(
       this.selectedLayer.code,
       this.selectedLayer.subCode,
-      this.page,
-      this.sort,
-      this.sortBy,
-      this.searchKey
+      this.searchKey.currentSurveyTab
     );
   }
 
   loadSurveyData() {
     this.page = 1;
-    this.getListSurveyPlace(this.selectedSurvey.code);
+    this.getListSurveyPlace(this.selectedSurvey.code, this.searchKey.surveyDataTab);
   }
 
   filterNotShowingFields() {
@@ -221,13 +221,9 @@ export class SelectionWidgetComponent implements OnInit {
       this.getListSurveyData(
         this.selectedLayer.code,
         this.selectedLayer.subCode,
-        this.page,
-        this.sort,
-        this.sortBy,
-        this.searchKey
-      );
+        this.searchKey.currentSurveyTab);
     } else {
-      this.getListSurveyPlace(this.selectedSurvey.code);
+      this.getListSurveyPlace(this.selectedSurvey.code, this.searchKey.surveyDataTab);
     }
   }
 
@@ -252,14 +248,19 @@ export class SelectionWidgetComponent implements OnInit {
 
   //#region Search Attributes
   onKeyUpSearch($event) {
-    this.searchKey = $event.search_string;
+    if (this.activeTab === surveyActiveTab.CURRENT_DATA) {
+      this.searchKey.currentSurveyTab = $event.search_string;
+    } else {
+      this.searchKey.surveyDataTab = $event.search_string;
+    }
   }
 
   submitSearchAttributes($event) {
-    this.searchKey = $event.value;
     if (this.activeTab === surveyActiveTab.CURRENT_DATA) {
+      this.searchKey.currentSurveyTab = $event.value;
       this.loadCurrentSurveyData();
     } else {
+      this.searchKey.surveyDataTab = $event.value;
       this.loadSurveyData();
     }
   }
@@ -267,14 +268,11 @@ export class SelectionWidgetComponent implements OnInit {
   getListSurveyData(
     code: string,
     subCode: string,
-    page: number,
-    sort: string,
-    sortBy: string,
-    searchKey: string
+    searchKey
   ) {
     this.isSearching = true;
     this.searchService
-      .searchListPaging(code, subCode, page, sort, sortBy, searchKey)
+      .searchListPaging(code, subCode, this.page, this.sort, this.sortBy, searchKey)
       .subscribe(
         (rs) => {
           this.isSearching = false;

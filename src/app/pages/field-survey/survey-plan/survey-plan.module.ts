@@ -17,6 +17,7 @@ import { LinkTableMngModule } from "../add-on-modules/link-table-mng/link-table-
 import { SurveyDataTableComponent } from './place/map/survey-data-table/survey-data-table.component';
 import { PopupDataSurveyComponent } from "./place/map/popup-data/popup-data.component";
 import { PopupExtendSurveyComponent } from "./place/map/popup-data/popup-extend/popup-extend.component";
+import { AddSurveyorComponent } from "./place/map/popup-data/add-surveyor/add-surveyor.component";
 
 @NgModule({
   declarations: [
@@ -30,6 +31,7 @@ import { PopupExtendSurveyComponent } from "./place/map/popup-data/popup-extend/
     PopupDataSurveyComponent,
     SelectionWidgetComponent,
     SurveyDataTableComponent,
+    AddSurveyorComponent
   ],
   imports: [
     CommonModule,
