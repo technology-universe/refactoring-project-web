@@ -86,6 +86,7 @@ export class LayerFormCreateComponent implements OnInit {
   // Target && Diary
   numberOfTarget: string;
   diary: string;
+  layerSubCode: any;
 
   constructor(public targetPlanningService: TargetPlanningService, public diaryPlanningService: DiaryPlanningService,
     private authService: AuthService, public toast: ToastrService, public activatedRoute: ActivatedRoute, public translate: TranslateService,
@@ -284,6 +285,7 @@ export class LayerFormCreateComponent implements OnInit {
     this.getStage();
     this.layerFields = data.layerFields;
     this.layerCode = data.layerCode;
+    this.layerSubCode = data.layerSubCode
     this.service = data.service;
     this.objType = data.objType;
     this.planningId = data.planningId;
@@ -336,7 +338,7 @@ export class LayerFormCreateComponent implements OnInit {
   }
   //#endregion
 
-  //#region market detail
+  //#region detail
   openPlanningDetail(type: string) {
     this.planningType = type;
     this.onAction.emit({
@@ -344,7 +346,8 @@ export class LayerFormCreateComponent implements OnInit {
       planningType: this.planningType,
       planningCode: this.planningCode,
       planningId: this.planningId,
-      layerCode: this.layerCode
+      layerCode: this.layerCode,
+      layerSubCode: this.layerSubCode
     });
   }
 
