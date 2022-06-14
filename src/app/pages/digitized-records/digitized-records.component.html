@@ -78,18 +78,19 @@
                             <table class="table table-hover fixed-width" *ngIf="totalDocs > 0">
                                 <thead class="table-light">
                                     <tr>
-                                        <th class="text-center" style="width: 30%">{{'digitized-records-deparment' |
+                                        <th class="text-center" style="width: 20%">{{'digitized-records-deparment' |
+                                            translate}}</th>
+                                        <th class="text-center" style="width: 20%">{{'digitized-records-layer-data' |
                                             translate}}</th>
                                         <th class="text-center" style="width: 20%">{{'digitized-records-business-code' |
                                             translate}}</th>
-                                        <th class="text-center" style="width: 30%">{{'digitized-records-business-name' |
+                                        <th class="text-center" style="width: 40%">{{'digitized-records-business-name' |
                                             translate}}</th>
                                         <th class="text-center row-w-100" style="width: 10%">{{'global_action' |
                                             translate}}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-
                                     <tr *ngFor="let row of listData; let i=index;">
                                         <td class="pl-3 text-center">
                                             <p *ngIf="row?.department?.name" class="mb-1">{{row?.department?.name}}</p>
@@ -97,6 +98,12 @@
                                                 <i>{{'global_no-infor' | translate}}</i>
                                             </p>
                                         </td>
+                                        <td class="pl-3 text-center">
+                                            <p *ngIf="row?.objClass?.name" class="mb-1">{{row?.objClass?.name}}</p>
+                                            <p *ngIf="!row?.objClass?.name" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i>
+                                            </p>
+                                        </td>    
                                         <td class="pl-3 text-center">
                                             <p *ngIf="row?.businessCode" class="mb-1">{{row?.businessCode}}</p>
                                             <p *ngIf="!row?.businessCode" class="not-found-content mb-1">
@@ -108,7 +115,7 @@
                                             <p *ngIf="!row?.businessName" class="not-found-content mb-1">
                                                 <i>{{'global_no-infor' | translate}}</i>
                                             </p>
-                                        </td>                                    
+                                        </td>                                 
                                         <td class="text-center">
                                             <button class="btn btn-action" title="{{'global_detail' | translate}}"
                                                 (click)="selectCompany(row)"><span
