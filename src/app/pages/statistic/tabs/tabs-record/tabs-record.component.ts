@@ -185,8 +185,28 @@ export class TabsRecordComponent implements OnInit {
       this.layerFields.forEach(item => {
         const newItem = { ...item };
         newItem.code = Basic.lowercaseFirstLetter(newItem.code);
+
+        if (this.objClassCode === 'CleanerProdEnt' && newItem.code?.toLowerCase() === 'evaluationtype') return;
+
         this.objectData.push(newItem);
-      });
+      });      
+
+      if (this.objClassCode === 'CleanerProdEnt') {
+        // evaluationOverall
+        this.objectData.push({
+          code: 'evaluationOverall',
+          name: 'Đánh giá tổng thể',
+          nameEn: 'Evaluation Overall',
+        });
+
+        // evaluationQuick
+        this.objectData.push({
+          code: 'evaluationQuick',
+          name: 'Đánh giá nhanh',
+          nameEn: 'Evaluation Quick',
+        });
+      }
+
       for (let i = 0; i < this.allDataTable.length; i++) {
         let objectData = Object.keys(this.allDataTable[i]);
         let _dataDetail = {}
@@ -198,9 +218,13 @@ export class TabsRecordComponent implements OnInit {
             this.allDataTable[i][key] = this.FormatDateToDDMMYYY(this.allDataTable[i][key])
           }
           if (obj instanceof Object) {
-            let valueTable = (obj.name) ? obj.name : { type: "array", data: obj };
-            this.allDataTable[i][key] = valueTable;
-            console.log(valueTable);
+            if (obj?.code !== 'OVERALL' && obj?.code !== 'QUICK') {
+              let valueTable = (obj.name) ? obj.name : { type: "array", data: obj };
+              this.allDataTable[i][key] = valueTable;
+            } else {
+              let valueTable = obj.total?.toString();
+              this.allDataTable[i][key] = valueTable;
+            }
           }
           if (b.length == 0) {
             _dataDetail[key] = this.allDataTable[i][key];
