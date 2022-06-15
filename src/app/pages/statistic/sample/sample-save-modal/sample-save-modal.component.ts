@@ -184,6 +184,7 @@ export class SampleSaveModalComponent implements OnInit {
     this.fileName = name;
     this.loadObjFields(requiredColumn);
 
+    this.isLoading = false;
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: "modal-basic-title",
       centered: false,
@@ -261,12 +262,12 @@ export class SampleSaveModalComponent implements OnInit {
   }
 
   viewReportSample(data) {
+    this.isLoading = true;
     this.reported.getReportSample(data).subscribe(
       (res) => {
         let result = res as ApiReturnModel;
         if (result.code == 0) {
           if (result.data.url) {
-            this.isLoading = true;
             let url = result.data.url;
             this.urlDelete = result.data.url;
             this.srcUrl = this.reported.viewReport(url);
