@@ -60,6 +60,8 @@ export class TabsRecordLicenseComponent implements OnInit {
       this.objectData = [];
       this.newData = [];
       this.titleStatictis = [];
+      this.page = 1;
+      this.collectionSize = 0;
     }
   }
   private _dataRecord = null;
@@ -287,6 +289,7 @@ export class TabsRecordLicenseComponent implements OnInit {
   onSelecttitleStatictis(event) {
     this.item = event.data;
     this.page = 1;
+    this.collectionSize = 0;
     if (this.type == 'GP') {
       this.getdataPBCert(this.item);
     }
