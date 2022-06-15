@@ -37,15 +37,20 @@
                         <p-treeTable [scrollable]="true" [scrollHeight]="'calc(100vh - 350px)'" [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
                             <ng-template pTemplate="header">
                                 <tr>
-                                    <th rowspan="2" style="width: 280px; text-align: center; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
+                                    <th rowspan="3" style="width: 280px; text-align: center; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
+                                    <th colspan="6" class="MainTable_RowHeader">Năm báo cáo ({{valueUnitName}})</th>
+                                    <th colspan="4" class="MainTable_RowHeader">Năm trước ({{valueUnitName}})</th>
+                                    <th colspan="6" class="MainTable_RowHeader">Tỷ lệ (%)</th>
+                                </tr>
+                                <tr>
                                     <th colspan="2" class="MainTable_RowHeader">Thực hiện tháng trước</th>
                                     <th colspan="2" class="MainTable_RowHeader">Ước tính tháng báo cáo</th>
                                     <th colspan="2" class="MainTable_RowHeader">Cộng dồn từ đầu năm đến cuối tháng báo cáo</th>
                                     <th colspan="2" class="MainTable_RowHeader">Thực hiện tháng báo cáo</th>
                                     <th colspan="2" class="MainTable_RowHeader">Cộng dồn từ đầu năm đến cuối tháng báo cáo</th>
-                                    <th colspan="2" class="MainTable_RowHeader">Ước tính tháng báo cáo so với thực hiện tháng trước</th>
-                                    <th colspan="2" class="MainTable_RowHeader">Ước tính tháng báo cáo so với thực hiện tháng cùng kỳ năm trước</th>
-                                    <th colspan="2" class="MainTable_RowHeader">Cộng dồn từ đầu năm đến cuối tháng báo cáo so với cùng kỳ năm trước</th>
+                                    <th colspan="2" class="MainTable_RowHeader">Ước tính tháng báo cáo so với thực hiện tháng trước (%)</th>
+                                    <th colspan="2" class="MainTable_RowHeader">Ước tính tháng báo cáo so với thực hiện tháng cùng kỳ năm trước (%)</th>
+                                    <th colspan="2" class="MainTable_RowHeader">Cộng dồn từ đầu năm đến cuối tháng báo cáo so với cùng kỳ năm trước (%)</th>
                                 </tr>
                                 <tr>
                                     <th class="MainTable_RowHeader">S.L</th>
