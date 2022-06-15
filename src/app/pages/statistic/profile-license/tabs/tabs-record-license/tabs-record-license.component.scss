@@ -17,6 +17,24 @@ div.location {
     top: 5.7rem;
     right: 1.5rem;
 }
+.label-cri{
+    margin: 0 !important;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+.box-selectbox{
+    display: flex;
+    align-items: center;
+}
+.card-selectbox{
+    width: 80%;
+    margin: auto;
+}
+.tabs-record__small-text {
+    font-size: .7rem; 
+    margin-bottom: 0;
+    align-items: left;
+}
 @media screen and (max-width: 980px) {
     div.location {
         position: fixed;

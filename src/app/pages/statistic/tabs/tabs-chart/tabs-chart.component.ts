@@ -80,7 +80,7 @@ export class TabsChartComponent implements OnInit {
   @ViewChild('mychart') mychart: ElementRef;
 
   chartWorkbook: Workbook;
-  scrollbarBody: PerfectScrollbarConfigInterface = {};
+  scrollbarBody: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   @Input()

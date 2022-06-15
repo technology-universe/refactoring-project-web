@@ -28,7 +28,7 @@ export class TabsRecordComponent implements OnInit {
 
 
   page: number = 1;
-  pageSize: number = 6;
+  pageSize: number = 5;
   collectionSize = 0;
 
   objClassCode: string;
@@ -189,23 +189,23 @@ export class TabsRecordComponent implements OnInit {
         if (this.objClassCode === 'CleanerProdEnt' && newItem.code?.toLowerCase() === 'evaluationtype') return;
 
         this.objectData.push(newItem);
-      });      
 
-      if (this.objClassCode === 'CleanerProdEnt') {
-        // evaluationOverall
-        this.objectData.push({
-          code: 'evaluationOverall',
-          name: 'Đánh giá tổng thể',
-          nameEn: 'Evaluation Overall',
-        });
-
-        // evaluationQuick
-        this.objectData.push({
-          code: 'evaluationQuick',
-          name: 'Đánh giá nhanh',
-          nameEn: 'Evaluation Quick',
-        });
-      }
+        if (this.objClassCode === 'CleanerProdEnt' && newItem.code?.toLowerCase() === 'time') {
+          // evaluationOverall
+          this.objectData.push({
+            code: 'evaluationOverall',
+            name: 'Đánh giá tổng thể',
+            nameEn: 'Evaluation Overall',
+          });
+  
+          // evaluationQuick
+          this.objectData.push({
+            code: 'evaluationQuick',
+            name: 'Đánh giá nhanh',
+            nameEn: 'Evaluation Quick',
+          });
+        }
+      });
 
       for (let i = 0; i < this.allDataTable.length; i++) {
         let objectData = Object.keys(this.allDataTable[i]);
@@ -298,8 +298,23 @@ export class TabsRecordComponent implements OnInit {
       this.toast.error(error.message);
     });
   }
+
   onChangeCriterion(e) {
     let criterionCode = e.target.value
+    this.page = 1;
+    this.urlCri = criterionCode != 'null' ? `&${this.criterionUrl}=${criterionCode}` : "";
+    this.getDataRecord(this.urlCri);
+  }
+
+  getTitleSelectTitleStatictis(selectionCriterionCode) {
+    const title = this.listCriterion.find(element => element.code === selectionCriterionCode)?.name || 'statistic-select-criterion';
+    return title;
+  }
+
+  onSelectTitleStatictis(event) {
+    this.selectionCriterionCode = event?.data?.code;
+    
+    const criterionCode = this.selectionCriterionCode
     this.page = 1;
     this.urlCri = criterionCode != 'null' ? `&${this.criterionUrl}=${criterionCode}` : "";
     this.getDataRecord(this.urlCri);

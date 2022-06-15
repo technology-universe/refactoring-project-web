@@ -103,7 +103,13 @@ export class TabsRecordLicenseComponent implements OnInit {
     // this.dataTable = this.dataTableFilter.map((user, i) => ({ id: i + 1, ...user }))
     //   .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
     this.page = $event as number;
-    this.getdataPBCert(this.item);
+    // this.getdataPBCert(this.item);
+    if (this.type == 'GP') {
+      this.getdataPBCert(this.item);
+    }
+    if (this.type == 'HS') {
+      this.getdataPBDoc(this.item);
+    }
   }
   genderDataHeader(cri, data) {
     for (let i = 0; i < data.length; i++) {
@@ -277,5 +283,15 @@ export class TabsRecordLicenseComponent implements OnInit {
   }
   saveExcel1() {
 
+  }
+  onSelecttitleStatictis(event) {
+    this.item = event.data;
+    this.page = 1;
+    if (this.type == 'GP') {
+      this.getdataPBCert(this.item);
+    }
+    if (this.type == 'HS') {
+      this.getdataPBDoc(this.item);
+    }
   }
 }
