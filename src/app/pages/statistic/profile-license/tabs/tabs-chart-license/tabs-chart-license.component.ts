@@ -56,7 +56,7 @@ export class TabsChartLicenseComponent implements OnInit {
   dataTableAll = [];
   dataCharts = [];
   label = [];
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollY: false, suppressScrollX: false };
 
   doc: any;
   chartWorkbook: Workbook;
@@ -218,6 +218,8 @@ export class TabsChartLicenseComponent implements OnInit {
     var text = this.doc.text(splitTitle, 100, 20, { align: 'center' });
 
     let y = 40;
+    var height = this.label.length * 10;
+    height = height < 90 ? 90 : height;
 
     if (this.titleStatictis.length > 1) {
       for (let i = 0; i < this.titleStatictis.length; i++) {
@@ -231,7 +233,7 @@ export class TabsChartLicenseComponent implements OnInit {
             setTimeout(() => {
               var canvas = app.exportChart.nativeElement;
               var dataURL = canvas.toDataURL();
-              var img = app.doc.addImage(dataURL, 'png', 20, y, 170, 90);
+              var img = app.doc.addImage(dataURL, 'png', 20, y, 170, height);
             }, 150);
             setTimeout(() => {
               if (i % 2 != 0 && i != 0 && i < app.titleStatictis.length - 1) {
@@ -249,7 +251,7 @@ export class TabsChartLicenseComponent implements OnInit {
     else {
       var canvas = this.exportChart.nativeElement;
       var dataURL = canvas.toDataURL();
-      this.doc.addImage(dataURL, 'png', 20, 30, 170, 80);
+      this.doc.addImage(dataURL, 'png', 20, 30, 170, height);
 
     }
 
@@ -315,7 +317,9 @@ export class TabsChartLicenseComponent implements OnInit {
 
 
     var currentCellRows = 12
-    var currentCellCols = 22
+    // var currentCellCols = 22
+    var currentCellCols = 12 + Math.ceil(this.label.length * 1.25);
+    currentCellCols = currentCellCols < 22 ? 22 : currentCellCols;
     if (this.titleStatictis.length > 1) {
       for (let i = 0; i < this.titleStatictis.length; i++) {
         var app = this;
@@ -378,9 +382,12 @@ export class TabsChartLicenseComponent implements OnInit {
     }, timeout);
   }
   checkHeightChart() {
-    if (this.label.length > 10) {
-      this.heightChart = '350px'
-    }
-    else this.heightChart = '300px'
+    const HEIGHT_DEFAULT = 300;
+    const height = (this.label.length * 35);
+    this.heightChart = (height > HEIGHT_DEFAULT ? height : HEIGHT_DEFAULT) + 'px';
+    // if (this.label.length > 10) {
+    //   this.heightChart = '350px'
+    // }
+    // else this.heightChart = '300px'
   }
 }

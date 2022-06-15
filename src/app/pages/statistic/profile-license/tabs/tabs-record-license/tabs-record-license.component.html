@@ -1,10 +1,26 @@
 <div class="card">
-
-    <div *ngIf="titleStatictis.length >1" class="d-flex flex-wrap justify-content-center">
-        <nav class="nav navTitle" *ngFor="let item of titleStatictis let id = index;">
-            <a class="nav-link border" (click)="selectItem(item,id)" id="{{ 'backColor' + id }}"
-                [ngClass]="{'itemClicked': itemClicked == id }">{{item.name}} ({{item.value}})</a>
-        </nav>
+    <!-- <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+        <div *ngIf="titleStatictis.length >1" class="d-flex flex-wrap justify-content-center">
+            <nav class="nav navTitle" *ngFor="let item of titleStatictis let id = index;">
+                <a class="nav-link border" (click)="selectItem(item,id)" id="{{ 'backColor' + id }}"
+                    [ngClass]="{'itemClicked': itemClicked == id }">{{item.name}} ({{item.value}})</a>
+            </nav>
+        </div>
+    </perfect-scrollbar> -->
+    <div class="card-selectbox">
+        <div class="row box-selectbox">
+            <label for="" class="col-md-3 col-lg-3 label-cri">Tiêu chí :</label>
+            <div class="col-9 pt-0 pb-0 pl-2">
+                <ng-container *ngIf="titleStatictis.length > 1">
+                    <selectbox-w-search
+                        [data]="titleStatictis"
+                        [searchId]="'titleStatictisId'"
+                        [title]="item?.name"
+                        (onSelect)="onSelecttitleStatictis($event)">
+                    </selectbox-w-search>
+                </ng-container>
+            </div>
+        </div>
     </div>
     <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
         <div class="">

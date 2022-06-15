@@ -16,7 +16,7 @@ export class TabsCountLicenseComponent implements OnInit {
   static: any;
   type: string;
   show: boolean = false;
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false, suppressScrollY: false };
   @Input()
   get dataTable(): any { return this._dataTable; }
   set dataTable(dataTable: any) {

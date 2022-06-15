@@ -298,8 +298,23 @@ export class TabsRecordComponent implements OnInit {
       this.toast.error(error.message);
     });
   }
+
   onChangeCriterion(e) {
     let criterionCode = e.target.value
+    this.page = 1;
+    this.urlCri = criterionCode != 'null' ? `&${this.criterionUrl}=${criterionCode}` : "";
+    this.getDataRecord(this.urlCri);
+  }
+
+  getTitleSelectTitleStatictis(selectionCriterionCode) {
+    const title = this.listCriterion.find(element => element.code === selectionCriterionCode)?.name || 'statistic-select-criterion';
+    return title;
+  }
+
+  onSelectTitleStatictis(event) {
+    this.selectionCriterionCode = event?.data?.code;
+    
+    const criterionCode = this.selectionCriterionCode
     this.page = 1;
     this.urlCri = criterionCode != 'null' ? `&${this.criterionUrl}=${criterionCode}` : "";
     this.getDataRecord(this.urlCri);
