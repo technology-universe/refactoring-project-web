@@ -3,6 +3,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { Basic } from '@app/core/lib/basic';
 
 export interface ItemSelectboxModel {
+  id: string
   code: string
   name: string
   businessCode: string
@@ -41,22 +42,19 @@ export class SelectboxMultiChoiceTableComponent implements OnInit {
     else this.searchId = this.searchId + Basic.uuidGenerator();
   }
 
-  checkCheckbox(code: string){
-    let data;
+  checkCheckbox(id: string){
     this.returnData = this.currentValue ? this.currentValue : [];
-    for (let i of this.returnData) {
-      let codeExtend = this.getBusinessCode(i) + i.objClass.code;
-      if (code === codeExtend) data = code
+    for (let item of this.returnData) {
+      if (item.id === id) return true;
     }
-    if (data) return true;
-    else return false;
+    return false;
   }
 
-  onCheck(data, isCheck: boolean){    
+  onCheck(itemData, isCheck: boolean){  
     if (isCheck) {
-      this.returnData.push(data);
+      this.returnData.push(itemData);
     } else {
-      this.returnData = this.returnData.filter(i => this.getBusinessCode(i) != data.code);
+      this.returnData = this.returnData.filter(item => item.id != itemData.id);
     }
     this.currentValue = this.returnData;
     this.onSelect.emit(this.returnData);
@@ -69,7 +67,6 @@ export class SelectboxMultiChoiceTableComponent implements OnInit {
 
   onClickDropdown(){
     this.showingData = this.dropdownData;
-    console.log(this.dropdownData);
   }
 
   refresh() {
@@ -80,10 +77,6 @@ export class SelectboxMultiChoiceTableComponent implements OnInit {
     this.searchKey = decodeURIComponent($event.search_string);
     if (this.searchKey !== "") this.searchData(this.searchKey);
     else this.showingData = this.dropdownData;
-  }
-
-  getBusinessCode(item) {
-    return (item.businessCode) ? item.businessCode : item.code;
   }
 
   searchData(key: string){
