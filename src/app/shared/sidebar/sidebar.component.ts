@@ -327,19 +327,19 @@ export class SidebarComponent implements OnInit {
           child: [
             {
               name: this.translate.instant("sidebar-menu-indicators_planning"),
-              routerLink: `/${SystemRoutingEnum.INDICATOR}/planning-forecast`,
-            },
-            {
-              name: this.translate.instant("sidebar-menu-indicators"),
               routerLink: `/${SystemRoutingEnum.INDICATOR}/planning`,
             },
             {
+              name: this.translate.instant("sidebar-menu-indicators"),
+              routerLink: `/${SystemRoutingEnum.INDICATOR}/target`,
+            },
+            {
               name: this.translate.instant("sidebar-menu-indicators_valuetarget"),
-              routerLink: `/${SystemRoutingEnum.INDICATOR}/add-data`,
+              routerLink: `/${SystemRoutingEnum.INDICATOR}/value-target`,
             },
             {
               name: this.translate.instant("sidebar-menu-indicators_report"),
-              routerLink: `/${SystemRoutingEnum.INDICATOR}/view-report`,
+              routerLink: `/${SystemRoutingEnum.INDICATOR}/report`,
             },
             {
               name: this.translate.instant("sidebar-menu-indicators_icon"),
