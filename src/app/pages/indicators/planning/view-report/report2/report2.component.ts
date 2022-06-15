@@ -45,8 +45,8 @@ export class Report2Component implements OnInit {
 	loading: boolean;
 	treeNodes: TreeNode[] = [];
 	treeService: TreeService;
-
 	scrollHeight: string;
+	valueUnitName: string;
 
 	constructor(private service: TimeService
 		, private valueTargetService: ValueTargetService
@@ -115,6 +115,7 @@ export class Report2Component implements OnInit {
 			const result = <ApiReturnModel>await this.valueTargetService.getTargetList(this.planId, this.timeId).toPromise();
 			if (result.code == 0) {
 				this.currentValueModel = result.data;
+				this.valueUnitName = result.data[0]["valueUnitName"];
 
 				this.treeService = new TreeService();
 				this.treeService.expandAll = true;
