@@ -79,6 +79,9 @@ export class TabsRecordComponent implements OnInit {
       this.objectData = [];
       this.newData = [];
       this.show = false;
+      this.listCriterion = [];
+      this.page = 1;
+      this.collectionSize = 0;
     }
   }
   private _statistic: any = null;
@@ -115,10 +118,10 @@ export class TabsRecordComponent implements OnInit {
 
   }
 
-
   public ngOnInit() {
 
   }
+
   getDataRecord(criUrl) {
     this.newData = [];
     this.objectData = [];

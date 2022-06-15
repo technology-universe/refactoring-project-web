@@ -89,7 +89,7 @@ export class TabsChartLicenseComponent implements OnInit {
 
     }
     if (dataChart == null) {
-      this.myCharts.destroy();
+      this.myCharts?.destroy();
       this.title = '';
       this.titleStatictis = [];
       this.dataTableAll = [];
