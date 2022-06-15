@@ -63,6 +63,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
     layerFields: LayerFieldsModel[] = [];
     objType: any;
     layerCode: string;
+    layerSubCode: string;
     listLeft: any[] = [];
     listRight: any[] = [];
     isDisabledButton: boolean = false;
@@ -103,7 +104,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
         this.layerFormService.parentEventListner().subscribe((data) => {
             if (data.isCall) {
                 this.isHidden = false;
-                // this.districtWardCoord = data.districtWardCoord;
+                this.districtWardCoord = data.districtWardCoord;
                 this.districtCode = data.districtCode;
                 this.wardCode = data.wardCode;
                 this.districtCode = data.districtCode;
@@ -269,7 +270,6 @@ export class LayerFormDetailCreateComponent implements OnInit {
         if (this.isCreatePage) {
             // Tạo mới
             try {
-                let typeCode;
                 if (this.layerCode === 'ITPMallDetail') {
                     reqObjectData['mallCode'] = this.planningCode;
                     reqObjectData['typeDetail'] = { code: this.planningType };
@@ -305,13 +305,12 @@ export class LayerFormDetailCreateComponent implements OnInit {
                     reqObjectData['miningAndMineralCode'] = this.planningCode;
                 } else if (this.layerCode === 'ITPElectricityEnergyDetail') {
                     reqObjectData['electricityAndEnergyCode'] = this.planningCode;
-                    typeCode = reqObjectData['typeOfStation'].code
                 } else if (this.layerCode === 'ITPLogisticDetail') {
                     reqObjectData['logisticsServiceCode'] = this.planningCode;
                 }
 
                 if (this.layerCode === 'ITPElectricityEnergyDetail') {
-                    this.service.create(reqObjectData, typeCode).subscribe(rs => {
+                    this.service.create(reqObjectData, this.layerSubCode).subscribe(rs => {
                         let result = rs as ApiReturnModel;
                         if (result.code == 0) {
                             this.toast.success(this.translate.instant("create-success"));
@@ -384,6 +383,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
         this.isHidden = false;
         this.layerFields = data.layerFields;
         this.layerCode = data.layerCode;
+        this.layerSubCode = data.layerSubCode;
         this.service = data.service;
         this.objType = data.objType;
         this.planningId = data.planningId;

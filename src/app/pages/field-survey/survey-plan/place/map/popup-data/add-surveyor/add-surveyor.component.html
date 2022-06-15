@@ -25,26 +25,27 @@
                         </thead>
                         <tbody *ngIf="showingUsers.length > 0">
                             <tr *ngFor="let item of showingUsers | slice: (page-1) * pageSize : page * pageSize">
-                                <td style="height: 40px;"> 
-                                    <input type="radio" name="userRadio" id="{{item.user.id}}" [(ngModel)]="surveyorValue" [value]="item" class="form-check-input my-auto">
-                                </td>
-                                <td> 
-                                    <img *ngIf="checkAvatarUrl(item.user.avatarUrl)" src="{{item.user.avatarUrl}}" class="img-fluid userlist-img" alt="">
-                                    <span *ngIf="!checkAvatarUrl(item.user.avatarUrl) && item.user.firstName && item.user.lastName" class="avatar-title bg-primary">{{item.user.lastName.charAt(0)}}{{item.user.firstName.charAt(0)}}</span>
-                                </td>
-                                <td>
-                                    <label for="{{item.user.id}}">
-                                        <p class="title mb-0">{{item.user.lastName}} {{item.user.firstName}}</p>
-                                        <p class="subtitle mb-0"><i class="mdi mdi-email-outline text-warning"></i> {{item.user.email}}</p>
-                                    </label>
-                                </td>
+                                <ng-container *ngIf="item.user">
+                                    <td style="height: 40px;"> 
+                                        <input type="radio" name="userRadio" id="{{item.user.id}}" [(ngModel)]="surveyorValue" [value]="item" class="form-check-input my-auto">
+                                    </td>
+                                    <td> 
+                                        <img *ngIf="checkAvatarUrl(item.user.avatarUrl)" src="{{item.user.avatarUrl}}" class="img-fluid userlist-img" alt="">
+                                        <span *ngIf="!checkAvatarUrl(item.user.avatarUrl) && item.user.firstName && item.user.lastName" class="avatar-title bg-primary">{{item.user.lastName.charAt(0)}}{{item.user.firstName.charAt(0)}}</span>
+                                    </td>
+                                    <td>
+                                        <label for="{{item.user.id}}">
+                                            <p class="title mb-0">{{item.user.lastName}} {{item.user.firstName}}</p>
+                                            <p class="subtitle mb-0"><i class="mdi mdi-email-outline text-warning"></i> {{item.user.email}}</p>
+                                        </label>
+                                    </td>
+                                </ng-container>
                             </tr>
                         </tbody> 
                     </table>
                     <div class="mt-2" *ngIf="showingUsers.length == 0">
                         <i class="not-found-content">{{'global_not-found' | translate}}</i>
                     </div>
-                   
                 </div>
             </div>
             <div class="card-footer">
@@ -59,7 +60,7 @@
         </div>
     </div>
     <div class="modal-footer bg-white">
-        <button type="button" class="btn btn-success mr-2 p-2" [disabled]="!surveyorValue" (click)="clickLink()">{{'global_submit' | translate}}</button>
+        <button type="button" class="btn btn-success mr-2 p-2" (click)="clickLink()">{{'global_submit' | translate}}</button>
         <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_cancel' | translate}}</button>
     </div>
 </ng-template>

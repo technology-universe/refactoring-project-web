@@ -72,7 +72,7 @@ export class ElecEnergyDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_ELECTRICITY_ENERGY_DET_CREATE).replace('{subClass', typeCode)
+        const url = this.apiUrl.concat(Constant.ITP_ELECTRICITY_ENERGY_DET_CREATE).replace('{subClass}', typeCode)
         return this.http.post(url, data, { headers: headers });
     }
 
