@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute } from "@angular/router";
 import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
@@ -10,6 +10,8 @@ import { InspectionTeamModel } from '../../shared/models/team.model';
 import { TeamService } from '../../shared/services/team.service';
 import { ObjectFieldModel, BaseEntModel } from '@app/shared/models/main.model';
 import { InspectionPlanModel } from '../../shared/models/plan.model';
+import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
+import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
 
 @Component({
   selector: 'app-detail',
@@ -17,6 +19,8 @@ import { InspectionPlanModel } from '../../shared/models/plan.model';
   styleUrls: ['./detail.component.scss']
 })
 export class DetailComponent implements OnInit {
+  @ViewChild(ViewAttachFileModalComponent) _viewAttachFileModal: ViewAttachFileModalComponent;
+  
   code: string = "InspectionTeam";
   subCode: string = "";
   objFields: ObjectFieldModel[] = [];
@@ -26,6 +30,7 @@ export class DetailComponent implements OnInit {
   targets: BaseEntModel[] = [];
   finishTargets: string[] = [];
   isShowLoading: boolean = false;
+  attachFiles: FilesUploadModel[] = [];
 
   constructor(private mainService: MainService, private authService: AuthService, private activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private teamService: TeamService) { 
@@ -43,6 +48,7 @@ export class DetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.showingData = result.data;
+          this.attachFiles = result.data.files;
           this.targets = (this.showingData["plan"] && this.showingData["plan"].targets) ? this.showingData["plan"].targets : [];
           this.finishTargets = (this.showingData["plan"] && this.showingData["plan"].finishTargets) ? this.showingData["plan"].finishTargets : [];
           this.loadObjFields();
@@ -93,5 +99,9 @@ export class DetailComponent implements OnInit {
     isFinishInsp(businessCode: string){
       if (this.finishTargets.includes(businessCode)) return true;
       else return false;
+    }
+
+    openDocViewer(srcUrl: string) {
+      this._viewAttachFileModal.open(srcUrl);
     }
 }

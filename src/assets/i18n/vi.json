@@ -1001,6 +1001,7 @@
     "inspection-team-name": "{Type} lĩnh vực {Fields} {Period}",
     "inspection-team-type_name": "Thanh tra/Kiểm tra",
     "inspection-team-fields_name": "chưa xác định",
+    "inspection-team-attach_document_file": "Đính kèm file văn bản quyết định thành lập đoàn thanh/kiểm tra",
     "inspection-plan-selectbox_year_title": "Tất cả các năm",
     "inspection-plan-selectbox_field_title": "Tất cả lĩnh vực",
     "inspection-plan-goto_detail_to_view_all": "Chọn xem chi tiết để xem toàn bộ đối tượng được thanh tra",
