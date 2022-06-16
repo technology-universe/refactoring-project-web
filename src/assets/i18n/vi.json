@@ -1030,6 +1030,8 @@
     "inspection-plan-placeholder": "--- Lựa chọn Kế hoạch thanh tra kiểm tra---",
     "inspection-plan-placeholder_target": "--- Chọn 'Lĩnh vực' để lấy dữ liệu đối tượng thanh tra ---",
     "inspection-plan-placeholder_target_loading": "Đang tải dữ liệu đối tượng thanh tra...",
+    "inspection-plan-bussiness-list": "Danh sách đã chọn",
+    "inspection-plan-bussiness-chose-list": "Danh sách doanh nghiệp đã chọn",
 
     "log_system-system": "Truy cập hệ thống",
     "log_system-user": "Người thực hiện",

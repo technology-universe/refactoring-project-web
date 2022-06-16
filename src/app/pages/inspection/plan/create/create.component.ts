@@ -17,6 +17,7 @@ import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/select
 import { SelectboxMultiChoiceTableComponent } from '@app/reused/selectbox-multi-choice-table/selectbox-multi-choice-table.component';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
+import { BusinessModalComponent } from '../business-modal/business-modal.component';
 
 @Component({
   selector: 'app-create',
@@ -26,6 +27,7 @@ import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
 export class CreateComponent implements OnInit {
   @ViewChild('selectboxFieldId') _selectboxField: SelectboxWSearchComponent;
   @ViewChild('selectboxMultiTargetId') _selectboxTarget: SelectboxMultiChoiceTableComponent;
+  @ViewChild(BusinessModalComponent) modal;
 
   inspectionFileType: string = "InspectionDoc"
   code: string = "InspectionPlan";
@@ -191,6 +193,7 @@ export class CreateComponent implements OnInit {
 
   onSelectTarget($event) {
     this.selectedTarget = $event;
+    console.log('onSelectTarget', $event);
   }
 
   renderNameByCode(code: string) {
@@ -345,5 +348,12 @@ export class CreateComponent implements OnInit {
 
   validate(type: string, value, maxSize: number, minSize: number, maxValue: string, minValue: string) {
     return AutoFormRegex.AutoValidate(type, value, maxSize, minSize, maxValue, minValue);
+  }
+
+  getBussinessChoseList() {
+    console.log('getBussinessChoseList');
+    // Lấy danh sách chi tiết các doanh nghiệp đã chọn
+    this.modal.listItem = this.selectedTarget;
+    this.modal.open(this.selectedTarget)
   }
 }

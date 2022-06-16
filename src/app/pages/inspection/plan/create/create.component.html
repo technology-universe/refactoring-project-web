@@ -1,55 +1,78 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                    class="mdi mdi-keyboard-backspace"></i></button>
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-inspection" | translate}}</a></li>
-                <li class="breadcrumb-item" aria-current="page"><a routerLink="/inspection/plan">{{"sidebar-menu-inspection_plan" | translate}}</a></li>
-                <li class="breadcrumb-item active" *ngIf="isCreatePage" aria-current="page">{{"global_create" | translate}}</li>
-                <li class="breadcrumb-item active" *ngIf="!isCreatePage" aria-current="page">{{"global_edit" | translate}}</li>
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-inspection" |
+                        translate}}</a></li>
+                <li class="breadcrumb-item" aria-current="page"><a
+                        routerLink="/inspection/plan">{{"sidebar-menu-inspection_plan" | translate}}</a></li>
+                <li class="breadcrumb-item active" *ngIf="isCreatePage" aria-current="page">{{"global_create" |
+                    translate}}</li>
+                <li class="breadcrumb-item active" *ngIf="!isCreatePage" aria-current="page">{{"global_edit" |
+                    translate}}</li>
             </ol>
         </nav>
     </div>
-    
+
     <div class="card">
         <div class="card-body">
             <div class="detail-page">
                 <div class="title">
                     <span *ngIf="isCreatePage">{{'inspection-plan-create_title' | translate}}</span>
                     <span *ngIf="!isCreatePage">{{'inspection-plan-update_title' | translate}}</span>
-                </div> 
+                </div>
                 <div class="pr-5 pl-5">
-                    <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem);" [config]="scrollbarConfig">
+                    <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem);"
+                        [config]="scrollbarConfig">
                         <!-- [data]="listDocumentScope" [searchId]="'selectedDocumentScopeId'" [title]="titleDocumentScope" (onSelect)="onSelectDocumentScope($event)" -->
                         <div *ngIf="objFields" class="popup-content">
                             <div class="row popup-row align-items-center">
                                 <div class="col-5 p-1">
-                                    <span class="popup-content-title font-weight-bold">{{renderNameByCode('Fields')}}</span><span class="text-danger"> *</span>:
+                                    <span
+                                        class="popup-content-title font-weight-bold">{{renderNameByCode('Fields')}}</span><span
+                                        class="text-danger"> *</span>:
                                 </div>
                                 <div class="col-7 p-1">
-                                    <selectbox-w-search #selectboxFieldId [data]="fieldsData" [title]="selectboxFieldTitle" [searchId]="'selectedFieldsId'" (onSelect)="onSelectField($event)"></selectbox-w-search>
+                                    <selectbox-w-search #selectboxFieldId [data]="fieldsData"
+                                        [title]="selectboxFieldTitle" [searchId]="'selectedFieldsId'"
+                                        (onSelect)="onSelectField($event)"></selectbox-w-search>
                                 </div>
                             </div>
                             <div class="row popup-row align-items-center">
                                 <div class="col-5 p-1">
-                                    <span class="popup-content-title font-weight-bold">{{renderNameByCode('Targets')}}</span><span class="text-danger"> *</span>:
+                                    <span
+                                        class="popup-content-title font-weight-bold">{{renderNameByCode('Targets')}}</span><span
+                                        class="text-danger"> *</span>:
                                 </div>
-                                <div class="col-7 p-1">
-                                    <selectbox-multi-choice-table #selectboxMultiTargetId [dropdownData]="targetsDataList" [currentValue]="selectedTarget" [title]="selectboxMultiTargetTitle" [searchId]="'selectboxMultiTargetsId'" (onSelect)="onSelectTarget($event)"></selectbox-multi-choice-table>
+                                <div class="col-5 p-1">
+                                    <selectbox-multi-choice-table #selectboxMultiTargetId
+                                        [dropdownData]="targetsDataList" [currentValue]="selectedTarget"
+                                        [title]="selectboxMultiTargetTitle" [searchId]="'selectboxMultiTargetsId'"
+                                        (onSelect)="onSelectTarget($event)"></selectbox-multi-choice-table>
+                                </div>
+                                <div class="col-2">
+                                    <button class="btn btn-success p-2 ml-2"
+                                        (click)="getBussinessChoseList()">{{'inspection-plan-bussiness-list' |
+                                        translate}}</button>
                                 </div>
                             </div>
-                            <auto-form [data]="_returnData" [isCreatePage]="isCreatePage" (onFormChange)="onFormChange($event)"></auto-form>
+                            <auto-form [data]="_returnData" [isCreatePage]="isCreatePage"
+                                (onFormChange)="onFormChange($event)"></auto-form>
                             <div class="row popup-row align-items-center">
                                 <div class="col-5 p-1">
-                                    <span class="popup-content-title font-weight-bold">{{renderNameByCode('Files')}}:</span>
+                                    <span
+                                        class="popup-content-title font-weight-bold">{{renderNameByCode('Files')}}:</span>
                                 </div>
                                 <div class="col-7 p-1">
-                                    <span class="ml-4">{{fileInfoUploaded.length}} {{'global_view_uploaded_file' | translate}}</span>
+                                    <span class="ml-4">{{fileInfoUploaded.length}} {{'global_view_uploaded_file' |
+                                        translate}}</span>
                                     <button (click)="openUploadFileModal()" class="btn btn-icon text-info"
-                                    title="{{'digitized-records_upload_file' | translate}}"><i
-                                        class="mdi mdi-upload"></i></button>
+                                        title="{{'digitized-records_upload_file' | translate}}"><i
+                                            class="mdi mdi-upload"></i></button>
                                 </div>
                             </div>
                         </div>
@@ -58,10 +81,16 @@
             </div>
         </div>
         <div class="card-footer text-right" style="height: 4rem;">
-            <button *ngIf="isCreatePage" class="btn btn-success p-2" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
-            <button *ngIf="!isCreatePage" class="btn btn-warning p-2" (click)="submit()"><span class="mdi mdi-check"></span> {{'global_update' | translate}}</button>
-            <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
+            <button *ngIf="isCreatePage" class="btn btn-success p-2" (click)="submit()"><span
+                    class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+            <button *ngIf="!isCreatePage" class="btn btn-warning p-2" (click)="submit()"><span
+                    class="mdi mdi-check"></span> {{'global_update' | translate}}</button>
+            <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span>
+                {{'global_cancel' | translate}}</button>
         </div>
     </div>
 </div>
-<file-upload-modal [fileType]="inspectionFileType" [type]="'office'" [fileData]="fileInfoUploaded" (submit)="updateURL($event)"></file-upload-modal>
+<file-upload-modal [fileType]="inspectionFileType" [type]="'office'" [fileData]="fileInfoUploaded"
+    (submit)="updateURL($event)"></file-upload-modal>
+
+<app-business-modal [size]="'lg'"></app-business-modal>
