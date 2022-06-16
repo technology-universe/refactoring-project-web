@@ -96,4 +96,17 @@ export class DetailComponent implements OnInit {
     openDocViewer(srcUrl: string) {
       this._viewAttachFileModal.open(srcUrl);
     }
+
+    download() {
+      let ids: any = [];
+      for (let i = 0; i < this.targets.length; i++) {
+        ids.push(this.targets[i].id);
+      }
+      this.planService.getFileInspectionBussiness(ids).subscribe(res => {
+        var blobURL = URL.createObjectURL(res);
+        window.open(blobURL);
+      }, error => {
+        this.toast.error(error.message);
+      });
+    }
 }

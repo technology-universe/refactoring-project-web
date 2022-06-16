@@ -78,4 +78,9 @@ import { Constant as ContantDepartment } from "@app/core/constant/api-main/Const
         const url = this.mainApiUrl.concat(InspectionConstant.CRUD_INSPECTION_DOC).replace("{inspectionCode}", inspectionCode);    
         return this.http.get(url);
     }
+    
+    getFileInspectionBussiness(ids: string[]) {
+        var url = this.mainApiUrl.concat(InspectionConstant.DOWNLOADFILE_INSPECTION)
+        return this.http.post(url, ids, { responseType: 'blob' });
+    } 
 }

@@ -8,6 +8,8 @@ export const InspectionConstant = {
     LIST_INSPECTION_PLAN: "InspectionPlan",
     LIST_PAGING_INSPECTION_PLAN: "InspectionPlan/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&year={year}",
     CRUD_INSPECTION_PLAN: "InspectionPlan/{id}",
+    DOWNLOADFILE_INSPECTION: "BaseEnt/exportExcel/byids",
+
 
     LIST_INSPECTION_PLAN_DOC: "InspectionPlanDoc",
     CRUD_INSPECTION_PLAN_DOC: "InspectionPlanDoc?inspectionPlanCode={inspectionPlanCode}",
