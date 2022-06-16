@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute } from "@angular/router";
 import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
@@ -14,6 +14,8 @@ import { ObjectFieldModel } from '@app/shared/models/main.model';
 import { InspectionPlanModel } from '../../shared/models/plan.model';
 import { PlanService } from '../../shared/services/plan.service';
 import { Basic } from '@core/lib/basic';
+import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
+import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
 
 @Component({
   selector: 'app-create',
@@ -21,6 +23,10 @@ import { Basic } from '@core/lib/basic';
   styleUrls: ['./create.component.scss']
 })
 export class CreateComponent implements OnInit {
+  @ViewChild('attachTextFile') _uploadAttachFile: FileUploadModalComponent;
+  documentFile: FilesUploadModel[] = [];
+
+  inspectionFileType: string = "InspectionDoc";
   code: string = "InspectionTeam";
   planCode: string = "InspectionPlan";
   subCode: string = "";
@@ -104,6 +110,15 @@ export class CreateComponent implements OnInit {
         this.selectedPlan = this.showingData.plan ? this.showingData.plan : new InspectionPlanModel;
         this.setValue(this.selectedPlan);
         this.filterNotInputFields();
+        
+        let item = result.data.files;
+        this.documentFile.push({
+          downloadFileURI: item.fileURL,
+          fileName: item.fileName,
+          name: item.name,
+          type: item.fileType,
+          fileSize: item.fileSize,
+        });
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -179,11 +194,37 @@ export class CreateComponent implements OnInit {
   }
   //#endregion
 
+  openAttachDocFileModal() {
+    let modalTitle = "Đính kèm file văn bản";
+    let title = "";
+    let subTitle = "";
+    this._uploadAttachFile.open(modalTitle, title, subTitle);
+  }
+
   //#region submit data
+  submitAttachFileURL($event) {
+    this.documentFile = [...$event];
+  }
+
   submit(){
     let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-    if (this.selectedPlan.id) data["Plan"] = {
-      code: this.selectedPlan.code
+    if (this.selectedPlan.id) {
+      data["Plan"] = {
+        code: this.selectedPlan.code
+      }
+    }
+    if (this.documentFile.length > 0) {
+      let item = this.documentFile[0];
+      data["Files"] = [{
+        "InspectionPlanCode": data["Code"],
+        "FileName": item.fileName,
+        "Name": item.name,
+        "FileSize": item.fileSize.toString(),
+        "FileType": this.inspectionFileType,
+        "FileURL": item.downloadFileURI
+      }]
+    } else {
+      data["Files"] = [];
     }
     if (this.isCreatePage) this.create(data)
     else this.update(this.dataId, data)
