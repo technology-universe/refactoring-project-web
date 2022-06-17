@@ -288,13 +288,6 @@ export class SidebarComponent implements OnInit {
                 objClass: this.getObjClass("Inspection"),
               },
             },
-            {
-              name: "Dữ liệu",
-              routerLink: `/${SystemRoutingEnum.INSPECTION}/data`,
-              isCheckPerm: {
-                objClass: this.getObjClass("Inspection"),
-              },
-            },
           ],
         },
         {
@@ -398,6 +391,13 @@ export class SidebarComponent implements OnInit {
             {
               name: "Mẫu báo cáo",
               routerLink: `/${SystemRoutingEnum.STATISTIC}/sample`,
+            },
+            {
+              name: "Thanh tra - Kiểm tra",
+              routerLink: `/${SystemRoutingEnum.INSPECTION}/data`,
+              isCheckPerm: {
+                objClass: this.getObjClass("Inspection"),
+              },
             },
           ],
         },
