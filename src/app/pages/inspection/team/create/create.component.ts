@@ -109,16 +109,17 @@ export class CreateComponent implements OnInit {
         this.selectedPlanId = this.showingData.plan ? this.showingData.plan.id : "";
         this.selectedPlan = this.showingData.plan ? this.showingData.plan : new InspectionPlanModel;
         this.setValue(this.selectedPlan);
-        this.filterNotInputFields();
-        
+        this.filterNotInputFields();    
         let item = result.data.files;
-        this.documentFile.push({
-          downloadFileURI: item.fileURL,
-          fileName: item.fileName,
-          name: item.name,
-          type: item.fileType,
-          fileSize: item.fileSize,
-        });
+        if (item.length > 0) {
+          this.documentFile.push({
+            downloadFileURI: item[0].fileURL,
+            fileName: item[0].fileName,
+            name: item[0].name,
+            type: item[0].fileType,
+            fileSize: item[0].fileSize,
+          });
+        }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
