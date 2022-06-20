@@ -22,6 +22,7 @@ import { SelectboxWSearchBusinessComponent } from '../../reused/selectbox-w-sear
 export class CreateComponent implements OnInit {
   @ViewChild("selectboxDataLayerId") _selectboxDataLayer: SelectboxWSearchComponent;
   @ViewChild("selectboxEnterpriseId") _selectboxEnterprise: SelectboxWSearchBusinessComponent;
+  @ViewChild("selectboxYearListId") _selectboxYearList: SelectboxWSearchComponent;
   @ViewChild(FormComponent) _formComponent: FormComponent;
 
   isHiddenMap: boolean = true;
@@ -39,6 +40,11 @@ export class CreateComponent implements OnInit {
   public codeEnt: string = "";
   public iscreateByCode: boolean = false;
   public isCreatePage: boolean = true;
+
+  selectedYear: any = {};
+  yearValue: string = "";
+  yearsList: any[] = [];
+
   constructor(public authService: AuthService, readonly mapService: MapService, public layerListService: LayerListService, private toast: ToastrService, private basicService: BasicService,
     private extMgntService: ExtendedManagementService, private router: Router, private activatedRoute: ActivatedRoute, public translate: TranslateService) {
     this.activatedRoute.paramMap.subscribe(data => {
@@ -64,6 +70,16 @@ export class CreateComponent implements OnInit {
     }
     else {
       this.getListDataLayers();
+    }
+    this.loadYears();
+  }
+
+  ngAfterViewInit(): void {
+    let selectedYear = this.yearsList.filter((item) => item.id === this.yearValue)[0];
+    if (selectedYear) {
+      this._selectboxYearList.selectedRow(selectedYear);
+    } else {
+      // this._selectboxYearList.selectedRow(this.objClassList[0]);
     }
   }
 
@@ -128,6 +144,16 @@ export class CreateComponent implements OnInit {
     })
   }
 
+  loadYears(){
+    this.yearsList = this.basicService.getYearsList(true);
+  }
+
+  onChangeYear($event){
+    this.selectedYear = $event.data;
+    this.yearValue = this.selectedYear.id;
+    // this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.yearValue, this.selectedField);
+  }
+
   setExtendedName() {
     let name = "";
     if (this.selectionExtendedLayer.name) name = this.selectionExtendedLayer.name.replace("Doanh nghiệp ", "");
@@ -170,4 +196,5 @@ export class CreateComponent implements OnInit {
     this.basicService.backToPreviousPage("inspection/management");
   }
   //#endregion
+
 }

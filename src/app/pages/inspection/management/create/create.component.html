@@ -24,9 +24,19 @@
                             <!-- {{setExtendedName()}} -->
                             {{selectionExtendedLayer.name}}
                         </p>
-                        <div class="col-md-6 col-12 pl-3 pr-3">
+                        <div class="col-md-4 col-12 pl-3 pr-3">
                             <div class="title">
-                                <span>{{'extended-management-data_layer-title' | translate}}</span>
+                                <span>{{'global_year' | translate}}</span>
+                            </div>
+                            <div>
+                                <selectbox-w-search #selectboxYearListId [searchId]="'searchSelectboxYearId'"
+                                    [title]="'inspection-plan-selectbox_year_title'" [data]="yearsList"
+                                    (onSelect)="onChangeYear($event)"></selectbox-w-search>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-12 pl-3 pr-3">
+                            <div class="title">
+                                <span>{{'busi-proc-config-admstr_proced_sector' | translate}}</span>
                             </div>
                             <div>
                                 <selectbox-w-search #selectboxDataLayerId [searchId]="'searchSelectboxDataLayerId'"
@@ -34,7 +44,7 @@
                                     (onSelect)="onSelectDataLayer($event)"></selectbox-w-search>
                             </div>
                         </div>
-                        <div class="col-md-6 col-12 pl-3 pr-3">
+                        <div class="col-md-4 col-12 pl-3 pr-3">
                             <div class="title">
                                 <span>{{'extended-management-enterprise-title' | translate}}</span>
                             </div>

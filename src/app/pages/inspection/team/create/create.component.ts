@@ -16,6 +16,9 @@ import { PlanService } from '../../shared/services/plan.service';
 import { Basic } from '@core/lib/basic';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
+import { ObjClassModel } from '@app/shared/models/main.model';
+import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
+import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
 
 @Component({
   selector: 'app-create',
@@ -24,6 +27,8 @@ import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
 })
 export class CreateComponent implements OnInit {
   @ViewChild('attachTextFile') _uploadAttachFile: FileUploadModalComponent;
+  @ViewChild("selectboxYearListId") _selectboxYearList: SelectboxWSearchComponent;
+  @ViewChild("selectboxObjClass") _selectboxObjClass: SelectboxWSearchComponent
   documentFile: FilesUploadModel[] = [];
 
   inspectionFileType: string = "InspectionDoc";
@@ -47,9 +52,19 @@ export class CreateComponent implements OnInit {
   selectedPlanId: string = "";
   selectedPlan: InspectionPlanModel = new InspectionPlanModel;
 
+  //#region edit feature instance
+  selectedField: any = {};
+  selectedYear: any = {};
+  yearValue: string = "";
+  yearsList: any[] = [];
+  objClassList: any[] = [];
+  currentObjClass: ObjClassModel = new ObjClassModel;
+  objClassCode: string = "";
+  //#endregion edit feature instance
+
   constructor(private mainService: MainService, private authService: AuthService, private activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private teamService: TeamService, 
-    private planService: PlanService) { 
+    private planService: PlanService, private layerListService: LayerListService) { 
       this.activatedRoute.params.subscribe(params => {
         this.dataId = params.id;
       })
@@ -58,6 +73,17 @@ export class CreateComponent implements OnInit {
   ngOnInit(): void {
     this.checkPageType();
     this.loadListPlans();
+    this.loadYears();
+    this.loadObjClassData();
+  }
+
+  ngAfterViewInit(): void {
+    let selectedYear = this.yearsList.filter((item) => item.id === this.yearValue)[0];
+    if (selectedYear) {
+      this._selectboxYearList.selectedRow(selectedYear);
+    } else {
+      this._selectboxYearList.selectedRow(this.objClassList[0]);
+    }
   }
 
   checkPageType(){
@@ -259,4 +285,64 @@ export class CreateComponent implements OnInit {
     })
   }
   //#endregion
+
+  //#region edit feature
+  onSelectField($event){
+    this.selectedField = $event.data;
+    // this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.yearValue, this.selectedField);
+  }
+
+  loadYears(){
+    this.yearsList = this.basicService.getYearsList(true);
+  }
+
+  onChangeYear($event){
+    this.selectedYear = $event.data;
+    this.yearValue = this.selectedYear.id;
+    //this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.yearValue, this.selectedField);
+  }
+
+  loadObjClassData(){
+    this.mainService.getObjClassByCodeAndSubCode(this.code, this.subCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.currentObjClass = result.data[0] as ObjClassModel;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    });
+
+    this.layerListService.getList("").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.objClassList = result.data;
+        this.objClassList.unshift({
+          code: "",
+          codeOnDb: "",
+          funcModuleCode: "",
+          hasPerm: 1,
+          hasShape: 0,
+          iconUrl: "",
+          id: "",
+          layerUrl: "",
+          name: "Tất cả lĩnh vực",
+          nameEn: "",
+          subCode: ""
+        });
+        let selectedObjClass = this.objClassList.filter((item) => item.code === this.objClassCode)[0];
+        if (selectedObjClass) {
+          this._selectboxObjClass.selectedRow(selectedObjClass);
+        } else {
+          this._selectboxObjClass.selectedRow(this.objClassList[0]);
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+  //#endregion edit feature
 }
