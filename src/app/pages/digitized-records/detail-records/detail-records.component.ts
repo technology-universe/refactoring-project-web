@@ -100,18 +100,20 @@ export class DetailRecordsComponent implements OnInit {
       }, {
         key: "businessCode",
         value: this.businessCode
-      }] as ChangeURLModel[];
-    if (this.objClassCode !== undefined && this.objClassSubCode !== undefined) {
-      let dataExtends = [
-        {
-          key: "objClassCode",
-          value: this.objClassCode
-        },{
-          key: "objClassSubCode",
-          value: this.objClassSubCode
-        }
-      ] as ChangeURLModel[];
-      data = data.concat(dataExtends);
+      }
+    ] as ChangeURLModel[];
+
+    if (this.objClassCode) {
+      data.push({
+        key: "objClassCode",
+        value: this.objClassCode
+      });
+    }
+    if (this.objClassSubCode) {
+      data.push({
+        key: "objClassSubCode",
+        value: this.objClassSubCode
+      });
     }
     this.BasicService.replaceUrlParams(currentUrl, data);
   }

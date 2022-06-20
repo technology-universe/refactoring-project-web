@@ -59,9 +59,9 @@
                     <th class="text-left middle-vertical" style="width: 150px">
                       {{ renderTableNameByCode("Address") }}
                     </th>
-                    <th class="text-center middle-vertical" style="width: 100px">
+                    <!-- <th class="text-center middle-vertical" style="width: 100px">
                       {{ renderTableNameByCode("PhoneNumber") }}
-                    </th>
+                    </th> -->
                     <th class="text-center middle-vertical" style="width: 200px">
                       {{ renderTableNameByCode("District") }}
                     </th>
@@ -96,12 +96,12 @@
                     <td *ngIf="!data.address" class="text-left pl-3 not-found-content">
                       <i>{{ "global_no-infor" | translate }}</i>
                     </td>
-                    <td *ngIf="data.phoneNumber" class="text-left pl-3">
+                    <!-- <td *ngIf="data.phoneNumber" class="text-left pl-3">
                       {{ data.phoneNumber }}
                     </td>
                     <td *ngIf="!data.phoneNumber" class="text-left pl-3 not-found-content">
                       <i>{{ "global_no-infor" | translate }}</i>
-                    </td>
+                    </td> -->
                     <td *ngIf="data?.district?.name" class="text-left pl-3">
                       {{ data?.district?.name }}
                     </td>

@@ -70,6 +70,16 @@
                                 </table>
                             </div>
                             <auto-form [data]="_returnData" [isCreatePage]="isCreatePage" (onFormChange)="onFormChange($event)"></auto-form>
+                            <div class="row popup-row align-items-center">
+                                <div class="col-5 p-1">
+                                    <label class="popup-content-title font-weight-bold">{{'inspection-team-attach_document_file' | translate}}:</label>
+                                </div>
+                                <div class="col-7 p-1">
+                                    <span class="content ml-4">{{documentFile.length}} {{'global_view_uploaded_file' | translate}}</span>
+                                    <button class="btn btn-icon text-info" (click)="openAttachDocFileModal()" title="{{'digitized-records_upload_file' | translate}}"><i
+                                            class="mdi mdi-upload"></i></button>
+                                </div>
+                            </div>
                         </div>
                     </perfect-scrollbar>
                 </div>
@@ -82,3 +92,7 @@
         </div>
     </div>
 </div>
+
+<file-upload-modal #attachTextFile [fileType]="inspectionFileType" [type]="'office'" [fileData]="documentFile" [multiple]="false"
+    (submit)="submitAttachFileURL($event)">
+</file-upload-modal>
