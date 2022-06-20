@@ -48,8 +48,10 @@ export class TabsRecordComponent implements OnInit {
   listCriterion: listCri[];
   criterionUrl: string;
   selectionCriterionCode: string = 'null';
-  nameCri:string;
+  nameCri: string;
   urlCri: string;
+  countRecord: string = '';
+
   @Input()
   get statistic(): any { return this._statistic; }
   set statistic(data: any) {
@@ -125,25 +127,31 @@ export class TabsRecordComponent implements OnInit {
   getDataRecord(criUrl) {
     this.newData = [];
     this.objectData = [];
-      this.reported.getDataTableListPaging(this.objClassCode, this.objClassSubCode, this.page, this.pageSize, "code", "asc", "", this.url, criUrl).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allDataTable = result.data.content;
-          this.dataTableFilter = result.data.content;
-          this.dataTable = this.allDataTable;
-          this.collectionSize = result.data.totalElements;
-          this.getLayerFields(this.objClassCode, this.subCode);
-          this.show = true;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
+    this.reported.getDataTable(this.objClassCode, this.objClassSubCode, "code", "asc", "", this.url, criUrl).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.countRecord = result.data.length.toString();
+      }
+    });
+    this.reported.getDataTableListPaging(this.objClassCode, this.objClassSubCode, this.page, this.pageSize, "code", "asc", "", this.url, criUrl).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.allDataTable = result.data.content;
+        this.dataTableFilter = result.data.content;
+        this.dataTable = this.allDataTable;
+        this.collectionSize = result.data.totalElements;
+        this.getLayerFields(this.objClassCode, this.subCode);
+        this.show = true;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      if (error.statusText && error.statusText == "Unknown Error") {
+        this.toast.error(this.translate.instant("globle_system_error"))
+      }
+      else this.toast.error(error.statusText);
 
-      })
+    })
 
   }
   getLayerFields(layerCode, layerSubCode) {
@@ -200,7 +208,7 @@ export class TabsRecordComponent implements OnInit {
             name: 'Đánh giá tổng thể',
             nameEn: 'Evaluation Overall',
           });
-  
+
           // evaluationQuick
           this.objectData.push({
             code: 'evaluationQuick',
@@ -249,8 +257,8 @@ export class TabsRecordComponent implements OnInit {
     // this.collectionSize = this.dataTableFilter.length;
     // this.dataTable = this.dataTableFilter.map((user, i) => ({ id: i + 1, ...user }))
     //   .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
-      this.page = $event as number;
-      this.getDataRecord(this.urlCri);
+    this.page = $event as number;
+    this.getDataRecord(this.urlCri);
   }
 
   onModelChangeForm(event) {
@@ -316,7 +324,7 @@ export class TabsRecordComponent implements OnInit {
 
   onSelectTitleStatictis(event) {
     this.selectionCriterionCode = event?.data?.code;
-    
+
     const criterionCode = this.selectionCriterionCode
     this.page = 1;
     this.urlCri = criterionCode != 'null' ? `&${this.criterionUrl}=${criterionCode}` : "";
