@@ -29,6 +29,7 @@ export class CreateComponent implements OnInit {
   @ViewChild('attachTextFile') _uploadAttachFile: FileUploadModalComponent;
   @ViewChild("selectboxYearListId") _selectboxYearList: SelectboxWSearchComponent;
   @ViewChild("selectboxObjClass") _selectboxObjClass: SelectboxWSearchComponent;
+  @ViewChild("selectboxPlanId") _selectboxPlan: SelectboxWSearchComponent;
   documentFile: FilesUploadModel[] = [];
 
   inspectionFileType: string = "InspectionDoc";
@@ -148,7 +149,6 @@ export class CreateComponent implements OnInit {
         } else {
           this._selectboxObjClass.selectedRow(this.objClassList[0]);
         }
-
         this.selectedPlanId = this.showingData.plan ? this.showingData.plan.id : "";
         this.selectedPlan = this.showingData.plan ? this.showingData.plan : new InspectionPlanModel;
         this.setValue(this.selectedPlan);
@@ -190,6 +190,12 @@ export class CreateComponent implements OnInit {
           let period = plan.period ? plan.period : "";
           plan.name = this.translate.instant("inspection-team-name").replace("{Type}", type).replace("{Fields}", fields).replace("{Period}", period);
         }
+        
+        if (!this.isCreatePage && this.selectedPlan.code) {
+          let selectedPlan = this.listPlans.filter((item) => item.code === this.selectedPlan.code)[0];
+          if (selectedPlan) this._selectboxPlan.selectedRow(selectedPlan);
+        }
+
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
