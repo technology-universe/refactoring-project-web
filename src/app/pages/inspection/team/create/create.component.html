@@ -23,6 +23,28 @@
                 <div class="pr-5 pl-5">
                     <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem);" [config]="scrollbarConfig">
                         <div *ngIf="objFields" class="popup-content">
+                            
+                            <div class="row popup-row align-items-center">
+                                <div class="col-5 p-1">
+                                    <label class="popup-content-title font-weight-bold">{{'global_year' | translate}}</label>
+                                </div>
+                                <div class="col-7 p-1 mb-2">
+                                    <selectbox-w-search #selectboxYearListId [searchId]="'searchSelectboxYearId'"
+                                    [title]="'inspection-plan-selectbox_year_title'" [data]="yearsList"
+                                    (onSelect)="onChangeYear($event)"></selectbox-w-search>
+                                </div>
+                            </div>
+                            <div class="row popup-row align-items-center">
+                                <div class="col-5 p-1">
+                                    <label class="popup-content-title font-weight-bold">{{'busi-proc-config-admstr_proced_sector' | translate}}</label>
+                                </div>
+                                <div class="col-7 p-1 mb-2">
+                                    <selectbox-w-search #selectboxObjClass class="selectbox col-lg-7 col-md-7 boxwidth"
+                                        [searchId]="'searchWidgetAttributesId'" [data]="objClassList" [title]="'inspection-plan-selectbox_field_title'"
+                                        (onSelect)="onSelectField($event)">
+                                    </selectbox-w-search>
+                                </div>
+                            </div>
                             <div class="row popup-row align-items-center">
                                 <div class="col-5 p-1">
                                     <span class="popup-content-title font-weight-bold">{{'inspection-plan-title' | translate}}</span><span class="text-danger"> *</span>:

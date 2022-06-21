@@ -2,17 +2,20 @@
     <div *ngIf="isShowSelectbox && listCriterion?.length" class="card-selectbox">
         <div class="row box-selectbox">
             <label for="" class="col-md-3 col-lg-3 label-cri">{{nameCri}} :</label>
-            <div class="col-lg-9 col-md-9 pl-3">
+            <div class="col-lg-7 col-md-7 pl-3">
                 <!-- <select class="form-control custom-select mb-0" (change)="onChangeCriterion($event)" [(ngModel)]="selectionCriterionCode">
                     <option class="title" value=null>{{'statistic-select-criterion' | translate}}</option>
                     <option *ngFor="let item of listCriterion" value="{{item.code}}">{{item.name}}</option>
                 </select> -->
-                <selectbox-w-search
-                    [data]="listCriterion"
-                    [searchId]="'titleStatictisId'"
-                    [title]="getTitleSelectTitleStatictis(selectionCriterionCode) | translate"
-                    (onSelect)="onSelectTitleStatictis($event)">
-                </selectbox-w-search>
+                <selectbox-w-search [data]="[{code: 'null', name: 'Tất cả'}].concat(listCriterion)"
+                        [searchId]="'titleStatictisId'"
+                        [title]="getTitleSelectTitleStatictis(selectionCriterionCode) | translate"
+                        (onSelect)="onSelectTitleStatictis($event)">
+                    </selectbox-w-search>
+            </div>
+            <div class="col-lg-2 col-md-2 pl-3 pt-3">
+                <p class="h4 bg-success text-white text-center">{{'statistic-count-record' | translate}} : {{countRecord}}
+                </p>
             </div>
 
         </div>
@@ -33,7 +36,8 @@
                     <tr *ngFor="let row of dataTable">
                         <td *ngFor="let col of objectData" class="text-center"
                             style="min-width: 150px;min-height: 30px;">
-                            <p *ngIf="!row[col.code]" class="not-found-content mb-1">{{'global_no-infor' | translate}}</p>
+                            <p *ngIf="!row[col.code]" class="not-found-content mb-1">{{'global_no-infor' | translate}}
+                            </p>
                             <p *ngIf="row[col.code] && !row[col.code].type">{{row[col.code]}}</p>
                             <ng-container *ngIf="row[col.code] && row[col.code].type?.toLowerCase() === 'array' && row[col.code].data?.length">
                                 <ng-container *ngFor="let item of row[col.code].data;"> 

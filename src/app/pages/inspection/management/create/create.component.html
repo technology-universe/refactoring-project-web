@@ -6,8 +6,11 @@
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-inspection" | translate}}</a></li>
-                <li class="breadcrumb-item" aria-current="page"><a routerLink="/inspection/management">{{"sidebar-menu-inspection_management" | translate}}</a></li>
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-inspection" |
+                        translate}}</a></li>
+                <li class="breadcrumb-item" aria-current="page"><a
+                        routerLink="/inspection/management">{{"sidebar-menu-inspection_management" | translate}}</a>
+                </li>
                 <li *ngIf="isCreatePage" class="breadcrumb-item active">{{'global_create' | translate}}</li>
                 <li *ngIf="!isCreatePage" class="breadcrumb-item active">{{'global_edit' | translate}}</li>
             </ol>
@@ -26,12 +29,35 @@
                         </p>
                         <div class="col-md-6 col-12 pl-3 pr-3">
                             <div class="title">
-                                <span>{{'extended-management-data_layer-title' | translate}}</span>
+                                <span>{{'global_year' | translate}}</span>
+                            </div>
+                            <div>
+                                <selectbox-w-search #selectboxYearListId [searchId]="'searchSelectboxYearId'"
+                                    [title]="'inspection-plan-selectbox_year_title'" [data]="yearsList"
+                                    (onSelect)="onChangeYear($event)"></selectbox-w-search>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-12 pl-3 pr-3">
+                            <div class="title">
+                                <span>{{'busi-proc-config-admstr_proced_sector' | translate}}</span>
                             </div>
                             <div>
                                 <selectbox-w-search #selectboxDataLayerId [searchId]="'searchSelectboxDataLayerId'"
                                     [data]="listDataLayers" [title]="'extended-management-data_layer-placeholder'"
                                     (onSelect)="onSelectDataLayer($event)"></selectbox-w-search>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 col-12 pl-3 pr-3">
+                            <div class="title">
+                                <span>{{'inspection-plan-title' | translate}}</span>
+                            </div>
+                            <div>
+                                <selectbox-w-search #selectboxPlanId [searchId]="'selectedPlanId'"
+                                    [data]="listPlans" [title]="'inspection-plan-placeholder'"
+                                    (onSelect)="onSelectPlan($event)"></selectbox-w-search>
                             </div>
                         </div>
                         <div class="col-md-6 col-12 pl-3 pr-3">
