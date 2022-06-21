@@ -6,50 +6,52 @@ import { Constant as ContantDepartment } from "@app/core/constant/api-main/Const
 
 @Injectable({
     providedIn: 'root'
-  })
-  export class PlanService {
+})
+export class PlanService {
     systemApiUrl = environment.SYSTEM_API_URL;
     mainApiUrl = environment.MAIN_API_URL;
-      
+
     constructor(private http: HttpClient) { }
 
-    getListInspectionPlans(){
-        const url = this.mainApiUrl.concat(InspectionConstant.LIST_INSPECTION_PLAN);    
-        return this.http.get(url);
-    }
-  
-    getListPagingInspectionPlans(page: number, pageSize: number, sort: string, sortBy:string, searchKey: string, year: string, extendUrl: string){
-        const url = this.mainApiUrl.concat(InspectionConstant.LIST_PAGING_INSPECTION_PLAN)
-                                              .replace("{page}", "" + page)
-                                              .replace("{pageSize}", "" + pageSize)
-                                              .replace("{sort}", sort)
-                                              .replace("{sortBy}", sortBy)
-                                              .replace("{searchKey}", searchKey)
-                                              .replace("{year}", year).concat(extendUrl);    
+    getListInspectionPlans(fieldsCode: string, year: string) {
+        const url = this.mainApiUrl.concat(InspectionConstant.LIST_INSPECTION_PLAN)
+            .replace("{fieldsCode}", fieldsCode)
+            .replace("{year}", year);
         return this.http.get(url);
     }
 
-    createInspectionPlan(data: any){      
+    getListPagingInspectionPlans(page: number, pageSize: number, sort: string, sortBy: string, searchKey: string, year: string, extendUrl: string) {
+        const url = this.mainApiUrl.concat(InspectionConstant.LIST_PAGING_INSPECTION_PLAN)
+            .replace("{page}", "" + page)
+            .replace("{pageSize}", "" + pageSize)
+            .replace("{sort}", sort)
+            .replace("{sortBy}", sortBy)
+            .replace("{searchKey}", searchKey)
+            .replace("{year}", year).concat(extendUrl);
+        return this.http.get(url);
+    }
+
+    createInspectionPlan(data: any) {
         const url = this.mainApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN)
-                                              .replace("/{id}", "");    
+            .replace("/{id}", "");
         return this.http.post(url, data);
     }
 
-    readInspectionPlan(id: string){      
+    readInspectionPlan(id: string) {
         const url = this.mainApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN)
-                                              .replace("{id}", id);    
+            .replace("{id}", id);
         return this.http.get(url);
     }
 
-    updateInspectionPlan(id: string, data: any){      
+    updateInspectionPlan(id: string, data: any) {
         const url = this.mainApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN)
-                                              .replace("{id}", id);    
+            .replace("{id}", id);
         return this.http.put(url, data);
     }
 
-    deleteInspectionPlan(id: string){
+    deleteInspectionPlan(id: string) {
         const url = this.mainApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN)
-                                              .replace("{id}", id);    
+            .replace("{id}", id);
         return this.http.delete(url);
     }
 
@@ -59,28 +61,28 @@ import { Constant as ContantDepartment } from "@app/core/constant/api-main/Const
             formData.append("Files", file);
         }
         formData.append("FileType", fileType);
-        
+
         const url = this.systemApiUrl.concat(ContantDepartment.UPLOAD_DOC_FILE_OLD);
         return this.http.post(url, formData);
     }
 
-    getListInspectionPlanDoc(){
-        const url = this.mainApiUrl.concat(InspectionConstant.LIST_INSPECTION_PLAN_DOC);    
+    getListInspectionPlanDoc() {
+        const url = this.mainApiUrl.concat(InspectionConstant.LIST_INSPECTION_PLAN_DOC);
         return this.http.get(url);
     }
 
-    getDocByInspectionPlanCode(inspectionPlanCode: string){
-        const url = this.mainApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN_DOC).replace("{inspectionPlanCode}", inspectionPlanCode);    
+    getDocByInspectionPlanCode(inspectionPlanCode: string) {
+        const url = this.mainApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN_DOC).replace("{inspectionPlanCode}", inspectionPlanCode);
         return this.http.get(url);
     }
 
-    getDocByInspectionCode(inspectionCode: string){
-        const url = this.mainApiUrl.concat(InspectionConstant.CRUD_INSPECTION_DOC).replace("{inspectionCode}", inspectionCode);    
+    getDocByInspectionCode(inspectionCode: string) {
+        const url = this.mainApiUrl.concat(InspectionConstant.CRUD_INSPECTION_DOC).replace("{inspectionCode}", inspectionCode);
         return this.http.get(url);
     }
-    
+
     getFileInspectionBussiness(ids: string[]) {
         var url = this.mainApiUrl.concat(InspectionConstant.DOWNLOADFILE_INSPECTION)
         return this.http.post(url, ids, { responseType: 'blob' });
-    } 
+    }
 }

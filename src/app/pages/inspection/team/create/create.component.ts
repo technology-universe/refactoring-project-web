@@ -172,7 +172,15 @@ export class CreateComponent implements OnInit {
   }
 
   loadListPlans() {
-    this.planService.getListInspectionPlans().subscribe(rs => {
+    let fieldsCode = '';
+    let year = '';
+    if (this.selectedField.code) {
+      fieldsCode = this.selectedField.code
+    }
+    if (this.selectedYear.id) {
+      year = this.selectedYear.id;
+    }
+    this.planService.getListInspectionPlans(fieldsCode, year).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.listPlans = result.data;
@@ -306,7 +314,7 @@ export class CreateComponent implements OnInit {
   //#region edit feature
   onSelectField($event) {
     this.selectedField = $event.data;
-    // this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.yearValue, this.selectedField);
+    this.loadListPlans();
   }
 
   loadYears() {
@@ -316,7 +324,7 @@ export class CreateComponent implements OnInit {
   onChangeYear($event) {
     this.selectedYear = $event.data;
     this.yearValue = this.selectedYear.id;
-    //this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.yearValue, this.selectedField);
+    this.loadListPlans();
   }
 
   loadObjClassData() {
