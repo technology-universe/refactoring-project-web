@@ -32,15 +32,15 @@
                 <div class="mt-2" *ngIf="dataTable.length == 0">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
-                <tbody *ngIf="dataTable.length > 0">
+                <tbody *ngIf="dataTable.length > 0 && objectData.length > 0">
                     <tr *ngFor="let row of dataTable">
                         <td *ngFor="let col of objectData" class="text-center"
                             style="min-width: 150px;min-height: 30px;">
                             <p *ngIf="!row[col.code]" class="not-found-content mb-1">{{'global_no-infor' | translate}}
                             </p>
                             <p *ngIf="row[col.code] && !row[col.code].type">{{row[col.code]}}</p>
-                            <ng-container *ngIf="row[col.code] && row[col.code].type === 'array'">
-                                <ng-container *ngFor="let item of row[col.code].data;">
+                            <ng-container *ngIf="row[col.code] && row[col.code].type?.toLowerCase() === 'array' && row[col.code].data?.length">
+                                <ng-container *ngFor="let item of row[col.code].data;"> 
                                     <p>- {{item.name}}</p>
                                 </ng-container>
                             </ng-container>

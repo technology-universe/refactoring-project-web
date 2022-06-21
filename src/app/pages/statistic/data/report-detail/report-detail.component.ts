@@ -1,4 +1,5 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { NgbNav } from '@ng-bootstrap/ng-bootstrap';
 import { dataCreateApi } from '../../shared/sharemodles/models';
 
 @Component({
@@ -7,29 +8,18 @@ import { dataCreateApi } from '../../shared/sharemodles/models';
   styleUrls: ['./report-detail.component.scss']
 })
 export class ReportDetailComponent implements OnInit {
-  activeTab: string;
-  itemClicked: any;
-  titleStatictis = [];
-  typeLocation: string;
-  statistic: any;
-  location: any;
-  cri: any;
-  times: any;
-  objectClass: string;
-  title: string = '';
-  outData: any = null;
-  currentSelect: number = 0;
-  statisticAPI: dataCreateApi = null;
-  _statisticAPI: dataCreateApi = null;
-  _statisticData: any = null;
 
+  //#region Input, Output
+  
+  @ViewChild('tabset')
+  private ngbNav: NgbNav;
 
   @Input()
   get data(): any { return this._data; }
   set data(data: any) {
-    
+
     if (data != null) {
-      this.statisticAPI =  data.dataAPI
+      this.statisticAPI = data.dataAPI
       this._statisticAPI = data.dataAPI;
       this._statisticData = data.dataStatistic;
       this.titleStatictis = [];
@@ -40,15 +30,13 @@ export class ReportDetailComponent implements OnInit {
       this.times = data.dataStatistic.structure.times;
       this.objectClass = data.dataStatistic.structure.objClass.name;
 
-
-
       this.checkDisOrWard(this.location);
       this.generateTitle();
       if (this.cri != null && this.location != null && this.times != null || this.cri == null && this.location != null && this.times != null) {
         this.titleStatictis = this.times;
         this.genderStatisticTitle();
 
-        this.selectItem(this.titleStatictis[this.currentSelect], this.currentSelect)
+        this.handleSelectItem(this.titleStatictis[this.currentSelect], this.currentSelect)
       }
       else {
         this.outData = {
@@ -68,24 +56,56 @@ export class ReportDetailComponent implements OnInit {
       this.outData = null;
     }
   }
+
+  //#endregion
+
+  //#region Const
+
+  readonly COUNT_DATA_ID = 'countData';
+  readonly CHART_ID = 'chart';
+  readonly DATA_TABLE_ID = 'dataTable';
+
+  //#endregion
+
+  //#region Variable
+
   private _data: any = null;
 
+  activeTab: string;
+  itemClicked: any;
+  titleStatictis = [];
+  typeLocation: string;
+  statistic: any;
+  location: any;
+  cri: any;
+  times: any;
+  objectClass: string;
+  title: string = '';
+  outData: any = null;
+  currentSelect: number = 0;
+  statisticAPI: dataCreateApi = null;
+  _statisticAPI: dataCreateApi = null;
+  _statisticData: any = null;
+  recordItemSelected: any;
+
+  //#endregion
+
+  //#region Constructor
 
   constructor() { }
 
+  //#endregion
+
+  //#region Lifecycle Hook
+
   ngOnInit(): void {
   }
-  genderStatisticTitle() {
-    for (let i = 0; i < this.titleStatictis.length; i++) {
-      let arr = this.titleStatictis[i].name.split('/');
-      this.titleStatictis[i].name = arr[0];
-    }
-  }
-  changeTab($event) {
-    this.activeTab = $event.nextId;
 
-  }
-  selectItem(time, idx) {
+  //#endregion
+
+  //#region Event
+
+  handleSelectItem(time, idx) {
     this.itemClicked = -1;
     this.currentSelect = idx;
     this.checkCurrentSelect();
@@ -99,6 +119,34 @@ export class ReportDetailComponent implements OnInit {
     if (this.itemClicked === idx) { this.itemClicked = -1; }
     else { this.itemClicked = idx; }
   }
+
+  handleTabChange(event) {
+    this.activeTab = event.nextId;
+    if (this.activeTab !== this.DATA_TABLE_ID) {
+      this.recordItemSelected = undefined;
+    }
+  }
+
+  handleViewDetailStatistic(event) {
+    this.ngbNav.select(this.DATA_TABLE_ID);
+    this.recordItemSelected = event;
+  }
+
+  //#endregion
+
+  //#region Data
+
+  //#endregion
+
+  //#region Method
+
+  genderStatisticTitle() {
+    for (let i = 0; i < this.titleStatictis.length; i++) {
+      let arr = this.titleStatictis[i].name.split('/');
+      this.titleStatictis[i].name = arr[0];
+    }
+  }
+
   checkCurrentSelect() {
     if (this.titleStatictis.length > 1) {
       if (this._statisticAPI.timeType == "Quarter") {
@@ -139,6 +187,7 @@ export class ReportDetailComponent implements OnInit {
       }
     }
   }
+
   generateTitle() {
     this.title = "Thống kê số lượng";
     if (this.cri != null) {
@@ -148,10 +197,12 @@ export class ReportDetailComponent implements OnInit {
     }
     else { this.checkTitleClass(); }
   }
+
   checkTitleClass() {
     this.title = this.title + ' của ' + this.objectClass;
     this.checkTitleArea();
   }
+
   checkTitleArea() {
 
     if (this.typeLocation == 'district') {
@@ -159,8 +210,8 @@ export class ReportDetailComponent implements OnInit {
       this.checkTitleTime();
     }
     if (this.typeLocation == 'ward') {
-      let Ward = this.location[0].wards;
-      if (this.location.length == 1) {
+      if (this.location?.length == 1) {
+        let Ward = this.location[0].wards;
         if (Ward.length == 1) {
           this.title = this.title + ' thuộc ' + Ward[0].name + ' ' + this.location[0].name;
           this.checkTitleTime();
@@ -175,6 +226,7 @@ export class ReportDetailComponent implements OnInit {
       this.checkTitleTime();
     }
   }
+
   checkTitleTime() {
     if (this.times != null) {
       let time = this.times[0].name;
@@ -201,6 +253,7 @@ export class ReportDetailComponent implements OnInit {
     }
 
   }
+
   checkDisOrWard(data) {
     if (data == null) return
     if (data.length > 1) {
@@ -210,4 +263,6 @@ export class ReportDetailComponent implements OnInit {
       this.typeLocation = 'ward';
     }
   }
+
+  //#endregion
 }
