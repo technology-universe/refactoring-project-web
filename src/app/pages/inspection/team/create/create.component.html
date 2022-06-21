@@ -30,6 +30,7 @@
                                 </div>
                                 <div class="col-7 p-1 mb-2">
                                     <selectbox-w-search #selectboxYearListId [searchId]="'searchSelectboxYearId'"
+                                    [disabled]="isDisabledSelectBox"
                                     [title]="'inspection-plan-selectbox_year_title'" [data]="yearsList"
                                     (onSelect)="onChangeYear($event)"></selectbox-w-search>
                                 </div>
@@ -40,7 +41,7 @@
                                 </div>
                                 <div class="col-7 p-1 mb-2">
                                     <selectbox-w-search #selectboxObjClass class="selectbox col-lg-7 col-md-7 boxwidth"
-                                        [searchId]="'searchWidgetAttributesId'" [data]="objClassList" [title]="'inspection-plan-selectbox_field_title'"
+                                        [searchId]="'searchWidgetAttributesId'" [disabled]="isDisabledSelectBox" [data]="objClassList" [title]="'inspection-plan-selectbox_field_title'"
                                         (onSelect)="onSelectField($event)">
                                     </selectbox-w-search>
                                 </div>
