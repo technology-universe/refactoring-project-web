@@ -16,7 +16,18 @@
                         [data]="titleStatictis"
                         [searchId]="'titleStatictisId'"
                         [title]="item?.name"
-                        (onSelect)="onSelecttitleStatictis($event)">
+                        (onSelect)="onSelectTitleStatictis($event)">
+                    </selectbox-w-search>
+                </div>
+            </div>
+            <div class="row box-selectbox" *ngIf="checkCertExpDateForQLCN()">
+                <label for="" class="col-md-3 col-lg-3 label-cri">Thời hạn :</label>
+                <div class="col-9 pt-0 pb-0 pl-2">
+                    <selectbox-w-search
+                        [data]="listCertExpDate"
+                        [searchId]="'listCertExpDateId'"
+                        [title]="typeOfCertExpDate?.name"
+                        (onSelect)="onSelectTypeOfCertExpDate($event)">
                     </selectbox-w-search>
                 </div>
             </div>
@@ -35,15 +46,15 @@
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
                 <tbody *ngIf="dataTable.length > 0">
-                    <tr *ngFor="let row of dataTable">
-                        <td *ngFor="let col of objectData" class="text-center"
-                            style="min-width: 150px;min-height: 30px;">
-                            <p *ngIf="!row[col.code]" class="not-found-content mb-1">{{'global_no-infor' | translate}}</p>
-                            <p *ngIf="row[col.code]">{{row[col.code]}}</p>
-
-                        </td>
-
-                    </tr>
+                    <ng-container *ngFor="let row of dataTable">
+                        <tr [ngClass]="fillColorToCertExpDate(row)">
+                            <td *ngFor="let col of objectData" class="text-center"
+                                style="min-width: 150px;min-height: 30px;">
+                                <p *ngIf="!row[col.code]" class="not-found-content mb-1">{{'global_no-infor' | translate}}</p>
+                                <p *ngIf="row[col.code]">{{row[col.code]}}</p>
+                            </td>
+                        </tr>
+                    </ng-container>
                 </tbody>
             </table>
         </div>

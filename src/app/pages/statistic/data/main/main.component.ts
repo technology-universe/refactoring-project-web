@@ -371,7 +371,6 @@ export class MainComponent implements OnInit {
     this.data=null;
     this.dataStatistic = null;
     this.showOrHiden = false;
-    this.dataStatistic=null;
     if(this.selectionDataSub== ''){ 
       this.selectionDataSub = null;
       this.getListCriterion(this.selectionDataId,"");
@@ -515,7 +514,6 @@ export class MainComponent implements OnInit {
     this.selectionCriterionId = null;
     this._selectbox.refresh();
     this.selectionDataId = null;
-    this.dataStatistic = null;
     this.dataStatistic = null;
   }
 

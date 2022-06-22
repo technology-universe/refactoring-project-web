@@ -26,9 +26,13 @@ div.location {
     display: flex;
     align-items: center;
 }
+.row.box-selectbox.ng-star-inserted {
+    margin-top: 5px;
+}
 .card-selectbox{
     width: 80%;
     margin: auto;
+    margin-bottom: 5px;
 }
 .tabs-record__small-text {
     font-size: .7rem; 
@@ -73,6 +77,56 @@ table {
         font-size: 0.9rem !important;
         margin: 0;
     }
+}
+
+.exp-row {
+    transition: .4s;
+}
+
+.exp-row.red-row {
+    background-color: #e57373;
+}
+
+.exp-row.orange-row {
+    background-color: #ff8a65;
+}
+
+.exp-row.yellow-row {
+    background-color: #fff176;
+}
+
+.exp-row td p.not-found-content {
+    color: #333333b8;
+    font-size: .8rem;
+    font-style: oblique;
+}
+
+:host ::ng-deep selectbox-w-search[ng-reflect-search-id='listCertExpDateId'] .custom-dropdown-menu .dropdown-items:hover {
+    background-color: unset !important;
+}
+
+:host ::ng-deep selectbox-w-search[ng-reflect-search-id='listCertExpDateId'] .col-12.text-overflow {
+    transition: .4s;
+    border-radius: .5rem;
+    padding-left: .5rem;
+    padding-right: .5rem;
+}
+
+:host ::ng-deep selectbox-w-search[ng-reflect-search-id='listCertExpDateId'] .col-12.text-overflow:hover {
+    color: white;
+    text-shadow: 1px 0 2px #333, -1px 0 2px #333, 0 1px 2px #333, 0 -1px 2px #333, 0px 0px #333, 0px 0px 0 #333, 0px 0px 0 #333, 0px 0px 0 #333;
+}
+
+:host ::ng-deep selectbox-w-search[ng-reflect-search-id='listCertExpDateId'] .col-12.text-overflow[title='30 ngày'] {
+    background-color: #e57373;
+}
+
+:host ::ng-deep selectbox-w-search[ng-reflect-search-id='listCertExpDateId'] .col-12.text-overflow[title='60 ngày'] {
+    background-color: #ff8a65;
+}
+
+:host ::ng-deep selectbox-w-search[ng-reflect-search-id='listCertExpDateId'] .col-12.text-overflow[title='90 ngày'] {
+    background-color: #fff176;
 }
 
 div.tab-content {
