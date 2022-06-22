@@ -397,6 +397,9 @@ export class ReportService {
         if (data.criteriaCode == 'CertType') {
             url = url + `&certTypeCode=${code}`;
         }
+        if (data.typeOfCertExpDate) {
+            url = url + `&typeOfCertExpDate=${data.typeOfCertExpDate}`;
+        }
         url = this.checkTime(data, url)
         return url
     }
