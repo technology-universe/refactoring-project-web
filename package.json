@@ -10,8 +10,8 @@
     "build": "node --max_old_space_size=8192 ./node_modules/@angular/cli/bin/ng build --prod  --optimization --aot=true --build-optimizer --output-hashing=all",
     "build:dev": "node --max_old_space_size=8192 ./node_modules/@angular/cli/bin/ng build --configuration=development",
     "build:prod": "node --max_old_space_size=8192 ./node_modules/@angular/cli/bin/ng build --prod  --optimization --aot=true --build-optimizer --output-hashing=all",
-    "build:devzip": "node --max_old_space_size=8192 ./node_modules/@angular/cli/bin/ng build --configuration=development --output-path=vnptit.kv2.doit.web_proxy; zip -r vnptit.kv2.doit.web_proxy.zip vnptit.kv2.doit.web_proxy;",
-    "build:prodzip": "node --max_old_space_size=8192 ./node_modules/@angular/cli/bin/ng build --prod  --optimization --aot=true --build-optimizer --output-hashing=all --output-path=vnptit.kv2.doit.web; zip -r vnptit.kv2.doit.web.zip vnptit.kv2.doit.web;",
+    "build:dev1": "node --max_old_space_size=8192 ./node_modules/@angular/cli/bin/ng build --configuration=development --output-path=vnptit.kv2.doit.web_proxy",
+    "build:prod1": "node --max_old_space_size=8192 ./node_modules/@angular/cli/bin/ng build --prod  --optimization --aot=true --build-optimizer --output-hashing=all --output-path=vnptit.kv2.doit.web",
     "test": "ng test",
     "lint": "ng lint",
     "e2e": "ng e2e"
