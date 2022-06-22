@@ -19,5 +19,9 @@ export const environment = {
   PROJCS: {
     NAME: "BINHDUONG_VN2000",
     CENTRAL_MERIDIAN: 105.75
+  },
+  DOWNLOAD_APP: {
+    ANDROID_URL: 'https://demo-digitalization.vnptit.vn/appdownload/doit/DOIT_BDG.apk',
+    IOS_URL: 'itms-services://' + '?action=download-manifest&url=https://demo-digitalization.vnptit.vn/appdownload/doit/DOIT_BDG.plist'
   }
 };
