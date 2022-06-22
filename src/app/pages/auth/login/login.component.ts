@@ -52,8 +52,10 @@ export class LoginComponent implements OnInit {
   renderBtnAppDownload() {
     let fileEnv = "dev";
     if (this.authService.isProd()) fileEnv = "prod";
-    let androidAppUrl = location.origin + "/assets/appstore/DOIT_BDG." + fileEnv + ".apk";
-    let iosAppUrl = "itms-services://" + "?action=download-manifest&amp;url=" + location.origin + "/assets/appstore/DOIT_BDG." + fileEnv + ".plist";
+    // let androidAppUrl = location.origin + "/assets/appstore/DOIT_BDG." + fileEnv + ".apk";
+    // let iosAppUrl = "itms-services://" + "?action=download-manifest&amp;url=" + location.origin + "/assets/appstore/DOIT_BDG." + fileEnv + ".plist";
+    let androidAppUrl = `https://demo-digitalization.vnptit.vn/appdownload/doit/DOIT_BDG.apk`;
+    let iosAppUrl = `itms-services://?action=download-manifest&url=https://demo-digitalization.vnptit.vn/appdownload/doit/DOIT_BDG.plist`;
     let appDownloadHTML = `
       <a class="download" data-role="button" data-icon="arrow-d" data-mini="true" href="${androidAppUrl}">
         <img style="width:25%;height:auto" src="assets/images/icons/app-android.png">
