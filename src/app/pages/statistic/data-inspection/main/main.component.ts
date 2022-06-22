@@ -2,9 +2,7 @@ import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/cor
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { dataCreateApi, layer } from '../../shared/sharemodles/models';
 import * as _moment from 'moment';
-import { ReportService } from '../../shared/services/report.service';
 import { TranslateService } from '@ngx-translate/core';
 import { BasicService } from '@core/services/basic/basic.service';
 import { ApiReturnModel, DateTimeModel } from '@shared/models/global.model';
@@ -16,6 +14,8 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
 import { NgbDateParserFormatter, NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
 import { Injectable } from '@angular/core';
+import { ReportService } from '../../shared/services/report.service';
+import { dataCreateApi, layer } from '../../shared/sharemodles/models';
 
 const moment = _moment;
 function padNumber(value: number | null) {
@@ -75,10 +75,23 @@ export class MainComponent implements OnInit {
   @ViewChild(ReportSaveModalComponent) saveReportModal;
   monthsOfYear = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   quartersOfYear: DateTimeModel[] = [];
-  listCriterion: [];
+  inspectionTypeList: [
+    {
+      code: null,
+      name: "Tất cả"
+    },
+    {
+      code: 0,
+      name: "Chưa thanh tra"
+    },
+    {
+      code: 1,
+      name: "Đã thanh tra"
+    }
+  ];
   selectionDataId: string = null;
   selectionDataSub: string = null;
-  selectionCriterionId: string = null;
+  selectitonInspectionCode: string = null;
   statisticByTimeId: string = null;
   selectionFromDate: string = null;
   selectionToDate: string = null;
@@ -276,7 +289,7 @@ export class MainComponent implements OnInit {
       toDate: this.selectionToDate,
       districtCode: this.selectionDistrict,
       wardCode: this.selectionWards,
-      criteriaCode: this.selectionCriterionId
+      criteriaCode: this.selectitonInspectionCode
     }
 
     this.callApi(data);
@@ -325,12 +338,12 @@ export class MainComponent implements OnInit {
 
   }
   checkCriterion() {
-    if (this.selectionCriterionId == null) {
+    if (this.selectitonInspectionCode == null) {
       this.critrrionSatistic = null;
     }
     else {
       this.critrrionSatistic = {
-        fieldCode: this.selectionCriterionId,
+        fieldCode: this.selectitonInspectionCode,
         fieldValue: null
       }
     }
@@ -364,7 +377,7 @@ export class MainComponent implements OnInit {
     this.selectionToDate = null;
     this.selectionYear = null;
     this.selectionMonth = null;
-    this.selectionCriterionId = null;
+    this.selectitonInspectionCode = null;
     this.validFrom.format = false;
     this.validTo.format = false;
     this.validAll = false;
@@ -374,31 +387,31 @@ export class MainComponent implements OnInit {
     this.dataStatistic = null;
     if (this.selectionDataSub == '') {
       this.selectionDataSub = null;
-      this.getListCriterion(this.selectionDataId, "");
+      // this.getListCriterion(this.selectionDataId, "");
       return
     }
     if (this.selectionDataSub != '') {
-      this.getListCriterion(this.selectionDataId, this.selectionDataSub);
-
+      // this.getListCriterion(this.selectionDataId, this.selectionDataSub);
     }
   }
 
-  getListCriterion(code, subCode) {
-    let urlExtend = `&level=1`;
-    this.statistictService.getListCriterion(code, subCode, urlExtend).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.listCriterion = result.data;
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
-  }
-  onChangeCriterion($event) {
-    this.selectionCriterionId = $event.target.value;
-    if (this.selectionCriterionId == 'null') { this.selectionCriterionId = null }
+  // getListCriterion(code, subCode) {
+  //   let urlExtend = `&level=1`;
+  //   this.statistictService.getListCriterion(code, subCode, urlExtend).subscribe(rs => {
+  //     let result = rs as ApiReturnModel;
+  //     if (result.code == 0) {
+  //       this.listCriterion = result.data;
+  //     } else {
+  //       if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  //     }
+  //   }, error => {
+  //     this.toast.error(error.message);
+  //   })
+  // }
+
+  onChangeInspectionType($event) {
+    this.selectitonInspectionCode = $event.target.value;
+    if (this.selectitonInspectionCode == 'null') { this.selectitonInspectionCode = null }
   }
 
   onChangeMonth($event) {
@@ -465,7 +478,7 @@ export class MainComponent implements OnInit {
     return true
   }
   isDisabledStatisticBtn() {
-    // if (this.selectionDataId != '' && this.selectionCriterionId != null) {
+    // if (this.selectionDataId != '' && this.selectitonInspectionCode != null) {
     //   return false
     // }
     // else if (this.selectionDataId != '' && this.selectionDistrict != null) {
@@ -512,7 +525,7 @@ export class MainComponent implements OnInit {
     this.selectionToDate = null;
     this.selectionYear = null;
     this.selectionMonth = null;
-    this.selectionCriterionId = null;
+    this.selectitonInspectionCode = null;
     this._selectbox.refresh();
     this.selectionDataId = null;
     this.dataStatistic = null;

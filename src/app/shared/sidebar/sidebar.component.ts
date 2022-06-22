@@ -394,7 +394,7 @@ export class SidebarComponent implements OnInit {
             },
             {
               name: "Thanh tra - Kiểm tra",
-              routerLink: `/${SystemRoutingEnum.INSPECTION}/data`,
+              routerLink: `/${SystemRoutingEnum.STATISTIC}/data-inspection`,
               isCheckPerm: {
                 objClass: this.getObjClass("Inspection"),
               },
