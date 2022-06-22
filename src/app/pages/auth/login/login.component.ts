@@ -20,9 +20,6 @@ import { SystemRoutingEnum } from '@shared/enums/routing.enum';
 })
 export class LoginComponent implements OnInit {
 
-  androidAppUrl: string = location.origin + "/assets/appstore/DOIT_BDG.apk";
-  iosAppUrl: string = "itms-services://" + "?action=download-manifest&amp;url=" + location.origin + "/assets/appstore/DOIT_BDG.plist";
-
   //form login
   loginForm: LoginModel;
   loginFormGroup: FormGroup;
@@ -53,11 +50,15 @@ export class LoginComponent implements OnInit {
   }
 
   renderBtnAppDownload() {
+    let fileEnv = "dev";
+    if (this.authService.isProd()) fileEnv = "prod";
+    let androidAppUrl = location.origin + "/assets/appstore/DOIT_BDG." + fileEnv + ".apk";
+    let iosAppUrl = "itms-services://" + "?action=download-manifest&amp;url=" + location.origin + "/assets/appstore/DOIT_BDG." + fileEnv + ".plist";
     let appDownloadHTML = `
-      <a class="download" data-role="button" data-icon="arrow-d" data-mini="true" href="${this.androidAppUrl}">
+      <a class="download" data-role="button" data-icon="arrow-d" data-mini="true" href="${androidAppUrl}">
         <img style="width:25%;height:auto" src="assets/images/icons/app-android.png">
       </a>
-      <a class="download" data-role="button" data-icon="arrow-d" data-mini="true" href="${this.iosAppUrl}">
+      <a class="download" data-role="button" data-icon="arrow-d" data-mini="true" href="${iosAppUrl}">
         <img style="width:25%;height:auto" src="assets/images/icons/app-ios.png">
       </a>`;
     document.getElementById("AppMoblieDownload").innerHTML = appDownloadHTML;

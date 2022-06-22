@@ -26,6 +26,10 @@ export class AuthService {
   constructor( private http: HttpClient, public routerService: Router, public toast: ToastrService, public translate: TranslateService ) { 
   }
 
+  isProd() {
+    return environment.production;
+  }
+
   isLoginUser(): boolean{
     let token = CacheAll.getCookie(CacheConst.USER_TOKEN);
     if (token) return true;
