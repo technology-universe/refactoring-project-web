@@ -22,6 +22,6 @@ export const environment = {
   },
   DOWNLOAD_APP: {
     ANDROID_URL: 'https://demo-digitalization.vnptit.vn/appdownload/doit/DOIT_BDG.apk',
-    IOS_URL: 'itms-services://' + '?action=download-manifest&url=https://demo-digitalization.vnptit.vn/appdownload/doit/DOIT_BDG.plist'
+    IOS_URL: 'https://demo-digitalization.vnptit.vn/appdownload/doit/DOIT_BDG.plist'
   }
 };

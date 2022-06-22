@@ -50,11 +50,12 @@ export class LoginComponent implements OnInit {
 
   renderBtnAppDownload() {
     let { androidURL, iosURL } = this.authService.getAppDownloadURL();
+    let prefixURL = 'itms-services://' + '?action=download-manifest&url=';
     let appDownloadHTML = `
       <a class="download" data-role="button" data-icon="arrow-d" data-mini="true" href="${androidURL}">
         <img class="download-image" src="assets/images/icons/app-android.png">
       </a>
-      <a class="download" data-role="button" data-icon="arrow-d" data-mini="true" href="${iosURL}">
+      <a class="download" data-role="button" data-icon="arrow-d" data-mini="true" href="${prefixURL + iosURL}">
         <img class="download-image" src="assets/images/icons/app-ios.png">
       </a>`;
     document.getElementById("AppMoblieDownload").innerHTML = appDownloadHTML;
