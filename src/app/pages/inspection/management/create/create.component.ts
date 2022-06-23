@@ -95,6 +95,10 @@ export class CreateComponent implements OnInit {
     }
   }
 
+  isEmptyObject(obj) {
+    return Object.keys(obj).length === 0;
+  }
+
   //#region main func
   getListDataLayers() {
     this.layerListService.getListByFuncCode("FMITDA", "asc", "name", "").subscribe(rs => {
@@ -175,6 +179,8 @@ export class CreateComponent implements OnInit {
       this.selectedPlan = new InspectionPlanModel;
     }
     this.listEnterprises = this.selectedPlan.targets;
+    console.log("listEnterprises", this.listEnterprises);
+    this._selectboxScopeList.refresh();
   }
 
   loadListPlans() {
@@ -233,15 +239,18 @@ export class CreateComponent implements OnInit {
   toggleShowHide() {
     this.isHiddenMap = !this.isHiddenMap;
   }
+
   refreshEnterpriseDisplay() {
     this._selectboxEnterprise.refresh();
     this.isSelectedEnterprise = false;
     this.isHiddenMap = true;
     //this.getListEnterprises(this.selectionDataLayer.code, this.selectionDataLayer.subCode);
   }
+
   onSelectDataLayer($event) {
     this.selectionDataLayer = $event.data;
     // this.refreshEnterpriseDisplay();
+    this._selectboxPlanList.refresh();
     this.loadListPlans();
     this.listEnterprises = [];
   }
