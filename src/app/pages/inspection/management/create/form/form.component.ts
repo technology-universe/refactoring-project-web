@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild , } from '@angular/core';
 import { MapService } from '@core/map/services/map.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
@@ -51,9 +51,11 @@ export class FormComponent implements OnInit {
   title: string = "";
   subTitle: string = "";
   fileInfoUploaded: FilesUploadModel[] = [];
+  inspectionScope: any;
+  selectedScope: any;
 
   constructor(public translate: TranslateService, private router: Router, private mapService: MapService, private toast: ToastrService,
-    private layerListService: LayerListService, private authService: AuthService, private basicService : BasicService,
+    private layerListService: LayerListService, private authService: AuthService, private basicService: BasicService,
     private planService: PlanService) {
     this._iscreateByCode = this.router.url.includes("/createByCode")
   }
@@ -61,13 +63,14 @@ export class FormComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  subscribedFromSelectionEnterprise(data: FormSubscribedModel) {
+  subscribedFromSelectionEnterprise(data: any) {
     this.selectionExtendedLayer = data.extendedLayer;
     this.selectionDataLayer = data.dataLayer;
     this.baseEntData = data.enterprise;
     this.publishData = data;
     this._isCreateExtened = data.isCreatePage;
     this._data = data.extendData;
+    this.selectedScope = data.selectedScope;
     this.getLayerFields(this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode);
   }
 
@@ -116,7 +119,7 @@ export class FormComponent implements OnInit {
     })
   }
   //#endregion
-  
+
   //#region upload file
   openUploadFileModal() {
     this._uploadFileModal.open(this.modalTitle, this.title, this.subTitle);
@@ -137,6 +140,10 @@ export class FormComponent implements OnInit {
 
   filterNotInputFields() {
     this._returnData = AutoFormProcess.FormatToShowing(this._data, this._isCreateExtened, this.allFields, this._notShowingEditorFields);
+    if (this._returnData['InspectionScope']) {
+      this.inspectionScope = this._returnData['InspectionScope'];
+      delete this._returnData['InspectionScope'];
+    }
   }
 
   onFormChange($event) {
@@ -162,6 +169,8 @@ export class FormComponent implements OnInit {
   //#endregion
 
   submit() {
+    this._returnData["InspectionScope"] = this.inspectionScope;
+    this._returnData["InspectionScope"].value = this.selectedScope.code;
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     if (requirementData.isValid) {
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
@@ -186,6 +195,9 @@ export class FormComponent implements OnInit {
     } else {
       let fields = requirementData.invalidFields.join(", ");
       this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
+    }
+    if (this._returnData['InspectionScope']) {
+      delete this._returnData['InspectionScope'];
     }
   }
 
