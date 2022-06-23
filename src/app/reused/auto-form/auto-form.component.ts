@@ -66,7 +66,7 @@ export class AutoFormComponent implements OnInit {
       else {
         let bool = false;
         for (let val of checkValueArr) {
-          if (this.data[parent].value === val) {
+          if (this.data[parent] && this.data[parent].value === val) {
             bool = true;
             break;
           }

@@ -62,10 +62,23 @@
                         </div>
                         <div class="col-md-6 col-12 pl-3 pr-3">
                             <div class="title">
+                                <span>{{'inspection-plan-scope' | translate}}</span>
+                            </div>
+                            <div>
+                                <selectbox-w-search-business #selectboxScopeId
+                                    [searchId]="'searchScopeId'" [data]="scopeList"
+                                    [title]="'global_selectbox-title'"
+                                    (onSelect)="onSelectScope($event)"></selectbox-w-search-business>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 col-12 pl-3 pr-3">
+                            <div class="title">
                                 <span>{{'extended-management-enterprise-title' | translate}}</span>
                             </div>
                             <div>
-                                <selectbox-w-search-business #selectboxEnterpriseId [disabled]="!selectionDataLayer.id"
+                                <selectbox-w-search-business #selectboxEnterpriseId
                                     [searchId]="'searchSelectboxEnterpriseId'" [data]="listEnterprises"
                                     [title]="'extended-management-enterprise-placeholder'"
                                     (onSelect)="onSelectEnterprise($event)"></selectbox-w-search-business>
