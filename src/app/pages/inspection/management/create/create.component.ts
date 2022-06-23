@@ -26,6 +26,7 @@ export class CreateComponent implements OnInit {
   @ViewChild("selectboxEnterpriseId") _selectboxEnterprise: SelectboxWSearchBusinessComponent;
   @ViewChild("selectboxYearListId") _selectboxYearList: SelectboxWSearchComponent;
   @ViewChild("selectboxPlanId") _selectboxPlanList: SelectboxWSearchComponent;
+  @ViewChild("selectboxScopeId") _selectboxScopeList: SelectboxWSearchComponent; 
   @ViewChild(FormComponent) _formComponent: FormComponent;
 
   isHiddenMap: boolean = true;
@@ -50,6 +51,8 @@ export class CreateComponent implements OnInit {
   listPlans: InspectionPlanModel[] = [];
   selectedPlanId: string = "";
   selectedPlan: InspectionPlanModel = new InspectionPlanModel;
+  scopeList: any[] = [];
+  selectedScope: any = {};
 
   constructor(public authService: AuthService, readonly mapService: MapService, public layerListService: LayerListService, private toast: ToastrService, private basicService: BasicService,
     private extMgntService: ExtendedManagementService, private router: Router, private activatedRoute: ActivatedRoute, public translate: TranslateService,
@@ -80,6 +83,7 @@ export class CreateComponent implements OnInit {
     }
     this.loadYears();
     this.loadListPlans();
+    this.loadScopeList();
   }
 
   ngAfterViewInit(): void {
@@ -174,8 +178,8 @@ export class CreateComponent implements OnInit {
   }
 
   loadListPlans() {
-    this._selectboxPlanList.refresh();
-    this._selectboxEnterprise.refresh();
+    // this._selectboxPlanList.refresh();
+    // this._selectboxEnterprise.refresh();
     let fieldsCode = '';
     let year = '';
     if (this.selectionDataLayer.code) {
@@ -194,6 +198,19 @@ export class CreateComponent implements OnInit {
           let period = plan.period ? plan.period : "";
           plan.name = this.translate.instant("inspection-team-name").replace("{Type}", type).replace("{Fields}", fields).replace("{Period}", period);
         }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  loadScopeList() {
+    this.planService.getScope().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.scopeList = result.data;
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -237,9 +254,22 @@ export class CreateComponent implements OnInit {
       dataLayer: this.selectionDataLayer,
       extendedLayer: this.selectionExtendedLayer,
       enterprise: this.selectionEnterprise,
-      extendData: null
+      extendData: null,
+      selectedScope: this.selectedScope
     } as FormSubscribedModel;
     this.backToForm(data)
+  }
+
+  onSelectScope($event) {
+    this._selectboxEnterprise.refresh();
+    if ($event.data.code === 'INPLAN') {
+      // enterprises load by inspection plan
+      this.listEnterprises = this.selectedPlan.targets;
+    } else if ($event.data.code === "OUTPLAN") {
+      // enterprises load by layer
+      this.getListEnterprises(this.selectionDataLayer.code, this.selectionDataLayer.subCode);
+    }
+    this.selectedScope = $event.data;
   }
 
   back() {
