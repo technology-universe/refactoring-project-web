@@ -270,6 +270,8 @@ export class CreateComponent implements OnInit {
   }
 
   onSelectScope($event) {
+    this.isSelectedEnterprise = false;
+    this.listEnterprises = [];
     this._selectboxEnterprise.refresh();
     if ($event.data.code === 'INPLAN') {
       // enterprises load by inspection plan
