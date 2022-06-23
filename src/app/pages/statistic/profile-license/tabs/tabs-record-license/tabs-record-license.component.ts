@@ -55,6 +55,12 @@ export class TabsRecordLicenseComponent implements OnInit {
 
   //#endregion
 
+  //#region Constant
+
+  private readonly EXPDAY_OBJ_CLASS = 'PBExpDay';
+
+  //#endregion
+
   //#region Variable
 
   private _dataRecord = null;
@@ -64,6 +70,7 @@ export class TabsRecordLicenseComponent implements OnInit {
   collectionSize = 0;
   item: any;
   itemClicked: number = -1;
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   dataTable = [];
   allDataTable = [];
@@ -78,7 +85,8 @@ export class TabsRecordLicenseComponent implements OnInit {
   show: boolean = true;
   title: string;
   searchKey: string;
-  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+  typeOfCertExpDate: any;
+  listCertExpDate = [];
 
   //#endregion
 
@@ -96,7 +104,9 @@ export class TabsRecordLicenseComponent implements OnInit {
 
   //#region Lifecycle Hook
 
-  ngOnInit(): void { }
+  ngOnInit(): void {
+    this.getExpDayList(this.EXPDAY_OBJ_CLASS);
+  }
 
   //#endregion
 
@@ -143,6 +153,7 @@ export class TabsRecordLicenseComponent implements OnInit {
     this.item = event.data;
     this.page = 1;
     this.collectionSize = 0;
+    this.checkCertExpDateForQLCN();
     if (this.type == 'GP') {
       this.getdataPBCert(this.item);
     }
@@ -151,9 +162,34 @@ export class TabsRecordLicenseComponent implements OnInit {
     }
   }
 
+  onSelectTypeOfCertExpDate(event) {
+    this.typeOfCertExpDate = event.data;
+    this.static.typeOfCertExpDate = event.data.code;
+    this.getdataPBCert(this.item);
+  }
+
   //#endregion
 
   //#region Data
+
+  getExpDayList(objClassCode) {
+    this.statistictService.getObjTypeByObjClass(objClassCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code === 0) {
+        this.listCertExpDate = result.data.map(element => {
+          const code = element.code.replace('DAY', '');
+          const newCode = Number(code);
+          element.code = newCode;
+          return element;
+        });
+        this.typeOfCertExpDate = this.listCertExpDate?.length ? this.listCertExpDate[0] : undefined;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
 
   async getdataPBCert(item) {
     let url = await this.statistictService.checkDataCallApiRecordPBCert(this.static, item.code);
@@ -334,6 +370,54 @@ export class TabsRecordLicenseComponent implements OnInit {
       )
     });
 
+  }
+
+  checkCertExpDateForQLCN() {
+    const isValid = this.static?.criteriaCode === 'Status' && this.static?.departmentCode === 'QLCN' && this.item?.code === '2';
+
+    if (isValid) {
+      this.static.typeOfCertExpDate = this.typeOfCertExpDate.code;
+    } else {
+      this.static.typeOfCertExpDate = undefined;
+    }
+
+    return isValid;
+  }
+
+  fillColorToCertExpDate(row) {
+    if (!this.checkCertExpDateForQLCN()) return;
+
+    if (!this.typeOfCertExpDate?.code) return;
+
+    const certExpDate = row['certExpDate'];
+    if (!certExpDate) return;
+
+    const array = certExpDate.split('-');
+    if (array.length < 3) return;
+
+    const day = Number(array[0]);
+    const month = Number(array[1]);
+    const year = Number(array[2]);
+    
+    const date = new Date(year, month - 1, day);
+    const today = new Date();
+    const expDays = (date.valueOf() - today.valueOf()) / 1000 / 3600 / 24;
+
+    let classExpRow;
+    
+    if (expDays > 0 && expDays <= 30) {
+      classExpRow = 'exp-row red-row';
+    }
+
+    if (expDays > 30 && expDays <= 60) {
+      classExpRow = 'exp-row orange-row';
+    }
+
+    if (expDays > 60 && expDays <= 90) {
+      classExpRow = 'exp-row yellow-row';
+    }
+
+    return classExpRow;
   }
 
   //#endregion

@@ -2,6 +2,7 @@ export const Constant = {
     GET_INDUSTRIAL_CLUSTER: 'IndustrialCluster/{id}',
     GET_MALL: 'Mall/{id}',
     GET_MARKET: 'Market/{id}',
+    OBJ_TYPE_OBJ_CLASS: 'ObjType/byObjClass/{objClass}?sortBy={sortBy}&sortOrder={sortOrder}',
 
     GET_RECORD_BY_LAYER: '{layer}{subCode}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&',
     GET_RECORD_BY_LAYER_LIST_PAGING: '{layer}{subCode}/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&',

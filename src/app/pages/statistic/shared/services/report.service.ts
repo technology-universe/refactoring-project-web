@@ -185,6 +185,14 @@ export class ReportService {
         return this.http.get(url, { responseType: 'blob' });
     }
 
+    getObjTypeByObjClass(objClass: string, sortBy: string = 'name', sortOrder: string = 'asc') {
+        const url = this.mainApiUrl.concat(Constant.OBJ_TYPE_OBJ_CLASS)
+        .replace('{objClass}', objClass)
+        .replace('{sortBy}', sortBy)
+        .replace('{sortOrder}', sortOrder);
+        return this.http.get(url);
+    }
+
     createStatisticPB(data: statisticPBCert) {
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEREPORTPBCERT);
         return this.http.post(url, data);
@@ -396,6 +404,9 @@ export class ReportService {
         }
         if (data.criteriaCode == 'CertType') {
             url = url + `&certTypeCode=${code}`;
+        }
+        if (data.typeOfCertExpDate) {
+            url = url + `&typeOfCertExpDate=${data.typeOfCertExpDate}`;
         }
         url = this.checkTime(data, url)
         return url
