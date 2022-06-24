@@ -8,7 +8,7 @@ import {
   NgbDateCustomParserFormatter,
 } from "./main/main.component";
 import { NgxDaterangepickerMd } from "ngx-daterangepicker-material";
-//import { TabshareModule } from '../tabs/tabshare.module';
+import { TabshareModule } from '../data-inspection/tabs/tabshare.module';
 import { ReportDetailComponent } from "./report-detail/report-detail.component";
 import { ReportSaveModalComponent } from "./report-save-modal/report-save-modal.component";
 import { ListComponent } from "./list/list.component";
@@ -19,7 +19,7 @@ import { NgbDateParserFormatter } from "@ng-bootstrap/ng-bootstrap";
     MainComponent,
     ReportDetailComponent,
     ReportSaveModalComponent,
-    ListComponent,
+    ListComponent
   ],
   imports: [
     CommonModule,
@@ -27,7 +27,7 @@ import { NgbDateParserFormatter } from "@ng-bootstrap/ng-bootstrap";
     ReusedModule,
     DataInspectionRoutingModule,
     NgxDaterangepickerMd.forRoot(),
-    // TabshareModule,
+    TabshareModule,
   ],
   providers: [
     {

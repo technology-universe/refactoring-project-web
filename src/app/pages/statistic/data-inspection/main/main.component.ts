@@ -57,7 +57,7 @@ export class NgbDateCustomParserFormatter extends NgbDateParserFormatter {
   styleUrls: ['./main.component.scss']
 })
 export class MainComponent implements OnInit {
-
+  @ViewChild('statisticInspectionLayer') _selectboxLayer: SelectboxWSearchComponent;
   formatdate = 'DD/MM/YYYY';
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   actionFormGroup: FormGroup;
@@ -75,32 +75,33 @@ export class MainComponent implements OnInit {
   @ViewChild(ReportSaveModalComponent) saveReportModal;
   monthsOfYear = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   quartersOfYear: DateTimeModel[] = [];
-  inspectionTypeList: [
-    {
-      code: null,
-      name: "Tất cả"
-    },
+  inspectionTypeList: any[] = [
     {
       code: 0,
-      name: "Chưa thanh tra"
+      name: "Tất cả"
     },
     {
       code: 1,
       name: "Đã thanh tra"
+    },
+    {
+      code: 2,
+      name: "Chưa thanh tra"
     }
   ];
   selectionDataId: string = null;
   selectionDataSub: string = null;
-  selectitonInspectionCode: string = null;
+  selectitonInspectionCode: number = 0;
   statisticByTimeId: string = null;
   selectionFromDate: string = null;
   selectionToDate: string = null;
   selectionMonth: number = null;
   selectionQuarter: number = null;
   selectionYear: number = null;
-  selectionDistrict: string = null;
-  selectionWard: string = null;
-  selectionWards: string = null;
+
+  // selectionDistrict: string = null;
+  // selectionWard: string = null;
+  // selectionWards: string = null;
 
   serkey: string = "";
   timeSatistic: any;
@@ -109,7 +110,6 @@ export class MainComponent implements OnInit {
   showOrHiden: boolean;
   @ViewChild(SelectboxWSearchComponent) _selectbox;
   @Output() onClose = new EventEmitter<object>();
-
 
   validAll: boolean = false;
   validFrom = {
@@ -122,10 +122,8 @@ export class MainComponent implements OnInit {
   }
   showZone: boolean = true;
 
-
   isHiddenEditorWidget: boolean = true;
   selectboxTitle: string = "search-widget-selectbox_title";
-
 
   constructor(
     private statistictService: ReportService,
@@ -136,12 +134,7 @@ export class MainComponent implements OnInit {
     public LayerListService: LayerListService,
     public toast: ToastrService,
     private authService: AuthService,
-
-  ) {
-
-  }
-
-
+  ) { }
 
   ngOnInit(): void {
     this.showOrHiden = false;
@@ -150,8 +143,6 @@ export class MainComponent implements OnInit {
     this.loadListLayer();
     this.loadListDistrict();
     this.dataStatistic = null;
-
-
   }
 
   ngDoCheck() {
@@ -174,21 +165,30 @@ export class MainComponent implements OnInit {
       this.validAll = false;
     }
   }
+
   onModelChangeForm($event) {
     if (!moment($event, 'YYYY-MM-DD', true).isValid()) {
       this.validFrom.format = true;
     }
   }
+
   onModelChangeTo($event) {
     if (!moment($event, 'YYYY-MM-DD', true).isValid()) {
       this.validTo.format = true;
     }
   }
+
   loadListLayer() {
     this.statistictService.getList("").subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.layer = result.data;
+        this.layer.unshift({
+          code: "all",
+          name: "Tất cả",
+          nameEn: "all"
+        });
+        this._selectboxLayer.selectedRow(this.layer[0]);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -275,10 +275,12 @@ export class MainComponent implements OnInit {
         return
       }
     }
-    this.check();
-    this.checkArea();
-    this.checkCriterion();
+    // this.check();
+    // this.checkArea();
+    // this.checkCriterion();
+    // inspectionType: tất cả: 0, Đã thanh tra: 1, Chưa thanh tra: 2
     const data = {
+      inspectionType: this.selectitonInspectionCode,
       objClassCode: this.selectionDataId,
       objClassSubCode: this.selectionDataSub,
       timeType: this.statisticByTimeId,
@@ -287,21 +289,15 @@ export class MainComponent implements OnInit {
       month: this.selectionMonth,
       fromDate: this.selectionFromDate,
       toDate: this.selectionToDate,
-      districtCode: this.selectionDistrict,
-      wardCode: this.selectionWards,
-      criteriaCode: this.selectitonInspectionCode
-    }
-
+    };
     this.callApi(data);
-
   }
 
   callApi(data) {
-    this.statistictService.createReportCtrol(data).subscribe(rs => {
+    this.statistictService.createReportInspection(data).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.data = data;
-
         this.dataStatistic = {
           dataStatistic: result.data,
           dataAPI: data
@@ -310,7 +306,6 @@ export class MainComponent implements OnInit {
         this.showOrHiden = true;
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-
       }
     }, error => {
       this.toast.error(error.message);
@@ -330,13 +325,13 @@ export class MainComponent implements OnInit {
     }
   }
 
-  checkArea() {
-    if (this.selectionWard == null && this.selectionDistrict != 'all' && this.selectionDistrict != null) {
-      this.selectionWards = 'all';
-    }
-    else this.selectionWards = this.selectionWard;
+  // checkArea() {
+  //   if (this.selectionWard == null && this.selectionDistrict != 'all' && this.selectionDistrict != null) {
+  //     this.selectionWards = 'all';
+  //   }
+  //   else this.selectionWards = this.selectionWard;
+  // }
 
-  }
   checkCriterion() {
     if (this.selectitonInspectionCode == null) {
       this.critrrionSatistic = null;
@@ -348,6 +343,7 @@ export class MainComponent implements OnInit {
       }
     }
   }
+
   onChangeRangeByTime($event) {
     this.statisticByTimeId = $event.target.value;
     this.selectionQuarter = null;
@@ -358,7 +354,6 @@ export class MainComponent implements OnInit {
     this.validFrom.format = false;
     this.validTo.format = false;
     this.validAll = false;
-
   }
 
   onSelectLayer($event) {
@@ -370,14 +365,18 @@ export class MainComponent implements OnInit {
     }
 
     this.statisticByTimeId = null;
-    this.selectionDistrict = null;
-    this.selectionWard = null;
+
+    // this.selectionDistrict = null;
+    // this.selectionWard = null;
+
     this.selectionQuarter = null;
     this.selectionFromDate = null;
     this.selectionToDate = null;
     this.selectionYear = null;
     this.selectionMonth = null;
-    this.selectitonInspectionCode = null;
+    
+    // this.selectitonInspectionCode = 0;
+
     this.validFrom.format = false;
     this.validTo.format = false;
     this.validAll = false;
@@ -411,7 +410,7 @@ export class MainComponent implements OnInit {
 
   onChangeInspectionType($event) {
     this.selectitonInspectionCode = $event.target.value;
-    if (this.selectitonInspectionCode == 'null') { this.selectitonInspectionCode = null }
+    // if (this.selectitonInspectionCode == 'null') { this.selectitonInspectionCode = null }
   }
 
   onChangeMonth($event) {
@@ -437,46 +436,48 @@ export class MainComponent implements OnInit {
     }
   }
 
-  onChangeDistrict(event) {
-    this.selectionDistrict = event.target.value;
-    this.selectionWard = null;
-    this.wardNames = [];
-    if (this.selectionDistrict == 'null') {
-      this.selectionDistrict = null;
-    }
-    if (this.selectionDistrict != null && this.selectionDistrict != 'all') {
-      this.statistictService.getListWardOfDistrictCode(this.selectionDistrict).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.wardNames = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    }
-  }
+  // onChangeDistrict(event) {
+  //   this.selectionDistrict = event.target.value;
+  //   this.selectionWard = null;
+  //   this.wardNames = [];
+  //   if (this.selectionDistrict == 'null') {
+  //     this.selectionDistrict = null;
+  //   }
+  //   if (this.selectionDistrict != null && this.selectionDistrict != 'all') {
+  //     this.statistictService.getListWardOfDistrictCode(this.selectionDistrict).subscribe(rs => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         this.wardNames = result.data;
+  //       } else {
+  //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  //       }
+  //     }, error => {
+  //       this.toast.error(error.message);
+  //     })
+  //   }
+  // }
 
+  // onChangeWard(event) {
+  //   this.selectionWard = event.target.value;
+  //   if (this.selectionWard == 'null') {
+  //     this.selectionWard = null;
+  //   }
+  // }
 
-  onChangeWard(event) {
-    this.selectionWard = event.target.value;
-    if (this.selectionWard == 'null') {
-      this.selectionWard = null;
-    }
-  }
   isDisabledTime() {
     if (this.selectionDataId != null) {
       return false
     }
     return true
   }
+
   isDisabledZone() {
     if (this.selectionDataId != null) {
       return false
     }
     return true
   }
+
   isDisabledStatisticBtn() {
     // if (this.selectionDataId != '' && this.selectitonInspectionCode != null) {
     //   return false
@@ -518,8 +519,8 @@ export class MainComponent implements OnInit {
     this.validTo.format = false;
     this.validAll = false;
     this.statisticByTimeId = null;
-    this.selectionDistrict = null;
-    this.selectionWard = null;
+    // this.selectionDistrict = null;
+    // this.selectionWard = null;
     this.selectionQuarter = null;
     this.selectionFromDate = null;
     this.selectionToDate = null;
@@ -531,5 +532,4 @@ export class MainComponent implements OnInit {
     this.dataStatistic = null;
     this.dataStatistic = null;
   }
-
 }

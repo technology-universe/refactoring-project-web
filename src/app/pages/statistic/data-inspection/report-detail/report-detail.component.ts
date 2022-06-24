@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-// import { dataCreateApi } from '../../shared/sharemodles/models';
+import { dataCreateApi } from '../../shared/sharemodles/models';
 
 @Component({
   selector: 'report-detail',
@@ -19,8 +19,8 @@ export class ReportDetailComponent implements OnInit {
   title: string = '';
   outData: any = null;
   currentSelect: number = 0;
-  // statisticAPI: dataCreateApi = null;
-  // _statisticAPI: dataCreateApi = null;
+  statisticAPI: dataCreateApi = null;
+  _statisticAPI: dataCreateApi = null;
   _statisticData: any = null;
 
 
@@ -29,8 +29,8 @@ export class ReportDetailComponent implements OnInit {
   set data(data: any) {
     
     if (data != null) {
-      // this.statisticAPI =  data.dataAPI
-      // this._statisticAPI = data.dataAPI;
+      this.statisticAPI =  data.dataAPI
+      this._statisticAPI = data.dataAPI;
       this._statisticData = data.dataStatistic;
       this.titleStatictis = [];
       this.currentSelect = 0;
