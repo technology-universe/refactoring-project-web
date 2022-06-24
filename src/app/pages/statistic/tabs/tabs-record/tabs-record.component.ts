@@ -52,6 +52,7 @@ export class TabsRecordComponent implements OnInit {
     this.listCriterion = [];
     this.page = 1;
     this.collectionSize = 0;
+    this._extraItemSelected = undefined;
     // if (data == null) {
     //   this.dataTable = [];
     //   this.allDataTable = [];
@@ -68,7 +69,6 @@ export class TabsRecordComponent implements OnInit {
 
   @Input()
   set itemSelected(itemSelected: any) {
-    // ?pageIndex=1&pageSize=5&sortBy=code&sortOrder=asc&searchKey=&wardCode=25822&districtCode=719&year=2022&month=1&ManagementRolescode=LOCAL
     if (!itemSelected) return;
 
     const { extra } = itemSelected;
@@ -147,36 +147,7 @@ export class TabsRecordComponent implements OnInit {
 
   //#region Lifecycle Hook
 
-  public ngOnInit() {
-
-    this.url = this.reported.checkDataCallApiRecord(this._statistic);
-    this.urlCri = '';
-    const criValue = this._crivalue;
-    const extra = this._extraItemSelected;
-
-    if (criValue != null) {
-      this.isShowSelectbox = true;
-      this.nameCri = criValue.name;
-      if (criValue.code.toLowerCase() == 'status') {
-        this.criterionUrl = criValue.code + 'codes';
-      }
-      else {
-        this.criterionUrl = criValue.code + 'code';
-      }
-      this.listCriterion = criValue.values;
-    }
-
-    this.selectionCriterionCode = this.listCriterion?.length ? this.listCriterion[0]?.code : '';
-
-    if (extra) {
-      this.url = this.reported.checkDataCallApiRecord(extra);
-      this.selectionCriterionCode = extra?.criteriaSubCode;
-    }
-
-    this.urlCri = this.selectionCriterionCode && this.criterionUrl ? `&${this.criterionUrl}=${this.selectionCriterionCode}` : "";
-
-    this.getDataRecord(this.urlCri);
-  }
+  public ngOnInit() {}
 
   public ngOnChanges(changes: SimpleChanges): void {
     if (changes.statistic.currentValue) {
@@ -201,7 +172,9 @@ export class TabsRecordComponent implements OnInit {
 
       if (extra) {
         this.url = this.reported.checkDataCallApiRecord(extra);
-        this.selectionCriterionCode = extra?.criteriaSubCode;
+        
+        const extraCode = this.listCriterion?.find(element => element.code === extra?.criteriaExtraCode);
+        this.selectionCriterionCode = extraCode?.code || this.selectionCriterionCode;
       }
 
       this.urlCri = this.selectionCriterionCode && this.criterionUrl ? `&${this.criterionUrl}=${this.selectionCriterionCode}` : "";
