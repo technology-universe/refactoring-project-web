@@ -12,6 +12,7 @@ export const Constant = {
     GET_RECORD_BY_PBDOC:'PBDocument?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&',
     GET_RECORD_BY_PBDOC_LIST_PAGING:'PBDocument/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&',
     EXPORT_RECORD_BY_PBDOC:'{type}/exportExcel',
+    DOWNLOAD_CRITERIAL:'PBDocument/exportCriterial/{docmentId}',
 
     UPLOAD_LICENSE:'ManagementFileReport',
     DOWNLOAD_LICENSE:'ManagementFileReport/load/{code}/{id}',
