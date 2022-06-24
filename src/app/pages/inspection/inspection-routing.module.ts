@@ -6,8 +6,7 @@ const routes: Routes = [
   { path: '', redirectTo: 'management', pathMatch: 'full' },
   { path: 'management', canLoad:[AuthGuard], loadChildren: () => import('./management/management.module').then(m => m.ManagementModule) },
   { path: 'team', canLoad:[AuthGuard], loadChildren: () => import('./team/team.module').then(m => m.TeamModule) },
-  { path: 'plan', canLoad:[AuthGuard], loadChildren: () => import('./plan/plan.module').then(m => m.PlanModule) },
-  { path: 'data', canLoad:[AuthGuard], loadChildren: () => import('./data/data.module').then(m => m.DataModule) },
+  { path: 'plan', canLoad:[AuthGuard], loadChildren: () => import('./plan/plan.module').then(m => m.PlanModule) }
 ];
 
 @NgModule({

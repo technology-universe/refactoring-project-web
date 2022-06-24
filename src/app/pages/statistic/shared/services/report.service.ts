@@ -103,6 +103,10 @@ export class ReportService {
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEREPORT);
         return this.http.post(url, data);
     }
+    createReportInspection(data: any) {
+        const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_INSPECTIONREPORT);
+        return this.http.post(url, data);
+    }
     getList(searchKey: string) {
         const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_ALL).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA,FMITDE");
         return this.http.get(url);
@@ -351,10 +355,10 @@ export class ReportService {
     }
     checkDataCallApiRecord(data) {
         var url = "";
-        if (data.wardCode != null) {
+        if (data?.wardCode != null) {
             url = `wardCode=${data.wardCode}`;
         }
-        if (data.districtCode != null) {
+        if (data?.districtCode != null) {
             url = url + `&districtCode=${data.districtCode}`;
         }
 

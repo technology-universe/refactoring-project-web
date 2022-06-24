@@ -154,6 +154,7 @@ export class TabsCountComponent implements OnInit {
   //#region Event
 
   handleViewDetailStatistic(event) {
+    if (!event?.value) return;
     this.onViewDetailStatistic.emit(event);
   }
 
@@ -546,7 +547,7 @@ export class TabsCountComponent implements OnInit {
     const { criteriaCode, time, districtCode, wardCode } = extra;
     const detailStatistic = { ... this.dataStatistic };
     
-    detailStatistic.criteriaSubCode = criteriaCode;
+    detailStatistic.criteriaExtraCode = criteriaCode;
     detailStatistic.districtCode = districtCode;
     detailStatistic.wardCode = wardCode;
 

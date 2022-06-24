@@ -174,7 +174,7 @@ export class FormComponent implements OnInit {
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     if (requirementData.isValid) {
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-      data["Code"] = this.baseEntData.code;
+      data["Code"] = this.baseEntData.businessCode;
       data["Name"] = this.baseEntData.name;
 
       let filesUpload = [];

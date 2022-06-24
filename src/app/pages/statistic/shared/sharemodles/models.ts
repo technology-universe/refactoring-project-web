@@ -47,6 +47,7 @@ export interface wardNames {
 }
 
 export interface layer {
+	code?: string;
 	name: string;
 	nameEn?: string;
 }

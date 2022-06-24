@@ -27,6 +27,7 @@ export class TabsRecordLicenseComponent implements OnInit {
       this.type = dataRecord.type;
       this.static = dataRecord.static;
       this.title = dataRecord.title;
+      this.item = dataRecord.fullData?.length ? dataRecord.fullData[0] : undefined;
       this.genderDataHeader(this.cri, dataRecord.count);
       if (dataRecord.type == 'GP') {
         this.getLayerFields("PBCertificate", "");
@@ -166,6 +167,27 @@ export class TabsRecordLicenseComponent implements OnInit {
     this.typeOfCertExpDate = event.data;
     this.static.typeOfCertExpDate = event.data.code;
     this.getdataPBCert(this.item);
+  }
+
+  async saveExcel() {
+    let typeExport = await this.checkTypeExport();
+    this.statistictService.exportExcelPBRecord(typeExport.url, typeExport.type).subscribe(res => {
+
+      var file = new File([res], 'excel.xlsx', { type: res.type });
+      const url = window.URL.createObjectURL(file);
+
+      var link = document.createElement('a');
+      link.href = url;
+      link.download = this.title;
+
+      link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+
+      setTimeout(() => {
+        window.URL.revokeObjectURL(url);
+        link.remove();
+      }, 100
+      )
+    });
   }
 
   //#endregion
@@ -346,30 +368,6 @@ export class TabsRecordLicenseComponent implements OnInit {
       let data = { type: "PBCertificate", url: url }
       return data
     }
-  }
-
-  async saveExcel() {
-    let typeExport = await this.checkTypeExport();
-    this.statistictService.exportExcelPBRecord(typeExport.url, typeExport.type).subscribe(res => {
-
-      var file = new File([res], 'excel.xlsx', { type: res.type });
-      const url = window.URL.createObjectURL(file);
-
-      var link = document.createElement('a');
-      link.href = url;
-      link.download = this.title;
-
-      link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
-
-
-      setTimeout(() => {
-        window.URL.revokeObjectURL(url);
-        link.remove();
-
-      }, 100
-      )
-    });
-
   }
 
   checkCertExpDateForQLCN() {

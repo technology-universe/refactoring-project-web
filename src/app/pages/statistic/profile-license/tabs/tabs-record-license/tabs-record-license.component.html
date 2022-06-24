@@ -11,7 +11,7 @@
         <div class="card-selectbox">
             <div class="row box-selectbox">
                 <label for="" class="col-md-3 col-lg-3 label-cri">Tiêu chí :</label>
-                <div class="col-9 pt-0 pb-0 pl-2">
+                <div class="col-lg-7 col-md-7 pl-3">
                     <selectbox-w-search
                         [data]="titleStatictis"
                         [searchId]="'titleStatictisId'"
@@ -19,10 +19,16 @@
                         (onSelect)="onSelectTitleStatictis($event)">
                     </selectbox-w-search>
                 </div>
+                <div class="col-lg-2 col-md-2 pl-3 pt-3 pdt-5">
+                    <span class="badge badge-light bg-success label-cri">
+                        {{'statistic-count-record' | translate}}
+                        <span class="badge badge-light badge-pill">{{collectionSize}}</span>
+                    </span>
+                </div>
             </div>
             <div class="row box-selectbox" *ngIf="checkCertExpDateForQLCN()">
                 <label for="" class="col-md-3 col-lg-3 label-cri">Thời hạn :</label>
-                <div class="col-9 pt-0 pb-0 pl-2">
+                <div class="col-lg-7 col-md-7 pl-3">
                     <selectbox-w-search
                         [data]="listCertExpDate"
                         [searchId]="'listCertExpDateId'"
