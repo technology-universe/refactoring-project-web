@@ -14,9 +14,7 @@ import { criteria } from '../../../shared/sharemodles/models';
   styleUrls: ['./tabs-count.component.scss']
 })
 export class TabsCountComponent implements OnInit {
-
   //#region Input, Output
-
   @Input()
   get data(): any { return this._data; }
   set data(data: any) {
@@ -33,55 +31,57 @@ export class TabsCountComponent implements OnInit {
       this.objectClass = data.dataStatistic.structure.objClass.name;
       this.show = true;
 
-      if (this.cri != null && this.location != null && this.times != null) {
-        this.modelCode = 4;
-        this.titleStatictis = this.times;
-        this.checkDisOrWard(this.location);
-        this.getObjectKey(this.cri);
-        this.selectItem(data.item, data.id);
+      debugger
 
-      }
-      if (this.cri == null && this.location != null && this.times != null) {
-        this.modelCode = 3;
-        this.titleStatictis = data.dataStatistic.structure.times;
-        this.checkDisOrWard(this.location);
-        this.getObjectKey(this.cri);
-        this.selectItem(data.item, data.id);
+      // if (this.cri != null && this.location != null && this.times != null) {
+      //   this.modelCode = 4;
+      //   this.titleStatictis = this.times;
+      //   this.checkDisOrWard(this.location);
+      //   this.getObjectKey(this.cri);
+      //   this.selectItem(data.item, data.id);
 
-      }
-      if (this.cri != null && this.location == null && this.times != null) {
-        this.modelCode = 2;
-        this.getObjectKey(this.cri);
-        this.generateData2();
-      }
-      if (this.cri != null && this.location != null && this.times == null) {
-        this.modelCode = 2;
-        this.checkDisOrWard(this.location);
-        this.getObjectKey(this.cri);
-        this.generateData21();
-      }
-      if (this.cri == null && this.location == null && this.times != null) {
-        this.modelCode = 2;
-        this.getObjectKey(this.cri);
-        this.generateData21();
-      }
-      if (this.cri == null && this.location != null && this.times == null) {
-        this.modelCode = 2;
-        this.checkDisOrWard(this.location);
-        this.getObjectKey(this.cri);
-        this.generateData21();
-      }
-      if (this.cri != null && this.location == null && this.times == null) {
-        this.modelCode = 2;
-        this.getObjectKey(this.cri);
-        this.generateData21();
-      }
-      if (this.cri == null && this.location == null && this.times == null) {
-        this.modelCode = 2;
-        this.getObjectKey(null);
-        this.generateDataAll();
-      }
-      this.generateTitle();
+      // }
+      // if (this.cri == null && this.location != null && this.times != null) {
+      //   this.modelCode = 3;
+      //   this.titleStatictis = data.dataStatistic.structure.times;
+      //   this.checkDisOrWard(this.location);
+      //   this.getObjectKey(this.cri);
+      //   this.selectItem(data.item, data.id);
+
+      // }
+      // if (this.cri != null && this.location == null && this.times != null) {
+      //   this.modelCode = 2;
+      //   this.getObjectKey(this.cri);
+      //   this.generateData2();
+      // }
+      // if (this.cri != null && this.location != null && this.times == null) {
+      //   this.modelCode = 2;
+      //   this.checkDisOrWard(this.location);
+      //   this.getObjectKey(this.cri);
+      //   this.generateData21();
+      // }
+      // if (this.cri == null && this.location == null && this.times != null) {
+      //   this.modelCode = 2;
+      //   this.getObjectKey(this.cri);
+      //   this.generateData21();
+      // }
+      // if (this.cri == null && this.location != null && this.times == null) {
+      //   this.modelCode = 2;
+      //   this.checkDisOrWard(this.location);
+      //   this.getObjectKey(this.cri);
+      //   this.generateData21();
+      // }
+      // if (this.cri != null && this.location == null && this.times == null) {
+      //   this.modelCode = 2;
+      //   this.getObjectKey(this.cri);
+      //   this.generateData21();
+      // }
+      // if (this.cri == null && this.location == null && this.times == null) {
+      //   this.modelCode = 2;
+      //   this.getObjectKey(null);
+      //   this.generateDataAll();
+      // }
+      // this.generateTitle();
     }
     if (data == null) {
       this.title = '';
@@ -93,14 +93,6 @@ export class TabsCountComponent implements OnInit {
   }
 
   @Output() onViewDetailStatistic = new EventEmitter<any>();
-
-  //#endregion
-
-  //#region Const
-
-  //#endregion
-
-  //#region Variable
 
   private _data: any = null;
 
@@ -207,7 +199,6 @@ export class TabsCountComponent implements OnInit {
       }
     }
     this.addTotal(this.dataTableGenerateAll)
-
   }
 
   generateData3(index) {
@@ -498,29 +489,6 @@ export class TabsCountComponent implements OnInit {
 
   getObjectKey(data) {
     this.objectData = [];
-    if (this.typeLocation == 'district') {
-      this.objectData.push('Quận/Huyện');
-      if (data == null) {
-        this.objectData.push("Số lượng");
-      }
-      else {
-        for (let i = 0; i < data.values.length; i++) {
-          this.objectData.push(data.values[i].name);
-        }
-      }
-
-    }
-    if (this.typeLocation == 'ward') {
-      this.objectData.push('Phường/Xã');
-      if (data == null) {
-        this.objectData.push("Số lượng");
-      }
-      else {
-        for (let i = 0; i < data.values.length; i++) {
-          this.objectData.push(data.values[i].name);
-        }
-      }
-    }
     if (this.typeLocation == '') {
       if (this.times != null) {
         this.objectData.push('Thời gian');
