@@ -72,19 +72,6 @@ export class TabsCountLicenseComponent implements OnInit {
     this.onViewDetailStatistic.emit(item);
   }
 
-  //#endregion
-
-  //#region Method
-
-  checkTypeExport() {
-    if (this.type == 'HS') {
-      return "StatisticPBDoc"
-    }
-    if (this.type == 'GP') {
-      return "StatisticPBCert"
-    }
-  }
-
   async saveExcel() {
     let typeExport = await this.checkTypeExport();
     this.statistictService.exportExcelPB(this.static, typeExport).subscribe(res => {
@@ -103,6 +90,19 @@ export class TabsCountLicenseComponent implements OnInit {
         link.remove();
       }, 100)
     });
+  }
+
+  //#endregion
+
+  //#region Method
+
+  checkTypeExport() {
+    if (this.type == 'HS') {
+      return "StatisticPBDoc"
+    }
+    if (this.type == 'GP') {
+      return "StatisticPBCert"
+    }
   }
 
   //#endregion

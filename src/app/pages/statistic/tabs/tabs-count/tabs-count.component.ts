@@ -154,6 +154,7 @@ export class TabsCountComponent implements OnInit {
   //#region Event
 
   handleViewDetailStatistic(event) {
+    if (!event?.value) return;
     this.onViewDetailStatistic.emit(event);
   }
 

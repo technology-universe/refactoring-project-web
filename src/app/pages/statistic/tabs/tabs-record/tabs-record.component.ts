@@ -126,7 +126,7 @@ export class TabsRecordComponent implements OnInit {
   selectionCriterionCode: string = 'null';
   nameCri: string;
   urlCri: string;
-  countRecord: string = '';
+  // countRecord: string = '';
 
   //#endregion
 
@@ -273,12 +273,12 @@ export class TabsRecordComponent implements OnInit {
     if (!this.objClassCode) return;
     this.newData = [];
     this.objectData = [];
-    this.reported.getDataTable(this.objClassCode, this.objClassSubCode, "code", "asc", "", this.url, criUrl).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.countRecord = result.data.length.toString();
-      }
-    });
+    // this.reported.getDataTable(this.objClassCode, this.objClassSubCode, "code", "asc", "", this.url, criUrl).subscribe(rs => {
+    //   let result = rs as ApiReturnModel;
+    //   if (result.code == 0) {
+    //     this.countRecord = result.data.length.toString();
+    //   }
+    // });
     this.reported.getDataTableListPaging(this.objClassCode, this.objClassSubCode, this.page, this.pageSize, "code", "asc", "", this.url, criUrl).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
