@@ -55,6 +55,12 @@ export class TabsRecordLicenseComponent implements OnInit {
 
   //#endregion
 
+  //#region Constant
+
+  private readonly EXPDAY_OBJ_CLASS = 'PBExpDay';
+
+  //#endregion
+
   //#region Variable
 
   private _dataRecord = null;
@@ -99,21 +105,7 @@ export class TabsRecordLicenseComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
-    this.listCertExpDate = [
-      {
-        code: 30,
-        name: '30 ngày',
-      },
-      {
-        code: 60,
-        name: '60 ngày',
-      },
-      {
-        code: 90,
-        name: '90 ngày',
-      },
-    ];
-    this.typeOfCertExpDate = this.listCertExpDate[0];
+    this.getExpDayList(this.EXPDAY_OBJ_CLASS);
   }
 
   //#endregion
@@ -179,6 +171,25 @@ export class TabsRecordLicenseComponent implements OnInit {
   //#endregion
 
   //#region Data
+
+  getExpDayList(objClassCode) {
+    this.statistictService.getObjTypeByObjClass(objClassCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code === 0) {
+        this.listCertExpDate = result.data.map(element => {
+          const code = element.code.replace('DAY', '');
+          const newCode = Number(code);
+          element.code = newCode;
+          return element;
+        });
+        this.typeOfCertExpDate = this.listCertExpDate?.length ? this.listCertExpDate[0] : undefined;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
 
   async getdataPBCert(item) {
     let url = await this.statistictService.checkDataCallApiRecordPBCert(this.static, item.code);

@@ -26,6 +26,7 @@ export class CreateComponent implements OnInit {
   @ViewChild("selectboxEnterpriseId") _selectboxEnterprise: SelectboxWSearchBusinessComponent;
   @ViewChild("selectboxYearListId") _selectboxYearList: SelectboxWSearchComponent;
   @ViewChild("selectboxPlanId") _selectboxPlanList: SelectboxWSearchComponent;
+  @ViewChild("selectboxScopeId") _selectboxScopeList: SelectboxWSearchComponent; 
   @ViewChild(FormComponent) _formComponent: FormComponent;
 
   isHiddenMap: boolean = true;
@@ -50,6 +51,8 @@ export class CreateComponent implements OnInit {
   listPlans: InspectionPlanModel[] = [];
   selectedPlanId: string = "";
   selectedPlan: InspectionPlanModel = new InspectionPlanModel;
+  scopeList: any[] = [];
+  selectedScope: any = {};
 
   constructor(public authService: AuthService, readonly mapService: MapService, public layerListService: LayerListService, private toast: ToastrService, private basicService: BasicService,
     private extMgntService: ExtendedManagementService, private router: Router, private activatedRoute: ActivatedRoute, public translate: TranslateService,
@@ -80,6 +83,7 @@ export class CreateComponent implements OnInit {
     }
     this.loadYears();
     this.loadListPlans();
+    this.loadScopeList();
   }
 
   ngAfterViewInit(): void {
@@ -89,6 +93,10 @@ export class CreateComponent implements OnInit {
     } else {
       // this._selectboxYearList.selectedRow(this.objClassList[0]);
     }
+  }
+
+  isEmptyObject(obj) {
+    return Object.keys(obj).length === 0;
   }
 
   //#region main func
@@ -171,11 +179,13 @@ export class CreateComponent implements OnInit {
       this.selectedPlan = new InspectionPlanModel;
     }
     this.listEnterprises = this.selectedPlan.targets;
+    console.log("listEnterprises", this.listEnterprises);
+    this._selectboxScopeList.refresh();
   }
 
   loadListPlans() {
-    this._selectboxPlanList.refresh();
-    this._selectboxEnterprise.refresh();
+    // this._selectboxPlanList.refresh();
+    // this._selectboxEnterprise.refresh();
     let fieldsCode = '';
     let year = '';
     if (this.selectionDataLayer.code) {
@@ -202,6 +212,19 @@ export class CreateComponent implements OnInit {
     })
   }
 
+  loadScopeList() {
+    this.planService.getScope().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.scopeList = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
   setExtendedName() {
     let name = "";
     if (this.selectionExtendedLayer.name) name = this.selectionExtendedLayer.name.replace("Doanh nghiệp ", "");
@@ -216,15 +239,18 @@ export class CreateComponent implements OnInit {
   toggleShowHide() {
     this.isHiddenMap = !this.isHiddenMap;
   }
+
   refreshEnterpriseDisplay() {
     this._selectboxEnterprise.refresh();
     this.isSelectedEnterprise = false;
     this.isHiddenMap = true;
     //this.getListEnterprises(this.selectionDataLayer.code, this.selectionDataLayer.subCode);
   }
+
   onSelectDataLayer($event) {
     this.selectionDataLayer = $event.data;
     // this.refreshEnterpriseDisplay();
+    this._selectboxPlanList.refresh();
     this.loadListPlans();
     this.listEnterprises = [];
   }
@@ -237,9 +263,24 @@ export class CreateComponent implements OnInit {
       dataLayer: this.selectionDataLayer,
       extendedLayer: this.selectionExtendedLayer,
       enterprise: this.selectionEnterprise,
-      extendData: null
+      extendData: null,
+      selectedScope: this.selectedScope
     } as FormSubscribedModel;
     this.backToForm(data)
+  }
+
+  onSelectScope($event) {
+    this.isSelectedEnterprise = false;
+    this.listEnterprises = [];
+    this._selectboxEnterprise.refresh();
+    if ($event.data.code === 'INPLAN') {
+      // enterprises load by inspection plan
+      this.listEnterprises = this.selectedPlan.targets;
+    } else if ($event.data.code === "OUTPLAN") {
+      // enterprises load by layer
+      this.getListEnterprises(this.selectionDataLayer.code, this.selectionDataLayer.subCode);
+    }
+    this.selectedScope = $event.data;
   }
 
   back() {
