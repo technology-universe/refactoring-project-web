@@ -25,7 +25,7 @@
         <div class="card-body">
             <h4 placement="bottom" ngbTooltip="{{admstrProced?.name}}"> {{admstrProced?.name}}
 
-            <!-- <h4 placement="bottom" ngbTooltip="{{documentDetail?.code}} - {{documentDetail?.name}}"> {{title | limit35}} -->
+                <!-- <h4 placement="bottom" ngbTooltip="{{documentDetail?.code}} - {{documentDetail?.name}}"> {{title | limit35}} -->
             </h4>
             <div class="row">
                 <div class="col-lg-6 col-md-6">
@@ -37,7 +37,8 @@
                                 <div class="col-lg-7 col-md-7 boxInput">
                                     <p *ngIf="!admstrProcedSector?.name" class="not-found-content mb-1">
                                         <i>{{'global_no-infor' |
-                                            translate}}</i></p>
+                                            translate}}</i>
+                                    </p>
                                     <p>{{admstrProcedSector?.name}}</p>
                                 </div>
                             </div>
@@ -59,7 +60,8 @@
                                     <p>{{documentDetail?.currProcStep?.name}}</p>
                                     <p *ngIf="!documentDetail?.currProcStep?.name" class="not-found-content mb-1">
                                         <i>{{'global_no-infor' |
-                                            translate}}</i></p>
+                                            translate}}</i>
+                                    </p>
                                 </div>
                             </div>
 
@@ -73,7 +75,8 @@
                                     <p>{{documentDetail?.receivedDate | formatDate}}</p>
                                     <p *ngIf="!documentDetail?.receivedDate" class="not-found-content mb-1">
                                         <i>{{'global_no-infor' |
-                                            translate}}</i></p>
+                                            translate}}</i>
+                                    </p>
                                 </div>
                             </div>
                             <div class="row">
@@ -82,7 +85,8 @@
                                 <div class="col-lg-7 col-md-7 boxInput">
                                     <p *ngIf="!documentDetail?.completedDate" class="not-found-content mb-1">
                                         <i>{{'global_no-infor' |
-                                            translate}}</i></p>
+                                            translate}}</i>
+                                    </p>
                                     <p>{{documentDetail?.completedDate | formatDate}}</p>
                                 </div>
                             </div>
@@ -92,7 +96,8 @@
                                 <div class="col-lg-7 col-md-7 boxInput">
                                     <p *ngIf="!documentDetail?.status.name" class="not-found-content mb-1">
                                         <i>{{'global_no-infor' |
-                                            translate}}</i></p>
+                                            translate}}</i>
+                                    </p>
                                     <p
                                         [ngClass]="{'backColor0': documentDetail?.status.name=='Đang xử lý' || documentDetail?.status.name=='Đã thanh toán','backColor1':documentDetail?.status.name=='Đang chờ bổ sung','backColor2':documentDetail?.status.name=='Chưa xử lý quá hạn','backColor3':documentDetail?.status.name=='Đã xử lý trước hạn','backColor4':documentDetail?.status.name=='Đã xử lý đúng hạn','backColor5':documentDetail?.status.name=='Đã xử lý trễ hạn' || documentDetail?.status.name=='Chưa thanh toán','backColor6':documentDetail?.status.name=='Hủy','backColor7':documentDetail?.status.name=='Tồn'}">
                                         {{documentDetail?.status.name}}</p>
@@ -108,7 +113,8 @@
                             {{"document-processing-process_id" | translate}}</button>
                         <button class="btn btn-primary mb-2"><i class="mdi mdi-file-export"></i>
                             {{"document-export-report" | translate}}</button>
-
+                        <button class="btn btn-primary mb-2" (click)="downloadCriterial()"><i class="mdi mdi-file-export"></i>
+                            {{"document-export-appraisal-minutes" | translate}}</button>
                         <div *ngFor="let item of buttonRender">
                             <button *ngIf="showTab && moverName == assignee" class="btn btn-primary mb-2 butRender"
                                 (click)="actionDoc(item?.id,item)"
@@ -124,7 +130,8 @@
                         </p>
                         <p class="col-form-p mt-3 ml-2 backColor9" *ngIf="!resultDoc"> {{"document-no-result" |
                             translate}}</p>
-                        <p class="col-form-p mt-3 ml-2 backColor0" *ngIf="resultDoc?.code == 'PASS'"> {{resultDoc?.name}}
+                        <p class="col-form-p mt-3 ml-2 backColor0" *ngIf="resultDoc?.code == 'PASS'">
+                            {{resultDoc?.name}}
                         </p>
                         <p class="col-form-p mt-3 ml-2 backColor6" *ngIf="resultDoc?.code == 'FAIL'">
                             {{resultDoc?.name}} </p>
@@ -133,7 +140,7 @@
             </div>
             <div class="mt-4">
                 <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
-                    <ngb-tab id="general-information" >
+                    <ngb-tab id="general-information">
                         <ng-template ngbTabTitle>
                             {{"general-information" | translate}}
                             <i class="mdi mdi-information-outline
@@ -159,7 +166,7 @@
                             <i class="mdi mdi-file-check text-danger ml-2"></i>
                         </ng-template>
                         <ng-template ngbTabContent>
-                            <tab-handle ></tab-handle>
+                            <tab-handle></tab-handle>
                         </ng-template>
                     </ngb-tab>
 
