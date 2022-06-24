@@ -85,4 +85,9 @@ export class PlanService {
         var url = this.mainApiUrl.concat(InspectionConstant.DOWNLOADFILE_INSPECTION)
         return this.http.post(url, ids, { responseType: 'blob' });
     }
+
+    getScope() {
+        const url = this.mainApiUrl.concat(InspectionConstant.LIST_INSPECTION_SCOPE);
+        return this.http.get(url);
+    }
 }

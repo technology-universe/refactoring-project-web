@@ -29,6 +29,7 @@ export class CreateComponent implements OnInit {
   @ViewChild('attachTextFile') _uploadAttachFile: FileUploadModalComponent;
   @ViewChild("selectboxYearListId") _selectboxYearList: SelectboxWSearchComponent;
   @ViewChild("selectboxObjClass") _selectboxObjClass: SelectboxWSearchComponent;
+  @ViewChild("selectboxPlanId") _selectboxPlan: SelectboxWSearchComponent;
   documentFile: FilesUploadModel[] = [];
 
   inspectionFileType: string = "InspectionDoc";
@@ -40,6 +41,8 @@ export class CreateComponent implements OnInit {
   _notShowingEditorFields: string[] = ["createdat", "updatedat", "id", "plan"];
   _showingPlanFields: string[] = ["code", "targets", "objects", "fields", "type", "period", "start", "end"];
 
+  isLoadFirst: boolean = true;
+  isDisabledSelectBox: boolean = false;
   isCreatePage: boolean = true;
   isShowLoading: boolean = false;
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
@@ -72,19 +75,18 @@ export class CreateComponent implements OnInit {
 
   ngOnInit(): void {
     this.checkPageType();
-    this.loadListPlans();
     this.loadYears();
     this.loadObjClassData();
   }
-
-  ngAfterViewInit(): void {
-    let selectedYear = this.yearsList.filter((item) => item.id === this.yearValue)[0];
-    if (selectedYear) {
-      this._selectboxYearList.selectedRow(selectedYear);
-    } else {
-      this._selectboxYearList.selectedRow(this.objClassList[0]);
-    }
-  }
+  
+  // ngAfterViewInit(): void {
+  //   let selectedYear = this.yearsList.filter((item) => item.id === this.yearValue)[0];
+  //   if (selectedYear) {
+  //     this._selectboxYearList.selectedRow(selectedYear);
+  //   } else {
+  //     this._selectboxYearList.selectedRow(this.objClassList[0]);
+  //   }
+  // }
 
   checkPageType() {
     if (this.dataId) {
@@ -148,7 +150,6 @@ export class CreateComponent implements OnInit {
         } else {
           this._selectboxObjClass.selectedRow(this.objClassList[0]);
         }
-
         this.selectedPlanId = this.showingData.plan ? this.showingData.plan.id : "";
         this.selectedPlan = this.showingData.plan ? this.showingData.plan : new InspectionPlanModel;
         this.setValue(this.selectedPlan);
@@ -181,6 +182,8 @@ export class CreateComponent implements OnInit {
       year = this.selectedYear.id;
     }
     this.planService.getListInspectionPlans(fieldsCode, year).subscribe(rs => {
+      this.isDisabledSelectBox = false;
+      this.isLoadFirst = false;
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.listPlans = result.data;
@@ -190,12 +193,22 @@ export class CreateComponent implements OnInit {
           let period = plan.period ? plan.period : "";
           plan.name = this.translate.instant("inspection-team-name").replace("{Type}", type).replace("{Fields}", fields).replace("{Period}", period);
         }
+
+        if (!this.isCreatePage && this.selectedPlan.code) {
+          let selectedPlan = this.listPlans.filter((item) => item.code === this.selectedPlan.code)[0];
+          if (selectedPlan) this._selectboxPlan.selectedRow(selectedPlan);
+          else this._selectboxPlan.refresh();
+        } else {
+          this._selectboxPlan.refresh();
+        }
+
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
     }, error => {
+      this.isDisabledSelectBox = false;
       this.toast.error(error.message);
-    })
+    });
   }
 
   back() {
@@ -312,11 +325,6 @@ export class CreateComponent implements OnInit {
   //#endregion
 
   //#region edit feature
-  onSelectField($event) {
-    this.selectedField = $event.data;
-    this.loadListPlans();
-  }
-
   loadYears() {
     this.yearsList = this.basicService.getYearsList(true);
   }
@@ -324,6 +332,15 @@ export class CreateComponent implements OnInit {
   onChangeYear($event) {
     this.selectedYear = $event.data;
     this.yearValue = this.selectedYear.id;
+    this.isDisabledSelectBox = true;
+    this._selectboxPlan.refresh();
+    if (!this.isLoadFirst) this.loadListPlans();
+  }
+
+  onSelectField($event) {
+    this.selectedField = $event.data;
+    this.isDisabledSelectBox = true;
+    this._selectboxPlan.refresh();
     this.loadListPlans();
   }
 
@@ -356,12 +373,25 @@ export class CreateComponent implements OnInit {
           nameEn: "",
           subCode: ""
         });
-        let selectedObjClass = this.objClassList.filter((item) => item.code === this.objClassCode)[0];
-        if (selectedObjClass) {
-          this._selectboxObjClass.selectedRow(selectedObjClass);
-        } else {
-          this._selectboxObjClass.selectedRow(this.objClassList[0]);
+
+        if (this.isCreatePage) {
+          // select fields
+          let selectedObjClass = this.objClassList.filter((item) => item.code === this.objClassCode)[0];
+          if (selectedObjClass) {
+            this._selectboxObjClass.selectedRow(selectedObjClass);
+          } else {
+            this._selectboxObjClass.selectedRow(this.objClassList[0]);
+          }
+
+          // select years
+          let selectedYear = this.yearsList.filter((item) => item.id === this.yearValue)[0];
+          if (selectedYear) {
+            this._selectboxYearList.selectedRow(selectedYear);
+          } else {
+            this._selectboxYearList.selectedRow(this.objClassList[0]);
+          }
         }
+
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }

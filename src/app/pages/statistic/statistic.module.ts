@@ -8,23 +8,20 @@ import { SharedModule } from '@app/shared/shared.module';
 import { ReusedModule } from '@app/reused/reused.module';
 
 import { ReportService } from './shared/services/report.service';
+import { TabsCountComponent } from './tabs/tabs-count/tabs-count.component';
 
 
 
 @NgModule({
-  declarations: [ 
-  ],
+  declarations: [],
   imports: [
     CommonModule,
     SharedModule,
     ReusedModule,
     StatisticRoutingModule,
     TranslateModule.forChild(),
-
   ],
-  exports: [
-
-  ],
+  exports: [],
   providers :[
     ReportService,
     DatePipe
