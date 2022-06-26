@@ -138,127 +138,41 @@ export class TabsCountComponent implements OnInit {
   //#endregion
 
   //#region Constructor
-
   constructor(private reported: ReportService,
     public toast: ToastrService,
     public basicService: BasicService
   ) {
 
   }
-
   //#endregion
 
   //#region Lifecycle Hook
-
   public ngOnInit() {
 
   }
-
   //#endregion
 
   //#region Event
-
   handleViewDetailStatistic(event) {
     this.onViewDetailStatistic.emit(event);
   }
-
   //#endregion
 
   //#region Data
-
   generateData(index) {
-    let dataTableGenerate = [];
     this.dataTableGenerateAll = [];
-    let cri = this.cri.values;
-    // if (this.typeLocation == 'district') {
-    //   for (let i = 0; i < this.location.length; i++) {
-    //     dataTableGenerate = [];
-    //     dataTableGenerate.push(this.location[i].name);
-    //     for (let u = 0; u < cri.length; u++) {
-    //       let stringCode = index + '_' + this.location[i].code + '_' + cri[u].code;
-    //       const extra = { 
-    //         time: index,
-    //         criteriaCode: cri[u].code,
-    //         districtCode: this.location[i].code,
-    //       };
-    //       var value = this.checkValue(stringCode, extra);
-
-    //       dataTableGenerate.push(value);
-    //     }
-    //     this.dataTableGenerateAll.push(dataTableGenerate);
-    //   }
-    // }
-    // if (this.typeLocation == 'ward') {
-    //   let codeDis = this.location[0].code;
-    //   let ward = this.location[0].wards;
-    //   for (let i = 0; i < ward.length; i++) {
-    //     dataTableGenerate = [];
-    //     dataTableGenerate.push(ward[i].name);
-    //     for (let u = 0; u < cri.length; u++) {
-    //       let stringCode = index + '_' + codeDis + '_' + ward[i].code + '_' + cri[u].code;
-          
-    //       const extra = { 
-    //         time: index,
-    //         criteriaCode: cri[u].code,
-    //         districtCode: codeDis,
-    //         wardCode: ward[i].code,
-    //       };
-
-    //       var value = this.checkValue(stringCode, extra);
-
-    //       dataTableGenerate.push(value);
-    //     }
-    //     this.dataTableGenerateAll.push(dataTableGenerate);
-    //   }
-    // }
     this.addTotal(this.dataTableGenerateAll)
   }
 
   generateData3(index) {
-    let dataTableGenerate = [];
     this.dataTableGenerateAll = [];
-    // if (this.typeLocation == 'district') {
-    //   for (let i = 0; i < this.location.length; i++) {
-    //     dataTableGenerate = [];
-    //     dataTableGenerate.push(this.location[i].name);
-    //     let stringCode = index + '_' + this.location[i].code;
-          
-    //     const extra = { 
-    //       time: index,
-    //       districtCode: this.location[i].code,
-    //     };
-
-    //     var value = this.checkValue(stringCode, extra);
-    //     dataTableGenerate.push(value);
-    //     this.dataTableGenerateAll.push(dataTableGenerate);
-    //   }
-    // }
-    // if (this.typeLocation == 'ward') {
-    //   let codeDis = this.location[0].code;
-    //   let ward = this.location[0].wards;
-    //   for (let i = 0; i < ward.length; i++) {
-    //     dataTableGenerate = [];
-    //     dataTableGenerate.push(ward[i].name);
-    //     let stringCode = index + '_' + codeDis + '_' + ward[i].code;
-          
-    //     const extra = { 
-    //       time: index,
-    //       districtCode: codeDis,
-    //       wardCode: ward[i].code,
-    //     };
-
-    //     var value = this.checkValue(stringCode, extra);
-    //     dataTableGenerate.push(value);
-    //     this.dataTableGenerateAll.push(dataTableGenerate);
-    //   }
-    // }
     this.addTotal(this.dataTableGenerateAll)
   }
 
   generateData21() {
+    debugger
     let dataTableGenerate = [];
     this.dataTableGenerateAll = [];
-    debugger
     if (this.typeLocation == '') {
       if (this.cri == null) {
         for (let i = 0; i < this.times.length; i++) {
@@ -290,37 +204,27 @@ export class TabsCountComponent implements OnInit {
   generateData2() {
     let dataTableGenerate = [];
     this.dataTableGenerateAll = [];
-    // let cri = this.cri.values;
     let cri = this.fields;
-
     for (let i = 0; i < this.times.length; i++) {
       dataTableGenerate = [];
-      dataTableGenerate.push(this.times[i].name);
       for (let u = 0; u < cri.length; u++) {
         let stringCode = this.times[i].code + '_' + cri[u].code;
-
         const extra = {
           time: this.times[i].code,
           criteriaCode: cri[u].code,
-        }
-
-        var value = this.checkValue(stringCode, extra);
-
-        dataTableGenerate.push(value);
+        };
+        dataTableGenerate = this.checkValue(stringCode, extra);
       }
-      this.dataTableGenerateAll.push(dataTableGenerate);
+      this.dataTableGenerateAll.push([this.times[i].name, ...dataTableGenerate]);
     }
     this.addTotal(this.dataTableGenerateAll)
-
   }
 
   generateDataAll() {
     this.dataTableGenerateAll = [];
     let value = this.checkValue('_');
-    debugger
     this.dataTableGenerateAll.push(['Tất cả', ...value]);
   }
-
   //#endregion
 
   //#region Method
@@ -368,7 +272,6 @@ export class TabsCountComponent implements OnInit {
       let time = this.times[0].name;
       if (this.times.length == 1) {
         this.title = this.title + ' ' + this.times[0].name.toLowerCase();
-
       }
       else {
         if (time != null && time.includes('Năm')) {
@@ -388,7 +291,6 @@ export class TabsCountComponent implements OnInit {
         }
       }
     }
-
   }
 
   // checkDisOrWard(data) {
@@ -543,6 +445,5 @@ export class TabsCountComponent implements OnInit {
     }
     this.dataTableGenerateAll.push(dataTableGenerate);
   }
-
   //#endregion
 }
