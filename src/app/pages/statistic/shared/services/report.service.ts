@@ -355,10 +355,10 @@ export class ReportService {
     }
     checkDataCallApiRecord(data) {
         var url = "";
-        if (data.wardCode != null) {
+        if (data?.wardCode != null) {
             url = `wardCode=${data.wardCode}`;
         }
-        if (data.districtCode != null) {
+        if (data?.districtCode != null) {
             url = url + `&districtCode=${data.districtCode}`;
         }
 
