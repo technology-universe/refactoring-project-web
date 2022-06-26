@@ -258,166 +258,29 @@ export class TabsCountComponent implements OnInit {
   generateData21() {
     let dataTableGenerate = [];
     this.dataTableGenerateAll = [];
-
-    // if (this.typeLocation == 'district') {
-    //   if (this.cri != null) {
-    //     let cri = this.cri.values;
-    //     for (let i = 0; i < this.location.length; i++) {
-    //       dataTableGenerate = [];
-    //       dataTableGenerate.push(this.location[i].name);
-    //       for (let u = 0; u < cri.length; u++) {
-    //         let stringCode = this.location[i].code + '_' + cri[u].code;
-
-    //         const extra = {
-    //           criteriaCode: cri[u].code,
-    //           districtCode: this.location[i].code,
-    //         }
-
-    //         var value = this.checkValue(stringCode, extra);
-
-    //         dataTableGenerate.push(value);
-    //       }
-    //       this.dataTableGenerateAll.push(dataTableGenerate);
-    //     }
-    //   }
-    //   else {
-    //     for (let i = 0; i < this.location.length; i++) {
-    //       dataTableGenerate = [];
-    //       dataTableGenerate.push(this.location[i].name);
-    //       let stringCode = this.location[i].code;
-
-    //       const extra = {
-    //         districtCode: this.location[i].code,
-    //       }
-
-    //       var value = this.checkValue(stringCode, extra);
-
-    //       dataTableGenerate.push(value);
-    //       this.dataTableGenerateAll.push(dataTableGenerate);
-    //     }
-    //   }
-
-    // }
-    // if (this.typeLocation == 'ward') {
-    //   if (this.cri != null) {
-    //     let cri = this.cri.values;
-    //     let location = this.location[0].wards;
-    //     let disCode = this.location[0].code;
-    //     for (let i = 0; i < location.length; i++) {
-    //       dataTableGenerate = [];
-    //       dataTableGenerate.push(location[i].name);
-    //       for (let u = 0; u < cri.length; u++) {
-    //         let stringCode = disCode + '_' + location[i].code + '_' + cri[u].code;
-
-    //         const extra = {
-    //           criteriaCode: cri[u].code,
-    //           districtCode: disCode,
-    //           wardCode: location[i].code,
-    //         }
-
-    //         var value = this.checkValue(stringCode, extra);
-
-    //         dataTableGenerate.push(value);
-    //       }
-    //       this.dataTableGenerateAll.push(dataTableGenerate);
-    //     }
-    //   }
-    //   else {
-    //     let location = this.location[0].wards;
-    //     let disCode = this.location[0].code;
-    //     for (let i = 0; i < location.length; i++) {
-    //       dataTableGenerate = [];
-    //       dataTableGenerate.push(location[i].name);
-    //       let stringCode = disCode + '_' + location[i].code;
-
-    //       const extra = {
-    //         districtCode: disCode,
-    //         wardCode: location[i].code,
-    //       }
-
-    //       var value = this.checkValue(stringCode, extra);
-
-    //       dataTableGenerate.push(value);
-    //       this.dataTableGenerateAll.push(dataTableGenerate);
-    //     }
-    //   }
-    // }
-    // if (this.typeLocation == '') {
-    //   if (this.cri == null) {
-    //     for (let i = 0; i < this.times.length; i++) {
-    //       dataTableGenerate = [];
-    //       dataTableGenerate.push(this.times[i].name);
-
-    //       let stringCode = this.times[i].code;
-
-    //       const extra = {
-    //         time: this.times[i].code,
-    //       }
-
-    //       var value = this.checkValue(stringCode, extra);
-
-    //       dataTableGenerate.push(value);
-
-    //       this.dataTableGenerateAll.push(dataTableGenerate);
-    //     }
-    //   }
-    //   else {
-    //     let cri = this.cri.values;
-    //     for (let i = 0; i < cri.length; i++) {
-    //       dataTableGenerate = [];
-    //       dataTableGenerate.push(cri[i].name);
-
-    //       let stringCode = cri[i].code;
-
-    //       const extra = {
-    //         criteriaCode: cri[i].code,
-    //       }
-
-    //       var value = this.checkValue(stringCode, extra);
-
-    //       dataTableGenerate.push(value);
-
-    //       this.dataTableGenerateAll.push(dataTableGenerate);
-    //     }
-    //   }
-    // }
     debugger
     if (this.typeLocation == '') {
       if (this.cri == null) {
         for (let i = 0; i < this.times.length; i++) {
           dataTableGenerate = [];
-          dataTableGenerate.push(this.times[i].name);
-
           let stringCode = this.times[i].code;
-
           const extra = {
             time: this.times[i].code,
-          }
-
-          var value = this.checkValue(stringCode, extra);
-
-          dataTableGenerate.push(value);
-
-          this.dataTableGenerateAll.push(dataTableGenerate);
+          };
+          dataTableGenerate = this.checkValue(stringCode, extra);
+          this.dataTableGenerateAll.push([this.times[i].name, ...dataTableGenerate]);
         }
       }
       else {
         let cri = this.fields;
         for (let i = 0; i < cri.length; i++) {
           dataTableGenerate = [];
-          dataTableGenerate.push(cri[i].name);
-
           let stringCode = cri[i].code;
-
           const extra = {
             criteriaCode: cri[i].code,
-          }
-
-          var value = this.checkValue(stringCode, extra);
-
-          dataTableGenerate.push(value);
-
-          this.dataTableGenerateAll.push(dataTableGenerate);
+          };
+          dataTableGenerate = this.checkValue(stringCode, extra);
+          this.dataTableGenerateAll.push([cri[i].name, ...dataTableGenerate]);
         }
       }
     }
