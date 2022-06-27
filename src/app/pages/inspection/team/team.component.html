@@ -29,6 +29,18 @@
                             </div>
                         </div>
                         <div class="col-md-6 col-xs-12 pl-2">
+                            <div class="row pt-0 pb-0">
+                                <div class="col-2 pt-0 pb-0 my-auto">
+                                    <label class="title-label">{{'busi-proc-config-admstr_proced_sector' | translate}}</label>
+                                </div>
+                                <div class="col-10 pt-0 pb-0 pl-2">
+                                    <!-- <searchable-selectbox [selectedData]="selectedField" [data]="objClassList" [title]="'inspection-plan-selectbox_field_title'" (onSelect)="onSelectField($event)"></searchable-selectbox> -->
+                                    <selectbox-w-search #selectboxObjClass class="selectbox col-lg-7 col-md-7 boxwidth"
+                                        [searchId]="'searchWidgetAttributesId'" [data]="objClassList" [title]="'inspection-plan-selectbox_field_title'"
+                                        (onSelect)="onSelectField($event)">
+                                    </selectbox-w-search>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
