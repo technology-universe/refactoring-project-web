@@ -1777,6 +1777,23 @@ export class MapService {
     return this.http.get(url, { responseType: "blob" });
   }
 
+  public downloadFeatureFromLayerChemistry(
+    layerCode: string,
+    layerSubCode: string,
+    searchKey: string
+  ) {
+    let url = this.mainApiUrl
+      .concat(LayerConstant.LAYER_EXPORT_DATA_CHEMISTRY)
+      .replace("{layer_code}", layerCode.toLowerCase())
+      .replace("{searchKey}", searchKey);
+
+    if (layerSubCode)
+      url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
+    else url = url.replace("/{layer_subCode}", "");
+
+    return this.http.get(url, { responseType: "blob" });
+  }
+
   public getSearchSpatialData(ids: string[], layerData: LayerEditorModel) {
     let data = {
       ids: ids,

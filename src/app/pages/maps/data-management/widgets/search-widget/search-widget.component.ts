@@ -194,11 +194,19 @@ export class SearchWidgetComponent implements OnInit {
   }
 
   downloadExcel(){
-    this.mapService.downloadFeatureFromLayer(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKeyForDownload).subscribe(rs => {
-      Basic.exportExcel(rs, this.selectedLayer.code);
-    }, error => {
-      this.toast.error(error.message);
-    })  
+    if (this.selectedLayer.code === "ChemicalEnt") {
+      this.mapService.downloadFeatureFromLayerChemistry(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKeyForDownload).subscribe(rs => {
+        Basic.exportExcel(rs, this.selectedLayer.code);
+      }, error => {
+        this.toast.error(error.message);
+      })  
+    } else {
+      this.mapService.downloadFeatureFromLayer(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKeyForDownload).subscribe(rs => {
+        Basic.exportExcel(rs, this.selectedLayer.code);
+      }, error => {
+        this.toast.error(error.message);
+      })  
+    }
   }
 
   clearAttributesSearch(){
