@@ -269,11 +269,9 @@ export class DetailDocumentComponent implements OnInit {
 
   downloadCriterial() {
     this.documentService.downloadCriterial(this.selectedDocumentId).subscribe(res => {
-      var blobURL = URL.createObjectURL(res);
-      window.open(blobURL);
+      saveAs(res, "PBDocument-Ctriterial-" + new Date().toISOString().slice(0, 10));
     }, error => {
       this.toast.error(error.message);
     });
   }
-
 }
