@@ -319,7 +319,7 @@ export class DocumentService {
   }
 
   downloadCriterial(docmentId) {
-    const url = `${this.reportAPI}${Constant.DOWNLOAD_CRITERIAL}`
+    const url = `${this.mainApiUrl}${Constant.DOWNLOAD_CRITERIAL}`
       .replace('{docmentId}', docmentId)
 
     return this.http.get(url, { responseType: 'blob' });

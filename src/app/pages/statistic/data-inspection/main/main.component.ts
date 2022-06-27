@@ -275,9 +275,11 @@ export class MainComponent implements OnInit {
         return
       }
     }
-    // this.check();
+    
+    this.check();
     // this.checkArea();
     // this.checkCriterion();
+
     // inspectionType: tất cả: 0, Đã thanh tra: 1, Chưa thanh tra: 2
     const data = {
       inspectionType: this.selectitonInspectionCode,
@@ -409,8 +411,7 @@ export class MainComponent implements OnInit {
   // }
 
   onChangeInspectionType($event) {
-    this.selectitonInspectionCode = $event.target.value;
-    // if (this.selectitonInspectionCode == 'null') { this.selectitonInspectionCode = null }
+    this.selectitonInspectionCode = parseInt($event.target.value);
   }
 
   onChangeMonth($event) {
@@ -526,7 +527,7 @@ export class MainComponent implements OnInit {
     this.selectionToDate = null;
     this.selectionYear = null;
     this.selectionMonth = null;
-    this.selectitonInspectionCode = null;
+    this.selectitonInspectionCode = 0;
     this._selectbox.refresh();
     this.selectionDataId = null;
     this.dataStatistic = null;

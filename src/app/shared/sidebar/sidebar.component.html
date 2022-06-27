@@ -59,7 +59,7 @@
                 <ng-container>
                     <div *ngFor="let data of showMenuData">
                         <div *ngIf="data.child.length == 0">
-                            <li class="nav-item" *ngIf="isAdmin || (!isAdmin && !data.isAdmin)" [ngClass]="{'active': activeUrl.includes(data.routerLink)}">
+                            <li class="nav-item" *ngIf="isAdmin || (!isAdmin && !data.isAdmin)" [ngClass]="{'active': activeUrl == data.routerLink}">
                                 <a class="nav-link" routerLink="{{data.routerLink}}">
                                     <span class="menu-title">{{data.name | translate}}</span>
                                     <i class="mdi {{data.icon}} menu-icon"></i>
@@ -67,7 +67,7 @@
                             </li>
                         </div>
                         <div *ngIf="data.child.length > 0">
-                            <li class="nav-item" *ngIf="isAdmin || (!isAdmin && !data.isAdmin)" [ngClass]="{'active': activeUrl.includes(data.routerLink)}">
+                            <li class="nav-item" *ngIf="isAdmin || (!isAdmin && !data.isAdmin)" [ngClass]="{'active': activeUrl == data.routerLink}">
                                 <a class="nav-link" (click)="data.isExpand = !data.isExpand" [attr.aria-expanded]="data.isExpand" attr.aria-controls="{{data.icon}}">
                                     <span class="menu-title overflow-title">{{data.name | translate}}</span>
                                     <i class="menu-arrow"></i>
@@ -77,7 +77,7 @@
                                     <ng-container *ngFor="let child of data.child">
                                         <ul class="nav flex-column sub-menu" *ngIf="isAdmin || (!isAdmin && (!child.isCheckPerm || (child.isCheckPerm && checkPermission(child.isCheckPerm.objClass))))">
                                             <li class="nav-item"> 
-                                                <a class="nav-link overflow-link" title="{{child.name | translate}}" routerLink="{{child.routerLink}}" [ngClass]="{'active': activeUrl.includes(child.routerLink)}">{{child.name | translate}}</a>
+                                                <a class="nav-link overflow-link" title="{{child.name | translate}}" routerLink="{{child.routerLink}}" [ngClass]="{'active': activeUrl == child.routerLink}">{{child.name | translate}}</a>
                                             </li>
                                         </ul>
                                     </ng-container>
@@ -87,7 +87,7 @@
                     </div>
                 </ng-container>
                 <!-- <ng-container *ngIf="isEnt">
-                    <li class="nav-item" [ngClass]="{'active': activeUrl.includes(sidebarEntData.routerLink)}">
+                    <li class="nav-item" [ngClass]="{'active': activeUrl==sidebarEntData.routerLink)}">
                         <a class="nav-link" routerLink="{{sidebarEntData.routerLink}}">
                             <span class="menu-title">{{sidebarEntData.name | translate}}</span>
                             <i class="mdi {{sidebarEntData.icon}} menu-icon"></i>
@@ -99,7 +99,7 @@
                 <ng-container *ngIf="!isEnt">
                     <div *ngFor="let data of showMenuData">
                         <div *ngIf="data.child.length == 0">
-                            <li class="nav-item" *ngIf="isAdmin || (!isAdmin && !data.isAdmin)" [ngClass]="{'active': activeUrl.includes(data.routerLink)}">
+                            <li class="nav-item" *ngIf="isAdmin || (!isAdmin && !data.isAdmin)" [ngClass]="{'active': activeUrl == data.routerLink}">
                                 <a class="nav-link" routerLink="{{data.routerLink}}">
                                     <span class="menu-title">{{data.name | translate}}</span>
                                     <i class="mdi {{data.icon}} menu-icon"></i>
@@ -108,7 +108,7 @@
                         </div>
                         <div *ngIf="data.child.length > 0">
                             <li class="nav-item" *ngIf="isAdmin || (!isAdmin && !data.isAdmin)" 
-                                [ngClass]="{'active': activeUrl.includes(data.routerLink), 'hover-open': hoverName == data.name}"
+                                [ngClass]="{'active': activeUrl == data.routerLink, 'hover-open': hoverName == data.name}"
                                 (mouseover)="hoverName=data.name" (mouseout)="hoverName=''"
                             >
                                 <a class="nav-link" (click)="data.isExpand = !data.isExpand" [attr.aria-expanded]="data.isExpand" attr.aria-controls="{{data.icon}}">
@@ -120,7 +120,7 @@
                                     <ng-container *ngFor="let child of data.child">
                                         <ul class="nav flex-column sub-menu" *ngIf="isAdmin || (!isAdmin && (!child.isCheckPerm || (child.isCheckPerm && checkPermission(child.isCheckPerm.objClass))))">
                                             <li class="nav-item"> 
-                                                <a class="nav-link overflow-link" title="{{child.name | translate}}" routerLink="{{child.routerLink}}" [ngClass]="{'active': activeUrl.includes(child.routerLink)}">{{child.name | translate}}</a>
+                                                <a class="nav-link overflow-link" title="{{child.name | translate}}" routerLink="{{child.routerLink}}" [ngClass]="{'active': activeUrl == child.routerLink}">{{child.name | translate}}</a>
                                             </li>
                                         </ul>
                                     </ng-container>
@@ -130,7 +130,7 @@
                     </div>
                 </ng-container>
                 <ng-container *ngIf="isEnt">
-                    <li class="nav-item" [ngClass]="{'active': activeUrl.includes(sidebarEntData.routerLink)}">
+                    <li class="nav-item" [ngClass]="{'active': activeUrl == sidebarEntData.routerLink}">
                         <a class="nav-link" routerLink="{{sidebarEntData.routerLink}}">
                             <span class="menu-title">{{sidebarEntData.name | translate}}</span>
                             <i class="mdi {{sidebarEntData.icon}} menu-icon"></i>
