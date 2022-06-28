@@ -2,7 +2,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ChangeURLModel } from '@app/shared/models/global.model';
-import { debug } from 'console';
 
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
@@ -16,6 +15,7 @@ import { criteria } from '../../../shared/sharemodles/models';
 })
 export class TabsCountComponent implements OnInit {
   fields: any;
+  inspectionType: number;
 
   //#region Input, Output
   @Input()
@@ -26,6 +26,7 @@ export class TabsCountComponent implements OnInit {
       this.titleStatictis = [];
       this.typeLocation = '';
       this.title = '';
+      this.inspectionType = data.statistic.inspectionType;
       this.dataStatistic = data.statistic;
       // this.statistic = data.dataStatistic.statistic;
       this.statistic = data.dataStatistic.statisticInspection;
@@ -35,9 +36,6 @@ export class TabsCountComponent implements OnInit {
       this.times = data.dataStatistic.structure.times;
       this.objectClass = (data.dataStatistic.structure.objClass?.name) ? data.dataStatistic.structure.objClass.name : "NULL";
       this.show = true;
-
-      debugger
-      console.log("data", data);
 
       if (this.cri != null && this.location != null && this.times != null) {
         this.modelCode = 4;
@@ -170,7 +168,6 @@ export class TabsCountComponent implements OnInit {
   }
 
   generateData21() {
-    debugger
     let dataTableGenerate = [];
     this.dataTableGenerateAll = [];
     if (this.typeLocation == '') {
@@ -182,6 +179,8 @@ export class TabsCountComponent implements OnInit {
             time: this.times[i].code,
           };
           dataTableGenerate = this.checkValue(stringCode, extra);
+          if (this.inspectionType == 1) dataTableGenerate = dataTableGenerate.filter((item) => item.code != 2) // loại bỏ value "Chưa thanh tra"
+          if (this.inspectionType == 2) dataTableGenerate = dataTableGenerate.filter((item) => item.code != 1) // loại bỏ value "Đã thanh tra"
           this.dataTableGenerateAll.push([this.times[i].name, ...dataTableGenerate]);
         }
       }
@@ -194,6 +193,8 @@ export class TabsCountComponent implements OnInit {
             criteriaCode: cri[i].code,
           };
           dataTableGenerate = this.checkValue(stringCode, extra);
+          if (this.inspectionType == 1) dataTableGenerate = dataTableGenerate.filter((item) => item.code != 2) // loại bỏ value "Chưa thanh tra"
+          if (this.inspectionType == 2) dataTableGenerate = dataTableGenerate.filter((item) => item.code != 1) // loại bỏ value "Đã thanh tra"
           this.dataTableGenerateAll.push([cri[i].name, ...dataTableGenerate]);
         }
       }
@@ -215,6 +216,8 @@ export class TabsCountComponent implements OnInit {
         };
         dataTableGenerate = this.checkValue(stringCode, extra);
       }
+      if (this.inspectionType == 1) dataTableGenerate = dataTableGenerate.filter((item) => item.code != 2) // loại bỏ value "Chưa thanh tra"
+      if (this.inspectionType == 2) dataTableGenerate = dataTableGenerate.filter((item) => item.code != 1) // loại bỏ value "Đã thanh tra"
       this.dataTableGenerateAll.push([this.times[i].name, ...dataTableGenerate]);
     }
     this.addTotal(this.dataTableGenerateAll)
@@ -223,6 +226,8 @@ export class TabsCountComponent implements OnInit {
   generateDataAll() {
     this.dataTableGenerateAll = [];
     let value = this.checkValue('_');
+    if (this.inspectionType == 1) value = value.filter((item) => item.code != 2) // loại bỏ value "Chưa thanh tra"
+    if (this.inspectionType == 2) value = value.filter((item) => item.code != 1) // loại bỏ value "Đã thanh tra"
     this.dataTableGenerateAll.push(['Tất cả', ...value]);
   }
   //#endregion
@@ -303,37 +308,34 @@ export class TabsCountComponent implements OnInit {
   // }
 
   getObjectKey(data) {
+    const INSPECTED = "Đã thanh tra";
+    const NOT_INSPECTED = "Chưa thanh tra";
     this.objectData = [];
     if (this.typeLocation == '') {
       if (this.times != null) {
         this.objectData.push('Thời gian');
         if (data == null) {
-          // this.objectData.push("Số lượng");
-          this.objectData.push("Chưa thanh tra");
-          this.objectData.push("Đã thanh tra");
+          this.objectData.push(INSPECTED);
+          this.objectData.push(NOT_INSPECTED);
         }
         else {
-          // for (let i = 0; i < data.values.length; i++) {
-          //   this.objectData.push(data.values[i].name);
-          // }
           for (let i = 0; i < data.length; i++) {
             this.objectData.push(data[i].name);
           }
         }
       }
       else {
-        // this.objectData.push("Tiêu chí");
-        // this.objectData.push("Số lượng");
         this.objectData.push("Lĩnh vực");
-        this.objectData.push("Chưa thanh tra");
-        this.objectData.push("Đã thanh tra");
+        this.objectData.push(INSPECTED);
+        this.objectData.push(NOT_INSPECTED);
       }
     }
-    console.log("title-table:", this.objectData);
+    if (this.inspectionType === 1) this.objectData = this.objectData.filter((item) => item != NOT_INSPECTED); // Loại bỏ value "Chưa thanh tra"
+    if (this.inspectionType === 2) this.objectData = this.objectData.filter((item) => item != INSPECTED); // Loại bỏ value "Đã thanh tra"
+    // console.log("title-table:", this.objectData);
   }
 
   checkValue(stringCode, extra: any = {}) {
-    debugger
     const timeType = this.dataStatistic.timeType?.toLowerCase();
     const { criteriaCode, time, districtCode, wardCode } = extra;
     const detailStatistic = { ... this.dataStatistic };
@@ -360,7 +362,6 @@ export class TabsCountComponent implements OnInit {
           break;
       }
     }
-
     for (let i = 0; i < this.statistic.length; i++) {
       if (this.statistic[i].code == stringCode) {
         this.statistic[i].extra = detailStatistic;

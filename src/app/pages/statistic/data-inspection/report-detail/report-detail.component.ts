@@ -20,8 +20,8 @@ export class ReportDetailComponent implements OnInit {
   title: string = '';
   outData: any = null;
   currentSelect: number = 0;
-  statisticAPI: dataCreateApi = null;
-  _statisticAPI: dataCreateApi = null;
+  statisticAPI: any = null;
+  _statisticAPI: any = null;
   _statisticData: any = null;
 
   @Input()
@@ -48,9 +48,6 @@ export class ReportDetailComponent implements OnInit {
         title: this.title
       }
 
-      debugger
-      console.log("data", data);
-
       // this.checkDisOrWard(this.location);
       this.generateTitle();
 
@@ -70,7 +67,7 @@ export class ReportDetailComponent implements OnInit {
       // }
 
       if (this.fields != null && this.times != null || this.fields == null && this.times != null) {
-        this.titleStatictis = this.times;
+        this.titleStatictis = JSON.parse(JSON.stringify(this.times)); // clone object
         this.genderStatisticTitle();
         this.selectItem(this.titleStatictis[this.currentSelect], this.currentSelect)
       }
@@ -129,6 +126,7 @@ export class ReportDetailComponent implements OnInit {
     if (this.titleStatictis.length > 1) {
       if (this._statisticAPI.timeType == "Quarter") {
         const data = {
+          inspectionType: this._statisticAPI.inspectionType,
           objClassCode: this._statisticAPI.objClassCode,
           objClassSubCode: this._statisticAPI.objClassSubCode,
           timeType: this._statisticAPI.timeType,
@@ -145,6 +143,7 @@ export class ReportDetailComponent implements OnInit {
       }
       if (this._statisticAPI.timeType == "Month") {
         const data = {
+          inspectionType: this._statisticAPI.inspectionType,
           objClassCode: this._statisticAPI.objClassCode,
           objClassSubCode: this._statisticAPI.objClassSubCode,
           timeType: this._statisticAPI.timeType,
@@ -172,7 +171,8 @@ export class ReportDetailComponent implements OnInit {
       // this.checkTitleClass();
     }
     else { 
-      this.title = this.title + ' tất cả';
+      this.title = this.title + ' tất cả lĩnh vực';
+      this.checkTitleTime();
       // this.checkTitleClass(); 
     }
   }
@@ -205,31 +205,31 @@ export class ReportDetailComponent implements OnInit {
   //   }
   // }
 
-  // checkTitleTime() {
-  //   if (this.times != null) {
-  //     let time = this.times[0].name;
-  //     if (this.times.length == 1) {
-  //       this.title = this.title + ' ' + this.times[0].name.toLowerCase();
-  //     }
-  //     else {
-  //       if (time != null && time.includes('Năm')) {
-  //         this.title = this.title + ' tất cả các năm.';
-  //       }
-  //       if (time != null && time.includes('Tháng')) {
-  //         let index = time.indexOf("/");
-  //         let length = time.length;
-  //         let year = time.slice(index + 1, length)
-  //         this.title = this.title + ' tất cả các tháng năm ' + year;
-  //       }
-  //       if (time != null && time.includes('Quý')) {
-  //         let index = time.indexOf("/");
-  //         let length = time.length;
-  //         let year = time.slice(index + 1, length)
-  //         this.title = this.title + ' tất cả các quý năm ' + year;
-  //       }
-  //     }
-  //   }
-  // }
+  checkTitleTime() {
+    if (this.times != null) {
+      let time = this.times[0].name;
+      if (this.times.length == 1) {
+        this.title = this.title + ' ' + this.times[0].name.toLowerCase();
+      }
+      else {
+        if (time != null && time.includes('Năm')) {
+          this.title = this.title + ' tất cả các năm.';
+        }
+        if (time != null && time.includes('Tháng')) {
+          let index = time.indexOf("/");
+          let length = time.length;
+          let year = time.slice(index + 1, length)
+          this.title = this.title + ' tất cả các tháng năm ' + year;
+        }
+        if (time != null && time.includes('Quý')) {
+          let index = time.indexOf("/");
+          let length = time.length;
+          let year = time.slice(index + 1, length)
+          this.title = this.title + ' tất cả các quý năm ' + year;
+        }
+      }
+    }
+  }
 
   // checkDisOrWard(data) {
   //   if (data == null) return
