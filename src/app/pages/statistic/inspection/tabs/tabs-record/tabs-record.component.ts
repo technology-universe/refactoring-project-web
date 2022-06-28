@@ -26,6 +26,7 @@ export class TabsRecordComponent implements OnInit {
   set statistic(data: any) {
     if (data != null) {
       this._statistic = data;
+      debugger
       this.isShowSelectbox = false;
 
       if (data.criteriaCode) {
@@ -123,7 +124,7 @@ export class TabsRecordComponent implements OnInit {
   isShowSelectbox: boolean = false
   listCriterion: listCri[];
   criterionUrl: string;
-  selectionCriterionCode: string = 'null';
+  selectionCriterionCode: string = '0';
   nameCri: string;
   urlCri: string;
   // countRecord: string = '';
@@ -150,6 +151,7 @@ export class TabsRecordComponent implements OnInit {
   public ngOnInit() {}
 
   public ngOnChanges(changes: SimpleChanges): void {
+    debugger
     if (changes.statistic.currentValue) {
       this.url = this.reported.checkDataCallApiRecord(this._statistic);
       this.urlCri = '';
@@ -166,6 +168,7 @@ export class TabsRecordComponent implements OnInit {
           this.criterionUrl = criValue.code + 'code';
         }
         this.listCriterion = criValue.values;
+        this.listCriterion.unshift({ code: "0", name: "Tất cả" });
       }
 
       this.selectionCriterionCode = this.listCriterion?.length ? this.listCriterion[0]?.code : '';
@@ -232,9 +235,8 @@ export class TabsRecordComponent implements OnInit {
 
     this.selectionCriterionCode = event?.data?.code;
     const criterionCode = this.selectionCriterionCode
-
+    debugger
     this.urlCri = criterionCode != 'null' ? `&${this.criterionUrl}=${criterionCode}` : "";
-
     this.getDataRecord(this.urlCri);
   }
 
@@ -252,7 +254,8 @@ export class TabsRecordComponent implements OnInit {
     //     this.countRecord = result.data.length.toString();
     //   }
     // });
-    this.reported.getDataTableListPaging(this.objClassCode, this.objClassSubCode, this.page, this.pageSize, "code", "asc", "", this.url, criUrl).subscribe(rs => {
+    debugger
+    this.reported.getDataTableInspectionListPaging(this.objClassCode, this.selectionCriterionCode, this.page, this.pageSize, "code", "asc", "", this.url, "").subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.allDataTable = result.data.content;
@@ -269,8 +272,7 @@ export class TabsRecordComponent implements OnInit {
         this.toast.error(this.translate.instant("globle_system_error"))
       }
       else this.toast.error(error.statusText);
-
-    })
+    });
 
   }
 

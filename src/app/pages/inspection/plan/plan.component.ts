@@ -326,8 +326,7 @@ export class PlanComponent implements OnInit {
 
   exportExcel() {
     this.planService.exportExcelPlan().subscribe(res => {
-      var blobURL = URL.createObjectURL(res);
-      window.open(blobURL);
+      saveAs(res, "PBDocument-InspectionPlan-" + new Date().toISOString().slice(0, 10));
     }, error => {
       this.toast.error(error.message);
     });

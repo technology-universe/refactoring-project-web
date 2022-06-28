@@ -47,11 +47,11 @@
                 <div class="col-5 pl-2 pt-0 pb-0">
                     <div class="group-right-items row">
                         <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
-                        <button class="btn btn-success" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="exportExcel()"><i class="mdi mdi-file-excel"></i> {{"statistic-export-excel" | translate}}</button>
                         <form class="app-search mr-2">
                             <searchbox [id]='"InspectionTeamSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
                         <button class="btn btn-primary" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                        <button class="btn btn-success" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="exportExcel()"><i class="mdi mdi-file-excel"></i> {{"statistic-export-excel" | translate}}</button>
                     </div>
                 </div>
             </div>
