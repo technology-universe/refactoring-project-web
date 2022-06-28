@@ -178,18 +178,15 @@ export class ReportService {
         return this.http.get<any>(url)
     }
 
-    getDataTableInspectionListPaging(fieldsCode: string, inspectionType: string, pageIndex: number, pageSize: number, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string = '', criUrl: string = '') {
+    getDataTableInspectionListPaging(inspectionType: string, pageIndex: number, pageSize: number, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string = '', criUrl: string = '') {
         var url = `${this.mainApiUrl}${Constant.GET_RECORD_INSPECTION_BY_LAYER_LIST_PAGING}${urlj}${criUrl}`
             .replace('{inspectionType}', inspectionType)
-            .replace('{fieldsCode}', fieldsCode)
             .replace('{pageIndex}', pageIndex.toString())
             .replace('{pageSize}', pageSize.toString())
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
         url = url.replace(/&+/g, '&');
-        console.log("url", url);
-        debugger
         return this.http.get<any>(url)
     }
 

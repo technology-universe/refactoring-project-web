@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnInit, SimpleChanges, ViewChild } from '@angular/core';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../../shared/services/report.service';
@@ -10,6 +10,7 @@ import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { TranslateService } from '@ngx-translate/core';
 import { listCri } from '../../../shared/sharemodles/models';
 import { Basic } from '@app/core/lib/basic';
+import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
 
 @Component({
   selector: 'stats-tabs-record',
@@ -18,20 +19,19 @@ import { Basic } from '@app/core/lib/basic';
 })
 
 export class TabsRecordComponent implements OnInit {
-
+  @ViewChild('inspectionType') _selectboxInspectionType: SelectboxWSearchComponent
   //#region Input, Output
 
   @Input()
   get statistic(): any { return this._statistic; }
   set statistic(data: any) {
     if (data != null) {
-      this._statistic = data;
-      debugger
+      this._statistic = data;      
       this.isShowSelectbox = false;
 
       if (data.criteriaCode) {
         this.isShowSelectbox = true;
-        this.selectionCriterionCode = 'null'
+        this.selectionCriterionCode = 0;
       }
 
       this.url = this.reported.checkDataCallApiRecord(data);
@@ -84,6 +84,7 @@ export class TabsRecordComponent implements OnInit {
     this._crivalue = criValue;
   }
 
+  @Input() inspectionTypeList: any[] = [];
   //#endregion
 
   //#region Const
@@ -124,7 +125,7 @@ export class TabsRecordComponent implements OnInit {
   isShowSelectbox: boolean = false
   listCriterion: listCri[];
   criterionUrl: string;
-  selectionCriterionCode: string = '0';
+  selectionCriterionCode: number = 0;
   nameCri: string;
   urlCri: string;
   // countRecord: string = '';
@@ -150,13 +151,17 @@ export class TabsRecordComponent implements OnInit {
 
   public ngOnInit() {}
 
+  ngAfterViewInit(): void {
+    let itemSelected = this.inspectionTypeList.filter((item) => item.code === this.selectionCriterionCode)[0];
+    this._selectboxInspectionType.selectedRow(itemSelected);
+  }
+
   public ngOnChanges(changes: SimpleChanges): void {
-    debugger
     if (changes.statistic.currentValue) {
       this.url = this.reported.checkDataCallApiRecord(this._statistic);
       this.urlCri = '';
       const criValue = this._crivalue;
-      const extra = this._extraItemSelected;
+      // const extra = this._extraItemSelected;
 
       if (criValue != null) {
         this.isShowSelectbox = true;
@@ -167,22 +172,24 @@ export class TabsRecordComponent implements OnInit {
         else {
           this.criterionUrl = criValue.code + 'code';
         }
-        this.listCriterion = criValue.values;
-        this.listCriterion.unshift({ code: "0", name: "Tất cả" });
+        this.listCriterion = [...this.inspectionTypeList]; // criValue.values;
       }
 
-      this.selectionCriterionCode = this.listCriterion?.length ? this.listCriterion[0]?.code : '';
-
-      if (extra) {
-        this.url = this.reported.checkDataCallApiRecord(extra);
-        
-        const extraCode = this.listCriterion?.find(element => element.code === extra?.criteriaExtraCode);
-        this.selectionCriterionCode = extraCode?.code || this.selectionCriterionCode;
-      }
-
-      this.urlCri = this.selectionCriterionCode && this.criterionUrl ? `&${this.criterionUrl}=${this.selectionCriterionCode}` : "";
-
+      this.selectionCriterionCode = changes.statistic.currentValue.inspectionType;
       this.getDataRecord(this.urlCri);
+
+      // this.selectionCriterionCode = this.listCriterion?.length ? this.listCriterion[0]?.code : '';
+
+      // if (extra) {
+      //   this.url = this.reported.checkDataCallApiRecord(extra);
+        
+      //   const extraCode = this.listCriterion?.find(element => element.code === extra?.criteriaExtraCode);
+      //   this.selectionCriterionCode = extraCode?.code || this.selectionCriterionCode;
+      // }
+
+      // this.urlCri = this.selectionCriterionCode && this.criterionUrl ? `&${this.criterionUrl}=${this.selectionCriterionCode}` : "";
+
+      // this.getDataRecord(this.urlCri);
     }
   }
 
@@ -223,20 +230,18 @@ export class TabsRecordComponent implements OnInit {
     // this.changePage();
   }
 
-  onChangeCriterion(e) {
-    this.selectionCriterionCode = e.target.value
-    this.page = 1;
-    this.urlCri = this.selectionCriterionCode != 'null' ? `&${this.criterionUrl}=${this.selectionCriterionCode}` : "";
-    this.getDataRecord(this.urlCri);
-  }
+  // onChangeCriterion(e) {
+  //   this.selectionCriterionCode = e.target.value
+  //   this.page = 1;
+  //   this.urlCri = this.selectionCriterionCode != 'null' ? `&${this.criterionUrl}=${this.selectionCriterionCode}` : "";
+  //   this.getDataRecord(this.urlCri);
+  // }
 
   onSelectTitleStatictis(event) {
     this.page = 1;
-
     this.selectionCriterionCode = event?.data?.code;
-    const criterionCode = this.selectionCriterionCode
-    debugger
-    this.urlCri = criterionCode != 'null' ? `&${this.criterionUrl}=${criterionCode}` : "";
+    // const criterionCode = this.selectionCriterionCode
+    // this.urlCri = criterionCode != 'null' ? `&${this.criterionUrl}=${criterionCode}` : "";
     this.getDataRecord(this.urlCri);
   }
 
@@ -245,24 +250,34 @@ export class TabsRecordComponent implements OnInit {
   //#region Data
 
   getDataRecord(criUrl) {
-    if (!this.objClassCode) return;
+    // if (!this.objClassCode) return;
     this.newData = [];
-    this.objectData = [];
+    this.objectData = ["code", "name", "business", "fieldName", "count", "startDate"];
     // this.reported.getDataTable(this.objClassCode, this.objClassSubCode, "code", "asc", "", this.url, criUrl).subscribe(rs => {
     //   let result = rs as ApiReturnModel;
     //   if (result.code == 0) {
     //     this.countRecord = result.data.length.toString();
     //   }
     // });
-    debugger
-    this.reported.getDataTableInspectionListPaging(this.objClassCode, this.selectionCriterionCode, this.page, this.pageSize, "code", "asc", "", this.url, "").subscribe(rs => {
+    let extendUrl = (this.objClassCode === "all") ? `` : `&fieldsCode=${this.objClassCode}`;
+    this.reported.getDataTableInspectionListPaging(this.selectionCriterionCode.toString(), this.page, this.pageSize, "code", "asc", "", this.url, extendUrl).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.allDataTable = result.data.content;
         this.dataTableFilter = result.data.content;
         this.dataTable = this.allDataTable;
+
+        // Transform data
+        for (let item of this.dataTable) {
+          if (item.fields.name) item.fieldName = item.fields.name; // Tham chiếu giá trị
+          item.count = item.count.toString();
+        }
+
         this.collectionSize = result.data.totalElements;
-        this.getLayerFields(this.objClassCode, this.subCode);
+
+        // let layerCode = (this.objClassCode === "all") ? "" : this.objClassCode;
+        // this.getLayerFields(layerCode, this.subCode);
+
         this.show = true;
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -273,141 +288,140 @@ export class TabsRecordComponent implements OnInit {
       }
       else this.toast.error(error.statusText);
     });
-
   }
 
-  getLayerFields(layerCode, layerSubCode) {
-    this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.layerFields = result.data as LayerFieldsModel[];
-        this.getData()
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
-  }
+  // getLayerFields(layerCode, layerSubCode) {
+  //   this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
+  //     let result = rs as ApiReturnModel;
+  //     if (result.code == 0) {
+  //       this.layerFields = result.data as LayerFieldsModel[];
+  //       this.getData()
+  //     } else {
+  //       if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  //     }
+  //   }, error => {
+  //     this.toast.error(error.message);
+  //   })
+  // }
 
-  getData() {
-    this.objectData = [];
-    if (this.allDataTable.length > 0) {
-      const valueToRemove = ["shape", "objectId", "status", "id"];
-      const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate", "time", "endingDate", "startingDate", "startingDate", "year"]
-      for (let a = 0; a < valueToRemove.length; a++) {
-        this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
-      }
-      this.layerFields.forEach(item => {
-        const newItem = { ...item };
-        newItem.code = Basic.lowercaseFirstLetter(newItem.code);
+  // getData() {
+  //   this.objectData = [];
+  //   if (this.allDataTable.length > 0) {
+  //     const valueToRemove = ["shape", "objectId", "status", "id"];
+  //     const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate", "time", "endingDate", "startingDate", "startingDate", "year"]
+  //     for (let a = 0; a < valueToRemove.length; a++) {
+  //       this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
+  //     }
+  //     this.layerFields.forEach(item => {
+  //       const newItem = { ...item };
+  //       newItem.code = Basic.lowercaseFirstLetter(newItem.code);
 
-        if (this.objClassCode === 'CleanerProdEnt' && newItem.code?.toLowerCase() === 'evaluationtype') return;
+  //       if (this.objClassCode === 'CleanerProdEnt' && newItem.code?.toLowerCase() === 'evaluationtype') return;
 
-        this.objectData.push(newItem);
+  //       this.objectData.push(newItem);
 
-        if (this.objClassCode === 'CleanerProdEnt' && newItem.code?.toLowerCase() === 'time') {
-          // evaluationOverall
-          this.objectData.push({
-            code: 'evaluationOverall',
-            name: 'Đánh giá tổng thể',
-            nameEn: 'Evaluation Overall',
-          });
+  //       if (this.objClassCode === 'CleanerProdEnt' && newItem.code?.toLowerCase() === 'time') {
+  //         // evaluationOverall
+  //         this.objectData.push({
+  //           code: 'evaluationOverall',
+  //           name: 'Đánh giá tổng thể',
+  //           nameEn: 'Evaluation Overall',
+  //         });
 
-          // evaluationQuick
-          this.objectData.push({
-            code: 'evaluationQuick',
-            name: 'Đánh giá nhanh',
-            nameEn: 'Evaluation Quick',
-          });
-        }
-      });
+  //         // evaluationQuick
+  //         this.objectData.push({
+  //           code: 'evaluationQuick',
+  //           name: 'Đánh giá nhanh',
+  //           nameEn: 'Evaluation Quick',
+  //         });
+  //       }
+  //     });
 
-      for (let i = 0; i < this.allDataTable.length; i++) {
-        let objectData = Object.keys(this.allDataTable[i]);
-        let _dataDetail = {}
-        for (let key of objectData) {
-          let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
-          const obj = this.allDataTable[i][key]; // { type: string, data: any}
-          let a = dateFormat.filter(item => item == key)
-          if (a.length > 0) {
-            this.allDataTable[i][key] = this.FormatDateToDDMMYYY(this.allDataTable[i][key])
-          }
-          if (obj instanceof Object) {
-            if (obj?.code !== 'OVERALL' && obj?.code !== 'QUICK') {
-              let valueTable = (obj.name) ? obj.name : { type: "array", data: obj };
-              this.allDataTable[i][key] = valueTable;
-            } else {
-              let valueTable = obj.total?.toString();
-              this.allDataTable[i][key] = valueTable;
-            }
-          }
-          if (b.length == 0) {
-            _dataDetail[key] = this.allDataTable[i][key];
-          }
-          if (b.length > 0) {
-            _dataDetail[b[0].name] = this.allDataTable[i][key];
-          }
-        }
+  //     for (let i = 0; i < this.allDataTable.length; i++) {
+  //       let objectData = Object.keys(this.allDataTable[i]);
+  //       let _dataDetail = {}
+  //       for (let key of objectData) {
+  //         let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
+  //         const obj = this.allDataTable[i][key]; // { type: string, data: any}
+  //         let a = dateFormat.filter(item => item == key)
+  //         if (a.length > 0) {
+  //           this.allDataTable[i][key] = this.FormatDateToDDMMYYY(this.allDataTable[i][key])
+  //         }
+  //         if (obj instanceof Object) {
+  //           if (obj?.code !== 'OVERALL' && obj?.code !== 'QUICK') {
+  //             let valueTable = (obj.name) ? obj.name : { type: "array", data: obj };
+  //             this.allDataTable[i][key] = valueTable;
+  //           } else {
+  //             let valueTable = obj.total?.toString();
+  //             this.allDataTable[i][key] = valueTable;
+  //           }
+  //         }
+  //         if (b.length == 0) {
+  //           _dataDetail[key] = this.allDataTable[i][key];
+  //         }
+  //         if (b.length > 0) {
+  //           _dataDetail[b[0].name] = this.allDataTable[i][key];
+  //         }
+  //       }
 
-        this.newData.push(_dataDetail);
-      }
-      this.dataTableFilter = this.newData;
-    }
-    // this.changePage();
-  }
+  //       this.newData.push(_dataDetail);
+  //     }
+  //     this.dataTableFilter = this.newData;
+  //   }
+  //   // this.changePage();
+  // }
 
   //#endregion
 
   //#region Method
 
-  FormatDateToDDMMYYY(date) {
-    let newDate = "";
-    let checkDate = / /.test(date);
-    if (date == undefined) return newDate = 'Không có thông tin'
+  // FormatDateToDDMMYYY(date) {
+  //   let newDate = "";
+  //   let checkDate = / /.test(date);
+  //   if (date == undefined) return newDate = 'Không có thông tin'
 
-    if (checkDate) {
-      let spliTime = date.split(" ");
-      let dateArrays = spliTime[0].split("-");
-      newDate = dateArrays.join("-");
-    }
-    else {
-      let dateArrays = date.split("-");
-      newDate = dateArrays.join("-");
-    }
-    return newDate
-  }
+  //   if (checkDate) {
+  //     let spliTime = date.split(" ");
+  //     let dateArrays = spliTime[0].split("-");
+  //     newDate = dateArrays.join("-");
+  //   }
+  //   else {
+  //     let dateArrays = date.split("-");
+  //     newDate = dateArrays.join("-");
+  //   }
+  //   return newDate
+  // }
 
-  SavePDF() {
-    this.reported.generatePdf("exportTable");
-  }
+  // SavePDF() {
+  //   this.reported.generatePdf("exportTable");
+  // }
 
-  saveExcel() {
-    this.reported.getDataExcel(this.objClassCode, this.objClassSubCode, "code", "asc", "", this.url, this.urlCri).subscribe(res => {
-      var file = new File([res], 'excel.xlsx', { type: res.type });
-      const url = window.URL.createObjectURL(file);
+  // saveExcel() {
+  //   this.reported.getDataExcel(this.objClassCode, this.objClassSubCode, "code", "asc", "", this.url, this.urlCri).subscribe(res => {
+  //     var file = new File([res], 'excel.xlsx', { type: res.type });
+  //     const url = window.URL.createObjectURL(file);
 
-      var link = document.createElement('a');
-      link.href = url;
-      link.download = this.objClassCode;
+  //     var link = document.createElement('a');
+  //     link.href = url;
+  //     link.download = this.objClassCode;
 
-      link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+  //     link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
 
-      setTimeout(() => {
-        window.URL.revokeObjectURL(url);
-        link.remove();
-      }, 100)
-    }, error => {
-      this.toast.error(error.message);
-    });
-  }
+  //     setTimeout(() => {
+  //       window.URL.revokeObjectURL(url);
+  //       link.remove();
+  //     }, 100)
+  //   }, error => {
+  //     this.toast.error(error.message);
+  //   });
+  // }
 
   getTitleSelectTitleStatictis(selectionCriterionCode) {
     let title = 'statistic-select-criterion';
 
     if (!this.listCriterion || !this.listCriterion?.length) return title;
 
-    if (selectionCriterionCode && selectionCriterionCode !== 'null') {
+    if (selectionCriterionCode) {
       const result = this.listCriterion.find(element => element.code === selectionCriterionCode);
       title = result?.name;
     } else {

@@ -6,7 +6,7 @@ export const Constant = {
 
     GET_RECORD_BY_LAYER: '{layer}{subCode}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&',
     GET_RECORD_BY_LAYER_LIST_PAGING: '{layer}{subCode}/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&',
-    GET_RECORD_INSPECTION_BY_LAYER_LIST_PAGING: "InspectionPlanTarget/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&fieldsCode={fieldsCode}&inspectionType={inspectionType}",
+    GET_RECORD_INSPECTION_BY_LAYER_LIST_PAGING: "InspectionPlanTarget/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&inspectionType={inspectionType}",
     
     GET_EXCELL_BY_LAYER: '{layer}{subCode}/exportExcel?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&',
     GET_RECORD_BY_PBCERT:'PBCertificate?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&',
