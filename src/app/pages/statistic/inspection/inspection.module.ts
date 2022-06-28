@@ -5,11 +5,11 @@ import { ReusedModule } from '@app/reused/reused.module';
 import { InspectionRoutingModule } from './inspection-routing.module';
 import { MainComponent, NgbDateCustomParserFormatter } from './main/main.component';
 import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
-import { TabshareModule } from '../tabs/tabshare.module';
 import { ReportDetailComponent } from './report-detail/report-detail.component';
 import { ReportSaveModalComponent } from './report-save-modal/report-save-modal.component';
 import { ListComponent } from './list/list.component';
 import { NgbDateParserFormatter } from '@ng-bootstrap/ng-bootstrap';
+import { TabshareModule } from './tabs/tabshare.module';
 
 @NgModule({
   declarations: [
@@ -25,7 +25,6 @@ import { NgbDateParserFormatter } from '@ng-bootstrap/ng-bootstrap';
     InspectionRoutingModule,
     NgxDaterangepickerMd.forRoot(),
     TabshareModule,
-    
   ],
   providers: [
     {provide: NgbDateParserFormatter, useClass: NgbDateCustomParserFormatter}
