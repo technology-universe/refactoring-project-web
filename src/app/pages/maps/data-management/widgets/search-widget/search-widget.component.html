@@ -22,6 +22,7 @@
                         </div>
                         <div class="text-right">
                             <div *ngIf="isSearching" class="spinner-border spinner-border-sm text-primary"></div>
+                            <button class="btn btn-info" *ngIf="showingResults.length > 0 && selectedLayer?.code && selectedLayer.code === 'ChemicalEnt'" (click)="downloadExcelChemicalEnt()" title="{{'search-widget-export_excel_chemicalent' | translate}}"><i class="mdi mdi-download"></i></button>
                             <button class="btn btn-success" *ngIf="showingResults.length > 0" (click)="downloadExcel()" title="{{'global_download' | translate}}"><i class="mdi mdi-download"></i></button>
                             <button class="btn btn-primary" [disabled]="!selectedLayer" (click)="submitSearchAttributes()" title="{{'global_search' | translate}}"><i class="mdi mdi-magnify"></i></button>
                         </div>

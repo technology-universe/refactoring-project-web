@@ -1400,6 +1400,7 @@
     "search-widget-selectbox_title-survey": "--- Chọn cuộc khảo sát ---",
     "search-widget-selectbox_title-personnel": "--- Chọn nhân sự khảo sát ---",
     "search-widget-selectbox_enterprise": "--- Chọn doanh nghiệp ---",
+    "search-widget-export_excel_chemicalent": "Xuất Excel kèm chi tiết hóa chất và thành phần hóa chất",
 
     "label-class_title": "Lớp dữ liệu",
     "label-survey_title": "Cuộc khảo sát",
