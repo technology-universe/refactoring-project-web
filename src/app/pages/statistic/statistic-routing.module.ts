@@ -22,7 +22,7 @@ const routes: Routes = [
   },
   { 
     path: 'data-inspection', 
-    canLoad:[AuthGuard], loadChildren: () => import('./data-inspection/data-inspection.module').then(m => m.DataInspectionModule) 
+    canLoad:[AuthGuard], loadChildren: () => import('./inspection/inspection.module').then(m => m.InspectionModule) 
   },
 ];
 
