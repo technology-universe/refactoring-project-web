@@ -25,8 +25,7 @@ export class TabsRecordComponent implements OnInit {
   get statistic(): any { return this._statistic; }
   set statistic(data: any) {
     if (data != null) {
-      this._statistic = data;
-      debugger
+      this._statistic = data;      
       this.isShowSelectbox = false;
 
       if (data.criteriaCode) {
@@ -151,7 +150,6 @@ export class TabsRecordComponent implements OnInit {
   public ngOnInit() {}
 
   public ngOnChanges(changes: SimpleChanges): void {
-    debugger
     if (changes.statistic.currentValue) {
       this.url = this.reported.checkDataCallApiRecord(this._statistic);
       this.urlCri = '';
@@ -235,8 +233,8 @@ export class TabsRecordComponent implements OnInit {
 
     this.selectionCriterionCode = event?.data?.code;
     const criterionCode = this.selectionCriterionCode
-    debugger
     this.urlCri = criterionCode != 'null' ? `&${this.criterionUrl}=${criterionCode}` : "";
+    debugger
     this.getDataRecord(this.urlCri);
   }
 
@@ -255,13 +253,15 @@ export class TabsRecordComponent implements OnInit {
     //   }
     // });
     debugger
-    this.reported.getDataTableInspectionListPaging(this.objClassCode, this.selectionCriterionCode, this.page, this.pageSize, "code", "asc", "", this.url, "").subscribe(rs => {
+    let extendUrl = (this.objClassCode === "all") ? `` : `&fieldsCode=${this.objClassCode}`;
+    this.reported.getDataTableInspectionListPaging(this.selectionCriterionCode, this.page, this.pageSize, "code", "asc", "", this.url, extendUrl).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.allDataTable = result.data.content;
         this.dataTableFilter = result.data.content;
         this.dataTable = this.allDataTable;
         this.collectionSize = result.data.totalElements;
+        this.objClassCode = (this.objClassCode === "all") ? "" : this.objClassCode;
         this.getLayerFields(this.objClassCode, this.subCode);
         this.show = true;
       } else {
