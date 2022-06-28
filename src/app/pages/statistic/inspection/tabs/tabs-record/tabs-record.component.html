@@ -7,7 +7,7 @@
                     <option class="title" value=null>{{'statistic-select-criterion' | translate}}</option>
                     <option *ngFor="let item of listCriterion" value="{{item.code}}">{{item.name}}</option>
                 </select> -->
-                <selectbox-w-search [data]="listCriterion"
+                <selectbox-w-search #inspectionType [data]="listCriterion"
                         [searchId]="'titleStatictisId'"
                         [title]="getTitleSelectTitleStatictis(selectionCriterionCode) | translate"
                         (onSelect)="onSelectTitleStatictis($event)">
@@ -25,29 +25,28 @@
         </div>
     </div>
     <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-        <div class="">
+        <div class="" *ngIf="show">
             <table class="table table-hover" id="exportTable" #exportTable>
                 <thead class="table-light">
-                    <tr *ngIf="objectData.length > 0">
-                        <th *ngFor="let item of objectData" class="text-center" style="min-width: 150px;" scope="col">
-                            {{item.name}}</th>
+                    <tr>
+                        <th class="text-center" style="min-width: 150px;" scope="col">Mã doanh nghiệp</th>
+                        <th class="text-center" style="min-width: 150px;" scope="col">Tên doanh nghiệp</th>
+                        <th class="text-center" style="min-width: 150px;" scope="col">Loại doanh nghiệp/cơ sở</th>
+                        <th class="text-center" style="min-width: 150px;" scope="col">Lĩnh vực thanh tra kiểm tra</th>
+                        <th class="text-center" style="min-width: 150px;" scope="col">Số lần tiến hành</th>
+                        <th class="text-center" style="min-width: 150px;" scope="col">Thanh tra kiểm tra lần cuối</th>
                     </tr>
                 </thead>
                 <div class="mt-2" *ngIf="dataTable.length == 0">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
-                <tbody *ngIf="dataTable.length > 0 && objectData.length > 0">
+                <tbody *ngIf="dataTable.length > 0">
                     <tr *ngFor="let row of dataTable">
-                        <td *ngFor="let col of objectData" class="text-center"
+                        <td *ngFor="let key of objectData" class="text-center"
                             style="min-width: 150px;min-height: 30px;">
-                            <p *ngIf="!row[col.code]" class="not-found-content mb-1">{{'global_no-infor' | translate}}
+                            <p *ngIf="!row[key]" class="not-found-content mb-1">{{'global_no-infor' | translate}}
                             </p>
-                            <p *ngIf="row[col.code] && !row[col.code].type">{{row[col.code]}}</p>
-                            <ng-container *ngIf="row[col.code] && row[col.code].type?.toLowerCase() === 'array' && row[col.code].data?.length">
-                                <ng-container *ngFor="let item of row[col.code].data;"> 
-                                    <p>- {{item.name}}</p>
-                                </ng-container>
-                            </ng-container>
+                            <p *ngIf="row[key]">{{row[key]}}</p>
                         </td>
                     </tr>
                 </tbody>
@@ -64,20 +63,17 @@
 </div>
 
 
-<div class="btn-group location d-flex flex-row-reverse" role="group" *ngIf="show">
-
+<!-- <div class="btn-group location d-flex flex-row-reverse" role="group" *ngIf="show">
     <div ngbDropdown>
         <div class="col-lg-3 col-md-3 col-sm-3 p-0">
             <button class="btn btn-primary fontDrop" type="button" id="dropdownMenuOutlineButton6" ngbDropdownToggle>
                 <i class="mdi mdi-export-variant mr-2 colorDown"></i>
-
                 {{"statistic-export" | translate}}
             </button>
             <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2">
                 <a class="dropdown-item fontDrop" (click)="saveExcel()">
                     <i class="mdi mdi-file-excel mr-2 colorExcel"></i>
                     {{"statistic-export-excel" | translate}}</a>
-
             </div>
         </div>
     </div>
@@ -90,4 +86,4 @@
                 placeholder="Tìm kiếm..." (ngModelChange)="onModelChangeForm($event)">
         </div>
     </div>
-</div>
+</div> -->
