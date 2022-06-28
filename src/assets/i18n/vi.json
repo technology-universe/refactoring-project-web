@@ -9,7 +9,6 @@
     "global_minimize": "Thu nhỏ",
     "global_maximize": "Mở rộng",
     "global_download": "Tải về",
-    "global_download_chemicalent": "Tải về tất cả dữ liệu",
     "global_edit_success":"Cập nhật thành công",
     "global_confirm_success": "Xác nhận thành công",
     "global_public_success": "Công khai thành công",
@@ -1401,6 +1400,7 @@
     "search-widget-selectbox_title-survey": "--- Chọn cuộc khảo sát ---",
     "search-widget-selectbox_title-personnel": "--- Chọn nhân sự khảo sát ---",
     "search-widget-selectbox_enterprise": "--- Chọn doanh nghiệp ---",
+    "search-widget-export_excel_chemicalent": "Xuất Excel kèm chi tiết hóa chất và thành phần hóa chất",
 
     "label-class_title": "Lớp dữ liệu",
     "label-survey_title": "Cuộc khảo sát",
