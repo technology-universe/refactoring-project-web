@@ -90,4 +90,9 @@ export class PlanService {
         const url = this.mainApiUrl.concat(InspectionConstant.LIST_INSPECTION_SCOPE);
         return this.http.get(url);
     }
+
+    exportExcelPlan() {
+        var url = this.mainApiUrl.concat(InspectionConstant.EXPORTEXCEL_INSPECTION_PLAN)
+        return this.http.get(url, { responseType: 'blob' } );
+    }
 }
