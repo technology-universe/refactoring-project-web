@@ -323,5 +323,14 @@ export class PlanComponent implements OnInit {
     this.yearValue = this.selectedYear.id;
     this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.yearValue, this.selectedField);
   }
+
+  exportExcel() {
+    this.planService.exportExcelPlan().subscribe(res => {
+      var blobURL = URL.createObjectURL(res);
+      window.open(blobURL);
+    }, error => {
+      this.toast.error(error.message);
+    });
+  }
   //#endregion
 }

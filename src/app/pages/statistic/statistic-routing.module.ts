@@ -24,6 +24,10 @@ const routes: Routes = [
     path: 'data-inspection', 
     canLoad:[AuthGuard], loadChildren: () => import('./inspection/inspection.module').then(m => m.InspectionModule) 
   },
+  { 
+    path: 'chemical-list', 
+    canLoad:[AuthGuard], loadChildren: () => import('./chemical-list/chemical-list.module').then(m => m.ChemicalListModule) 
+  },
 ];
 
 @NgModule({
