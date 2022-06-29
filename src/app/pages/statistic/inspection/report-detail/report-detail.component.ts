@@ -14,6 +14,7 @@ export class ReportDetailComponent implements OnInit {
   @ViewChild('tabset')
   private ngbNav: NgbNav;
 
+  @Input() inspectionTypeList: any[] = [];
   @Input()
   get data(): any { return this._data; }
   set data(data: any) {
