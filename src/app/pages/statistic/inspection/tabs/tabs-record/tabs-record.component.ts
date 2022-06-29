@@ -197,6 +197,12 @@ export class TabsRecordComponent implements OnInit {
 
   //#region Event
 
+  formatToDate(dateTime: string) {
+    const [date, time] = dateTime.split(' ');
+    const [year, month, day] = date.split('-');
+    return `${day}-${month}-${year}`;
+  }
+
   // NOTE: fix config when merge "dev_hung" to "dev"
   changePage($event) {
     // this.collectionSize = this.dataTableFilter.length;
@@ -252,7 +258,7 @@ export class TabsRecordComponent implements OnInit {
   getDataRecord(criUrl) {
     // if (!this.objClassCode) return;
     this.newData = [];
-    this.objectData = ["code", "name", "business", "fieldName", "count", "startDate"];
+    this.objectData = [];
     // this.reported.getDataTable(this.objClassCode, this.objClassSubCode, "code", "asc", "", this.url, criUrl).subscribe(rs => {
     //   let result = rs as ApiReturnModel;
     //   if (result.code == 0) {
@@ -263,21 +269,12 @@ export class TabsRecordComponent implements OnInit {
     this.reported.getDataTableInspectionListPaging(this.selectionCriterionCode.toString(), this.page, this.pageSize, "code", "asc", "", this.url, extendUrl).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
+        debugger
         this.allDataTable = result.data.content;
         this.dataTableFilter = result.data.content;
         this.dataTable = this.allDataTable;
-
-        // Transform data
-        for (let item of this.dataTable) {
-          if (item.fields.name) item.fieldName = item.fields.name; // Tham chiếu giá trị
-          item.count = item.count.toString();
-        }
-
         this.collectionSize = result.data.totalElements;
-
-        // let layerCode = (this.objClassCode === "all") ? "" : this.objClassCode;
-        // this.getLayerFields(layerCode, this.subCode);
-
+        // this.getLayerFields(this.objClassCode, this.subCode);
         this.show = true;
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
