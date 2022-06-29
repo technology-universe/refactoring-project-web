@@ -161,7 +161,7 @@ export class TabsRecordComponent implements OnInit {
       this.url = this.reported.checkDataCallApiRecord(this._statistic);
       this.urlCri = '';
       const criValue = this._crivalue;
-      // const extra = this._extraItemSelected;
+      const extra = this._extraItemSelected;
 
       if (criValue != null) {
         this.isShowSelectbox = true;
@@ -175,20 +175,17 @@ export class TabsRecordComponent implements OnInit {
         this.listCriterion = [...this.inspectionTypeList]; // criValue.values;
       }
 
-      this.selectionCriterionCode = changes.statistic.currentValue.inspectionType;
+      if (extra) {
+        this.url = this.reported.checkDataCallApiRecord(extra);
+        const extraCode = this.listCriterion.find(element => element.code.toString() === extra?.inspectionTypeCode);
+        this.selectionCriterionCode = extraCode?.code || changes.statistic.currentValue.inspectionType;
+      } else {
+        this.selectionCriterionCode = changes.statistic.currentValue.inspectionType;
+      }
+      
       this.getDataRecord(this.urlCri);
 
-      // this.selectionCriterionCode = this.listCriterion?.length ? this.listCriterion[0]?.code : '';
-
-      // if (extra) {
-      //   this.url = this.reported.checkDataCallApiRecord(extra);
-        
-      //   const extraCode = this.listCriterion?.find(element => element.code === extra?.criteriaExtraCode);
-      //   this.selectionCriterionCode = extraCode?.code || this.selectionCriterionCode;
-      // }
-
       // this.urlCri = this.selectionCriterionCode && this.criterionUrl ? `&${this.criterionUrl}=${this.selectionCriterionCode}` : "";
-
       // this.getDataRecord(this.urlCri);
     }
   }

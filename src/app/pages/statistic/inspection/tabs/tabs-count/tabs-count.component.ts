@@ -175,7 +175,7 @@ export class TabsCountComponent implements OnInit {
           let stringCode = index + '_' + this.location[i].code + '_' + cri[u].code;
           const extra = { 
             time: index,
-            criteriaCode: cri[u].code,
+            inspectionTypeCode: cri[u].code,
             districtCode: this.location[i].code,
           };
           var value = this.checkValue(stringCode, extra);
@@ -196,7 +196,7 @@ export class TabsCountComponent implements OnInit {
           
           const extra = { 
             time: index,
-            criteriaCode: cri[u].code,
+            inspectionTypeCode: cri[u].code,
             districtCode: codeDis,
             wardCode: ward[i].code,
           };
@@ -266,7 +266,7 @@ export class TabsCountComponent implements OnInit {
             let stringCode = this.location[i].code + '_' + cri[u].code;
 
             const extra = {
-              criteriaCode: cri[u].code,
+              inspectionTypeCode: cri[u].code,
               districtCode: this.location[i].code,
             }
 
@@ -307,7 +307,7 @@ export class TabsCountComponent implements OnInit {
             let stringCode = disCode + '_' + location[i].code + '_' + cri[u].code;
 
             const extra = {
-              criteriaCode: cri[u].code,
+              inspectionTypeCode: cri[u].code,
               districtCode: disCode,
               wardCode: location[i].code,
             }
@@ -369,7 +369,7 @@ export class TabsCountComponent implements OnInit {
           let stringCode = cri[i].code;
 
           const extra = {
-            criteriaCode: cri[i].code,
+            inspectionTypeCode: cri[i].code,
           }
 
           var value = this.checkValue(stringCode, extra);
@@ -397,7 +397,7 @@ export class TabsCountComponent implements OnInit {
 
         const extra = {
           time: this.times[i].code,
-          criteriaCode: cri[u].code,
+          inspectionTypeCode: cri[u].code,
         }
 
         var value = this.checkValue(stringCode, extra);
@@ -546,10 +546,10 @@ export class TabsCountComponent implements OnInit {
 
   checkValue(stringCode, extra: any = {}) {
     const timeType = this.dataStatistic.timeType?.toLowerCase();
-    const { criteriaCode, time, districtCode, wardCode } = extra;
+    const { inspectionTypeCode, time, districtCode, wardCode } = extra;
     const detailStatistic = { ... this.dataStatistic };
     
-    detailStatistic.criteriaExtraCode = criteriaCode;
+    detailStatistic.inspectionTypeCode = inspectionTypeCode;
     detailStatistic.districtCode = districtCode;
     detailStatistic.wardCode = wardCode;
 

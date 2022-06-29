@@ -147,7 +147,7 @@ export class MainComponent implements OnInit {
     public routerService: Router,
     public translate: TranslateService,
     public baseService: BasicService,
-    public LayerListService: LayerListService,
+    public layerListService: LayerListService,
     public toast: ToastrService,
     private authService: AuthService,
   ) { }
@@ -191,7 +191,7 @@ export class MainComponent implements OnInit {
   //#region Data
 
   loadListLayer() {
-    this.statistictService.getList("").subscribe(rs => {
+    this.layerListService.getList("").subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.layer = result.data;
