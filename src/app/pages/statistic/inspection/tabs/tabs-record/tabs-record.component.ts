@@ -203,7 +203,6 @@ export class TabsRecordComponent implements OnInit {
     return `${day}-${month}-${year}`;
   }
 
-  // NOTE: fix config when merge "dev_hung" to "dev"
   changePage($event) {
     // this.collectionSize = this.dataTableFilter.length;
     // this.dataTable = this.dataTableFilter.map((user, i) => ({ id: i + 1, ...user }))
@@ -269,11 +268,16 @@ export class TabsRecordComponent implements OnInit {
     this.reported.getDataTableInspectionListPaging(this.selectionCriterionCode.toString(), this.page, this.pageSize, "code", "asc", "", this.url, extendUrl).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        debugger
         this.allDataTable = result.data.content;
         this.dataTableFilter = result.data.content;
         this.dataTable = this.allDataTable;
         this.collectionSize = result.data.totalElements;
+
+        // Transform data
+        for (let item of this.dataTable) {
+          item.count = item.count.toString();
+        }
+        
         // this.getLayerFields(this.objClassCode, this.subCode);
         this.show = true;
       } else {
