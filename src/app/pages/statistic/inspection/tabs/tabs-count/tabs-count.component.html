@@ -18,6 +18,7 @@
                         </tr>
                     </tbody>
                 </table>
+
             </div>
         </div> -->
         <div
@@ -111,6 +112,7 @@
                             }"
                         >
                             <ng-container *ngIf="id === dataTableGenerateAll.length - 1">
+                                <!-- Total Row -->
                                 <td
                                     *ngFor="let col of row"
                                     height="30"
@@ -123,7 +125,7 @@
                                 <td
                                     *ngFor="let col of row"
                                     height="30"
-                                    class="text-center p-2 cursor-pointer"
+                                    class="text-center p-2 {{ !col.hasOwnProperty('value') ? '' : 'cursor-pointer' }}"
                                     (click)="handleViewDetailStatistic(col)"
                                 >
                                     {{ !col.hasOwnProperty('value') ? col : col.value }}

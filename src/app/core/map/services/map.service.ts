@@ -997,11 +997,14 @@ export class MapService {
   }
 
   public dragPoint(shape, avtUrl: string, callback) {
-    if (avtUrl.includes("assets/icon-layer")) {
-      avtUrl = avtUrl.replace("http://113.161.160.168:7444/", "");
-      avtUrl = avtUrl.replace("http://vnptbinhduong.vn:7444/", "");
-      avtUrl = avtUrl.replace("http://ct.binhduong.gov.vn/", "");
-      avtUrl = window.location.origin + "/" + avtUrl;
+    const ICON_FOLDER_ASSETS = "assets/icon-layer";
+    if (avtUrl.includes(ICON_FOLDER_ASSETS)) {
+      if (window.location.hostname === "localhost") {
+        avtUrl = window.location.origin + "/" + ICON_FOLDER_ASSETS + avtUrl.split(ICON_FOLDER_ASSETS)[1];
+      }
+      // avtUrl = avtUrl.replace("http://113.161.160.168:7444/", "");
+      // avtUrl = avtUrl.replace("http://vnptbinhduong.vn:7444/", "");
+      // avtUrl = avtUrl.replace("http://ct.binhduong.gov.vn/", "");
     }
     this.removeDragGraphic();
     this.addMaskByShape(shape);

@@ -3,13 +3,13 @@
         <h3 class="page-title text-uppercase">
             <span class="page-title-icon bg-primary text-white mr-2"><i
                     class="mdi mdi-chart-histogram mdi-18px"></i></span>
-            {{"sidebar-menu-statistic_data" | translate}}
+            {{"sidebar-menu-statistic_data_inspection" | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-statistic" |
                         translate}}</a></li>
-                <li class="breadcrumb-item active">{{'sidebar-menu-statistic_data' | translate}}</li>
+                <li class="breadcrumb-item active">{{'sidebar-menu-statistic_data_inspection' | translate}}</li>
             </ol>
         </nav>
     </div>
@@ -21,6 +21,22 @@
                         <h4>{{"statistic-infor" | translate }} </h4>
                         <div class="line mt-3"></div>
                         <div class="ml-2 mt-3">
+                            <h5>{{"statistic-inspection" | translate }}</h5>
+                            <select class="form-control custom-select mb-0"
+                                (change)="onChangeInspectionType($event)"
+                                [(ngModel)]="selectionInspectionCode">
+                                <!-- <option class="title" value=null>{{'statistic-select-inspection-all' | translate}}</option> -->
+                                <option *ngFor="let item of inspectionTypeList" value="{{item.code}}">{{item.name}}</option>
+                            </select>
+                        </div>
+                        <div class="ml-2 mt-3">
+                            <!-- <span class="valid">*</span> -->
+                            <h5>{{"statistic-inspection_layer" | translate }}</h5>
+                            <selectbox-w-search #statisticInspectionLayer [searchId]="'searchWidgetAttributesIdReport'" [data]="layer"
+                                [title]="selectboxTitle" (onSelect)="onSelectLayer($event)" class="boxwidth">
+                            </selectbox-w-search>
+                        </div>
+                        <!-- <div class="ml-2 mt-3">
                             <h5>{{"statistic-data" | translate }}<span class="valid"> *</span></h5>
                             <selectbox-w-search  [searchId]="'searchWidgetAttributesIdReport'" [data]="layer"
                                 [title]="SELECTBOX_TITLE" (onSelect)="onSelectLayer($event)" class="boxwidth">
@@ -34,7 +50,7 @@
                                 <option class="title" value=null>{{'statistic-select-criterion' | translate}}</option>
                                 <option *ngFor="let item of listCriterion" value="{{item.code}}">{{item.name}}</option>
                             </select>
-                        </div>
+                        </div> -->
                         <div class="ml-2 mt-3">
                             <h5>{{"statistic-range" | translate }}</h5>
                             <div class="pl-2" style="margin-bottom: 0.5rem !important;">
@@ -155,7 +171,7 @@
                                 </div>
                             </div>
 
-                            <div class="pl-2" style="margin-bottom: 0.63rem !important;" *ngIf="showZone" >
+                            <!-- <div class="pl-2" style="margin-bottom: 0.63rem !important;" *ngIf="showZone" >
                                 <h6>{{"statistic-range_by_zone" | translate }}</h6>
                                 <select style="margin-bottom: 0.63rem;" class="form-control custom-select"
                                     (change)="onChangeDistrict($event)" [(ngModel)]="selectionDistrict"
@@ -172,7 +188,7 @@
                                     <option value=null>{{'statistic-range_by_zone-ward-all' | translate}}</option>
                                     <option *ngFor="let item of wardNames" value="{{item.code}}">{{item.name}}</option>
                                 </select>
-                            </div>
+                            </div> -->
                         </div>
 
                     </div>
@@ -188,15 +204,15 @@
             </div>
         </div>
         <div class="col-xl-9 col-lg-9 col-md-8 col-xs-6 col-12 pl-2">
-            <div class="header-stats">
+            <!-- <div class="header-stats">
                 <button *ngIf="showOrHiden" class="btn btn-success header-btn" (click)="openSaveStatisticModal()"><i
                         class="mdi mdi-content-save"></i> {{'statistic-save' | translate}}</button>
                 <button class="btn btn-info header-btn ml-2" (click)="viewListSavingStatistic()"><i
                         class="mdi mdi-view-list"></i> {{'statistic-list_saving_data' | translate}}</button>
-            </div>
+            </div> -->
             <div class="card report-detail">
                 <div class="card-body">
-                    <report-detail [data]="dataStatistic" ></report-detail>
+                    <report-detail [data]="dataStatistic" [inspectionTypeList]="inspectionTypeList" ></report-detail>
                 </div>
             </div>
         </div>
