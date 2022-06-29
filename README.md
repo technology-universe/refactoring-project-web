@@ -10,6 +10,9 @@ Team members:
 
 ## Development server
 
+nodejs version 12.20.0
+npm run serve
+
 Run `node --max_old_space_size=8192 ./node_modules/@angular/cli/bin/ng serve --port 4567` for a dev server. Navigate to `http://localhost:4567/`. The app will automatically reload if you change any of the source files. 
 
 ## Build
