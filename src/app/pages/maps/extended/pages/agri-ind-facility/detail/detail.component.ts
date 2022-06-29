@@ -50,15 +50,6 @@ export class DetailComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code === 0) {
         this.showingData = result.data;
-        let check = false;
-        for(let item in this.showingData) {
-          if (item === 'phoneNumber') {
-            check = true;
-          }
-        }
-        if (!check) {
-          this.showingData["phoneNumber"] = '';
-        }
         this.loadObjFieldsData();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -87,6 +78,19 @@ export class DetailComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code === 0) {
         this.currentObjFields = result.data;
+        for (let i = 0; i < this.currentObjFields.length; i++) {
+          let check = false;
+          for (let item in this.showingData) {
+            if (item.toLocaleLowerCase() === this.currentObjFields[i].code.toLowerCase() ) {
+              check = true;
+              break;
+            }
+          }
+          if (!check) {
+            this.showingData[Basic.lowercaseFirstLetter(this.currentObjFields[i].code)] = '';
+          }
+        }
+
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }

@@ -88,7 +88,7 @@ export class MainComponent implements OnInit {
   dataStatistic: any = null;
   monthsOfYear = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   quartersOfYear: DateTimeModel[] = [];
-  listCriterion: [];
+  listCriterion: any = [];
   selectionDataId: string = null;
   selectionDataSub: string = null;
   selectionCriterionId: string = null;
@@ -227,6 +227,26 @@ export class MainComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.listCriterion = result.data;
+        if (code === 'ChemicalEnt') {
+          const criterion = {
+            allowShare: 1,
+            allowStatistic: 1,
+            apiURL: "{MainApiURL}/ObjType/byObjClass/ChemicalProperties",
+            appliedFields: null,
+            code: "Chemistry",
+            codeOnDb: "Chemistry",
+            componentUI: "Combobox(MultiChoice)",
+            createdAt: null,
+            dataType: "List<ObjType>",
+            id: "3eb8f160-7faf-4777-9da9-081a6cd99c9d",
+            name: "Danh mục hóa chất",
+            nameEn: "Chemical List",
+            objClassCode: "ChemicalEnt",
+            objClassSubCode: null,
+            updatedAt: null,
+          }
+          this.listCriterion.unshift(criterion);
+        }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -436,6 +456,12 @@ export class MainComponent implements OnInit {
       districtCode: this.selectionDistrict,
       wardCode: this.selectionWards,
       criteriaCode: this.selectionCriterionId
+    }
+    if (this.selectionCriterionId === 'Chemistry') {
+      data["criteriaExtra"] = {
+        "objClassCode": "ChemicalDanger",
+        "criteriaCode": "Cas"
+      }
     }
 
     this.callApi(data);

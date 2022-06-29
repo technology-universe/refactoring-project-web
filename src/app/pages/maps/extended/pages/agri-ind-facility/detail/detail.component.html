@@ -27,29 +27,29 @@
                     <div class="group-infor mt-3">
                         <label class="group-label">{{"global-infor" | translate}}
                             {{'extended-management-menu_agri_ind_facility' | translate}}</label>
-                        <div class="group-content">
-                            <div class="row" *ngFor="let item of showingData | keyvalue">
-                                <ng-container *ngIf="isShowData(item.key)">
-                                    <div class="col-3">
-                                        <label class="title">{{renderTableNameByCode(item.key)}}:</label>
-                                    </div>
-                                    <div class="col-9">
-                                        <div class="content geo-point-grid"
-                                            *ngIf="item?.value && checkType(item.value) === 'object' && item.key === 'shape' && item?.value?.coordinates?.length">
-                                            <span>{{ 'global_longitude' | translate }}: </span><span>{{ item.value.coordinates[0] }}</span>
-                                            <span>{{ 'global_latitude' | translate }}: </span><span>{{ item.value.coordinates[1] }}</span>
+                            <div class="group-content">
+                                <div class="row" *ngFor="let item of showingData | keyvalue">
+                                    <ng-container *ngIf="isShowData(item.key)">
+                                        <div class="col-3">
+                                            <label class="title">{{renderTableNameByCode(item.key)}}:</label>
                                         </div>
-                                        <div class="content"
-                                            *ngIf="item.value && (checkType(item.value) === 'string' || checkType(item.value) === 'number')">
-                                            {{item.value}}</div>
-                                        <div class="content" *ngIf="item.value && checkType(item.value) === 'object'">
-                                            {{item.value.name}}</div>
-                                        <div class="content" *ngIf="!item.value"><i
-                                                class="not-found-content">{{'global_no-infor' | translate}}</i></div>
-                                    </div>
-                                </ng-container>
+                                        <div class="col-9">
+                                            <div class="content geo-point-grid"
+                                                *ngIf="item?.value && checkType(item.value) === 'object' && item.key === 'shape' && item?.value?.coordinates?.length">
+                                                <span>{{ 'global_longitude' | translate }}: </span><span>{{ item.value.coordinates[0] }}</span>
+                                                <span>{{ 'global_latitude' | translate }}: </span><span>{{ item.value.coordinates[1] }}</span>
+                                            </div>
+                                            <div class="content"
+                                                *ngIf="item.value && (checkType(item.value) === 'string' || checkType(item.value) === 'number')">
+                                                {{item.value}}</div>
+                                            <div class="content" *ngIf="item.value && checkType(item.value) === 'object'">
+                                                {{item.value.name}}</div>
+                                            <div class="content" *ngIf="!item.value"><i
+                                                    class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                        </div>
+                                    </ng-container>
+                                </div>
                             </div>
-                        </div>
                     </div>
                 </div>
                 <div class="col-md-6 col-12 pl-2 pr-2">
