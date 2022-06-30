@@ -25,11 +25,10 @@
                         </ng-container>
                     </select> -->
                     <div class="col-lg-4 col-md-4 col-sm-8 boxwidth mb-2">
-                      <selectbox-w-search
+                    <!-- [title]="('deparmant'| translate)" -->
+                      <selectbox-w-search #departmentSelectboxId
                           [data]="department"
                           [searchId]="'deparmant'"
-                          [title]="('deparmant'|
-                          translate)"
                           (onSelect)="onChangeDepartmentSearchbox($event)"
                       ></selectbox-w-search>
                     </div>
@@ -42,11 +41,10 @@
                         <option *ngFor="let adm of admstrProcedSector" value="{{adm.code}}">{{adm.name}}</option>
                     </select> -->
                     <div class="col-lg-4 col-md-4 col-sm-8 boxwidth mb-2">
-                      <selectbox-w-search
+                    <!-- [title]="('digitized-records-adms-proced-sector'| translate)" -->
+                      <selectbox-w-search #fieldSelectboxId
                           [data]="admstrProcedSector"
                           [searchId]="'digitized-records-adms-proced-sector'"
-                          [title]="('digitized-records-adms-proced-sector'|
-                          translate)"
                           (onSelect)="onChangeAdmsProcedSectorSearchbox($event)"
                       ></selectbox-w-search>
                     </div>
