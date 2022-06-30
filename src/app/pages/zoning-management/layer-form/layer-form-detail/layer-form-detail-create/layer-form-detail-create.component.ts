@@ -267,6 +267,8 @@ export class LayerFormDetailCreateComponent implements OnInit {
             shape = null;
             reqObjectData['shape'] = null
         }
+        delete reqObjectData.createdAt;
+        delete reqObjectData.updatedAt;
         if (this.isCreatePage) {
             // Tạo mới
             try {

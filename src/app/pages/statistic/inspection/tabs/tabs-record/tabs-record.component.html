@@ -40,13 +40,33 @@
                 <div class="mt-2" *ngIf="dataTable.length == 0">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
-                <tbody *ngIf="dataTable.length > 0">
-                    <tr *ngFor="let row of dataTable">
-                        <td *ngFor="let key of objectData" class="text-center"
-                            style="min-width: 150px;min-height: 30px;">
-                            <p *ngIf="!row[key]" class="not-found-content mb-1">{{'global_no-infor' | translate}}
-                            </p>
-                            <p *ngIf="row[key]">{{row[key]}}</p>
+                <tbody>
+                    <tr *ngFor="let item of dataTable">
+                        <td *ngIf="item.code" class="text-left pl-3">{{item.code}}</td>
+                        <td *ngIf="!item.code" class="text-left pl-3 not-found-content">
+                            <i>{{'global_no-infor' | translate}}</i>
+                        </td>
+                        <td *ngIf="item.name" class="text-left pl-3">{{item.name}}</td>
+                        <td *ngIf="!item.name" class="text-left pl-3 not-found-content">
+                            <i>{{'global_no-infor' | translate}}</i>
+                        </td>
+                        <td *ngIf="item.objClass" class="text-center">{{item.objClass.name}}</td>
+                        <td *ngIf="!item.objClass" class="text-center not-found-content">
+                            <i>{{'global_no-infor' | translate}}</i>
+                        </td>
+                        <td *ngIf="item.fields" class="text-center">{{item.fields.name}}</td>
+                        <td *ngIf="!item.fields" class="text-center not-found-content">
+                            <i>{{'global_no-infor' | translate}}</i>
+                        </td>
+                        <td *ngIf="item.count" class="text-center">{{item.count}}</td>
+                        <td *ngIf="!item.count" class="text-center not-found-content">
+                            <i>{{'global_no-infor' | translate}}</i>
+                        </td>
+                        <td *ngIf="item.latestTime" class="text-center">
+                            {{formatToDate(item.latestTime)}}
+                        </td>
+                        <td *ngIf="!item.latestTime" class="text-center not-found-content">
+                            <i>{{'global_no-infor' | translate}}</i>
                         </td>
                     </tr>
                 </tbody>

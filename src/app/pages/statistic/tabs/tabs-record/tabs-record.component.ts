@@ -177,8 +177,10 @@ export class TabsRecordComponent implements OnInit {
         this.selectionCriterionCode = extraCode?.code || this.selectionCriterionCode;
       }
 
+      if (this.criterionUrl == 'Cascode')  {
+        this.criterionUrl = 'CAS';
+      }
       this.urlCri = this.selectionCriterionCode && this.criterionUrl ? `&${this.criterionUrl}=${this.selectionCriterionCode}` : "";
-
       this.getDataRecord(this.urlCri);
     }
   }

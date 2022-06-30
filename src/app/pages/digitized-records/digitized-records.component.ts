@@ -15,6 +15,7 @@ import { ViewRecordComponent } from "./reused/view-record/view-record.component"
 import { DataOld, department } from "./share/modal/model";
 import { ServiceDigitizedRecordsService } from "./share/service/service-digitized-records.service";
 import { ConfirmModalComponent } from "@reused/confirm-modal/confirm-modal.component";
+import { SelectboxWSearchComponent } from "@app/reused/selectbox-w-search/selectbox-w-search.component";
 
 @Component({
   selector: "app-digitized-records",
@@ -45,6 +46,8 @@ export class DigitizedRecordsComponent implements OnInit {
   @ViewChild(EditDigitizedRecordsComponent)
   modalEdit: EditDigitizedRecordsComponent;
   @ViewChild(ConfirmModalComponent) confirmModal: ConfirmModalComponent;
+  @ViewChild('departmentSelectboxId') _selectboxDepartment: SelectboxWSearchComponent;
+  @ViewChild('fieldSelectboxId') _selectboxField: SelectboxWSearchComponent;
 
   listData: DataOld[] = [];
   dataTableFilter: DataOld[] = [];
@@ -68,12 +71,12 @@ export class DigitizedRecordsComponent implements OnInit {
       if (!this.departmentID) {
         this.departmentID = data.departmentCode
           ? data.departmentCode
-          : "QLCN";
+          : "";
       }
       this.admsProcedSectorCode = data.admsProcedSectorCode
         ? data.admsProcedSectorCode
         : "";
-
+        
       // if (this.searchKey) {
       //   this.searchInput = decodeURIComponent(this.searchKey)
       // }
@@ -105,6 +108,7 @@ export class DigitizedRecordsComponent implements OnInit {
           };
           newArr.unshift(dataNull);
           this.department = newArr;
+          this._selectboxDepartment.selectedRow(this.department[0]);
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -124,6 +128,7 @@ export class DigitizedRecordsComponent implements OnInit {
     this.loadData();
   }
   onChangeDepartment(e) {
+    debugger
     this.departmentID = e.target.value;
     this.loadData();
   }
@@ -144,6 +149,7 @@ export class DigitizedRecordsComponent implements OnInit {
           };
           newArr.unshift(dataNull);
           this.admstrProcedSector = newArr;
+          this._selectboxField.selectedRow(this.admstrProcedSector[0]);
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
