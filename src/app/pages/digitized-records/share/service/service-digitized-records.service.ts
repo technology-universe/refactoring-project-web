@@ -62,13 +62,14 @@ export class ServiceDigitizedRecordsService {
       .replace("{sortBy}", sortBy)
       .replace("{sort}", sortOrder)
       .replace("{searchKey}", searchKey)
-      .replace("{typeCode}", typeCode)
-      .replace("{departmentCode}", encodeURIComponent(departmentCode))
-      .replace(
-        "{admsProcedSectorCode}",
-        encodeURIComponent(admsProcedSectorCode)
-      );
+      .replace("{typeCode}", typeCode);
+    
+    if (departmentCode === "") url = url.replace("&departmentCode={departmentCode}", "")
+    else url = url.replace("{departmentCode}", encodeURIComponent(departmentCode))
 
+    if (admsProcedSectorCode === "") url = url.replace("&admstrProcedSectorCode={admsProcedSectorCode}", "")
+    else url = url.replace("{admsProcedSectorCode}", encodeURIComponent(admsProcedSectorCode))
+    
     return this.http.get(url);
   }
 
