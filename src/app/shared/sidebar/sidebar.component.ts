@@ -405,14 +405,7 @@ export class SidebarComponent implements OnInit {
               isCheckPerm: {
                 objClass: this.getObjClass("Inspection"),
               },
-            },
-            // {
-            //   name: "Danh mục hóa chất",
-            //   routerLink: `/${SystemRoutingEnum.STATISTIC}/chemical-list`,
-            //   isCheckPerm: {
-            //     objClass: this.getObjClass("Inspection"),
-            //   },
-            // },
+            }
           ],
         },
         {
