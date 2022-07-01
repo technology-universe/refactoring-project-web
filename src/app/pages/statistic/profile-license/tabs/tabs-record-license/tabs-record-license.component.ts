@@ -170,7 +170,8 @@ export class TabsRecordLicenseComponent implements OnInit {
   }
 
   async saveExcel() {
-    let typeExport = await this.checkTypeExport();
+    debugger
+    let typeExport = await this.checkTypeExport(this.item);
     this.statistictService.exportExcelPBRecord(typeExport.url, typeExport.type).subscribe(res => {
 
       var file = new File([res], 'excel.xlsx', { type: res.type });
@@ -357,14 +358,15 @@ export class TabsRecordLicenseComponent implements OnInit {
     return newDate
   }
 
-  checkTypeExport() {
+  checkTypeExport(item) {
+    let typeCode = (item.code) ? item.code : "";
     if (this.type == 'HS') {
-      let url = this.statistictService.checkDataCallApiRecordPBDoc(this.static, "");
+      let url = this.statistictService.checkDataCallApiRecordPBDoc(this.static, typeCode);
       let data = { type: "PBDocument", url: url }
       return data
     }
     if (this.type == 'GP') {
-      let url = this.statistictService.checkDataCallApiRecordPBCert(this.static, "");
+      let url = this.statistictService.checkDataCallApiRecordPBCert(this.static, typeCode);
       let data = { type: "PBCertificate", url: url }
       return data
     }
