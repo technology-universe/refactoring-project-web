@@ -331,6 +331,12 @@ export class TabsRecordLicenseComponent implements OnInit {
       }
     }
     this.titleStatictis = data;
+    const criterion = {
+      code: '',
+      value: '',
+      name: 'Tất cả'
+    }
+    this.titleStatictis.unshift(criterion);
   }
 
   selectItem(item, id) {
