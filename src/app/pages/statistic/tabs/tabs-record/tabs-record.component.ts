@@ -147,7 +147,7 @@ export class TabsRecordComponent implements OnInit {
 
   //#region Lifecycle Hook
 
-  public ngOnInit() {}
+  public ngOnInit() { }
 
   public ngOnChanges(changes: SimpleChanges): void {
     if (changes.statistic.currentValue) {
@@ -172,12 +172,12 @@ export class TabsRecordComponent implements OnInit {
 
       if (extra) {
         this.url = this.reported.checkDataCallApiRecord(extra);
-        
+
         const extraCode = this.listCriterion?.find(element => element.code === extra?.criteriaExtraCode);
         this.selectionCriterionCode = extraCode?.code || this.selectionCriterionCode;
       }
 
-      if (this.criterionUrl == 'Cascode')  {
+      if (this.criterionUrl == 'Cascode') {
         this.criterionUrl = 'CAS';
       }
       this.urlCri = this.selectionCriterionCode && this.criterionUrl ? `&${this.criterionUrl}=${this.selectionCriterionCode}` : "";

@@ -21,6 +21,15 @@
                         <h4>{{"statistic-infor" | translate }} </h4>
                         <div class="line mt-3"></div>
                         <div class="ml-2 mt-3">
+                            <h5>{{"statistic-type-title" | translate }}</h5>
+                            <select class="form-control custom-select mb-0"
+                                (change)="onChangeStatisticType($event)"
+                                [(ngModel)]="selectionStatisticCode">
+                                <!-- <option class="title" value=null>{{'statistic-select-inspection-all' | translate}}</option> -->
+                                <option *ngFor="let item of statisticTypeList" value="{{item.code}}">{{item.name}}</option>
+                            </select>
+                        </div>
+                        <div class="ml-2 mt-3">
                             <h5>{{"statistic-inspection" | translate }}</h5>
                             <select class="form-control custom-select mb-0"
                                 (change)="onChangeInspectionType($event)"

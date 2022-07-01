@@ -98,6 +98,18 @@ export class MainComponent implements OnInit {
     }
   ];
 
+  selectionStatisticCode: number = 1;
+  statisticTypeList: any[] = [
+    {
+      code: 1,
+      name: "Theo doanh nghiệp"
+    },
+    {
+      code: 2,
+      name: "Số lần thanh tra"
+    }
+  ];
+
   selected: any;
   selectboxTitle: string = "search-widget-selectbox_title";
   dataStatistic: any = null;
@@ -364,6 +376,10 @@ export class MainComponent implements OnInit {
   //   if (this.selectionCriterionId == 'null') { this.selectionCriterionId = null }
   // }
   
+  onChangeStatisticType($event) {
+    this.selectionStatisticCode = parseInt($event.target.value);
+  }
+
   onChangeInspectionType($event) {
     this.selectionInspectionCode = parseInt($event.target.value);
   }
@@ -481,6 +497,7 @@ export class MainComponent implements OnInit {
       districtCode: this.selectionDistrict,
       wardCode: this.selectionWards,
       inspectionType: this.selectionInspectionCode,
+      statisticType: this.selectionStatisticCode
       // criteriaCode: this.selectionCriterionId
     }
 

@@ -91,8 +91,9 @@ export class ReportService {
         return this.http.post(url, data, { responseType: 'blob' });
     }
     exportExcelPBRecord(urlj, type) {
-        const url = `${this.mainApiUrl}${(Constant.EXPORT_RECORD_BY_PBDOC)}/?${urlj}`
+        const url = `${this.mainApiUrl}${(Constant.EXPORT_RECORD_BY_PBDOC)}?${urlj}`
             .replace('{type}', type);
+
         return this.http.get(url, { responseType: 'blob' });
     }
     exportExcelPB(data: any, type) {

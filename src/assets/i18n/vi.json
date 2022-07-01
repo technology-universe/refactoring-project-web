@@ -1225,6 +1225,7 @@
     "statistic-name-sample": "Tên mẫu báo cáo",
     "statistic-data-statusName": "Trạng thái",
     "statistic-range_by_time": "Theo thời gian",
+    "statistic-type-title": "Loại thống kê",
     "statistic-range_by_time-selectbox_title": "--- Chọn mốc thời gian ---",
     "statistic-type-object-certificate": "Loại đối tượng cấp phép",
     "statistic-select-type-object-certificate": "--- Chọn đối tượng cấp phép ---",

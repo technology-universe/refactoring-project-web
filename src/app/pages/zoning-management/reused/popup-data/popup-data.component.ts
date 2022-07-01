@@ -148,7 +148,7 @@ export class PopupDataComponent implements OnInit {
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
           // check allow share
-          this.layerFields = result.data.filter(item => item.allowShare === 1);
+          // this.layerFields = result.data.filter(item => item.allowShare === 1);
           if (getFieldZoning) {
             this.checkNotSharingZoningFields(this.layerFields);
           } else {
@@ -202,7 +202,7 @@ export class PopupDataComponent implements OnInit {
         }
         if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP") delete this._detailInforData[key];
       }
-    }
+    } 
   }
 
   checkNotSharingZoningFields(layerFields: LayerFieldsModel[]) {

@@ -414,7 +414,7 @@ export class LayerFormComponent implements OnInit {
                 this.titleUpdate = this.translate.instant('zoning-management-ind-cluster-update');
                 this.titleCreate = this.translate.instant('zoning-management-ind-cluster-create');
                 this.services = this.industrialClustersService;
-                this.titleDetele = "zoning-managementind-cluster-ind-cluster-confirmdelete_title";
+                this.titleDetele = "zoning-management-ind-cluster-confirmdelete_title";
                 this.subTitleDelete = "zoning-management-ind-cluster-confirmdelete_subtitle";
                 this.notifyDeteleSuccess = this.translate.instant('zoning-management-ind-cluster-delete-success');
                 this.objType = 'IndustrialClustersType';

@@ -13,12 +13,19 @@ export class SelectboxWSearchComponent implements OnInit {
   @Input() searchId: any;
   @Input() title: string;
   @Input() disabled: boolean;
+  @Input() valueAll: boolean = false;
   @Output() onSelect = new EventEmitter<any>();
 
   searchKey: string = "";
   scrollbarConfig: PerfectScrollbarConfigInterface =  {};
   showingData: any = [];
   firstTitle: string = "";
+
+  itemAllValue = {
+    code: "",
+    value: "",
+    name: "Tất cả"
+  };
 
   constructor() {
   }
@@ -34,7 +41,7 @@ export class SelectboxWSearchComponent implements OnInit {
     this.searchKey = "";
     let inputElm = document.getElementById(this.searchId) as HTMLInputElement;
     inputElm.value = this.searchKey;
-    this.showingData = this.data;
+    this.showingData = (this.valueAll) ? [this.itemAllValue, ...this.data] : this.data;
   }
 
   onChange($event){

@@ -7,11 +7,13 @@
                     <option class="title" value=null>{{'statistic-select-criterion' | translate}}</option>
                     <option *ngFor="let item of listCriterion" value="{{item.code}}">{{item.name}}</option>
                 </select> -->
-                <selectbox-w-search [data]="listCriterion"
-                        [searchId]="'titleStatictisId'"
-                        [title]="getTitleSelectTitleStatictis(selectionCriterionCode) | translate"
-                        (onSelect)="onSelectTitleStatictis($event)">
-                    </selectbox-w-search>
+                <selectbox-w-search 
+                    [data]="listCriterion"
+                    [valueAll]="true"
+                    [searchId]="'titleStatictisId'"
+                    [title]="getTitleSelectTitleStatictis(selectionCriterionCode) | translate"
+                    (onSelect)="onSelectTitleStatictis($event)">
+                </selectbox-w-search>
             </div>
             <div class="col-lg-2 col-md-2 pl-3 pt-3 pdt-5">
                 <!-- <p class="h4 bg-success text-white text-center">{{'statistic-count-record' | translate}} : {{countRecord}}
