@@ -377,7 +377,7 @@ export class MainComponent implements OnInit {
   // }
   
   onChangeStatisticType($event) {
-    this.selectionStatisticCode = $event.target.value;
+    this.selectionStatisticCode = parseInt($event.target.value);
   }
 
   onChangeInspectionType($event) {

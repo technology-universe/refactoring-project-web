@@ -170,7 +170,6 @@ export class TabsRecordLicenseComponent implements OnInit {
   }
 
   async saveExcel() {
-    debugger
     let typeExport = await this.checkTypeExport(this.item);
     this.statistictService.exportExcelPBRecord(typeExport.url, typeExport.type).subscribe(res => {
 
@@ -331,12 +330,6 @@ export class TabsRecordLicenseComponent implements OnInit {
       }
     }
     this.titleStatictis = data;
-    const criterion = {
-      code: '',
-      value: '',
-      name: 'Tất cả'
-    }
-    this.titleStatictis.unshift(criterion);
   }
 
   selectItem(item, id) {

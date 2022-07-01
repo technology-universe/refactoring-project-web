@@ -182,11 +182,6 @@ export class TabsRecordComponent implements OnInit {
       }
       this.urlCri = this.selectionCriterionCode && this.criterionUrl ? `&${this.criterionUrl}=${this.selectionCriterionCode}` : "";
       this.getDataRecord(this.urlCri);
-      const criterion = {
-        code: '',
-        name: 'Tất cả'
-      }
-      this.listCriterion.unshift(criterion);
     }
   }
 
