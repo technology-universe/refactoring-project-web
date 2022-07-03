@@ -15,6 +15,8 @@ import { bbox as bboxStrategy } from 'ol/loadingstrategy';
 
 import proj4 from 'proj4';
 import { Extent } from 'ol/extent';
+import VectorImageLayer from "ol/layer/VectorImage";
+import VectorLayer from "ol/layer/Vector";
 
 @Injectable({
   providedIn: "root",
@@ -32,6 +34,7 @@ export class MapServiceOL {
   private readonly DEFAULT_ZOOM = 10;
   private readonly MIN_ZOOM = 10;
   private readonly MAX_ZOOM = 19;
+  private readonly MAX_RESOLUTION = 25;
   private readonly WKT: string =
     `PROJCS["${this.PROJCS_NAME}", 
       GEOGCS["${this.PROJCS_NAME}", 
@@ -62,6 +65,13 @@ export class MapServiceOL {
 
   //#region Variable
 
+  private _vectorOverlay: VectorLayer<VectorSource>;
+
+  private _defaultFill: Fill;
+  private _defaultStroke: Stroke;
+  private _defaultRegularShape: RegularShape;
+  private _defaultStyle: Style;
+
   //#endregion
 
   //#region Constructor
@@ -69,6 +79,31 @@ export class MapServiceOL {
   constructor(private http: HttpClient) {
     proj4.defs(this.PROJCS_NAME, this.WKT);
     register(proj4);
+
+    this._defaultFill = new Fill({
+      color: 'rgba(0, 0, 255, 0)',
+    });
+
+    this._defaultStroke = new Stroke({
+      color: 'rgba(0, 0, 255, 1.0)',
+      width: 2,
+    });
+
+    this._defaultRegularShape = new RegularShape({
+      fill: this._defaultFill,
+      stroke: this._defaultStroke,
+      radius: 25 / Math.SQRT2,
+      radius2: 25,
+      points: 4,
+      angle: 0,
+      scale: [0.75, 1],
+    });
+
+    this._defaultStyle = new Style({
+      image: this._defaultRegularShape,
+      fill: this._defaultFill,
+      stroke: this._defaultStroke,
+    });
   }
 
   //#endregion
@@ -76,7 +111,10 @@ export class MapServiceOL {
   //#region Map
 
   public initDefaultMap(mapElementRef: ElementRef, mapView: View, options?: any): Map {
-    const osmSource = new OSM();
+    const attributions = 'VNPT';
+    const osmSource = new OSM({
+      attributions: attributions
+    });
 
     const map = new Map({
       view: mapView,
@@ -87,9 +125,10 @@ export class MapServiceOL {
       ],
       target: mapElementRef?.nativeElement
     });
-    // map.forEachLayerAtPixel([1,2], (layer, pixel) => {
 
-    // }, {});
+    this._vectorOverlay = this.initVectorLayerByCode(new VectorSource()) as VectorLayer<VectorSource>;
+    this._vectorOverlay.setZIndex(1000);
+    map.addLayer(this._vectorOverlay);
 
     return map;
   }
@@ -118,49 +157,40 @@ export class MapServiceOL {
     const layerName = this.WORK_SPACE_NAME + ':' + code;
     const layer = new Image({
       source: this.initImageWMSSourceByCode(layerName),
+      maxResolution: this.MAX_RESOLUTION,
     });
 
     return layer;
   }
 
-  public initVectorLayerByCode(source: VectorSource): Layer {
+  public initDistrictImageLayerByCode(): Layer {
+    const layer = this.initImageLayerByCode('PC_Districts');
+    layer.unset('maxResolution');
+    layer.setMinResolution(this.MAX_RESOLUTION);
 
-    // const style = new Style(shapeType === 'Point' ?
-    //   {
-    //     // image: new Icon({
-    //     //   src: iconUrl,
-    //     //   scale: 0.08
-    //     // })
-    //     image: new RegularShape({
-    //       // fill: fill,
-    //       stroke: new Stroke({
-    //         color: 'rgba(0, 0, 255, 1.0)',
-    //         width: 2,
-    //       }),
-    //       radius: 25 / Math.SQRT2,
-    //       radius2: 25,
-    //       points: 4,
-    //       angle: 0,
-    //       scale: [0.75, 1],
-    //     }),
-    //   } :
-    //   {
-    //     fill: new Fill({
-    //       color: 'rgba(0, 0, 255, 0)',
-    //     }),
-    //     stroke: new Stroke({
-    //       color: 'rgba(0, 0, 255, 1.0)',
-    //       width: 2,
-    //     }),
-    //   }
-    // );
+    return layer;
+  }
 
+  public initVectorLayerByCode(source: VectorSource, style?: Style): Layer {
     const vector = new Vector({
       source: source,
-      style: null,
+      style: style || this._defaultStyle,
+      maxResolution: this.MAX_RESOLUTION,
     });
 
     return vector;
+  }
+
+  public initVectorImageLayer(vectorSource: VectorSource, style?: Style): VectorImageLayer<VectorSource> {
+    const vectorLayer = new VectorImageLayer({
+      imageRatio: 2,
+      source: vectorSource,
+      style: style || this._defaultStyle,
+      maxResolution: this.MAX_RESOLUTION,
+      opacity: 0,
+    });
+
+    return vectorLayer;
   }
 
   //#endregion
@@ -182,7 +212,7 @@ export class MapServiceOL {
     return source;
   }
 
-  public initVectorSourceByCode(code: string, shapeType: string, extent?: Extent): VectorSource {
+  public initVectorSourceByCode(code: string, extent?: Extent): VectorSource {
     const url = `${this.GEOSERVER_OWS_API_URL}?service=WFS&version=1.1.0&request=GetFeature&typename=${this.WORK_SPACE_NAME}:${code}&outputFormat=application/json&srsname=${this.PROJCS_NAME}&bbox=${extent ? extent.join(',') : '{{bbox}}'},${this.PROJCS_NAME}`;
 
     const vectorSource = new VectorSource({
@@ -190,20 +220,30 @@ export class MapServiceOL {
       url: extent => (
         url.replace('{{bbox}}', extent.join(','))
       ),
+      loader: function (extent, resolution, projection, success, failure) {
+        var proj = projection.getCode();
+        console.log(proj);
+
+        var _url = url.replace('{{bbox}}', extent.join(','));
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', _url);
+        var onError = function () {
+          vectorSource.removeLoadedExtent(extent);
+          failure();
+        }
+        xhr.onerror = onError;
+        xhr.onload = function () {
+          if (xhr.status == 200) {
+            var features = vectorSource.getFormat().readFeatures(xhr.responseText);
+            vectorSource.addFeatures(features as Feature[]);
+            success(features as Feature[]);
+          } else {
+            onError();
+          }
+        }
+        xhr.send();
+      },
       strategy: bboxStrategy,
-      // loader: (extent, _url, image, abc, xyz) => {
-      //   const client = new XMLHttpRequest();
-      //   client.responseType = 'blob';
-      //   client.open('GET', url.replace('{{bbox}}', extent.join(',')));
-      //   client.setRequestHeader("Authorization", "admin");
-      //   client.onload = function () {
-      //     const urlData = URL.createObjectURL(client.response);
-      //     // if (wrapper.getImage()) {
-      //     //   wrapper.getImage()['src'] = urlData;
-      //     // }
-      //   };
-      //   client.send();
-      // }
     });
 
     return vectorSource;
@@ -222,6 +262,30 @@ export class MapServiceOL {
       // console.log(feature);
     });
   }
+
+  public highlightFeature(feature: Feature, removeFeatureId?: string, style?: Style) {
+    if (style) {
+      this._vectorOverlay.setStyle(style);
+    }
+
+    if (removeFeatureId) {
+      const removeFeature = this._vectorOverlay.getSource().getFeatureById(removeFeatureId);
+      this._vectorOverlay.getSource().removeFeature(removeFeature);
+    } else {
+      const removeFeatures = this._vectorOverlay.getSource().getFeatures();
+      removeFeatures.forEach(removeFeature => {
+        this._vectorOverlay.getSource().removeFeature(removeFeature);
+      });
+    }
+
+    if (feature) {
+      this._vectorOverlay.getSource().addFeature(feature);
+    }
+  }
+
+  //#endregion
+
+  //#region Style
 
   //#endregion
 

@@ -21,7 +21,6 @@ import { UserPermisisonModel } from '@shared/models/user-permission.model';
 import Graphic from '@arcgis/core/Graphic';
 import { environment } from '@env/environment';
 import { MapServiceOL } from '@app/core/map-ol/services/map.service';
-import VectorSource from 'ol/source/Vector';
 
 @Component({
   selector: 'app-main',
@@ -54,7 +53,6 @@ export class MainComponent implements AfterViewInit {
   _wardBasemapImage: any;
   _qhpksddBasemapImage: any;
   _nextBasemap: string = "streets";
-  _vectorSource: VectorSource;
 
   isShowLayerList: boolean = false;
   isShowSearchWidget: boolean = false;
@@ -151,26 +149,14 @@ export class MainComponent implements AfterViewInit {
   initMapOL() {
     this._view = this.mapOLService.initDefaultView();
     this._map = this.mapOLService.initDefaultMap(this.mapElementRef, this._view);
-    const districtLayer = this.mapOLService.initImageLayerByCode('PC_Districts');
+    const districtLayer = this.mapOLService.initDistrictImageLayerByCode();
     this._map.addLayer(districtLayer);
-    this._vectorSource = new VectorSource();
     this._map.on('click', event => {
-      // displayFeatureInfo(evt.pixel);
       const pixel = event.pixel;
-      const coord = this._map.getCoordinateFromPixel(pixel);
-      const features = this._vectorSource.getFeaturesAtCoordinate(coord);
-      // this._map.forEachLayerAtPixel(pixel, (layer, pixel) => {
-      //   console.log(layer);
-        
-      // }, {});
-      
-      this.listLayers.forEach(element => {
-        const vectorLayer = element['vectorLayer'];
-        vectorLayer.getFeatures(pixel).then(features => {
-          // const feature = features.length ? features[0] : undefined;
-          this.mapOLService.handleClickFeature(features);
-        });
+      const feature = this._map.forEachFeatureAtPixel(pixel, function (feature) {
+        return feature;
       });
+      this.mapOLService.highlightFeature(feature);
     });
 
     this.layerListService.getList("").subscribe(rs => {
@@ -180,21 +166,18 @@ export class MainComponent implements AfterViewInit {
         for (let item of this.listLayers) {
           if (item.codeOnDb) {
             const imageLayer = this.mapOLService.initImageLayerByCode(item.codeOnDb);
-            const vectorSource = this.mapOLService.initVectorSourceByCode(item.codeOnDb, item.shapeType);
-            const vectorLayer = this.mapOLService.initVectorLayerByCode(vectorSource);
-            vectorSource.on('featuresloadend', event => {
-              const features = event.features;
-              if (features?.length) {
-                this._vectorSource.addFeatures(features);
-              }
-            });
+            imageLayer.setMaxResolution(25);
+            const vectorSource = this.mapOLService.initVectorSourceByCode(item.codeOnDb);
+            const vectorImageLayer = this.mapOLService.initVectorImageLayer(vectorSource);
 
             imageLayer.setVisible(false);
+            vectorImageLayer.setVisible(false);
 
             this._map.addLayer(imageLayer);
-            this._map.addLayer(vectorLayer);
+            this._map.addLayer(vectorImageLayer);
 
             item['imageLayer'] = imageLayer;
+            item['vectorImageLayer'] = vectorImageLayer;
           }
         }
       } else {
@@ -390,6 +373,14 @@ export class MainComponent implements AfterViewInit {
       const layer = this.listLayers.find(layer => layer.code === data.code);
       if (layer) {
         this.mapOLService.toggleImageLayer(layer['imageLayer'], isVisible);
+        this.mapOLService.toggleImageLayer(layer['vectorImageLayer'], isVisible);
+        if (!isVisible) {
+          const features = layer['vectorImageLayer'].getSource().getFeatures();
+          features.forEach(feature => {
+            const id = feature.getId();
+            this.mapOLService.highlightFeature(null, id);
+          });
+        }
       }
       // if (isVisible){
       //   this.visibleLayer(data);
@@ -402,6 +393,14 @@ export class MainComponent implements AfterViewInit {
         const layer = this.listLayers.find(layer => layer.code === element.code);
         if (layer) {
           this.mapOLService.toggleImageLayer(layer['imageLayer'], isVisible);
+          this.mapOLService.toggleImageLayer(layer['vectorImageLayer'], isVisible);
+          if (!isVisible) {
+            const features = layer['vectorImageLayer'].getSource().getFeatures();
+            features.forEach(feature => {
+              const id = feature.getId();
+              this.mapOLService.highlightFeature(null, id);
+            });
+          }
         }
       });
       // let data = $event.data;
