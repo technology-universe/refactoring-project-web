@@ -262,6 +262,8 @@ export class TabsRecordComponent implements OnInit {
     //   }
     // });
     let extendUrl = (this.objClassCode === "all") ? `` : `&fieldsCode=${this.objClassCode}`;
+    extendUrl += `&statisticType=${this.statistic.statisticType}`;
+    console.log("extendUrl", extendUrl);
     this.reported.getDataTableInspectionListPaging(this.selectionCriterionCode.toString(), this.page, this.pageSize, "code", "asc", "", this.url, extendUrl).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {

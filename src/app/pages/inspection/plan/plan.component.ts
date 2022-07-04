@@ -4,6 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { ToastrService } from 'ngx-toastr';
 import { Basic } from '@core/lib/basic';
+import { saveAs } from 'file-saver';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel, ListPagingModel, ChangeURLModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
@@ -326,7 +327,7 @@ export class PlanComponent implements OnInit {
 
   exportExcel() {
     this.planService.exportExcelPlan().subscribe(res => {
-      saveAs(res, "PBDocument-InspectionPlan-" + new Date().toISOString().slice(0, 10));
+      saveAs(res, "InspectionPlan-" + new Date().toISOString().slice(0, 10));
     }, error => {
       this.toast.error(error.message);
     });
