@@ -4,19 +4,21 @@ import { HttpClient, HttpHeaders } from "@angular/common/http";
 
 import { Feature, Map, View } from 'ol';
 import GeoJSON from 'ol/format/GeoJSON';
-import { Layer, Image, Tile, Vector } from 'ol/layer';
+import { Layer, Image, Tile, Vector, VectorImage } from 'ol/layer';
 import OSM from "ol/source/OSM";
 import ImageWMS from 'ol/source/ImageWMS';
 import VectorSource from 'ol/source/Vector';
-import { Fill, Icon, RegularShape, Stroke, Style } from 'ol/style';
+import ImageSource from 'ol/source/Image';
+import { Fill, Icon, RegularShape, Stroke, Style, Circle } from 'ol/style';
+import { Draw } from 'ol/interaction';
+import { Extent } from 'ol/extent';
 import { register } from 'ol/proj/proj4';
 import { fromLonLat, transformExtent } from 'ol/proj';
 import { bbox as bboxStrategy } from 'ol/loadingstrategy';
 
 import proj4 from 'proj4';
-import { Extent } from 'ol/extent';
-import VectorImageLayer from "ol/layer/VectorImage";
-import VectorLayer from "ol/layer/Vector";
+import { DrawType } from '../enums/drawType';
+import { LayerConstant } from '@app/core/constant/api-main/Layer_Constant';
 
 @Injectable({
   providedIn: "root",
@@ -35,6 +37,8 @@ export class MapServiceOL {
   private readonly MIN_ZOOM = 10;
   private readonly MAX_ZOOM = 19;
   private readonly MAX_RESOLUTION = 25;
+  private readonly DISTRICT_CODE = 'PC_Districts';
+  private readonly WARD_CODE = 'DOIT_WARD';
   private readonly WKT: string =
     `PROJCS["${this.PROJCS_NAME}", 
       GEOGCS["${this.PROJCS_NAME}", 
@@ -65,12 +69,18 @@ export class MapServiceOL {
 
   //#region Variable
 
-  private _vectorOverlay: VectorLayer<VectorSource>;
-
   private _defaultFill: Fill;
   private _defaultStroke: Stroke;
   private _defaultRegularShape: RegularShape;
-  private _defaultStyle: Style;
+  private _defaultVectorLayerStyle: Style;
+
+  private _defaultHighlightStyle: Style;
+
+  private _defaultDrawStyle: Style;
+
+  private _defaultModifyStyle: Style;
+  private _defaultModifyHighlightFill: Fill;
+  private _defaultModifyHighlightStyle: Style;
 
   //#endregion
 
@@ -85,7 +95,7 @@ export class MapServiceOL {
     });
 
     this._defaultStroke = new Stroke({
-      color: 'rgba(0, 0, 255, 1.0)',
+      color: 'rgba(0, 0, 255, 1)',
       width: 2,
     });
 
@@ -99,9 +109,51 @@ export class MapServiceOL {
       scale: [0.75, 1],
     });
 
-    this._defaultStyle = new Style({
+    this._defaultVectorLayerStyle = new Style({
       image: this._defaultRegularShape,
       fill: this._defaultFill,
+      stroke: this._defaultStroke,
+    });
+
+    this._defaultHighlightStyle = this._defaultVectorLayerStyle;
+
+    this._defaultDrawStyle = new Style({
+      fill: new Fill({
+        color: 'rgba(196, 229, 255, 0.3)',
+      }),
+      stroke: new Stroke({
+        color: 'rgba(0, 143, 255, 1)',
+        width: 2,
+      }),
+      image: new Circle({
+        radius: 7,
+        fill: new Fill({
+          color: 'red',
+        }),
+        stroke: new Stroke({
+          color: 'rgba(0, 0, 0, 1)',
+          width: 2,
+        })
+      })
+    });
+
+    this._defaultModifyStyle = new Style({
+      fill: new Fill({
+        color: 'rgba(196, 229, 255, 0.3)',
+      }),
+      stroke: new Stroke({
+        color: 'rgba(0, 143, 255, 1)',
+        width: 2,
+      }),
+    });
+
+    this._defaultModifyHighlightFill = new Fill({
+      color: 'rgba(255, 255, 255, 1)',
+    });
+
+    this._defaultModifyHighlightStyle = new Style({
+      image: this._defaultRegularShape,
+      fill: this._defaultModifyHighlightFill,
       stroke: this._defaultStroke,
     });
   }
@@ -126,10 +178,6 @@ export class MapServiceOL {
       target: mapElementRef?.nativeElement
     });
 
-    this._vectorOverlay = this.initVectorLayerByCode(new VectorSource()) as VectorLayer<VectorSource>;
-    this._vectorOverlay.setZIndex(1000);
-    map.addLayer(this._vectorOverlay);
-
     return map;
   }
 
@@ -153,51 +201,98 @@ export class MapServiceOL {
 
   //#region Layer
 
-  public initImageLayerByCode(code: string): Layer {
-    const layerName = this.WORK_SPACE_NAME + ':' + code;
+  public initImageLayer(source: ImageSource): Image<ImageSource> {
     const layer = new Image({
-      source: this.initImageWMSSourceByCode(layerName),
+      source: source,
       maxResolution: this.MAX_RESOLUTION,
     });
 
     return layer;
   }
 
-  public initDistrictImageLayerByCode(): Layer {
-    const layer = this.initImageLayerByCode('PC_Districts');
+  public initVectorLayer(source: VectorSource, style?: Style): Vector<VectorSource> {
+    const layer = new Vector({
+      source: source,
+      style: style ?? this._defaultVectorLayerStyle,
+      maxResolution: this.MAX_RESOLUTION,
+    });
+
+    return layer;
+  }
+
+  public initHighlighLayer(source: VectorSource, style?: Style): Vector<VectorSource> {
+    const layer = this.initVectorLayer(source, style ?? this._defaultHighlightStyle);
+    layer.setZIndex(1000);
+
+    return layer;
+  }
+
+  public initDrawLayer(source: VectorSource, style?: Style): Vector<VectorSource> {
+    const layer = this.initVectorLayer(source, style ?? this._defaultDrawStyle);
+    layer.setZIndex(1000);
+
+    return layer;
+  }
+
+  public initModifyLayer(source: VectorSource, style?: Style): Vector<VectorSource> {
+    const layer = this.initVectorLayer(source, style ?? this._defaultModifyStyle);
+    layer.setZIndex(1000);
+
+    return layer;
+  }
+
+  public initVectorImageLayer(source: VectorSource, style?: Style): VectorImage<VectorSource> {
+    const layer = new VectorImage({
+      imageRatio: 2,
+      source: source,
+      style: style ?? this._defaultVectorLayerStyle,
+      maxResolution: this.MAX_RESOLUTION,
+      opacity: 0,
+    });
+
+    return layer;
+  }
+
+  public initDistrictImageLayer(): Image<ImageSource> {
+    const source = this.initImageWMSSourceByCode(this.DISTRICT_CODE);
+    const layer = this.initImageLayer(source);
     layer.unset('maxResolution');
     layer.setMinResolution(this.MAX_RESOLUTION);
 
     return layer;
   }
 
-  public initVectorLayerByCode(source: VectorSource, style?: Style): Layer {
-    const vector = new Vector({
-      source: source,
-      style: style || this._defaultStyle,
-      maxResolution: this.MAX_RESOLUTION,
-    });
+  public initWardImageLayer(): Image<ImageSource> {
+    const source = this.initImageWMSSourceByCode(this.WARD_CODE);
+    const layer = this.initImageLayer(source);
+    // layer.unset('maxResolution');
+    // layer.setMinResolution(this.MAX_RESOLUTION);
 
-    return vector;
+    return layer;
   }
 
-  public initVectorImageLayer(vectorSource: VectorSource, style?: Style): VectorImageLayer<VectorSource> {
-    const vectorLayer = new VectorImageLayer({
-      imageRatio: 2,
-      source: vectorSource,
-      style: style || this._defaultStyle,
-      maxResolution: this.MAX_RESOLUTION,
-      opacity: 0,
-    });
+  public initDistrictVectorImageLayer(): VectorImage<VectorSource> {
+    const source = this.initVectorSourceByCode(this.DISTRICT_CODE);
+    const layer = this.initVectorImageLayer(source);
+    layer.unset('maxResolution');
 
-    return vectorLayer;
+    return layer;
+  }
+
+  public initWardVectorImageLayer(): VectorImage<VectorSource> {
+    const source = this.initVectorSourceByCode(this.WARD_CODE);
+    const layer = this.initVectorImageLayer(source);
+    layer.unset('maxResolution');
+
+    return layer;
   }
 
   //#endregion
 
   //#region Source
 
-  public initImageWMSSourceByCode(layerName: string): ImageWMS {
+  public initImageWMSSourceByCode(code: string): ImageWMS {
+    const layerName = this.WORK_SPACE_NAME + ':' + code;
     const source = new ImageWMS({
       url: this.GEOSERVER_WMS_API_URL,
       params: {
@@ -215,27 +310,26 @@ export class MapServiceOL {
   public initVectorSourceByCode(code: string, extent?: Extent): VectorSource {
     const url = `${this.GEOSERVER_OWS_API_URL}?service=WFS&version=1.1.0&request=GetFeature&typename=${this.WORK_SPACE_NAME}:${code}&outputFormat=application/json&srsname=${this.PROJCS_NAME}&bbox=${extent ? extent.join(',') : '{{bbox}}'},${this.PROJCS_NAME}`;
 
-    const vectorSource = new VectorSource({
+    const source = new VectorSource({
       format: new GeoJSON(),
       url: extent => (
         url.replace('{{bbox}}', extent.join(','))
       ),
       loader: function (extent, resolution, projection, success, failure) {
         var proj = projection.getCode();
-        console.log(proj);
 
         var _url = url.replace('{{bbox}}', extent.join(','));
         var xhr = new XMLHttpRequest();
         xhr.open('GET', _url);
         var onError = function () {
-          vectorSource.removeLoadedExtent(extent);
+          source.removeLoadedExtent(extent);
           failure();
         }
         xhr.onerror = onError;
         xhr.onload = function () {
           if (xhr.status == 200) {
-            var features = vectorSource.getFormat().readFeatures(xhr.responseText);
-            vectorSource.addFeatures(features as Feature[]);
+            var features = source.getFormat().readFeatures(xhr.responseText);
+            source.addFeatures(features as Feature[]);
             success(features as Feature[]);
           } else {
             onError();
@@ -246,7 +340,7 @@ export class MapServiceOL {
       strategy: bboxStrategy,
     });
 
-    return vectorSource;
+    return source;
   }
 
   //#endregion
@@ -263,29 +357,97 @@ export class MapServiceOL {
     });
   }
 
-  public highlightFeature(feature: Feature, removeFeatureId?: string, style?: Style) {
-    if (style) {
-      this._vectorOverlay.setStyle(style);
-    }
+  public addHighlightFeature(layer: Vector<VectorSource>, feature: Feature) {
+    if (!layer || !feature) return;
+    layer.getSource().addFeature(feature);
+  }
+
+  public removeHighlightFeature(layer: Vector<VectorSource>, removeFeatureId?: string) {
+    if (!layer) return;
 
     if (removeFeatureId) {
-      const removeFeature = this._vectorOverlay.getSource().getFeatureById(removeFeatureId);
-      this._vectorOverlay.getSource().removeFeature(removeFeature);
+      const removeFeature = layer.getSource().getFeatureById(removeFeatureId);
+      layer.getSource().removeFeature(removeFeature);
     } else {
-      const removeFeatures = this._vectorOverlay.getSource().getFeatures();
+      const removeFeatures = layer.getSource().getFeatures();
       removeFeatures.forEach(removeFeature => {
-        this._vectorOverlay.getSource().removeFeature(removeFeature);
+        layer.getSource().removeFeature(removeFeature);
       });
     }
+  }
 
-    if (feature) {
-      this._vectorOverlay.getSource().addFeature(feature);
-    }
+  public clearDrawFeature(layer: Vector<VectorSource>) {
+    if (!layer) return;
+
+    const removeFeatures = layer.getSource().getFeatures();
+    removeFeatures.forEach(removeFeature => {
+      layer.getSource().removeFeature(removeFeature);
+    });
+  }
+
+  public modifyFeature(layer: Vector<VectorSource>, feature: Feature): Feature {
+    if (!layer || !feature) return;
+
+    layer.getSource().addFeature(feature);
+  }
+
+  public isDistrictFeature(feature: Feature): boolean {
+    if (!feature) return false;
+    const id = feature.getId();
+    return id?.toString()?.startsWith(this.DISTRICT_CODE + '.');
+  }
+
+  public isWardFeature(feature: Feature): boolean {
+    if (!feature) return false;
+    const id = feature.getId();
+    return id?.toString()?.startsWith(this.WARD_CODE + '.');
+  }
+
+  public getDistrictProperties(features: Feature[]): any {
+    if (!features.length) return;
+    const feature = features.find(feature => {
+      const id = feature.getId();
+      return id?.toString()?.startsWith(this.DISTRICT_CODE + '.');
+    });
+
+    const properties = feature?.getProperties();
+    const districtProperties = properties ? {
+      code: properties.Code,
+      name: properties.Name,
+      type: properties.Level
+    } : null;
+
+    return districtProperties;
+  }
+
+  public getWardProperties(features: Feature[]): any {
+    if (!features.length) return;
+    const feature = features.find(feature => {
+      const id = feature.getId();
+      return id?.toString()?.startsWith(this.WARD_CODE + '.');
+    });
+
+    const properties = feature?.getProperties();
+    const wardProperties = properties ? {
+      code: properties.Code,
+      name: properties.Name,
+    } : null;
+
+    return wardProperties;
   }
 
   //#endregion
 
-  //#region Style
+  //#region Interaction
+
+  public initDrawInteraction(source: VectorSource, type: DrawType): Draw {
+    const draw = new Draw({
+      source: source,
+      type: type,
+    });
+
+    return draw;
+  }
 
   //#endregion
 
@@ -315,6 +477,22 @@ export class MapServiceOL {
 
     };
     client.send();
+  }
+
+  public getFeatureOfLayerById(
+    featureId: string,
+    layerCode: string,
+    layerSubCode?: string
+  ) {
+    let url = this.MAIN_API_URL
+      .concat(LayerConstant.LAYER_DETAIL_DATA)
+      .replace("{layer_code}", layerCode)
+      .replace("{data_id}", featureId);
+
+    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+    else url = url.replace("/{layer_subCode}", "");
+
+    return this.http.get(url);
   }
 
   //#endregion
