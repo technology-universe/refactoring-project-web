@@ -256,7 +256,6 @@ export class MainComponent implements OnInit {
           result.data.statistic = result.data.statistic.filter(getConditionFilter)
           result.data.structure.inspectionTypeObj.values = result.data.structure.inspectionTypeObj.values.filter(getConditionFilter)
         }
-        console.log("result.data", result.data);
 
         this.dataStatistic = {
           dataStatistic: result.data,

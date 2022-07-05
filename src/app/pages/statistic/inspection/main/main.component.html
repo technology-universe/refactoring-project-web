@@ -34,7 +34,6 @@
                             <select class="form-control custom-select mb-0"
                                 (change)="onChangeInspectionType($event)"
                                 [(ngModel)]="selectionInspectionCode">
-                                <!-- <option class="title" value=null>{{'statistic-select-inspection-all' | translate}}</option> -->
                                 <option *ngFor="let item of inspectionTypeList" value="{{item.code}}">{{item.name}}</option>
                             </select>
                         </div>
