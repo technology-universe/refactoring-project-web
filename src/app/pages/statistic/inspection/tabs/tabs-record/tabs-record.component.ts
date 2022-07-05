@@ -152,8 +152,9 @@ export class TabsRecordComponent implements OnInit {
   public ngOnInit() {}
 
   ngAfterViewInit(): void {
-    let itemSelected = this.inspectionTypeList.filter((item) => item.code === this.selectionCriterionCode)[0];
-    this._selectboxInspectionType.selectedRow(itemSelected);
+    // let itemSelected = this.inspectionTypeList.filter((item) => item.code === this.selectionCriterionCode)[0];
+    // this._selectboxInspectionType.selectedRow(itemSelected);
+
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
@@ -182,9 +183,7 @@ export class TabsRecordComponent implements OnInit {
       } else {
         this.selectionCriterionCode = changes.statistic.currentValue.inspectionType;
       }
-      
       this.getDataRecord(this.urlCri);
-
       // this.urlCri = this.selectionCriterionCode && this.criterionUrl ? `&${this.criterionUrl}=${this.selectionCriterionCode}` : "";
       // this.getDataRecord(this.urlCri);
     }
@@ -261,9 +260,9 @@ export class TabsRecordComponent implements OnInit {
     //     this.countRecord = result.data.length.toString();
     //   }
     // });
+    
     let extendUrl = (this.objClassCode === "all") ? `` : `&fieldsCode=${this.objClassCode}`;
     extendUrl += `&statisticType=${this.statistic.statisticType}`;
-    console.log("extendUrl", extendUrl);
     this.reported.getDataTableInspectionListPaging(this.selectionCriterionCode.toString(), this.page, this.pageSize, "code", "asc", "", this.url, extendUrl).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
