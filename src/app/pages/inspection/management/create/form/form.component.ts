@@ -174,6 +174,11 @@ export class FormComponent implements OnInit {
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     if (requirementData.isValid) {
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+      // if (this.selectedScope === 'OUTPLAN') {
+      //   data["Fields"] = this.selectionDataLayer;
+      // }
+      debugger
+      if (!data["Fields"]) data["Fields"] = this.selectionDataLayer;
       data["Code"] = this.baseEntData.businessCode;
       data["Name"] = this.baseEntData.name;
 
