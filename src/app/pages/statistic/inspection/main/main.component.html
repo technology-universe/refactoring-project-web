@@ -29,15 +29,14 @@
                                 <option *ngFor="let item of statisticTypeList" value="{{item.code}}">{{item.name}}</option>
                             </select>
                         </div>
-                        <div class="ml-2 mt-3">
+                        <!-- <div class="ml-2 mt-3">
                             <h5>{{"statistic-inspection" | translate }}</h5>
                             <select class="form-control custom-select mb-0"
                                 (change)="onChangeInspectionType($event)"
                                 [(ngModel)]="selectionInspectionCode">
-                                <!-- <option class="title" value=null>{{'statistic-select-inspection-all' | translate}}</option> -->
                                 <option *ngFor="let item of inspectionTypeList" value="{{item.code}}">{{item.name}}</option>
                             </select>
-                        </div>
+                        </div> -->
                         <div class="ml-2 mt-3">
                             <!-- <span class="valid">*</span> -->
                             <h5>{{"statistic-inspection_layer" | translate }}</h5>
