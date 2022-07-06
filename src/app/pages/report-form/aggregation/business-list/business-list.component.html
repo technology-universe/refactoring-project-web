@@ -98,9 +98,14 @@
                                                         class="mdi mdi-eye text-success"
                                                         aria-hidden="true"></span></button>
                                                 <button class="btn btn-action"
-                                                    title="{{'digitized-records-view-file' | translate}}"
-                                                    (click)="openUploadFileScan(row)"><span
+                                                    title="{{'digitized-records-view-file-signature' | translate}}"
+                                                    (click)="openUploadFileScan(row,1)"><span
                                                         class="mdi mdi-attachment text-warning"
+                                                        aria-hidden="true"></span></button>
+                                                <button class="btn btn-action"
+                                                    title="{{'digitized-records-view-file-digital-signature' | translate}}"
+                                                    (click)="openUploadFileScan(row,2)"><span
+                                                        class="mdi mdi-attachment text-primary"
                                                         aria-hidden="true"></span></button>
                                             </td>
                                         </tr>
@@ -136,4 +141,6 @@
 <view-sample [size]="size"></view-sample>
 
 <file-upload-modal #fileInfoScanChild [isViewer]="true" [type]="'pdf'" [fileData]="fileInfoScan" [multiple]="false">
+</file-upload-modal>
+<file-upload-modal #fileInfoPdfChild [isViewer]="true" [type]="'pdf'" [fileData]="fileInfoPDF" [multiple]="false">
 </file-upload-modal>

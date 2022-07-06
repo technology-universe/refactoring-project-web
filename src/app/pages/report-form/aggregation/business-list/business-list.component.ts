@@ -41,12 +41,14 @@ export class BusinessListComponent implements OnInit {
   businessCodeArr = '';
   businessCode: string = "";
   fileInfoScan: FilesUploadModel[] = [];
+  fileInfoPDF: FilesUploadModel[] = [];
 
   scrollbarBody: PerfectScrollbarConfigInterface = {};
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @ViewChild(SampleSaveModalComponent) saveModal;
   @ViewChild(ViewSampleComponent) ViewSampleModal;
   @ViewChild("fileInfoScanChild") _uploadFileScan: FileUploadModalComponent;
+  @ViewChild("fileInfoPdfChild") _uploadFilePdf: FileUploadModalComponent;
 
   constructor(
     private reported: ReportService,
@@ -145,13 +147,19 @@ export class BusinessListComponent implements OnInit {
   }
 
   //#region open a attachment file 
-  openUploadFileScan(row) {
+  openUploadFileScan(row,checkShow) {
     this.businessCode = row.code;
-    this.loadAttachFile();
+    this.loadAttachFile(checkShow);
   }
 
-  loadAttachFile() {
+  openUploadFilePdf(row,checkShow) {
+    this.businessCode = row.code;
+    this.loadAttachFile(checkShow);
+  }
+
+  loadAttachFile(checkShow) {
     this.fileInfoScan = [];
+    this.fileInfoPDF = [];
     this.reportFormService.getReportAttachFile(this.reportTemplateCode, this.businessCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -167,12 +175,22 @@ export class BusinessListComponent implements OnInit {
         };
         for (let item of result.data) {
           let fileInfo = getFileValue(item);
-          this.fileInfoScan.push(fileInfo);
+          if (item.type.code === 'ReportDataText') {
+            this.fileInfoScan.push(fileInfo);
+          }
+          if (item.type.code === 'ReportDataDigital') {
+            this.fileInfoPDF.push(fileInfo);
+          }
         }
         let modalTitle = "Tập tin scan";
         let title = "";
         let subTitle = "";
-        this._uploadFileScan.open(modalTitle, title, subTitle);
+        if (checkShow === 1) {
+          this._uploadFileScan.open(modalTitle, title, subTitle);
+        } else {
+          this._uploadFilePdf.open(modalTitle, title, subTitle);
+        }
+        
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
