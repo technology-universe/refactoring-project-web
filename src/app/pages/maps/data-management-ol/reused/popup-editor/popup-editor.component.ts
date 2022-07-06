@@ -229,17 +229,17 @@ export class PopupEditorComponent implements OnInit {
     this.selectedLayer = this.getSelectedLayerToEdit(this._layerData.code, this._layerData.subCode);
     let isEnt = Basic.checkValidJSONString(this.selectedLayer.extra) ? JSON.parse(this.selectedLayer.extra) : {isEnt: false};
     this._isEnt = typeof isEnt.isEnt === "boolean" ? isEnt.isEnt : false;
-    //edit coordinates
-    if (this._data) {
-      this.editedLatitude = this._data.shape.coordinates[1];
-      this.editedLongitude = this._data.shape.coordinates[0];
-      if (this._data.shape.type == "Point"){
-        this.mapService.dragPoint(this._data.shape, this.selectedLayer.iconUrl ,(e) => {
-          this.editedLongitude = e[0];
-          this.editedLatitude = e[1];
-        });
-      }
-    }
+    // //edit coordinates
+    // if (this._data) {
+    //   this.editedLatitude = this._data.shape.coordinates[1];
+    //   this.editedLongitude = this._data.shape.coordinates[0];
+    //   if (this._data.shape.type == "Point"){
+    //     this.mapService.dragPoint(this._data.shape, this.selectedLayer.iconUrl ,(e) => {
+    //       this.editedLongitude = e[0];
+    //       this.editedLatitude = e[1];
+    //     });
+    //   }
+    // }
     
     this.getLayerFields(this._layerData.code, this._layerData.subCode)
   }
@@ -252,7 +252,7 @@ export class PopupEditorComponent implements OnInit {
   }
 
   closeAndRemoveGraphic(){ 
-    this.mapService.removeDragGraphic();
+    // this.mapService.removeDragGraphic();
     this.isHiddenPopup = true;
     this.resetPopup();
     this.onClose.emit();

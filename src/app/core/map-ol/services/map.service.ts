@@ -1,6 +1,7 @@
 import { ElementRef, Injectable } from "@angular/core";
 import { environment } from "@env/environment";
 import { HttpClient, HttpHeaders } from "@angular/common/http";
+import * as StyleConstant from '../constants/style.const';
 
 import { Feature, Map, View } from 'ol';
 import GeoJSON from 'ol/format/GeoJSON';
@@ -10,7 +11,7 @@ import ImageWMS from 'ol/source/ImageWMS';
 import VectorSource from 'ol/source/Vector';
 import ImageSource from 'ol/source/Image';
 import { Fill, Icon, RegularShape, Stroke, Style, Circle } from 'ol/style';
-import { Draw } from 'ol/interaction';
+import { Draw, Modify } from 'ol/interaction';
 import { Extent } from 'ol/extent';
 import { register } from 'ol/proj/proj4';
 import { fromLonLat, transformExtent } from 'ol/proj';
@@ -69,19 +70,6 @@ export class MapServiceOL {
 
   //#region Variable
 
-  private _defaultFill: Fill;
-  private _defaultStroke: Stroke;
-  private _defaultRegularShape: RegularShape;
-  private _defaultVectorLayerStyle: Style;
-
-  private _defaultHighlightStyle: Style;
-
-  private _defaultDrawStyle: Style;
-
-  private _defaultModifyStyle: Style;
-  private _defaultModifyHighlightFill: Fill;
-  private _defaultModifyHighlightStyle: Style;
-
   //#endregion
 
   //#region Constructor
@@ -89,73 +77,6 @@ export class MapServiceOL {
   constructor(private http: HttpClient) {
     proj4.defs(this.PROJCS_NAME, this.WKT);
     register(proj4);
-
-    this._defaultFill = new Fill({
-      color: 'rgba(0, 0, 255, 0)',
-    });
-
-    this._defaultStroke = new Stroke({
-      color: 'rgba(0, 0, 255, 1)',
-      width: 2,
-    });
-
-    this._defaultRegularShape = new RegularShape({
-      fill: this._defaultFill,
-      stroke: this._defaultStroke,
-      radius: 25 / Math.SQRT2,
-      radius2: 25,
-      points: 4,
-      angle: 0,
-      scale: [0.75, 1],
-    });
-
-    this._defaultVectorLayerStyle = new Style({
-      image: this._defaultRegularShape,
-      fill: this._defaultFill,
-      stroke: this._defaultStroke,
-    });
-
-    this._defaultHighlightStyle = this._defaultVectorLayerStyle;
-
-    this._defaultDrawStyle = new Style({
-      fill: new Fill({
-        color: 'rgba(196, 229, 255, 0.3)',
-      }),
-      stroke: new Stroke({
-        color: 'rgba(0, 143, 255, 1)',
-        width: 2,
-      }),
-      image: new Circle({
-        radius: 7,
-        fill: new Fill({
-          color: 'red',
-        }),
-        stroke: new Stroke({
-          color: 'rgba(0, 0, 0, 1)',
-          width: 2,
-        })
-      })
-    });
-
-    this._defaultModifyStyle = new Style({
-      fill: new Fill({
-        color: 'rgba(196, 229, 255, 0.3)',
-      }),
-      stroke: new Stroke({
-        color: 'rgba(0, 143, 255, 1)',
-        width: 2,
-      }),
-    });
-
-    this._defaultModifyHighlightFill = new Fill({
-      color: 'rgba(255, 255, 255, 1)',
-    });
-
-    this._defaultModifyHighlightStyle = new Style({
-      image: this._defaultRegularShape,
-      fill: this._defaultModifyHighlightFill,
-      stroke: this._defaultStroke,
-    });
   }
 
   //#endregion
@@ -213,30 +134,10 @@ export class MapServiceOL {
   public initVectorLayer(source: VectorSource, style?: Style): Vector<VectorSource> {
     const layer = new Vector({
       source: source,
-      style: style ?? this._defaultVectorLayerStyle,
+      style: style ?? StyleConstant.DEFAULT_VECTOR_LAYER_STYLE,
       maxResolution: this.MAX_RESOLUTION,
+      zIndex: 1000,
     });
-
-    return layer;
-  }
-
-  public initHighlighLayer(source: VectorSource, style?: Style): Vector<VectorSource> {
-    const layer = this.initVectorLayer(source, style ?? this._defaultHighlightStyle);
-    layer.setZIndex(1000);
-
-    return layer;
-  }
-
-  public initDrawLayer(source: VectorSource, style?: Style): Vector<VectorSource> {
-    const layer = this.initVectorLayer(source, style ?? this._defaultDrawStyle);
-    layer.setZIndex(1000);
-
-    return layer;
-  }
-
-  public initModifyLayer(source: VectorSource, style?: Style): Vector<VectorSource> {
-    const layer = this.initVectorLayer(source, style ?? this._defaultModifyStyle);
-    layer.setZIndex(1000);
 
     return layer;
   }
@@ -245,7 +146,7 @@ export class MapServiceOL {
     const layer = new VectorImage({
       imageRatio: 2,
       source: source,
-      style: style ?? this._defaultVectorLayerStyle,
+      style: style ?? StyleConstant.DEFAULT_VECTOR_LAYER_STYLE,
       maxResolution: this.MAX_RESOLUTION,
       opacity: 0,
     });
@@ -265,8 +166,6 @@ export class MapServiceOL {
   public initWardImageLayer(): Image<ImageSource> {
     const source = this.initImageWMSSourceByCode(this.WARD_CODE);
     const layer = this.initImageLayer(source);
-    // layer.unset('maxResolution');
-    // layer.setMinResolution(this.MAX_RESOLUTION);
 
     return layer;
   }
@@ -285,6 +184,10 @@ export class MapServiceOL {
     layer.unset('maxResolution');
 
     return layer;
+  }
+
+  public toggleImageLayer(layer: Layer, isVisible: boolean) {
+    layer?.setVisible(isVisible);
   }
 
   //#endregion
@@ -347,22 +250,12 @@ export class MapServiceOL {
 
   //#region Feature
 
-  public toggleImageLayer(layer: Layer, isVisible: boolean) {
-    layer?.setVisible(isVisible);
-  }
-
-  public handleClickFeature(features: Feature[]) {
-    features.forEach(feature => {
-      // console.log(feature);
-    });
-  }
-
-  public addHighlightFeature(layer: Vector<VectorSource>, feature: Feature) {
+  public addFeature(layer: Vector<VectorSource>, feature: Feature) {
     if (!layer || !feature) return;
     layer.getSource().addFeature(feature);
   }
 
-  public removeHighlightFeature(layer: Vector<VectorSource>, removeFeatureId?: string) {
+  public removeFeature(layer: Vector<VectorSource>, removeFeatureId?: string) {
     if (!layer) return;
 
     if (removeFeatureId) {
@@ -376,19 +269,22 @@ export class MapServiceOL {
     }
   }
 
-  public clearDrawFeature(layer: Vector<VectorSource>) {
-    if (!layer) return;
+  public modifyFeature(layer: Vector<VectorSource>, feature: Feature, iconUrl: string, style?: Style) {
+    if (!layer || !feature || !iconUrl) return;
 
-    const removeFeatures = layer.getSource().getFeatures();
-    removeFeatures.forEach(removeFeature => {
-      layer.getSource().removeFeature(removeFeature);
-    });
-  }
+    const source = layer.getSource();
+    const featureId = feature.getId();
+    const cloneFeature = feature.clone();
+    cloneFeature.setId(featureId);
+    if (!source || !featureId) return;
 
-  public modifyFeature(layer: Vector<VectorSource>, feature: Feature): Feature {
-    if (!layer || !feature) return;
-
-    layer.getSource().addFeature(feature);
+    cloneFeature.setStyle(style ?? new Style({
+      image: new Icon({
+        src: iconUrl,
+        scale: 0.08,
+      }),
+    }));
+    source.addFeature(cloneFeature);
   }
 
   public isDistrictFeature(feature: Feature): boolean {
@@ -403,7 +299,7 @@ export class MapServiceOL {
     return id?.toString()?.startsWith(this.WARD_CODE + '.');
   }
 
-  public getDistrictProperties(features: Feature[]): any {
+  public getDistrictPropertiesFeature(features: Feature[]): any {
     if (!features.length) return;
     const feature = features.find(feature => {
       const id = feature.getId();
@@ -420,7 +316,7 @@ export class MapServiceOL {
     return districtProperties;
   }
 
-  public getWardProperties(features: Feature[]): any {
+  public getWardPropertiesFeature(features: Feature[]): any {
     if (!features.length) return;
     const feature = features.find(feature => {
       const id = feature.getId();
@@ -447,6 +343,17 @@ export class MapServiceOL {
     });
 
     return draw;
+  }
+
+  public initModifyInteraction(layer: Vector<VectorSource>): Modify {
+    const source = layer.getSource();
+    
+    const modify = new Modify({
+      hitDetection: layer,
+      source: source,
+    });
+
+    return modify;
   }
 
   //#endregion
@@ -480,19 +387,36 @@ export class MapServiceOL {
   }
 
   public getFeatureOfLayerById(
-    featureId: string,
+    dataId: string,
     layerCode: string,
     layerSubCode?: string
   ) {
     let url = this.MAIN_API_URL
       .concat(LayerConstant.LAYER_DETAIL_DATA)
       .replace("{layer_code}", layerCode)
-      .replace("{data_id}", featureId);
+      .replace("{data_id}", dataId);
 
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
 
     return this.http.get(url);
+  }
+
+  public updateFeatureToLayer(
+    layerCode: string,
+    layerSubCode: string,
+    dataId: string,
+    updateData
+  ) {
+    let url = this.MAIN_API_URL
+      .concat(LayerConstant.LAYER_UPDATE_DATA)
+      .replace("{layer_code}", layerCode)
+      .replace("{data_id}", dataId);
+
+    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+    else url = url.replace("/{layer_subCode}", "");
+
+    return this.http.put(url, updateData);
   }
 
   //#endregion
