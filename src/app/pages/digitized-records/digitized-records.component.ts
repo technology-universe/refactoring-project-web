@@ -302,9 +302,9 @@ export class DigitizedRecordsComponent implements OnInit {
       sortBy: "id",
       businessCode: row.businessCode,
       typeCode: "file",
-      objClassCode: row.objClass.code
+      objClassCode: (row?.objClass?.code) ? row.objClass.code : ""
     };
-    if (row.objClass.subCode) queryParamsExtends["objClassSubCode"] = row.objClass.subCode;
+    if (row?.objClass?.subCode) queryParamsExtends["objClassSubCode"] = row.objClass.subCode;
 
     this.routerService.navigate(["/digitized-records/detail"], {
       queryParams: queryParamsExtends,
