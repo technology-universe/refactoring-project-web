@@ -4,7 +4,7 @@
             <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-chart-gantt mdi-18px"></i></span>
             {{"business-report-business-list" | translate}}
         </h3>
-        
+
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;"
@@ -19,7 +19,8 @@
         <div class="card-body">
             <div class="btn-group location d-flex justify-content-end" role="group">
                 <div class="col-lg-6 col-md-6 col-sm-2 p-0">
-                    <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+                    <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                            class="mdi mdi-keyboard-backspace"></i></button>
                 </div>
                 <div class="col-lg-4 col-md-4 col-sm-2 p-0">
                     <div class="">
@@ -33,7 +34,8 @@
                     </div>
                 </div>
                 <div class="col-lg-2 col-md-2 col-sm-2 p-0">
-                    <button class="btn btn-primary" [disabled]="disableAggregate" (click)="aggregateData()"><i class="mdi mdi-plus"></i>
+                    <button class="btn btn-primary" [disabled]="disableAggregate" (click)="aggregateData()"><i
+                            class="mdi mdi-plus"></i>
                         {{"business-report-aggregate" | translate}}</button>
                 </div>
             </div>
@@ -95,6 +97,11 @@
                                                     (click)="getBusinessSubmittedList(row)"><span
                                                         class="mdi mdi-eye text-success"
                                                         aria-hidden="true"></span></button>
+                                                <button class="btn btn-action"
+                                                    title="{{'digitized-records-view-file' | translate}}"
+                                                    (click)="openUploadFileScan(row)"><span
+                                                        class="mdi mdi-attachment text-warning"
+                                                        aria-hidden="true"></span></button>
                                             </td>
                                         </tr>
                                     </tbody>
@@ -127,3 +134,6 @@
 <sample-save-modal></sample-save-modal>
 
 <view-sample [size]="size"></view-sample>
+
+<file-upload-modal #fileInfoScanChild [isViewer]="true" [type]="'pdf'" [fileData]="fileInfoScan" [multiple]="false">
+</file-upload-modal>

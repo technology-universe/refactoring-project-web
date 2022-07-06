@@ -9,6 +9,10 @@ import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
 import { SampleSaveModalComponent } from '../sample-save-modal/sample-save-modal.component';
 import { ViewSampleComponent } from '../view-sample/view-sample.component';
+import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
+import { ReportFormService } from '@app/pages/report-form/shared/services/report-form.service';
+import { ApiReturnModel } from '@app/shared/models/global.model';
+import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
 
 @Component({
   selector: 'business-list',
@@ -35,11 +39,14 @@ export class BusinessListComponent implements OnInit {
   disableAggregate: boolean = true;
   reportTemplateCode: string = '';
   businessCodeArr = '';
+  businessCode: string = "";
+  fileInfoScan: FilesUploadModel[] = [];
 
   scrollbarBody: PerfectScrollbarConfigInterface = {};
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @ViewChild(SampleSaveModalComponent) saveModal;
   @ViewChild(ViewSampleComponent) ViewSampleModal;
+  @ViewChild("fileInfoScanChild") _uploadFileScan: FileUploadModalComponent;
 
   constructor(
     private reported: ReportService,
@@ -48,7 +55,8 @@ export class BusinessListComponent implements OnInit {
     private routerService: Router,
     public toast: ToastrService,
     public translate: TranslateService,
-    public activatedRoute: ActivatedRoute) {
+    public activatedRoute: ActivatedRoute,
+    public reportFormService: ReportFormService) {
     this.activatedRoute.queryParams.subscribe(params => {
       this.reportTemplateCode = params.reportTemplateCode;
     });
@@ -114,13 +122,12 @@ export class BusinessListComponent implements OnInit {
 
   getBusinessSubmittedList(row) {
     this.routerService.navigate(["report-form/aggregation/business-list", row.id], {
-        queryParams: { reportFormTemplateCode: this.reportTemplateCode, businessCode : row.businessCode },
+      queryParams: { reportFormTemplateCode: this.reportTemplateCode, businessCode: row.businessCode },
     });
   }
 
   onCheckValue(row, checkValue) {
     this.businessCodeArr = this.businessCodeArr + ',' + row.businessCode;
-    console.log("businessCodeArr", this.businessCodeArr);
   }
 
   isCheckValue(val) {
@@ -136,5 +143,45 @@ export class BusinessListComponent implements OnInit {
   back() {
     this.basicService.backToPreviousPage('');
   }
+
+  //#region open a attachment file 
+  openUploadFileScan(row) {
+    this.businessCode = row.code;
+    this.loadAttachFile();
+  }
+
+  loadAttachFile() {
+    this.fileInfoScan = [];
+    this.reportFormService.getReportAttachFile(this.reportTemplateCode, this.businessCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let getFileValue = (item) => {
+          return {
+            id: item.id,
+            downloadFileURI: item.fileURL,
+            fileName: item.fileName,
+            type: item.fileType,
+            fileSize: item.fileSize,
+            name: item.name
+          }
+        };
+        for (let item of result.data) {
+          let fileInfo = getFileValue(item);
+          this.fileInfoScan.push(fileInfo);
+        }
+        let modalTitle = "Tập tin scan";
+        let title = "";
+        let subTitle = "";
+        this._uploadFileScan.open(modalTitle, title, subTitle);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+
+  //#endregion open a attachment file
 
 }
