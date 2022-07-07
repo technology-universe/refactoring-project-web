@@ -220,6 +220,10 @@ export class SidebarComponent implements OnInit {
             routerLink: `/${SystemRoutingEnum.DATA_MANAGEMENT}/maps`,
           },
           {
+            name: "Khai thác dữ liệu (Open Layers)",
+            routerLink: `/${SystemRoutingEnum.DATA_MANAGEMENT}/maps-ol`,
+          },
+          {
             name: "Quản lý dữ liệu mở rộng",
             routerLink: `/${SystemRoutingEnum.DATA_MANAGEMENT}/extended`,
           }

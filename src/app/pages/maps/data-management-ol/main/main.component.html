@@ -1,0 +1,94 @@
+<div class="esri-view">
+  <div class="map-view" #map>
+    <popup-data
+      [position]="'top-right'"
+      [inputListLayers]="listLayers"
+      (onClose)="closePopupData()"
+      (onDeleteFeature)="deleteFeature($event)"
+      (onUpdateFeature)="openPopupUpdateFeature($event)"
+    ></popup-data>
+    <popup-editor
+      [position]="'top-right'"
+      [inputListLayers]="listLayers"
+      (onSubmit)="onSubmitPopupCreate($event)"
+      (onSave)="onSavePopupUpdate($event)"
+      (onClose)="onClosePopupUpdate()"
+    ></popup-editor>
+    <add-on-widget (onMeasure)="onMeasure($event)"></add-on-widget>
+    <layer-list
+      [currentZoom]="_currentZoom"
+      (onChecked)="toggleLayer($event)"
+      (onClose)="closeLayerlist()"
+      (onZoomToLayer)="zoomToSublayerBound($event)"
+      (onToggleQHPKSDD)="toggleQhpksdd($event)"
+    ></layer-list>
+    <search-widget
+      (onClickSearchRow)="zoomToFeature($event)"
+      (onSpatialSearch)="querySpatial($event)"
+      (onClose)="closeSearchWidget()"
+    ></search-widget>
+    <editor-widget
+      (onSelectLayer)="onSelectLayerEditor($event)"
+      (onAction)="onActionEditor($event)"
+      (onClose)="closeEditorWidget()"
+    ></editor-widget>
+    <div class="group-btn">
+      <button
+        class="btn btn-action"
+        (click)="openLayerlist()"
+        title="{{ 'map-layer_list' | translate }}"
+      >
+        <i class="mdi mdi-layers mdi-18px"></i>
+      </button>
+      <button
+        class="btn btn-action"
+        (click)="openSearchWidget()"
+        title="{{ 'map-search_widget' | translate }}"
+      >
+        <i class="mdi mdi-magnify mdi-18px"></i>
+      </button>
+      <button
+        *ngIf="_currentRole != 'LGSP'"
+        class="btn btn-action"
+        (click)="openEditorWidget()"
+        title="{{ 'map-editor_widget' | translate }}"
+      >
+        <i class="mdi mdi-pencil mdi-18px"></i>
+      </button>
+      <!-- <button class="btn btn-image" title="{{'map-toogle_to_street' | translate}}" *ngIf="_nextBasemap === 'imagery'" (click)="toogleBasemap('streets')">
+                <img src="assets/icon-layer/basemap/map_streets.png" class="img-btn-light" alt="" width="44" height="44">
+            </button>
+            <button class="btn btn-image" title="{{'map-toogle_to_imagery' | translate}}" *ngIf="_nextBasemap === 'streets'" (click)="toogleBasemap('imagery')">
+                <img src="assets/icon-layer/basemap/map_sat.png" class="img-btn-dark" alt="" width="44" height="44">
+            </button> -->
+      <button
+        class="btn btn-action"
+        title="{{ 'map-toogle_to_street' | translate }}"
+        *ngIf="_nextBasemap === 'imagery'"
+        (click)="toogleBasemap('streets')"
+      >
+        <img
+          src="assets/icon-layer/basemap/map_streets.png"
+          style="border-radius: 50%"
+          alt=""
+          width="18"
+          height="18"
+        />
+      </button>
+      <button
+        class="btn btn-action"
+        title="{{ 'map-toogle_to_imagery' | translate }}"
+        *ngIf="_nextBasemap === 'streets'"
+        (click)="toogleBasemap('imagery')"
+      >
+        <img
+          src="assets/icon-layer/basemap/map_sat.png"
+          style="border-radius: 50%"
+          alt=""
+          width="18"
+          height="18"
+        />
+      </button>
+    </div>
+  </div>
+</div>
