@@ -186,8 +186,6 @@ export class MainComponent implements AfterViewInit {
     this._map.on('click', event => {
       const pixel = event.pixel;
       const features = this._map.getFeaturesAtPixel(pixel);
-
-      this.mapOLService.removeFeature(this._singleHighlightLayer);
       if (!features?.length) return;
 
       // Không đánh dấu cho marker mới tạo
@@ -203,8 +201,6 @@ export class MainComponent implements AfterViewInit {
         const isWardFeature = this.mapOLService.isWardFeature(feature);
         if (isWardFeature) continue;
 
-        this.mapOLService.addFeature(this._singleHighlightLayer, feature);
-
         const dataId = feature.getProperties()['Id'];
 
         const featureId = feature.getId().toString();
@@ -213,6 +209,9 @@ export class MainComponent implements AfterViewInit {
 
         const layer = this.listLayers.find(element => element.codeOnDb === layerCode);
         if (!layer) return;
+
+        this.mapOLService.removeFeature(this._singleHighlightLayer);
+        this.mapOLService.addFeature(this._singleHighlightLayer, feature);
 
         this.getDataHighlightFeature(dataId, layer);
 
@@ -804,12 +803,9 @@ export class MainComponent implements AfterViewInit {
 
         layer['imageLayer'].getSource().refresh();
         layer['vectorImageLayer'].getSource().refresh();
-
-        const updatedFeature = layer['vectorImageLayer'].getSource().getFeatureById(featureId);
-        console.log(feature.getGeometry().getExtent(), updatedFeature.getGeometry().getExtent());
         
-        this.mapOLService.addFeature(this._singleHighlightLayer, updatedFeature);
-        this._popup.refreshData(data);
+        this._popup.close();
+        // this._popup.refreshData(data);
 
         // publish add success to Editor Widget
         this.publishAddingSuccess();
