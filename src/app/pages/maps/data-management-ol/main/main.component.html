@@ -2,12 +2,14 @@
   <div class="map-view" #map>
     <popup-data
       [position]="'top-right'"
+      [inputListLayers]="listLayers"
       (onClose)="closePopupData()"
       (onDeleteFeature)="deleteFeature($event)"
       (onUpdateFeature)="openPopupUpdateFeature($event)"
     ></popup-data>
     <popup-editor
       [position]="'top-right'"
+      [inputListLayers]="listLayers"
       (onSubmit)="onSubmitPopupCreate($event)"
       (onSave)="onSavePopupUpdate($event)"
       (onClose)="onClosePopupUpdate()"

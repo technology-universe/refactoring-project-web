@@ -50,10 +50,10 @@ export class MainComponent implements AfterViewInit {
   //main
   _map: any;
   _view: any;
-  _highlightLayer: VectorLayer<VectorSource>;
+  _singleHighlightLayer: VectorLayer<VectorSource>;
   _drawLayer: VectorLayer<VectorSource>;
   _modifyLayer: VectorLayer<VectorSource>;
-  _highlightModifyLayer: VectorLayer<VectorSource>;
+  _singleHighlightModifyLayer: VectorLayer<VectorSource>;
   _draw: Draw;
   _modify: Modify;
   _currentZoom: number = 10;
@@ -168,9 +168,9 @@ export class MainComponent implements AfterViewInit {
     const wardImageLayer = this.mapOLService.initWardImageLayer();
     const wardVectorImageLayer = this.mapOLService.initWardVectorImageLayer();
 
-    this._highlightLayer = this.mapOLService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_HIGHLIGHT_STYLE);
-    this._drawLayer = this.mapOLService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_STYLE);
-    this._highlightModifyLayer = this.mapOLService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_HIGHLIGHT_MODIFY_FEATURE_STYLE);
+    this._singleHighlightLayer = this.mapOLService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_SINGLE_HIGHLIGHT_LAYER_STYLE);
+    this._drawLayer = this.mapOLService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_LAYER_STYLE);
+    this._singleHighlightModifyLayer = this.mapOLService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_SINGLE_HIGHLIGHT_MODIFY_FEATURE_STYLE);
     this._modifyLayer = this.mapOLService.initVectorLayer(new VectorSource());
 
     this._map.addLayer(districtImageLayer);
@@ -178,16 +178,16 @@ export class MainComponent implements AfterViewInit {
     this._map.addLayer(wardImageLayer);
     this._map.addLayer(wardVectorImageLayer);
 
-    this._map.addLayer(this._highlightLayer);
+    this._map.addLayer(this._singleHighlightLayer);
     this._map.addLayer(this._drawLayer);
-    this._map.addLayer(this._highlightModifyLayer);
+    this._map.addLayer(this._singleHighlightModifyLayer);
     this._map.addLayer(this._modifyLayer);
 
     this._map.on('click', event => {
       const pixel = event.pixel;
       const features = this._map.getFeaturesAtPixel(pixel);
 
-      this.mapOLService.removeFeature(this._highlightLayer);
+      this.mapOLService.removeFeature(this._singleHighlightLayer);
       if (!features?.length) return;
 
       // Không đánh dấu cho marker mới tạo
@@ -203,7 +203,7 @@ export class MainComponent implements AfterViewInit {
         const isWardFeature = this.mapOLService.isWardFeature(feature);
         if (isWardFeature) continue;
 
-        this.mapOLService.addFeature(this._highlightLayer, feature);
+        this.mapOLService.addFeature(this._singleHighlightLayer, feature);
 
         const dataId = feature.getProperties()['Id'];
 
@@ -459,7 +459,7 @@ export class MainComponent implements AfterViewInit {
           const features = layer['vectorImageLayer'].getSource().getFeatures();
           features.forEach(feature => {
             const featureId = feature.getId();
-            this.mapOLService.removeFeature(this._highlightLayer, featureId);
+            this.mapOLService.removeFeature(this._singleHighlightLayer, featureId);
           });
         }
       }
@@ -473,7 +473,7 @@ export class MainComponent implements AfterViewInit {
             const features = layer['vectorImageLayer'].getSource().getFeatures();
             features.forEach(feature => {
               const featureId = feature.getId();
-              this.mapOLService.removeFeature(this._highlightLayer, featureId);
+              this.mapOLService.removeFeature(this._singleHighlightLayer, featureId);
             });
           }
         }
@@ -668,6 +668,8 @@ export class MainComponent implements AfterViewInit {
   //#endregion
 
   //#region Popup Editor
+
+  // Đã chuyển sang OpenLayers
   openPopupCreateFeature(layer: LayerListModel) {
     let layerEditor = {
       name: layer.name,
@@ -675,18 +677,20 @@ export class MainComponent implements AfterViewInit {
       subCode: layer.subCode
     } as LayerEditorModel;
     let size = "md";
-    this._popupEditor.open(layerEditor, size);
+    this._popupEditor?.open(layerEditor, size);
   }
 
   // Đã chuyển sang OpenLayers
   openPopupUpdateFeature($event) {
     this.selectedLayerToUpdate = $event.layer as LayerListModel;
-    let data = $event.data;
-    let size = $event.size;
-    this._popupEditor.open(this.selectedLayerToUpdate, size, data);
+    const data = $event.data;
+    const size = $event.size;
+    const coordinates = data.shape.coordinates;
+    this._popupEditor?.open(this.selectedLayerToUpdate, size, data);
+    this._popupEditor?.setCoordinatesFeature(coordinates);
     this.isUpdatingFeature = true;
 
-    const features = this._highlightLayer?.getSource()?.getFeatures();
+    const features = this._singleHighlightLayer?.getSource()?.getFeatures();
     if (!features?.length) return;
 
     const modifyFeature = features[0];
@@ -695,10 +699,21 @@ export class MainComponent implements AfterViewInit {
     const layer = this.listLayers.find(element => element.codeOnDb === layerCode);
     if (!layer) return;
 
-    this.mapOLService.addFeature(this._highlightModifyLayer, modifyFeature);
+    this.mapOLService.addFeature(this._singleHighlightModifyLayer, modifyFeature);
     this.mapOLService.modifyFeature(this._modifyLayer, modifyFeature, layer.iconUrl);
 
     this._modify = this.mapOLService.initModifyInteraction(this._modifyLayer);
+    this._modify.on('modifyend', event => {
+      const features = event.features?.getArray();
+      const activeFeature = features?.length ? features[0] : undefined;
+      if (!activeFeature) return;
+
+      const geometry = activeFeature.getGeometry();
+      const point = geometry as Point;
+      const coordinates = point.getCoordinates();
+
+      this._popupEditor?.setCoordinatesFeature(coordinates);
+    });
     this._map.addInteraction(this._modify);
   }
 
@@ -708,7 +723,7 @@ export class MainComponent implements AfterViewInit {
     this._map.removeInteraction(this._modify);
     this._modify = undefined;
 
-    this.mapOLService.removeFeature(this._highlightModifyLayer);
+    this.mapOLService.removeFeature(this._singleHighlightModifyLayer);
     this.mapOLService.removeFeature(this._modifyLayer);
   }
 
@@ -764,6 +779,7 @@ export class MainComponent implements AfterViewInit {
     this.mapOLService.updateFeatureToLayer(layer.code, layer.subCode, dataId, obj).subscribe(rs => {
       const result = rs as ApiReturnModel;
       if (result.code == 0) {
+        const { data } = result;
         // this.mapService.removeDragGraphic();
         this.isUpdatingFeature = false;
         this.toast.success(this.translate.instant("editor-widget-update_success") + this.selectedLayerToUpdate.name);
@@ -777,16 +793,26 @@ export class MainComponent implements AfterViewInit {
         //   this._popupEditor.closeAndRemoveGraphic();
         // }
 
-        layer['imageLayer'].getSource().refresh();
-        layer['vectorImageLayer'].getSource().refresh();
-        // publish add success to Editor Widget
-        this.publishAddingSuccess();
-
         this._map.removeInteraction(this._modify);
         this._modify = undefined;
 
-        this.mapOLService.removeFeature(this._highlightModifyLayer);
-        this.mapOLService.removeFeature(this._modifyLayer);
+        const feature = this.mapOLService.getFirstOrDefaultFeature(this._singleHighlightLayer);
+        const featureId = feature.getId();
+        this.mapOLService.removeFeature(this._singleHighlightLayer, featureId);
+        this.mapOLService.removeFeature(this._singleHighlightModifyLayer, featureId);
+        this.mapOLService.removeFeature(this._modifyLayer, featureId);
+
+        layer['imageLayer'].getSource().refresh();
+        layer['vectorImageLayer'].getSource().refresh();
+
+        const updatedFeature = layer['vectorImageLayer'].getSource().getFeatureById(featureId);
+        console.log(feature.getGeometry().getExtent(), updatedFeature.getGeometry().getExtent());
+        
+        this.mapOLService.addFeature(this._singleHighlightLayer, updatedFeature);
+        this._popup.refreshData(data);
+
+        // publish add success to Editor Widget
+        this.publishAddingSuccess();
 
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -875,14 +901,18 @@ export class MainComponent implements AfterViewInit {
   }
 
   closePopupData() {
-    this.mapOLService.removeFeature(this._highlightLayer);
+    this.mapOLService.removeFeature(this._singleHighlightLayer);
     // this.mapService.removeHighlightFeature();
   }
 
   deleteFeature($event) {
     // reload layer
-    this.mapImageLayers.refresh();
-    this.mapService.removeDragGraphic();
+    // this.mapImageLayers.refresh();
+    // this.mapService.removeDragGraphic();
+    const layerCode = $event.code;
+
+    const layer = this.listLayers.find(element => element.code === layerCode);
+    layer['imageLayer'].getSource().refresh();
   }
   //#endregion
 

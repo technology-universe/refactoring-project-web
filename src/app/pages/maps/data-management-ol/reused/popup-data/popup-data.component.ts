@@ -67,7 +67,10 @@ export class PopupDataComponent implements OnInit {
 
   _popupSize: string = 'md';
 
-  @Input() position:string;
+  @Input() position:string;  
+  @Input() set inputListLayers(v : LayerListModel[]) {
+    this.listLayers = v;
+  }
 
   @Output() onClose = new EventEmitter<object>();
   @Output() onDeleteFeature = new EventEmitter<object>();
@@ -100,16 +103,16 @@ export class PopupDataComponent implements OnInit {
   }
   //#region getLayer and check perm
   loadData(){
-    this.layerListService.getList("").subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.listLayers = result.data as LayerListModel[];
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    // this.layerListService.getList("").subscribe(rs => {
+    //   let result = rs as ApiReturnModel;
+    //   if (result.code == 0) {
+    //     this.listLayers = result.data as LayerListModel[];
+    //   } else {
+    //     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    //   }
+    // }, error => {
+    //   this.toast.error(error.message);
+    // })
   }
 
   getCurrentLayerForPopup(code: string, subCode: string){
@@ -220,6 +223,12 @@ export class PopupDataComponent implements OnInit {
     }, error => {
       this.toast.error(error.message);
     })
+  }  
+
+  refreshData(data: object) {
+    if (!data) return;
+    this._data = data;
+    this.checkNotSharingFields(this._currentLayerFields);
   }
 
   getLayerFields(layerCode, layerSubCode){

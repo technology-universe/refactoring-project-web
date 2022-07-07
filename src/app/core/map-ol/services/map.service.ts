@@ -250,22 +250,30 @@ export class MapServiceOL {
 
   //#region Feature
 
+  public getFirstOrDefaultFeature(layer: Vector<VectorSource>): Feature {
+    if (!layer) return;
+
+    const features = layer.getSource().getFeatures();
+    if (!features?.length) return;
+    
+    const feature = features[0];
+
+    return feature;
+  }
+
   public addFeature(layer: Vector<VectorSource>, feature: Feature) {
     if (!layer || !feature) return;
     layer.getSource().addFeature(feature);
   }
 
-  public removeFeature(layer: Vector<VectorSource>, removeFeatureId?: string) {
+  public removeFeature(layer: Vector<VectorSource>, removeFeatureId?: string | number) {
     if (!layer) return;
 
     if (removeFeatureId) {
       const removeFeature = layer.getSource().getFeatureById(removeFeatureId);
       layer.getSource().removeFeature(removeFeature);
     } else {
-      const removeFeatures = layer.getSource().getFeatures();
-      removeFeatures.forEach(removeFeature => {
-        layer.getSource().removeFeature(removeFeature);
-      });
+      layer.getSource().clear(true);
     }
   }
 

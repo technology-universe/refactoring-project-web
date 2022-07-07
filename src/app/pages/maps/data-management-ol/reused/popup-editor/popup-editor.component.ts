@@ -22,13 +22,13 @@ import { AutoFormRegex } from '@core/lib/auto-form-regex';
   templateUrl: './popup-editor.component.html',
   styleUrls: ['./popup-editor.component.scss'],
   animations: [
-    trigger('popupAnimations', [      
+    trigger('popupAnimations', [
       transition(':enter', [
-        style({transform: 'translateY(-100%)'}),
-        animate('200ms ease-in', style({transform: 'translateY(0%)'}))
+        style({ transform: 'translateY(-100%)' }),
+        animate('200ms ease-in', style({ transform: 'translateY(0%)' }))
       ]),
       transition(':leave', [
-        animate('200ms ease-in', style({transform: 'translateY(-100%)'}))
+        animate('200ms ease-in', style({ transform: 'translateY(-100%)' }))
       ])
     ])
   ]
@@ -37,7 +37,7 @@ export class PopupEditorComponent implements OnInit {
   /****************************************
    **Component hiển thị giao diện popup****
    **chỉnh sửa + thêm mới các lớp dữ liệu**
-   ****************************************/ 
+   ****************************************/
   _data: any;
   _title: string = "";
   _layerData: LayerEditorModel;
@@ -68,14 +68,17 @@ export class PopupEditorComponent implements OnInit {
   @ViewChild(ConfirmInputModalComponent) _confirmInputSync: ConfirmInputModalComponent;
   enterpriseDpiData: EnterpriseDpiModel = new EnterpriseDpiModel;
 
-  @Input() position:string;
-   
+  @Input() position: string;  
+  @Input() set inputListLayers(v : LayerListModel[]) {
+    this.listLayers = v;
+  }
+
   @Output() onClose = new EventEmitter<object>();
   @Output() onSubmit = new EventEmitter<object>();
   @Output() onSave = new EventEmitter<object>();
- 
+
   //  @ViewChild(PopupEditorExtendComponent) popupExtend;
- 
+
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   content: string = "";
   isHiddenPopup: boolean = true;
@@ -84,31 +87,31 @@ export class PopupEditorComponent implements OnInit {
   editedLatitude: string = "";
 
   appliedFields: string[] = [];
-   
-  constructor(private authService: AuthService, public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
-    private toast:ToastrService, private mapService: MapService) { 
+
+  constructor(private authService: AuthService, public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService,
+    private toast: ToastrService, private mapService: MapService) {
   }
- 
+
   ngOnInit(): void {
     this.getListObjClasses()
   }
 
   //#region Main Fn
 
-  getListObjClasses(){
-    this.layerListService.getList("").subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.listLayers = result.data as LayerListModel[];
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
+  getListObjClasses() {
+    // this.layerListService.getList("").subscribe(rs => {
+    //   let result = rs as ApiReturnModel;
+    //   if (result.code == 0) {
+    //     this.listLayers = result.data as LayerListModel[];
+    //   } else {
+    //     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    //   }
+    // }, error => {
+    //   this.toast.error(error.message);
+    // })
   }
 
-  getSelectedLayerToEdit(code: string, subCode: string) :LayerListModel {
+  getSelectedLayerToEdit(code: string, subCode: string): LayerListModel {
     for (let item of this.listLayers) {
       if (subCode) {
         if (item.code === code && item.subCode === subCode) return item;
@@ -118,7 +121,7 @@ export class PopupEditorComponent implements OnInit {
     }
   }
 
-  submitCreate(){
+  submitCreate() {
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     if (requirementData.isValid) {
       this.onSubmit.emit(this._returnData);
@@ -128,9 +131,9 @@ export class PopupEditorComponent implements OnInit {
     }
   }
 
-  saveUpdate(){
+  saveUpdate() {
     this._isShowLoading = true;
-    let editResult = {...this._basicInforData, ...this._detailInforData};
+    let editResult = { ...this._basicInforData, ...this._detailInforData };
     editResult["appliedFields"] = this.appliedFields;
     //delete fields code when update
     //fix edit code fix html & ts
@@ -138,7 +141,7 @@ export class PopupEditorComponent implements OnInit {
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
 
     if (requirementData.isValid) {
-      Object.keys(editResult).map(function(key, index) {
+      Object.keys(editResult).map(function (key, index) {
         editResult[key].value = editResult[key].value ? editResult[key].value : null;
       });
       if (this._data.shape.type === "Point" && this.editedLongitude != this._data.shape.coordinates[0] && this.editedLatitude != this._data.shape.coordinates[1]) {
@@ -151,7 +154,7 @@ export class PopupEditorComponent implements OnInit {
         //auto gen district & ward
         let geom = this.mapService.getGeometryFromCoordinates(coord);
         this.mapService.spatialQueryGetWardDistrict(geom, (e) => {
-          editResult = {...editResult, ...e};
+          editResult = { ...editResult, ...e };
           let returnData = {
             data: editResult,
             id: this._data.id
@@ -172,17 +175,17 @@ export class PopupEditorComponent implements OnInit {
       this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
     }
   }
- 
-  checkType(value){
+
+  checkType(value) {
     return typeof value;
   }
 
-  isValidCoordinates(value: string){
+  isValidCoordinates(value: string) {
     if (isNaN(+value)) return false;
     else return true;
   }
 
-  checkDisabledSaveUpdateBtn(lon: string, lat: string){
+  checkDisabledSaveUpdateBtn(lon: string, lat: string) {
     if (this.selectedLayer.shapeType === "Polygon") {
       return false
     } else {
@@ -191,13 +194,13 @@ export class PopupEditorComponent implements OnInit {
       } else return true;
     }
   }
-  
-  originalOrder(){
+
+  originalOrder() {
     return 0;
   }
 
   orderBySeqNumber = (old, nw) => {
-    if( old.value.seqNumber > nw.value.seqNumber){
+    if (old.value.seqNumber > nw.value.seqNumber) {
       return 1
     } else {
       return -1
@@ -212,14 +215,14 @@ export class PopupEditorComponent implements OnInit {
     return applyFields;
   }
   //#endregion
- 
+
   //#region Animation Layout
-  open(layerEditor: LayerEditorModel, size: string, data?: object){
+  open(layerEditor: LayerEditorModel, size: string, data?: object) {
     this.isHiddenPopup = false;
     this._isMinimizePopup = false;
     this.resetPopup();
     this._popupSize = size;
-    
+
     if (data) this._isCreatePopup = false;
     else this._isCreatePopup = true;
 
@@ -227,7 +230,7 @@ export class PopupEditorComponent implements OnInit {
     this._title = this._layerData.name;
     this._data = data;
     this.selectedLayer = this.getSelectedLayerToEdit(this._layerData.code, this._layerData.subCode);
-    let isEnt = Basic.checkValidJSONString(this.selectedLayer.extra) ? JSON.parse(this.selectedLayer.extra) : {isEnt: false};
+    let isEnt = Basic.checkValidJSONString(this.selectedLayer.extra) ? JSON.parse(this.selectedLayer.extra) : { isEnt: false };
     this._isEnt = typeof isEnt.isEnt === "boolean" ? isEnt.isEnt : false;
     // //edit coordinates
     // if (this._data) {
@@ -240,47 +243,58 @@ export class PopupEditorComponent implements OnInit {
     //     });
     //   }
     // }
-    
+
     this.getLayerFields(this._layerData.code, this._layerData.subCode)
   }
- 
-  close(){
+
+  setCoordinatesFeature(coordinates) {
+    if (!coordinates) return;
+    
+    const longitude = coordinates[0];
+    const latitude = coordinates[1];
+    if (!latitude || !longitude) return;
+
+    this.editedLatitude = latitude;
+    this.editedLongitude = longitude;
+  }
+
+  close() {
     // this.mapService.removeDragGraphic();
     this.isHiddenPopup = true;
     this.resetPopup();
     this.onClose.emit();
   }
 
-  closeAndRemoveGraphic(){ 
+  closeAndRemoveGraphic() {
     // this.mapService.removeDragGraphic();
     this.isHiddenPopup = true;
     this.resetPopup();
     this.onClose.emit();
   }
 
-  toggleBasicInfor(){
+  toggleBasicInfor() {
     this._isShowBasicInfor = !this._isShowBasicInfor;
   }
 
-  toggleDetailInfor(){
+  toggleDetailInfor() {
     this._isShowDetailInfor = !this._isShowDetailInfor;
   }
 
-  togglePopupMinimize(){
+  togglePopupMinimize() {
     this._isMinimizePopup = !this._isMinimizePopup;
   }
 
-  togglePopupSize(size: string){
+  togglePopupSize(size: string) {
     this._popupSize = size;
   }
 
-  headerClick(){
+  headerClick() {
     if (this._isMinimizePopup) this._isMinimizePopup = !this._isMinimizePopup;
   }
   //#endregion
 
   //#region Generate Input
-  getLayerFields(layerCode, layerSubCode){
+  getLayerFields(layerCode, layerSubCode) {
     this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -295,7 +309,7 @@ export class PopupEditorComponent implements OnInit {
     })
   }
 
-  checkConstraintFieldByAnother(parent: string, condition: string) :boolean{
+  checkConstraintFieldByAnother(parent: string, condition: string): boolean {
     if (!parent) return true;
     else {
       let checkValueArr = []
@@ -330,7 +344,7 @@ export class PopupEditorComponent implements OnInit {
   //#endregion
 
   //#region Sync Data
-  syncDataFromEnterpriseDPI(){
+  syncDataFromEnterpriseDPI() {
     let code = this._basicInforData["Code"].value;
     if (this._isCreatePopup && !code) {
       this._confirmInputSync.open("");
@@ -341,22 +355,22 @@ export class PopupEditorComponent implements OnInit {
       this._confirmSync.open(code);
       this._isShowConfirmInputModal = false;
     }
-    if (!this._isCreatePopup)  {
+    if (!this._isCreatePopup) {
       this.updateContent = this.translate.instant("popup-editor-sync_enterprise_DPI_confirm").replace("{code}", this._data.code);
       this._confirmSync.open(this._data.code);
       this._isShowConfirmInputModal = false;
-    };    
+    };
   }
-  
+
   submitSync($event) {
     let code = "";
     if (this._isShowConfirmInputModal) code = $event.inputValue;
-    else code = $event;   
+    else code = $event;
     this.getEnterpriseDpi(code);
     this.closeModal();
   }
 
-  getEnterpriseDpi(code: string){
+  getEnterpriseDpi(code: string) {
     this.mapService.getEnterpriseDpiByCode(code).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -371,24 +385,24 @@ export class PopupEditorComponent implements OnInit {
     })
   }
 
-  syncData(){
-    for (const [key, value] of Object.entries(this._basicInforData)) { 
-      Object.keys(this.enterpriseDpiData).map(function(keyObj, index) {
+  syncData() {
+    for (const [key, value] of Object.entries(this._basicInforData)) {
+      Object.keys(this.enterpriseDpiData).map(function (keyObj, index) {
         if (key.toLowerCase() === keyObj.toLowerCase()) value.value = this.enterpriseDpiData[keyObj];
         if (key.toLowerCase() === keyObj.toLowerCase() && keyObj.toLowerCase() === "economicsectors") {
           let ecoSecs = [];
           for (let item of this.enterpriseDpiData[keyObj]) {
             ecoSecs.push(item.code)
           }
-          ecoSecs = ecoSecs.filter(function(item, pos) {
+          ecoSecs = ecoSecs.filter(function (item, pos) {
             return ecoSecs.indexOf(item) == pos;
           })
           value.value = ecoSecs;
         }
       }.bind(this));
     }
-    for (const [key, value] of Object.entries(this._detailInforData)) { 
-      Object.keys(this.enterpriseDpiData).map(function(keyObj, index) {
+    for (const [key, value] of Object.entries(this._detailInforData)) {
+      Object.keys(this.enterpriseDpiData).map(function (keyObj, index) {
         if (key.toLowerCase() === keyObj.toLowerCase() && typeof this.enterpriseDpiData[keyObj] === "string") value.value = this.enterpriseDpiData[keyObj];
         if (key.toLowerCase() === keyObj.toLowerCase() && typeof this.enterpriseDpiData[keyObj] === "object") {
           if (this.enterpriseDpiData[keyObj].code) value.value = this.enterpriseDpiData[keyObj].code;
@@ -398,7 +412,7 @@ export class PopupEditorComponent implements OnInit {
     this.toast.success(this.translate.instant("popup-editor-sync_enterprise_DPI_success"));
   }
 
-  closeModal(){
+  closeModal() {
     if (this._isShowConfirmInputModal) this._confirmInputSync.close();
     else this._confirmSync.close();
   }
