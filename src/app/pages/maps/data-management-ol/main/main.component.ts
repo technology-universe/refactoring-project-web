@@ -27,6 +27,7 @@ import { Draw, Modify } from 'ol/interaction';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
 import { Point, Polygon } from 'ol/geom';
 import * as StyleConstant from '@app/core/map-ol/constants/style.const';
+import { Feature } from 'ol';
 
 @Component({
   selector: 'app-main',
@@ -51,6 +52,7 @@ export class MainComponent implements AfterViewInit {
   _map: any;
   _view: any;
   _userPosition: any;
+  _userPositionLayer: VectorLayer<VectorSource>;
   _singleHighlightLayer: VectorLayer<VectorSource>;
   _drawLayer: VectorLayer<VectorSource>;
   _modifyLayer: VectorLayer<VectorSource>;
@@ -165,11 +167,31 @@ export class MainComponent implements AfterViewInit {
     this._map = this.mapOLService.initDefaultMap(this.mapElementRef, this._view);
     this._userPosition = this.mapOLService.initTrackPosition(this._view);
 
+    this._userPosition.on('change:tracking', event => {
+      const geolocation = event.target;
+      const tracking = geolocation.getTracking();
+      if (tracking) {
+        geolocation.once('change:accuracyGeometry', event => {
+          const geolocation = event.target;
+          const coordinates = geolocation.getPosition();
+          if (!coordinates) return;
+
+          const positionFeature = this.mapOLService.initFeature(coordinates);
+          const projection = this._userPosition.getProjection().getCode();
+          this.mapOLService.addFeature(this._userPositionLayer, positionFeature);
+          this.mapOLService.goTo(this._view, coordinates, projection, 15);
+        });
+      } else {
+        this.mapOLService.removeFeature(this._userPositionLayer);
+      }
+    });
+
     const districtImageLayer = this.mapOLService.initDistrictImageLayer();
     const districtVectorImageLayer = this.mapOLService.initDistrictVectorImageLayer();
     const wardImageLayer = this.mapOLService.initWardImageLayer();
     const wardVectorImageLayer = this.mapOLService.initWardVectorImageLayer();
 
+    this._userPositionLayer = this.mapOLService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_USER_POSITION_LAYER_STYLE);
     this._singleHighlightLayer = this.mapOLService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_SINGLE_HIGHLIGHT_LAYER_STYLE);
     this._drawLayer = this.mapOLService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_LAYER_STYLE);
     this._singleHighlightModifyLayer = this.mapOLService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_SINGLE_HIGHLIGHT_MODIFY_FEATURE_STYLE);
@@ -180,6 +202,7 @@ export class MainComponent implements AfterViewInit {
     this._map.addLayer(wardImageLayer);
     this._map.addLayer(wardVectorImageLayer);
 
+    this._map.addLayer(this._userPositionLayer);
     this._map.addLayer(this._singleHighlightLayer);
     this._map.addLayer(this._drawLayer);
     this._map.addLayer(this._singleHighlightModifyLayer);
@@ -946,12 +969,8 @@ export class MainComponent implements AfterViewInit {
   }
 
   handleTrackPosition($event) {
-    const tracking = $event;
-    if (!tracking) return;
-
-    const coordinates = this._userPosition?.getPosition();
-    const projection = this._userPosition.getProjection().getCode();
-    this.mapOLService.goTo(this._view, coordinates, projection);
+    const tracking = Boolean($event);
+    this._userPosition.setTracking(tracking);
   }
   //#endregion
 }

@@ -39,6 +39,19 @@ export const DEFAULT_VECTOR_LAYER_STYLE = new Style({
   stroke: DEFAULT_STROKE,
 });
 
+export const DEFAULT_USER_POSITION_LAYER_STYLE = new Style({
+  image: new Circle({
+    radius: 6,
+    fill: new Fill({
+      color: '#3399CC',
+    }),
+    stroke: new Stroke({
+      color: '#fff',
+      width: 2,
+    }),
+  }),
+});
+
 export const DEFAULT_SINGLE_HIGHLIGHT_LAYER_STYLE = DEFAULT_VECTOR_LAYER_STYLE;
 
 export const DEFAULT_DRAW_LAYER_STYLE = new Style({

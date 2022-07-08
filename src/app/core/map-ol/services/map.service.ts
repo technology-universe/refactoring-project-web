@@ -13,6 +13,7 @@ import ImageSource from 'ol/source/Image';
 import { Fill, Icon, RegularShape, Stroke, Style, Circle } from 'ol/style';
 import { Draw, Modify } from 'ol/interaction';
 import { Extent } from 'ol/extent';
+import { Geometry, Point } from 'ol/geom';
 import { register } from 'ol/proj/proj4';
 import { fromLonLat, transformExtent } from 'ol/proj';
 import { bbox as bboxStrategy } from 'ol/loadingstrategy';
@@ -20,6 +21,7 @@ import { bbox as bboxStrategy } from 'ol/loadingstrategy';
 import proj4 from 'proj4';
 import { DrawType } from '../enums/drawType';
 import { LayerConstant } from '@app/core/constant/api-main/Layer_Constant';
+import { Coordinate } from 'ol/coordinate';
 
 @Injectable({
   providedIn: "root",
@@ -106,7 +108,7 @@ export class MapServiceOL {
 
   //#endregion
 
-  //#region View
+  //#region View, Geolocation
 
   public initDefaultView(): View {
     const view = new View({
@@ -118,6 +120,19 @@ export class MapServiceOL {
     });
 
     return view;
+  }
+
+  public initTrackPosition(view: View): Geolocation {
+    if (!view) return;
+
+    const geolocation = new Geolocation({
+      trackingOptions: {
+        enableHighAccuracy: true,
+      },
+      projection: view.getProjection(),
+    });
+
+    return geolocation;
   }
 
   public adjustZoomView(view: View, step: number): void {
@@ -135,30 +150,16 @@ export class MapServiceOL {
     });
   }
 
-  public goTo(view: View, coordinates?: Extent, projectionName?: string): void {
+  public goTo(view: View, coordinates?: Extent, projectionName?: string, zoom?: number): void {
     if (!view) return;
 
     const coordinatesReprojection = projectionName !== this.PROJCS_NAME ? fromLonLat(coordinates || this.CENTER_COORDINATES, this.PROJCS_NAME) : coordinates;
 
     view.animate({
       center: coordinatesReprojection,
-      zoom: this.DEFAULT_ZOOM,
+      zoom: zoom || this.DEFAULT_ZOOM,
       duration: 500,
     });
-  }
-
-  public initTrackPosition(view: View): Geolocation {
-    if (!view) return;
-
-    const geolocation = new Geolocation({
-      trackingOptions: {
-        enableHighAccuracy: true,
-      },
-      projection: view.getProjection(),
-      tracking: true,
-    });
-
-    return geolocation;
   }
 
   //#endregion
@@ -292,6 +293,13 @@ export class MapServiceOL {
   //#endregion
 
   //#region Feature
+
+  public initFeature(coordinates?: Coordinate): Feature {
+    const feature = new Feature({
+      geometry: coordinates ? new Point(coordinates) : null,
+    });
+    return feature;
+  }
 
   public getFirstOrDefaultFeature(layer: Vector<VectorSource>): Feature {
     if (!layer) return;
