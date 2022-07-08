@@ -3,7 +3,7 @@ import { environment } from "@env/environment";
 import { HttpClient, HttpHeaders } from "@angular/common/http";
 import * as StyleConstant from '../constants/style.const';
 
-import { Feature, Map, View } from 'ol';
+import { Feature, Map, View, Geolocation } from 'ol';
 import GeoJSON from 'ol/format/GeoJSON';
 import { Layer, Image, Tile, Vector, VectorImage } from 'ol/layer';
 import OSM from "ol/source/OSM";
@@ -34,6 +34,7 @@ export class MapServiceOL {
   private readonly GEOSERVER_OWS_API_URL = 'https://10.70.123.107/geoserver/DOIT_DEV/ows';
   private readonly PROJCS_NAME_DEFAULT = 'EPSG:4326';
   private readonly PROJCS_NAME = 'EPSG:8439';
+  private readonly CENTER_COORDINATES = [106.7, 11.15];
   private readonly DEFAULT_ZOOM = 10;
   private readonly MIN_ZOOM = 10;
   private readonly MAX_ZOOM = 19;
@@ -90,6 +91,7 @@ export class MapServiceOL {
     });
 
     const map = new Map({
+      controls: [],
       view: mapView,
       layers: [
         new Tile({
@@ -109,13 +111,54 @@ export class MapServiceOL {
   public initDefaultView(): View {
     const view = new View({
       projection: this.PROJCS_NAME,
-      center: fromLonLat([106.7, 11.15], this.PROJCS_NAME),
+      center: fromLonLat(this.CENTER_COORDINATES, this.PROJCS_NAME),
       zoom: this.DEFAULT_ZOOM,
       minZoom: this.MIN_ZOOM,
       maxZoom: this.MAX_ZOOM,
     });
 
     return view;
+  }
+
+  public adjustZoomView(view: View, step: number): void {
+    if (!view || !step) return;
+
+    const maxZoom = view.getMaxZoom();
+    const minZoom = view.getMinZoom();
+    const previousZoom = view.getZoom();
+    const currentZoom = previousZoom + step;
+    if (currentZoom < minZoom || currentZoom > maxZoom) return;
+
+    view.animate({
+      zoom: currentZoom,
+      duration: 500
+    });
+  }
+
+  public goTo(view: View, coordinates?: Extent, projectionName?: string): void {
+    if (!view) return;
+
+    const coordinatesReprojection = projectionName !== this.PROJCS_NAME ? fromLonLat(coordinates || this.CENTER_COORDINATES, this.PROJCS_NAME) : coordinates;
+
+    view.animate({
+      center: coordinatesReprojection,
+      zoom: this.DEFAULT_ZOOM,
+      duration: 500,
+    });
+  }
+
+  public initTrackPosition(view: View): Geolocation {
+    if (!view) return;
+
+    const geolocation = new Geolocation({
+      trackingOptions: {
+        enableHighAccuracy: true,
+      },
+      projection: view.getProjection(),
+      tracking: true,
+    });
+
+    return geolocation;
   }
 
   //#endregion
@@ -204,7 +247,7 @@ export class MapServiceOL {
       ratio: 1,
       serverType: 'geoserver',
       projection: this.PROJCS_NAME,
-      // imageLoadFunction: this.getLayerByAuth,
+      imageLoadFunction: this.getLayerByAuth,
     });
 
     return source;
@@ -255,7 +298,7 @@ export class MapServiceOL {
 
     const features = layer.getSource().getFeatures();
     if (!features?.length) return;
-    
+
     const feature = features[0];
 
     return feature;
@@ -355,7 +398,7 @@ export class MapServiceOL {
 
   public initModifyInteraction(layer: Vector<VectorSource>): Modify {
     const source = layer.getSource();
-    
+
     const modify = new Modify({
       hitDetection: layer,
       source: source,
@@ -372,7 +415,7 @@ export class MapServiceOL {
     const client = new XMLHttpRequest();
     client.responseType = 'blob';
     client.open('GET', src);
-    client.setRequestHeader("Authorization", "admin");
+    // client.setRequestHeader("Authorization", "admin");
     client.onload = function () {
       const urlData = URL.createObjectURL(client.response);
       if (wrapper.getImage()) {

@@ -33,7 +33,7 @@ export class AutoFormProcess {
                 let value;
                 if (isCreateForm) value = null
                 else value = data[Basic.lowercaseFirstLetter(field.code)] ? data[Basic.lowercaseFirstLetter(field.code)].code : null;
-                let getParentCmbUI = (Basic.checkValidJSONString(field.extra) && JSON.parse(field.extra).parentCmbUI) ? JSON.parse(field.extra).parentCmbUI : {
+                let getParentCmbUI = (Basic.checkValidJSONString(field.extra) && JSON.parse(field.extra)?.parentCmbUI) ? JSON.parse(field.extra)?.parentCmbUI : {
                   code: "",
                   queryParam: ""
                 }
@@ -72,7 +72,7 @@ export class AutoFormProcess {
                     value = null;
                   }
                 } 
-                let getParentCmbUI = (Basic.checkValidJSONString(field.extra) && JSON.parse(field.extra).parentCmbUI) ? JSON.parse(field.extra).parentCmbUI : {
+                let getParentCmbUI = (Basic.checkValidJSONString(field.extra) && JSON.parse(field.extra)?.parentCmbUI) ? JSON.parse(field.extra)?.parentCmbUI : {
                   code: "",
                   queryParam: ""
                 }
