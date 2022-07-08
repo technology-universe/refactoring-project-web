@@ -120,7 +120,7 @@ export class TabsRecordComponent implements OnInit {
   layerFields: LayerFieldsModel[];
   scrollbarBody: PerfectScrollbarConfigInterface = {};
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
-  searchKey: string;
+  searchKey: string = '';
   subCode: string;
   isShowSelectbox: boolean = false
   listCriterion: listCri[];
@@ -228,7 +228,8 @@ export class TabsRecordComponent implements OnInit {
       });
       this.dataTableFilter = this.filterData;
     }
-    // this.changePage();
+    this.changePage(1);
+    this.searchKey = sear;
   }
 
   // onChangeCriterion(e) {
@@ -263,14 +264,13 @@ export class TabsRecordComponent implements OnInit {
     
     let extendUrl = (this.objClassCode === "all") ? `` : `&fieldsCode=${this.objClassCode}`;
     extendUrl += `&statisticType=${this.statistic.statisticType}`;
-    this.reported.getDataTableInspectionListPaging(this.selectionCriterionCode.toString(), this.page, this.pageSize, "code", "asc", "", this.url, extendUrl).subscribe(rs => {
+    this.reported.getDataTableInspectionListPaging(this.selectionCriterionCode.toString(), this.page, this.pageSize, "code", "asc", this.searchKey, this.url, extendUrl).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.allDataTable = result.data.content;
         this.dataTableFilter = result.data.content;
         this.dataTable = this.allDataTable;
         this.collectionSize = result.data.totalElements;
-
         // Transform data
         for (let item of this.dataTable) {
           item.count = item.count.toString();
@@ -428,6 +428,26 @@ export class TabsRecordComponent implements OnInit {
     }
 
     return title;
+  }
+
+  saveExcel() {
+    this.reported.getDataTableExcel(this.selectionCriterionCode.toString(), 2022, this.statistic.statisticType).subscribe(res => {
+      var file = new File([res], 'excel.xlsx', { type: res.type });
+      const url = window.URL.createObjectURL(file);
+
+      var link = document.createElement('a');
+      link.href = url;
+      link.download = this.objClassCode;
+
+      link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+
+      setTimeout(() => {
+        window.URL.revokeObjectURL(url);
+        link.remove();
+      }, 100)
+    }, error => {
+      this.toast.error(error.message);
+    });
   }
 }
 

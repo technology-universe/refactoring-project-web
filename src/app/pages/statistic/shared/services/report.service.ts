@@ -191,6 +191,15 @@ export class ReportService {
         return this.http.get<any>(url)
     }
 
+    getDataTableExcel(inspectionType: string, year: number, statisticType: string, urlj: string = '', criUrl: string = '') {
+        var url = `${this.mainApiUrl}${Constant.GET_RECORD_INSPECTION_EXCEL}${urlj}${criUrl}`
+            .replace('{inspectionType}', inspectionType)
+            .replace('{year}', year.toString())
+            .replace('{statisticType}', statisticType.toString())
+        url = url.replace(/&+/g, '&');
+        return this.http.get(url, { responseType: 'blob' });
+    }
+
     getDataExcel(layer: string, subCode: string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string, criUrl:string) {
         let url = `${this.mainApiUrl}${Constant.GET_EXCELL_BY_LAYER}${urlj}${criUrl}`
             .replace('{layer}', layer)
