@@ -50,6 +50,7 @@ export class MainComponent implements AfterViewInit {
   //main
   _map: any;
   _view: any;
+  _userPosition: any;
   _singleHighlightLayer: VectorLayer<VectorSource>;
   _drawLayer: VectorLayer<VectorSource>;
   _modifyLayer: VectorLayer<VectorSource>;
@@ -162,6 +163,7 @@ export class MainComponent implements AfterViewInit {
   initMapOL() {
     this._view = this.mapOLService.initDefaultView();
     this._map = this.mapOLService.initDefaultMap(this.mapElementRef, this._view);
+    this._userPosition = this.mapOLService.initTrackPosition(this._view);
 
     const districtImageLayer = this.mapOLService.initDistrictImageLayer();
     const districtVectorImageLayer = this.mapOLService.initDistrictVectorImageLayer();
@@ -803,7 +805,7 @@ export class MainComponent implements AfterViewInit {
 
         layer['imageLayer'].getSource().refresh();
         layer['vectorImageLayer'].getSource().refresh();
-        
+
         this._popup.close();
         // this._popup.refreshData(data);
 
@@ -930,6 +932,26 @@ export class MainComponent implements AfterViewInit {
       default:
         break;
     }
+  }
+
+  handleZoom($event) {
+    const stepZoom = Number($event);
+    if (isNaN(stepZoom)) return;
+
+    this.mapOLService.adjustZoomView(this._view, stepZoom);
+  }
+
+  handleGoTo($event) {
+    this.mapOLService.goTo(this._view, $event);
+  }
+
+  handleTrackPosition($event) {
+    const tracking = $event;
+    if (!tracking) return;
+
+    const coordinates = this._userPosition?.getPosition();
+    const projection = this._userPosition.getProjection().getCode();
+    this.mapOLService.goTo(this._view, coordinates, projection);
   }
   //#endregion
 }

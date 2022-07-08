@@ -14,7 +14,12 @@
       (onSave)="onSavePopupUpdate($event)"
       (onClose)="onClosePopupUpdate()"
     ></popup-editor>
-    <add-on-widget (onMeasure)="onMeasure($event)"></add-on-widget>
+    <add-on-widget 
+    (onMeasure)="onMeasure($event)"
+    (onZoom)="handleZoom($event)"
+    (onGoToHome)="handleGoTo($event)"
+    (onTrackPosition)="handleTrackPosition($event)"
+    ></add-on-widget>
     <layer-list
       [currentZoom]="_currentZoom"
       (onChecked)="toggleLayer($event)"

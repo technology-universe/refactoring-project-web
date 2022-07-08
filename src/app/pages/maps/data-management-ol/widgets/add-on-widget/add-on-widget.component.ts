@@ -15,6 +15,9 @@ export class AddOnWidgetComponent implements AfterViewInit {
   constructor(private mapService: MapService, private modalService: NgbModal) { }
 
   @Output() onMeasure = new EventEmitter<string>();
+  @Output() onZoom = new EventEmitter<number>();
+  @Output() onGoToHome = new EventEmitter<number[]>();
+  @Output() onTrackPosition = new EventEmitter<boolean>();
 
   @ViewChild('productInfoModal') modal: any;
   closeResult: string;
@@ -27,27 +30,31 @@ export class AddOnWidgetComponent implements AfterViewInit {
   ngAfterViewInit(): void { }
 
   locate() {
-    this.mapService.locate((e)=>{
-      if (e.position) {
-        this.isLocate = true;
-      }
-    });
+    // this.mapService.locate((e)=>{
+    //   if (e.position) {
+    //     this.isLocate = true;
+    //   }
+    // });
+    this.isLocate = true;
+    this.onTrackPosition.emit(this.isLocate);
   }
 
   cancelLocate() {
-    this.mapService.cancelLocate();
+    // this.mapService.cancelLocate();
     this.isLocate = false;
+    this.onTrackPosition.emit(this.isLocate);
   }
 
   backToHome() {
-    this.mapService.backToHome();
+    // this.mapService.backToHome();
+    this.onGoToHome.emit();
   }
 
   setZoomMap(unit) {
     if (unit === "up") {
-      this.mapService.zoomIn();
+      this.onZoom.emit(1);
     } else if (unit === "down") {
-      this.mapService.zoomOut();
+      this.onZoom.emit(-1);
     }
   }
 
