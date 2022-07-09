@@ -32,8 +32,8 @@ export class MapServiceOL {
   private readonly MAIN_API_URL = environment.MAIN_API_URL;
   private readonly DITAGIS_API_URL = environment.ARCGIS_SXD_URL;
   private readonly WORK_SPACE_NAME = 'DOIT_DEV';
-  private readonly GEOSERVER_WMS_API_URL = 'http://10.70.123.107:8080/geoserver/DOIT_DEV/wms';
-  private readonly GEOSERVER_OWS_API_URL = 'http://10.70.123.107:8080/geoserver/DOIT_DEV/ows';
+  private readonly GEOSERVER_WMS_API_URL = 'https://10.70.123.107/geoserver/DOIT_DEV/wms';
+  private readonly GEOSERVER_OWS_API_URL = 'https://10.70.123.107/geoserver/DOIT_DEV/ows';
   private readonly PROJCS_NAME_DEFAULT = 'EPSG:4326';
   private readonly PROJCS_NAME = 'EPSG:8439';
   private readonly CENTER_COORDINATES = [106.7, 11.15];
