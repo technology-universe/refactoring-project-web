@@ -14,11 +14,11 @@
       (onSave)="onSavePopupUpdate($event)"
       (onClose)="onClosePopupUpdate()"
     ></popup-editor>
-    <add-on-widget 
-    (onMeasure)="onMeasure($event)"
-    (onZoom)="handleZoom($event)"
-    (onGoToHome)="handleGoTo($event)"
-    (onTrackPosition)="handleTrackPosition($event)"
+    <add-on-widget
+      (onMeasure)="onMeasure($event)"
+      (onZoom)="handleZoom($event)"
+      (onGoToHome)="handleGoTo($event)"
+      (onTrackPosition)="handleTrackPosition($event)"
     ></add-on-widget>
     <layer-list
       [currentZoom]="_currentZoom"
@@ -28,8 +28,10 @@
       (onToggleQHPKSDD)="toggleQhpksdd($event)"
     ></layer-list>
     <search-widget
+      [inputListLayers]="listLayers"
       (onClickSearchRow)="zoomToFeature($event)"
       (onSpatialSearch)="querySpatial($event)"
+      (onDrawSearch)="handleDrawSearch($event)"
       (onClose)="closeSearchWidget()"
     ></search-widget>
     <editor-widget

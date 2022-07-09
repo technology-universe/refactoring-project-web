@@ -25,9 +25,10 @@ import VectorLayer from 'ol/layer/Vector';
 import VectorSource from 'ol/source/Vector';
 import { Draw, Modify } from 'ol/interaction';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
-import { Point, Polygon } from 'ol/geom';
+import { Circle, Point, Polygon } from 'ol/geom';
 import * as StyleConstant from '@app/core/map-ol/constants/style.const';
 import { Feature } from 'ol';
+import { VectorImage } from 'ol/layer';
 
 @Component({
   selector: 'app-main',
@@ -51,13 +52,18 @@ export class MainComponent implements AfterViewInit {
   //main
   _map: any;
   _view: any;
+  _districtVectorImageLayer: VectorImage<VectorSource>;
+  _wardVectorImageLayer: VectorImage<VectorSource>;
   _userPosition: any;
   _userPositionLayer: VectorLayer<VectorSource>;
   _singleHighlightLayer: VectorLayer<VectorSource>;
-  _drawLayer: VectorLayer<VectorSource>;
+  _multiHighlightLayer: VectorLayer<VectorSource>;
+  _drawCreateLayer: VectorLayer<VectorSource>;
+  _drawSearchLayer: VectorLayer<VectorSource>;
   _modifyLayer: VectorLayer<VectorSource>;
   _singleHighlightModifyLayer: VectorLayer<VectorSource>;
-  _draw: Draw;
+  _drawCreate: Draw;
+  _drawSearch: Draw;
   _modify: Modify;
   _currentZoom: number = 10;
   _layerId: string;
@@ -187,24 +193,28 @@ export class MainComponent implements AfterViewInit {
     });
 
     const districtImageLayer = this.mapOLService.initDistrictImageLayer();
-    const districtVectorImageLayer = this.mapOLService.initDistrictVectorImageLayer();
     const wardImageLayer = this.mapOLService.initWardImageLayer();
-    const wardVectorImageLayer = this.mapOLService.initWardVectorImageLayer();
 
+    this._districtVectorImageLayer = this.mapOLService.initDistrictVectorImageLayer();
+    this._wardVectorImageLayer = this.mapOLService.initWardVectorImageLayer();
     this._userPositionLayer = this.mapOLService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_USER_POSITION_LAYER_STYLE);
     this._singleHighlightLayer = this.mapOLService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_SINGLE_HIGHLIGHT_LAYER_STYLE);
-    this._drawLayer = this.mapOLService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_LAYER_STYLE);
+    this._multiHighlightLayer = this.mapOLService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_SINGLE_HIGHLIGHT_LAYER_STYLE);
+    this._drawCreateLayer = this.mapOLService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_LAYER_STYLE);
+    this._drawSearchLayer = this.mapOLService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_LAYER_STYLE);
     this._singleHighlightModifyLayer = this.mapOLService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_SINGLE_HIGHLIGHT_MODIFY_FEATURE_STYLE);
     this._modifyLayer = this.mapOLService.initVectorLayer(new VectorSource());
 
     this._map.addLayer(districtImageLayer);
-    this._map.addLayer(districtVectorImageLayer);
     this._map.addLayer(wardImageLayer);
-    this._map.addLayer(wardVectorImageLayer);
 
+    this._map.addLayer(this._districtVectorImageLayer);
+    this._map.addLayer(this._wardVectorImageLayer);
     this._map.addLayer(this._userPositionLayer);
     this._map.addLayer(this._singleHighlightLayer);
-    this._map.addLayer(this._drawLayer);
+    this._map.addLayer(this._multiHighlightLayer);
+    this._map.addLayer(this._drawCreateLayer);
+    this._map.addLayer(this._drawSearchLayer);
     this._map.addLayer(this._singleHighlightModifyLayer);
     this._map.addLayer(this._modifyLayer);
 
@@ -213,18 +223,26 @@ export class MainComponent implements AfterViewInit {
       const features = this._map.getFeaturesAtPixel(pixel);
       if (!features?.length) return;
 
-      // Không đánh dấu cho marker mới tạo
-      const isExistNewFeature = features.some(feature => !feature.getId());
-      if (isExistNewFeature) return;
+      // // Không đánh dấu cho marker mới tạo
+      // const isExistNewFeature = features.some(feature => !feature.getId());
+      // if (isExistNewFeature) return;
 
       for (const feature of features) {
         // Không đánh dấu lớp Quận/huyện
-        const isDistrictFeature = this.mapOLService.isDistrictFeature(feature);
+        const isDistrictFeature = this._districtVectorImageLayer.getSource().hasFeature(feature);
         if (isDistrictFeature) continue;
 
         // Không đánh dấu lớp Phường/xã
-        const isWardFeature = this.mapOLService.isWardFeature(feature);
+        const isWardFeature = this._wardVectorImageLayer.getSource().hasFeature(feature);
         if (isWardFeature) continue;
+
+        // Không đánh dấu cho marker mới tạo
+        const isDrawCreateFeature = this._drawCreateLayer.getSource().hasFeature(feature);
+        if (isDrawCreateFeature) continue;
+
+        // Không đánh dấu cho feature tìm kiếm
+        const isDrawSearchFeature = this._drawSearchLayer.getSource().hasFeature(feature);
+        if (isDrawSearchFeature) continue;
 
         const dataId = feature.getProperties()['Id'];
 
@@ -566,6 +584,106 @@ export class MainComponent implements AfterViewInit {
     })
   }
 
+  // Đã chuyển sang Openlayers
+  handleDrawSearch($event) {
+    const { layer, shapeType, radius } = $event;
+
+    const vectorImageLayer = layer['vectorImageLayer'];
+    const drawSearchSource = this._drawSearchLayer.getSource();
+    const multiHighlightSource = this._multiHighlightLayer.getSource();
+    drawSearchSource.clear();
+    multiHighlightSource.clear();
+
+    switch (shapeType) {
+      case DrawType.BOX:
+        this._drawSearch = this.mapOLService.initDrawInteraction(drawSearchSource, shapeType);
+        this._map.addInteraction(this._drawSearch);
+        this._drawSearch.on('drawend', event => {
+          const geometry = event.feature.getGeometry();
+          const extent = geometry.getExtent();
+          const layerSource = vectorImageLayer?.getSource();
+          if (!layerSource || !extent) return;
+
+          const features = layerSource.getFeaturesInExtent(extent);
+          multiHighlightSource.addFeatures(features);
+
+          this._map.removeInteraction(this._drawSearch);
+          this._drawSearch = undefined;
+        });
+        break;
+
+      case DrawType.CIRCLE:
+        this._drawSearch = this.mapOLService.initDrawInteraction(drawSearchSource, shapeType);
+        this._map.addInteraction(this._drawSearch);
+        this._drawSearch.on('drawend', event => {
+          const geometry = event.feature.getGeometry();
+          const extent = geometry.getExtent();
+          const layerSource = vectorImageLayer?.getSource();
+          if (!layerSource || !extent) return;
+
+          layerSource.forEachFeatureInExtent(extent, feature => {
+            if (geometry.intersectsExtent(feature.getGeometry().getExtent())) {
+              multiHighlightSource.addFeature(feature);
+            }
+          });
+
+          this._map.removeInteraction(this._drawSearch);
+          this._drawSearch = undefined;
+        });
+        break;
+
+      case DrawType.POLYGON_FREEHAND:
+        this._drawSearch = this.mapOLService.initDrawInteraction(drawSearchSource, shapeType);
+        this._map.addInteraction(this._drawSearch);
+        this._drawSearch.on('drawend', event => {
+          const geometry = event.feature.getGeometry();
+          const extent = geometry.getExtent();
+          const layerSource = vectorImageLayer?.getSource();
+          if (!layerSource || !extent) return;
+
+          layerSource.forEachFeatureInExtent(extent, feature => {
+            if (geometry.intersectsExtent(feature.getGeometry().getExtent())) {
+              multiHighlightSource.addFeature(feature);
+            }
+          });
+
+          this._map.removeInteraction(this._drawSearch);
+          this._drawSearch = undefined;
+        });
+        break;
+
+      case DrawType.CIRCLE_RADIUS:
+        this._drawSearch = this.mapOLService.initDrawInteraction(drawSearchSource, shapeType);
+        this._map.addInteraction(this._drawSearch);
+        this._drawSearch.on('drawstart', event => {
+          const geometry = event.feature.getGeometry();
+          const circle = geometry as Circle;
+          circle.setRadius(radius);
+          const extent = geometry.getExtent();
+          const layerSource = vectorImageLayer?.getSource();
+          if (!layerSource || !extent) return;
+
+          layerSource.forEachFeatureInExtent(extent, feature => {
+            if (geometry.intersectsExtent(feature.getGeometry().getExtent())) {
+              multiHighlightSource.addFeature(feature);
+            }
+          });
+
+          this._drawSearch.finishDrawing();
+        });
+
+        this._drawSearch.on('drawend', event => {
+          this._map.removeInteraction(this._drawSearch);
+          this._drawSearch = undefined;
+          return;
+        });
+        break;
+
+      default:
+        break;
+    }
+  }
+
   zoomToFeature($event) {
     let data = $event.data;
     let layer = $event.layer as LayerListModel;
@@ -599,38 +717,48 @@ export class MainComponent implements AfterViewInit {
     this.selectedLayerToEditor = $event.data;
     this._popupEditor.close();
     let mode = $event.mode;
-    const drawSource = this._drawLayer.getSource();
+    const drawSource = this._drawCreateLayer.getSource();
+    drawSource.clear();
+
     if (mode == EditorWidgetConfig.mode.handmade) {
       let shapeType = this.selectedLayerToEditor.shapeType;
-      if (shapeType === DrawType.Point) {
-        this._draw = this.mapOLService.initDrawInteraction(drawSource, shapeType);
-        this._draw.on('drawend', event => {
+      if (shapeType === DrawType.POINT) {
+        this._drawCreate = this.mapOLService.initDrawInteraction(drawSource, shapeType);
+        this._map.addInteraction(this._drawCreate);
+
+        this._drawCreate.on('drawend', event => {
           const geometry = event.feature.getGeometry();
           const point = geometry as Point;
           const coordinates = point.getCoordinates();
           const pixel = this._map.getPixelFromCoordinate(coordinates);
           const features = this._map.getFeaturesAtPixel(pixel);
-          const districtProperties = this.mapOLService.getDistrictPropertiesFeature(features);
-          const wardProperties = this.mapOLService.getWardPropertiesFeature(features);
+
+          const districtVectorImageSource = this._districtVectorImageLayer.getSource();
+          const wardVectorImageSource = this._wardVectorImageLayer.getSource();
+          const districtProperties = this.mapOLService.getDistrictPropertiesFeature(districtVectorImageSource, features);
+          const wardProperties = this.mapOLService.getWardPropertiesFeature(wardVectorImageSource, features);
 
           this.addingFeatureDistWard = {
             district: districtProperties,
             ward: wardProperties
           };
           this.addingFeatureData = coordinates;
+
           const result = {
             distWard: this.addingFeatureDistWard,
             coord: this.addingFeatureData
           };
+          
           this._editorWidget.subscribeDrawEnd(result);
 
-          this._map.removeInteraction(this._draw);
+          this._map.removeInteraction(this._drawCreate);
         });
-        this._map.addInteraction(this._draw);
       }
-      if (shapeType === DrawType.Polygon) {
-        this._draw = this.mapOLService.initDrawInteraction(drawSource, shapeType);
-        this._draw.on('drawend', event => {
+      if (shapeType === DrawType.POLYGON) {
+        this._drawCreate = this.mapOLService.initDrawInteraction(drawSource, shapeType);
+        this._map.addInteraction(this._drawCreate);
+
+        this._drawCreate.on('drawend', event => {
           const geometry = event.feature.getGeometry();
           const polygon = geometry as Polygon;
           const coordinates = polygon.getCoordinates();
@@ -653,9 +781,8 @@ export class MainComponent implements AfterViewInit {
           }
           this._editorWidget.subscribeDrawEnd(result);
 
-          this._map.removeInteraction(this._draw);
+          this._map.removeInteraction(this._drawCreate);
         });
-        this._map.addInteraction(this._draw);
       }
     }
   }
@@ -674,14 +801,14 @@ export class MainComponent implements AfterViewInit {
         data: this.selectedLayerToEditor
       });
 
-      this.mapOLService.removeFeature(this._drawLayer);
+      this.mapOLService.removeFeature(this._drawCreateLayer);
     }
     if ($event.type == "cancel") {
       // this.mapService.resetDraw();
 
-      this.mapOLService.removeFeature(this._drawLayer);
-      this._map.removeInteraction(this._draw);
-      this._draw = undefined;
+      this.mapOLService.removeFeature(this._drawCreateLayer);
+      this._map.removeInteraction(this._drawCreate);
+      this._drawCreate = undefined;
     }
   }
 
@@ -788,8 +915,8 @@ export class MainComponent implements AfterViewInit {
         layer['vectorImageLayer'].getSource().refresh();
         // publish add success to Editor Widget
         this.publishAddingSuccess();
-        this._map.removeInteraction(this._draw);
-        this._draw = undefined;
+        this._map.removeInteraction(this._drawCreate);
+        this._drawCreate = undefined;
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }

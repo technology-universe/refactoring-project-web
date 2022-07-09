@@ -22,6 +22,7 @@ import proj4 from 'proj4';
 import { DrawType } from '../enums/drawType';
 import { LayerConstant } from '@app/core/constant/api-main/Layer_Constant';
 import { Coordinate } from 'ol/coordinate';
+import { createBox, GeometryFunction } from "ol/interaction/Draw";
 
 @Injectable({
   providedIn: "root",
@@ -346,23 +347,10 @@ export class MapServiceOL {
     source.addFeature(cloneFeature);
   }
 
-  public isDistrictFeature(feature: Feature): boolean {
-    if (!feature) return false;
-    const id = feature.getId();
-    return id?.toString()?.startsWith(this.DISTRICT_CODE + '.');
-  }
-
-  public isWardFeature(feature: Feature): boolean {
-    if (!feature) return false;
-    const id = feature.getId();
-    return id?.toString()?.startsWith(this.WARD_CODE + '.');
-  }
-
-  public getDistrictPropertiesFeature(features: Feature[]): any {
+  public getDistrictPropertiesFeature(source: VectorSource, features: Feature[]): any {
     if (!features.length) return;
     const feature = features.find(feature => {
-      const id = feature.getId();
-      return id?.toString()?.startsWith(this.DISTRICT_CODE + '.');
+      return source.hasFeature(feature);
     });
 
     const properties = feature?.getProperties();
@@ -375,11 +363,10 @@ export class MapServiceOL {
     return districtProperties;
   }
 
-  public getWardPropertiesFeature(features: Feature[]): any {
+  public getWardPropertiesFeature(source: VectorSource, features: Feature[]): any {
     if (!features.length) return;
     const feature = features.find(feature => {
-      const id = feature.getId();
-      return id?.toString()?.startsWith(this.WARD_CODE + '.');
+      return source.hasFeature(feature);
     });
 
     const properties = feature?.getProperties();
@@ -396,9 +383,28 @@ export class MapServiceOL {
   //#region Interaction
 
   public initDrawInteraction(source: VectorSource, type: DrawType): Draw {
+    let geometryFunction: GeometryFunction;
+    let freehand: boolean;
+
+    if (type === DrawType.BOX) {
+      type = DrawType.CIRCLE;
+      geometryFunction = createBox();
+    }
+
+    if (type === DrawType.CIRCLE_RADIUS) {
+      type = DrawType.CIRCLE;
+    }
+
+    if (type === DrawType.POLYGON_FREEHAND) {
+      type = DrawType.POLYGON;
+      freehand = true;
+    }
+
     const draw = new Draw({
       source: source,
       type: type,
+      geometryFunction: geometryFunction,
+      freehand: freehand,
     });
 
     return draw;
