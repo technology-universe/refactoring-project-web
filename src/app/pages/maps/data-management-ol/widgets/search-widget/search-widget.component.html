@@ -88,7 +88,7 @@
                                 </button>
                             </div>
                         </div>
-                        <div class="row radius" *ngIf="selectedSearchSpatialType === searchSpatialType.radius">
+                        <div class="row radius" *ngIf="selectedSearchSpatialType === shapeTypes.radius">
                             <span class="title">{{'search-widget-radius' | translate}}: </span>
                             <input type="number" class="form-control form-control-sm" style="width: 100px!important" [(ngModel)]="radius" (ngModelChange)="onChangeRadius($event)" placeholder="5000">
                         </div>

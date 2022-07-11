@@ -11,7 +11,7 @@ import ImageWMS from 'ol/source/ImageWMS';
 import VectorSource from 'ol/source/Vector';
 import ImageSource from 'ol/source/Image';
 import { Fill, Icon, RegularShape, Stroke, Style, Circle } from 'ol/style';
-import { Draw, Modify } from 'ol/interaction';
+import { Draw, Interaction, Modify } from 'ol/interaction';
 import { Extent } from 'ol/extent';
 import { Geometry, Point } from 'ol/geom';
 import { register } from 'ol/proj/proj4';
@@ -23,6 +23,7 @@ import { DrawType } from '../enums/drawType';
 import { LayerConstant } from '@app/core/constant/api-main/Layer_Constant';
 import { Coordinate } from 'ol/coordinate';
 import { createBox, GeometryFunction } from "ol/interaction/Draw";
+import { LayerEditorModel } from '@app/shared/models/layerlist.model';
 
 @Injectable({
   providedIn: "root",
@@ -151,10 +152,10 @@ export class MapServiceOL {
     });
   }
 
-  public goTo(view: View, coordinates?: Extent, projectionName?: string, zoom?: number): void {
+  public goTo(view: View, coordinates?: Extent, zoom?: number, projectionName?: string): void {
     if (!view) return;
 
-    const coordinatesReprojection = projectionName !== this.PROJCS_NAME ? fromLonLat(coordinates || this.CENTER_COORDINATES, this.PROJCS_NAME) : coordinates;
+    const coordinatesReprojection = projectionName && projectionName !== this.PROJCS_NAME ? fromLonLat(coordinates || this.CENTER_COORDINATES, this.PROJCS_NAME) : coordinates;
 
     view.animate({
       center: coordinatesReprojection,
@@ -421,6 +422,18 @@ export class MapServiceOL {
     return modify;
   }
 
+  public clearInteractionsByType(map: Map, interaction: Interaction) {
+    if (!map || !interaction) return;
+
+    const interactionType = interaction.constructor.name;
+    const interactions = map.getInteractions();
+    interactions?.forEach(element => {
+      if (element.constructor.name === interactionType) {
+        map.removeInteraction(element);
+      }
+    });
+  }
+
   //#endregion
 
   //#region Data
@@ -465,6 +478,18 @@ export class MapServiceOL {
     else url = url.replace("/{layer_subCode}", "");
 
     return this.http.get(url);
+  }
+
+  public getFeatureOfLayerByListId(listDataId: string[], layerData: LayerEditorModel) {
+    const data = {
+      ids: listDataId,
+      objClass: {
+        code: layerData.code,
+        name: layerData.name,
+      },
+    };
+    const url = this.MAIN_API_URL.concat(LayerConstant.LAYER_SEARCH_SPATIAL);
+    return this.http.post(url, data);
   }
 
   public updateFeatureToLayer(

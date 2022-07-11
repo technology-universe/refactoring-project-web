@@ -32,6 +32,8 @@
       (onClickSearchRow)="zoomToFeature($event)"
       (onSpatialSearch)="querySpatial($event)"
       (onDrawSearch)="handleDrawSearch($event)"
+      (onClearDrawSearch)="handleClearDrawSearch($event)"
+      (onRefreshDrawSearch)="handleRefreshDrawSearch($event)"
       (onClose)="closeSearchWidget()"
     ></search-widget>
     <editor-widget

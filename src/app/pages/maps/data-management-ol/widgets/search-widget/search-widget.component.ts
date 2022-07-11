@@ -32,6 +32,8 @@ export class SearchWidgetComponent implements OnInit {
   @Output() onClickSearchRow = new EventEmitter<object>();//onSpatialSearch
   @Output() onSpatialSearch = new EventEmitter<object>();//onSpatialSearch
   @Output() onDrawSearch = new EventEmitter<object>();//onDrawSearch
+  @Output() onRefreshDrawSearch = new EventEmitter<object>();//onRefreshDrawSearch
+  @Output() onClearDrawSearch = new EventEmitter<object>();//onClearDrawSearch
   @ViewChild('tabset') tabset;
   @ViewChild(SelectboxWSearchComponent) _selectbox;
   @ViewChild(SearchboxComponent) _searchbox;
@@ -77,6 +79,7 @@ export class SearchWidgetComponent implements OnInit {
     rectangle: DrawType.BOX,
     circle: DrawType.CIRCLE,
     radius: DrawType.CIRCLE_RADIUS,
+    changeRadius: DrawType.CIRCLE_CHANGE_RADIUS,
     freehand: DrawType.POLYGON_FREEHAND,
   }
   allSpatialQueryResults: any = [];
@@ -190,8 +193,8 @@ export class SearchWidgetComponent implements OnInit {
     if (typeOfSearch === SearchWidgetConfig.typeOfSearch.attributes) this.isSearchAttributes = true;
     else this.isSearchAttributes = false;
 
-    this.clearAttributesSearch();
-    // this.clearSpatialSearch();
+    // this.clearAttributesSearch();
+    this.clearSpatialSearch();
     this.page = 1;
     this.selectedLayer = $event.data as LayerListModel;
     this.getLayerFields(this.selectedLayer.code, this.selectedLayer.subCode);
@@ -274,10 +277,11 @@ export class SearchWidgetComponent implements OnInit {
 
   //#region Search Spatial
   onSelectSpatialType(type: string) {
+    this.selectedSearchSpatialType = type;
     const data = {
       layer: this.selectedLayer,
       shapeType: type,
-      radius: 5000,
+      radius: this.radius,
     };
     this.onDrawSearch.emit(data);
     // this.selectedSearchSpatialType =  type;
@@ -333,42 +337,60 @@ export class SearchWidgetComponent implements OnInit {
   }
 
   onChangeRadius($event) {
-    if (this.centerGeom && this.radius > 0) {
-      this.mapService.drawCircleByCenterAndRadius(this.centerGeom, this.radius, (circleGeom) => {
-        let returnData = {
-          type: this.searchSpatialType.radius,
-          geometry: circleGeom,
-          layerData: this.selectedLayer
-        }
-        this.onSpatialSearch.emit(returnData)
-      })
-    }
+    const data = {
+      layer: this.selectedLayer,
+      shapeType: this.shapeTypes.changeRadius,
+      radius: this.radius,
+    };
+    this.onDrawSearch.emit(data);
+    // if (this.centerGeom && this.radius > 0) {
+    //   this.mapService.drawCircleByCenterAndRadius(this.centerGeom, this.radius, (circleGeom) => {
+    //     let returnData = {
+    //       type: this.searchSpatialType.radius,
+    //       geometry: circleGeom,
+    //       layerData: this.selectedLayer
+    //     }
+    //     this.onSpatialSearch.emit(returnData)
+    //   })
+    // }
   }
 
   clearSpatialSearch() {
     this.centerGeom = null;
     this.selectedSearchSpatialType = "";
     this.allSpatialQueryResults = [];
-    this.mapService.clearSpatialQueryResults();
-    this.mapService.resetDraw();
-    this.mapService.clearSearchByRadiusGraphic();
+    this.onClearDrawSearch.emit();
+    // this.mapService.clearSpatialQueryResults();
+    // this.mapService.resetDraw();
+    // this.mapService.clearSearchByRadiusGraphic();
   }
 
   refreshSpatialSearch() {
     this.centerGeom = null;
     this.onSelectSpatialType(this.selectedSearchSpatialType)
     this.allSpatialQueryResults = [];
-    this.mapService.clearSpatialQueryResults();
-    this.mapService.clearDraw();
-    this.mapService.clearSearchByRadiusGraphic();
+    this.onRefreshDrawSearch.emit();
+    // this.mapService.clearSpatialQueryResults();
+    // this.mapService.clearDraw();
+    // this.mapService.clearSearchByRadiusGraphic();
   }
 
   changeSpatialSearchType() {
     this.centerGeom = null;
     this.allSpatialQueryResults = [];
-    this.mapService.clearSearchByRadiusGraphic();
-    this.mapService.clearSpatialQueryResults();
-    this.mapService.clearDraw();
+    // this.mapService.clearSearchByRadiusGraphic();
+    // this.mapService.clearSpatialQueryResults();
+    // this.mapService.clearDraw();
+  }
+
+  showDataDrawSearch(data) {
+    this.showingResults = [];
+    this.allSpatialQueryResults = data;
+    for (const item of data) {
+      const obj = this.resultDataProcessing(item);
+      this.showingResults.push(obj);
+    }
+    this.isSearching = false;
   }
 
   onSpatialQueryResults($event) {
