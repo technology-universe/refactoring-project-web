@@ -47,6 +47,9 @@ export class DetailRecordsComponent implements OnInit {
   dataTable: DataOld[] = [];
   energy: boolean = false;
   chemical: boolean = false;
+
+  admsProcedSectorCode: any;
+
   constructor(
     public authService: AuthService,
     public toast: ToastrService,
@@ -68,6 +71,8 @@ export class DetailRecordsComponent implements OnInit {
       this.businessCode = data.businessCode ? data.businessCode : "";
       this.objClassCode = data.objClassCode;
       this.objClassSubCode = data.objClassSubCode;
+      this.departmentID = data.departmentID;
+      this.admsProcedSectorCode = data.admsProcedSectorCode;
       if (this.searchKey) {
         this.searchInput = decodeURIComponent(this.searchKey)
       }
@@ -171,8 +176,7 @@ export class DetailRecordsComponent implements OnInit {
           this.allDataTable = data.content as DataOld[];
           this.getData();
         }
-        this.totalDocs = data.totalElements;
-      } else {
+        this.totalDocs = data.totalElements;} else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
     }, error => {
@@ -252,7 +256,14 @@ export class DetailRecordsComponent implements OnInit {
     if (date == undefined) return newDate = 'Không có thông tin'
   }
   back() {
-    this.BasicService.backToPreviousPage('/digitized-records');
+    // this.BasicService.backToPreviousPage('/digitized-records');
+    let queryParamsExtends = {
+      departmentID: this.departmentID,
+      admsProcedSectorCode: this.admsProcedSectorCode
+    };
+    this.routerService.navigate(["/digitized-records"], {
+      queryParams: queryParamsExtends,
+    });
   }
   // viewFile(row) {
   //   this.modal.open(row);

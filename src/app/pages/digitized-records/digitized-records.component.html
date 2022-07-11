@@ -14,8 +14,8 @@
     <div class="card full-height">
         <div class="card-body">
             <div class="row justify-content-between groupheader">
-                <div class="row col-lg-7 col-md-7 col-sm-12 lbdep">
-                    <label for="deparmant" class="col-form-p col-lg-2 col-md-2 col-sm-4 pl-4 font-weight-bold mb-2 ">{{'deparmant'|
+                <div class="row col-lg-8 col-md-8 col-sm-12 lbdep">
+                    <label for="deparmant" class="col-form-p col-lg-1 col-md-1 col-sm-4 pl-4 font-weight-bold mb-2 ">{{'deparmant'|
                         translate}}
                         :</label>
                     <!-- <select class="col-lg-4 col-md-4 col-sm-8 boxwidth mb-2" (change)="onChangeDepartment($event)"
@@ -33,14 +33,14 @@
                       ></selectbox-w-search>
                     </div>
                     
-                    <label for="admsProcedSector" class="col-form-p col-lg-2 col-md-2 col-sm-4 pl-4 font-weight-bold mb-2 ">{{'digitized-records-adms-proced-sector'|
+                    <label for="admsProcedSector" class="col-form-p col-lg-1 col-md-1 col-sm-4 pl-4 font-weight-bold mb-2 ">{{'digitized-records-adms-proced-sector'|
                         translate}}
                         :</label>
                     <!-- <select class="col-lg-4 col-md-4 col-sm-8 boxwidth mb-2" (change)="onChangeAdmsProcedSector($event)"
                         [(ngModel)]="admsProcedSectorCode">
                         <option *ngFor="let adm of admstrProcedSector" value="{{adm.code}}">{{adm.name}}</option>
                     </select> -->
-                    <div class="col-lg-4 col-md-4 col-sm-8 boxwidth mb-2">
+                    <div class="col-lg-6 col-md-6 col-sm-8 boxwidth mb-2">
                     <!-- [title]="('digitized-records-adms-proced-sector'| translate)" -->
                       <selectbox-w-search #fieldSelectboxId
                           [data]="admstrProcedSector"
@@ -49,7 +49,7 @@
                       ></selectbox-w-search>
                     </div>
                 </div>
-                <div class="row ml-auto col-lg-5 col-md-5 col-sm-12">
+                <div class="row ml-auto col-lg-4 col-md-4 col-sm-12">
                     <div class=" p-0 mr-2 ml-auto">
                         <div class="search">
                             <!-- <div class="iconsearch">

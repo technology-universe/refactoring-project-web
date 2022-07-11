@@ -52,6 +52,7 @@ export class DigitizedRecordsComponent implements OnInit {
   listData: DataOld[] = [];
   dataTableFilter: DataOld[] = [];
   dataTable: DataOld[] = [];
+
   constructor(
     public authService: AuthService,
     public toast: ToastrService,
@@ -80,6 +81,13 @@ export class DigitizedRecordsComponent implements OnInit {
       // if (this.searchKey) {
       //   this.searchInput = decodeURIComponent(this.searchKey)
       // }
+      // test
+      if (data.departmentID) {
+        this.departmentID = data.departmentID;
+      }
+      if (data.admsProcedSectorCode) {
+        this.admsProcedSectorCode = data.admsProcedSectorCode;
+      }
       this.changeUrl();
     });
   }
@@ -88,6 +96,7 @@ export class DigitizedRecordsComponent implements OnInit {
     this.getListDepartment();
     this.loadData();
     this.getAdmstrProcedSector();
+    
   }
 
   search($event) {
@@ -108,7 +117,16 @@ export class DigitizedRecordsComponent implements OnInit {
           };
           newArr.unshift(dataNull);
           this.department = newArr;
-          this._selectboxDepartment.selectedRow(this.department[0]);
+
+          if (this.departmentID) {
+            for (let i = 0; i < this.department.length; i++) {
+              if (this.department[i].code === this.departmentID) {
+                this._selectboxDepartment.selectedRow(this.department[i]);
+              }
+            }
+          } else {
+            this._selectboxDepartment.selectedRow(this.department[0]);
+          }
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -128,7 +146,6 @@ export class DigitizedRecordsComponent implements OnInit {
     this.loadData();
   }
   onChangeDepartment(e) {
-    debugger
     this.departmentID = e.target.value;
     this.loadData();
   }
@@ -149,7 +166,16 @@ export class DigitizedRecordsComponent implements OnInit {
           };
           newArr.unshift(dataNull);
           this.admstrProcedSector = newArr;
-          this._selectboxField.selectedRow(this.admstrProcedSector[0]);
+          
+          if (this.admsProcedSectorCode) {
+            for (let i = 0; i < this.admsProcedSectorCode.length; i++) {
+              if (this.admstrProcedSector[i].code === this.admsProcedSectorCode) {
+                this._selectboxField.selectedRow(this.admstrProcedSector[i]);
+              }
+            }
+          } else {
+            this._selectboxField.selectedRow(this.admstrProcedSector[0]);
+          }
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -302,7 +328,9 @@ export class DigitizedRecordsComponent implements OnInit {
       sortBy: "id",
       businessCode: row.businessCode,
       typeCode: "file",
-      objClassCode: (row?.objClass?.code) ? row.objClass.code : ""
+      objClassCode: (row?.objClass?.code) ? row.objClass.code : "",
+      departmentID: this.departmentID,
+      admsProcedSectorCode: this.admsProcedSectorCode
     };
     if (row?.objClass?.subCode) queryParamsExtends["objClassSubCode"] = row.objClass.subCode;
 
