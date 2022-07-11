@@ -157,7 +157,7 @@ export class DetailRecordsComponent implements OnInit {
 
   search($event) {
     this.page = 1;
-    this.searchKey = encodeURIComponent($event)
+    this.searchKey = $event
     this.loadData();
   }
 
