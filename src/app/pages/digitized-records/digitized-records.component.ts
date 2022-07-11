@@ -168,7 +168,7 @@ export class DigitizedRecordsComponent implements OnInit {
           this.admstrProcedSector = newArr;
           
           if (this.admsProcedSectorCode) {
-            for (let i = 0; i < this.admsProcedSectorCode.length; i++) {
+            for (let i = 0; i < this.admstrProcedSector.length; i++) {
               if (this.admstrProcedSector[i].code === this.admsProcedSectorCode) {
                 this._selectboxField.selectedRow(this.admstrProcedSector[i]);
               }
