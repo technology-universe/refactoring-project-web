@@ -4,12 +4,21 @@ const DEFAULT_FILL = new Fill({
   color: 'rgba(0, 0, 255, 0)',
 });
 
+const DEFAULT_MULTI_HIGHLIGHT_LAYER_FILL = new Fill({
+  color: 'rgba(0, 255, 0, 0.3)',
+});
+
 const DEFAULT_SINGLE_HIGHLIGHT_MODIFY_FEATURE_FILL = new Fill({
   color: 'rgba(255, 255, 255, 1)',
 });
 
 const DEFAULT_STROKE = new Stroke({
   color: 'rgba(0, 0, 255, 1)',
+  width: 2,
+});
+
+const DEFAULT_MULTI_HIGHLIGHT_LAYER_STROKE = new Stroke({
+  color: 'rgba(0, 255, 0, 1)',
   width: 2,
 });
 
@@ -52,7 +61,21 @@ export const DEFAULT_USER_POSITION_LAYER_STYLE = new Style({
   }),
 });
 
-export const DEFAULT_SINGLE_HIGHLIGHT_LAYER_STYLE = DEFAULT_VECTOR_LAYER_STYLE;
+export const DEFAULT_SINGLE_HIGHLIGHT_LAYER_STYLE = new Style({
+  image: DEFAULT_REGULAR_SHAPE,
+  fill: null,
+  stroke: DEFAULT_STROKE,
+});
+
+export const DEFAULT_MULTI_HIGHLIGHT_LAYER_STYLE = new Style({
+  fill: DEFAULT_MULTI_HIGHLIGHT_LAYER_FILL,
+  stroke: DEFAULT_MULTI_HIGHLIGHT_LAYER_STROKE,
+  image: new Circle({
+    radius: 7,
+    fill: DEFAULT_MULTI_HIGHLIGHT_LAYER_FILL,
+    stroke: DEFAULT_MULTI_HIGHLIGHT_LAYER_STROKE
+  })
+});
 
 export const DEFAULT_DRAW_LAYER_STYLE = new Style({
   fill: new Fill({
@@ -76,6 +99,6 @@ export const DEFAULT_DRAW_LAYER_STYLE = new Style({
 
 export const DEFAULT_SINGLE_HIGHLIGHT_MODIFY_FEATURE_STYLE = new Style({
   image: DEFAULT_SINGLE_HIGHLIGHT_MODIFY_FEATURE_REGULARSHAPE,
-  fill: DEFAULT_SINGLE_HIGHLIGHT_MODIFY_FEATURE_FILL,
+  fill: DEFAULT_FILL,
   stroke: DEFAULT_STROKE,
 });

@@ -2,6 +2,7 @@ import { ShapeModel } from "./global.model";
 
 export class LayerListModel {
     ​​​code: string;
+    codeOnDb: string;
     createdAt: string;
     funcModuleCode: string;
     hasPerm: number; ​​

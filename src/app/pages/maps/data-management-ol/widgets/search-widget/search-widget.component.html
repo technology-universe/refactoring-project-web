@@ -88,14 +88,14 @@
                                 </button>
                             </div>
                         </div>
-                        <div class="row radius" *ngIf="selectedSearchSpatialType === searchSpatialType.radius">
+                        <div class="row radius" *ngIf="selectedSearchSpatialType === shapeTypes.radius">
                             <span class="title">{{'search-widget-radius' | translate}}: </span>
                             <input type="number" class="form-control form-control-sm" style="width: 100px!important" [(ngModel)]="radius" (ngModelChange)="onChangeRadius($event)" placeholder="5000">
                         </div>
                         <div class="clearfix"></div>
                         <div class="text-right">
                             <div *ngIf="isSearching" class="spinner-border spinner-border-sm text-primary"></div>
-                            <button class="btn btn-success" *ngIf="allSpatialQueryResults.length > 0" (click)="exportSearchSpatialResults()" title="{{'global_download' | translate}}"><i class="mdi mdi-download"></i></button>
+                            <button class="btn btn-success" *ngIf="allSpatialQueryResults.length > 0" (click)="exportDrawSearchDataToExcel()" title="{{'global_download' | translate}}"><i class="mdi mdi-download"></i></button>
                             <button class="btn btn-light" *ngIf="selectedSearchSpatialType" (click)="refreshSpatialSearch()" title="{{'global_refresh' | translate}}"><i class="mdi mdi-refresh"></i></button>
                             <button class="btn btn-secondary" *ngIf="selectedSearchSpatialType" (click)="clearSpatialSearch()" title="{{'global_cancel' | translate}}"><i class="mdi mdi-close"></i></button>
                         </div>

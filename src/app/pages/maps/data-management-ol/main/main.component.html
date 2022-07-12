@@ -17,7 +17,7 @@
     <add-on-widget
       (onMeasure)="onMeasure($event)"
       (onZoom)="handleZoom($event)"
-      (onGoToHome)="handleGoTo($event)"
+      (onGoToHome)="handleGoToHome($event)"
       (onTrackPosition)="handleTrackPosition($event)"
     ></add-on-widget>
     <layer-list
@@ -32,6 +32,8 @@
       (onClickSearchRow)="zoomToFeature($event)"
       (onSpatialSearch)="querySpatial($event)"
       (onDrawSearch)="handleDrawSearch($event)"
+      (onClearDrawSearch)="handleClearDrawSearch($event)"
+      (onRefreshDrawSearch)="handleRefreshDrawSearch($event)"
       (onClose)="closeSearchWidget()"
     ></search-widget>
     <editor-widget

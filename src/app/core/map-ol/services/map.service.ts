@@ -11,7 +11,7 @@ import ImageWMS from 'ol/source/ImageWMS';
 import VectorSource from 'ol/source/Vector';
 import ImageSource from 'ol/source/Image';
 import { Fill, Icon, RegularShape, Stroke, Style, Circle } from 'ol/style';
-import { Draw, Modify } from 'ol/interaction';
+import { Draw, Interaction, Modify } from 'ol/interaction';
 import { Extent } from 'ol/extent';
 import { Geometry, Point } from 'ol/geom';
 import { register } from 'ol/proj/proj4';
@@ -23,6 +23,7 @@ import { DrawType } from '../enums/drawType';
 import { LayerConstant } from '@app/core/constant/api-main/Layer_Constant';
 import { Coordinate } from 'ol/coordinate';
 import { createBox, GeometryFunction } from "ol/interaction/Draw";
+import { LayerEditorModel } from '@app/shared/models/layerlist.model';
 
 @Injectable({
   providedIn: "root",
@@ -42,6 +43,7 @@ export class MapServiceOL {
   private readonly MIN_ZOOM = 10;
   private readonly MAX_ZOOM = 19;
   private readonly MAX_RESOLUTION = 25;
+  private readonly DEFAULT_DURATION = 400;
   private readonly DISTRICT_CODE = 'PC_Districts';
   private readonly WARD_CODE = 'DOIT_WARD';
   private readonly WKT: string =
@@ -88,17 +90,12 @@ export class MapServiceOL {
   //#region Map
 
   public initDefaultMap(mapElementRef: ElementRef, mapView: View, options?: any): Map {
-    const attributions = 'VNPT';
-    const osmSource = new OSM({
-      attributions: attributions
-    });
-
     const map = new Map({
       controls: [],
       view: mapView,
       layers: [
         new Tile({
-          source: osmSource,
+          source: new OSM(),
         }),
       ],
       target: mapElementRef?.nativeElement
@@ -147,19 +144,21 @@ export class MapServiceOL {
 
     view.animate({
       zoom: currentZoom,
-      duration: 500
+      duration: this.DEFAULT_DURATION,
     });
   }
 
-  public goTo(view: View, coordinates?: Extent, projectionName?: string, zoom?: number): void {
+  public goTo(view: View, coordinates?: Extent, zoom?: number, projectionName?: string): void {
     if (!view) return;
 
-    const coordinatesReprojection = projectionName !== this.PROJCS_NAME ? fromLonLat(coordinates || this.CENTER_COORDINATES, this.PROJCS_NAME) : coordinates;
+    coordinates = coordinates ?? fromLonLat(this.CENTER_COORDINATES, this.PROJCS_NAME);
+
+    const coordinatesReprojection = projectionName && projectionName !== this.PROJCS_NAME ? fromLonLat(coordinates, this.PROJCS_NAME) : coordinates;
 
     view.animate({
       center: coordinatesReprojection,
       zoom: zoom || this.DEFAULT_ZOOM,
-      duration: 500,
+      duration: this.DEFAULT_DURATION,
     });
   }
 
@@ -192,7 +191,7 @@ export class MapServiceOL {
       imageRatio: 2,
       source: source,
       style: style ?? StyleConstant.DEFAULT_VECTOR_LAYER_STYLE,
-      maxResolution: this.MAX_RESOLUTION,
+      // maxResolution: this.MAX_RESOLUTION,
       opacity: 0,
     });
 
@@ -421,6 +420,18 @@ export class MapServiceOL {
     return modify;
   }
 
+  public clearInteractionsByType(map: Map, interaction: Interaction) {
+    if (!map || !interaction) return;
+
+    const interactionType = interaction.constructor.name;
+    const interactions = map.getInteractions();
+    interactions?.forEach(element => {
+      if (element.constructor.name === interactionType) {
+        map.removeInteraction(element);
+      }
+    });
+  }
+
   //#endregion
 
   //#region Data
@@ -467,6 +478,18 @@ export class MapServiceOL {
     return this.http.get(url);
   }
 
+  public getFeatureOfLayerByListId(listDataId: string[], layerData: LayerEditorModel) {
+    const data = {
+      ids: listDataId,
+      objClass: {
+        code: layerData.code,
+        name: layerData.name,
+      },
+    };
+    const url = this.MAIN_API_URL.concat(LayerConstant.LAYER_SEARCH_SPATIAL);
+    return this.http.post(url, data);
+  }
+
   public updateFeatureToLayer(
     layerCode: string,
     layerSubCode: string,
@@ -482,6 +505,37 @@ export class MapServiceOL {
     else url = url.replace("/{layer_subCode}", "");
 
     return this.http.put(url, updateData);
+  }
+
+  public exportDrawSearchDataToExcel(
+    ids: string[],
+    layerData: LayerEditorModel
+  ) {
+    const data = {
+      ids: ids,
+      objClass: layerData,
+    };
+    const url = this.MAIN_API_URL.concat(
+      LayerConstant.LAYER_SEARCH_SPATIAL_EXPORT_DATA
+    );
+    return this.http.post(url, data, { responseType: "blob" });
+  }
+
+  public exportAttributeSearchDataToExcel(
+    layerCode: string,
+    layerSubCode: string,
+    searchKey: string
+  ) {
+    let url = this.MAIN_API_URL
+      .concat(LayerConstant.LAYER_EXPORT_DATA)
+      .replace("{layer_code}", layerCode.toLowerCase())
+      .replace("{searchKey}", searchKey);
+
+    if (layerSubCode)
+      url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
+    else url = url.replace("/{layer_subCode}", "");
+
+    return this.http.get(url, { responseType: "blob" });
   }
 
   //#endregion

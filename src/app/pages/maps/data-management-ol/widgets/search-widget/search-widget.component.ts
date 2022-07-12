@@ -17,6 +17,7 @@ import { UserPermissionService } from '@core/services/permission/services/user-p
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { SearchboxComponent } from '@reused/searchbox/searchbox.component';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { MapServiceOL } from '@app/core/map-ol/services/map.service';
 
 @Component({
   selector: 'search-widget',
@@ -32,6 +33,8 @@ export class SearchWidgetComponent implements OnInit {
   @Output() onClickSearchRow = new EventEmitter<object>();//onSpatialSearch
   @Output() onSpatialSearch = new EventEmitter<object>();//onSpatialSearch
   @Output() onDrawSearch = new EventEmitter<object>();//onDrawSearch
+  @Output() onRefreshDrawSearch = new EventEmitter<object>();//onRefreshDrawSearch
+  @Output() onClearDrawSearch = new EventEmitter<object>();//onClearDrawSearch
   @ViewChild('tabset') tabset;
   @ViewChild(SelectboxWSearchComponent) _selectbox;
   @ViewChild(SearchboxComponent) _searchbox;
@@ -77,6 +80,7 @@ export class SearchWidgetComponent implements OnInit {
     rectangle: DrawType.BOX,
     circle: DrawType.CIRCLE,
     radius: DrawType.CIRCLE_RADIUS,
+    changeRadius: DrawType.CIRCLE_CHANGE_RADIUS,
     freehand: DrawType.POLYGON_FREEHAND,
   }
   allSpatialQueryResults: any = [];
@@ -84,8 +88,17 @@ export class SearchWidgetComponent implements OnInit {
   radius: number = 5000;
   centerGeom: any;
 
-  constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, private userPermService: UserPermissionService,
-    private searchService: SearchService, private toast: ToastrService, private mapService: MapService, private authService: AuthService) {
+  constructor(
+    public translate: TranslateService,
+    private pubSubService: PubSubService,
+    private layerListService: LayerListService,
+    private userPermService: UserPermissionService,
+    private searchService: SearchService,
+    private toast: ToastrService,
+    private mapService: MapService,
+    private mapOLService: MapServiceOL,
+    private authService: AuthService
+    ) {
   }
 
   ngOnInit(): void {
@@ -190,8 +203,8 @@ export class SearchWidgetComponent implements OnInit {
     if (typeOfSearch === SearchWidgetConfig.typeOfSearch.attributes) this.isSearchAttributes = true;
     else this.isSearchAttributes = false;
 
-    this.clearAttributesSearch();
-    // this.clearSpatialSearch();
+    // this.clearAttributesSearch();
+    this.clearSpatialSearch();
     this.page = 1;
     this.selectedLayer = $event.data as LayerListModel;
     this.getLayerFields(this.selectedLayer.code, this.selectedLayer.subCode);
@@ -206,7 +219,7 @@ export class SearchWidgetComponent implements OnInit {
   }
 
   downloadExcel() {
-    this.mapService.downloadFeatureFromLayer(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKeyForDownload).subscribe(rs => {
+    this.mapOLService.exportAttributeSearchDataToExcel(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKeyForDownload).subscribe(rs => {
       Basic.exportExcel(rs, this.selectedLayer.code);
     }, error => {
       this.toast.error(error.message);
@@ -274,10 +287,11 @@ export class SearchWidgetComponent implements OnInit {
 
   //#region Search Spatial
   onSelectSpatialType(type: string) {
+    this.selectedSearchSpatialType = type;
     const data = {
       layer: this.selectedLayer,
       shapeType: type,
-      radius: 5000,
+      radius: this.radius,
     };
     this.onDrawSearch.emit(data);
     // this.selectedSearchSpatialType =  type;
@@ -333,94 +347,113 @@ export class SearchWidgetComponent implements OnInit {
   }
 
   onChangeRadius($event) {
-    if (this.centerGeom && this.radius > 0) {
-      this.mapService.drawCircleByCenterAndRadius(this.centerGeom, this.radius, (circleGeom) => {
-        let returnData = {
-          type: this.searchSpatialType.radius,
-          geometry: circleGeom,
-          layerData: this.selectedLayer
-        }
-        this.onSpatialSearch.emit(returnData)
-      })
-    }
+    const data = {
+      layer: this.selectedLayer,
+      shapeType: this.shapeTypes.changeRadius,
+      radius: this.radius,
+    };
+    this.onDrawSearch.emit(data);
+    // if (this.centerGeom && this.radius > 0) {
+    //   this.mapService.drawCircleByCenterAndRadius(this.centerGeom, this.radius, (circleGeom) => {
+    //     let returnData = {
+    //       type: this.searchSpatialType.radius,
+    //       geometry: circleGeom,
+    //       layerData: this.selectedLayer
+    //     }
+    //     this.onSpatialSearch.emit(returnData)
+    //   })
+    // }
   }
 
   clearSpatialSearch() {
     this.centerGeom = null;
     this.selectedSearchSpatialType = "";
     this.allSpatialQueryResults = [];
-    this.mapService.clearSpatialQueryResults();
-    this.mapService.resetDraw();
-    this.mapService.clearSearchByRadiusGraphic();
+    this.onClearDrawSearch.emit();
+    // this.mapService.clearSpatialQueryResults();
+    // this.mapService.resetDraw();
+    // this.mapService.clearSearchByRadiusGraphic();
   }
 
   refreshSpatialSearch() {
     this.centerGeom = null;
     this.onSelectSpatialType(this.selectedSearchSpatialType)
     this.allSpatialQueryResults = [];
-    this.mapService.clearSpatialQueryResults();
-    this.mapService.clearDraw();
-    this.mapService.clearSearchByRadiusGraphic();
+    this.onRefreshDrawSearch.emit();
+    // this.mapService.clearSpatialQueryResults();
+    // this.mapService.clearDraw();
+    // this.mapService.clearSearchByRadiusGraphic();
   }
 
   changeSpatialSearchType() {
     this.centerGeom = null;
     this.allSpatialQueryResults = [];
-    this.mapService.clearSearchByRadiusGraphic();
-    this.mapService.clearSpatialQueryResults();
-    this.mapService.clearDraw();
+    // this.mapService.clearSearchByRadiusGraphic();
+    // this.mapService.clearSpatialQueryResults();
+    // this.mapService.clearDraw();
+  }
+
+  showDataDrawSearch(data) {
+    this.showingResults = [];
+    this.allSpatialQueryResults = data;
+    for (const item of data) {
+      const obj = this.resultDataProcessing(item);
+      this.showingResults.push(obj);
+    }
+    this.isSearching = false;
   }
 
   onSpatialQueryResults($event) {
-    this.isSearching = true;
-    this.allResultIds = [];
-    this.showingResults = [];
-    this.allSpatialQueryResults = $event;
+    // this.isSearching = true;
+    // this.allResultIds = [];
+    // this.showingResults = [];
+    // this.allSpatialQueryResults = $event;
 
-    for (let item of this.allSpatialQueryResults) {
-      let id = item.Id.replace("{", "").replace("}", "").toLowerCase();
-      this.allResultIds.push(id);
-    }
+    // for (let item of this.allSpatialQueryResults) {
+    //   let id = item.Id.replace("{", "").replace("}", "").toLowerCase();
+    //   this.allResultIds.push(id);
+    // }
 
-    let searchLayer = {
-      code: this.selectedLayer.code,
-      subCode: this.selectedLayer.subCode,
-      name: this.selectedLayer.name
-    } as LayerEditorModel;
+    // let searchLayer = {
+    //   code: this.selectedLayer.code,
+    //   subCode: this.selectedLayer.subCode,
+    //   name: this.selectedLayer.name
+    // } as LayerEditorModel;
 
-    if (this.allResultIds.length > 0) {
-      this.mapService.getSearchSpatialData(this.allResultIds, searchLayer).subscribe(rs => {
-        this.isSearching = false;
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          if (result.data.data) {
-            for (let item of result.data.data) {
-              let obj = this.resultDataProcessing(item);
-              this.showingResults.push(obj);
-            }
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.isSearching = false;
-        this.toast.error(error.message);
-      })
-    } else {
-      this.isSearching = false;
-      this.showingResults = [];
-    }
+    // if (this.allResultIds.length > 0) {
+    //   this.mapService.getSearchSpatialData(this.allResultIds, searchLayer).subscribe(rs => {
+    //     this.isSearching = false;
+    //     let result = rs as ApiReturnModel;
+    //     if (result.code == 0) {
+    //       if (result.data.data) {
+    //         for (let item of result.data.data) {
+    //           let obj = this.resultDataProcessing(item);
+    //           this.showingResults.push(obj);
+    //         }
+    //       }
+    //     } else {
+    //       if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    //     }
+    //   }, error => {
+    //     this.isSearching = false;
+    //     this.toast.error(error.message);
+    //   })
+    // } else {
+    //   this.isSearching = false;
+    //   this.showingResults = [];
+    // }
   }
 
-  exportSearchSpatialResults() {
-    let searchLayer = {
+  exportDrawSearchDataToExcel() {
+    const searchLayer = {
       code: this.selectedLayer.code,
       subCode: this.selectedLayer.subCode,
       name: this.selectedLayer.name
     } as LayerEditorModel;
 
-    if (this.allResultIds.length) {
-      this.mapService.exportSearchSpatialDataToExcel(this.allResultIds, searchLayer).subscribe(rs => {
+    if (this.listLayers?.length > 0) {
+      const listDataId = this.listLayers.map(element => element.id);
+      this.mapOLService.exportDrawSearchDataToExcel(listDataId, searchLayer).subscribe(rs => {
         Basic.exportExcel(rs, searchLayer.code);
       }, error => {
         this.toast.error(error.message);

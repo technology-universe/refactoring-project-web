@@ -10,5 +10,6 @@ export enum DrawType {
   CIRCLE = 'Circle',
   BOX = 'Box', // (Circle + createBox)
   CIRCLE_RADIUS = 'CircleRadius', // (Circle + radius)
+  CIRCLE_CHANGE_RADIUS = 'CircleChangeRadius', // (Circle + change input radius)
   POLYGON_FREEHAND = 'PolygonFreehand', // (Polygon + freehand: true)
 }
