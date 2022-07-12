@@ -19,6 +19,7 @@ import { ModalLicenseComponent } from '../../../../modal/modal-license/modal-lic
 import { LinkTableMngForDocComponent } from './link-table-mng/link-table-mng.component';
 import { MapAppraisalComponent } from './map/map.component';
 import { MainService } from "@core/services/main/main.service";
+import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 
 @Component({
   selector: 'result-appraisal',
@@ -70,6 +71,7 @@ export class ResultAppraisalComponent implements OnInit {
   admstrProced:admstrProced;
   validLongitude: boolean = false;
   validLatitude: boolean = false;
+  isEditingNone: boolean = false;
 
   layerCode: string;
   layerSubCode: string;
@@ -94,12 +96,11 @@ export class ResultAppraisalComponent implements OnInit {
     private mainService: MainService
   ) {
     this.activatedRoute.params.subscribe(params => {
-
       this.documentId = params.id;
       // this.activeTab = params.id2;
-
-    })
-  }
+    });
+    this.isEditingNone = (localStorage.getItem("major-handling-tab") === "EDITING_NONE");
+  } 
 
   ngOnInit(): void {
     this.getDocumentID(this.documentId);

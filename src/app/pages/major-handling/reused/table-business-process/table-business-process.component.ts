@@ -6,6 +6,7 @@ import { CacheAll } from '@app/core/lib/cache';
 import { Base64 } from '@app/core/lib/encode';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
+import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 import { ApiReturnModel, ChangeURLModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
@@ -206,18 +207,32 @@ export class TableBusinessProcessComponent implements OnInit {
     this.routerService.navigate([`major-handling/${this.pageDetail}`, id, 'general-information'], { queryParams: {} });
   }
   unassigned() {
+    localStorage.removeItem("major-handling-tab");
     this.page = 1;
     this.currentTab = 'unassigned';
     this.stepCode = `&currBaseStepCode=${this.baseStepCode}&assigneeId=${this.userId}`;
     this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
-
   }
   assigned() {
+    if (this.baseStepCode == 'DOC_ASSIGN') {
+      localStorage.setItem("major-handling-tab", "");
+    }
+    if (this.baseStepCode == 'DOC_HANDLE') {
+      localStorage.setItem("major-handling-tab", "EDITING_NONE");
+    }
+    if (this.baseStepCode == 'DOC_CHECK') {
+      localStorage.setItem("major-handling-tab", "");
+    }
+    if (this.baseStepCode == 'DOC_APPROVE') {
+      localStorage.setItem("major-handling-tab", "EDITING_NONE");
+    }
+    if (this.baseStepCode == 'DOC_RETURN') {
+      localStorage.setItem("major-handling-tab", "");
+    }
     this.page = 1;
     this.currentTab = 'assigned';
     this.stepCode = `&prevBaseStepCode=${this.baseStepCode}&assignerId=${this.userId}`;
     this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
-
   }
   saveAssign(data) {
     this.documentService.AssignDoc(data).subscribe(rs => {
