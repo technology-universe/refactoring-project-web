@@ -18,6 +18,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ModalLicenseComponent } from '../../../../modal/modal-license/modal-license.component';
 import { LinkTableMngForDocComponent } from './link-table-mng/link-table-mng.component';
 import { MapAppraisalComponent } from './map/map.component';
+import { MainService } from "@core/services/main/main.service";
 
 @Component({
   selector: 'result-appraisal',
@@ -90,7 +91,7 @@ export class ResultAppraisalComponent implements OnInit {
     private documentService: DocumentService,
     readonly mapService: MapService,
     public activatedRoute: ActivatedRoute,
-
+    private mainService: MainService
   ) {
     this.activatedRoute.params.subscribe(params => {
 
@@ -117,6 +118,7 @@ export class ResultAppraisalComponent implements OnInit {
       this.actType = res.actType.code;
       this.getListObjClasses(this.layerCode, this.layerSubCode);
       this.actTypeName = res.actType.name;
+      this.getBaseEntByCode(this.businessCode);
     }else{
       this._isPass = false;
       this.admstrProced ={
@@ -129,6 +131,22 @@ export class ResultAppraisalComponent implements OnInit {
     }
 
   }
+
+  getBaseEntByCode(code: string){
+    this.mainService.getBaseEntByCode(code).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        if (result.data.length == 0) {
+          this.toast.warning("Doanh nghiệp không tồn tại. Vui lòng bổ sung thông tin doanh nghiệp");
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
   getLayerFields(layerCode, layerSubCode) {
       this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
