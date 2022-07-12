@@ -1,9 +1,9 @@
-const hostname: string = 'https://10.70.123.107';
+const hostname: string = 'http://113.161.160.168:7444';
 const arcgisServerHost: string = "https://vnptbinhduong.vn:6444";
 export const environment = {
   production: false,
   SYSTEM_API_URL: hostname + '/doit-api-system/v1/',
-  MAIN_API_URL: hostname + '/doit-api-main/v1/',
+  MAIN_API_URL: 'https://10.70.123.107' + '/doit-api-main/v1/',
   SURVEY_API_URL: hostname + '/doit-api-fieldsurveytool/v1/',
   NOTIFICATION_API_URL: hostname + '/doit-api-notification/v1/',
   API_LGSP: 'https://api.binhduong.gov.vn:8687/',
