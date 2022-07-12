@@ -1,32 +1,39 @@
-<h4 class="text-center font-weight-bold col-12 mb-2 p-0">{{title}}</h4>
+<h4 class="text-center font-weight-bold col-12 mb-2 p-0">{{ title }}</h4>
 
-<ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
-    <ngb-tab id="dataTable">
+<ngb-tabset #tabset="ngbTabset" (tabChange)="handleTabChange($event)">
+    <ngb-tab [id]="COUNT_DATA_ID">
         <ng-template ngbTabTitle>
-            {{"statistic-record" | translate}}
-            <i class="mdi mdi-table ml-2 colorrecord"></i>
-        </ng-template>
-        <ng-template ngbTabContent>
-            <app-tabs-record-license [dataRecord]="dataRecord"></app-tabs-record-license>
-        </ng-template>
-    </ngb-tab>
-    <ngb-tab id="countData">
-        <ng-template ngbTabTitle>
-            {{"statistic-count-record" | translate}}
+            {{ "statistic-count-record" | translate }}
             <i class="mdi mdi-elevation-rise text-danger ml-2 colorCount"></i>
         </ng-template>
-        <ng-template ngbTabContent >
-            <app-tabs-count-license [dataTable]="dataCount"></app-tabs-count-license>
-
+        <ng-template ngbTabContent>
+            <app-tabs-count-license
+                [dataTable]="dataCount"
+                (onViewDetailStatistic)="handleViewDetailStatistic($event)"
+            ></app-tabs-count-license>
         </ng-template>
     </ngb-tab>
-    <ngb-tab id="chart">
+    <ngb-tab [id]="CHART_ID">
         <ng-template ngbTabTitle>
-            {{"statistic-chart" | translate}}
+            {{ "statistic-chart" | translate }}
             <i class="mdi mdi-chart-pie text-success ml-2"></i>
         </ng-template>
         <ng-template ngbTabContent>
-            <app-tabs-chart-license [dataChart] = "dataChart"></app-tabs-chart-license>
+            <app-tabs-chart-license
+                [dataChart]="dataChart"
+            ></app-tabs-chart-license>
+        </ng-template>
+    </ngb-tab>
+    <ngb-tab [id]="DATA_TABLE_ID">
+        <ng-template ngbTabTitle>
+            {{ "statistic-record" | translate }}
+            <i class="mdi mdi-table ml-2 colorrecord"></i>
+        </ng-template>
+        <ng-template ngbTabContent>
+            <app-tabs-record-license
+                [dataRecord]="dataRecord"
+                [itemSelected]="recordItemSelected"
+            ></app-tabs-record-license>
         </ng-template>
     </ngb-tab>
 </ngb-tabset>

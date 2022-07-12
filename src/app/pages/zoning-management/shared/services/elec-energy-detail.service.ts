@@ -53,7 +53,7 @@ export class ElecEnergyDetailService {
         this.token = CacheAll.getCookie("token");
     }
 
-    getList(sortBy: string, sortOrder: string, searchKey: string, planningCode: string, planningType: string) {
+    getList(sortBy: string, sortOrder: string, searchKey: string, planningCode: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
@@ -63,27 +63,26 @@ export class ElecEnergyDetailService {
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
 			.replace("{planningCode}", planningCode)
-            .replace("{planningType}", planningType) 
         return this.http.get(url, { headers: headers });
     }
 
-    create(data: any) {
+    create(data: any, typeCode: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl + Constant.ITP_ELECTRICITY_ENERGY_DET_CREATE;
+        const url = this.apiUrl.concat(Constant.ITP_ELECTRICITY_ENERGY_DET_CREATE).replace('{subClass}', typeCode)
         return this.http.post(url, data, { headers: headers });
     }
 
-    update(data: any) {
+    update(data: any, typeCode: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_ELECTRICITY_ENERGY_DET_UPDATE).replace('{id}', data.id);
+        const url = this.apiUrl.concat(Constant.ITP_ELECTRICITY_ENERGY_DET_UPDATE).replace('{id}', data.id).replace('{subClass}', typeCode)
         return this.http.put(url, data, { headers: headers });
     }
 

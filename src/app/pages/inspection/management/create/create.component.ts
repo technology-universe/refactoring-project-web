@@ -12,6 +12,9 @@ import { FormComponent } from './form/form.component';
 import { ActivatedRoute, Router } from "@angular/router";
 import { TranslateService } from '@ngx-translate/core';
 import { BasicService } from '@core/services/basic/basic.service';
+import { SelectboxWSearchBusinessComponent } from '../../reused/selectbox-w-search/selectbox-w-search.component';
+import { InspectionPlanModel } from '../../shared/models/plan.model';
+import { PlanService } from '../../shared/services/plan.service';
 
 @Component({
   selector: 'app-create',
@@ -20,9 +23,11 @@ import { BasicService } from '@core/services/basic/basic.service';
 })
 export class CreateComponent implements OnInit {
   @ViewChild("selectboxDataLayerId") _selectboxDataLayer: SelectboxWSearchComponent;
-  @ViewChild("selectboxEnterpriseId") _selectboxEnterprise: SelectboxWSearchComponent;
+  @ViewChild("selectboxEnterpriseId") _selectboxEnterprise: SelectboxWSearchBusinessComponent;
+  @ViewChild("selectboxYearListId") _selectboxYearList: SelectboxWSearchComponent;
+  @ViewChild("selectboxPlanId") _selectboxPlanList: SelectboxWSearchComponent;
+  @ViewChild("selectboxScopeId") _selectboxScopeList: SelectboxWSearchComponent; 
   @ViewChild(FormComponent) _formComponent: FormComponent;
-  // @ViewChild(MapsComponent) _mapComponent: MapsComponent;
 
   isHiddenMap: boolean = true;
   isSelectedEnterprise: boolean = false;
@@ -39,8 +44,19 @@ export class CreateComponent implements OnInit {
   public codeEnt: string = "";
   public iscreateByCode: boolean = false;
   public isCreatePage: boolean = true;
+
+  selectedYear: any = {};
+  yearValue: string = "";
+  yearsList: any[] = [];
+  listPlans: InspectionPlanModel[] = [];
+  selectedPlanId: string = "";
+  selectedPlan: InspectionPlanModel = new InspectionPlanModel;
+  scopeList: any[] = [];
+  selectedScope: any = {};
+
   constructor(public authService: AuthService, readonly mapService: MapService, public layerListService: LayerListService, private toast: ToastrService, private basicService: BasicService,
-    private extMgntService: ExtendedManagementService, private router: Router, private activatedRoute: ActivatedRoute, public translate: TranslateService) {
+    private extMgntService: ExtendedManagementService, private router: Router, private activatedRoute: ActivatedRoute, public translate: TranslateService,
+    private planService: PlanService) {
     this.activatedRoute.paramMap.subscribe(data => {
       this.codeEnt = data.get("code");
       this.idExtendLayer = data.get("id");
@@ -65,6 +81,22 @@ export class CreateComponent implements OnInit {
     else {
       this.getListDataLayers();
     }
+    this.loadYears();
+    this.loadListPlans();
+    this.loadScopeList();
+  }
+
+  ngAfterViewInit(): void {
+    let selectedYear = this.yearsList.filter((item) => item.id === this.yearValue)[0];
+    if (selectedYear) {
+      this._selectboxYearList.selectedRow(selectedYear);
+    } else {
+      // this._selectboxYearList.selectedRow(this.objClassList[0]);
+    }
+  }
+
+  isEmptyObject(obj) {
+    return Object.keys(obj).length === 0;
   }
 
   //#region main func
@@ -104,7 +136,7 @@ export class CreateComponent implements OnInit {
           dataLayer: this.selectionDataLayer,
           extendedLayer: this.selectionExtendedLayer,
           enterprise: this.enterpriseInfo,
-          extendData: Object.keys(this.extendInfoData).length != 0? this.extendInfoData : null
+          extendData: Object.keys(this.extendInfoData).length != 0 ? this.extendInfoData : null
         } as FormSubscribedModel;
         this.backToForm(data)
       } else {
@@ -128,12 +160,77 @@ export class CreateComponent implements OnInit {
     })
   }
 
+  loadYears() {
+    this.yearsList = this.basicService.getYearsList(true);
+  }
+
+  onChangeYear($event) {
+    this.selectedYear = $event.data;
+    this.yearValue = this.selectedYear.id;
+    this.loadListPlans();
+  }
+
+  onSelectPlan($event) {
+    this.selectedPlanId = $event.id;
+    if (this.selectedPlanId) {
+      this.selectedPlan = $event.data;
+      //this.setValue(this.selectedPlan);
+    } else {
+      this.selectedPlan = new InspectionPlanModel;
+    }
+    this.listEnterprises = this.selectedPlan.targets;
+    console.log("listEnterprises", this.listEnterprises);
+    this._selectboxScopeList.refresh();
+  }
+
+  loadListPlans() {
+    // this._selectboxPlanList.refresh();
+    // this._selectboxEnterprise.refresh();
+    let fieldsCode = '';
+    let year = '';
+    if (this.selectionDataLayer.code) {
+      fieldsCode = this.selectionDataLayer.code
+    }
+    if (this.selectedYear.id) {
+      year = this.selectedYear.id;
+    }
+    this.planService.getListInspectionPlans(fieldsCode, year).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listPlans = result.data;
+        for (let plan of this.listPlans) {
+          let type = (plan.type && plan.type.name) ? plan.type.name : this.translate.instant("inspection-team-type_name");
+          let fields = (plan.fields && plan.fields.name) ? plan.fields.name : this.translate.instant("inspection-team-fields_name");
+          let period = plan.period ? plan.period : "";
+          plan.name = this.translate.instant("inspection-team-name").replace("{Type}", type).replace("{Fields}", fields).replace("{Period}", period);
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  loadScopeList() {
+    this.planService.getScope().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.scopeList = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
   setExtendedName() {
     let name = "";
     if (this.selectionExtendedLayer.name) name = this.selectionExtendedLayer.name.replace("Doanh nghiệp ", "");
     return name;
   }
-  
+
   backToForm(data: FormSubscribedModel) {
     this.isHiddenMap = true;
     this._formComponent.subscribedFromSelectionEnterprise(data);
@@ -142,15 +239,20 @@ export class CreateComponent implements OnInit {
   toggleShowHide() {
     this.isHiddenMap = !this.isHiddenMap;
   }
+
   refreshEnterpriseDisplay() {
     this._selectboxEnterprise.refresh();
     this.isSelectedEnterprise = false;
     this.isHiddenMap = true;
-    this.getListEnterprises(this.selectionDataLayer.code, this.selectionDataLayer.subCode);
+    //this.getListEnterprises(this.selectionDataLayer.code, this.selectionDataLayer.subCode);
   }
+
   onSelectDataLayer($event) {
     this.selectionDataLayer = $event.data;
-    this.refreshEnterpriseDisplay();
+    // this.refreshEnterpriseDisplay();
+    this._selectboxPlanList.refresh();
+    this.loadListPlans();
+    this.listEnterprises = [];
   }
 
   onSelectEnterprise(enterprise: any) {
@@ -161,13 +263,29 @@ export class CreateComponent implements OnInit {
       dataLayer: this.selectionDataLayer,
       extendedLayer: this.selectionExtendedLayer,
       enterprise: this.selectionEnterprise,
-      extendData: null
+      extendData: null,
+      selectedScope: this.selectedScope
     } as FormSubscribedModel;
     this.backToForm(data)
+  }
+
+  onSelectScope($event) {
+    this.isSelectedEnterprise = false;
+    this.listEnterprises = [];
+    this._selectboxEnterprise.refresh();
+    if ($event.data.code === 'INPLAN') {
+      // enterprises load by inspection plan
+      this.listEnterprises = this.selectedPlan.targets;
+    } else if ($event.data.code === "OUTPLAN") {
+      // enterprises load by layer
+      this.getListEnterprises(this.selectionDataLayer.code, this.selectionDataLayer.subCode);
+    }
+    this.selectedScope = $event.data;
   }
 
   back() {
     this.basicService.backToPreviousPage("inspection/management");
   }
   //#endregion
+
 }

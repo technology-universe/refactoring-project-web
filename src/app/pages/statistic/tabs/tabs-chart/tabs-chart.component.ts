@@ -80,7 +80,7 @@ export class TabsChartComponent implements OnInit {
   @ViewChild('mychart') mychart: ElementRef;
 
   chartWorkbook: Workbook;
-  scrollbarBody: PerfectScrollbarConfigInterface = {};
+  scrollbarBody: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   @Input()
@@ -142,6 +142,11 @@ export class TabsChartComponent implements OnInit {
         this.getBarChartLabel();
         this.loadChartData1();
       }
+      if (this.cri == null && this.location == null && this.time == null) {
+        this.modelCode = 1;
+        this.getBarChartLabelAll();
+        this.loadChartDataAll();
+      }
     }
     if (data == null) {
       this.titleStatictis = [];
@@ -178,6 +183,11 @@ export class TabsChartComponent implements OnInit {
       }
     }
   }
+
+  getBarChartLabelAll() {
+    this.barChartLabels.push('Tất cả');
+  }
+
   checkDisOrWard(data) {
 
     if (data.length > 1) {
@@ -351,6 +361,7 @@ export class TabsChartComponent implements OnInit {
     }
     this.setModel1(this.dataChartGenerateAll)
   }
+  
   loadChartData1() {
     if (this.typeLocation == '') {
       if (this.time != null) {
@@ -397,6 +408,13 @@ export class TabsChartComponent implements OnInit {
       }
       this.loadChart();
     }
+  }
+  
+  loadChartDataAll() {
+    this.barChartData = [];
+    var value = this.checkValue('_');
+    this.barChartData.push(value);
+    this.loadChart();
   }
 
   setModel1(dataModel) {

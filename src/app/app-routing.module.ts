@@ -12,7 +12,6 @@ const routes: Routes = [
   { path: SystemRoutingEnum.ERROR, loadChildren: () => import('./pages/error-pages/error-pages.module').then(m => m.ErrorPagesModule) },
   { path: SystemRoutingEnum.DATA_MANAGEMENT, redirectTo: `${SystemRoutingEnum.DATA_MANAGEMENT}/maps`, pathMatch: 'full' },
   { path: `${SystemRoutingEnum.DATA_MANAGEMENT}/maps`, canLoad:[AuthGuard], loadChildren: () => import('./pages/maps/data-management/data-management.module').then(m => m.DataManagementModule) },
-  { path: `${SystemRoutingEnum.DATA_MANAGEMENT}/maps-ol`, canLoad:[AuthGuard], loadChildren: () => import('./pages/maps/data-management-ol/data-management.module').then(m => m.DataManagementModule) },
   { path: `${SystemRoutingEnum.DATA_MANAGEMENT}/extended`, canLoad:[AuthGuard], loadChildren: () => import('./pages/maps/extended/extended.module').then(m => m.ExtendedModule) },
   { path: SystemRoutingEnum.ZONING_MANAGEMENT, canLoad:[AuthGuard], loadChildren: () => import('./pages/zoning-management/zoning-management.module').then(m => m.ZoningManagementModule) },
   { path: SystemRoutingEnum.SYSTEM_MANAGEMENT, canLoad:[AdminGuard], loadChildren: () => import('./pages/system-management/system-management.module').then(m => m.SystemManagementModule) },
@@ -25,6 +24,7 @@ const routes: Routes = [
   { path: SystemRoutingEnum.BUSINESS_REPORT, canLoad:[EntGuard], loadChildren: () => import('./pages/subtable/subtable.module').then(m => m.SubtableModule) },
   { path: SystemRoutingEnum.INSPECTION, canLoad:[AuthGuard], loadChildren: () => import('./pages/inspection/inspection.module').then(m => m.InspectionModule) },
   { path: SystemRoutingEnum.FIELD_SURVEY, canLoad:[AuthGuard], loadChildren: () => import('./pages/field-survey/field-survey.module').then(m => m.FieldSurveyModule) },
+  { path: SystemRoutingEnum.REPORT_FORM, loadChildren: () => import('./pages/report-form/report-form.module').then(m => m.ReportFormModule) },
   { path: '**', redirectTo: SystemRoutingEnum.ERROR},
 ];
 

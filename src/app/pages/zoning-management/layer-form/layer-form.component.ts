@@ -95,6 +95,7 @@ export class LayerFormComponent implements OnInit {
     _permissionDeleteType: PermissionType = PermissionType.delete;
     _permissionCreateType: PermissionType = PermissionType.create;
     _permissionViewType: PermissionType = PermissionType.view;
+    layerSubCode: string;
     //#endregion
 
     constructor(public toast: ToastrService,
@@ -162,7 +163,7 @@ export class LayerFormComponent implements OnInit {
     searchData(sortBy: string, sortOrder: string, searchKey: string, layerCode: string) {
         try {
             this.listPlanning = [];
-            this.services.getList(sortBy, sortOrder, searchKey, layerCode).subscribe(rs => {
+            this.services.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listPlanning = result.data;
@@ -213,10 +214,11 @@ export class LayerFormComponent implements OnInit {
     //#endregion
 
     //#region event emitter
-    async open(layerCode: string) {
+    async open(layerCode: string, layerSubCode: string) {
         this.objClass = layerCode;
         await this.getCurrentObjClass();
         this.layerDetailCode = layerCode;
+        this.layerSubCode = layerSubCode
         this.layerCode = layerCode.replace("Detail", "");
         this.isHidden = false;
         this.setTitle(this.layerCode);
@@ -266,6 +268,7 @@ export class LayerFormComponent implements OnInit {
                 subTitleDelete: this.translate.instant(this.subTitleDelete),
                 objType: this.objType,
                 layerCode: this.layerDetailCode,
+                layerSubCode: this.layerSubCode,
                 titleUpdate: this.titleUpdate,
                 titleCreate: this.titleCreate,
                 planningId: planning ? planning.id : null,
@@ -329,6 +332,7 @@ export class LayerFormComponent implements OnInit {
                 subTitleDelete: this.subTitleDelete,
                 objType: this.objType,
                 layerCode: this.layerDetailCode,
+                layerSubCode: this.layerSubCode,
                 titleDetail: this.titleDetail,
                 planningId: planning.id,
                 planningCode: planning.code,
@@ -356,7 +360,7 @@ export class LayerFormComponent implements OnInit {
             }
             this.openCreateComponent('edit', $event.action, planning);
         } else if ($event.action === 'LayerFormDetail') {
-            this._detailList.open($event.planningType, $event.planningCode, this.layerDetailCode, this.currentObjClass);
+            this._detailList.open($event.planningType, $event.planningCode, this.layerDetailCode, this.currentObjClass, this.layerSubCode);
         }
     }
     //#endregion detail component
@@ -410,7 +414,7 @@ export class LayerFormComponent implements OnInit {
                 this.titleUpdate = this.translate.instant('zoning-management-ind-cluster-update');
                 this.titleCreate = this.translate.instant('zoning-management-ind-cluster-create');
                 this.services = this.industrialClustersService;
-                this.titleDetele = "zoning-managementind-cluster-ind-cluster-confirmdelete_title";
+                this.titleDetele = "zoning-management-ind-cluster-confirmdelete_title";
                 this.subTitleDelete = "zoning-management-ind-cluster-confirmdelete_subtitle";
                 this.notifyDeteleSuccess = this.translate.instant('zoning-management-ind-cluster-delete-success');
                 this.objType = 'IndustrialClustersType';

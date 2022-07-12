@@ -65,6 +65,22 @@
                             </div>
 
                             <div class="row mb-1">
+                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-admstr-proced-sector' | translate}}:</p>
+                                <div class="col-lg-9 col-md-8">
+                                    <span *ngIf="listJoin != ''">{{listJoin}}</span>
+                                    <span *ngIf="listJoin == ''"><i>{{'global_no-infor' | translate}}</i></span>
+                                </div>
+                            </div>
+
+                            <div class="row mb-1">
+                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-admstr-proced' | translate}}:</p>
+                                <div class="col-lg-9 col-md-8">
+                                    <span *ngIf="legalDocDetail.admstrProceds.length > 0">{{listAdmstrProceds}}</span>
+                                    <span *ngIf="legalDocDetail.admstrProceds.length == 0"><i>{{'global_no-infor' | translate}}</i></span>
+                                </div>
+                            </div>
+
+                            <div class="row mb-1">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-form-type' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="legalDocDetail.docFormType">{{legalDocDetail.docFormType.name}}</span>
@@ -96,8 +112,8 @@
                             <div class="row mb-1">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-replace-doc' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
-                                    <span *ngIf="legalDocDetail.replaceDoc">{{legalDocDetail.replaceDoc}}</span>
-                                    <span *ngIf="!legalDocDetail.replaceDoc"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="legalDocDetail.replacedDocs.length > 0">{{listReplacedDocs}}</span>
+                                    <span *ngIf="legalDocDetail.replacedDocs.length == 0"><i>{{'global_no-infor' | translate}}</i></span>
                                 </div>
                             </div>
 

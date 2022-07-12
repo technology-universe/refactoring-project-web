@@ -1,0 +1,124 @@
+<div class="card stretch-card popup-data full-height">
+    <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+        <div class="row">
+            <div class="col-md-6 col-12 pl-2 pr-2">
+                <div class="group-infor">
+                    <label class="group-label">{{"global_basic_infor" | translate}}</label>
+                    <div class="group-content">
+                        <div class="row">
+                            <div class="col-3">
+                                <label class="title">{{"category-enterprise-code" | translate}}:</label>
+                            </div>
+                            <div class="col-9">
+                                <div class="content"><b>{{baseEntData.businessCode}}</b></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-3">
+                                <label class="title">{{"extended-management-supported_foreign_name" |
+                                    translate}}:</label>
+                            </div>
+                            <div class="col-9">
+                                <div class="content">{{baseEntData.name}}</div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-3">
+                                <label class="title">{{"global_address" | translate}}:</label>
+                            </div>
+                            <div class="col-9">
+                                <div class="content" *ngIf="baseEntData.address">{{baseEntData.address}}</div>
+                                <div class="content" *ngIf="!baseEntData.address"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-3">
+                                <label class="title">{{"extended-management-supported_foreign_type" |
+                                    translate}}:</label>
+                            </div>
+                            <div class="col-9">
+                                <div class="content" *ngIf="baseEntData.objClass">{{baseEntData.objClass.name}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-md-6 col-12 pl-2 pr-2">
+                <div class="group-infor" style="height: 100%;">
+                    <label class="group-label">Đính kèm file</label>
+                    <div class="group-content">
+                        <div class="row popup-row align-items-center">
+                            <div class="col-5 p-1">
+                                <label class="title">{{'business-report-sign_paper_documents_scan' | translate}}:</label>
+                            </div>
+                            <div class="col-7 p-1">
+                                <span class="content ml-4">{{fileInfoScan.length}} {{'global_view_uploaded_file' | translate}}</span>
+                                <button class="btn btn-icon text-info" (click)="openUploadFileScan()" title="{{'digitized-records_upload_file' | translate}}"><i
+                                        class="mdi mdi-upload"></i></button>
+                            </div>
+                        </div>
+                        <div class="row popup-row align-items-center">
+                            <div class="col-5 p-1">
+                                <label class="title">{{'business-report-signed_digital_documents' | translate}}:</label>
+                            </div>
+                            <div class="col-7 p-1">
+                                <span class="content ml-4">{{fileInfoPDF.length}} {{'global_view_uploaded_file' | translate}}</span>
+                                <button class="btn btn-icon text-info" (click)="openUploadFilePdf()" title="{{'digitized-records_upload_file' | translate}}"><i
+                                        class="mdi mdi-upload"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 pl-2 pr-2">
+                <div class="group-infor">
+                    <label class="group-label">{{'business-report-form_report' | translate}}</label>
+                    <div class="group-content">
+                        <form #formInput>
+                            <auto-design-form
+                              [dataSourceStore]="dataSourceStore"
+                              [data]="_returnData"
+                              [isDesign]="false"
+                            ></auto-design-form>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </perfect-scrollbar>
+    <div class="card-footer text-right" style="height: 4rem;">
+        <!-- <button class="btn btn-danger p-2" (click)="onCancel()">
+            <span class="mdi mdi-close-circle-outline"></span>
+            {{'business-report-cancel' | translate}}
+        </button>  -->
+        <button *ngIf="isEditorStatus" class="btn btn-primary p-2" (click)="isDisabledForm = !isDisabledForm; disableForm(isDisabledForm)">
+            <span class="mdi mdi-pencil"></span>
+            {{ (isDisabledForm ? 'global_edit' : 'global_cancel_editing') | translate}}
+        </button>
+        <button *ngIf="isEditorStatus" class="btn btn-success p-2" (click)="onSubmit()" [disabled]="isDisabledForm">
+            <span class="mdi mdi-content-save"></span>
+            {{'report_form-submit_form' | translate}}
+        </button>
+        <button *ngIf="isEditorStatus" class="btn btn-warning p-2" (click)="onUpdate()" [disabled]="isDisabledForm">
+            <span class="mdi mdi-content-save"></span>
+            {{'global_update' | translate}}
+        </button>
+        <button class="btn btn-secondary p-2 ml-2" (click)="back()">
+            <span class="mdi mdi-cancel"></span>
+            {{'global_cancel' | translate}}
+        </button>
+    </div>
+</div>
+
+<file-upload-modal #fileInfoScanChild [isViewer]="isViewerStatus" [fileType]="reportFileType" [type]="'pdf'" [fileData]="fileInfoScan" [multiple]="false"
+    (submit)="submitUpdateScanURL($event)" (onDelete)="deleteScanURL($event)">
+</file-upload-modal>
+
+<file-upload-modal #fileInfoPdfChild [isViewer]="isViewerStatus" [fileType]="reportFileType" [type]="'pdf'" [fileData]="fileInfoPDF" [multiple]="false"
+    (submit)="submitUpdatePdfURL($event)" (onDelete)="deletePdfURL($event)">
+</file-upload-modal>
+
+

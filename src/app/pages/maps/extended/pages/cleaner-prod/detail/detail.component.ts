@@ -64,6 +64,7 @@ export class DetailComponent implements OnInit, OnDestroy {
   public codeField: LayerFieldsModel = new LayerFieldsModel;
   public curId: string = "";
   public curEvalType: string = "";
+  private curEvalTypeDefault: string = "Không xác định";
   public selectionEvalType: boolean = false;
   public cleanerProdEntInfo: any;
   private _notShowingExtendedFields: string[] = PopupConfig.notShowingExtendedFields;
@@ -107,7 +108,7 @@ export class DetailComponent implements OnInit, OnDestroy {
           this.basicService.backToPreviousPage(`data-management/extended/${this.layerSubCode}`);
         }
         for (let item of cleanerProdList.data) {
-          listEvalType.push({ id: item.id, name: item.evaluationType.name });
+          listEvalType.push({ id: item.id, name: item.evaluationType?.name || this.curEvalTypeDefault });
           dictExtendInfoData[`${item.id}`] = item;
         }
         this.listEvalType = listEvalType;
@@ -138,7 +139,8 @@ export class DetailComponent implements OnInit, OnDestroy {
         this.selectionEvalType = true;
         this.curId = currentId;
         this._returnData = this.filterNotInputFields(cleanerProdFields.data, dictExtendInfoData[currentId]);
-        this.curEvalType = dictExtendInfoData[currentId]['evaluationType']['name'];
+        const value = dictExtendInfoData[currentId]['evaluationType'];
+        this.curEvalType = value ? value['name'] : this.curEvalTypeDefault;
       }
     }), error => {
       this.toast.error(error.message);
@@ -152,7 +154,8 @@ export class DetailComponent implements OnInit, OnDestroy {
     let selctionItem = $event.data;
     this.selectionEvalType = true;
     this.curId = selctionItem.id;
-    this.curEvalType = this.dictExtendInfoData[selctionItem.id]['evaluationType']['name'];
+    const value = this.dictExtendInfoData[selctionItem.id]['evaluationType'];
+    this.curEvalType = value ? value['name'] : this.curEvalTypeDefault;
     this.changeUrl()
     this._returnData = this.filterNotInputFields(this.allFields, this.dictExtendInfoData[selctionItem.id]);
   }
@@ -235,7 +238,7 @@ export class DetailComponent implements OnInit, OnDestroy {
           this.basicService.backToPreviousPage(`data-management/extended/${this.layerSubCode}`);
         }
         for (let item of result.data) {
-          this.listEvalType.push({ id: item.id, name: item.evaluationType.name });
+          this.listEvalType.push({ id: item.id, name: item.evaluationType?.name || this.curEvalTypeDefault });
           this.dictExtendInfoData[`${item.id}`] = item;
           this.getLayerFields(this.layerCode, this.layerSubCode, true);
         }

@@ -2,12 +2,10 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { LayerListModel, LayerEditorModel, ObjClassEvent } from '@shared/models/layerlist.model';
-import { FormSubscribedModel } from '../shared/models/extended-management.model';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { SelectboxWSearchComponent } from '@app/pages/zoning-management/widgets/selectbox-w-search/selectbox-w-search.component';
 import { FormComponent } from './form/form.component';
-import { MapPlanningResultsComponent } from './map/map.component';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
 import { StageModel } from '@app/pages/zoning-management/shared/models/stage.model';
 import { MallService } from '@app/pages/zoning-management/shared/services/mall.service';
@@ -34,13 +32,11 @@ import { MapService } from '@app/pages/zoning-management/shared/services/map.ser
 export class SelectionHeaderZoningComponent implements OnInit {
   /*Chọn giai đoạn và dự án quy hoạch ứng với giai đoạn*/
 
-  @ViewChild("selectboxDataLayerId") _selectboxDataLayer: SelectboxWSearchComponent;
-  @ViewChild("selectboxEnterpriseId") _selectboxEnterprise: SelectboxWSearchComponent;
+  @ViewChild("selectboxStage") _selectboxStage: SelectboxWSearchComponent;
+  @ViewChild("selectboxZoning") _selectboxZoning: SelectboxWSearchComponent;
   @ViewChild(FormComponent) _formComponent: FormComponent;
-  @ViewChild(MapPlanningResultsComponent) _mapComponent: MapPlanningResultsComponent;
 
-  isHiddenMap: boolean = true;
-  isSelectedEnterprise: boolean = false;
+  isSelectedZoning: boolean = false;
 
   selectionLayer: LayerListModel = new LayerListModel;
   selectionStage: StageModel = new StageModel;
@@ -94,36 +90,25 @@ export class SelectionHeaderZoningComponent implements OnInit {
 
   initStatis() {
     this.listStatistical = [{ code: 1, name: "Tổng hợp thực hiện quy hoạch" },
-    { code: 2, name: "Số lượng quy hoạch đã có trên hiện trạng" },
-    { code: 3, name: "Số lượng quy hoạch chưa đưa vào sử dụng" }
+    //{ code: 2, name: "Số lượng quy hoạch đã có trên hiện trạng" },
+    //{ code: 3, name: "Số lượng quy hoạch chưa đưa vào sử dụng" }
     ]
   }
 
-  showMap(data: FormSubscribedModel) {
-    this.isHiddenMap = false;
-    this._mapComponent.subscribedFromSelectionEnterprise(data);
-  }
-
   backToForm(data) {
-    this.isHiddenMap = true;
     this._formComponent.subscribedFromSelectionEnterprise(data);
-  }
-
-  toggleShowHide() {
-    this.isHiddenMap = !this.isHiddenMap;
   }
 
   refreshStage() {
     this.selectionStage = new StageModel;
     this.selectionPlanning = {};
-    this._selectboxDataLayer.refresh();
+    this._selectboxStage.refresh();
     this.refreshPlanning();
   }
 
   refreshPlanning() {
-    this._selectboxEnterprise.refresh();
-    this.isSelectedEnterprise = false;
-    this.isHiddenMap = true;
+    this._selectboxZoning.refresh();
+    this.isSelectedZoning = false;
     // 
   }
 
@@ -144,10 +129,11 @@ export class SelectionHeaderZoningComponent implements OnInit {
 
   onSelectPlanning(planning: any) {
     this.selectionPlanning = planning.data;
-    this.isSelectedEnterprise = true;
+    this.isSelectedZoning = true;
     let layerObjClass = new LayerEditorModel();
     layerObjClass.code = this.selectionLayer.code;
     layerObjClass.name = this.selectionLayer.name;
+    layerObjClass.subCode = this.selectionLayer.subCode
     // Số lượng quy hoạch có trên hiện trạng
     // Số lượng quy hoạch chưa đưa vào sử dụng
     if (this.statisticType == 1) {

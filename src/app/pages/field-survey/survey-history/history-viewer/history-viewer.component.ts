@@ -249,15 +249,11 @@ export class HistoryViewerComponent implements OnInit {
         let result = rs as ApiReturnModel;
         let data = result.data;
         if (data.length === 0) {
-          this.mapService.clearRouteJourney();
+          this.mapService.clearSurveyTrackingJourney();
           this.toast.error(this.translate.instant('field-survey-survey-history-tracking_error'));
           return;
         }
-        let coordinateList = [];
-        for (let item of data) {
-          coordinateList.push(item.shape.coordinates)
-        }
-        this.mapService.showRouteJourney(coordinateList);
+        this.mapService.showSurveyTrackingJourney(data);
         this.mapService.zoomToPolygon(data[0].shape, 14);
       },
       (error) => {

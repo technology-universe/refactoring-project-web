@@ -1,41 +1,72 @@
 <div *ngFor="let item of data | keyvalue: orderBySeqNumber">
-    <div *ngIf="item.value.componentUi">
+    <div *ngIf="!item?.value?.parentMeasureCmbUI?.isMeasureUnit && item.value.componentUi">
         <div [hidden]="!checkConstraintFieldByAnother(item.value.parentCode, item.value.parentCondition)">
             <div *ngIf="isCreatePage || (!isCreatePage && item.key != 'Code')" class="row popup-row align-items-center">
                 <div class="col-5 p-1">
-                    <span class="popup-content-title font-weight-bold">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>:
+                    <span class="popup-content-title font-weight-bold">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>: 
+                    <span *ngIf="item.value.componentUi ==='GeoPoint'" class="mdi mdi-map-marker-check text-info geo-point" (click)="onClick()" title="{{ 'global_locate-coord' | translate }}"></span>
                 </div>
-                <div class="col-7 p-1">
-                    <!-- <input *ngIf="item.value.componentUi == 'InputText' && item.value.type == 'string'" 
+                <div class="col-7 p-1 {{ getUnitField(item.key) ? 'div-unit-field' : '' }}">
+                    <!-- <input *ngIf="item.value.componentUi ==='InputText' && item.value.type ==='string'" 
                             [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
                             class="form-control mb-2" type="text">      
-                    <input *ngIf="item.value.componentUi == 'InputText' && (item.value.type == 'double' || item.value.type == 'int' || item.value.type == 'float')" 
+                    <input *ngIf="item.value.componentUi ==='InputText' && (item.value.type ==='double' || item.value.type ==='int' || item.value.type ==='float')" 
                             [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
                             type="number" class="form-control mb-2"> -->
-                    <textarea *ngIf="item.value.componentUi == 'TextArea'" 
+                    <textarea *ngIf="item.value.componentUi ==='TextArea'" 
                             [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
                             class="form-control mb-2" rows="4"></textarea>
-                    <input *ngIf="item.value.componentUi == 'InputText'" 
+                    <input *ngIf="item.value.componentUi ==='InputText'" 
                             [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
                             class="form-control mb-2" type="text">
-                    <input *ngIf="item.value.componentUi == 'Calendar(Date)'" 
+                    <input *ngIf="item.value.componentUi ==='Calendar(Date)'" 
                             [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
                             type="date" class="form-control mb-2 pt-0 pb-0">
-                    <input *ngIf="item.value.componentUi == 'Calendar(DateTime)'" 
+                    <input *ngIf="item.value.componentUi ==='Calendar(DateTime)'" 
                             [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
                             type="datetime-local" class="form-control mb-2 pt-0 pb-0">
-                    <input *ngIf="item.value.componentUi == 'Calendar(Time)'" 
+                    <input *ngIf="item.value.componentUi ==='Calendar(Time)'" 
                             [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()" 
                             type="time" class="form-control mb-2 pt-0 pb-0">
-                    <div *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'" class="mb-2"> 
+                    <div *ngIf="item.value.componentUi ==='Combobox(SingleChoice)'" class="mb-2"> 
                         <auto-form-single-choice [apiUrl]="item.value.apiUrl" [formData]="data" [parentCmbUI]="item.value.parentCmbUI" [currentValue]="item.value.value" (onSelect)="item.value.value = $event; onChangeSelectbox()"></auto-form-single-choice>
                     </div>
-                    <div *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'" class="mb-2"> 
+                    <div *ngIf="item.value.componentUi ==='Combobox(MultiChoice)'" class="mb-2"> 
                         <auto-form-multi-choice 
                             [searchId]="'searchForSelectMultiChoice'" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
                             (onSelect)="item.value.value = $event; onChangeInput()">
                         </auto-form-multi-choice>
                     </div>
+                    <div *ngIf="item.value.componentUi ==='GeoPoint'" class="mb-2 geo-point-grid">
+                        <span class="popup-content-title font-weight-bold">{{ 'global_longitude' | translate }}: </span>
+                        <input [value]="item?.value?.value?.coordinates?.length ? item.value.value.coordinates[0] : ''"
+                                type="text"
+                                class="form-control mb-2 pt-0 pb-0"
+                                disabled="disabled">                  
+                        <span class="popup-content-title font-weight-bold">{{ 'global_latitude' | translate }}: </span>
+                        <input [value]="item?.value?.value?.coordinates?.length ? item.value.value.coordinates[1] : ''"
+                                type="text"
+                                class="form-control mb-2 pt-0 pb-0"
+                                disabled="disabled">      
+                    </div>
+
+                    <div *ngIf="unitField" class="row unit-field">
+                      <div class="col-5 p-1">
+                          <span class="popup-content-title font-weight-bold">{{unitField.value.name}}</span><span *ngIf="unitField.value.required === 1 || unitField.value.required === 3" class="text-danger"> *</span>:
+                      </div>
+                      <div class="col-7 p-1">
+                          <div *ngIf="unitField.value.componentUi ==='Combobox(SingleChoice)'" class="mb-2"> 
+                              <auto-form-single-choice [apiUrl]="unitField.value.apiUrl" [formData]="data" [parentCmbUI]="unitField.value.parentCmbUI" [currentValue]="unitField.value.value" (onSelect)="onSelectUnitField($event, getUnitField(item.key)); onChangeSelectbox()"></auto-form-single-choice>
+                          </div>
+                          <div *ngIf="unitField.value.componentUi ==='Combobox(MultiChoice)'" class="mb-2"> 
+                              <auto-form-multi-choice 
+                                  [searchId]="'searchForSelectMultiChoice'" [apiUrl]="unitField.value.apiUrl" [currentValue]="unitField.value.value" 
+                                  (onSelect)="onSelectUnitField($event, getUnitField(item.key)); onChangeInput()">
+                              </auto-form-multi-choice>
+                          </div>
+                      </div>
+                    </div>
+
                     <div *ngIf="validate(item.value.regex, item.value.value, item.value.maxSize, item.value.minSize, item.value.maxValue, item.value.minValue)" class="error-status">
                         {{item.value.name}} {{validate(item.value.regex, item.value.value, item.value.maxSize, item.value.minSize, item.value.maxValue, item.value.minValue)}}
                     </div> 

@@ -33,11 +33,11 @@ export class UserPermissionComponent implements OnInit {
   //search
   searchKey: string = "";
 
-  ////group permission
+  //group permission
   groupPermissionId: string;
   selectedGroupPermission: GroupPermissionModel;
 
-  ////User permission
+  //User permission
   showingData: UserPermissionModel[] = [];
   usersData: UsersModel[]; 
   @ViewChild(CreateUserPermissionComponent) actionModal;

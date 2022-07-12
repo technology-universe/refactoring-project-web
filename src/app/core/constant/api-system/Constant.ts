@@ -29,6 +29,7 @@ export const Constant = {
 
     //SYSTEM MANAGEMENT USER
     SM_USER_CREATE: 'user',
+    SM_ENTERPRISE_USER_CREATE: 'user/enterprise',
     SM_USER_DELETE: 'user/{user_id}',
     SM_USER_UPDATE: 'user/{user_id}',
     SM_USER_DETAIL: 'user/{user_id}',
@@ -126,4 +127,6 @@ export const Constant = {
     SM_ACCESS_LOG_EXPORT_EXCEL_OFMINE: 'accessLog/ofMine/exportExcel',
     //DOCUMENT
     GET_STATUS_OF_DOC:'SysStatus/byObjClass/PBDocument',
+    GET_STATUS_BY_OBJCLASS:'SysStatus/byObjClass/{typeCode}',
+
 }

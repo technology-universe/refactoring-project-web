@@ -26,6 +26,14 @@ export class AuthService {
   constructor( private http: HttpClient, public routerService: Router, public toast: ToastrService, public translate: TranslateService ) { 
   }
 
+  getAppDownloadURL() {
+    let results = {
+      androidURL: environment.DOWNLOAD_APP.ANDROID_URL,
+      iosURL: environment.DOWNLOAD_APP.IOS_URL
+    };
+    return results;
+  }
+
   isLoginUser(): boolean{
     let token = CacheAll.getCookie(CacheConst.USER_TOKEN);
     if (token) return true;

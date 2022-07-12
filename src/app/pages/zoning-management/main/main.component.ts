@@ -142,7 +142,7 @@ export class MainComponent implements AfterViewInit {
         this._objectId = e.attributes.OBJECTID;
         this.clickAttributes = e.attributes;
         if (this.clickLayer) {
-          this.clickObjClass = this.selectedLayersObjClass.filter(x => x.code == this.clickLayer.code)[0];
+          this.clickObjClass = this.selectedLayersObjClass.filter(x => x.code == this.clickLayer.code && x.subCode == this.clickLayer.subCode)[0];
         }
         this.getClickData(e.attributes);
         const shape = new ShapeModel();
@@ -791,7 +791,7 @@ export class MainComponent implements AfterViewInit {
   //#region change type
   openZoningForm() {
     if (this._layerlist.getSelectedLayers().length === 1) {
-      this.openLayerForm(this.selectedFeatureLayer[0].code);
+      this.openLayerForm(this.selectedFeatureLayer[0].code, this.selectedFeatureLayer[0].subCode);
     } else if (this._layerlist.getSelectedLayers().length === 0) {
       this.toast.warning(this.translate.instant("zoning-management-chose-no-layer"));
     } else {
@@ -1028,9 +1028,9 @@ export class MainComponent implements AfterViewInit {
   //#endregion
 
   //#region layer form
-  openLayerForm(layerCode: string) {
+  openLayerForm(layerCode: string, layerSubCode: string) {
     if (!this.isShowTradeSector) {
-      this._layerForm.open(layerCode);
+      this._layerForm.open(layerCode, layerSubCode);
       this.isShowLayerForm = !this.isShowLayerForm;
       this.closeOtherWidgets("layerform");
     }

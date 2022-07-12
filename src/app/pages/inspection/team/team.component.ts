@@ -15,6 +15,9 @@ import { ObjClassModel } from '@app/shared/models/main.model';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
+import { SelectionYearModel } from '../shared/models/plan.model';
+import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
+import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 
 @Component({
   selector: 'app-team',
@@ -22,15 +25,23 @@ import { ObjectFieldModel } from '@app/shared/models/main.model';
   styleUrls: ['./team.component.scss']
 })
 export class TeamComponent implements OnInit {
+  @ViewChild("selectboxYearListId") _selectboxYearList: SelectboxWSearchComponent;
+  @ViewChild("selectboxObjClass") _selectboxObjClass: SelectboxWSearchComponent
+
   code: string = "InspectionTeam";
   planCode: string = "InspectionPlan";
   subCode: string = "";
   objFields: ObjectFieldModel[] = [];
+  selectedField: any = {};
+  objClassList: any[] = [];
 
   showingData: InspectionTeamModel[] = [];
   totalData: number = null;
   isShowLoading: boolean = false;
   scrollbarConfig: PerfectScrollbarConfigInterface =  { suppressScrollX: false };
+
+  selectedYear: string = "";
+  yearsList: SelectionYearModel[] = [];
 
   //pagination
   page: number;
@@ -55,7 +66,8 @@ export class TeamComponent implements OnInit {
 
   constructor(private routerService: Router, public activatedRoute: ActivatedRoute, private authService: AuthService, 
     private toast: ToastrService, private translate: TranslateService, private userPermService: UserPermissionService, 
-    private basicService: BasicService, private teamService: TeamService, private mainService: MainService) { 
+    private basicService: BasicService, private teamService: TeamService, private mainService: MainService,
+    private layerListService: LayerListService) { 
       this.activatedRoute.queryParams.subscribe(data => {
         this.page = data.page ? parseInt(data.page) : 1;
         this.searchKey = data.searchKey ? data.searchKey : "";
@@ -67,7 +79,68 @@ export class TeamComponent implements OnInit {
   ngOnInit(): void {
     this.loadObjFields();
     this.loadObjClassData();
+    this.loadObjClassAll();
+    this.loadYears();
+  }
+
+  ngAfterViewInit(): void {
+    this._selectboxYearList.selectedRow(this.yearsList[0]);
     this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey);
+  }
+
+  loadYears(){
+    this.yearsList = this.basicService.getYearsList(true);
+  }
+
+  loadObjClassAll() {
+    this.layerListService.getList("").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.objClassList = result.data;
+        this.objClassList.unshift({
+          code: "",
+          codeOnDb: "",
+          funcModuleCode: "",
+          hasPerm: 1,
+          hasShape: 0,
+          iconUrl: "",
+          id: "",
+          layerUrl: "",
+          name: "Tất cả lĩnh vực",
+          nameEn: "",
+          subCode: ""
+        });
+        this._selectboxObjClass.selectedRow(this.objClassList[0]);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  onChangeYear($event){
+    this.selectedYear = $event.id;
+    let extendUrl = "";
+    if (this.selectedYear !== "") {
+      extendUrl += `&foundedYear=${this.selectedYear}`;
+    }
+    if (this.selectedField?.code) { 
+      extendUrl += `&fieldsCode=${this.selectedField.code}`
+    };
+    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, extendUrl);
+  }
+
+  onSelectField($event){
+    this.selectedField = $event.data;
+    let extendUrl = "";
+    if (this.selectedYear !== "") {
+      extendUrl += `&foundedYear=${this.selectedYear}`;
+    }
+    if (this.selectedField?.code) { 
+      extendUrl += `&fieldsCode=${this.selectedField.code}`
+    };
+    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, extendUrl);
   }
 
   //#region Permission
@@ -118,9 +191,9 @@ export class TeamComponent implements OnInit {
     this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey);
   }
 
-  loadData(page: number, pageSize: number,sort: string, sortBy:string, searchKey: string){
+  loadData(page: number, pageSize: number,sort: string, sortBy:string, searchKey: string, extendUrl: string = ""){
     this.isShowLoading = true;
-    this.teamService.getListPagingInspectionTeams(page, pageSize, sort, sortBy, searchKey).subscribe(rs => {
+    this.teamService.getListPagingInspectionTeams(page, pageSize, sort, sortBy, searchKey, extendUrl).subscribe(rs => {
       this.isShowLoading = false;
       let result = rs as ApiReturnModel;
       if (result.code == 0) {

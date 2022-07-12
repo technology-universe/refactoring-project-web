@@ -88,7 +88,8 @@ export class MainComponent implements OnInit {
 
   //#region layerlist
   ll_loadData(searchKey: string){
-    this.layerListService.getListByFuncCode("FMITDE,FMITDA", "asc", "funcModuleCode", searchKey).subscribe(rs => {
+    // FMITDE,
+    this.layerListService.getListByFuncCode("FMITDA", "asc", "funcModuleCode", searchKey).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.listLayers = result.data as LayerListModel[];

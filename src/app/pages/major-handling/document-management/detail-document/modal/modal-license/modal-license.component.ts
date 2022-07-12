@@ -131,7 +131,6 @@ export class ModalLicenseComponent implements OnInit {
         this.currentCertificate = result.data
         if (this.currentCertificate.fileURL) {
           this.srcUrl = this.certService.viewCertificates(this.currentCertificate.fileURL);
-          console.log(this.srcUrl);
         }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

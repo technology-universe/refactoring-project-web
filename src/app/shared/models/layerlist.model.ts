@@ -2,7 +2,6 @@ import { ShapeModel } from "./global.model";
 
 export class LayerListModel {
     ​​​code: string;
-    codeOnDb: string;
     createdAt: string;
     funcModuleCode: string;
     hasPerm: number; ​​
@@ -21,7 +20,7 @@ export class SurveyStatusModel {
     name: string;
     code: string;
     objClass: string;
-} 
+}
 
 export class SurveyListModel {
     id: string;
@@ -52,19 +51,19 @@ export class LayerGroupModel {
     isOpen?: boolean;
     childrend: LayerListModel[];
     id: string;
-} 
+}
 
 export class ActionLayerGroupModel {
     data: LayerGroupModel;
     id: string;
     action: string;
-} 
+}
 
 export class CreateLayerGroupModel {
     name: string;
     code: string;
     objClass: string;
-} 
+}
 
 export class LayerFieldsModel {
     allowShare: number;
@@ -91,6 +90,14 @@ export class LayerFieldsModel {
     maxValue?: string;
     validateRegex?: string;
     extra: string;
+    fieldSize?: number;
+}
+
+
+
+
+export class FieldsModelColumn extends  LayerFieldsModel{
+  isColumn:number;
 }
 
 export class LayerEditorModel {
@@ -154,7 +161,7 @@ export class EnterpriseDpiModel {
     statusUpdAt: string;
 }
 
-export class EconomicSectorModel { 
+export class EconomicSectorModel {
     id:	string;
     createdAt: string;
     updatedAt: string;

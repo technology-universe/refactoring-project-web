@@ -502,7 +502,9 @@ export class PopupDataComponent implements OnInit {
   redirectToAttachFile(){
     // let businessCode = this._data.businessCode ? this._data.businessCode : this._data.code;
     let businessCode = this._data.code;
-    let url = `/digitized-records/detail?page=1&sortOrder=asc&sortBy=id&searchKey=&typeCode=file&businessCode=${businessCode}`;
+    let objClassCode = (this._layerCode) ? this._layerCode : "";
+    let objClassSubCode = (this._layerSubCode) ? this._layerSubCode : "";
+    let url = `/digitized-records/detail?page=1&sortOrder=asc&sortBy=id&searchKey=&typeCode=file&businessCode=${businessCode}&objClassCode=${objClassCode}&objClassSubCode=${objClassSubCode}`;
     window.open(url, '_blank');
   }
   //#endregion

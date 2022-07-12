@@ -1,39 +1,73 @@
 <div class="card">
-
-    <div *ngIf="titleStatictis.length >1" class="d-flex flex-wrap justify-content-center">
-        <nav class="nav navTitle" *ngFor="let item of titleStatictis let id = index;">
-            <a class="nav-link border" (click)="selectItem(item,id)" id="{{ 'backColor' + id }}"
-                [ngClass]="{'itemClicked': itemClicked == id }">{{item.name}} ({{item.value}})</a>
-        </nav>
-    </div>
+    <!-- <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+        <div *ngIf="titleStatictis.length >1" class="d-flex flex-wrap justify-content-center">
+            <nav class="nav navTitle" *ngFor="let item of titleStatictis let id = index;">
+                <a class="nav-link border" (click)="selectItem(item,id)" id="{{ 'backColor' + id }}"
+                    [ngClass]="{'itemClicked': itemClicked == id }">{{item.name}} ({{item.value}})</a>
+            </nav>
+        </div>
+    </perfect-scrollbar> -->
+    <ng-container *ngIf="titleStatictis.length > 1">
+        <div class="card-selectbox">
+            <div class="row box-selectbox">
+                <label for="" class="col-md-3 col-lg-3 label-cri">Tiêu chí :</label>
+                <div class="col-lg-7 col-md-7 pl-3">
+                    <selectbox-w-search
+                        [valueAll]="true"
+                        [data]="titleStatictis"
+                        [searchId]="'titleStatictisId'"
+                        [title]="item?.name"
+                        (onSelect)="onSelectTitleStatictis($event)">
+                    </selectbox-w-search>
+                </div>
+                <div class="col-lg-2 col-md-2 pl-3 pt-3 pdt-5">
+                    <span class="badge badge-light bg-success label-cri">
+                        {{'statistic-count-record' | translate}}
+                        <span class="badge badge-light badge-pill">{{collectionSize}}</span>
+                    </span>
+                </div>
+            </div>
+            <div class="row box-selectbox" *ngIf="checkCertExpDateForQLCN()">
+                <label for="" class="col-md-3 col-lg-3 label-cri">Thời hạn :</label>
+                <div class="col-lg-7 col-md-7 pl-3">
+                    <selectbox-w-search
+                        [data]="listCertExpDate"
+                        [searchId]="'listCertExpDateId'"
+                        [title]="typeOfCertExpDate?.name"
+                        (onSelect)="onSelectTypeOfCertExpDate($event)">
+                    </selectbox-w-search>
+                </div>
+            </div>
+        </div>
+    </ng-container>
     <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
         <div class="">
             <table class="table table-hover" id="exportTable" #exportTable>
                 <thead class="table-light">
                     <tr *ngIf="objectData.length > 0">
                         <th *ngFor="let item of objectData" class="text-center" style="min-width: 150px;" scope="col">
-                            {{item}}</th>
+                            {{item.name}}</th>
                     </tr>
                 </thead>
                 <div class="mt-2" *ngIf="dataTable.length == 0">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
                 <tbody *ngIf="dataTable.length > 0">
-                    <tr *ngFor="let row of dataTable">
-                        <td *ngFor="let col of objectData" class="text-center"
-                            style="min-width: 150px;min-height: 30px;">
-                            <p *ngIf="!row[col]" class="not-found-content mb-1">{{'global_no-infor' | translate}}</p>
-                            <p *ngIf="row[col]">{{row[col]}}</p>
-
-                        </td>
-
-                    </tr>
+                    <ng-container *ngFor="let row of dataTable">
+                        <tr [ngClass]="fillColorToCertExpDate(row)">
+                            <td *ngFor="let col of objectData" class="text-center"
+                                style="min-width: 150px;min-height: 30px;">
+                                <p *ngIf="!row[col.code]" class="not-found-content mb-1">{{'global_no-infor' | translate}}</p>
+                                <p *ngIf="row[col.code]">{{row[col.code]}}</p>
+                            </td>
+                        </tr>
+                    </ng-container>
                 </tbody>
             </table>
         </div>
     </perfect-scrollbar>
-    <div *ngIf="dataTable.length">
-        <ngb-pagination [(page)]="page" (pageChange)="changePage()" [pageSize]="pageSize"
+    <div *ngIf="collectionSize">
+        <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
             [collectionSize]="collectionSize" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
             aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
         </ngb-pagination>

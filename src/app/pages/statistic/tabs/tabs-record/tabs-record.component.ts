@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, SimpleChanges } from '@angular/core';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
@@ -9,6 +9,7 @@ import { LayerListService } from '@app/core/services/layerlist/layerlist.service
 import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { TranslateService } from '@ngx-translate/core';
 import { listCri } from '../../shared/sharemodles/models';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'stats-tabs-record',
@@ -17,6 +18,83 @@ import { listCri } from '../../shared/sharemodles/models';
 })
 
 export class TabsRecordComponent implements OnInit {
+
+  //#region Input, Output
+
+  @Input()
+  get statistic(): any { return this._statistic; }
+  set statistic(data: any) {
+    if (data != null) {
+      this._statistic = data;
+      this.isShowSelectbox = false;
+
+      if (data.criteriaCode) {
+        this.isShowSelectbox = true;
+        this.selectionCriterionCode = 'null'
+      }
+
+      this.url = this.reported.checkDataCallApiRecord(data);
+      this.objClassCode = data.objClassCode;
+      this.objClassSubCode = '';
+      this.subCode = '';
+      if (data.objClassSubCode != null) {
+        this.objClassSubCode = `/${data.objClassSubCode}`;
+        this.subCode = data.objClassSubCode;
+      }
+    }
+    this.dataTable = [];
+    this.allDataTable = [];
+    this.dataTableFilter = [];
+    this.filterData = [];
+    this.objectData = [];
+    this.newData = [];
+    this.show = false;
+    this.listCriterion = [];
+    this.page = 1;
+    this.collectionSize = 0;
+    this._extraItemSelected = undefined;
+    // if (data == null) {
+    //   this.dataTable = [];
+    //   this.allDataTable = [];
+    //   this.dataTableFilter = [];
+    //   this.filterData = [];
+    //   this.objectData = [];
+    //   this.newData = [];
+    //   this.show = false;
+    //   this.listCriterion = [];
+    //   this.page = 1;
+    //   this.collectionSize = 0;
+    // }
+  }
+
+  @Input()
+  set itemSelected(itemSelected: any) {
+    if (!itemSelected) return;
+
+    const { extra } = itemSelected;
+    if (!extra) return;
+
+    this._extraItemSelected = extra;
+  }
+
+  @Input()
+  get cri(): any { return this._crivalue }
+  set cri(criValue) {
+    this._crivalue = criValue;
+  }
+
+  //#endregion
+
+  //#region Const
+
+  //#endregion
+
+  //#region Variable
+
+  private _statistic: any = null;
+  private _crivalue: any = null;
+  private _extraItemSelected: any = null;
+
   dataTable = [];
   allDataTable = [];
   dataTableFilter = [];
@@ -25,9 +103,8 @@ export class TabsRecordComponent implements OnInit {
 
   show: boolean = false;
 
-
   page: number = 1;
-  pageSize: number = 6;
+  pageSize: number = 5;
   collectionSize = 0;
 
   objClassCode: string;
@@ -47,177 +124,78 @@ export class TabsRecordComponent implements OnInit {
   listCriterion: listCri[];
   criterionUrl: string;
   selectionCriterionCode: string = 'null';
-  nameCri:string;
-  @Input()
-  get statistic(): any { return this._statistic; }
-  set statistic(data: any) {
-    if (data != null) {
-      this.isShowSelectbox = false;
+  nameCri: string;
+  urlCri: string;
+  // countRecord: string = '';
 
-      if (data.criteriaCode) {
-        this.isShowSelectbox = true;
-        this.selectionCriterionCode = 'null'
-      }
+  //#endregion
 
-      this.url = this.reported.checkDataCallApiRecord(data);
-      this.objClassCode = data.objClassCode;
-      this.objClassSubCode = '';
-      this.subCode = '';
-      if (data.objClassSubCode != null) {
-        this.objClassSubCode = `/${data.objClassSubCode}`;
-        this.subCode = data.objClassSubCode;
-      }
-      this.getDataRecord("")
-    }
-    if (data == null) {
-      this.dataTable = [];
-      this.allDataTable = [];
-      this.dataTableFilter = [];
-      this.filterData = [];
-      this.objectData = [];
-      this.newData = [];
-      this.show = false;
-    }
-  }
-  private _statistic: any = null;
+  //#region Constructor
 
-
-  @Input()
-  get cri(): any { return this._crivalue }
-  set cri(criValue) {
-    if (criValue != null) {
-      this.isShowSelectbox = true;
-      this.nameCri = criValue.name
-      if (criValue.code.toLowerCase() == 'status') {
-        this.criterionUrl = criValue.code + 'codes'
-
-      }
-      else {
-        this.criterionUrl = criValue.code + 'code'
-
-      }
-      this.listCriterion = criValue.values
-    }
-  }
-
-  private _crivalue: any = null;
-
-  constructor(private reported: ReportService,
+  constructor(
+    private reported: ReportService,
+    private layerListService: LayerListService,
     public toast: ToastrService,
     public basicService: BasicService,
     public authService: AuthService,
-    private layerListService: LayerListService,
     public translate: TranslateService,
-
   ) {
 
   }
 
+  //#endregion
 
-  public ngOnInit() {
+  //#region Lifecycle Hook
 
-  }
-  getDataRecord(criUrl) {
-    this.newData = [];
-    this.objectData = [];
-      this.reported.getDataTable(this.objClassCode, this.objClassSubCode, "code", "asc", "", this.url, criUrl).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.page = 1;
-          this.allDataTable = [];
-          this.allDataTable = result.data;
-          this.dataTableFilter = result.data;
-          this.getLayerFields(this.objClassCode, this.subCode);
-          this.show = true;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  public ngOnInit() { }
+
+  public ngOnChanges(changes: SimpleChanges): void {
+    if (changes.statistic.currentValue) {
+      this.url = this.reported.checkDataCallApiRecord(this._statistic);
+      this.urlCri = '';
+      const criValue = this._crivalue;
+      const extra = this._extraItemSelected;
+
+      if (criValue != null) {
+        this.isShowSelectbox = true;
+        this.nameCri = criValue.name;
+        if (criValue.code.toLowerCase() == 'status') {
+          this.criterionUrl = criValue.code + 'codes';
         }
-      }, error => {
-        if (error.statusText && error.statusText == "Unknown Error") {
-          this.toast.error(this.translate.instant("globle_system_error"))
+        else {
+          this.criterionUrl = criValue.code + 'code';
         }
-        else this.toast.error(error.statusText);
-
-      })
-
-  }
-  getLayerFields(layerCode, layerSubCode) {
-    this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.layerFields = result.data as LayerFieldsModel[];
-        this.getData()
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        this.listCriterion = criValue.values;
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
-  }
 
+      this.selectionCriterionCode = this.listCriterion?.length ? this.listCriterion[0]?.code : '';
 
-  FormatDateToDDMMYYY(date) {
-    let newDate = "";
-    let checkDate = / /.test(date);
-    if (date == undefined) return newDate = 'Không có thông tin'
+      if (extra) {
+        this.url = this.reported.checkDataCallApiRecord(extra);
 
-    if (checkDate) {
-      let spliTime = date.split(" ");
-      let arr = spliTime[0].split("-");
-      newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
-    }
-    else {
-      let arr = date.split("-");
-      newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
-    }
-    return newDate
-  }
-  getData() {
-    this.objectData = [];
-
-    if (this.allDataTable.length > 0) {
-      const valueToRemove = ["shape", "objectId", "status", "id"];
-      const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate", "time", "endingDate", "startingDate", "startingDate", "year"]
-      for (let a = 0; a < valueToRemove.length; a++) {
-        this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
+        const extraCode = this.listCriterion?.find(element => element.code === extra?.criteriaExtraCode);
+        this.selectionCriterionCode = extraCode?.code || this.selectionCriterionCode;
       }
-      this.layerFields.forEach(item => this.objectData.push(item.name));
-      for (let i = 0; i < this.allDataTable.length; i++) {
-        let objectData = Object.keys(this.allDataTable[i]);
-        let _dataDetail = {}
-        for (let key of objectData) {
-          let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
-          const obj = this.allDataTable[i][key];
-          let a = dateFormat.filter(item => item == key)
-          if (a.length > 0) {
-            this.allDataTable[i][key] = this.FormatDateToDDMMYYY(this.allDataTable[i][key])
-          }
-          if (obj instanceof Object) {
-            this.allDataTable[i][key] = obj.name;
-          }
 
-
-          if (b.length == 0) {
-            _dataDetail[key] = this.allDataTable[i][key];
-
-          }
-          if (b.length > 0) {
-            _dataDetail[b[0].name] = this.allDataTable[i][key];
-
-          }
-        }
-        this.newData.push(_dataDetail);
+      if (this.criterionUrl == 'Cascode') {
+        this.criterionUrl = 'CAS';
       }
-      this.dataTableFilter = this.newData;
+      this.urlCri = this.selectionCriterionCode && this.criterionUrl ? `&${this.criterionUrl}=${this.selectionCriterionCode}` : "";
+      this.getDataRecord(this.urlCri);
     }
-
-    this.changePage();
-
   }
-  changePage() {
-    this.collectionSize = this.dataTableFilter.length;
-    this.dataTable = this.dataTableFilter.map((user, i) => ({ id: i + 1, ...user }))
-      .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
+
+  //#endregion
+
+  //#region Event
+
+  // NOTE: fix config when merge "dev_hung" to "dev"
+  changePage($event) {
+    // this.collectionSize = this.dataTableFilter.length;
+    // this.dataTable = this.dataTableFilter.map((user, i) => ({ id: i + 1, ...user }))
+    //   .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
+    this.page = $event as number;
+    this.getDataRecord(this.urlCri);
   }
 
   onModelChangeForm(event) {
@@ -241,15 +219,171 @@ export class TabsRecordComponent implements OnInit {
       });
       this.dataTableFilter = this.filterData;
     }
-    this.changePage();
+    // this.changePage();
   }
 
+  onChangeCriterion(e) {
+    this.selectionCriterionCode = e.target.value
+    this.page = 1;
+    this.urlCri = this.selectionCriterionCode != 'null' ? `&${this.criterionUrl}=${this.selectionCriterionCode}` : "";
+    this.getDataRecord(this.urlCri);
+  }
+
+  onSelectTitleStatictis(event) {
+    this.page = 1;
+
+    this.selectionCriterionCode = event?.data?.code;
+    const criterionCode = this.selectionCriterionCode
+
+    this.urlCri = criterionCode != 'null' ? `&${this.criterionUrl}=${criterionCode}` : "";
+
+    this.getDataRecord(this.urlCri);
+  }
+
+  //#endregion
+
+  //#region Data
+
+  getDataRecord(criUrl) {
+    if (!this.objClassCode) return;
+    this.newData = [];
+    this.objectData = [];
+    // this.reported.getDataTable(this.objClassCode, this.objClassSubCode, "code", "asc", "", this.url, criUrl).subscribe(rs => {
+    //   let result = rs as ApiReturnModel;
+    //   if (result.code == 0) {
+    //     this.countRecord = result.data.length.toString();
+    //   }
+    // });
+    this.reported.getDataTableListPaging(this.objClassCode, this.objClassSubCode, this.page, this.pageSize, "code", "asc", "", this.url, criUrl).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.allDataTable = result.data.content;
+        this.dataTableFilter = result.data.content;
+        this.dataTable = this.allDataTable;
+        this.collectionSize = result.data.totalElements;
+        this.getLayerFields(this.objClassCode, this.subCode);
+        this.show = true;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      if (error.statusText && error.statusText == "Unknown Error") {
+        this.toast.error(this.translate.instant("globle_system_error"))
+      }
+      else this.toast.error(error.statusText);
+
+    })
+
+  }
+
+  getLayerFields(layerCode, layerSubCode) {
+    this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.layerFields = result.data as LayerFieldsModel[];
+        this.getData()
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  getData() {
+    this.objectData = [];
+    if (this.allDataTable.length > 0) {
+      const valueToRemove = ["shape", "objectId", "status", "id"];
+      const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate", "time", "endingDate", "startingDate", "startingDate", "year"]
+      for (let a = 0; a < valueToRemove.length; a++) {
+        this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
+      }
+      this.layerFields.forEach(item => {
+        const newItem = { ...item };
+        newItem.code = Basic.lowercaseFirstLetter(newItem.code);
+
+        if (this.objClassCode === 'CleanerProdEnt' && newItem.code?.toLowerCase() === 'evaluationtype') return;
+
+        this.objectData.push(newItem);
+
+        if (this.objClassCode === 'CleanerProdEnt' && newItem.code?.toLowerCase() === 'time') {
+          // evaluationOverall
+          this.objectData.push({
+            code: 'evaluationOverall',
+            name: 'Đánh giá tổng thể',
+            nameEn: 'Evaluation Overall',
+          });
+
+          // evaluationQuick
+          this.objectData.push({
+            code: 'evaluationQuick',
+            name: 'Đánh giá nhanh',
+            nameEn: 'Evaluation Quick',
+          });
+        }
+      });
+
+      for (let i = 0; i < this.allDataTable.length; i++) {
+        let objectData = Object.keys(this.allDataTable[i]);
+        let _dataDetail = {}
+        for (let key of objectData) {
+          let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
+          const obj = this.allDataTable[i][key]; // { type: string, data: any}
+          let a = dateFormat.filter(item => item == key)
+          if (a.length > 0) {
+            this.allDataTable[i][key] = this.FormatDateToDDMMYYY(this.allDataTable[i][key])
+          }
+          if (obj instanceof Object) {
+            if (obj?.code !== 'OVERALL' && obj?.code !== 'QUICK') {
+              let valueTable = (obj.name) ? obj.name : { type: "array", data: obj };
+              this.allDataTable[i][key] = valueTable;
+            } else {
+              let valueTable = obj.total?.toString();
+              this.allDataTable[i][key] = valueTable;
+            }
+          }
+          if (b.length == 0) {
+            _dataDetail[key] = this.allDataTable[i][key];
+          }
+          if (b.length > 0) {
+            _dataDetail[b[0].name] = this.allDataTable[i][key];
+          }
+        }
+
+        this.newData.push(_dataDetail);
+      }
+      this.dataTableFilter = this.newData;
+    }
+    // this.changePage();
+  }
+
+  //#endregion
+
+  //#region Method
+
+  FormatDateToDDMMYYY(date) {
+    let newDate = "";
+    let checkDate = / /.test(date);
+    if (date == undefined) return newDate = 'Không có thông tin'
+
+    if (checkDate) {
+      let spliTime = date.split(" ");
+      let dateArrays = spliTime[0].split("-");
+      newDate = dateArrays.join("-");
+    }
+    else {
+      let dateArrays = date.split("-");
+      newDate = dateArrays.join("-");
+    }
+    return newDate
+  }
 
   SavePDF() {
     this.reported.generatePdf("exportTable");
   }
+
   saveExcel() {
-    this.reported.getDataExcel(this.objClassCode, this.objClassSubCode, "code", "asc", "", this.url).subscribe(res => {
+    this.reported.getDataExcel(this.objClassCode, this.objClassSubCode, "code", "asc", "", this.url, this.urlCri).subscribe(res => {
       var file = new File([res], 'excel.xlsx', { type: res.type });
       const url = window.URL.createObjectURL(file);
 
@@ -259,27 +393,28 @@ export class TabsRecordComponent implements OnInit {
 
       link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
 
-
       setTimeout(() => {
         window.URL.revokeObjectURL(url);
         link.remove();
       }, 100)
     }, error => {
-      this.toast.error(error.message); 
+      this.toast.error(error.message);
     });
   }
-  onChangeCriterion(e) {
-    let criterionCode = e.target.value
-    if (criterionCode != 'null') {
-      // this.page=1;
 
-      let urlCri = `&${this.criterionUrl}=${criterionCode}`
-      this.getDataRecord(urlCri)
-    }
-    else {
-      this.getDataRecord("")
+  getTitleSelectTitleStatictis(selectionCriterionCode) {
+    let title = 'statistic-select-criterion';
 
+    if (!this.listCriterion || !this.listCriterion?.length) return title;
+
+    if (selectionCriterionCode && selectionCriterionCode !== 'null') {
+      const result = this.listCriterion.find(element => element.code === selectionCriterionCode);
+      title = result?.name;
+    } else {
+      title = this.listCriterion[0]?.name;
     }
+
+    return title;
   }
 }
 

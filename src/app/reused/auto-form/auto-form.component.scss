@@ -1,9 +1,40 @@
-.popup-content-title{
-    font-size: .8rem!important;
-    font-weight: 600;
+.popup-content-title {
+  font-size: 0.8rem !important;
+  font-weight: 600;
 }
 
 .popup-row {
-    margin-left: .5rem;
-    min-height: 30px;
+  margin-left: 0.5rem;
+  min-height: 30px;
+}
+
+.div-unit-field {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+}
+
+.div-unit-field .unit-field {
+  display: inline-flex;
+  align-items: stretch;
+}
+
+.div-unit-field .unit-field .col-5.p-1 {
+  text-align: end;
+}
+
+.geo-point-grid {
+  display: grid;
+  grid-template-columns: 2fr 8fr;
+}
+
+.geo-point-grid > span {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 0.5rem !important;
+  justify-content: center;
+}
+
+.geo-point {
+  font-size: 1.8rem !important;
+  cursor: pointer;
 }

@@ -1,5 +1,5 @@
 import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
-import {  FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { dataCreateApi, layer } from '../../shared/sharemodles/models';
@@ -57,6 +57,21 @@ export class NgbDateCustomParserFormatter extends NgbDateParserFormatter {
   styleUrls: ['./main.component.scss']
 })
 export class MainComponent implements OnInit {
+  //#region Input, Output
+
+  @Output() onClose = new EventEmitter<object>();
+  @ViewChild(ReportSaveModalComponent) saveReportModal;
+  @ViewChild(SelectboxWSearchComponent) _selectbox;
+
+  //#endregion
+
+  //#region Constant
+
+  readonly SELECTBOX_TITLE: string = "search-widget-selectbox_title";
+
+  //#endregion
+
+  //#region Variable
 
   formatdate = 'DD/MM/YYYY';
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
@@ -70,12 +85,10 @@ export class MainComponent implements OnInit {
 
   selected: any;
 
-  dataStatistic:any=null;
-
-  @ViewChild(ReportSaveModalComponent) saveReportModal;
+  dataStatistic: any = null;
   monthsOfYear = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   quartersOfYear: DateTimeModel[] = [];
-  listCriterion: [];
+  listCriterion: any = [];
   selectionDataId: string = null;
   selectionDataSub: string = null;
   selectionCriterionId: string = null;
@@ -94,25 +107,23 @@ export class MainComponent implements OnInit {
   areaSatistic: any;
   critrrionSatistic: any;
   showOrHiden: boolean;
-  @ViewChild(SelectboxWSearchComponent) _selectbox;
-  @Output() onClose = new EventEmitter<object>();
-
 
   validAll: boolean = false;
   validFrom = {
-    require : false,
-    format : false
+    require: false,
+    format: false
   }
   validTo = {
-    require : false,
-    format : false
+    require: false,
+    format: false
   }
   showZone: boolean = true;
 
-
   isHiddenEditorWidget: boolean = true;
-  selectboxTitle: string = "search-widget-selectbox_title";
 
+  //#endregion
+
+  //#region Constructor
 
   constructor(
     private statistictService: ReportService,
@@ -123,12 +134,11 @@ export class MainComponent implements OnInit {
     public LayerListService: LayerListService,
     public toast: ToastrService,
     private authService: AuthService,
+  ) { }
 
-  ) {
+  //#endregion
 
-  }
-
-
+  //#region Lifecycle Hook
 
   ngOnInit(): void {
     this.showOrHiden = false;
@@ -137,23 +147,21 @@ export class MainComponent implements OnInit {
     this.loadListLayer();
     this.loadListDistrict();
     this.dataStatistic = null;
-
-
   }
-  
+
   ngDoCheck() {
-    if ( moment(this.selectionFromDate, 'YYYY-MM-DD', true).isValid()) {
+    if (moment(this.selectionFromDate, 'YYYY-MM-DD', true).isValid()) {
       this.validFrom.format = false;
     }
 
-    if ( moment(this.selectionToDate, 'YYYY-MM-DD', true).isValid()) {
+    if (moment(this.selectionToDate, 'YYYY-MM-DD', true).isValid()) {
       this.validTo.format = false;
     }
     if (this.selectionFromDate != null && this.selectionFromDate != '') {
       this.validFrom.require = false;
 
     }
-    if (this.selectionToDate != null && this.selectionToDate != '' ) {
+    if (this.selectionToDate != null && this.selectionToDate != '') {
       this.validTo.require = false;
 
     }
@@ -161,16 +169,11 @@ export class MainComponent implements OnInit {
       this.validAll = false;
     }
   }
-  onModelChangeForm($event) {
-    if ( !moment($event, 'YYYY-MM-DD', true).isValid()) {
-      this.validFrom.format = true;
-    }
-  }
-  onModelChangeTo($event) {
-    if ( !moment($event, 'YYYY-MM-DD', true).isValid()) {
-      this.validTo.format = true;
-    }
-  }
+
+  //#endregion
+
+  //#region Data
+
   loadListLayer() {
     this.statistictService.getList("").subscribe(rs => {
       let result = rs as ApiReturnModel;
@@ -197,24 +200,75 @@ export class MainComponent implements OnInit {
     })
   }
 
-  getyear() {
-    let startYear = 1980;
-    var currentYear = new Date().getFullYear();
-    var years = []
-    for (var i = startYear; i <= currentYear; i++) {
-      years.push(i);
+  callApi(data) {
+    this.statistictService.createReportCtrol(data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.data = data;
+
+        this.dataStatistic = {
+          dataStatistic: result.data,
+          dataAPI: data
+        }
+        this.toast.success(this.translate.instant("statistic_success"));
+        this.showOrHiden = true;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  getListCriterion(code, subCode) {
+    let urlExtend = `&level=1`;
+    this.statistictService.getListCriterion(code, subCode, urlExtend).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listCriterion = result.data;
+        if (code === 'ChemicalEnt') {
+          const criterion = {
+            allowShare: 1,
+            allowStatistic: 1,
+            apiURL: "{MainApiURL}/ObjType/byObjClass/ChemicalProperties",
+            appliedFields: null,
+            code: "Chemistry",
+            codeOnDb: "Chemistry",
+            componentUI: "Combobox(MultiChoice)",
+            createdAt: null,
+            dataType: "List<ObjType>",
+            id: "3eb8f160-7faf-4777-9da9-081a6cd99c9d",
+            name: "Danh mục hóa chất",
+            nameEn: "Chemical List",
+            objClassCode: "ChemicalEnt",
+            objClassSubCode: null,
+            updatedAt: null,
+          }
+          this.listCriterion.unshift(criterion);
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  //#endregion
+
+  //#region Event
+
+  onModelChangeForm($event) {
+    if (!moment($event, 'YYYY-MM-DD', true).isValid()) {
+      this.validFrom.format = true;
     }
-    years.sort(function (a, b) { return b - a });
-    return years;
   }
 
-  openSaveStatisticModal() {
-    this.saveReportModal.open();
-  }
-
-  viewListSavingStatistic() {
-    this.routerService.navigate(['statistic/data/list']);
-    this.resetStatistic();
+  onModelChangeTo($event) {
+    if (!moment($event, 'YYYY-MM-DD', true).isValid()) {
+      this.validTo.format = true;
+    }
   }
 
   saveStatistic(e) {
@@ -239,102 +293,6 @@ export class MainComponent implements OnInit {
     })
   }
 
-  statistic() {
-    if (this.statisticByTimeId == 'Date2Date') {
-      if (!moment(this.selectionFromDate, 'YYYY-MM-DD', true).isValid()) {
-        this.validFrom.format = true;
-        return
-      }
-      if (!moment(this.selectionToDate, 'YYYY-MM-DD',true).isValid()) {
-        this.validTo.format = true;
-        return
-      }
-      if (this.selectionFromDate == null || this.selectionFromDate == '') {
-        this.validFrom.require = true;
-        return
-      }
-      if (this.selectionToDate == null || this.selectionToDate == '') {
-        this.validTo.require = true;
-        return
-      }
-      if (this.selectionFromDate > this.selectionToDate) {
-        this.validAll = true;
-        return
-      }
-    }
-    this.check();
-    this.checkArea();
-    this.checkCriterion();
-    const data = {
-      objClassCode: this.selectionDataId,
-      objClassSubCode: this.selectionDataSub,
-      timeType: this.statisticByTimeId,
-      year: this.selectionYear,
-      quarter: this.selectionQuarter,
-      month: this.selectionMonth,
-      fromDate: this.selectionFromDate,
-      toDate: this.selectionToDate,
-      districtCode: this.selectionDistrict,
-      wardCode: this.selectionWards,
-      criteriaCode: this.selectionCriterionId
-    }
-
-    this.callApi(data);
-
-  }
-
-  callApi(data) {
-    this.statistictService.createReportCtrol(data).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.data = data;
-
-        this.dataStatistic = {
-          dataStatistic: result.data,
-          dataAPI: data
-        }
-        this.toast.success(this.translate.instant("statistic_success"));
-        this.showOrHiden = true;
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
-  }
-
-  check() {
-    if (this.statisticByTimeId == 'null') { this.statisticByTimeId = null }
-    if (this.statisticByTimeId == 'Year' && this.selectionYear == null) {
-      this.selectionYear = 0;
-    }
-    if (this.statisticByTimeId == 'Quarter' && this.selectionQuarter == null) {
-      this.selectionQuarter = 0;
-    }
-    if (this.statisticByTimeId == 'Month' && this.selectionMonth == null) {
-      this.selectionMonth = 0;
-    }
-  }
-  
-  checkArea() {
-    if (this.selectionWard == null && this.selectionDistrict != 'all' && this.selectionDistrict != null) {
-      this.selectionWards = 'all';
-    }
-    else this.selectionWards = this.selectionWard;
-
-  }
-  checkCriterion() {
-    if (this.selectionCriterionId == null) {
-      this.critrrionSatistic = null;
-    }
-    else {
-      this.critrrionSatistic = {
-        fieldCode: this.selectionCriterionId,
-        fieldValue: null
-      }
-    }
-  }
   onChangeRangeByTime($event) {
     this.statisticByTimeId = $event.target.value;
     this.selectionQuarter = null;
@@ -345,14 +303,13 @@ export class MainComponent implements OnInit {
     this.validFrom.format = false;
     this.validTo.format = false;
     this.validAll = false;
-
   }
 
   onSelectLayer($event) {
     this.selectionDataId = $event.data.code;
     this.selectionDataSub = $event.data.subCode;
     this.showZone = true;
-    if (this.selectionDataId == 'FairsEventsTradePromoDomestic'|| this.selectionDataId == 'FairsEventsTradePromoForeign'|| this.selectionDataId == 'EnterprisesDPI') {
+    if (this.selectionDataId == 'FairsEventsTradePromoDomestic' || this.selectionDataId == 'FairsEventsTradePromoForeign' || this.selectionDataId == 'EnterprisesDPI') {
       this.showZone = false;
     }
 
@@ -368,33 +325,19 @@ export class MainComponent implements OnInit {
     this.validFrom.format = false;
     this.validTo.format = false;
     this.validAll = false;
-    this.data=null;
+    this.data = null;
     this.dataStatistic = null;
     this.showOrHiden = false;
-    this.dataStatistic=null;
-    if(this.selectionDataSub== ''){ 
+    if (this.selectionDataSub == '') {
       this.selectionDataSub = null;
-      this.getListCriterion(this.selectionDataId,"");
+      this.getListCriterion(this.selectionDataId, "");
       return
     }
-    if(this.selectionDataSub != ''){
+    if (this.selectionDataSub != '') {
       this.getListCriterion(this.selectionDataId, this.selectionDataSub);
-
     }
   }
 
-  getListCriterion(code,subCode) {
-    this.statistictService.getListCriterion(code,subCode).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.listCriterion = result.data;
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
-  }
   onChangeCriterion($event) {
     this.selectionCriterionId = $event.target.value;
     if (this.selectionCriterionId == 'null') { this.selectionCriterionId = null }
@@ -439,11 +382,10 @@ export class MainComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.message); 
+        this.toast.error(error.message);
       })
     }
   }
-
 
   onChangeWard(event) {
     this.selectionWard = event.target.value;
@@ -451,46 +393,154 @@ export class MainComponent implements OnInit {
       this.selectionWard = null;
     }
   }
+
+  //#endregion
+
+  //#region Method
+
+  getyear() {
+    let startYear = 1980;
+    var currentYear = new Date().getFullYear();
+    var years = []
+    for (var i = startYear; i <= currentYear; i++) {
+      years.push(i);
+    }
+    years.sort(function (a, b) { return b - a });
+    return years;
+  }
+
+  openSaveStatisticModal() {
+    this.saveReportModal.open();
+  }
+
+  viewListSavingStatistic() {
+    this.routerService.navigate(['statistic/data/list']);
+    this.resetStatistic();
+  }
+
+  statistic() {
+    if (this.statisticByTimeId == 'Date2Date') {
+      if (!moment(this.selectionFromDate, 'YYYY-MM-DD', true).isValid()) {
+        this.validFrom.format = true;
+        return
+      }
+      if (!moment(this.selectionToDate, 'YYYY-MM-DD', true).isValid()) {
+        this.validTo.format = true;
+        return
+      }
+      if (this.selectionFromDate == null || this.selectionFromDate == '') {
+        this.validFrom.require = true;
+        return
+      }
+      if (this.selectionToDate == null || this.selectionToDate == '') {
+        this.validTo.require = true;
+        return
+      }
+      if (this.selectionFromDate > this.selectionToDate) {
+        this.validAll = true;
+        return
+      }
+    }
+    this.check();
+    this.checkArea();
+    this.checkCriterion();
+    const data = {
+      objClassCode: this.selectionDataId,
+      objClassSubCode: this.selectionDataSub,
+      timeType: this.statisticByTimeId,
+      year: this.selectionYear,
+      quarter: this.selectionQuarter,
+      month: this.selectionMonth,
+      fromDate: this.selectionFromDate,
+      toDate: this.selectionToDate,
+      districtCode: this.selectionDistrict,
+      wardCode: this.selectionWards,
+      criteriaCode: this.selectionCriterionId
+    }
+    if (this.selectionCriterionId === 'Chemistry') {
+      data["criteriaExtra"] = {
+        "objClassCode": "ChemicalDanger",
+        "criteriaCode": "Cas"
+      }
+    }
+
+    this.callApi(data);
+  }
+
+  check() {
+    if (this.statisticByTimeId == 'null') { this.statisticByTimeId = null }
+    if (this.statisticByTimeId == 'Year' && this.selectionYear == null) {
+      this.selectionYear = 0;
+    }
+    if (this.statisticByTimeId == 'Quarter' && this.selectionQuarter == null) {
+      this.selectionQuarter = 0;
+    }
+    if (this.statisticByTimeId == 'Month' && this.selectionMonth == null) {
+      this.selectionMonth = 0;
+    }
+  }
+
+  checkArea() {
+    if (this.selectionWard == null && this.selectionDistrict != 'all' && this.selectionDistrict != null) {
+      this.selectionWards = 'all';
+    }
+    else this.selectionWards = this.selectionWard;
+  }
+
+  checkCriterion() {
+    if (this.selectionCriterionId == null) {
+      this.critrrionSatistic = null;
+    }
+    else {
+      this.critrrionSatistic = {
+        fieldCode: this.selectionCriterionId,
+        fieldValue: null
+      }
+    }
+  }
+
   isDisabledTime() {
     if (this.selectionDataId != null) {
       return false
     }
     return true
   }
+
   isDisabledZone() {
     if (this.selectionDataId != null) {
       return false
     }
     return true
   }
+
   isDisabledStatisticBtn() {
-    if (this.selectionDataId != '' && this.selectionCriterionId != null) {
-      return false
-    }
-    else if (this.selectionDataId != '' && this.selectionDistrict != null) {
-      return false
-    }
+    // if (this.selectionDataId != '' && this.selectionCriterionId != null) {
+    //   return false
+    // }
+    // else if (this.selectionDataId != '' && this.selectionDistrict != null) {
+    //   return false
+    // }
 
-    else {
-      switch (this.statisticByTimeId) {
-        case "Date2Date":
-          if (this.selectionFromDate && this.selectionToDate) return false;
-          else return true;
-        case "Month":
-          if (this.selectionYear) return false;
-          else return true;
-        case "Quarter":
-          if (this.selectionYear) return false;
-          else return true;
-        case "Year":
-          return false;
+    // else {
+    //   switch (this.statisticByTimeId) {
+    //     case "Date2Date":
+    //       if (this.selectionFromDate && this.selectionToDate) return false;
+    //       else return true;
+    //     case "Month":
+    //       if (this.selectionYear) return false;
+    //       else return true;
+    //     case "Quarter":
+    //       if (this.selectionYear) return false;
+    //       else return true;
+    //     case "Year":
+    //       return false;
 
-        default:
-          return true;
-      }
-    }
+    //     default:
+    //       return true;
+    //   }
+    // }
 
-    return false;
+    return !this.selectionDataId;
   }
 
   open() {
@@ -515,7 +565,7 @@ export class MainComponent implements OnInit {
     this._selectbox.refresh();
     this.selectionDataId = null;
     this.dataStatistic = null;
-    this.dataStatistic = null;
   }
 
+  //#endregion
 }

@@ -19,6 +19,10 @@ const routes: Routes = [
   {
     path: 'sample',
     canLoad:[AuthGuard], loadChildren: () => import('./sample/sample.module').then(m => m.SampleModule)
+  },
+  { 
+    path: 'data-inspection', 
+    canLoad:[AuthGuard], loadChildren: () => import('./inspection/inspection.module').then(m => m.InspectionModule) 
   }
 ];
 

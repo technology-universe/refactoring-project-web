@@ -1,14 +1,15 @@
 export const ConstantReport = {
   STATISTIC_GET_CREATEREPORT: "statistic",
+  STATISTIC_GET_INSPECTIONREPORT: "statisticInspection",
   STATISTIC_GET_CREATEREPORTPBCERT: "StatisticPBCert",
   STATISTIC_GET_CREATEREPORTPBDOC: "StatisticPBDoc",
 
   STATISTIC_GET_DOCPROCSTEP: "PBDocProcStep",
-  
+
   STATISTIC_GET_CREATEEXCEL: "statistic/exportExcel",
   STATISTIC_GET_CREATEEXCEL_PB: "{type}/exportExcel",
 
-  
+
   STATISTIC_GET_CRITERION: 'ObjField/byCode?classCode={code}&classSubCode={subCode}',
   STATISTIC_GET_REPORT: "savereport",
   STATISTIC_DELETE_REPORT: "savereport/{id}",
@@ -30,7 +31,21 @@ export const ConstantReport = {
 
   REPORT_SAMPLE_VIEW_FILE: 'ManagementFileReport/download?path={path}',
   REPORT_DELETE_SAMPLE_VIEW_FILE: 'ManagementFileReport/file?path={path}',
-  GET_LIST_INDUSTRY_CLUSTER:'IndustrialCluster'
+  GET_LIST_INDUSTRY_CLUSTER:'IndustrialCluster',
 
-
+  ESR_LIST_PAGING_REPORT_TEMPLATE : 'ESRReportTemplate/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+  ESR_CREATE_REPORT_TEMPLATE: 'ESRReportTemplate',
+  ESR_CRUD_REPORT_TEMPLATE: 'ESRReportTemplate/{id}',
+  ESR_CRUD_BESE_ENT_BUSINESSOCDE : 'BaseEnt/byBusinessCode/{code}',
+  ESR_CRUD_ESRReportAssignment : 'ESRReportAssignment/Ent/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+  ESR_IMPORT_EXCEL_REPORT_ASSIGNMENT: 'ESRReportAssignment/importExcel',
+  ESR_CRUD_REPORT_ASSIGNMENT: 'ESRReportAssignment/{id}',
+  ESR_CREAD_MULTI_REPORT_ASSIGNMENT: 'ESRReportAssignment/save',
+  ESR_LIST_AGGRE_BUSINESS_LIST: '/ESRReportData/businessReportedList?sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}&reportTemplateCode={reportTemplateCode}',
+  ESR_LIST_AGGRE_REPORT_TOTAL: '/ESRReportData/SynthesiseReport?sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}&reportTemplateCode={reportTemplateCode}&businessCodes={businessCodes}',
+  
+  ESR_GET_REPORT_ASSIGNMENT: 'ESRReportAssignment?reportTemplateCode={reportTemplateCode}',
+  ESR_LIST_AGGRE_REPORT: '/ESRReportData/businessReportGeneral?sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}',
+  ESR_LIST_AGGRE_REPORT_DOWNLOAD: 'ESRReportData/exportDocument?sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}&reportTemplateCode={reportTemplateCode}&docType={docType}&businessCodes={businessCodes}'
+  
 }

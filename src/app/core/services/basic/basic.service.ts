@@ -3,6 +3,7 @@ import { Location } from '@angular/common';
 import { ChangeURLModel, DateTimeModel } from '@shared/models/global.model';
 import { Subscription } from 'rxjs';
 import { Router, NavigationEnd } from '@angular/router';
+import { SelectionYearModel } from '@app/pages/inspection/shared/models/plan.model';
 
 @Injectable({
   providedIn: 'root'
@@ -115,5 +116,22 @@ export class BasicService {
     } else {
       this.routerService.navigate([replaceUrl], {queryParams: {}});
     }
+  }
+
+  getYearsList(hasItemAll: boolean){
+    let date = new Date;
+    let yearsList = [];
+    let currentYear = 2000;
+    let numberYearLength = date.getFullYear() - 2000;
+    for (let i = 0; i <= numberYearLength + 1; i++) {
+      let year = currentYear + i;
+      let data = {
+        name: year + "",
+        id: year + ""
+      };
+      yearsList.unshift(data);
+    }
+    if (hasItemAll) yearsList.unshift({ id: "", name: "Tất cả các năm" });
+    return yearsList;
   }
 }

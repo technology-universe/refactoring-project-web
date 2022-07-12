@@ -207,7 +207,8 @@ export class DetailDocumentComponent implements OnInit {
 
   actionDoc(id, item) {
     let title = item?.name;
-    this.ModalAssign.open(title, this.selectedDocumentId, item);
+    let documentIdList = [this.selectedDocumentId];
+    this.ModalAssign.open(title, documentIdList, item);
   }
 
   getProcStepDocumentID() {
@@ -266,4 +267,11 @@ export class DetailDocumentComponent implements OnInit {
     }
   }
 
+  downloadCriterial() {
+    this.documentService.downloadCriterial(this.selectedDocumentId).subscribe(res => {
+      saveAs(res, "PBDocument-Ctriterial-" + new Date().toISOString().slice(0, 10));
+    }, error => {
+      this.toast.error(error.message);
+    });
+  }
 }

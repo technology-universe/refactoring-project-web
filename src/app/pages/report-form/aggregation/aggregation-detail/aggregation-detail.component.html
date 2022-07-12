@@ -1,0 +1,119 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-chart-gantt mdi-18px"></i></span>
+            {{"business-report-business-aggregation" | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;"
+                        class="cursor-disabled">{{"sidebar-menu-business_report_template" | translate}}</a></li>
+                <li class="breadcrumb-item"><a href="javascript:;"
+                        class="cursor-disabled">{{"sidebar-menu-business_report_data_synthesis" | translate}}</a></li>
+                <li class="breadcrumb-item active">{{'business-report-business-aggregation' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card full-height">
+        <div class="card-body">
+            <div class="btn-group location d-flex justify-content-end" role="group">
+                <div class="col-lg-6 col-md-6 col-sm-2 p-0">
+                    <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                            class="mdi mdi-keyboard-backspace"></i></button>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-2 p-0">
+                    <div class="">
+                        <form class="app-search mr-2">
+                            <div>
+                                <searchbox [id]='"searchReportId"' [value]="searchKey" (onSearch)="search($event)">
+                                </searchbox>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-2 col-sm-2 p-0">
+                    <!-- <button class="btn btn-primary" [disabled]="disableAggregate" (click)="aggregateDownloadFile()"><i
+                            class="mdi mdi-download"></i>
+                        {{"business-report-download" | translate}}</button> -->
+                    <div class="btn-group location" role="group">
+                        <div ngbDropdown>
+                            <button class="btn btn-primary fontDrop" type="button" id="dropdownMenuOutlineButton6"
+                                ngbDropdownToggle>
+                                <i class="mdi mdi-download"></i>
+                                {{"business-report-download" | translate}}
+                            </button>
+                            <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2">
+                                <a class="dropdown-item fontDrop" (click)="aggregateDownloadFile('doc')">
+                                    <i class="mdi mdi-file-excel mr-2 colorExcel"></i>
+                                    {{"statistic-export-word" | translate}}</a>
+                                <a class="dropdown-item fontDrop" (click)="aggregateDownloadFile('excel')">
+                                    <i class="mdi mdi-file-excel mr-2 colorExcel"></i>
+                                    {{"statistic-export-excel" | translate}}</a>
+                                <a class="dropdown-item fontDrop" (click)="aggregateDownloadFile('pdf')">
+                                    <i class="mdi mdi-file-pdf mr-2 colorPdf"></i>
+                                    {{"statistic-export-pdf"| translate}}</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="row mt-1">
+                    <div class="col-12">
+                        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+                            <div class="table-responsive">
+                                <table class="table table-hover" id="exportTable" #exportTable>
+                                    <thead class="table-light">
+                                        <tr *ngIf="dsHeader.length > 0">
+                                            <th class="text-center" style="min-width: 150px;" scope="col">
+                                                {{'business-report-business-name' | translate}}</th>
+                                            <th *ngFor="let header of dsHeader" class="text-center"
+                                                style="min-width: 150px;" scope="col">
+                                                {{header.nameField}}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody *ngIf="dataTable.length > 0">
+                                        <tr *ngFor="let row of dsValue">
+                                            <!-- <td style="min-width: 150px;" height="30">
+                                                <p *ngIf="row">{{row["00businessName"]}}</p>
+                                                <p *ngIf="!row['00businessName']" class="not-found-content mb-1">
+                                                    <i>{{'global_no-infor' | translate}}</i>
+                                                </p>
+                                            </td> -->
+                                            <td *ngFor="let r of row | keyvalue" class="text-center"
+                                                style="min-width: 150px;" height="30">
+                                                <p>
+                                                    {{r.value}}</p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <div class="mt-2" *ngIf="dataTable.length == 0">
+                                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                                </div>
+                            </div>
+                        </perfect-scrollbar>
+
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer border-top text-center">
+                <div *ngIf="dataTable.length">
+                    <ngb-pagination [(page)]="page" (pageChange)="changePage()" [pageSize]="pageSize"
+                        [collectionSize]="collectionSize" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
+                        [ellipses]="false" aria-label="Default pagination"
+                        class="pt-3 pagination-rounded d-flex justify-content-end">
+                    </ngb-pagination>
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+</div>
+
+<sample-save-modal></sample-save-modal>
+
+<view-sample [size]="size"></view-sample>

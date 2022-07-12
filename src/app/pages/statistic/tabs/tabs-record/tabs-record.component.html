@@ -1,14 +1,29 @@
 <div class="card">
-    <div *ngIf="isShowSelectbox" class="card-selectbox">
+    <div *ngIf="isShowSelectbox && listCriterion?.length" class="card-selectbox">
         <div class="row box-selectbox">
             <label for="" class="col-md-3 col-lg-3 label-cri">{{nameCri}} :</label>
-            <div class="col-lg-9 col-md-9 pl-3">
-                <select class="form-control custom-select mb-0" (change)="onChangeCriterion($event)" [(ngModel)]="selectionCriterionCode">
+            <div class="col-lg-7 col-md-7 pl-3">
+                <!-- <select class="form-control custom-select mb-0" (change)="onChangeCriterion($event)" [(ngModel)]="selectionCriterionCode">
                     <option class="title" value=null>{{'statistic-select-criterion' | translate}}</option>
                     <option *ngFor="let item of listCriterion" value="{{item.code}}">{{item.name}}</option>
-                </select>
+                </select> -->
+                <selectbox-w-search 
+                    [data]="listCriterion"
+                    [valueAll]="true"
+                    [searchId]="'titleStatictisId'"
+                    [title]="getTitleSelectTitleStatictis(selectionCriterionCode) | translate"
+                    (onSelect)="onSelectTitleStatictis($event)">
+                </selectbox-w-search>
             </div>
-
+            <div class="col-lg-2 col-md-2 pl-3 pt-3 pdt-5">
+                <!-- <p class="h4 bg-success text-white text-center">{{'statistic-count-record' | translate}} : {{countRecord}}
+                </p> -->
+                <span class="badge badge-light bg-success label-cri">
+                    {{'statistic-count-record' | translate}}
+                    <span class="badge badge-light badge-pill">{{collectionSize}}</span>
+                </span>
+            </div>
+            
         </div>
     </div>
     <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
@@ -17,27 +32,32 @@
                 <thead class="table-light">
                     <tr *ngIf="objectData.length > 0">
                         <th *ngFor="let item of objectData" class="text-center" style="min-width: 150px;" scope="col">
-                            {{item}}</th>
+                            {{item.name}}</th>
                     </tr>
                 </thead>
                 <div class="mt-2" *ngIf="dataTable.length == 0">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
-                <tbody *ngIf="dataTable.length > 0">
+                <tbody *ngIf="dataTable.length > 0 && objectData.length > 0">
                     <tr *ngFor="let row of dataTable">
                         <td *ngFor="let col of objectData" class="text-center"
                             style="min-width: 150px;min-height: 30px;">
-                            <p *ngIf="!row[col]" class="not-found-content mb-1">{{'global_no-infor' | translate}}</p>
-                            <p *ngIf="row[col]">{{row[col]}}</p>
+                            <p *ngIf="!row[col.code]" class="not-found-content mb-1">{{'global_no-infor' | translate}}
+                            </p>
+                            <p *ngIf="row[col.code] && !row[col.code].type">{{row[col.code]}}</p>
+                            <ng-container *ngIf="row[col.code] && row[col.code].type?.toLowerCase() === 'array' && row[col.code].data?.length">
+                                <ng-container *ngFor="let item of row[col.code].data;"> 
+                                    <p>- {{item.name}}</p>
+                                </ng-container>
+                            </ng-container>
                         </td>
                     </tr>
                 </tbody>
             </table>
         </div>
-
     </perfect-scrollbar>
-    <div *ngIf="dataTable.length" class="foot">
-        <ngb-pagination [(page)]="page" (pageChange)="changePage()" [pageSize]="pageSize"
+    <div *ngIf="collectionSize" class="foot">
+        <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
             [collectionSize]="collectionSize" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
             aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
         </ngb-pagination>

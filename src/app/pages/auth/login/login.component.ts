@@ -19,10 +19,6 @@ import { SystemRoutingEnum } from '@shared/enums/routing.enum';
   styleUrls: ['./login.component.scss']
 })
 export class LoginComponent implements OnInit {
-
-  androidAppUrl: string = location.origin + "/assets/appstore/DOIT_BDG.apk";
-  iosAppUrl: string = "itms-services://" + "?action=download-manifest&amp;url=" + location.origin + "/assets/appstore/DOIT_BDG.plist";
-
   //form login
   loginForm: LoginModel;
   loginFormGroup: FormGroup;
@@ -53,12 +49,14 @@ export class LoginComponent implements OnInit {
   }
 
   renderBtnAppDownload() {
+    let { androidURL, iosURL } = this.authService.getAppDownloadURL();
+    let prefixURL = 'itms-services://' + '?action=download-manifest&url=';
     let appDownloadHTML = `
-      <a class="download" data-role="button" data-icon="arrow-d" data-mini="true" href="${this.androidAppUrl}">
-        <img style="width:25%;height:auto" src="assets/images/icons/app-android.png">
+      <a class="download" data-role="button" data-icon="arrow-d" data-mini="true" href="${androidURL}">
+        <img class="download-image" src="assets/images/icons/app-android.png">
       </a>
-      <a class="download" data-role="button" data-icon="arrow-d" data-mini="true" href="${this.iosAppUrl}">
-        <img style="width:25%;height:auto" src="assets/images/icons/app-ios.png">
+      <a class="download" data-role="button" data-icon="arrow-d" data-mini="true" href="${prefixURL + iosURL}">
+        <img class="download-image" src="assets/images/icons/app-ios.png">
       </a>`;
     document.getElementById("AppMoblieDownload").innerHTML = appDownloadHTML;
   }

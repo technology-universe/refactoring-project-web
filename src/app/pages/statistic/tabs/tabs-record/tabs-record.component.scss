@@ -94,6 +94,12 @@ div.search input.searchInput{
     font-size: 0.8rem;
     font-weight: bold;
 }
+.pdt-5 {
+    padding-top: .5rem !important;
+}
+.badge span {
+    font-size: 1rem;
+}
 .box-selectbox{
     display: flex;
     align-items: center;
@@ -101,4 +107,9 @@ div.search input.searchInput{
 .card-selectbox{
     width: 80%;
     margin: auto;
+}
+.tabs-record__small-text {
+    font-size: .7rem; 
+    margin-bottom: 0;
+    align-items: left;
 }

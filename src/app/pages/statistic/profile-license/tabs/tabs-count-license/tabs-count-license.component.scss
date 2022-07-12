@@ -21,12 +21,14 @@ table{
     height: 90%;
 
 }
-
+#exportTableCount {
+    table-layout: fixed;
+}
 .mrtable {
     margin: auto !important;
 }
 th {
-    width: 300px;
+    width: 10rem;
     color: white;
 }
 .dropdown .dropdown-menu {
@@ -91,4 +93,7 @@ table{
         font-size: 0.8rem !important;
         margin: 0;
     }
+}
+.cursor-pointer {
+    cursor: pointer;
 }

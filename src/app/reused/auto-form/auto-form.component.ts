@@ -13,13 +13,19 @@ export class AutoFormComponent implements OnInit {
   @Input() data: object;
   @Input() isCreatePage: boolean;
   @Output() onFormChange = new EventEmitter<object>();
+  @Output() onClickGeoPoint = new EventEmitter<object>();
   
+  dataKeyValuePairs: any = [];
+  unitField: any = {};
+
   constructor(private pubSubService: PubSubService) {
   }
 
   ngOnInit(): void {
     if (!this.data) this.data = {};
     if (typeof this.isCreatePage != "boolean") this.isCreatePage = true;
+
+    this.dataKeyValuePairs = Object.entries(this.data).map(([key, value]) => ({key, value}));
   }
 
   orderBySeqNumber = (old, nw) => {
@@ -47,6 +53,10 @@ export class AutoFormComponent implements OnInit {
     this.pubSubService.onSelectSelectboxPub(this.data);
   }
 
+  onClick(){
+    this.onClickGeoPoint.emit();
+  }
+
   checkConstraintFieldByAnother(parent: string, condition: string) :boolean{
     if (!parent) return true;
     else {
@@ -56,7 +66,7 @@ export class AutoFormComponent implements OnInit {
       else {
         let bool = false;
         for (let val of checkValueArr) {
-          if (this.data[parent].value === val) {
+          if (this.data[parent] && this.data[parent].value === val) {
             bool = true;
             break;
           }
@@ -64,5 +74,15 @@ export class AutoFormComponent implements OnInit {
         return bool;
       }
     }
+  }
+
+  getUnitField(key: string): boolean {
+    this.unitField = this.dataKeyValuePairs.find(subItem => subItem?.value?.parentMeasureCmbUI?.parentComponentUI === key);
+    return this.unitField;
+  }
+
+  onSelectUnitField(event, unitField): void {
+    if (!unitField?.key) return;
+    this.data[unitField.key].value = event;
   }
 }

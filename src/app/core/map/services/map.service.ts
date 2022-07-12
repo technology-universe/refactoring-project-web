@@ -1,6 +1,6 @@
 import { ElementRef, Injectable } from "@angular/core";
 import { environment } from "@env/environment";
-import { HttpClient } from "@angular/common/http";
+import { HttpClient, HttpParams } from "@angular/common/http";
 import { ShapeModel } from "@shared/models/global.model";
 import { LayerConstant } from "@core/constant/api-main/Layer_Constant";
 import { MapDefaultConfig } from "../map-config.constant";
@@ -39,6 +39,7 @@ import Measurement from "@arcgis/core/widgets/Measurement";
 import GraphicsLayer from "@arcgis/core/layers/GraphicsLayer";
 import SimpleMarkerSymbol from "@arcgis/core/symbols/SimpleMarkerSymbol";
 import LineSymbolMarker from "@arcgis/core/symbols/LineSymbolMarker";
+import { Constant } from "@app/core/constant/api-main/Constant";
 
 @Injectable({
   providedIn: "root",
@@ -66,7 +67,7 @@ export class MapService {
   resultOfClickData: any;
   beginScale: any;
 
-  wkt: string = `PROJCS["BINHDUONG_VN2000",
+  wkt: string = `PROJCS[${environment.PROJCS.NAME},
             GEOGCS["GCS_VN_2000",
             DATUM["D_Vietnam_2000",SPHEROID["WGS_1984",6378137.0,298.257223563]],
             PRIMEM["Greenwich",0.0],
@@ -74,7 +75,7 @@ export class MapService {
             PROJECTION["Transverse_Mercator"],
             PARAMETER["False_Easting",500000.0],
             PARAMETER["False_Northing",0.0],
-            PARAMETER["Central_Meridian",105.75],
+            PARAMETER["Central_Meridian",${environment.PROJCS.CENTRAL_MERIDIAN}],
             PARAMETER["Scale_Factor",0.9999],
             PARAMETER["Latitude_Of_Origin",0.0],
             UNIT["Meter",1.0]
@@ -122,7 +123,7 @@ export class MapService {
       },
       ui: {
         components: ["attribution"],
-      },
+      }
     });
 
     this.mapView.constraints = {
@@ -996,11 +997,14 @@ export class MapService {
   }
 
   public dragPoint(shape, avtUrl: string, callback) {
-    if (avtUrl.includes("assets/icon-layer")) {
-      avtUrl = avtUrl.replace("http://113.161.160.168:7444/", "");
-      avtUrl = avtUrl.replace("http://vnptbinhduong.vn:7444/", "");
-      avtUrl = avtUrl.replace("http://ct.binhduong.gov.vn/", "");
-      avtUrl = window.location.origin + "/" + avtUrl;
+    const ICON_FOLDER_ASSETS = "assets/icon-layer";
+    if (avtUrl.includes(ICON_FOLDER_ASSETS)) {
+      if (window.location.hostname === "localhost") {
+        avtUrl = window.location.origin + "/" + ICON_FOLDER_ASSETS + avtUrl.split(ICON_FOLDER_ASSETS)[1];
+      }
+      // avtUrl = avtUrl.replace("http://113.161.160.168:7444/", "");
+      // avtUrl = avtUrl.replace("http://vnptbinhduong.vn:7444/", "");
+      // avtUrl = avtUrl.replace("http://ct.binhduong.gov.vn/", "");
     }
     this.removeDragGraphic();
     this.addMaskByShape(shape);
@@ -1433,31 +1437,25 @@ export class MapService {
   }
 
   //#region MultiPointMarker
-  public showRouteJourney(coordinateList: any) {
-    this.clearRouteJourney();
+  public showSurveyTrackingJourney(trackingResults: any) {
+    this.clearSurveyTrackingJourney();
+    let coordinateList = [];
+    this.mapView.popup.dockOptions.buttonEnabled = false;
 
-    for (let i = 0; i < coordinateList.length; i++) {
-      let coordinate = coordinateList[i];
+    for (let i = 1; i < trackingResults.length - 1; i++) {
+      let item = trackingResults[i];
+      let coordinate = item.shape.coordinates;
+      coordinateList.push(coordinate);
+
       let iconSymbol = {
         type: "simple-marker",
         color: [0, 204, 102],
-        size: "12px", // pixels
-        // style: "circle",
+        size: "10px",
         outline: {
           color: [255, 255, 255],
           width: 1,
         },
       };
-      // start point
-      if (i === 0) { 
-        iconSymbol.color = [26, 117, 255]; 
-        iconSymbol.size = "20px";
-      }
-      // end point
-      if (i === coordinateList.length - 1) { 
-        iconSymbol.color = [255, 0, 0];
-        iconSymbol.size = "20px";
-      }
       const point = {
         type: "point",
         x: coordinate[0],
@@ -1467,13 +1465,122 @@ export class MapService {
       let pointGraphic = new Graphic({
         geometry: point,
         symbol: iconSymbol,
+        attributes: item,
+        popupTemplate: new PopupTemplate({ // TODO i18ndev
+          title: "Thông tin khảo sát",
+          content: (data) => {
+            let userItem = data.graphic.attributes;
+            this.zoomToPolygon(userItem.shape, 14);
+            let contentHTML = `
+              <div style="font-family: Arial,sans-serif;">
+                <p class="mb-1"><b>Tên:</b> ${userItem.surveyor.user.firstName} ${userItem.surveyor.user.lastName}</p>
+                <p class="mb-1"><b>Ngày & giờ:</b> ${userItem.time}</p>
+                <p class="mb-1"><b>Tốc độ:</b> ${(userItem.speed) ? userItem.speed : "Không xác định"}</p>
+                <p class="mb-1"><b>Tọa độ:</b> ${userItem.shape.coordinates}</p>
+              </div>
+            `;
+            return contentHTML;
+          },
+        }),
       });
       this._multiTypeGraphics.push(pointGraphic);
     }
 
+    let addEndPoint = () => {
+      let item = trackingResults[0];
+      let coordinate = item.shape.coordinates;
+      coordinateList.unshift(coordinate);
+
+      let iconSymbol = {
+        type: "simple-marker",
+        color: [255, 0, 0],
+        size: "18px",
+        outline: {
+          color: [255, 255, 255],
+          width: 1,
+        },
+      };
+      const point = {
+        type: "point",
+        x: coordinate[0],
+        y: coordinate[1],
+        spatialReference: this.spatialReferenceVn2000BDG(),
+      };
+      let pointGraphic = new Graphic({
+        geometry: point,
+        symbol: iconSymbol,
+        attributes: item,
+        popupTemplate: new PopupTemplate({ // TODO i18ndev
+          title: "Thông tin khảo sát",
+          content: (data) => {
+            let userItem = data.graphic.attributes;
+            this.zoomToPolygon(userItem.shape, 14);
+            let contentHTML = `
+              <div style="font-family: Arial,sans-serif;">
+                <p class="mb-1 text-danger"><b>Điểm kết thúc khảo sát</b></p>
+                <p class="mb-1"><b>Tên:</b> ${userItem.surveyor.user.firstName} ${userItem.surveyor.user.lastName}</p>
+                <p class="mb-1"><b>Ngày & giờ:</b> ${userItem.time}</p>
+                <p class="mb-1"><b>Tốc độ:</b> ${(userItem.speed) ? userItem.speed : "Không xác định"}</p>
+                <p class="mb-1"><b>Tọa độ:</b> ${userItem.shape.coordinates}</p>
+              </div>
+            `;
+            return contentHTML;
+          },
+        }),
+      });
+      this._multiTypeGraphics.push(pointGraphic);
+    }
+
+    let addStartPoint = () => {
+      let item = trackingResults[trackingResults.length - 1];
+      let coordinate = item.shape.coordinates;
+      coordinateList.push(coordinate);
+
+      let iconSymbol = {
+        type: "simple-marker",
+        color: [26, 117, 255],
+        size: "18px",
+        outline: {
+          color: [255, 255, 255],
+          width: 1,
+        },
+      };
+      const point = {
+        type: "point",
+        x: coordinate[0],
+        y: coordinate[1],
+        spatialReference: this.spatialReferenceVn2000BDG(),
+      };
+      let pointGraphic = new Graphic({
+        geometry: point,
+        symbol: iconSymbol,
+        attributes: item,
+        popupTemplate: new PopupTemplate({ // TODO i18ndev
+          title: "Thông tin khảo sát",
+          content: (data) => {
+            let userItem = data.graphic.attributes;
+            this.zoomToPolygon(userItem.shape, 14);
+            let contentHTML = `
+              <div style="font-family: Arial,sans-serif;">
+                <p class="mb-1 text-primary"><b>Điểm bắt đầu khảo sát</b></p>
+                <p class="mb-1"><b>Tên:</b> ${userItem.surveyor.user.firstName} ${userItem.surveyor.user.lastName}</p>
+                <p class="mb-1"><b>Ngày & giờ:</b> ${userItem.time}</p>
+                <p class="mb-1"><b>Tốc độ:</b> ${(userItem.speed) ? userItem.speed : "Không xác định"}</p>
+                <p class="mb-1"><b>Tọa độ:</b> ${userItem.shape.coordinates}</p>
+              </div>
+            `;
+            return contentHTML;
+          },
+        }),
+      });
+      this._multiTypeGraphics.push(pointGraphic);
+    }
+
+    addEndPoint();
+    addStartPoint();
+
     // add polyline
     this.addPolylineByCoordinates(coordinateList);
-
     this.mapView.graphics.addMany(this._multiTypeGraphics);
   }
 
@@ -1495,7 +1602,7 @@ export class MapService {
     this._multiTypeGraphics.unshift(polylineGraphic);
   }
 
-  public clearRouteJourney() {
+  public clearSurveyTrackingJourney() {
     if (this._multiTypeGraphics.length > 0) {
       for (let item of this._multiTypeGraphics) {
         this.mapView.graphics.remove(item);
@@ -1599,7 +1706,7 @@ export class MapService {
 
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
-
+    console.log("url", url);
     return this.http.post(url, data);
   }
 
@@ -1673,6 +1780,23 @@ export class MapService {
     return this.http.get(url, { responseType: "blob" });
   }
 
+  public downloadFeatureFromLayerChemistry(
+    layerCode: string,
+    layerSubCode: string,
+    searchKey: string
+  ) {
+    let url = this.mainApiUrl
+      .concat(LayerConstant.LAYER_EXPORT_DATA_CHEMISTRY)
+      .replace("{layer_code}", layerCode.toLowerCase())
+      .replace("{searchKey}", searchKey);
+
+    if (layerSubCode)
+      url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
+    else url = url.replace("/{layer_subCode}", "");
+
+    return this.http.get(url, { responseType: "blob" });
+  }
+
   public getSearchSpatialData(ids: string[], layerData: LayerEditorModel) {
     let data = {
       ids: ids,
@@ -1722,7 +1846,6 @@ export class MapService {
       .replace("{table_code}", tableCode)
       .replace("{code}", code)
       .replace("{searchKey}", searchKey);
-
     return this.http.get(url);
   }
 
@@ -1758,6 +1881,7 @@ export class MapService {
     return this.http.get(url);
   }
   //#endregion
+
   //#region Ditagis Basemap
   public loginToGetToken() {
     const url = this.ditagisApiUrl.concat("/auth/login");
@@ -1766,6 +1890,47 @@ export class MapService {
       password: MapDefaultConfig.basemapSettings.password,
     };
     return this.http.post(url, data);
+  }
+  //#endregion
+
+  //#region petrol category
+  public getPetrolStationTankListPaging(
+    eqptId: string,
+    pageIndex: number,
+    pageSize: number,
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+  ) {
+    const url = this.mainApiUrl.concat(Constant.PETROL_STATION_LIST_PAGING)
+    let params = new HttpParams()
+      .set("pageIndex", pageIndex.toString())
+      .set("pageSize", pageSize.toString())
+      .set("sortBy", sortBy)
+      .set("sortOrder", sortOrder)
+      .set("searchKey", searchKey)
+      .set("eqptId", eqptId)
+    return this.http.get(url, { params });
+  }
+
+  public createPetrolStationTank(data: any) {
+    const url = this.mainApiUrl.concat(Constant.PETROL_STATION_CREATE);
+    return this.http.post(url, data);
+  }
+
+  public getDetailPetrolStationTank(id: string) {
+    const url = this.mainApiUrl.concat(Constant.PETROL_STATION_DETAIL).replace("{id}", id);
+    return this.http.get(url);
+  }
+
+  public updatePetrolStationTank(id: string, data: any) {
+    const url = this.mainApiUrl.concat(Constant.PETROL_STATION_UPDATE).replace("{id}", id)
+    return this.http.put(url, data);
+  }
+
+  public deletePetrolStationTank(id: string) {
+    const url = this.mainApiUrl.concat(Constant.PETROL_STATION_DELETE).replace("{id}", id)
+    return this.http.delete(url);
   }
   //#endregion
 }
