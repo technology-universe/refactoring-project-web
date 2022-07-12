@@ -17,6 +17,7 @@ import { UserPermissionService } from '@core/services/permission/services/user-p
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { SearchboxComponent } from '@reused/searchbox/searchbox.component';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { MapServiceOL } from '@app/core/map-ol/services/map.service';
 
 @Component({
   selector: 'search-widget',
@@ -87,8 +88,17 @@ export class SearchWidgetComponent implements OnInit {
   radius: number = 5000;
   centerGeom: any;
 
-  constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, private userPermService: UserPermissionService,
-    private searchService: SearchService, private toast: ToastrService, private mapService: MapService, private authService: AuthService) {
+  constructor(
+    public translate: TranslateService,
+    private pubSubService: PubSubService,
+    private layerListService: LayerListService,
+    private userPermService: UserPermissionService,
+    private searchService: SearchService,
+    private toast: ToastrService,
+    private mapService: MapService,
+    private mapOLService: MapServiceOL,
+    private authService: AuthService
+    ) {
   }
 
   ngOnInit(): void {
@@ -209,7 +219,7 @@ export class SearchWidgetComponent implements OnInit {
   }
 
   downloadExcel() {
-    this.mapService.downloadFeatureFromLayer(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKeyForDownload).subscribe(rs => {
+    this.mapOLService.exportAttributeSearchDataToExcel(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKeyForDownload).subscribe(rs => {
       Basic.exportExcel(rs, this.selectedLayer.code);
     }, error => {
       this.toast.error(error.message);
@@ -394,55 +404,56 @@ export class SearchWidgetComponent implements OnInit {
   }
 
   onSpatialQueryResults($event) {
-    this.isSearching = true;
-    this.allResultIds = [];
-    this.showingResults = [];
-    this.allSpatialQueryResults = $event;
+    // this.isSearching = true;
+    // this.allResultIds = [];
+    // this.showingResults = [];
+    // this.allSpatialQueryResults = $event;
 
-    for (let item of this.allSpatialQueryResults) {
-      let id = item.Id.replace("{", "").replace("}", "").toLowerCase();
-      this.allResultIds.push(id);
-    }
+    // for (let item of this.allSpatialQueryResults) {
+    //   let id = item.Id.replace("{", "").replace("}", "").toLowerCase();
+    //   this.allResultIds.push(id);
+    // }
 
-    let searchLayer = {
-      code: this.selectedLayer.code,
-      subCode: this.selectedLayer.subCode,
-      name: this.selectedLayer.name
-    } as LayerEditorModel;
+    // let searchLayer = {
+    //   code: this.selectedLayer.code,
+    //   subCode: this.selectedLayer.subCode,
+    //   name: this.selectedLayer.name
+    // } as LayerEditorModel;
 
-    if (this.allResultIds.length > 0) {
-      this.mapService.getSearchSpatialData(this.allResultIds, searchLayer).subscribe(rs => {
-        this.isSearching = false;
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          if (result.data.data) {
-            for (let item of result.data.data) {
-              let obj = this.resultDataProcessing(item);
-              this.showingResults.push(obj);
-            }
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.isSearching = false;
-        this.toast.error(error.message);
-      })
-    } else {
-      this.isSearching = false;
-      this.showingResults = [];
-    }
+    // if (this.allResultIds.length > 0) {
+    //   this.mapService.getSearchSpatialData(this.allResultIds, searchLayer).subscribe(rs => {
+    //     this.isSearching = false;
+    //     let result = rs as ApiReturnModel;
+    //     if (result.code == 0) {
+    //       if (result.data.data) {
+    //         for (let item of result.data.data) {
+    //           let obj = this.resultDataProcessing(item);
+    //           this.showingResults.push(obj);
+    //         }
+    //       }
+    //     } else {
+    //       if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    //     }
+    //   }, error => {
+    //     this.isSearching = false;
+    //     this.toast.error(error.message);
+    //   })
+    // } else {
+    //   this.isSearching = false;
+    //   this.showingResults = [];
+    // }
   }
 
-  exportSearchSpatialResults() {
-    let searchLayer = {
+  exportDrawSearchDataToExcel() {
+    const searchLayer = {
       code: this.selectedLayer.code,
       subCode: this.selectedLayer.subCode,
       name: this.selectedLayer.name
     } as LayerEditorModel;
 
-    if (this.allResultIds.length) {
-      this.mapService.exportSearchSpatialDataToExcel(this.allResultIds, searchLayer).subscribe(rs => {
+    if (this.listLayers?.length > 0) {
+      const listDataId = this.listLayers.map(element => element.id);
+      this.mapOLService.exportDrawSearchDataToExcel(listDataId, searchLayer).subscribe(rs => {
         Basic.exportExcel(rs, searchLayer.code);
       }, error => {
         this.toast.error(error.message);

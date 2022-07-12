@@ -43,6 +43,7 @@ export class MapServiceOL {
   private readonly MIN_ZOOM = 10;
   private readonly MAX_ZOOM = 19;
   private readonly MAX_RESOLUTION = 25;
+  private readonly DEFAULT_DURATION = 400;
   private readonly DISTRICT_CODE = 'PC_Districts';
   private readonly WARD_CODE = 'DOIT_WARD';
   private readonly WKT: string =
@@ -89,17 +90,12 @@ export class MapServiceOL {
   //#region Map
 
   public initDefaultMap(mapElementRef: ElementRef, mapView: View, options?: any): Map {
-    const attributions = 'VNPT';
-    const osmSource = new OSM({
-      attributions: attributions
-    });
-
     const map = new Map({
       controls: [],
       view: mapView,
       layers: [
         new Tile({
-          source: osmSource,
+          source: new OSM(),
         }),
       ],
       target: mapElementRef?.nativeElement
@@ -148,19 +144,21 @@ export class MapServiceOL {
 
     view.animate({
       zoom: currentZoom,
-      duration: 500
+      duration: this.DEFAULT_DURATION,
     });
   }
 
   public goTo(view: View, coordinates?: Extent, zoom?: number, projectionName?: string): void {
     if (!view) return;
 
-    const coordinatesReprojection = projectionName && projectionName !== this.PROJCS_NAME ? fromLonLat(coordinates || this.CENTER_COORDINATES, this.PROJCS_NAME) : coordinates;
+    coordinates = coordinates ?? fromLonLat(this.CENTER_COORDINATES, this.PROJCS_NAME);
+
+    const coordinatesReprojection = projectionName && projectionName !== this.PROJCS_NAME ? fromLonLat(coordinates, this.PROJCS_NAME) : coordinates;
 
     view.animate({
       center: coordinatesReprojection,
       zoom: zoom || this.DEFAULT_ZOOM,
-      duration: 500,
+      duration: this.DEFAULT_DURATION,
     });
   }
 
@@ -193,7 +191,7 @@ export class MapServiceOL {
       imageRatio: 2,
       source: source,
       style: style ?? StyleConstant.DEFAULT_VECTOR_LAYER_STYLE,
-      maxResolution: this.MAX_RESOLUTION,
+      // maxResolution: this.MAX_RESOLUTION,
       opacity: 0,
     });
 
@@ -507,6 +505,37 @@ export class MapServiceOL {
     else url = url.replace("/{layer_subCode}", "");
 
     return this.http.put(url, updateData);
+  }
+
+  public exportDrawSearchDataToExcel(
+    ids: string[],
+    layerData: LayerEditorModel
+  ) {
+    const data = {
+      ids: ids,
+      objClass: layerData,
+    };
+    const url = this.MAIN_API_URL.concat(
+      LayerConstant.LAYER_SEARCH_SPATIAL_EXPORT_DATA
+    );
+    return this.http.post(url, data, { responseType: "blob" });
+  }
+
+  public exportAttributeSearchDataToExcel(
+    layerCode: string,
+    layerSubCode: string,
+    searchKey: string
+  ) {
+    let url = this.MAIN_API_URL
+      .concat(LayerConstant.LAYER_EXPORT_DATA)
+      .replace("{layer_code}", layerCode.toLowerCase())
+      .replace("{searchKey}", searchKey);
+
+    if (layerSubCode)
+      url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
+    else url = url.replace("/{layer_subCode}", "");
+
+    return this.http.get(url, { responseType: "blob" });
   }
 
   //#endregion

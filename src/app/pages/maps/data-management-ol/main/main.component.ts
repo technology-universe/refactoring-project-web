@@ -220,33 +220,39 @@ export class MainComponent implements AfterViewInit {
     this._map.addLayer(this._singleHighlightModifyLayer);
     this._map.addLayer(this._modifyLayer);
 
-    // this._singleHighlightLayer.getSource().on('addfeature', event => {
-    //   const { feature } = event;
-    //   const dataId = feature.getProperties()['Id'];
+    this._singleHighlightLayer.getSource().on('addfeature', event => {
+      const { feature } = event;
+      // const dataId = feature.getProperties()['Id'];
 
-    //   if (!dataId) return;
+      // if (!dataId) return;
 
-    //   const layer = this.listLayers.find(element => {
-    //     const source = element['vectorImageLayer']?.getSource();
-    //     if (!source) return;
+      // Hạn chế số lượng Feature tối đa của lớp singleHighlightLayer là 1
+      const features = this._singleHighlightLayer.getSource().getFeatures();
+      if (features?.length > 1) {
+        features.forEach(element => {
+          if (element === feature) return;
+          this._singleHighlightLayer.getSource().removeFeature(element);
+        });
+      }
 
-    //     const hasFeature = source.hasFeature(feature);
-    //     return hasFeature;
-    //   });
+      // const layer = this.listLayers.find(element => {
+      //   const source = element['vectorImageLayer']?.getSource();
+      //   if (!source) return;
 
-    //   if (!layer) return;
+      //   const hasFeature = source.hasFeature(feature);
+      //   return hasFeature;
+      // });
 
-    //   this.getDataSingleHighlightFeature(dataId, layer);
-    // });
+      // if (!layer) return;
+
+      // this.getDataSingleHighlightFeature(dataId, layer);
+    });
 
     this._map.on('click', event => {
+      const resolution = this._view.getResolution();
       const pixel = event.pixel;
       const features = this._map.getFeaturesAtPixel(pixel);
       if (!features?.length) return;
-
-      // // Không đánh dấu cho marker mới tạo
-      // const isExistNewFeature = features.some(feature => !feature.getId());
-      // if (isExistNewFeature) return;
 
       for (const feature of features) {
         // Không đánh dấu lớp Quận/huyện
@@ -275,6 +281,11 @@ export class MainComponent implements AfterViewInit {
           const hasFeature = source.hasFeature(feature);
           return hasFeature;
         });
+
+        if (!layer) return;
+
+        const maxResolution = layer['vectorImageLayer'].getMaxResolution();
+        if (resolution > maxResolution) return;
 
         this.mapOLService.removeFeature(this._singleHighlightLayer);
         this.mapOLService.addFeature(this._singleHighlightLayer, feature);
@@ -814,7 +825,7 @@ export class MainComponent implements AfterViewInit {
     const features = source.getFeatures();
     if (!features?.length) return;
 
-    const feature = features.find(element => element.get('Code') === code);
+    const feature = features.find(element => element.get('Id') === dataId);
     if (!feature) return;
 
     this.getDataSingleHighlightFeature(dataId, layer);
@@ -1229,8 +1240,8 @@ export class MainComponent implements AfterViewInit {
     this.mapOLService.adjustZoomView(this._view, stepZoom);
   }
 
-  handleGoTo($event) {
-    this.mapOLService.goTo(this._view, $event);
+  handleGoToHome($event) {
+    this.mapOLService.goTo(this._view);
   }
 
   handleTrackPosition($event) {
