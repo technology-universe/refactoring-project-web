@@ -49,6 +49,7 @@ export class DetailRecordsComponent implements OnInit {
   chemical: boolean = false;
 
   admsProcedSectorCode: any;
+  notShowingFields = ["ObjClass"];
 
   constructor(
     public authService: AuthService,
@@ -191,7 +192,11 @@ export class DetailRecordsComponent implements OnInit {
       let type = this.allDataTable[0]?.admstrProcedSector?.code;
       const dateFormat = ["updatedAt", "createdAt", "issuedDate", "expiredDate"];
       this.checkField(type);
-      this.layerFields.forEach(item => this.objectData.push(item.name));
+      this.layerFields.forEach(item => {
+        if (!this.notShowingFields.includes(item.code)) {
+          this.objectData.push(item.name);
+        }
+      });
       for (let i = 0; i < this.allDataTable.length; i++) {
         let objectData = Object.keys(this.allDataTable[i]);
         let _dataDetail = {}

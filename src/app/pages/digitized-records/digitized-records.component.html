@@ -78,8 +78,10 @@
                                     <tr>
                                         <th class="text-center" style="width: 20%">{{'digitized-records-deparment' |
                                             translate}}</th>
-                                        <th class="text-center" style="width: 20%">{{'digitized-records-layer-data' |
-                                            translate}}</th>
+                                        <!-- <th class="text-center" style="width: 20%">{{'digitized-records-layer-data' |
+                                            translate}}</th> -->
+                                        <th class="text-center" style="width: 20%">{{'digitized-records-field-data' |
+                                            translate}}</th> 
                                         <th class="text-center" style="width: 20%">{{'digitized-records-business-code' |
                                             translate}}</th>
                                         <th class="text-center" style="width: 40%">{{'digitized-records-business-name' |
@@ -96,12 +98,18 @@
                                                 <i>{{'global_no-infor' | translate}}</i>
                                             </p>
                                         </td>
-                                        <td class="pl-3 text-center">
+                                        <!-- <td class="pl-3 text-center">
                                             <p *ngIf="row?.objClass?.name" class="mb-1">{{row?.objClass?.name}}</p>
                                             <p *ngIf="!row?.objClass?.name" class="not-found-content mb-1">
                                                 <i>{{'global_no-infor' | translate}}</i>
                                             </p>
-                                        </td>    
+                                        </td>     -->
+                                        <td class="pl-3 text-center">
+                                            <p *ngIf="row?.admstrProcedSector?.name" class="mb-1">{{row?.admstrProcedSector?.name}}</p>
+                                            <p *ngIf="!row?.admstrProcedSector?.name" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i>
+                                            </p>
+                                        </td>   
                                         <td class="pl-3 text-center">
                                             <p *ngIf="row?.businessCode" class="mb-1">{{row?.businessCode}}</p>
                                             <p *ngIf="!row?.businessCode" class="not-found-content mb-1">
