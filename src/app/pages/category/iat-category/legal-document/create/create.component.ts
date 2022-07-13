@@ -221,7 +221,7 @@ export class CreateComponent implements OnInit {
                     data: this._detail.scope
                 }
                 this.titleDocumentScope = this._detail.scope.name
-                
+
                 let replacedDocsDetail = this._detail.replacedDocs
                 this._selectboxReplacedDoc.currentValue = replacedDocsDetail.length > 0 ? replacedDocsDetail : null
             } else {
@@ -492,7 +492,7 @@ export class CreateComponent implements OnInit {
         }
     }
 
-    viewFile() {
+    async viewFile() {
         let value = this.actionFormGroupControl.attachedFile.value
         let extension = value.substr(value.lastIndexOf('.') + 1).toLowerCase()
         if (value == '' || value == null) {
@@ -503,7 +503,11 @@ export class CreateComponent implements OnInit {
         }
         else {
             this.downloadFileURI = value
-            this.viewFileModal.open(this._detail.code)
+            // this.viewFileModal.open(this._detail.code)
+            let blob = await fetch(this.downloadFileURI).then(r => r.blob());
+            const file = new Blob([blob], { type: 'application/pdf' });
+            const url = URL.createObjectURL(file);
+            window.open(url, '_blank');
         }
     }
 
