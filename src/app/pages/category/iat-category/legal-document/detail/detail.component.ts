@@ -11,6 +11,7 @@ import { ObjClassModel } from '@app/shared/models/user-permission.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { ViewFileComponent } from '../view-file/view-file.component';
+import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
 
 @Component({
     selector: 'app-detail',
@@ -19,6 +20,7 @@ import { ViewFileComponent } from '../view-file/view-file.component';
 })
 export class DetailComponent implements OnInit {
     @ViewChild(ViewFileComponent) viewFileModal;
+    @ViewChild('modal') _viewAttachFileModal: ViewAttachFileModalComponent;
     //delete modal
     @ViewChild(ConfirmModalComponent) deleteModal;
     title: string;
@@ -137,8 +139,9 @@ export class DetailComponent implements OnInit {
                 return this.toast.error(this.translate.instant('file-view-invalid'));
             }
             else {
-                this.downloadFileURI = this.legalDocDetail.attachedFile
-                this.viewFileModal.open(this.legalDocDetail.code)    
+                this.downloadFileURI = this.legalDocDetail.attachedFile;
+                // this.viewFileModal.open(this.legalDocDetail.code);
+                this._viewAttachFileModal.open(this.downloadFileURI);
             }
         }
     }
