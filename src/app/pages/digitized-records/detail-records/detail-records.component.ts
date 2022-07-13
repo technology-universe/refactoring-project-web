@@ -110,12 +110,6 @@ export class DetailRecordsComponent implements OnInit {
       }, {
         key: "businessCode",
         value: this.businessCode
-      }, {
-        key: "rowDepartmentCode",
-        value: this.rowDepartmentCode
-      }, {
-        key: "rowAdmstrProcedSectorCode",
-        value: this.rowAdmstrProcedSectorCode
       }
     ] as ChangeURLModel[];
 
@@ -129,6 +123,18 @@ export class DetailRecordsComponent implements OnInit {
       data.push({
         key: "objClassSubCode",
         value: this.objClassSubCode
+      });
+    }
+    if (this.rowDepartmentCode) {
+      data.push({
+        key: "rowDepartmentCode",
+        value: this.rowDepartmentCode
+      });
+    }
+    if (this.rowAdmstrProcedSectorCode) {
+      data.push({
+        key: "rowAdmstrProcedSectorCode",
+        value: this.rowAdmstrProcedSectorCode
       });
     }
     this.BasicService.replaceUrlParams(currentUrl, data);
@@ -178,10 +184,13 @@ export class DetailRecordsComponent implements OnInit {
   }
 
   loadData() {
-    let paramExtends = {
-      departmentCode: this.rowDepartmentCode,
-      admstrProcedSectorCode: this.rowAdmstrProcedSectorCode
-    };
+    let paramExtends = null;
+    if (this.rowDepartmentCode && this.rowAdmstrProcedSectorCode) {
+      paramExtends = {
+        departmentCode: this.rowDepartmentCode,
+        admstrProcedSectorCode: this.rowAdmstrProcedSectorCode
+      };
+    }
     this.service.getFile(this.page, this.sortBy, this.sort, 
       this.searchKey, this.typeCode, this.businessCode, this.objClassCode, this.objClassSubCode, paramExtends
     ).subscribe(rs => {
