@@ -330,8 +330,11 @@ export class DigitizedRecordsComponent implements OnInit {
       typeCode: "file",
       objClassCode: (row?.objClass?.code) ? row.objClass.code : "",
       departmentID: this.departmentID,
-      admsProcedSectorCode: this.admsProcedSectorCode
+      admsProcedSectorCode: this.admsProcedSectorCode,
+      rowDepartmentCode: (row?.department?.code) ? row.department.code : "",
+      rowAdmstrProcedSectorCode: (row?.admstrProcedSector?.code) ? row.admstrProcedSector.code : ""
     };
+    
     if (row?.objClass?.subCode) queryParamsExtends["objClassSubCode"] = row.objClass.subCode;
 
     this.routerService.navigate(["/digitized-records/detail"], {

@@ -26,6 +26,8 @@ export class DetailRecordsComponent implements OnInit {
   businessCode: string;
   objClassCode: string;
   objClassSubCode: string;
+  rowDepartmentCode: any;
+  rowAdmstrProcedSectorCode: any;
   page: number = 1;
   pageSize: number = 10;
   layerFields: LayerFieldsModel[] = []
@@ -74,6 +76,8 @@ export class DetailRecordsComponent implements OnInit {
       this.objClassSubCode = data.objClassSubCode;
       this.departmentID = data.departmentID;
       this.admsProcedSectorCode = data.admsProcedSectorCode;
+      this.rowDepartmentCode = data.rowDepartmentCode;
+      this.rowAdmstrProcedSectorCode = data.rowAdmstrProcedSectorCode;
       if (this.searchKey) {
         this.searchInput = decodeURIComponent(this.searchKey)
       }
@@ -106,6 +110,12 @@ export class DetailRecordsComponent implements OnInit {
       }, {
         key: "businessCode",
         value: this.businessCode
+      }, {
+        key: "rowDepartmentCode",
+        value: this.rowDepartmentCode
+      }, {
+        key: "rowAdmstrProcedSectorCode",
+        value: this.rowAdmstrProcedSectorCode
       }
     ] as ChangeURLModel[];
 
@@ -168,7 +178,13 @@ export class DetailRecordsComponent implements OnInit {
   }
 
   loadData() {
-    this.service.getFile(this.page, this.sortBy, this.sort, this.searchKey, this.typeCode, this.businessCode, this.objClassCode, this.objClassSubCode).subscribe(rs => {
+    let paramExtends = {
+      departmentCode: this.rowDepartmentCode,
+      admstrProcedSectorCode: this.rowAdmstrProcedSectorCode
+    };
+    this.service.getFile(this.page, this.sortBy, this.sort, 
+      this.searchKey, this.typeCode, this.businessCode, this.objClassCode, this.objClassSubCode, paramExtends
+    ).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         let data = result.data as ListPagingModel;
