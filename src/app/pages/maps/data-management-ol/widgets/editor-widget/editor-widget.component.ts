@@ -99,6 +99,10 @@ export class EditorWidgetComponent implements OnInit {
     this.excelFileData = null;
     this.clearReviewImportDataLayer();
     this.selectedLayer = $event.data as LayerListModel;
+    this.onSelectLayer.emit({
+      data: this.selectedLayer,
+      mode: this.selectedAddingMode
+    });
     this.pubSubService.onSelectLayerPub(this.selectedLayer);
   }
 

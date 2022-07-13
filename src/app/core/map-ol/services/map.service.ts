@@ -24,6 +24,7 @@ import { LayerConstant } from '@app/core/constant/api-main/Layer_Constant';
 import { Coordinate } from 'ol/coordinate';
 import { createBox, GeometryFunction } from "ol/interaction/Draw";
 import { LayerEditorModel } from '@app/shared/models/layerlist.model';
+import { FeatureLike } from 'ol/Feature';
 
 @Injectable({
   providedIn: "root",
@@ -210,6 +211,7 @@ export class MapServiceOL {
   public initWardImageLayer(): Image<ImageSource> {
     const source = this.initImageWMSSourceByCode(this.WARD_CODE);
     const layer = this.initImageLayer(source);
+    layer.setOpacity(0);
 
     return layer;
   }
@@ -346,7 +348,7 @@ export class MapServiceOL {
     source.addFeature(cloneFeature);
   }
 
-  public getDistrictPropertiesFeature(source: VectorSource, features: Feature[]): any {
+  public getDistrictPropertiesFeature(source: VectorSource, features: Feature[] | FeatureLike[]): any {
     if (!features.length) return;
     const feature = features.find(feature => {
       return source.hasFeature(feature);
@@ -362,7 +364,7 @@ export class MapServiceOL {
     return districtProperties;
   }
 
-  public getWardPropertiesFeature(source: VectorSource, features: Feature[]): any {
+  public getWardPropertiesFeature(source: VectorSource, features: Feature[] | FeatureLike[]): any {
     if (!features.length) return;
     const feature = features.find(feature => {
       return source.hasFeature(feature);
@@ -536,6 +538,14 @@ export class MapServiceOL {
     else url = url.replace("/{layer_subCode}", "");
 
     return this.http.get(url, { responseType: "blob" });
+  }
+
+  public getEnterpriseDpiByCode(code: string) {
+    const url = this.MAIN_API_URL
+      .concat(LayerConstant.ENTERPRISE_DPI_GET_DETAIL_BY_CODE)
+      .replace("{code}", code);
+
+    return this.http.get(url);
   }
 
   //#endregion
