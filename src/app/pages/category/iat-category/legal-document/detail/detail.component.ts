@@ -92,7 +92,7 @@ export class DetailComponent implements OnInit {
                 this.listJoin = this.listAdmstrProcedSector + this.listKindMissions
 
                 this.listReplacedDocs = this.flattenList(this.legalDocDetail.replacedDocs, 'code')
-                
+
             } else {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
@@ -131,7 +131,7 @@ export class DetailComponent implements OnInit {
         this.deleteModal.close();
     }
 
-    viewFile() {
+    async viewFile() {
         if (this.legalDocDetail.attachedFile) {
             let value = this.legalDocDetail.attachedFile
             let extension = value.substr(value.lastIndexOf('.') + 1).toLowerCase()
@@ -141,7 +141,12 @@ export class DetailComponent implements OnInit {
             else {
                 this.downloadFileURI = this.legalDocDetail.attachedFile;
                 // this.viewFileModal.open(this.legalDocDetail.code);
-                this._viewAttachFileModal.open(this.downloadFileURI);
+                
+                //this._viewAttachFileModal.open(this.downloadFileURI);
+                let blob = await fetch(this.downloadFileURI).then(r => r.blob());
+                const file = new Blob([blob], { type: 'application/pdf' });
+                const url = URL.createObjectURL(file);
+                window.open(url, '_blank');
             }
         }
     }
