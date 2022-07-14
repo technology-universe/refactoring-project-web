@@ -140,12 +140,22 @@ export class DetailComponent implements OnInit {
             }
             else {
                 this.downloadFileURI = this.legalDocDetail.attachedFile;
-                // this.viewFileModal.open(this.legalDocDetail.code);
-                
-                //this._viewAttachFileModal.open(this.downloadFileURI);
+                let extensionArr =  this.downloadFileURI.split(".");
+                let extension = extensionArr[extensionArr.length - 1];
+                let fileType = 'application/pdf';
                 let blob = await fetch(this.downloadFileURI).then(r => r.blob());
-                const file = new Blob([blob], { type: 'application/pdf' });
-                const url = URL.createObjectURL(file);
+                let url = '';
+                if (extension.toLowerCase() === 'doc' || extension.toLocaleLowerCase() === 'docx') {
+                    fileType = 'application/octet-stream';
+                    url = 'https://docs.google.com/viewerng/viewer?url=' + this.downloadFileURI;
+                } else {
+                    fileType = 'application/pdf';
+                    const file = new Blob([blob], { type: fileType });
+                    url = URL.createObjectURL(file);
+                }
+                // this.viewFileModal.open(this.legalDocDetail.code);
+                //this._viewAttachFileModal.open(this.downloadFileURI);
+                
                 window.open(url, '_blank');
             }
         }
