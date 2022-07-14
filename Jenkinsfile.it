@@ -45,11 +45,16 @@ pipeline {
         }
         stage('Build Binary') {
             steps {
-                script{
-                    sh '''#! /bin/bash
-                        echo "Build binary release"
-                        docker run --rm -v ${WORKSPACE}:/app node:12-alpine /bin/sh -c "cd /app;npm install;npm run build --prod --aot=true --output-hashing=all"
-                    '''
+                script {
+                    if (env.BRANCH_NAME == 'dev') {
+                        sh '''
+                            docker run --rm -v ${WORKSPACE}:/app node:12-alpine /bin/sh -c "cd /app;npm install;npm run build:dev --optimization --aot=true  --build-optimizer --output-hashing=all"
+                        '''
+                    } else {
+                        sh '''
+                            docker run --rm -v ${WORKSPACE}:/app node:12-alpine /bin/sh -c "cd /app;npm install;npm run build --configuration=production --optimization --aot=true  --build-optimizer --output-hashing=all"
+                        '''
+                    }
                 }
             }
         }
