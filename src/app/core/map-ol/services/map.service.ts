@@ -13,9 +13,9 @@ import ImageSource from 'ol/source/Image';
 import { Fill, Icon, RegularShape, Stroke, Style, Circle } from 'ol/style';
 import { Draw, Interaction, Modify } from 'ol/interaction';
 import { Extent } from 'ol/extent';
-import { Geometry, Point } from 'ol/geom';
+import { Geometry, Point, Polygon } from 'ol/geom';
 import { register } from 'ol/proj/proj4';
-import { fromLonLat, transformExtent } from 'ol/proj';
+import { fromLonLat, transform, transformExtent } from 'ol/proj';
 import { bbox as bboxStrategy } from 'ol/loadingstrategy';
 
 import proj4 from 'proj4';
@@ -25,6 +25,7 @@ import { Coordinate } from 'ol/coordinate';
 import { createBox, GeometryFunction } from "ol/interaction/Draw";
 import { LayerEditorModel } from '@app/shared/models/layerlist.model';
 import { FeatureLike } from 'ol/Feature';
+import { SRID } from '../constants/srid.const';
 
 @Injectable({
   providedIn: "root",
@@ -37,8 +38,8 @@ export class MapServiceOL {
   private readonly WORK_SPACE_NAME = 'DOIT_DEV';
   private readonly GEOSERVER_WMS_API_URL = 'https://10.70.123.107/geoserver/DOIT_DEV/wms';
   private readonly GEOSERVER_OWS_API_URL = 'https://10.70.123.107/geoserver/DOIT_DEV/ows';
-  private readonly PROJCS_NAME_DEFAULT = 'EPSG:4326';
-  private readonly PROJCS_NAME = 'EPSG:8439';
+  private readonly PROJCS_NAME_DEFAULT = SRID.WGS84.project;
+  private readonly PROJCS_NAME = SRID.VN2000.project;
   private readonly CENTER_COORDINATES = [106.7, 11.15];
   private readonly DEFAULT_ZOOM = 10;
   private readonly MIN_ZOOM = 10;
@@ -163,6 +164,11 @@ export class MapServiceOL {
     });
   }
 
+  public transformCoordinate(coordinates: Coordinate, source, destination) {
+    const result = transform(coordinates, source, destination);
+    return result;
+  }
+
   //#endregion
 
   //#region Layer
@@ -257,27 +263,28 @@ export class MapServiceOL {
   }
 
   public initVectorSourceByCode(code: string, extent?: Extent): VectorSource {
-    const url = `${this.GEOSERVER_OWS_API_URL}?service=WFS&version=1.1.0&request=GetFeature&typename=${this.WORK_SPACE_NAME}:${code}&outputFormat=application/json&srsname=${this.PROJCS_NAME}&bbox=${extent ? extent.join(',') : '{{bbox}}'},${this.PROJCS_NAME}`;
+    const url = `${this.GEOSERVER_OWS_API_URL}?service=WFS&version=1.1.0&request=GetFeature&typename=${this.WORK_SPACE_NAME}:${code}&outputFormat=application/json&srsname=${this.PROJCS_NAME}`;
 
     const source = new VectorSource({
       format: new GeoJSON(),
-      url: extent => (
-        url.replace('{{bbox}}', extent.join(','))
-      ),
-      loader: function (extent, resolution, projection, success, failure) {
-        var proj = projection.getCode();
+      // url: extent => (
+      //   url.replace('{{bbox}}', extent.join(','))
+      // ),
+      loader: (extent, resolution, projection, success, failure) => {
+        // const proj = projection.getCode();        
+        // const _url = url.replace('{{bbox}}', extent.join(','));
 
-        var _url = url.replace('{{bbox}}', extent.join(','));
-        var xhr = new XMLHttpRequest();
-        xhr.open('GET', _url);
-        var onError = function () {
+        const onError = () => {
           source.removeLoadedExtent(extent);
           failure();
         }
+
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET', url);
         xhr.onerror = onError;
-        xhr.onload = function () {
+        xhr.onload = () => {
           if (xhr.status == 200) {
-            var features = source.getFormat().readFeatures(xhr.responseText);
+            const features = source.getFormat().readFeatures(xhr.responseText);
             source.addFeatures(features as Feature[]);
             success(features as Feature[]);
           } else {
@@ -296,9 +303,9 @@ export class MapServiceOL {
 
   //#region Feature
 
-  public initFeature(coordinates?: Coordinate): Feature {
+  public initFeature(geometry: Geometry): Feature {
     const feature = new Feature({
-      geometry: coordinates ? new Point(coordinates) : null,
+      geometry: geometry,
     });
     return feature;
   }
@@ -348,29 +355,29 @@ export class MapServiceOL {
     source.addFeature(cloneFeature);
   }
 
-  public getDistrictPropertiesFeature(source: VectorSource, features: Feature[] | FeatureLike[]): any {
-    if (!features.length) return;
-    const feature = features.find(feature => {
-      return source.hasFeature(feature);
-    });
+  public getDistrictPropertiesFeature(source: VectorSource, coordinate: Coordinate): any {
+    if (!source || !coordinate) return;
 
-    const properties = feature?.getProperties();
+    const features = source?.getFeaturesAtCoordinate(coordinate);
+    if (!features?.length) return;
+
+    const properties = features[0].getProperties();
     const districtProperties = properties ? {
       code: properties.Code,
       name: properties.Name,
-      type: properties.Level
+      type: properties.Level,
     } : null;
 
     return districtProperties;
   }
 
-  public getWardPropertiesFeature(source: VectorSource, features: Feature[] | FeatureLike[]): any {
-    if (!features.length) return;
-    const feature = features.find(feature => {
-      return source.hasFeature(feature);
-    });
+  public getWardPropertiesFeature(source: VectorSource, coordinate: Coordinate): any {
+    if (!source || !coordinate) return;
 
-    const properties = feature?.getProperties();
+    const features = source?.getFeaturesAtCoordinate(coordinate);
+    if (!features?.length) return;
+
+    const properties = features[0].getProperties();
     const wardProperties = properties ? {
       code: properties.Code,
       name: properties.Name,
@@ -439,29 +446,17 @@ export class MapServiceOL {
   //#region Data
 
   getLayerByAuth(wrapper, src) {
-    const client = new XMLHttpRequest();
-    client.responseType = 'blob';
-    client.open('GET', src);
+    const xhr = new XMLHttpRequest();
+    xhr.responseType = 'blob';
+    xhr.open('GET', src);
     // client.setRequestHeader("Authorization", "admin");
-    client.onload = function () {
-      const urlData = URL.createObjectURL(client.response);
+    xhr.onload = function () {
+      const urlData = URL.createObjectURL(xhr.response);
       if (wrapper.getImage()) {
         wrapper.getImage()['src'] = urlData;
       }
     };
-    client.send();
-  }
-
-  getListLayer() {
-    const client = new XMLHttpRequest();
-    client.responseType = 'json';
-    client.open('GET', 'http://10.70.123.107:8080/geoserver/rest/workspaces/DOIT_DEV/layers.json');
-    client.setRequestHeader("Authorization", "admin");
-    client.onload = function () {
-      console.log(client.response);
-
-    };
-    client.send();
+    xhr.send();
   }
 
   public getFeatureOfLayerById(
@@ -546,6 +541,25 @@ export class MapServiceOL {
       .replace("{code}", code);
 
     return this.http.get(url);
+  }
+
+  public importFeatureByExcelToLayer(
+    layerCode: string,
+    layerSubCode: string,
+    file: any
+  ) {
+    let url = this.MAIN_API_URL
+      .concat(LayerConstant.LAYER_IMPORT_DATA)
+      .replace("{layer_code}", layerCode.toLowerCase());
+
+    if (layerSubCode)
+      url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
+    else url = url.replace("/{layer_subCode}", "");
+
+    const formData = new FormData();
+    formData.append("File", file);
+
+    return this.http.post(url, formData);
   }
 
   //#endregion

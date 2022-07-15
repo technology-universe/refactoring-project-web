@@ -16,6 +16,8 @@ import { PopupDataComponent } from './reused/popup-data/popup-data.component';
 import { PopupExtendComponent } from './reused/popup-data/popup-extend/popup-extend.component';
 import { PopupEditorComponent } from './reused/popup-editor/popup-editor.component';
 import { LinkTableMngModule } from './add-on-modules/link-table-mng/link-table-mng.module';
+import { ImportExcelComponent } from './widgets/editor-widget/import-excel/import-excel.component';
+import { HandmadeComponent } from './widgets/editor-widget/handmade/handmade.component';
 
 @NgModule({
   declarations: [
@@ -27,7 +29,7 @@ import { LinkTableMngModule } from './add-on-modules/link-table-mng/link-table-m
     FillCoordinatesInputComponent,
     PopupDataComponent, 
     PopupExtendComponent, 
-    PopupEditorComponent, 
+    PopupEditorComponent, ImportExcelComponent, HandmadeComponent, 
   ],
   imports: [
     CommonModule,

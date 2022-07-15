@@ -11,6 +11,8 @@ import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
 import { SearchWidgetConfig } from './search-widget.config';
 import { AuthService } from '@core/services/auth/auth.service';
 import { SearchboxComponent } from '@reused/searchbox/searchbox.component';
+import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
+import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
 
 @Component({
   selector: 'search-widget',
@@ -20,22 +22,27 @@ import { SearchboxComponent } from '@reused/searchbox/searchbox.component';
 export class SearchWidgetComponent implements OnInit {
 
   //#region Input, Output
-  
+
   @Input() set inputCurrentRole(value: string) {
     this._currentRole = value;
   }
-  
+
   @Input() set inputListLayers(value: LayerListModel[]) {
     this.listLayers = value;
+    for (const layer of this.listLayers) {
+      if (!this.checkPermission(layer, this._permissionType))
+        this.listLayers = Basic.removeObj(this.listLayers, layer);
+    }
   }
 
-  @Input() set inputSelectedLayerFields(value: LayerFieldsModel[]) {    
+  @Input() set inputSelectedLayerFields(value: LayerFieldsModel[]) {
+    if (!value) return;
     this.selectedLayerFields = this.filterNotShowingFields(value, SearchWidgetConfig.notShowingFields);
     if (this._currentRole === "LGSP") {
       this.selectedLayerFields = this.filterNotSharingFields(this.selectedLayerFields);
     }
   }
-  
+
   @Output() onClose = new EventEmitter<any>();
   @Output() onSelectLayer = new EventEmitter<object>();
   @Output() onClickSearchRow = new EventEmitter<object>();
@@ -45,8 +52,8 @@ export class SearchWidgetComponent implements OnInit {
   @Output() onExportDataDrawSearchToExcel = new EventEmitter<object>();
   @Output() onExportDataAttributeSearchToExcel = new EventEmitter<object>();
 
-  @ViewChild(SelectboxWSearchComponent) _selectbox;
-  @ViewChild(SearchboxComponent) _searchbox;
+  @ViewChild(SelectboxWSearchComponent) selectboxWSearchComponent;
+  @ViewChild(SearchboxComponent) searchboxComponent;
 
   //#endregion
 
@@ -57,6 +64,7 @@ export class SearchWidgetComponent implements OnInit {
   //#region Variable
 
   private _currentRole: string;
+  private _permissionType: PermissionType = PermissionType.view;
 
   widgetSize: string = "md";
 
@@ -78,7 +86,6 @@ export class SearchWidgetComponent implements OnInit {
   allResults: number = 0;
 
   isSearching: boolean = false;
-  // Search Attributes
   searchKey: string = "";
   selectboxTitle: string = "search-widget-selectbox_title";
 
@@ -89,21 +96,22 @@ export class SearchWidgetComponent implements OnInit {
   //#endregion
 
   //#region Constructor
-  
+
   constructor(
     public translate: TranslateService,
+    private userPermService: UserPermissionService,
     private pubSubService: PubSubService,
     private searchService: SearchService,
     private toast: ToastrService,
     private authService: AuthService
-    ) {
+  ) {
   }
 
   //#endregion
 
   //#region Lifecycle Hook
 
-  ngOnInit(): void {}
+  ngOnInit(): void { }
 
   //#endregion
 
@@ -116,10 +124,10 @@ export class SearchWidgetComponent implements OnInit {
     this.selectedLayer = null;
   }
 
-  handleSelectLayer(typeOfSearch, $event) {    
+  handleSelectLayer(typeOfSearch, $event) {
     this.clearAttributesSearch();
     this.handleClearDrawSearch();
-    
+
     this.page = 1;
     this.selectedLayer = $event.data as LayerListModel;
     this.isSearchAttributes = typeOfSearch === SearchWidgetConfig.typeOfSearch.attributes;
@@ -170,7 +178,7 @@ export class SearchWidgetComponent implements OnInit {
     };
     this.onDrawSearch.emit(data);
   }
-  
+
   handleClearDrawSearch() {
     this.selectedDrawSearchType = "";
     this.showingResults = [];
@@ -231,6 +239,10 @@ export class SearchWidgetComponent implements OnInit {
     })
   }
 
+  checkPermission(objClass: LayerListModel, type: PermissionType) {
+    return this.userPermService.checkPermission(objClass, type)
+  }
+
   //#endregion
 
   //#region Method
@@ -238,7 +250,7 @@ export class SearchWidgetComponent implements OnInit {
   open() {
     this.isHiddenSearchWidget = false;
     this.widgetSize = 'md';
-    this._selectbox.refresh();
+    this.selectboxWSearchComponent.refresh();
   }
 
   close() {
@@ -258,7 +270,7 @@ export class SearchWidgetComponent implements OnInit {
   }
 
   clearAttributesSearch() {
-    if (this._searchbox) this._searchbox.refresh();
+    if (this.searchboxComponent) this.searchboxComponent.refresh();
 
     this.searchKey = "";
     this.showingResults = [];
@@ -273,7 +285,7 @@ export class SearchWidgetComponent implements OnInit {
     }
     this.isSearching = false;
   }
-  
+
   resultDataProcessing(item) {
     let obj = {};
     for (let field of this.selectedLayerFields) {
@@ -294,7 +306,7 @@ export class SearchWidgetComponent implements OnInit {
       }
     }
     return obj;
-  }  
+  }
 
   filterNotShowingFields(fields: LayerFieldsModel[], notShowingFields: string[]): LayerFieldsModel[] {
     const result = fields.filter(field => !notShowingFields.includes(field.code));
@@ -307,5 +319,5 @@ export class SearchWidgetComponent implements OnInit {
   }
 
   //#endregion
-  
+
 }

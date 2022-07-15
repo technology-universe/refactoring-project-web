@@ -1,7 +1,8 @@
-import { Component, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { SRID } from '@app/core/map-ol/constants/srid.const';
+import { MapServiceOL } from '@app/core/map-ol/services/map.service';
 import { Validator } from '@core/lib/validator';
-import { MapService } from '@core/map/services/map.service';
 
 @Component({
   selector: 'fill-coordinates-input',
@@ -9,14 +10,15 @@ import { MapService } from '@core/map/services/map.service';
   styleUrls: ['./fill-coordinates-input.component.scss']
 })
 export class FillCoordinatesInputComponent implements OnInit {
-  selectedSRID: string = "VN2000";
+  srid = SRID;
+  selectedSRID: string = SRID.VN2000.code;
   placeholderLong: string = "592216.5515";
   placeholderLat: string = "1238779.5385";
   fillCoodinatesInputFormGroup: FormGroup;
 
   @Output() onSubmit = new EventEmitter<object>()
 
-  constructor(private mapService: MapService) {}
+  constructor(private mapOLService: MapServiceOL) {}
 
   ngOnInit(): void {
     this.fillCoodinatesInputFormGroup = new FormGroup({
@@ -32,31 +34,26 @@ export class FillCoordinatesInputComponent implements OnInit {
     return this.fillCoodinatesInputFormGroup.get('latitude');
   }
 
-  clickLink(){
+  handleSubmit(){
     const form = this.fillCoodinatesInputFormGroup.value;
-    if (this.selectedSRID === "VN2000") {
-      this.onSubmit.emit(form); 
+    const coord = [parseFloat(form.longitude), parseFloat(form.latitude)];
+    if (this.selectedSRID === SRID.VN2000.code) {
+      this.onSubmit.emit(coord); 
     }
-    if (this.selectedSRID === "WGS84") {
-      let coordWGS84 = [parseFloat(form.longitude), parseFloat(form.latitude)];
-      this.mapService.transformPointWGS84ToVN2000(coordWGS84, e => {
-        let data = {
-          longitude: e[0],
-          latitude: e[1] 
-        }
-        this.onSubmit.emit(data);
-      })
+    if (this.selectedSRID === SRID.WGS84.code) {
+      const coordVN2000 = this.mapOLService.transformCoordinate(coord, SRID.WGS84.project, SRID.VN2000.project);
+      this.onSubmit.emit(coordVN2000);
     }
     
   }
 
-  onSelectSRID(srid: string){
+  handleSelectSRID(srid: string){
     this.selectedSRID = srid;
-    if (this.selectedSRID === "VN2000") {
+    if (this.selectedSRID === SRID.VN2000.code) {
       this.placeholderLong = "592216.5515";
       this.placeholderLat = "1238779.5385";
     }
-    if (this.selectedSRID === "WGS84") {
+    if (this.selectedSRID === SRID.WGS84.code) {
       this.placeholderLong = "106.7606779";
       this.placeholderLat = "11.0378657";
     }

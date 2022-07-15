@@ -1,0 +1,141 @@
+<div class="text-note">
+  <p class="mb-2">
+    <i>{{ "editor-widget-note_infor" | translate }} {{ selectedLayer.name }}</i>
+  </p>
+  <p class="warning-status ml-0">
+    {{ "editor-widget-note_infor_vn2000" | translate }}
+  </p>
+  <div
+    class="mb-2"
+    *ngIf="selectedLayer.shapeType === 'Point' && isFillInputAddingMode"
+  >
+    <fill-coordinates-input
+      (onSubmit)="handleSubmitFillingCoordinates($event)"
+    ></fill-coordinates-input>
+  </div>
+  <div class="text-right mb-2" *ngIf="!isAdding">
+    <button
+      class="btn btn-primary"
+      *ngIf="selectedLayer.shapeType === 'Point' && !isFillInputAddingMode"
+      (click)="handleToggleFillInput(true)"
+      title="{{ 'editor-widget-fill_input' | translate }}"
+    >
+      <i class="mdi mdi-pencil-box-outline"></i>
+    </button>
+    <button
+      class="btn btn-secondary"
+      *ngIf="selectedLayer.shapeType === 'Point' && isFillInputAddingMode"
+      (click)="handleToggleFillInput(false)"
+      title="{{ 'editor-widget-cancel_fill_input' | translate }}"
+    >
+      <i class="mdi mdi-pencil-off"></i>
+    </button>
+    <button
+      class="btn btn-secondary"
+      (click)="handleCancelAdd()"
+      title=" {{ 'editor-widget-cancel_add' | translate }}"
+    >
+      <i class="mdi mdi-close"></i>
+    </button>
+  </div>
+</div>
+<div *ngIf="isAdding" class="card note-box">
+  <div class="card-body content">
+    <div class="text-center">
+      <div class="mt-4 mb-4">
+        <i
+          *ngIf="selectedLayer.shapeType === 'Point'"
+          class="mdi mdi-map-marker-plus-outline mdi-36px text-primary"
+        ></i>
+        <i
+          *ngIf="selectedLayer.shapeType === 'Polygon'"
+          class="mdi mdi-map-plus mdi-36px text-primary"
+        ></i>
+      </div>
+    </div>
+    <div class="mt-4 mb-4">
+      {{ "editor-widget-add_feature_1" | translate }}
+      <b>{{ selectedLayer.name }}</b>
+      {{ "editor-widget-add_feature_2" | translate }}
+      <b>[{{ addingData }}]</b>
+      <span *ngIf="selectedLayer.shapeType === 'Point'">
+        {{ "editor-widget-add_feature_3" | translate }}
+        <b>{{
+          distWard?.ward?.name
+            ? distWard?.ward?.name
+            : ("global_unknown" | translate)
+        }}</b
+        >,
+        {{ distWard?.district?.type }}
+        <b>
+          {{
+            distWard?.district?.name
+              ? distWard?.district?.name
+              : ("global_unknown" | translate)
+          }}</b
+        >.
+      </span>
+      <p *ngIf="!isValidDistWard()" class="error-status mb-0 ml-0">
+        {{ "editor-widget-add_feature_error" | translate }}
+      </p>
+    </div>
+  </div>
+  <div class="card-footer border-top text-center">
+    <div class="d-flex">
+      <div class="flex-fill">
+        <button
+          class="btn btn-grp"
+          [disabled]="!isValidDistWard()"
+          (click)="handleSubmitAdd()"
+          title="{{ 'global_submit' | translate }}"
+        >
+          <i class="mdi mdi-check mdi-18x text-success"></i>
+        </button>
+      </div>
+      <div class="flex-fill">
+        <button
+          class="btn btn-grp"
+          (click)="handleRefreshAdd()"
+          title="{{ 'global_refresh' | translate }}"
+        >
+          <i class="mdi mdi-refresh mdi-18x text-info"></i>
+        </button>
+      </div>
+      <div class="flex-fill">
+        <button
+          class="btn btn-grp"
+          (click)="handleCancelAdd()"
+          title="{{ 'global_cancel' | translate }}"
+        >
+          <i class="mdi mdi-cancel mdi-18x text-secondary"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<div *ngIf="isContinueAdding" class="card note-box">
+  <div class="card-body content">
+    <div class="mt-4 mb-4">
+      {{ "editor-widget-note_continue_adding" | translate }}
+      <b>{{ selectedLayer.name }}</b>
+    </div>
+  </div>
+  <div class="card-footer text-center">
+    <div class="text-center">
+      <button
+        class="btn btn-success"
+        (click)="handleContinueAdding()"
+        title="{{ 'global_refresh' | translate }}"
+      >
+        <i class="mdi mdi-refresh"></i> Tiếp tục
+      </button>
+      <button
+        class="btn btn-danger"
+        (click)="handleCancelContinueAdding()"
+        title="{{ 'global_cancel' | translate }}"
+      >
+        <i class="mdi mdi-cancel"></i> {{ "global_cancel" | translate }}
+      </button>
+    </div>
+  </div>
+</div>

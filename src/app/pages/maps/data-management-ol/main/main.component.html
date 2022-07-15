@@ -44,9 +44,12 @@
       (onClose)="closeSearchWidget()"
     ></search-widget>
     <editor-widget
+      [inputListLayers]="listLayers"
       (onSelectLayer)="onSelectLayerEditor($event)"
       (onAction)="onActionEditor($event)"
       (onClose)="closeEditorWidget()"
+      (onSubmitInputCoordinates)="handleSubmitInputCoordinates($event)"
+      (onReviewImportFeature)="handleReviewImportFeature($event)"
     ></editor-widget>
     <div class="group-btn">
       <button
