@@ -2,6 +2,9 @@ import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { LayerListModel } from '@shared/models/layerlist.model';
 import { AuthService } from '@core/services/auth/auth.service';
+import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { MapClickedModel } from '@app/shared/models/global.model';
+import { Coordinate } from 'ol/coordinate';
 
 @Component({
   selector: 'handmade',
@@ -16,42 +19,34 @@ export class HandmadeComponent implements OnInit {
     this.selectedLayer = value;
   }
 
-  @Input() set inputAddingData(value: any) {
-    this.addingData = value;
+  @Input() set inputCoordinateData(value: MapClickedModel) {
+    this.coordinateData = value;
   }
 
-  @Input() set inputDistWard(value: any) {
-    this.distWard = value;
-  }
-
-  @Input() set inputIsAdding(value: boolean) {
-    this.isAdding = value;
-  }
-
-  @Input() set inputIsContinueAdding(value: boolean) {
-    this.isContinueAdding = value;
-  }
-
-  @Output() onRefresh = new EventEmitter<object>();
-  @Output() onCancel = new EventEmitter<object>();
-  @Output() onSubmit = new EventEmitter<object>();
-  @Output() onInputCoordinates = new EventEmitter<object>();
+  @Output() onRefresh = new EventEmitter();
+  @Output() onCancel = new EventEmitter();
+  @Output() onSubmit = new EventEmitter<MapClickedModel>();
+  @Output() onSubmitInputCoordinate = new EventEmitter<Coordinate>();
 
   //#endregion
 
   //#region Constant
+  
+  readonly DRAW_TYPE = {
+    Point: DrawType.Point,
+    Polygon: DrawType.Polygon,
+  }
 
   //#endregion
 
   //#region Variable
 
   selectedLayer: LayerListModel;
-  addingData: any;
-  distWard: any;
+  coordinateData: MapClickedModel;
 
-  isAdding: boolean = false;
-  isContinueAdding: boolean = false;
-  isFillInputAddingMode: boolean = false;
+  activeAddingConfirmBox: boolean = false;
+  activeAddingContinueConfirmBox: boolean = false;
+  activeInputCoordinateBox: boolean = false;
 
   //#endregion
 
@@ -74,34 +69,38 @@ export class HandmadeComponent implements OnInit {
   //#region Event
 
   handleSubmitAdd() {
-    this.onSubmit.emit();
+    this.onSubmit.emit(this.coordinateData);
   }
 
   handleRefreshAdd() {
+    this.hideAllBox();
     this.onRefresh.emit();
   }
 
   handleCancelAdd() {
+    this.hideAllBox();
     this.onCancel.emit();
   }
 
   handleContinueAdding() {
-    this.isContinueAdding = false;
-    this.handleRefreshAdd();
+    this.hideAllBox();
+    this.onRefresh.emit();
   }
 
   handleCancelContinueAdding() {
-    this.isContinueAdding = false;
-    this.handleCancelAdd();
+    this.hideAllBox();
+    this.onCancel.emit();
   }
 
-  handleSubmitFillingCoordinates(coord) {
-    this.isFillInputAddingMode = false;
-    this.onInputCoordinates.emit(coord);
+  handleSubmitInputCoordinate($event) {
+    const coordinate = $event as Coordinate;
+    this.showAddingConfirmBox();
+    this.onSubmitInputCoordinate.emit(coordinate);
   }
 
-  handleToggleFillInput($event) {
-    this.isFillInputAddingMode = $event;
+  handleToggleInputCoordinate($event) {
+    const toggle = $event as boolean;
+    this.activeInputCoordinateBox = toggle;
   }
 
   //#endregion
@@ -112,12 +111,35 @@ export class HandmadeComponent implements OnInit {
 
   //#region Method
 
+  showAddingConfirmBox() {
+    this.activeInputCoordinateBox = false;
+    this.activeAddingConfirmBox = true;
+    this.activeAddingContinueConfirmBox = false;
+  }
+
+  showAddingContinueConfirmBox() {
+    this.activeInputCoordinateBox = false;
+    this.activeAddingConfirmBox = false;
+    this.activeAddingContinueConfirmBox = true;
+  }
+
+  showInputCoordinateBox() {
+    this.activeInputCoordinateBox = true;
+    this.activeAddingConfirmBox = false;
+    this.activeAddingContinueConfirmBox = false;
+  }
+
+  hideAllBox() {
+    this.activeInputCoordinateBox = false;
+    this.activeAddingConfirmBox = false;
+    this.activeAddingContinueConfirmBox = false;
+  }
+
   isValidDistWard() {
-    if (this.selectedLayer.shapeType === 'Point') {
-      if (!this.distWard?.district || (this.distWard?.district && !this.distWard?.district.name)) return false;
-    }
-    return true;
+    if (this.selectedLayer.shapeType !== DrawType.Point) return true;
+    return Boolean(this.coordinateData?.district?.name);
   }
 
   //#endregion
+
 }

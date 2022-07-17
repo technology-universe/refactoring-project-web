@@ -14,6 +14,8 @@ import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.c
 import { AutoFormProcess } from "@core/lib/auto-form-process";
 import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { MapServiceOL } from '@app/core/map-ol/services/map.service';
+import { PopupSize } from '../../shared/configs/popupSize.config';
+import { DrawType } from '@app/core/map-ol/enums/drawType';
 
 @Component({
   selector: 'popup-editor',
@@ -48,6 +50,11 @@ export class PopupEditorComponent implements OnInit {
 
   //#region Constant
 
+  readonly POPUP_SIZE = {
+    MD: PopupSize.MD,
+    LG: PopupSize.LG,
+  }
+
   //#endregion
 
   //#region Variable
@@ -67,7 +74,7 @@ export class PopupEditorComponent implements OnInit {
   isShowBasicInfor: boolean = true;
   isShowDetailInfor: boolean = true;
   isMinimizePopup: boolean = false;
-  popupSize: string = 'md';
+  popupSize: PopupSize = PopupSize.MD;
 
   isCreatePopup: boolean = false;
   isEnt: boolean = false;
@@ -199,7 +206,8 @@ export class PopupEditorComponent implements OnInit {
     this.isMinimizePopup = !this.isMinimizePopup;
   }
 
-  handleTogglePopupSize(size: string) {
+  handleTogglePopupSize($event) {
+    const size = $event as PopupSize;
     this.popupSize = size;
   }
 
@@ -230,7 +238,7 @@ export class PopupEditorComponent implements OnInit {
 
   //#region Method
   
-  open(layerEditor: LayerListModel, layerFields: LayerFieldsModel[], size: string, data?: object) {
+  open(layerEditor: LayerListModel, layerFields: LayerFieldsModel[], size: PopupSize, data?: object) {
     this.resetPopup();
     this.isHiddenPopup = false;
     this.isMinimizePopup = false;
@@ -349,7 +357,7 @@ export class PopupEditorComponent implements OnInit {
   }
 
   checkDisabledSaveUpdateBtn(lon: string, lat: string) {
-    if (this.selectedLayer.shapeType === "Polygon") {
+    if (this.selectedLayer.shapeType === DrawType.Polygon) {
       return false
     } else {
       if (lon && lat && this.isValidCoordinates(lon) && this.isValidCoordinates(lat)) {

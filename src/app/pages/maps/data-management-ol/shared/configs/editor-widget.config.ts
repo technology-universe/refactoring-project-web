@@ -4,3 +4,8 @@ export const EditorWidgetConfig = {
     import: "importExcel"
   }
 }
+
+export enum AddingMode {
+  Handmade = 'handmade',
+  ImportExcel = 'importExcel',
+}

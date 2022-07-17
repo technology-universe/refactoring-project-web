@@ -23,12 +23,12 @@
 
   <div class="text-right mb-2">
     <span
-      *ngIf="isAddingDataByExcel"
+      *ngIf="activeAddingDataByExcelBox"
       class="spinner-border spinner-border-sm text-primary mt-2"
     ></span>
     <button
       class="btn btn-success"
-      [disabled]="isDisabledSubmitImport"
+      [disabled]="activeSubmitImport"
       (click)="handleSubmitImportExcel()"
       title="{{ 'global_submit' | translate }}"
     >
@@ -58,4 +58,3 @@
     </button>
   </div>
 </div>
-<export-result-modal></export-result-modal>

@@ -1,3 +1,6 @@
+import { Image, VectorImage } from "ol/layer";
+import ImageSource from "ol/source/Image";
+import VectorSource from "ol/source/Vector";
 import { ShapeModel } from "./global.model";
 
 export class LayerListModel {
@@ -15,6 +18,8 @@ export class LayerListModel {
     shapeType: string;  ​​
     subCode: string;
     extra: string;
+    imageLayer?: Image<ImageSource>;
+    vectorImageLayer?: VectorImage<VectorSource>;
 }
 
 export class SurveyStatusModel {

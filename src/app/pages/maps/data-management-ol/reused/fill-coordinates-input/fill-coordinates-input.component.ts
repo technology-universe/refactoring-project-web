@@ -3,6 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { SRID } from '@app/core/map-ol/constants/srid.const';
 import { MapServiceOL } from '@app/core/map-ol/services/map.service';
 import { Validator } from '@core/lib/validator';
+import { Coordinate } from 'ol/coordinate';
 
 @Component({
   selector: 'fill-coordinates-input',
@@ -14,29 +15,29 @@ export class FillCoordinatesInputComponent implements OnInit {
   selectedSRID: string = SRID.VN2000.code;
   placeholderLong: string = "592216.5515";
   placeholderLat: string = "1238779.5385";
-  fillCoodinatesInputFormGroup: FormGroup;
+  fillCoodinateInputFormGroup: FormGroup;
 
-  @Output() onSubmit = new EventEmitter<object>()
+  @Output() onSubmit = new EventEmitter<Coordinate>()
 
   constructor(private mapOLService: MapServiceOL) {}
 
   ngOnInit(): void {
-    this.fillCoodinatesInputFormGroup = new FormGroup({
+    this.fillCoodinateInputFormGroup = new FormGroup({
       longitude: new FormControl('', [Validators.required, Validator.CoordinateValidator]),
       latitude: new FormControl('', [Validators.required, Validator.CoordinateValidator]),
     })
   }
 
   get longitude() {
-    return this.fillCoodinatesInputFormGroup.get('longitude');
+    return this.fillCoodinateInputFormGroup.get('longitude');
   }
   get latitude() {
-    return this.fillCoodinatesInputFormGroup.get('latitude');
+    return this.fillCoodinateInputFormGroup.get('latitude');
   }
 
   handleSubmit(){
-    const form = this.fillCoodinatesInputFormGroup.value;
-    const coord = [parseFloat(form.longitude), parseFloat(form.latitude)];
+    const form = this.fillCoodinateInputFormGroup.value;
+    const coord: Coordinate = [parseFloat(form.longitude), parseFloat(form.latitude)];
     if (this.selectedSRID === SRID.VN2000.code) {
       this.onSubmit.emit(coord); 
     }

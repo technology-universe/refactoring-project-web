@@ -3,15 +3,15 @@
     <popup-data
       [position]="'top-right'"
       [inputListLayers]="listLayers"
-      (onClose)="closePopupData()"
-      (onDeleteFeature)="deleteFeature($event)"
-      (onUpdateFeature)="openPopupUpdateFeature($event)"
+      (onClose)="handleClosePopupData()"
+      (onDeleteFeature)="handleDeleteFeature($event)"
+      (onUpdateFeature)="handleOpenPopupUpdateFeature($event)"
     ></popup-data>
     <popup-editor
       [position]="'top-right'"
-      (onSubmit)="onSubmitPopupCreate($event)"
-      (onSave)="onSavePopupUpdate($event)"
-      (onClose)="onClosePopupUpdate()"
+      (onSubmit)="handleSubmitPopupCreate($event)"
+      (onSave)="handleSavePopupUpdate($event)"
+      (onClose)="handleClosePopupUpdate()"
     ></popup-editor>
     <add-on-widget
       (onMeasure)="onMeasure($event)"
@@ -21,8 +21,8 @@
     ></add-on-widget>
     <layer-list
       [currentZoom]="_currentZoom"
-      (onChecked)="toggleLayer($event)"
-      (onClose)="closeLayerlist()"
+      (onChecked)="handleToggleLayer($event)"
+      (onClose)="handleCloseLayerlist()"
       (onZoomToLayer)="zoomToSublayerBound($event)"
       (onToggleQHPKSDD)="toggleQhpksdd($event)"
     ></layer-list>
@@ -31,7 +31,7 @@
       [inputListLayers]="listLayers"
       [inputSelectedLayerFields]="selectedLayerFieldsSearch"
       (onSelectLayer)="handleSelectLayer($event)"
-      (onClickSearchRow)="zoomToFeature($event)"
+      (onClickSearchRow)="handleZoomToFeature($event)"
       (onDrawSearch)="handleDrawSearch($event)"
       (onClearDrawSearch)="handleClearDrawSearch($event)"
       (onRefreshDrawSearch)="handleRefreshDrawSearch($event)"
@@ -41,27 +41,32 @@
       (onExportDataAttributeSearchToExcel)="
         handleExportDataAttributeSearchToExcel($event)
       "
-      (onClose)="closeSearchWidget()"
+      (onClose)="handleCloseSearchWidget()"
     ></search-widget>
     <editor-widget
       [inputListLayers]="listLayers"
-      (onSelectLayer)="onSelectLayerEditor($event)"
-      (onAction)="onActionEditor($event)"
-      (onClose)="closeEditorWidget()"
-      (onSubmitInputCoordinates)="handleSubmitInputCoordinates($event)"
-      (onReviewImportFeature)="handleReviewImportFeature($event)"
+      (onSelectLayer)="handleSelectLayerEditor($event)"
+      (onSubmit)="handleSubmitEditorWidget($event)"
+      (onRefresh)="handleRefreshEditorWidget()"
+      (onCancel)="handleCancelEditorWidget()"
+      (onClose)="handleCloseEditorWidget()"
+      (onSubmitInputCoordinate)="
+        handleSubmitInputCoordinateEditorWidget($event)
+      "
+      (onSubmitImportExcel)="handleSubmitImportExcelEditorWidget($event)"
+      (onReviewImportExcel)="handleReviewImportExcelEditorWidget($event)"
     ></editor-widget>
     <div class="group-btn">
       <button
         class="btn btn-action"
-        (click)="openLayerlist()"
+        (click)="handleOpenLayerlist()"
         title="{{ 'map-layer_list' | translate }}"
       >
         <i class="mdi mdi-layers mdi-18px"></i>
       </button>
       <button
         class="btn btn-action"
-        (click)="openSearchWidget()"
+        (click)="handleOpenSearchWidget()"
         title="{{ 'map-search_widget' | translate }}"
       >
         <i class="mdi mdi-magnify mdi-18px"></i>
@@ -69,7 +74,7 @@
       <button
         *ngIf="_currentRole != 'LGSP'"
         class="btn btn-action"
-        (click)="openEditorWidget()"
+        (click)="handleOpenEditorWidget()"
         title="{{ 'map-editor_widget' | translate }}"
       >
         <i class="mdi mdi-pencil mdi-18px"></i>
@@ -80,7 +85,7 @@
             <button class="btn btn-image" title="{{'map-toogle_to_imagery' | translate}}" *ngIf="_nextBasemap === 'streets'" (click)="toogleBasemap('imagery')">
                 <img src="assets/icon-layer/basemap/map_sat.png" class="img-btn-dark" alt="" width="44" height="44">
             </button> -->
-      <button
+      <!-- <button
         class="btn btn-action"
         title="{{ 'map-toogle_to_street' | translate }}"
         *ngIf="_nextBasemap === 'imagery'"
@@ -107,7 +112,8 @@
           width="18"
           height="18"
         />
-      </button>
+      </button> -->
     </div>
   </div>
 </div>
+<export-result-modal></export-result-modal>

@@ -6,11 +6,11 @@ export const SearchWidgetConfig = {
     spatial: "search-spatial"
   },
   shapeTypes: {
-    rectangle: DrawType.BOX,
-    circle: DrawType.CIRCLE,
-    radius: DrawType.CIRCLE_RADIUS,
-    changeRadius: DrawType.CIRCLE_CHANGE_RADIUS,
-    freehand: DrawType.POLYGON_FREEHAND,
+    rectangle: DrawType.Box,
+    circle: DrawType.Circle,
+    radius: DrawType.CircleRadius,
+    changeRadius: DrawType.CircleChangeRadius,
+    freehand: DrawType.PolygonFreehand,
   },
   notShowingFields: ["StatusUpdAt", "CreatedAt", "UpdatedAt", "ObjectId", "Status"]
 }

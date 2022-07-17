@@ -1,22 +1,10 @@
 import { Component, OnInit, Output, EventEmitter, ViewChild, Input } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
-import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { LayerListModel } from '@shared/models/layerlist.model';
-import { Basic } from '@core/lib/basic';
 import { ToastrService } from 'ngx-toastr';
-import { ApiReturnModel } from '@shared/models/global.model';
-import { MapService } from '@core/map/services/map.service';
-import { EditorWidgetConfig } from '../../../shared/configs/editor-widget.config';
-import { SelectboxWSearchComponent } from '@reused/selectbox-w-search/selectbox-w-search.component';
-import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
-import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import * as XLSX from 'xlsx';
 import { AuthService } from '@core/services/auth/auth.service';
-import { ExportResultModalComponent } from '../../../shared/components/export-result-modal/export-result-modal.component';
-import { MapServiceOL } from '@app/core/map-ol/services/map.service';
-import { ActionType } from '@app/core/map-ol/enums/actionType';
+import { DrawType } from '@app/core/map-ol/enums/drawType';
 
 @Component({
   selector: 'import-excel',
@@ -31,11 +19,10 @@ export class ImportExcelComponent implements OnInit {
     this.selectedLayer = value;
   }
 
-  @Output() onClear = new EventEmitter<object>();
-  @Output() onCancel = new EventEmitter<object>();
+  @Output() onClear = new EventEmitter();
+  @Output() onCancel = new EventEmitter();
+  @Output() onSubmit = new EventEmitter<object>();
   @Output() onReview = new EventEmitter<object>();
-
-  @ViewChild(ExportResultModalComponent) exportResultModalComponent;
 
   //#endregion
 
@@ -49,9 +36,9 @@ export class ImportExcelComponent implements OnInit {
 
   fileUpload: any;
   excelFileData: any;
-  isDisabledSubmitImport: boolean = true;
 
-  isAddingDataByExcel: boolean = false;
+  activeSubmitImport: boolean = true;
+  activeAddingDataByExcelBox: boolean = false;
 
   //#endregion
 
@@ -61,7 +48,6 @@ export class ImportExcelComponent implements OnInit {
     public authService: AuthService,
     public translate: TranslateService,
     private toast: ToastrService,
-    private mapOLService: MapServiceOL,
   ) { }
 
   //#endregion
@@ -73,11 +59,6 @@ export class ImportExcelComponent implements OnInit {
   //#endregion
 
   //#region Event
-
-  handleSubmitImportExcel() {
-    this.isAddingDataByExcel = true;
-    this.importExcel();
-  }
 
   handleDownloadSampleFile() {
     const tmp = new Date().getTime();
@@ -98,10 +79,10 @@ export class ImportExcelComponent implements OnInit {
 
     //get and check file
     this.fileUpload = $event.target.files[0];
-    if (this.fileUpload.type === "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") this.isDisabledSubmitImport = false;
+    if (this.fileUpload.type === "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") this.activeSubmitImport = false;
     else {
       this.toast.error(this.translate.instant("editor-widget-import_invalid_file"));
-      this.isDisabledSubmitImport = true;
+      this.activeSubmitImport = true;
     }
 
     //review file name
@@ -123,10 +104,20 @@ export class ImportExcelComponent implements OnInit {
     };
   }
 
+  handleSubmitImportExcel() {
+    this.activeAddingDataByExcelBox = true;
+    this.onSubmit.emit({
+      selectedLayer: this.selectedLayer,
+      excelFileData: this.excelFileData,
+      fileUpload: this.fileUpload,
+      callback: () => this.activeAddingDataByExcelBox = false,
+    });
+  }
+
   handleReviewImportExcel() {
-    let type = "";
-    if (this.selectedLayer.code === "IndustrialPark" || this.selectedLayer.code === "IndustrialCluster") type = "Polygon";
-    else type = "Point";
+    let type: DrawType = null;
+    if (this.selectedLayer.code === "IndustrialPark" || this.selectedLayer.code === "IndustrialCluster") type = DrawType.Polygon;
+    else type = DrawType.Point;
     if (!this.excelFileData) this.toast.error(this.translate.instant("editor-widget-error_import_file_null"));
     else {
       let check: boolean = true;
@@ -136,7 +127,7 @@ export class ImportExcelComponent implements OnInit {
           isHaveCoordFields = false;
           return
         } else {
-          if (type === "Point") {
+          if (type === DrawType.Point) {
             let coordStrArr = e.ShapeCoords.split(",");
             let coordinates = [parseFloat(coordStrArr[0]), parseFloat(coordStrArr[1])];
             if (isNaN(coordinates[0]) || isNaN(coordinates[1])) {
@@ -165,7 +156,6 @@ export class ImportExcelComponent implements OnInit {
         this.toast.error(this.translate.instant("editor-widget-error_import_file_miss_coord"));
       } else {
         if (check) {
-          // this.mapService.showImportExcelData(type, this.excelFileData);
           this.onReview.emit({ type: type, data: this.excelFileData });
         }
         else this.toast.error(this.translate.instant("editor-widget-error_import_file"));
@@ -180,19 +170,6 @@ export class ImportExcelComponent implements OnInit {
   //#endregion
 
   //#region Data
-
-  importExcel() {
-    this.mapOLService.importFeatureByExcelToLayer(this.selectedLayer.code, this.selectedLayer.subCode, this.fileUpload).subscribe(rs => {
-      this.isAddingDataByExcel = false;
-      const result = rs as ApiReturnModel;
-      if (!this.authService.checkInvalidResponse(result)) {
-        this.exportResultModalComponent.open(this.excelFileData, result.data);
-      }
-    }, error => {
-      this.isAddingDataByExcel = false;
-      this.toast.error(error.message);
-    })
-  }
 
   //#endregion
 

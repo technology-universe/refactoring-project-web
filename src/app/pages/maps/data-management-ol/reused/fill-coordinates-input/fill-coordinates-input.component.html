@@ -17,7 +17,7 @@
       {{ srid.WGS84.name }}
     </button>
   </div>
-  <form class="form" [formGroup]="fillCoodinatesInputFormGroup">
+  <form class="form" [formGroup]="fillCoodinateInputFormGroup">
     <div class="row">
       <div class="col-6 p-1">
         <div class="form-group">
@@ -74,7 +74,7 @@
   <div class="text-right">
     <button
       class="btn btn-success"
-      [disabled]="fillCoodinatesInputFormGroup.invalid"
+      [disabled]="fillCoodinateInputFormGroup.invalid"
       (click)="handleSubmit()"
       title="{{ 'global_submit' | translate }}"
     >

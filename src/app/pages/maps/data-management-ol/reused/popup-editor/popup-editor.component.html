@@ -5,7 +5,7 @@
   [ngClass]="{
     minimize: isMinimizePopup,
     maximize: !isMinimizePopup,
-    expand: popupSize == 'lg' && !isMinimizePopup,
+    expand: popupSize == POPUP_SIZE.LG && !isMinimizePopup,
     'top-right': position === 'top-right',
     'top-left': position === 'top-left'
   }"
@@ -41,18 +41,18 @@
           <i class="mdi mdi-window-maximize mdi-18px"></i>
         </button>
         <button
-          *ngIf="popupSize == 'md'"
+          *ngIf="popupSize == POPUP_SIZE.MD"
           class="btn-toggle-size"
           title="{{ 'global_maximize' | translate }}"
-          (click)="handleTogglePopupSize('lg')"
+          (click)="handleTogglePopupSize(POPUP_SIZE.LG)"
         >
           <i class="mdi mdi-arrow-expand mdi-18px"></i>
         </button>
         <button
-          *ngIf="popupSize == 'lg'"
+          *ngIf="popupSize == POPUP_SIZE.LG"
           class="btn-toggle-size"
           title="{{ 'global_maximize' | translate }}"
-          (click)="handleTogglePopupSize('md')"
+          (click)="handleTogglePopupSize(POPUP_SIZE.MD)"
         >
           <i class="mdi mdi-arrow-collapse mdi-18px"></i>
         </button>

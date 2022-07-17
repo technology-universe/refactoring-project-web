@@ -10,10 +10,10 @@ import OSM from "ol/source/OSM";
 import ImageWMS from 'ol/source/ImageWMS';
 import VectorSource from 'ol/source/Vector';
 import ImageSource from 'ol/source/Image';
-import { Fill, Icon, RegularShape, Stroke, Style, Circle } from 'ol/style';
+import { Fill, Icon, RegularShape, Stroke, Style } from 'ol/style';
 import { Draw, Interaction, Modify } from 'ol/interaction';
 import { Extent } from 'ol/extent';
-import { Geometry, Point, Polygon } from 'ol/geom';
+import { Geometry, Point, Polygon, Circle } from 'ol/geom';
 import { register } from 'ol/proj/proj4';
 import { fromLonLat, transform, transformExtent } from 'ol/proj';
 import { bbox as bboxStrategy } from 'ol/loadingstrategy';
@@ -26,6 +26,7 @@ import { createBox, GeometryFunction } from "ol/interaction/Draw";
 import { LayerEditorModel } from '@app/shared/models/layerlist.model';
 import { FeatureLike } from 'ol/Feature';
 import { SRID } from '../constants/srid.const';
+import { Area } from "@app/shared/models/global.model";
 
 @Injectable({
   providedIn: "root",
@@ -46,6 +47,7 @@ export class MapServiceOL {
   private readonly MAX_ZOOM = 19;
   private readonly MAX_RESOLUTION = 25;
   private readonly DEFAULT_DURATION = 400;
+  private readonly INVALID_RANGE_RADIUS = 5;
   private readonly DISTRICT_CODE = 'PC_Districts';
   private readonly WARD_CODE = 'DOIT_WARD';
   private readonly WKT: string =
@@ -310,10 +312,41 @@ export class MapServiceOL {
     return feature;
   }
 
-  public getFirstOrDefaultFeature(layer: Vector<VectorSource>): Feature {
-    if (!layer) return;
+  public isIntersectFeature(source: VectorSource, feature: Feature): boolean {
+    if (!source || !feature) return;
 
-    const features = layer.getSource().getFeatures();
+    const features = [];
+    const geometry = feature.getGeometry();
+    const type = geometry.constructor.name;
+    if (type === DrawType.Point) {
+      const point = geometry as Point;
+      const coordinate = point.getCoordinates();
+      const circle = new Circle(coordinate, this.INVALID_RANGE_RADIUS);
+      const extent = circle.getExtent();
+
+      source.forEachFeatureInExtent(extent, feature => {
+        if (circle.intersectsExtent(feature.getGeometry().getExtent())) {
+          features.push(feature);
+        }
+      });
+    }
+    else if (type === DrawType.Polygon) {
+      const extent = geometry.getExtent();
+  
+      source.forEachFeatureInExtent(extent, feature => {
+        if (geometry.intersectsExtent(feature.getGeometry().getExtent())) {
+          features.push(feature);
+        }
+      });
+    }
+
+    return features.length > 0;
+  }
+
+  public getFirstOrDefaultFeature(source: VectorSource): Feature {
+    if (!source) return;
+
+    const features = source.getFeatures();
     if (!features?.length) return;
 
     const feature = features[0];
@@ -326,21 +359,20 @@ export class MapServiceOL {
     layer.getSource().addFeature(feature);
   }
 
-  public removeFeature(layer: Vector<VectorSource>, removeFeatureId?: string | number) {
-    if (!layer) return;
+  public removeFeature(source: VectorSource, removeFeatureId?: string | number) {
+    if (!source) return;
 
     if (removeFeatureId) {
-      const removeFeature = layer.getSource().getFeatureById(removeFeatureId);
-      layer.getSource().removeFeature(removeFeature);
+      const removeFeature = source.getFeatureById(removeFeatureId);
+      source.removeFeature(removeFeature);
     } else {
-      layer.getSource().clear(true);
+      source.clear(true);
     }
   }
 
-  public modifyFeature(layer: Vector<VectorSource>, feature: Feature, iconUrl: string, style?: Style) {
-    if (!layer || !feature || !iconUrl) return;
+  public modifyFeature(source: VectorSource, feature: Feature, iconUrl: string, style?: Style) {
+    if (!source || !feature || !iconUrl) return;
 
-    const source = layer.getSource();
     const featureId = feature.getId();
     const cloneFeature = feature.clone();
     cloneFeature.setId(featureId);
@@ -355,14 +387,14 @@ export class MapServiceOL {
     source.addFeature(cloneFeature);
   }
 
-  public getDistrictPropertiesFeature(source: VectorSource, coordinate: Coordinate): any {
+  public getDistrictPropertiesFeature(source: VectorSource, coordinate: Coordinate): Area {
     if (!source || !coordinate) return;
 
     const features = source?.getFeaturesAtCoordinate(coordinate);
     if (!features?.length) return;
 
     const properties = features[0].getProperties();
-    const districtProperties = properties ? {
+    const districtProperties: Area = properties ? {
       code: properties.Code,
       name: properties.Name,
       type: properties.Level,
@@ -371,16 +403,17 @@ export class MapServiceOL {
     return districtProperties;
   }
 
-  public getWardPropertiesFeature(source: VectorSource, coordinate: Coordinate): any {
+  public getWardPropertiesFeature(source: VectorSource, coordinate: Coordinate): Area {
     if (!source || !coordinate) return;
 
     const features = source?.getFeaturesAtCoordinate(coordinate);
     if (!features?.length) return;
 
     const properties = features[0].getProperties();
-    const wardProperties = properties ? {
+    const wardProperties: Area = properties ? {
       code: properties.Code,
       name: properties.Name,
+      type: properties.Level,
     } : null;
 
     return wardProperties;
@@ -394,17 +427,17 @@ export class MapServiceOL {
     let geometryFunction: GeometryFunction;
     let freehand: boolean;
 
-    if (type === DrawType.BOX) {
-      type = DrawType.CIRCLE;
+    if (type === DrawType.Box) {
+      type = DrawType.Circle;
       geometryFunction = createBox();
     }
 
-    if (type === DrawType.CIRCLE_RADIUS) {
-      type = DrawType.CIRCLE;
+    if (type === DrawType.CircleRadius) {
+      type = DrawType.Circle;
     }
 
-    if (type === DrawType.POLYGON_FREEHAND) {
-      type = DrawType.POLYGON;
+    if (type === DrawType.PolygonFreehand) {
+      type = DrawType.Polygon;
       freehand = true;
     }
 
@@ -435,7 +468,7 @@ export class MapServiceOL {
     const interactionType = interaction.constructor.name;
     const interactions = map.getInteractions();
     interactions?.forEach(element => {
-      if (element.constructor.name === interactionType) {
+      if (element?.constructor?.name === interactionType) {
         map.removeInteraction(element);
       }
     });
@@ -560,6 +593,17 @@ export class MapServiceOL {
     formData.append("File", file);
 
     return this.http.post(url, formData);
+  }
+
+  public addFeatureToLayer(layerCode: string, layerSubCode: string, data) {
+    let url = this.MAIN_API_URL
+      .concat(LayerConstant.LAYER_CREATE_DATA)
+      .replace("{layer_code}", layerCode);
+
+    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+    else url = url.replace("/{layer_subCode}", "");
+    console.log("url", url);
+    return this.http.post(url, data);
   }
 
   //#endregion
