@@ -73,7 +73,6 @@ export class EditorWidgetComponent implements OnInit {
   selectedLayer: LayerListModel;
   selectedLayerFields: LayerFieldsModel;
   selectedAddingMode: AddingMode = null;
-  coordinateData: MapClickedModel;
 
   //#endregion
 
@@ -116,7 +115,7 @@ export class EditorWidgetComponent implements OnInit {
     const mode = $event as AddingMode;
     this.selectedAddingMode = mode;
     if (mode === EditorWidgetConfig.mode.handmade) {
-      this.coordinateData = null;
+      this.handmadeComponent?.hideAllBox();
     }
     this.onSelectLayer.emit({
       data: this.selectedLayer,
@@ -131,7 +130,6 @@ export class EditorWidgetComponent implements OnInit {
 
   handleCancelContinueAdding() {
     this.selectedAddingMode = null;
-    this.coordinateData = null;
     this.selectedLayer = null;
     this.handmadeComponent?.hideAllBox();
     this.selectboxWSearchComponent?.refresh();
@@ -144,7 +142,6 @@ export class EditorWidgetComponent implements OnInit {
   }
 
   handleRefreshHandmade() {
-    this.coordinateData = null;
     this.handmadeComponent?.hideAllBox();
     this.onRefresh.emit();
   }
@@ -152,7 +149,6 @@ export class EditorWidgetComponent implements OnInit {
   handleCancelHandmade() {
     this.selectedAddingMode = null;
     this.selectedLayer = null;
-    this.coordinateData = null;
     this.handmadeComponent?.hideAllBox();
     this.selectboxWSearchComponent?.refresh();
     this.onCancel.emit();
@@ -169,6 +165,7 @@ export class EditorWidgetComponent implements OnInit {
 
   handleCancelImportExcel() {
     this.selectedLayer = null;
+    this.selectedAddingMode = null;
     this.selectboxWSearchComponent?.refresh();
     this.onCancel.emit();
   }
@@ -202,17 +199,19 @@ export class EditorWidgetComponent implements OnInit {
   }
 
   close() {
+    this.selectedLayer = null;
+    this.selectedAddingMode = null;
+    this.handmadeComponent?.hideAllBox();
     this.isHiddenEditorWidget = true;
     this.onClose.emit();
   }
 
   subscribeDrawEnd(data: MapClickedModel) {
-    this.coordinateData = data;
     this.handmadeComponent?.showAddingConfirmBox();
+    this.handmadeComponent?.setCoordinateData(data);
   }
 
   addingSuccess() {
-    this.coordinateData = null;    
     this.handmadeComponent?.showAddingContinueConfirmBox();
   }
 

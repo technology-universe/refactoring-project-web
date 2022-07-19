@@ -86,8 +86,8 @@
           }}</b
         >.
       </span>
-      <p *ngIf="!isValidDistWard()" class="error-status mb-0 ml-0">
-        {{ "editor-widget-add_feature_error" | translate }}
+      <p *ngIf="this.coordinateData?.error" class="error-status mb-0 ml-0">
+        {{ this.coordinateData?.error | translate }}
       </p>
     </div>
   </div>
@@ -96,7 +96,7 @@
       <div class="flex-fill">
         <button
           class="btn btn-grp"
-          [disabled]="!isValidDistWard()"
+          [disabled]="this.coordinateData?.error"
           (click)="handleSubmitAdd()"
           title="{{ 'global_submit' | translate }}"
         >

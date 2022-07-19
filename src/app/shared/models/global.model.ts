@@ -42,6 +42,7 @@ export class MapClickedModel {
   shape: ShapeModel;
   district: Area;
   ward: Area;
+  error?: string;
 }
 
 export class ChangeURLModel {

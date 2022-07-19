@@ -3,7 +3,7 @@ import { environment } from "@env/environment";
 import { HttpClient, HttpHeaders } from "@angular/common/http";
 import * as StyleConstant from '../constants/style.const';
 
-import { Feature, Map, View, Geolocation } from 'ol';
+import { Feature, Map, View, Geolocation, Overlay } from 'ol';
 import GeoJSON from 'ol/format/GeoJSON';
 import { Layer, Image, Tile, Vector, VectorImage } from 'ol/layer';
 import OSM from "ol/source/OSM";
@@ -13,7 +13,7 @@ import ImageSource from 'ol/source/Image';
 import { Fill, Icon, RegularShape, Stroke, Style } from 'ol/style';
 import { Draw, Interaction, Modify } from 'ol/interaction';
 import { Extent } from 'ol/extent';
-import { Geometry, Point, Polygon, Circle } from 'ol/geom';
+import { Geometry, Point, Polygon, Circle, MultiPolygon } from 'ol/geom';
 import { register } from 'ol/proj/proj4';
 import { fromLonLat, transform, transformExtent } from 'ol/proj';
 import { bbox as bboxStrategy } from 'ol/loadingstrategy';
@@ -27,6 +27,10 @@ import { LayerEditorModel } from '@app/shared/models/layerlist.model';
 import { FeatureLike } from 'ol/Feature';
 import { SRID } from '../constants/srid.const';
 import { Area } from "@app/shared/models/global.model";
+import * as turf from "@turf/turf";
+import Units from 'ol/proj/Units';
+import { fromCircle } from 'ol/geom/Polygon';
+import {getArea, getLength} from 'ol/sphere';
 
 @Injectable({
   providedIn: "root",
@@ -303,6 +307,15 @@ export class MapServiceOL {
 
   //#endregion
 
+  //#region Geometry
+
+  public initCircleGeometry(coordinate: Coordinate, radius?: number, options?: any): Circle {
+    const circle = new Circle(coordinate, radius ?? this.INVALID_RANGE_RADIUS, options);
+    return circle;
+  }
+
+  //#endregion
+
   //#region Feature
 
   public initFeature(geometry: Geometry): Feature {
@@ -310,37 +323,6 @@ export class MapServiceOL {
       geometry: geometry,
     });
     return feature;
-  }
-
-  public isIntersectFeature(source: VectorSource, feature: Feature): boolean {
-    if (!source || !feature) return;
-
-    const features = [];
-    const geometry = feature.getGeometry();
-    const type = geometry.constructor.name;
-    if (type === DrawType.Point) {
-      const point = geometry as Point;
-      const coordinate = point.getCoordinates();
-      const circle = new Circle(coordinate, this.INVALID_RANGE_RADIUS);
-      const extent = circle.getExtent();
-
-      source.forEachFeatureInExtent(extent, feature => {
-        if (circle.intersectsExtent(feature.getGeometry().getExtent())) {
-          features.push(feature);
-        }
-      });
-    }
-    else if (type === DrawType.Polygon) {
-      const extent = geometry.getExtent();
-  
-      source.forEachFeatureInExtent(extent, feature => {
-        if (geometry.intersectsExtent(feature.getGeometry().getExtent())) {
-          features.push(feature);
-        }
-      });
-    }
-
-    return features.length > 0;
   }
 
   public getFirstOrDefaultFeature(source: VectorSource): Feature {
@@ -419,6 +401,92 @@ export class MapServiceOL {
     return wardProperties;
   }
 
+  //#region TurfJS
+
+  public getIntersectFeature(source: VectorSource, feature: Feature): Feature[] {
+    const features: Feature[] = [];
+    if (!source || !feature) return features;
+
+    const drawingGeometry = feature.getGeometry();
+    const extent = drawingGeometry.getExtent();
+    const type = drawingGeometry.constructor.name;
+
+    let coordinatesArray: Coordinate[][];
+    if (type === DrawType.Polygon) {
+      const polygon = drawingGeometry as Polygon;
+      coordinatesArray = polygon.getCoordinates();
+    }
+    else if (type === DrawType.Circle) {
+      const circle = drawingGeometry as Circle;
+      const polygon = fromCircle(circle);
+      coordinatesArray = polygon.getCoordinates();
+    }
+    if (!coordinatesArray) return features;
+
+    const drawingPolygon = turf.polygon(coordinatesArray);
+    source.forEachFeatureIntersectingExtent(extent, feature => {
+      const geometry = feature.getGeometry();
+      const type = geometry.constructor.name;
+
+      if (type === DrawType.Polygon) {
+        const polygon = geometry as Polygon;
+        const coordinatesArray = polygon.getCoordinates();
+
+        const sourcePolygon = turf.polygon(coordinatesArray);
+
+        const intersection = turf.intersect(drawingPolygon, sourcePolygon);
+        if (intersection) {
+          features.push(feature);
+        }
+      }
+      else if (type === DrawType.Point) {
+        if (drawingGeometry.intersectsExtent(geometry.getExtent())) {
+          features.push(feature);
+        }
+      }
+    });
+
+    return features;
+  }
+
+  public unionPolygon(polygons: Polygon[]): Polygon | MultiPolygon {
+    if (!polygons?.length) return;
+    if (polygons?.length === 1) return polygons[0];
+    let polygonUnion: Polygon = polygons[0];
+    for (const polygon of polygons) {
+      const polyUnion = turf.polygon(polygonUnion.getCoordinates());
+      const polyCurrent = turf.polygon(polygon.getCoordinates());
+
+      const union = turf.union(polyUnion, polyCurrent);
+      const coordinates = union.geometry.coordinates as Coordinate[][];
+      if (!coordinates) continue;
+      polygonUnion = new Polygon(coordinates);
+    }
+    return polygonUnion;
+  }
+
+  public isPolygonWithinPolygon(childPolygon: Polygon, parentPolygon: Polygon): boolean {
+    if (!childPolygon || !parentPolygon) return false;
+
+    const turfChildPolygon = turf.polygon(childPolygon.getCoordinates());
+    const turfParentPolygon = turf.polygon(parentPolygon.getCoordinates());
+
+    const isInside = turf.booleanWithin(turfChildPolygon, turfParentPolygon);
+    return isInside;
+  }
+
+  public isPolygonIntersectPolygon(childPolygon: Polygon, parentPolygon: Polygon): boolean {
+    if (!childPolygon || !parentPolygon) return false;
+
+    const turfChildPolygon = turf.lineString(childPolygon.getCoordinates()[0]);
+    const turfParentPolygon = turf.lineString(parentPolygon.getCoordinates()[0]);
+
+    const points = turf.lineIntersect(turfChildPolygon, turfParentPolygon);
+    return points?.features?.length > 0;
+  }
+
+  //#endregion
+
   //#endregion
 
   //#region Interaction
@@ -446,6 +514,7 @@ export class MapServiceOL {
       type: type,
       geometryFunction: geometryFunction,
       freehand: freehand,
+      stopClick: true,
     });
 
     return draw;
@@ -462,6 +531,21 @@ export class MapServiceOL {
     return modify;
   }
 
+  public getInteractionsByType(map: Map, interaction: Interaction) {
+    const interactionsByType: Interaction[] = [];
+    if (!map || !interaction) return interactionsByType;
+
+    const interactionType = interaction.constructor.name;
+    const interactions = map.getInteractions();
+    interactions?.forEach(element => {
+      if (element?.constructor?.name === interactionType) {
+        interactionsByType.push(element);
+      }
+    });
+
+    return interactionsByType;
+  }
+
   public clearInteractionsByType(map: Map, interaction: Interaction) {
     if (!map || !interaction) return;
 
@@ -476,6 +560,52 @@ export class MapServiceOL {
 
   //#endregion
 
+  //#region Overlay
+
+  public createHelpTooltip(element: HTMLElement): Overlay {
+    const helpTooltip = new Overlay({
+      element: element,
+      offset: [15, 0],
+      positioning: 'center-left',
+    });
+    return helpTooltip;
+  }
+  
+  public createMeasureTooltip(element: HTMLElement): Overlay {
+    const measureTooltip = new Overlay({
+      element: element,
+      offset: [0, -15],
+      positioning: 'bottom-center',
+      stopEvent: false,
+      insertFirst: false,
+    });
+    return measureTooltip;
+  }
+
+  public formatLength (line) {
+    const length = getLength(line);
+    let output;
+    if (length > 100) {
+      output = Math.round((length / 1000) * 100) / 100 + ' ' + 'km';
+    } else {
+      output = Math.round(length * 100) / 100 + ' ' + 'm';
+    }
+    return output;
+  };
+  
+  public formatArea (polygon) {
+    const area = getArea(polygon);
+    let output;
+    if (area > 10000) {
+      output = Math.round((area / 1000000) * 100) / 100 + ' ' + 'km<sup>2</sup>';
+    } else {
+      output = Math.round(area * 100) / 100 + ' ' + 'm<sup>2</sup>';
+    }
+    return output;
+  };
+
+  //#endregion
+  
   //#region Data
 
   getLayerByAuth(wrapper, src) {

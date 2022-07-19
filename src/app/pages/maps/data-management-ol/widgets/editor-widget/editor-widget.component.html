@@ -70,7 +70,6 @@
       <ng-container *ngIf="selectedLayer && selectedAddingMode === ADDING_MODE.Handmade">
         <handmade
           [inputSelectedLayer]="selectedLayer"
-          [inputCoordinateData]="coordinateData"
           (onRefresh)="handleRefreshHandmade()"
           (onCancel)="handleCancelHandmade()"
           (onSubmit)="handleSubmitHandmade($event)"

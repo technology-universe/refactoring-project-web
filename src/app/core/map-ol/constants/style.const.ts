@@ -102,3 +102,39 @@ export const DEFAULT_SINGLE_HIGHLIGHT_MODIFY_FEATURE_STYLE = new Style({
   fill: DEFAULT_FILL,
   stroke: DEFAULT_STROKE,
 });
+
+export const DEFAULT_MEASURE_FEATURE_STYLE = new Style({
+  fill: new Fill({
+    color: 'rgba(255, 255, 255, 0.2)',
+  }),
+  stroke: new Stroke({
+    color: '#ffcc33',
+    width: 2,
+  }),
+  image: new Circle({
+    radius: 7,
+    fill: new Fill({
+      color: '#ffcc33',
+    }),
+  }),
+});
+
+export const DEFAULT_MEASURE_DRAW_STYLE = new Style({
+  fill: new Fill({
+    color: 'rgba(255, 255, 255, 0.2)',
+  }),
+  stroke: new Stroke({
+    color: 'rgba(0, 0, 0, 0.5)',
+    lineDash: [10, 10],
+    width: 2,
+  }),
+  image: new Circle({
+    radius: 5,
+    stroke: new Stroke({
+      color: 'rgba(0, 0, 0, 0.7)',
+    }),
+    fill: new Fill({
+      color: 'rgba(255, 255, 255, 0.2)',
+    }),
+  }),
+});

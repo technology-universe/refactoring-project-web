@@ -19,10 +19,6 @@ export class HandmadeComponent implements OnInit {
     this.selectedLayer = value;
   }
 
-  @Input() set inputCoordinateData(value: MapClickedModel) {
-    this.coordinateData = value;
-  }
-
   @Output() onRefresh = new EventEmitter();
   @Output() onCancel = new EventEmitter();
   @Output() onSubmit = new EventEmitter<MapClickedModel>();
@@ -111,25 +107,33 @@ export class HandmadeComponent implements OnInit {
 
   //#region Method
 
+  setCoordinateData(data: MapClickedModel) {
+    this.coordinateData = data;
+  }
+
   showAddingConfirmBox() {
+    this.coordinateData = null;
     this.activeInputCoordinateBox = false;
     this.activeAddingConfirmBox = true;
     this.activeAddingContinueConfirmBox = false;
   }
 
   showAddingContinueConfirmBox() {
+    this.coordinateData = null;
     this.activeInputCoordinateBox = false;
     this.activeAddingConfirmBox = false;
     this.activeAddingContinueConfirmBox = true;
   }
 
   showInputCoordinateBox() {
+    this.coordinateData = null;
     this.activeInputCoordinateBox = true;
     this.activeAddingConfirmBox = false;
     this.activeAddingContinueConfirmBox = false;
   }
 
   hideAllBox() {
+    this.coordinateData = null;
     this.activeInputCoordinateBox = false;
     this.activeAddingConfirmBox = false;
     this.activeAddingContinueConfirmBox = false;

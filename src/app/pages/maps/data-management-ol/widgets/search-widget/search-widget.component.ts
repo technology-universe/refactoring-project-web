@@ -52,8 +52,8 @@ export class SearchWidgetComponent implements OnInit {
   @Output() onExportDataDrawSearchToExcel = new EventEmitter<object>();
   @Output() onExportDataAttributeSearchToExcel = new EventEmitter<object>();
 
-  @ViewChild(SelectboxWSearchComponent) selectboxWSearchComponent;
-  @ViewChild(SearchboxComponent) searchboxComponent;
+  @ViewChild(SelectboxWSearchComponent) selectboxWSearchComponent: SelectboxWSearchComponent;
+  @ViewChild(SearchboxComponent) searchboxComponent: SearchboxComponent;
 
   //#endregion
 
@@ -162,6 +162,7 @@ export class SearchWidgetComponent implements OnInit {
 
   handleSelectDrawSearchType(type: string) {
     this.selectedDrawSearchType = type;
+    this.showingResults = [];
     const data = {
       layer: this.selectedLayer,
       shapeType: type,
