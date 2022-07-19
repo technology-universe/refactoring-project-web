@@ -33,6 +33,8 @@ import { SRID } from '@app/core/map-ol/constants/srid.const';
 import { ExportResultModalComponent } from '../shared/components/export-result-modal/export-result-modal.component';
 import { PopupSize } from '../shared/configs/popupSize.config';
 import { Feature, Overlay } from 'ol';
+import { MeasureType } from '@app/core/map-ol/enums/measureType';
+import { AddOnWidgetComponent } from '../widgets/add-on-widget/add-on-widget.component';
 
 @Component({
   selector: 'app-main',
@@ -52,6 +54,7 @@ export class MainComponent implements AfterViewInit {
   @ViewChild(EditorWidgetComponent) editorWidgetComponent: EditorWidgetComponent;
   @ViewChild(PopupEditorComponent) popupEditorComponent: PopupEditorComponent;
   @ViewChild(ExportResultModalComponent) exportResultModalComponent: ExportResultModalComponent;
+  @ViewChild(AddOnWidgetComponent) addOnWidgetComponent: AddOnWidgetComponent;
 
   //#endregion
 
@@ -92,6 +95,10 @@ export class MainComponent implements AfterViewInit {
   _drawMeasurePolygon: Draw;
   _overlayMeasureLine: Overlay;
   _overlayMeasurePolygon: Overlay;
+  _modifyMeasureLine: Modify;
+  _modifyMeasurePolygon: Modify;
+  _snapMeasureLine: Snap;
+  _snapMeasurePolygon: Snap;
   _modify: Modify;
   _centerCircleRadius: Coordinate;
   _circleRadius: number;
@@ -472,143 +479,22 @@ export class MainComponent implements AfterViewInit {
     });
   }
 
-  onMeasure($event) {
-    const type = $event as string;
-    let measureTooltipElement: HTMLElement;
-    let measureTooltip: Overlay;
-
-    const polygonElement = this._overlayMeasurePolygon?.getElement();
-    const lineElement = this._overlayMeasureLine?.getElement();
-
-    switch (type) {
-      case 'area':
-        this._measurePolygonLayer.setOpacity(1);
-        this._measureLineLayer.setOpacity(0);
-
-        if (polygonElement) polygonElement.hidden = false;
-        if (lineElement) lineElement.hidden = true;
-        if (this._drawMeasurePolygon) break;
-
-        measureTooltipElement = document.createElement('div');
-        measureTooltipElement.className = 'ol-tooltip ol-tooltip-measure';
-        measureTooltip = this.mapOLService.createHelpTooltip(measureTooltipElement);
-        this._overlayMeasurePolygon = measureTooltip;
-        this._map.addOverlay(measureTooltip);
-
-        this._drawMeasurePolygon = new Draw({
-          source: this._measurePolygonLayer.getSource(),
-          type: DrawType.Polygon,
-          style: StyleConstant.DEFAULT_MEASURE_DRAW_STYLE
-        });
-        this._map.addInteraction(this._drawMeasurePolygon);
-
-        this._drawMeasurePolygon.on('drawstart', event => {
-          const feature = event.feature;
-          feature.getGeometry().on('change', event => {
-            const geom = event.target;
-            const output = this.mapOLService.formatArea(geom);
-            const tooltipCoord = geom.getInteriorPoint().getCoordinates();
-            const polygonElement = this._overlayMeasurePolygon?.getElement();
-            if (polygonElement) {
-              polygonElement.innerHTML = output;
-            }
-            measureTooltip.setPosition(tooltipCoord);
-          });
-        });
-
-        this._drawMeasurePolygon.on('drawend', event => {
-          measureTooltipElement.className = 'ol-tooltip ol-tooltip-static';
-          measureTooltip.setOffset([0, -7]);
-          measureTooltipElement = null;
-          this.mapOLService.createMeasureTooltip(measureTooltipElement);
-          this._map.removeInteraction(this._drawMeasurePolygon);
-        });
-
-        break;
-      case 'distance':
-        this._measurePolygonLayer.setOpacity(0);
-        this._measureLineLayer.setOpacity(1);
-
-        if (polygonElement) polygonElement.hidden = true;
-        if (lineElement) lineElement.hidden = false;
-        if (this._drawMeasureLine) break;
-
-        measureTooltipElement = document.createElement('div');
-        measureTooltipElement.className = 'ol-tooltip ol-tooltip-measure';
-        measureTooltip = this.mapOLService.createHelpTooltip(measureTooltipElement);
-        this._overlayMeasureLine = measureTooltip;
-        this._map.addOverlay(measureTooltip);
-
-        this._drawMeasureLine = new Draw({
-          source: this._measureLineLayer.getSource(),
-          type: DrawType.LineString,
-          style: StyleConstant.DEFAULT_MEASURE_DRAW_STYLE
-        });
-        this._map.addInteraction(this._drawMeasureLine);
-        const modify = new Modify({ source: this._measureLineLayer.getSource() });
-        this._map.addInteraction(modify);
-        const snap = new Snap({source: this._measureLineLayer.getSource()});
-        this._map.addInteraction(snap);
-
-        this._drawMeasureLine.on('drawstart', event => {
-          const feature = event.feature;
-          feature.getGeometry().on('change', event => {
-            const geom = event.target;
-            const output = this.mapOLService.formatLength(geom);
-            const tooltipCoord = geom.getLastCoordinate();
-            const polygonElement = this._overlayMeasureLine?.getElement();
-            if (polygonElement) {
-              polygonElement.innerHTML = output;
-            }
-            measureTooltip.setPosition(tooltipCoord);
-          });
-        });
-
-        this._drawMeasureLine.on('drawend', event => {
-          measureTooltipElement.className = 'ol-tooltip ol-tooltip-static';
-          measureTooltip.setOffset([0, -7]);
-          measureTooltipElement = null;
-          this.mapOLService.createMeasureTooltip(measureTooltipElement);
-          this._map.removeInteraction(this._drawMeasureLine);
-        });
-
-        break;
-      case 'refresh':
-        if (this._measurePolygonLayer.getOpacity()) {
-          this.mapOLService.removeFeature(this._measurePolygonLayer.getSource());
-          this._map.removeOverlay(this._overlayMeasurePolygon);
-          this._drawMeasurePolygon = undefined;
-          if (polygonElement) polygonElement.parentNode?.removeChild(polygonElement);
-          this.onMeasure('area');
-        }
-        else if (this._measureLineLayer.getOpacity()) {
-          this.mapOLService.removeFeature(this._measureLineLayer.getSource());
-          this._map.removeOverlay(this._overlayMeasureLine);
-          this._drawMeasureLine = undefined;
-          if (lineElement) lineElement.parentNode?.removeChild(lineElement);
-          this.onMeasure('distance');
-        }
-        break;
-      case 'delete':
-        this.mapOLService.removeFeature(this._measurePolygonLayer.getSource());
-        this.mapOLService.removeFeature(this._measureLineLayer.getSource());
-        this._map.removeOverlay(this._overlayMeasurePolygon);
-        this._map.removeOverlay(this._overlayMeasureLine);
-        this._drawMeasureLine = undefined;
-        this._drawMeasurePolygon = undefined;
-        if (polygonElement) polygonElement.parentNode?.removeChild(polygonElement);
-        if (lineElement) lineElement.parentNode?.removeChild(lineElement);
-        break;
-      default:
-        break;
-    }
-  }
-
   //#endregion
 
   //#region Event
 
   //#region Search Widget Event
+
+  handleSelectLayerSearch($event) {
+    const { code, subCode } = $event;
+
+    this.abortDrawCreateEvent();
+    this.abortDrawSearchEvent();
+    this.abortDrawMeasureEvent();
+    this.abortReviewImportFeatureEvent();
+
+    this.getLayerFields(code, subCode);
+  }
 
   handleClearDrawSearch($event) {
     if (!this._drawSearch) return;
@@ -630,7 +516,10 @@ export class MainComponent implements AfterViewInit {
     this._circleRadius = radius;
     if (!layer || !shapeType) return;
 
+    this.abortDrawCreateEvent();
     this.abortDrawSearchEvent();
+    this.abortDrawMeasureEvent();
+    this.abortReviewImportFeatureEvent();
 
     const layerSource = layer.vectorImageLayer.getSource();
     const drawSearchSource = this._drawSearchLayer.getSource();
@@ -799,6 +688,11 @@ export class MainComponent implements AfterViewInit {
   }
 
   handleReviewImportExcelEditorWidget($event) {
+    this.abortDrawCreateEvent();
+    this.abortDrawSearchEvent();
+    this.abortDrawMeasureEvent();
+    this.abortReviewImportFeatureEvent();
+
     const { type, data } = $event;
     const features = data.map((element) => {
       if (type === DrawType.Point) {
@@ -859,7 +753,10 @@ export class MainComponent implements AfterViewInit {
 
   handleSelectLayerEditor($event) {
     this.popupEditorComponent.close();
+
     this.abortDrawCreateEvent();
+    this.abortDrawSearchEvent();
+    this.abortDrawMeasureEvent();
     this.abortReviewImportFeatureEvent();
 
     const mode = $event.mode;
@@ -1010,11 +907,6 @@ export class MainComponent implements AfterViewInit {
     this._userPosition.setTracking(tracking);
   }
 
-  handleSelectLayer($event) {
-    const { code, subCode } = $event;
-    this.getLayerFields(code, subCode);
-  }
-
   handleOpenPopupUpdateFeature($event) {
     this.selectedLayerToUpdate = $event.layer as LayerListModel;
     const data = $event.data;
@@ -1149,6 +1041,138 @@ export class MainComponent implements AfterViewInit {
 
   handleCloseEditorWidget() {
     this.isShowEditorWidget = false;
+  }
+
+  //#endregion
+
+  //#region Add-on Event
+
+  handleMeasure($event) {
+    this.abortDrawCreateEvent();
+    this.abortDrawSearchEvent();
+    this.abortReviewImportFeatureEvent();
+    const type = $event as MeasureType;
+    let measureTooltipElement: HTMLElement;
+    let measureTooltip: Overlay;
+
+    const polygonElement = this._overlayMeasurePolygon?.getElement();
+    const lineElement = this._overlayMeasureLine?.getElement();
+
+    switch (type) {
+      case MeasureType.Area:
+        this._measurePolygonLayer.setOpacity(1);
+        this._measureLineLayer.setOpacity(0);
+
+        if (polygonElement) polygonElement.hidden = false;
+        if (lineElement) lineElement.hidden = true;
+        if (this._drawMeasurePolygon) break;
+
+        measureTooltipElement = document.createElement('div');
+        this.setStyleOverlay(measureTooltipElement);
+        measureTooltip = this.mapOLService.createHelpTooltip(measureTooltipElement);
+        this._overlayMeasurePolygon = measureTooltip;
+        this._map.addOverlay(measureTooltip);
+
+        this._drawMeasurePolygon = new Draw({
+          source: this._measurePolygonLayer.getSource(),
+          type: DrawType.Polygon,
+          style: StyleConstant.DEFAULT_MEASURE_DRAW_STYLE
+        });
+        this._modifyMeasurePolygon = new Modify({ source: this._measurePolygonLayer.getSource() });
+        this._snapMeasurePolygon = new Snap({ source: this._measurePolygonLayer.getSource() });
+        this._map.addInteraction(this._drawMeasurePolygon);
+        this._map.addInteraction(this._modifyMeasurePolygon);
+        this._map.addInteraction(this._snapMeasurePolygon);
+
+        this._drawMeasurePolygon.on('drawstart', event => {
+          const feature = event.feature;
+          feature.getGeometry().on('change', event => {
+            const geom = event.target;
+            const output = this.mapOLService.formatArea(geom);
+            const tooltipCoord = geom.getInteriorPoint().getCoordinates();
+            const polygonElement = this._overlayMeasurePolygon?.getElement();
+            if (polygonElement) {
+              polygonElement.innerHTML = output;
+            }
+            measureTooltip.setPosition(tooltipCoord);
+          });
+        });
+
+        this._drawMeasurePolygon.on('drawend', event => {
+          measureTooltip.setOffset([0, -7]);
+          measureTooltipElement = null;
+          this.mapOLService.createMeasureTooltip(measureTooltipElement);
+          this._map.removeInteraction(this._drawMeasurePolygon);
+        });
+
+        break;
+      case MeasureType.Distance:
+        this._measurePolygonLayer.setOpacity(0);
+        this._measureLineLayer.setOpacity(1);
+
+        if (polygonElement) polygonElement.hidden = true;
+        if (lineElement) lineElement.hidden = false;
+        if (this._drawMeasureLine) break;
+
+        measureTooltipElement = document.createElement('div');
+        this.setStyleOverlay(measureTooltipElement);
+        measureTooltip = this.mapOLService.createHelpTooltip(measureTooltipElement);
+        this._overlayMeasureLine = measureTooltip;
+        this._map.addOverlay(measureTooltip);
+
+        this._drawMeasureLine = new Draw({
+          source: this._measureLineLayer.getSource(),
+          type: DrawType.LineString,
+          style: StyleConstant.DEFAULT_MEASURE_DRAW_STYLE
+        });
+        this._modifyMeasureLine = new Modify({ source: this._measureLineLayer.getSource() });
+        this._snapMeasureLine = new Snap({ source: this._measureLineLayer.getSource() });
+        this._map.addInteraction(this._drawMeasureLine);
+        this._map.addInteraction(this._modifyMeasureLine);
+        this._map.addInteraction(this._snapMeasureLine);
+
+        this._drawMeasureLine.on('drawstart', event => {
+          const feature = event.feature;
+          feature.getGeometry().on('change', event => {
+            const geom = event.target;
+            const output = this.mapOLService.formatLength(geom);
+            const tooltipCoord = geom.getLastCoordinate();
+            const polygonElement = this._overlayMeasureLine?.getElement();
+            if (polygonElement) {
+              polygonElement.innerHTML = output;
+            }
+            measureTooltip.setPosition(tooltipCoord);
+          });
+        });
+
+        this._drawMeasureLine.on('drawend', event => {
+          measureTooltip.setOffset([0, -7]);
+          measureTooltipElement = null;
+          this.mapOLService.createMeasureTooltip(measureTooltipElement);
+          this._map.removeInteraction(this._drawMeasureLine);
+        });
+
+        break;
+      case MeasureType.Refresh:
+        if (this._measurePolygonLayer.getOpacity()) {
+          if (polygonElement) polygonElement.parentNode?.removeChild(polygonElement);
+          this.abortDrawMeasureEvent(MeasureType.Area);
+          this.handleMeasure(MeasureType.Area);
+        }
+        else if (this._measureLineLayer.getOpacity()) {
+          if (lineElement) lineElement.parentNode?.removeChild(lineElement);
+          this.abortDrawMeasureEvent(MeasureType.Distance);
+          this.handleMeasure(MeasureType.Distance);
+        }
+        break;
+      case MeasureType.Delete:
+        if (polygonElement) polygonElement.parentNode?.removeChild(polygonElement);
+        if (lineElement) lineElement.parentNode?.removeChild(lineElement);
+        this.abortDrawMeasureEvent();
+        break;
+      default:
+        break;
+    }
   }
 
   //#endregion
@@ -1309,6 +1333,7 @@ export class MainComponent implements AfterViewInit {
   closeOtherWidgets(openWidget: string) {
     this.abortDrawCreateEvent();
     this.abortDrawSearchEvent();
+    this.abortDrawMeasureEvent()
     this.abortReviewImportFeatureEvent();
     switch (openWidget) {
       case "layerlist":
@@ -1349,6 +1374,35 @@ export class MainComponent implements AfterViewInit {
 
   abortReviewImportFeatureEvent() {
     this._multiReviewImportFeatureLayer.getSource().clear();
+  }
+
+  abortDrawMeasureEvent(type: MeasureType = null) {
+    if (type === MeasureType.Area || type === null) {
+      this.mapOLService.removeFeature(this._measurePolygonLayer.getSource());
+      this._map.removeInteraction(this._drawMeasurePolygon);
+      this._map.removeInteraction(this._modifyMeasurePolygon);
+      this._map.removeInteraction(this._snapMeasurePolygon);
+      this._map.removeOverlay(this._overlayMeasurePolygon);
+      this._drawMeasurePolygon = undefined;
+      this._modifyMeasurePolygon = undefined;
+      this._snapMeasurePolygon = undefined;
+      this._overlayMeasurePolygon = undefined;
+    }
+    if (type === MeasureType.Distance || type === null) {
+      this.mapOLService.removeFeature(this._measureLineLayer.getSource());
+      this._map.removeInteraction(this._drawMeasureLine);
+      this._map.removeInteraction(this._modifyMeasureLine);
+      this._map.removeInteraction(this._snapMeasureLine);
+      this._map.removeOverlay(this._overlayMeasureLine);
+      this._drawMeasureLine = undefined;
+      this._modifyMeasureLine = undefined;
+      this._snapMeasureLine = undefined;
+      this._overlayMeasurePolygon = undefined;
+    }
+    if (type === null) {
+      this.addOnWidgetComponent.abortMeasurementWidget();
+      this.addOnWidgetComponent.closeIntroInfoModal();
+    }
   }
 
   openPopupCreateFeature(layer: LayerListModel) {
@@ -1452,6 +1506,20 @@ export class MainComponent implements AfterViewInit {
       messageError = undefined;
     }
     return messageError;
+  }
+
+  setStyleOverlay(element: HTMLElement) {    
+    element.style.position = 'relative';
+    element.style.background = '#ffcc33';
+    element.style.borderRadius = '4px';
+    element.style.color = 'black';
+    element.style.padding = '4px 8px';
+    element.style.opacity = '0.7';
+    element.style.whiteSpace = 'nowrap';
+    element.style.fontSize = '12px';
+    element.style.cursor = 'default';
+    element.style.userSelect = 'none';
+    element.style.fontWeight = 'bold';
   }
 
   //#endregion

@@ -41,16 +41,16 @@
                 <i *ngIf="!isShowMeasureTool" class="mdi mdi-ruler-square mdi-18px" title="{{'global_measure' | translate}}" aria-hidden="true"></i>
             </button>
             <div class="measure-tool" [hidden]="!isShowMeasureTool">
-                <button  class="btn btn-light between-button" [ngClass]="{'active': currentMeasureAction == 'distance'}" (click)="actionMeasure('distance')" title="{{'global_measure-distance' | translate}}">
+                <button  class="btn btn-light between-button" [ngClass]="{'active': currentMeasureAction === MEASURE_TYPE.Distance}" (click)="actionMeasure(MEASURE_TYPE.Distance)" title="{{'global_measure-distance' | translate}}">
                     <i class="mdi mdi-ruler mdi-18px" aria-hidden="true"></i>
                 </button>
-                <button  class="btn btn-light between-button" [ngClass]="{'active': currentMeasureAction == 'area'}" (click)="actionMeasure('area')" title="{{'global_measure-area' | translate}}">
+                <button  class="btn btn-light between-button" [ngClass]="{'active': currentMeasureAction === MEASURE_TYPE.Area}" (click)="actionMeasure(MEASURE_TYPE.Area)" title="{{'global_measure-area' | translate}}">
                     <i class="mdi mdi-set-square mdi-18px" aria-hidden="true"></i>
                 </button>
-                <button  class="btn btn-light between-button" [hidden]="currentMeasureAction != 'distance' && currentMeasureAction != 'area'" (click)="actionMeasure('refresh')" title="{{'global_measure-refresh' | translate}}">
+                <button  class="btn btn-light between-button" [hidden]="currentMeasureAction !== MEASURE_TYPE.Distance && currentMeasureAction !== MEASURE_TYPE.Area" (click)="actionMeasure(MEASURE_TYPE.Refresh)" title="{{'global_measure-refresh' | translate}}">
                     <i class="mdi mdi-refresh mdi-18px" aria-hidden="true"></i>
                 </button>
-                <button  class="btn btn-light between-button" (click)="actionMeasure('delete')" title="{{'global_delete' | translate}}">
+                <button  class="btn btn-light between-button" (click)="actionMeasure(MEASURE_TYPE.Delete)" title="{{'global_delete' | translate}}">
                     <i class="mdi mdi-delete mdi-18px" aria-hidden="true"></i>
                 </button>
             </div>

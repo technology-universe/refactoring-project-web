@@ -14,7 +14,7 @@
       (onClose)="handleClosePopupUpdate()"
     ></popup-editor>
     <add-on-widget
-      (onMeasure)="onMeasure($event)"
+      (onMeasure)="handleMeasure($event)"
       (onZoom)="handleZoom($event)"
       (onGoToHome)="handleGoToHome($event)"
       (onTrackPosition)="handleTrackPosition($event)"
@@ -30,7 +30,7 @@
       [inputCurrentRole]="_currentRole"
       [inputListLayers]="listLayers"
       [inputSelectedLayerFields]="selectedLayerFieldsSearch"
-      (onSelectLayer)="handleSelectLayer($event)"
+      (onSelectLayer)="handleSelectLayerSearch($event)"
       (onClickSearchRow)="handleZoomToFeature($event)"
       (onDrawSearch)="handleDrawSearch($event)"
       (onClearDrawSearch)="handleClearDrawSearch($event)"

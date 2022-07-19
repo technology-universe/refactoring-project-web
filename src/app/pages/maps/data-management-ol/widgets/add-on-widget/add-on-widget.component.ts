@@ -1,6 +1,7 @@
 import { Component, AfterViewInit, Output, EventEmitter, ViewChild } from '@angular/core';
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { MapService } from '@core/map/services/map.service';
+import { MeasureType } from '@app/core/map-ol/enums/measureType';
 
 @Component({
   selector: 'add-on-widget',
@@ -11,8 +12,8 @@ export class AddOnWidgetComponent implements AfterViewInit {
   /**********************************
    **Component hiển thị giao diện****
    **xử lý tính năng của các widget**
-   **********************************/ 
-  constructor(private mapService: MapService, private modalService: NgbModal) { }
+   **********************************/
+  constructor(private modalService: NgbModal) { }
 
   @Output() onMeasure = new EventEmitter<string>();
   @Output() onZoom = new EventEmitter<number>();
@@ -25,28 +26,27 @@ export class AddOnWidgetComponent implements AfterViewInit {
 
   isLocate: boolean = false;
   isShowMeasureTool: boolean = false;
-  currentMeasureAction: string = "";
+  currentMeasureAction: MeasureType = null;
+  readonly MEASURE_TYPE = {
+    Area: MeasureType.Area,
+    Distance: MeasureType.Distance,
+    Refresh: MeasureType.Refresh,
+    Delete: MeasureType.Delete,
+  }
 
   ngAfterViewInit(): void { }
 
   locate() {
-    // this.mapService.locate((e)=>{
-    //   if (e.position) {
-    //     this.isLocate = true;
-    //   }
-    // });
     this.isLocate = true;
     this.onTrackPosition.emit(this.isLocate);
   }
 
   cancelLocate() {
-    // this.mapService.cancelLocate();
     this.isLocate = false;
     this.onTrackPosition.emit(this.isLocate);
   }
 
   backToHome() {
-    // this.mapService.backToHome();
     this.onGoToHome.emit();
   }
 
@@ -58,16 +58,16 @@ export class AddOnWidgetComponent implements AfterViewInit {
     }
   }
 
-  openIntroInfoModal(){
+  openIntroInfoModal() {
     this.modalReference = this.modalService.open(this.modal, {
-          ariaLabelledBy: 'modal-basic-title', 
-          centered: false,
-          size: "md"
+      ariaLabelledBy: 'modal-basic-title',
+      centered: false,
+      size: "md"
     });
   }
 
-  closeIntroInfoModal(){
-    this.modalReference.close();
+  closeIntroInfoModal() {
+    this.modalReference?.close();
   }
 
   private getDismissReason(reason: any): string {
@@ -76,20 +76,25 @@ export class AddOnWidgetComponent implements AfterViewInit {
     } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
       return 'by clicking on a backdrop';
     } else {
-      return  `with: ${reason}`;
+      return `with: ${reason}`;
     }
   }
 
-  toggleMeasurementWidget(){
+  toggleMeasurementWidget() {
     this.isShowMeasureTool = !this.isShowMeasureTool;
     if (!this.isShowMeasureTool) {
-      this.currentMeasureAction = "";
-      this.onMeasure.emit("delete");
+      this.abortMeasurementWidget();
+      this.onMeasure.emit(MeasureType.Delete);
     }
   }
 
-  actionMeasure(action: string) {
-    if (action != 'refresh') this.currentMeasureAction = action;
+  abortMeasurementWidget() {
+    this.isShowMeasureTool = false;
+    this.currentMeasureAction = null;
+  }
+
+  actionMeasure(action: MeasureType) {
+    if (action !== MeasureType.Refresh) this.currentMeasureAction = action;
     this.onMeasure.emit(action); //"delete", "distance", "area"
   }
 }
