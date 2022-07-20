@@ -487,12 +487,7 @@ export class MainComponent implements AfterViewInit {
 
   handleSelectLayerSearch($event) {
     const { code, subCode } = $event;
-
-    this.abortDrawCreateEvent();
-    this.abortDrawSearchEvent();
-    this.abortDrawMeasureEvent();
-    this.abortReviewImportFeatureEvent();
-
+    this.abortAllEvent();
     this.getLayerFields(code, subCode);
   }
 
@@ -516,11 +511,7 @@ export class MainComponent implements AfterViewInit {
     this._circleRadius = radius;
     if (!layer || !shapeType) return;
 
-    this.abortDrawCreateEvent();
-    this.abortDrawSearchEvent();
-    this.abortDrawMeasureEvent();
-    this.abortReviewImportFeatureEvent();
-
+    this.abortAllEvent();
     const layerSource = layer.vectorImageLayer.getSource();
     const drawSearchSource = this._drawSearchLayer.getSource();
     const multiHighlightSource = this._multiHighlightLayer.getSource();
@@ -531,23 +522,6 @@ export class MainComponent implements AfterViewInit {
 
     switch (shapeType) {
       case DrawType.Box:
-        this._drawSearch = this.mapOLService.initDrawInteraction(drawSearchSource, shapeType);
-        this._map.addInteraction(this._drawSearch);
-        this._drawSearch.on('drawend', event => {
-          const geometry = event.feature.getGeometry();
-          const extent = geometry.getExtent();
-          if (!layerSource || !extent) return;
-
-          const features = layerSource.getFeaturesInExtent(extent);
-          multiHighlightSource.addFeatures(features);
-
-          const listDataId = features.map(element => element.get('Id'));
-          this.getDataMultiHighlightFeature(listDataId, layer);
-
-          this._map.removeInteraction(this._drawSearch);
-        });
-        break;
-
       case DrawType.Circle:
       case DrawType.PolygonFreehand:
         this._drawSearch = this.mapOLService.initDrawInteraction(drawSearchSource, shapeType);
@@ -688,10 +662,7 @@ export class MainComponent implements AfterViewInit {
   }
 
   handleReviewImportExcelEditorWidget($event) {
-    this.abortDrawCreateEvent();
-    this.abortDrawSearchEvent();
-    this.abortDrawMeasureEvent();
-    this.abortReviewImportFeatureEvent();
+    this.abortAllEvent();
 
     const { type, data } = $event;
     const features = data.map((element) => {
@@ -754,10 +725,7 @@ export class MainComponent implements AfterViewInit {
   handleSelectLayerEditor($event) {
     this.popupEditorComponent.close();
 
-    this.abortDrawCreateEvent();
-    this.abortDrawSearchEvent();
-    this.abortDrawMeasureEvent();
-    this.abortReviewImportFeatureEvent();
+    this.abortAllEvent();
 
     const mode = $event.mode;
     if (!mode) return;
@@ -908,6 +876,7 @@ export class MainComponent implements AfterViewInit {
   }
 
   handleOpenPopupUpdateFeature($event) {
+    this.abortAllEvent();
     this.selectedLayerToUpdate = $event.layer as LayerListModel;
     const data = $event.data;
     const size = $event.size;
@@ -930,19 +899,21 @@ export class MainComponent implements AfterViewInit {
     this.mapOLService.addFeature(this._singleHighlightModifyLayer, modifyFeature);
     this.mapOLService.modifyFeature(this._modifyLayer?.getSource(), modifyFeature, layer.iconUrl);
 
-    this._modify = this.mapOLService.initModifyInteraction(this._modifyLayer);
-    this._modify.on('modifyend', event => {
-      const features = event.features?.getArray();
-      const activeFeature = features?.length ? features[0] : undefined;
-      if (!activeFeature) return;
-
-      const geometry = activeFeature.getGeometry();
-      const point = geometry as Point;
-      const coordinates = point.getCoordinates();
-
-      this.popupEditorComponent?.setCoordinatesFeature(coordinates);
-    });
-    this._map.addInteraction(this._modify);
+    if (this.selectedLayerToUpdate.shapeType === DrawType.Point) {
+      this._modify = this.mapOLService.initModifyInteraction(this._modifyLayer);
+      this._modify.on('modifyend', event => {
+        const features = event.features?.getArray();
+        const activeFeature = features?.length ? features[0] : undefined;
+        if (!activeFeature) return;
+  
+        const geometry = activeFeature.getGeometry();
+        const point = geometry as Point;
+        const coordinates = point.getCoordinates();
+  
+        this.popupEditorComponent?.setCoordinatesFeature(coordinates);
+      });
+      this._map.addInteraction(this._modify);
+    }
   }
 
   handleSubmitPopupCreate($event) {
@@ -963,10 +934,12 @@ export class MainComponent implements AfterViewInit {
     const data = $event.data;
     const obj = this.dataProcessingForActionObj(data) as any;
 
-    const messageError = this.checkIntersectFeature(this.selectedLayerToUpdate?.vectorImageLayer?.getSource(), obj?.shape?.type, obj?.shape?.coordinates);
-    if (messageError) {
-      this.toast.error(this.translate.instant(messageError));
-      return;
+    if (this.selectedLayerToUpdate.shapeType === DrawType.Point) {
+      const messageError = this.checkIntersectFeature(this.selectedLayerToUpdate?.vectorImageLayer?.getSource(), obj?.shape?.type, obj?.shape?.coordinates);
+      if (messageError) {
+        this.toast.error(this.translate.instant(messageError));
+        return;
+      }
     }
 
     const coordinates = obj?.shape?.coordinates;
@@ -1048,8 +1021,9 @@ export class MainComponent implements AfterViewInit {
   //#region Add-on Event
 
   handleMeasure($event) {
-    this.abortDrawCreateEvent();
     this.abortDrawSearchEvent();
+    this.abortDrawCreateEvent();
+    this.abortDrawUpdateEvent();
     this.abortReviewImportFeatureEvent();
     const type = $event as MeasureType;
     let measureTooltipElement: HTMLElement;
@@ -1073,13 +1047,9 @@ export class MainComponent implements AfterViewInit {
         this._overlayMeasurePolygon = measureTooltip;
         this._map.addOverlay(measureTooltip);
 
-        this._drawMeasurePolygon = new Draw({
-          source: this._measurePolygonLayer.getSource(),
-          type: DrawType.Polygon,
-          style: StyleConstant.DEFAULT_MEASURE_DRAW_STYLE
-        });
-        this._modifyMeasurePolygon = new Modify({ source: this._measurePolygonLayer.getSource() });
-        this._snapMeasurePolygon = new Snap({ source: this._measurePolygonLayer.getSource() });
+        this._drawMeasurePolygon = this.mapOLService.initDrawInteraction(this._measurePolygonLayer.getSource(), DrawType.Polygon, StyleConstant.DEFAULT_MEASURE_DRAW_STYLE);
+        this._modifyMeasurePolygon = this.mapOLService.initModifyInteraction(this._measurePolygonLayer);
+        this._snapMeasurePolygon = this.mapOLService.initSnapInteraction(this._measurePolygonLayer.getSource());
         this._map.addInteraction(this._drawMeasurePolygon);
         this._map.addInteraction(this._modifyMeasurePolygon);
         this._map.addInteraction(this._snapMeasurePolygon);
@@ -1120,13 +1090,9 @@ export class MainComponent implements AfterViewInit {
         this._overlayMeasureLine = measureTooltip;
         this._map.addOverlay(measureTooltip);
 
-        this._drawMeasureLine = new Draw({
-          source: this._measureLineLayer.getSource(),
-          type: DrawType.LineString,
-          style: StyleConstant.DEFAULT_MEASURE_DRAW_STYLE
-        });
-        this._modifyMeasureLine = new Modify({ source: this._measureLineLayer.getSource() });
-        this._snapMeasureLine = new Snap({ source: this._measureLineLayer.getSource() });
+        this._drawMeasureLine = this.mapOLService.initDrawInteraction(this._measureLineLayer.getSource(), DrawType.LineString, StyleConstant.DEFAULT_MEASURE_DRAW_STYLE);
+        this._modifyMeasureLine = this.mapOLService.initModifyInteraction(this._measureLineLayer);
+        this._snapMeasureLine = this.mapOLService.initSnapInteraction(this._measureLineLayer.getSource());
         this._map.addInteraction(this._drawMeasureLine);
         this._map.addInteraction(this._modifyMeasureLine);
         this._map.addInteraction(this._snapMeasureLine);
@@ -1331,10 +1297,7 @@ export class MainComponent implements AfterViewInit {
   //#region Method
 
   closeOtherWidgets(openWidget: string) {
-    this.abortDrawCreateEvent();
-    this.abortDrawSearchEvent();
-    this.abortDrawMeasureEvent()
-    this.abortReviewImportFeatureEvent();
+    this.abortAllEvent();
     switch (openWidget) {
       case "layerlist":
         this.searchWidgetComponent.close();
@@ -1365,15 +1328,32 @@ export class MainComponent implements AfterViewInit {
     this.mapOLService.clearInteractionsByType(this._map, this._drawSearch);
     this._drawSearchLayer.getSource().clear();
     this._multiHighlightLayer.getSource().clear();
+    this.searchWidgetComponent?.clearAttributesSearch();
   }
 
   abortDrawCreateEvent() {
     this.mapOLService.clearInteractionsByType(this._map, this._drawCreate);
     this._drawCreateLayer.getSource().clear();
+    this.editorWidgetComponent?.clearResultDrawCreate();
+  }
+
+  abortDrawUpdateEvent() {
+    this.mapOLService.clearInteractionsByType(this._map, this._modify);
+    this._modifyLayer.getSource().clear();
+    this._singleHighlightModifyLayer.getSource().clear();
+    this.popupEditorComponent?.close();
   }
 
   abortReviewImportFeatureEvent() {
     this._multiReviewImportFeatureLayer.getSource().clear();
+  }
+
+  abortAllEvent() {
+    this.abortDrawSearchEvent();
+    this.abortDrawCreateEvent();
+    this.abortDrawUpdateEvent();
+    this.abortDrawMeasureEvent();
+    this.abortReviewImportFeatureEvent();
   }
 
   abortDrawMeasureEvent(type: MeasureType = null) {

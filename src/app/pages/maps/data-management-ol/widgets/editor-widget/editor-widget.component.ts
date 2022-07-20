@@ -115,7 +115,7 @@ export class EditorWidgetComponent implements OnInit {
     const mode = $event as AddingMode;
     this.selectedAddingMode = mode;
     if (mode === EditorWidgetConfig.mode.handmade) {
-      this.handmadeComponent?.hideAllBox();
+      this.clearResultDrawCreate();
     }
     this.onSelectLayer.emit({
       data: this.selectedLayer,
@@ -124,14 +124,14 @@ export class EditorWidgetComponent implements OnInit {
   }
 
   handleContinueAdding() {
-    this.handmadeComponent?.hideAllBox();
+    this.clearResultDrawCreate();
     this.onRefresh.emit();
   }
 
   handleCancelContinueAdding() {
     this.selectedAddingMode = null;
     this.selectedLayer = null;
-    this.handmadeComponent?.hideAllBox();
+    this.clearResultDrawCreate();
     this.selectboxWSearchComponent?.refresh();
     this.onCancel.emit();
   }
@@ -142,14 +142,14 @@ export class EditorWidgetComponent implements OnInit {
   }
 
   handleRefreshHandmade() {
-    this.handmadeComponent?.hideAllBox();
+    this.clearResultDrawCreate();
     this.onRefresh.emit();
   }
 
   handleCancelHandmade() {
     this.selectedAddingMode = null;
     this.selectedLayer = null;
-    this.handmadeComponent?.hideAllBox();
+    this.clearResultDrawCreate();
     this.selectboxWSearchComponent?.refresh();
     this.onCancel.emit();
   }
@@ -201,9 +201,13 @@ export class EditorWidgetComponent implements OnInit {
   close() {
     this.selectedLayer = null;
     this.selectedAddingMode = null;
-    this.handmadeComponent?.hideAllBox();
+    this.clearResultDrawCreate();
     this.isHiddenEditorWidget = true;
     this.onClose.emit();
+  }
+
+  clearResultDrawCreate() {
+    this.handmadeComponent?.hideAllBox();
   }
 
   subscribeDrawEnd(data: MapClickedModel) {

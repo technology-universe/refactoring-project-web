@@ -11,7 +11,7 @@ import ImageWMS from 'ol/source/ImageWMS';
 import VectorSource from 'ol/source/Vector';
 import ImageSource from 'ol/source/Image';
 import { Fill, Icon, RegularShape, Stroke, Style } from 'ol/style';
-import { Draw, Interaction, Modify } from 'ol/interaction';
+import { Draw, Interaction, Modify, Snap } from 'ol/interaction';
 import { Extent } from 'ol/extent';
 import { Geometry, Point, Polygon, Circle, MultiPolygon } from 'ol/geom';
 import { register } from 'ol/proj/proj4';
@@ -491,7 +491,7 @@ export class MapServiceOL {
 
   //#region Interaction
 
-  public initDrawInteraction(source: VectorSource, type: DrawType): Draw {
+  public initDrawInteraction(source: VectorSource, type: DrawType, style?: Style): Draw {
     let geometryFunction: GeometryFunction;
     let freehand: boolean;
 
@@ -515,12 +515,14 @@ export class MapServiceOL {
       geometryFunction: geometryFunction,
       freehand: freehand,
       stopClick: true,
+      style: style,
     });
 
     return draw;
   }
 
   public initModifyInteraction(layer: Vector<VectorSource>): Modify {
+    if (!layer) return;
     const source = layer.getSource();
 
     const modify = new Modify({
@@ -529,6 +531,16 @@ export class MapServiceOL {
     });
 
     return modify;
+  }
+
+  public initSnapInteraction(source: VectorSource): Snap {
+    if (!source) return;
+
+    const snap = new Snap({
+      source: source,
+    });
+
+    return snap;
   }
 
   public getInteractionsByType(map: Map, interaction: Interaction) {
