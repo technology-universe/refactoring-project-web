@@ -409,7 +409,7 @@ export class MapServiceOL {
 
     const drawingGeometry = feature.getGeometry();
     const extent = drawingGeometry.getExtent();
-    const type = drawingGeometry.constructor.name;
+    const type = drawingGeometry.getType();
 
     let coordinatesArray: Coordinate[][];
     if (type === DrawType.Polygon) {
@@ -426,7 +426,7 @@ export class MapServiceOL {
     const drawingPolygon = turf.polygon(coordinatesArray);
     source.forEachFeatureIntersectingExtent(extent, feature => {
       const geometry = feature.getGeometry();
-      const type = geometry.constructor.name;
+      const type = geometry.getType();
 
       if (type === DrawType.Polygon) {
         const polygon = geometry as Polygon;
@@ -543,31 +543,10 @@ export class MapServiceOL {
     return snap;
   }
 
-  public getInteractionsByType(map: Map, interaction: Interaction) {
-    const interactionsByType: Interaction[] = [];
-    if (!map || !interaction) return interactionsByType;
-
-    const interactionType = interaction.constructor.name;
-    const interactions = map.getInteractions();
-    interactions?.forEach(element => {
-      if (element?.constructor?.name === interactionType) {
-        interactionsByType.push(element);
-      }
-    });
-
-    return interactionsByType;
-  }
-
   public clearInteractionsByType(map: Map, interaction: Interaction) {
     if (!map || !interaction) return;
 
-    const interactionType = interaction.constructor.name;
-    const interactions = map.getInteractions();
-    interactions?.forEach(element => {
-      if (element?.constructor?.name === interactionType) {
-        map.removeInteraction(element);
-      }
-    });
+    map.removeInteraction(interaction);
   }
 
   //#endregion
