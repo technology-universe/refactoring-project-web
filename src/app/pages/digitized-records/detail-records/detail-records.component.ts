@@ -276,10 +276,15 @@ export class DetailRecordsComponent implements OnInit {
       if (date.includes('/')) {
         return spliTime
       }
+      
       if (spliTime[1]) {
         newDate = `${arr[2]}-${arr[1]}-${arr[0]} ${spliTime[1]}`;
       }
-      else newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
+      else {
+        newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
+      }
+
+      if (arr.length === 0) return date;
 
       return newDate
     }
