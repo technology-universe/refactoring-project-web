@@ -34,3 +34,23 @@
         }
     }
 }
+
+.ol-scale-line {
+    background: rgba(0,60,136,0.3);
+    border-radius: 4px;
+    bottom: 8px;
+    right: 8px;
+    padding: 2px;
+    position: absolute;
+    z-index: 1000;
+    text-align: center;
+}
+
+.ol-viewport, .ol-unselectable {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: rgba(0,0,0,0);
+}

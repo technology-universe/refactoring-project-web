@@ -20,14 +20,11 @@
       (onTrackPosition)="handleTrackPosition($event)"
     ></add-on-widget>
     <layer-list
-      [currentZoom]="_currentZoom"
       (onChecked)="handleToggleLayer($event)"
       (onClose)="handleCloseLayerlist()"
-      (onZoomToLayer)="zoomToSublayerBound($event)"
-      (onToggleQHPKSDD)="toggleQhpksdd($event)"
     ></layer-list>
     <search-widget
-      [inputCurrentRole]="_currentRole"
+      [inputCurrentRole]="currentRole"
       [inputListLayers]="listLayers"
       [inputSelectedLayerFields]="selectedLayerFieldsSearch"
       (onSelectLayer)="handleSelectLayerSearch($event)"
@@ -72,7 +69,7 @@
         <i class="mdi mdi-magnify mdi-18px"></i>
       </button>
       <button
-        *ngIf="_currentRole != 'LGSP'"
+        *ngIf="currentRole != 'LGSP'"
         class="btn btn-action"
         (click)="handleOpenEditorWidget()"
         title="{{ 'map-editor_widget' | translate }}"
@@ -116,4 +113,5 @@
     </div>
   </div>
 </div>
+<div class="ol-scale-line ol-unselectable" #scaleLine></div>
 <export-result-modal></export-result-modal>

@@ -25,7 +25,6 @@ export class LayerListComponent implements OnInit {
   @Output() onToggleQHPKSDD = new EventEmitter<boolean>();
   @Output() onZoomToLayer = new EventEmitter<string>();
   @Output() onClose = new EventEmitter<object>();
-  @Input() currentZoom: number;
   //permission
   _permissionViewType: PermissionType = PermissionType.view;
   

@@ -10,6 +10,7 @@ import OSM from "ol/source/OSM";
 import ImageWMS from 'ol/source/ImageWMS';
 import VectorSource from 'ol/source/Vector';
 import ImageSource from 'ol/source/Image';
+import { ScaleLine } from 'ol/control';
 import { Fill, Icon, RegularShape, Stroke, Style } from 'ol/style';
 import { Draw, Interaction, Modify, Snap } from 'ol/interaction';
 import { Extent } from 'ol/extent';
@@ -30,7 +31,7 @@ import { Area } from "@app/shared/models/global.model";
 import * as turf from "@turf/turf";
 import Units from 'ol/proj/Units';
 import { fromCircle } from 'ol/geom/Polygon';
-import {getArea, getLength} from 'ol/sphere';
+import { getArea, getLength } from 'ol/sphere';
 
 @Injectable({
   providedIn: "root",
@@ -561,7 +562,7 @@ export class MapServiceOL {
     });
     return helpTooltip;
   }
-  
+
   public createMeasureTooltip(element: HTMLElement): Overlay {
     const measureTooltip = new Overlay({
       element: element,
@@ -573,7 +574,21 @@ export class MapServiceOL {
     return measureTooltip;
   }
 
-  public formatLength (line) {
+  public setStyleOverlay(element: HTMLElement) {
+    element.style.position = 'relative';
+    element.style.background = '#ffcc33';
+    element.style.borderRadius = '4px';
+    element.style.color = 'black';
+    element.style.padding = '4px 8px';
+    element.style.opacity = '0.7';
+    element.style.whiteSpace = 'nowrap';
+    element.style.fontSize = '12px';
+    element.style.cursor = 'default';
+    element.style.userSelect = 'none';
+    element.style.fontWeight = 'bold';
+  }
+
+  public formatLength(line) {
     const length = getLength(line);
     let output;
     if (length > 100) {
@@ -583,8 +598,8 @@ export class MapServiceOL {
     }
     return output;
   };
-  
-  public formatArea (polygon) {
+
+  public formatArea(polygon) {
     const area = getArea(polygon);
     let output;
     if (area > 10000) {
@@ -596,7 +611,30 @@ export class MapServiceOL {
   };
 
   //#endregion
-  
+
+  //#region Control
+
+  initScaleLine(target: HTMLElement): ScaleLine {
+    const scaleLine = new ScaleLine({
+      target: target,
+    });
+
+    return scaleLine;
+  }
+
+  setStyleScaleLine(element: HTMLElement) {
+    element.style.border = '1px solid #eee';
+    element.style.borderTop=  'none';
+    element.style.color = '#eee';
+    element.style.fontSize=  '10px';
+    element.style.textAlign=  'center';
+    element.style.margin = '1px';
+    element.style.willChange=  'contents, width';
+    element.style.transition = 'all 0.25s';
+  }
+
+  //#endregion
+
   //#region Data
 
   getLayerByAuth(wrapper, src) {

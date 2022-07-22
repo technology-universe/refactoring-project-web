@@ -11,7 +11,7 @@ import { UserPermissionService } from '@core/services/permission/services/user-p
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { AuthService } from '@core/services/auth/auth.service';
 import { HandmadeComponent } from './handmade/handmade.component';
-import { WidgetSize } from '@app/pages/maps/data-management-ol/shared/configs/widgetSize.config';
+import { WidgetSize } from '@app/pages/maps/data-management-ol/shared/configs/widget-size.config';
 import { Coordinate } from 'ol/coordinate';
 
 @Component({

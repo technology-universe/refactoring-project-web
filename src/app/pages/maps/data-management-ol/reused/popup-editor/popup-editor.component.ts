@@ -14,7 +14,7 @@ import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.c
 import { AutoFormProcess } from "@core/lib/auto-form-process";
 import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { MapServiceOL } from '@app/core/map-ol/services/map.service';
-import { PopupSize } from '../../shared/configs/popupSize.config';
+import { PopupSize } from '../../shared/configs/popup-size.config';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
 
 @Component({
