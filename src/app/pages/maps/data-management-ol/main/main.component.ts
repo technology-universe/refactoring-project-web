@@ -771,7 +771,7 @@ export class MainComponent implements AfterViewInit {
 
           // Kiểm tra ngoài tỉnh Bình Dương
           if (!districtProperties || !wardProperties) {
-            this.coordinateData.error = "editor-widget-add_feature_error";
+            result.error = "editor-widget-add_feature_error";
           }
 
           // Kiểm tra điểm/vùng trùng nhau
