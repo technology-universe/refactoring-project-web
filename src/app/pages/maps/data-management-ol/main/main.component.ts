@@ -242,8 +242,13 @@ export class MainComponent implements AfterViewInit {
     const districtImageLayer = this.mapService.initDistrictImageLayer();
     const wardImageLayer = this.mapService.initWardImageLayer();
 
+    this._districtVectorImageLayer = this.mapService.initDistrictVectorImageLayer();
+    this._wardVectorImageLayer = this.mapService.initWardVectorImageLayer();
+
     this._map.addLayer(districtImageLayer);
     this._map.addLayer(wardImageLayer);
+    this._map.addLayer(this._districtVectorImageLayer);
+    this._map.addLayer(this._wardVectorImageLayer);
   }
 
   registryDataLayer(item: LayerListModel) {
@@ -659,7 +664,7 @@ export class MainComponent implements AfterViewInit {
 
           // Kiểm tra ngoài tỉnh Bình Dương
           if (!districtProperties || !wardProperties) {
-            this._coordinateData.error = "editor-widget-add_feature_error";
+            result.error = "editor-widget-add_feature_error";
           }
 
           // Kiểm tra điểm/vùng trùng nhau
