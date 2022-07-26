@@ -50,6 +50,9 @@
                                             <button class="btn btn-action" title="{{'global_detail' | translate}}"
                                                 (click)="selectCert(row.id,i)"><span
                                                     class="mdi mdi-eye text-success"></span></button>
+                                            <button class="btn btn-action" title="{{'doc-management-payment' | translate}}"
+                                            (click)="showPayment(row.id,i)"><span
+                                                class="fas fa-lg mdi mdi-cash-usd text-primary"></span></button>
                                         </td>
                                         <td class="pl-3 text-center" *ngFor="let col of objectData"
                                             [ngClass]="col === 'id' ? 'hiden' : ''" style="min-width: 10px;">
@@ -81,3 +84,4 @@
         </div>
     </div>
 </div>
+<modal-payment (onClick)="pay($event)"></modal-payment>
