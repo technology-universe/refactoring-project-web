@@ -64,7 +64,7 @@ export class DigitizedRecordsComponent implements OnInit {
     public router: ActivatedRoute
   ) {
     this.activatedRoute.queryParams.subscribe((data) => {
-      this.page = data.page ? parseInt(data.page) : 1;
+      this.page = data.docPage ? parseInt(data.docPage) : 1;
       // this.searchKey = data.searchKey ? data.searchKey : "";
       this.sort = data.sortOrder ? data.sortOrder : "asc";
       this.sortBy = data.sortBy ? data.sortBy : "id";
@@ -259,7 +259,7 @@ export class DigitizedRecordsComponent implements OnInit {
 
     let data = [
       {
-        key: "page",
+        key: "docPage",
         value: this.page,
       },
       {
@@ -323,6 +323,7 @@ export class DigitizedRecordsComponent implements OnInit {
   selectCompany(row) {
     let queryParamsExtends = {
       page: 1,
+      docPage: this.page,
       searchKey: "",
       sortOrder: "asc",
       sortBy: "id",

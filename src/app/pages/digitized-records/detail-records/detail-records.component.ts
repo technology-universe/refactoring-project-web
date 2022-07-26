@@ -28,6 +28,7 @@ export class DetailRecordsComponent implements OnInit {
   objClassSubCode: string;
   rowDepartmentCode: any;
   rowAdmstrProcedSectorCode: any;
+  docPage: number = 1;
   page: number = 1;
   pageSize: number = 10;
   layerFields: LayerFieldsModel[] = []
@@ -78,6 +79,7 @@ export class DetailRecordsComponent implements OnInit {
       this.admsProcedSectorCode = data.admsProcedSectorCode;
       this.rowDepartmentCode = data.rowDepartmentCode;
       this.rowAdmstrProcedSectorCode = data.rowAdmstrProcedSectorCode;
+      this.docPage = data.docPage ? parseInt(data.docPage) : 1;
       if (this.searchKey) {
         this.searchInput = decodeURIComponent(this.searchKey)
       }
@@ -94,20 +96,24 @@ export class DetailRecordsComponent implements OnInit {
       {
         key: "page",
         value: this.page
-      }, {
+      },
+      {
         key: "sortOrder",
         value: this.sort
-      }, {
+      }, 
+      {
         key: "sortBy",
         value: this.sortBy
-      }, {
+      }, 
+      {
         key: "searchKey",
         value: this.searchKey
       },
       {
         key: "typeCode",
         value: 'file'
-      }, {
+      }, 
+      {
         key: "businessCode",
         value: this.businessCode
       }
@@ -135,6 +141,12 @@ export class DetailRecordsComponent implements OnInit {
       data.push({
         key: "rowAdmstrProcedSectorCode",
         value: this.rowAdmstrProcedSectorCode
+      });
+    }
+    if (this.docPage) {
+      data.push({
+        key: "docPage",
+        value: JSON.stringify(this.docPage)
       });
     }
     this.BasicService.replaceUrlParams(currentUrl, data);
@@ -294,7 +306,8 @@ export class DetailRecordsComponent implements OnInit {
     // this.BasicService.backToPreviousPage('/digitized-records');
     let queryParamsExtends = {
       departmentID: this.departmentID,
-      admsProcedSectorCode: this.admsProcedSectorCode
+      admsProcedSectorCode: this.admsProcedSectorCode,
+      docPage: this.docPage
     };
     this.routerService.navigate(["/digitized-records"], {
       queryParams: queryParamsExtends,
