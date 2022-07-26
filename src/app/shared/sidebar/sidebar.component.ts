@@ -367,6 +367,10 @@ export class SidebarComponent implements OnInit {
               routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/document-management`,
             },
             {
+              name: "Quản lý hồ sơ đã duyệt",
+              routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/document-approved`,
+            },
+            {
               name: "Quản lý dữ liệu cấp phép",
               routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/certificate`,
             },
