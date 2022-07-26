@@ -776,6 +776,9 @@
     "document-pass-result": "Đạt",
     "document-fail-result": "Không đạt",
     "document-result-appraisal-not-business-code": "Mã số doanh nghiệp từ hồ sơ không tồn tại trên cơ sở dữ liệu",
+    "doc-management-payment": "Thanh toán",
+    "doc-management-content": "Nội dung",
+    "doc-management-money": "Số tiền",
 
     "deparmant": "Phòng ban",
     "receipt-number": "Số biên nhận",

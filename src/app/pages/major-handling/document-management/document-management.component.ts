@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
@@ -10,6 +10,7 @@ import { AdmstrDocModel } from '@app/pages/major-handling/shared/models/document
 import { DocumentService } from '../shared/services/document.service';
 import { TranslateService } from '@ngx-translate/core';
 import { animate, style, transition, trigger } from '@angular/animations';
+import { ModalPaymentComponent } from './modal-payment/modal-payment.component';
 
 
 @Component({
@@ -36,6 +37,7 @@ import { animate, style, transition, trigger } from '@angular/animations';
 
 })
 export class DocumentManagementComponent implements OnInit {
+  @ViewChild(ModalPaymentComponent) ModalPayment;
   isShowLoading: boolean = false;
   _listDocs: AdmstrDocModel[] = [];
   listDocs: AdmstrDocModel[] = [];
@@ -214,4 +216,11 @@ export class DocumentManagementComponent implements OnInit {
     newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
     return newDate
   }
+
+  showPayment(rowid, index) {
+    console.log({rowid: rowid, index: index});
+    this.ModalPayment.open("Thanh toán");
+  }
+
+  pay(event) {}
 }
