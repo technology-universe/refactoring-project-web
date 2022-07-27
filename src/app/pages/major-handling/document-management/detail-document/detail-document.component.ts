@@ -281,7 +281,8 @@ export class DetailDocumentComponent implements OnInit {
       };
       filesUpload.push(itemFile);
     }
-    this.documentService.uploadScanDocumentFile(filesUpload, this.documentDetail.code).subscribe((rs) => {
+    let urlExtend = `?attachmentTypeCode=${attachmentCode}`;
+    this.documentService.uploadScanDocumentFile(filesUpload, this.documentDetail.code, urlExtend).subscribe((rs) => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("document-attach-document-success"));

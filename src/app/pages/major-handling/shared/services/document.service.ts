@@ -325,8 +325,8 @@ export class DocumentService {
     return this.http.get(url, { responseType: 'blob'});
   }
 
-  uploadScanDocumentFile(data, endpoint) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.UPDATE_SCAN_DOCUMENT_SCAN}/${endpoint}`;
+  uploadScanDocumentFile(data, endpoint, urlExtend) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.UPDATE_SCAN_DOCUMENT_SCAN}/${endpoint}${urlExtend}`;
     return this.http.post(url, data);
   }
 
