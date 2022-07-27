@@ -5,7 +5,7 @@ import { ApiReturnModel, ChangeURLModel } from '@app/shared/models/global.model'
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { ModalAssignComponent } from '../../reused/modal-assign/modal-assign.component';
-import { admstrProced, admstrProcedCriteria, admstrProcedSector, docDetail, listStepDoc } from '../../shared/models/document.model';
+import { admstrProced, admstrProcedCriteria, admstrProcedSector, Assign, assignDocs, docDetail, listStepDoc } from '../../shared/models/document.model';
 import { DocumentService } from '../../shared/services/document.service';
 import { ModalGraphComponent } from './modal/modal-graph/modal-graph.component';
 import { InfoGeneralComponent } from './tabs/info-general/info-general.component';
@@ -15,6 +15,8 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 import { Base64 } from '@app/core/lib/encode';
 import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
+import { formatDate } from '@angular/common';
+import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 
 enum AttachmentType {
   Processing = "PROCESSATTACH",
@@ -56,11 +58,18 @@ export class DetailDocumentComponent implements OnInit {
   listStepDoc: listStepDoc[] = [];
   resultDoc: any = null;
   listCriteria: admstrProcedCriteria[] = [];
+  guidEmpty: string = '00000000-0000-0000-0000-000000000000';
+  // Delete Modal
+  public titleConfirm: string;
+  public subTitle: string;
+  public modalType: string;
+
 
   @ViewChild('tabset') tabset;
   @ViewChild(ModalGraphComponent) ViewGraphModal;
   @ViewChild(ModalAssignComponent) ModalAssign;
   @ViewChild(InfoGeneralComponent) infoGeneral;
+  @ViewChild(ConfirmModalComponent) rejectModal;
   moverName: string;
   constructor(
     private routerService: Router,
@@ -98,7 +107,7 @@ export class DetailDocumentComponent implements OnInit {
   getUsername() {
     let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
     if (json) {
-      
+
       let userDetail = JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
       this.moverName = userDetail.lastName + ' ' + userDetail.firstName;
 
@@ -214,6 +223,7 @@ export class DetailDocumentComponent implements OnInit {
     })
   }
   getStyle(data) {
+    console.log(data);
     for (let item of data) {
       if (item.styleUI) {
         item.styleUI = JSON.parse(item.styleUI);
@@ -370,5 +380,67 @@ export class DetailDocumentComponent implements OnInit {
     }, error => {
       this.toast.error(error.message);
     });
+  }
+
+  createAssignDocs(element) {
+    let lst = [];
+
+    let assignDoc: assignDocs = {
+      documentId: element,
+      nextProcStepLinkId: this.guidEmpty,
+    }
+    lst.push(assignDoc);
+
+
+    return lst;
+  }
+
+  excecuteReject(data) {
+    this.titleConfirm = "document-reject-title";
+    this.subTitle = "document-reject-confirm";
+    this.modalType = "reject";
+    this.rejectModal.open(data);
+  }
+
+
+  submit(idLst) {
+
+    let data: Assign = {
+      assignDocs: this.createAssignDocs(this.selectedDocumentId),
+      assigneeId: this.guidEmpty,
+      assignedAt: formatDate(new Date(), 'YYYY-MM-dd HH:mm:ss', 'en'),
+      assignedNote: "Không giải quyết",
+    }
+
+    this.documentService.AssignDoc(data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        if (result.data.totalElements == 1) {
+          this.toast.success(result.data.data[0].message);
+        }
+        else this.toast.success(result.message);
+        this.rejectModal.close();
+        this.backParent();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    },
+      error => {
+        this.toast.error(error.message);
+      })
+
+  }
+
+
+  rejectDoc() {
+
+    let docIds = [];
+    docIds.push(this.selectedDocumentId);
+    this.excecuteReject(docIds);
+
+
+
+
+
   }
 }

@@ -5,6 +5,8 @@
     <span *ngIf="type == 'insert'" class="mdi mdi-shape-circle-plus text-primary icon-img"></span>
     <span *ngIf="type == 'update'" class="mdi mdi-progress-check text-success icon-img"></span>
     <span *ngIf="type == 'delete'" class="mdi mdi-delete-empty-outline text-danger icon-img"></span>
+    <span *ngIf="type == 'reject'" class="mdi mdi-close-outline text-danger icon-img"></span>
+
   </div>
   <div class="modal-body text-center">
     <b>{{title | translate}}</b>

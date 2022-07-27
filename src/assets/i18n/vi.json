@@ -827,7 +827,13 @@
     "document-attach-document-processing": " văn bản đính kèm.",
     "document-attach-document-signature-handing": " văn bản ký tay.",
     "document-attach-document-success": "Văn bản tải lên thành công",
-    
+
+    "document-reject": "Không giải quyết",
+    "document-reject-title": "Xác nhận không giải quyết",
+    "document-reject-confirm": "Sau khi xác nhận, hồ sơ sẽ không được giải quyết và trả về một cửa",
+
+
+
     "applicant-name": "Họ tên người nộp",
     "type-doc": "Loại giấy tờ",
     "id-number": "Số giấy tờ",
