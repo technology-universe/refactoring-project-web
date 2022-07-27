@@ -819,6 +819,11 @@
     "document-upload-license": "Tải lên",
     "document-download-license": "Tải xuống",
     "document-export-appraisal-minutes": "Xuất biên bản thẩm định",
+    "document-reject": "Không giải quyết",
+    "document-reject-title": "Xác nhận không giải quyết",
+    "document-reject-confirm": "Sau khi xác nhận, hồ sơ sẽ không được giải quyết và trả về một cửa",
+
+
 
     "applicant-name": "Họ tên người nộp",
     "type-doc": "Loại giấy tờ",

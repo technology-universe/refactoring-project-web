@@ -114,6 +114,9 @@
                             {{"document-export-report" | translate}}</button>
                         <button class="btn btn-primary mb-2" (click)="downloadCriterial()"><i class="mdi mdi-file-export"></i>
                             {{"document-export-appraisal-minutes" | translate}}</button>
+                        <button *ngIf="documentDetail.status.code !== '8'" class="btn btn-danger mb-2" (click)="rejectDoc()"><i class="mdi mdi-close-circle"></i>
+                            {{"document-reject" | translate}}</button>
+
                         <div *ngFor="let item of buttonRender">
                             <button *ngIf="showTab && moverName == assignee" class="btn btn-primary mb-2 butRender"
                                 (click)="actionDoc(item?.id,item)"
@@ -169,6 +172,8 @@
                         </ng-template>
                     </ngb-tab>
 
+
+
                 </ngb-tabset>
             </div>
 
@@ -180,3 +185,5 @@
 
 <modal-graph></modal-graph>
 <modal-assign (onClick)="saveAssign($event)"></modal-assign>
+<confirm-modal (onClick)="submit($event)" [title]="titleConfirm" [content]="subTitle" [type]="modalType"></confirm-modal>
+
