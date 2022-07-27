@@ -11,6 +11,10 @@ import { DocumentService } from '../shared/services/document.service';
 import { TranslateService } from '@ngx-translate/core';
 import { animate, style, transition, trigger } from '@angular/animations';
 import { ModalPaymentComponent } from './modal-payment/modal-payment.component';
+import { PaymentService } from '../shared/services/payment.service';
+import { DatePipe } from '@angular/common';
+import { ReportService } from '@app/pages/statistic/shared/services/report.service'
+import { SelectboxWSearchComponent } from "@app/reused/selectbox-w-search/selectbox-w-search.component";
 
 @Component({
   selector: 'app-document-approved',
@@ -32,10 +36,12 @@ import { ModalPaymentComponent } from './modal-payment/modal-payment.component';
         ),
       ]),
     ]),
-  ]
+  ],
+  providers: [DatePipe, ReportService]
 })
 export class DocumentApprovedComponent implements OnInit {
   @ViewChild(ModalPaymentComponent) ModalPayment;
+  @ViewChild('selectboxId') _selectbox: SelectboxWSearchComponent;
   isShowLoading: boolean = false;
   _listDocs: AdmstrDocModel[] = [];
   listDocs: AdmstrDocModel[] = [];
@@ -54,15 +60,25 @@ export class DocumentApprovedComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   showOrHiden: boolean = false;
   dataHeader: any;
+  paymentRowId: any;
+  paymentId: any;
+  paymentList: any;
+
+  titleStatictis: any[] = [{ code: '3', value: 24, name: 'Đã xử lý trước hạn' }, { code: '4', value: 1, name: 'Đã xử lý đúng hạn' }, { code: '5', value: 151, name: 'Đã xử lý trễ hạn' }];
+  titleStatictisId: any;
+  titleCombo: string = '';
+
   constructor(
     public authService: AuthService,
     public toast: ToastrService,
     private documentService: DocumentService,
-
+    private paymentService: PaymentService,
     public translate: TranslateService,
     private routerService: Router,
     public activatedRoute: ActivatedRoute,
     public basicService: BasicService,
+    private datePipe: DatePipe,
+    private reportService: ReportService
   ) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
@@ -74,6 +90,7 @@ export class DocumentApprovedComponent implements OnInit {
 
   ngOnInit(): void {
     this.getLayerFields("PBDocument", "");
+    this.getAllPayment();
   }
   submitUpdateDoc(event) {
 
@@ -95,7 +112,7 @@ export class DocumentApprovedComponent implements OnInit {
     })
   }
 
-  changeIndex(){
+  changeIndex() {
     if (this.page != 1) {
       this.indexDoc = (this.pageSize * (this.page - 1)) + 1;
     }
@@ -138,6 +155,11 @@ export class DocumentApprovedComponent implements OnInit {
         this.totalDocs = data.totalElements;
         this.getData();
         this.changeIndex();
+        this._selectbox.selectedRow({
+          code: "",
+          value: "",
+          name: "Tất cả"
+        });
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -159,17 +181,15 @@ export class DocumentApprovedComponent implements OnInit {
     this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
   }
 
-
-
   selectCert(id, idx) {
-    this.routerService.navigate(['major-handling/document-approved', id,'general-information']);
+    this.routerService.navigate(['major-handling/document-approved', id, 'general-information']);
   }
 
   getData() {
     this.newData = [];
     this.objectData = [];
     if (this._listDocs.length > 0) {
-      const valueToRemove = ["id", "objectId", "currProcStep", "code", "reprName", "email", "createdAt", "statusUpdAt", "updatedAt", "district", "ward",  "DocApplicantId", "CurrDocProcStepId"];
+      const valueToRemove = ["id", "objectId", "currProcStep", "code", "reprName", "email", "createdAt", "statusUpdAt", "updatedAt", "district", "ward", "DocApplicantId", "CurrDocProcStepId"];
       const dateFormat = ["receivedDate", , "returnedDate", "completedDate"]
       for (let a = 0; a < valueToRemove.length; a++) {
         this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
@@ -215,10 +235,120 @@ export class DocumentApprovedComponent implements OnInit {
     return newDate
   }
 
-  showPayment(rowid, index) {
-    console.log({rowid: rowid, index: index});
-    this.ModalPayment.open("Thanh toán");
+  getAllPayment() {
+    this.paymentService.getAllPayment().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.paymentList = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    },
+      error => {
+        this.toast.error(error.message);
+      });
   }
 
-  pay(event) {}
+  showPayment(rowid) {
+    this.paymentRowId = rowid;
+    this.paymentId = '';
+    let isPaid = false;
+    let content = '';
+    let amount = 0;
+    for (let i = 0; i < this.paymentList.length; i++) {
+      if (this.paymentList[i].document.id === rowid) {
+        isPaid = true;
+        this.paymentId = this.paymentList[i].id;
+        content = this.paymentList[i].content;
+        amount = this.paymentList[i].amount;
+        break;
+      }
+    }
+    this.ModalPayment.open("Thanh toán", isPaid, content, amount);
+  }
+
+  pay(event) {
+    let date = this.datePipe.transform(new Date(), 'yyyy-MM-dd HH:mm:ss');
+    let data = {
+      document: {
+        id: this.paymentRowId
+      },
+      amount: event.money ? event.money : 0,
+      result: "PAID",
+      content: event.content ? event.content : '',
+      paymentDate: date,
+      createdAt: date,
+      updatedAt: date,
+      channel: ""
+    }
+    if (event.isPaid) {
+      data["id"] = this.paymentId;
+      this.paymentService.updatePayment(this.paymentId, data).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(result.message);
+          this.ModalPayment.close();
+          //this.backParent();
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      },
+        error => {
+          this.toast.error(error.message);
+        });
+    } else {
+      this.paymentService.createPayment(data).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          // send request payment to update status payment for document
+          data["id"] = result.data.id;
+          this.paymentService.submitPayment(data).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+            } else {
+              if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+          },
+            error => {
+              this.toast.error(error.message);
+            });
+          //////////
+
+          this.toast.success(result.message);
+          this.ModalPayment.close();
+          //this.backParent();
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      },
+        error => {
+          this.toast.error(error.message);
+        });
+    }
+    this.getAllPayment();
+  }
+
+  onSelectTitleStatictis(event) {
+    let status = '';
+    if (event.data.code === '') {
+      status = '3,4,5';
+    } else status = event.data.code;
+    this.reportService.createStatisticPBDocRecordListPaging(1, 5, "code", "asc", "", "statuses=" + status).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        console.log(result.data);
+        let data = result.data as ListPagingModel;
+        this.changeUrl();
+        if (data.content) { this._listDocs = data.content as AdmstrDocModel[]; }
+        this.totalDocs = data.totalElements;
+        this.getData();
+        this.changeIndex();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    },
+      error => {
+        this.toast.error(error.message);
+      });
+  }
 }

@@ -16,10 +16,16 @@
     </div>
     <div class="card full-height">
         <div class="card-body">
-            <docs-status></docs-status>
-            <div class="poButSear">
-                <button class="btn btn-success mt-3" (click)="showOrHiden =!showOrHiden">
+            <!-- <docs-status></docs-status> -->
+            <div class="d-flex flex-row-reverse">
+                <button class="btn btn-success pt-2 m-2" (click)="showOrHiden =!showOrHiden">
                     <span class="mdi mdi-magnify"></span> {{'doc-management-search-box' | translate}}</button>
+                <div class="p-2" style="min-width: 18rem;">
+                    <selectbox-w-search #selectboxId [valueAll]="true" [data]="titleStatictis" [searchId]="'titleStatictisId'"
+                        [title]="titleCombo" (onSelect)="onSelectTitleStatictis($event)">
+                    </selectbox-w-search>
+                </div>
+                <div class="p-2"><label for="" class="label-cri pt-2">Tiêu chí :</label></div>
             </div>
             <div *ngIf="showOrHiden" @enterExitRight>
                 <search-box class="searbox" (submitDataOut)="submitSearch($event)"></search-box>
@@ -50,9 +56,10 @@
                                             <button class="btn btn-action" title="{{'global_detail' | translate}}"
                                                 (click)="selectCert(row.id,i)"><span
                                                     class="mdi mdi-eye text-success"></span></button>
-                                            <button class="btn btn-action" title="{{'doc-management-payment' | translate}}"
-                                            (click)="showPayment(row.id,i)"><span
-                                                class="fas fa-lg mdi mdi-cash-usd text-primary"></span></button>
+                                            <button class="btn btn-action"
+                                                title="{{'doc-management-payment' | translate}}"
+                                                (click)="showPayment(row.id)"><span
+                                                    class="fas fa-lg mdi mdi-cash-usd text-primary"></span></button>
                                         </td>
                                         <td class="pl-3 text-center" *ngFor="let col of objectData"
                                             [ngClass]="col === 'id' ? 'hiden' : ''" style="min-width: 10px;">

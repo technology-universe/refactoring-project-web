@@ -1,15 +1,8 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { CacheAll } from '@app/core/lib/cache';
 import { ModalDismissReasons, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
-import { CacheConst } from '@app/core/constant/AnyConstant';
-import { Base64 } from '@app/core/lib/encode';
-import { ApiReturnModel } from '@app/shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { DocumentService } from '../../shared/services/document.service';
-import { Assign, assignDocs, Assignee } from '../../shared/models/document.model';
-import { formatDate } from '@angular/common';
 
 @Component({
   selector: 'modal-payment',
@@ -20,17 +13,12 @@ export class ModalPaymentComponent implements OnInit {
 
   moverName: string;
   dateAssign: string;
-  note: string = '';
+  content: string = '';
+  money: number = 0;
   title: string = "";
-  listAssignee: Assignee[] = [];
-  selectAssignee: Assignee;
-  assigneeId: string = '';
-  nextProcStepLinkId: string;
-  assignDocs: assignDocs[] = [];
+  isPaid: boolean = false;
   @Output() onClick = new EventEmitter<object>();
-  @Input() size: string;
-
-
+  @Input() size: string
   @ViewChild('ModalAssign') modal: any;
   closeResult: string;
   modalReference: NgbModalRef;
@@ -41,13 +29,9 @@ export class ModalPaymentComponent implements OnInit {
     public toast: ToastrService,
     public translate: TranslateService,
     private modalService: NgbModal,
-    private documentService: DocumentService,
-
     public authService: AuthService,
-
-
   ) {
-    if (!this.size) this.size = 'md'; 
+    if (!this.size) this.size = 'md';
     if (!this.actionType) this.actionType = 'create';
   }
 
@@ -55,17 +39,17 @@ export class ModalPaymentComponent implements OnInit {
   }
 
   isDisabled() {
-    if (this.assigneeId == '') {
-      return true
+    if (this.money !== 0 && this.content != '') {
+      return false
     }
-    return false
+    return true
   }
 
-  open(name) {
-    this.assignDocs=[];
+  open(name, paid, content, money) {
     this.title = name;
-    this.nextProcStepLinkId = '';
-    this.note = "";
+    this.content = content;
+    this.money = money;
+    this.isPaid = paid;
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,
@@ -91,23 +75,22 @@ export class ModalPaymentComponent implements OnInit {
   close() {
     this.modalReference.close();
   }
-  clickAssign() {
-    let data: Assign = {
-      assignDocs: this.assignDocs,
-      assigneeId: this.assigneeId,
-      assignedAt: this.dateAssign,
-      assignedNote: this.note,
+
+  clickPay() {
+    if (!this.money && this.money === 0) {
+      this.toast.warning("Số tiền không được bỏ trống.");
+      return;
     }
+    if (!this.content && this.content === '') {
+      this.toast.warning("Nội dung không được bỏ trống.");
+      return;
+    }
+    let data = {
+      money: this.money,
+      content: this.content,
+      isPaid: this.isPaid
+    };
     this.onClick.emit(data);
-  }
-  createAssignDocs(data) {
-    for (let i = 0; i < data.length; i++) {
-      let assignDoc: assignDocs = {
-        documentId: data[i],
-        nextProcStepLinkId: this.nextProcStepLinkId,
-      }
-      this.assignDocs.push(assignDoc)
-    }
   }
 
 }

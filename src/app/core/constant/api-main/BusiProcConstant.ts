@@ -113,4 +113,11 @@ export const BusiProcConstant = {
     ESR_UPLOAD_REPORT_ATTACH_FILE: 'ESRReportAttachFile',
     ESR_CRUD_REPORT_ATTACH_FILE: 'ESRReportAttachFile/{id}',
     ESR_CRUD_REPORT_ASSIGNMENT:'ESRReportAssignment/{id}',
+
+    // Payment
+    POST_PAYMENT: 'PBDocPayment',
+    PUT_PAYMENT: 'PBDocPayment/{id}',
+    POST_PAYMENT_SUBMIT: 'PBDocPayment/submit',
+    GET_PAYMENT_RESULT: 'PBDocPayment/{id}',
+    GET_ALL_PAYMENT: 'PBDocPayment'
 }
