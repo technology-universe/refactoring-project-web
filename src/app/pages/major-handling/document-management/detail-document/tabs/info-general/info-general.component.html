@@ -121,7 +121,7 @@
                             </div>
                             <div class="status ml-auto">
                                 <p
-                                    [ngClass]="{'backColor0': item?.status?.name=='Đang xử lý' || item?.status?.name=='Đã thanh toán','backColor1':item?.status?.name=='Đang chờ bổ sung','backColor2':item?.status?.name=='Chưa xử lý quá hạn','backColor3':item?.status?.name=='Đã xử lý trước hạn','backColor4':item?.status?.name=='Đã xử lý đúng hạn','backColor5':item?.status?.name=='Đã xử lý trễ hạn' || item?.status?.name=='Chưa thanh toán','backColor6':item?.status?.name=='Hủy','backColor7': item?.status?.name=='Tồn'}">
+                                    [ngClass]="{'backColor0': item?.status?.name=='Đang xử lý' || item?.status?.name=='Đã thanh toán','backColor1':item?.status?.name=='Đang chờ bổ sung','backColor2':item?.status?.name=='Chưa xử lý quá hạn','backColor3':item?.status?.name=='Đã xử lý trước hạn','backColor4':item?.status?.name=='Đã xử lý đúng hạn','backColor5':item?.status?.name=='Đã xử lý trễ hạn' || item?.status?.name=='Chưa thanh toán','backColor6':item?.status?.name=='Hủy','backColor7': item?.status?.name=='Tồn', 'bk8': item?.status?.code=='8'}">
                                     {{item?.status?.name}}</p>
                             </div>
                         </div>

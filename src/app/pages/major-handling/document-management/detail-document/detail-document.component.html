@@ -98,7 +98,7 @@
                                             translate}}</i>
                                     </p>
                                     <p
-                                        [ngClass]="{'backColor0': documentDetail?.status.name=='Đang xử lý' || documentDetail?.status.name=='Đã thanh toán','backColor1':documentDetail?.status.name=='Đang chờ bổ sung','backColor2':documentDetail?.status.name=='Chưa xử lý quá hạn','backColor3':documentDetail?.status.name=='Đã xử lý trước hạn','backColor4':documentDetail?.status.name=='Đã xử lý đúng hạn','backColor5':documentDetail?.status.name=='Đã xử lý trễ hạn' || documentDetail?.status.name=='Chưa thanh toán','backColor6':documentDetail?.status.name=='Hủy','backColor7':documentDetail?.status.name=='Tồn'}">
+                                        [ngClass]="{'backColor0': documentDetail?.status.name=='Đang xử lý' || documentDetail?.status.name=='Đã thanh toán','backColor1':documentDetail?.status.name=='Đang chờ bổ sung','backColor2':documentDetail?.status.name=='Chưa xử lý quá hạn','backColor3':documentDetail?.status.name=='Đã xử lý trước hạn','backColor4':documentDetail?.status.name=='Đã xử lý đúng hạn','backColor5':documentDetail?.status.name=='Đã xử lý trễ hạn' || documentDetail?.status.name=='Chưa thanh toán','backColor6':documentDetail?.status.name=='Hủy','backColor7':documentDetail?.status.name=='Tồn','backColor8':documentDetail?.status.code=='8'}">
                                         {{documentDetail?.status.name}}</p>
                                 </div>
                             </div>
@@ -126,7 +126,7 @@
                     </div>
                     <div class="row mb-2">
                         <span class="col-form-p mt-3 ">{{'document-result' | translate}}:</span>
-                        <span class="col-form-p mt-3 ml-2 backColor9" *ngIf="!resultDoc">{{"document-no-result" | translate}}</span>
+                        <span class="col-form-p mt-3 ml-2 backColor7" *ngIf="!resultDoc">{{"document-no-result" | translate}}</span>
                         <span class="col-form-p mt-3 ml-2 backColor0" *ngIf="resultDoc?.code == 'PASS'">
                             {{resultDoc?.name}}
                         </span>

@@ -87,7 +87,7 @@ div {
                         }
                     }
                 }
-                
+
             }
             .verticalLine {
                 margin-left: 7px;
@@ -136,6 +136,20 @@ $b: 1;
         display: inline-block;
     }
 }
+
+.bk8 {
+    color: #fff;
+    border-radius: 10px;
+    background-color: red;
+    font-size: 0.7rem;
+    font-weight: initial;
+    line-height: 1;
+    padding: 0.275rem 0.4625rem;
+    font-family: "ubuntu-medium", sans-serif;
+    display: inline-block;
+}
+
+
 .heightscroll{
     height: 450px;
 }
