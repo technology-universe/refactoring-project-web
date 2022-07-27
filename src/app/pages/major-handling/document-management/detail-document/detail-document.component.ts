@@ -16,6 +16,10 @@ import { Base64 } from '@app/core/lib/encode';
 import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 
+enum AttachmentType {
+  Processing = "PROCESSATTACH",
+  Signature = "CERTATTACH"
+}
 @Component({
   selector: 'app-detail-document',
   templateUrl: './detail-document.component.html',
@@ -169,7 +173,7 @@ export class DetailDocumentComponent implements OnInit {
           this.currentStep = this.documentDetail.currProcStep.id;
         }
         this.getProcStepDocumentID();
-        
+        this.loadAttachFileByDocCode(this.documentDetail.code);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -218,14 +222,45 @@ export class DetailDocumentComponent implements OnInit {
     }
   }
 
+  loadAttachFileByDocCode(documentCode) {
+    this.documentService.getListScanDocumentFile(documentCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let createUploadModel = (item) => {
+          return {
+            downloadFileURI: item.fileURL,
+            fileName: item.fileName,
+            name: item.name,
+            type: item.fileType,
+            fileSize: item.fileSize,
+          }
+        };
+        this.fileInfoUploadedProcessing = [];
+        this.fileInfoUploadedSignature = [];
+        for (let item of result.data) {
+          if (item.attachmentType.code === AttachmentType.Processing) {
+            this.fileInfoUploadedProcessing.push(createUploadModel(item));
+          }
+          if (item.attachmentType.code === AttachmentType.Signature) {
+            this.fileInfoUploadedSignature.push(createUploadModel(item));
+          }
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
   updateProcessingURL($event) {
     this.fileInfoUploadedProcessing = [...$event];
-    this.uploadFileDocumentByCode(this.fileInfoUploadedProcessing, "PROCESSATTACH");
+    this.uploadFileDocumentByCode(this.fileInfoUploadedProcessing, AttachmentType.Processing);
   }
 
   updateSignatureURL($event) {
     this.fileInfoUploadedSignature = [...$event];
-    this.uploadFileDocumentByCode(this.fileInfoUploadedSignature, "CERTATTACH");
+    this.uploadFileDocumentByCode(this.fileInfoUploadedSignature, AttachmentType.Signature);
   }
 
   uploadFileDocumentByCode(fileList, attachmentCode) {
@@ -246,8 +281,7 @@ export class DetailDocumentComponent implements OnInit {
       };
       filesUpload.push(itemFile);
     }
-
-    this.documentService.uploadScanDocumentFile(filesUpload).subscribe((rs) => {
+    this.documentService.uploadScanDocumentFile(filesUpload, this.documentDetail.code).subscribe((rs) => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("document-attach-document-success"));

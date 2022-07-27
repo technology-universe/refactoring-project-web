@@ -325,9 +325,16 @@ export class DocumentService {
     return this.http.get(url, { responseType: 'blob'});
   }
 
-  uploadScanDocumentFile(data) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.UPDATE_SCAN_DOCUMENT_SCAN}`;
+  uploadScanDocumentFile(data, endpoint) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.UPDATE_SCAN_DOCUMENT_SCAN}/${endpoint}`;
     return this.http.post(url, data);
+  }
+
+  getListScanDocumentFile(documentCode) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.LIST_UPDATE_SCAN_DOCUMENT_SCAN}`
+      .replace('{documentCode}', documentCode);
+
+    return this.http.get(url);
   }
 
 }

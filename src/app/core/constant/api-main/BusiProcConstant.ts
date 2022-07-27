@@ -114,5 +114,6 @@ export const BusiProcConstant = {
     ESR_CRUD_REPORT_ATTACH_FILE: 'ESRReportAttachFile/{id}',
     ESR_CRUD_REPORT_ASSIGNMENT:'ESRReportAssignment/{id}',
 
-    UPDATE_SCAN_DOCUMENT_SCAN: 'PBDocFileMapping'
+    UPDATE_SCAN_DOCUMENT_SCAN: 'PBDocFileMapping/list',
+    LIST_UPDATE_SCAN_DOCUMENT_SCAN: 'PBDocFileMapping?documentCode={documentCode}'
 }
