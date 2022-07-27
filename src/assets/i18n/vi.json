@@ -822,7 +822,10 @@
     "document-upload-license": "Tải lên",
     "document-download-license": "Tải xuống",
     "document-export-appraisal-minutes": "Xuất biên bản thẩm định",
-
+    "document-attach-document-processing": " văn bản đính kèm.",
+    "document-attach-document-signature-handing": " văn bản ký tay.",
+    "document-attach-document-success": "Văn bản tải lên thành công",
+    
     "applicant-name": "Họ tên người nộp",
     "type-doc": "Loại giấy tờ",
     "id-number": "Số giấy tờ",

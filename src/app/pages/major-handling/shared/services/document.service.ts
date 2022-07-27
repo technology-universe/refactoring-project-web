@@ -325,4 +325,9 @@ export class DocumentService {
     return this.http.get(url, { responseType: 'blob'});
   }
 
+  uploadScanDocumentFile(data) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.UPDATE_SCAN_DOCUMENT_SCAN}`;
+    return this.http.post(url, data);
+  }
+
 }

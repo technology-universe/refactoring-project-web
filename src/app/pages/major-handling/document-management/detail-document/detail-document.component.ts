@@ -13,6 +13,8 @@ import { BasicService } from '@app/core/services/basic/basic.service';
 import { CacheAll } from '@app/core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { Base64 } from '@app/core/lib/encode';
+import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
+import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 
 @Component({
   selector: 'app-detail-document',
@@ -20,6 +22,16 @@ import { Base64 } from '@app/core/lib/encode';
   styleUrls: ['./detail-document.component.scss']
 })
 export class DetailDocumentComponent implements OnInit {
+  docFileType: string = "InspectionDoc";
+
+  @ViewChild('fileProcessingModal') _uploadFileProcessingModal: FileUploadModalComponent;
+  modalTitleProcessing: string = "Tải tập tin văn bản đính kèm";
+  fileInfoUploadedProcessing: FilesUploadModel[] = [];
+
+  @ViewChild('fileSignatureModal') _uploadFileSignatureModal: FileUploadModalComponent;
+  modalTitleSignature: string = "Tải tập tin văn bản kí tay";
+  fileInfoUploadedSignature: FilesUploadModel[] = [];
+
   activeTab: string;
   baseUrl: string;
   selectedDocumentId: string;
@@ -157,6 +169,7 @@ export class DetailDocumentComponent implements OnInit {
           this.currentStep = this.documentDetail.currProcStep.id;
         }
         this.getProcStepDocumentID();
+        
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -203,6 +216,55 @@ export class DetailDocumentComponent implements OnInit {
 
       }
     }
+  }
+
+  updateProcessingURL($event) {
+    this.fileInfoUploadedProcessing = [...$event];
+    this.uploadFileDocumentByCode(this.fileInfoUploadedProcessing, "PROCESSATTACH");
+  }
+
+  updateSignatureURL($event) {
+    this.fileInfoUploadedSignature = [...$event];
+    this.uploadFileDocumentByCode(this.fileInfoUploadedSignature, "CERTATTACH");
+  }
+
+  uploadFileDocumentByCode(fileList, attachmentCode) {
+    let filesUpload = [];
+    for (let item of fileList) {
+      let itemFile = {
+        "documentCode": this.documentDetail.code,
+        "documentId": this.documentDetail.id,
+        "name": item.name,
+        "fileName": item.fileName,
+        "fileSize": item.fileSize.toString(),
+        "fileType": this.docFileType,
+        "fileURL": item.downloadFileURI,
+        "attachmentType":{
+          "code": attachmentCode,
+          "objClass": "DocAttachmentType"
+        }
+      };
+      filesUpload.push(itemFile);
+    }
+
+    this.documentService.uploadScanDocumentFile(filesUpload).subscribe((rs) => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("document-attach-document-success"));
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, (error) => {
+      this.toast.error(error.message);
+    })
+  }
+
+  openUploadFileProcessingModal() {
+    this._uploadFileProcessingModal.open(this.modalTitleProcessing);
+  }
+
+  openUploadFileSignatureModal() {
+    this._uploadFileSignatureModal.open(this.modalTitleSignature);
   }
 
   actionDoc(id, item) {

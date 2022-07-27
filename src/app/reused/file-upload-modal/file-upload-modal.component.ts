@@ -124,7 +124,7 @@ export class FileUploadModalComponent implements OnInit {
     })
   }
 
-  open(modalTitle, title, subTitle) {
+  open(modalTitle, title = "", subTitle = "") {
     this.modalTitle = modalTitle;
     this.title = title;
     this.subTitle = subTitle
