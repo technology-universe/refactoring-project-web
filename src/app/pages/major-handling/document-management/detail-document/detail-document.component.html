@@ -165,8 +165,8 @@
                         <ng-template ngbTabContent>
                             <tab-handle></tab-handle>
                         </ng-template>
-                    </ngb-tab>
-                    <ngb-tab id="document-information">
+                    </ngb-tab>    
+                    <ngb-tab id="document-information" *ngIf="isShowStepHandling">
                         <ng-template ngbTabTitle>
                             {{"document-information" | translate}}
                             <i class="mdi mdi-file-check text-success ml-2"></i>
@@ -175,7 +175,6 @@
                             <tab-document-infor [documentDetail]="documentDetail"></tab-document-infor>
                         </ng-template>
                     </ngb-tab>
-
                 </ngb-tabset>
             </div>
 

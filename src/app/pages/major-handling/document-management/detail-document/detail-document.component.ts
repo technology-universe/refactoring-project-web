@@ -44,6 +44,9 @@ export class DetailDocumentComponent implements OnInit {
   resultDoc: any = null;
   listCriteria: admstrProcedCriteria[] = [];
   guidEmpty: string = '00000000-0000-0000-0000-000000000000';
+
+  isShowStepHandling: boolean = false;
+
   // Delete Modal
   public titleConfirm: string;
   public subTitle: string;
@@ -69,7 +72,6 @@ export class DetailDocumentComponent implements OnInit {
     this.activatedRoute.params.subscribe(params => {
       this.selectedDocumentId = params.id;
       this.activeTab = params.id2;
-
     })
     this.activatedRoute.queryParams.subscribe(data => {
       this.currentTab = data.currentTab ? data.currentTab : "";
@@ -77,7 +79,6 @@ export class DetailDocumentComponent implements OnInit {
   }
 
   ngOnInit(): void {
-
     this.getUsername();
     this.checkUrl();
     this.getDocumentID(this.selectedDocumentId);
@@ -99,8 +100,8 @@ export class DetailDocumentComponent implements OnInit {
     } else {
     }
   }
-  changeUrl() {
 
+  changeUrl() {
     let currentUrl = window.location.pathname;
     let data = [{
       key: "currentTab",
@@ -108,6 +109,7 @@ export class DetailDocumentComponent implements OnInit {
     }] as ChangeURLModel[];
     this.basicService.replaceUrlParams(currentUrl, data);
   }
+
   ngAfterViewInit(): void {
     if (!this.activeTab) {
       this.activeTab = "general-information";
@@ -270,12 +272,15 @@ export class DetailDocumentComponent implements OnInit {
     url.queryParams = {};
     let arrData = url.toString();
     let arr = arrData.split('/');
-    this.baseUrl = `/${arr[1]}/${arr[2]}`
+    this.baseUrl = `/${arr[1]}/${arr[2]}`;
     if (arr[2] == 'document-management') {
       this.showTab = false;
     }
     else {
       this.showTab = true;
+    }
+    if (arr[2] !== 'doc-assign') {
+      this.isShowStepHandling = true;
     }
   }
 
@@ -338,14 +343,8 @@ export class DetailDocumentComponent implements OnInit {
 
 
   rejectDoc() {
-
     let docIds = [];
     docIds.push(this.selectedDocumentId);
     this.excecuteReject(docIds);
-
-
-
-
-
   }
 }
