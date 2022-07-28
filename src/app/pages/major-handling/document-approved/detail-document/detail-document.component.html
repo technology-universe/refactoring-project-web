@@ -158,7 +158,6 @@
                             <info-submitted></info-submitted>
                         </ng-template>
                     </ngb-tab>
-
                     <ngb-tab id="document-handle" *ngIf="showTab">
                         <ng-template ngbTabTitle>
                             {{"document-handle" | translate}}
@@ -166,6 +165,39 @@
                         </ng-template>
                         <ng-template ngbTabContent>
                             <tab-handle></tab-handle>
+                        </ng-template>
+                    </ngb-tab>
+
+                    <ngb-tab id="payment-info" *ngIf="showTabPayment">
+                        <ng-template ngbTabTitle>
+                            {{"doc-management-payment-info" | translate}}
+                            <i class="mdi mdi-cash-usd text-primary ml-2"></i>
+                        </ng-template>
+                        <ng-template ngbTabContent>
+                            <div class="row">
+                                <div class="col-2">
+                                    <p> Tình trạng thanh toán: </p>
+                                </div>
+                                <div class="col-2">
+                                    <p class="text-success font-weight-bold"> Đã thanh toán </p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-2">
+                                    <p> Số tiền: </p>
+                                </div>
+                                <div class="col-2">
+                                    <p class="text-body font-weight-bold"> {{amount}} vnđ </p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-2">
+                                    <p> Nội dung: </p>
+                                </div>
+                                <div class="col-2">
+                                    <p class="text-body font-weight-bold"> {{content}}</p>
+                                </div>
+                            </div>
                         </ng-template>
                     </ngb-tab>
 

@@ -92,6 +92,15 @@ export class DocumentApprovedComponent implements OnInit {
     this.getLayerFields("PBDocument", "");
     this.getAllPayment();
   }
+
+  ngAfterViewInit() {
+    this._selectbox.selectedRow({
+      code: "",
+      value: "",
+      name: "Tất cả"
+    });
+  }
+
   submitUpdateDoc(event) {
 
   }
@@ -143,6 +152,7 @@ export class DocumentApprovedComponent implements OnInit {
     this.page = 1;
     this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
   }
+
   loadData(pageSize: number, page: number, sort: string, sortBy: string, searchKey: string, url: string) {
     this.isShowLoading = true;
     this.documentService.listPagingAdmstrDocs(pageSize, page, sort, sortBy, searchKey, url).subscribe(rs => {
@@ -155,11 +165,7 @@ export class DocumentApprovedComponent implements OnInit {
         this.totalDocs = data.totalElements;
         this.getData();
         this.changeIndex();
-        this._selectbox.selectedRow({
-          code: "",
-          value: "",
-          name: "Tất cả"
-        });
+        
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -336,7 +342,6 @@ export class DocumentApprovedComponent implements OnInit {
     this.reportService.createStatisticPBDocRecordListPaging(1, 5, "code", "asc", "", "statuses=" + status).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        console.log(result.data);
         let data = result.data as ListPagingModel;
         this.changeUrl();
         if (data.content) { this._listDocs = data.content as AdmstrDocModel[]; }
