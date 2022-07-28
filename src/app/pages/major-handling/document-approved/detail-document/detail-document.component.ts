@@ -13,6 +13,7 @@ import { BasicService } from '@app/core/services/basic/basic.service';
 import { CacheAll } from '@app/core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { Base64 } from '@app/core/lib/encode';
+import { PaymentService } from '../../shared/services/payment.service';
 
 @Component({
   selector: 'app-detail-document',
@@ -30,6 +31,7 @@ export class DetailDocumentComponent implements OnInit {
   admstrProced: admstrProced;
   assignee: string;
   showTab: boolean = false;
+  showTabPayment: boolean = false;
   node: any = null;
   link: any = null;
   data: any = null;
@@ -40,6 +42,14 @@ export class DetailDocumentComponent implements OnInit {
   listStepDoc: listStepDoc[] = [];
   resultDoc: any = null;
   listCriteria: admstrProcedCriteria[] = [];
+
+  paymentList: any;
+  content: string = '';
+  amount: number = 0;
+  dvcCode: string = '';
+  dvcStatus: string = '';
+  mcdtCode: string = '';
+  mcdtStatus: string = '';
 
   @ViewChild('tabset') tabset;
   @ViewChild(ModalGraphComponent) ViewGraphModal;
@@ -54,12 +64,12 @@ export class DetailDocumentComponent implements OnInit {
     private documentService: DocumentService,
     public translate: TranslateService,
     public basicService: BasicService,
-
+    private paymentService: PaymentService,
   ) {
     this.activatedRoute.params.subscribe(params => {
       this.selectedDocumentId = params.id;
       this.activeTab = params.id2;
-
+      this.getAllPayment();
     })
     this.activatedRoute.queryParams.subscribe(data => {
       this.currentTab = data.currentTab ? data.currentTab : "";
@@ -67,7 +77,6 @@ export class DetailDocumentComponent implements OnInit {
   }
 
   ngOnInit(): void {
-
     this.getUsername();
     this.checkUrl();
     this.getDocumentID(this.selectedDocumentId);
@@ -82,7 +91,7 @@ export class DetailDocumentComponent implements OnInit {
   getUsername() {
     let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
     if (json) {
-      
+
       let userDetail = JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
       this.moverName = userDetail.lastName + ' ' + userDetail.firstName;
 
@@ -273,5 +282,34 @@ export class DetailDocumentComponent implements OnInit {
     }, error => {
       this.toast.error(error.message);
     });
+  }
+
+  getAllPayment() {
+    this.paymentService.getAllPayment().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.paymentList = result.data;
+
+        let paymentId = '';
+        for (let i = 0; i < this.paymentList.length; i++) {
+          if (this.paymentList[i].document.id === this.selectedDocumentId) {
+            this.showTabPayment = true;
+            paymentId = this.paymentList[i].id;
+            this.content = this.paymentList[i].content;
+            this.amount = this.paymentList[i].amount;
+            this.dvcCode = this.paymentList[i].dvcCode;
+            this.dvcStatus = this.paymentList[i].dvcStatus;
+            this.mcdtCode = this.paymentList[i].mcdtCode;
+            this.mcdtStatus = this.paymentList[i].mcdtStatus;
+            break;
+          }
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    },
+      error => {
+        this.toast.error(error.message);
+      });
   }
 }

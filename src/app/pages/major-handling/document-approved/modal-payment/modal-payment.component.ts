@@ -88,7 +88,22 @@ export class ModalPaymentComponent implements OnInit {
     let data = {
       money: this.money,
       content: this.content,
-      isPaid: this.isPaid
+      isPaid: this.isPaid,
+      isSync: false
+    };
+    this.onClick.emit(data);
+  }
+
+  clickSync() {
+    if (!this.isPaid) {
+      this.toast.warning("Chưa thực hiện thanh toán, không thể đồng bộ.");
+      return;
+    }
+    let data = {
+      money: this.money,
+      content: this.content,
+      isPaid: this.isPaid,
+      isSync: true
     };
     this.onClick.emit(data);
   }

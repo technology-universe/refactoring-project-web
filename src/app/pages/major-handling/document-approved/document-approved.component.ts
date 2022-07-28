@@ -92,6 +92,15 @@ export class DocumentApprovedComponent implements OnInit {
     this.getLayerFields("PBDocument", "");
     this.getAllPayment();
   }
+
+  ngAfterViewInit() {
+    this._selectbox.selectedRow({
+      code: "",
+      value: "",
+      name: "Tất cả"
+    });
+  }
+
   submitUpdateDoc(event) {
 
   }
@@ -143,6 +152,7 @@ export class DocumentApprovedComponent implements OnInit {
     this.page = 1;
     this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
   }
+
   loadData(pageSize: number, page: number, sort: string, sortBy: string, searchKey: string, url: string) {
     this.isShowLoading = true;
     this.documentService.listPagingAdmstrDocs(pageSize, page, sort, sortBy, searchKey, url).subscribe(rs => {
@@ -155,11 +165,7 @@ export class DocumentApprovedComponent implements OnInit {
         this.totalDocs = data.totalElements;
         this.getData();
         this.changeIndex();
-        this._selectbox.selectedRow({
-          code: "",
-          value: "",
-          name: "Tất cả"
-        });
+
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -281,9 +287,9 @@ export class DocumentApprovedComponent implements OnInit {
       updatedAt: date,
       channel: ""
     }
-    if (event.isPaid) {
+    if (event.isSync) {
       data["id"] = this.paymentId;
-      this.paymentService.updatePayment(this.paymentId, data).subscribe(rs => {
+      this.paymentService.syncPayment(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(result.message);
@@ -297,35 +303,52 @@ export class DocumentApprovedComponent implements OnInit {
           this.toast.error(error.message);
         });
     } else {
-      this.paymentService.createPayment(data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          // send request payment to update status payment for document
-          data["id"] = result.data.id;
-          this.paymentService.submitPayment(data).subscribe(rs => {
-            let result = rs as ApiReturnModel;
-            if (result.code == 0) {
-            } else {
-              if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-            }
-          },
-            error => {
-              this.toast.error(error.message);
-            });
-          //////////
+      if (event.isPaid) {
+        data["id"] = this.paymentId;
+        this.paymentService.updatePayment(this.paymentId, data).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.toast.success(result.message);
+            this.ModalPayment.close();
+            //this.backParent();
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          }
+        },
+          error => {
+            this.toast.error(error.message);
+          });
+      } else {
+        this.paymentService.createPayment(data).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            // send request payment to update status payment for document
+            data["id"] = result.data.id;
+            this.paymentService.submitPayment(data).subscribe(rs => {
+              let result = rs as ApiReturnModel;
+              if (result.code == 0) {
+              } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+              }
+            },
+              error => {
+                this.toast.error(error.message);
+              });
+            //////////
 
-          this.toast.success(result.message);
-          this.ModalPayment.close();
-          //this.backParent();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      },
-        error => {
-          this.toast.error(error.message);
-        });
+            this.toast.success(result.message);
+            this.ModalPayment.close();
+            //this.backParent();
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          }
+        },
+          error => {
+            this.toast.error(error.message);
+          });
+      }
+      this.getAllPayment();
     }
-    this.getAllPayment();
   }
 
   onSelectTitleStatictis(event) {
@@ -336,7 +359,6 @@ export class DocumentApprovedComponent implements OnInit {
     this.reportService.createStatisticPBDocRecordListPaging(1, 5, "code", "asc", "", "statuses=" + status).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        console.log(result.data);
         let data = result.data as ListPagingModel;
         this.changeUrl();
         if (data.content) { this._listDocs = data.content as AdmstrDocModel[]; }

@@ -118,6 +118,7 @@ export const BusiProcConstant = {
     POST_PAYMENT: 'PBDocPayment',
     PUT_PAYMENT: 'PBDocPayment/{id}',
     POST_PAYMENT_SUBMIT: 'PBDocPayment/submit',
+    POST_PAYMENT_SYNC: 'PBDocPayment/getResult',
     GET_PAYMENT_RESULT: 'PBDocPayment/{id}',
     GET_ALL_PAYMENT: 'PBDocPayment',
     UPDATE_SCAN_DOCUMENT_SCAN: 'PBDocFileMapping/list',
