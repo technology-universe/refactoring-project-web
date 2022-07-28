@@ -13,26 +13,27 @@
                     <input *ngIf="item.value.componentUi ==='InputText' && (item.value.type ==='double' || item.value.type ==='int' || item.value.type ==='float')" 
                             [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
                             type="number" class="form-control mb-2"> -->
-                    <textarea *ngIf="item.value.componentUi ==='TextArea'" 
+                    <textarea *ngIf="item.value.componentUi ==='TextArea'" [disabled]="isInputDisabled(item)"
                             [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
                             class="form-control mb-2" rows="4"></textarea>
-                    <input *ngIf="item.value.componentUi ==='InputText'" 
+                    <input *ngIf="item.value.componentUi ==='InputText'" [disabled]="isInputDisabled(item)"
                             [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
                             class="form-control mb-2" type="text">
-                    <input *ngIf="item.value.componentUi ==='Calendar(Date)'" 
+                    <input *ngIf="item.value.componentUi ==='Calendar(Date)'" [disabled]="isInputDisabled(item)"
                             [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
                             type="date" class="form-control mb-2 pt-0 pb-0">
-                    <input *ngIf="item.value.componentUi ==='Calendar(DateTime)'" 
+                    <input *ngIf="item.value.componentUi ==='Calendar(DateTime)'" [disabled]="isInputDisabled(item)"
                             [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
                             type="datetime-local" class="form-control mb-2 pt-0 pb-0">
-                    <input *ngIf="item.value.componentUi ==='Calendar(Time)'" 
+                    <input *ngIf="item.value.componentUi ==='Calendar(Time)'" [disabled]="isInputDisabled(item)"
                             [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()" 
                             type="time" class="form-control mb-2 pt-0 pb-0">
                     <div *ngIf="item.value.componentUi ==='Combobox(SingleChoice)'" class="mb-2"> 
-                        <auto-form-single-choice [apiUrl]="item.value.apiUrl" [formData]="data" [parentCmbUI]="item.value.parentCmbUI" [currentValue]="item.value.value" (onSelect)="item.value.value = $event; onChangeSelectbox()"></auto-form-single-choice>
+                        <auto-form-single-choice [disabled]="isInputDisabled(item)" [apiUrl]="item.value.apiUrl" [formData]="data" [parentCmbUI]="item.value.parentCmbUI" [currentValue]="item.value.value" (onSelect)="item.value.value = $event; onChangeSelectbox()"></auto-form-single-choice>
                     </div>
                     <div *ngIf="item.value.componentUi ==='Combobox(MultiChoice)'" class="mb-2"> 
                         <auto-form-multi-choice 
+                            [disabled]="isInputDisabled(item)"
                             [searchId]="'searchForSelectMultiChoice'" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
                             (onSelect)="item.value.value = $event; onChangeInput()">
                         </auto-form-multi-choice>

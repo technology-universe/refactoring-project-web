@@ -121,5 +121,14 @@ export const BusiProcConstant = {
     GET_PAYMENT_RESULT: 'PBDocPayment/{id}',
     GET_ALL_PAYMENT: 'PBDocPayment',
     UPDATE_SCAN_DOCUMENT_SCAN: 'PBDocFileMapping/list',
-    LIST_UPDATE_SCAN_DOCUMENT_SCAN: 'PBDocFileMapping?documentCode={documentCode}'
+    LIST_UPDATE_SCAN_DOCUMENT_SCAN: 'PBDocFileMapping?documentCode={documentCode}',
+
+    // PBDocNumber
+    PB_DOC_NUMBER: 'PBDocNumber',
+    PB_DOC_NUMBER_BY_DOC_CODE: 'PBDocNumber?documentCode={documentCode}',
+    PB_CRUD_DOC_NUMBER: 'PBDocNumber/{id}',
+
+    // PBOfficeResult
+    PB_DOCUMENT_RESULT: '/PBOfficeResult/{code}',
+    PB_DOCUMENT_EGOV_RESULT: 'PBOfficeResult/egov/{code}'
 }

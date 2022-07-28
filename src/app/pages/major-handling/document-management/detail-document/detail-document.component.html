@@ -114,7 +114,7 @@
                             {{"document-export-report" | translate}}</button>
                         <button class="btn btn-primary mb-2" (click)="downloadCriterial()"><i class="mdi mdi-file-export"></i>
                             {{"document-export-appraisal-minutes" | translate}}</button>
-                        <button *ngIf="documentDetail.status.code !== '8'" class="btn btn-danger mb-2" (click)="rejectDoc()"><i class="mdi mdi-close-circle"></i>
+                        <button *ngIf="documentDetail?.status?.code !== '8'" class="btn btn-danger mb-2" (click)="rejectDoc()"><i class="mdi mdi-close-circle"></i>
                             {{"document-reject" | translate}}</button>
 
                         <div *ngFor="let item of buttonRender">
@@ -133,20 +133,6 @@
                         <span class="col-form-p mt-3 ml-2 backColor6" *ngIf="resultDoc?.code == 'FAIL'">
                             {{resultDoc?.name}}
                         </span>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-6">
-                            <span class="pt-2">{{fileInfoUploadedProcessing.length}} {{'document-attach-document-processing' | translate}}</span>
-                            <button (click)="openUploadFileProcessingModal()" class="btn btn-icon text-info" title="{{'digitized-records_upload_file' | translate}}">
-                                <i class="mdi mdi-upload"></i>
-                            </button>
-                        </div>
-                        <div class="col-md-6" *ngIf="resultDoc?.code == 'PASS'">
-                            <span class="pt-2">{{fileInfoUploadedSignature.length}} {{'document-attach-document-signature-handing' | translate}}</span>
-                            <button (click)="openUploadFileSignatureModal()" class="btn btn-icon text-info" title="{{'digitized-records_upload_file' | translate}}">
-                                <i class="mdi mdi-upload"></i>
-                            </button>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -180,6 +166,16 @@
                             <tab-handle></tab-handle>
                         </ng-template>
                     </ngb-tab>
+                    <ngb-tab id="document-information">
+                        <ng-template ngbTabTitle>
+                            {{"document-information" | translate}}
+                            <i class="mdi mdi-file-check text-success ml-2"></i>
+                        </ng-template>
+                        <ng-template ngbTabContent>
+                            <tab-document-infor [documentDetail]="documentDetail"></tab-document-infor>
+                        </ng-template>
+                    </ngb-tab>
+
                 </ngb-tabset>
             </div>
 
@@ -188,13 +184,6 @@
         </div>
     </div>
 </div>
-
-<file-upload-modal #fileProcessingModal [fileType]="docFileType" [type]="'office'" [fileData]="fileInfoUploadedProcessing"
-    (submit)="updateProcessingURL($event)"></file-upload-modal>
-
-<file-upload-modal #fileSignatureModal [fileType]="docFileType" [type]="'office'" [fileData]="fileInfoUploadedSignature"
-    (submit)="updateSignatureURL($event)"></file-upload-modal>
-
 <modal-graph></modal-graph>
 <modal-assign (onClick)="saveAssign($event)"></modal-assign>
 <confirm-modal (onClick)="submit($event)" [title]="titleConfirm" [content]="subTitle" [type]="modalType"></confirm-modal>

@@ -337,4 +337,33 @@ export class DocumentService {
     return this.http.get(url);
   }
 
+  createDocNumber(data) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.PB_DOC_NUMBER}`;
+    return this.http.post(url, data);
+  }
+
+  updateDocNumber(id: string, data) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.PB_CRUD_DOC_NUMBER}`.replace('{id}', id);
+    return this.http.put(url, data);
+  }
+
+  readDocNumberById(id: string) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.PB_CRUD_DOC_NUMBER}`.replace('{id}', id);
+    return this.http.get(url);
+  }
+
+  getDocNumberByDocCode(documentCode: string) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.PB_DOC_NUMBER_BY_DOC_CODE}`.replace('{documentCode}', documentCode);
+    return this.http.get(url);
+  }
+
+  getDocumentOfficeResult(documentCode: string) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.PB_DOCUMENT_RESULT}`.replace('{code}', documentCode);
+    return this.http.get(url);
+  }
+
+  getDocumentEgovResult(documentCode: string) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.PB_DOCUMENT_EGOV_RESULT}`.replace('{code}', documentCode);
+    return this.http.get(url);
+  }
 }

@@ -12,6 +12,7 @@ import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 export class AutoFormComponent implements OnInit {
   @Input() data: object;
   @Input() isCreatePage: boolean;
+  @Input() hasPreventEdit: boolean = false;
   @Output() onFormChange = new EventEmitter<object>();
   @Output() onClickGeoPoint = new EventEmitter<object>();
   
@@ -24,7 +25,6 @@ export class AutoFormComponent implements OnInit {
   ngOnInit(): void {
     if (!this.data) this.data = {};
     if (typeof this.isCreatePage != "boolean") this.isCreatePage = true;
-
     this.dataKeyValuePairs = Object.entries(this.data).map(([key, value]) => ({key, value}));
   }
 
@@ -33,6 +33,14 @@ export class AutoFormComponent implements OnInit {
       return 1
     } else {
       return -1
+    }
+  }
+
+  isInputDisabled(item) {
+    if (this.hasPreventEdit) {
+      return item.value.preventEdit === 1;
+    } else {
+      return false;
     }
   }
 

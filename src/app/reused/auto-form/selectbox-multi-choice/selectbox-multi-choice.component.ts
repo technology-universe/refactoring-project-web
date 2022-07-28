@@ -11,6 +11,7 @@ import { Basic } from '@app/core/lib/basic';
 })
 export class SelectboxMultiChoiceComponent implements OnInit {
   @Input() apiUrl: string;
+  @Input() disabled: boolean = false;
   @Input() searchId: string;
   @Input() currentValue: any;
   @Input() title: string;
