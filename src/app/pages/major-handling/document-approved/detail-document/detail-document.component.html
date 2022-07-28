@@ -175,27 +175,59 @@
                         </ng-template>
                         <ng-template ngbTabContent>
                             <div class="row">
-                                <div class="col-2">
+                                <div class="col-3">
                                     <p> Tình trạng thanh toán: </p>
                                 </div>
-                                <div class="col-2">
+                                <div class="col-3">
                                     <p class="text-success font-weight-bold"> Đã thanh toán </p>
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-2">
+                                <div class="col-3">
                                     <p> Số tiền: </p>
                                 </div>
-                                <div class="col-2">
+                                <div class="col-3">
                                     <p class="text-body font-weight-bold"> {{amount}} vnđ </p>
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-2">
+                                <div class="col-3">
                                     <p> Nội dung: </p>
                                 </div>
-                                <div class="col-2">
+                                <div class="col-3">
                                     <p class="text-body font-weight-bold"> {{content}}</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <p> Mã Đồng bộ DVC: </p>
+                                </div>
+                                <div class="col-3">
+                                    <p class="text-body font-weight-bold"> {{dvcCode}}</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <p> Trạng thái Đồng bộ DVC: </p>
+                                </div>
+                                <div class="col-3">
+                                    <p class="font-weight-bold text-success"> {{dvcStatus}}</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <p> Mã Đồng bộ MCDT: </p>
+                                </div>
+                                <div class="col-3">
+                                    <p class="text-body font-weight-bold"> {{mcdtCode}}</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <p> Trạng thái Đồng bộ MCDT: </p>
+                                </div>
+                                <div class="col-3">
+                                    <p class="font-weight-bold text-success"> {{mcdtStatus}}</p>
                                 </div>
                             </div>
                         </ng-template>

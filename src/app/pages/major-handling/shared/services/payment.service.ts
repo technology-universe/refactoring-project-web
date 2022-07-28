@@ -40,4 +40,9 @@ export class PaymentService {
     return this.http.get(url);
   }
 
+  syncPayment(data) {
+    const url = this.mainApiUrl.concat(BusiProcConstant.POST_PAYMENT_SYNC);
+    return this.http.post(url, data);
+  }
+
 }

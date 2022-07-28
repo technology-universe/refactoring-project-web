@@ -165,7 +165,7 @@ export class DocumentApprovedComponent implements OnInit {
         this.totalDocs = data.totalElements;
         this.getData();
         this.changeIndex();
-        
+
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -287,9 +287,9 @@ export class DocumentApprovedComponent implements OnInit {
       updatedAt: date,
       channel: ""
     }
-    if (event.isPaid) {
+    if (event.isSync) {
       data["id"] = this.paymentId;
-      this.paymentService.updatePayment(this.paymentId, data).subscribe(rs => {
+      this.paymentService.syncPayment(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(result.message);
@@ -303,35 +303,52 @@ export class DocumentApprovedComponent implements OnInit {
           this.toast.error(error.message);
         });
     } else {
-      this.paymentService.createPayment(data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          // send request payment to update status payment for document
-          data["id"] = result.data.id;
-          this.paymentService.submitPayment(data).subscribe(rs => {
-            let result = rs as ApiReturnModel;
-            if (result.code == 0) {
-            } else {
-              if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-            }
-          },
-            error => {
-              this.toast.error(error.message);
-            });
-          //////////
+      if (event.isPaid) {
+        data["id"] = this.paymentId;
+        this.paymentService.updatePayment(this.paymentId, data).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.toast.success(result.message);
+            this.ModalPayment.close();
+            //this.backParent();
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          }
+        },
+          error => {
+            this.toast.error(error.message);
+          });
+      } else {
+        this.paymentService.createPayment(data).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            // send request payment to update status payment for document
+            data["id"] = result.data.id;
+            this.paymentService.submitPayment(data).subscribe(rs => {
+              let result = rs as ApiReturnModel;
+              if (result.code == 0) {
+              } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+              }
+            },
+              error => {
+                this.toast.error(error.message);
+              });
+            //////////
 
-          this.toast.success(result.message);
-          this.ModalPayment.close();
-          //this.backParent();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      },
-        error => {
-          this.toast.error(error.message);
-        });
+            this.toast.success(result.message);
+            this.ModalPayment.close();
+            //this.backParent();
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          }
+        },
+          error => {
+            this.toast.error(error.message);
+          });
+      }
+      this.getAllPayment();
     }
-    this.getAllPayment();
   }
 
   onSelectTitleStatictis(event) {

@@ -46,6 +46,10 @@ export class DetailDocumentComponent implements OnInit {
   paymentList: any;
   content: string = '';
   amount: number = 0;
+  dvcCode: string = '';
+  dvcStatus: string = '';
+  mcdtCode: string = '';
+  mcdtStatus: string = '';
 
   @ViewChild('tabset') tabset;
   @ViewChild(ModalGraphComponent) ViewGraphModal;
@@ -293,6 +297,10 @@ export class DetailDocumentComponent implements OnInit {
             paymentId = this.paymentList[i].id;
             this.content = this.paymentList[i].content;
             this.amount = this.paymentList[i].amount;
+            this.dvcCode = this.paymentList[i].dvcCode;
+            this.dvcStatus = this.paymentList[i].dvcStatus;
+            this.mcdtCode = this.paymentList[i].mcdtCode;
+            this.mcdtStatus = this.paymentList[i].mcdtStatus;
             break;
           }
         }
