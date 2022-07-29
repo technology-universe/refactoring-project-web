@@ -75,12 +75,16 @@ export class FileUploadModalComponent implements OnInit {
       ],
       "pdf": [
         "application/pdf",
-      ]
+      ],
+      "imageTypes": ["image/jpeg", "image/jpg", "image/png", "image/gif"],
+      "videoTypes": ["video/mp4", "video/webm"]
     };
-    this.allowedFileList = fileTypeDict[this.type];
+    let typeList = this.type.split(',');
+    this.allowedFileList = [];
+    for (const fileType of typeList) {
+      this.allowedFileList = this.allowedFileList.concat(fileTypeDict[fileType]);
+    }
     this.acceptFilesInput = this.allowedFileList.toString();
-    // imageTypes: string[] = ["image/jpeg", "image/jpg", "image/png", "image/gif"];
-    // videoTypes: string[] = ["video/mp4", "video/webm"];
   }
 
   clickLink() {

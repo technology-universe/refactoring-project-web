@@ -42,8 +42,8 @@
     </div>
 </div>
 
-<file-upload-modal #fileProcessingModal [fileType]="docFileType" [type]="'office'" [fileData]="fileInfoUploadedProcessing"
+<file-upload-modal #fileProcessingModal [fileType]="docFileType" [type]="'word,pdf'" [fileData]="fileInfoUploadedProcessing"
     (submit)="updateProcessingURL($event)"></file-upload-modal>
 
-<file-upload-modal #fileSignatureModal [fileType]="docFileType" [type]="'office'" [fileData]="fileInfoUploadedSignature"
+<file-upload-modal #fileSignatureModal [fileType]="docFileType" [type]="'word,pdf'" [fileData]="fileInfoUploadedSignature"
     (submit)="updateSignatureURL($event)"></file-upload-modal>

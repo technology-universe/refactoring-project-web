@@ -39,7 +39,7 @@ export class TabDocumentInforComponent implements OnInit {
   _returnData: object = {};
   showingData: any;
 
-  docFileType: string = "InspectionDoc";
+  docFileType: string = "PBDocumentQLVB";
   @ViewChild('fileProcessingModal') _uploadFileProcessingModal: FileUploadModalComponent;
   modalTitleProcessing: string = "Tải tập tin văn bản đính kèm";
   fileInfoUploadedProcessing: FilesUploadModel[] = [];
