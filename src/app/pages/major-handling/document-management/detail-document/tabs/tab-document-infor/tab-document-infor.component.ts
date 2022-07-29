@@ -34,7 +34,7 @@ export class TabDocumentInforComponent implements OnInit {
   isShowLoading: boolean = false;
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
 
-  _notShowingFields: string[] = ["id", "documentid"];
+  _notShowingFields: string[] = ["id", "documentid", "createdat", "updatedat"];
 
   _returnData: object = {};
   showingData: any;
@@ -68,15 +68,17 @@ export class TabDocumentInforComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.getDocumentID(this.documentIdSelected);
+    this.getDocumentID(this.documentIdSelected, () => {
+      // callback after success
+    });
   }
 
-  getDocumentID(id) {
+  getDocumentID(id, callbackFn) {
     this.documentService.getDocsByID(id).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.documentDetail = result.data;
-        this.getListDocNumber(this.documentDetail.code);
+        this.getListDocNumber(this.documentDetail.code, callbackFn);
         this.loadAttachFileByDocCode(this.documentDetail.code);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -86,7 +88,7 @@ export class TabDocumentInforComponent implements OnInit {
     })
   }
 
-  getListDocNumber(documentCode) {
+  getListDocNumber(documentCode, callbackFn) {
     this.documentService.getDocNumberByDocCode(documentCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -96,7 +98,7 @@ export class TabDocumentInforComponent implements OnInit {
         } else {
           this.isCreatePage = true;
         }
-        this.loadObjFields();
+        this.loadObjFields(callbackFn);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -105,9 +107,10 @@ export class TabDocumentInforComponent implements OnInit {
     })
   }
 
-  loadObjFields() {
+  loadObjFields(callbackFn) {
     this.mainService.getListObjFields(this.code, this.subCode, "").subscribe(
       (rs) => {
+        callbackFn();
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.objFields = result.data;
@@ -142,7 +145,6 @@ export class TabDocumentInforComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.showingData = result.data;
-        debugger
         this.textDocNumber = result.data.docNumber;
         this.isStatusEnable = result.data.status.code;
         this.filterNotInputFields();
@@ -275,8 +277,10 @@ export class TabDocumentInforComponent implements OnInit {
     this.documentService.createDocNumber(data).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        this.toast.success(this.translate.instant("global_create_success"));
-        this.getDetailDocNumber(this.documentNumber.id);
+        this.getDocumentID(this.documentIdSelected, () => {
+          // callback after success
+          this.toast.success(this.translate.instant("global_create_success"));
+        });
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -289,8 +293,10 @@ export class TabDocumentInforComponent implements OnInit {
     this.documentService.updateDocNumber(id, data).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        this.toast.success(this.translate.instant("global_update_success"));
-        this.getDetailDocNumber(this.documentNumber.id);
+        this.getDocumentID(this.documentIdSelected, () => {
+          // callback after success
+          this.toast.success(this.translate.instant("global_update_success"));
+        });
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -303,8 +309,10 @@ export class TabDocumentInforComponent implements OnInit {
     this.documentService.getDocumentOfficeResult(this.documentDetail.code).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        this.getDetailDocNumber(this.documentNumber.id);
-        this.toast.success(this.translate.instant("document-sending-success"));
+        this.getDocumentID(this.documentIdSelected, () => {
+          // callback after success
+          this.toast.success(this.translate.instant("document-sending-success"));
+        });        
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -317,8 +325,10 @@ export class TabDocumentInforComponent implements OnInit {
     this.documentService.getDocumentEgovResult(this.documentDetail.code).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        this.getDetailDocNumber(this.documentNumber.id);
-        this.toast.success(this.translate.instant("document-sync-egov-success"));
+        this.getDocumentID(this.documentIdSelected, () => {
+          // callback after success
+          this.toast.success(this.translate.instant("document-sync-egov-success"));
+        });    
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
