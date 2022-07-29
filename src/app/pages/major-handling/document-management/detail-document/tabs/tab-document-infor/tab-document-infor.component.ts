@@ -142,7 +142,6 @@ export class TabDocumentInforComponent implements OnInit {
       if (result.code == 0) {
         this.showingData = result.data;
         this.isStatusEnable = result.data.status.code;
-        debugger
         this.filterNotInputFields();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
