@@ -52,6 +52,7 @@ export class TabDocumentInforComponent implements OnInit {
   documentNumber: any;
   documentIdSelected: string;
   isStatusEnable: string;
+  textDocNumber: string;
 
   constructor(
     public activatedRoute: ActivatedRoute,
@@ -141,6 +142,8 @@ export class TabDocumentInforComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.showingData = result.data;
+        debugger
+        this.textDocNumber = result.data.docNumber;
         this.isStatusEnable = result.data.status.code;
         this.filterNotInputFields();
       } else {
@@ -273,6 +276,7 @@ export class TabDocumentInforComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("global_create_success"));
+        this.getDetailDocNumber(this.documentNumber.id);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -286,6 +290,7 @@ export class TabDocumentInforComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("global_update_success"));
+        this.getDetailDocNumber(this.documentNumber.id);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -298,6 +303,7 @@ export class TabDocumentInforComponent implements OnInit {
     this.documentService.getDocumentOfficeResult(this.documentDetail.code).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
+        this.getDetailDocNumber(this.documentNumber.id);
         this.toast.success(this.translate.instant("document-sending-success"));
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -311,6 +317,7 @@ export class TabDocumentInforComponent implements OnInit {
     this.documentService.getDocumentEgovResult(this.documentDetail.code).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
+        this.getDetailDocNumber(this.documentNumber.id);
         this.toast.success(this.translate.instant("document-sync-egov-success"));
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

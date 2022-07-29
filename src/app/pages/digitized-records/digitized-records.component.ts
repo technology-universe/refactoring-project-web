@@ -327,7 +327,7 @@ export class DigitizedRecordsComponent implements OnInit {
       searchKey: "",
       sortOrder: "asc",
       sortBy: "id",
-      businessCode: row.businessCode,
+      businessCode: row.businessCode.trim(),
       typeCode: "file",
       objClassCode: (row?.objClass?.code) ? row.objClass.code : "",
       departmentID: this.departmentID,
@@ -335,9 +335,7 @@ export class DigitizedRecordsComponent implements OnInit {
       rowDepartmentCode: (row?.department?.code) ? row.department.code : "",
       rowAdmstrProcedSectorCode: (row?.admstrProcedSector?.code) ? row.admstrProcedSector.code : ""
     };
-    
     if (row?.objClass?.subCode) queryParamsExtends["objClassSubCode"] = row.objClass.subCode;
-
     this.routerService.navigate(["/digitized-records/detail"], {
       queryParams: queryParamsExtends,
     });
