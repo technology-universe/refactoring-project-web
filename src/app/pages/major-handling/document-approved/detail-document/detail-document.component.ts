@@ -50,6 +50,7 @@ export class DetailDocumentComponent implements OnInit {
   dvcStatus: string = '';
   mcdtCode: string = '';
   mcdtStatus: string = '';
+  syncMCDTPBDocStatus: string = '';
 
   @ViewChild('tabset') tabset;
   @ViewChild(ModalGraphComponent) ViewGraphModal;
@@ -298,9 +299,15 @@ export class DetailDocumentComponent implements OnInit {
             this.content = this.paymentList[i].content;
             this.amount = this.paymentList[i].amount;
             this.dvcCode = this.paymentList[i].dvcCode;
-            this.dvcStatus = this.paymentList[i].dvcStatus;
+            this.dvcStatus = this.paymentList[i].dvcStatus === 'SUCCESS' ? 'THÀNH CÔNG' : 'THẤT BẠI';
             this.mcdtCode = this.paymentList[i].mcdtCode;
-            this.mcdtStatus = this.paymentList[i].mcdtStatus;
+            this.mcdtStatus = this.paymentList[i].mcdtStatus === 'SUCCESS' ? 'THÀNH CÔNG' : 'THẤT BẠI';
+            if (this.paymentList[i].syncMCDTPBDocStatus) {
+              this.syncMCDTPBDocStatus = this.paymentList[i].syncMCDTPBDocStatus.code === 'SUCCESS' ? 'THÀNH CÔNG' : 'THẤT BẠI';
+            } else {
+              this.syncMCDTPBDocStatus = 'CHƯA THỰC HIỆN ĐỒNG BỘ';
+            }
+            
             break;
           }
         }

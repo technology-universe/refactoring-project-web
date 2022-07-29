@@ -780,7 +780,7 @@
     "document-result-appraisal-not-business-code": "Mã số doanh nghiệp từ hồ sơ không tồn tại trên cơ sở dữ liệu",
     "doc-management-payment": "Thanh toán",
     "doc-management-content": "Nội dung",
-    "doc-management-money": "Số tiền",
+    "doc-management-money": "Số tiền (VND)",
     "doc-management-paid": "Hồ sơ đã thực hiện thanh toán",
     "doc-management-no-payment": "Hồ sơ chưa thực hiện thanh toán",
     "doc-management-payment-info": "Thông tin thanh toán",
