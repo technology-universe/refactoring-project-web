@@ -184,7 +184,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-3">
-                                    <p> Số tiền: </p>
+                                    <p> Số tiền (VND): </p>
                                 </div>
                                 <div class="col-3">
                                     <p class="text-body font-weight-bold"> {{amount}} vnđ </p>
@@ -200,7 +200,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-3">
-                                    <p> Mã Đồng bộ DVC: </p>
+                                    <p> Mã thanh toán DVC: </p>
                                 </div>
                                 <div class="col-3">
                                     <p class="text-body font-weight-bold"> {{dvcCode}}</p>
@@ -208,15 +208,15 @@
                             </div>
                             <div class="row">
                                 <div class="col-3">
-                                    <p> Trạng thái Đồng bộ DVC: </p>
+                                    <p> Trạng thái thanh toán DVC: </p>
                                 </div>
                                 <div class="col-3">
-                                    <p class="font-weight-bold text-success"> {{dvcStatus}}</p>
+                                    <p class="font-weight-bold" [ngClass]="{'text-success': dvcStatus =='THÀNH CÔNG','text-danger':dvcStatus=='THẤT BẠI'}"> {{dvcStatus}}</p>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-3">
-                                    <p> Mã Đồng bộ MCDT: </p>
+                                    <p> Mã thanh toán MCDT: </p>
                                 </div>
                                 <div class="col-3">
                                     <p class="text-body font-weight-bold"> {{mcdtCode}}</p>
@@ -224,10 +224,18 @@
                             </div>
                             <div class="row">
                                 <div class="col-3">
-                                    <p> Trạng thái Đồng bộ MCDT: </p>
+                                    <p> Trạng thái thanh toán MCDT: </p>
                                 </div>
                                 <div class="col-3">
-                                    <p class="font-weight-bold text-success"> {{mcdtStatus}}</p>
+                                    <p class="font-weight-bold" [ngClass]="{'text-success': mcdtStatus =='THÀNH CÔNG','text-danger':mcdtStatus=='THẤT BẠI'}"> {{mcdtStatus}}</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <p> Trạng thái đồng bộ MCDT: </p>
+                                </div>
+                                <div class="col-3">
+                                    <p class="font-weight-bold" [ngClass]="{'text-success': syncMCDTPBDocStatus =='THÀNH CÔNG','text-danger':syncMCDTPBDocStatus=='THẤT BẠI' || syncMCDTPBDocStatus=='CHƯA THỰC HIỆN ĐỒNG BỘ'}"> {{syncMCDTPBDocStatus}}</p>
                                 </div>
                             </div>
                         </ng-template>
