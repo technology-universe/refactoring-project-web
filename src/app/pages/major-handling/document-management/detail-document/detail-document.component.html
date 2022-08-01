@@ -114,8 +114,8 @@
                             {{"document-export-report" | translate}}</button>
                         <button class="btn btn-primary mb-2" (click)="downloadCriterial()"><i class="mdi mdi-file-export"></i>
                             {{"document-export-appraisal-minutes" | translate}}</button>
-                        <button *ngIf="documentDetail?.status?.code !== '8'" class="btn btn-danger mb-2" (click)="rejectDoc()"><i class="mdi mdi-close-circle"></i>
-                            {{"document-reject" | translate}}</button>
+                        <!-- <button *ngIf="documentDetail.status.code !== '8'" class="btn btn-danger mb-2" (click)="rejectDoc()"><i class="mdi mdi-close-circle"></i>
+                            {{"document-reject" | translate}}</button> -->
 
                         <div *ngFor="let item of buttonRender">
                             <button *ngIf="showTab && moverName == assignee" class="btn btn-primary mb-2 butRender"
@@ -165,7 +165,7 @@
                         <ng-template ngbTabContent>
                             <tab-handle></tab-handle>
                         </ng-template>
-                    </ngb-tab>    
+                    </ngb-tab>
                     <ngb-tab id="document-information" *ngIf="isShowStepHandling">
                         <ng-template ngbTabTitle>
                             {{"document-information" | translate}}

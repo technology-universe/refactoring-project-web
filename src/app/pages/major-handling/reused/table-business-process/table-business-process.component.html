@@ -15,10 +15,10 @@
                             [style.background-color]="item?.styleUI?.backgroundColor">
                             <i class="{{item?.styleUI?.icon}}"> </i> {{item?.name}}</button>
                     </div>
-                    <div>
+                    <!-- <div>
                         <button  *ngIf="currentTab=='unassigned' && renderButtonMulti && isShowButtonMulti" (click)="multiRejectDoc()" class="btn btn-primary mr-2 butRender" style="background-color: red;">
                             <i class="mdi mdi-close-circle"> </i> {{'document-reject' | translate}}</button>
-                    </div>
+                    </div> -->
 
 
                     <searchbox id='{{baseStepCode}}' [value]="searchKey" (onSearch)="search($event)">
@@ -189,9 +189,9 @@
                                             <span class="{{item?.styleUI?.icon}}"
                                                 [style.color]="item?.styleUI?.backgroundColor"></span></button>
                                     </div>
-                                    <button class="btn btn-action" title="{{'document-reject' | translate}}"
+                                    <!-- <button class="btn btn-action" title="{{'document-reject' | translate}}"
                                     (click)="reject(row?.document?.id)"><span
-                                        class="mdi mdi-close-circle text-danger"></span></button>
+                                        class="mdi mdi-close-circle text-danger"></span></button> -->
                                 </div>
                             </td>
                         </tr>

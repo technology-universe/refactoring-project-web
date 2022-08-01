@@ -8,7 +8,9 @@ export const ConstantReport = {
 
   STATISTIC_GET_CREATEEXCEL: "statistic/exportExcel",
   STATISTIC_GET_CREATEEXCEL_PB: "{type}/exportExcel",
+  STATISTIC_GET_CREATEPDF_PB: "{type}/exportPdf",
 
+  STATISTIC_GET_RESULT_DOC : "ObjType/byObjClass/PBAppraisalResultOfDoc",
 
   STATISTIC_GET_CRITERION: 'ObjField/byCode?classCode={code}&classSubCode={subCode}',
   STATISTIC_GET_REPORT: "savereport",
@@ -43,9 +45,9 @@ export const ConstantReport = {
   ESR_CREAD_MULTI_REPORT_ASSIGNMENT: 'ESRReportAssignment/save',
   ESR_LIST_AGGRE_BUSINESS_LIST: '/ESRReportData/businessReportedList?sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}&reportTemplateCode={reportTemplateCode}',
   ESR_LIST_AGGRE_REPORT_TOTAL: '/ESRReportData/SynthesiseReport?sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}&reportTemplateCode={reportTemplateCode}&businessCodes={businessCodes}',
-  
+
   ESR_GET_REPORT_ASSIGNMENT: 'ESRReportAssignment?reportTemplateCode={reportTemplateCode}',
   ESR_LIST_AGGRE_REPORT: '/ESRReportData/businessReportGeneral?sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}',
   ESR_LIST_AGGRE_REPORT_DOWNLOAD: 'ESRReportData/exportDocument?sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}&reportTemplateCode={reportTemplateCode}&docType={docType}&businessCodes={businessCodes}'
-  
+
 }

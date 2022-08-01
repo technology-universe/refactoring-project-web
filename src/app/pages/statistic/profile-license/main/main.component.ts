@@ -375,6 +375,20 @@ export class MainComponent implements OnInit {
         this.toast.error(error.message);
       })
     }
+
+    if(this.typeLicense == 'HS')
+    {
+        this.statistictService.getListResult().subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+              this.listCriterion = result.data;
+            } else {
+              if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+          }, error => {
+            this.toast.error(error.message);
+          })
+    }
     this.showOrHiden = false;
     this.selectionCriterionId = null;
     this.statisticByTimeId = null;
@@ -512,7 +526,8 @@ export class MainComponent implements OnInit {
         toDate: this.selectionToDate,
         departmentCode: this.selectionDepartmant,
         criteriaCode: "status",
-        admstrProcedCode: this.selectionProcedureId
+        admstrProcedCode: this.selectionProcedureId,
+        resultCode : this.selectionCriterionId
       }
 
       this.getAPIDoc(data);

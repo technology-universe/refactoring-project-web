@@ -123,7 +123,8 @@ export interface statisticPBDoc{
 	toDate: string,
 	departmentCode: string,
 	criteriaCode: string,
-	admstrProcedCode: string
+	admstrProcedCode: string,
+    resultCode : string
 }
 
 export interface listCri{
