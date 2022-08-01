@@ -420,6 +420,12 @@ export class ReportService {
         if (data.criteriaCode != null) {
             url = url + `&statuses=${code}`;
         }
+
+        if(data.resultCode != null)
+        {
+            url = url + `&resultCode=${data.resultCode }`;
+
+        }
         url = this.checkTime(data, url)
         return url
     }
