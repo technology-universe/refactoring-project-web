@@ -47,6 +47,16 @@ export class ServiceDigitizedRecordsService {
     return this.http.get(url);
   }
 
+  getAdmstrProcedSectorByDeparmentCode(
+    departmentCode: string
+  ) {
+    let queryParams = "";
+    if (departmentCode !== "") queryParams = `?departmentCode=${departmentCode}`;
+    
+    const url = this.mainApiUrl.concat(BusiProcConstant.GET_LIST_ADMPROCEDSECTOR_BY_DEPARMENT) + queryParams;
+    return this.http.get(url);
+  }
+
   getData(
     page,
     sortBy: string = "id",
