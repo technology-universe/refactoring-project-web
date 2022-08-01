@@ -24,6 +24,7 @@ export class ModalPaymentComponent implements OnInit {
   modalReference: NgbModalRef;
 
   actionType: string;
+  showBtnSync: boolean = false;
 
   constructor(
     public toast: ToastrService,
@@ -45,11 +46,20 @@ export class ModalPaymentComponent implements OnInit {
     return true
   }
 
-  open(name, paid, content, money) {
+  open(name, paid, content, money, payment) {
     this.title = name;
     this.content = content;
     this.money = money;
     this.isPaid = paid;
+    if (this.isPaid) {
+      if (!payment.syncMCDTPBDocStatus || payment.syncMCDTPBDocStatus.code === 'FAIL') {
+        this.showBtnSync = true;
+      } else {
+        this.showBtnSync = false;
+      }
+    } else {
+      this.showBtnSync = false;
+    }
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,

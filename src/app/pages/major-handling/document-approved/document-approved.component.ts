@@ -63,10 +63,12 @@ export class DocumentApprovedComponent implements OnInit {
   paymentRowId: any;
   paymentId: any;
   paymentList: any;
+  payment: any;
 
   titleStatictis: any[] = [{ code: '3', value: 24, name: 'Đã xử lý trước hạn' }, { code: '4', value: 1, name: 'Đã xử lý đúng hạn' }, { code: '5', value: 151, name: 'Đã xử lý trễ hạn' }];
   titleStatictisId: any;
   titleCombo: string = '';
+  selectedFilter: any;
 
   constructor(
     public authService: AuthService,
@@ -111,6 +113,17 @@ export class DocumentApprovedComponent implements OnInit {
       if (result.code == 0) {
 
         this.layerFields = result.data as LayerFieldsModel[];
+        this.url = this.url.replace('&statuses=3,4,5', '');
+        this.url = this.url.replace('&statuses=3', '');
+        this.url = this.url.replace('&statuses=4', '');
+        this.url = this.url.replace('&statuses=5', '');
+        if (this.selectedFilter) {
+          if (this.selectedFilter.code === '') {
+            this.url = this.url + '&statuses=3,4,5';
+          } else {
+            this.url = this.url + '&statuses=' + this.selectedFilter.code;
+          }
+        }
         this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
 
       } else {
@@ -150,6 +163,17 @@ export class DocumentApprovedComponent implements OnInit {
     let url = this.documentService.checkDataCallApiRecordPBDoc(e);
     this.url = url;
     this.page = 1;
+    this.url = this.url.replace('&statuses=3,4,5', '');
+    this.url = this.url.replace('&statuses=3', '');
+    this.url = this.url.replace('&statuses=4', '');
+    this.url = this.url.replace('&statuses=5', '');
+    if (this.selectedFilter) {
+      if (this.selectedFilter.code === '') {
+        this.url = this.url + '&statuses=3,4,5';
+      } else {
+        this.url = this.url + '&statuses=' + this.selectedFilter.code;
+      }
+    }
     this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
   }
 
@@ -178,12 +202,34 @@ export class DocumentApprovedComponent implements OnInit {
   changePage($event) {
     this.page = $event as number;
     this.changeIndex();
+    this.url = this.url.replace('&statuses=3,4,5', '');
+    this.url = this.url.replace('&statuses=3', '');
+    this.url = this.url.replace('&statuses=4', '');
+    this.url = this.url.replace('&statuses=5', '');
+    if (this.selectedFilter) {
+      if (this.selectedFilter.code === '') {
+        this.url = this.url + '&statuses=3,4,5';
+      } else {
+        this.url = this.url + '&statuses=' + this.selectedFilter.code;
+      }
+    }
     this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
   }
 
   search($event) {
     this.page = 1;
     this.searchKey = $event.search_string;
+    this.url = this.url.replace('&statuses=3,4,5', '');
+    this.url = this.url.replace('&statuses=3', '');
+    this.url = this.url.replace('&statuses=4', '');
+    this.url = this.url.replace('&statuses=5', '');
+    if (this.selectedFilter) {
+      if (this.selectedFilter.code === '') {
+        this.url = this.url + '&statuses=3,4,5';
+      } else {
+        this.url = this.url + '&statuses=' + this.selectedFilter.code;
+      }
+    }
     this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
   }
 
@@ -241,8 +287,8 @@ export class DocumentApprovedComponent implements OnInit {
     return newDate
   }
 
-  getAllPayment() {
-    this.paymentService.getAllPayment().subscribe(rs => {
+  async getAllPayment() {
+    await this.paymentService.getAllPayment().subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.paymentList = result.data;
@@ -255,22 +301,41 @@ export class DocumentApprovedComponent implements OnInit {
       });
   }
 
-  showPayment(rowid) {
-    this.paymentRowId = rowid;
-    this.paymentId = '';
-    let isPaid = false;
-    let content = '';
-    let amount = 0;
-    for (let i = 0; i < this.paymentList.length; i++) {
-      if (this.paymentList[i].document.id === rowid) {
-        isPaid = true;
-        this.paymentId = this.paymentList[i].id;
-        content = this.paymentList[i].content;
-        amount = this.paymentList[i].amount;
-        break;
+  async checkPayment(rowid) {
+    await this.paymentService.getAllPayment().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.paymentList = result.data;
+
+        this.paymentId = '';
+        let isPaid = false;
+        let content = '';
+        let amount = 0;
+
+        for (let i = 0; i < this.paymentList.length; i++) {
+          if (this.paymentList[i].document.id === rowid) {
+            isPaid = true;
+            this.paymentId = this.paymentList[i].id;
+            content = this.paymentList[i].content;
+            amount = this.paymentList[i].amount;
+            this.payment = this.paymentList[i];
+            break;
+          }
+        }
+        this.ModalPayment.open("Thanh toán", isPaid, content, amount, this.payment);
+
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
-    }
-    this.ModalPayment.open("Thanh toán", isPaid, content, amount);
+    },
+      error => {
+        this.toast.error(error.message);
+      });
+  }
+
+  async showPayment(rowid) {
+    this.paymentRowId = rowid;
+    await this.checkPayment(rowid);
   }
 
   pay(event) {
@@ -347,11 +412,24 @@ export class DocumentApprovedComponent implements OnInit {
             this.toast.error(error.message);
           });
       }
-      this.getAllPayment();
     }
+    this.getAllPayment();
+    this.url = this.url.replace('&statuses=3,4,5', '');
+    this.url = this.url.replace('&statuses=3', '');
+    this.url = this.url.replace('&statuses=4', '');
+    this.url = this.url.replace('&statuses=5', '');
+    if (this.selectedFilter) {
+      if (this.selectedFilter.code === '') {
+        this.url = this.url + '&statuses=3,4,5';
+      } else {
+        this.url = this.url + '&statuses=' + this.selectedFilter.code;
+      }
+    }
+    this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
   }
 
   onSelectTitleStatictis(event) {
+    this.selectedFilter = event.data;
     let status = '';
     if (event.data.code === '') {
       status = '3,4,5';

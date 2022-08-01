@@ -51,6 +51,7 @@ export class DetailDocumentComponent implements OnInit {
   mcdtCode: string = '';
   mcdtStatus: string = '';
   syncMCDTPBDocStatus: string = '';
+  isPaid: boolean = false;
 
   @ViewChild('tabset') tabset;
   @ViewChild(ModalGraphComponent) ViewGraphModal;
@@ -74,7 +75,8 @@ export class DetailDocumentComponent implements OnInit {
     })
     this.activatedRoute.queryParams.subscribe(data => {
       this.currentTab = data.currentTab ? data.currentTab : "";
-    })
+    });
+    this.activeTab = "payment-info";
   }
 
   ngOnInit(): void {
@@ -86,7 +88,8 @@ export class DetailDocumentComponent implements OnInit {
       if (res == true) {
         this.getDocumentID(this.selectedDocumentId);
       }
-    })
+    });
+    this.activeTab = "payment-info";
   }
 
   getUsername() {
@@ -110,10 +113,12 @@ export class DetailDocumentComponent implements OnInit {
   }
   ngAfterViewInit(): void {
     if (!this.activeTab) {
-      this.activeTab = "general-information";
+      this.activeTab = "payment-info";
 
     }
-    this.tabset.select(this.activeTab);
+    // this.tabset.select(this.activeTab);
+    this.tabset.select('payment-info');
+    
   }
   changeTab($event) {
     this.activeTab = $event.nextId;
@@ -302,6 +307,7 @@ export class DetailDocumentComponent implements OnInit {
             this.dvcStatus = this.paymentList[i].dvcStatus === 'SUCCESS' ? 'THÀNH CÔNG' : 'THẤT BẠI';
             this.mcdtCode = this.paymentList[i].mcdtCode;
             this.mcdtStatus = this.paymentList[i].mcdtStatus === 'SUCCESS' ? 'THÀNH CÔNG' : 'THẤT BẠI';
+            this.isPaid = true;
             if (this.paymentList[i].syncMCDTPBDocStatus) {
               this.syncMCDTPBDocStatus = this.paymentList[i].syncMCDTPBDocStatus.code === 'SUCCESS' ? 'THÀNH CÔNG' : 'THẤT BẠI';
             } else {

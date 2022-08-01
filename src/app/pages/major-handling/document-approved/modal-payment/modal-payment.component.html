@@ -34,7 +34,7 @@
         </div>
     </div>
     <div class="modal-footer bg-white">
-        <button type="button" class="btn btn-info mr-2 p-2" (click)="clickSync()"
+        <button *ngIf="showBtnSync" type="button" class="btn btn-info mr-2 p-2" (click)="clickSync()"
             [disabled]="isDisabled()">{{'log_system-sync' |
             translate}}</button>
         <button type="button" class="btn btn-success mr-2 p-2" (click)="clickPay()"
