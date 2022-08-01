@@ -92,6 +92,26 @@ export class TabsCountLicenseComponent implements OnInit {
     });
   }
 
+  async savePDF() {
+    let typeExport = await this.checkTypeExport();
+    this.statistictService.exportPDFPB(this.static, typeExport).subscribe(res => {
+
+      var file = new File([res], 'pdf.pdf', { type: res.type });
+      const url = window.URL.createObjectURL(file);
+
+      var link = document.createElement('a');
+      link.href = url;
+      link.download = this.title;
+
+      link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+
+      setTimeout(() => {
+        window.URL.revokeObjectURL(url);
+        link.remove();
+      }, 100)
+    });
+  }
+
   //#endregion
 
   //#region Method

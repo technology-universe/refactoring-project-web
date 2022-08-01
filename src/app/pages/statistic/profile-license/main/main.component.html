@@ -33,6 +33,18 @@
                             </select>
 
                         </div>
+
+                        <div class="ml-2 mt-3" *ngIf="typeLicense === 'HS'">
+                            <h5>{{"statistic-result" | translate }}<span class="valid"> *</span></h5>
+                            <select class="form-control custom-select mb-0" (change)="onChangeCriterion($event)"
+                                [(ngModel)]="selectionCriterionId">
+                                <option class="title" value=null>{{'statistic-select-result' | translate}}</option>
+
+                                <option *ngFor="let item of listCriterion" value="{{item.code}}">{{item.name}}</option>
+
+                            </select>
+
+                        </div>
                         <div class="ml-2 mt-3" *ngIf="typeLicense === 'GP'">
                             <h5>{{"statistic-criterion" | translate }}<span class="valid"> *</span></h5>
                             <select class="form-control custom-select mb-0" (change)="onChangeCriterion($event)"
