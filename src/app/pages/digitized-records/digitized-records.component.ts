@@ -31,6 +31,7 @@ export class DigitizedRecordsComponent implements OnInit {
   pageSize: number = 10;
   searchKey: string = "";
   departmentID: string = "";
+  departmentCode: string = "";
   queryParam: string;
   sort: string = "asc";
   sortBy: string = "id";
@@ -73,6 +74,7 @@ export class DigitizedRecordsComponent implements OnInit {
         this.departmentID = data.departmentCode
           ? data.departmentCode
           : "";
+        this.departmentCode = data.departmentCode ? data.departmentCode : "";
       }
       this.admsProcedSectorCode = data.admsProcedSectorCode
         ? data.admsProcedSectorCode
@@ -95,7 +97,7 @@ export class DigitizedRecordsComponent implements OnInit {
   ngOnInit(): void {
     this.getListDepartment();
     this.loadData();
-    this.getAdmstrProcedSector();
+    // this.getAdmstrProcedSector();
     
   }
 
@@ -151,11 +153,14 @@ export class DigitizedRecordsComponent implements OnInit {
   }
   onChangeDepartmentSearchbox(e) {
     this.departmentID = e.data.code;
+    this.departmentCode = e.data.code;
+    this._selectboxField.refresh();
+    this.getAdmstrProcedSector();
     this.loadData();
   }
 
   getAdmstrProcedSector() {
-    this.service.getAdmstrProcedSector().subscribe(
+    this.service.getAdmstrProcedSectorByDeparmentCode(this.departmentCode).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -186,6 +191,7 @@ export class DigitizedRecordsComponent implements OnInit {
       }
     );
   }
+
   loadData() {
     this.service
       .getData(
@@ -317,7 +323,12 @@ export class DigitizedRecordsComponent implements OnInit {
     );
   }
   create() {
-    this.routerService.navigate(["/digitized-records/create"]);
+    this.routerService.navigate(["/digitized-records/create"], { 
+        queryParams: {
+          departmentCode: this.departmentCode,
+          admstrProcedSectorCode: this.admsProcedSectorCode
+        }
+    });
   }
 
   selectCompany(row) {

@@ -1,6 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
@@ -49,6 +50,7 @@ export class CreateDigitizedRecordComponent implements OnInit {
   name: string;
   type: string;
   fileUrl: string;
+  departmentCode: string;
 
   searchKey: string = "";
 
@@ -60,6 +62,8 @@ export class CreateDigitizedRecordComponent implements OnInit {
 
 
   @ViewChild(ModalChangeUrlComponent) modal: ModalChangeUrlComponent;
+  @ViewChild('departmentSelectboxId') _selectboxDepartment: SelectboxWSearchComponent;
+  @ViewChild('fieldSelectboxId') _selectboxField: SelectboxWSearchComponent;
 
   constructor(
     public authService: AuthService,
@@ -67,15 +71,18 @@ export class CreateDigitizedRecordComponent implements OnInit {
     private service: ServiceDigitizedRecordsService,
     public translate: TranslateService,
     public routerService: Router,
+    public activatedRoute: ActivatedRoute,
   ) {
-
-
+    this.activatedRoute.queryParams.subscribe(data => {
+      this.departmentCode = data.departmentCode ? data.departmentCode : "";
+      this.admstrProcedSectorCode = data.admstrProcedSectorCode ? data.admstrProcedSectorCode : "";
+    })
   }
 
   ngOnInit() {
     this.years = this.getyear();
     this.getListDepartment();
-    this.getAdmstrProcedSector();
+    // this.getAdmstrProcedSector();
   }
   getyear() {
     let startYear = 2000;
@@ -98,6 +105,12 @@ export class CreateDigitizedRecordComponent implements OnInit {
         }
         newArr.unshift(dataNull);
         this.departmentList = newArr;
+        
+        if (this.departmentCode !== "") {
+          let departmentItem = this.departmentList.find((e) => e.code === this.departmentCode);
+          this._selectboxDepartment.selectedRow(departmentItem);
+        }
+
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -107,7 +120,7 @@ export class CreateDigitizedRecordComponent implements OnInit {
   }
 
   getAdmstrProcedSector() {
-    this.service.getAdmstrProcedSector().subscribe(rs => {
+    this.service.getAdmstrProcedSectorByDeparmentCode(this.departmentCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         let newArr = result.data;
@@ -117,6 +130,12 @@ export class CreateDigitizedRecordComponent implements OnInit {
         }
         newArr.unshift(dataNull);
         this.admstrProcedSector = newArr;
+        
+        if (this.admstrProcedSectorCode !== "") {
+          let admstrProcedSectorItem = this.admstrProcedSector.find((e) => e.code === this.admstrProcedSectorCode);
+          this._selectboxField.selectedRow(admstrProcedSectorItem);
+        }
+
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -141,7 +160,10 @@ export class CreateDigitizedRecordComponent implements OnInit {
 
   }
   onChangeDepartment(e) {
-    this.deparmantId = e.data.code
+    this.deparmantId = e.data.code;
+    this.departmentCode = e.data.code;
+    this._selectboxField.refresh();
+    this.getAdmstrProcedSector();
   }
   onChangeYear($event) {
     this.yearJointKeyEnt = $event.target.value;
