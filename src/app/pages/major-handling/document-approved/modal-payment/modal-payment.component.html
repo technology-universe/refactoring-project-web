@@ -10,9 +10,17 @@
             <label *ngIf="isPaid" for="name"
                 class="col-form-p col-lg-12 col-md-12 mt-2 pt-2 text-center text-success">{{'doc-management-paid' |
                 translate}}</label>
-            <label *ngIf="!isPaid" for="name" class="col-form-p col-lg-12 col-md-12 mt-2 pt-2 text-center text-danger">{{'doc-management-no-payment'
+            <label *ngIf="!isPaid" for="name"
+                class="col-form-p col-lg-12 col-md-12 mt-2 pt-2 text-center text-danger">{{'doc-management-no-payment'
                 |
                 translate}}</label>
+            <label *ngIf="isSync == 1" for="name"
+                class="col-form-p col-lg-12 col-md-12 mt-2 pt-2 text-center text-danger">{{'doc-management-no-sync' |
+                translate}}</label>
+            <label *ngIf="isSync == 2" for="name"
+                class="col-form-p col-lg-12 col-md-12 mt-2 pt-2 text-center text-success">{{'doc-management-sync-success' | translate}}</label>
+                <label *ngIf="isSync == 3" for="name"
+                class="col-form-p col-lg-12 col-md-12 mt-2 pt-2 text-center text-danger">{{'doc-management-sync-fail' | translate}}</label>
         </div>
         <div class="row mb-1 pt-0 pb-0">
             <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2 text-center">{{'doc-management-money' |

@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, Output, EventEmitter } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel, ChangeURLModel } from '@app/shared/models/global.model';
@@ -14,13 +14,16 @@ import { CacheAll } from '@app/core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { Base64 } from '@app/core/lib/encode';
 import { PaymentService } from '../../shared/services/payment.service';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-detail-document',
   templateUrl: './detail-document.component.html',
-  styleUrls: ['./detail-document.component.scss']
+  styleUrls: ['./detail-document.component.scss'],
+  providers: [DatePipe]
 })
 export class DetailDocumentComponent implements OnInit {
+
   activeTab: string;
   baseUrl: string;
   selectedDocumentId: string;
@@ -46,12 +49,14 @@ export class DetailDocumentComponent implements OnInit {
   paymentList: any;
   content: string = '';
   amount: number = 0;
+  amountString: string = '';
   dvcCode: string = '';
   dvcStatus: string = '';
   mcdtCode: string = '';
   mcdtStatus: string = '';
   syncMCDTPBDocStatus: string = '';
   isPaid: boolean = false;
+  paymentId: string = '';
 
   @ViewChild('tabset') tabset;
   @ViewChild(ModalGraphComponent) ViewGraphModal;
@@ -67,6 +72,7 @@ export class DetailDocumentComponent implements OnInit {
     public translate: TranslateService,
     public basicService: BasicService,
     private paymentService: PaymentService,
+    private datePipe: DatePipe,
   ) {
     this.activatedRoute.params.subscribe(params => {
       this.selectedDocumentId = params.id;
@@ -118,7 +124,7 @@ export class DetailDocumentComponent implements OnInit {
     }
     // this.tabset.select(this.activeTab);
     this.tabset.select('payment-info');
-    
+
   }
   changeTab($event) {
     this.activeTab = $event.nextId;
@@ -296,11 +302,10 @@ export class DetailDocumentComponent implements OnInit {
       if (result.code == 0) {
         this.paymentList = result.data;
 
-        let paymentId = '';
         for (let i = 0; i < this.paymentList.length; i++) {
           if (this.paymentList[i].document.id === this.selectedDocumentId) {
             this.showTabPayment = true;
-            paymentId = this.paymentList[i].id;
+            this.paymentId = this.paymentList[i].id;
             this.content = this.paymentList[i].content;
             this.amount = this.paymentList[i].amount;
             this.dvcCode = this.paymentList[i].dvcCode;
@@ -313,10 +318,55 @@ export class DetailDocumentComponent implements OnInit {
             } else {
               this.syncMCDTPBDocStatus = 'CHƯA THỰC HIỆN ĐỒNG BỘ';
             }
-            
+            this.amountString = '';
+            let arr = this.amount.toString().split('.')[0].split('');
+            let count = 0;
+            for (let i = arr.length - 1; i > -1; i--) {
+              count++;
+              if (count % 3 === 0 && i !== 0) {
+                arr[i] = ',' + arr[i];
+              }
+            }
+            this.amountString += arr.join('');
+            if (this.amount.toString().split('.')[1]) {
+              this.amountString = this.amountString + '.' + this.amount.toString().split('.')[1];
+            }
             break;
           }
         }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    },
+      error => {
+        this.toast.error(error.message);
+      });
+  }
+
+  clickSync() {
+    if (!this.isPaid) {
+      this.toast.warning("Chưa thực hiện thanh toán, không thể đồng bộ.");
+      return;
+    }
+    let date = this.datePipe.transform(new Date(), 'yyyy-MM-dd HH:mm:ss');
+    let data = {
+      document: {
+        id: this.selectedDocumentId
+      },
+      amount: this.amount ? this.amount : 0,
+      result: "PAID",
+      content: this.content ? this.content : '',
+      paymentDate: date,
+      createdAt: date,
+      updatedAt: date,
+      channel: ""
+    }
+    data["id"] = this.paymentId;
+    this.paymentService.syncPayment(data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(result.message);
+        this.getAllPayment();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }

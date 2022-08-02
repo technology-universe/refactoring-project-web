@@ -188,8 +188,8 @@
                                     <p> Số tiền (VND): </p>
                                 </div>
                                 <div class="col-3">
-                                    <p *ngIf="amount !== 0" class="text-body font-weight-bold"> {{amount}} VND </p>
-                                    <p *ngIf="amount === 0" class="text-body"> {{"global_no-infor" | translate}}</p>
+                                    <p *ngIf="amountString !== ''" class="text-body font-weight-bold"> {{amountString}} VND </p>
+                                    <p *ngIf="amountString === ''" class="text-body"> {{"global_no-infor" | translate}}</p>
                                 </div>
                             </div>
                             <div class="row">
@@ -244,6 +244,10 @@
                                 <div class="col-3">
                                     <p *ngIf="syncMCDTPBDocStatus !== ''" class="font-weight-bold" [ngClass]="{'text-success': syncMCDTPBDocStatus =='THÀNH CÔNG','text-danger':syncMCDTPBDocStatus=='THẤT BẠI' || syncMCDTPBDocStatus=='CHƯA THỰC HIỆN ĐỒNG BỘ'}"> {{syncMCDTPBDocStatus}}</p>
                                     <p *ngIf="syncMCDTPBDocStatus === ''" class="text-body"> {{"global_no-infor" | translate}}</p>
+                                </div>
+                                <div class="col-3">
+                                    <button *ngIf="syncMCDTPBDocStatus=='THẤT BẠI' || syncMCDTPBDocStatus=='CHƯA THỰC HIỆN ĐỒNG BỘ'" class="btn btn-primary mb-2" (click)="clickSync()"><i class="mdi mdi-sync"></i>
+                                        {{"log_system-sync" | translate}}</button>
                                 </div>
                             </div>
                         </ng-template>

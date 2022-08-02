@@ -3,6 +3,7 @@ import { ModalDismissReasons, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-boo
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 
 @Component({
   selector: 'modal-payment',
@@ -17,9 +18,11 @@ export class ModalPaymentComponent implements OnInit {
   money: number = 0;
   title: string = "";
   isPaid: boolean = false;
+  isSync: number = 1;
   @Output() onClick = new EventEmitter<object>();
   @Input() size: string
   @ViewChild('ModalAssign') modal: any;
+  @ViewChild(ConfirmModalComponent) syncModal;
   closeResult: string;
   modalReference: NgbModalRef;
 
@@ -51,6 +54,17 @@ export class ModalPaymentComponent implements OnInit {
     this.content = content;
     this.money = money;
     this.isPaid = paid;
+    if (payment && payment.syncMCDTPBDocStatus) {
+      this.isSync = 2; // handed sync success
+      if (payment.syncMCDTPBDocStatus.code = 'SUCCESS') {
+        this.isSync = 2;
+      } else if (payment.syncMCDTPBDocStatus.code = 'FAIL') {
+        this.isSync = 3; // handed sync fail
+      }
+    } else {
+      this.isSync = 1; // no hand sync
+    }
+
     if (this.isPaid) {
       if (!payment.syncMCDTPBDocStatus || payment.syncMCDTPBDocStatus.code === 'FAIL') {
         this.showBtnSync = true;
@@ -83,6 +97,8 @@ export class ModalPaymentComponent implements OnInit {
   }
 
   close() {
+    this.isPaid = false;
+    this.isSync = 1;
     this.modalReference.close();
   }
 

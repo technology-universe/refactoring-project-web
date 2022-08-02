@@ -359,7 +359,6 @@ export class DocumentApprovedComponent implements OnInit {
         if (result.code == 0) {
           this.toast.success(result.message);
           this.ModalPayment.close();
-          //this.backParent();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -375,7 +374,6 @@ export class DocumentApprovedComponent implements OnInit {
           if (result.code == 0) {
             this.toast.success(result.message);
             this.ModalPayment.close();
-            //this.backParent();
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
@@ -400,10 +398,9 @@ export class DocumentApprovedComponent implements OnInit {
                 this.toast.error(error.message);
               });
             //////////
-
-            this.toast.success(result.message);
             this.ModalPayment.close();
-            //this.backParent();
+            this.paymentId = result.data.id;
+            this.ModalPayment.open("Thanh toán",true, result.data.content, result.data.amount, result.data);
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
