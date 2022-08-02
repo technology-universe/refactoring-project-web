@@ -136,11 +136,17 @@ export class ImportExcelComponent implements OnInit {
     this.mapService.importFeatureByExcelToLayer(this.childData.code, this.childData.subCode, this.fileUpload).subscribe(rs => {
       this.isShowLoading = false;
       let result = rs as ApiReturnModel;
-      if (!this.authService.checkInvalidResponse(result)) {
-        if (result.data && result.data.data && (result.data.data.length === this.excelData.length)) this._resultModal.open(this.excelData, result.data);
-        else this.toast.error(result.message);
+      if (result.code == 0) {
+        this.toast.success(result.message);
         this.onActionSuccess.emit();
         this.close();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) {
+          if (result.data && result.data.data && (result.data.data.length === this.excelData.length)) this._resultModal.open(this.excelData, result.data);
+          else this.toast.error(result.message);
+          this.onActionSuccess.emit();
+          this.close();
+        }
       }
     }, error => {
       this.isShowLoading = false;
