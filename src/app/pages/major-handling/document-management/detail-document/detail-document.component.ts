@@ -233,7 +233,7 @@ export class DetailDocumentComponent implements OnInit {
               item.styleUI = JSON.parse(item.styleUI);
             }
             if (item.name === ROOM_LEADER) { // (*) button Trình lãnh đạo
-              item.isDisabled = (processingStepStatusCode === 1) ? true : false;
+              item.isDisabled = (processingStepStatusCode === 0) ? true : false;
             } else {
               item.isDisabled = false;
             }
