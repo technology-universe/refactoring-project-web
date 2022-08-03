@@ -41,12 +41,13 @@ pipeline {
                 }
             }
         }
-        stage('Build Binary') {
+        stage('Build Docker') {
             steps {
                 script{
                     sh '''#! /bin/bash
                         echo "Build binary release"
                         docker run --rm -v ${WORKSPACE}:/app node:12-alpine /bin/sh -c "cd /app;npm install;npm run build --prod --aot=true --output-hashing=all --source-map=false"
+                        DOCKER_BUILDKIT=1 docker build -f Dockerfile -t ${PROJECT_NAME}:${VERSION} .
                     '''
                 }
             }
@@ -61,17 +62,27 @@ pipeline {
                         tar -zcf "/tmp/$PROJECT_NAME-$BRANCH_NAME.tar.gz" .
                         curl -u "$NEXUS_AUTHEN" --upload-file "/tmp/$PROJECT_NAME-$BRANCH_NAME.tar.gz" "$NEXUS_URL/$SERVICE_NAME/$PROJECT_NAME-$BRANCH_NAME.tar.gz"
                         echo "Download link: $NEXUS_URL/$SERVICE_NAME/$PROJECT_NAME-$BRANCH_NAME.tar.gz"
+                        rm -f "/tmp/$PROJECT_NAME-$BRANCH_NAME.tar.gz"
                     '''
-                    withCredentials([string(credentialsId: 'NEXUS_PUBLIC_AUTHEN', variable: 'NEXUS_PUBLIC_AUTHEN')]) {
-                        sh '''
-                            if [ ! -z  $NEXUS_PUBLIC_URL ]; then
-                                curl -k -u "$NEXUS_PUBLIC_AUTHEN" --upload-file "/tmp/$PROJECT_NAME-$BRANCH_NAME.tar.gz" "$NEXUS_PUBLIC_URL/$NEXUS_PUBLIC_DIR/$PROJECT_NAME-$BRANCH_NAME.tar.gz"
-                                link="$NEXUS_PUBLIC_URL/$NEXUS_PUBLIC_DIR/$PROJECT_NAME-$BRANCH_NAME.tar.gz"
-                                echo "Download link: $link"
+                    echo 'Upload docker to Nexus Repository Manager ' + project
+                    sh '''#! /bin/bash
+                        if [ ! -z "$DOCKER_PRIVATE" ]; then
+                            localRegistry=$(echo "$DOCKER_PRIVATE" | base64 --decode)
+                            localRegistryServer=$(echo $localRegistry | cut -d'|' -f1)
+                            localRegistryUser=$(echo $localRegistry | cut -d'|' -f2)
+                            localRegistryPassword=$(echo $localRegistry | cut -d'|' -f3)
+                            if [ ! -z "$localRegistryServer" ]; then
+                                echo "Push ${PROJECT_NAME}:${VERSION} to Nexus Docker Registry: $localRegistryServer"
+                                docker login -u $localRegistryUser -p $localRegistryPassword $localRegistryServer
+                                docker tag ${PROJECT_NAME}:${VERSION} $localRegistryServer/${PROJECT_NAME}:${VERSION}
+                                docker push $localRegistryServer/${PROJECT_NAME}:${VERSION}
+                            else
+                                echo "Nexus Registry not set. Skip push to Nexus Registry!"
                             fi
-                        '''
-                    }
-                    sh 'rm -f "/tmp/$PROJECT_NAME-$BRANCH_NAME.tar.gz"'
+                        else
+                            echo "Nexus Registry not set. Skip push to Nexus Registry!"
+                        fi
+                    '''
                 }
             }
         }
