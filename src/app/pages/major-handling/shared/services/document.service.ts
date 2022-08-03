@@ -62,6 +62,11 @@ export class DocumentService {
     return this.http.get(url);
   }
 
+  setProcessStatusDocsStepById(id: string) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.UPDATE_PROC_STEP_PROCESS_STATUS_DOCID}`.replace('{id}', id);
+    return this.http.put(url, null);
+  }
+
   getButtonDocs(id: string) {
     const url = `${this.mainApiUrl}${BusiProcConstant.LIST_BUTTON_DOC}`
       .replace("{documentId}", id);
