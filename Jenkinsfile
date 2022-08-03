@@ -64,7 +64,7 @@ pipeline {
                         echo "Download link: $NEXUS_URL/$SERVICE_NAME/$PROJECT_NAME-$BRANCH_NAME.tar.gz"
                         rm -f "/tmp/$PROJECT_NAME-$BRANCH_NAME.tar.gz"
                     '''
-                    echo 'Upload docker to Nexus Repository Manager ' + project
+                    echo 'Upload docker image to Nexus Repository Manager '
                     sh '''#! /bin/bash
                         if [ ! -z "$DOCKER_PRIVATE" ]; then
                             localRegistry=$(echo "$DOCKER_PRIVATE" | base64 --decode)
@@ -76,6 +76,7 @@ pipeline {
                                 docker login -u $localRegistryUser -p $localRegistryPassword $localRegistryServer
                                 docker tag ${PROJECT_NAME}:${VERSION} $localRegistryServer/${PROJECT_NAME}:${VERSION}
                                 docker push $localRegistryServer/${PROJECT_NAME}:${VERSION}
+								echo "Push compleled! usage: docker pull $localRegistryServer/${PROJECT_NAME}:${VERSION}"
                             else
                                 echo "Nexus Registry not set. Skip push to Nexus Registry!"
                             fi
