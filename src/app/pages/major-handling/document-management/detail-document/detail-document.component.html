@@ -65,7 +65,7 @@
                             <div *ngIf="processingStepStatus" class="row">
                                 <p class="col-form-p col-lg-4 col-md-4  ">{{'global_status' | translate}} :</p>
                                 <div class="col-lg-7 col-md-7 boxInput">
-                                    <button class="btn btn-success mb-2 btn-status" title="Trạng thái" (click)="setStepStatus()" [disabled]="isDisabledStepStatusButton">{{stepStatusName}}</button>
+                                    <button [ngClass]="classStepStatusButton" title="Trạng thái" (click)="setStepStatus()" [disabled]="isDisabledStepStatusButton">{{stepStatusName}}</button>
                                 </div>
                             </div>
                         </div>

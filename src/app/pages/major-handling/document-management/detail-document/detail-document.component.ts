@@ -56,6 +56,7 @@ export class DetailDocumentComponent implements OnInit {
   stepStatusId: string;
   stepStatusName: string;
   isDisabledStepStatusButton: boolean;
+  classStepStatusButton: string = "btn btn-success mb-2 btn-status";
 
   @ViewChild('tabset') tabset;
   @ViewChild(ModalGraphComponent) ViewGraphModal;
@@ -219,7 +220,7 @@ export class DetailDocumentComponent implements OnInit {
 
   getListButton() {
     this.documentService.getButtonDocs(this.selectedDocumentId).subscribe(rs => {
-      const ROOM_LEADER = 'Trình Lãnh Đạo Phòng';
+      const submitButtonList = ['Trình Lãnh Đạo Phòng', 'Trình Ban Giám Đốc', 'Chuyển trả'];
       let result = rs as ApiReturnModel;
       let processingStepStatusCode = parseInt(result.data[0].processStatus.code);
       if (result.code == 0) {
@@ -232,7 +233,8 @@ export class DetailDocumentComponent implements OnInit {
             if (item.styleUI) {
               item.styleUI = JSON.parse(item.styleUI);
             }
-            if (item.name === ROOM_LEADER) { // (*) button Trình lãnh đạo
+            let submitButtonItem = submitButtonList.find((nameButton) => nameButton === item.name);
+            if (submitButtonItem) { // (*) button Trình lãnh đạo
               item.isDisabled = (processingStepStatusCode === 0) ? true : false;
             } else {
               item.isDisabled = false;
@@ -243,6 +245,7 @@ export class DetailDocumentComponent implements OnInit {
           this.stepStatusId = result.data[0].id;
           this.stepStatusName = this.processingStepStatus[processingStepStatusCode];
           this.isDisabledStepStatusButton = (processingStepStatusCode === 1) ? true : false; // (*) // button Trạng thái
+          this.classStepStatusButton = (processingStepStatusCode === 0) ? "btn btn-danger mb-2 btn-status" : "btn btn-success mb-2 btn-status"; 
           // (*) disable Trình lãnh đạo phòng button.
         } else {
           this.isDisabledStepStatusButton = false;

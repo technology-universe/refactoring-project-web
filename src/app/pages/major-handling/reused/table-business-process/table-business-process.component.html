@@ -185,7 +185,8 @@
                                     <div *ngFor="let item of row?.nextProcStepLinks">
                                         <button class="btn btn-action" (click)="actionDoc(row?.document?.id,item)"
                                             *ngIf="currentTab=='unassigned' && row?.nextProcStepLinks"
-                                            title="{{item?.name}}">
+                                            title="{{item?.name}}"
+                                            [disabled]="isDisableApproveButton(item, row)">
                                             <span class="{{item?.styleUI?.icon}}"
                                                 [style.color]="item?.styleUI?.backgroundColor"></span></button>
                                     </div>
