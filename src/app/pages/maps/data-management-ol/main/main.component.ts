@@ -17,7 +17,7 @@ import { UserPermisisonModel } from '@shared/models/user-permission.model';
 import { Map, Overlay, View, Geolocation, Feature } from 'ol';
 import VectorLayer from 'ol/layer/Vector';
 import VectorSource from 'ol/source/Vector';
-import { VectorImage } from 'ol/layer';
+import { VectorImage, Tile } from 'ol/layer';
 import { Coordinate } from 'ol/coordinate';
 import { Draw, Modify, Snap } from 'ol/interaction';
 import { Circle, Geometry, Point, Polygon } from 'ol/geom';
@@ -39,6 +39,7 @@ import { EditorWidgetComponent } from '../widgets/editor-widget/editor-widget.co
 import { PopupEditorComponent } from '../reused/popup-editor/popup-editor.component';
 import { ExportResultModalComponent } from '../shared/components/export-result-modal/export-result-modal.component';
 import { WidgetType } from '../shared/configs/widget-type.config';
+import TileSource from 'ol/source/Tile';
 
 @Component({
   selector: 'app-main',
@@ -75,6 +76,7 @@ export class MainComponent implements AfterViewInit {
   private _view: View;
   private _districtVectorImageLayer: VectorImage<VectorSource>;
   private _wardVectorImageLayer: VectorImage<VectorSource>;
+  private _dataLayer: Tile<TileSource>;
   private _userPosition: Geolocation;
   private _userPositionLayer: VectorLayer<VectorSource>;
   private _singleHighlightLayer: VectorLayer<VectorSource>;
@@ -114,6 +116,7 @@ export class MainComponent implements AfterViewInit {
   //#region Variable (Layer)
 
   listLayers: LayerListModel[] = [];
+  sortedListLayers: LayerListModel[] = [];
   selectedLayerFieldsSearch: LayerFieldsModel[];
 
   private _isShowLayerList: boolean = false;
@@ -175,12 +178,12 @@ export class MainComponent implements AfterViewInit {
   registryMap() {
     this._map = this.mapService.initDefaultMap(this.mapElementRef, this._view);
   }
-  
+
   registryMapTool() {
-    const scaleLineHTMLElement = this.scaleLineElementRef?.nativeElement as HTMLElement;    
+    const scaleLineHTMLElement = this.scaleLineElementRef?.nativeElement as HTMLElement;
     const scaleLineControl = this.mapService.initScaleLine(scaleLineHTMLElement);
     this._map.addControl(scaleLineControl);
-    
+
     const innerScaleLineHTMLElement = scaleLineHTMLElement.querySelector('.ol-scale-line-inner') as HTMLElement;
     this.mapService.setStyleScaleLine(innerScaleLineHTMLElement);
 
@@ -239,38 +242,36 @@ export class MainComponent implements AfterViewInit {
   }
 
   registryBaseLayer() {
-    const districtImageLayer = this.mapService.initDistrictImageLayer();
-    const wardImageLayer = this.mapService.initWardImageLayer();
+    const districtTileLayer = this.mapService.initDistrictTileLayer();
+    const wardTileLayer = this.mapService.initWardTileLayer();
 
     this._districtVectorImageLayer = this.mapService.initDistrictVectorImageLayer();
     this._wardVectorImageLayer = this.mapService.initWardVectorImageLayer();
 
-    this._map.addLayer(districtImageLayer);
-    this._map.addLayer(wardImageLayer);
+    this._map.addLayer(districtTileLayer);
+    this._map.addLayer(wardTileLayer);
     this._map.addLayer(this._districtVectorImageLayer);
     this._map.addLayer(this._wardVectorImageLayer);
   }
 
-  registryDataLayer(item: LayerListModel) {
-    if (!item?.codeOnDb) return;
+  registryDataLayer() {
+    if (!this.sortedListLayers) return;
 
-    const imageSource = this.mapService.initImageWMSSourceByCode(item.codeOnDb);
-    const imageLayer = this.mapService.initImageLayer(imageSource);
+    const dataSource = this.mapService.initMultipleLayerTileWMSSourceByCode([]);
+    this._dataLayer = this.mapService.initTileLayer(dataSource);
 
-    const vectorSource = this.mapService.initVectorSourceByCode(item.codeOnDb);
-    const vectorImageLayer = this.mapService.initVectorImageLayer(vectorSource);
-    vectorSource.once('featuresloadend', event => {
-      vectorImageLayer.setVisible(false);
-      vectorImageLayer.setMaxResolution(imageLayer.getMaxResolution());
-    });
+    for (const item of this.sortedListLayers) {
+      const vectorSource = this.mapService.initVectorSourceByCode(item.codeOnDb);
+      const vectorImageLayer = this.mapService.initVectorImageLayer(vectorSource);
+      vectorSource.once('featuresloadend', event => {
+        vectorImageLayer.setVisible(false);
+        vectorImageLayer.setMaxResolution(this._dataLayer.getMaxResolution());
+      });
+      this._map.addLayer(vectorImageLayer);
+      item.vectorImageLayer = vectorImageLayer;
+    }
 
-    imageLayer.setVisible(false);
-
-    this._map.addLayer(imageLayer);
-    this._map.addLayer(vectorImageLayer);
-
-    item.imageLayer = imageLayer;
-    item.vectorImageLayer = vectorImageLayer;
+    this._map.addLayer(this._dataLayer);
   }
 
   registryFunctionLayer() {
@@ -344,33 +345,37 @@ export class MainComponent implements AfterViewInit {
     const data = $event.data;
     if (type === "single") {
       const item = data?.length ? data[0] : undefined;
-      const layer = this.listLayers.find(layer => layer.code === item?.code);
-      if (layer) {
-        this.mapService.toggleImageLayer(layer?.imageLayer, isVisible);
-        this.mapService.toggleImageLayer(layer.vectorImageLayer, isVisible);
-        if (!isVisible) {
-          const features = layer.vectorImageLayer.getSource().getFeatures();
-          features.forEach(feature => {
-            const featureId = feature.getId();
-            this.mapService.removeFeature(this._singleHighlightLayer?.getSource(), featureId);
-          });
-        }
+      const layer = this.sortedListLayers.find(layer => layer.code === item?.code);
+      if (!layer) return;
+
+      this.mapService.toggleLayer(layer.vectorImageLayer, isVisible);
+
+      const listLayerCodeVisible = this.sortedListLayers.filter(element => element.vectorImageLayer?.getVisible());
+      const listLayerCode = listLayerCodeVisible.map(element => element.codeOnDb);
+
+      this.mapService.toggleListTileLayer(this._dataLayer, true, listLayerCode);
+
+      if (!isVisible) {
+        const features = layer.vectorImageLayer.getSource().getFeatures();
+        features.forEach(feature => {
+          const featureId = feature.getId();
+          this.mapService.removeFeature(this._singleHighlightLayer?.getSource(), featureId);
+        });
       }
     } else if (type === "all") {
+      const listLayerCode = this.sortedListLayers.map(element => element.codeOnDb);
+      this.mapService.toggleListTileLayer(this._dataLayer, isVisible, listLayerCode);
+
       data?.forEach(element => {
-        const layer = this.listLayers.find(layer => layer.code === element.code);
-        if (layer) {
-          this.mapService.toggleImageLayer(layer?.imageLayer, isVisible);
-          this.mapService.toggleImageLayer(layer.vectorImageLayer, isVisible);
-          if (!isVisible) {
-            const features = layer.vectorImageLayer.getSource().getFeatures();
-            features.forEach(feature => {
-              const featureId = feature.getId();
-              this.mapService.removeFeature(this._singleHighlightLayer?.getSource(), featureId);
-            });
-          }
-        }
+        const layer = this.sortedListLayers.find(layer => layer.code === element.code);
+        if (!layer) return;
+
+        this.mapService.toggleLayer(layer.vectorImageLayer, isVisible);
       });
+
+      if (!isVisible) {
+        this.mapService.removeFeature(this._singleHighlightLayer?.getSource());
+      }
     }
   }
 
@@ -829,8 +834,12 @@ export class MainComponent implements AfterViewInit {
   handleDeleteFeature($event) {
     const layerCode = $event.code;
     const layer = this.listLayers.find(element => element.code === layerCode);
-    layer?.imageLayer?.getSource()?.refresh();
     layer?.vectorImageLayer?.getSource()?.refresh();
+
+    const feature = this._singleHighlightLayer.getSource().getFeatures()[0];
+    const geometry = feature.getGeometry();
+    const extent = geometry.getExtent();
+    this.mapService.reloadTileByExtent(this._view, this._dataLayer.getSource(), extent, geometry.getType());
   }
 
   handleClosePopupData() {
@@ -1067,10 +1076,8 @@ export class MainComponent implements AfterViewInit {
       const result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.listLayers = result.data as LayerListModel[];
-        const sortedListLayers = [...this.listLayers].sort((curr, prev) => curr.shapeType < prev.shapeType ? 1 : curr.shapeType > prev.shapeType ? -1 : 0);
-        for (const item of sortedListLayers) {
-          this.registryDataLayer(item);
-        }
+        this.sortedListLayers = [...this.listLayers].sort((curr, prev) => curr.shapeType < prev.shapeType ? 1 : curr.shapeType > prev.shapeType ? -1 : 0);
+        this.registryDataLayer();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -1159,8 +1166,18 @@ export class MainComponent implements AfterViewInit {
         this.exportResultModalComponent.open(excelFileData, result.data);
       }
 
-      selectedLayer?.imageLayer?.getSource().refresh();
-      selectedLayer?.vectorImageLayer?.getSource().refresh();
+      const source = selectedLayer?.vectorImageLayer?.getSource();
+      if (!source) return;
+
+      source.once('featuresloadend', event => {
+        const features = event.features;
+        features.forEach(feature => {
+          const geometry = feature.getGeometry();
+          const extent = geometry.getExtent();
+          this.mapService.reloadTileByExtent(this._view, this._dataLayer.getSource(), extent, geometry.getType());
+        });
+      });
+      source.refresh();
     }, error => {
       if (callback instanceof Function) callback();
       this.toast.error(error.message);
@@ -1175,14 +1192,19 @@ export class MainComponent implements AfterViewInit {
         const layer = this.listLayers.find(element => element.code === this._selectedLayerToEditor.code);
         if (!layer) return;
 
-        layer?.imageLayer?.getSource()?.refresh();
-        layer?.vectorImageLayer?.getSource()?.refresh();
-
         // publish add success to Editor Widget
         this.publishAddingSuccess();
 
         this._map.removeInteraction(this._drawCreate);
         this._drawCreate = undefined;
+
+        layer?.vectorImageLayer?.getSource()?.refresh();
+        const shape = data['shape'];
+        if (!shape) return;
+
+        const type = shape['type'];
+        const coordinates = type === DrawType.Point ? [...shape['coordinates'], ...shape['coordinates']] : new Polygon(shape['coordinates']).getExtent();
+        this.mapService.reloadTileByExtent(this._view, this._dataLayer.getSource(), coordinates, type);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -1201,12 +1223,19 @@ export class MainComponent implements AfterViewInit {
         this._modify = undefined;
 
         const feature = this.mapService.getFirstOrDefaultFeature(this._singleHighlightLayer?.getSource());
-        const featureId = feature.getId();
-        this.mapService.removeFeature(this._singleHighlightLayer?.getSource(), featureId);
-        this.mapService.removeFeature(this._singleHighlightModifyLayer?.getSource(), featureId);
-        this.mapService.removeFeature(this._modifyLayer?.getSource(), featureId);
+        const geometry = feature.getGeometry();
+        const extent = geometry.getExtent();
+        this.mapService.reloadTileByExtent(this._view, this._dataLayer.getSource(), extent, geometry.getType());
 
-        layer?.imageLayer?.getSource().refresh();
+        const featureModify = this.mapService.getFirstOrDefaultFeature(this._modifyLayer?.getSource());
+        const geometryModify = featureModify.getGeometry();
+        const extentModify = geometryModify.getExtent();
+        this.mapService.reloadTileByExtent(this._view, this._dataLayer.getSource(), extentModify, geometryModify.getType());
+
+        this.mapService.removeFeature(this._singleHighlightLayer?.getSource());
+        this.mapService.removeFeature(this._singleHighlightModifyLayer?.getSource());
+        this.mapService.removeFeature(this._modifyLayer?.getSource());
+
         layer.vectorImageLayer.getSource().refresh();
 
         this.popupDataComponent.close();

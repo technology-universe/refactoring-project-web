@@ -1,23 +1,24 @@
 import { ElementRef, Injectable } from "@angular/core";
 import { environment } from "@env/environment";
-import { HttpClient, HttpHeaders } from "@angular/common/http";
+import { HttpClient } from "@angular/common/http";
 import * as StyleConstant from '../constants/style.const';
 
-import { Feature, Map, View, Geolocation, Overlay } from 'ol';
+import { Feature, Map, View, Geolocation, Overlay, ImageTile } from 'ol';
 import GeoJSON from 'ol/format/GeoJSON';
 import { Layer, Image, Tile, Vector, VectorImage } from 'ol/layer';
 import OSM from "ol/source/OSM";
-import ImageWMS from 'ol/source/ImageWMS';
+import TileWMS from 'ol/source/TileWMS';
 import VectorSource from 'ol/source/Vector';
 import ImageSource from 'ol/source/Image';
 import { ScaleLine } from 'ol/control';
-import { Fill, Icon, RegularShape, Stroke, Style } from 'ol/style';
+import { Icon, Style } from 'ol/style';
 import { Draw, Interaction, Modify, Snap } from 'ol/interaction';
 import { Extent } from 'ol/extent';
-import { Geometry, Point, Polygon, Circle, MultiPolygon } from 'ol/geom';
+import { Geometry, Polygon, Circle, MultiPolygon } from 'ol/geom';
 import { register } from 'ol/proj/proj4';
-import { fromLonLat, transform, transformExtent } from 'ol/proj';
-import { bbox as bboxStrategy } from 'ol/loadingstrategy';
+import { fromLonLat, transform } from 'ol/proj';
+import { /* bbox as bboxStrategy, */ all } from 'ol/loadingstrategy';
+import TileState from "ol/TileState";
 
 import proj4 from 'proj4';
 import { DrawType } from '../enums/drawType';
@@ -25,13 +26,14 @@ import { LayerConstant } from '@app/core/constant/api-main/Layer_Constant';
 import { Coordinate } from 'ol/coordinate';
 import { createBox, GeometryFunction } from "ol/interaction/Draw";
 import { LayerEditorModel } from '@app/shared/models/layerlist.model';
-import { FeatureLike } from 'ol/Feature';
 import { SRID } from '../constants/srid.const';
 import { Area } from "@app/shared/models/global.model";
 import * as turf from "@turf/turf";
-import Units from 'ol/proj/Units';
 import { fromCircle } from 'ol/geom/Polygon';
 import { getArea, getLength } from 'ol/sphere';
+import TileImage from 'ol/source/TileImage';
+import ImageWrapper from 'ol/Image';
+import TileSource from 'ol/source/Tile';
 
 @Injectable({
   providedIn: "root",
@@ -55,6 +57,7 @@ export class MapServiceOL {
   private readonly INVALID_RANGE_RADIUS = 5;
   private readonly DISTRICT_CODE = 'PC_Districts';
   private readonly WARD_CODE = 'DOIT_WARD';
+  private readonly BLANK_IMAGE_BASE64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVQYV2NgYAAAAAMAAWgmWQ0AAAAASUVORK5CYII=';
   private readonly WKT: string =
     `PROJCS["${this.PROJCS_NAME}", 
       GEOGCS["${this.PROJCS_NAME}", 
@@ -104,7 +107,9 @@ export class MapServiceOL {
       view: mapView,
       layers: [
         new Tile({
-          source: new OSM(),
+          source: new OSM({
+            cacheSize: 256,
+          }),
         }),
       ],
       target: mapElementRef?.nativeElement
@@ -124,6 +129,7 @@ export class MapServiceOL {
       zoom: this.DEFAULT_ZOOM,
       minZoom: this.MIN_ZOOM,
       maxZoom: this.MAX_ZOOM,
+      constrainResolution: true,
     });
 
     return view;
@@ -189,6 +195,15 @@ export class MapServiceOL {
     return layer;
   }
 
+  public initTileLayer(source: TileImage): Tile<TileSource> {
+    const layer = new Tile({
+      source: source,
+      maxResolution: this.MAX_RESOLUTION,
+    });
+
+    return layer;
+  }
+
   public initVectorLayer(source: VectorSource, style?: Style): Vector<VectorSource> {
     const layer = new Vector({
       source: source,
@@ -205,25 +220,24 @@ export class MapServiceOL {
       imageRatio: 2,
       source: source,
       style: style ?? StyleConstant.DEFAULT_VECTOR_LAYER_STYLE,
-      // maxResolution: this.MAX_RESOLUTION,
       opacity: 0,
     });
 
     return layer;
   }
 
-  public initDistrictImageLayer(): Image<ImageSource> {
-    const source = this.initImageWMSSourceByCode(this.DISTRICT_CODE);
-    const layer = this.initImageLayer(source);
+  public initDistrictTileLayer(): Tile<TileSource> {
+    const source = this.initTileWMSSourceByCode(this.DISTRICT_CODE);
+    const layer = this.initTileLayer(source);
     layer.unset('maxResolution');
     layer.setMinResolution(this.MAX_RESOLUTION);
 
     return layer;
   }
 
-  public initWardImageLayer(): Image<ImageSource> {
-    const source = this.initImageWMSSourceByCode(this.WARD_CODE);
-    const layer = this.initImageLayer(source);
+  public initWardTileLayer(): Tile<TileSource> {
+    const source = this.initTileWMSSourceByCode(this.WARD_CODE);
+    const layer = this.initTileLayer(source);
     layer.setOpacity(0);
 
     return layer;
@@ -245,25 +259,82 @@ export class MapServiceOL {
     return layer;
   }
 
-  public toggleImageLayer(layer: Layer, isVisible: boolean) {
+  public toggleLayer(layer: Layer, isVisible: boolean) {
     layer?.setVisible(isVisible);
+  }
+
+  public toggleTileLayer(layer: Layer, isVisible: boolean, layerCode: string, index: number) {
+    if (!layer) return;
+
+    const source = layer.getSource();
+    const tileSource = source as TileWMS;
+    if (!tileSource) return;
+
+    const params = tileSource.getParams();
+    const paramLayers = params['LAYERS'];
+    if (!(paramLayers?.length >= 0)) return;
+
+    const paramLayersArray = paramLayers.split(',').filter(element => element) as string[];
+    let paramLayersArrayToggle = [];
+    if (isVisible) {
+      paramLayersArray.splice(index, 0, layerCode);
+      paramLayersArrayToggle = paramLayersArray;
+    } else {
+      paramLayersArrayToggle = paramLayersArray.filter(element => element !== layerCode);
+    };
+
+    tileSource.updateParams({
+      LAYERS: paramLayersArrayToggle.join(','),
+    });
+  }
+
+  public toggleListTileLayer(layer: Layer, isVisible: boolean, listLayerCode: string[]) {
+    if (!layer) return;
+
+    const source = layer.getSource();
+    const tileSource = source as TileWMS;
+    if (!tileSource) return;
+
+    tileSource.updateParams({
+      LAYERS: isVisible ? listLayerCode.join(',') : '',
+    });
   }
 
   //#endregion
 
   //#region Source
 
-  public initImageWMSSourceByCode(code: string): ImageWMS {
+  public initTileWMSSourceByCode(code: string): TileWMS {
     const layerName = this.WORK_SPACE_NAME + ':' + code;
-    const source = new ImageWMS({
+    const source = new TileWMS({
       url: this.GEOSERVER_WMS_API_URL,
       params: {
         'LAYERS': layerName,
+        'TILED': true,
       },
-      ratio: 1,
+      transition: 0,
       serverType: 'geoserver',
       projection: this.PROJCS_NAME,
-      imageLoadFunction: this.getLayerByAuth,
+      cacheSize: 256,
+      tileLoadFunction: this.tileLoadFunction.bind(this),
+    });
+
+    return source;
+  }
+
+  public initMultipleLayerTileWMSSourceByCode(listCode: string[]): TileWMS {
+    const listLayerName = listCode.map(code => code);
+    const source = new TileWMS({
+      url: this.GEOSERVER_WMS_API_URL,
+      params: {
+        'LAYERS': listLayerName.join(','),
+        'TILED': true,
+      },
+      transition: 0,
+      serverType: 'geoserver',
+      projection: this.PROJCS_NAME,
+      cacheSize: 256,
+      tileLoadFunction: this.tileLoadFunction.bind(this),
     });
 
     return source;
@@ -274,36 +345,44 @@ export class MapServiceOL {
 
     const source = new VectorSource({
       format: new GeoJSON(),
-      // url: extent => (
-      //   url.replace('{{bbox}}', extent.join(','))
-      // ),
-      loader: (extent, resolution, projection, success, failure) => {
-        // const proj = projection.getCode();        
-        // const _url = url.replace('{{bbox}}', extent.join(','));
-
-        const onError = () => {
-          source.removeLoadedExtent(extent);
-          failure();
-        }
-
-        const xhr = new XMLHttpRequest();
-        xhr.open('GET', url);
-        xhr.onerror = onError;
-        xhr.onload = () => {
-          if (xhr.status == 200) {
-            const features = source.getFormat().readFeatures(xhr.responseText);
-            source.addFeatures(features as Feature[]);
-            success(features as Feature[]);
-          } else {
-            onError();
-          }
-        }
-        xhr.send();
-      },
-      strategy: bboxStrategy,
+      url: url,
+      strategy: all,
     });
 
     return source;
+  }
+
+  public reloadTileByExtent(view: View, source: TileSource, extent: number[], type: DrawType) {
+    if (!view || !source || !extent || !type) return;
+
+    const tileCache = source['tileCache'];
+    if (!tileCache) return;
+
+    const projection = view.getProjection();
+    const tileGrid = source.getTileGridForProjection(projection);
+    const resolutions = tileGrid.getResolutions();
+    const cellSide = 20 * view.getResolution();
+
+    let bbox = extent as any;
+    if (type === DrawType.Point) {
+      const circle = new Circle(extent, cellSide);
+      bbox = circle.getExtent();
+    }
+
+    const grid = turf.pointGrid(bbox, cellSide);
+    grid.features.forEach(feature => {
+      const coordinates = feature.geometry.coordinates;
+      resolutions.forEach((resolution) => {
+        const tileKeys = tileGrid.getTileCoordForCoordAndResolution(coordinates, resolution);
+        const key = tileKeys[0] + "/" + tileKeys[1] + "/" + tileKeys[2];
+        if (tileCache?.containsKey(key)) {
+          const imageTile = tileCache.get(key) as ImageTile;
+          tileCache.remove(key);
+          imageTile.setState(TileState.ERROR);
+          imageTile.load();
+        }
+      });
+    })
   }
 
   //#endregion
@@ -624,12 +703,12 @@ export class MapServiceOL {
 
   setStyleScaleLine(element: HTMLElement) {
     element.style.border = '1px solid #eee';
-    element.style.borderTop=  'none';
+    element.style.borderTop = 'none';
     element.style.color = '#eee';
-    element.style.fontSize=  '10px';
-    element.style.textAlign=  'center';
+    element.style.fontSize = '10px';
+    element.style.textAlign = 'center';
     element.style.margin = '1px';
-    element.style.willChange=  'contents, width';
+    element.style.willChange = 'contents, width';
     element.style.transition = 'all 0.25s';
   }
 
@@ -637,18 +716,26 @@ export class MapServiceOL {
 
   //#region Data
 
-  getLayerByAuth(wrapper, src) {
-    const xhr = new XMLHttpRequest();
-    xhr.responseType = 'blob';
-    xhr.open('GET', src);
-    // client.setRequestHeader("Authorization", "admin");
-    xhr.onload = function () {
-      const urlData = URL.createObjectURL(xhr.response);
-      if (wrapper.getImage()) {
-        wrapper.getImage()['src'] = urlData;
-      }
-    };
-    xhr.send();
+  getLayerByAuth(wrapper: ImageWrapper, src: string) {
+    const url = new URL(src);
+    const layers = url.searchParams.get("LAYERS");
+    if (layers === '') {
+      wrapper.getImage()['src'] = this.BLANK_IMAGE_BASE64;
+      return;
+    } else {
+      wrapper.getImage()['src'] = src;
+    }
+  }
+
+  tileLoadFunction(imageTile: ImageTile, src: string) {
+    const url = new URL(src);
+    const layers = url.searchParams.get("LAYERS");
+    if (layers === '') {
+      imageTile.getImage()['src'] = this.BLANK_IMAGE_BASE64;
+      return;
+    } else {
+      imageTile.getImage()['src'] = src;
+    }
   }
 
   public getFeatureOfLayerById(
@@ -761,7 +848,6 @@ export class MapServiceOL {
 
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
-    console.log("url", url);
     return this.http.post(url, data);
   }
 

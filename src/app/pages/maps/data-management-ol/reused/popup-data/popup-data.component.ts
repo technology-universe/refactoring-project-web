@@ -384,14 +384,14 @@ export class PopupDataComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("popup-info-modal-delete_success"));
-        // remove modal and popup
-        this.deleteModal.close();
-        this.close();
         // publish add success to Main Component
         this.onDeleteFeature.emit({
           code: this._layerCode,
           subCode: this._layerSubCode
         })
+        // remove modal and popup
+        this.deleteModal.close();
+        this.close();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
