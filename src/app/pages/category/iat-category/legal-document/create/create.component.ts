@@ -221,7 +221,7 @@ export class CreateComponent implements OnInit {
                     data: this._detail.scope
                 }
                 this.titleDocumentScope = this._detail.scope.name
-                
+
                 let replacedDocsDetail = this._detail.replacedDocs
                 this._selectboxReplacedDoc.currentValue = replacedDocsDetail.length > 0 ? replacedDocsDetail : null
             } else {
@@ -492,7 +492,7 @@ export class CreateComponent implements OnInit {
         }
     }
 
-    viewFile() {
+    async viewFile() {
         let value = this.actionFormGroupControl.attachedFile.value
         let extension = value.substr(value.lastIndexOf('.') + 1).toLowerCase()
         if (value == '' || value == null) {
@@ -503,7 +503,24 @@ export class CreateComponent implements OnInit {
         }
         else {
             this.downloadFileURI = value
-            this.viewFileModal.open(this._detail.code)
+            // this.viewFileModal.open(this._detail.code)
+            let extensionArr = this.downloadFileURI.split(".");
+            let extension = extensionArr[extensionArr.length - 1];
+            let fileType = 'application/pdf';
+            let blob = await fetch(this.downloadFileURI).then(r => r.blob());
+            let url = '';
+            if (extension.toLowerCase() === 'doc' || extension.toLocaleLowerCase() === 'docx') {
+                fileType = 'application/octet-stream';
+                url = 'https://docs.google.com/viewerng/viewer?url=' + this.downloadFileURI;
+            } else {
+                fileType = 'application/pdf';
+                const file = new Blob([blob], { type: fileType });
+                url = URL.createObjectURL(file);
+            }
+            // this.viewFileModal.open(this.legalDocDetail.code);
+            //this._viewAttachFileModal.open(this.downloadFileURI);
+
+            window.open(url, '_blank');
         }
     }
 

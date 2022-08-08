@@ -47,6 +47,16 @@ export class ServiceDigitizedRecordsService {
     return this.http.get(url);
   }
 
+  getAdmstrProcedSectorByDeparmentCode(
+    departmentCode: string
+  ) {
+    let queryParams = "";
+    if (departmentCode !== "") queryParams = `?departmentCode=${departmentCode}`;
+    
+    const url = this.mainApiUrl.concat(BusiProcConstant.GET_LIST_ADMPROCEDSECTOR_BY_DEPARMENT) + queryParams;
+    return this.http.get(url);
+  }
+
   getData(
     page,
     sortBy: string = "id",
@@ -81,7 +91,8 @@ export class ServiceDigitizedRecordsService {
     typeCode: string,
     businessCode: string,
     objClassCode: string,
-    objClassSubCode: string
+    objClassSubCode: string,
+    paramExtends: any = null
   ) {
     let url = this.mainApiUrl.concat(ContantDepartment.GET_LIST_DOC_FILE_OLD)
     let params = new HttpParams()
@@ -93,6 +104,10 @@ export class ServiceDigitizedRecordsService {
       .set('businessCode', businessCode)
     if (objClassCode) params = params.set('objClassCode', objClassCode);
     if (objClassSubCode) params = params.set('objClassSubCode', objClassSubCode);
+    if (paramExtends) {
+      params = params.set('departmentCode', paramExtends.departmentCode);
+      params = params.set('admstrProcedSectorCode', paramExtends.admstrProcedSectorCode);
+    }
     return this.http.get(url, { params });
   }
 

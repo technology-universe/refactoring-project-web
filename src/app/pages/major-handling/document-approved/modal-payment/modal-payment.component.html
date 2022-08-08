@@ -1,0 +1,54 @@
+<ng-template #ModalAssign let-modal>
+    <div class="modal-header bg-white">
+        <h5 class="modal-title">{{title | translate}}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body bg-white">
+        <div class="row mb-1 pt-0 pb-0">
+            <label *ngIf="isPaid" for="name"
+                class="col-form-p col-lg-12 col-md-12 mt-2 pt-2 text-center text-success">{{'doc-management-paid' |
+                translate}}</label>
+            <label *ngIf="!isPaid" for="name"
+                class="col-form-p col-lg-12 col-md-12 mt-2 pt-2 text-center text-danger">{{'doc-management-no-payment'
+                |
+                translate}}</label>
+            <label *ngIf="isSync == 1" for="name"
+                class="col-form-p col-lg-12 col-md-12 mt-2 pt-2 text-center text-danger">{{'doc-management-no-sync' |
+                translate}}</label>
+            <label *ngIf="isSync == 2" for="name"
+                class="col-form-p col-lg-12 col-md-12 mt-2 pt-2 text-center text-success">{{'doc-management-sync-success' | translate}}</label>
+                <label *ngIf="isSync == 3" for="name"
+                class="col-form-p col-lg-12 col-md-12 mt-2 pt-2 text-center text-danger">{{'doc-management-sync-fail' | translate}}</label>
+        </div>
+        <div class="row mb-1 pt-0 pb-0">
+            <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2 text-center">{{'doc-management-money' |
+                translate}}: <span class="red">*</span></label>
+            <div class="col-lg-8 col-md-7 boxInput">
+                <input type="number" class="form-control form-control-lg" name="money"
+                    placeholder="{{'doc-management-money' | translate}}" [(ngModel)]="money">
+            </div>
+        </div>
+        <div class="row mb-1 pt-0 pb-0">
+            <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2 text-center">{{'doc-management-content' |
+                translate}}: <span class="red">*</span></label>
+            <div class="col-lg-8 col-md-7 boxInput">
+                <!-- <input type="text" class="form-control form-control-lg" name="content"
+                    placeholder="{{'doc-management-content' | translate}}" [(ngModel)]="content"> -->
+                <textarea [(ngModel)]="content" class="form-control " name="content" placeholder="{{'doc-management-content'
+                | translate}}" maxlength="500"></textarea>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer bg-white">
+        <button *ngIf="showBtnSync" type="button" class="btn btn-info mr-2 p-2" (click)="clickSync()"
+            [disabled]="isDisabled()">{{'log_system-sync' |
+            translate}}</button>
+        <button type="button" class="btn btn-success mr-2 p-2" (click)="clickPay()"
+            [disabled]="isDisabled()">{{'global_submit' |
+            translate}}</button>
+        <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_cancel' |
+            translate}}</button>
+    </div>
+</ng-template>

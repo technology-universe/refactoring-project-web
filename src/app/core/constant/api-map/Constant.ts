@@ -8,7 +8,7 @@ export const Constant = {
     GET_RECORD_BY_LAYER_LIST_PAGING: '{layer}{subCode}/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&',
     GET_RECORD_INSPECTION_BY_LAYER_LIST_PAGING: "InspectionPlanTarget/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&inspectionType={inspectionType}",
     GET_RECORD_INSPECTION_EXCEL: "InspectionPlanTarget/exportExcel?inspectionType={inspectionType}&year={year}&statisticType={statisticType}",
-    
+
     GET_EXCELL_BY_LAYER: '{layer}{subCode}/exportExcel?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&',
     GET_RECORD_BY_PBCERT:'PBCertificate?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&',
     GET_RECORD_BY_PBCERT_LIST_PAGING:'PBCertificate/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&',
@@ -25,10 +25,11 @@ export const Constant = {
     GET_ALL_INDUSTRIAL_CLUSTER: 'IndustrialCluster?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     GET_ALL_MALL: 'Mall?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     GET_ALL_MARKET: 'Market?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
-    
+
     GET_LIST_DISTRICT: 'district/of/74?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     GET_LIST_WARD: 'ward/of/722?sortBy={sortBy}&sortOrder={sortOrder}&&searchKey={searchKey}',
-    
+
+
     GET_PAGE_INDUSTRIAL_CLUSTER: 'IndustrialCluster/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     GET_PAGE_MALL: 'Mall/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     GET_PAGE_MARKET: 'Market/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',

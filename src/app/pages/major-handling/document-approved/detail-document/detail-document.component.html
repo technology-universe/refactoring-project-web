@@ -1,0 +1,266 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                    class="mdi mdi-keyboard-backspace"></i> </button> {{'document_detail_information' |
+            translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-p="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;"
+                        class="cursor-disabled">{{'sidebar-menu-major_handling' | translate}}</a></li>
+                <li class="breadcrumb-item">
+                    <a href="javascript:;" class="cursor-disabled">
+                        {{'sidebar-menu-major_handling_document_management' | translate}}
+                    </a>
+                </li>
+                <li class="breadcrumb-item active">{{'sidebar-menu-major_handling_document_information' |
+                    translate}}
+                </li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card full-height">
+        <div class="card-body">
+            <h4 placement="bottom" ngbTooltip="{{admstrProced?.name}}"> {{admstrProced?.name}}
+
+                <!-- <h4 placement="bottom" ngbTooltip="{{documentDetail?.code}} - {{documentDetail?.name}}"> {{title | limit35}} -->
+            </h4>
+            <div class="row">
+                <div class="col-lg-6 col-md-6">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6">
+                            <div class="row">
+                                <p class="col-form-p col-lg-4 col-md-4  ">{{'economic-sectors' |
+                                    translate}} :</p>
+                                <div class="col-lg-7 col-md-7 boxInput">
+                                    <p *ngIf="!admstrProcedSector?.name" class="not-found-content mb-1">
+                                        <i>{{'global_no-infor' |
+                                            translate}}</i>
+                                    </p>
+                                    <p>{{admstrProcedSector?.name}}</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <p class="col-form-p col-lg-4 col-md-4  ">{{'document_assign_1' |
+                                    translate}} :</p>
+                                <div class="col-lg-7 col-md-7 boxInput">
+                                    <p *ngIf="assignee">{{assignee}}</p>
+                                    <p *ngIf="!assignee" class="not-found-content mb-1"><i>{{'global_no-infor' |
+                                            translate}}</i></p>
+
+                                </div>
+                            </div>
+                            <div class="row">
+                                <p class="col-form-p col-lg-4 col-md-4  ">{{'document-processing-process_id'
+                                    |
+                                    translate}} :</p>
+                                <div class="col-lg-7 col-md-7 boxInput">
+                                    <p>{{documentDetail?.currProcStep?.name}}</p>
+                                    <p *ngIf="!documentDetail?.currProcStep?.name" class="not-found-content mb-1">
+                                        <i>{{'global_no-infor' |
+                                            translate}}</i>
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="col-lg-6 col-md-6">
+                            <div class="row">
+                                <p class="col-form-p col-lg-4 col-md-4  ">{{'date-receipt-document'
+                                    |
+                                    translate}} :</p>
+                                <div class="col-lg-7 col-md-7 boxInput">
+                                    <p>{{documentDetail?.receivedDate | formatDate}}</p>
+                                    <p *ngIf="!documentDetail?.receivedDate" class="not-found-content mb-1">
+                                        <i>{{'global_no-infor' |
+                                            translate}}</i>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <p class="col-form-p col-lg-4 col-md-4  ">{{'date-finish-document' |
+                                    translate}} :</p>
+                                <div class="col-lg-7 col-md-7 boxInput">
+                                    <p *ngIf="!documentDetail?.completedDate" class="not-found-content mb-1">
+                                        <i>{{'global_no-infor' |
+                                            translate}}</i>
+                                    </p>
+                                    <p>{{documentDetail?.completedDate | formatDate}}</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <p class="col-form-p col-lg-4 col-md-4  ">{{'status' |
+                                    translate}} :</p>
+                                <div class="col-lg-7 col-md-7 boxInput">
+                                    <p *ngIf="!documentDetail?.status.name" class="not-found-content mb-1">
+                                        <i>{{'global_no-infor' |
+                                            translate}}</i>
+                                    </p>
+                                    <p
+                                        [ngClass]="{'backColor0': documentDetail?.status.name=='Đang xử lý' || documentDetail?.status.name=='Đã thanh toán','backColor1':documentDetail?.status.name=='Đang chờ bổ sung','backColor2':documentDetail?.status.name=='Chưa xử lý quá hạn','backColor3':documentDetail?.status.name=='Đã xử lý trước hạn','backColor4':documentDetail?.status.name=='Đã xử lý đúng hạn','backColor5':documentDetail?.status.name=='Đã xử lý trễ hạn' || documentDetail?.status.name=='Chưa thanh toán','backColor6':documentDetail?.status.name=='Hủy','backColor7':documentDetail?.status.name=='Tồn'}">
+                                        {{documentDetail?.status.name}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-lg-6 col-md-6">
+                    <div class="boxButton">
+                        <button class="btn btn-primary mb-2" (click)="openGraph()"><i class="mdi mdi-brightness-7"></i>
+                            {{"document-processing-process_id" | translate}}</button>
+                        <button class="btn btn-primary mb-2"><i class="mdi mdi-file-export"></i>
+                            {{"document-export-report" | translate}}</button>
+                        <button class="btn btn-primary mb-2" (click)="downloadCriterial()"><i class="mdi mdi-file-export"></i>
+                            {{"document-export-appraisal-minutes" | translate}}</button>
+                        <div *ngFor="let item of buttonRender">
+                            <button *ngIf="showTab && moverName == assignee" class="btn btn-primary mb-2 butRender"
+                                (click)="actionDoc(item?.id,item)"
+                                [style.background-color]="item?.styleUI?.backgroundColor">
+                                <i class="{{item?.styleUI?.icon}}"> </i> {{item?.name}}</button>
+                        </div>
+
+
+                    </div>
+                    <div class="row">
+                        <p class="col-form-p  mt-3 ">{{'document-result' |
+                            translate}} :
+                        </p>
+                        <p class="col-form-p mt-3 ml-2 backColor9" *ngIf="!resultDoc"> {{"document-no-result" |
+                            translate}}</p>
+                        <p class="col-form-p mt-3 ml-2 backColor0" *ngIf="resultDoc?.code == 'PASS'">
+                            {{resultDoc?.name}}
+                        </p>
+                        <p class="col-form-p mt-3 ml-2 backColor6" *ngIf="resultDoc?.code == 'FAIL'">
+                            {{resultDoc?.name}} </p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4">
+                <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
+                    <ngb-tab id="general-information">
+                        <ng-template ngbTabTitle>
+                            {{"general-information" | translate}}
+                            <i class="mdi mdi-information-outline
+                            text-info ml-2 colorinformation"></i>
+                        </ng-template>
+                        <ng-template ngbTabContent>
+                            <info-general></info-general>
+                        </ng-template>
+                    </ngb-tab>
+                    <ngb-tab id="information-attach">
+                        <ng-template ngbTabTitle>
+                            {{"information-attach" | translate}}
+                            <i class="mdi mdi-file-multiple text-success ml-2"></i>
+                        </ng-template>
+                        <ng-template ngbTabContent>
+                            <info-submitted></info-submitted>
+                        </ng-template>
+                    </ngb-tab>
+                    <!-- <ngb-tab id="document-handle" *ngIf="showTab">
+                        <ng-template ngbTabTitle>
+                            {{"document-handle" | translate}}
+                            <i class="mdi mdi-file-check text-danger ml-2"></i>
+                        </ng-template>
+                        <ng-template ngbTabContent>
+                            <tab-handle></tab-handle>
+                        </ng-template>
+                    </ngb-tab> -->
+
+                    <ngb-tab id="payment-info">
+                        <ng-template ngbTabTitle>
+                            {{"doc-management-payment-info" | translate}}
+                            <i class="mdi mdi-cash-usd text-primary ml-2"></i>
+                        </ng-template>
+                        <ng-template ngbTabContent>
+                            <div class="row">
+                                <div class="col-3">
+                                    <p> Tình trạng thanh toán: </p>
+                                </div>
+                                <div class="col-3">
+                                    <p *ngIf="isPaid" class="text-success font-weight-bold"> Đã thanh toán </p>
+                                    <p *ngIf="!isPaid" class="text-danger font-weight-bold"> Chưa thanh toán </p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <p> Số tiền (VND): </p>
+                                </div>
+                                <div class="col-3">
+                                    <p *ngIf="amountString !== ''" class="text-body font-weight-bold"> {{amountString}} VND </p>
+                                    <p *ngIf="amountString === ''" class="text-body"> {{"global_no-infor" | translate}}</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <p> Nội dung: </p>
+                                </div>
+                                <div class="col-3">
+                                    <p *ngIf="content !== ''" class="text-body font-weight-bold"> {{content}}</p>
+                                    <p *ngIf="content === ''" class="text-body"> {{"global_no-infor" | translate}}</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <p> Mã thanh toán DVC: </p>
+                                </div>
+                                <div class="col-3">
+                                    <p *ngIf="dvcCode !== ''" class="text-body font-weight-bold"> {{dvcCode}}</p>
+                                    <p *ngIf="dvcCode === ''" class="text-body"> {{"global_no-infor" | translate}}</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <p> Trạng thái thanh toán DVC: </p>
+                                </div>
+                                <div class="col-3">
+                                    <p *ngIf="dvcStatus !== ''" class="font-weight-bold" [ngClass]="{'text-success': dvcStatus =='THÀNH CÔNG','text-danger':dvcStatus=='THẤT BẠI'}"> {{dvcStatus}}</p>
+                                    <p *ngIf="dvcStatus === ''" class="text-body"> {{"global_no-infor" | translate}}</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <p> Mã thanh toán MCDT: </p>
+                                </div>
+                                <div class="col-3">
+                                    <p *ngIf="mcdtCode !== ''" class="text-body font-weight-bold"> {{mcdtCode}}</p>
+                                    <p *ngIf="mcdtCode === ''" class="text-body"> {{"global_no-infor" | translate}}</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <p> Trạng thái thanh toán MCDT: </p>
+                                </div>
+                                <div class="col-3">
+                                    <p *ngIf="mcdtStatus !== ''" class="font-weight-bold" [ngClass]="{'text-success': mcdtStatus =='THÀNH CÔNG','text-danger':mcdtStatus=='THẤT BẠI'}"> {{mcdtStatus}}</p>
+                                    <p *ngIf="mcdtStatus === ''" class="text-body"> {{"global_no-infor" | translate}}</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <p> Trạng thái đồng bộ MCDT: </p>
+                                </div>
+                                <div class="col-3">
+                                    <p *ngIf="syncMCDTPBDocStatus !== ''" class="font-weight-bold" [ngClass]="{'text-success': syncMCDTPBDocStatus =='THÀNH CÔNG','text-danger':syncMCDTPBDocStatus=='THẤT BẠI' || syncMCDTPBDocStatus=='CHƯA THỰC HIỆN ĐỒNG BỘ'}"> {{syncMCDTPBDocStatus}}</p>
+                                    <p *ngIf="syncMCDTPBDocStatus === ''" class="text-body"> {{"global_no-infor" | translate}}</p>
+                                </div>
+                                <div class="col-3">
+                                    <button *ngIf="syncMCDTPBDocStatus=='THẤT BẠI' || syncMCDTPBDocStatus=='CHƯA THỰC HIỆN ĐỒNG BỘ'" class="btn btn-primary mb-2" (click)="clickSync()"><i class="mdi mdi-sync"></i>
+                                        {{"log_system-sync" | translate}}</button>
+                                </div>
+                            </div>
+                        </ng-template>
+                    </ngb-tab>
+
+                </ngb-tabset>
+            </div>
+
+        </div>
+        <div class="card-footer">
+        </div>
+    </div>
+</div>
+
+<modal-graph></modal-graph>
+<modal-assign (onClick)="saveAssign($event)"></modal-assign>

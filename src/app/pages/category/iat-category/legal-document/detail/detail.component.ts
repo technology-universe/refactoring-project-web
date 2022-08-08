@@ -11,6 +11,7 @@ import { ObjClassModel } from '@app/shared/models/user-permission.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { ViewFileComponent } from '../view-file/view-file.component';
+import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
 
 @Component({
     selector: 'app-detail',
@@ -19,6 +20,7 @@ import { ViewFileComponent } from '../view-file/view-file.component';
 })
 export class DetailComponent implements OnInit {
     @ViewChild(ViewFileComponent) viewFileModal;
+    @ViewChild('modal') _viewAttachFileModal: ViewAttachFileModalComponent;
     //delete modal
     @ViewChild(ConfirmModalComponent) deleteModal;
     title: string;
@@ -90,7 +92,7 @@ export class DetailComponent implements OnInit {
                 this.listJoin = this.listAdmstrProcedSector + this.listKindMissions
 
                 this.listReplacedDocs = this.flattenList(this.legalDocDetail.replacedDocs, 'code')
-                
+
             } else {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
@@ -129,7 +131,7 @@ export class DetailComponent implements OnInit {
         this.deleteModal.close();
     }
 
-    viewFile() {
+    async viewFile() {
         if (this.legalDocDetail.attachedFile) {
             let value = this.legalDocDetail.attachedFile
             let extension = value.substr(value.lastIndexOf('.') + 1).toLowerCase()
@@ -137,8 +139,24 @@ export class DetailComponent implements OnInit {
                 return this.toast.error(this.translate.instant('file-view-invalid'));
             }
             else {
-                this.downloadFileURI = this.legalDocDetail.attachedFile
-                this.viewFileModal.open(this.legalDocDetail.code)    
+                this.downloadFileURI = this.legalDocDetail.attachedFile;
+                let extensionArr =  this.downloadFileURI.split(".");
+                let extension = extensionArr[extensionArr.length - 1];
+                let fileType = 'application/pdf';
+                let blob = await fetch(this.downloadFileURI).then(r => r.blob());
+                let url = '';
+                if (extension.toLowerCase() === 'doc' || extension.toLocaleLowerCase() === 'docx') {
+                    fileType = 'application/octet-stream';
+                    url = 'https://docs.google.com/viewerng/viewer?url=' + this.downloadFileURI;
+                } else {
+                    fileType = 'application/pdf';
+                    const file = new Blob([blob], { type: fileType });
+                    url = URL.createObjectURL(file);
+                }
+                // this.viewFileModal.open(this.legalDocDetail.code);
+                //this._viewAttachFileModal.open(this.downloadFileURI);
+                
+                window.open(url, '_blank');
             }
         }
     }

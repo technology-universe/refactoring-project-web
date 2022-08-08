@@ -51,6 +51,7 @@ export class InfoGeneralComponent implements OnInit {
       dateReceipt: new FormControl({ value: '', disabled: true }),
       dateReturn: new FormControl({ value: '', disabled: true }),
       dateFinish: new FormControl({ value: '', disabled: true }),
+      formSubmit: new FormControl({ value: '', disabled: true})
     });
     this.activatedRoute.params.subscribe(params => {
       this.selectedDocumentId = params.id;
@@ -95,14 +96,13 @@ export class InfoGeneralComponent implements OnInit {
           "dateReceipt": this.documentDetail.receivedDate ? this.pipeDate.transform(this.documentDetail.receivedDate) : "",
           "dateReturn": this.documentDetail.returnedDate ? this.pipeDate.transform(this.documentDetail.returnedDate) : "",
           "dateFinish": this.documentDetail.completedDate ? this.pipeDate.transform(this.documentDetail.completedDate) : "",
+          "formSubmit": this.documentDetail.formOfSubm ? this.documentDetail.formOfSubm.name : ""
         });
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
     }, error => {
       this.toast.error(error.message);
-
     })
   }
-
 }

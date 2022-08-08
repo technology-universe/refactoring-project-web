@@ -45,6 +45,7 @@ export const BusiProcConstant = {
     LIST_PAGING_DOC_CRITERIA: 'PBDocCriteria/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_DOC_CRITERIA: 'PBDocCriteria/{id}',
     // Hồ sơ
+    UPDATE_PROC_STEP_PROCESS_STATUS_DOCID: 'PBDocProcStep/{id}',
     LIST_PROC_STEP_DOCID: 'PBDocProcStep?documentId={documentId}&sortBy=assignedAt&sortOrder=desc',
     LIST_BUTTON_DOC: 'PBDocProcStep?documentId={documentId}&sortBy=assignedAt&sortOrder=desc&isLatest=true',
     LIST_DOCUMENT: 'PBDocument?searchKey={searchKey}',
@@ -83,6 +84,7 @@ export const BusiProcConstant = {
     CRUD_ADMSTR_PROCED_CRITERIA: 'PBAdmstrProcedCriteria/{id}',
     GET_LIST_ADMPROCEDSECTOR: 'AdmstrProcedSector',
     GET_LIST_ADMPROCEDSECTOR_OLD: 'ObjType/byObjClass/PBOldDocFileSector',
+    GET_LIST_ADMPROCEDSECTOR_BY_DEPARMENT: 'PBDigitDocField',
     // Proc Step E-Form | EForm List manage
     LIST_PROC_STEP_EFORM: 'PBProcStepEForm',
     LIST_PAGING_PROC_STEP_EFORM: 'PBProcStepEForm/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
@@ -113,4 +115,23 @@ export const BusiProcConstant = {
     ESR_UPLOAD_REPORT_ATTACH_FILE: 'ESRReportAttachFile',
     ESR_CRUD_REPORT_ATTACH_FILE: 'ESRReportAttachFile/{id}',
     ESR_CRUD_REPORT_ASSIGNMENT:'ESRReportAssignment/{id}',
+
+    // Payment
+    POST_PAYMENT: 'PBDocPayment',
+    PUT_PAYMENT: 'PBDocPayment/{id}',
+    POST_PAYMENT_SUBMIT: 'PBDocPayment/submit',
+    POST_PAYMENT_SYNC: 'PBDocPayment/getResult',
+    GET_PAYMENT_RESULT: 'PBDocPayment/{id}',
+    GET_ALL_PAYMENT: 'PBDocPayment',
+    UPDATE_SCAN_DOCUMENT_SCAN: 'PBDocFileMapping/list',
+    LIST_UPDATE_SCAN_DOCUMENT_SCAN: 'PBDocFileMapping?documentCode={documentCode}',
+
+    // PBDocNumber
+    PB_DOC_NUMBER: 'PBDocNumber',
+    PB_DOC_NUMBER_BY_DOC_CODE: 'PBDocNumber?documentCode={documentCode}',
+    PB_CRUD_DOC_NUMBER: 'PBDocNumber/{id}',
+
+    // PBOfficeResult
+    PB_DOCUMENT_RESULT: '/PBOfficeResult/{code}',
+    PB_DOCUMENT_EGOV_RESULT: 'PBOfficeResult/egov/{code}'
 }

@@ -62,6 +62,11 @@ export class DocumentService {
     return this.http.get(url);
   }
 
+  setProcessStatusDocsStepById(id: string) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.UPDATE_PROC_STEP_PROCESS_STATUS_DOCID}`.replace('{id}', id);
+    return this.http.put(url, null);
+  }
+
   getButtonDocs(id: string) {
     const url = `${this.mainApiUrl}${BusiProcConstant.LIST_BUTTON_DOC}`
       .replace("{documentId}", id);
@@ -325,4 +330,45 @@ export class DocumentService {
     return this.http.get(url, { responseType: 'blob'});
   }
 
+  uploadScanDocumentFile(data, endpoint, urlExtend) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.UPDATE_SCAN_DOCUMENT_SCAN}/${endpoint}${urlExtend}`;
+    return this.http.post(url, data);
+  }
+
+  getListScanDocumentFile(documentCode) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.LIST_UPDATE_SCAN_DOCUMENT_SCAN}`
+      .replace('{documentCode}', documentCode);
+
+    return this.http.get(url);
+  }
+
+  createDocNumber(data) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.PB_DOC_NUMBER}`;
+    return this.http.post(url, data);
+  }
+
+  updateDocNumber(id: string, data) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.PB_CRUD_DOC_NUMBER}`.replace('{id}', id);
+    return this.http.put(url, data);
+  }
+
+  readDocNumberById(id: string) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.PB_CRUD_DOC_NUMBER}`.replace('{id}', id);
+    return this.http.get(url);
+  }
+
+  getDocNumberByDocCode(documentCode: string) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.PB_DOC_NUMBER_BY_DOC_CODE}`.replace('{documentCode}', documentCode);
+    return this.http.get(url);
+  }
+
+  getDocumentOfficeResult(documentCode: string) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.PB_DOCUMENT_RESULT}`.replace('{code}', documentCode);
+    return this.http.get(url);
+  }
+
+  getDocumentEgovResult(documentCode: string) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.PB_DOCUMENT_EGOV_RESULT}`.replace('{code}', documentCode);
+    return this.http.get(url);
+  }
 }

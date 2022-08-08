@@ -14,6 +14,7 @@ export class SelectboxSingleChoiceComponent implements OnInit {
 
   @Input() title: string;
   @Input() apiUrl: string;
+  @Input() disabled: boolean = false;
   @Input() currentValue: string;
   @Input() formData: any;
   @Input() parentCmbUI: ParentCmbUIModel;

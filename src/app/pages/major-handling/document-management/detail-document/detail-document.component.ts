@@ -5,7 +5,7 @@ import { ApiReturnModel, ChangeURLModel } from '@app/shared/models/global.model'
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { ModalAssignComponent } from '../../reused/modal-assign/modal-assign.component';
-import { admstrProced, admstrProcedCriteria, admstrProcedSector, docDetail, listStepDoc } from '../../shared/models/document.model';
+import { admstrProced, admstrProcedCriteria, admstrProcedSector, Assign, assignDocs, docDetail, listStepDoc } from '../../shared/models/document.model';
 import { DocumentService } from '../../shared/services/document.service';
 import { ModalGraphComponent } from './modal/modal-graph/modal-graph.component';
 import { InfoGeneralComponent } from './tabs/info-general/info-general.component';
@@ -13,6 +13,9 @@ import { BasicService } from '@app/core/services/basic/basic.service';
 import { CacheAll } from '@app/core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { Base64 } from '@app/core/lib/encode';
+import { formatDate } from '@angular/common';
+import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
+import { DocAssignService } from '../../business-process/doc-assign/reused/service/service-doc-assign.service';
 
 @Component({
   selector: 'app-detail-document',
@@ -40,11 +43,26 @@ export class DetailDocumentComponent implements OnInit {
   listStepDoc: listStepDoc[] = [];
   resultDoc: any = null;
   listCriteria: admstrProcedCriteria[] = [];
+  guidEmpty: string = '00000000-0000-0000-0000-000000000000';
+
+  isShowStepHandling: boolean = false;
+
+  // Delete Modal
+  public titleConfirm: string;
+  public subTitle: string;
+  public modalType: string;
+
+  processingStepStatus: any;
+  stepStatusId: string;
+  stepStatusName: string;
+  isDisabledStepStatusButton: boolean;
+  classStepStatusButton: string = "btn btn-success mb-2 btn-status";
 
   @ViewChild('tabset') tabset;
   @ViewChild(ModalGraphComponent) ViewGraphModal;
   @ViewChild(ModalAssignComponent) ModalAssign;
   @ViewChild(InfoGeneralComponent) infoGeneral;
+  @ViewChild(ConfirmModalComponent) rejectModal;
   moverName: string;
   constructor(
     private routerService: Router,
@@ -54,12 +72,11 @@ export class DetailDocumentComponent implements OnInit {
     private documentService: DocumentService,
     public translate: TranslateService,
     public basicService: BasicService,
-
+    public docAssignServie: DocAssignService,
   ) {
     this.activatedRoute.params.subscribe(params => {
       this.selectedDocumentId = params.id;
       this.activeTab = params.id2;
-
     })
     this.activatedRoute.queryParams.subscribe(data => {
       this.currentTab = data.currentTab ? data.currentTab : "";
@@ -67,7 +84,7 @@ export class DetailDocumentComponent implements OnInit {
   }
 
   ngOnInit(): void {
-
+    this.setProcessingStepStatusValue();
     this.getUsername();
     this.checkUrl();
     this.getDocumentID(this.selectedDocumentId);
@@ -79,18 +96,40 @@ export class DetailDocumentComponent implements OnInit {
     })
   }
 
+  setProcessingStepStatusValue() {
+    let baseStepCode = this.routerService.url.split("/")[2];
+    if (baseStepCode == 'doc-handle') {
+      this.processingStepStatus = {
+        0: "Chưa xử lý",
+        1: "Đang xử lý"
+      };
+    }
+    if (baseStepCode == 'doc-check') {
+      this.processingStepStatus = {
+        0: "Chưa kiểm tra",
+        1: "Đang kiểm tra"
+      };
+    }
+    if (baseStepCode == 'doc-approve') {
+      this.processingStepStatus = {
+        0: "Chưa phê duyệt",
+        1: "Đang phê duyệt"
+      };
+    }
+  }
+
   getUsername() {
     let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
     if (json) {
-      
+
       let userDetail = JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
       this.moverName = userDetail.lastName + ' ' + userDetail.firstName;
 
     } else {
     }
   }
-  changeUrl() {
 
+  changeUrl() {
     let currentUrl = window.location.pathname;
     let data = [{
       key: "currentTab",
@@ -98,6 +137,7 @@ export class DetailDocumentComponent implements OnInit {
     }] as ChangeURLModel[];
     this.basicService.replaceUrlParams(currentUrl, data);
   }
+
   ngAfterViewInit(): void {
     if (!this.activeTab) {
       this.activeTab = "general-information";
@@ -180,14 +220,35 @@ export class DetailDocumentComponent implements OnInit {
 
   getListButton() {
     this.documentService.getButtonDocs(this.selectedDocumentId).subscribe(rs => {
+      const submitButtonList = ['Trình Lãnh Đạo Phòng', 'Trình Ban Giám Đốc', 'Chuyển trả'];
       let result = rs as ApiReturnModel;
+      let processingStepStatusCode = parseInt(result.data[0].processStatus.code);
       if (result.code == 0) {
         if (result?.data[0]?.assignee?.firstName) {
           this.assignee = result?.data[0]?.assignee?.lastName + ' ' + result?.data[0]?.assignee?.firstName;
         }
         if (result.data[0]?.nextProcStepLinks) {
           this.buttonRender = result.data[0]?.nextProcStepLinks;
-          this.getStyle(this.buttonRender)
+          for (let item of this.buttonRender) {
+            if (item.styleUI) {
+              item.styleUI = JSON.parse(item.styleUI);
+            }
+            let submitButtonItem = submitButtonList.find((nameButton) => nameButton === item.name);
+            if (submitButtonItem) { // (*) button Trình lãnh đạo
+              item.isDisabled = (processingStepStatusCode === 0) ? true : false;
+            } else {
+              item.isDisabled = false;
+            }
+          }
+        }
+        if (this.processingStepStatus) {
+          this.stepStatusId = result.data[0].id;
+          this.stepStatusName = this.processingStepStatus[processingStepStatusCode];
+          this.isDisabledStepStatusButton = (processingStepStatusCode === 1) ? true : false; // (*) // button Trạng thái
+          this.classStepStatusButton = (processingStepStatusCode === 0) ? "btn btn-danger mb-2 btn-status" : "btn btn-success mb-2 btn-status"; 
+          // (*) disable Trình lãnh đạo phòng button.
+        } else {
+          this.isDisabledStepStatusButton = false;
         }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -195,14 +256,6 @@ export class DetailDocumentComponent implements OnInit {
     }, error => {
       this.toast.error(error.message);
     })
-  }
-  getStyle(data) {
-    for (let item of data) {
-      if (item.styleUI) {
-        item.styleUI = JSON.parse(item.styleUI);
-
-      }
-    }
   }
 
   actionDoc(id, item) {
@@ -225,7 +278,6 @@ export class DetailDocumentComponent implements OnInit {
       }
     }, error => {
       this.toast.error(error.message);
-
     })
   }
 
@@ -241,7 +293,6 @@ export class DetailDocumentComponent implements OnInit {
       }
     }, error => {
       this.toast.error(error.message);
-
     })
   }
 
@@ -258,12 +309,15 @@ export class DetailDocumentComponent implements OnInit {
     url.queryParams = {};
     let arrData = url.toString();
     let arr = arrData.split('/');
-    this.baseUrl = `/${arr[1]}/${arr[2]}`
+    this.baseUrl = `/${arr[1]}/${arr[2]}`;
     if (arr[2] == 'document-management') {
       this.showTab = false;
     }
     else {
       this.showTab = true;
+    }
+    if (arr[2] !== 'doc-assign') {
+      this.isShowStepHandling = true;
     }
   }
 
@@ -273,5 +327,71 @@ export class DetailDocumentComponent implements OnInit {
     }, error => {
       this.toast.error(error.message);
     });
+  }
+
+  createAssignDocs(element) {
+    let lst = [];
+    let assignDoc: assignDocs = {
+      documentId: element,
+      nextProcStepLinkId: this.guidEmpty,
+    }
+    lst.push(assignDoc);
+    return lst;
+  }
+
+  excecuteReject(data) {
+    this.titleConfirm = "document-reject-title";
+    this.subTitle = "document-reject-confirm";
+    this.modalType = "reject";
+    this.rejectModal.open(data);
+  }
+
+  submit(idLst) {
+    let data: Assign = {
+      assignDocs: this.createAssignDocs(this.selectedDocumentId),
+      assigneeId: this.guidEmpty,
+      assignedAt: formatDate(new Date(), 'YYYY-MM-dd HH:mm:ss', 'en'),
+      assignedNote: "Không giải quyết",
+    }
+
+    this.documentService.AssignDoc(data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        if (result.data.totalElements == 1) {
+          this.toast.success(result.data.data[0].message);
+        }
+        else this.toast.success(result.message);
+        this.rejectModal.close();
+        this.backParent();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    },
+    error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  rejectDoc() {
+    let docIds = [];
+    docIds.push(this.selectedDocumentId);
+    this.excecuteReject(docIds);
+  }
+
+  setStepStatus() {
+    this.documentService.setProcessStatusDocsStepById(this.stepStatusId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.stepStatusName = this.processingStepStatus[result.data.processStatus.code];
+        this.toast.success("Trạng thái đã được cập nhật.");
+        this.getListButton();
+
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    },
+    error => {
+      this.toast.error(error.message);
+    })
   }
 }

@@ -50,7 +50,7 @@ export class docDetail {
   orgName: string;
   actType: any;
   address: string;
-  formOfSubm: string;
+  formOfSubm: any;
   currProcStep: any;
   name: string;
   dataLog: any;

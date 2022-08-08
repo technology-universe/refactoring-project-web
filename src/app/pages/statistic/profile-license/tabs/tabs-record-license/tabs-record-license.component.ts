@@ -397,13 +397,13 @@ export class TabsRecordLicenseComponent implements OnInit {
     const day = Number(array[0]);
     const month = Number(array[1]);
     const year = Number(array[2]);
-    
+
     const date = new Date(year, month - 1, day);
     const today = new Date();
     const expDays = (date.valueOf() - today.valueOf()) / 1000 / 3600 / 24;
 
     let classExpRow;
-    
+
     if (expDays > 0 && expDays <= 30) {
       classExpRow = 'exp-row red-row';
     }

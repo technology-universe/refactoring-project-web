@@ -206,7 +206,8 @@
     <div class="card-footer text-center mt-2">
         <div *ngIf="_isPass">
             <div class="btn-action-group">
-                <button *ngIf="_isCreateNew && _editdata" class="btn btn-success mr-2 p-2" (click)="submitCreate()"
+                <ng-container *ngIf="!isEditingNone">
+                    <button *ngIf="_isCreateNew && _editdata" class="btn btn-success mr-2 p-2" (click)="submitCreate()"
                     title="{{'global_submit' | translate}}"
                     [disabled]="checkDisabledSaveUpdateBtn(editedLongitude, editedLatitude)"><i
                         class="mdi mdi-check mr-2"></i>{{'global_submit' | translate}}</button>
@@ -220,6 +221,8 @@
                 <button *ngIf="_editdata && !_isCreateNew" class="btn btn-danger mr-2 p-2"
                     title="{{'global_cancel' | translate}}" (click)="cancel()"><i
                         class="mdi mdi-cancel mr-2"></i>{{'global_cancel' | translate}}</button>
+                </ng-container>
+            
                 <button *ngIf="!_editdata && !_isCreateNew" class="btn btn-warning mr-2 p-2"
                     title="{{'document-license' | translate}}" (click)="openLicense()"><i
                         class="mdi mdi-file-check mr-2"></i>{{'document-license' |

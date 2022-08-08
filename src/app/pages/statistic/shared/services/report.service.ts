@@ -60,6 +60,13 @@ export class ReportService {
             .concat(urlExtend)
         return this.http.get(url);
     }
+
+    getListResult()
+    {
+        const url = this.mainApiUrl.concat(ConstantReport.STATISTIC_GET_RESULT_DOC);
+        return this.http.get(url);
+    }
+
     getListTypeObjCert(code: string) {
         const url = this.mainApiUrl.concat(ContantDepartment.DEPART_OBJECT_CLASS_GET_LIST)
             .replace("{code}", code)
@@ -100,6 +107,12 @@ export class ReportService {
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEEXCEL_PB).replace('{type}', type);
         return this.http.post(url, data, { responseType: 'blob' });
     }
+
+    exportPDFPB(data: any, type) {
+        const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEPDF_PB).replace('{type}', type);
+        return this.http.post(url, data, { responseType: 'blob' });
+    }
+
     createReportCtrol(data: any) {
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEREPORT);
         return this.http.post(url, data);
@@ -256,7 +269,7 @@ export class ReportService {
     createStatisticPBDocRecordListPaging(pageIndex: number, pageSize: number, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
         var url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_PBDOC_LIST_PAGING}${urlj}`
             .replace('{pageIndex}', pageIndex.toString())
-            .replace('{pageSize}', pageSize.toString())    
+            .replace('{pageSize}', pageSize.toString())
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
@@ -280,8 +293,8 @@ export class ReportService {
         doc.setFontSize(20);
         doc.text(`Hello Thái Dúi
         xuns
-        đấ 
-        
+        đấ
+
         kakaka
         áđâs ${this.sortBy} `, 10, 10);
 
@@ -407,6 +420,12 @@ export class ReportService {
         if (data.criteriaCode != null) {
             url = url + `&statuses=${code}`;
         }
+
+        if(data.resultCode != null)
+        {
+            url = url + `&resultCode=${data.resultCode }`;
+
+        }
         url = this.checkTime(data, url)
         return url
     }
@@ -424,7 +443,7 @@ export class ReportService {
         if (data.criteriaCode == 'Status') {
             url = url + `&statuses=${code}`;
         }
-        
+
         if (data.criteriaCode == 'ActType') {
             url = url + `&actTypeCodes=${code}`;
         }
