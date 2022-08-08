@@ -168,8 +168,6 @@ export class TableBusinessProcessComponent implements OnInit {
 			)
 			.subscribe(
 				(rs) => {
-					const submitButtonList = ['Trình Lãnh Đạo Phòng', 'Trình Ban Giám Đốc', 'Chuyển trả', ''];
-
 					this.isShowLoading = false;
 					let result = rs as ApiReturnModel;
 					if (result.code == 0) {
@@ -194,7 +192,9 @@ export class TableBusinessProcessComponent implements OnInit {
 		const submitButtonList = ['Trình Lãnh Đạo Phòng', 'Trình Ban Giám Đốc', 'Chuyển trả'];
 		let submitButtonItem = submitButtonList.find((nameButton) => nameButton === item.name);
 		if (submitButtonItem) { // (*) button Trình lãnh đạo
-			return (parseInt(row.processStatus.code) === 0) ? true : false;
+			let processStatusExsist = row?.processStatus?.code;
+			let processingStepStatusCode = (processStatusExsist) ? parseInt(processStatusExsist) : null;
+			return (processingStepStatusCode === 0) ? true : false;
 		}
 		return false;	
 	}

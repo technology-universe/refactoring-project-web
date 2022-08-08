@@ -222,7 +222,8 @@ export class DetailDocumentComponent implements OnInit {
     this.documentService.getButtonDocs(this.selectedDocumentId).subscribe(rs => {
       const submitButtonList = ['Trình Lãnh Đạo Phòng', 'Trình Ban Giám Đốc', 'Chuyển trả'];
       let result = rs as ApiReturnModel;
-      let processingStepStatusCode = parseInt(result.data[0].processStatus.code);
+      let processStatusExsist = result.data[0]?.processStatus?.code;
+      let processingStepStatusCode = (processStatusExsist) ? parseInt(processStatusExsist) : null;
       if (result.code == 0) {
         if (result?.data[0]?.assignee?.firstName) {
           this.assignee = result?.data[0]?.assignee?.lastName + ' ' + result?.data[0]?.assignee?.firstName;
