@@ -223,7 +223,7 @@ export class DetailDocumentComponent implements OnInit {
       const submitButtonList = ['Trình Lãnh Đạo Phòng', 'Trình Ban Giám Đốc', 'Chuyển trả'];
       let result = rs as ApiReturnModel;
       let processStatusExsist = result.data[0]?.processStatus?.code;
-      let processingStepStatusCode = (processStatusExsist) ? parseInt(processStatusExsist) : null;
+      let processingStepStatusCode = (processStatusExsist) ? parseInt(processStatusExsist) : 0;
       if (result.code == 0) {
         if (result?.data[0]?.assignee?.firstName) {
           this.assignee = result?.data[0]?.assignee?.lastName + ' ' + result?.data[0]?.assignee?.firstName;

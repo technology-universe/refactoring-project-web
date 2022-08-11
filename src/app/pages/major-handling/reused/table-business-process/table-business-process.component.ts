@@ -193,7 +193,7 @@ export class TableBusinessProcessComponent implements OnInit {
 		let submitButtonItem = submitButtonList.find((nameButton) => nameButton === item.name);
 		if (submitButtonItem) { // (*) button Trình lãnh đạo
 			let processStatusExsist = row?.processStatus?.code;
-			let processingStepStatusCode = (processStatusExsist) ? parseInt(processStatusExsist) : null;
+			let processingStepStatusCode = (processStatusExsist) ? parseInt(processStatusExsist) : 0;
 			return (processingStepStatusCode === 0) ? true : false;
 		}
 		return false;	
