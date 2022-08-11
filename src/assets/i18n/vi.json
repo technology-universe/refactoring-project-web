@@ -715,6 +715,8 @@
     "busi-proc-e_form_update_title": "Chỉnh sửa E-Form",
     "busi-proc-e_form_update_success": "Chỉnh sửa E-Form thành công",
     "busi-proc-e_form_file_viewer_title": "Tệp mẫu chứa nội dung E-Form",
+    "busi-proc-e_form_attach_file_document_title": "Đính kèm công văn trả lời vào E-Form",
+    "busi-proc-e_form_file_attach_title": " công văn trả lời",
     "busi-proc-e_form_delete_title": "Chắc chắn xóa E-Form?",
     "busi-proc-e_form_delete_subtitle": "Sau khi xóa thành công, E-Form và các thiết kế E-Form cùng tệp đính kèm sẽ bị xóa vĩnh viễn và không phục hồi lại được.",
     "busi-proc-e_form_delete_success": "Xóa E-Form thành công",
@@ -738,10 +740,14 @@
     "busi-proc-e_form_design_delete_subtitle": "Sau khi xóa thành công, trường nhập dữ liệu sẽ bị xóa vĩnh viễn và không phục hồi lại được.",
     "busi-proc-e_form_design_delete_success": "Xóa trường nhập dữ liệu khỏi E-Form thành công",
     "busi-proc-e_form_design_select_datatype_placeholder": "--- Chọn kiểu dữ liệu ---",
+    "busi-proc-e_form_design_data_field_link_doc": "Liên kết trường dữ liệu hồ sơ",
+    "busi-proc-e_form_design_data_field_link": "Trường dữ liệu liên kết",
+    "busi-proc-e_form_design_data_field_link_selectbox": "--- Chọn dữ liệu liên kết ---",
     "busi-proc-e_form_view_design_input": "Xem thiết kế",
     "busi-proc-e_form_design_view": "Chi tiết thiết kế trường dữ liệu nhập của E-Form",
     "busi-proc-e_form_design_view_fill_input": "Nhập liệu cho trường dữ liệu của E-Form",
     "busi-proc-e_form_design_view_doc_view": "Xem tệp đính kèm của E-Form",
+    "busi-proc-e_form_upload_document_file": "{length} công văn tải lên thành công",
 
     "appraisal_license_choosing_file": "Chọn file để tải lên",
     "report_form_business-create_title": "Tạo mới mẫu báo cáo doanh nghiệp",
@@ -820,6 +826,7 @@
     "document-appraisal-refes-coordinate": "Lấy lại tọa độ",
     "document-license": "Giấy CN/ Giấy phép",
     "document-processing-process-status": "Tình trạng xử lý",
+    "document-processing-process-status-excel": "Xuất tình trạng xử lý",
     "document-attach-file-scan": "Văn bản đính kèm",
     "document-processing-process-status-finish": "Hoàn thành",
     "document-processing-process_id": "Quy trình",
@@ -837,12 +844,9 @@
     "document-attach-document-processing": " văn bản đính kèm.",
     "document-attach-document-signature-handing": " văn bản ký tay.",
     "document-attach-document-success": "Văn bản tải lên thành công",
-
     "document-reject": "Không giải quyết",
     "document-reject-title": "Xác nhận không giải quyết",
     "document-reject-confirm": "Sau khi xác nhận, hồ sơ sẽ không được giải quyết và trả về một cửa",
-
-
 
     "applicant-name": "Họ tên người nộp",
     "type-doc": "Loại giấy tờ",

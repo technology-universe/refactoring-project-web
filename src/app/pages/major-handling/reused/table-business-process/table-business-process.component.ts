@@ -189,13 +189,13 @@ export class TableBusinessProcessComponent implements OnInit {
 			);
 	}
 	isDisableApproveButton(item, row) {
-		const submitButtonList = ['Trình Lãnh Đạo Phòng', 'Trình Ban Giám Đốc', 'Chuyển trả'];
-		let submitButtonItem = submitButtonList.find((nameButton) => nameButton === item.name);
-		if (submitButtonItem) { // (*) button Trình lãnh đạo
-			let processStatusExsist = row?.processStatus?.code;
-			let processingStepStatusCode = (processStatusExsist) ? parseInt(processStatusExsist) : 0;
-			return (processingStepStatusCode === 0) ? true : false;
-		}
+		// const submitButtonList = ['Trình Lãnh Đạo Phòng', 'Trình Ban Giám Đốc', 'Chuyển trả'];
+		// let submitButtonItem = submitButtonList.find((nameButton) => nameButton === item.name);
+		// if (submitButtonItem) { // (*) button Trình lãnh đạo
+		// 	let processStatusExsist = row?.processStatus?.code;
+		// 	let processingStepStatusCode = (processStatusExsist) ? parseInt(processStatusExsist) : null;
+		// 	return (processingStepStatusCode === 0) ? true : false;
+		// }
 		return false;	
 	}
 	getStyle(data) {

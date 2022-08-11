@@ -62,6 +62,12 @@ export class DocumentService {
     return this.http.get(url);
   }
 
+  exportExcelProcessingStatus(id: string) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.LIST_PROC_STEP_DOCID_EXCEL}`
+      .replace("{documentId}", id);
+    return this.http.get(url, { responseType: 'blob' }); 
+  }
+  
   setProcessStatusDocsStepById(id: string) {
     const url = `${this.mainApiUrl}${BusiProcConstant.UPDATE_PROC_STEP_PROCESS_STATUS_DOCID}`.replace('{id}', id);
     return this.http.put(url, null);
@@ -260,6 +266,17 @@ export class DocumentService {
     const url = `${this.mainApiUrl}${BusiProcConstant.LIST_PROC_STEP_EFORM_DETAIL}`.replace('{procStepEFormId}', id)
     return this.http.get(url);
   }
+
+  uploadFileDocument(data) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.UPLOAD_FILE_DOCUMENT_CREATE}`;
+    return this.http.post(url, data);
+  }
+
+  getFileDocumentDetail(documentCode) {
+    const url = `${this.mainApiUrl}${BusiProcConstant.UPLOAD_FILE_DOCUMENT_DETAIL}`.replace('{documentCode}', documentCode)
+    return this.http.get(url);
+  }
+
   saveEformData(data) {
     const url = `${this.mainApiUrl}${BusiProcConstant.EFORM_DATA}`
     return this.http.post(url, data);
