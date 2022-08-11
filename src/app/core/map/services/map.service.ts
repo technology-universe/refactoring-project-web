@@ -1858,7 +1858,7 @@ export class MapService {
     const url = this.mainApiUrl
       .concat(LayerConstant.LINK_TABLE_CHILDS_GET_LIST_BY_CODE)
       .replace("{table_code}", tableCode)
-      .replace("{code}", code)
+      .replace("{code}", code.trim())
       .replace("{childCode}", childCode)
       .replace("{searchKey}", searchKey);
 

@@ -50,7 +50,7 @@ export class LinkTableMngForDocComponent implements OnInit {
   childLayer: LayerListModel = new LayerListModel;
   childFields: LayerFieldsModel[] = [];
   // notShowingFields: string[] = ["id", "createdat", "updatedat", "statusupdat", "shape", "district", "ward"]
-  notShowingFields: string[] = ["code", "businesscode", "id", "createdat", "updatedat", "statusupdat", "shape", "objectid", "chemicaldangers"];
+  notShowingFields: string[] = ["code", "businesscode", "id", "createdat", "updatedat", "statusupdat", "shape", "objectid", "chemicaldangers", "tradecode"];
 
   parentLayer: LayerListModel = new LayerListModel;
   showingData: any = [];
@@ -119,7 +119,6 @@ export class LinkTableMngForDocComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.childFields = result.data as LayerFieldsModel[];
-          console.log("childFields", this.childFields);
           for (let field of this.childFields){
             if (field.code.toLowerCase() === "shape") this.isShowMap = true;
             if (this.notShowingFields.includes(field.code.toLowerCase())) this.childFields = Basic.removeObj(this.childFields, field);

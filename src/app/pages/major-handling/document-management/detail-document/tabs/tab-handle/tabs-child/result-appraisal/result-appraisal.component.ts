@@ -449,18 +449,17 @@ export class ResultAppraisalComponent implements OnInit {
   // get data layer by code
 
   getdataObj(layerEditor) {
-      this.documentService.getInfoLayerById(layerEditor.code, this.businessCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this._data = result.data;
-          this.open(layerEditor, result.data);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-
+    this.documentService.getInfoLayerById(layerEditor.code, this.businessCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this._data = result.data;
+        this.open(layerEditor, result.data);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   //link table

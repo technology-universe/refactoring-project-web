@@ -177,7 +177,6 @@ export class FormComponent implements OnInit {
       // if (this.selectedScope === 'OUTPLAN') {
       //   data["Fields"] = this.selectionDataLayer;
       // }
-      debugger
       if (!data["Fields"]) data["Fields"] = this.selectionDataLayer;
       data["Code"] = this.baseEntData.businessCode;
       data["Name"] = this.baseEntData.name;
