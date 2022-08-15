@@ -20,6 +20,7 @@ import { ChildsComponent } from './childs/childs.component';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { PetrolCategoryComponent } from './petrol-category/petrol-category.component';
 import { PetrolStationEqptModel } from './shared/models/link-table-mng.model';
+import { saveAs } from 'file-saver';
 
 @Component({
   selector: 'link-table-mng',
@@ -308,5 +309,13 @@ export class LinkTableMngComponent implements OnInit {
     }
 
     return null;
+  }
+
+  downloadFile(row) {
+    if (row.fileName){
+      saveAs(row.fileURL, row.fileName);
+    } else {
+      this.toast.error(this.translate.instant("global_attach_file_not_found"));
+    }
   }
 }

@@ -491,6 +491,11 @@ export class PopupDataComponent implements OnInit {
       color = "info";
     }
 
+    if (child.name.toLowerCase().includes("hậu kiểm")) {
+      icon = "mdi mdi-account-check-outline";
+      color = "info";
+    }
+
     child["iconCode"] = icon;
     child["btnColor"] = color;
 

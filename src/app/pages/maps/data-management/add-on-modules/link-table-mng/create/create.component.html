@@ -25,6 +25,19 @@
                                         <button class="btn btn-primary p-1" title="{{'editor-widget-fill_input' | translate}}" (click)="toggleFillingInput()"><span class="mdi mdi-pencil-box-outline"></span></button>
                                     </div>
                                 </div>
+                                <div *ngIf="this.fileType.includes('Postinspec')" class="row popup-row align-items-center">
+                                    <div class="col-5 p-1">
+                                        <span
+                                            class="popup-content-title font-weight-bold">Tệp đính kèm:</span>
+                                    </div>
+                                    <div class="col-6 p-1">
+                                        <span class="ml-4">{{fileInfoUploaded.length}} {{'global_view_uploaded_file' |
+                                            translate}}</span>
+                                        <button (click)="openUploadFileModal()" class="btn btn-icon text-info"
+                                            title="{{'digitized-records_upload_file' | translate}}"><i
+                                                class="mdi mdi-upload"></i></button>
+                                    </div>
+                                </div>
                                 <div class="text-center" *ngIf="isShowMap && isShowFillingInput">
                                     <fill-coordinates-input (onSubmit)="onFillingInput($event)"></fill-coordinates-input>
                                 </div>
@@ -42,3 +55,6 @@
         <button class="btn btn-secondary p-2 ml-2" (click)="modal.close('Save click')"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
     </div>
   </ng-template>
+
+  <file-upload-modal [fileType]="fileType" [type]="'office'" [fileData]="fileInfoUploaded" [multiple]="false"
+  (submit)="updateURL($event)"></file-upload-modal>

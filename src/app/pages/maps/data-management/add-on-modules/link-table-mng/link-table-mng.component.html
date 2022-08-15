@@ -59,6 +59,9 @@
                                 <button class="btn btn-action" *ngIf="childData.code ==='IndustrialClusterEnt'" title="{{'extended-management-cluster_ent_log-title' | translate}}" (click)="viewChild('IndustrialClusterEntLog', data)">
                                     <span class="mdi mdi-chart-box text-warning"></span>
                                 </button>
+                                <button class="btn btn-action" *ngIf="childData.code.includes('Postinspec')" title="{{'global_download' | translate}}" (click)="downloadFile(data)">
+                                    <span class="mdi mdi-download text-info"></span>
+                                </button>
                                 <button class="btn btn-action" *ngIf="checkPermission(parentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="update(data)">
                                     <span class="mdi mdi-pencil text-primary"></span>
                                 </button>
