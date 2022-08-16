@@ -13,7 +13,7 @@ import ImageSource from 'ol/source/Image';
 import { ScaleLine } from 'ol/control';
 import { Icon, Style } from 'ol/style';
 import { Draw, Interaction, Modify, Snap } from 'ol/interaction';
-import { Extent } from 'ol/extent';
+import { Extent, getBottomLeft, getBottomRight } from 'ol/extent';
 import { Geometry, Polygon, Circle, MultiPolygon } from 'ol/geom';
 import { register } from 'ol/proj/proj4';
 import { fromLonLat, transform } from 'ol/proj';
@@ -34,11 +34,19 @@ import { getArea, getLength } from 'ol/sphere';
 import TileImage from 'ol/source/TileImage';
 import ImageWrapper from 'ol/Image';
 import TileSource from 'ol/source/Tile';
+import XYZ from 'ol/source/XYZ';
+import WMTS, { optionsFromCapabilities } from 'ol/source/WMTS';
+import WMTSCapabilities from 'ol/format/WMTSCapabilities';
+import WMTSTileGrid from 'ol/tilegrid/WMTS';
+import { get as getProjection } from 'ol/proj';
+import { getTopLeft, getWidth } from 'ol/extent';
+import TileGrid from 'ol/tilegrid/TileGrid';
 
 @Injectable({
   providedIn: "root",
 })
 export class MapServiceOL {
+
   //#region Constant
 
   private readonly MAIN_API_URL = environment.MAIN_API_URL;
@@ -46,6 +54,7 @@ export class MapServiceOL {
   private readonly WORK_SPACE_NAME = 'DOIT_DEV';
   private readonly GEOSERVER_WMS_API_URL = 'https://10.70.123.107/geoserver/DOIT_DEV/wms';
   private readonly GEOSERVER_OWS_API_URL = 'https://10.70.123.107/geoserver/DOIT_DEV/ows';
+  private readonly MAPPROXY_WMTS_CAPABILITIES = 'http://10.70.123.107:8011/wmts/1.0.0/WMTSCapabilities.xml';
   private readonly PROJCS_NAME_DEFAULT = SRID.WGS84.project;
   private readonly PROJCS_NAME = SRID.VN2000.project;
   private readonly CENTER_COORDINATES = [106.7, 11.15];
@@ -57,6 +66,7 @@ export class MapServiceOL {
   private readonly INVALID_RANGE_RADIUS = 5;
   private readonly DISTRICT_CODE = 'PC_Districts';
   private readonly WARD_CODE = 'DOIT_WARD';
+  private readonly CUSTOM_GRID = 'custom_grid';
   private readonly BLANK_IMAGE_BASE64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVQYV2NgYAAAAAMAAWgmWQ0AAAAASUVORK5CYII=';
   private readonly WKT: string =
     `PROJCS["${this.PROJCS_NAME}", 
@@ -88,6 +98,10 @@ export class MapServiceOL {
 
   //#region Variable
 
+  private _mapTileSource: TileSource;
+  private _districtTileSource: TileSource;
+  private _wardTileSource: TileSource;
+
   //#endregion
 
   //#region Constructor
@@ -102,14 +116,16 @@ export class MapServiceOL {
   //#region Map
 
   public initDefaultMap(mapElementRef: ElementRef, mapView: View, options?: any): Map {
+    this._mapTileSource = this._mapTileSource ? this._mapTileSource : new OSM({
+      cacheSize: 256,
+    });
+
     const map = new Map({
       controls: [],
       view: mapView,
       layers: [
         new Tile({
-          source: new OSM({
-            cacheSize: 256,
-          }),
+          source: this._mapTileSource
         }),
       ],
       target: mapElementRef?.nativeElement
@@ -120,7 +136,7 @@ export class MapServiceOL {
 
   //#endregion
 
-  //#region View, Geolocation
+  //#region View
 
   public initDefaultView(): View {
     const view = new View({
@@ -133,19 +149,6 @@ export class MapServiceOL {
     });
 
     return view;
-  }
-
-  public initTrackPosition(view: View): Geolocation {
-    if (!view) return;
-
-    const geolocation = new Geolocation({
-      trackingOptions: {
-        enableHighAccuracy: true,
-      },
-      projection: view.getProjection(),
-    });
-
-    return geolocation;
   }
 
   public adjustZoomView(view: View, step: number): void {
@@ -195,7 +198,7 @@ export class MapServiceOL {
     return layer;
   }
 
-  public initTileLayer(source: TileImage): Tile<TileSource> {
+  public initTileLayer(source: TileSource): Tile<TileSource> {
     const layer = new Tile({
       source: source,
       maxResolution: this.MAX_RESOLUTION,
@@ -227,8 +230,24 @@ export class MapServiceOL {
   }
 
   public initDistrictTileLayer(): Tile<TileSource> {
-    const source = this.initTileWMSSourceByCode(this.DISTRICT_CODE);
-    const layer = this.initTileLayer(source);
+    this._districtTileSource = this._districtTileSource ? this._districtTileSource : this.initTileWMSSourceByCode(this.DISTRICT_CODE);
+
+    const layer = this.initTileLayer(this._districtTileSource);
+    layer.unset('maxResolution');
+    layer.setMinResolution(this.MAX_RESOLUTION);
+
+    return layer;
+  }
+
+  public initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities: any): Tile<TileSource> {
+    const options = optionsFromCapabilities(WMTSCapabilities, {
+      layer: this.DISTRICT_CODE,
+      matrixSet: this.CUSTOM_GRID,
+    });
+    options.cacheSize = 256;
+    this._districtTileSource = this._districtTileSource ? this._districtTileSource : new WMTS(options);
+
+    const layer = this.initTileLayer(this._districtTileSource);
     layer.unset('maxResolution');
     layer.setMinResolution(this.MAX_RESOLUTION);
 
@@ -236,8 +255,22 @@ export class MapServiceOL {
   }
 
   public initWardTileLayer(): Tile<TileSource> {
-    const source = this.initTileWMSSourceByCode(this.WARD_CODE);
-    const layer = this.initTileLayer(source);
+    this._wardTileSource = this._wardTileSource ? this._wardTileSource : this.initTileWMSSourceByCode(this.WARD_CODE);
+
+    const layer = this.initTileLayer(this._wardTileSource);
+    layer.setOpacity(0);
+
+    return layer;
+  }
+
+  public initWardTileLayerByWMTSCapabilities(WMTSCapabilities: any): Tile<TileSource> {
+    const options = optionsFromCapabilities(WMTSCapabilities, {
+      layer: this.WARD_CODE,
+      matrixSet: this.CUSTOM_GRID,
+    });
+    this._wardTileSource = this._wardTileSource ? this._wardTileSource : new WMTS(options);
+
+    const layer = this.initTileLayer(this._wardTileSource);
     layer.setOpacity(0);
 
     return layer;
@@ -340,6 +373,16 @@ export class MapServiceOL {
     return source;
   }
 
+  public initWMTSCapabilities(WMTSCapabilities: any, code: string): TileSource {
+    const options = optionsFromCapabilities(WMTSCapabilities, {
+      layer: code,
+      matrixSet: this.CUSTOM_GRID,
+    });
+    options.cacheSize = 256;
+    const source = new WMTS(options);
+    return source;
+  }
+
   public initVectorSourceByCode(code: string, extent?: Extent): VectorSource {
     const url = `${this.GEOSERVER_OWS_API_URL}?service=WFS&version=1.1.0&request=GetFeature&typename=${this.WORK_SPACE_NAME}:${code}&outputFormat=application/json&srsname=${this.PROJCS_NAME}`;
 
@@ -350,6 +393,24 @@ export class MapServiceOL {
     });
 
     return source;
+  }
+
+  public configureTilesOriginParam(source: TileSource, extent: number[], zoom: number = 0) {
+    // Khắc phục tình trạng lặp label trên layer
+
+    if (!Number.isInteger(zoom)) return;
+
+    const tileCache = source['tileCache'];
+    if (!tileCache) return;
+
+    const listCache = tileCache.getValues().map(element => element.getTileCoord()[0]);
+    const listCacheUnique = [...new Set(listCache)];
+    if (listCacheUnique.includes(zoom)) return;
+
+    const sourceTileWMS = source as TileWMS;
+    sourceTileWMS.updateParams({
+      'TILESORIGIN': getBottomLeft(extent),
+    });
   }
 
   public reloadTileByExtent(view: View, source: TileSource, extent: number[], type: DrawType) {
@@ -387,11 +448,44 @@ export class MapServiceOL {
 
   //#endregion
 
+  //#region Geolocation
+
+  public initTrackPosition(view: View): Geolocation {
+    if (!view) return;
+
+    const geolocation = new Geolocation({
+      trackingOptions: {
+        enableHighAccuracy: true,
+      },
+      projection: view.getProjection(),
+    });
+
+    return geolocation;
+  }
+
+  //#endregion
+
   //#region Geometry
 
   public initCircleGeometry(coordinate: Coordinate, radius?: number, options?: any): Circle {
     const circle = new Circle(coordinate, radius ?? this.INVALID_RANGE_RADIUS, options);
     return circle;
+  }
+
+  //#endregion
+
+  //#region Format
+
+  public getWMTSCapabilities(): any {
+    const request = new XMLHttpRequest();
+    request.open('GET', this.MAPPROXY_WMTS_CAPABILITIES, false);
+    request.send(null);
+    if (request.status !== 200) return;
+
+    const text = request.responseText;
+    const parser = new WMTSCapabilities();
+    const result = parser.read(text);
+    return result;
   }
 
   //#endregion

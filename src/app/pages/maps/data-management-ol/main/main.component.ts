@@ -74,6 +74,8 @@ export class MainComponent implements AfterViewInit {
 
   private _map: Map;
   private _view: View;
+  private _districtTileLayer: Tile<TileSource>;
+  private _wardTileLayer: Tile<TileSource>;
   private _districtVectorImageLayer: VectorImage<VectorSource>;
   private _wardVectorImageLayer: VectorImage<VectorSource>;
   private _dataLayer: Tile<TileSource>;
@@ -160,6 +162,7 @@ export class MainComponent implements AfterViewInit {
     this.registryView();
     this.registryMap();
     this.registryMapTool();
+    this.registryViewEvent();
     this.registryMapEvent();
     this.registryBaseLayer();
     this.getListLayer();
@@ -188,6 +191,14 @@ export class MainComponent implements AfterViewInit {
     this.mapService.setStyleScaleLine(innerScaleLineHTMLElement);
 
     this._userPosition = this.mapService.initTrackPosition(this._view);
+  }
+
+  registryViewEvent() {
+    // this._view.on('change:resolution', event => {
+    //   // const extent = this._view.calculateExtent(this._map.getSize());
+    //   // const source = this._districtTileLayer.getSource();
+    //   // this.mapService.configureTilesOriginParam(source, extent, this._view.getZoom());
+    // });
   }
 
   registryMapEvent() {
@@ -239,17 +250,26 @@ export class MainComponent implements AfterViewInit {
         break;
       }
     });
+
+    // this._map.once('loadend', event => {
+    //   // const extent = this._view.calculateExtent(this._map.getSize());
+    //   // const source = this._districtTileLayer.getSource();
+    //   // this.mapService.configureTilesOriginParam(source, extent);
+    // });
   }
 
   registryBaseLayer() {
-    const districtTileLayer = this.mapService.initDistrictTileLayer();
-    const wardTileLayer = this.mapService.initWardTileLayer();
+    const WMTSCapabilities = this.mapService.getWMTSCapabilities();
+    this._districtTileLayer = this.mapService.initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities);
+    // this._districtTileLayer = this.mapService.initDistrictTileLayer();
+    // this._wardTileLayer = this.mapService.initWardTileLayerByWMTSCapabilities(WMTSCapabilities);
+    // this._wardTileLayer = this.mapService.initWardTileLayer();
 
     this._districtVectorImageLayer = this.mapService.initDistrictVectorImageLayer();
     this._wardVectorImageLayer = this.mapService.initWardVectorImageLayer();
 
-    this._map.addLayer(districtTileLayer);
-    this._map.addLayer(wardTileLayer);
+    this._map.addLayer(this._districtTileLayer);
+    // this._map.addLayer(this._wardTileLayer);
     this._map.addLayer(this._districtVectorImageLayer);
     this._map.addLayer(this._wardVectorImageLayer);
   }
