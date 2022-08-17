@@ -2,6 +2,7 @@ const hostname: string = 'https://10.70.123.107';
 const arcgisServerHost: string = 'https://vnptbinhduong.vn:6444';
 export const environment = {
   production: false,
+  HOST_NAME: hostname,
   SYSTEM_API_URL: hostname + '/doit-api-system/v1/',
   MAIN_API_URL: hostname + '/doit-api-main/v1/',
   CAT_API_URL: hostname + '/doit-api-cat/v1/',
@@ -27,5 +28,8 @@ export const environment = {
   DOWNLOAD_APP: {
     ANDROID_URL: 'https://demo-digitalization.vnptit.vn/appdownload/doit/DOIT_BDG.apk',
     IOS_URL: 'https://demo-digitalization.vnptit.vn/appdownload/doit/DOIT_BDG.plist'
-  }
+  },
+  GEOSERVER_WORK_SPACE_NAME: 'DOIT_DEV',
+  GEOSERVER_URL: hostname + '/geoserver/',
+  MAPPROXY_URL: hostname + '/mapproxy/',
 };
