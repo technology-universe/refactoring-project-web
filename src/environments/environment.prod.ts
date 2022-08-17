@@ -7,6 +7,10 @@ export const environment = {
   production: true,
   SYSTEM_API_URL: hostname + '/doit-api-system/v1/',
   MAIN_API_URL: hostname + '/doit-api-main/v1/',
+  CAT_API_URL: hostname + '/doit-api-cat/v1/',
+  ITD_API_URL: hostname + '/doit-api-itd/v1/',
+  ITP_API_URL: hostname + '/doit-api-itp/v1/',
+  PB_API_URL: hostname + '/doit-api-pb/v1/',
   SURVEY_API_URL: hostname + '/doit-api-fieldsurveytool/v1/',
   NOTIFICATION_API_URL: hostname + '/doit-api-notification/v1/',
   API_LGSP: 'https://api.binhduong.gov.vn:8687/',
@@ -29,23 +33,3 @@ export const environment = {
   }
 };
 
-
-// const hostname: string = "http://localhost";
-// const arcgisServerHost: string = "https://localhost";
-// export const environment = {
-//   production: false,
-//   SYSTEM_API_URL: hostname + '/doit-api-system/v1/',
-//   MAIN_API_URL: hostname + '/doit-api-main/v1/',
-//   SURVEY_API_URL: hostname + '/doit-api-fieldsurveytool/v1/',
-//   NOTIFICATION_API_URL: hostname + '/doit-api-notification/v1/',
-//   API_LGSP: 'myurl/',
-//   REPORT_API_URL: hostname + '/doit-api-report/v1/',
-//   ARCGIS_SERVER_URL: arcgisServerHost + '/arcgis/rest/services',
-//   ARCGIS_SXD_URL: 'myurl',
-//   MQTT: {
-// 		SERVER: 'localhost',
-// 		PROTOCOL: 'ws',
-// 		PORT: 8083
-// 	},
-//   VERSION: 'v1.0.24'
-// };
