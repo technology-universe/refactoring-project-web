@@ -19,6 +19,7 @@ export class ServiceDigitizedRecordsService {
   }
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
+  pbApiUrl = environment.PB_API_URL;
   reportAPI = environment.REPORT_API_URL;
 
   getListDepartment(
@@ -52,8 +53,8 @@ export class ServiceDigitizedRecordsService {
   ) {
     let queryParams = "";
     if (departmentCode !== "") queryParams = `?departmentCode=${departmentCode}`;
-    
-    const url = this.mainApiUrl.concat(BusiProcConstant.GET_LIST_ADMPROCEDSECTOR_BY_DEPARMENT) + queryParams;
+    //TODO:PB
+    const url = this.pbApiUrl.concat(BusiProcConstant.GET_LIST_ADMPROCEDSECTOR_BY_DEPARMENT) + queryParams;
     return this.http.get(url);
   }
 
@@ -66,7 +67,7 @@ export class ServiceDigitizedRecordsService {
     typeCode: string,
     admsProcedSectorCode: string
   ) {
-    let url = this.mainApiUrl
+    let url = this.pbApiUrl
       .concat(ContantDepartment.GET_LIST_DOC_ENT_OLD)
       .replace("{page}", page)
       .replace("{sortBy}", sortBy)
@@ -94,7 +95,7 @@ export class ServiceDigitizedRecordsService {
     objClassSubCode: string,
     paramExtends: any = null
   ) {
-    let url = this.mainApiUrl.concat(ContantDepartment.GET_LIST_DOC_FILE_OLD)
+    let url = this.pbApiUrl.concat(ContantDepartment.GET_LIST_DOC_FILE_OLD)
     let params = new HttpParams()
       .set('pageIndex', page)
       .set('sortBy', sortBy)
@@ -112,7 +113,7 @@ export class ServiceDigitizedRecordsService {
   }
 
   getDataNotPag(departmentCode) {
-    let url = this.mainApiUrl
+    let url = this.pbApiUrl
       .concat(ContantDepartment.GET_LIST_DOC_FILE_OLD_NOT_PAG)
       .replace("{departmentCode}", encodeURIComponent(departmentCode));
 
@@ -120,26 +121,26 @@ export class ServiceDigitizedRecordsService {
   }
 
   getDataDetail(id) {
-    const url = this.mainApiUrl
+    const url = this.pbApiUrl
       .concat(ContantDepartment.GET_DOC_By_ID_OLD)
       .replace("{id}", id);
     return this.http.get(url);
   }
 
   updateDataDetail(id, data) {
-    const url = this.mainApiUrl
+    const url = this.pbApiUrl
       .concat(ContantDepartment.GET_DOC_By_ID_OLD)
       .replace("{id}", id);
     return this.http.put(url, data);
   }
 
   createOldFile(data) {
-    const url = this.mainApiUrl.concat(ContantDepartment.CREATE_DOC_FILE_OLD);
+    const url = this.pbApiUrl.concat(ContantDepartment.CREATE_DOC_FILE_OLD);
     return this.http.post(url, data);
   }
 
   delete(id) {
-    const url = this.mainApiUrl
+    const url = this.pbApiUrl
       .concat(ContantDepartment.GET_DOC_By_ID_OLD)
       .replace("{id}", id);
     return this.http.delete(url);
@@ -166,7 +167,7 @@ export class ServiceDigitizedRecordsService {
 
   downloadAttachmentByID(id: string) {
     const url =
-      `${this.mainApiUrl}${BusiProcConstant.DOWNLOAD_ATTACHMENT_BY_ID}`.replace(
+      `${this.pbApiUrl}${BusiProcConstant.DOWNLOAD_ATTACHMENT_BY_ID}`.replace(
         "{id}",
         id
       );

@@ -11,6 +11,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 })
 export class BPService {
   mainApiUrl = environment.MAIN_API_URL;
+  pbApiUrl = environment.PB_API_URL;
 
   constructor(private http: HttpClient) { }
 
@@ -92,7 +93,7 @@ export class BPService {
 
   //#region Quy trình nghiệp vụ
   listProcs(admstrProcedSectorId: string, admstrProcedId: string, searchKey: string){
-    let url = this.mainApiUrl.concat(BusiProcConstant.LIST_PROC).replace("{searchKey}", searchKey);
+    let url = this.pbApiUrl.concat(BusiProcConstant.LIST_PROC).replace("{searchKey}", searchKey);
 
     if (admstrProcedSectorId) url = url.replace("{admstrProcedSectorId}", admstrProcedSectorId)
     else url = url.replace("&admstrProcedSectorId={admstrProcedSectorId}", "");
@@ -104,7 +105,7 @@ export class BPService {
   }
 
   listPagingProcs(page: number, sort: string, sortBy:string, searchKey: string){ 
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PAGING_PROC)
+    const url = this.pbApiUrl.concat(BusiProcConstant.LIST_PAGING_PROC)
                                 .replace("{page}", "" + page)
                                 .replace("{sort}", sort)
                                 .replace("{sortBy}", sortBy)
@@ -114,29 +115,29 @@ export class BPService {
 
   createProc(data: ActionProcessModel){
 
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC).replace("/{id}","");
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_PROC).replace("/{id}","");
     return this.http.post(url, data);
   }
 
   readProc(id: string){
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC).replace("{id}", id);
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_PROC).replace("{id}", id);
     return this.http.get(url);
   }
 
   updateProc(id: string, data: ActionProcessModel){
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC).replace("{id}", id);
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_PROC).replace("{id}", id);
     return this.http.put(url, data);
   }
 
   deleteProc(id: string){
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC).replace("{id}", id);
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_PROC).replace("{id}", id);
     return this.http.delete(url);
   }
   //#endregion
 
   //#region Bước tổng hợp + Liên kết bước trong quy trình nghiệp vụ
   listProcSteps(admstrProcedSectorId: string, admstrProcedId: string, searchKey: string){
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PROC_STEP)
+    const url = this.pbApiUrl.concat(BusiProcConstant.LIST_PROC_STEP)
                               .replace("{admstrProcedSectorId}", admstrProcedSectorId)
                               .replace("{admstrProcedId}", admstrProcedId)
                               .replace("{searchKey}", searchKey);
@@ -144,7 +145,7 @@ export class BPService {
   }
 
   listPagingProcSteps(admstrProcedSectorId: string, admstrProcedId: string, page: number, sort: string, sortBy:string, searchKey: string){
-    let url = this.mainApiUrl.concat(BusiProcConstant.LIST_PAGING_PROC_STEP)
+    let url = this.pbApiUrl.concat(BusiProcConstant.LIST_PAGING_PROC_STEP)
                                 .replace("{admstrProcedSectorId}", admstrProcedSectorId)
                                 .replace("{page}", "" + page)
                                 .replace("{sort}", sort)
@@ -157,28 +158,28 @@ export class BPService {
   }
 
   createProcStep(data: ActionProcStepModel){
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP).replace("/{id}","");
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP).replace("/{id}","");
     return this.http.post(url, data);
   }
 
   readProcStep(id: string){
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP).replace("{id}", id);
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP).replace("{id}", id);
     return this.http.get(url);
   }
 
   updateProcStep(id: string, data: ActionProcStepModel){
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP).replace("{id}", id);
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP).replace("{id}", id);
     return this.http.put(url, data);
   }
 
   deleteProcStep(id: string){
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP).replace("{id}", id);
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP).replace("{id}", id);
     return this.http.delete(url);
   }
 
 
   getProcStepLinkByID(idAdmstrProced: string, admstrProcedSectorId: string) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.GET_PROC_STEP_LINK_BY_ID}`
+    const url = `${this.pbApiUrl}${BusiProcConstant.GET_PROC_STEP_LINK_BY_ID}`
       .replace("{admstrProcedId}", idAdmstrProced)
       .replace("{admstrProcedSectorId}", admstrProcedSectorId);
     return this.http.get(url);
@@ -187,12 +188,12 @@ export class BPService {
 
   //#region Bước cơ bản trong quy trình nghiệp vụ
   listBaseSteps(searchKey: string){
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_BASE_STEP).replace("{searchKey}", searchKey);
+    const url = this.pbApiUrl.concat(BusiProcConstant.LIST_BASE_STEP).replace("{searchKey}", searchKey);
     return this.http.get(url);
   }
 
   listPagingBaseSteps(page: number, sort: string, sortBy:string, searchKey: string){
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PAGING_BASE_STEP)
+    const url = this.pbApiUrl.concat(BusiProcConstant.LIST_PAGING_BASE_STEP)
                                 .replace("{page}", "" + page)
                                 .replace("{sort}", sort)
                                 .replace("{sortBy}", sortBy)
@@ -201,29 +202,29 @@ export class BPService {
   }
 
   createBaseStep(data: any){
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_BASE_STEP).replace("/{id}","");
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_BASE_STEP).replace("/{id}","");
     return this.http.post(url, data);
   }
 
   readBaseStep(id: string){
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_BASE_STEP).replace("{id}", id);
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_BASE_STEP).replace("{id}", id);
     return this.http.get(url);
   }
 
   updateBaseStep(id: string, data: any){
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_BASE_STEP).replace("{id}", id);
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_BASE_STEP).replace("{id}", id);
     return this.http.put(url, data);
   }
 
   deleteBaseStep(id: string){  
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_BASE_STEP).replace("{id}", id);
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_BASE_STEP).replace("{id}", id);
     return this.http.delete(url);
   }
   //#endregion
 
   //#region Tiêu chí thẩm định
   listCriterias(sortBy: string, sortOrder: string, searchKey: string, procedSectorId: string, parentId: string) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_CRITERIA)
+    const url = this.pbApiUrl.concat(BusiProcConstant.LIST_CRITERIA)
       .replace("{sortBy}", sortBy)
       .replace("{sortOrder}", sortOrder)
       .replace("{searchKey}", searchKey)
@@ -234,7 +235,7 @@ export class BPService {
   }
 
   listPagingCriterias(page: number, sort: string, sortBy: string, searchKey: string, procedSector: string, parentId: string) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PAGING_CRITERIA)
+    const url = this.pbApiUrl.concat(BusiProcConstant.LIST_PAGING_CRITERIA)
       .replace("{page}", "" + page)
       .replace("{sort}", sort)
       .replace("{sortBy}", sortBy)
@@ -246,22 +247,22 @@ export class BPService {
   }
 
   createCriteria(data: CriteriaModel){
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_CRITERIA).replace("/{id}","");
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_CRITERIA).replace("/{id}","");
     return this.http.post(url, data);
   }
 
   readCriteria(id: string){
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_CRITERIA).replace("{id}", id);
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_CRITERIA).replace("{id}", id);
     return this.http.get(url);
   }
 
   updateCriteria(id: string, data: CriteriaModel){
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_CRITERIA).replace("{id}", id);
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_CRITERIA).replace("{id}", id);
     return this.http.put(url, data);
   }
 
   deleteCriteria(id: string){
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_CRITERIA).replace("{id}", id);
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_CRITERIA).replace("{id}", id);
     return this.http.delete(url);
   }
 
@@ -269,7 +270,7 @@ export class BPService {
 
   //#region Tiêu chí thẩm định của thủ tục hành chính
   listAdmstrProcedCriterias(sortBy: string, sortOrder: string,searchKey: string, admstrProcedId: string, criteriaId: string) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_ADMSTR_PROCED_CRITERIA)
+    const url = this.pbApiUrl.concat(BusiProcConstant.LIST_ADMSTR_PROCED_CRITERIA)
       .replace("{sortBy}", sortBy)
       .replace("{sortOrder}", sortOrder)
       .replace("{searchKey}", searchKey)
@@ -280,7 +281,7 @@ export class BPService {
   }
 
   listPagingAdmstrProcedCriterias(page: number, sort: string, sortBy: string, searchKey: string, admstrProcedId: string, criteriaId: string) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PAGING_ADMSTR_PROCED_CRITERIA)
+    const url = this.pbApiUrl.concat(BusiProcConstant.LIST_PAGING_ADMSTR_PROCED_CRITERIA)
       .replace("{page}", "" + page)
       .replace("{sort}", sort)
       .replace("{sortBy}", sortBy)
@@ -292,22 +293,22 @@ export class BPService {
   }
 
   createAdmstrProcedCriteria(data: AdmstrProcedCriteriaModel){
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_ADMSTR_PROCED_CRITERIA).replace("/{id}","");
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_ADMSTR_PROCED_CRITERIA).replace("/{id}","");
     return this.http.post(url, data);
   }
 
   readAdmstrProcedCriteria(id: string){
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_ADMSTR_PROCED_CRITERIA).replace("{id}", id);
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_ADMSTR_PROCED_CRITERIA).replace("{id}", id);
     return this.http.get(url);
   }
 
   updateAdmstrProcedCriteria(id: string, data: AdmstrProcedCriteriaModel){
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_ADMSTR_PROCED_CRITERIA).replace("{id}", id);
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_ADMSTR_PROCED_CRITERIA).replace("{id}", id);
     return this.http.put(url, data);
   }
 
   deleteAdmstrProcedCriteria(id: string){
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_ADMSTR_PROCED_CRITERIA).replace("{id}", id);
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_ADMSTR_PROCED_CRITERIA).replace("{id}", id);
     return this.http.delete(url);
   }
   //#endregion

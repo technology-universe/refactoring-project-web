@@ -36,6 +36,7 @@ export class ReportService {
     mainApiUrl = environment.MAIN_API_URL;
     reportAPI = environment.REPORT_API_URL;
     systemApiUrl = environment.SYSTEM_API_URL;
+    pbApiUrl = environment.PB_API_URL;
 
 
     getListDepartment(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
@@ -228,7 +229,7 @@ export class ReportService {
     }
 
     createStatisticPBCertRecord(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
-        var url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_PBCERT}${urlj}`
+        var url = `${this.pbApiUrl}${Constant.GET_RECORD_BY_PBCERT}${urlj}`
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
@@ -237,7 +238,7 @@ export class ReportService {
     }
 
     createStatisticPBCertRecordListPaging(pageIndex: number, pageSize: number, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
-        var url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_PBCERT_LIST_PAGING}${urlj}`
+        var url = `${this.pbApiUrl}${Constant.GET_RECORD_BY_PBCERT_LIST_PAGING}${urlj}`
             .replace('{pageIndex}', pageIndex.toString())
             .replace('{pageSize}', pageSize.toString())
             .replace('{sortBy}', sortBy)
@@ -248,7 +249,7 @@ export class ReportService {
     }
 
     createStatisticPBDocRecord(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
-        var url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_PBDOC}${urlj}`
+        var url = `${this.pbApiUrl}${Constant.GET_RECORD_BY_PBDOC}${urlj}`
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
@@ -257,7 +258,7 @@ export class ReportService {
     }
 
     createStatisticPBDocRecordListPaging(pageIndex: number, pageSize: number, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
-        var url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_PBDOC_LIST_PAGING}${urlj}`
+        var url = `${this.pbApiUrl}${Constant.GET_RECORD_BY_PBDOC_LIST_PAGING}${urlj}`
             .replace('{pageIndex}', pageIndex.toString())
             .replace('{pageSize}', pageSize.toString())    
             .replace('{sortBy}', sortBy)

@@ -13,35 +13,36 @@ export class PaymentService {
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
   reportAPI = environment.REPORT_API_URL;
+  pbApiUrl = environment.PB_API_URL;
 
   createPayment(data) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.POST_PAYMENT);
+    const url = this.pbApiUrl.concat(BusiProcConstant.POST_PAYMENT);
     return this.http.post(url, data);
   }
 
   updatePayment(id, data) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.PUT_PAYMENT).replace("{id}", id);
+    const url = this.pbApiUrl.concat(BusiProcConstant.PUT_PAYMENT).replace("{id}", id);
     return this.http.put(url, data);
   }
 
   submitPayment(data) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.POST_PAYMENT_SUBMIT);
+    const url = this.pbApiUrl.concat(BusiProcConstant.POST_PAYMENT_SUBMIT);
     return this.http.post(url, data);
   }
 
   getPaymentResult(documentId: string) {
-    var url = this.mainApiUrl.concat(BusiProcConstant.GET_PAYMENT_RESULT)
+    var url = this.pbApiUrl.concat(BusiProcConstant.GET_PAYMENT_RESULT)
       .replace("{id}", "" + documentId)
     return this.http.get(url);
   }
 
   getAllPayment() {
-    var url = this.mainApiUrl.concat(BusiProcConstant.GET_ALL_PAYMENT)
+    var url = this.pbApiUrl.concat(BusiProcConstant.GET_ALL_PAYMENT)
     return this.http.get(url);
   }
 
   syncPayment(data) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.POST_PAYMENT_SYNC);
+    const url = this.pbApiUrl.concat(BusiProcConstant.POST_PAYMENT_SYNC);
     return this.http.post(url, data);
   }
 

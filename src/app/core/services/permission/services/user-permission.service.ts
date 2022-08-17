@@ -19,6 +19,7 @@ export class UserPermissionService {
   /**Kiểm tra nếu không phải ROLE ADMIN thì mới sử dụng Permission Service*/ 
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
+  pbApiUrl = environment.PB_API_URL;
   userId: string = "";
   _isAdmin: boolean = false;
   _currentRole: string = "";
@@ -160,22 +161,22 @@ export class UserPermissionService {
 
   //#region Business Process Permission
   getCurrentUserPBPermissionByUserId(){
-    const url = this.mainApiUrl.concat(Constant.GET_BP_PERMISSON).replace("{userId}", this.userId);
+    const url = this.pbApiUrl.concat(Constant.GET_BP_PERMISSON).replace("{userId}", this.userId);
     return this.http.get(url);
   }
 
   getUserPBPermissionByUserId(userId: string){
-    const url = this.mainApiUrl.concat(Constant.GET_BP_PERMISSON).replace("{userId}", userId);
+    const url = this.pbApiUrl.concat(Constant.GET_BP_PERMISSON).replace("{userId}", userId);
     return this.http.get(url);
   }
 
   getUserPBPermissionByBaseStepId(baseStepId: string){ 
-    const url = this.mainApiUrl.concat(Constant.GET_BP_PERMISSON_BY_BASE_STEP).replace("{baseStepId}", baseStepId);
+    const url = this.pbApiUrl.concat(Constant.GET_BP_PERMISSON_BY_BASE_STEP).replace("{baseStepId}", baseStepId);
     return this.http.get(url);
   }
 
   getListPagingUserPBPermission(userId: string, baseStepId: string, page: number, sort: string, sortBy:string, searchKey: string) {
-    let url = this.mainApiUrl.concat(Constant.GET_LIST_PAGING_BP_PERMISSON)
+    let url = this.pbApiUrl.concat(Constant.GET_LIST_PAGING_BP_PERMISSON)
                                         .replace("{page}", "" + page)
                                         .replace("{sort}", sort)
                                         .replace("{sortBy}", sortBy)
@@ -189,17 +190,17 @@ export class UserPermissionService {
   }
 
   createUserPBPermission(data: CreateUserBPPermissionModel){
-    const url = this.mainApiUrl.concat(Constant.CRUD_BP_PERMISSON).replace("/{id}", "");
+    const url = this.pbApiUrl.concat(Constant.CRUD_BP_PERMISSON).replace("/{id}", "");
     return this.http.post(url, data);
   }
 
   updateUserPBPermission(id: string, data: CreateUserBPPermissionModel){
-    const url = this.mainApiUrl.concat(Constant.CRUD_BP_PERMISSON).replace("{id}", id);
+    const url = this.pbApiUrl.concat(Constant.CRUD_BP_PERMISSON).replace("{id}", id);
     return this.http.put(url, data);
   }
 
   deleteUserPBPermission(id: string){
-    const url = this.mainApiUrl.concat(Constant.CRUD_BP_PERMISSON).replace("{id}", id);
+    const url = this.pbApiUrl.concat(Constant.CRUD_BP_PERMISSON).replace("{id}", id);
     return this.http.delete(url);
   }
 

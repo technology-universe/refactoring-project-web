@@ -12,6 +12,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 export class BPService {
   token: string;
   mainApiUrl = environment.MAIN_API_URL;
+  pbApiUrl = environment.PB_API_URL;
 
   constructor(private http: HttpClient) { 
     this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
@@ -146,7 +147,7 @@ export class BPService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    let url = this.mainApiUrl.concat(BusiProcConstant.LIST_PROC).replace("{searchKey}", searchKey);
+    let url = this.pbApiUrl.concat(BusiProcConstant.LIST_PROC).replace("{searchKey}", searchKey);
 
     if (admstrProcedSectorId) url = url.replace("{admstrProcedSectorId}", admstrProcedSectorId)
     else url = url.replace("&admstrProcedSectorId={admstrProcedSectorId}", "");
@@ -163,7 +164,7 @@ export class BPService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PAGING_PROC)
+    const url = this.pbApiUrl.concat(BusiProcConstant.LIST_PAGING_PROC)
                                 .replace("{page}", "" + page)
                                 .replace("{sort}", sort)
                                 .replace("{sortBy}", sortBy)
@@ -177,7 +178,7 @@ export class BPService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC).replace("/{id}","");
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_PROC).replace("/{id}","");
     return this.http.post(url, data, {headers: headers});
   }
 
@@ -187,7 +188,7 @@ export class BPService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC).replace("{id}", id);
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_PROC).replace("{id}", id);
     return this.http.get(url, {headers: headers});
   }
 
@@ -197,7 +198,7 @@ export class BPService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC).replace("{id}", id);
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_PROC).replace("{id}", id);
     return this.http.put(url, data, {headers: headers});
   }
 
@@ -207,7 +208,7 @@ export class BPService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC).replace("{id}", id);
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_PROC).replace("{id}", id);
     return this.http.delete(url, {headers: headers});
   }
   //#endregion
@@ -219,7 +220,7 @@ export class BPService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PROC_STEP)
+    const url = this.pbApiUrl.concat(BusiProcConstant.LIST_PROC_STEP)
                               .replace("{admstrProcedSectorId}", admstrProcedSectorId)
                               .replace("{admstrProcedId}", admstrProcedId)
                               .replace("{searchKey}", searchKey);
@@ -232,7 +233,7 @@ export class BPService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    let url = this.mainApiUrl.concat(BusiProcConstant.LIST_PAGING_PROC_STEP)
+    let url = this.pbApiUrl.concat(BusiProcConstant.LIST_PAGING_PROC_STEP)
                                 .replace("{admstrProcedSectorId}", admstrProcedSectorId)
                                 .replace("{page}", "" + page)
                                 .replace("{sort}", sort)
@@ -250,7 +251,7 @@ export class BPService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP).replace("/{id}","");
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP).replace("/{id}","");
     return this.http.post(url, data, {headers: headers});
   }
 
@@ -260,7 +261,7 @@ export class BPService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP).replace("{id}", id);
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP).replace("{id}", id);
     return this.http.get(url, {headers: headers});
   }
 
@@ -270,7 +271,7 @@ export class BPService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP).replace("{id}", id);
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP).replace("{id}", id);
     return this.http.put(url, data, {headers: headers});
   }
 
@@ -280,7 +281,7 @@ export class BPService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP).replace("{id}", id);
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP).replace("{id}", id);
     return this.http.delete(url, {headers: headers});
   }
   //#endregion
@@ -292,7 +293,7 @@ export class BPService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PROC_STEP_LINK)
+    const url = this.pbApiUrl.concat(BusiProcConstant.LIST_PROC_STEP_LINK)
                               .replace("{admstrProcedSectorId}", admstrProcedSectorId)
                               .replace("{admstrProcedId}", admstrProcedId)
                               .replace("{searchKey}", searchKey);
@@ -305,7 +306,7 @@ export class BPService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    let url = this.mainApiUrl.concat(BusiProcConstant.LIST_PAGING_PROC_STEP_LINK)
+    let url = this.pbApiUrl.concat(BusiProcConstant.LIST_PAGING_PROC_STEP_LINK)
                                 .replace("{admstrProcedSectorId}", admstrProcedSectorId)
                                 .replace("{page}", "" + page)
                                 .replace("{sort}", sort)
@@ -329,7 +330,7 @@ export class BPService {
       sourceTargets: data
     }
     
-    const url = this.mainApiUrl.concat(BusiProcConstant.SAVE_PROC_STEP_LINK);
+    const url = this.pbApiUrl.concat(BusiProcConstant.SAVE_PROC_STEP_LINK);
     return this.http.post(url, saveData, {headers: headers});
   }
   //#endregion
@@ -341,7 +342,7 @@ export class BPService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_BASE_STEP).replace("{searchKey}", searchKey);
+    const url = this.pbApiUrl.concat(BusiProcConstant.LIST_BASE_STEP).replace("{searchKey}", searchKey);
     return this.http.get(url, {headers: headers});
   }
 
@@ -351,7 +352,7 @@ export class BPService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PAGING_BASE_STEP)
+    const url = this.pbApiUrl.concat(BusiProcConstant.LIST_PAGING_BASE_STEP)
                                 .replace("{page}", "" + page)
                                 .replace("{sort}", sort)
                                 .replace("{sortBy}", sortBy)
@@ -365,7 +366,7 @@ export class BPService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_BASE_STEP).replace("/{id}","");
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_BASE_STEP).replace("/{id}","");
     return this.http.post(url, data, {headers: headers});
   }
 
@@ -375,7 +376,7 @@ export class BPService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_BASE_STEP).replace("{id}", id);
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_BASE_STEP).replace("{id}", id);
     return this.http.get(url, {headers: headers});
   }
 
@@ -385,7 +386,7 @@ export class BPService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_BASE_STEP).replace("{id}", id);
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_BASE_STEP).replace("{id}", id);
     return this.http.put(url, data, {headers: headers});
   }
 
@@ -395,7 +396,7 @@ export class BPService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_BASE_STEP).replace("{id}", id);
+    const url = this.pbApiUrl.concat(BusiProcConstant.CRUD_BASE_STEP).replace("{id}", id);
     return this.http.delete(url, {headers: headers});
   }
   //#endregion

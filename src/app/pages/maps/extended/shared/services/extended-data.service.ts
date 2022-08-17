@@ -9,6 +9,7 @@ import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 export class ExtendedDataService {
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
+  itdApiUrl = environment.ITD_API_URL;
   
   constructor(private http: HttpClient) { }
 

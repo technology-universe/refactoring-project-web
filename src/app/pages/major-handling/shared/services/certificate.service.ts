@@ -11,6 +11,7 @@ import { FilterCertificateModel } from '../models/certificate.model';
 export class CertificateService {
   reportApiUrl = environment.REPORT_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
+  pbApiUrl = environment.PB_API_URL;
 
   constructor(private http: HttpClient) { }
 
@@ -46,12 +47,12 @@ export class CertificateService {
 
   //#region PB Certificate
   getListPBCert(searchKey: string){
-    const url = this.mainApiUrl.concat(CertificateConstant.LIST_CERTIFICATE).replace("{searchKey}", searchKey);
+    const url = this.pbApiUrl.concat(CertificateConstant.LIST_CERTIFICATE).replace("{searchKey}", searchKey);
     return this.http.get(url);
   }
 
   getListPagingPBCert(page: number, sort: string, sortBy:string, searchKey: string, filter: FilterCertificateModel){
-    const url = this.mainApiUrl.concat(CertificateConstant.LIST_PAGING_CERTIFICATE)
+    const url = this.pbApiUrl.concat(CertificateConstant.LIST_PAGING_CERTIFICATE)
                                   .replace("{page}", "" + page)
                                   .replace("{sort}", sort)
                                   .replace("{sortBy}", sortBy)
@@ -64,22 +65,22 @@ export class CertificateService {
   }
 
   createPBCert(data){
-    const url = this.mainApiUrl.concat(CertificateConstant.CRUD_CERTIFICATE).replace("/{id}", "");
+    const url = this.pbApiUrl.concat(CertificateConstant.CRUD_CERTIFICATE).replace("/{id}", "");
     return this.http.post(url, data);
   }
 
   readPBCert(id: string){
-    const url = this.mainApiUrl.concat(CertificateConstant.CRUD_CERTIFICATE).replace("{id}", id);
+    const url = this.pbApiUrl.concat(CertificateConstant.CRUD_CERTIFICATE).replace("{id}", id);
     return this.http.get(url);
   }
 
   updatePBCert(id: string, data){
-    const url = this.mainApiUrl.concat(CertificateConstant.CRUD_CERTIFICATE).replace("{id}", id);
+    const url = this.pbApiUrl.concat(CertificateConstant.CRUD_CERTIFICATE).replace("{id}", id);
     return this.http.put(url, data);
   }
 
   deletePBCert(id: string){
-    const url = this.mainApiUrl.concat(CertificateConstant.CRUD_CERTIFICATE).replace("{id}", id);
+    const url = this.pbApiUrl.concat(CertificateConstant.CRUD_CERTIFICATE).replace("{id}", id);
     return this.http.delete(url);
   }
   //#endregion

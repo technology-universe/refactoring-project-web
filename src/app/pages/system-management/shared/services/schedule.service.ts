@@ -12,26 +12,27 @@ import { WorkScheduleModel, ActionDayOffModel } from '../models/schedule.model';
 })
 export class ScheduleService {
     mainApiUrl = environment.MAIN_API_URL;
+    pbApiUrl = environment.PB_API_URL;
 
     constructor(private http: HttpClient, public translate: TranslateService) { }
 
     getListWorkSchedule(searchKey: string){
-      const url = this.mainApiUrl.concat(ScheduleConstant.LIST_WORK_SCHEDULE).replace("{searchKey}", searchKey);    
+      const url = this.pbApiUrl.concat(ScheduleConstant.LIST_WORK_SCHEDULE).replace("{searchKey}", searchKey);    
       return this.http.get(url);
     }
 
     saveConfigWorkSchedule(data: WorkScheduleModel[]){
-      const url = this.mainApiUrl.concat(ScheduleConstant.SAVE_WORK_SCHEDULE);    
+      const url = this.pbApiUrl.concat(ScheduleConstant.SAVE_WORK_SCHEDULE);    
       return this.http.post(url, data);
     }
 
     getListDayOffSchedule(searchKey: string){
-      const url = this.mainApiUrl.concat(ScheduleConstant.LIST_HOLIDAY_SCHEDULE).replace("{searchKey}", searchKey);    
+      const url = this.pbApiUrl.concat(ScheduleConstant.LIST_HOLIDAY_SCHEDULE).replace("{searchKey}", searchKey);    
       return this.http.get(url);
     }
 
     getListPagingDayOffSchedule(page: number, sort: string, sortBy:string, searchKey: string){
-      const url = this.mainApiUrl.concat(ScheduleConstant.LIST_PAGING_HOLIDAY_SCHEDULE)
+      const url = this.pbApiUrl.concat(ScheduleConstant.LIST_PAGING_HOLIDAY_SCHEDULE)
                                   .replace("{page}", "" + page)
                                   .replace("{sort}", sort)
                                   .replace("{sortBy}", sortBy)
@@ -40,22 +41,22 @@ export class ScheduleService {
     }
 
     createDayOffSchedule(data: ActionDayOffModel) {
-      const url = this.mainApiUrl.concat(ScheduleConstant.CRUD_HOLIDAY_SCHEDULE).replace("/{id}", "");    
+      const url = this.pbApiUrl.concat(ScheduleConstant.CRUD_HOLIDAY_SCHEDULE).replace("/{id}", "");    
       return this.http.post(url, data);
     }
 
     readDayOffSchedule(id: string) {
-      const url = this.mainApiUrl.concat(ScheduleConstant.CRUD_HOLIDAY_SCHEDULE).replace("{id}", id);    
+      const url = this.pbApiUrl.concat(ScheduleConstant.CRUD_HOLIDAY_SCHEDULE).replace("{id}", id);    
       return this.http.get(url);
     }
 
     updateDayOffSchedule(id: string, data: ActionDayOffModel) {
-      const url = this.mainApiUrl.concat(ScheduleConstant.CRUD_HOLIDAY_SCHEDULE).replace("{id}", id);    
+      const url = this.pbApiUrl.concat(ScheduleConstant.CRUD_HOLIDAY_SCHEDULE).replace("{id}", id);    
       return this.http.put(url, data);
     }
 
     deleteDayOffSchedule(id: string) {
-      const url = this.mainApiUrl.concat(ScheduleConstant.CRUD_HOLIDAY_SCHEDULE).replace("{id}", id);    
+      const url = this.pbApiUrl.concat(ScheduleConstant.CRUD_HOLIDAY_SCHEDULE).replace("{id}", id);    
       return this.http.delete(url);
     }
 }
