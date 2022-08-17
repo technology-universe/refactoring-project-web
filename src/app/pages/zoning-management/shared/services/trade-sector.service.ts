@@ -49,6 +49,7 @@ export class TradeSectorService {
     }
     marketDetailId: string;
     apiUrl = environment.MAIN_API_URL;
+    itpApiUrl = environment.ITP_API_URL;
     token: string;
 
     constructor(private http: HttpClient) {
@@ -61,7 +62,7 @@ export class TradeSectorService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_TRADE_SECTOR_LIST).replace("{searchKey}", searchKey)
+        const url = this.itpApiUrl.concat(Constant.ITP_TRADE_SECTOR_LIST).replace("{searchKey}", searchKey)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
         return this.http.get(url, { headers: headers });
@@ -73,7 +74,7 @@ export class TradeSectorService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl + Constant.ITP_TRADE_SECTOR_CREATE;
+        const url = this.itpApiUrl + Constant.ITP_TRADE_SECTOR_CREATE;
         return this.http.post(url, data, { headers: headers });
     }
 
@@ -83,7 +84,7 @@ export class TradeSectorService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_TRADE_SECTOR_UPDATE).replace('{id}', data.id);
+        const url = this.itpApiUrl.concat(Constant.ITP_TRADE_SECTOR_UPDATE).replace('{id}', data.id);
         return this.http.put(url, data, { headers: headers });
     }
 
@@ -93,7 +94,7 @@ export class TradeSectorService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_TRADE_SECTOR_DELETE).replace('{id}', id)
+        const url = this.itpApiUrl.concat(Constant.ITP_TRADE_SECTOR_DELETE).replace('{id}', id)
         return this.http.delete(url, { headers: headers })
     }
 
@@ -103,7 +104,7 @@ export class TradeSectorService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_TRADE_SECTOR_DETAIL).replace('{id}', id);
+        const url = this.itpApiUrl.concat(Constant.ITP_TRADE_SECTOR_DETAIL).replace('{id}', id);
         return this.http.get(url, { headers: headers });
     }
 

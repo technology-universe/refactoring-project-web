@@ -607,6 +607,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
             if (element.key === key) {
                 this.form.controls[control.code].setValue($event.target.value);
                 if (element.code === "Ward") {
+                    //TODO:V2
                     element.options = await this.getOptions('{MainApiURL}/Ward/of/' + $event.target.value);
                 }
             }
@@ -616,6 +617,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
     async getOptions(apiUrl: string) {
         let url = apiUrl;
         let res = [];
+        //TODO:V2
         if (apiUrl == "{MainApiURL}/ObjType/byObjClass/PlanningStatus?sortBy=code&sortOrder=asc&searchKey=") { // && this.planningType
             if (this.planningType.includes('MOI')) {
                 url = url + 'MOI';

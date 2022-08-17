@@ -15,6 +15,11 @@ export class FieldsService {
   //this service use to init dictionary and dropdown for fields of Popup Component
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
+  itpApiUrl = environment.ITP_API_URL;
+  catApiUrl = environment.CAT_API_URL;
+  itdApiUrl = environment.ITD_API_URL;
+  pbApiUrl = environment.PB_API_URL;
+
   reportApiUrl = environment.REPORT_API_URL;
   dictionary: LayerFieldsModel[] = [];
 
@@ -52,7 +57,13 @@ export class FieldsService {
   }
 
   getSelectboxForPopupEditor(apiUrl: string){
-    let url = apiUrl.replace('{MainApiURL}/', this.mainApiUrl).replace('{SystemApiURL}/', this.systemApiUrl).replace('{ReportApiURL}/', this.reportApiUrl);
+    let url = apiUrl.replace('{MainApiURL}/', this.mainApiUrl)
+    .replace('{SystemApiURL}/', this.systemApiUrl)
+    .replace('{ReportApiURL}/', this.reportApiUrl)
+    .replace('{CatApiURL}/', this.catApiUrl)
+    .replace('{ItdApiURL}/', this.itdApiUrl)
+    .replace('{ItpApiURL}/', this.itpApiUrl)
+    .replace('{PbApiURL}/', this.pbApiUrl)
     return this.http.get(url);
   }
 

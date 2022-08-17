@@ -46,6 +46,7 @@ export class IndustrialParkDetailService {
     typeIndPark: string;
     detailFormGroup: any;
     apiUrl = environment.MAIN_API_URL;
+    itpApiUrl = environment.ITP_API_URL;
     token: string
 
     constructor(private http: HttpClient) {
@@ -58,7 +59,7 @@ export class IndustrialParkDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_IND_PARK_DET_LIST).replace("{searchKey}", searchKey)
+        const url = this.itpApiUrl.concat(Constant.ITP_IND_PARK_DET_LIST).replace("{searchKey}", searchKey)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
 			.replace("{planningCode}", planningCode)
@@ -72,7 +73,7 @@ export class IndustrialParkDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl + Constant.ITP_IND_PARK_DET_CREATE;
+        const url = this.itpApiUrl + Constant.ITP_IND_PARK_DET_CREATE;
         return this.http.post(url, data, { headers: headers });
     }
 
@@ -82,7 +83,7 @@ export class IndustrialParkDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_IND_PARK_DET_UPDATE).replace('{id}', data.id);
+        const url = this.itpApiUrl.concat(Constant.ITP_IND_PARK_DET_UPDATE).replace('{id}', data.id);
         return this.http.put(url, data, { headers: headers });
     }
 
@@ -92,7 +93,7 @@ export class IndustrialParkDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_IND_PARK_DET_DELETE).replace('{id}', id)
+        const url = this.itpApiUrl.concat(Constant.ITP_IND_PARK_DET_DELETE).replace('{id}', id)
         return this.http.delete(url, { headers: headers })
     }
 
@@ -102,7 +103,7 @@ export class IndustrialParkDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_IND_PARK_DET_DETAIL).replace('{id}', id);
+        const url = this.itpApiUrl.concat(Constant.ITP_IND_PARK_DET_DETAIL).replace('{id}', id);
         return this.http.get(url, { headers: headers });
     }
 
@@ -151,7 +152,7 @@ export class IndustrialParkDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_INDUSTRIAL_CLUSTER_LIST)
+        const url = this.itpApiUrl.concat(Constant.ITP_INDUSTRIAL_CLUSTER_LIST)
                                                             .replace('{sortBy}', 'code')
                                                             .replace('{sortOrder}', 'asc')
                                                             .replace('{searchKey}', '')

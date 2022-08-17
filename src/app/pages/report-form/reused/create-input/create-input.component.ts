@@ -327,7 +327,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
     } else {
       this.actionFormGroup.get('idFieldParent').setValue('');
       this.actionFormGroup.get('dataSourceCode').setValue(event);
-      this.actionFormGroup.get('dataSourceApi').setValue(`{MainApiURL}/${event}?sortBy=name`);
+      this.actionFormGroup.get('dataSourceApi').setValue(`{MainApiURL}/${event}?sortBy=name`); //TODO:V2
     }
   }
 

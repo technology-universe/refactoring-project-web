@@ -168,6 +168,7 @@ export class CreateComponent implements OnInit {
         this.fieldsApiUrl = field.apiURL;
       }
       if (field.code == "Targets") {
+        //TODO:V2
         this.targetsApiUrl = "{MainApiURL}/BaseEnt"; // field.apiURL;
       }
     }

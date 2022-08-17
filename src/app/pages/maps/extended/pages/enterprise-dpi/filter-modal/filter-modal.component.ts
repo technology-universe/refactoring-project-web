@@ -36,6 +36,7 @@ export class FilterModalComponent implements OnInit {
   mainSectors: EconomicSectorModel[] = [];
   supportSectors: EconomicSectorModel[] = [];
   //Ent Type
+  //TODO:V2
   typeCodeApiUrl: string = "{MainApiURL}/ObjType/byObjClass/EnterpriseDPI";
   typeData: ObjTypeModel[] = [];
   //Nationality type

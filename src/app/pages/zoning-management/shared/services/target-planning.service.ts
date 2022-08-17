@@ -11,6 +11,7 @@ import { TargetPlanningModel } from '../models/target-planning.model';
 })
 export class TargetPlanningService {
     apiUrl = environment.MAIN_API_URL;
+    itpApiUrl = environment.ITP_API_URL;
     token: string
 
     constructor(private http: HttpClient) {
@@ -23,7 +24,7 @@ export class TargetPlanningService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_TARGET_PLANNING_LIST)
+        const url = this.itpApiUrl.concat(Constant.ITP_TARGET_PLANNING_LIST)
         return this.http.get(url, { headers: headers });
     }
 
@@ -33,7 +34,7 @@ export class TargetPlanningService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_TARGET_PLANNING_GETBYPLAN).replace("{planId}", planningId)
+        const url = this.itpApiUrl.concat(Constant.ITP_TARGET_PLANNING_GETBYPLAN).replace("{planId}", planningId)
             .replace("{classCode}", classCode)
         return this.http.get(url, { headers: headers });
     }
@@ -44,12 +45,12 @@ export class TargetPlanningService {
           'Authorization': 'Bearer ' + this.token
         });
         
-        const url = this.apiUrl.concat(Constant.ITP_TARGET_PLANNING_DETAIL).replace('{id}', id);
+        const url = this.itpApiUrl.concat(Constant.ITP_TARGET_PLANNING_DETAIL).replace('{id}', id);
         return this.http.get(url, {headers: headers});
     }
 
     search(sortBy: string, sortOrder: string, searchKey: string, planningId: string, classCode: string) {
-        const url = this.apiUrl.concat(Constant.ITP_TARGET_PLANNING_SEARCH).replace("{sortBy}", sortBy)
+        const url = this.itpApiUrl.concat(Constant.ITP_TARGET_PLANNING_SEARCH).replace("{sortBy}", sortBy)
                                                         .replace("{sortOrder}", sortOrder)
                                                         .replace("{searchKey}", searchKey)
                                                         .replace("{planningId}", planningId)
@@ -68,7 +69,7 @@ export class TargetPlanningService {
             'Authorization': 'Bearer ' + this.token
           });
       
-          const url = this.apiUrl.concat(Constant.ITP_TARGET_PLANNING_CREATE);
+          const url = this.itpApiUrl.concat(Constant.ITP_TARGET_PLANNING_CREATE);
           return this.http.post(url, data, {headers: headers});  
     }
 
@@ -78,7 +79,7 @@ export class TargetPlanningService {
             'Authorization': 'Bearer ' + this.token
           });
           
-          const url = this.apiUrl.concat(Constant.ITP_TARGET_PLANNING_UPDATE).replace('{id}', data.id);
+          const url = this.itpApiUrl.concat(Constant.ITP_TARGET_PLANNING_UPDATE).replace('{id}', data.id);
           return this.http.put(url, data, {headers: headers});
     }
 
@@ -88,7 +89,7 @@ export class TargetPlanningService {
             'Authorization': 'Bearer ' + this.token 
         });
   
-        const url = this.apiUrl.concat(Constant.ITP_TARGET_PLANNING_DELETE).replace('{id}', id)
+        const url = this.itpApiUrl.concat(Constant.ITP_TARGET_PLANNING_DELETE).replace('{id}', id)
         return this.http.delete(url, {headers: headers})
     }
 }

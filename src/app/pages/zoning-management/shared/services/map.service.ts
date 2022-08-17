@@ -34,6 +34,7 @@ import { DistrictWardModel } from '@app/pages/zoning-management/shared/models/di
 export class MapService {
   token: string = "";
   mainApiUrl = environment.MAIN_API_URL;
+  itpApiUrl = environment.ITP_API_URL;
 
   map?: Map;
   mapView?: MapView;
@@ -883,7 +884,7 @@ export class MapService {
       objectId: objectId,
       objClasses: layersCode
     }
-    const url = this.mainApiUrl.concat(LayerConstant.LAYER_ONCLICK_GET_DATA_ZONING);
+    const url = this.itpApiUrl.concat(LayerConstant.LAYER_ONCLICK_GET_DATA_ZONING);
     return this.http.post(url, data, { headers: headers });
   }
 
@@ -897,7 +898,7 @@ export class MapService {
       objectId: objectId,
       layerCode: layerCode
     }
-    const url = this.mainApiUrl.concat(LayerConstant.LAYER_ONCLICK_GET_DATA_ZONING);
+    const url = this.itpApiUrl.concat(LayerConstant.LAYER_ONCLICK_GET_DATA_ZONING);
     return this.http.post(url, data, { headers: headers });
   }
 
@@ -1004,7 +1005,7 @@ export class MapService {
       ids: ids,
       objClass: layerData
     }
-    const url = this.mainApiUrl.concat(LayerConstant.LAYER_SEARCH_SPATIAL_ZONING);
+    const url = this.itpApiUrl.concat(LayerConstant.LAYER_SEARCH_SPATIAL_ZONING);
     return this.http.post(url, data, { headers: headers });
   }
 
@@ -1018,7 +1019,7 @@ export class MapService {
       ids: ids,
       objClass: layerData
     }
-    const url = this.mainApiUrl.concat(LayerConstant.LAYER_SEARCH_SPATIAL_EXPORT_DATA_ZONING);
+    const url = this.itpApiUrl.concat(LayerConstant.LAYER_SEARCH_SPATIAL_EXPORT_DATA_ZONING);
     return this.http.post(url, data, { headers: headers, responseType: 'blob' });
   }
 
@@ -1032,7 +1033,7 @@ export class MapService {
       planningCode: planningCode,
       objClasses: layersCode
     }
-    const url = this.mainApiUrl.concat(LayerConstant.LAYER_SEARCH_SPATIAL_ZONING_GET_RESULT);
+    const url = this.itpApiUrl.concat(LayerConstant.LAYER_SEARCH_SPATIAL_ZONING_GET_RESULT);
     return this.http.post(url, data, { headers: headers });
   }
 
@@ -1046,7 +1047,7 @@ export class MapService {
       planningCode: planningCode,
       objClasses: layersCode
     }
-    const url = this.mainApiUrl.concat(LayerConstant.LAYER_SEARCH_SPATIAL_ZONING_GET_CURRENT_DATA);
+    const url = this.itpApiUrl.concat(LayerConstant.LAYER_SEARCH_SPATIAL_ZONING_GET_CURRENT_DATA);
     return this.http.post(url, data, { headers: headers });
   }
 

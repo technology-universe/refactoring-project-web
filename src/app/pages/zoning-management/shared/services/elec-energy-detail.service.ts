@@ -46,6 +46,7 @@ export class ElecEnergyDetailService {
     detailFormGroup: any;
     typeElectricityEnergy: string
     apiUrl = environment.MAIN_API_URL;
+    itpApiUrl = environment.ITP_API_URL;
     token: string;
     formGroup: any;
 
@@ -59,7 +60,7 @@ export class ElecEnergyDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_ELECTRICITY_ENERGY_DET_LIST).replace("{searchKey}", searchKey)
+        const url = this.itpApiUrl.concat(Constant.ITP_ELECTRICITY_ENERGY_DET_LIST).replace("{searchKey}", searchKey)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
 			.replace("{planningCode}", planningCode)
@@ -72,7 +73,7 @@ export class ElecEnergyDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_ELECTRICITY_ENERGY_DET_CREATE).replace('{subClass}', typeCode)
+        const url = this.itpApiUrl.concat(Constant.ITP_ELECTRICITY_ENERGY_DET_CREATE).replace('{subClass}', typeCode)
         return this.http.post(url, data, { headers: headers });
     }
 
@@ -82,7 +83,7 @@ export class ElecEnergyDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_ELECTRICITY_ENERGY_DET_UPDATE).replace('{id}', data.id).replace('{subClass}', typeCode)
+        const url = this.itpApiUrl.concat(Constant.ITP_ELECTRICITY_ENERGY_DET_UPDATE).replace('{id}', data.id).replace('{subClass}', typeCode)
         return this.http.put(url, data, { headers: headers });
     }
 
@@ -92,7 +93,7 @@ export class ElecEnergyDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_ELECTRICITY_ENERGY_DET_DELETE).replace('{id}', id)
+        const url = this.itpApiUrl.concat(Constant.ITP_ELECTRICITY_ENERGY_DET_DELETE).replace('{id}', id)
         return this.http.delete(url, { headers: headers })
     }
 
@@ -102,7 +103,7 @@ export class ElecEnergyDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_ELECTRICITY_ENERGY_DET_DETAIL).replace('{id}', id);
+        const url = this.itpApiUrl.concat(Constant.ITP_ELECTRICITY_ENERGY_DET_DETAIL).replace('{id}', id);
         return this.http.get(url, { headers: headers });
     }
 
@@ -151,7 +152,7 @@ export class ElecEnergyDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_ELECTRICITY_ENERGY_LIST)
+        const url = this.itpApiUrl.concat(Constant.ITP_ELECTRICITY_ENERGY_LIST)
             .replace('{sortBy}', 'code')
             .replace('{sortOrder}', 'asc')
             .replace('{searchKey}', '')

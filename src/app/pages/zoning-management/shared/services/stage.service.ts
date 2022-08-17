@@ -9,6 +9,7 @@ import { CacheAll } from '@core/lib/cache';
 })
 export class StageService {
     apiUrl = environment.MAIN_API_URL;
+    itpApiUrl = environment.ITP_API_URL;
     token: string
 
     constructor(private http: HttpClient) {
@@ -21,7 +22,7 @@ export class StageService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.STAGE_LIST).replace("{searchKey}", searchKey)
+        const url = this.itpApiUrl.concat(Constant.STAGE_LIST).replace("{searchKey}", searchKey)
                                                         .replace("{sortBy}", sortBy)
                                                         .replace("{sortOrder}", sortOrder)
         return this.http.get(url, { headers: headers });
@@ -33,7 +34,7 @@ export class StageService {
             'Authorization': 'Bearer ' + this.token
           });
       
-          const url = this.apiUrl + Constant.STAGE_CREATE;
+          const url = this.itpApiUrl + Constant.STAGE_CREATE;
           return this.http.post(url, data, {headers: headers});  
     }
 
@@ -43,7 +44,7 @@ export class StageService {
             'Authorization': 'Bearer ' + this.token
           });
           
-          const url = this.apiUrl.concat(Constant.STAGE_UPDATE).replace('{id}', data.id);
+          const url = this.itpApiUrl.concat(Constant.STAGE_UPDATE).replace('{id}', data.id);
           return this.http.put(url, data, {headers: headers});
     }
 
@@ -53,7 +54,7 @@ export class StageService {
             'Authorization': 'Bearer ' + this.token 
         });
   
-        const url = this.apiUrl.concat(Constant.STAGE_DELETE).replace('{id}', id)
+        const url = this.itpApiUrl.concat(Constant.STAGE_DELETE).replace('{id}', id)
         return this.http.delete(url, {headers: headers})
     }
 
@@ -63,7 +64,7 @@ export class StageService {
           'Authorization': 'Bearer ' + this.token
         });
         
-        const url = this.apiUrl.concat(Constant.STAGE_DETAIL).replace('{id}', id);
+        const url = this.itpApiUrl.concat(Constant.STAGE_DETAIL).replace('{id}', id);
         return this.http.get(url, {headers: headers});
     }
 

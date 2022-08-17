@@ -36,6 +36,7 @@ export class LayerFormService {
     }
     marketId: string
     apiUrl = environment.MAIN_API_URL;
+    itpApiUrl = environment.ITP_API_URL;
     token: string;
     childClickedEvent = new BehaviorSubject<any>({
         layerCode: '',
@@ -62,7 +63,7 @@ export class LayerFormService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_LAYER_FORM_LIST).replace("{layer_code}", layerCode).replace("{searchKey}", searchKey)
+        const url = this.itpApiUrl.concat(Constant.ITP_LAYER_FORM_LIST).replace("{layer_code}", layerCode).replace("{searchKey}", searchKey)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder);
         return this.http.get(url, { headers: headers });
@@ -74,7 +75,7 @@ export class LayerFormService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl + Constant.ITP_MARKET_CREATE;
+        const url = this.itpApiUrl + Constant.ITP_MARKET_CREATE;
         return this.http.post(url, data, { headers: headers });
     }
 
@@ -84,7 +85,7 @@ export class LayerFormService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_MARKET_UPDATE).replace('{id}', data.id);
+        const url = this.itpApiUrl.concat(Constant.ITP_MARKET_UPDATE).replace('{id}', data.id);
         return this.http.put(url, data, { headers: headers });
     }
 
@@ -94,7 +95,7 @@ export class LayerFormService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_MARKET_DELETE).replace('{id}', id)
+        const url = this.itpApiUrl.concat(Constant.ITP_MARKET_DELETE).replace('{id}', id)
         return this.http.delete(url, { headers: headers })
     }
 
@@ -104,7 +105,7 @@ export class LayerFormService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_MARKET_DETAIL).replace('{id}', id);
+        const url = this.itpApiUrl.concat(Constant.ITP_MARKET_DETAIL).replace('{id}', id);
         return this.http.get(url, { headers: headers });
     }
 
