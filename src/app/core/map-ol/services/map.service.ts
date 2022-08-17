@@ -43,12 +43,14 @@ export class MapServiceOL {
 
   //#region Constant
 
+  private readonly HOST_NAME = environment.HOST_NAME;
   private readonly MAIN_API_URL = environment.MAIN_API_URL;
   private readonly DITAGIS_API_URL = environment.ARCGIS_SXD_URL;
-  private readonly WORK_SPACE_NAME = 'DOIT_DEV';
-  private readonly GEOSERVER_WMS_API_URL = environment.GEOSERVER_WMS_API_URL
-  private readonly GEOSERVER_OWS_API_URL = environment.GEOSERVER_OWS_API_URL
-  private readonly MAPPROXY_WMTS_CAPABILITIES = environment.MAPPROXY_WMTS_CAPABILITIES;
+  private readonly WORK_SPACE_NAME = environment.GEOSERVER_WORK_SPACE_NAME;
+  private readonly GEOSERVER_WMS_API_URL = environment.GEOSERVER_URL + this.WORK_SPACE_NAME + '/wms';
+  private readonly GEOSERVER_OWS_API_URL = environment.GEOSERVER_URL + this.WORK_SPACE_NAME + '/ows';
+  private readonly MAPPROXY_URL = environment.MAPPROXY_URL;
+  private readonly MAPPROXY_WMTS_CAPABILITIES = environment.MAPPROXY_URL + '/wmts/1.0.0/WMTSCapabilities.xml';
   private readonly PROJCS_NAME_DEFAULT = SRID.WGS84.project;
   private readonly PROJCS_NAME = SRID.VN2000.project;
   private readonly CENTER_COORDINATES = [106.7, 11.15];
@@ -239,6 +241,10 @@ export class MapServiceOL {
       matrixSet: this.CUSTOM_GRID,
     });
     options.cacheSize = 256;
+    options.urls = options.urls.map(url => {
+      const newUrl = url.replace(this.HOST_NAME + '/', this.MAPPROXY_URL);
+      return newUrl;
+    });
     this._districtTileSource = this._districtTileSource ? this._districtTileSource : new WMTS(options);
 
     const layer = this.initTileLayer(this._districtTileSource);

@@ -5,6 +5,7 @@ const arcgisServerHost: string = 'https://vnptbinhduong.vn:6444';
 // const arcgisServerHost: string = "https://ct.binhduong.gov.vn";
 export const environment = {
   production: true,
+  HOST_NAME: hostname,
   SYSTEM_API_URL: hostname + '/doit-api-system/v1/',
   MAIN_API_URL: hostname + '/doit-api-main/v1/',
   CAT_API_URL: hostname + '/doit-api-cat/v1/',
@@ -31,8 +32,8 @@ export const environment = {
     ANDROID_URL: 'https://demo-digitalization.vnptit.vn/appdownload/doit-release/DOIT_RELEASE.apk',
     IOS_URL: 'https://demo-digitalization.vnptit.vn/appdownload/doit-release/DOIT_RELEASE.plist'
   },
-  GEOSERVER_WMS_API_URL: 'https://10.70.123.107/geoserver/DOIT_DEV/wms',
-  GEOSERVER_OWS_API_URL: 'https://10.70.123.107/geoserver/DOIT_DEV/ows',
-  MAPPROXY_WMTS_CAPABILITIES: 'http://10.70.123.107:8011/wmts/1.0.0/WMTSCapabilities.xml',
+  GEOSERVER_WORK_SPACE_NAME: 'DOIT_DEV',
+  GEOSERVER_URL: hostname + '/geoserver/',
+  MAPPROXY_URL: hostname + '/mapproxy/',
 };
 
