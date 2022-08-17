@@ -13,7 +13,7 @@ import ImageSource from 'ol/source/Image';
 import { ScaleLine } from 'ol/control';
 import { Icon, Style } from 'ol/style';
 import { Draw, Interaction, Modify, Snap } from 'ol/interaction';
-import { Extent, getBottomLeft, getBottomRight } from 'ol/extent';
+import { Extent, getBottomLeft } from 'ol/extent';
 import { Geometry, Polygon, Circle, MultiPolygon } from 'ol/geom';
 import { register } from 'ol/proj/proj4';
 import { fromLonLat, transform } from 'ol/proj';
@@ -31,16 +31,10 @@ import { Area } from "@app/shared/models/global.model";
 import * as turf from "@turf/turf";
 import { fromCircle } from 'ol/geom/Polygon';
 import { getArea, getLength } from 'ol/sphere';
-import TileImage from 'ol/source/TileImage';
 import ImageWrapper from 'ol/Image';
 import TileSource from 'ol/source/Tile';
-import XYZ from 'ol/source/XYZ';
 import WMTS, { optionsFromCapabilities } from 'ol/source/WMTS';
 import WMTSCapabilities from 'ol/format/WMTSCapabilities';
-import WMTSTileGrid from 'ol/tilegrid/WMTS';
-import { get as getProjection } from 'ol/proj';
-import { getTopLeft, getWidth } from 'ol/extent';
-import TileGrid from 'ol/tilegrid/TileGrid';
 
 @Injectable({
   providedIn: "root",
@@ -52,9 +46,9 @@ export class MapServiceOL {
   private readonly MAIN_API_URL = environment.MAIN_API_URL;
   private readonly DITAGIS_API_URL = environment.ARCGIS_SXD_URL;
   private readonly WORK_SPACE_NAME = 'DOIT_DEV';
-  private readonly GEOSERVER_WMS_API_URL = 'https://10.70.123.107/geoserver/DOIT_DEV/wms';
-  private readonly GEOSERVER_OWS_API_URL = 'https://10.70.123.107/geoserver/DOIT_DEV/ows';
-  private readonly MAPPROXY_WMTS_CAPABILITIES = 'http://10.70.123.107:8011/wmts/1.0.0/WMTSCapabilities.xml';
+  private readonly GEOSERVER_WMS_API_URL = environment.GEOSERVER_WMS_API_URL
+  private readonly GEOSERVER_OWS_API_URL = environment.GEOSERVER_OWS_API_URL
+  private readonly MAPPROXY_WMTS_CAPABILITIES = environment.MAPPROXY_WMTS_CAPABILITIES;
   private readonly PROJCS_NAME_DEFAULT = SRID.WGS84.project;
   private readonly PROJCS_NAME = SRID.VN2000.project;
   private readonly CENTER_COORDINATES = [106.7, 11.15];

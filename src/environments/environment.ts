@@ -23,5 +23,8 @@ export const environment = {
   DOWNLOAD_APP: {
     ANDROID_URL: 'https://demo-digitalization.vnptit.vn/appdownload/doit/DOIT_BDG.apk',
     IOS_URL: 'https://demo-digitalization.vnptit.vn/appdownload/doit/DOIT_BDG.plist'
-  }
+  },
+  GEOSERVER_WMS_API_URL: 'https://10.70.123.107/geoserver/DOIT_DEV/wms',
+  GEOSERVER_OWS_API_URL: 'https://10.70.123.107/geoserver/DOIT_DEV/ows',
+  MAPPROXY_WMTS_CAPABILITIES: 'http://10.70.123.107:8011/wmts/1.0.0/WMTSCapabilities.xml',
 };
