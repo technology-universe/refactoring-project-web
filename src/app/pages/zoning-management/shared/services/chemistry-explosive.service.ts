@@ -29,6 +29,7 @@ export class ChemistryExplosiveService {
     }
     elecEnergyId: string;
     apiUrl = environment.MAIN_API_URL;
+    itpApiUrl = environment.ITP_API_URL;
     token: string;
 
     constructor(private http: HttpClient) {
@@ -36,7 +37,7 @@ export class ChemistryExplosiveService {
     }
 
     getList(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.apiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_LIST)
+        const url = this.itpApiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_LIST)
             .replace("{searchKey}", searchKey)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
@@ -44,22 +45,22 @@ export class ChemistryExplosiveService {
     }
 
     create(data: any) {
-        const url = this.apiUrl + Constant.ITP_CHEMISTRY_EXPLOSIVE_CREATE;
+        const url = this.itpApiUrl + Constant.ITP_CHEMISTRY_EXPLOSIVE_CREATE;
         return this.http.post(url, data);
     }
 
     update(data: any) {
-        const url = this.apiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_UPDATE).replace('{id}', data.id);
+        const url = this.itpApiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_UPDATE).replace('{id}', data.id);
         return this.http.put(url, data);
     }
 
     delete(id: string) {
-        const url = this.apiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_DELETE).replace('{id}', id)
+        const url = this.itpApiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_DELETE).replace('{id}', id)
         return this.http.delete(url)
     }
 
     getDetail(id: string) {
-        const url = this.apiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_DETAIL).replace('{id}', id);
+        const url = this.itpApiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_DETAIL).replace('{id}', id);
         return this.http.get(url);
     }
 }

@@ -29,6 +29,7 @@ export class MechMetalService {
     }
     elecEnergyId: string;
     apiUrl = environment.MAIN_API_URL;
+    itpApiUrl = environment.ITP_API_URL;
     token: string;
 
     constructor(private http: HttpClient) {
@@ -41,7 +42,7 @@ export class MechMetalService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_MECH_METAL_LIST).replace("{searchKey}", searchKey)
+        const url = this.itpApiUrl.concat(Constant.ITP_MECH_METAL_LIST).replace("{searchKey}", searchKey)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
         return this.http.get(url, { headers: headers });
@@ -53,7 +54,7 @@ export class MechMetalService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl + Constant.ITP_MECH_METAL_CREATE;
+        const url = this.itpApiUrl + Constant.ITP_MECH_METAL_CREATE;
         return this.http.post(url, data, { headers: headers });
     }
 
@@ -63,7 +64,7 @@ export class MechMetalService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_MECH_METAL_UPDATE).replace('{id}', data.id);
+        const url = this.itpApiUrl.concat(Constant.ITP_MECH_METAL_UPDATE).replace('{id}', data.id);
         return this.http.put(url, data, { headers: headers });
     }
 
@@ -73,7 +74,7 @@ export class MechMetalService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_MECH_METAL_DELETE).replace('{id}', id)
+        const url = this.itpApiUrl.concat(Constant.ITP_MECH_METAL_DELETE).replace('{id}', id)
         return this.http.delete(url, { headers: headers })
     }
 
@@ -83,7 +84,7 @@ export class MechMetalService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_MECH_METAL_DETAIL).replace('{id}', id);
+        const url = this.itpApiUrl.concat(Constant.ITP_MECH_METAL_DETAIL).replace('{id}', id);
         return this.http.get(url, { headers: headers });
     }
 

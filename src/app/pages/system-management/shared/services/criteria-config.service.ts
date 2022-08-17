@@ -10,6 +10,7 @@ import { ObjTypeModel, CreateObjTypeModel, UpdateObjTypeModel } from '../../shar
 export class CriteriaConfigService {
   //auth
   mainApiUrl = environment.MAIN_API_URL;
+  itpApiUrl = environment.ITP_API_URL;
   systemApiUrl = environment.SYSTEM_API_URL;
   reportApiUrl = environment.REPORT_API_URL;
 
@@ -33,7 +34,7 @@ export class CriteriaConfigService {
   }
 
   getListObjTypeByUrl(url: string, searchKey: string, sort: string, sortBy: string){
-    if (url.includes('{MainApiURL}')) url = url.replace("{MainApiURL}/", this.mainApiUrl);
+    if (url.includes('{MainApiURL}')) url = url.replace("{MainApiURL}/", this.mainApiUrl).replace('{ItpApiURL}/', this.itpApiUrl);
     if (url.includes('{SystemApiURL}')) url = url.replace("{SystemApiURL}/", this.systemApiUrl);
     
     url = url.concat("?searchKey=", searchKey).concat("&sortOrder=", sort).concat("&sortBy=", sortBy);
