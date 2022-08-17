@@ -59,6 +59,7 @@ export class MarketDetailService {
     detailFormGroup: any
     typeMarket: string
     apiUrl = environment.MAIN_API_URL;
+    itpApiUrl = environment.ITP_API_URL;
     token: string;
     formGroup: any;
 
@@ -72,7 +73,7 @@ export class MarketDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_MARKET_DET_LIST).replace("{searchKey}", searchKey)
+        const url = this.itpApiUrl.concat(Constant.ITP_MARKET_DET_LIST).replace("{searchKey}", searchKey)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
 			.replace("{planningCode}", planningCode)
@@ -86,7 +87,7 @@ export class MarketDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl + Constant.ITP_MARKET_DET_CREATE;
+        const url = this.itpApiUrl + Constant.ITP_MARKET_DET_CREATE;
         return this.http.post(url, data, { headers: headers });
     }
 
@@ -96,7 +97,7 @@ export class MarketDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_MARKET_DET_UPDATE).replace('{id}', data.id);
+        const url = this.itpApiUrl.concat(Constant.ITP_MARKET_DET_UPDATE).replace('{id}', data.id);
         return this.http.put(url, data, { headers: headers });
     }
 
@@ -106,7 +107,7 @@ export class MarketDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_MARKET_DET_DELETE).replace('{id}', id)
+        const url = this.itpApiUrl.concat(Constant.ITP_MARKET_DET_DELETE).replace('{id}', id)
         return this.http.delete(url, { headers: headers })
     }
 
@@ -116,7 +117,7 @@ export class MarketDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_MARKET_DET_DETAIL).replace('{id}', id);
+        const url = this.itpApiUrl.concat(Constant.ITP_MARKET_DET_DETAIL).replace('{id}', id);
         return this.http.get(url, { headers: headers });
     }
 
@@ -165,7 +166,7 @@ export class MarketDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_MARKET_LIST)
+        const url = this.itpApiUrl.concat(Constant.ITP_MARKET_LIST)
             .replace('{sortBy}', 'code')
             .replace('{sortOrder}', 'asc')
             .replace('{searchKey}', '')

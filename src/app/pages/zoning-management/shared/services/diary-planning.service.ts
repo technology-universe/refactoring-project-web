@@ -12,6 +12,7 @@ import { DiaryPlanningModel } from '../models/diary-planning.model';
 })
 export class DiaryPlanningService {
     apiUrl = environment.MAIN_API_URL;
+    itpApiUrl = environment.ITP_API_URL;
     token: string
 
     constructor(private http: HttpClient) {
@@ -24,7 +25,7 @@ export class DiaryPlanningService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_DIARY_PLANNING_LIST)
+        const url = this.itpApiUrl.concat(Constant.ITP_DIARY_PLANNING_LIST)
         return this.http.get(url, { headers: headers });
     }
 
@@ -34,7 +35,7 @@ export class DiaryPlanningService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_DIARY_PLANNING_GETBYPLAN).replace("{planId}", planningId)
+        const url = this.itpApiUrl.concat(Constant.ITP_DIARY_PLANNING_GETBYPLAN).replace("{planId}", planningId)
             .replace("{classCode}", classCode)
             .replace("{sortBy}", "updateAt")
             .replace("{sortOrder}", "desc")
@@ -47,12 +48,12 @@ export class DiaryPlanningService {
           'Authorization': 'Bearer ' + this.token
         });
         
-        const url = this.apiUrl.concat(Constant.ITP_DIARY_PLANNING_DETAIL).replace('{id}', id);
+        const url = this.itpApiUrl.concat(Constant.ITP_DIARY_PLANNING_DETAIL).replace('{id}', id);
         return this.http.get(url, {headers: headers});
     }
 
     search(sortBy: string, sortOrder: string, searchKey: string, planningId: string, classCode: string) {
-        const url = this.apiUrl.concat(Constant.ITP_DIARY_PLANNING_SEARCH).replace("{sortBy}", sortBy)
+        const url = this.itpApiUrl.concat(Constant.ITP_DIARY_PLANNING_SEARCH).replace("{sortBy}", sortBy)
                                                         .replace("{sortOrder}", sortOrder)
                                                         .replace("{searchKey}", searchKey)
                                                         .replace("{planningId}", planningId)
@@ -71,7 +72,7 @@ export class DiaryPlanningService {
             'Authorization': 'Bearer ' + this.token
           });
       
-          const url = this.apiUrl.concat(Constant.ITP_DIARY_PLANNING_CREATE);
+          const url = this.itpApiUrl.concat(Constant.ITP_DIARY_PLANNING_CREATE);
           return this.http.post(url, data, {headers: headers});  
     }
 
@@ -81,7 +82,7 @@ export class DiaryPlanningService {
             'Authorization': 'Bearer ' + this.token
           });
           
-          const url = this.apiUrl.concat(Constant.ITP_DIARY_PLANNING_UPDATE).replace('{id}', data.id);
+          const url = this.itpApiUrl.concat(Constant.ITP_DIARY_PLANNING_UPDATE).replace('{id}', data.id);
           return this.http.put(url, data, {headers: headers});
     }
 
@@ -91,7 +92,7 @@ export class DiaryPlanningService {
             'Authorization': 'Bearer ' + this.token 
         });
   
-        const url = this.apiUrl.concat(Constant.ITP_DIARY_PLANNING_DELETE).replace('{id}', id)
+        const url = this.itpApiUrl.concat(Constant.ITP_DIARY_PLANNING_DELETE).replace('{id}', id)
         return this.http.delete(url, {headers: headers})
     }
 }

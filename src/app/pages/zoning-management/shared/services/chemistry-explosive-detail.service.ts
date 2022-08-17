@@ -39,6 +39,7 @@ export class ChemistryExplosiveDetailService {
     detailFormGroup: any
     typeElectricityEnergy: string
     apiUrl = environment.MAIN_API_URL;
+    itpApiUrl = environment.ITP_API_URL;
     token: string;
     formGroup: any;
 
@@ -47,7 +48,7 @@ export class ChemistryExplosiveDetailService {
     }
 
     getList(sortBy: string, sortOrder: string, searchKey: string, planningCode: string, planningType: string) {
-        const url = this.apiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_DET_LIST).replace("{searchKey}", searchKey)
+        const url = this.itpApiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_DET_LIST).replace("{searchKey}", searchKey)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
 			.replace("{planningCode}", planningCode)
@@ -56,22 +57,22 @@ export class ChemistryExplosiveDetailService {
     }
 
     create(data: any) {
-        const url = this.apiUrl + Constant.ITP_CHEMISTRY_EXPLOSIVE_DET_CREATE;
+        const url = this.itpApiUrl + Constant.ITP_CHEMISTRY_EXPLOSIVE_DET_CREATE;
         return this.http.post(url, data);
     }
 
     update(data: any) {
-        const url = this.apiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_DET_UPDATE).replace('{id}', data.id);
+        const url = this.itpApiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_DET_UPDATE).replace('{id}', data.id);
         return this.http.put(url, data);
     }
 
     delete(id: string) {
-        const url = this.apiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_DET_DELETE).replace('{id}', id)
+        const url = this.itpApiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_DET_DELETE).replace('{id}', id)
         return this.http.delete(url)
     }
 
     getDetail(id: string) {
-        const url = this.apiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_DET_DETAIL).replace('{id}', id);
+        const url = this.itpApiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_DET_DETAIL).replace('{id}', id);
         return this.http.get(url);
     }
 
@@ -100,7 +101,7 @@ export class ChemistryExplosiveDetailService {
     }
 
     getElectricityEnergy() {
-        const url = this.apiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_LIST)
+        const url = this.itpApiUrl.concat(Constant.ITP_CHEMISTRY_EXPLOSIVE_LIST)
             .replace('{sortBy}', 'code')
             .replace('{sortOrder}', 'asc')
             .replace('{searchKey}', '')

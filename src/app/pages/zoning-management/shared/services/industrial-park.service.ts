@@ -41,6 +41,7 @@ export class IndustrialParkService {
     }
     indParkId: string
     apiUrl = environment.MAIN_API_URL;
+    itpApiUrl = environment.ITP_API_URL;
     token: string
 
     constructor(private http: HttpClient) {
@@ -53,7 +54,7 @@ export class IndustrialParkService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_INDUSTRIAL_PARK_LIST).replace("{searchKey}", searchKey)
+        const url = this.itpApiUrl.concat(Constant.ITP_INDUSTRIAL_PARK_LIST).replace("{searchKey}", searchKey)
                                                         .replace("{sortBy}", sortBy)
                                                         .replace("{sortOrder}", sortOrder)
         return this.http.get(url, { headers: headers });
@@ -65,7 +66,7 @@ export class IndustrialParkService {
             'Authorization': 'Bearer ' + this.token
           });
       
-          const url = this.apiUrl + Constant.ITP_INDUSTRIAL_PARK_CREATE;
+          const url = this.itpApiUrl + Constant.ITP_INDUSTRIAL_PARK_CREATE;
           return this.http.post(url, data, {headers: headers});  
     }
 
@@ -75,7 +76,7 @@ export class IndustrialParkService {
             'Authorization': 'Bearer ' + this.token
           });
           
-          const url = this.apiUrl.concat(Constant.ITP_INDUSTRIAL_PARK_UPDATE).replace('{id}', data.id);
+          const url = this.itpApiUrl.concat(Constant.ITP_INDUSTRIAL_PARK_UPDATE).replace('{id}', data.id);
           return this.http.put(url, data, {headers: headers});
     }
 
@@ -85,7 +86,7 @@ export class IndustrialParkService {
             'Authorization': 'Bearer ' + this.token 
         });
   
-        const url = this.apiUrl.concat(Constant.ITP_INDUSTRIAL_PARK_DELETE).replace('{id}', id)
+        const url = this.itpApiUrl.concat(Constant.ITP_INDUSTRIAL_PARK_DELETE).replace('{id}', id)
         return this.http.delete(url, {headers: headers})
     }
 
@@ -95,7 +96,7 @@ export class IndustrialParkService {
           'Authorization': 'Bearer ' + this.token
         });
         
-        const url = this.apiUrl.concat(Constant.ITP_INDUSTRIAL_PARK_DETAIL).replace('{id}', id);
+        const url = this.itpApiUrl.concat(Constant.ITP_INDUSTRIAL_PARK_DETAIL).replace('{id}', id);
         return this.http.get(url, {headers: headers});
     }
 

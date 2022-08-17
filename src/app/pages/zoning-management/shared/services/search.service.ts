@@ -10,6 +10,7 @@ import { CacheAll } from '@core/lib/cache';
 export class SearchService {
   token: string;
   mainApiUrl = environment.MAIN_API_URL;
+  itpApiUrl = environment.ITP_API_URL;
 
   constructor(private http: HttpClient) {
     this.token = CacheAll.getCookie("token");
@@ -36,8 +37,8 @@ export class SearchService {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
-
-    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_PAGING_DATA)
+    //TODO:ITP
+    let url = this.itpApiUrl.concat(LayerConstant.LAYER_GET_LIST_PAGING_DATA)
       .replace("{layer_code}", layerCode)
       .replace("{page}", "" + page)
       .replace("{sort}", sort)
