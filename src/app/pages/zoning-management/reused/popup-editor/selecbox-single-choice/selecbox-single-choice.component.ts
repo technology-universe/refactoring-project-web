@@ -33,6 +33,7 @@ export class SelecboxSingleChoiceComponent implements OnInit {
   }
 
   loadData(){
+    //TODO:V2
     if (this.apiUrl == "{MainApiURL}/ObjType/byObjClass/PlanningStatus?sortBy=code&sortOrder=asc&searchKey=" && this.planningType) {
       this.apiUrl = this.apiUrl + this.planningType;
     }

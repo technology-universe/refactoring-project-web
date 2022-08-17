@@ -59,7 +59,7 @@ export class CreateComponent implements OnInit {
   clickLink(){
     let form = this.actionFormGroup.value;
     if (this.isCreateModal) {
-      let objClassType = this.criteria.apiURL.replace("{MainApiURL}/ObjType/byObjClass/", "");
+      let objClassType = this.criteria.apiURL.replace("{MainApiURL}/ObjType/byObjClass/", ""); //TODO:V2
       let data = {
         code: form.code,
         name: Basic.trimAndRemoveDoubleSpace(form.name),
