@@ -49,7 +49,7 @@ export class ExtendedDataService {
   }
 
   public getListPaging(layerCode: string, page: number, sort: string, sortBy: string, searchKey: string) {
-    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_PAGING_DATA)
+    let url = this.itdApiUrl.concat(LayerConstant.LAYER_GET_LIST_PAGING_DATA)
                                         .replace("{layer_code}", layerCode)
                                         .replace("/{layer_subCode}", "")
                                         .replace("{page}", "" + page)
@@ -61,7 +61,7 @@ export class ExtendedDataService {
   }
 
   public getListPagingByCode(layerCode: string, code: string, page: number, sort: string, sortBy: string, searchKey: string) {
-    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_PAGING_DATA_BY_CODE)
+    let url = this.itdApiUrl.concat(LayerConstant.LAYER_GET_LIST_PAGING_DATA_BY_CODE)
                                         .replace("{layer_code}", layerCode)
                                         .replace("/{layer_subCode}", "")
                                         .replace("{code}", code)
@@ -74,7 +74,7 @@ export class ExtendedDataService {
   }
 
   public getDetailById(layerCode: string, id: string) {
-    let url = this.mainApiUrl.concat(LayerConstant.LAYER_DETAIL_DATA)
+    let url = this.itdApiUrl.concat(LayerConstant.LAYER_DETAIL_DATA)
                              .replace("{layer_code}", layerCode)
                              .replace("/{layer_subCode}", "")
                              .replace("{data_id}", id);
@@ -84,7 +84,7 @@ export class ExtendedDataService {
   }
 
   public createData(layerCode: string, data) {
-    let url = this.mainApiUrl.concat(LayerConstant.LAYER_CREATE_DATA)
+    let url = this.itdApiUrl.concat(LayerConstant.LAYER_CREATE_DATA)
                               .replace("{layer_code}", layerCode)                             
                               .replace("/{layer_subCode}", "");
 
@@ -92,7 +92,7 @@ export class ExtendedDataService {
   }
 
   public updateData(layerCode: string, id: string, data) {
-    let url = this.mainApiUrl.concat(LayerConstant.LAYER_UPDATE_DATA)
+    let url = this.itdApiUrl.concat(LayerConstant.LAYER_UPDATE_DATA)
                             .replace("{layer_code}", layerCode)
                             .replace("{data_id}", id)
                             .replace("/{layer_subCode}", "");
@@ -101,7 +101,7 @@ export class ExtendedDataService {
   }
 
   public deleteData(layerCode: string, id: string) {
-    let url = this.mainApiUrl.concat(LayerConstant.LAYER_DELETE_DATA)
+    let url = this.itdApiUrl.concat(LayerConstant.LAYER_DELETE_DATA)
                               .replace("{layer_code}", layerCode)
                               .replace("{data_id}", id)
                               .replace("/{layer_subCode}", "");
@@ -110,7 +110,7 @@ export class ExtendedDataService {
   }
 
   public getListLinkDataByCode(linkCode: string, code: string, sort?: string, sortBy?: string) {
-    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA_BY_CODE)
+    let url = this.itdApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA_BY_CODE)
                               .replace("{layer_code}", linkCode)
                               .replace("/{layer_subCode}", "")
                               .replace("{code}", code);

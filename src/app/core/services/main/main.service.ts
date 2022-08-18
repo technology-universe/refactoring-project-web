@@ -134,12 +134,12 @@ export class MainService {
 
   //#region BaseEnt
   getAllBaseEnt(){
-    let url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_LIST).replace("objClassCode={layer_code}&objClassSubCode={layer_subCode}&", "");
+    let url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_LIST).replace("objClassCode={layer_code}&objClassSubCode={layer_subCode}&", "");
     return this.http.get(url);
   }
 
   getListBaseEnt(layerCode: string, layerSubCode: string){
-    let url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_LIST).replace("{layer_code}", layerCode);
+    let url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_LIST).replace("{layer_code}", layerCode);
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("&objClassSubCode={layer_subCode}", "");
 
@@ -147,7 +147,7 @@ export class MainService {
   }
 
   getListPagingBaseEnt(page: number, sort: string, sortBy: string, searchKey: string){    
-    const url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_LIST_PAGING)
+    const url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_LIST_PAGING)
                                   .replace("{page}", "" + page)
                                   .replace("{sort}", sort)
                                   .replace("{sortBy}", sortBy)
@@ -157,17 +157,17 @@ export class MainService {
   }
 
   getBaseEntById(id: string){
-    const url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL).replace("{id}", id);
+    const url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL).replace("{id}", id);
     return this.http.get(url);
   }
 
   getBaseEntByCode(code: string){
-    const url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL_BY_CODE).replace("{code}", code);
+    const url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL_BY_CODE).replace("{code}", code);
     return this.http.get(url);
   }
 
   getBaseEntByBusinessCode(businessCode: string){
-    const url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL_BY_BUSINESS_CODE).replace("{businessCode}", businessCode);
+    const url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL_BY_BUSINESS_CODE).replace("{businessCode}", businessCode);
     return this.http.get(url);
   }
 

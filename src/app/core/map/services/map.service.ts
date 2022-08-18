@@ -47,6 +47,7 @@ import { Constant } from "@app/core/constant/api-main/Constant";
 export class MapService {
   mainApiUrl = environment.MAIN_API_URL;
   ditagisApiUrl = environment.ARCGIS_SXD_URL;
+  itdApiUrl = environment.ITD_API_URL;
 
   map?: Map;
   mapView?: MapView;
@@ -1700,13 +1701,13 @@ export class MapService {
   }
 
   public addFeatureToLayer(layerCode: string, layerSubCode: string, data) {
-    let url = this.mainApiUrl
+    let url = this.itdApiUrl
       .concat(LayerConstant.LAYER_CREATE_DATA)
       .replace("{layer_code}", layerCode);
 
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
-    console.log("url", url);
+
     return this.http.post(url, data);
   }
 
@@ -1716,7 +1717,7 @@ export class MapService {
     featureId: string,
     updateData
   ) {
-    let url = this.mainApiUrl
+    let url = this.itdApiUrl
       .concat(LayerConstant.LAYER_UPDATE_DATA)
       .replace("{layer_code}", layerCode)
       .replace("{data_id}", featureId);
@@ -1732,7 +1733,7 @@ export class MapService {
     layerSubCode: string,
     featureId: string
   ) {
-    let url = this.mainApiUrl
+    let url = this.itdApiUrl
       .concat(LayerConstant.LAYER_DELETE_DATA)
       .replace("{layer_code}", layerCode.toLowerCase())
       .replace("{data_id}", featureId);

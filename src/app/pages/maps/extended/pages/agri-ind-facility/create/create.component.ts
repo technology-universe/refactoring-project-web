@@ -200,6 +200,7 @@ export class CreateComponent implements OnInit {
   }
 
   create(data) {
+    
     this.extendedDataService.createData(this.extendedCode, data).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {

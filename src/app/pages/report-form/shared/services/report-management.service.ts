@@ -12,6 +12,7 @@ export class ReportManagementService {
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
   reportAPI = environment.REPORT_API_URL;
+  itdApiUrl = environment.ITD_API_URL;
 
   constructor(
     private http: HttpClient,
@@ -58,7 +59,7 @@ export class ReportManagementService {
   }
 
   getEnterpriseByBussinessCode(businessCode) {
-    const url = this.mainApiUrl.concat(`${ConstantReport.ESR_CRUD_BESE_ENT_BUSINESSOCDE}`)
+    const url = this.itdApiUrl.concat(`${ConstantReport.ESR_CRUD_BESE_ENT_BUSINESSOCDE}`)
       .replace('{code}', businessCode);
     return this.http.get(url);
   }

@@ -10,6 +10,7 @@ import { Constant as ContantDepartment } from "@app/core/constant/api-main/Const
 export class PlanService {
     systemApiUrl = environment.SYSTEM_API_URL;
     mainApiUrl = environment.MAIN_API_URL;
+    itdApiUrl = environment.ITD_API_URL;
 
     constructor(private http: HttpClient) { }
 
@@ -82,7 +83,7 @@ export class PlanService {
     }
 
     getFileInspectionBussiness(ids: string[]) {
-        var url = this.mainApiUrl.concat(InspectionConstant.DOWNLOADFILE_INSPECTION)
+        var url = this.itdApiUrl.concat(InspectionConstant.DOWNLOADFILE_INSPECTION)
         return this.http.post(url, ids, { responseType: 'blob' });
     }
 

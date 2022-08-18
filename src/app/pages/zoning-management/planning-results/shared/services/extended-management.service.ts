@@ -13,6 +13,7 @@ import { Constant } from '@core/constant/api-system/Constant';
 export class ExtendedManagementService {
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
+  itdApiUrl = environment.ITD_API_URL;
   token: string;
   
   constructor(private http: HttpClient) { 
@@ -25,7 +26,7 @@ export class ExtendedManagementService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    let url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_LIST).replace("{layer_code}", layerCode);
+    let url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_LIST).replace("{layer_code}", layerCode);
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("&objClassSubCode={layer_subCode}", "");
 
@@ -38,7 +39,7 @@ export class ExtendedManagementService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_LIST_PAGING)
+    const url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_LIST_PAGING)
                                   .replace("{page}", "" + page)
                                   .replace("{sort}", sort)
                                   .replace("{sortBy}", sortBy)
@@ -53,7 +54,7 @@ export class ExtendedManagementService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL).replace("{id}", id);
+    const url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL).replace("{id}", id);
     return this.http.get(url, {headers: headers});
   }
 
@@ -63,7 +64,7 @@ export class ExtendedManagementService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL_BY_CODE).replace("{code}", code);
+    const url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL_BY_CODE).replace("{code}", code);
     return this.http.get(url, {headers: headers});
   }
   //#endregion

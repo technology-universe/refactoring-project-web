@@ -11,6 +11,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 })
 export class EconomicSectorService {
     mainApiUrl = environment.MAIN_API_URL;
+    itdApiUrl = environment.ITD_API_URL;
     token: string
     userId: string
 
