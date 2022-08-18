@@ -242,7 +242,7 @@ export class MapServiceOL {
     });
     options.cacheSize = 256;
     options.urls = options.urls.map(url => {
-      const newUrl = url.replace(this.HOST_NAME + '/', this.MAPPROXY_URL);
+      const newUrl = url.replace(this.HOST_NAME, this.MAPPROXY_URL);
       return newUrl;
     });
     this._districtTileSource = this._districtTileSource ? this._districtTileSource : new WMTS(options);
