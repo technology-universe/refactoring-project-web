@@ -71,6 +71,7 @@ export class LinkTableMngComponent implements OnInit {
   _permissionUpdateType: PermissionType = PermissionType.update;
   _permissionDeleteType: PermissionType = PermissionType.delete;
 
+  showOrderNum = false;
   constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
     private authService: AuthService, private mapService: MapService, private userPermService: UserPermissionService) { }
 
@@ -107,6 +108,10 @@ export class LinkTableMngComponent implements OnInit {
     this.childData = data;
     if (this.parentData.businessCode) this.usedCode = this.parentData.businessCode;
     else this.usedCode = this.parentData.code;
+
+    // *ngIf show order number
+    this.showOrderNum = this.childData.code == "IndustrialClusterEnt" ? true : false
+    
     this.loadData(this.childData.code, this.usedCode, this.searchKey);
     this.getCurrentObjClass(this.childData.code, this.childData.subCode);
     this.getLayerFields(this.childData.code, this.childData.subCode);
@@ -317,5 +322,9 @@ export class LinkTableMngComponent implements OnInit {
     } else {
       this.toast.error(this.translate.instant("global_attach_file_not_found"));
     }
+  }
+
+  calcOrderNum(index: number) {
+    return (this.pageSize * (this.page - 1)) + (index + 1)
   }
 }
