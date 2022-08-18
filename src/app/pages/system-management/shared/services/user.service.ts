@@ -10,6 +10,7 @@ import { UsersModel, CreateUserModel, UpdateUserModel } from '../../shared/model
 export class UserService {
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
+  catApiUrl = environment.CAT_API_URL;
   userSample: UsersModel = {
     birthday: "",
     address: "",
@@ -123,12 +124,12 @@ export class UserService {
   }
 
   getListPositions(){
-    const url = this.mainApiUrl.concat(Constant.POSITION_GET_LIST);
+    const url = this.catApiUrl.concat(Constant.POSITION_GET_LIST);
     return this.http.get(url);
   }
 
   getListDepartments(){
-    const url = this.mainApiUrl.concat(Constant.DEPARTMENT_GET_LIST);
+    const url = this.catApiUrl.concat(Constant.DEPARTMENT_GET_LIST);
     return this.http.get(url);
   }
 }

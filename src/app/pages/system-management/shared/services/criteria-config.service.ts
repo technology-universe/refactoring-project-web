@@ -11,6 +11,7 @@ export class CriteriaConfigService {
   //auth
   mainApiUrl = environment.MAIN_API_URL;
   itpApiUrl = environment.ITP_API_URL;
+  catApiUrl = environment.CAT_API_URL;
   systemApiUrl = environment.SYSTEM_API_URL;
   reportApiUrl = environment.REPORT_API_URL;
 
@@ -25,7 +26,7 @@ export class CriteriaConfigService {
   constructor(private http: HttpClient) { }
 
   getListObjTypeByCriteria(criteria: string, searchKey: string, sort: string, sortBy: string){    
-    const url = this.mainApiUrl.concat(Constant.OBJECT_TYPE_GET_LIST_BY_OBJ_CLASS)
+    const url = this.catApiUrl.concat(Constant.OBJECT_TYPE_GET_LIST_BY_OBJ_CLASS)
                                 .replace("{searchKey}", searchKey)
                                 .replace("{sort}", sort)
                                 .replace("{sortBy}", sortBy)
@@ -56,22 +57,22 @@ export class CriteriaConfigService {
   }
 
   getObjTypeDetail(id: string){
-    const url = this.mainApiUrl.concat(Constant.OBJECT_TYPE_DETAIL).replace("{id}", id);                               
+    const url = this.catApiUrl.concat(Constant.OBJECT_TYPE_DETAIL).replace("{id}", id);                               
     return this.http.get(url);
   }
 
   createObjType(data: CreateObjTypeModel){
-    const url = this.mainApiUrl.concat(Constant.OBJECT_TYPE_CREATE);                    
+    const url = this.catApiUrl.concat(Constant.OBJECT_TYPE_CREATE);                    
     return this.http.post(url, data);
   }
 
   updateObjType(id: string, data: UpdateObjTypeModel){
-    const url = this.mainApiUrl.concat(Constant.OBJECT_TYPE_UPDATE).replace("{id}", id);                       
+    const url = this.catApiUrl.concat(Constant.OBJECT_TYPE_UPDATE).replace("{id}", id);                       
     return this.http.put(url, data);
   }
 
   deleteObjType(id: string){
-    const url = this.mainApiUrl.concat(Constant.OBJECT_TYPE_DELETE).replace("{id}", id);                            
+    const url = this.catApiUrl.concat(Constant.OBJECT_TYPE_DELETE).replace("{id}", id);                            
     return this.http.delete(url);
   }
 }

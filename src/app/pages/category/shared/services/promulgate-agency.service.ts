@@ -10,6 +10,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 })
 export class PromulgateAgencyService {
     mainApiUrl = environment.MAIN_API_URL;
+    catApiUrl = environment.CAT_API_URL;
     //auth
     token: string;
     userId: string;
@@ -20,7 +21,7 @@ export class PromulgateAgencyService {
     }
 
     listPromulgateAgencys(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.PROMULGATE_AGENCY_LIST)
+        const url = this.catApiUrl.concat(Constant.PROMULGATE_AGENCY_LIST)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
@@ -28,7 +29,7 @@ export class PromulgateAgencyService {
     }
 
     listPagingPromulgateAgencys(page: number, sortOrder: string, sortBy: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.PROMULGATE_AGENCY_LIST_PAGING)
+        const url = this.catApiUrl.concat(Constant.PROMULGATE_AGENCY_LIST_PAGING)
             .replace("{page}", "" + page)
             .replace("{sort}", sortOrder)
             .replace("{sortBy}", sortBy)
@@ -37,22 +38,22 @@ export class PromulgateAgencyService {
     }
 
     create(data: any) {
-        const url = this.mainApiUrl.concat(Constant.PROMULGATE_AGENCY_CRUD).replace("/{id}", "");
+        const url = this.catApiUrl.concat(Constant.PROMULGATE_AGENCY_CRUD).replace("/{id}", "");
         return this.http.post(url, data);
     }
 
     update(data: any) {
-        const url = this.mainApiUrl.concat(Constant.PROMULGATE_AGENCY_CRUD).replace("{id}", data.id);
+        const url = this.catApiUrl.concat(Constant.PROMULGATE_AGENCY_CRUD).replace("{id}", data.id);
         return this.http.put(url, data);
     }
 
     read(id: string) {
-        const url = this.mainApiUrl.concat(Constant.PROMULGATE_AGENCY_CRUD).replace("{id}", id);
+        const url = this.catApiUrl.concat(Constant.PROMULGATE_AGENCY_CRUD).replace("{id}", id);
         return this.http.get(url);
     }
 
     delete(id: string) {
-        const url = this.mainApiUrl.concat(Constant.PROMULGATE_AGENCY_CRUD).replace("{id}", id);
+        const url = this.catApiUrl.concat(Constant.PROMULGATE_AGENCY_CRUD).replace("{id}", id);
         return this.http.delete(url);
     }
 }

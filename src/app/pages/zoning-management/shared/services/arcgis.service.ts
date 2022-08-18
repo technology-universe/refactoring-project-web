@@ -18,11 +18,13 @@ import {
 import { MappingApi } from '../utils/mapping-api'
 import { Observable } from 'rxjs';
 import { map, retry, catchError } from 'rxjs/operators'
+import { environment } from '@env/environment';
 @Injectable({
   providedIn: 'root'
 })
 export class ArcgisService {
   private apiURl: string = 'http://113.161.160.168:9978'
+  catApiUrl = environment.CAT_API_URL;
   private token: string;
   constructor(private http: HttpClient) {
     this.token = CacheAll.getCookie("token");
@@ -268,7 +270,7 @@ export class ArcgisService {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
-    const url = `${this.apiURl}/${Constant.GET_LIST_DISTRICT}`
+    const url = `${this.catApiUrl}/${Constant.GET_LIST_DISTRICT}`
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder)
       .replace('{searchKey}', searchKey)

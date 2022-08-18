@@ -11,6 +11,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 })
 export class ProdEqptElectricService {
     mainApiUrl = environment.MAIN_API_URL;
+    catApiUrl = environment.CAT_API_URL;
 
     token: string
     userId: string
@@ -21,12 +22,12 @@ export class ProdEqptElectricService {
     }
 
     getDetail(id: string) {
-        const url = this.mainApiUrl.concat(Constant.PRODEQPTELECTRIC_DETAIL).replace('{id}', id);
+        const url = this.catApiUrl.concat(Constant.PRODEQPTELECTRIC_DETAIL).replace('{id}', id);
         return this.http.get(url);
     }
 
     getList(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.PRODEQPTELECTRIC_SEARCH)
+        const url = this.catApiUrl.concat(Constant.PRODEQPTELECTRIC_SEARCH)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
@@ -34,22 +35,22 @@ export class ProdEqptElectricService {
     }
 
     create(data: any) {
-        const url = this.mainApiUrl.concat(Constant.PRODEQPTELECTRIC_CREATE);
+        const url = this.catApiUrl.concat(Constant.PRODEQPTELECTRIC_CREATE);
         return this.http.post(url, data);
     }
 
     update(data: ProdEqptElectricModel) {
-        const url = this.mainApiUrl.concat(Constant.PRODEQPTELECTRIC_UPDATE).replace('{id}', data.id);
+        const url = this.catApiUrl.concat(Constant.PRODEQPTELECTRIC_UPDATE).replace('{id}', data.id);
         return this.http.put(url, data);
     }
 
     delete(id: string) {
-        const url = this.mainApiUrl.concat(Constant.PRODEQPTELECTRIC_DELETE).replace('{id}', id)
+        const url = this.catApiUrl.concat(Constant.PRODEQPTELECTRIC_DELETE).replace('{id}', id)
         return this.http.delete(url)
     }
 
     getListHide(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.PRODEQPTELECTRIC_GET_HIDE).replace("{userId}", userId)
+        const url = this.catApiUrl.concat(Constant.PRODEQPTELECTRIC_GET_HIDE).replace("{userId}", userId)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
@@ -57,7 +58,7 @@ export class ProdEqptElectricService {
     }
 
     getListShow(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.PRODEQPTELECTRIC_GET_SHOW)
+        const url = this.catApiUrl.concat(Constant.PRODEQPTELECTRIC_GET_SHOW)
             .replace("{userId}", userId)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)

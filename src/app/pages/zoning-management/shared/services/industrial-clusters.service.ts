@@ -42,6 +42,7 @@ export class IndustrialClustersService {
     indCltId: string
     apiUrl = environment.MAIN_API_URL;
     itpApiUrl = environment.ITP_API_URL;
+    catApiUrl = environment.CAT_API_URL;
     token: string;
 
     constructor(private http: HttpClient) {
@@ -106,7 +107,7 @@ export class IndustrialClustersService {
             'Authorization': 'Bearer ' + this.token
           });
           
-          const url = this.apiUrl.concat(Constant.CAREER_LIST).replace("{searchKey}", searchKey)
+          const url = this.catApiUrl.concat(Constant.CAREER_LIST).replace("{searchKey}", searchKey)
                                                             .replace("{sortBy}", sortBy)
                                                             .replace("{sortOrder}", sortOrder)
           return this.http.get(url, {headers: headers});

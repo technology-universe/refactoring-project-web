@@ -10,6 +10,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 })
 export class LegalDocService {
     mainApiUrl = environment.MAIN_API_URL;
+    catApiUrl = environment.CAT_API_URL;
     //auth
     token: string;
     userId: string;
@@ -20,7 +21,7 @@ export class LegalDocService {
     }
 
     listLegalDocs(sortBy: string, sortOrder: string, searchKey: string, urlJoint: string) {
-        const url = this.mainApiUrl.concat(Constant.LEGALDOC_LIST).concat(urlJoint)
+        const url = this.catApiUrl.concat(Constant.LEGALDOC_LIST).concat(urlJoint)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
@@ -28,7 +29,7 @@ export class LegalDocService {
     }
 
     listPagingLegalDocs(page: number, sortBy: string, sortOrder: string, searchKey: string, urlJoint: string) {
-        const url = this.mainApiUrl.concat(Constant.LEGALDOC_LIST_PAGING).concat(urlJoint)
+        const url = this.catApiUrl.concat(Constant.LEGALDOC_LIST_PAGING).concat(urlJoint)
             .replace("{page}", "" + page)
             .replace("{sortOrder}", sortOrder)
             .replace("{sortBy}", sortBy)
@@ -37,27 +38,27 @@ export class LegalDocService {
     }
 
     create(data: any) {
-        const url = this.mainApiUrl.concat(Constant.LEGALDOC_CRUD).replace("/{id}", "");
+        const url = this.catApiUrl.concat(Constant.LEGALDOC_CRUD).replace("/{id}", "");
         return this.http.post(url, data);
     }
 
     update(data: any) {
-        const url = this.mainApiUrl.concat(Constant.LEGALDOC_CRUD).replace("{id}", data.id);
+        const url = this.catApiUrl.concat(Constant.LEGALDOC_CRUD).replace("{id}", data.id);
         return this.http.put(url, data);
     }
 
     read(id: string) {
-        const url = this.mainApiUrl.concat(Constant.LEGALDOC_CRUD).replace("{id}", id);
+        const url = this.catApiUrl.concat(Constant.LEGALDOC_CRUD).replace("{id}", id);
         return this.http.get(url);
     }
 
     delete(id: string) {
-        const url = this.mainApiUrl.concat(Constant.LEGALDOC_CRUD).replace("{id}", id);
+        const url = this.catApiUrl.concat(Constant.LEGALDOC_CRUD).replace("{id}", id);
         return this.http.delete(url);
     }
 
     objType_list_by_objClass(objClass: string) {
-        const url = this.mainApiUrl.concat(Constant.OBJ_TYPE_OBJ_CLASS).replace("{objClass}", objClass);
+        const url = this.catApiUrl.concat(Constant.OBJ_TYPE_OBJ_CLASS).replace("{objClass}", objClass);
         return this.http.get(url);
     }
 

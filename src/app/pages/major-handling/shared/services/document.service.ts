@@ -24,6 +24,7 @@ export class DocumentService {
 
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
+  catApiUrl = environment.CAT_API_URL;
   reportAPI = environment.REPORT_API_URL;
   pbApiUrl = environment.PB_API_URL;
 
@@ -80,13 +81,13 @@ export class DocumentService {
   }
 
   getAdmstrProcedSectorById(id: string) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.GET_ADMSTR_PROCEDSECTOR_ID}`
+    const url = `${this.catApiUrl}${BusiProcConstant.GET_ADMSTR_PROCEDSECTOR_ID}`
       .replace("{id}", id);
     return this.http.get(url);
   }
 
   getFormOfSubm() {
-    const url = `${this.mainApiUrl}${BusiProcConstant.GET_FORM_OF_SUBM}`;
+    const url = `${this.catApiUrl}${BusiProcConstant.GET_FORM_OF_SUBM}`;
     return this.http.get(url);
   }
 
@@ -105,7 +106,7 @@ export class DocumentService {
   }
 
   getListAppraisalResult() {
-    const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_APPRAISAL_RESULT}`
+    const url = `${this.catApiUrl}${BusiProcConstant.GET_LIST_APPRAISAL_RESULT}`
     return this.http.get(url);
   }
   updateAppraisal(data, id) {
@@ -177,7 +178,7 @@ export class DocumentService {
   }
 
   getListDepartment(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
-    const url = this.mainApiUrl.concat(ContantDepartment.DEPARTMENT_LIST)
+    const url = this.catApiUrl.concat(ContantDepartment.DEPARTMENT_LIST)
       .replace("{sortBy}", sortBy)
       .replace("{sortOrder}", sortOrder)
       .replace("{searchKey}", searchKey);
@@ -185,7 +186,7 @@ export class DocumentService {
     return this.http.get(url);
   }
   getListDistrict(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
-    const url = `${this.mainApiUrl}${Constant.GET_LIST_DISTRICT}`
+    const url = `${this.catApiUrl}${Constant.GET_LIST_DISTRICT}`
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder)
       .replace('{searchKey}', searchKey)
@@ -194,7 +195,7 @@ export class DocumentService {
   }
 
   getListWardOfDistrictCode(districtCode: string = 'districtCode', sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
-    const url = `${this.mainApiUrl}${ConstantReport.GET_LIST_WARD_OF_DISTRICT}`
+    const url = `${this.catApiUrl}${ConstantReport.GET_LIST_WARD_OF_DISTRICT}`
       .replace('{districtCode}', districtCode)
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder)
@@ -204,15 +205,15 @@ export class DocumentService {
   }
 
   getListAdmProcedSector() {
-    const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_ADMPROCEDSECTOR}`
+    const url = `${this.catApiUrl}${BusiProcConstant.GET_LIST_ADMPROCEDSECTOR}`
     return this.http.get<any>(url)
   }
   getAdmstrProced(admstrProcedSectorId) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_ADMSTRPROCED}?admstrProcedSectorId=${admstrProcedSectorId}`
+    const url = `${this.catApiUrl}${BusiProcConstant.GET_LIST_ADMSTRPROCED}?admstrProcedSectorId=${admstrProcedSectorId}`
     return this.http.get<any>(url)
   }
   getListObjType() {
-    const url = `${this.mainApiUrl}${BusiProcConstant.GET_OBJTYPE_BY_OBJCLASS}`
+    const url = `${this.catApiUrl}${BusiProcConstant.GET_OBJTYPE_BY_OBJCLASS}`
     return this.http.get<any>(url)
   }
 

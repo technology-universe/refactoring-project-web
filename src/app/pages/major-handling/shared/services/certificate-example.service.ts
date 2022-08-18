@@ -12,6 +12,7 @@ export class CertificateExampleService {
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
   reportAPI = environment.REPORT_API_URL;
+  catApiUrl = environment.CAT_API_URL;
   constructor(
     private http: HttpClient,
     public translate: TranslateService
@@ -21,11 +22,11 @@ export class CertificateExampleService {
     return this.http.get(url);
   }
   getListAdmProcedSector() {
-    const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_ADMPROCEDSECTOR}`
+    const url = `${this.catApiUrl}${BusiProcConstant.GET_LIST_ADMPROCEDSECTOR}`
     return this.http.get<any>(url)
   }
   getAdmstrProced(admstrProcedSectorId) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_ADMSTRPROCED}?admstrProcedSectorId=${admstrProcedSectorId}`
+    const url = `${this.catApiUrl}${BusiProcConstant.GET_LIST_ADMSTRPROCED}?admstrProcedSectorId=${admstrProcedSectorId}`
     return this.http.get<any>(url)
   }
   getListLayer(searchKey: string) {

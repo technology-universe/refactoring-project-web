@@ -37,10 +37,11 @@ export class ReportService {
     reportAPI = environment.REPORT_API_URL;
     systemApiUrl = environment.SYSTEM_API_URL;
     pbApiUrl = environment.PB_API_URL;
+    catApiUrl = environment.CAT_API_URL;
 
 
     getListDepartment(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
-        const url = this.mainApiUrl.concat(ContantDepartment.DEPARTMENT_LIST)
+        const url = this.catApiUrl.concat(ContantDepartment.DEPARTMENT_LIST)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey);
@@ -48,7 +49,7 @@ export class ReportService {
         return this.http.get(url);
     }
     getListProcedure(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', code) {
-        const url = `${this.mainApiUrl}${ContantDepartment.AF_GET_LIST}&departmentCode=${code}`
+        const url = `${this.catApiUrl}${ContantDepartment.AF_GET_LIST}&departmentCode=${code}`
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey);
@@ -61,12 +62,12 @@ export class ReportService {
         return this.http.get(url);
     }
     getListTypeObjCert(code: string) {
-        const url = this.mainApiUrl.concat(ContantDepartment.DEPART_OBJECT_CLASS_GET_LIST)
+        const url = this.catApiUrl.concat(ContantDepartment.DEPART_OBJECT_CLASS_GET_LIST)
             .replace("{code}", code)
         return this.http.get(url);
     }
     getListDistrict(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
-        const url = `${this.mainApiUrl}${Constant.GET_LIST_DISTRICT}`
+        const url = `${this.catApiUrl}${Constant.GET_LIST_DISTRICT}`
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
@@ -78,7 +79,7 @@ export class ReportService {
         return this.http.get<any>(url)
     }
     getListWardOfDistrictCode(districtCode: string = 'districtCode', sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
-        const url = `${this.mainApiUrl}${ConstantReport.GET_LIST_WARD_OF_DISTRICT}`
+        const url = `${this.catApiUrl}${ConstantReport.GET_LIST_WARD_OF_DISTRICT}`
             .replace('{districtCode}', districtCode)
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)

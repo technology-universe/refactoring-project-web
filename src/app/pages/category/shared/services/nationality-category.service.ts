@@ -10,6 +10,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 })
 export class NationalityService {
     mainApiUrl = environment.MAIN_API_URL;
+    catApiUrl = environment.CAT_API_URL;
     //auth
     token: string;
     userId: string;
@@ -20,12 +21,12 @@ export class NationalityService {
     }
 
     getAllNationalitys() {
-        const url = this.mainApiUrl.concat(Constant.NATINALITY_LIST);
+        const url = this.catApiUrl.concat(Constant.NATINALITY_LIST);
         return this.http.get(url);
     }
 
     searchNationalitys(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.NATINALITY_SEARCH)
+        const url = this.catApiUrl.concat(Constant.NATINALITY_SEARCH)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
@@ -33,12 +34,12 @@ export class NationalityService {
     }
 
     create(data: any) {
-        let url = this.mainApiUrl.concat(Constant.NATINALITY_CREATE);
+        let url = this.catApiUrl.concat(Constant.NATINALITY_CREATE);
         return this.http.post(url, data).toPromise()
     }
 
     update(data: any, id: string) {
-        let url = this.mainApiUrl.concat(Constant.NATINALITY_UPDATE).replace('{id}', id);
+        let url = this.catApiUrl.concat(Constant.NATINALITY_UPDATE).replace('{id}', id);
         return this.http.put(url, data).toPromise()
     }
 }

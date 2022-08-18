@@ -21,13 +21,14 @@ export class ServiceDigitizedRecordsService {
   mainApiUrl = environment.MAIN_API_URL;
   pbApiUrl = environment.PB_API_URL;
   reportAPI = environment.REPORT_API_URL;
+  catApiUrl = environment.CAT_API_URL;
 
   getListDepartment(
     sortBy: string = "code",
     sortOrder: string = "asc",
     searchKey: string = ""
   ) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(ContantDepartment.DEPARTMENT_LIST_SHOW)
       .replace("{sortBy}", sortBy)
       .replace("{sortOrder}", sortOrder)
@@ -40,7 +41,7 @@ export class ServiceDigitizedRecordsService {
     sortOrder: string = "asc",
     searchKey: string = ""
   ) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(BusiProcConstant.GET_LIST_ADMPROCEDSECTOR_OLD)
       .replace("{sortBy}", sortBy)
       .replace("{sortOrder}", sortOrder)

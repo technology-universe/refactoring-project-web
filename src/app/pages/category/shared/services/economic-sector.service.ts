@@ -11,6 +11,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 })
 export class EconomicSectorService {
     mainApiUrl = environment.MAIN_API_URL;
+    catApiUrl = environment.CAT_API_URL;
     itdApiUrl = environment.ITD_API_URL;
     token: string
     userId: string
@@ -21,46 +22,46 @@ export class EconomicSectorService {
     }
 
     get_list(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.EC_GET_LIST).replace("{sortBy}", sortBy)
+        const url = this.catApiUrl.concat(Constant.EC_GET_LIST).replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
         return this.http.get(url);
     }
 
     getDetail(id: string) {
-        const url = this.mainApiUrl.concat(Constant.EC_GET_BY_ID).replace('{id}', id);
+        const url = this.catApiUrl.concat(Constant.EC_GET_BY_ID).replace('{id}', id);
         return this.http.get(url);
     }
 
     getByParentCode(parentCode: string) {
-        const url = this.mainApiUrl.concat(Constant.EC_GET_BY_PARENTCODE).replace('{id}', parentCode);
+        const url = this.catApiUrl.concat(Constant.EC_GET_BY_PARENTCODE).replace('{id}', parentCode);
         return this.http.get(url);
     }
 
     search(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.EC_SEARCH).replace("{sortBy}", sortBy)
+        const url = this.catApiUrl.concat(Constant.EC_SEARCH).replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
         return this.http.get(url)
     }
 
     create(data: any) {
-        const url = this.mainApiUrl.concat(Constant.EC_CREATE);
+        const url = this.catApiUrl.concat(Constant.EC_CREATE);
         return this.http.post(url, data);
     }
 
     update(data: EconomicSectorModel) {
-        const url = this.mainApiUrl.concat(Constant.EC_UPDATE).replace('{id}', data.id);
+        const url = this.catApiUrl.concat(Constant.EC_UPDATE).replace('{id}', data.id);
         return this.http.put(url, data);
     }
 
     delete(id: string) {
-        const url = this.mainApiUrl.concat(Constant.EC_DELETE).replace('{id}', id)
+        const url = this.catApiUrl.concat(Constant.EC_DELETE).replace('{id}', id)
         return this.http.delete(url)
     }
 
     getListHide(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.EC_GET_HIDE).replace("{userId}", userId)
+        const url = this.catApiUrl.concat(Constant.EC_GET_HIDE).replace("{userId}", userId)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
@@ -68,7 +69,7 @@ export class EconomicSectorService {
     }
 
     getListShow(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.EC_GET_SHOW).replace("{userId}", userId)
+        const url = this.catApiUrl.concat(Constant.EC_GET_SHOW).replace("{userId}", userId)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
@@ -76,7 +77,7 @@ export class EconomicSectorService {
     }
 
     getChildren(parentId: string, sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.EC_GET_CHILDREN).replace("{parentId}", parentId)
+        const url = this.catApiUrl.concat(Constant.EC_GET_CHILDREN).replace("{parentId}", parentId)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)

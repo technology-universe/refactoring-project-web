@@ -11,6 +11,7 @@ import { CacheAll } from '@core/lib/cache';
 })
 export class ChemistryService {
     mainApiUrl = environment.MAIN_API_URL;
+    catApiUrl = environment.CAT_API_URL;
     token: string
 
     constructor(private http: HttpClient, public translate: TranslateService) {
@@ -26,7 +27,7 @@ export class ChemistryService {
     }
 
     getById(id: string) {
-        const url = this.mainApiUrl.concat(Constant.CHEMISTRY_CRUD).replace('{id}', id)
+        const url = this.catApiUrl.concat(Constant.CHEMISTRY_CRUD).replace('{id}', id)
         return this.http.get(url)
     }
 
@@ -46,22 +47,22 @@ export class ChemistryService {
     }
 
     create(data: any) {
-        let url = this.mainApiUrl.concat(Constant.CHEMISTRY_CRUD).replace('/{id}', "");
+        let url = this.catApiUrl.concat(Constant.CHEMISTRY_CRUD).replace('/{id}', "");
         return this.http.post(url, data)
     }
 
     update(data: any) {
-        let url = this.mainApiUrl.concat(Constant.CHEMISTRY_CRUD).replace('{id}', data.id);
+        let url = this.catApiUrl.concat(Constant.CHEMISTRY_CRUD).replace('{id}', data.id);
         return this.http.put(url, data)
     }
 
     delete(id: string) {
-        let url = this.mainApiUrl.concat(Constant.CHEMISTRY_CRUD).replace('{id}', id);
+        let url = this.catApiUrl.concat(Constant.CHEMISTRY_CRUD).replace('{id}', id);
         return this.http.delete(url)
     }
 
     objType_list_by_objClass(objClass: string) {
-        const url = this.mainApiUrl.concat(Constant.OBJ_TYPE_OBJ_CLASS).replace("{objClass}", objClass);
+        const url = this.catApiUrl.concat(Constant.OBJ_TYPE_OBJ_CLASS).replace("{objClass}", objClass);
         return this.http.get(url);
     }
 }

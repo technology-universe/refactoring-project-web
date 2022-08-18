@@ -11,6 +11,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 })
 export class ProductQualityService {
     mainApiUrl = environment.MAIN_API_URL;
+    catApiUrl = environment.CAT_API_URL;
     token: string
     userId: string
     constructor(private http: HttpClient) {
@@ -19,12 +20,12 @@ export class ProductQualityService {
     }
 
     getDetail(id: string) {
-        const url = this.mainApiUrl.concat(Constant.PRODUCT_QUALITY_DETAIL).replace('{id}', id);
+        const url = this.catApiUrl.concat(Constant.PRODUCT_QUALITY_DETAIL).replace('{id}', id);
         return this.http.get(url);
     }
 
     search(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.PRODUCT_QUALITY_SEARCH)
+        const url = this.catApiUrl.concat(Constant.PRODUCT_QUALITY_SEARCH)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
@@ -32,22 +33,22 @@ export class ProductQualityService {
     }
 
     create(data: any) {
-        const url = this.mainApiUrl.concat(Constant.PRODUCT_QUALITY_CREATE);
+        const url = this.catApiUrl.concat(Constant.PRODUCT_QUALITY_CREATE);
         return this.http.post(url, data);
     }
 
     update(data: ProductQualityModel) {
-        const url = this.mainApiUrl.concat(Constant.PRODUCT_QUALITY_UPDATE).replace('{id}', data.id);
+        const url = this.catApiUrl.concat(Constant.PRODUCT_QUALITY_UPDATE).replace('{id}', data.id);
         return this.http.put(url, data);
     }
 
     delete(id: string) {
-        const url = this.mainApiUrl.concat(Constant.PRODUCT_QUALITY_DELETE).replace('{id}', id)
+        const url = this.catApiUrl.concat(Constant.PRODUCT_QUALITY_DELETE).replace('{id}', id)
         return this.http.delete(url)
     }
 
     getListHide(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.PRODUCT_QUALITY_GET_HIDE)
+        const url = this.catApiUrl.concat(Constant.PRODUCT_QUALITY_GET_HIDE)
             .replace("{userId}", userId)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
@@ -56,7 +57,7 @@ export class ProductQualityService {
     }
 
     getListShow(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.PRODUCT_QUALITY_GET_SHOW)
+        const url = this.catApiUrl.concat(Constant.PRODUCT_QUALITY_GET_SHOW)
             .replace("{userId}", userId)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)

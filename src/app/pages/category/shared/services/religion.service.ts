@@ -10,6 +10,7 @@ import { CacheAll } from '@core/lib/cache';
 })
 export class ReligionService {
     mainApiUrl = environment.MAIN_API_URL;
+    catApiUrl = environment.CAT_API_URL;
 
     token: string
 
@@ -18,7 +19,7 @@ export class ReligionService {
     }
 
     getReligion(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.RC_GET_LIST)
+        const url = this.catApiUrl.concat(Constant.RC_GET_LIST)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
@@ -26,17 +27,17 @@ export class ReligionService {
     }
 
     getById(id: string) {
-        const url = this.mainApiUrl.concat(Constant.RC_GET_BY_ID).replace('{id}', id)
+        const url = this.catApiUrl.concat(Constant.RC_GET_BY_ID).replace('{id}', id)
         return this.http.get(url)
     }
 
     create(data: any) {
-        let url = this.mainApiUrl.concat(Constant.RC_CREATE);
+        let url = this.catApiUrl.concat(Constant.RC_CREATE);
         return this.http.post(url, data).toPromise()
     }
 
     update(data: any, id: string) {
-        let url = this.mainApiUrl.concat(Constant.RC_UPDATE).replace('{id}', id);
+        let url = this.catApiUrl.concat(Constant.RC_UPDATE).replace('{id}', id);
         return this.http.put(url, data).toPromise()
     }
 }

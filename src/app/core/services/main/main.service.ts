@@ -63,20 +63,20 @@ export class MainService {
 
   //#region Object Type
   getListObjTypes(searchKey: string){
-    const url = this.mainApiUrl.concat(LayerConstant.OBJ_TYPE_GET_LIST)
+    const url = this.catApiUrl.concat(LayerConstant.OBJ_TYPE_GET_LIST)
                                 .replace("{searchKey}", searchKey);
     return this.http.get(url);
   }
 
   getListObjTypesByObjClass(objClassCode: string, searchKey: string){
-    const url = this.mainApiUrl.concat(LayerConstant.OBJ_TYPE_GET_LIST_BY_OBJ_CLASSS)
+    const url = this.catApiUrl.concat(LayerConstant.OBJ_TYPE_GET_LIST_BY_OBJ_CLASSS)
                                 .replace("{objClass}", objClassCode)
                                 .replace("{searchKey}", searchKey);
     return this.http.get(url);
   }
 
   getListPagingObjTypes(page: number, sort: string, sortBy:string, searchKey: string){
-    const url = this.mainApiUrl.concat(LayerConstant.OBJ_TYPE_GET_LIST_PAGING)
+    const url = this.catApiUrl.concat(LayerConstant.OBJ_TYPE_GET_LIST_PAGING)
                                 .replace("{page}", "" + page)
                                 .replace("{sort}", sort)
                                 .replace("{sortBy}", sortBy)
@@ -99,7 +99,7 @@ export class MainService {
 
   //#region Economic Sectors
   getListEconomicSectors(sortBy: string, sortOrder: string, searchKey: string, level: string) {
-    const url = this.mainApiUrl.concat(MainConst.EC_GET_LIST_BY_LEVEL).replace("{sortBy}", sortBy)
+    const url = this.catApiUrl.concat(MainConst.EC_GET_LIST_BY_LEVEL).replace("{sortBy}", sortBy)
                                                 .replace("{sortOrder}", sortOrder)
                                                 .replace("{searchKey}", searchKey)
                                                 .replace("{level}", level);
@@ -107,14 +107,14 @@ export class MainService {
   }
   
   getListSupportSectors(sortBy: string, sortOrder: string, searchKey: string) {
-    const url = this.mainApiUrl.concat(MainConst.SUPPORT_INDUSTRY_PARENT_LIST).replace("{sortBy}", sortBy)
+    const url = this.catApiUrl.concat(MainConst.SUPPORT_INDUSTRY_PARENT_LIST).replace("{sortBy}", sortBy)
                                                 .replace("{sortOrder}", sortOrder)
                                                 .replace("{searchKey}", searchKey);
     return this.http.get(url);
   }
 
   getListEconomicSectorChilds(sortBy: string, sortOrder: string, searchKey: string, parentId: string) {
-    const url = this.mainApiUrl.concat(MainConst.EC_GET_CHILDREN).replace("{sortBy}", sortBy)
+    const url = this.catApiUrl.concat(MainConst.EC_GET_CHILDREN).replace("{sortBy}", sortBy)
                                                 .replace("{sortOrder}", sortOrder)
                                                 .replace("{searchKey}", searchKey)
                                                 .replace("{parentId}", parentId);

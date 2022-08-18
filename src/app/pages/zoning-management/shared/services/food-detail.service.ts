@@ -33,6 +33,7 @@ export class FoodDetailService {
     typeElectricityEnergy: string
     apiUrl = environment.MAIN_API_URL;
     itpApiUrl = environment.ITP_API_URL;
+    catApiUrl = environment.CAT_API_URL;
     token: string;
     formGroup: any;
 
@@ -100,7 +101,7 @@ export class FoodDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.DISTRICT_OF).replace('{code}', '74')
+        const url = this.catApiUrl.concat(Constant.DISTRICT_OF).replace('{code}', '74')
             .replace('{sortBy}', 'name')
             .replace('{sortOrder}', 'asc')
             .replace('{searchKey}', '')
@@ -113,7 +114,7 @@ export class FoodDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.WARD_OF).replace('{code}', districtCode)
+        const url = this.catApiUrl.concat(Constant.WARD_OF).replace('{code}', districtCode)
             .replace('{sortBy}', 'name')
             .replace('{sortOrder}', 'asc')
             .replace('{searchKey}', '')
@@ -126,7 +127,7 @@ export class FoodDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.WARD_BY).replace('{code}', proviceCode)
+        const url = this.catApiUrl.concat(Constant.WARD_BY).replace('{code}', proviceCode)
             .replace('{sortBy}', 'name')
             .replace('{sortOrder}', 'asc')
             .replace('{searchKey}', '')
@@ -152,7 +153,7 @@ export class FoodDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.OBJ_TYPE_GET_LIST)
+        const url = this.catApiUrl.concat(Constant.OBJ_TYPE_GET_LIST)
             .replace('{sortBy}', 'name')
             .replace('{sortOrder}', 'asc')
             .replace('{searchKey}', '')
@@ -165,7 +166,7 @@ export class FoodDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.OBJ_TYPE_OBJ_CLASS)
+        const url = this.catApiUrl.concat(Constant.OBJ_TYPE_OBJ_CLASS)
             .replace('{objClass}', type)
         return this.http.get(url, { headers: headers });
     }
@@ -176,7 +177,7 @@ export class FoodDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.OBJ_TYPE_GET_LIST)
+        const url = this.catApiUrl.concat(Constant.OBJ_TYPE_GET_LIST)
             .replace('{sortBy}', 'name')
             .replace('{sortOrder}', 'asc')
             .replace('{searchKey}', '')
@@ -189,7 +190,7 @@ export class FoodDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.CAREER_LIST).replace("{searchKey}", searchKey)
+        const url = this.catApiUrl.concat(Constant.CAREER_LIST).replace("{searchKey}", searchKey)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
         return this.http.get(url, { headers: headers });

@@ -11,6 +11,7 @@ import { CacheAll } from '@core/lib/cache';
 })
 export class ProcessTimeService {
     mainApiUrl = environment.MAIN_API_URL;
+    catApiUrl = environment.CAT_API_URL;
     token: string
 
     constructor(private http: HttpClient, public translate: TranslateService) {
@@ -18,7 +19,7 @@ export class ProcessTimeService {
     }
 
     getList(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.PROCESS_TIME_GET_LIST)
+        const url = this.catApiUrl.concat(Constant.PROCESS_TIME_GET_LIST)
             .replace("{searchKey}", searchKey)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
@@ -26,12 +27,12 @@ export class ProcessTimeService {
     }
 
     getById(id: string) {
-        const url = this.mainApiUrl.concat(Constant.PROCESS_TIME_GET_BY_ID).replace('{id}', id)
+        const url = this.catApiUrl.concat(Constant.PROCESS_TIME_GET_BY_ID).replace('{id}', id)
         return this.http.get(url)
     }
 
     getListPaging(page: number, sort: string, sortBy: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.PROCESS_TIME_LIST_PAGING)
+        const url = this.catApiUrl.concat(Constant.PROCESS_TIME_LIST_PAGING)
             .replace("{page}", "" + page)
             .replace("{sort}", sort)
             .replace("{sortBy}", sortBy)
