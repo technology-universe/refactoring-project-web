@@ -28,7 +28,6 @@
                 <table class="table table-borderless table-hover">
                      <thead class="table-light">
                         <tr>
-                            <th *ngIf="showOrderNum" class="text-center" style="width: 50px">{{"global_order_num-min" | translate}}</th>   
                             <ng-container *ngFor="let field of childFields">
                                 <th *ngIf="!checkUnitField(field)" class="text-center">{{field.name}}</th>
                             </ng-container>
@@ -36,8 +35,7 @@
                         </tr>
                     </thead>
                     <tbody *ngIf="showingData.length > 0">
-                        <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize; let i = index;">
-                            <td *ngIf="showOrderNum" class="text-center" [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1">{{calcOrderNum(i)}}</td>
+                        <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize">
                             <ng-container *ngFor="let field of childFields">
                                 <td style="height: 40px; font-size: .8rem;" *ngIf="!checkUnitField(field)" class="text-center">
                                     <ng-container *ngIf="returnFieldData(field, data)">
