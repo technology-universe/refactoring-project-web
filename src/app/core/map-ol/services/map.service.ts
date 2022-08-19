@@ -45,6 +45,9 @@ export class MapServiceOL {
 
   private readonly HOST_NAME = environment.HOST_NAME;
   private readonly MAIN_API_URL = environment.MAIN_API_URL;
+  private readonly ITD_API_URL = environment.ITD_API_URL;
+  private readonly ITP_API_URL = environment.ITP_API_URL;
+  private readonly PB_API_URL = environment.PB_API_URL;
   private readonly DITAGIS_API_URL = environment.ARCGIS_SXD_URL;
   private readonly WORK_SPACE_NAME = environment.GEOSERVER_WORK_SPACE_NAME;
   private readonly GEOSERVER_WMS_API_URL = environment.GEOSERVER_URL + this.WORK_SPACE_NAME + '/wms';
@@ -290,6 +293,25 @@ export class MapServiceOL {
     layer.unset('maxResolution');
 
     return layer;
+  }
+
+  public filterTileSource(source: TileSource, expression: string) {
+    if (!source) return;
+
+    const tileWMSSource = source as TileWMS;
+    tileWMSSource?.updateParams({
+      'CQL_FILTER': expression
+    });
+  }
+
+  public filterVectorImageSource(source: VectorSource, code: string, expression: string) {
+    if (!source) return;
+    
+    const url = `${this.GEOSERVER_OWS_API_URL}?service=WFS&version=1.1.0&request=GetFeature&typename=${this.WORK_SPACE_NAME}:${code}&outputFormat=application/json&srsname=${this.PROJCS_NAME}`;
+
+    const newUrl = url + '&CQL_FILTER=' + expression;
+    source.setUrl(newUrl);
+    source.refresh();
   }
 
   public toggleLayer(layer: Layer, isVisible: boolean) {
@@ -837,10 +859,21 @@ export class MapServiceOL {
     layerCode: string,
     layerSubCode?: string
   ) {
-    let url = this.MAIN_API_URL
+    let url = this.ITD_API_URL
       .concat(LayerConstant.LAYER_DETAIL_DATA)
       .replace("{layer_code}", layerCode)
       .replace("{data_id}", dataId);
+
+    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+    else url = url.replace("/{layer_subCode}", "");
+
+    return this.http.get(url);
+  }
+
+  public getZoningFeatureOfLayerById(featureId: string, layerCode: string, layerSubCode: string) {
+    let url = this.ITP_API_URL.concat(LayerConstant.LAYER_DETAIL_DATA)
+      .replace("{layer_code}", layerCode)
+      .replace("{data_id}", featureId);
 
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
@@ -856,7 +889,19 @@ export class MapServiceOL {
         name: layerData.name,
       },
     };
-    const url = this.MAIN_API_URL.concat(LayerConstant.LAYER_SEARCH_SPATIAL);
+    const url = this.ITD_API_URL.concat(LayerConstant.LAYER_SEARCH_SPATIAL);
+    return this.http.post(url, data);
+  }  
+
+  public getZoningFeatureOfLayerByListId(listDataId: string[], layerData: LayerEditorModel) {
+    const data = {
+      ids: listDataId,
+      objClass: {
+        code: layerData.code,
+        name: layerData.name,
+      },
+    }
+    const url = this.ITP_API_URL.concat(LayerConstant.LAYER_SEARCH_SPATIAL_ZONING);
     return this.http.post(url, data);
   }
 
@@ -866,7 +911,7 @@ export class MapServiceOL {
     dataId: string,
     updateData
   ) {
-    let url = this.MAIN_API_URL
+    let url = this.ITD_API_URL
       .concat(LayerConstant.LAYER_UPDATE_DATA)
       .replace("{layer_code}", layerCode)
       .replace("{data_id}", dataId);
@@ -885,7 +930,7 @@ export class MapServiceOL {
       ids: ids,
       objClass: layerData,
     };
-    const url = this.MAIN_API_URL.concat(
+    const url = this.ITD_API_URL.concat(
       LayerConstant.LAYER_SEARCH_SPATIAL_EXPORT_DATA
     );
     return this.http.post(url, data, { responseType: "blob" });
@@ -896,7 +941,38 @@ export class MapServiceOL {
     layerSubCode: string,
     searchKey: string
   ) {
-    let url = this.MAIN_API_URL
+    let url = this.ITD_API_URL
+      .concat(LayerConstant.LAYER_EXPORT_DATA)
+      .replace("{layer_code}", layerCode.toLowerCase())
+      .replace("{searchKey}", searchKey);
+
+    if (layerSubCode)
+      url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
+    else url = url.replace("/{layer_subCode}", "");
+
+    return this.http.get(url, { responseType: "blob" });
+  }
+
+  public exportDrawSearchZoningDataToExcel(
+    ids: string[],
+    layerData: LayerEditorModel
+  ) {
+    const data = {
+      ids: ids,
+      objClass: layerData,
+    };
+    const url = this.ITD_API_URL.concat(
+      LayerConstant.LAYER_SEARCH_SPATIAL_EXPORT_DATA
+    );
+    return this.http.post(url, data, { responseType: "blob" });
+  }
+
+  public exportAttributeSearchZoningDataToExcel(
+    layerCode: string,
+    layerSubCode: string,
+    searchKey: string
+  ) {
+    let url = this.ITP_API_URL
       .concat(LayerConstant.LAYER_EXPORT_DATA)
       .replace("{layer_code}", layerCode.toLowerCase())
       .replace("{searchKey}", searchKey);
@@ -921,7 +997,7 @@ export class MapServiceOL {
     layerSubCode: string,
     file: any
   ) {
-    let url = this.MAIN_API_URL
+    let url = this.ITD_API_URL
       .concat(LayerConstant.LAYER_IMPORT_DATA)
       .replace("{layer_code}", layerCode.toLowerCase());
 
@@ -936,7 +1012,7 @@ export class MapServiceOL {
   }
 
   public addFeatureToLayer(layerCode: string, layerSubCode: string, data) {
-    let url = this.MAIN_API_URL
+    let url = this.ITD_API_URL
       .concat(LayerConstant.LAYER_CREATE_DATA)
       .replace("{layer_code}", layerCode);
 
