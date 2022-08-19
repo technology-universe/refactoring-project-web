@@ -118,13 +118,17 @@ export class ExtendedManagementService {
   }
 
   getExtendLayerByCode(layerCode: string, layerSubCode: string, code: string){
-    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA_BY_CODE).replace("{layer_code}", layerCode);
+    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA_BY_CODE)
+      .replace("{layer_code}", layerCode)
+      .replace("{code}", code);
+    
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
 
-    let params = new HttpParams()
-      .set("code", code);
-    return this.http.get(url, { params });
+    // let params = new HttpParams()
+    //   .set("code", code);
+    
+    return this.http.get(url);
   }
   ///#endregion
 }
