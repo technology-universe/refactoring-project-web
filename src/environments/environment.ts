@@ -25,3 +25,4 @@ export const environment = {
     IOS_URL: 'https://demo-digitalization.vnptit.vn/appdownload/doit/DOIT_BDG.plist'
   }
 };
+
