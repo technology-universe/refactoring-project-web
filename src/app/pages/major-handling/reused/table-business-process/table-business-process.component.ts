@@ -109,17 +109,17 @@ export class TableBusinessProcessComponent implements OnInit {
 		if (this.baseStepCode == "DOC_ASSIGN") {
 			this.nameTab1 = "document-assignee";
 			this.nameTab2 = "document-assigner";
-			this.assignee = "document_assigned_person";
+			this.assignee = "document_received_person"; // "document_assigned_person"; // "Người được phân công"
 		}
 		if (this.baseStepCode == "DOC_HANDLE") {
 			this.nameTab1 = "document-not-process";
 			this.nameTab2 = "document-have-handle";
-			this.assignee = "document--department-leader";
+			this.assignee = "document_received_person"; // "document--department-leader"; // "Lãnh Đạo Phòng"
 		}
 		if (this.baseStepCode == "DOC_CHECK") {
 			this.nameTab1 = "document-unchecked";
 			this.nameTab2 = "document-checked";
-			this.assignee = "document-directorate";
+			this.assignee = "document_received_person"; // "document-directorate"; // "Ban Giám Đốc"
 		}
 		if (this.baseStepCode == "DOC_APPROVE") {
 			this.nameTab1 = "document-not-approved";
