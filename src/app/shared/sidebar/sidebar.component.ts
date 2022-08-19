@@ -313,6 +313,10 @@ export class SidebarComponent implements OnInit {
               routerLink: `/${SystemRoutingEnum.ZONING_MANAGEMENT}/data`,
             },
             {
+              name: "Dữ liệu quy hoạch (Open Layers)",
+              routerLink: `/${SystemRoutingEnum.ZONING_MANAGEMENT}-ol/data`,
+            },
+            {
               name: "Danh mục giai đoạn",
               routerLink: `/${SystemRoutingEnum.ZONING_MANAGEMENT}/stage`,
             },

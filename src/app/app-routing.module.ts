@@ -15,6 +15,7 @@ const routes: Routes = [
   { path: `${SystemRoutingEnum.DATA_MANAGEMENT}/extended`, canLoad:[AuthGuard], loadChildren: () => import('./pages/maps/extended/extended.module').then(m => m.ExtendedModule) },
   { path: `${SystemRoutingEnum.DATA_MANAGEMENT}/maps-ol`, canLoad:[AuthGuard], loadChildren: () => import('./pages/maps/data-management-ol/data-management.module').then(m => m.DataManagementModule) },
   { path: SystemRoutingEnum.ZONING_MANAGEMENT, canLoad:[AuthGuard], loadChildren: () => import('./pages/zoning-management/zoning-management.module').then(m => m.ZoningManagementModule) },
+  { path: SystemRoutingEnum.ZONING_MANAGEMENT + '-ol', canLoad:[AuthGuard], loadChildren: () => import('./pages/zoning-management-ol/zoning-management.module').then(m => m.ZoningManagementModule) },
   { path: SystemRoutingEnum.SYSTEM_MANAGEMENT, canLoad:[AdminGuard], loadChildren: () => import('./pages/system-management/system-management.module').then(m => m.SystemManagementModule) },
   { path: SystemRoutingEnum.CATEGORY, canLoad:[AuthGuard], loadChildren: () => import('./pages/category/category.module').then(m => m.CategoryModule) },
   { path: SystemRoutingEnum.STATISTIC, canLoad:[AuthGuard], loadChildren: () => import('./pages/statistic/statistic.module').then(m => m.StatisticModule) },

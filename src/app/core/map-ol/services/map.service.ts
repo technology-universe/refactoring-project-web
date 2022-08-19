@@ -920,6 +920,23 @@ export class MapServiceOL {
     else url = url.replace("/{layer_subCode}", "");
 
     return this.http.put(url, updateData);
+  }  
+
+  public deleteFeatureFromLayer(
+    layerCode: string,
+    layerSubCode: string,
+    featureId: string
+  ) {
+    let url = this.ITD_API_URL
+      .concat(LayerConstant.LAYER_DELETE_DATA)
+      .replace("{layer_code}", layerCode.toLowerCase())
+      .replace("{data_id}", featureId);
+
+    if (layerSubCode)
+      url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
+    else url = url.replace("/{layer_subCode}", "");
+
+    return this.http.delete(url);
   }
 
   public exportDrawSearchDataToExcel(

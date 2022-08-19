@@ -1,4 +1,5 @@
-import { VectorImage } from "ol/layer";
+import { Tile, VectorImage } from "ol/layer";
+import TileSource from 'ol/source/Tile';
 import VectorSource from "ol/source/Vector";
 import { ShapeModel } from "./global.model";
 
@@ -17,6 +18,7 @@ export class LayerListModel {
     shapeType: string;  ​​
     subCode: string;
     extra: string;
+    tileLayer?: Tile<TileSource>;
     vectorImageLayer?: VectorImage<VectorSource>;
 }
 
