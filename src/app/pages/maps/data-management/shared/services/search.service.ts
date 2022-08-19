@@ -8,13 +8,14 @@ import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 })
 export class SearchService {
   mainApiUrl = environment.MAIN_API_URL;
+  itdApiUrl = environment.ITD_API_URL;
 
   constructor(private http: HttpClient) {
   }
 
   public searchAll(layerCode: string, layerSubCode: string, searchKey: string) {
     
-    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA)
+    let url = this.itdApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA)
                               .replace("{layer_code}", layerCode)
                               .replace("{searchKey}", searchKey);
                               
@@ -25,7 +26,7 @@ export class SearchService {
   }
   
   public searchListPaging(layerCode: string, layerSubCode: string, page: number, sort: string, sortBy: string, searchKey: string) {
-    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_PAGING_DATA)
+    let url = this.itdApiUrl.concat(LayerConstant.LAYER_GET_LIST_PAGING_DATA)
                                         .replace("{layer_code}", layerCode)
                                         .replace("{page}", "" + page)
                                         .replace("{sort}", sort)

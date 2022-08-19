@@ -1689,7 +1689,7 @@ export class MapService {
     layerCode: string,
     layerSubCode: string
   ) {
-    let url = this.mainApiUrl
+    let url = this.itdApiUrl
       .concat(LayerConstant.LAYER_DETAIL_DATA)
       .replace("{layer_code}", layerCode)
       .replace("{data_id}", featureId);
@@ -1750,7 +1750,7 @@ export class MapService {
     layerSubCode: string,
     file: any
   ) {
-    let url = this.mainApiUrl
+    let url = this.itdApiUrl
       .concat(LayerConstant.LAYER_IMPORT_DATA)
       .replace("{layer_code}", layerCode.toLowerCase());
 
@@ -1769,7 +1769,7 @@ export class MapService {
     layerSubCode: string,
     searchKey: string
   ) {
-    let url = this.mainApiUrl
+    let url = this.itdApiUrl
       .concat(LayerConstant.LAYER_EXPORT_DATA)
       .replace("{layer_code}", layerCode.toLowerCase())
       .replace("{searchKey}", searchKey);
@@ -1786,7 +1786,7 @@ export class MapService {
     layerSubCode: string,
     searchKey: string
   ) {
-    let url = this.mainApiUrl
+    let url = this.itdApiUrl
       .concat(LayerConstant.LAYER_EXPORT_DATA_CHEMISTRY)
       .replace("{layer_code}", layerCode.toLowerCase())
       .replace("{searchKey}", searchKey);
@@ -1826,7 +1826,7 @@ export class MapService {
     layerCode: string,
     layerSubCode: string
   ) {
-    let url = this.mainApiUrl
+    let url = this.itdApiUrl
       .concat(LayerConstant.LAYER_GET_LIST_DATA_BY_CODE)
       .replace("{layer_code}", layerCode)
       .replace("{code}", code);
