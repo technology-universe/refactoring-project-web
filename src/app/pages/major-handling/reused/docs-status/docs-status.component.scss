@@ -62,7 +62,7 @@
         margin-bottom: 0;
     }
 }
-@for $i from 0 through 8 {
+@for $i from 0 through 10 {
     #item-#{$i} {
         @include color($i);
         padding: .2rem 1rem;
