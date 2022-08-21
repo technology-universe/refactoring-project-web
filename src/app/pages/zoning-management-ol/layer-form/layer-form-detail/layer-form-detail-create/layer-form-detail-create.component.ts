@@ -109,7 +109,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
                 this.wardCode = data.wardCode;
                 this.districtCode = data.districtCode;
                 this.distWard = data.distWard;
-                let address = this.distWard.ward.name + ', ' + this.distWard.district.type + ' ' + this.distWard.district.name;
+                let address = this.distWard?.ward?.name + ', ' + this.distWard?.district?.type + ' ' + this.distWard?.district?.name;
                 this.form.controls["Address"].setValue(address);
                 this.form.controls["District"].setValue(this.districtCode);
                 this.form.controls["Ward"].setValue(this.wardCode);

@@ -67,8 +67,13 @@ export class PopupComponent implements OnInit {
   content: string = "";
   isHiddenPopup: boolean = true;
   
-  constructor(public translate: TranslateService, private pubSubService: PubSubService, private fieldsDicService: FieldsService, 
-    private mapService: MapService, private toast: ToastrService, private layerListService: LayerListService, private authService: AuthService, private extendedDataService: ExtendedDataService) { 
+  constructor(
+    public translate: TranslateService,
+    private pubSubService: PubSubService,
+    private toast: ToastrService,
+    private layerListService: LayerListService,
+    private authService: AuthService,
+    private extendedDataService: ExtendedDataService) { 
   }
 
   ngOnInit(): void {

@@ -3,7 +3,7 @@ import { animate, style, transition, trigger } from '@angular/animations';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { LayerFieldsModel, LayerEditorModel, EnterpriseDpiModel, LayerListModel } from '@shared/models/layerlist.model';
+import { LayerFieldsModel, LayerEditorModel } from '@shared/models/layerlist.model';
 import { Basic } from '@core/lib/basic';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
@@ -12,14 +12,6 @@ import { ShapeModel } from '@shared/models/global.model';
 import { PopupConfig } from '../../reused/popup-data/poup-data.config';
 import { AutoFormDataModel } from "@reused/shared/models/popup.model";
 import { PopupExtendComponent } from '../popup-data/popup-extend/popup-extend.component';
-import { MapServiceOL } from '@app/core/map-ol/services/map.service';
-import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
-import { ConfirmInputModalComponent } from '@app/reused/confirm-input-modal/confirm-input-modal.component';
-import { PopupSize } from '@app/pages/maps/data-management-ol/shared/configs/popup-size.config';
-import { AuthService } from '@app/core/services/auth/auth.service';
-import { AutoFormProcess } from '@app/core/lib/auto-form-process';
-import { DrawType } from '@app/core/map-ol/enums/drawType';
-import { AutoFormRegex } from '@app/core/lib/auto-form-regex';
 
 @Component({
     selector: 'zoning-popup-editor',
@@ -37,355 +29,370 @@ import { AutoFormRegex } from '@app/core/lib/auto-form-regex';
         ])
     ]
 })
-export class PopupEditorComponent implements OnInit {
-
-    //#region Input, Output
-  
+export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked {
+    /****************************************
+     **Component hiển thị giao diện popup****
+     **chỉnh sửa + thêm mới các lớp dữ liệu**
+     ****************************************/
+    //#region variable golbal
+    @Input() inputShape: ShapeModel;
     @Input() position: string;
-  
     @Output() onClose = new EventEmitter<object>();
     @Output() onSubmit = new EventEmitter<object>();
     @Output() onSave = new EventEmitter<object>();
-  
-    @ViewChild(ConfirmModalComponent) confirmModalComponent: ConfirmModalComponent;
-    @ViewChild(ConfirmInputModalComponent) confirmInputModalComponent: ConfirmInputModalComponent;
-  
-    //#endregion
-  
-    //#region Constant
-  
-    readonly POPUP_SIZE = {
-      MD: PopupSize.MD,
-      LG: PopupSize.LG,
-    }
-  
-    //#endregion
-  
-    //#region Variable
-    
-    private _returnData: object;
-    private _basicInforFields: string[] = PopupConfig.basicInforFields;
-    private _notShowingEditorFields: string[] = PopupConfig.notShowingEditorFields;
-    private _isShowConfirmInputModal: boolean = false;
-    
-    enterpriseDpiData: EnterpriseDpiModel = new EnterpriseDpiModel;
-  
-    data: any;
-    title: string = "";
-    basicInforData: object;
-    detailInforData: object;
-  
-    isShowBasicInfor: boolean = true;
-    isShowDetailInfor: boolean = true;
-    isMinimizePopup: boolean = false;
-    popupSize: PopupSize = PopupSize.MD;
-  
-    isCreatePopup: boolean = false;
-    isEnt: boolean = false;
-    isShowLoading: boolean = false;
+    @ViewChild(PopupExtendComponent) popupExtend;
+
+    _data: any;
+    _title: string = "";
+    _layerData: LayerEditorModel;
+    _returnData: object = {};
+    _basicInforFields: string[] = PopupConfig.basicInforFields;
+    _notShowingEditorFields: string[] = PopupConfig.notShowingEditorFields;
+    _basicInforData: object;
+    _detailInforData: object;
+
+    _isShowBasicInfor: boolean = true;
+    _isShowDetailInfor: boolean = true;
+    _isMinimizePopup: boolean = false;
+    _popupSize: string = 'md';
+
+    _isCreatePopup: boolean = false;
     layerFields: LayerFieldsModel[] = [];
-    selectedLayer: LayerListModel;
-  
-    type: string = "update";
-    modalTitle: string = "popup-editor-sync_enterprise_DPI";
-    updateContent: string = "popup-editor-sync_enterprise_DPI_confirm";
-    createContent: string = "popup-editor-sync_enterprise_DPI_confirm_input";
-  
+
+    coordinates: number[] = [];
+    shapeFillInput: ShapeModel;
+
     scrollbarConfig: PerfectScrollbarConfigInterface = {};
     content: string = "";
     isHiddenPopup: boolean = true;
-    defaultTypes = ["string", "double", "int", "ObjType", "ArrayObjType"];
     editedLongitude: string = "";
     editedLatitude: string = "";
-  
-    appliedFields: string[] = [];
-  
+    planningType = 'MOI';
+    subCode = '';
     //#endregion
-  
-    //#region Constructor
-  
-    constructor(
-      private authService: AuthService,
-      public translate: TranslateService,
-      private toast: ToastrService,
-      private mapOLService: MapServiceOL
-    ) {
+
+    constructor(public translate: TranslateService, private layerListService: LayerListService,
+        private toast: ToastrService, private cdRef: ChangeDetectorRef) {
     }
-  
-    //#endregion
-  
-    //#region Lifecycle Hook
-  
-    ngOnInit(): void {}
-  
-    //#endregion
-  
-    //#region Event
-  
-    handleSubmitCreate() {
-      const requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
-      if (requirementData.isValid) {
-        this.onSubmit.emit(this._returnData);
-      } else {
-        const fields = requirementData.invalidFields.join(", ");
-        this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
-      }
+
+    //#region init form
+    ngOnInit(): void {
     }
-  
-    handleSubmitUpdate() {
-      this.isShowLoading = true;
-      const editResult = { ...this.basicInforData, ...this.detailInforData };
-      editResult["appliedFields"] = this.appliedFields;
-      //delete fields code when update
-      //fix edit code fix html & ts
-      //--------- delete editResult["Code"]; 
-      const requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
-  
-      if (requirementData.isValid) {
-        Object.keys(editResult).map(function (key, index) {
-          editResult[key].value = editResult[key].value ? editResult[key].value : null;
-        });
-        if (this.data.shape.type === "Point" && this.editedLongitude != this.data.shape.coordinates[0] && this.editedLatitude != this.data.shape.coordinates[1]) {
-          const coord = [parseFloat(this.editedLongitude), parseFloat(this.editedLatitude)];
-          //edit coordinates
-          editResult['shape'] = {
-            type: this.data.shape.type,
-            coordinates: coord
-          }
-          const returnData = {
-            data: editResult,
-            id: this.data.id
-          }
-          this.onSave.emit(returnData);
-        } else { // edit Polygon or not change coordinates Point
-          const returnData = {
-            data: editResult,
-            id: this.data.id
-          }
-          this.onSave.emit(returnData);
+
+    ngOnChanges() {
+        if (this.inputShape) {
+            this.shapeFillInput = this.inputShape;
+            this.editedLongitude = this.inputShape.coordinates[0];
+            this.editedLatitude = this.inputShape.coordinates[1];
         }
-        this.isShowLoading = false;
-      } else {
-        const fields = requirementData.invalidFields.join(", ");
-        this.isShowLoading = false;
-        this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
-      }
     }
-  
-    handleSubmitSync($event) {
-      let code = "";
-      if (this._isShowConfirmInputModal) code = $event.inputValue;
-      else code = $event;
-      this.getEnterpriseDpi(code);
-      this.closeModal();
+
+    ngAfterViewChecked() {
+        this.cdRef.detectChanges();
     }
-    
-    handleSyncDataFromEnterpriseDPI() {
-      let code = this.basicInforData["Code"].value;
-      if (this.isCreatePopup && !code) {
-        this.confirmInputModalComponent.open("");
-        this._isShowConfirmInputModal = true;
-      }
-      if (this.isCreatePopup && code) {
-        this.updateContent = this.translate.instant("popup-editor-sync_enterprise_DPI_confirm").replace("{code}", code);
-        this.confirmModalComponent.open(code);
-        this._isShowConfirmInputModal = false;
-      }
-      if (!this.isCreatePopup) {
-        this.updateContent = this.translate.instant("popup-editor-sync_enterprise_DPI_confirm").replace("{code}", this.data.code);
-        this.confirmModalComponent.open(this.data.code);
-        this._isShowConfirmInputModal = false;
-      };
-    }
-  
-    handleToggleBasicInfor() {
-      this.isShowBasicInfor = !this.isShowBasicInfor;
-    }
-  
-    handleToggleDetailInfor() {
-      this.isShowDetailInfor = !this.isShowDetailInfor;
-    }
-  
-    handleTogglePopupMinimize() {
-      this.isMinimizePopup = !this.isMinimizePopup;
-    }
-  
-    handleTogglePopupSize($event) {
-      const size = $event as PopupSize;
-      this.popupSize = size;
-    }
-  
-    handleHeaderClick() {
-      if (this.isMinimizePopup) this.isMinimizePopup = !this.isMinimizePopup;
-    }
-  
     //#endregion
-  
-    //#region Data
-  
-    getEnterpriseDpi(code: string) {
-      this.mapOLService.getEnterpriseDpiByCode(code).subscribe(rs => {
-        const result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.enterpriseDpiData = result.data as EnterpriseDpiModel;
-          if (this.enterpriseDpiData.id) this.syncData();
-          else this.toast.error(this.translate.instant("popup-editor-sync_enterprise_DPI_not_found"));
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    }
-  
-    //#endregion
-  
-    //#region Method
-    
-    open(layerEditor: LayerListModel, layerFields: LayerFieldsModel[], size: PopupSize, data?: object) {
-      this.resetPopup();
-      this.isHiddenPopup = false;
-      this.isMinimizePopup = false;
-      this.popupSize = size;
-      this.isCreatePopup = !data;
-  
-      this.selectedLayer = layerEditor;
-      this.layerFields = layerFields;
-      this.title = this.selectedLayer.name;
-      this.data = data;
-         
-      this.filterNotInputFields();
-      this.appliedFields = this.renderAppliedFields(this.layerFields);
-  
-      const isEnt = Basic.checkValidJSONString(this.selectedLayer.extra) ? JSON.parse(this.selectedLayer.extra) : { isEnt: false };
-      this.isEnt = typeof isEnt.isEnt === "boolean" ? isEnt.isEnt : false;
-    }
-  
-    close() {
-      this.isHiddenPopup = true;
-      this.resetPopup();
-      this.onClose.emit();
-    }
-  
-    resetPopup() {
-      this.data = null;
-      this.title = "";
-      this.basicInforData = {};
-      this.detailInforData = {};
-      this._returnData = {};
-    }
-  
-    setCoordinatesFeature(coordinates) {
-      if (!coordinates) return;
-  
-      const longitude = coordinates[0];
-      const latitude = coordinates[1];
-      if (!latitude || !longitude) return;
-  
-      this.editedLatitude = latitude;
-      this.editedLongitude = longitude;
-    }
-  
-    renderAppliedFields(objFields: LayerFieldsModel[]) {
-      let applyFields = [];
-      for (let field of objFields) {
-        if (field.required != 1 && field.required != 3 && field.code != "Ward" && field.code != "District") applyFields.push(field.code);
-      }
-      return applyFields;
-    }
-  
-    filterNotInputFields() {
-      this._returnData = AutoFormProcess.FormatToShowing(this.data, this.isCreatePopup, this.layerFields, this._notShowingEditorFields);
-      this.basicInforData = Basic.sortObjectByArray(this._returnData, this._basicInforFields);
-      this.detailInforData = Basic.diffenceBetweenObjects(this._returnData, this.basicInforData);
-    }
-  
-    checkConstraintFieldByAnother(parent: string, condition: string): boolean {
-      if (!parent) return true;
-      else {
-        let checkValueArr = []
-        if (Basic.checkValidJSONString(condition)) checkValueArr = JSON.parse(condition);
-        if (!checkValueArr.length) return true
+
+    //#region event emitter
+    open(layerEditor: LayerEditorModel, data?: object) {
+        this.isHiddenPopup = false;
+        this._isMinimizePopup = false;
+        this.resetPopup();
+
+        if (data) this._isCreatePopup = false;
         else {
-          let bool = false;
-          for (let val of checkValueArr) {
-            if (this._returnData[parent].value === val) {
-              bool = true;
-              break;
-            }
-          }
-          return bool;
+            this._isCreatePopup = true;
+            this._notShowingEditorFields = PopupConfig.notShowingEditorCreateFields;
         }
-      }
-    }
-  
-    closeModal() {
-      if (this._isShowConfirmInputModal) this.confirmInputModalComponent.close();
-      else this.confirmModalComponent.close();
-    }
-  
-    syncData() {
-      for (const [key, value] of Object.entries(this.basicInforData)) {
-        Object.keys(this.enterpriseDpiData).map(function (keyObj, index) {
-          if (key.toLowerCase() === keyObj.toLowerCase()) value.value = this.enterpriseDpiData[keyObj];
-          if (key.toLowerCase() === keyObj.toLowerCase() && keyObj.toLowerCase() === "economicsectors") {
-            let ecoSecs = [];
-            for (let item of this.enterpriseDpiData[keyObj]) {
-              ecoSecs.push(item.code)
+
+        this._layerData = layerEditor;
+        this._title = this._layerData.name;
+        this._data = data;
+        //edit coordinates
+        if (this._data) {
+            this.editedLatitude = this._data.shape.coordinates[1];
+            this.editedLongitude = this._data.shape.coordinates[0];
+            // if (this._data.shape.type == "Point") {
+            //     this.mapService.dragPoint(this._data.shape, (e) => {
+            //         this.editedLongitude = e[0];
+            //         this.editedLatitude = e[1];
+            //     });
+            // }
+
+            if (this._data.type) {
+                this.planningType = this._data.type.code.split("_")[1];
+            } else if (this._data.typeDetail) {
+                this.planningType = this._data.typeDetail.code.split("_")[1];
+            } else {
+                this.planningType = 'MOI';
             }
-            ecoSecs = ecoSecs.filter(function (item, pos) {
-              return ecoSecs.indexOf(item) == pos;
+        }
+
+        this.getLayerFields(this._layerData.code, this._layerData.subCode)
+    }
+
+    close() {
+        // if (this.mapService._sketchViewModel) {
+        //     this.mapService._sketchViewModel.destroy();
+        //     // this.mapService.removeAllHighlightFeature();
+        //     // this.mapService.removeSketchToMap();
+        // }
+        // // this.mapService.resetDraw();
+        this.closeAndRemoveGraphic();
+    }
+
+    submitUpdate() {
+        this.onSubmit.emit(this._returnData);
+        // if (this.mapService._sketchViewModel) {
+        //     this.mapService._sketchViewModel.destroy();
+        // }
+        // this.mapService.removeAllHighlightFeature();
+        // this.mapService.removeSketchToMap();
+    }
+
+    submitCreate() {
+        if (this.validate()) {
+            for (const [key, value] of Object.entries(this._returnData)) {
+                if (this._returnData[key].type === 'ArrayObjType' && this._returnData[key].value && this._returnData[key].value.length == 0) {
+                    this._returnData[key].value = null;
+                }
+            }
+            this.onSubmit.emit(this._returnData);
+        } else {
+        }
+    }
+
+    saveUpdate() {
+        let editResult = { ...this._basicInforData, ...this._detailInforData };
+        //delete fields code when update
+        //delete editResult["Code"]; 
+        if (this._data.shape.type === "Point" && this.editedLongitude != this._data.shape.coordinates[0] && this.editedLatitude != this._data.shape.coordinates[1]) {
+            // let coord = [parseFloat(this.editedLongitude), parseFloat(this.editedLatitude)];
+            let coord = this.inputShape.coordinates;
+            //edit coordinates
+            editResult['shape'] = {
+                type: this._data.shape.type,
+                coordinates: coord
+            }
+            // //auto gen district & ward
+            // let geom = this.mapService.getGeometryFromCoordinates(coord);
+            // this.mapService.spatialQueryGetWardDistrict(geom, (e) => {
+            //     editResult = { ...editResult, ...e };
+            //     let returnData = {
+            //         data: editResult,
+            //         id: this._data.id
+            //     }
+            //     this.onSave.emit(returnData);
+            // })
+            const returnData = {
+              data: editResult,
+              id: this._data.id
+            }
+            this.onSave.emit(returnData);
+        } else { // edit Polygon or not change coordinates Point
+            let returnData = {
+                data: editResult,
+                id: this._data.id
+            }
+            this.onSave.emit(returnData);
+        }
+    }
+
+    resetPopup() {
+        this._data = null;
+        this._title = "";
+        this._basicInforData = {};
+        this._detailInforData = {};
+        this._returnData = {};
+    }
+    //#endregion event emitter
+
+    //#region animation popup evt
+    toggleBasicInfor() {
+        this._isShowBasicInfor = !this._isShowBasicInfor;
+    }
+
+    toggleDetailInfor() {
+        this._isShowDetailInfor = !this._isShowDetailInfor;
+    }
+
+    togglePopupMinimize() {
+        this._isMinimizePopup = !this._isMinimizePopup;
+    }
+
+    togglePopupSize(size: string) {
+        this._popupSize = size;
+    }
+
+    headerClick() {
+        if (this._isMinimizePopup) this._isMinimizePopup = !this._isMinimizePopup;
+    }
+    //#endregion animation popup evt
+
+    //#region show field
+    getLayerFields(layerCode, layerSubCode) {
+        try {
+            this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.layerFields = result.data as LayerFieldsModel[];
+                    // check allow share
+                    this.layerFields = result.data.filter(item => item.allowShare === 1);
+                    this.filterNotInputFields();
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.message);
             })
-            value.value = ecoSecs;
-          }
-        }.bind(this));
-      }
-      for (const [key, value] of Object.entries(this.detailInforData)) {
-        Object.keys(this.enterpriseDpiData).map(function (keyObj, index) {
-          if (key.toLowerCase() === keyObj.toLowerCase() && typeof this.enterpriseDpiData[keyObj] === "string") value.value = this.enterpriseDpiData[keyObj];
-          if (key.toLowerCase() === keyObj.toLowerCase() && typeof this.enterpriseDpiData[keyObj] === "object") {
-            if (this.enterpriseDpiData[keyObj].code) value.value = this.enterpriseDpiData[keyObj].code;
-          }
-        }.bind(this));
-      }
-      this.toast.success(this.translate.instant("popup-editor-sync_enterprise_DPI_success"));
+        } catch (error) {
+            this.toast.error(error.message);
+        }
     }
-  
-    checkType(value) {
-      return typeof value;
+
+    checkNotShowingField(field: string) {
+        if (this._notShowingEditorFields.includes(field.toLowerCase())) return false;
+        else return true;
     }
-  
-    isValidCoordinates(value: string) {
-      if (isNaN(+value)) return false;
-      else return true;
+
+    checkShowingField(field: string) {
+        if (this._notShowingEditorFields.includes(field.toLowerCase())) return false;
+        else return true;
     }
-  
-    checkDisabledSaveUpdateBtn(lon: string, lat: string) {
-      if (this.selectedLayer.shapeType === DrawType.Polygon) {
-        return false
-      } else {
-        if (lon && lat && this.isValidCoordinates(lon) && this.isValidCoordinates(lat)) {
-          return false;
-        } else return true;
-      }
+
+    filterNotInputFields() {
+        for (let field of this.layerFields) {
+            if (this.checkShowingField(field.code)) {
+                if (field.dataType === "string") this._returnData[field.code] = {
+                    type: field.dataType,
+                    name: field.name,
+                    seqNumber: field.seqNum,
+                    value: this._isCreatePopup ? "" : this._data[Basic.lowercaseFirstLetter(field.code)],
+                    apiUrl: field.apiURL ? field.apiURL : "",
+                    componentUi: field.componentUI ? field.componentUI : "",
+                    required: field.required ? field.required : 0
+                } as AutoFormDataModel;
+
+                if (field.dataType === "ObjType" && field.componentUI == "Combobox(SingleChoice)") {
+                    let value;
+                    if (this._isCreatePopup) value = null
+                    else value = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)].code : null;
+
+                    // if (this._layerData.code == "ITPElectricityEnergyDetail" && this._layerData.subCode == "110KV") {
+                    //     value = "110KV";
+                    // } else if (this._layerData.code == "ITPElectricityEnergyDetail" && this._layerData.subCode == "220KV") {
+                    //     value = "220KV";
+                    // } else if (this._layerData.code == "ITPElectricityEnergyDetail" && this._layerData.subCode == "550KV") {
+                    //     value = "550KV";
+                    // } 
+                    this.subCode = this._layerData.subCode;
+                    
+                    this._returnData[field.code] = {
+                        type: field.dataType,
+                        name: field.name,
+                        seqNumber: field.seqNum,
+                        value: value,
+                        apiUrl: field.apiURL ? field.apiURL : "",
+                        componentUi: field.componentUI ? field.componentUI : "",
+                        required: field.required ? field.required : 0
+                    } as AutoFormDataModel;
+                }
+
+                if (field.dataType.includes("List") && field.componentUI == "Combobox(MultiChoice)") {
+                    let value;
+                    if (this._isCreatePopup) {
+                        value = null
+                    } else {
+                        let currentValue = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)] : null;
+                        if (currentValue) {
+                            value = [];
+                            for (let item of currentValue) {
+                                value.push(item.code)
+                            }
+                        } else {
+                            value = null;
+                        }
+                    }
+                    this._returnData[field.code] = {
+                        type: "ArrayObjType",
+                        name: field.name,
+                        seqNumber: field.seqNum,
+                        value: this._isCreatePopup ? null : value,//dạng string[]
+                        apiUrl: field.apiURL ? field.apiURL : "",
+                        componentUi: field.componentUI ? field.componentUI : "",
+                        required: field.required ? field.required : 0
+                    } as AutoFormDataModel;
+                }
+
+                if (field.dataType === "double" || field.dataType === "int") this._returnData[field.code] = {
+                    type: field.dataType,
+                    name: field.name,
+                    seqNumber: field.seqNum,
+                    value: this._isCreatePopup ? 0 : this._data[Basic.lowercaseFirstLetter(field.code)],
+                    apiUrl: field.apiURL ? field.apiURL : "",
+                    componentUi: field.componentUI ? field.componentUI : "",
+                    required: field.required ? field.required : 0
+                } as AutoFormDataModel;
+
+                if (field.dataType === "Date" || field.dataType === "DateTime") this._returnData[field.code] = {
+                    type: field.dataType,
+                    name: field.name,
+                    seqNumber: field.seqNum,
+                    value: this._isCreatePopup ? null : this._data[Basic.lowercaseFirstLetter(field.code)],
+                    apiUrl: field.apiURL ? field.apiURL : "",
+                    componentUi: field.componentUI ? field.componentUI : "",
+                    required: field.required ? field.required : 0
+                } as AutoFormDataModel;
+            }
+        }
+        this._basicInforData = Basic.sortObjectByArray(this._returnData, this._basicInforFields);
+        this._detailInforData = Basic.diffenceBetweenObjects(this._returnData, this._basicInforData);
     }
-  
-    originalOrder() {
-      return 0;
-    }
-  
+
     orderBySeqNumber = (old, nw) => {
-      if (old.value.seqNumber > nw.value.seqNumber) {
-        return 1
-      } else {
-        return -1
-      }
+        if (old.value.seqNumber > nw.value.seqNumber) {
+            return 1
+        } else {
+            return -1
+        }
     }
-  
-    validate(type: string, value, maxSize: number, minSize: number, maxValue: string, minValue: string) {
-      return AutoFormRegex.AutoValidate(type, value, maxSize, minSize, maxValue, minValue);
+    //#endregion show field
+
+    closeAndRemoveGraphic() {
+        this.planningType = 'MOI';
+        // this.mapService.removeDragGraphic();
+        this.isHiddenPopup = true;
+        this.resetPopup();
+        this.popupExtend.close();
+        this.onClose.emit();
     }
-  
-    //#endregion
-  
-  }
+
+    openInfoModal(title: string, data: any, apiURL: any, item: any) {
+        this.popupExtend.open('', data, apiURL, item);
+        // this.getLayerFields('ITPMall', '');
+        if (this._popupSize == 'lg') {
+            this.popupExtend.position = 'top-right-extend';
+        } else this.popupExtend.position = 'top-right';
+    }
+
+    actionPopupExtend($event) {
+        if ($event && $event.type == "get") {
+            for (const [key] of Object.entries(this._returnData)) {
+                if (key === $event.key) {
+                    this._returnData[key].value = $event.data.code;
+                }
+            }
+        }
+    }
+
+    validate() {
+        // check require
+        let checkValid = true;
+        for (const [key] of Object.entries(this._returnData)) {
+            if ((this._returnData[key].required === 1 || this._returnData[key].required === 3) && (this._returnData[key].value === '' || !this._returnData[key].value || this._returnData[key].value === null)) {
+                this.toast.warning('Vui lòng nhập ' + this._returnData[key].name + '.');
+                return false
+            }
+        }
+        return checkValid;
+    }
+}

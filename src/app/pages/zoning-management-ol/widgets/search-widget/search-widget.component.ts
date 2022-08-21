@@ -240,7 +240,7 @@ export class SearchWidgetComponent implements OnInit {
   open() {
     this.isHiddenSearchWidget = false;
     this.widgetSize = 'md';
-    this.selectboxWSearchComponent.refresh();
+    this.selectboxWSearchComponent?.refresh();
   }
 
   close() {

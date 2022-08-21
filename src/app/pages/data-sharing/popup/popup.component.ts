@@ -1,6 +1,5 @@
 import { Component, OnInit, Input, Output, ViewChild, EventEmitter } from '@angular/core';
 import { animate, style, transition, trigger } from '@angular/animations';
-import { MapService } from '@core/map/services/map.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
@@ -72,8 +71,7 @@ export class PopupComponent implements OnInit {
   content: string = "";
   isHiddenPopup: boolean = true;
   
-  constructor(public translate: TranslateService, private pubSubService: PubSubService, private fieldsDicService: FieldsService, 
-    private mapService: MapService, private toast: ToastrService, private layerListService: LayerListService, private authService: AuthService) { 
+  constructor(public translate: TranslateService, private pubSubService: PubSubService, private fieldsDicService: FieldsService, private toast: ToastrService, private layerListService: LayerListService, private authService: AuthService) { 
   }
 
   ngOnInit(): void {

@@ -5,7 +5,7 @@ import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { LayerListService } from '../../shared/services/layerlist.service';
 import { LayerListModel } from '@shared/models/layerlist.model';
 import { ToastrService } from 'ngx-toastr';
-import { ApiReturnModel } from '@shared/models/global.model';
+import { ApiReturnModel, MapClickedModel } from '@shared/models/global.model';
 import { environment } from '@env/environment';
 import { SelectboxWSearchComponent } from '../selectbox-w-search/selectbox-w-search.component';
 
@@ -35,7 +35,7 @@ export class EditorWidgetComponent implements OnInit {
 
   isAddingFeature: boolean = false;
   isContinueAdding: boolean = false;
-  addingData: any;
+  addingData: MapClickedModel;
   coordShow: string = '';
   apiUrl = environment.MAIN_API_URL;
 
@@ -85,10 +85,10 @@ export class EditorWidgetComponent implements OnInit {
     this.pubSubService.onSelectLayerPub(this.selectedLayer);
   }
 
-  onAddingFeature(data) {
+  onAddingFeature(data: MapClickedModel) {
     this.isAddingFeature = true;
     this.addingData = data;
-    this.coordShow = this.addingData.coord[0] + "," + this.addingData.coord[1];
+    this.coordShow = this.addingData.shape.coordinates[0] + "," + this.addingData.shape.coordinates[1];
   }
 
   submitAdd() {

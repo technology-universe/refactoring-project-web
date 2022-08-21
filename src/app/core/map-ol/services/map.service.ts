@@ -532,9 +532,9 @@ export class MapServiceOL {
     return feature;
   }
 
-  public addFeature(layer: Vector<VectorSource>, feature: Feature) {
-    if (!layer || !feature) return;
-    layer.getSource().addFeature(feature);
+  public addFeature(source: VectorSource, feature: Feature) {
+    if (!source || !feature) return;
+    source.addFeature(feature);
   }
 
   public removeFeature(source: VectorSource, removeFeatureId?: string | number) {
@@ -922,12 +922,46 @@ export class MapServiceOL {
     return this.http.put(url, updateData);
   }  
 
+  public updateZoningFeatureToLayer(
+    layerCode: string,
+    layerSubCode: string,
+    dataId: string,
+    updateData
+  ) {
+    let url = this.ITP_API_URL
+      .concat(LayerConstant.LAYER_UPDATE_DATA)
+      .replace("{layer_code}", layerCode)
+      .replace("{data_id}", dataId);
+
+    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+    else url = url.replace("/{layer_subCode}", "");
+
+    return this.http.put(url, updateData);
+  }
+
   public deleteFeatureFromLayer(
     layerCode: string,
     layerSubCode: string,
     featureId: string
   ) {
     let url = this.ITD_API_URL
+      .concat(LayerConstant.LAYER_DELETE_DATA)
+      .replace("{layer_code}", layerCode.toLowerCase())
+      .replace("{data_id}", featureId);
+
+    if (layerSubCode)
+      url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
+    else url = url.replace("/{layer_subCode}", "");
+
+    return this.http.delete(url);
+  }
+
+  public deleteZoningFeatureFromLayer(
+    layerCode: string,
+    layerSubCode: string,
+    featureId: string
+  ) {
+    let url = this.ITP_API_URL
       .concat(LayerConstant.LAYER_DELETE_DATA)
       .replace("{layer_code}", layerCode.toLowerCase())
       .replace("{data_id}", featureId);
@@ -1036,6 +1070,51 @@ export class MapServiceOL {
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
     return this.http.post(url, data);
+  }  
+
+  public addZoningFeatureToLayer(layerCode: string, layerSubCode: string, data) {
+    let url = this.ITP_API_URL.concat(LayerConstant.LAYER_CREATE_DATA).replace("{layer_code}", layerCode);
+
+    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+    else url = url.replace("/{layer_subCode}", "");
+
+    return this.http.post(url, data);
+  }
+
+  public getResultPlanning(planningCode: number, layersCode: LayerEditorModel[]) {
+    const data = {
+      planningCode: planningCode,
+      objClasses: layersCode
+    }
+
+    const url = this.ITP_API_URL.concat(LayerConstant.LAYER_SEARCH_SPATIAL_ZONING_GET_RESULT);
+    return this.http.post(url, data);
+  }
+
+  public getResultCurrentData(planningCode: number, layersCode: LayerEditorModel[]) {
+    const data = {
+      planningCode: planningCode,
+      objClasses: layersCode
+    }
+
+    const url = this.ITP_API_URL.concat(LayerConstant.LAYER_SEARCH_SPATIAL_ZONING_GET_CURRENT_DATA);
+    return this.http.post(url, data);
+  }  
+
+  public getFeatureOfLayerByCode(
+    code: string,
+    layerCode: string,
+    layerSubCode: string
+  ) {
+    let url = this.ITD_API_URL
+      .concat(LayerConstant.LAYER_GET_LIST_DATA_BY_CODE)
+      .replace("{layer_code}", layerCode)
+      .replace("{code}", code);
+
+    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+    else url = url.replace("/{layer_subCode}", "");
+
+    return this.http.get(url);
   }
 
   //#endregion

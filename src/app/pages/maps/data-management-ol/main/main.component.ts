@@ -243,7 +243,7 @@ export class MainComponent implements AfterViewInit {
         if (resolution > maxResolution) continue;
 
         this.mapService.removeFeature(this._singleHighlightLayer?.getSource());
-        this.mapService.addFeature(this._singleHighlightLayer, feature);
+        this.mapService.addFeature(this._singleHighlightLayer?.getSource(), feature);
 
         this.getDataSingleHighlightFeature(dataId, layer);
 
@@ -332,7 +332,7 @@ export class MainComponent implements AfterViewInit {
           const projection = this._userPosition.getProjection().getCode();
           const maxResolution = this._userPositionLayer.getMaxResolution();
           const zoom = this._view.getZoomForResolution(maxResolution);
-          this.mapService.addFeature(this._userPositionLayer, positionFeature);
+          this.mapService.addFeature(this._userPositionLayer?.getSource(), positionFeature);
           this.mapService.goTo(this._view, coordinates, Math.ceil(zoom), projection);
         });
       } else {
@@ -785,7 +785,7 @@ export class MainComponent implements AfterViewInit {
     const layer = this.listLayers.find(element => element.codeOnDb === layerCode);
     if (!layer) return;
 
-    this.mapService.addFeature(this._singleHighlightModifyLayer, modifyFeature);
+    this.mapService.addFeature(this._singleHighlightModifyLayer?.getSource(), modifyFeature);
     this.mapService.modifyFeature(this._modifyLayer?.getSource(), modifyFeature, layer.iconUrl);
 
     if (this._selectedLayerToUpdate.shapeType === DrawType.Point) {

@@ -93,16 +93,27 @@ export class PopupDataComponent implements OnInit {
   isHiddenPopup: boolean = true;
   //#endregion
 
-  constructor(public translate: TranslateService, private pubSubService: PubSubService,
-    private mapService: MapService, private toast: ToastrService, private layerListService: LayerListService, private authService: AuthService,
-    private userPermService: UserPermissionService, private industrialClustersService: IndustrialClustersService,
+  constructor(
+    public translate: TranslateService,
+    private pubSubService: PubSubService,
+    private toast: ToastrService,
+    private layerListService: LayerListService,
+    private authService: AuthService,
+    private userPermService: UserPermissionService,
+    private industrialClustersService: IndustrialClustersService,
     private industrialParksService: IndustrialParkService,
-    private marketService: MarketService, private mallService: MallService,
-    private supermarketService: SupermarketService, private lpgService: LpgService, private petrolService: PetrolService,
-    private elecEnergyService: ElecEnergyService, private logisticService: LogisticService,
-    private foodService: FoodService, private miningMineralService: MiningMineralService,
+    private marketService: MarketService,
+    private mallService: MallService,
+    private supermarketService: SupermarketService,
+    private lpgService: LpgService,
+    private petrolService: PetrolService,
+    private elecEnergyService: ElecEnergyService,
+    private logisticService: LogisticService,
+    private foodService: FoodService,
+    private miningMineralService: MiningMineralService,
     private chemistryExplosiveService: ChemistryExplosiveService,
-    private mechMetalService: MechMetalService, private tradeSectorService: TradeSectorService) {
+    private mechMetalService: MechMetalService,
+    private tradeSectorService: TradeSectorService) {
   }
 
   ngOnInit(): void {
@@ -202,7 +213,7 @@ export class PopupDataComponent implements OnInit {
         }
         if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP") delete this._detailInforData[key];
       }
-    } 
+    }
   }
 
   checkNotSharingZoningFields(layerFields: LayerFieldsModel[]) {
@@ -346,36 +357,42 @@ export class PopupDataComponent implements OnInit {
   }
 
   deleteFeature($event) {
-    this.onDeleteFeature.emit({ $event });
+    this.onDeleteFeature.emit({
+      layer: {
+        code: this._layerCode,
+        subCode: this._layerSubCode
+      },
+      data: $event
+    });
 
     this.deleteModal.close();
     this.close();
   }
 
-  deleteFeature_old($event) {
-    try {
-      this.mapService.deleteFeatureFromLayer(this._layerCode, this._layerSubCode, $event.id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("popup-info-modal-delete_success"));
-          // remove modal and popup
-          this.deleteModal.close();
-          this.close();
-          // publish add success to Main Component
-          this.onDeleteFeature.emit({
-            code: this._layerCode,
-            subCode: this._layerSubCode
-          })
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
-  }
+  // deleteFeature_old($event) {
+  //   try {
+  //     this.mapService.deleteFeatureFromLayer(this._layerCode, this._layerSubCode, $event.id).subscribe(rs => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         this.toast.success(this.translate.instant("popup-info-modal-delete_success"));
+  //         // remove modal and popup
+  //         this.deleteModal.close();
+  //         this.close();
+  //         // publish add success to Main Component
+  //         this.onDeleteFeature.emit({
+  //           code: this._layerCode,
+  //           subCode: this._layerSubCode
+  //         })
+  //       } else {
+  //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  //       }
+  //     }, error => {
+  //       this.toast.error(error.message);
+  //     })
+  //   } catch (error) {
+  //     this.toast.error(error.message);
+  //   }
+  // }
 
   updateFeature() {
     let layer = {

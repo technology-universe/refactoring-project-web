@@ -23,6 +23,7 @@ import { PetrolService } from '@app/pages/zoning-management/shared/services/petr
 import { SupermarketService } from '@app/pages/zoning-management/shared/services/supermarket.service';
 import { TradeSectorService } from '@app/pages/zoning-management/shared/services/trade-sector.service';
 import { MapService } from '@app/pages/zoning-management/shared/services/map.service';
+import { MapServiceOL } from '@app/core/map-ol/services/map.service';
 
 @Component({
   selector: 'selection-header-zoning',
@@ -49,14 +50,26 @@ export class SelectionHeaderZoningComponent implements OnInit {
   listStatistical: any[] = [];
   statisticType: number = 1;
 
-  constructor(public authService: AuthService, readonly mapService: MapService, public layerListService: LayerListService, private toast: ToastrService,
-    private stageService: StageService, private mallService: MallService,
-    private chemistryExplosiveService: ChemistryExplosiveService, private elecEnergyService: ElecEnergyService,
-    private foodService: FoodService, private industrialClustersService: IndustrialClustersService,
-    private industrialParkService: IndustrialParkService, private logisticService: LogisticService,
-    private lpgService: LpgService, private marketService: MarketService, private mechMetalService: MechMetalService,
-    private miningMineralService: MiningMineralService, private petrolService: PetrolService,
-    private supermarketService: SupermarketService, private tradeSectorService: TradeSectorService) {
+  constructor(
+    public authService: AuthService,
+    readonly mapService: MapServiceOL,
+    public layerListService: LayerListService,
+    private toast: ToastrService,
+    private stageService: StageService,
+    private mallService: MallService,
+    private chemistryExplosiveService: ChemistryExplosiveService,
+    private elecEnergyService: ElecEnergyService,
+    private foodService: FoodService,
+    private industrialClustersService: IndustrialClustersService,
+    private industrialParkService: IndustrialParkService,
+    private logisticService: LogisticService,
+    private lpgService: LpgService,
+    private marketService: MarketService,
+    private mechMetalService: MechMetalService,
+    private miningMineralService: MiningMineralService,
+    private petrolService: PetrolService,
+    private supermarketService: SupermarketService,
+    private tradeSectorService: TradeSectorService) {
   }
 
   ngOnInit(): void {
