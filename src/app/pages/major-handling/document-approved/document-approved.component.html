@@ -31,6 +31,11 @@
                 <search-box class="searbox" (submitDataOut)="submitSearch($event)"></search-box>
             </div>
             <div class="row mt-4">
+
+                <div class="col-12 text-right">
+                    <span class="badge badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalDocs}}</b></span>
+                </div>
+
                 <div class="col-12">
                     <div class="table-responsive">
                         <perfect-scrollbar [config]="scrollbarConfig">

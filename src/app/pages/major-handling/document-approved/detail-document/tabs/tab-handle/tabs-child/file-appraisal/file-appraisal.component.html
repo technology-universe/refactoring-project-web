@@ -1,5 +1,10 @@
 <div class="card">
     <div class="card-body">
+
+        <div class="col-12 text-right">
+            <span class="badge badge-success"><b class="font-8">{{'global_amount' | translate }} : {{listCriteria.length}}</b></span>
+        </div>
+
         <perfect-scrollbar [config]="scrollbarConfig">
             <table class="table table-hover fixed-width" *ngIf="listCriteria.length>0">
                 <thead class="table-light">
