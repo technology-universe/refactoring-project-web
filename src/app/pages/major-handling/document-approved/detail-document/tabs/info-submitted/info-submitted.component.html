@@ -103,6 +103,11 @@
     <h4>{{'file-attach' | translate}}</h4>
 
     <div class="row">
+
+        <div class="col-12 text-right">
+            <span class="badge badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalAttachment}}</b></span>
+        </div>
+
         <div class="col-12">
             <div class="table-responsive">
                 <perfect-scrollbar [config]="scrollbarConfig">
