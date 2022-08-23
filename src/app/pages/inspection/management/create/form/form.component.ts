@@ -169,6 +169,10 @@ export class FormComponent implements OnInit {
   //#endregion
 
   submit() {
+    if (!this.selectedScope) {
+      this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', 'Phạm vi thanh tra'));
+      return;
+    }
     this._returnData["InspectionScope"] = this.inspectionScope;
     this._returnData["InspectionScope"].value = this.selectedScope.code;
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
@@ -198,7 +202,7 @@ export class FormComponent implements OnInit {
       else this.updateExtend(this._data.id, data);
     } else {
       let fields = requirementData.invalidFields.join(", ");
-      this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
+      this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields));
     }
     if (this._returnData['InspectionScope']) {
       delete this._returnData['InspectionScope'];

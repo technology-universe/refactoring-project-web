@@ -58,6 +58,7 @@ export class CreateComponent implements OnInit {
     private extMgntService: ExtendedManagementService, private router: Router, private activatedRoute: ActivatedRoute, public translate: TranslateService,
     private planService: PlanService) {
     this.activatedRoute.paramMap.subscribe(data => {
+      
       this.codeEnt = data.get("code");
       this.idExtendLayer = data.get("id");
     })
@@ -72,6 +73,7 @@ export class CreateComponent implements OnInit {
     if (!this.isCreatePage && this.idExtendLayer) {
       this.isSelectedEnterprise = true;
       this.isHiddenMap = false;
+      // this.getExtendLayerById(this.selectionExtendedLayer.code, this.selectionDataLayer.subCode, this.idExtendLayer)
       this.getExtendLayerById(this.selectionExtendedLayer.code, this.selectionDataLayer.subCode, this.idExtendLayer)
     } else if (this.iscreateByCode) {
       this.isSelectedEnterprise = true;
@@ -147,7 +149,9 @@ export class CreateComponent implements OnInit {
     })
   }
   getExtendLayerById(layerCode: string, layerSubCode: string, id: string) {
+    
     this.extMgntService.getExtendLayerById(layerCode, layerSubCode, id).subscribe(rs => {
+      
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.extendInfoData = result.data;
