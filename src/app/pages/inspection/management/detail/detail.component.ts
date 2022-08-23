@@ -184,7 +184,7 @@ export class DetailComponent implements OnInit, OnDestroy {
     }
   }
   createLink() {
-    this.router.navigate([`inspection/management/createByCode/${this.enterpriseCode}`]);
+    this.router.navigate([`inspection/management/createByCode/${this.enterpriseCode}/${this.curId}`]);
   }
   updateLink() {
     if(this.listTime.length == 0) return;

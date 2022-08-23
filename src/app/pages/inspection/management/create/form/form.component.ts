@@ -140,15 +140,15 @@ export class FormComponent implements OnInit {
   }
 
   filterNotInputFields() {
-    // if (this._iscreateByCode) { // button tạo mới trong form Chi tiết.
-    //   this._returnData = AutoFormProcess.FormatToShowing(this._data, false, this.allFields, this._notShowingEditorFields);
-    // } else {
-    //   if (this._isCreateExtened) { // button tạo mới ngoài form Chi tiết.
-    //     this._returnData = AutoFormProcess.FormatToShowing(this._data, true, this.allFields, this._notShowingEditorFields);
-    //   } else {
-    //     this._returnData = AutoFormProcess.FormatToShowing(this._data, false, this.allFields, this._notShowingEditorFields);
-    //   }
-    // }
+    if (this._iscreateByCode) { // button tạo mới trong form Chi tiết.
+      this._returnData = AutoFormProcess.FormatToShowing(this._data, false, this.allFields, this._notShowingEditorFields);
+    } else {
+      if (this._isCreateExtened) { // button tạo mới ngoài form Chi tiết.
+        this._returnData = AutoFormProcess.FormatToShowing(this._data, true, this.allFields, this._notShowingEditorFields);
+      } else {
+        this._returnData = AutoFormProcess.FormatToShowing(this._data, false, this.allFields, this._notShowingEditorFields);
+      }
+    }
     debugger
     this._returnData = AutoFormProcess.FormatToShowing(this._data, this._isCreateExtened, this.allFields, this._notShowingEditorFields);
     if (this._returnData['InspectionScope']) {

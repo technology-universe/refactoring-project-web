@@ -78,8 +78,8 @@ export class CreateComponent implements OnInit {
     } else if (this.iscreateByCode) { // CREATE SECOND IN DETAIL
       this.isSelectedEnterprise = true;
       this.getListDataLayers();
-      this.getEnterprisesByCode(this.codeEnt);
-      // this.getExtendLayerById(this.selectionExtendedLayer.code, this.selectionDataLayer.subCode, this.idExtendLayer)
+      // this.getEnterprisesByCode(this.codeEnt);
+      this.getExtendLayerById(this.selectionExtendedLayer.code, this.selectionDataLayer.subCode, this.idExtendLayer)
     }
     else { // CREATE FIRST OUTSIDE DETAIL
       this.getListDataLayers();
