@@ -137,7 +137,6 @@ export class FormComponent implements OnInit {
   }
 
   filterNotInputFields() {
-    debugger
     let saveInspectionScopeValue = (inspectionCodeValue) => {
       if (this._returnData['InspectionScope']) {
         this._returnData['InspectionScope'].value = inspectionCodeValue;
