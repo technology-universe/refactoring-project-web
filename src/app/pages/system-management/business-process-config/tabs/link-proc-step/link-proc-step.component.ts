@@ -21,6 +21,7 @@ export class LinkProcStepComponent implements OnInit {
 
   showingProcStepsLink: ProcStepsLinkModel[] = [];
   allProcStepsLink: number = 0;
+  totalRowOfTable: number = 0;
   selectedProcess: any;
   isShowLoading: boolean = false;
   scrollbarConfig: PerfectScrollbarConfigInterface =  { };
@@ -82,6 +83,7 @@ export class LinkProcStepComponent implements OnInit {
           this.showingProcStepsLink = data.content as ProcStepsLinkModel[];
           this.actionData = data.content as ActionProcStepsLinkModel[]; 
           this.allProcStepsLink = data.numOfElements;
+          this.totalRowOfTable = data.totalElements;
         }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

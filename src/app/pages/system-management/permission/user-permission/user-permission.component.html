@@ -2,7 +2,6 @@
     <div class="card-body">
         <div class="detail-page">
             <div class="title">
-                HUNGDEBUG
                 <span>{{'permission-user' | translate}}</span>
                 <div class="group-right-items">
                     <button class="btn btn-primary" (click)="openCreateModal()" title="{{'permission-user_perm_create_title' | translate}}"><i class="mdi mdi-plus"></i> {{'global_create_min' | translate}}</button>
@@ -11,7 +10,10 @@
             </div> 
             <div class="mb-2">
                 <searchbox [id]='"UserPermissionSearchId"' (onSearch)="onSearch($event)"></searchbox>
-            </div>       
+            </div>   
+            <div class="col-12 text-right">
+                <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{showingData.length}}</b></span>
+            </div>
             <div class="table-responsive">
                 <table class="table table-borderless table-hover">
                     <tbody *ngIf="showingData.length > 0">

@@ -8,6 +8,9 @@
             <div class="mb-2">
                 <searchbox [id]='"CriteriaCriteriaListSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
             </div>
+            <div class="col-12 text-right">
+                <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{listCriterias.length}}</b></span>
+            </div>            
             <div class="table-responsive">
                 <table class="table table-borderless table-hover">
                     <tbody *ngIf="listCriterias.length > 0">
