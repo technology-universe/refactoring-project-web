@@ -51,7 +51,7 @@ export class FormComponent implements OnInit {
   title: string = "";
   subTitle: string = "";
   fileInfoUploaded: FilesUploadModel[] = [];
-  inspectionScope: any;
+  inspectionScopeStore: any;
   selectedScope: any;
 
   constructor(public translate: TranslateService, private router: Router, private mapService: MapService, private toast: ToastrService,
@@ -64,7 +64,6 @@ export class FormComponent implements OnInit {
   }
 
   subscribedFromSelectionEnterprise(data: any) {
-    debugger
     this.selectionExtendedLayer = data.extendedLayer;
     this.selectionDataLayer = data.dataLayer;
     this.baseEntData = data.enterprise;
@@ -75,7 +74,6 @@ export class FormComponent implements OnInit {
     this.getLayerFields(this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode);
   }
 
-  //#region Main Func + Auto Form
   back() {
     this.basicService.backToPreviousPage("inspection/management");
   }
@@ -119,7 +117,6 @@ export class FormComponent implements OnInit {
   //     this.toast.error(error.message);
   //   })
   // }
-  //#endregion
 
   //#region upload file
   openUploadFileModal() {
@@ -141,27 +138,29 @@ export class FormComponent implements OnInit {
 
   filterNotInputFields() {
     debugger
-    if (this._iscreateByCode) { // button tạo mới trong form Chi tiết.
-      this._returnData = AutoFormProcess.FormatToShowing(null, true, this.allFields, this._notShowingEditorFields);
+    let saveInspectionScopeValue = (inspectionCodeValue) => {
       if (this._returnData['InspectionScope']) {
-        let inspectionCode = this._data.inspectionScope.code;
-        this._returnData['InspectionScope'].value = inspectionCode
-        this.inspectionScope = this._returnData['InspectionScope'];
+        this._returnData['InspectionScope'].value = inspectionCodeValue;
+        this.inspectionScopeStore = this._returnData['InspectionScope'];
         delete this._returnData['InspectionScope'];
       }
+    };
+
+    if (this._iscreateByCode) { // button tạo mới trong form Chi tiết. this._data = null;
+      this._returnData = AutoFormProcess.FormatToShowing(null, true, this.allFields, this._notShowingEditorFields);
+
+      let inspectionCode = this._data.inspectionScope.code;
+      saveInspectionScopeValue(inspectionCode);
     } else {
       if (this._isCreateExtened) { // button tạo mới ngoài form Chi tiết. this._data = null;
         this._returnData = AutoFormProcess.FormatToShowing(this._data, true, this.allFields, this._notShowingEditorFields);
-        if (this._returnData['InspectionScope']) {
-          this.inspectionScope = this._returnData['InspectionScope'];
-          delete this._returnData['InspectionScope'];
-        }
+
+        saveInspectionScopeValue(null);
       } else { // button chỉnh sửa trong form Chi tiết.
         this._returnData = AutoFormProcess.FormatToShowing(this._data, false, this.allFields, this._notShowingEditorFields);
-        if (this._returnData['InspectionScope']) {
-          this.inspectionScope = this._returnData['InspectionScope'];
-          delete this._returnData['InspectionScope'];
-        }
+
+        let inspectionCode = this._data.inspectionScope.code;
+        saveInspectionScopeValue(inspectionCode);
       }
     }
   }
@@ -190,13 +189,13 @@ export class FormComponent implements OnInit {
 
   submit() {
     if (this._iscreateByCode) { // button tạo mới trong form Chi tiết.
-      this._returnData["InspectionScope"] = this.inspectionScope;
+      this._returnData["InspectionScope"] = this.inspectionScopeStore;
     } else {
       if (this._isCreateExtened) { // button tạo mới ngoài form Chi tiết.
-        this._returnData["InspectionScope"] = this.inspectionScope;
+        this._returnData["InspectionScope"] = this.inspectionScopeStore;
         this._returnData["InspectionScope"].value = this.selectedScope.code;
       } else {
-        this._returnData["InspectionScope"] = this.inspectionScope;
+        this._returnData["InspectionScope"] = this.inspectionScopeStore;
       }
     }
 
@@ -224,7 +223,6 @@ export class FormComponent implements OnInit {
       }
       data["Files"] = filesUpload;
 
-      debugger
       if (this._isCreateExtened) this.createExtend(data)
       else this.updateExtend(this._data.id, data);
     } else {
@@ -235,65 +233,6 @@ export class FormComponent implements OnInit {
       delete this._returnData['InspectionScope'];
     }
   }
-
-  // {
-  //   "Time": "2022-08-23",
-  //   "Objects": null,
-  //   "Fields": {
-  //     "code": "ChemicalEnt",
-  //     "name": "Doanh nghiệp hoạt động hóa chất",
-  //     "nameEn": "ChemicalEnt",
-  //     "hasPerm": 1,
-  //     "hasShape": 1,
-  //     "funcModuleCode": "FMITDA",
-  //     "shapeType": "Point",
-  //     "iconUrl": "http://113.161.160.168:7444/assets/icon-layer/new/chemiscal.png",
-  //     "layerUrl": "https://vnptbinhduong.vn:6444/arcgis/rest/services/DataManagement/AllDataLayers_v1/FeatureServer/23",
-  //     "codeOnDb": "ITD_ChemicalEnts",
-  //     "extra": "{\"isEnt\":true,\"childs\":[{\"code\":\"ChemicalEntEqpt\",\"subCode\":null,\"name\":\"Trang thiết bị ứng phó sự cố\"},{\"code\":\"ChemicalIncdtLog\",\"subCode\":null,\"name\":\"Quản lý sự cố theo thời gian\"},{\"code\":\"ChemicalDepot\",\"subCode\":null,\"name\":\"Kho chứa\"},{\"code\":\"ChemicalOfEnt\",\"subCode\":null,\"name\":\"Danh mục chi tiết hóa chất\"}]}",
-  //     "id": "bb8798b5-d5ea-4d06-84b7-3af0e844d2db"
-  //   },
-  //   "Type": null,
-  //   "ImplementAgency": null,
-  //   "CoordinateAgency": null,
-  //   "InspectionContent": null,
-  //   "Results": "P TEST01 Kết quả",
-  //   "TypeViolation": {
-  //     "code": "SAFETY"
-  //   },
-  //   "Conclude": "P TEST01 Kết luận",
-  //   "HandlingViolations": "P TEST01 Xử lý vi phạm hành chính",
-  //   "ViolationsRemedialResults": "P TEST01 Kết quả khắc phục vi phạm",
-  //   "Forced": "P TEST01 Cưỡng chế thi hành (nếu có)",
-  //   "FollowUpFix": "P TEST01 Theo dõi khắc phục",
-  //   "Note": "P TEST01 Ghi chú",
-  //   "Status": {
-  //     "code": "1"
-  //   },
-  //   "InspectionScope": {
-  //     "code": "OUTPLAN"
-  //   },
-  //   "Code": "3700611994",
-  //   "Name": "CHI NHÁNH CÔNG TY TNHH GOSHU KOHSAN (VIỆT NAM)",
-  //   "Files": [
-  //     {
-  //       "InspectionCode": "3700611994",
-  //       "FileName": "59D1697EEB0D68A764A8351AEE39BFD6.PDF",
-  //       "Name": "b27bc3aa_Tài_liệu_upload_v1.pdf",
-  //       "FileSize": "36298",
-  //       "FileType": "InspectionDoc",
-  //       "FileURL": "http://113.161.160.168:9977/File/DownloadNew/InspectionDoc/59D1697EEB0D68A764A8351AEE39BFD6.PDF"
-  //     },
-  //     {
-  //       "InspectionCode": "3700611994",
-  //       "FileName": "2F535F1C0DB9553FD6761A9DB1E11D0B.XLS",
-  //       "Name": "20efd5b4_test.xls",
-  //       "FileSize": "25088",
-  //       "FileType": "InspectionDoc",
-  //       "FileURL": "http://113.161.160.168:9977/File/DownloadNew/InspectionDoc/2F535F1C0DB9553FD6761A9DB1E11D0B.XLS"
-  //     }
-  //   ]
-  // }
 
   createExtend(data) {
     this.mapService.addFeatureToLayer(this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode, data).subscribe(rs => {

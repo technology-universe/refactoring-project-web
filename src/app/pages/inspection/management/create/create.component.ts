@@ -70,7 +70,6 @@ export class CreateComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    debugger
     if (!this.isCreatePage && this.idExtendLayer) { // EDIT FORM
       this.isSelectedEnterprise = true;
       this.isHiddenMap = false;
@@ -141,7 +140,6 @@ export class CreateComponent implements OnInit {
           enterprise: this.enterpriseInfo,
           extendData: Object.keys(this.extendInfoData).length != 0 ? this.extendInfoData : null
         } as FormSubscribedModel;
-        debugger
         this.backToForm(data)
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -157,7 +155,6 @@ export class CreateComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.extendInfoData = result.data;
-        debugger
         this.getEnterprisesByCode(this.extendInfoData.code);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -277,7 +274,6 @@ export class CreateComponent implements OnInit {
   }
 
   onSelectScope($event) {
-    debugger
     this.isSelectedEnterprise = false;
     this.listEnterprises = [];
     this._selectboxEnterprise.refresh();

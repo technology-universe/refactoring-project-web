@@ -107,7 +107,6 @@ export class DetailComponent implements OnInit, OnDestroy {
       this.layerListService.getLayerFields(this.layerCode, this.layerSubCode),
       this.extMgntService.getListEnterprisesGroupCode(this.layerCode, this.layerSubCode, "", enterpriseCode)
     ).subscribe(values => {
-      debugger
       const listTime: any = [];
       const dictExtendInfoData: any = {};
       const inspectionList = values[1] as ApiReturnModel;
