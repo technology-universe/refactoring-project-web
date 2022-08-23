@@ -122,6 +122,11 @@ export class TabsRecordComponent implements OnInit {
   subCode: string;
   isShowSelectbox: boolean = false
   listCriterion: listCri[];
+  allValue = {
+    code: "all",
+    value: "all",
+    name: "Tất cả"
+  };
   criterionUrl: string;
   selectionCriterionCode: string = 'null';
   nameCri: string;
