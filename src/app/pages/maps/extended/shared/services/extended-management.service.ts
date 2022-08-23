@@ -110,7 +110,7 @@ export class ExtendedManagementService {
     let url = this.mainApiUrl.concat(LayerConstant.LAYER_DETAIL_DATA)
                               .replace("{layer_code}", layerCode)
                               .replace("{data_id}", id);
-
+    debugger
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
     

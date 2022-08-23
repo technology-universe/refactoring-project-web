@@ -70,17 +70,18 @@ export class CreateComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    if (!this.isCreatePage && this.idExtendLayer) {
+    debugger
+    if (!this.isCreatePage && this.idExtendLayer) { // EDIT FORM
       this.isSelectedEnterprise = true;
       this.isHiddenMap = false;
-      // this.getExtendLayerById(this.selectionExtendedLayer.code, this.selectionDataLayer.subCode, this.idExtendLayer)
       this.getExtendLayerById(this.selectionExtendedLayer.code, this.selectionDataLayer.subCode, this.idExtendLayer)
-    } else if (this.iscreateByCode) {
+    } else if (this.iscreateByCode) { // CREATE SECOND IN DETAIL
       this.isSelectedEnterprise = true;
       this.getListDataLayers();
       this.getEnterprisesByCode(this.codeEnt);
+      // this.getExtendLayerById(this.selectionExtendedLayer.code, this.selectionDataLayer.subCode, this.idExtendLayer)
     }
-    else {
+    else { // CREATE FIRST OUTSIDE DETAIL
       this.getListDataLayers();
     }
     this.loadYears();
@@ -140,6 +141,7 @@ export class CreateComponent implements OnInit {
           enterprise: this.enterpriseInfo,
           extendData: Object.keys(this.extendInfoData).length != 0 ? this.extendInfoData : null
         } as FormSubscribedModel;
+        debugger
         this.backToForm(data)
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -155,6 +157,7 @@ export class CreateComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.extendInfoData = result.data;
+        debugger
         this.getEnterprisesByCode(this.extendInfoData.code);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -274,6 +277,7 @@ export class CreateComponent implements OnInit {
   }
 
   onSelectScope($event) {
+    debugger
     this.isSelectedEnterprise = false;
     this.listEnterprises = [];
     this._selectboxEnterprise.refresh();
