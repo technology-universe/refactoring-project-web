@@ -140,20 +140,29 @@ export class FormComponent implements OnInit {
   }
 
   filterNotInputFields() {
-    if (this._iscreateByCode) { // button tạo mới trong form Chi tiết.
-      this._returnData = AutoFormProcess.FormatToShowing(this._data, false, this.allFields, this._notShowingEditorFields);
-    } else {
-      if (this._isCreateExtened) { // button tạo mới ngoài form Chi tiết.
-        this._returnData = AutoFormProcess.FormatToShowing(this._data, true, this.allFields, this._notShowingEditorFields);
-      } else {
-        this._returnData = AutoFormProcess.FormatToShowing(this._data, false, this.allFields, this._notShowingEditorFields);
-      }
-    }
     debugger
-    this._returnData = AutoFormProcess.FormatToShowing(this._data, this._isCreateExtened, this.allFields, this._notShowingEditorFields);
-    if (this._returnData['InspectionScope']) {
-      this.inspectionScope = this._returnData['InspectionScope'];
-      delete this._returnData['InspectionScope'];
+    if (this._iscreateByCode) { // button tạo mới trong form Chi tiết.
+      this._returnData = AutoFormProcess.FormatToShowing(null, true, this.allFields, this._notShowingEditorFields);
+      if (this._returnData['InspectionScope']) {
+        let inspectionCode = this._data.inspectionScope.code;
+        this._returnData['InspectionScope'].value = inspectionCode
+        this.inspectionScope = this._returnData['InspectionScope'];
+        delete this._returnData['InspectionScope'];
+      }
+    } else {
+      if (this._isCreateExtened) { // button tạo mới ngoài form Chi tiết. this._data = null;
+        this._returnData = AutoFormProcess.FormatToShowing(this._data, true, this.allFields, this._notShowingEditorFields);
+        if (this._returnData['InspectionScope']) {
+          this.inspectionScope = this._returnData['InspectionScope'];
+          delete this._returnData['InspectionScope'];
+        }
+      } else { // button chỉnh sửa trong form Chi tiết.
+        this._returnData = AutoFormProcess.FormatToShowing(this._data, false, this.allFields, this._notShowingEditorFields);
+        if (this._returnData['InspectionScope']) {
+          this.inspectionScope = this._returnData['InspectionScope'];
+          delete this._returnData['InspectionScope'];
+        }
+      }
     }
   }
 
