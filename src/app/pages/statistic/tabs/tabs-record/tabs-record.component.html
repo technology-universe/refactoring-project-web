@@ -1,31 +1,45 @@
 <div class="card">
-    <div *ngIf="isShowSelectbox && listCriterion?.length" class="card-selectbox">
-        <div class="row box-selectbox">
-            <label for="" class="col-md-3 col-lg-3 label-cri">{{nameCri}} :</label>
-            <div class="col-lg-7 col-md-7 pl-3">
-                <!-- <select class="form-control custom-select mb-0" (change)="onChangeCriterion($event)" [(ngModel)]="selectionCriterionCode">
-                    <option class="title" value=null>{{'statistic-select-criterion' | translate}}</option>
-                    <option *ngFor="let item of listCriterion" value="{{item.code}}">{{item.name}}</option>
-                </select> -->
-                <selectbox-w-search 
-                    [data]="listCriterion"
-                    [valueAll]="true"
-                    [searchId]="'titleStatictisId'"
-                    [title]="getTitleSelectTitleStatictis(selectionCriterionCode) | translate"
-                    (onSelect)="onSelectTitleStatictis($event)">
-                </selectbox-w-search>
+    <ng-container *ngIf="collectionSize">
+        <div *ngIf="isShowSelectbox && listCriterion?.length" class="card-selectbox">
+            <div class="row box-selectbox">
+                <label for="" class="col-md-3 col-lg-3 label-cri">{{nameCri}} :</label>
+                <div class="col-lg-7 col-md-7 pl-3">
+                    <!-- <select class="form-control custom-select mb-0" (change)="onChangeCriterion($event)" [(ngModel)]="selectionCriterionCode">
+                        <option class="title" value=null>{{'statistic-select-criterion' | translate}}</option>
+                        <option *ngFor="let item of listCriterion" value="{{item.code}}">{{item.name}}</option>
+                    </select> -->
+                    <selectbox-w-search 
+                        [data]="listCriterion"
+                        [valueAll]="true"
+                        [inputAllValue]="allValue"
+                        [searchId]="'titleStatictisId'"
+                        [title]="getTitleSelectTitleStatictis(selectionCriterionCode) | translate"
+                        (onSelect)="onSelectTitleStatictis($event)">
+                    </selectbox-w-search>
+                </div>
+                <div class="col-lg-2 col-md-2 pl-3 pt-3 pdt-5">
+                    <!-- <p class="h4 bg-success text-white text-center">{{'statistic-count-record' | translate}} : {{countRecord}}
+                    </p> -->
+                    <span class="badge badge-light bg-success label-cri">
+                        {{'statistic-count-record' | translate}}
+                        <span class="badge badge-light badge-pill">{{collectionSize}}</span>
+                    </span>
+                </div>
+                
             </div>
-            <div class="col-lg-2 col-md-2 pl-3 pt-3 pdt-5">
-                <!-- <p class="h4 bg-success text-white text-center">{{'statistic-count-record' | translate}} : {{countRecord}}
-                </p> -->
-                <span class="badge badge-light bg-success label-cri">
-                    {{'statistic-count-record' | translate}}
-                    <span class="badge badge-light badge-pill">{{collectionSize}}</span>
-                </span>
-            </div>
-            
         </div>
-    </div>
+        <div *ngIf="!(isShowSelectbox && listCriterion?.length)" class="card-selectbox">
+            <div class="row box-selectbox">
+                <div class="col-lg-10 col-md-10 pl-3"></div>
+                <div class="col-lg-2 col-md-2 pl-3 pt-3 pdt-5">
+                    <span class="badge badge-light bg-success label-cri">
+                        {{'statistic-count-record' | translate}}
+                        <span class="badge badge-light badge-pill">{{collectionSize}}</span>
+                    </span>
+                </div>            
+            </div>
+        </div>
+    </ng-container>
     <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
         <div class="">
             <table class="table table-hover" id="exportTable" #exportTable>

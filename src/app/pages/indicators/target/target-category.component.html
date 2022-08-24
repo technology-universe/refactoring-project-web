@@ -21,6 +21,9 @@
                 </div>
             </div>
 
+            <div class="col-12 text-right">
+                <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{treeNodePlanTargets.length}}</b></span>
+            </div>      
             <p-treeTable [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodePlanTargets" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
                 selectionMode="checkbox"
                 styleClass="p-treetable-sm">

@@ -33,6 +33,11 @@
                                         placeholder="Tìm kiếm..." (ngModelChange)="onModelChangeForm($event)" >
                                 </div>
                             </div>
+
+                            <div class="col-12 text-right">
+                                <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{collectionSize}}</b></span>
+                            </div>
+                    
                             <table class="table table-borderless table-hover">
                                 <tbody *ngIf="dataStatistic.length > 0">
                                     <tr *ngFor="let stats of dataStatistic"

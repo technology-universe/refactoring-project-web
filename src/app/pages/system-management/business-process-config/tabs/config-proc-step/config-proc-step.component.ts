@@ -20,6 +20,7 @@ export class ConfigProcStepComponent implements OnInit {
 
   showingProcSteps: ProcStepModel[] = [];
   allProcSteps: number = 0;
+  totalRowOfTable: number = 0;
   selectedProcess: any;
   isShowLoading: boolean = false;
   scrollbarConfig: PerfectScrollbarConfigInterface =  { };
@@ -64,6 +65,7 @@ export class ConfigProcStepComponent implements OnInit {
         if (data.content) {
           this.showingProcSteps = data.content as ProcStepModel[];
           this.allProcSteps = data.numOfElements;
+          this.totalRowOfTable = data.totalElements;
         }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

@@ -34,6 +34,7 @@ export class EntManagementComponent implements OnInit {
 
   listUsers: UsersModel[] = [];
   totalUsers: number = 0;
+  totalRowOfTable: number = 0;
 
   listObjClasses: ObjClassModel[] = [];
 
@@ -108,6 +109,7 @@ export class EntManagementComponent implements OnInit {
         this.changeUrl();
         let data = result.data as ListPagingModel;
         this.totalUsers = data.totalElements;
+        this.totalRowOfTable = data.totalElements;
         this.listUsers = data.content as UsersModel[];
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

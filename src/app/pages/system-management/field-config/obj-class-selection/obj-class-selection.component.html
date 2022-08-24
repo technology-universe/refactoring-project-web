@@ -7,6 +7,9 @@
             <div class="mb-2">
                 <searchbox [id]='"ObjFields_ObjClassSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
             </div>
+            <div class="col-12 text-right">
+                <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{listLayers.length}}</b></span>
+            </div>            
             <div class="table-responsive">
                 <table class="table table-borderless table-hover">
                     <tbody *ngIf="listLayers.length > 0">
