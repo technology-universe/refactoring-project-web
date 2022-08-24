@@ -6,6 +6,9 @@
         </button>
       </div>
     <div class="modal-body bg-white p-4">
+        <div class="col-12 text-right">
+            <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalNotifications}}</b></span>
+        </div>       
         <div class="mt-1" *ngIf="totalNotifications > 0">
             <ng-container *ngFor="let item of showingNotification">
                 <div class="row mb-2 border-row">

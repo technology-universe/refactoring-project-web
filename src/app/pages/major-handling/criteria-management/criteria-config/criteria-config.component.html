@@ -30,6 +30,9 @@
                         <div class="title-header mb-2">
                             <span class="title">{{'busi-proc-criteria-general-title' | translate}}</span>
                         </div>
+                        <div class="col-12 text-right">
+                            <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{treeCriterias.length}}</b></span>
+                        </div>            
                         <p-treeTable [scrollable]="true" [value]="treeCriterias"
                             [loading]="isLoadingLeft"
                             [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
@@ -102,6 +105,9 @@
                             <span *ngIf="isChoosingAll" class="spinner-border spinner-border-sm text-primary mt-2"></span><br>
                             <span class="sub-title">{{admstrProcedName}}</span>
                         </div>
+                        <div class="col-12 text-right">
+                            <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{treeAdmstrProcedCriteria.length}}</b></span>
+                        </div>         
                         <p-treeTable [scrollable]="true" [value]="treeAdmstrProcedCriteria"
                             [loading]="isLoadingRight"
                             [resizableColumns]="true" [autoLayout]="true"
