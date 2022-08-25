@@ -223,6 +223,8 @@ export class DocumentService {
 
   updateDocumentId(id, body) {
     const url = `${this.mainApiUrl}${BusiProcConstant.UPDATE_DOCUMENT}`.replace('{id}', id)
+
+    console.log("updateDocumentId", url);
     return this.http.put(url, body);
   }
 

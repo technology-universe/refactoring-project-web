@@ -73,6 +73,10 @@ export class ResultAppraisalComponent implements OnInit {
   validLatitude: boolean = false;
   isEditingNone: boolean = false;
 
+  actTypeDataList: any[] = [];
+  selectedAtcType: any;
+  isCheckedEnterprise: boolean = false;
+
   layerCode: string;
   layerSubCode: string;
 
@@ -104,6 +108,7 @@ export class ResultAppraisalComponent implements OnInit {
 
   ngOnInit(): void {
     this.getDocumentID(this.documentId);
+    this.loadActType();
   }
   loadData(res: docDetail) {
     this.resultDoc = res?.result?.code ? res?.result?.code : '';
@@ -127,26 +132,26 @@ export class ResultAppraisalComponent implements OnInit {
         admstrProcedSectorId : res.admstrProced.admstrProcedSectorId,
         documentId: this.documentId
       }
-
-
     }
-
   }
 
-  // getBaseEntByCode(code: string){
-  //   this.mainService.getBaseEntByCode(code).subscribe(rs => {
-  //     let result = rs as ApiReturnModel;
-  //     if (result.code == 0) {
-  //       if (result.data.length == 0) {
-  //         this.toast.warning("Doanh nghiệp không tồn tại. Vui lòng bổ sung thông tin doanh nghiệp");
-  //       }
-  //     } else {
-  //       if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-  //     }
-  //   }, error => {
-  //     this.toast.error(error.message);
-  //   })
-  // }
+  loadActType() {
+    this.documentService.getListObjType().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.actTypeDataList = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  onChangeActType($event) {
+    this.selectedAtcType = $event;
+    console.log($event)
+  }
 
   getLayerFields(layerCode, layerSubCode) {
       this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
@@ -167,6 +172,7 @@ export class ResultAppraisalComponent implements OnInit {
     this._returnData = AutoFormProcess.FormatToShowing(this._data, this._isCreateNew, this.layerFields, this._notShowingEditorFields);
     this._basicInforData = Basic.sortObjectByArray(this._returnData, this._basicInforFields);
     this._detailInforData = Basic.diffenceBetweenObjects(this._returnData, this._basicInforData);
+    
     if (this._isCreateNew) {
       this.insertData();
     }
@@ -241,6 +247,7 @@ export class ResultAppraisalComponent implements OnInit {
             let subCode = item?.subCode ? item?.subCode : ''
             if (item.code == layerCode && subCode == layerSubCode) return item
           })
+          
           this.layerEditor = layerFilter[0];
           if (this.actType != 'LIC_NEW') {
             if (this.businessCode) {
@@ -309,26 +316,14 @@ export class ResultAppraisalComponent implements OnInit {
     }
   }
   checkDisabledSaveUpdateBtn(lon: string, lat: string) {
-    if (this.selectedLayer?.shapeType === "Polygon") {
-      return false
-    } else {
-      if (lon && lat && this.isValidCoordinates(lon) && this.isValidCoordinates(lat)) {
-        return false;
-      } else return true;
-    }
-  }
-
-  // add point
-  submitCreate() {
-    if (!this.editedLongitude) {
-      this.validLongitude = true;
-      return
-    }
-    if (!this.editedLatitude) {
-      this.validLatitude = true;
-      return
-    }
-    this.addFeature(this._returnData);
+    // if (this.selectedLayer?.shapeType === "Polygon") {
+    //   return false
+    // } else {
+    //   if (lon && lat && this.isValidCoordinates(lon) && this.isValidCoordinates(lat)) {
+    //     return false;
+    //   } else return true;
+    // }
+    return false;
   }
 
   addFeature(data: object) {
@@ -345,7 +340,7 @@ export class ResultAppraisalComponent implements OnInit {
         code: this.addingFeatureDistWard.ward.code,
       }
     }
-
+    
     this.mapService.addFeatureToLayer(this.layerCode, this.layerSubCode, obj).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -431,19 +426,21 @@ export class ResultAppraisalComponent implements OnInit {
   //update document
   updateDocument() {
     let data = {
-      BusinessCode: this.businessCode
+      businessCode: this.businessCode,
+      actType: {
+        code: this.selectedAtcType
+      }
     }
-      this.documentService.updateDocumentId(this.documentDetail.id, data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.getDocumentID(this.documentId);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-
+    this.documentService.updateDocumentId(this.documentDetail.id, data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.getDocumentID(this.documentId);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   // get data layer by code
@@ -502,21 +499,70 @@ export class ResultAppraisalComponent implements OnInit {
     this._linkTableModal.open(child, this._data, this.selectedLayer);
   }
 
+  isValidInfoForm() {
+    this.businessCode = this.getBusinessCodeValue(this._basicInforData);
+    if (!this.businessCode && this.businessCode === '') {
+      this.toast.error("Vui lòng nhập Mã số doanh nghiệp.");
+      return false;
+    }
+
+    if (!this.editedLongitude || !this.editedLatitude) {
+      this.validLongitude = true;
+      this.toast.error("Vui lòng chọn Tọa độ.");
+      return false;
+    }
+
+    if (!this.selectedAtcType) {
+      this.toast.error("Vui lòng chọn Loại cấp phép.");
+      return false;
+    }
+
+    return true;
+  }
+
+  onChangeInputText($event) {
+    console.log($event);
+    if ($event.key === 'Code') {
+      this.isCheckedEnterprise = false;
+    }
+  }
+
+  isValidCheckedEnterpise() {
+    if (!this.isCheckedEnterprise) {
+      this.toast.error("Vui lòng chọn nút kiểm tra Mã doanh nghiệp trước khi Xác nhận.");
+      return false;
+    }
+    return true;
+  }
+
   // edit data
   submitEdit() {
+    debugger
+    if (!this.isValidInfoForm()) return;
+    if (!this.isValidCheckedEnterpise()) return;
+
     this._editdata = false;
     this.isEditCoor = false;
     this._isDisableInput = false;
     this._isCreateNew = false;
     this.saveUpdate();
   }
-  editData() {
 
+  // add point
+  submitCreate() {
+    debugger
+    if (!this.isValidInfoForm()) return;
+    if (!this.isValidCheckedEnterpise()) return;
+
+    this.addFeature(this._returnData);
+  }
+
+  editData() {
+    
     this._isDisableInput = true;
     this._editdata = true;
     this.isEditCoor = true;
     this._isCreateNew = false;
-
   }
   cancel() {
     this.open(this.layerEditor, this._data);
@@ -528,6 +574,8 @@ export class ResultAppraisalComponent implements OnInit {
   saveUpdate() {
     let editResult = { ...this._basicInforData, ...this._detailInforData };
     editResult["appliedFields"] = this.appliedFields;
+
+    // TODO: sau khi tạo mới hoặc đồng bộ xóa trường Code :))
     delete editResult["Code"];
     Object.keys(editResult).map(function (key, index) {
       editResult[key].value = editResult[key].value ? editResult[key].value : null;
@@ -589,8 +637,49 @@ export class ResultAppraisalComponent implements OnInit {
   openLicense() {
     this._modalLicense.open('LICENSE', this.documentDetail);
   }
+  
+  getBaseEntByCode(businessCode: string){
+    this.mainService.getBaseEntByCode(businessCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let interpriseData = result.data;
+        if (interpriseData.length == 0) {
+          this.toast.error("Doanh nghiệp không tồn tại");
+          this._isCreateNew = true;
+          this.isCheckedEnterprise = true;
+
+        } else {
+          
+          this.enterpriseDpiData = interpriseData[0] as EnterpriseDpiModel;
+          if (this.enterpriseDpiData.id) this.syncData();
+          this._isCreateNew = false;
+          this.isCheckedEnterprise = true;
+          
+          // TODO:API chưa rõ sự khác biệt getEnterpriseDpi vs getBaseEntByCode
+          // this.getEnterpriseDpi(businessCode);
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  getBusinessCodeValue(infoData) {
+    let businessCode = (infoData["businessCode"]) ? infoData["businessCode"].value : infoData["Code"].value;
+    return businessCode;
+  }
+
+  checkEnterpriseDataDPI() {
+    //TODO:baseEnt
+    this.businessCode = this.getBusinessCodeValue(this._basicInforData);
+    this.getBaseEntByCode(this.businessCode);
+  }
+
   syncDataFromEnterpriseDPI() {
-    let code = this._basicInforData["Code"].value;
+    // let code = this._basicInforData["Code"].value;
+    let code = this.getBusinessCodeValue(this._basicInforData);
     if (this._isCreateNew && !code) {
       this._confirmInputSync.open("");
       this._isShowConfirmInputModal = true;
@@ -619,6 +708,7 @@ export class ResultAppraisalComponent implements OnInit {
   }
   getEnterpriseDpi(code: string) {
       this.mapService.getEnterpriseDpiByCode(code).subscribe(rs => {
+        
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.enterpriseDpiData = result.data as EnterpriseDpiModel;
@@ -633,6 +723,7 @@ export class ResultAppraisalComponent implements OnInit {
 
   }
   syncData() {
+    
     for (const [key, value] of Object.entries(this._basicInforData)) {
       Object.keys(this.enterpriseDpiData).map(function (keyObj, index) {
         if (key.toLowerCase() === keyObj.toLowerCase()) value.value = this.enterpriseDpiData[keyObj];
@@ -651,21 +742,23 @@ export class ResultAppraisalComponent implements OnInit {
     this.toast.success(this.translate.instant("popup-editor-sync_enterprise_DPI_success"));
   }
   checkConstraintFieldByAnother(parent: string, condition: string): boolean {
-    if (!parent) return true;
-    else {
-      let checkValueArr = []
-      if (Basic.checkValidJSONString(condition)) checkValueArr = JSON.parse(condition);
-      if (!checkValueArr.length) return true
-      else {
-        let bool = false;
-        for (let val of checkValueArr) {
-          if (this._returnData[parent].value === val) {
-            bool = true;
-            break;
-          }
-        }
-        return bool;
-      }
-    }
+    console.log(parent, " - ", condition);
+    // if (!parent) return true;
+    // else {
+    //   let checkValueArr = []
+    //   if (Basic.checkValidJSONString(condition)) checkValueArr = JSON.parse(condition);
+    //   if (!checkValueArr.length) return true
+    //   else {
+    //     let bool = false;
+    //     for (let val of checkValueArr) {
+    //       if (this._returnData[parent].value === val) {
+    //         bool = true;
+    //         break;
+    //       }
+    //     }
+    //     return bool;
+    //   }
+    // }
+    return true;
   }
 }

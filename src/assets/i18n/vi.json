@@ -1419,6 +1419,7 @@
     "popup-editor-coordinates_lat": "Vĩ độ",
     "popup-editor-coordinates_recommend": "(Có thể kéo/thả điểm trên bản đồ đến vị trí mong muốn)",
     "popup-editor-coordinates_recommend1": "(Click chọn vị trí trên bản đồ để lấy tọa độ)",
+    "popup-editor-check_and_sync_enterprise_DPI": "Kiểm tra và đồng bộ dữ liệu DN",
     "popup-editor-sync_enterprise_DPI": "Đồng bộ dữ liệu DN từ Sở KHĐT",
     "popup-editor-sync_enterprise_DPI_success": "Đồng bộ dữ liệu thành công",
     "popup-editor-sync_enterprise_DPI_confirm": "Chắc chắn đồng bộ dữ liệu từ Sở KHĐT có Mã doanh nghiệp/cơ sở {code}?",
