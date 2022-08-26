@@ -52,7 +52,7 @@ export const LayerConstant = {
     BASE_ENT_GET_SELECTBOX: "baseEnt/selectbox",
     BASE_ENT_GET_LIST_PAGING: "baseEnt/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}",
     BASE_ENT_GET_DETAIL: "baseEnt/{id}",
-    BASE_ENT_GET_DETAIL_BY_CODE: "baseEnt/byCode/{code}",
+    BASE_ENT_GET_DETAIL_BY_CODE: "baseEnt/byCode/{code}?objClassCode={layerCode}&objClassSubCode={layerSubcode}",
     BASE_ENT_GET_DETAIL_BY_BUSINESS_CODE: "baseEnt/byBusinessCode/{businessCode}",
     BASE_ENT_EXPORT_EXCEL: "baseEnt/exportExcel",
 

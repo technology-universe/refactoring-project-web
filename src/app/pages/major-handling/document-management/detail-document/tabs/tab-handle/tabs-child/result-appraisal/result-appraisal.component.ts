@@ -272,7 +272,6 @@ export class ResultAppraisalComponent implements OnInit {
           let subCode = item?.subCode ? item?.subCode : ''
           if (item.code == layerCode && subCode == layerSubCode) return item
         })
-        
         this.layerEditor = layerFilter[0];
         if (this.actType != 'LIC_NEW') {
           if (this.businessCode) {
@@ -710,7 +709,7 @@ export class ResultAppraisalComponent implements OnInit {
   }
   
   getBaseEntByCode(businessCode: string){
-    this.mainService.getBaseEntByCode(businessCode).subscribe(rs => {
+    this.mainService.getBaseEntByCode(businessCode, this.layerCode, this.layerSubCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         let interpriseData = result.data;
@@ -722,8 +721,10 @@ export class ResultAppraisalComponent implements OnInit {
 
         } else {
           this.enterpriseDpiData = interpriseData[0] as EnterpriseDpiModel;
-          if (this.enterpriseDpiData.id) this.syncData();
-
+          if (this.enterpriseDpiData.id) {
+            this.syncData();
+            this._isDisableInput = true;
+          }
           this._isCreateNew = false;
           this._editdata = true;
           this.isCheckedEnterprise = true;
