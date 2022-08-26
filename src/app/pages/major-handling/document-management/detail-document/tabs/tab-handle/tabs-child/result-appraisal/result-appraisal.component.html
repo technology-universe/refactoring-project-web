@@ -137,6 +137,7 @@
                                         <!-- <input disabled type="text" [(ngModel)]="actTypeName" class="form-control mb-2"> -->
                                         <selecbox-single-choice-doc [disabled]="!_isDisableInput"
                                             [dataSource]="actTypeDataList"
+                                            [currentValue]="selectedAtcType"
                                             (onSelect)="onChangeActType($event)">
                                         </selecbox-single-choice-doc>
                                     </div>

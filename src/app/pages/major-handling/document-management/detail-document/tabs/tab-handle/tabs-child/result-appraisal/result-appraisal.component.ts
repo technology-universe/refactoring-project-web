@@ -74,7 +74,7 @@ export class ResultAppraisalComponent implements OnInit {
   isEditingNone: boolean = false;
 
   actTypeDataList: any[] = [];
-  selectedAtcType: any;
+  selectedAtcType: string = "";
   isCheckedEnterprise: boolean = false;
 
   layerCode: string;
@@ -123,6 +123,7 @@ export class ResultAppraisalComponent implements OnInit {
       this.documentDetail = res;
       this.businessCode = this.documentDetail?.businessCode ? this.documentDetail?.businessCode : '';
       this.actType = res.actType.code;
+      this.selectedAtcType = res.actType.code;
       this.getListObjClasses(this.layerCode, this.layerSubCode);
       this.actTypeName = res.actType.name;
       // this.getBaseEntByCode(this.businessCode);
@@ -170,7 +171,6 @@ export class ResultAppraisalComponent implements OnInit {
 
   }
   filterNotInputFields() {
-    
     this._returnData = AutoFormProcess.FormatToShowing(this._data, this._isCreateNew, this.layerFields, this._notShowingEditorFields);
     this._basicInforData = Basic.sortObjectByArray(this._returnData, this._basicInforFields);
     this._detailInforData = Basic.diffenceBetweenObjects(this._returnData, this._basicInforData);
@@ -500,7 +500,8 @@ export class ResultAppraisalComponent implements OnInit {
           this.open(layerEditor, result.data);
         }
       } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        this.open(layerEditor, result.data);
+        if (!this.authService.checkInvalidResponse(result)) this.toast.warning(result.message);
       }
     }, error => {
       this.toast.error(error.message);
@@ -714,11 +715,11 @@ export class ResultAppraisalComponent implements OnInit {
       if (result.code == 0) {
         let interpriseData = result.data;
         if (interpriseData.length == 0) {
-          this.toast.error("Doanh nghiệp không tồn tại. Vui lòng chọn Xác nhận để tạo mới.");
+          this.toast.warning("Doanh nghiệp không tồn tại. Vui lòng chọn Xác nhận để tạo mới.");
           this._isCreateNew = true;
           this._editdata = true;
           this.isCheckedEnterprise = true;
-
+          this.getListObjClasses(this.layerCode, this.layerSubCode);
         } else {
           this.enterpriseDpiData = interpriseData[0] as EnterpriseDpiModel;
           if (this.enterpriseDpiData.id) {
@@ -728,7 +729,7 @@ export class ResultAppraisalComponent implements OnInit {
           this._isCreateNew = false;
           this._editdata = true;
           this.isCheckedEnterprise = true;
-          
+          this._isDisableInput = true;
           this.getListObjClassesEdit(this.layerCode, this.layerSubCode); // Cập nhật this._data.
         }
       } else {
