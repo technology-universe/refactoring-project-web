@@ -626,6 +626,7 @@ export class ResultAppraisalComponent implements OnInit {
     this._editdata = true;
     this.isEditCoor = true;
     this._isCreateNew = false;
+    this.isCheckedEnterprise = true;
   }
   cancel() {
     this.open(this.layerEditor, this._data);
@@ -719,7 +720,6 @@ export class ResultAppraisalComponent implements OnInit {
           this._isCreateNew = true;
           this._editdata = true;
           this.isCheckedEnterprise = true;
-          this.getListObjClasses(this.layerCode, this.layerSubCode);
         } else {
           this.enterpriseDpiData = interpriseData[0] as EnterpriseDpiModel;
           if (this.enterpriseDpiData.id) {
