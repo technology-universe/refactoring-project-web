@@ -8,12 +8,12 @@
                 <div class="left col-lg-6 col-md-6 mb-2 pad">
                     <div *ngIf="layerFields" class="popup-content">
                         <p class="title-group-data bg-title-basic p-2">{{'popup-data-title_basic' | translate}}
-                            <span class="text-right">
-                                <button *ngIf="_isEnt" (click)="syncDataFromEnterpriseDPI()"
+                            <span *ngIf="!isEditingNone" class="text-right">
+                                <button (click)="syncDataFromEnterpriseDPI()"
                                     class="btn btn-primary btn-rounded float-right p-1"
                                     title="{{'popup-editor-sync_enterprise_DPI' | translate}}"><i
                                         class="mdi mdi-sync"></i></button>
-                                <button *ngIf="_isEnt" (click)="checkEnterpriseDataDPI()"
+                                <button (click)="checkEnterpriseDataDPI()"
                                     class="btn btn-success btn-rounded float-right p-1"
                                     title="{{'popup-editor-check_and_sync_enterprise_DPI' | translate}}"><i
                                         class="mdi mdi-checkbox-marked-circle-outline"></i></button>
@@ -213,14 +213,16 @@
         <div *ngIf="_isPass">
             <div class="btn-action-group">
                 <ng-container *ngIf="!isEditingNone">
+                    <!-- [disabled]="checkDisabledSaveUpdateBtn(editedLongitude, editedLatitude)" -->
                     <button *ngIf="_editdata && _isCreateNew" class="btn btn-success mr-2 p-2" (click)="submitCreate()"
                         title="{{'global_submit' | translate}}"
-                        [disabled]="checkDisabledSaveUpdateBtn(editedLongitude, editedLatitude)">
+                        [disabled]="!isCheckedEnterprise">
                         <i class="mdi mdi-check mr-2"></i>{{'global_submit' | translate}} (Tạo mới)
                     </button>
+                    <!-- [disabled]="checkDisabledSaveUpdateBtn(editedLongitude, editedLatitude)" -->
                     <button *ngIf="_editdata && !_isCreateNew" class="btn btn-success mr-2 p-2" (click)="submitEdit()"
                         title="{{'global_submit' | translate}}"
-                        [disabled]="checkDisabledSaveUpdateBtn(editedLongitude, editedLatitude)">
+                        [disabled]="!isCheckedEnterprise">
                         <i class="mdi mdi-check mr-2"></i>{{'global_submit' | translate}} (Cập nhật)
                     </button>
                     <button *ngIf="!_editdata && !_isCreateNew" class="btn btn-primary mr-2 p-2"

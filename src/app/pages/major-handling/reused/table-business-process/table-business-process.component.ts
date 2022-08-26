@@ -115,6 +115,7 @@ export class TableBusinessProcessComponent implements OnInit {
 			this.nameTab1 = "document-not-process";
 			this.nameTab2 = "document-have-handle";
 			this.assignee = "document_received_person"; // "document--department-leader"; // "Lãnh Đạo Phòng"
+			localStorage.removeItem("major-handling-tab"); 
 		}
 		if (this.baseStepCode == "DOC_CHECK") {
 			this.nameTab1 = "document-unchecked";
@@ -320,6 +321,7 @@ export class TableBusinessProcessComponent implements OnInit {
 	}
 
 	unassigned() {
+		
 		localStorage.removeItem("major-handling-tab");
 		this.page = 1;
 		this.currentTab = "unassigned";
@@ -327,6 +329,7 @@ export class TableBusinessProcessComponent implements OnInit {
 		this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
 	}
 	assigned() {
+		
 		if (this.baseStepCode == "DOC_ASSIGN") {
 			localStorage.setItem("major-handling-tab", "");
 		}
