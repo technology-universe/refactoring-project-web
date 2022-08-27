@@ -1706,7 +1706,9 @@ export class MapService {
 
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
-    console.log("url", url);
+
+    console.log("addFeatureToLayer", url);
+
     return this.http.post(url, data);
   }
 
