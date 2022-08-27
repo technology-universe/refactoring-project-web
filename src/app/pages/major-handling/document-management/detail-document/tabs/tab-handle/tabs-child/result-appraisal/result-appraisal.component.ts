@@ -397,7 +397,8 @@ export class ResultAppraisalComponent implements OnInit {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
     }, error => {
-      this.toast.error(error.message);
+      // this.toast.error(error.message);
+      this.toast.error("Vui lòng chọn tọa độ khác!");
     })
   }
   
