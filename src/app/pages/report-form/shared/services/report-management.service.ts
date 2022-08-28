@@ -13,6 +13,7 @@ export class ReportManagementService {
   mainApiUrl = environment.MAIN_API_URL;
   reportAPI = environment.REPORT_API_URL;
   itdApiUrl = environment.ITD_API_URL;
+  catApiUrl = environment.CAT_API_URL;
 
   constructor(
     private http: HttpClient,
@@ -81,7 +82,7 @@ export class ReportManagementService {
   }
 
   getTypeByObjClass(type: string) {
-    const url = this.mainApiUrl.concat(Constant.OBJ_TYPE_GET_LIST_BY_CLASS)
+    const url = this.catApiUrl.concat(Constant.OBJ_TYPE_GET_LIST_BY_CLASS)
       .replace('{sortBy}', 'name')
       .replace('{sortOrder}', '')
       .replace('{objClass}', type)
