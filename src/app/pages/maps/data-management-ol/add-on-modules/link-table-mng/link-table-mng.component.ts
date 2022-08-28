@@ -2,7 +2,6 @@ import { Component, OnInit, Input, ViewChild, Output, EventEmitter } from '@angu
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { LayerFieldsModel, LayerListModel, ChildTableModel } from '@shared/models/layerlist.model';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { MapService } from '@core/map/services/map.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
@@ -18,6 +17,7 @@ import { ImportExcelComponent } from './tools/import-excel/import-excel.componen
 import { DetailModalComponent } from './tools/detail-modal/detail-modal.component';
 import { ChildsComponent } from './childs/childs.component';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
+import { MapServiceOL } from '@app/core/map-ol/services/map.service';
 
 @Component({
   selector: 'link-table-mng',
@@ -67,8 +67,15 @@ export class LinkTableMngComponent implements OnInit {
   _permissionUpdateType: PermissionType = PermissionType.update;
   _permissionDeleteType: PermissionType = PermissionType.delete;
 
-  constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
-    private authService: AuthService, private mapService: MapService, private userPermService: UserPermissionService) { }
+  constructor(
+    private modalService: NgbModal,
+    private toast: ToastrService,
+    private translate: TranslateService,
+    private layerListService: LayerListService,    
+    private authService: AuthService,
+    private mapService: MapServiceOL,
+    private userPermService: UserPermissionService
+    ) { }
 
   ngOnInit(): void {
     if (!this.centerPage) this.centerPage = false;

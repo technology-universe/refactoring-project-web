@@ -24,7 +24,7 @@ import { Basic } from '@core/lib/basic';
 export class EnterpriseDpiComponent implements OnInit {
   currentLayer: LayerListModel = new LayerListModel;
   currentObjFields: LayerFieldsModel[] = [];
-  extendedCode: string = window.location.pathname.replace("/data-management/extended/", "");
+  extendedCode: string = window.location.pathname.replace("/data-management-ol/extended/", "");
   showingData: EnterpriseDpiModel[] = [];
   totalData: number = 0;
 

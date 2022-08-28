@@ -147,6 +147,8 @@ export class PopupComponent implements OnInit {
   }
 
   checkNotSharingFields(layerFields: LayerFieldsModel[]) {
+    if (!this._detailInforData) return;
+
     for (const [key, value] of Object.entries(this._detailInforData)) {
       this._detailInforData[key] = {
         value: value,

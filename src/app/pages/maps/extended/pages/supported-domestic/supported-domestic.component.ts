@@ -21,7 +21,7 @@ import { PermissionType } from '@core/services/permission/enums/permission.enum'
 export class SupportedDomesticComponent implements OnInit {
   currentLayer: LayerListModel = new LayerListModel;
   currentObjFields: LayerFieldsModel[] = [];
-  extendedCode: string = window.location.pathname.replace("/data-management/extended/", "");
+  extendedCode: string = window.location.pathname.replace("/data-management-ol/extended/", "");
   showingData: SupportedDomesticModel[] = [];
   totalData: number = 0;
 

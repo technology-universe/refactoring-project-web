@@ -5,7 +5,7 @@ import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { StageModel } from '../../shared/models/stage.model';
-import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
+import { StageService } from '@app/pages/zoning-management-ol/shared/services/stage.service';
 import { formatDate } from '@angular/common';
 import { AuthService } from '@core/services/auth/auth.service';
 import { Basic } from '@core/lib/basic';
@@ -111,7 +111,7 @@ export class CreateComponent implements OnInit {
     }
 
     back() {
-        this.routerService.navigate(['/zoning-management/stage'], { queryParams: {} });
+        this.routerService.navigate(['/zoning-management-ol/stage'], { queryParams: {} });
     }
 
     submit() {
@@ -133,7 +133,7 @@ export class CreateComponent implements OnInit {
                         if (result.code == 0) {
                             this.toast.success(this.translate.instant("create-success"));
 
-                            this.routerService.navigate(['/zoning-management/stage'], {});
+                            this.routerService.navigate(['/zoning-management-ol/stage'], {});
                         } else {
                             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                         }
@@ -151,7 +151,7 @@ export class CreateComponent implements OnInit {
                         if (result.code == 0) {
                             this.toast.success(this.translate.instant("update-success"));
 
-                            this.routerService.navigate(['/zoning-management/stage'], {});
+                            this.routerService.navigate(['/zoning-management-ol/stage'], {});
                         } else {
                             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                         }

@@ -51,7 +51,7 @@ export class CreateComponent implements OnInit {
     this.loadEconomicSectorsByLevel("1");
     this.loadEconomicSectorsByLevel("2");
     this.loadObjFieldsData();
-    this.extendedCode = window.location.pathname.replace("/data-management/extended/", "").replace("/update/"+this.dataId, "");
+    this.extendedCode = window.location.pathname.replace("/data-management-ol/extended/", "").replace("/update/"+this.dataId, "");
     this.loadData(this.extendedCode, this.dataId);
   }
 

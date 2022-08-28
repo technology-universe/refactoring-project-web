@@ -50,17 +50,17 @@ export class MainComponent implements AfterViewInit {
 
   //#region Input, Output
 
-  @Input() data: any;
+  @Input() private _data: any;
 
-  @ViewChild('map') mapElementRef?: ElementRef;
-  @ViewChild('scaleLine') scaleLineElementRef?: ElementRef;
-  @ViewChild(PopupDataComponent) popupDataComponent: PopupDataComponent;
-  @ViewChild(LayerListComponent) layerListComponent: LayerListComponent;
-  @ViewChild(SearchWidgetComponent) searchWidgetComponent: SearchWidgetComponent;
-  @ViewChild(EditorWidgetComponent) editorWidgetComponent: EditorWidgetComponent;
-  @ViewChild(PopupEditorComponent) popupEditorComponent: PopupEditorComponent;
-  @ViewChild(ExportResultModalComponent) exportResultModalComponent: ExportResultModalComponent;
-  @ViewChild(AddOnWidgetComponent) addOnWidgetComponent: AddOnWidgetComponent;
+  @ViewChild('map') private _mapElementRef?: ElementRef;
+  @ViewChild('scaleLine') private _scaleLineElementRef?: ElementRef;
+  @ViewChild(PopupDataComponent) private _popupDataComponent: PopupDataComponent;
+  @ViewChild(LayerListComponent) private _layerListComponent: LayerListComponent;
+  @ViewChild(SearchWidgetComponent) private _searchWidgetComponent: SearchWidgetComponent;
+  @ViewChild(EditorWidgetComponent) private _editorWidgetComponent: EditorWidgetComponent;
+  @ViewChild(PopupEditorComponent) private _popupEditorComponent: PopupEditorComponent;
+  @ViewChild(ExportResultModalComponent) private _exportResultModalComponent: ExportResultModalComponent;
+  @ViewChild(AddOnWidgetComponent) private _addOnWidgetComponent: AddOnWidgetComponent;
 
   //#endregion
 
@@ -159,31 +159,31 @@ export class MainComponent implements AfterViewInit {
   //#region Lifecycle Hook
 
   ngAfterViewInit(): void {
-    this.registryView();
-    this.registryMap();
-    this.registryMapTool();
-    this.registryViewEvent();
-    this.registryMapEvent();
-    this.registryBaseLayer();
-    this.getListLayer();
-    this.registryFunctionLayer();
-    this.registryFunctionLayerEvent();
+    this._registryView();
+    this._registryMap();
+    this._registryMapTool();
+    this._registryViewEvent();
+    this._registryMapEvent();
+    this._registryBaseLayer();
+    this._getListLayer();
+    this._registryFunctionLayer();
+    this._registryFunctionLayerEvent();
   }
 
   //#endregion
 
   //#region Map
 
-  registryView() {
+  private _registryView() {
     this._view = this.mapService.initDefaultView();
   }
 
-  registryMap() {
-    this._map = this.mapService.initDefaultMap(this.mapElementRef, this._view);
+  private _registryMap() {
+    this._map = this.mapService.initDefaultMap(this._mapElementRef, this._view);
   }
 
-  registryMapTool() {
-    const scaleLineHTMLElement = this.scaleLineElementRef?.nativeElement as HTMLElement;
+  private _registryMapTool() {
+    const scaleLineHTMLElement = this._scaleLineElementRef?.nativeElement as HTMLElement;
     const scaleLineControl = this.mapService.initScaleLine(scaleLineHTMLElement);
     this._map.addControl(scaleLineControl);
 
@@ -193,7 +193,7 @@ export class MainComponent implements AfterViewInit {
     this._userPosition = this.mapService.initTrackPosition(this._view);
   }
 
-  registryViewEvent() {
+  private _registryViewEvent() {
     // this._view.on('change:resolution', event => {
     //   // const extent = this._view.calculateExtent(this._map.getSize());
     //   // const source = this._districtTileLayer.getSource();
@@ -201,7 +201,7 @@ export class MainComponent implements AfterViewInit {
     // });
   }
 
-  registryMapEvent() {
+  private _registryMapEvent() {
     this._map.on('click', event => {
       const resolution = this._view.getResolution();
       const pixel = event.pixel;
@@ -245,7 +245,7 @@ export class MainComponent implements AfterViewInit {
         this.mapService.removeFeature(this._singleHighlightLayer?.getSource());
         this.mapService.addFeature(this._singleHighlightLayer?.getSource(), feature);
 
-        this.getDataSingleHighlightFeature(dataId, layer);
+        this._getDataSingleHighlightFeature(dataId, layer);
 
         break;
       }
@@ -258,7 +258,7 @@ export class MainComponent implements AfterViewInit {
     // });
   }
 
-  registryBaseLayer() {
+  private _registryBaseLayer() {
     const WMTSCapabilities = this.mapService.getWMTSCapabilities();
     this._districtTileLayer = this.mapService.initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities);
     // this._districtTileLayer = this.mapService.initDistrictTileLayer();
@@ -274,7 +274,7 @@ export class MainComponent implements AfterViewInit {
     this._map.addLayer(this._wardVectorImageLayer);
   }
 
-  registryDataLayer() {
+  private _registryDataLayer() {
     if (!this.sortedListLayers) return;
 
     const dataSource = this.mapService.initMultipleLayerTileWMSSourceByCode([]);
@@ -294,7 +294,7 @@ export class MainComponent implements AfterViewInit {
     this._map.addLayer(this._dataLayer);
   }
 
-  registryFunctionLayer() {
+  private _registryFunctionLayer() {
     this._userPositionLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_USER_POSITION_LAYER_STYLE);
     this._multiHighlightLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_MULTI_HIGHLIGHT_LAYER_STYLE);
     this._singleHighlightLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_SINGLE_HIGHLIGHT_LAYER_STYLE);
@@ -318,7 +318,7 @@ export class MainComponent implements AfterViewInit {
     this._map.addLayer(this._modifyLayer);
   }
 
-  registryFunctionLayerEvent() {
+  private _registryFunctionLayerEvent() {
     this._userPosition.on('change:tracking', event => {
       const geolocation = event.target;
       const tracking = geolocation.getTracking();
@@ -405,8 +405,8 @@ export class MainComponent implements AfterViewInit {
 
   handleSelectLayerSearch($event) {
     const { code, subCode } = $event;
-    this.abortAllEvent();
-    this.getLayerFields(code, subCode);
+    this._abortAllEvent();
+    this._getLayerFields(code, subCode);
   }
 
   handleDrawSearch($event) {
@@ -414,7 +414,7 @@ export class MainComponent implements AfterViewInit {
     this._circleRadius = radius;
     if (!layer || !shapeType) return;
 
-    this.abortAllEvent();
+    this._abortAllEvent();
     const layerSource = layer.vectorImageLayer.getSource();
     const drawSearchSource = this._drawSearchLayer.getSource();
     const multiHighlightSource = this._multiHighlightLayer.getSource();
@@ -436,7 +436,7 @@ export class MainComponent implements AfterViewInit {
           multiHighlightSource.addFeatures(features);
 
           const listDataId = features.map(element => element.get('Id'));
-          this.getDataMultiHighlightFeature(listDataId, layer);
+          this._getDataMultiHighlightFeature(listDataId, layer);
 
           this._map.removeInteraction(this._drawSearch);
         });
@@ -456,7 +456,7 @@ export class MainComponent implements AfterViewInit {
           multiHighlightSource.addFeatures(features);
 
           const listDataId = features.map(element => element.get('Id'));
-          this.getDataMultiHighlightFeature(listDataId, layer);
+          this._getDataMultiHighlightFeature(listDataId, layer);
 
           this._drawSearch.finishDrawing();
         });
@@ -483,7 +483,7 @@ export class MainComponent implements AfterViewInit {
         multiHighlightSource.addFeatures(features);
 
         const listDataId = features.map(element => element.get('Id'));
-        this.getDataMultiHighlightFeature(listDataId, layer);
+        this._getDataMultiHighlightFeature(listDataId, layer);
         break;
 
       default:
@@ -495,14 +495,14 @@ export class MainComponent implements AfterViewInit {
   handleClearDrawSearch($event) {
     if (!this._drawSearch) return;
 
-    this.abortDrawSearchEvent();
+    this._abortDrawSearchEvent();
     this._drawSearch = undefined;
   }
 
   handleRefreshDrawSearch($event) {
     if (!this._drawSearch) return;
 
-    this.abortDrawSearchEvent();
+    this._abortDrawSearchEvent();
     this._centerCircleRadius = undefined;
     this._map.addInteraction(this._drawSearch);
   }
@@ -519,14 +519,14 @@ export class MainComponent implements AfterViewInit {
     if (!data?.length) return;
 
     const listDataId = data.map(element => element.id.value);
-    this.exportDataDrawSearchToExcel(listDataId, searchLayer);
+    this._exportDataDrawSearchToExcel(listDataId, searchLayer);
   }
 
   handleExportDataAttributeSearchToExcel($event) {
     const { searchKey, layer } = $event;
     if (!layer) return;
 
-    this.exportDataAttributeSearchToExcel(searchKey, layer);
+    this._exportDataAttributeSearchToExcel(searchKey, layer);
   }
 
   //#endregion
@@ -551,7 +551,7 @@ export class MainComponent implements AfterViewInit {
       ward: data.ward,
     }
 
-    this.openPopupCreateFeature(this._selectedLayerToEditor);
+    this._openPopupCreateFeature(this._selectedLayerToEditor);
   }
 
   handleRefreshEditorWidget() {
@@ -563,8 +563,8 @@ export class MainComponent implements AfterViewInit {
   }
 
   handleCancelEditorWidget() {
-    this.abortDrawCreateEvent();
-    this.abortReviewImportFeatureEvent();
+    this._abortDrawCreateEvent();
+    this._abortReviewImportFeatureEvent();
     this._drawCreate = undefined;
   }
 
@@ -576,11 +576,11 @@ export class MainComponent implements AfterViewInit {
     const { excelFileData, fileUpload, callback } = dataSubmit;
     if (!selectedLayer || !excelFileData || !fileUpload) return;
 
-    this.importExcel(selectedLayer, excelFileData, fileUpload, callback);
+    this._importExcel(selectedLayer, excelFileData, fileUpload, callback);
   }
 
   handleReviewImportExcelEditorWidget($event) {
-    this.abortAllEvent();
+    this._abortAllEvent();
 
     const { type, data } = $event;
     const features = data.map((element) => {
@@ -633,7 +633,7 @@ export class MainComponent implements AfterViewInit {
     }
 
     // Kiểm tra điểm/vùng trùng nhau
-    const messageError = this.checkIntersectFeature(this._selectedLayerToEditor.vectorImageLayer.getSource(), DrawType.Point, coordinate);
+    const messageError = this._checkIntersectFeature(this._selectedLayerToEditor.vectorImageLayer.getSource(), DrawType.Point, coordinate);
     if (messageError) {
       this._coordinateData.error = messageError;
     }
@@ -647,19 +647,19 @@ export class MainComponent implements AfterViewInit {
     const zoom = this._view.getZoomForResolution(maxResolution);
     this.mapService.goTo(this._view, coordinate, Math.ceil(zoom));
 
-    this.editorWidgetComponent.subscribeDrawEnd(this._coordinateData);
+    this._editorWidgetComponent.subscribeDrawEnd(this._coordinateData);
   }
 
   handleSelectLayerEditor($event) {
-    this.popupEditorComponent.close();
+    this._popupEditorComponent.close();
 
-    this.abortAllEvent();
+    this._abortAllEvent();
 
     const mode = $event.mode;
     if (!mode) return;
 
     this._selectedLayerToEditor = $event.data;
-    this.getLayerFields(this._selectedLayerToEditor.code, this._selectedLayerToEditor.subCode);
+    this._getLayerFields(this._selectedLayerToEditor.code, this._selectedLayerToEditor.subCode);
 
     if (mode == EditorWidgetConfig.mode.handmade) {
       const drawSource = this._drawCreateLayer.getSource();
@@ -693,12 +693,12 @@ export class MainComponent implements AfterViewInit {
           }
 
           // Kiểm tra điểm/vùng trùng nhau
-          const messageError = this.checkIntersectFeature(this._selectedLayerToEditor?.vectorImageLayer?.getSource(), shapeType, coordinate);
+          const messageError = this._checkIntersectFeature(this._selectedLayerToEditor?.vectorImageLayer?.getSource(), shapeType, coordinate);
           if (messageError) {
             result.error = messageError;
           }
 
-          this.editorWidgetComponent.subscribeDrawEnd(result);
+          this._editorWidgetComponent.subscribeDrawEnd(result);
 
           this._map.removeInteraction(this._drawCreate);
         });
@@ -748,12 +748,12 @@ export class MainComponent implements AfterViewInit {
           }
 
           // Kiểm tra điểm/vùng trùng nhau
-          const messageError = this.checkIntersectFeature(this._selectedLayerToEditor?.vectorImageLayer?.getSource(), shapeType, coordinatesArray);
+          const messageError = this._checkIntersectFeature(this._selectedLayerToEditor?.vectorImageLayer?.getSource(), shapeType, coordinatesArray);
           if (messageError) {
             result.error = messageError;
           }
 
-          this.editorWidgetComponent.subscribeDrawEnd(result);
+          this._editorWidgetComponent.subscribeDrawEnd(result);
 
           this._map.removeInteraction(this._drawCreate);
         });
@@ -766,14 +766,14 @@ export class MainComponent implements AfterViewInit {
   //#region Event (Popup)
 
   handleOpenPopupUpdateFeature($event) {
-    this.abortAllEvent();
+    this._abortAllEvent();
     this._selectedLayerToUpdate = $event.layer as LayerListModel;
     const data = $event.data;
     const size = $event.size;
     const coordinates = data.shape.coordinates;
-    this.getLayerFields(this._selectedLayerToUpdate.code, this._selectedLayerToUpdate.subCode, fields => {
-      this.popupEditorComponent?.open(this._selectedLayerToUpdate, fields, size, data);
-      this.popupEditorComponent?.setCoordinatesFeature(coordinates);
+    this._getLayerFields(this._selectedLayerToUpdate.code, this._selectedLayerToUpdate.subCode, fields => {
+      this._popupEditorComponent?.open(this._selectedLayerToUpdate, fields, size, data);
+      this._popupEditorComponent?.setCoordinatesFeature(coordinates);
     });
 
     const features = this._singleHighlightLayer?.getSource()?.getFeatures();
@@ -799,7 +799,7 @@ export class MainComponent implements AfterViewInit {
         const point = geometry as Point;
         const coordinates = point.getCoordinates();
 
-        this.popupEditorComponent?.setCoordinatesFeature(coordinates);
+        this._popupEditorComponent?.setCoordinatesFeature(coordinates);
       });
       this._map.addInteraction(this._modify);
     }
@@ -807,7 +807,7 @@ export class MainComponent implements AfterViewInit {
 
   handleSubmitPopupCreate($event) {
     const data = $event;
-    const obj = this.dataProcessingForActionObj(data);
+    const obj = this._dataProcessingForActionObj(data);
     //create shape
     obj['shape'] = this._coordinateData.shape;
     //create dist/ward
@@ -816,16 +816,16 @@ export class MainComponent implements AfterViewInit {
       obj['ward'] = this._coordinateData.ward;
     }
 
-    this.addFeature(obj);
+    this._addFeature(obj);
   }
 
   handleSavePopupUpdate($event) {
     const data = $event.data;
-    const obj = this.dataProcessingForActionObj(data) as any;
+    const obj = this._dataProcessingForActionObj(data) as any;
 
     if (this._selectedLayerToUpdate.shapeType === DrawType.Point) {
       // Kiểm tra điểm/vùng trùng nhau
-      const messageError = this.checkIntersectFeature(this._selectedLayerToUpdate?.vectorImageLayer?.getSource(), obj?.shape?.type, obj?.shape?.coordinates);
+      const messageError = this._checkIntersectFeature(this._selectedLayerToUpdate?.vectorImageLayer?.getSource(), obj?.shape?.type, obj?.shape?.coordinates);
       if (messageError) {
         this.toast.error(this.translate.instant(messageError));
         return;
@@ -848,7 +848,7 @@ export class MainComponent implements AfterViewInit {
       obj.ward = wardProperties;
     }
 
-    this.updateFeature(this._selectedLayerToUpdate, $event.id, obj);
+    this._updateFeature(this._selectedLayerToUpdate, $event.id, obj);
   }
 
   handleDeleteFeature($event) {
@@ -894,7 +894,7 @@ export class MainComponent implements AfterViewInit {
     const feature = features.find(element => element.get('Id') === dataId);
     if (!feature) return;
 
-    this.getDataSingleHighlightFeature(dataId, layer);
+    this._getDataSingleHighlightFeature(dataId, layer);
 
     singleHighlightSource.addFeature(feature);
 
@@ -922,30 +922,30 @@ export class MainComponent implements AfterViewInit {
   }
 
   handleOpenLayerlist() {
-    this.closeOtherWidgets(WidgetType.Layerlist);
+    this._closeOtherWidgets(WidgetType.Layerlist);
     if (!this._isShowLayerList) {
-      this.layerListComponent.open();
+      this._layerListComponent.open();
       this._isShowLayerList = !this._isShowLayerList;
     }
-    else this.layerListComponent.close();
+    else this._layerListComponent.close();
   }
 
   handleOpenSearchWidget() {
-    this.closeOtherWidgets(WidgetType.SearchWidget);
+    this._closeOtherWidgets(WidgetType.SearchWidget);
     if (!this._isShowSearchWidget) {
-      this.searchWidgetComponent.open();
+      this._searchWidgetComponent.open();
       this._isShowSearchWidget = !this._isShowSearchWidget;
     }
-    else this.searchWidgetComponent.close();
+    else this._searchWidgetComponent.close();
   }
 
   handleOpenEditorWidget() {
-    this.closeOtherWidgets(WidgetType.EditorWidget);
+    this._closeOtherWidgets(WidgetType.EditorWidget);
     if (!this._isShowEditorWidget) {
-      this.editorWidgetComponent.open();
+      this._editorWidgetComponent.open();
       this._isShowEditorWidget = !this._isShowEditorWidget;
     }
-    else this.editorWidgetComponent.close();
+    else this._editorWidgetComponent.close();
   }
 
   handleCloseLayerlist() {
@@ -954,12 +954,12 @@ export class MainComponent implements AfterViewInit {
 
   handleCloseSearchWidget() {
     this._isShowSearchWidget = false;
-    this.abortDrawSearchEvent();
+    this._abortDrawSearchEvent();
   }
 
   handleCloseEditorWidget() {
     this._isShowEditorWidget = false;
-    this.abortDrawCreateEvent();
+    this._abortDrawCreateEvent();
   }
 
   //#endregion
@@ -967,10 +967,10 @@ export class MainComponent implements AfterViewInit {
   //#region Event (Add-on)
 
   handleMeasure($event) {
-    this.abortDrawSearchEvent();
-    this.abortDrawCreateEvent();
-    this.abortDrawUpdateEvent();
-    this.abortReviewImportFeatureEvent();
+    this._abortDrawSearchEvent();
+    this._abortDrawCreateEvent();
+    this._abortDrawUpdateEvent();
+    this._abortReviewImportFeatureEvent();
     const type = $event as MeasureType;
     let measureTooltipElement: HTMLElement;
     let measureTooltip: Overlay;
@@ -980,7 +980,7 @@ export class MainComponent implements AfterViewInit {
 
     switch (type) {
       case MeasureType.Area:
-        this.toggleDrawMeasureTool(MeasureType.Area);
+        this._toggleDrawMeasureTool(MeasureType.Area);
 
         if (polygonElement) polygonElement.hidden = false;
         if (lineElement) lineElement.hidden = true;
@@ -1022,7 +1022,7 @@ export class MainComponent implements AfterViewInit {
 
         break;
       case MeasureType.Distance:
-        this.toggleDrawMeasureTool(MeasureType.Distance);
+        this._toggleDrawMeasureTool(MeasureType.Distance);
 
         if (polygonElement) polygonElement.hidden = true;
         if (lineElement) lineElement.hidden = false;
@@ -1066,19 +1066,19 @@ export class MainComponent implements AfterViewInit {
       case MeasureType.Refresh:
         if (this._measurePolygonLayer.getOpacity()) {
           if (polygonElement) polygonElement.parentNode?.removeChild(polygonElement);
-          this.abortDrawMeasureEvent(MeasureType.Area);
+          this._abortDrawMeasureEvent(MeasureType.Area);
           this.handleMeasure(MeasureType.Area);
         }
         else if (this._measureLineLayer.getOpacity()) {
           if (lineElement) lineElement.parentNode?.removeChild(lineElement);
-          this.abortDrawMeasureEvent(MeasureType.Distance);
+          this._abortDrawMeasureEvent(MeasureType.Distance);
           this.handleMeasure(MeasureType.Distance);
         }
         break;
       case MeasureType.Delete:
         if (polygonElement) polygonElement.parentNode?.removeChild(polygonElement);
         if (lineElement) lineElement.parentNode?.removeChild(lineElement);
-        this.abortDrawMeasureEvent();
+        this._abortDrawMeasureEvent();
         break;
       default:
         break;
@@ -1091,13 +1091,13 @@ export class MainComponent implements AfterViewInit {
 
   //#region Data
 
-  getListLayer() {
+  private _getListLayer() {
     this.layerListService.getList("").subscribe(rs => {
       const result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.listLayers = result.data as LayerListModel[];
         this.sortedListLayers = [...this.listLayers].sort((curr, prev) => curr.shapeType < prev.shapeType ? 1 : curr.shapeType > prev.shapeType ? -1 : 0);
-        this.registryDataLayer();
+        this._registryDataLayer();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -1106,7 +1106,7 @@ export class MainComponent implements AfterViewInit {
     })
   }
 
-  getLayerFields(layerCode, layerSubCode, callback?: Function) {
+  private _getLayerFields(layerCode, layerSubCode, callback?: Function) {
     this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(response => {
       const result = response as ApiReturnModel;
       if (result.code == 0) {
@@ -1124,13 +1124,13 @@ export class MainComponent implements AfterViewInit {
     })
   }
 
-  getDataSingleHighlightFeature(dataId: string, layer: LayerListModel) {
+  private _getDataSingleHighlightFeature(dataId: string, layer: LayerListModel) {
     this.mapService.getFeatureOfLayerById(dataId, layer.code, layer.subCode).subscribe(rs => {
       const result = rs as ApiReturnModel;
       if (result.code == 0) {
         const data = result.data as ClickResultModel;
         if (data) {
-          this.openPopupData(layer.name, layer.code, layer.subCode, data);
+          this._openPopupData(layer.name, layer.code, layer.subCode, data);
         }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -1140,9 +1140,9 @@ export class MainComponent implements AfterViewInit {
     })
   }
 
-  getDataMultiHighlightFeature(listDataId: string[], layer: LayerListModel) {
+  private _getDataMultiHighlightFeature(listDataId: string[], layer: LayerListModel) {
     if (!listDataId?.length || !layer) {
-      this.searchWidgetComponent.showDataDrawSearch([]);
+      this._searchWidgetComponent.showDataDrawSearch([]);
       return;
     }
 
@@ -1152,7 +1152,7 @@ export class MainComponent implements AfterViewInit {
         const data = result?.data?.data;
         if (!data?.length) return;
 
-        this.searchWidgetComponent.showDataDrawSearch(data);
+        this._searchWidgetComponent.showDataDrawSearch(data);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -1161,7 +1161,7 @@ export class MainComponent implements AfterViewInit {
     })
   }
 
-  exportDataDrawSearchToExcel(listDataId: string[], searchLayer: LayerEditorModel) {
+  private _exportDataDrawSearchToExcel(listDataId: string[], searchLayer: LayerEditorModel) {
     this.mapService.exportDrawSearchDataToExcel(listDataId, searchLayer).subscribe(rs => {
       Basic.exportExcel(rs, searchLayer.code);
     }, error => {
@@ -1169,7 +1169,7 @@ export class MainComponent implements AfterViewInit {
     });
   }
 
-  exportDataAttributeSearchToExcel(searchKey: string, layer: LayerEditorModel) {
+  private _exportDataAttributeSearchToExcel(searchKey: string, layer: LayerEditorModel) {
     this.mapService.exportAttributeSearchDataToExcel(layer.code, layer.subCode, searchKey).subscribe(rs => {
       Basic.exportExcel(rs, layer.code);
     }, error => {
@@ -1177,13 +1177,13 @@ export class MainComponent implements AfterViewInit {
     })
   }
 
-  importExcel(selectedLayer: LayerListModel, excelFileData, fileUpload, callback) {
+  private _importExcel(selectedLayer: LayerListModel, excelFileData, fileUpload, callback) {
     this.mapService.importFeatureByExcelToLayer(selectedLayer.code, selectedLayer.subCode, fileUpload).subscribe(rs => {
       if (callback instanceof Function) callback();
 
       const result = rs as ApiReturnModel;
       if (!this.authService.checkInvalidResponse(result)) {
-        this.exportResultModalComponent.open(excelFileData, result.data);
+        this._exportResultModalComponent.open(excelFileData, result.data);
       }
 
       const source = selectedLayer?.vectorImageLayer?.getSource();
@@ -1204,7 +1204,7 @@ export class MainComponent implements AfterViewInit {
     })
   }
 
-  addFeature(data: object) {
+  private _addFeature(data: object) {
     this.mapService.addFeatureToLayer(this._selectedLayerToEditor.code, this._selectedLayerToEditor.subCode, data).subscribe(rs => {
       const result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -1213,7 +1213,7 @@ export class MainComponent implements AfterViewInit {
         if (!layer) return;
 
         // publish add success to Editor Widget
-        this.publishAddingSuccess();
+        this._publishAddingSuccess();
 
         this._map.removeInteraction(this._drawCreate);
         this._drawCreate = undefined;
@@ -1233,7 +1233,7 @@ export class MainComponent implements AfterViewInit {
     })
   }
 
-  updateFeature(layer: LayerListModel, dataId: string, data: object) {
+  private _updateFeature(layer: LayerListModel, dataId: string, data: object) {
     this.mapService.updateFeatureToLayer(layer.code, layer.subCode, dataId, data).subscribe(rs => {
       const result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -1258,10 +1258,10 @@ export class MainComponent implements AfterViewInit {
 
         layer.vectorImageLayer.getSource().refresh();
 
-        this.popupDataComponent.close();
+        this._popupDataComponent.close();
 
         // publish add success to Editor Widget
-        this.publishAddingSuccess();
+        this._publishAddingSuccess();
 
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -1275,63 +1275,63 @@ export class MainComponent implements AfterViewInit {
 
   //#region Method
 
-  openPopupData(layerName: string, layerCode: string, layerSubCode: string, data: any) {
-    this.popupDataComponent.open(layerName, data, layerCode, layerSubCode);
-    this.popupEditorComponent.close();
+  private _openPopupData(layerName: string, layerCode: string, layerSubCode: string, data: any) {
+    this._popupDataComponent.open(layerName, data, layerCode, layerSubCode);
+    this._popupEditorComponent.close();
   }
 
-  openPopupCreateFeature(layer: LayerListModel) {
-    this.getLayerFields(layer.code, layer.subCode, fields => {
-      this.popupEditorComponent?.open(layer, fields, PopupSize.MD);
+  private _openPopupCreateFeature(layer: LayerListModel) {
+    this._getLayerFields(layer.code, layer.subCode, fields => {
+      this._popupEditorComponent?.open(layer, fields, PopupSize.MD);
     });
   }
 
-  closeOtherWidgets(openWidget: string) {
-    this.abortAllEvent();
+  private _closeOtherWidgets(openWidget: string) {
+    this._abortAllEvent();
     const widgetType = openWidget as WidgetType;
     switch (widgetType) {
       case WidgetType.Layerlist:
-        this.searchWidgetComponent.close();
-        this.editorWidgetComponent.close();
+        this._searchWidgetComponent.close();
+        this._editorWidgetComponent.close();
         break;
       case WidgetType.SearchWidget:
-        this.layerListComponent.close();
-        this.editorWidgetComponent.close();
+        this._layerListComponent.close();
+        this._editorWidgetComponent.close();
         break;
       case WidgetType.EditorWidget:
-        this.layerListComponent.close();
-        this.searchWidgetComponent.close();
+        this._layerListComponent.close();
+        this._searchWidgetComponent.close();
         break;
       default:
         break;
     }
   }
 
-  abortDrawSearchEvent() {
+  private _abortDrawSearchEvent() {
     this.mapService.clearInteractionsByType(this._map, this._drawSearch);
     this._drawSearchLayer.getSource().clear();
     this._multiHighlightLayer.getSource().clear();
-    this.searchWidgetComponent?.clearAttributesSearch();
+    this._searchWidgetComponent?.clearAttributesSearch();
   }
 
-  abortDrawCreateEvent() {
+  private _abortDrawCreateEvent() {
     this.mapService.clearInteractionsByType(this._map, this._drawCreate);
     this._drawCreateLayer.getSource().clear();
-    this.editorWidgetComponent?.clearResultDrawCreate();
+    this._editorWidgetComponent?.clearResultDrawCreate();
   }
 
-  abortDrawUpdateEvent() {
+  private _abortDrawUpdateEvent() {
     this.mapService.clearInteractionsByType(this._map, this._modify);
     this._modifyLayer.getSource().clear();
     this._singleHighlightModifyLayer.getSource().clear();
-    this.popupEditorComponent?.close();
+    this._popupEditorComponent?.close();
   }
 
-  abortReviewImportFeatureEvent() {
+  private _abortReviewImportFeatureEvent() {
     this._multiReviewImportFeatureLayer.getSource().clear();
   }
 
-  abortDrawMeasureEvent(type: MeasureType = null) {
+  private _abortDrawMeasureEvent(type: MeasureType = null) {
     if (type === MeasureType.Area || type === null) {
       this.mapService.removeFeature(this._measurePolygonLayer.getSource());
       this._map.removeInteraction(this._drawMeasurePolygon);
@@ -1355,20 +1355,20 @@ export class MainComponent implements AfterViewInit {
       this._overlayMeasurePolygon = undefined;
     }
     if (type === null) {
-      this.addOnWidgetComponent.abortMeasurementWidget();
-      this.addOnWidgetComponent.closeIntroInfoModal();
+      this._addOnWidgetComponent.abortMeasurementWidget();
+      this._addOnWidgetComponent.closeIntroInfoModal();
     }
   }
 
-  abortAllEvent() {
-    this.abortDrawSearchEvent();
-    this.abortDrawCreateEvent();
-    this.abortDrawUpdateEvent();
-    this.abortDrawMeasureEvent();
-    this.abortReviewImportFeatureEvent();
+  private _abortAllEvent() {
+    this._abortDrawSearchEvent();
+    this._abortDrawCreateEvent();
+    this._abortDrawUpdateEvent();
+    this._abortDrawMeasureEvent();
+    this._abortReviewImportFeatureEvent();
   }
 
-  toggleDrawMeasureTool(type: MeasureType) {
+  private _toggleDrawMeasureTool(type: MeasureType) {
     if (type !== MeasureType.Area && type !== MeasureType.Distance) return;
 
     const isActive = type === MeasureType.Area;
@@ -1383,7 +1383,7 @@ export class MainComponent implements AfterViewInit {
     this._snapMeasurePolygon?.setActive(isActive);
   }
 
-  dataProcessingForActionObj(data) {
+  private _dataProcessingForActionObj(data) {
     let obj = {}
     for (const [key, value] of Object.entries(data)) {
       let _value = value as any
@@ -1438,12 +1438,12 @@ export class MainComponent implements AfterViewInit {
     return obj;
   }
 
-  publishAddingSuccess() {
-    this.popupEditorComponent.close();
-    this.editorWidgetComponent.addingSuccess();
+  private _publishAddingSuccess() {
+    this._popupEditorComponent.close();
+    this._editorWidgetComponent.addingSuccess();
   }
 
-  checkIntersectFeature(source: VectorSource, type: string, coordinates: Coordinate | Coordinate[][]): string {
+  private _checkIntersectFeature(source: VectorSource, type: string, coordinates: Coordinate | Coordinate[][]): string {
     let messageError = 'editor-widget-error_geometry_invalid';
     if (!source || !type || !coordinates) return messageError;
 

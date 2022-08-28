@@ -15,11 +15,11 @@ import { DiaryPlanningService } from '../../shared/services/diary-planning.servi
 import { TargetPlanningService } from '../../shared/services/target-planning.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { LayerFieldsModel } from '@shared/models/layerlist.model';
-import { ControlBase, ControlDescriptor } from '@app/pages/zoning-management/shared/utils/control-base';
+import { ControlBase, ControlDescriptor } from '@app/pages/zoning-management-ol/shared/utils/control-base';
 import * as moment from 'moment';
-import { PopupConfig } from '@app/pages/zoning-management/reused/popup-data/poup-data.config';
+import { PopupConfig } from '@app/pages/zoning-management-ol/reused/popup-data/poup-data.config';
 import { Basic } from '@app/core/lib/basic';
-import { LayerFormService } from '@app/pages/zoning-management/shared/services/layer-form.service';
+import { LayerFormService } from '@app/pages/zoning-management-ol/shared/services/layer-form.service';
 import { ObjClassModel } from '@app/core/services/permission/models/permission.model';
 import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';

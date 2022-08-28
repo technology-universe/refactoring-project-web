@@ -39,8 +39,16 @@ export class SelectionOnMapComponent implements AfterViewInit {
   childLayer: LayerListModel = new LayerListModel;
   subscription: Subscription;
 
-  constructor(private authService: AuthService, public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, 
-    readonly mapService: MapService, public layerListService:LayerListService, private pubSubService: PubSubService) {
+  constructor(
+    private authService: AuthService,
+    private toast: ToastrService,
+    private basicService: BasicService,
+    private translate: TranslateService,
+    
+    private mapService: MapService,
+    private layerListService:LayerListService,
+    private pubSubService: PubSubService
+    ) {
       if (typeof this.isDetail != "boolean") this.isDetail = false;
       this.subscription = this.pubSubService.onFillingCoordinatesSubjectEvent.subscribe((shape: ShapeModel)=>{
         this.addPointMarker(shape);

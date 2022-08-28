@@ -8,9 +8,9 @@ import { LayerFormCreateComponent } from '../layer-form-create/layer-form-create
 import { LayerFormDetailComponent } from '../layer-form-detail/layer-form-detail.component';
 import { AuthService } from '@core/services/auth/auth.service';
 import { LayerFieldsModel } from '@shared/models/layerlist.model';
-import { PopupConfig } from '@app/pages/zoning-management/reused/popup-data/poup-data.config';
+import { PopupConfig } from '@app/pages/zoning-management-ol/reused/popup-data/poup-data.config';
 import { Basic } from '@core/lib/basic';
-import { LayerFormService } from '@app/pages/zoning-management/shared/services/layer-form.service';
+import { LayerFormService } from '@app/pages/zoning-management-ol/shared/services/layer-form.service';
 import { ObjClassModel } from '@app/core/services/permission/models/permission.model';
 import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';

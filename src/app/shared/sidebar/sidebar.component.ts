@@ -251,10 +251,6 @@ export class SidebarComponent implements OnInit {
           isAdmin: false,
           child: [
             {
-              name: "Khai thác dữ liệu",
-              routerLink: `/${SystemRoutingEnum.DATA_MANAGEMENT}/maps`,
-            },
-            {
               name: "Khai thác dữ liệu (Open Layers)",
               routerLink: `/${SystemRoutingEnum.DATA_MANAGEMENT}/maps-ol`,
             },
@@ -308,10 +304,6 @@ export class SidebarComponent implements OnInit {
           isExpand: false,
           isAdmin: false,
           child: [
-            {
-              name: "Dữ liệu quy hoạch",
-              routerLink: `/${SystemRoutingEnum.ZONING_MANAGEMENT}/data`,
-            },
             {
               name: "Dữ liệu quy hoạch (Open Layers)",
               routerLink: `/${SystemRoutingEnum.ZONING_MANAGEMENT}-ol/data`,

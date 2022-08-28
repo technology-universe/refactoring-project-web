@@ -5,7 +5,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { StageModel } from '../shared/models/stage.model';
-import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
+import { StageService } from '@app/pages/zoning-management-ol/shared/services/stage.service';
 
 
 @Component({

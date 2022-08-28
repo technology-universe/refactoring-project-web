@@ -23,7 +23,7 @@ import { CacheAll } from "@app/core/lib/cache";
 import { CacheConst } from "@app/core/constant/AnyConstant";
 import { environment } from "@env/environment";
 import { SearchStatusEnum } from "../../shared/enums/search-status.enum";
-import { SearchWidgetConfig } from "@app/pages/zoning-management/widgets/search-widget/search-widget.config";
+import { SearchWidgetConfig } from "@app/pages/zoning-management-ol/widgets/search-widget/search-widget.config";
 import { FeatureStatusEnum } from "../../shared/enums/feature-status.enum";
 
 @Component({

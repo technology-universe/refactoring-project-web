@@ -25,8 +25,7 @@
                         | translate}}</span>:
                 </div>
                 <div class="col-8 p-1">
-                    <select class="form-control" [(ngModel)]="districtCode" name="districtCode"
-                        (change)="getWard($event.target.value)" (ngModelChange)="onChangeDistrict($event)">
+                    <select class="form-control" [(ngModel)]="districtCode" name="districtCode" (ngModelChange)="onChangeDistrict($event)">
                         <option value="">{{'zoning-management-ind-clt-select-district' | translate}}
                         </option>
                         <option *ngFor="let district of listDistrictCodes" [value]="district.code">
