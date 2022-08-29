@@ -298,7 +298,7 @@ export class ResultAppraisalComponent implements OnInit {
     })
   }
 
-  // TODO: lấy dữ liệu khi Mã doanh nghiệp tồn tại
+  // lấy dữ liệu khi Mã doanh nghiệp tồn tại
   getListObjClassesEdit(layerCode, layerSubCode) {
     this.layerListService.getList("").subscribe(rs => {
       let result = rs as ApiReturnModel;
@@ -641,7 +641,6 @@ export class ResultAppraisalComponent implements OnInit {
     let editResult = { ...this._basicInforData, ...this._detailInforData };
     editResult["appliedFields"] = this.appliedFields;
     
-    // TODO: sau khi tạo mới hoặc đồng bộ xóa trường Code :))
     delete editResult["Code"];
     Object.keys(editResult).map(function (key, index) {
       editResult[key].value = editResult[key].value ? editResult[key].value : null;
@@ -687,8 +686,6 @@ export class ResultAppraisalComponent implements OnInit {
       this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-
-          // TODO:
           this._editdata = false;
           this.isEditCoor = false;
           this._isDisableInput = false;
@@ -747,7 +744,6 @@ export class ResultAppraisalComponent implements OnInit {
   }
 
   checkEnterpriseDataDPI() {
-    //TODO:baseEnt
     this.businessCode = this.getBusinessCodeValue(this._basicInforData);
     if (!this.businessCode || this.businessCode === '') {
       this.toast.error("Nhập Mã số doanh nghiệp.");
