@@ -229,7 +229,7 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
                     this.layerFields = result.data as LayerFieldsModel[];
                     // check allow share
                     this.layerFields = result.data.filter(item => item.allowShare === 1);
-                    this.filterNotInputFields();
+                    this.filterNotInputFields(layerCode);
                 } else {
                     this.toast.error(result.message);
                 }
@@ -246,14 +246,17 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
         else return true;
     }
 
-    checkShowingField(field: string) {
-        if (this._notShowingEditorFields.includes(field.toLowerCase())) return false;
+    checkShowingField(field: string, layerCode) {
+        if (field == "Type" && layerCode.includes('ITPMarketDetail', 'ITPSuperMarketDetail', 'ITPBusinessLPGDetail', 'ITPChemistryExplosiveDetail')){
+            return true
+        }
+        else if (this._notShowingEditorFields.includes(field.toLowerCase())) return false;
         else return true;
     }
 
-    filterNotInputFields() {
+    filterNotInputFields(layerCode) {
         for (let field of this.layerFields) {
-            if (this.checkShowingField(field.code)) {
+            if (this.checkShowingField(field.code, layerCode)) {
                 if (field.dataType === "string") this._returnData[field.code] = {
                     type: field.dataType,
                     name: field.name,
