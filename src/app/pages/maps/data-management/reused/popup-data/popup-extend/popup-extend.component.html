@@ -8,6 +8,11 @@
         <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-window-close mdi-18px"></i></button>
     </div>
     <div class="card-body p-1">
+
+        <div class="text-right">
+            <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{showingData.length}}</b></span>
+        </div>
+
         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
             <div class="table-responsive mt-2">
                 <table class="table table-borderless table-hover">
