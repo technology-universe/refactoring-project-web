@@ -165,6 +165,19 @@ export class MainService {
     return this.http.get(url);
   }
 
+  getBaseEntByBusinessCodev2(businessCode: string, layerCode: string, layerSubcode: string = null){
+    let url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL_BY_BUSINESS_CODE)
+      .replace("{businessCode}", businessCode)
+      .replace("{layerCode}", layerCode);
+
+    if (layerSubcode || layerSubcode !== '') {
+      url = url.replace("{layerSubcode}", layerSubcode);
+    } else {
+      url = url.replace("&objClassSubCode={layerSubcode}", "");
+    }
+    return this.http.get(url);
+  }
+
   getBaseEntByBusinessCode(businessCode: string){
     const url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL_BY_BUSINESS_CODE).replace("{businessCode}", businessCode);
     return this.http.get(url);

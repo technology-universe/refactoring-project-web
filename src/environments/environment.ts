@@ -1,7 +1,8 @@
-const hostname: string = "http://113.161.160.168:7444";
-const arcgisServerHost: string = "https://vnptbinhduong.vn:6444";
+const hostname: string = "https://ct.binhduong.gov.vn";
+// const arcgisServerHost: string = "https://ct.binhduong.gov.vn:6443";
+const arcgisServerHost: string = "https://ct.binhduong.gov.vn";
 export const environment = {
-  production: false,
+  production: true,
   SYSTEM_API_URL: hostname + '/doit-api-system/v1/',
   MAIN_API_URL: hostname + '/doit-api-main/v1/',
   SURVEY_API_URL: hostname + '/doit-api-fieldsurveytool/v1/',
@@ -15,14 +16,13 @@ export const environment = {
 		PROTOCOL: 'ws',
 		PORT: 8083
 	},
-  VERSION: 'v1.0.25-dev-environment',
+  VERSION: 'v1.0.25',
   PROJCS: {
     NAME: "BINHDUONG_VN2000",
     CENTRAL_MERIDIAN: 105.75
   },
   DOWNLOAD_APP: {
-    ANDROID_URL: 'https://demo-digitalization.vnptit.vn/appdownload/doit/DOIT_BDG.apk',
-    IOS_URL: 'https://demo-digitalization.vnptit.vn/appdownload/doit/DOIT_BDG.plist'
+    ANDROID_URL: 'https://demo-digitalization.vnptit.vn/appdownload/doit-release/DOIT_RELEASE.apk',
+    IOS_URL: 'https://demo-digitalization.vnptit.vn/appdownload/doit-release/DOIT_RELEASE.plist'
   }
 };
-

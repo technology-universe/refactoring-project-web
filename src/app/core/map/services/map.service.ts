@@ -1406,8 +1406,7 @@ export class MapService {
   //#endregion
 
   public addPointMarker(shape: ShapeModel, iconUrl?: string) {
-    if (this._pointMarkerGraphic)
-      this.mapView.graphics.remove(this._pointMarkerGraphic);
+    this.removePointMarker();
 
     let coordinates = shape.coordinates;
     const point = {
@@ -1434,6 +1433,12 @@ export class MapService {
     });
 
     this.mapView.graphics.add(this._pointMarkerGraphic);
+  }
+
+  public removePointMarker() {
+    if (this._pointMarkerGraphic) {
+      this.mapView.graphics.remove(this._pointMarkerGraphic);
+    }
   }
 
   //#region MultiPointMarker
