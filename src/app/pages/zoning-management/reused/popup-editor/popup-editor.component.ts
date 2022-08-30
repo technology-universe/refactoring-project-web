@@ -246,8 +246,8 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
         else return true;
     }
 
-    checkShowingField(field: string, layerCode) {
-        if (field == "Type" && layerCode.includes('ITPMarketDetail', 'ITPSuperMarketDetail', 'ITPBusinessLPGDetail', 'ITPChemistryExplosiveDetail')){
+    checkShowingField(field: string, layerCode: string) {
+        if (field == "Type" && (layerCode.includes('ITPMarketDetail') || layerCode.includes('ITPSuperMarketDetail') || layerCode.includes('ITPBusinessLPGDetail') || layerCode.includes('ITPChemistryExplosiveDetail'))){
             return true
         }
         else if (this._notShowingEditorFields.includes(field.toLowerCase())) return false;
