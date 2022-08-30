@@ -47,7 +47,6 @@ export class MapAppraisalComponent implements AfterViewInit {
         coordinates: coord
       } as ShapeModelPoint;
       this.mapService.addPointMarker(shape);
-
     }
   }
   private _coord = null;
@@ -129,6 +128,11 @@ export class MapAppraisalComponent implements AfterViewInit {
   //     })
   //   })
   // }
+
+  refresh() {
+    this.mapService.removePointMarker();
+  }
+
   refes() {
     this.mapService.resetDraw();
     // this.addPoint();
