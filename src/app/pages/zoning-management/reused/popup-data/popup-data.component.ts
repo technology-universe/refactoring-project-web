@@ -202,7 +202,7 @@ export class PopupDataComponent implements OnInit {
         }
         if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP") delete this._detailInforData[key];
       }
-    } 
+    }
   }
 
   checkNotSharingZoningFields(layerFields: LayerFieldsModel[]) {
@@ -346,7 +346,10 @@ export class PopupDataComponent implements OnInit {
   }
 
   deleteFeature($event) {
-    this.onDeleteFeature.emit({ $event });
+    this.onDeleteFeature.emit({
+      feature: $event, code: this._layerCode,
+      subCode: this._layerSubCode
+    });
 
     this.deleteModal.close();
     this.close();

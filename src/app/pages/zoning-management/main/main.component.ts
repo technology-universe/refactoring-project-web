@@ -751,18 +751,34 @@ export class MainComponent implements AfterViewInit {
   deleteFeature($event) {
     const featureLayer = this.clickLayer.layer;
     const query = featureLayer.createQuery();
-    query.objectIds = [this._objectId];
-    featureLayer.queryFeatures(query)
-      .then((response) => {
-        let feature = response.features[0];
-        const deleteData = { deleteFeatures: [feature] };
-        this.clickLayer.layer.applyEdits(deleteData).then((result) => {
+    query.objectIds = $event.feature.objectId;
+    try {
+      this.mapService.deleteFeatureFromLayer($event.code, $event.subCode, $event.feature.id).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.mapService.removeDragGraphic();
+          this.mapService.zoomIn();
           this.toast.success(this.translate.instant("delete-success"));
-        }).catch((error) => {
-          this.toast.error(error.message);
-        });
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(this.translate.instant("global_system_error"));
+      })
+    } catch (error) {
+      this.toast.error(this.translate.instant("global_system_error"));
+    }
 
-      });
+    // featureLayer.queryFeatures(query)
+    //   .then((response) => {
+    //     let feature = response.features[0];
+    //     const deleteData = { deleteFeatures: [feature] };
+    //     this.clickLayer.layer.applyEdits(deleteData).then((result) => {
+    //       this.toast.success(this.translate.instant("delete-success"));
+    //     }).catch((error) => {
+    //       this.toast.error(error.message);
+    //     });
+    //   });
   }
   //#endregion popup create/editor
 

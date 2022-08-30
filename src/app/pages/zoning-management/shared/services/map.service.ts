@@ -922,7 +922,7 @@ export class MapService {
     });
 
     let url = this.mainApiUrl.concat(LayerConstant.LAYER_DELETE_DATA)
-      .replace("{layer_code}", layerCode.toLowerCase())
+      .replace("{layer_code}", layerCode)
       .replace("{data_id}", featureId);
 
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
