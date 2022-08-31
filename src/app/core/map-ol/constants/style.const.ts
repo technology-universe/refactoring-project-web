@@ -97,6 +97,15 @@ export const DEFAULT_DRAW_LAYER_STYLE = new Style({
   })
 });
 
+export const DEFAULT_DRAW_EXIST_LAYER_STYLE = new Style({
+  image: new Circle({
+    radius: 7,
+    fill: new Fill({
+      color: 'green',
+    })
+  })
+});
+
 export const DEFAULT_SINGLE_HIGHLIGHT_MODIFY_FEATURE_STYLE = new Style({
   image: DEFAULT_SINGLE_HIGHLIGHT_MODIFY_FEATURE_REGULARSHAPE,
   fill: DEFAULT_FILL,

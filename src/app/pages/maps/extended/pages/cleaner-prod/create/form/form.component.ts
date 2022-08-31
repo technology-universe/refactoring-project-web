@@ -15,6 +15,7 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { BasicService } from '@core/services/basic/basic.service';
 import { AutoFormProcess } from "@core/lib/auto-form-process";
 import { BaseEntModel } from '@app/shared/models/main.model';
+import { MapServiceOL } from '@app/core/map-ol/services/map.service';
 
 @Component({
   selector: 'extended-form',
@@ -47,7 +48,7 @@ export class FormComponent implements OnInit {
 
   constructor(public translate: TranslateService, private pubSubService: PubSubService,
     private fieldsDicService: FieldsService, private router: Router, private activatedRoute: ActivatedRoute,
-    private mapService: MapService, private toast: ToastrService,
+    private mapService: MapServiceOL, private toast: ToastrService,
     private layerListService: LayerListService, private authService: AuthService,
     private basicService : BasicService) {
     this._iscreateByCode = this.router.url.includes("/createByCode")
