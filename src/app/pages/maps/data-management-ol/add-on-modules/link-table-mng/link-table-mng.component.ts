@@ -17,7 +17,7 @@ import { ImportExcelComponent } from './tools/import-excel/import-excel.componen
 import { DetailModalComponent } from './tools/detail-modal/detail-modal.component';
 import { ChildsComponent } from './childs/childs.component';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
-import { MapServiceOL } from '@app/core/map-ol/services/map.service';
+import { MapOLService } from '@app/core/map-ol/services/map.service';
 
 @Component({
   selector: 'link-table-mng',
@@ -73,7 +73,7 @@ export class LinkTableMngComponent implements OnInit {
     private translate: TranslateService,
     private layerListService: LayerListService,    
     private authService: AuthService,
-    private mapService: MapServiceOL,
+    private mapService: MapOLService,
     private userPermService: UserPermissionService
     ) { }
 

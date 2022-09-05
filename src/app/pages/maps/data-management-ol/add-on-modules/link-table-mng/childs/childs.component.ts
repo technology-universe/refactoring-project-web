@@ -13,7 +13,7 @@ import { UserPermissionService } from '@core/services/permission/services/user-p
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { CreateChildComponent } from './create-child/create-child.component';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
-import { MapServiceOL } from '@app/core/map-ol/services/map.service';
+import { MapOLService } from '@app/core/map-ol/services/map.service';
 
 @Component({
   selector: 'childs-modal',
@@ -67,7 +67,7 @@ export class ChildsComponent implements OnInit {
     private translate: TranslateService,
     private layerListService: LayerListService,    
     private authService: AuthService,
-    private mapService: MapServiceOL,
+    private mapService: MapOLService,
     private userPermService: UserPermissionService
     ) { }
 

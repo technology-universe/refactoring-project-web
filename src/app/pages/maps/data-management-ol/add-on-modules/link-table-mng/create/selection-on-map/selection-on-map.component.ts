@@ -9,7 +9,7 @@ import TileSource from 'ol/source/Tile';
 import VectorSource from 'ol/source/Vector';
 import VectorLayer from 'ol/layer/Vector';
 import { Draw } from 'ol/interaction';
-import { MapServiceOL } from '@app/core/map-ol/services/map.service';
+import { MapOLService } from '@app/core/map-ol/services/map.service';
 import { Point } from 'ol/geom';
 import * as StyleConstant from '@app/core/map-ol/constants/style.const';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
@@ -66,7 +66,7 @@ export class SelectionOnMapComponent implements AfterViewInit {
   //#region Constructor
 
   constructor(
-    private mapService: MapServiceOL,
+    private mapService: MapOLService,
     private pubSubService: PubSubService
   ) {
     if (typeof this.isDetail != "boolean") this.isDetail = false;

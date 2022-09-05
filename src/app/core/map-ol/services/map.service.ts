@@ -39,7 +39,7 @@ import WMTSCapabilities from 'ol/format/WMTSCapabilities';
 @Injectable({
   providedIn: "root",
 })
-export class MapServiceOL {
+export class MapOLService {
 
   //#region Constant
 

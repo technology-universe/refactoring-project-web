@@ -10,7 +10,7 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { AutoFormProcess } from "@core/lib/auto-form-process";
 import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
-import { MapServiceOL } from '@app/core/map-ol/services/map.service';
+import { MapOLService } from '@app/core/map-ol/services/map.service';
 
 @Component({
   selector: 'action-link-table',
@@ -58,7 +58,7 @@ export class CreateComponent implements OnInit {
     private layerListService: LayerListService,
     
     private authService: AuthService,
-    private mapService: MapServiceOL,
+    private mapService: MapOLService,
     private pubSubService: PubSubService) { }
 
   ngOnInit(): void {

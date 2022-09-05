@@ -13,7 +13,7 @@ import { ConfirmInputModalComponent } from '@app/reused/confirm-input-modal/conf
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { AutoFormProcess } from "@core/lib/auto-form-process";
 import { AutoFormRegex } from '@core/lib/auto-form-regex';
-import { MapServiceOL } from '@app/core/map-ol/services/map.service';
+import { MapOLService } from '@app/core/map-ol/services/map.service';
 import { PopupSize } from '../../shared/configs/popup-size.config';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
 
@@ -104,7 +104,7 @@ export class PopupEditorComponent implements OnInit {
     private authService: AuthService,
     public translate: TranslateService,
     private toast: ToastrService,
-    private mapOLService: MapServiceOL
+    private mapOLService: MapOLService
   ) {
   }
 

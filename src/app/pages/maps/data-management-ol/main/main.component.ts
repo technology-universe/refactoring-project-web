@@ -5,7 +5,7 @@ import { MapLib } from '@app/core/lib/map';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { MapServiceOL } from '@app/core/map-ol/services/map.service';
+import { MapOLService } from '@app/core/map-ol/services/map.service';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
@@ -136,7 +136,7 @@ export class MainComponent implements AfterViewInit {
   //#region Constructor
 
   constructor(
-    private mapService: MapServiceOL,
+    private mapService: MapOLService,
     private layerListService: LayerListService,
     private pubSubService: PubSubService,
     private toast: ToastrService,

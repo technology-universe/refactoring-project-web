@@ -8,7 +8,7 @@ import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { TranslateService } from '@ngx-translate/core';
-import { MapServiceOL } from '@app/core/map-ol/services/map.service';
+import { MapOLService } from '@app/core/map-ol/services/map.service';
 import { Feature } from 'ol';
 import VectorLayer from 'ol/layer/Vector';
 import VectorSource from 'ol/source/Vector';
@@ -62,7 +62,7 @@ export class MapComponent implements AfterViewInit {
 
   constructor(
     public authService: AuthService,
-    readonly mapService: MapServiceOL,
+    readonly mapService: MapOLService,
     public layerListService: LayerListService,
     private toast: ToastrService,
     public translate: TranslateService) {

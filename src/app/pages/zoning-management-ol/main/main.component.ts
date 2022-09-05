@@ -37,7 +37,7 @@ import { TradeSectorService } from '../shared/services/trade-sector.service';
 import { LayerFormService } from '@app/pages/zoning-management-ol/shared/services/layer-form.service'
 
 import { Map, Overlay, View, Geolocation, Feature } from 'ol';
-import { MapServiceOL } from '@app/core/map-ol/services/map.service';
+import { MapOLService } from '@app/core/map-ol/services/map.service';
 import VectorLayer from 'ol/layer/Vector';
 import VectorSource from 'ol/source/Vector';
 import { VectorImage, Tile } from 'ol/layer';
@@ -183,7 +183,7 @@ export class MainComponent implements AfterViewInit {
   //#region Constructor
 
   constructor(
-    private mapService: MapServiceOL,
+    private mapService: MapOLService,
     private layerListService: LayerListService,
     private pubSubService: PubSubService,
     private toast: ToastrService,

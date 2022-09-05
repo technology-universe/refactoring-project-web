@@ -1,7 +1,7 @@
 import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { SRID } from '@app/core/map-ol/constants/srid.const';
-import { MapServiceOL } from '@app/core/map-ol/services/map.service';
+import { MapOLService } from '@app/core/map-ol/services/map.service';
 import { Validator } from '@core/lib/validator';
 import { Coordinate } from 'ol/coordinate';
 
@@ -19,7 +19,7 @@ export class FillCoordinatesInputComponent implements OnInit {
 
   @Output() onSubmit = new EventEmitter<Coordinate>()
 
-  constructor(private mapOLService: MapServiceOL) {}
+  constructor(private mapOLService: MapOLService) {}
 
   ngOnInit(): void {
     this.fillCoodinateInputFormGroup = new FormGroup({
