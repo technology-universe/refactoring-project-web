@@ -400,9 +400,9 @@ export class MainComponent implements AfterViewInit {
     this._multiReviewImportFeatureLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_LAYER_STYLE);
     this._drawCreateLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_LAYER_STYLE);
     this._drawSearchLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_LAYER_STYLE);
-    this._singleHighlightModifyLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_SINGLE_HIGHLIGHT_MODIFY_FEATURE_STYLE);
-    this._measureLineLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_MEASURE_FEATURE_STYLE);
-    this._measurePolygonLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_MEASURE_FEATURE_STYLE);
+    this._singleHighlightModifyLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.STYLE_SINGLE_HIGHLIGHT_MODIFY_FEATURE);
+    this._measureLineLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.STYLE_MEASURE_FEATURE);
+    this._measurePolygonLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.STYLE_MEASURE_FEATURE);
     this._modifyLayer = this.mapService.initVectorLayer(new VectorSource());
 
     this._map.addLayer(this._userPositionLayer);

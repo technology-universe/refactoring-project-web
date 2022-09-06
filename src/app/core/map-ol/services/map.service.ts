@@ -184,6 +184,15 @@ export class MapOLService {
     return result;
   }
 
+  public getCenterCoordinate(extent: Extent) {
+    if (!extent) return;
+    
+    const x = (extent[0] + extent[2]) / 2;
+    const y = (extent[1] + extent[3]) / 2;
+    const coordinate = [x, y];
+    return coordinate;
+  }
+
   //#endregion
 
   //#region Layer
@@ -212,6 +221,14 @@ export class MapOLService {
       style: style ?? StyleConstant.DEFAULT_VECTOR_LAYER_STYLE,
       maxResolution: this.MAX_RESOLUTION,
       zIndex: 1000,
+    });
+
+    return layer;
+  }
+
+  public initTrackingVectorLayer(source: VectorSource, style?: Style): Vector<VectorSource> {
+    const layer = new Vector({
+      source: source
     });
 
     return layer;
@@ -306,7 +323,7 @@ export class MapOLService {
 
   public filterVectorImageSource(source: VectorSource, code: string, expression: string) {
     if (!source) return;
-    
+
     const url = `${this.GEOSERVER_OWS_API_URL}?service=WFS&version=1.1.0&request=GetFeature&typename=${this.WORK_SPACE_NAME}:${code}&outputFormat=application/json&srsname=${this.PROJCS_NAME}`;
 
     const newUrl = url + '&CQL_FILTER=' + expression;
@@ -891,7 +908,7 @@ export class MapOLService {
     };
     const url = this.ITD_API_URL.concat(LayerConstant.LAYER_SEARCH_SPATIAL);
     return this.http.post(url, data);
-  }  
+  }
 
   public getZoningFeatureOfLayerByListId(listDataId: string[], layerData: LayerEditorModel) {
     const data = {
@@ -920,7 +937,7 @@ export class MapOLService {
     else url = url.replace("/{layer_subCode}", "");
 
     return this.http.put(url, updateData);
-  }  
+  }
 
   public updateZoningFeatureToLayer(
     layerCode: string,
@@ -1070,7 +1087,7 @@ export class MapOLService {
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
     return this.http.post(url, data);
-  }  
+  }
 
   public addZoningFeatureToLayer(layerCode: string, layerSubCode: string, data) {
     let url = this.ITP_API_URL.concat(LayerConstant.LAYER_CREATE_DATA).replace("{layer_code}", layerCode);
@@ -1099,7 +1116,7 @@ export class MapOLService {
 
     const url = this.ITP_API_URL.concat(LayerConstant.LAYER_SEARCH_SPATIAL_ZONING_GET_CURRENT_DATA);
     return this.http.post(url, data);
-  }  
+  }
 
   public getFeatureOfLayerByCode(
     code: string,

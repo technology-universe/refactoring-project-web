@@ -34,7 +34,10 @@ import { FeatureStatusEnum } from "../../shared/enums/feature-status.enum";
 export class HistoryViewerComponent implements OnInit {
   arcgisServerUrl: string = environment.ARCGIS_SERVER_URL;
 
+  @Output() onSelectLayer = new EventEmitter<LayerListModel>();//onSelectLayer
+  @Output() onSubmitSearch = new EventEmitter<object>();//onSubmitSearch
   @Output() onClickSearchRow = new EventEmitter<object>();//onSpatialSearch
+  @Output() onSubmitShowTracking = new EventEmitter<object>();//onSubmitShowTracking
 
   @ViewChild('SurveyHistoryViewerSelectSearchBox') _surveyHistoryViewerSelectSearchBox;
   @ViewChild('SurveyNameSelectSearchBox') _surveyNameSelectSearchBox;
@@ -83,7 +86,6 @@ export class HistoryViewerComponent implements OnInit {
     public translate: TranslateService,
     private layerListService: LayerListService,
     private toast: ToastrService,
-    private mapService: MapService,
     private authService: AuthService
   ) {
     this.userId = CacheAll.getCookie(CacheConst.USER_ID);
@@ -191,7 +193,7 @@ export class HistoryViewerComponent implements OnInit {
     this._widgetSize = size;
   }
 
-  onSelectLayer(event) {
+  handleSelectLayer(event) {
     this.listSurveys = [];
     this.listSurveyors = [];
 
@@ -206,6 +208,7 @@ export class HistoryViewerComponent implements OnInit {
     this.selectedSurvey = null;
     this.loadSurveyData(this.selectedLayer.code);
     this.getLayerFields(this.selectedLayer.code, this.selectedLayer.subCode);
+    this.onSelectLayer.emit(this.selectedLayer);
   }
 
   onSelectSurveyLayer($event) {
@@ -249,12 +252,13 @@ export class HistoryViewerComponent implements OnInit {
         let result = rs as ApiReturnModel;
         let data = result.data;
         if (data.length === 0) {
-          this.mapService.clearSurveyTrackingJourney();
+          // this.mapService.clearSurveyTrackingJourney();
           this.toast.error(this.translate.instant('field-survey-survey-history-tracking_error'));
           return;
         }
-        this.mapService.showSurveyTrackingJourney(data);
-        this.mapService.zoomToPolygon(data[0].shape, 14);
+        // this.mapService.showSurveyTrackingJourney(data);
+        // this.mapService.zoomToPolygon(data[0].shape, 14);
+        this.onSubmitShowTracking.emit(data);
       },
       (error) => {
         this.trackingStatus = FeatureStatusEnum.Done;
@@ -275,20 +279,21 @@ export class HistoryViewerComponent implements OnInit {
     this.layerListService.getListSurveyorPoint(this.page, surveyorId, surveyCode, layerCode, layerSubCode, this.searchKey, this.sortBy, this.sortOrder).subscribe(
       (rs) => {
         this.searchingStatus = SearchStatusEnum.Searched;
-        let result = rs as ApiReturnModel;
-        let data = result.data as ListPagingModel;
+        const result = rs as ApiReturnModel;
+        const data = result.data as ListPagingModel;
         this.allResults = data.totalElements;
 
         if (result.code == 0) {
           if (data.content.length) {
             const content = data.content;
-            this.mapService.mapView.graphics.removeAll();
+            // this.mapService.mapView.graphics.removeAll();
 
-            for (let item of content) {
-              let obj = this.resultDataProcessing(item);
-              this.mapService.addPointMarkerWithCallback(obj, this.selectedLayer.iconUrl, this.rowClick.bind(this));
+            for (const item of content) {
+              const obj = this.resultDataProcessing(item);
+              // this.mapService.addPointMarkerWithCallback(obj, this.selectedLayer.iconUrl, this.rowClick.bind(this));
               this.showingResults.push(obj);
             }
+            this.onSubmitSearch.emit(content);
           }
         } else {
           if (!this.authService.checkInvalidResponse(result))

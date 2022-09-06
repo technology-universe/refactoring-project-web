@@ -301,9 +301,9 @@ export class MainComponent implements AfterViewInit {
     this._multiReviewImportFeatureLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_LAYER_STYLE);
     this._drawCreateLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_LAYER_STYLE);
     this._drawSearchLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_LAYER_STYLE);
-    this._singleHighlightModifyLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_SINGLE_HIGHLIGHT_MODIFY_FEATURE_STYLE);
-    this._measureLineLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_MEASURE_FEATURE_STYLE);
-    this._measurePolygonLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_MEASURE_FEATURE_STYLE);
+    this._singleHighlightModifyLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.STYLE_SINGLE_HIGHLIGHT_MODIFY_FEATURE);
+    this._measureLineLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.STYLE_MEASURE_FEATURE);
+    this._measurePolygonLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.STYLE_MEASURE_FEATURE);
     this._modifyLayer = this.mapService.initVectorLayer(new VectorSource());
 
     this._map.addLayer(this._userPositionLayer);
@@ -992,7 +992,7 @@ export class MainComponent implements AfterViewInit {
         this._overlayMeasurePolygon = measureTooltip;
         this._map.addOverlay(measureTooltip);
 
-        this._drawMeasurePolygon = this.mapService.initDrawInteraction(this._measurePolygonLayer.getSource(), DrawType.Polygon, StyleConstant.DEFAULT_MEASURE_DRAW_STYLE);
+        this._drawMeasurePolygon = this.mapService.initDrawInteraction(this._measurePolygonLayer.getSource(), DrawType.Polygon, StyleConstant.STYLE_MEASURE_DRAW);
         this._modifyMeasurePolygon = this.mapService.initModifyInteraction(this._measurePolygonLayer);
         this._snapMeasurePolygon = this.mapService.initSnapInteraction(this._measurePolygonLayer.getSource());
         this._map.addInteraction(this._drawMeasurePolygon);
@@ -1034,7 +1034,7 @@ export class MainComponent implements AfterViewInit {
         this._overlayMeasureLine = measureTooltip;
         this._map.addOverlay(measureTooltip);
 
-        this._drawMeasureLine = this.mapService.initDrawInteraction(this._measureLineLayer.getSource(), DrawType.LineString, StyleConstant.DEFAULT_MEASURE_DRAW_STYLE);
+        this._drawMeasureLine = this.mapService.initDrawInteraction(this._measureLineLayer.getSource(), DrawType.LineString, StyleConstant.STYLE_MEASURE_DRAW);
         this._modifyMeasureLine = this.mapService.initModifyInteraction(this._measureLineLayer);
         this._snapMeasureLine = this.mapService.initSnapInteraction(this._measureLineLayer.getSource());
         this._map.addInteraction(this._drawMeasureLine);
