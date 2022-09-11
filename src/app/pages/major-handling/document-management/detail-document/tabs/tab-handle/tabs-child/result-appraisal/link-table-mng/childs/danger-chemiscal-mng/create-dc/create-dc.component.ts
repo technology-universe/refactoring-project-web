@@ -2,13 +2,13 @@ import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angu
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { LayerFieldsModel, LayerListModel, ChildTableModel } from '@shared/models/layerlist.model';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { MapService } from '@core/map/services/map.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ApiReturnModel, ShapeModel } from '@shared/models/global.model';
 import { AuthService } from '@core/services/auth/auth.service';
 import { AutoFormProcess } from "@core/lib/auto-form-process";
+import { MapOLService } from '@app/core/map-ol/services/map.service';
 
 @Component({
   selector: 'create-danger-chemical-for-doc',
@@ -45,7 +45,7 @@ export class CreateDcForDocComponent implements OnInit {
   tradeCode: string = "";
 
   constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
-    private authService: AuthService, private mapService: MapService) { }
+    private authService: AuthService, private mapService: MapOLService) { }
 
   ngOnInit(): void {
     if (!this.centerPage) this.centerPage = false;

@@ -3,7 +3,7 @@
         <button style="z-index: 1000;" class="btn btn-action" data-dismiss="modal" aria-label="Close" (click)="close()">
             <span aria-hidden="true">&times;</span>
         </button>
-        <selection-on-map [shape]="dataShape" [linkData]="childData" [isDetail]="true"></selection-on-map>
+        <selection-on-map [existShape]="dataShape" [linkData]="childData" [isDetail]="true"></selection-on-map>
         <div class="info-data">
             <b>{{"global-infor" | translate}} {{childData.name}}</b>
             <div class="row" *ngFor="let item of childFields">

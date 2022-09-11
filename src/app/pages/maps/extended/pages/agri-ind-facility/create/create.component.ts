@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { LayerFieldsModel } from '@shared/models/layerlist.model';
 import { ActivatedRoute, Router } from "@angular/router";
 import { ApiReturnModel, ShapeModel } from '@shared/models/global.model';
@@ -17,6 +17,7 @@ import { Basic } from '@app/core/lib/basic';
 import { SharedDataService } from '../../../shared/services/shared-data.service';
 import { Subscription } from 'rxjs';
 import { LocalStorageKey } from '@app/core/constant/AnyConstant';
+import { MapComponent } from '../map/map.component';
 
 @Component({
   selector: 'app-create',
@@ -24,6 +25,9 @@ import { LocalStorageKey } from '@app/core/constant/AnyConstant';
   styleUrls: ['./create.component.scss']
 })
 export class CreateComponent implements OnInit {
+
+  @ViewChild(MapComponent) _mapComponent: MapComponent;
+  
   isCreatePage: boolean = true;
   isShowLoading: boolean = false;
   isEditCoord: boolean = false;
@@ -70,11 +74,11 @@ export class CreateComponent implements OnInit {
   checkPageType() {
     if (this.dataId) {
       this.isCreatePage = false;
-      this.extendedCode = window.location.pathname.replace("/data-management-ol/extended/", "").replace("/update/" + this.dataId, "");
+      this.extendedCode = window.location.pathname.replace("/data-management/extended/", "").replace("/update/" + this.dataId, "");
     }
     else {
       this.isCreatePage = true;
-      this.extendedCode = window.location.pathname.replace("/data-management-ol/extended/", "").replace("/create", "");
+      this.extendedCode = window.location.pathname.replace("/data-management/extended/", "").replace("/create", "");
     }
     this.loadObjFieldsData();
   }
@@ -113,6 +117,7 @@ export class CreateComponent implements OnInit {
         this.showingData = result.data;
         this.mapShape = this.showingData.shape;
         this.filterNotInputFields();
+        this._mapComponent.showPoint(this.mapShape);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }

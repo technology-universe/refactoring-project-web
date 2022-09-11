@@ -1,5 +1,4 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { MapService } from '@core/map/services/map.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { LayerListModel } from '@shared/models/layerlist.model';
@@ -54,7 +53,7 @@ export class CreateComponent implements OnInit {
   scopeList: any[] = [];
   selectedScope: any = {};
 
-  constructor(public authService: AuthService, readonly mapService: MapService, public layerListService: LayerListService, private toast: ToastrService, private basicService: BasicService,
+  constructor(public authService: AuthService, public layerListService: LayerListService, private toast: ToastrService, private basicService: BasicService,
     private extMgntService: ExtendedManagementService, private router: Router, private activatedRoute: ActivatedRoute, public translate: TranslateService,
     private planService: PlanService) {
     this.activatedRoute.paramMap.subscribe(data => {

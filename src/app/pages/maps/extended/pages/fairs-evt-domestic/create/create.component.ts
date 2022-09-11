@@ -46,11 +46,11 @@ export class CreateComponent implements OnInit {
   checkPageType(){
     if (this.dataId) {
       this.isCreatePage = false;
-      this.extendedCode = window.location.pathname.replace("/data-management-ol/extended/", "").replace("/update/"+this.dataId, "");
+      this.extendedCode = window.location.pathname.replace("/data-management/extended/", "").replace("/update/"+this.dataId, "");
     }
     else {
       this.isCreatePage = true;
-      this.extendedCode = window.location.pathname.replace("/data-management-ol/extended/", "").replace("/create", "");
+      this.extendedCode = window.location.pathname.replace("/data-management/extended/", "").replace("/create", "");
     }
     this.loadObjFieldsData();
   }

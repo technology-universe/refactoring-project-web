@@ -7,8 +7,7 @@ import { AgrialIndustrialFacilityComponent } from './agri-ind-facility.component
 import { DetailComponent } from './detail/detail.component';
 import { CreateComponent } from './create/create.component';
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
-import { PlaceComponent } from './place-integrated/place.component';
-import { MapComponent } from './place-integrated/map/map.component';
+import { MapComponent } from './map/map.component';
 import { SharedDataService } from '../../shared/services/shared-data.service';
 
 @NgModule({
@@ -16,8 +15,7 @@ import { SharedDataService } from '../../shared/services/shared-data.service';
     AgrialIndustrialFacilityComponent,
     DetailComponent,
     CreateComponent,
-    PlaceComponent,
-    MapComponent
+    MapComponent,
   ],
   imports: [
     CommonModule,

@@ -2,8 +2,8 @@ import { Component, OnInit, Input } from '@angular/core';
 import { animate, style, transition, trigger } from '@angular/animations';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PopupConfig } from '@reused/shared/config/popup.config';
-import { MapService } from '@core/map/services/map.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
+import { MapOLService } from '@app/core/map-ol/services/map.service';
 
 @Component({
   selector: 'popup-extend',
@@ -33,7 +33,7 @@ export class PopupExtendComponent implements OnInit {
 
   _popupPosition: string = "md";
 
-  constructor(private mapService: MapService) { 
+  constructor(private mapService: MapOLService) { 
   }
 
   ngOnInit(): void {

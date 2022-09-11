@@ -2,7 +2,6 @@ import { Component, Input, ViewChild, OnInit } from '@angular/core';
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { LayerFieldsModel, ChildTableModel } from '@shared/models/layerlist.model';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { MapService } from '@core/map/services/map.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel, ShapeModel } from '@shared/models/global.model';
@@ -30,7 +29,7 @@ export class MapModalForDocComponent implements OnInit {
   showingData: any;
 
   constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
-    private authService: AuthService, private mapService: MapService) { 
+    private authService: AuthService) { 
     if (!this.centerPage) this.centerPage = false;
     if (!this.size) this.size = 'lg'; //size: sm, md, lg
   }

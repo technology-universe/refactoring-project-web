@@ -22,7 +22,7 @@ import { PermissionType } from '@core/services/permission/enums/permission.enum'
 export class FairsEvtDomesticComponent implements OnInit {
   currentLayer: LayerListModel = new LayerListModel;
   currentObjFields: LayerFieldsModel[] = [];
-  extendedCode: string = window.location.pathname.replace("/data-management-ol/extended/", "");
+  extendedCode: string = window.location.pathname.replace("/data-management/extended/", "");
   showingData: FairsEvtDomesticModel[] = [];
   totalData: number = 0;
 
