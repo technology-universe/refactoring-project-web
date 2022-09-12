@@ -38,12 +38,10 @@ export class EFormResponseComponent implements OnInit {
   @ViewChild(ViewAttachFileModalComponent) _fileViewer: ViewAttachFileModalComponent;
   selectboxTitle: string = "search-widget-selectbox_e-form";
   constructor(
-    // private layerListService: LayerListService,
     public translate: TranslateService,
     public toast: ToastrService,
     public authService: AuthService,
     private documentService: DocumentService,
-    // public activatedRoute: ActivatedRoute,
   ) { }
 
   ngOnInit(): void {

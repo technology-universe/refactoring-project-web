@@ -1,8 +1,9 @@
 import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { SRID } from '@app/core/map-ol/constants/srid.const';
+import { MapOLService } from '@app/core/map-ol/services/map.service';
 import { Validator } from '@core/lib/validator';
-import { MapService } from '@core/map/services/map.service';
-import { MapClickedModel } from '@shared/models/global.model';
+import { Coordinate } from 'ol/coordinate';
 
 @Component({
   selector: 'fill-coordinates-input',
@@ -10,72 +11,50 @@ import { MapClickedModel } from '@shared/models/global.model';
   styleUrls: ['./fill-coordinates-input.component.scss']
 })
 export class FillCoordinatesInputComponent implements OnInit {
-  selectedSRID: string = "VN2000";
+  srid = SRID;
+  selectedSRID: string = SRID.VN2000.code;
   placeholderLong: string = "592216.5515";
   placeholderLat: string = "1238779.5385";
-  fillCoodinatesInputFormGroup: FormGroup;
+  fillCoodinateInputFormGroup: FormGroup;
 
-  @Output() onSubmit = new EventEmitter<object>()
+  @Output() onSubmit = new EventEmitter<Coordinate>()
 
-  constructor(private mapService: MapService) {}
+  constructor(private mapOLService: MapOLService) {}
 
   ngOnInit(): void {
-    this.fillCoodinatesInputFormGroup = new FormGroup({
+    this.fillCoodinateInputFormGroup = new FormGroup({
       longitude: new FormControl('', [Validators.required, Validator.CoordinateValidator]),
       latitude: new FormControl('', [Validators.required, Validator.CoordinateValidator]),
     })
   }
 
   get longitude() {
-    return this.fillCoodinatesInputFormGroup.get('longitude');
+    return this.fillCoodinateInputFormGroup.get('longitude');
   }
   get latitude() {
-    return this.fillCoodinatesInputFormGroup.get('latitude');
+    return this.fillCoodinateInputFormGroup.get('latitude');
   }
 
-  clickLink(){
-    const form = this.fillCoodinatesInputFormGroup.value;
-    if (this.selectedSRID === "VN2000") {
-      let data = [parseFloat(form.longitude), parseFloat(form.latitude)];
-      let geom = this.mapService.getGeometryFromCoordinates(data);
-      this.mapService.spatialQueryGetWardDistrictWihtinVietnam(geom, (e) => {
-        let shape = {
-          type: "Point",
-          coordinates: data
-        }
-        let returnData = {
-          shape: shape,
-          ...e
-        } as MapClickedModel;
-        this.onSubmit.emit(returnData);
-      })
+  handleSubmit(){
+    const form = this.fillCoodinateInputFormGroup.value;
+    const coord: Coordinate = [parseFloat(form.longitude), parseFloat(form.latitude)];
+    if (this.selectedSRID === SRID.VN2000.code) {
+      this.onSubmit.emit(coord); 
     }
-    if (this.selectedSRID === "WGS84") {
-      let coordWGS84 = [parseFloat(form.longitude), parseFloat(form.latitude)];
-      this.mapService.transformPointWGS84ToVN2000(coordWGS84, e => {
-        let geom = this.mapService.getGeometryFromCoordinates(e);
-        this.mapService.spatialQueryGetWardDistrictWihtinVietnam(geom, (coords) => {
-          let shape = {
-            type: "Point",
-            coordinates: e
-          }
-          let returnData = {
-            shape: shape,
-            ...coords
-          } as MapClickedModel;
-          this.onSubmit.emit(returnData);
-        })
-      })
+    if (this.selectedSRID === SRID.WGS84.code) {
+      const coordVN2000 = this.mapOLService.transformCoordinate(coord, SRID.WGS84.project, SRID.VN2000.project);
+      this.onSubmit.emit(coordVN2000);
     }
+    
   }
 
-  onSelectSRID(srid: string){
+  handleSelectSRID(srid: string){
     this.selectedSRID = srid;
-    if (this.selectedSRID === "VN2000") {
+    if (this.selectedSRID === SRID.VN2000.code) {
       this.placeholderLong = "592216.5515";
       this.placeholderLat = "1238779.5385";
     }
-    if (this.selectedSRID === "WGS84") {
+    if (this.selectedSRID === SRID.WGS84.code) {
       this.placeholderLong = "106.7606779";
       this.placeholderLat = "11.0378657";
     }

@@ -6,8 +6,6 @@ import {
   ViewChild,
   EventEmitter,
 } from "@angular/core";
-import { animate, style, transition, trigger } from "@angular/animations";
-import { MapService } from "@core/map/services/map.service";
 import { ToastrService } from "ngx-toastr";
 import { TranslateService } from "@ngx-translate/core";
 import { PerfectScrollbarConfigInterface } from "ngx-perfect-scrollbar";
@@ -32,7 +30,7 @@ import { PopupExtendSurveyComponent } from "./popup-extend/popup-extend.componen
 import { SurveyPlanService } from "@app/pages/field-survey/shared/services/survey-plan.service";
 import { surveyActiveTab } from "@app/pages/field-survey/shared/enums/feature-status.enum";
 import { AddSurveyorComponent } from "./add-surveyor/add-surveyor.component";
-import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { MapOLService } from "@app/core/map-ol/services/map.service";
 
 @Component({
   selector: "popup-data-survey",

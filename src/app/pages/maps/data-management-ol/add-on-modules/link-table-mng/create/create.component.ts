@@ -11,6 +11,8 @@ import { AutoFormProcess } from "@core/lib/auto-form-process";
 import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { SelectionOnMapComponent } from './selection-on-map/selection-on-map.component';
+import { DrawType } from '@app/core/map-ol/enums/drawType';
 
 @Component({
   selector: 'action-link-table',
@@ -19,11 +21,10 @@ import { MapOLService } from '@app/core/map-ol/services/map.service';
 })
 export class CreateComponent implements OnInit {
 
-  @Input() centerPage:boolean;
+  @Input() centerPage: boolean;
   @Input() size: string;
   @Output() onActionSuccess = new EventEmitter<object>();
   @ViewChild('actionLinkTableMngModal') modal: any;
-
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   closeResult: string;
   modalReference: NgbModalRef;
@@ -47,6 +48,7 @@ export class CreateComponent implements OnInit {
   mapShape: ShapeModel = new ShapeModel;
 
   coords: string = "";
+  fillingInputShape: ShapeModel = new ShapeModel;
   mapClickedShape: ShapeModel = new ShapeModel;
   mapClicked: MapClickedModel = new MapClickedModel;
   _returnData: object = {};
@@ -56,7 +58,7 @@ export class CreateComponent implements OnInit {
     private toast: ToastrService,
     private translate: TranslateService,
     private layerListService: LayerListService,
-    
+
     private authService: AuthService,
     private mapService: MapOLService,
     private pubSubService: PubSubService) { }
@@ -90,13 +92,13 @@ export class CreateComponent implements OnInit {
     } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
       return 'by clicking on a backdrop';
     } else {
-      return  `with: ${reason}`;
+      return `with: ${reason}`;
     }
   }
 
-  openModal(){
+  openModal() {
     this.modalReference = this.modalService.open(this.modal, {
-      ariaLabelledBy: 'modal-basic-title', 
+      ariaLabelledBy: 'modal-basic-title',
       centered: this.centerPage,
       size: this.size
     });
@@ -107,16 +109,16 @@ export class CreateComponent implements OnInit {
     });
   }
 
-  close(){
+  close() {
     this.modalReference.close();
   }
 
-  checkActionType(actionType){
+  checkActionType(actionType) {
     if (actionType == "create") {
       this.isCreateModal = true;
       this.showingData = null;
     }
-    
+
     if (actionType == "update") {
       this.isCreateModal = false;
       if (this.showingData) this.updateDataId = this.showingData.id;
@@ -124,7 +126,7 @@ export class CreateComponent implements OnInit {
     this.getCurrentObjClass(this.childData.code, this.childData.subCode);
     this.getLayerFields(this.childData.code, this.childData.subCode);
   }
-  
+
   getCurrentObjClass(layerCode, layerSubCode) {
     this.layerListService.getObjClassByCodeAndSubCode(layerCode, layerSubCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
@@ -144,12 +146,12 @@ export class CreateComponent implements OnInit {
     })
   }
 
-  getLayerFields(layerCode, layerSubCode){
+  getLayerFields(layerCode, layerSubCode) {
     this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.childFields = result.data as LayerFieldsModel[];
-        for (let field of this.childFields){
+        for (let field of this.childFields) {
           if (field.code.toLowerCase() === "shape") {
             this.isShowMap = true;
             break;
@@ -177,13 +179,13 @@ export class CreateComponent implements OnInit {
     this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreateModal, this.childFields, this.notShowingFields);
   }
 
-  onFormChange($event){
+  onFormChange($event) {
     this._returnData = $event;
   }
   //#endregion
 
   //#region submit data
-  submit(){
+  submit() {
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     if (requirementData.isValid) {
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
@@ -219,8 +221,8 @@ export class CreateComponent implements OnInit {
     }
   }
 
-  create(data){
-    if (this.parentLayer.subCode) data["TypeCode"]= this.parentLayer.subCode;
+  create(data) {
+    if (this.parentLayer.subCode) data["TypeCode"] = this.parentLayer.subCode;
     this.mapService.addFeatureToLayer(this.childData.code, this.parentLayer.subCode, data).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -235,8 +237,8 @@ export class CreateComponent implements OnInit {
     })
   }
 
-  update(id: string, data){
-    if (this.parentLayer.subCode) data["TypeCode"]= this.parentLayer.subCode;
+  update(id: string, data) {
+    if (this.parentLayer.subCode) data["TypeCode"] = this.parentLayer.subCode;
     this.mapService.updateFeatureToLayer(this.childData.code, this.parentLayer.subCode, id, data).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -252,26 +254,29 @@ export class CreateComponent implements OnInit {
   }
   //#endregion
 
-  onMapClicked($event: MapClickedModel){
+  onMapClicked($event: MapClickedModel) {
     this.mapClickedShape = $event.shape;
     this.mapClicked = $event;
     this.coords = this.mapClickedShape.coordinates[0] + "," + this.mapClickedShape.coordinates[1];
     this.isShowFillingInput = false;
   }
 
-  checkFirstInputKey(key: string){
+  checkFirstInputKey(key: string) {
     return AutoFormProcess.checkFirstInputKey(key, this._returnData);
   }
 
-  toggleFillingInput(){
+  toggleFillingInput() {
     this.isShowFillingInput = !this.isShowFillingInput;
   }
 
-  onFillingInput($event: MapClickedModel){
-    this.mapClickedShape = $event.shape;
-    this.mapClicked = $event;
-    this.coords = this.mapClickedShape.coordinates[0] + "," + this.mapClickedShape.coordinates[1];
-    this.pubSubService.onFillingCoordinates(this.mapClickedShape);
+  onFillingInput($event) {
+    this.fillingInputShape = new ShapeModel;
+    this.fillingInputShape.coordinates = $event;
+    this.fillingInputShape.type = DrawType.Point;
+    // this.mapClickedShape = $event.shape;
+    // this.mapClicked = $event;
+    // this.coords = this.mapClickedShape.coordinates[0] + "," + this.mapClickedShape.coordinates[1];
+    // this.pubSubService.onFillingCoordinates(this.mapClickedShape);
   }
 
   //#region Validate Input

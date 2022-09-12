@@ -1,8 +1,5 @@
-import { Component, AfterViewInit, ViewChild, ElementRef, Input, Output, EventEmitter } from '@angular/core';
-import { MapClickedModel, ShapeModel } from '@shared/models/global.model';
-import { LayerListModel, ChildTableModel } from '@shared/models/layerlist.model';
-import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
-import { Subscription } from 'rxjs';
+import { Component, AfterViewInit, ViewChild, ElementRef, Output, EventEmitter, Input } from '@angular/core';
+import { ApiReturnModel, MapClickedModel, ShapeModel } from '@shared/models/global.model';
 import { Map, View } from 'ol';
 import { VectorImage, Tile } from 'ol/layer';
 import TileSource from 'ol/source/Tile';
@@ -13,6 +10,10 @@ import { MapOLService } from '@app/core/map-ol/services/map.service';
 import { Point } from 'ol/geom';
 import * as StyleConstant from '@app/core/map-ol/constants/style.const';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
+import { ChildTableModel, LayerListModel } from '@app/shared/models/layerlist.model';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'selection-on-map',
@@ -23,11 +24,14 @@ export class SelectionOnMapComponent implements AfterViewInit {
 
   //#region Input, Output
 
-  @Input() shape: ShapeModel;
+  @Input() set fillingInputShape(value: ShapeModel) {
+    this._zoomToFeature(value, this._drawCreateLayer);
+  };
+  @Input() existShape: ShapeModel;
   @Input() linkData: ChildTableModel;
   @Input() isDetail: boolean;
-  @Output() onMapClicked = new EventEmitter<MapClickedModel>();
-  @ViewChild('mapChild') _mapElementRef?: ElementRef;
+  @Output() onMapClick = new EventEmitter<MapClickedModel>();
+  @ViewChild('map') private _mapElementRef?: ElementRef;
 
   //#endregion
 
@@ -50,14 +54,9 @@ export class SelectionOnMapComponent implements AfterViewInit {
 
   //#endregion
 
-  //#region Variable (Permission)
-
-  //#endregion
-
   //#region Variable (Layer)
 
   childLayer: LayerListModel = new LayerListModel;
-  subscription: Subscription;
 
   //#endregion
 
@@ -66,14 +65,11 @@ export class SelectionOnMapComponent implements AfterViewInit {
   //#region Constructor
 
   constructor(
-    private mapService: MapOLService,
-    private pubSubService: PubSubService
-  ) {
-    if (typeof this.isDetail != "boolean") this.isDetail = false;
-    this.subscription = this.pubSubService.onFillingCoordinatesSubjectEvent.subscribe((shape: ShapeModel) => {
-      this._zoomToFeature(shape, this._drawCreateLayer);
-    });
-  }
+    private _mapService: MapOLService,
+    private _layerListService: LayerListService,
+    private _authService: AuthService,
+    private _toastService: ToastrService,
+  ) { }
 
   //#endregion
 
@@ -88,7 +84,8 @@ export class SelectionOnMapComponent implements AfterViewInit {
     if (!this.isDetail) {
       this._registryCreateDrawInteraction();
     }
-    this._zoomToFeature(this.shape, this._drawExistLayer);
+    this._zoomToFeature(this.existShape, this._drawExistLayer);
+    this._getCurrentObjClass(this.linkData?.code, this.linkData?.subCode);
   }
 
   //#endregion
@@ -96,19 +93,19 @@ export class SelectionOnMapComponent implements AfterViewInit {
   //#region Map
 
   private _registryView() {
-    this._view = this.mapService.initDefaultView();
+    this._view = this._mapService.initDefaultView();
   }
 
   private _registryMap() {
-    this._map = this.mapService.initDefaultMap(this._mapElementRef, this._view);
+    this._map = this._mapService.initDefaultMap(this._mapElementRef, this._view);
   }
 
   private _registryBaseLayer() {
-    const WMTSCapabilities = this.mapService.getWMTSCapabilities();
-    this._districtTileLayer = this.mapService.initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities);
+    const WMTSCapabilities = this._mapService.getWMTSCapabilities();
+    this._districtTileLayer = this._mapService.initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities);
 
-    this._districtVectorImageLayer = this.mapService.initDistrictVectorImageLayer();
-    this._wardVectorImageLayer = this.mapService.initWardVectorImageLayer();
+    this._districtVectorImageLayer = this._mapService.initDistrictVectorImageLayer();
+    this._wardVectorImageLayer = this._mapService.initWardVectorImageLayer();
 
     this._map.addLayer(this._districtTileLayer);
     this._map.addLayer(this._districtVectorImageLayer);
@@ -116,8 +113,8 @@ export class SelectionOnMapComponent implements AfterViewInit {
   }
 
   private _registryFunctionLayer() {
-    this._drawCreateLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_LAYER_STYLE);
-    this._drawExistLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_EXIST_LAYER_STYLE);
+    this._drawCreateLayer = this._mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_LAYER_STYLE);
+    this._drawExistLayer = this._mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_EXIST_LAYER_STYLE);
 
     this._drawCreateLayer.unset('maxResolution');
     this._drawExistLayer.unset('maxResolution');
@@ -132,11 +129,11 @@ export class SelectionOnMapComponent implements AfterViewInit {
       const feature = event.feature;
       const geometry = feature.getGeometry();
       const point = geometry as Point;
-      const coordinate = point.getCoordinates(); 
+      const coordinate = point.getCoordinates();
       const districtVectorImageSource = this._districtVectorImageLayer.getSource();
       const wardVectorImageSource = this._wardVectorImageLayer.getSource();
-      const districtProperties = this.mapService.getDistrictPropertiesFeature(districtVectorImageSource, coordinate);
-      const wardProperties = this.mapService.getWardPropertiesFeature(wardVectorImageSource, coordinate);
+      const districtProperties = this._mapService.getDistrictPropertiesFeature(districtVectorImageSource, coordinate);
+      const wardProperties = this._mapService.getWardPropertiesFeature(wardVectorImageSource, coordinate);
 
       const result: MapClickedModel = {
         district: districtProperties,
@@ -147,8 +144,8 @@ export class SelectionOnMapComponent implements AfterViewInit {
         },
       };
 
-      this.onMapClicked.emit(result);
-      
+      this.onMapClick.emit(result);
+
       // Hạn chế số lượng Feature tối đa của lớp drawCreateLayer là 1
       const features = drawCreateSource.getFeatures();
       if (features?.length > 1) {
@@ -156,12 +153,12 @@ export class SelectionOnMapComponent implements AfterViewInit {
           if (element === feature) return;
           drawCreateSource.removeFeature(element);
         });
-      }  
+      }
     });
 
     const drawExistSource = this._drawExistLayer.getSource();
     drawExistSource.on('addfeature', event => {
-      const feature = event.feature;      
+      const feature = event.feature;
       // Hạn chế số lượng Feature tối đa của lớp drawExistLayer là 1
       const features = drawExistSource.getFeatures();
       if (features?.length > 1) {
@@ -169,14 +166,14 @@ export class SelectionOnMapComponent implements AfterViewInit {
           if (element === feature) return;
           drawExistSource.removeFeature(element);
         });
-      }  
+      }
     });
   }
 
   private _registryCreateDrawInteraction() {
     const drawSource = this._drawCreateLayer.getSource();
     const shapeType = DrawType.Point;
-    this._drawCreate = this.mapService.initDrawInteraction(drawSource, shapeType);
+    this._drawCreate = this._mapService.initDrawInteraction(drawSource, shapeType);
     this._map.addInteraction(this._drawCreate);
   }
 
@@ -188,26 +185,46 @@ export class SelectionOnMapComponent implements AfterViewInit {
 
   //#region Data
 
+  private _getCurrentObjClass(layerCode, layerSubCode) {
+    this._layerListService.getObjClassByCodeAndSubCode(layerCode, layerSubCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let data = result.data as LayerListModel[];
+        for (let oc of data) {
+          if (oc.code.toLowerCase() === layerCode.toLowerCase()) {
+            this.childLayer = oc;
+            break;
+          }
+        }
+      } else {
+        if (!this._authService.checkInvalidResponse(result)) this._toastService.error(result.message);
+      }
+    }, error => {
+      this._toastService.error(error.message);
+    })
+  }
+
   //#endregion
 
   //#region Method
 
   private _zoomToFeature(shape: ShapeModel, layer: VectorLayer<VectorSource>) {
-    if (!shape?.coordinates) return;
+    if (!shape?.coordinates || !layer) return;
 
     const drawCreateSource = layer.getSource();
     if (!drawCreateSource) return;
 
     const point = new Point(shape.coordinates);
-    const feature = this.mapService.initFeature(point);
+    const feature = this._mapService.initFeature(point);
     if (!feature) return;
 
     drawCreateSource.addFeature(feature);
 
     const maxResolution = layer.getMaxResolution();
     const zoom = this._view.getZoomForResolution(maxResolution);
-    this.mapService.goTo(this._view, shape.coordinates, Math.ceil(zoom));
+    this._mapService.goTo(this._view, shape.coordinates, Math.ceil(zoom));
   }
 
   //#endregion
+
 }
