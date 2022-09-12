@@ -2,8 +2,7 @@ import { Component, AfterViewInit, ViewChild, ElementRef } from '@angular/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { PopupDataComponent } from '../reused/popup-data/popup-data.component';
 import { ToastrService } from 'ngx-toastr';
-import { TranslateService } from '@ngx-translate/core';
-import { LayerListModel, ClickResultModel, LayerFieldsModel } from '@shared/models/layerlist.model';
+import { LayerListModel, ClickResultModel } from '@shared/models/layerlist.model';
 import { AuthService } from '@core/services/auth/auth.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { HistoryViewerComponent } from './history-viewer/history-viewer.component';
@@ -14,10 +13,9 @@ import VectorLayer from 'ol/layer/Vector';
 import { Map, Feature, View, Overlay } from 'ol';
 import { MapOLService } from '@app/core/map-ol/services/map.service';
 import * as StyleConstant from '@app/core/map-ol/constants/style.const';
-import { Geometry, LineString, MultiLineString, Point, Polygon } from 'ol/geom';
+import { LineString, Point, Polygon } from 'ol/geom';
 import { Icon, Style } from 'ol/style';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
-import { Coordinate } from 'ol/coordinate';
 import { PositionType } from '@app/core/map-ol/enums/positionType';
 
 @Component({
@@ -385,6 +383,5 @@ export class SurveyHistoryComponent implements AfterViewInit {
   }
 
   //#endregion
-
 
 }

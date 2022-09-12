@@ -43,7 +43,6 @@ export class EFormResponseComponent implements OnInit {
     public toast: ToastrService,
     public authService: AuthService,
     private documentService: DocumentService,
-    // readonly mapService: MapService,
     // public activatedRoute: ActivatedRoute,
   ) { }
 

@@ -32,6 +32,7 @@ import { PopupExtendSurveyComponent } from "./popup-extend/popup-extend.componen
 import { SurveyPlanService } from "@app/pages/field-survey/shared/services/survey-plan.service";
 import { surveyActiveTab } from "@app/pages/field-survey/shared/enums/feature-status.enum";
 import { AddSurveyorComponent } from "./add-surveyor/add-surveyor.component";
+import { MapOLService } from '@app/core/map-ol/services/map.service';
 
 @Component({
   selector: "popup-data-survey",
@@ -99,7 +100,7 @@ export class PopupDataSurveyComponent implements OnInit {
 
   constructor(
     public translate: TranslateService,
-    private mapService: MapService,
+    private mapService: MapOLService,
     private toast: ToastrService,
     private layerListService: LayerListService,
     private authService: AuthService,
