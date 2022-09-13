@@ -31,11 +31,18 @@ import { SurveyPlanService } from "@app/pages/field-survey/shared/services/surve
 import { surveyActiveTab } from "@app/pages/field-survey/shared/enums/feature-status.enum";
 import { AddSurveyorComponent } from "./add-surveyor/add-surveyor.component";
 import { MapOLService } from "@app/core/map-ol/services/map.service";
+import { animate, style, transition, trigger } from '@angular/animations';
 
 @Component({
   selector: "popup-data-survey",
   templateUrl: "./popup-data.component.html",
-  styleUrls: ["./popup-data.component.scss"]
+  styleUrls: ["./popup-data.component.scss"],
+  animations: [
+    trigger('popupAnimations', [      
+      transition(':enter', [style({ transform: 'translateX(100%)' }), animate('.3s ease-out', style({ transform: 'translateX(0%)' }))]),
+      transition(':leave', [style({ transform: 'translateX(0%)' }), animate('.3s ease-out', style({ transform: 'translateX(100%)' }))])
+    ])
+  ]
 })
 export class PopupDataSurveyComponent implements OnInit {
   /********************************

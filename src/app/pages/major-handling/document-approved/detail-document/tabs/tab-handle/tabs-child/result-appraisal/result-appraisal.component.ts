@@ -2,7 +2,6 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { Basic } from '@app/core/lib/basic';
-import { MapService } from '@app/core/map/services/map.service';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { admstrProced, docDetail, ShapeModel } from '@app/pages/major-handling/shared/models/document.model';
@@ -19,7 +18,7 @@ import { ModalLicenseComponent } from '../../../../modal/modal-license/modal-lic
 import { LinkTableMngForDocComponent } from './link-table-mng/link-table-mng.component';
 import { MapAppraisalComponent } from './map/map.component';
 import { MainService } from "@core/services/main/main.service";
-import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
+import { MapOLService } from '@app/core/map-ol/services/map.service';
 
 @Component({
   selector: 'result-appraisal',
@@ -91,7 +90,7 @@ export class ResultAppraisalComponent implements OnInit {
     public toast: ToastrService,
     public authService: AuthService,
     private documentService: DocumentService,
-    readonly mapService: MapService,
+    readonly mapService: MapOLService,
     public activatedRoute: ActivatedRoute,
     private mainService: MainService
   ) {
@@ -527,27 +526,25 @@ export class ResultAppraisalComponent implements OnInit {
     this._isCreateNew = false;
   }
   saveUpdate() {
-    let editResult = { ...this._basicInforData, ...this._detailInforData };
+    const editResult = { ...this._basicInforData, ...this._detailInforData };
     editResult["appliedFields"] = this.appliedFields;
     delete editResult["Code"];
     Object.keys(editResult).map(function (key, index) {
       editResult[key].value = editResult[key].value ? editResult[key].value : null;
     });
     if (this._data.shape.type === "Point" && this.editedLongitude != this._data.shape.coordinates[0] && this.editedLatitude != this._data.shape.coordinates[1]) {
-      let coord = [parseFloat(this.editedLongitude), parseFloat(this.editedLatitude)];
+      const coord = [parseFloat(this.editedLongitude), parseFloat(this.editedLatitude)];
       editResult['shape'] = {
         type: this._data.shape.type,
         coordinates: coord
-      }
-      let geom = this.mapService.getGeometryFromCoordinates(coord);
-      this.mapService.spatialQueryGetWardDistrict(geom, (e) => {
-        editResult = { ...editResult, ...e };
-        let returnData = {
-          data: editResult,
-          id: this._data.id
-        }
-        this.onSavePopupUpdate(returnData);
-      })
+      };
+      editResult['district'] = this.addingFeatureDistWard.district;
+      editResult['ward'] = this.addingFeatureDistWard.ward;
+      const returnData = {
+        data: editResult,
+        id: this._data.id
+      };
+      this.onSavePopupUpdate(returnData);
     } else {
       let returnData = {
         data: editResult,

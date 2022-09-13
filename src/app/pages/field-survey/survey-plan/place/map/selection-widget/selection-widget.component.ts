@@ -32,6 +32,7 @@ export class SelectionWidgetComponent implements OnInit {
   @ViewChild(NgbTabset) _tableTab: NgbTabset;
   @Output() onClickRowTable = new EventEmitter<object>();
   @Output() onChangeTabTable = new EventEmitter<object>();
+  @Output() onSubmitSearch = new EventEmitter<object>();
 
   activeTab: string = surveyActiveTab.CURRENT_DATA;
   _widgetSize: string = "md";
@@ -177,6 +178,8 @@ export class SelectionWidgetComponent implements OnInit {
                 let obj = this.resultDataProcessing(item);
                 this.showingResults.push(obj);
               }
+              
+              this.onSubmitSearch.emit(data.content);
             }
           } else {
             if (!this.authService.checkInvalidResponse(result))
@@ -287,6 +290,8 @@ export class SelectionWidgetComponent implements OnInit {
                 this.showingResults.push(obj);
               }
             }
+
+            this.onSubmitSearch.emit(data.content);
           } else {
             if (!this.authService.checkInvalidResponse(result))
               this.toast.error(result.message);

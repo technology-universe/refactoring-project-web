@@ -1,13 +1,19 @@
-import { Component, AfterViewInit, ViewChild, ElementRef, Input, Output, EventEmitter } from '@angular/core';
-import { MapService } from '@core/map/services/map.service';
-import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { LayerListModel, LayerEditorModel } from '@shared/models/layerlist.model';
-import { ToastrService } from 'ngx-toastr';
-import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
-import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
+import { Component, AfterViewInit, ViewChild, ElementRef, Output, EventEmitter, Input } from '@angular/core';
+import { ApiReturnModel, MapClickedModel, ShapeModel } from '@shared/models/global.model';
+import { Map, View } from 'ol';
+import { VectorImage, Tile } from 'ol/layer';
+import TileSource from 'ol/source/Tile';
+import VectorSource from 'ol/source/Vector';
+import VectorLayer from 'ol/layer/Vector';
+import { Draw } from 'ol/interaction';
+import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { Point } from 'ol/geom';
+import * as StyleConstant from '@app/core/map-ol/constants/style.const';
+import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
+import { ChildTableModel, LayerListModel } from '@app/shared/models/layerlist.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { TranslateService } from '@ngx-translate/core';
-import { ShapeModel, ShapeModelPoint } from '@app/pages/major-handling/shared/models/document.model';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'data-apprasal-maps',
@@ -15,183 +21,210 @@ import { ShapeModel, ShapeModelPoint } from '@app/pages/major-handling/shared/mo
   styleUrls: ['./map.component.scss']
 })
 export class MapAppraisalComponent implements AfterViewInit {
-  @ViewChild('map', { static: false })
-  mapElementRef?: ElementRef;
-  // @ViewChild(PopupComponent) _popup;
-  // @Input() data: any;
 
-  _map: any;
-  _view: any;
-  _layerCode: string;
-  _data: any = [];
-  _layerUrl: string = "";
-  _layerId: string = "";
-  _layerData: LayerListModel;
-  _crs_BDG: any;
-  _basemapImage: MapImageLayer;
+  //#region Input, Output
 
-  selectedFeatureLayer: FeatureLayer;
-  selectedLayersObjClass: LayerEditorModel[] = [];
-  clickData: object = {};
-  clickLayerName: string = "";
-  isEditing: boolean = false;
-  addingFeatureDistWard: any;
-  addingFeatureData: any;
-  @Output() onMapClicked = new EventEmitter<ShapeModel>();
-  @Input()
-  get coord(): any { return this._coord }
-  set coord(coord) {
-    if (coord != null) {
-      let shape = {
-        type: "Point",
-        coordinates: coord
-      } as ShapeModelPoint;
-      this.mapService.addPointMarker(shape);
+  @Input() set fillingInputShape(value: ShapeModel) {
+    this._zoomToFeature(value, this._drawCreateLayer);
+  };
+  @Input() coord: ShapeModel;
+  @Input() linkData: ChildTableModel;
+  @Input() isEdit: boolean;
+  @Output() onMapClick = new EventEmitter<MapClickedModel>();
+  @ViewChild('map') private _mapElementRef?: ElementRef;
 
-    }
-  }
-  private _coord = null;
+  //#endregion
 
-  @Input()
-  get isEdit(): any { return this._isEdit }
-  set isEdit(data) {
-    if (data != null) {
-      this.isEditing = data;
-    }
-  }
-  private _isEdit: any = null;
-  constructor(public authService: AuthService, readonly mapService: MapService, public layerListService: LayerListService, private toast: ToastrService, public translate: TranslateService) {
-    this._crs_BDG = this.mapService.spatialReferenceVn2000BDG();
-  }
+  //#region Constant
 
-  ngOnInit(): void {
-    // setTimeout(() => {
-    //   if (this._map) this.loadMapData();
-    // }, 500);
-  }
+  //#endregion
+
+  //#region Variable
+
+  //#region Variable (Map)
+
+  private _map: Map;
+  private _view: View;
+  private _districtTileLayer: Tile<TileSource>;
+  private _districtVectorImageLayer: VectorImage<VectorSource>;
+  private _wardVectorImageLayer: VectorImage<VectorSource>;
+  private _drawCreateLayer: VectorLayer<VectorSource>;
+  private _drawExistLayer: VectorLayer<VectorSource>;
+  private _drawCreate: Draw;
+
+  //#endregion
+
+  //#region Variable (Layer)
+
+  childLayer: LayerListModel = new LayerListModel;
+
+  //#endregion
+
+  //#endregion
+
+  //#region Constructor
+
+  constructor(
+    private _mapService: MapOLService,
+    private _layerListService: LayerListService,
+    private _authService: AuthService,
+    private _toastService: ToastrService,
+  ) { }
+
+  //#endregion
+
+  //#region Lifecycle Hook
 
   ngAfterViewInit(): void {
-    this.mapService.initDefaultMap(this.mapElementRef, {
-      showZoom: false
-    });
-    // this.addPoint();
-    this.mapService.addAllMapWidgets();
-    this._map = this.mapService.map;
-    this._view = this.mapService.mapView;
-    this._basemapImage = this.mapService.initDistrictBasemapImage();
+    this._registryView();
+    this._registryMap();
+    this._registryBaseLayer();
+    this._registryFunctionLayer();
+    this._registryFunctionLayerEvent();
+    if (this.isEdit) {
+      this._registryCreateDrawInteraction();
+    }
+    this._zoomToFeature(this.coord, this._drawExistLayer);
+    this._getCurrentObjClass(this.linkData?.code, this.linkData?.subCode);
+  }
 
+  //#endregion
 
-    this.mapService.onClickGetCoord(coord => {
-      if (this.isEditing) {
-        this.tranferData(coord)
+  //#region Map
+
+  private _registryView() {
+    this._view = this._mapService.initDefaultView();
+  }
+
+  private _registryMap() {
+    this._map = this._mapService.initDefaultMap(this._mapElementRef, this._view);
+  }
+
+  private _registryBaseLayer() {
+    const WMTSCapabilities = this._mapService.getWMTSCapabilities();
+    this._districtTileLayer = this._mapService.initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities);
+
+    this._districtVectorImageLayer = this._mapService.initDistrictVectorImageLayer();
+    this._wardVectorImageLayer = this._mapService.initWardVectorImageLayer();
+
+    this._map.addLayer(this._districtTileLayer);
+    this._map.addLayer(this._districtVectorImageLayer);
+    this._map.addLayer(this._wardVectorImageLayer);
+  }
+
+  private _registryFunctionLayer() {
+    this._drawCreateLayer = this._mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_LAYER_STYLE);
+    this._drawExistLayer = this._mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_EXIST_LAYER_STYLE);
+
+    this._drawCreateLayer.unset('maxResolution');
+    this._drawExistLayer.unset('maxResolution');
+
+    this._map.addLayer(this._drawCreateLayer);
+    this._map.addLayer(this._drawExistLayer);
+  }
+
+  private _registryFunctionLayerEvent() {
+    const drawCreateSource = this._drawCreateLayer.getSource();
+    drawCreateSource.on('addfeature', event => {
+      const feature = event.feature;
+      const geometry = feature.getGeometry();
+      const point = geometry as Point;
+      const coordinate = point.getCoordinates();
+      const districtVectorImageSource = this._districtVectorImageLayer.getSource();
+      const wardVectorImageSource = this._wardVectorImageLayer.getSource();
+      const districtProperties = this._mapService.getDistrictPropertiesFeature(districtVectorImageSource, coordinate);
+      const wardProperties = this._mapService.getWardPropertiesFeature(wardVectorImageSource, coordinate);
+
+      const result: MapClickedModel = {
+        district: districtProperties,
+        ward: wardProperties,
+        shape: {
+          type: DrawType.Point,
+          coordinates: coordinate
+        },
+      };
+
+      this.onMapClick.emit(result);
+
+      // Hạn chế số lượng Feature tối đa của lớp drawCreateLayer là 1
+      const features = drawCreateSource.getFeatures();
+      if (features?.length > 1) {
+        features.forEach(element => {
+          if (element === feature) return;
+          drawCreateSource.removeFeature(element);
+        });
       }
     });
 
+    const drawExistSource = this._drawExistLayer.getSource();
+    drawExistSource.on('addfeature', event => {
+      const feature = event.feature;
+      // Hạn chế số lượng Feature tối đa của lớp drawExistLayer là 1
+      const features = drawExistSource.getFeatures();
+      if (features?.length > 1) {
+        features.forEach(element => {
+          if (element === feature) return;
+          drawExistSource.removeFeature(element);
+        });
+      }
+    });
   }
-  tranferData(coor) {
-    let geom = this.mapService.getGeometryFromCoordinates(coor);
-    this.mapService.spatialQueryGetWardDistrict(geom, (e) => {
-      let result = {
-        distWard: e,
-        coord: coor,
-        type: "Point",
-      } as ShapeModel;
-      let shape = {
-        type: "Point",
-        coordinates: coor
-      } as ShapeModelPoint;
-      this.mapService.addPointMarker(shape);
-      this.onMapClicked.emit(result);
+
+  private _registryCreateDrawInteraction() {
+    const drawSource = this._drawCreateLayer.getSource();
+    const shapeType = DrawType.Point;
+    this._drawCreate = this._mapService.initDrawInteraction(drawSource, shapeType);
+    this._map.addInteraction(this._drawCreate);
+  }
+
+  //#endregion
+
+  //#region Event
+
+  //#endregion
+
+  //#region Data
+
+  private _getCurrentObjClass(layerCode, layerSubCode) {
+    this._layerListService.getObjClassByCodeAndSubCode(layerCode, layerSubCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let data = result.data as LayerListModel[];
+        for (let oc of data) {
+          if (oc.code.toLowerCase() === layerCode.toLowerCase()) {
+            this.childLayer = oc;
+            break;
+          }
+        }
+      } else {
+        if (!this._authService.checkInvalidResponse(result)) this._toastService.error(result.message);
+      }
+    }, error => {
+      this._toastService.error(error.message);
     })
   }
 
-  // let data = [parseFloat(coord.longitude), parseFloat(coord.latitude)];
-  // let geom = this.mapService.getGeometryFromCoordinates(data);
-  // this.mapService.spatialQueryGetWardDistrict(geom, (e) => {
-  //   let result = {
-  //     distWard: e,
-  //     coord: data
-  //   }
-  //   this.onAddingFeature(result);
-  // })
+  //#endregion
 
-  // addPoint() {
-  //   this.mapService.drawPoint((coord, geometry) => {
-  //     this.addingFeatureData = coord;
-  //     this.mapService.spatialQueryGetWardDistrict(geometry, (e) => {
-  //       this.addingFeatureDistWard = e;
-  //       let result = {
-  //         type: "Point",
-  //         distWard: this.addingFeatureDistWard,
-  //         coord: this.addingFeatureData
-  //       }
-  //       this.onMapClicked.emit(result);
-  //     })
-  //   })
-  // }
-  refes() {
-    this.mapService.resetDraw();
-    // this.addPoint();
-    // this.onSelectLayerEditor({
-    //   mode: EditorWidgetConfig.mode.handmade,
-    //   data: this.selectedLayerToEditor
-    // });
+  //#region Method
+
+  private _zoomToFeature(shape: ShapeModel, layer: VectorLayer<VectorSource>) {
+    if (!shape?.coordinates || !layer) return;
+
+    const drawCreateSource = layer.getSource();
+    if (!drawCreateSource) return;
+
+    const point = new Point(shape.coordinates);
+    const feature = this._mapService.initFeature(point);
+    if (!feature) return;
+
+    drawCreateSource.addFeature(feature);
+
+    const maxResolution = layer.getMaxResolution();
+    const zoom = this._view.getZoomForResolution(maxResolution);
+    this._mapService.goTo(this._view, shape.coordinates, Math.ceil(zoom));
   }
 
-  isDataLayer(): boolean {
-    if (!this._layerData) return true;
-    else {
-      if (this._layerData.layerUrl) return true;
-      else return false;
-    }
-
-  }
-
-
-
-  ngOnDestroy(): void {
-    if (this.mapService.mapView) {
-      this.mapService.mapView.destroy();
-    }
-  }
-
-  // loadMapData(){
-  //   if (this.selectedFeatureLayer) this._map.remove(this.selectedFeatureLayer);
-  //   this._popup.close();
-  //   if (this._layerData.layerUrl) {
-  //     this.selectedFeatureLayer = this.mapService.initFeatureLayer(this._layerData.layerUrl);
-  //     this._map.add(this.selectedFeatureLayer);
-  //     // zoom to layer
-  //     let query = this.selectedFeatureLayer.createQuery();          
-  //     query.where = "1=1";
-  //     query.outSpatialReference = this._view.spatialReference;
-  //     this.selectedFeatureLayer.queryFeatures(query).then(function(response){   
-  //       this._view.goTo(response.features, {
-  //         zoom: 13
-  //       }).then(() => {
-  //         let zoom = this._view.zoom;
-  //         if (zoom < 13) this._view.zoom = 13
-  //       });       
-  //     }.bind(this));
-  //   }
-  // }
-
-  // subscribe(data: LayerListModel){
-  //   this._layerData = data;
-  //   this.selectedLayersObjClass = [
-  //     {
-  //       code: data.code,
-  //       subCode: data.subCode,
-  //       name: data.name
-  //     }
-  //   ]
-  //   setTimeout(() => {
-  //     if (this._map) this.loadMapData();
-  //   }, 500);
-  // }
-
-  // closePopupData(){
-  //   this.mapService.removeHighlightFeature();
-  // }
+  //#endregion
 
 }
