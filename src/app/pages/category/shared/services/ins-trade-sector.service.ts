@@ -27,6 +27,7 @@ export class InsTradeSectorService {
     search(sortBy: string, sortOrder: string, searchKey: string) {
         const url = this.mainApiUrl.concat(Constant.INSTRADESECTOR_SEARCH).replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
+            .replace("{searchKey}", searchKey)
         return this.http.get(url)
     }
 
