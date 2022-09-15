@@ -2,16 +2,13 @@ import { Component, OnInit, Output, EventEmitter, ViewChild, Input } from '@angu
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
-import { LayerListService } from '../../shared/services/layerlist.service';
 import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model';
 import { Basic } from '@core/lib/basic';
 import { SelectboxWSearchComponent } from '../selectbox-w-search/selectbox-w-search.component';
 import { SearchService } from '../../shared/services/search.service';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
-import { MapService } from '../../shared/services/map.service';
 import { SearchWidgetConfig } from './search-widget.config';
-import { LayerEditorModel } from "@shared/models/layerlist.model";
 import { AuthService } from '@core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';

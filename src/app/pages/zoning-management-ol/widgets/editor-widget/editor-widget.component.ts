@@ -66,6 +66,7 @@ export class EditorWidgetComponent implements OnInit {
 
   open() {
     this.isHiddenEditorWidget = false;
+    this.isContinueAdding = false;
     this._selectboxWSearch.refresh();
     this.loadData();
     this.selectboxTitle = "search-widget-selectbox_title";

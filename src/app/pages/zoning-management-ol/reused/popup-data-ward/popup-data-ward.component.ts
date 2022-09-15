@@ -1,17 +1,12 @@
 import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { animate, style, transition, trigger } from '@angular/animations';
-import { ToastrService } from 'ngx-toastr';
-import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
-import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@core/services/auth/auth.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 //import { LayerListModel } from '@shared/models/layerlist.model';
-import { IndustrialClustersDetailService } from '../../shared/services/industrial-clusters-detail.service';
 import { DistrictModel, WardModel } from '@app/pages/category/shared/models/administrative-unit.model';
 // import { DistrictWardModel } from '@app/pages/zoning-management-ol/shared/models/district-ward.model';
-import { MapService } from '../../shared/services/map.service';
 
 @Component({
   selector: 'popup-data-ward',

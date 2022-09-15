@@ -16,8 +16,7 @@ import {
 } from "@shared/models/layerlist.model";
 import { Basic } from "@core/lib/basic";
 import { ToastrService } from "ngx-toastr";
-import { ApiReturnModel, ListPagingModel, ShapeModel } from "@shared/models/global.model";
-import { MapService } from "@core/map/services/map.service";
+import { ApiReturnModel, ListPagingModel } from "@shared/models/global.model";
 import { AuthService } from "@core/services/auth/auth.service";
 import { CacheAll } from "@app/core/lib/cache";
 import { CacheConst } from "@app/core/constant/AnyConstant";

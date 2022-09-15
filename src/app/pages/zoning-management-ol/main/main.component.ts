@@ -1,5 +1,4 @@
 import { Component, AfterViewInit, ViewChild, ElementRef, Input, ChangeDetectorRef } from '@angular/core';
-import { MapService } from '../shared/services/map.service';
 import { ApiReturnModel, MapClickedModel, ShapeModel } from '@shared/models/global.model';
 import { PopupEditorComponent } from '../reused/popup-editor/popup-editor.component';
 import { PopupDataComponent } from '../reused/popup-data/popup-data.component';
@@ -13,11 +12,8 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { LayerListModel, LayerEditorModel, ClickResultModel, LayerFieldsModel } from '@shared/models/layerlist.model';
-import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import { StageService } from '@app/pages/zoning-management-ol/shared/services/stage.service';
 import { StageModel } from '../shared/models/stage.model';
-import { District } from '@core/map/constants/district.const';
-import { Point } from "@arcgis/core/geometry";
 import { PopupDataWardComponent } from '../reused/popup-data-ward/popup-data-ward.component';
 import { LayerFormComponent } from '../layer-form/layer-form.component';
 import { IndustrialClustersService } from '@app/pages/zoning-management-ol/shared/services/industrial-clusters.service';
@@ -82,8 +78,8 @@ export class MainComponent implements AfterViewInit {
 
   //#region Variable (Map)
 
-  _map: any;
-  _view: any;
+  // _map: any;
+  // _view: any;
   _layerId: string;
   _data: any = [];
   _layerUrl: string = "";
@@ -102,13 +98,11 @@ export class MainComponent implements AfterViewInit {
   selectedFeatureLayer: SelectedLayers[] = [];
   selectedLayersObjClass: LayerEditorModel[] = [];
   selectedLayerToEditor: LayerListModel;
-  selectedFeatureLayerToEditor: FeatureLayer;
   addingFeatureData: any;
   addingFeatureDistWard: any;
   addingFeatureDistWardCoord: any;
   inputShapeEditor: ShapeModel;
   selectedLayerToSearchSpatial: LayerListModel;
-  selectedFeatureLayerToSearchSpatial: FeatureLayer;
   searchSpatialResultData: any;
   // Click Event map
   _objectId: number;
@@ -129,8 +123,8 @@ export class MainComponent implements AfterViewInit {
 
   //#region Variable (Map)
 
-  // private _map: Map;
-  // private _view: View;
+  private _map: Map;
+  private _view: View;
   private _districtTileLayer: Tile<TileSource>;
   private _wardTileLayer: Tile<TileSource>;
   private _districtVectorImageLayer: VectorImage<VectorSource>;
@@ -1092,19 +1086,12 @@ export class MainComponent implements AfterViewInit {
 
   refreshFeatureLayer(code: string, subCode: string) {
     let featureLayer;
-    for (let fl of this.selectedFeatureLayer) {
-      if (!subCode && fl.code === code) featureLayer = fl.layer;
-      if (subCode && fl.code === code && fl.subCode === subCode) featureLayer = fl.layer;
-    }
     if (featureLayer) featureLayer.refresh();
   }
   //#endregion
 
   //#region Toggle Basemap
   toogleBasemap(type) {
-    this._nextBasemap = type;
-    if (this._nextBasemap === 'streets') this._map.basemap = 'topo-vector';
-    else this._map.basemap = 'satellite';
   }
   //#endregion
 
@@ -1115,19 +1102,11 @@ export class MainComponent implements AfterViewInit {
   }
 
   removeVisibleLayer(data) {
-    let layer;
-    for (let item of this.selectedFeatureLayer) {
-      if (item.id === data.id) layer = item.layer;
-    }
-    if (layer) this._map.remove(layer);
     this.selectedFeatureLayer = Basic.removeObj(this.selectedFeatureLayer, data);
     this.selectedLayersObjClass = this.removeObj(this.selectedLayersObjClass, data)
   }
 
   removeAllVisibleLayer() {
-    for (let item of this.selectedFeatureLayer) {
-      this._map.remove(item.layer);
-    }
     this.selectedFeatureLayer = [];
     this.selectedLayersObjClass = [];
   }
@@ -1149,9 +1128,6 @@ export class MainComponent implements AfterViewInit {
   }
 
   returnFeatureLayer(layerId: string) {
-    for (let item of this.selectedFeatureLayer) {
-      if (item.id === layerId) return item.layer;
-    }
   }
   //#endregion
 

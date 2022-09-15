@@ -4,8 +4,6 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { LayerListModel, LayerEditorModel, ClickResultModel } from '@shared/models/layerlist.model';
 import { PopupComponent } from '../popup/popup.component';
 import { ToastrService } from 'ngx-toastr';
-import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
-import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { TranslateService } from '@ngx-translate/core';
 import { MapOLService } from '@app/core/map-ol/services/map.service';
@@ -34,9 +32,6 @@ export class MapComponent implements AfterViewInit {
   _layerId: string = "";
   _layerData: LayerListModel;
   _crs_BDG: any;
-  _basemapImage: MapImageLayer;
-
-  selectedFeatureLayer: FeatureLayer;
   selectedLayersObjClass: LayerEditorModel[] = [];
   clickData: object = {};
   clickLayerName: string = "";

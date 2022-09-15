@@ -44,18 +44,12 @@
               "chartjs-plugin-datalabels"
             ],
             "assets": [
-              {
-                "glob": "**/*",
-                "input": "node_modules/@arcgis/core/assets",
-                "output": "/assets/"
-              },
               "src/favicon.ico",
               "src/assets",
               "src/assets/esri"
             ],
             "styles": [
               "src/styles.scss",
-              "node_modules/@arcgis/core/assets/esri/themes/light/main.css",
               "node_modules/primeicons/primeicons.css",
               "node_modules/primeng/resources/themes/saga-blue/theme.css",
               "node_modules/primeng/resources/primeng.min.css"

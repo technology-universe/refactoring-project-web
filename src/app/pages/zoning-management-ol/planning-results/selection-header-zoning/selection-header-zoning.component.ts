@@ -22,7 +22,6 @@ import { MiningMineralService } from '@app/pages/zoning-management-ol/shared/ser
 import { PetrolService } from '@app/pages/zoning-management-ol/shared/services/petrol.service';
 import { SupermarketService } from '@app/pages/zoning-management-ol/shared/services/supermarket.service';
 import { TradeSectorService } from '@app/pages/zoning-management-ol/shared/services/trade-sector.service';
-import { MapService } from '@app/pages/zoning-management-ol/shared/services/map.service';
 import { MapOLService } from '@app/core/map-ol/services/map.service';
 
 @Component({

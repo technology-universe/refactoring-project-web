@@ -7,7 +7,6 @@ import { LayerFieldsModel, LayerEditorModel } from '@shared/models/layerlist.mod
 import { Basic } from '@core/lib/basic';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { MapService } from '../../shared/services/map.service';
 import { ShapeModel } from '@shared/models/global.model';
 import { PopupConfig } from '../../reused/popup-data/poup-data.config';
 import { AutoFormDataModel } from "@reused/shared/models/popup.model";

@@ -1,6 +1,5 @@
 import { Component, AfterViewInit, Output, EventEmitter, ViewChild } from '@angular/core';
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { MapService } from '@core/map/services/map.service';
 import { MeasureType } from '@app/core/map-ol/enums/measureType';
 
 @Component({
