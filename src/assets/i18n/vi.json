@@ -3250,6 +3250,8 @@
     "zoning-management-statistical": "Loại thống kê",
     "zoning-management-done": "Tổng hợp thực hiện quy hoạch",
 
+    "zoning-management-not-auth-action": "Chưa được phân quyền thao tác",
+
     "business-report-create_enterprise": "Doanh nghiệp công khai",
     "business-report-name-sample": "Tên mẫu báo cáo doanh nghiệp",
     "business-report-decription": "Mô tả",
