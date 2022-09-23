@@ -221,7 +221,7 @@ export class LayerFormDetailDetailComponent implements OnInit {
   }
 
   checkNotShowingField(field: string) {
-    if (this._notShowingFields.includes(Basic.lowercaseFirstLetter(field))) return false;
+    if (this._notShowingFields.includes(Basic.lowercaseFirstLetter(field)) || this._notShowingFields.includes(field.toLocaleLowerCase())) return false;
     else return true;
   }
 
