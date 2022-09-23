@@ -101,7 +101,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        this.layerFormService.parentEventListner().subscribe((data) => {
+        this.layerFormService.parentEventListner().subscribe(async (data) => {
             if (data.isCall) {
                 this.isHidden = false;
                 this.districtWardCoord = data.districtWardCoord;
@@ -110,6 +110,10 @@ export class LayerFormDetailCreateComponent implements OnInit {
                 this.districtCode = data.districtCode;
                 this.distWard = data.distWard;
                 let address = this.distWard?.ward?.name + ', ' + this.distWard?.district?.type + ' ' + this.distWard?.district?.name;
+
+                const wardControl = this.controls.find(control => control.code === "Ward");
+                wardControl.options = await this.getOptions('{MainApiURL}/Ward/of/' + this.districtCode);
+
                 this.form.controls["Address"].setValue(address);
                 this.form.controls["District"].setValue(this.districtCode);
                 this.form.controls["Ward"].setValue(this.wardCode);
@@ -156,8 +160,10 @@ export class LayerFormDetailCreateComponent implements OnInit {
             else if (data[i].dataType === 'string') controlType = 'text';
             else if (data[i].dataType === 'DateTime') controlType = 'date';
             if (data[i].code === 'IsActive') controlType = 'checkbox';
-            if (data[i].componentUI === "Combobox(SingleChoice)") {
-                option = await this.getOptions(data[i].apiURL ? data[i].apiURL : '');
+            if (data[i].componentUI === "Combobox(SingleChoice)") {                
+                if (data[i].code !== 'Ward') {
+                    option = await this.getOptions(data[i].apiURL ? data[i].apiURL : '');
+                }
             }
             const object = {
                 type: data[i].dataType,
@@ -202,10 +208,15 @@ export class LayerFormDetailCreateComponent implements OnInit {
     //#region load data & crud data
     loadData(id) {
         try {
-            this.service.getDetail(id).subscribe(rs => {
+            this.service.getDetail(id).subscribe(async rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.planningDetail = result.data;
+                    const districtCode = this.planningDetail.district.code;
+                    const wardCode = this.planningDetail.ward.code;
+                    const wardControl = this.controls.find(control => control.code === "Ward");
+                    wardControl.options = await this.getOptions('{MainApiURL}/Ward/of/' + districtCode);
+                    this.form.controls["Ward"].setValue(wardCode);
                     this.controls.forEach(control => {
                         for (const [key, value] of Object.entries(this.planningDetail)) {
                             if (control.code.toLowerCase() === key.toLocaleLowerCase()) {
@@ -604,11 +615,9 @@ export class LayerFormDetailCreateComponent implements OnInit {
 
     onChange($event, key, control) {
         this.controls.forEach(async element => {
-            if (element.key === key) {
-                this.form.controls[control.code].setValue($event.target.value);
-                if (element.code === "Ward") {
-                    element.options = await this.getOptions('{MainApiURL}/Ward/of/' + $event.target.value);
-                }
+            this.form.controls[control.code].setValue($event.target.value);
+            if (element.code === "Ward" && key === "District") {
+                element.options = await this.getOptions('{MainApiURL}/Ward/of/' + $event.target.value);
             }
         });
     }
