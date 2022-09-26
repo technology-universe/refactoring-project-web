@@ -27,6 +27,7 @@ export class IconCreateModalComponent implements OnInit {
 	@Output() passEntry: EventEmitter<any> = new EventEmitter();
 
 	iconId: string;
+	fileType: string = "Indicator";
 
 	isCreatePage: boolean;
 	actionFormGroup: FormGroup;
@@ -64,7 +65,7 @@ export class IconCreateModalComponent implements OnInit {
 		this.isShow = true;
 		this.isUpload = false;
 		this.file = null;
-		if(this.reports.length > 0) {
+		if (this.reports.length > 0) {
 			this.actionFormGroup.patchValue({
 				"reportId": this.reports[0].reportId
 			});
@@ -78,7 +79,6 @@ export class IconCreateModalComponent implements OnInit {
 
 	close() {
 		this.modalRef.close();
-		this.passEntry.emit();
 	}
 
 	get id() {
@@ -94,17 +94,17 @@ export class IconCreateModalComponent implements OnInit {
 	}
 
 	async loadReport() {
-        try {
-            const result = <ApiReturnModel>await this.reportService.getList().toPromise();
-            if (result.code == 0) {
-                this.reports = result.data;
-            } else {
-                this.toast.error(result.message);
-            }
-        } catch (error) {
-            this.toast.error(error.message);
-        }
-    }
+		try {
+			const result = <ApiReturnModel>await this.reportService.getList().toPromise();
+			if (result.code == 0) {
+				this.reports = result.data;
+			} else {
+				this.toast.error(result.message);
+			}
+		} catch (error) {
+			this.toast.error(error.message);
+		}
+	}
 
 	async loadData() {
 		try {
@@ -117,7 +117,7 @@ export class IconCreateModalComponent implements OnInit {
 					"type": this.iconDetail.type,
 					"reportId": this.iconDetail.type,
 					"description": this.iconDetail.description,
-					"path": this.iconDetail.path,
+					"path": this.iconDetail.path ?? "",
 					"show": this.iconDetail.show
 				});
 
@@ -147,7 +147,7 @@ export class IconCreateModalComponent implements OnInit {
 		data.fileName = this.isUpload ? this.file.name : null;
 		data.fileContentType = this.isUpload ? this.file.type : null;
 		data.show = this.isShow ? "1" : "0";
-		
+
 		if (data.id.toString() === '') {
 			// Tạo mới
 			try {
@@ -166,7 +166,7 @@ export class IconCreateModalComponent implements OnInit {
 					this.iconDetail = result.data;
 					this.iconId = this.iconDetail.id;
 
-					this.uploadFile();
+					this.uploadFile(this.iconDetail);
 
 					this.toast.success(this.translate.instant("create-success"));
 					this.close();
@@ -180,10 +180,11 @@ export class IconCreateModalComponent implements OnInit {
 			// Cập nhật
 			try {
 				this.iconService.update(data).subscribe(rs => {
-					let result = rs as ApiReturnModel;
+					const result = rs as ApiReturnModel;
 					if (result.code == 0) {
+						const data = result.data;
 						this.toast.success(this.translate.instant("update-success"));
-						this.uploadFile();
+						this.uploadFile(data);
 						this.close();
 					} else {
 						this.toast.error(result.message);
@@ -197,7 +198,7 @@ export class IconCreateModalComponent implements OnInit {
 		}
 	}
 
-	onFileClick($event){
+	onFileClick($event) {
 		$event.target.value = '';
 	}
 
@@ -206,25 +207,45 @@ export class IconCreateModalComponent implements OnInit {
 		this.isUpload = true;
 	}
 
-	onFileDelete(){
+	onFileDelete() {
 		this.file = null;
 		this.isUpload = false;
 	}
 
-	uploadFile() {
+	uploadFile(data?) {
 		if (this.isUpload && this.iconId) {
-			let token = CacheAll.getCookie(CacheConst.USER_TOKEN);
-			let mainApiUrl = environment.MAIN_API_URL;
+			const token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+			// const mainApiUrl = environment.MAIN_API_URL;
+			const systemApiUrl = environment.SYSTEM_API_URL;
 
 			const headers = new HttpHeaders({
 				'Authorization': 'Bearer ' + token
 			});
 			const formData = new FormData();
-			formData.append('file', this.file);
+			formData.append('FileType', this.fileType);
+			formData.append('Files', this.file);
 
-			const url = mainApiUrl.concat(Constant.INDICATOR_ICON_UPLOAD).replace('{id}', this.iconId);
+			const url = systemApiUrl.concat(Constant.UPLOAD_DOC_FILE_OLD).replace('{id}', this.iconId);
 			this.http.post(url, formData, { headers: headers }).subscribe(rs => {
-				this.toast.success(this.translate.instant("indicator-icon-upload-success"));
+				const result = rs as ApiReturnModel;
+				if (result.code == 0) {
+					const file = result.data[0];
+					data.fileName = file.fileName;
+					data.path = file.downloadFileURI;
+
+					this.iconService.update(data).subscribe(rs => {
+						const result = rs as ApiReturnModel;
+						if (result.code == 0) {
+							this.passEntry.emit();
+						} else {
+							this.toast.error(result.message);
+						}
+					}, error => {
+						this.toast.error(error.message);
+					})
+
+					this.toast.success(this.translate.instant("indicator-icon-upload-success"));
+				}
 			}, error => {
 				this.toast.error(this.translate.instant("indicator-icon-upload-fail"));
 			})
