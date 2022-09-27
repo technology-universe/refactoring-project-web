@@ -1,0 +1,75 @@
+<ng-template #linkPetrolCategoryModal let-modal>
+    <div class="modal-header bg-white">
+        <h5 class="modal-title">{{childLayer.name}}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body bg-white">
+        <div class="row">
+            <div class="col-12">
+                <div class="group-right-items row pt-0">
+                    <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
+                    <form class="app-search mr-2">
+                        <searchbox [id]='"searchForLinkTableChildMng"' [value]="searchKey" (onSearch)="search($event)">
+                        </searchbox>
+                    </form>
+                    <button class="btn btn-primary" *ngIf="checkPermission(grandLayer, _permissionCreateType)"
+                        (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                </div>
+            </div>
+
+            <div class="col-12 text-right">
+                <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{showingData.length}}</b></span>
+            </div>
+
+            <div class="col-12">
+                <perfect-scrollbar class="scrollView" style="width: 100%; height: calc(100vh - 20rem);"
+                    [config]="scrollbarConfig">
+                    <div class="table-responsive mt-2">
+                        <table class="table table-borderless table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th *ngFor="let field of childFields" class="text-center">{{field.name}}</th>
+                                    <th class="text-center" style="width: 100px">{{'global_action' | translate}}</th>
+                                </tr>
+                            </thead>
+                            <tbody *ngIf="showingData.length > 0">
+                                <tr *ngFor="let data of showingData">
+                                    <td style="height: 40px; font-size: .8rem;" *ngFor="let field of childFields"
+                                        class="text-center">
+                                        <span *ngIf="returnFieldData(field, data)" [innerHTML]="returnFieldData(field, data)"></span>
+                                        <i class="not-found-content" *ngIf="!returnFieldData(field, data)"> {{'global_no-infor'|
+                                            translate}} </i>
+                                    </td>
+                                    <td class="text-center">
+                                        <button class="btn btn-action"
+                                            *ngIf="checkPermission(grandLayer, _permissionUpdateType)"
+                                            title="{{'global_edit' | translate}}" (click)="update(data)"><span
+                                                class="mdi mdi-pencil text-primary"></span></button>
+                                        <button class="btn btn-action"
+                                            *ngIf="checkPermission(grandLayer, _permissionDeleteType)"
+                                            title="{{'global_delete' | translate}}" (click)="delete(data)"><span
+                                                class="mdi mdi-delete text-danger"></span></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="mt-2" *ngIf="showingData.length == 0">
+                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                        </div>
+                    </div>
+                </perfect-scrollbar>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer bg-white pt-0 pb-0">
+        <div *ngIf="showingData.length">
+            <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="totalPage" (pageChange)="changePage($event)"
+                [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false" aria-label="Default pagination"
+                class="mt-2 pagination-rounded d-flex justify-content-end"></ngb-pagination>
+        </div>
+    </div>
+</ng-template>
+<create-petrol-category (onActionSuccess)="onActionSuccess()"></create-petrol-category>
+<confirm-modal (onClick)="deleteData($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

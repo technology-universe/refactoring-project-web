@@ -147,7 +147,6 @@ export class IconCreateModalComponent implements OnInit {
 		data.fileName = this.isUpload ? this.file.name : null;
 		data.fileContentType = this.isUpload ? this.file.type : null;
 		data.show = this.isShow ? "1" : "0";
-
 		if (data.id.toString() === '') {
 			// Tạo mới
 			try {

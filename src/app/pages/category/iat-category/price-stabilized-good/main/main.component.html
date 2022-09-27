@@ -86,6 +86,9 @@
     </div>
     <br>
     <div class="row mt-4">
+        <div class="col-12 text-right">
+            <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{treeNodes.length}}</b></span>
+        </div>
         <div class="col-12">
             <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true"
                 [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">

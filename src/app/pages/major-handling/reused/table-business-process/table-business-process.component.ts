@@ -109,17 +109,18 @@ export class TableBusinessProcessComponent implements OnInit {
 		if (this.baseStepCode == "DOC_ASSIGN") {
 			this.nameTab1 = "document-assignee";
 			this.nameTab2 = "document-assigner";
-			this.assignee = "document_assigned_person";
+			this.assignee = "document_received_person"; // "document_assigned_person"; // "Người được phân công"
 		}
 		if (this.baseStepCode == "DOC_HANDLE") {
 			this.nameTab1 = "document-not-process";
 			this.nameTab2 = "document-have-handle";
-			this.assignee = "document--department-leader";
+			this.assignee = "document_received_person"; // "document--department-leader"; // "Lãnh Đạo Phòng"
+			localStorage.removeItem("major-handling-tab"); 
 		}
 		if (this.baseStepCode == "DOC_CHECK") {
 			this.nameTab1 = "document-unchecked";
 			this.nameTab2 = "document-checked";
-			this.assignee = "document-directorate";
+			this.assignee = "document_received_person"; // "document-directorate"; // "Ban Giám Đốc"
 		}
 		if (this.baseStepCode == "DOC_APPROVE") {
 			this.nameTab1 = "document-not-approved";
@@ -168,8 +169,6 @@ export class TableBusinessProcessComponent implements OnInit {
 			)
 			.subscribe(
 				(rs) => {
-					const submitButtonList = ['Trình Lãnh Đạo Phòng', 'Trình Ban Giám Đốc', 'Chuyển trả', ''];
-
 					this.isShowLoading = false;
 					let result = rs as ApiReturnModel;
 					if (result.code == 0) {
@@ -191,11 +190,13 @@ export class TableBusinessProcessComponent implements OnInit {
 			);
 	}
 	isDisableApproveButton(item, row) {
-		const submitButtonList = ['Trình Lãnh Đạo Phòng', 'Trình Ban Giám Đốc', 'Chuyển trả'];
-		let submitButtonItem = submitButtonList.find((nameButton) => nameButton === item.name);
-		if (submitButtonItem) { // (*) button Trình lãnh đạo
-			return (parseInt(row.processStatus.code) === 0) ? true : false;
-		}
+		// const submitButtonList = ['Trình Lãnh Đạo Phòng', 'Trình Ban Giám Đốc', 'Chuyển trả'];
+		// let submitButtonItem = submitButtonList.find((nameButton) => nameButton === item.name);
+		// if (submitButtonItem) { // (*) button Trình lãnh đạo
+		// 	let processStatusExsist = row?.processStatus?.code;
+		// 	let processingStepStatusCode = (processStatusExsist) ? parseInt(processStatusExsist) : null;
+		// 	return (processingStepStatusCode === 0) ? true : false;
+		// }
 		return false;	
 	}
 	getStyle(data) {
@@ -320,6 +321,7 @@ export class TableBusinessProcessComponent implements OnInit {
 	}
 
 	unassigned() {
+		
 		localStorage.removeItem("major-handling-tab");
 		this.page = 1;
 		this.currentTab = "unassigned";
@@ -327,6 +329,7 @@ export class TableBusinessProcessComponent implements OnInit {
 		this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
 	}
 	assigned() {
+		
 		if (this.baseStepCode == "DOC_ASSIGN") {
 			localStorage.setItem("major-handling-tab", "");
 		}

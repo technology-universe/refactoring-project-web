@@ -54,7 +54,6 @@ export class ServiceDigitizedRecordsService {
   ) {
     let queryParams = "";
     if (departmentCode !== "") queryParams = `?departmentCode=${departmentCode}`;
-    //TODO:PB
     const url = this.pbApiUrl.concat(BusiProcConstant.GET_LIST_ADMPROCEDSECTOR_BY_DEPARMENT) + queryParams;
     return this.http.get(url);
   }

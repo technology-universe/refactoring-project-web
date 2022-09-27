@@ -57,6 +57,7 @@ export class CreateComponent implements OnInit {
     private extMgntService: ExtendedManagementService, private router: Router, private activatedRoute: ActivatedRoute, public translate: TranslateService,
     private planService: PlanService) {
     this.activatedRoute.paramMap.subscribe(data => {
+      
       this.codeEnt = data.get("code");
       this.idExtendLayer = data.get("id");
     })
@@ -68,16 +69,17 @@ export class CreateComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    if (!this.isCreatePage && this.idExtendLayer) {
+    if (!this.isCreatePage && this.idExtendLayer) { // EDIT FORM
       this.isSelectedEnterprise = true;
       this.isHiddenMap = false;
       this.getExtendLayerById(this.selectionExtendedLayer.code, this.selectionDataLayer.subCode, this.idExtendLayer)
-    } else if (this.iscreateByCode) {
+    } else if (this.iscreateByCode) { // CREATE SECOND IN DETAIL
       this.isSelectedEnterprise = true;
       this.getListDataLayers();
-      this.getEnterprisesByCode(this.codeEnt);
+      // this.getEnterprisesByCode(this.codeEnt);
+      this.getExtendLayerById(this.selectionExtendedLayer.code, this.selectionDataLayer.subCode, this.idExtendLayer)
     }
-    else {
+    else { // CREATE FIRST OUTSIDE DETAIL
       this.getListDataLayers();
     }
     this.loadYears();
@@ -146,7 +148,9 @@ export class CreateComponent implements OnInit {
     })
   }
   getExtendLayerById(layerCode: string, layerSubCode: string, id: string) {
+    
     this.extMgntService.getExtendLayerById(layerCode, layerSubCode, id).subscribe(rs => {
+      
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.extendInfoData = result.data;

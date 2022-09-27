@@ -4,6 +4,7 @@
             <div *ngIf="isCreatePage || (!isCreatePage && item.key != 'Code')" class="row popup-row align-items-center">
                 <div class="col-5 p-1">
                     <span class="popup-content-title font-weight-bold">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>: 
+                    <span *ngIf="item.value.componentUi ==='GeoPoint'" class="mdi mdi-map-marker-check text-info geo-point" (click)="onClick()" title="{{ 'global_locate-coord' | translate }}"></span>
                 </div>
                 <div class="col-7 p-1 {{ getUnitField(item.key) ? 'div-unit-field' : '' }}">
                     <!-- <input *ngIf="item.value.componentUi ==='InputText' && item.value.type ==='string'" 

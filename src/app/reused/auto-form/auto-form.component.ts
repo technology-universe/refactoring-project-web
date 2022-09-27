@@ -61,6 +61,10 @@ export class AutoFormComponent implements OnInit {
     this.pubSubService.onSelectSelectboxPub(this.data);
   }
 
+  onClick(){
+    this.onClickGeoPoint.emit();
+  }
+
   checkConstraintFieldByAnother(parent: string, condition: string) :boolean{
     if (!parent) return true;
     else {

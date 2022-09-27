@@ -1,0 +1,103 @@
+<div class="card stretch-card zoning" [hidden]="isHidden">
+    <layer-form-create [modeView]="modeView" (onClose)="closeCreateComponent($event)"
+        (choseLocationIndCltCre)="choseLocation()" (onAction)="onActionDetail($event)"></layer-form-create>
+    <detail-layer-form (onClose)="closeDetail($event)" (choseLocationIndCltDet)="choseLocation()"
+        (onAction)="onActionDetail($event)">
+    </detail-layer-form>
+    <layer-form-detail (onClose)="closeDetailList()" (choseLocationIndCltDet)="choseLocation()">
+    </layer-form-detail>
+
+    <div class="card-header">
+        <div class="row">
+            <h3 class="page-title text-uppercase">
+                <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                        class="mdi mdi-keyboard-backspace"></i></button>
+            </h3>
+            <h4 class="title font-weight-bold pt-2 pl-2">{{title}}</h4>
+        </div>
+    </div>
+
+    <div class="card-body">
+        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+            <div class="detail-page">
+                <div class="row">
+                    <div class="col-6">
+                        <div class="col" style="display: flex">
+                            <label
+                                style="white-space: nowrap; padding: 7px; margin-left: 20px; margin-right: 10px; font-weight: bold">{{'zoning-management-stage-stage'
+                                | translate}}: </label>
+                            <select style="width: 40%;" class="form-control custom-select edit-form" [(ngModel)]="stage"
+                                (ngModelChange)="stageChange()">
+                                <option value="">{{'global_all' | translate}}</option>
+                                <option *ngFor="let item of liststageCodes" [ngValue]="item.code">{{item.name}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="group-right-items row">
+                            <form class="app-search mr-2">
+                                <div class="position-relative">
+                                    <searchbox [id]='"searchPlanning"' [value]="searchKey" (onSearch)="search($event)">
+                                    </searchbox>
+                                </div>
+                            </form>
+                            <button class="btn btn-primary btnHeader"
+                                *ngIf="checkPermission(currentObjClass, _permissionCreateType)"
+                                (click)="openCreateComponent('create', 'LayerForm')"><i class="mdi mdi-plus"></i>
+                                {{"global_create" | translate}}</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th *ngFor="let item of listHeader" class="text-center">{{ item.name }}</th>
+                                        <th style="width: 20%" class="text-center">{{'global_action' | translate}}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr
+                                        *ngFor="let item of listPlanning | slice: (page-1) * pageSize : page * pageSize">
+                                        <td *ngFor="let data of listDataShow" class="text-center">{{item[data]}}</td>
+                                        <td class="text-center">
+                                            <button class="btn btn-action" title="{{'global_view-detail' | translate}}"
+                                                *ngIf="checkPermission(currentObjClass, _permissionViewType)"
+                                                (click)="openDetailComponent(item, 'LayerForm')">
+                                                <span class="mdi mdi-eye text-success"></span>
+                                            </button>
+                                            <button class="btn btn-action" title="{{'global_edit' | translate}}"
+                                                *ngIf="checkPermission(currentObjClass, _permissionUpdateType)"
+                                                (click)="openCreateComponent('edit', 'LayerForm', item)"><span
+                                                    class="mdi mdi-pencil text-primary"></span></button>
+                                            <button class="btn btn-action" title="{{'global_delete' | translate}}"
+                                                *ngIf="checkPermission(currentObjClass, _permissionDeleteType)"
+                                                (click)="delete(item)"><span
+                                                    class="mdi mdi-delete text-danger"></span></button>
+                                            <p *ngIf="!checkPermission(currentObjClass, _permissionUpdateType) && !checkPermission(currentObjClass, _permissionViewType) && !checkPermission(currentObjClass, _permissionDeleteType)"  class="pt-2"> {{"zoning-management-not-auth-action" | translate}}</p>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="mt-2" *ngIf="listPlanning.length == 0">
+                                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                            </div>
+                            <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="listPlanning.length"
+                                [boundaryLinks]="true" aria-label="Default pagination"
+                                class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
+                                [ellipses]="false"></ngb-pagination>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </perfect-scrollbar>
+    </div>
+    <div class="card-footer text-right">
+        <button type="button" class="btn btn-light" (click)="close()"><i class="mdi mdi-cancel"></i> {{'global_close' |
+            translate}}</button>
+    </div>
+    <confirm-modal (onClick)="submit($event)" [title]="titleDetele" [content]="subTitleDelete" [type]="modalType">
+    </confirm-modal>
+</div>

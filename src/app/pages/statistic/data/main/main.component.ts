@@ -231,7 +231,7 @@ export class MainComponent implements OnInit {
           const criterion = {
             allowShare: 1,
             allowStatistic: 1,
-            apiURL: "{MainApiURL}/ObjType/byObjClass/ChemicalProperties", //TODO:V2
+            apiURL: "{MainApiURL}/ObjType/byObjClass/ChemicalProperties",
             appliedFields: null,
             code: "Chemistry",
             codeOnDb: "Chemistry",

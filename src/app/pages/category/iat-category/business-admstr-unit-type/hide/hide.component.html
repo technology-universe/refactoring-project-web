@@ -9,7 +9,6 @@
         </h4>
     </div>
 </div>
-
 <div class="col-12">
     <p-table #dt [value]="allBusinessAdmstrUnitTypes" [(selection)]="selectedNodes" dataKey="code"
     [scrollable]="true" scrollHeight="calc(60vh - 50px)"
@@ -35,6 +34,12 @@
                     </div>
                 </div>
             </div>
+<<<<<<< HEAD
+=======
+            <div class="col-12 text-right">
+                <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{allBusinessAdmstrUnitTypes.length}}</b></span>
+            </div>
+>>>>>>> dev_sync
         </ng-template>
         <ng-template pTemplate="header">
             <tr>

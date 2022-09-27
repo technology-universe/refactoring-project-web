@@ -122,6 +122,11 @@ export class TabsRecordComponent implements OnInit {
   subCode: string;
   isShowSelectbox: boolean = false
   listCriterion: listCri[];
+  allValue = {
+    code: "all",
+    value: "all",
+    name: "Tất cả"
+  };
   criterionUrl: string;
   selectionCriterionCode: string = 'null';
   nameCri: string;
@@ -168,7 +173,7 @@ export class TabsRecordComponent implements OnInit {
         this.listCriterion = criValue.values;
       }
 
-      this.selectionCriterionCode = this.listCriterion?.length ? this.listCriterion[0]?.code : '';
+      this.selectionCriterionCode = this.allValue.code;
 
       if (extra) {
         this.url = this.reported.checkDataCallApiRecord(extra);
@@ -407,7 +412,9 @@ export class TabsRecordComponent implements OnInit {
 
     if (!this.listCriterion || !this.listCriterion?.length) return title;
 
-    if (selectionCriterionCode && selectionCriterionCode !== 'null') {
+    if (selectionCriterionCode === 'all') {
+      title = this.allValue.name;
+    } else if (selectionCriterionCode !== 'null') {
       const result = this.listCriterion.find(element => element.code === selectionCriterionCode);
       title = result?.name;
     } else {

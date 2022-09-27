@@ -161,6 +161,9 @@ export class DetailDocumentComponent implements OnInit {
     this.documentService.AssignDoc(data).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
+        if (this.processingStepStatus && !this.isDisabledStepStatusButton) { // nếu không phải trạng thái: Đang xử lý
+          this.setStepStatus();
+        }
         if (result.data.totalElements == 1) {
           this.toast.success(result.data.data[0].message);
         }
@@ -171,9 +174,9 @@ export class DetailDocumentComponent implements OnInit {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
     },
-      error => {
-        this.toast.error(error.message);
-      })
+    error => {
+      this.toast.error(error.message);
+    })
   }
   backParent() {
     let url = this.routerService.parseUrl(this.routerService.url);
@@ -220,9 +223,9 @@ export class DetailDocumentComponent implements OnInit {
 
   getListButton() {
     this.documentService.getButtonDocs(this.selectedDocumentId).subscribe(rs => {
-      const submitButtonList = ['Trình Lãnh Đạo Phòng', 'Trình Ban Giám Đốc', 'Chuyển trả'];
       let result = rs as ApiReturnModel;
-      let processingStepStatusCode = parseInt(result.data[0].processStatus.code);
+      let processStatusExsist = result.data[0]?.processStatus?.code;
+      let processingStepStatusCode = (processStatusExsist) ? parseInt(processStatusExsist) : null;
       if (result.code == 0) {
         if (result?.data[0]?.assignee?.firstName) {
           this.assignee = result?.data[0]?.assignee?.lastName + ' ' + result?.data[0]?.assignee?.firstName;
@@ -233,12 +236,14 @@ export class DetailDocumentComponent implements OnInit {
             if (item.styleUI) {
               item.styleUI = JSON.parse(item.styleUI);
             }
-            let submitButtonItem = submitButtonList.find((nameButton) => nameButton === item.name);
-            if (submitButtonItem) { // (*) button Trình lãnh đạo
-              item.isDisabled = (processingStepStatusCode === 0) ? true : false;
-            } else {
-              item.isDisabled = false;
-            }
+            //TODO:status-btn
+            // const submitButtonList = ['Trình Lãnh Đạo Phòng', 'Trình Ban Giám Đốc', 'Chuyển trả'];
+            // let submitButtonItem = submitButtonList.find((nameButton) => nameButton === item.name);
+            // if (submitButtonItem) { // (*) button Trình lãnh đạo
+            //   item.isDisabled = (processingStepStatusCode === 0) ? true : false;
+            // } else {
+            //   item.isDisabled = false;
+            // }
           }
         }
         if (this.processingStepStatus) {

@@ -1,0 +1,137 @@
+<div class="card stretch-card layer-list" [hidden]="isHiddenLayerList" [ngClass]="{'expand': _widgetSize == 'lg'}">
+    <div class="card-header">
+        <h4>{{'map-layer_list' | translate}}</h4> 
+        <button *ngIf="_widgetSize == 'md'" class="btn-toggle-size" title="{{'global_maximize' | translate}}" (click)="toggleWidgetSize('lg')"><i class="mdi mdi-arrow-expand mdi-18px"></i></button>
+        <button *ngIf="_widgetSize == 'lg'" class="btn-toggle-size" title="{{'global_maximize' | translate}}" (click)="toggleWidgetSize('md')"><i class="mdi mdi-arrow-collapse mdi-18px"></i></button>
+        <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-window-close mdi-18px"></i></button>
+    </div>
+    <div class="card-body">
+        <!-- <div class="col-12 text-right">
+            <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{layerGroupData.length}}</b></span>
+        </div>-->
+        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+            <div class="group-layers">
+                <div class="title">
+                    <a class="cursor-pointer" (click)="collapseZoningLayer()"> 
+                        <i *ngIf="isCollapseZoningLayer" class="mdi mdi-folder text-warning pr-2"></i>
+                        <i *ngIf="!isCollapseZoningLayer" class="mdi mdi-folder-open text-warning pr-2"></i>
+                        {{'layer-list-zoning_layer' | translate}}
+                    </a>
+                </div>
+                <div class="detail" [hidden]="isCollapseZoningLayer">
+                    <div class="p-0">
+                        <div class="row">
+                            <div class="col-1">
+                                <input type="checkbox" [disabled]="currentZoom < 16" class="form-group form-check-input" title="{{'layer-list-qhpksdd_layer' | translate}}" [checked]="isShowQHPKSDD" id="checkboxQHPKSDDId" (change)="toggleQHPKSDD()">
+                            </div>
+                            <div class="col-1 text-center">
+                                <img src="{{currentUri}}/assets/icon-layer/zoning/qhpksdd.png" height="25" width="25" alt=""> 
+                            </div>
+                            <div class="col-9 pl-3">
+                                <label class="pl-2" class="layer-list-content" for="checkboxQHPKSDDId">{{'layer-list-qhpksdd_layer' | translate}}</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="group-layers">
+                <div class="title">
+                    <a class="cursor-pointer" (click)="collapseDataLayer()"> 
+                        <i *ngIf="isCollapseDataLayer" class="mdi mdi-folder text-warning pr-2"></i>
+                        <i *ngIf="!isCollapseDataLayer" class="mdi mdi-folder-open text-warning pr-2"></i>
+                        {{'layer-list-data_layer' | translate}}
+                    </a>
+                </div>
+                <div class="detail" [hidden]="isCollapseDataLayer">
+                    <div class="p-0">
+                        <div class="row">
+                            <div class="col-1">
+                                <input type="checkbox" class="form-group form-check-input" title="{{'layer-list-all_layers' | translate}}" [checked]="isCheckAll" id="checkboxAllLayer" (change)="toggleAllLayer(listLayers, checkboxAllLayer.checked)" #checkboxAllLayer>
+                            </div>
+                            <div class="col-1 text-center">
+                                <img src="{{currentUri}}/assets/icon-layer/all-layers.svg" height="25" width="25" alt=""> 
+                            </div>
+                            <div class="col-9 pl-3">
+                                <label class="pl-2" class="layer-list-content" for="checkboxAllLayer"> <b>{{'layer-list-all_layers' | translate}}</b></label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <div *ngFor="let layer of listLayers" class="p-0">
+                        <div *ngIf="layer.layerUrl" class="row align-items-center">
+                            <div class="col-1 mx-auto">
+                                <input type="checkbox" class="form-group form-check-input" title="{{layer.name}}" [checked]="initCheckbox(layer)" (change)="toggleLayer(layer, checkboxLayer.checked)" #checkboxLayer id="{{layer.id}}">
+                            </div>
+                            <div class="col-1 text-center">
+                                <img src="{{layer.iconUrl}}" class="layer-list-img" alt=""> 
+                            </div>
+                            <div class="col-9 pl-3">
+                                <label class="pl-2" class="layer-list-content" for="{{layer.id}}"> {{layer.name}}</label>
+                            </div>
+                            <div class="col-1">
+                                <button class="btn btn-action" title="{{'layer-list-zoom_to_layer' | translate}}" [disabled]="!checkboxLayer.checked" (click)="zoomToLayer(layer.layerUrl)">
+                                    <span class="mdi mdi-layers-search-outline" [ngClass]="{ 'text-primary' : checkboxLayer.checked }"></span>
+                                </button> 
+                            </div>
+                        </div>
+                    </div> -->
+                    <div *ngFor="let group of layerGroupData">
+                        <div *ngIf="group.childrend && group.childrend.length > 0">
+                            <div *ngIf="group.isFolder">
+                                <div class="row cursor-pointer" (click)="group.isOpen = !group.isOpen;">
+                                    <!-- <div class="col-1">
+                                        <input type="checkbox" class="form-group form-check-input" title="{{group.layerName}}" [checked]="isCheckAll" id="checkboxAllLayer" (change)="toggleAllLayer(listLayers, checkboxAllLayer.checked)" #checkboxAllLayer>
+                                    </div> -->
+                                    <div class="col-1 p-0">
+                                        <i *ngIf="group.isOpen" title="{{'global_minimize' | translate}}" class="mdi mdi-folder-open text-success"></i> 
+                                        <i *ngIf="!group.isOpen" title="{{'global_maximize' | translate}}" class="mdi mdi-folder text-success"></i> 
+                                    </div>
+                                    <div class="col-10 p-0">
+                                        <label class="layer-list-content"> <b>{{group.layerName}}</b></label>
+                                    </div>
+                                </div>
+                                <div *ngFor="let layer of group.childrend" class="row align-items-center ml-4" [hidden]="!group.isOpen">
+                                    <div class="col-1 p-0 mx-auto">
+                                        <input type="checkbox" class="form-group form-check-input" title="{{layer.name}}" [checked]="initCheckbox(layer)" (change)="toggleLayer(layer, checkboxLayer.checked)" #checkboxLayer id="{{layer.id}}">
+                                    </div>
+                                    <div class="col-1 p-0 text-center">
+                                        <img src="{{layer.iconUrl}}" class="layer-list-img" alt=""> 
+                                    </div>
+                                    <div class="col-9 p-0 pl-3 pt-1">
+                                        <label class="layer-list-content pl-2" for="{{layer.id}}"> {{layer.name}}</label>
+                                    </div>
+                                    <div class="col-1 p-0">
+                                        <button class="btn btn-action" title="{{'layer-list-zoom_to_layer' | translate}}" [disabled]="!checkboxLayer.checked" (click)="zoomToLayer(layer.layerUrl)">
+                                            <span class="mdi mdi-layers-search-outline" [ngClass]="{ 'text-primary' : checkboxLayer.checked }"></span>
+                                        </button> 
+                                    </div>
+                                </div>
+                            </div>
+                            <div *ngIf="!group.isFolder">
+                                <div *ngFor="let layer of group.childrend" class="row align-items-center" [hidden]="!group.isOpen">
+                                    <div class="col-1 p-0 mx-auto">
+                                        <input type="checkbox" class="form-group form-check-input" title="{{layer.name}}" [checked]="initCheckbox(layer)" (change)="toggleLayer(layer, checkboxLayer.checked)" #checkboxLayer id="{{layer.id}}">
+                                    </div>
+                                    <div class="col-1 p-0 text-center">
+                                        <img src="{{layer.iconUrl}}" class="layer-list-img" alt=""> 
+                                    </div>
+                                    <div class="col-9 p-0 pl-3 pt-1">
+                                        <label class="layer-list-content pl-2" for="{{layer.id}}"> {{layer.name}}</label>
+                                    </div>
+                                    <div class="col-1 p-0">
+                                        <button class="btn btn-action" title="{{'layer-list-zoom_to_layer' | translate}}" [disabled]="!checkboxLayer.checked" (click)="zoomToLayer(layer.layerUrl)">
+                                            <span class="mdi mdi-layers-search-outline" [ngClass]="{ 'text-primary' : checkboxLayer.checked }"></span>
+                                        </button> 
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </perfect-scrollbar>
+    </div>
+    <div class="card-footer text-right">
+        <button type="button" class="btn btn-light" (click)="close()"><i class="mdi mdi-cancel"></i> {{'global_close' | translate}}</button>
+    </div>
+</div>

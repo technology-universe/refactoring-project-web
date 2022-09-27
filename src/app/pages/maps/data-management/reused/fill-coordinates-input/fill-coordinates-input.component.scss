@@ -1,0 +1,58 @@
+.fill-coodinates-input {
+    width: 100%;
+    padding: .5rem;
+    border: 1px #ccc solid;
+    border-radius: 10px;
+}
+
+.error-status {
+    color: red;
+    font-size: 0.65rem!important;
+    margin-left: 0rem;
+}
+
+.form-group{
+    margin-bottom: .5rem;
+}
+
+.input-container{
+	position: relative;
+	margin-bottom: .8rem;
+    label{
+        position: absolute;
+        top: 5px;
+        left: 0px;
+        font-size: 1rem;
+        color: #888;	
+        transition: all 0.5s ease-in-out;
+    }
+    input{ 
+        border: 0;
+        border-bottom: 1px solid #555;  
+        background: transparent;
+        width: 100%;
+        padding: 8px 0 5px 0;
+        font-size: .9rem;
+        color: #333;
+    }
+
+    input::placeholder{
+        opacity: 0;
+    }
+
+    input:focus{ 
+        border:none;	
+        outline:none;
+        border-bottom:1px solid #305bd1;	
+        &::placeholder{
+            opacity: 1;
+        }
+    }
+
+    input:focus ~ label,
+    input:valid ~ label{
+        top: -8px;
+        color:  #305bd1;	
+        font-size: .8rem;
+    }
+}

@@ -105,4 +105,12 @@ export class InfoGeneralComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
+
+  exportExcelProcessingStatus() {
+    this.documentService.exportExcelProcessingStatus(this.selectedDocumentId).subscribe((blob) => {
+      saveAs(blob, "PBDocProcStep_" + new Date().toISOString().slice(0, 10));
+    }, (error) => {
+      this.toast.error(error.message);
+    })
+  }
 }

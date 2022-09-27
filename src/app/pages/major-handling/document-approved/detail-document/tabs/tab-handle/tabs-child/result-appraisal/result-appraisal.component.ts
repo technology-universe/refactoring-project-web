@@ -526,7 +526,7 @@ export class ResultAppraisalComponent implements OnInit {
     this._isCreateNew = false;
   }
   saveUpdate() {
-    const editResult = { ...this._basicInforData, ...this._detailInforData };
+    let editResult = { ...this._basicInforData, ...this._detailInforData };
     editResult["appliedFields"] = this.appliedFields;
     delete editResult["Code"];
     Object.keys(editResult).map(function (key, index) {

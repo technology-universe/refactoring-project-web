@@ -64,6 +64,12 @@ export class DocumentService {
     return this.http.get(url);
   }
 
+  exportExcelProcessingStatus(id: string) {
+    const url = `${this.pbApiUrl}${BusiProcConstant.LIST_PROC_STEP_DOCID_EXCEL}`
+      .replace("{documentId}", id);
+    return this.http.get(url, { responseType: 'blob' }); 
+  }
+  
   setProcessStatusDocsStepById(id: string) {
     const url = `${this.pbApiUrl}${BusiProcConstant.UPDATE_PROC_STEP_PROCESS_STATUS_DOCID}`.replace('{id}', id);
     return this.http.put(url, null);
@@ -224,7 +230,7 @@ export class DocumentService {
 
   getInfoLayerById(layer, id) {
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_INFO_BY_BUSINESSCODE}`
-      .replace('{code}', id)
+      .replace('{code}', id.trim())
       .replace('{layer}', layer);
 
     return this.http.get(url);
@@ -243,7 +249,6 @@ export class DocumentService {
   }
 
   getStatisticId(data) {
-    //TODO:PB
     const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_DOCPROCSTEP);
     return this.http.post(url, data);
   }
@@ -263,6 +268,17 @@ export class DocumentService {
     const url = `${this.pbApiUrl}${BusiProcConstant.LIST_PROC_STEP_EFORM_DETAIL}`.replace('{procStepEFormId}', id)
     return this.http.get(url);
   }
+
+  uploadFileDocument(data) {
+    const url = `${this.pbApiUrl}${BusiProcConstant.UPLOAD_FILE_DOCUMENT_CREATE}`;
+    return this.http.post(url, data);
+  }
+
+  getFileDocumentDetail(documentCode) {
+    const url = `${this.pbApiUrl}${BusiProcConstant.UPLOAD_FILE_DOCUMENT_DETAIL}`.replace('{documentCode}', documentCode)
+    return this.http.get(url);
+  }
+
   saveEformData(data) {
     const url = `${this.pbApiUrl}${BusiProcConstant.EFORM_DATA}`
     return this.http.post(url, data);

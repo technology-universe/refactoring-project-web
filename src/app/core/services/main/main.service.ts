@@ -157,12 +157,39 @@ export class MainService {
   }
 
   getBaseEntById(id: string){
+  //   const url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL).replace("{id}", id);
+  //   return this.http.get(url);
+  // }
+
+  // getBaseEntByCode(code: string){
+  //   const url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL_BY_CODE).replace("{code}", code);
     const url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL).replace("{id}", id);
     return this.http.get(url);
   }
 
-  getBaseEntByCode(code: string){
-    const url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL_BY_CODE).replace("{code}", code);
+  getBaseEntByCode(code: string, layerCode: string, layerSubcode: string = null){
+    let url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL_BY_CODE)
+      .replace("{code}", code)
+      .replace("{layerCode}", layerCode);
+
+    if (layerSubcode || layerSubcode !== '') {
+      url = url.replace("{layerSubcode}", layerSubcode);
+    } else {
+      url = url.replace("&objClassSubCode={layerSubcode}", "");
+    }
+    return this.http.get(url);
+  }
+
+  getBaseEntByBusinessCodev2(businessCode: string, layerCode: string, layerSubcode: string = null){
+    let url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL_BY_BUSINESS_CODE)
+      .replace("{businessCode}", businessCode)
+      .replace("{layerCode}", layerCode);
+
+    if (layerSubcode || layerSubcode !== '') {
+      url = url.replace("{layerSubcode}", layerSubcode);
+    } else {
+      url = url.replace("&objClassSubCode={layerSubcode}", "");
+    }
     return this.http.get(url);
   }
 

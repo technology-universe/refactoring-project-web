@@ -1,16 +1,16 @@
 export class ApiReturnModel {
-  constructor() {
-  }
-  message: string;
-  code: number;
-  data: any;
+    constructor() {
+    }
+    message: string;
+    code: number;
+    data: any;
 }
 
 export class HandleErrorModel {
-  constructor() {
-  }
-  message: string;
-  code: number;
+    constructor() {
+    }
+    message: string;
+    code: number;
 }
 
 

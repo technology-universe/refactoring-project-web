@@ -119,14 +119,21 @@
                             {{"document-export-appraisal-minutes" | translate}}</button>
                         <!-- <button *ngIf="documentDetail.status.code !== '8'" class="btn btn-danger mb-2" (click)="rejectDoc()"><i class="mdi mdi-close-circle"></i>
                             {{"document-reject" | translate}}</button> -->
-
-                        <div *ngFor="let item of buttonRender">
+                        <!-- <div *ngIf="processingStepStatus" class="row">
+                            <p class="col-form-p col-lg-4 col-md-4  ">{{'global_status' | translate}} :</p>
+                            <div class="col-lg-7 col-md-7 boxInput">
+                                <button [ngClass]="classStepStatusButton" title="Trạng thái" (click)="setStepStatus()" [disabled]="isDisabledStepStatusButton">{{stepStatusName}}</button>
+                            </div>
+                        </div> -->
+                        <button *ngIf="processingStepStatus" [ngClass]="classStepStatusButton" title="Trạng thái" (click)="setStepStatus()" [disabled]="isDisabledStepStatusButton">{{stepStatusName}}</button>    
+                        <ng-container *ngFor="let item of buttonRender">
                             <button *ngIf="showTab && moverName == assignee" class="btn btn-primary mb-2 butRender"
                                 (click)="actionDoc(item?.id,item)"
                                 [disabled]="item.isDisabled"
                                 [style.background-color]="item?.styleUI?.backgroundColor">
-                                <i class="{{item?.styleUI?.icon}}"> </i> {{item?.name}}</button>
-                        </div>
+                                <i class="{{item?.styleUI?.icon}}"></i> {{item?.name}}
+                            </button>
+                        </ng-container>
                     </div>
                     <div class="row mb-2">
                         <span class="col-form-p mt-3 ">{{'document-result' | translate}}:</span>

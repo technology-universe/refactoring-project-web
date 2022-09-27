@@ -47,9 +47,12 @@ export const BusiProcConstant = {
     // Hồ sơ
     UPDATE_PROC_STEP_PROCESS_STATUS_DOCID: 'PBDocProcStep/{id}',
     LIST_PROC_STEP_DOCID: 'PBDocProcStep?documentId={documentId}&sortBy=assignedAt&sortOrder=desc',
+    LIST_PROC_STEP_DOCID_EXCEL: 'PBDocProcStep/exportExcel?documentId={documentId}&sortBy=assignedAt&sortOrder=desc',
     LIST_BUTTON_DOC: 'PBDocProcStep?documentId={documentId}&sortBy=assignedAt&sortOrder=desc&isLatest=true',
     LIST_DOCUMENT: 'PBDocument?searchKey={searchKey}',
-    LIST_DOCUMENT_PROC_STEP: 'PBDocProcStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy=code&sortOrder=desc&isLatest=true&searchKey={searchKey}',
+    LIST_DOCUMENT_PROC_STEP: 'PBDocProcStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy=code&sortOrder=desc&isLatest=true&searchKey={searchKey}', 
+    LIST_DOCUMENT_PROC_STEP_NO_PAGGING: 'PBDocProcStep?sortBy=code&sortOrder=desc&isLatest=true&searchKey={searchKey}',
+    LIST_DOCUMENT_PROC_STEP_STATISTIC: 'PBDocProcStep/Statistic?pageIndex={pageIndex}&pageSize={pageSize}&sortBy=code&sortOrder=desc&isLatest=true&searchKey={searchKey}',
 
     LIST_PAGING_DOCUMENT: 'PBDocument/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     GET_LIST_APPRAISAL_RESULT: 'ObjType/byObjClass/PBAppraisalResult',
@@ -92,6 +95,9 @@ export const BusiProcConstant = {
     // Proc Step E-Form Detail | Design EForm
     LIST_PROC_STEP_EFORM_DETAIL: 'PBProcStepEFormDetail?procStepEFormId={procStepEFormId}',
     LOAD_INFO_PROC_STEP_EFORM_DETAIL: 'PBDocEFormData?documentId={documentId}&procStepEFormId={procStepEFormId}',
+    UPLOAD_FILE_DOCUMENT_CREATE: 'PBDocumentDoc/List',
+    UPLOAD_FILE_DOCUMENT_DETAIL: 'PBDocumentDoc?documentCode={documentCode}',
+
 
     EFORM_DATA: 'PBDocEFormData/many',
     CREATE_EFORM_DATA: 'PBProcStepEForm/eform/importData/{eformId}/{documentId}',

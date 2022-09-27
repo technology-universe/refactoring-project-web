@@ -22,9 +22,6 @@ export class PositionService {
 
     getList(sortBy: string, sortOrder: string, searchKey: string) {
         const url = this.catApiUrl.concat(Constant.POSITION_LIST)
-            .replace("{sortBy}", sortBy)
-            .replace("{sortOrder}", sortOrder)
-            .replace("{searchKey}", searchKey)
         return this.http.get(url);
     }
 

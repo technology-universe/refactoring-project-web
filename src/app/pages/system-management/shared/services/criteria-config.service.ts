@@ -35,7 +35,6 @@ export class CriteriaConfigService {
   }
 
   getListObjTypeByUrl(url: string, searchKey: string, sort: string, sortBy: string){
-    // TODO:V2
     if (url.includes('{MainApiURL}')) url = url.replace("{MainApiURL}/", this.mainApiUrl).replace('{ItpApiURL}/', this.itpApiUrl);
     if (url.includes('{SystemApiURL}')) url = url.replace("{SystemApiURL}/", this.systemApiUrl);
     
