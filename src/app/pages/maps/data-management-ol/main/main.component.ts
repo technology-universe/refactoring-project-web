@@ -859,7 +859,7 @@ export class MainComponent implements AfterViewInit {
     const feature = this._singleHighlightLayer.getSource().getFeatures()[0];
     const geometry = feature.getGeometry();
     const extent = geometry.getExtent();
-    this.mapService.reloadTileByExtent(this._view, this._dataLayer.getSource(), extent, geometry.getType());
+    this.mapService.reloadTileByExtent(this._view, this._dataLayer.getSource(), extent, geometry.getType() as DrawType);
   }
 
   handleClosePopupData() {
@@ -1194,7 +1194,7 @@ export class MainComponent implements AfterViewInit {
         features.forEach(feature => {
           const geometry = feature.getGeometry();
           const extent = geometry.getExtent();
-          this.mapService.reloadTileByExtent(this._view, this._dataLayer.getSource(), extent, geometry.getType());
+          this.mapService.reloadTileByExtent(this._view, this._dataLayer.getSource(), extent, geometry.getType() as DrawType);
         });
       });
       source.refresh();
@@ -1245,12 +1245,12 @@ export class MainComponent implements AfterViewInit {
         const feature = this.mapService.getFirstOrDefaultFeature(this._singleHighlightLayer?.getSource());
         const geometry = feature.getGeometry();
         const extent = geometry.getExtent();
-        this.mapService.reloadTileByExtent(this._view, this._dataLayer.getSource(), extent, geometry.getType());
+        this.mapService.reloadTileByExtent(this._view, this._dataLayer.getSource(), extent, geometry.getType() as DrawType);
 
         const featureModify = this.mapService.getFirstOrDefaultFeature(this._modifyLayer?.getSource());
         const geometryModify = featureModify.getGeometry();
         const extentModify = geometryModify.getExtent();
-        this.mapService.reloadTileByExtent(this._view, this._dataLayer.getSource(), extentModify, geometryModify.getType());
+        this.mapService.reloadTileByExtent(this._view, this._dataLayer.getSource(), extentModify, geometryModify.getType() as DrawType);
 
         this.mapService.removeFeature(this._singleHighlightLayer?.getSource());
         this.mapService.removeFeature(this._singleHighlightModifyLayer?.getSource());

@@ -722,6 +722,10 @@ export class MapOLService {
       freehand = true;
     }
 
+    if (type === DrawType.CircleChangeRadius) {
+      return;
+    }
+
     const draw = new Draw({
       source: source,
       type: type,
