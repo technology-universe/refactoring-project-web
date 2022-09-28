@@ -89,7 +89,7 @@ export class PopupDataWardComponent implements OnInit {
     this.onClose.emit();
 
     this.onAction.emit({
-      type: "submit",
+      type: "close",
       districtCode: this.districtCode,
       wardCode: this.wardCode,
       widget: this.widgetChose
