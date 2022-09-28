@@ -88,12 +88,12 @@ export class PopupDataWardComponent implements OnInit {
     this.districtCode = "";
     this.onClose.emit();
 
-    // this.onAction.emit({
-    //   type: "submit",
-    //   districtCode: this.districtCode,
-    //   wardCode: this.wardCode,
-    //   widget: this.widgetChose
-    // });
+    this.onAction.emit({
+      type: "submit",
+      districtCode: this.districtCode,
+      wardCode: this.wardCode,
+      widget: this.widgetChose
+    });
   }
 
   checkType(value) {
