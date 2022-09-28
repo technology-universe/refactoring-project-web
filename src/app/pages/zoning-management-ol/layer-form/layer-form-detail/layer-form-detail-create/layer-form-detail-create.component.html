@@ -34,7 +34,7 @@
                                             (change)="onChange($event,control.key,control)">
                                             <option value="">-- Chọn {{control.label}} --
                                             </option>
-                                            <option *ngFor="let option of control.options" [value]="option.code">
+                                            <option *ngFor="let option of control.options" [ngValue]="option.code">
                                                 {{option.name}}</option>
                                         </select>
                                         <!-- <selecbox-single-choice [formControlName]="control.key" [id]="control.key" *ngIf="control.componentUI == 'Combobox(SingleChoice)'"
@@ -91,7 +91,7 @@
                                             (change)="onChange($event,control.key,control)">
                                             <option value="">-- Chọn {{control.label}} --
                                             </option>
-                                            <option *ngFor="let option of control.options" [value]="option.code">
+                                            <option *ngFor="let option of control.options" [ngValue]="option.code">
                                                 {{option.name}}</option>
                                         </select>
                                         <!-- <selecbox-single-choice [formControlName]="control.key" [id]="control.key" *ngIf="control.componentUI == 'Combobox(SingleChoice)'"
