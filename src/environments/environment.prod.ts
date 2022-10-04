@@ -1,8 +1,5 @@
-const hostname: string = 'https://10.70.123.107';
+const hostname: string = 'https://10.70.123.107/api';
 const arcgisServerHost: string = 'https://vnptbinhduong.vn:6444';
-// const hostname: string = "https://ct.binhduong.gov.vn";
-// const arcgisServerHost: string = "https://ct.binhduong.gov.vn:6443";
-// const arcgisServerHost: string = "https://ct.binhduong.gov.vn";
 export const environment = {
   production: true,
   HOST_NAME: hostname,
@@ -36,4 +33,3 @@ export const environment = {
   GEOSERVER_URL: hostname + '/geoserver/',
   MAPPROXY_URL: hostname + '/mapproxy/',
 };
-
