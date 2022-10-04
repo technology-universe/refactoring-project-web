@@ -1,4 +1,5 @@
 const hostname: string = 'https://10.70.123.107/api';
+const hostNameOrigin: string = 'https://10.70.123.107';
 const arcgisServerHost: string = 'https://vnptbinhduong.vn:6444';
 export const environment = {
   production: false,
@@ -30,6 +31,6 @@ export const environment = {
     IOS_URL: 'https://demo-digitalization.vnptit.vn/appdownload/doit/DOIT_BDG.plist'
   },
   GEOSERVER_WORK_SPACE_NAME: 'DOIT_DEV',
-  GEOSERVER_URL: hostname + '/geoserver/',
-  MAPPROXY_URL: hostname + '/mapproxy/',
+  GEOSERVER_URL: hostNameOrigin + '/geoserver/',
+  MAPPROXY_URL: hostNameOrigin + '/mapproxy/',
 };
