@@ -1074,7 +1074,7 @@ export class MapOLService {
       .replace("{layer_code}", layerCode.toLowerCase());
 
     if (layerSubCode)
-      url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
+      url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
 
     const formData = new FormData();
@@ -1158,7 +1158,7 @@ export class MapOLService {
     childCode: string,
     searchKey: string
   ) {
-    const url = this.MAIN_API_URL
+    const url = this.ITD_API_URL
       .concat(LayerConstant.LINK_TABLE_CHILDS_GET_LIST_BY_CODE)
       .replace("{table_code}", tableCode)
       .replace("{code}", code)
