@@ -11,8 +11,8 @@ if [ ! -z $MQTT ]; then sed -i "s|MQTT:{.[^}]*}|MQTT:$MQTT|" $mainFile; fi
 if [ ! -z $PROJCS ]; then sed -i "s|PROJCS:{.[^}]*}|PROJCS:$PROJCS|" $mainFile; fi
 if [ ! -z $ANDROID_URL ]; then sed -i "s|ANDROID_URL:[^,]*|ANDROID_URL:\"$ANDROID_URL\"|" $mainFile; fi
 if [ ! -z $IOS_URL ]; then sed -i "s|IOS_URL:[^,]*|IOS_URL:\"$IOS_URL\"|" $mainFile; fi
-if [ ! -z $GEOSERVER_URL ]; then sed -i "s|GEOSERVER_URL:[^,]*|GEOSERVER_URL:\"$GEOSERVER_URL\"|" $mainFile; fi
-if [ ! -z $MAPPROXY_URL ]; then sed -i "s|MAPPROXY_URL:[^,]*|MAPPROXY_URL:\"$MAPPROXY_URL\"|" $mainFile; fi
+if [ ! -z $GEOSERVER_URL ]; then sed -i "s|GEOSERVER_URL:[^,|^}]*|GEOSERVER_URL:\"$GEOSERVER_URL\"|" $mainFile; fi
+if [ ! -z $MAPPROXY_URL ]; then sed -i "s|MAPPROXY_URL:[^,|^}]*|MAPPROXY_URL:\"$MAPPROXY_URL\"|" $mainFile; fi
 
 # Start nginx
 nginx -g "daemon off;"
