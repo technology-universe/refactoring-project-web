@@ -1,12 +1,18 @@
 #!/bin/bash
 
-mainFile="/app/vnptit.kv2.doit.web/main*.js"
+mainFile="/app/main*.js"
 # Update config file from ENV
 if [ ! -z $WEB_HOST ]; then sed -i "s|const\ o=\"http.[^,]*\"|const o=\"$WEB_HOST\"|" $mainFile; fi
 if [ ! -z $API_LGSP ]; then sed -i "s|API_LGSP:[^,]*|API_LGSP:\"$API_LGSP\"|" $mainFile; fi
 if [ ! -z $ARCGIS_SERVER_URL ]; then sed -i "s|ARCGIS_SERVER_URL:[^,]*|ARCGIS_SERVER_URL:\"$ARCGIS_SERVER_URL\"|" $mainFile; fi
 if [ ! -z $ARCGIS_SXD_URL ]; then sed -i "s|ARCGIS_SXD_URL:[^,]*|ARCGIS_SXD_URL:\"$ARCGIS_SXD_URL\"|" $mainFile; fi
 if [ ! -z $MQTT ]; then sed -i "s|MQTT:{.[^}]*}|MQTT:$MQTT|" $mainFile; fi
+
+if [ ! -z $PROJCS ]; then sed -i "s|PROJCS:{.[^}]*}|PROJCS:$PROJCS|" $mainFile; fi
+if [ ! -z $ANDROID_URL ]; then sed -i "s|ANDROID_URL:[^,]*|ANDROID_URL:\"$ANDROID_URL\"|" $mainFile; fi
+if [ ! -z $IOS_URL ]; then sed -i "s|IOS_URL:[^,]*|IOS_URL:\"$IOS_URL\"|" $mainFile; fi
+if [ ! -z $GEOSERVER_URL ]; then sed -i "s|GEOSERVER_URL:[^,]*|GEOSERVER_URL:\"$GEOSERVER_URL\"|" $mainFile; fi
+if [ ! -z $MAPPROXY_URL ]; then sed -i "s|MAPPROXY_URL:[^,]*|MAPPROXY_URL:\"$MAPPROXY_URL\"|" $mainFile; fi
 
 # Start nginx
 nginx -g "daemon off;"
