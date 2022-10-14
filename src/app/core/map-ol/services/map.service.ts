@@ -1143,11 +1143,12 @@ export class MapOLService {
     code: string,
     searchKey: string
   ) {
-    const url = this.MAIN_API_URL
+    const url = this.ITD_API_URL
       .concat(LayerConstant.LINK_TABLE_GET_LIST_BY_CODE)
       .replace("{table_code}", tableCode)
       .replace("{code}", code)
       .replace("{searchKey}", searchKey);
+
     return this.http.get(url);
   }
 
