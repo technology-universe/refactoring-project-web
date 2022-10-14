@@ -84,6 +84,16 @@ pipeline {
                             echo "Nexus Registry not set. Skip push to Nexus Registry!"
                         fi
                     '''
+                    withCredentials([string(credentialsId: 'NEXUS_PUBLIC_AUTHEN', variable: 'NEXUS_PUBLIC_AUTHEN')]) {
+                        sh '''
+                            if [ ! -z  $NEXUS_PUBLIC_URL ]; then
+                                curl -k -u "$NEXUS_PUBLIC_AUTHEN" --upload-file "/tmp/$PROJECT_NAME-$BRANCH_NAME.tar.gz" "$NEXUS_PUBLIC_URL/$NEXUS_PUBLIC_DIR/$PROJECT_NAME-$BRANCH_NAME.tar.gz"
+                                link="$NEXUS_PUBLIC_URL/$NEXUS_PUBLIC_DIR/$PROJECT_NAME-$BRANCH_NAME.tar.gz"
+                                echo "Download link: $link"
+                            fi
+                        '''
+                    }
+                    sh 'rm -f "/tmp/$PROJECT_NAME-$BRANCH_NAME.tar.gz"'
                 }
             }
         }
