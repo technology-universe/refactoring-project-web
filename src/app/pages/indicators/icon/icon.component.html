@@ -54,6 +54,9 @@
                                     </div>
                                 </form>
 
+                                <div class="col-12 text-right">
+                                    <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{icons.length}}</b></span>
+                                </div>
                                 <div class="table-responsive">
                                     <table class="table table-hover">
                                         <thead>
@@ -67,7 +70,8 @@
                                         </thead>
                                         <tbody>
                                             <tr *ngFor="let icon of icons | slice: (page-1) * pageSize : page * pageSize">
-                                                <td><img src="{{apiUrl + folder + icon.id}}"></td>
+                                                <!-- <td><img src="{{apiUrl + folder + icon.id}}"></td> -->
+                                                <td><img src="{{icon.path}}"></td>
                                                 <td>{{icon.description}}</td>
                                                 <td class="text-center pointerShowHide" *ngIf="icon.show == 0" (click)="showHideIcon(icon.id)"><span class="mdi mdi-eye-off text-danger"></span></td>
                                                 <td class="text-center pointerShowHide" *ngIf="icon.show == 1" (click)="showHideIcon(icon.id)"><span class="mdi mdi-eye text-success"></span></td>
@@ -99,7 +103,9 @@
                                 <div class="title">
                                     <span>&nbsp;</span>
                                 </div>
-
+                                <div class="col-12 text-right">
+                                    <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{reports.length}}</b></span>
+                                </div>       
                                 <div class="table-responsive">
                                     <table class="table table-hover">
                                         <thead>
@@ -111,7 +117,8 @@
                                         </thead>
                                         <tbody>
                                             <tr *ngFor="let report of reports">
-                                                <td><img *ngIf="report.icon" src="{{apiUrl + folder + report.iconId}}"></td>
+                                                <!-- <td><img *ngIf="report.icon" src="{{apiUrl + folder + report.iconId}}"></td> -->
+                                                <td><img *ngIf="report.icon" src="{{report.icon.path}}"></td>
                                                 <td>{{report.name}}</td>
                                                 <td class="text-center">
                                                     <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="editReport(report.id)"><span class="mdi mdi-pencil text-primary"></span></button>

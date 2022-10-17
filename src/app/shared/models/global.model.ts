@@ -15,60 +15,56 @@ export class HandleErrorModel {
 
 
 export class ListPagingModel {
-    constructor() {
-    }
-	pageIndex: number;
-	pageSize: number;
-	numOfElements: number;
-	totalElements: number;
-	totalPages: number;
-	content: any[];
-	hasPreviousPage: boolean;
-	hasNextPage: boolean;
+  constructor() {
+  }
+  pageIndex: number;
+  pageSize: number;
+  numOfElements: number;
+  totalElements: number;
+  totalPages: number;
+  content: any[];
+  hasPreviousPage: boolean;
+  hasNextPage: boolean;
 }
 
 export class ShapeModel {
-    constructor() {
-    }
-    type: string;
-    coordinates: any;
+  type: string;
+  coordinates: any;
+}
+
+export class Area {
+  code: string;
+  name: string;
+  type?: string;
 }
 
 export class MapClickedModel {
-    constructor() {
-    }
-    shape: ShapeModel;
-    district: {
-        code: string;
-        name: string;
-        type: string;
-    };
-    ward: {
-        code: string;
-        name: string;
-    };
+  shape: ShapeModel;
+  district: Area;
+  ward: Area;
+  error?: string;
 }
 
 export class ChangeURLModel {
-    constructor() {
-    }
-    key: string;
-    value: string;
+  constructor() {
+  }
+  key: string;
+  value: string;
 }
 
 export class DateTimeModel {
-    constructor() {
-    }
-    id: string;
-    value: string;
+  constructor() {
+  }
+  id: string;
+  value: string;
 }
 
 export class NotificationMessageModel {
-    Title: string;
-    Message: string;
+  Title: string;
+  Message: string;
 }
 
 export class KeyValueModel {
-    key: string;
-    value: string;
+  key: string;
+  value: string;
 }

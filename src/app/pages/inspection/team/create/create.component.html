@@ -23,12 +23,39 @@
                 <div class="pr-5 pl-5">
                     <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem);" [config]="scrollbarConfig">
                         <div *ngIf="objFields" class="popup-content">
+                            
+                            <div class="row popup-row align-items-center">
+                                <div class="col-5 p-1">
+                                    <label class="popup-content-title font-weight-bold">{{'global_year' | translate}}</label>
+                                </div>
+                                <div class="col-7 p-1 mb-2">
+                                    <selectbox-w-search #selectboxYearListId [searchId]="'searchSelectboxYearId'"
+                                    [disabled]="isDisabledSelectBox"
+                                    [title]="'inspection-plan-selectbox_year_title'" [data]="yearsList"
+                                    (onSelect)="onChangeYear($event)"></selectbox-w-search>
+                                </div>
+                            </div>
+                            <div class="row popup-row align-items-center">
+                                <div class="col-5 p-1">
+                                    <label class="popup-content-title font-weight-bold">{{'busi-proc-config-admstr_proced_sector' | translate}}</label>
+                                </div>
+                                <div class="col-7 p-1 mb-2">
+                                    <selectbox-w-search #selectboxObjClass class="selectbox col-lg-7 col-md-7 boxwidth"
+                                        [searchId]="'searchWidgetAttributesId'" [disabled]="isDisabledSelectBox" [data]="objClassList" [title]="'inspection-plan-selectbox_field_title'"
+                                        (onSelect)="onSelectField($event)">
+                                    </selectbox-w-search>
+                                </div>
+                            </div>
                             <div class="row popup-row align-items-center">
                                 <div class="col-5 p-1">
                                     <span class="popup-content-title font-weight-bold">{{'inspection-plan-title' | translate}}</span><span class="text-danger"> *</span>:
                                 </div>
                                 <div class="col-7 p-1 mb-2">
-                                    <selectbox [data]="listPlans" [title]="'inspection-plan-placeholder'" [selectedId]="selectedPlanId" (onSelect)="onSelectPlan($event)"></selectbox>
+                                    <selectbox-w-search #selectboxPlanId class="selectbox col-lg-7 col-md-7 boxwidth"
+                                        [searchId]="'selectedPlanId'" [data]="listPlans" [title]="'inspection-plan-placeholder'"
+                                        (onSelect)="onSelectPlan($event)">
+                                    </selectbox-w-search>
+                                    <!-- <selectbox #selectboxPlanId [data]="listPlans" [title]="'inspection-plan-placeholder'" [selectedId]="selectedPlanId" (onSelect)="onSelectPlan($event)"></selectbox> -->
                                 </div>   
                             </div>
                             <div class="mb-2" *ngIf="selectedPlan.id">
@@ -70,6 +97,16 @@
                                 </table>
                             </div>
                             <auto-form [data]="_returnData" [isCreatePage]="isCreatePage" (onFormChange)="onFormChange($event)"></auto-form>
+                            <div class="row popup-row align-items-center">
+                                <div class="col-5 p-1">
+                                    <label class="popup-content-title font-weight-bold">{{'inspection-team-attach_document_file' | translate}}:</label>
+                                </div>
+                                <div class="col-7 p-1">
+                                    <span class="content ml-4">{{documentFile.length}} {{'global_view_uploaded_file' | translate}}</span>
+                                    <button class="btn btn-icon text-info" (click)="openAttachDocFileModal()" title="{{'digitized-records_upload_file' | translate}}"><i
+                                            class="mdi mdi-upload"></i></button>
+                                </div>
+                            </div>
                         </div>
                     </perfect-scrollbar>
                 </div>
@@ -82,3 +119,7 @@
         </div>
     </div>
 </div>
+
+<file-upload-modal #attachTextFile [fileType]="inspectionFileType" [type]="'office'" [fileData]="documentFile" [multiple]="false"
+    (submit)="submitAttachFileURL($event)">
+</file-upload-modal>

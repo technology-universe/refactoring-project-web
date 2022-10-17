@@ -1,0 +1,1475 @@
+import { Component, AfterViewInit, ViewChild, ElementRef, Input } from '@angular/core';
+import { Basic } from '@core/lib/basic';
+import { MapLib } from '@app/core/lib/map';
+
+import { ToastrService } from 'ngx-toastr';
+import { TranslateService } from '@ngx-translate/core';
+import { LayerListService } from '@core/services/layerlist/layerlist.service';
+import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
+import { AuthService } from '@core/services/auth/auth.service';
+import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
+
+import { ApiReturnModel, MapClickedModel } from '@shared/models/global.model';
+import { LayerListModel, LayerEditorModel, ClickResultModel, LayerFieldsModel } from '@shared/models/layerlist.model';
+import { UserPermisisonModel } from '@shared/models/user-permission.model';
+
+import { Map, Overlay, View, Geolocation, Feature } from 'ol';
+import VectorLayer from 'ol/layer/Vector';
+import VectorSource from 'ol/source/Vector';
+import { VectorImage, Tile } from 'ol/layer';
+import { Coordinate } from 'ol/coordinate';
+import { Draw, Modify, Snap } from 'ol/interaction';
+import { Circle, Geometry, Point, Polygon } from 'ol/geom';
+
+import * as StyleConstant from '@app/core/map-ol/constants/style.const';
+import { SRID } from '@app/core/map-ol/constants/srid.const';
+
+import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { MeasureType } from '@app/core/map-ol/enums/measureType';
+
+import { EditorWidgetConfig } from '../shared/configs/editor-widget.config';
+import { PopupSize } from '../shared/configs/popup-size.config';
+
+import { AddOnWidgetComponent } from '../widgets/add-on-widget/add-on-widget.component';
+import { PopupDataComponent } from '../reused/popup-data/popup-data.component';
+import { LayerListComponent } from '../widgets/layer-list/layer-list.component';
+import { SearchWidgetComponent } from '../widgets/search-widget/search-widget.component';
+import { EditorWidgetComponent } from '../widgets/editor-widget/editor-widget.component';
+import { PopupEditorComponent } from '../reused/popup-editor/popup-editor.component';
+import { ExportResultModalComponent } from '../shared/components/export-result-modal/export-result-modal.component';
+import { WidgetType } from '../shared/configs/widget-type.config';
+import TileSource from 'ol/source/Tile';
+
+@Component({
+  selector: 'app-main',
+  templateUrl: './main.component.html',
+  styleUrls: ['./main.component.scss']
+})
+export class MainComponent implements AfterViewInit {
+
+  //#region Input, Output
+
+  @Input() private _data: any;
+
+  @ViewChild('map') private _mapElementRef?: ElementRef;
+  @ViewChild('scaleLine') private _scaleLineElementRef?: ElementRef;
+  @ViewChild(PopupDataComponent) private _popupDataComponent: PopupDataComponent;
+  @ViewChild(LayerListComponent) private _layerListComponent: LayerListComponent;
+  @ViewChild(SearchWidgetComponent) private _searchWidgetComponent: SearchWidgetComponent;
+  @ViewChild(EditorWidgetComponent) private _editorWidgetComponent: EditorWidgetComponent;
+  @ViewChild(PopupEditorComponent) private _popupEditorComponent: PopupEditorComponent;
+  @ViewChild(ExportResultModalComponent) private _exportResultModalComponent: ExportResultModalComponent;
+  @ViewChild(AddOnWidgetComponent) private _addOnWidgetComponent: AddOnWidgetComponent;
+
+  //#endregion
+
+  //#region Constant
+
+  //#endregion
+
+  //#region Variable
+
+  //#region Variable (Map)
+
+  private _map: Map;
+  private _view: View;
+  private _districtTileLayer: Tile<TileSource>;
+  private _wardTileLayer: Tile<TileSource>;
+  private _districtVectorImageLayer: VectorImage<VectorSource>;
+  private _wardVectorImageLayer: VectorImage<VectorSource>;
+  private _dataLayer: Tile<TileSource>;
+  private _userPosition: Geolocation;
+  private _userPositionLayer: VectorLayer<VectorSource>;
+  private _singleHighlightLayer: VectorLayer<VectorSource>;
+  private _multiHighlightLayer: VectorLayer<VectorSource>;
+  private _multiReviewImportFeatureLayer: VectorLayer<VectorSource>;
+  private _drawCreateLayer: VectorLayer<VectorSource>;
+  private _drawSearchLayer: VectorLayer<VectorSource>;
+  private _modifyLayer: VectorLayer<VectorSource>;
+  private _singleHighlightModifyLayer: VectorLayer<VectorSource>;
+  private _measureLineLayer: VectorLayer<VectorSource>;
+  private _measurePolygonLayer: VectorLayer<VectorSource>;
+  private _drawCreate: Draw;
+  private _drawSearch: Draw;
+  private _drawMeasureLine: Draw;
+  private _drawMeasurePolygon: Draw;
+  private _overlayMeasureLine: Overlay;
+  private _overlayMeasurePolygon: Overlay;
+  private _modify: Modify;
+  private _modifyMeasureLine: Modify;
+  private _modifyMeasurePolygon: Modify;
+  private _snapMeasureLine: Snap;
+  private _snapMeasurePolygon: Snap;
+  private _centerCircleRadius: Coordinate;
+  private _circleRadius: number;
+
+  //#endregion
+
+  //#region Variable (Permission)
+
+  private _isAdmin: boolean = false;
+  private _userPermission: UserPermisisonModel[] = [];
+
+  currentRole: string = "";
+
+  //#endregion
+
+  //#region Variable (Layer)
+
+  listLayers: LayerListModel[] = [];
+  sortedListLayers: LayerListModel[] = [];
+  selectedLayerFieldsSearch: LayerFieldsModel[];
+
+  private _isShowLayerList: boolean = false;
+  private _isShowSearchWidget: boolean = false;
+  private _isShowEditorWidget: boolean = false;
+
+  private _coordinateData: MapClickedModel;
+  private _selectedLayerToEditor: LayerListModel;
+  private _selectedLayerToUpdate: LayerListModel;
+
+  //#endregion
+
+  //#endregion
+
+  //#region Constructor
+
+  constructor(
+    private mapService: MapOLService,
+    private layerListService: LayerListService,
+    private pubSubService: PubSubService,
+    private toast: ToastrService,
+    private translate: TranslateService,
+    private authService: AuthService,
+    private userPermService: UserPermissionService
+  ) {
+    //check permission
+    this._isAdmin = this.authService.isAdmin();
+    this.currentRole = this.authService.getCurrentRole();
+    if (!this._isAdmin) {
+      this.userPermService.getCurrentPermission(e => {
+        this._userPermission = e as UserPermisisonModel[];
+      })
+    }
+  }
+
+  //#endregion
+
+  //#region Lifecycle Hook
+
+  ngAfterViewInit(): void {
+    this._registryView();
+    this._registryMap();
+    this._registryMapTool();
+    this._registryViewEvent();
+    this._registryMapEvent();
+    this._registryBaseLayer();
+    this._getListLayer();
+    this._registryFunctionLayer();
+    this._registryFunctionLayerEvent();
+  }
+
+  //#endregion
+
+  //#region Map
+
+  private _registryView() {
+    this._view = this.mapService.initDefaultView();
+  }
+
+  private _registryMap() {
+    this._map = this.mapService.initDefaultMap(this._mapElementRef, this._view);
+  }
+
+  private _registryMapTool() {
+    const scaleLineHTMLElement = this._scaleLineElementRef?.nativeElement as HTMLElement;
+    const scaleLineControl = this.mapService.initScaleLine(scaleLineHTMLElement);
+    this._map.addControl(scaleLineControl);
+
+    const innerScaleLineHTMLElement = scaleLineHTMLElement.querySelector('.ol-scale-line-inner') as HTMLElement;
+    this.mapService.setStyleScaleLine(innerScaleLineHTMLElement);
+
+    this._userPosition = this.mapService.initTrackPosition(this._view);
+  }
+
+  private _registryViewEvent() {
+    // this._view.on('change:resolution', event => {
+    //   // const extent = this._view.calculateExtent(this._map.getSize());
+    //   // const source = this._districtTileLayer.getSource();
+    //   // this.mapService.configureTilesOriginParam(source, extent, this._view.getZoom());
+    // });
+  }
+
+  private _registryMapEvent() {
+    this._map.on('click', event => {
+      const resolution = this._view.getResolution();
+      const pixel = event.pixel;
+      const featureLikes = this._map.getFeaturesAtPixel(pixel);
+      const features = featureLikes as Feature[];
+      if (!features?.length) return;
+
+      for (const feature of features) {
+        // Không đánh dấu lớp Quận/huyện
+        const isDistrictFeature = this._districtVectorImageLayer.getSource().hasFeature(feature);
+        if (isDistrictFeature) continue;
+
+        // Không đánh dấu lớp Phường/xã
+        const isWardFeature = this._wardVectorImageLayer.getSource().hasFeature(feature);
+        if (isWardFeature) continue;
+
+        // Không đánh dấu cho marker mới tạo
+        const isDrawCreateFeature = this._drawCreateLayer.getSource().hasFeature(feature);
+        if (isDrawCreateFeature) continue;
+
+        // Không đánh dấu cho feature tìm kiếm
+        const isDrawSearchFeature = this._drawSearchLayer.getSource().hasFeature(feature);
+        if (isDrawSearchFeature) continue;
+
+        const dataId = feature.getProperties()['Id'];
+        if (!dataId) continue;
+
+        const layer = this.listLayers.find(element => {
+          const source = element.vectorImageLayer?.getSource();
+          if (!source) return;
+
+          const hasFeature = source.hasFeature(feature);
+          return hasFeature;
+        });
+
+        if (!layer) continue;
+
+        const maxResolution = layer.vectorImageLayer.getMaxResolution();
+        if (resolution > maxResolution) continue;
+
+        this.mapService.removeFeature(this._singleHighlightLayer?.getSource());
+        this.mapService.addFeature(this._singleHighlightLayer?.getSource(), feature);
+
+        this._getDataSingleHighlightFeature(dataId, layer);
+
+        break;
+      }
+    });
+
+    // this._map.once('loadend', event => {
+    //   // const extent = this._view.calculateExtent(this._map.getSize());
+    //   // const source = this._districtTileLayer.getSource();
+    //   // this.mapService.configureTilesOriginParam(source, extent);
+    // });
+  }
+
+  private _registryBaseLayer() {
+    const WMTSCapabilities = this.mapService.getWMTSCapabilities();
+    this._districtTileLayer = this.mapService.initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities);
+    // this._districtTileLayer = this.mapService.initDistrictTileLayer();
+    // this._wardTileLayer = this.mapService.initWardTileLayerByWMTSCapabilities(WMTSCapabilities);
+    // this._wardTileLayer = this.mapService.initWardTileLayer();
+
+    this._districtVectorImageLayer = this.mapService.initDistrictVectorImageLayer();
+    this._wardVectorImageLayer = this.mapService.initWardVectorImageLayer();
+
+    this._map.addLayer(this._districtTileLayer);
+    // this._map.addLayer(this._wardTileLayer);
+    this._map.addLayer(this._districtVectorImageLayer);
+    this._map.addLayer(this._wardVectorImageLayer);
+  }
+
+  private _registryDataLayer() {
+    if (!this.sortedListLayers) return;
+
+    const dataSource = this.mapService.initMultipleLayerTileWMSSourceByCode([]);
+    this._dataLayer = this.mapService.initTileLayer(dataSource);
+
+    for (const item of this.sortedListLayers) {
+      const vectorSource = this.mapService.initVectorSourceByCode(item.codeOnDb);
+      const vectorImageLayer = this.mapService.initVectorImageLayer(vectorSource);
+      vectorSource.once('featuresloadend', event => {
+        vectorImageLayer.setVisible(false);
+        vectorImageLayer.setMaxResolution(this._dataLayer.getMaxResolution());
+      });
+      this._map.addLayer(vectorImageLayer);
+      item.vectorImageLayer = vectorImageLayer;
+    }
+
+    this._map.addLayer(this._dataLayer);
+  }
+
+  private _registryFunctionLayer() {
+    this._userPositionLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_USER_POSITION_LAYER_STYLE);
+    this._multiHighlightLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_MULTI_HIGHLIGHT_LAYER_STYLE);
+    this._singleHighlightLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_SINGLE_HIGHLIGHT_LAYER_STYLE);
+    this._multiReviewImportFeatureLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_LAYER_STYLE);
+    this._drawCreateLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_LAYER_STYLE);
+    this._drawSearchLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_LAYER_STYLE);
+    this._singleHighlightModifyLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.STYLE_SINGLE_HIGHLIGHT_MODIFY_FEATURE);
+    this._measureLineLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.STYLE_MEASURE_FEATURE);
+    this._measurePolygonLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.STYLE_MEASURE_FEATURE);
+    this._modifyLayer = this.mapService.initVectorLayer(new VectorSource());
+
+    this._map.addLayer(this._userPositionLayer);
+    this._map.addLayer(this._multiHighlightLayer);
+    this._map.addLayer(this._singleHighlightLayer);
+    this._map.addLayer(this._multiReviewImportFeatureLayer);
+    this._map.addLayer(this._drawCreateLayer);
+    this._map.addLayer(this._drawSearchLayer);
+    this._map.addLayer(this._singleHighlightModifyLayer);
+    this._map.addLayer(this._measureLineLayer);
+    this._map.addLayer(this._measurePolygonLayer);
+    this._map.addLayer(this._modifyLayer);
+  }
+
+  private _registryFunctionLayerEvent() {
+    this._userPosition.on('change:tracking', event => {
+      const geolocation = event.target;
+      const tracking = geolocation.getTracking();
+      if (tracking) {
+        geolocation.once('change:accuracyGeometry', event => {
+          const geolocation = event.target;
+          const coordinates = geolocation.getPosition();
+          if (!coordinates) return;
+
+          const positionFeature = this.mapService.initFeature(new Point(coordinates));
+          const projection = this._userPosition.getProjection().getCode();
+          const maxResolution = this._userPositionLayer.getMaxResolution();
+          const zoom = this._view.getZoomForResolution(maxResolution);
+          this.mapService.addFeature(this._userPositionLayer?.getSource(), positionFeature);
+          this.mapService.goTo(this._view, coordinates, Math.ceil(zoom), projection);
+        });
+      } else {
+        this.mapService.removeFeature(this._userPositionLayer?.getSource());
+      }
+    });
+
+    this._singleHighlightLayer.getSource().on('addfeature', event => {
+      const feature = event.feature;
+      // Hạn chế số lượng Feature tối đa của lớp singleHighlightLayer là 1
+      const features = this._singleHighlightLayer.getSource().getFeatures();
+      if (features?.length > 1) {
+        features.forEach(element => {
+          if (element === feature) return;
+          this._singleHighlightLayer.getSource().removeFeature(element);
+        });
+      }
+    });
+  }
+
+  //#endregion
+
+  //#region Event
+
+  //#region Event (List Layer Widget)
+
+  handleToggleLayer($event) {
+    const type = $event.type;
+    const isVisible = $event.checked;
+    const data = $event.data;
+    if (type === "single") {
+      const item = data?.length ? data[0] : undefined;
+      const layer = this.sortedListLayers.find(layer => layer.code === item?.code);
+      if (!layer) return;
+
+      this.mapService.toggleLayer(layer.vectorImageLayer, isVisible);
+
+      const listLayerCodeVisible = this.sortedListLayers.filter(element => element.vectorImageLayer?.getVisible());
+      const listLayerCode = listLayerCodeVisible.map(element => element.codeOnDb);
+
+      this.mapService.toggleListTileLayer(this._dataLayer, true, listLayerCode);
+
+      if (!isVisible) {
+        const features = layer.vectorImageLayer.getSource().getFeatures();
+        features.forEach(feature => {
+          const featureId = feature.getId();
+          this.mapService.removeFeature(this._singleHighlightLayer?.getSource(), featureId);
+        });
+      }
+    } else if (type === "all") {
+      const listLayerCode = this.sortedListLayers.map(element => element.codeOnDb);
+      this.mapService.toggleListTileLayer(this._dataLayer, isVisible, listLayerCode);
+
+      data?.forEach(element => {
+        const layer = this.sortedListLayers.find(layer => layer.code === element.code);
+        if (!layer) return;
+
+        this.mapService.toggleLayer(layer.vectorImageLayer, isVisible);
+      });
+
+      if (!isVisible) {
+        this.mapService.removeFeature(this._singleHighlightLayer?.getSource());
+      }
+    }
+  }
+
+  //#endregion
+
+  //#region Event (Search Widget)
+
+  handleSelectLayerSearch($event) {
+    const { code, subCode } = $event;
+    this._abortAllEvent();
+    this._getLayerFields(code, subCode);
+  }
+
+  handleDrawSearch($event) {
+    const { layer, shapeType, radius } = $event;
+    this._circleRadius = radius;
+    if (!layer || !shapeType) return;
+
+    this._abortAllEvent();
+    const layerSource = layer.vectorImageLayer.getSource();
+    const drawSearchSource = this._drawSearchLayer.getSource();
+    const multiHighlightSource = this._multiHighlightLayer.getSource();
+
+    if (shapeType !== DrawType.CircleChangeRadius) {
+      this._centerCircleRadius = undefined;
+    }
+
+    switch (shapeType) {
+      case DrawType.Box:
+      case DrawType.Circle:
+      case DrawType.PolygonFreehand:
+        this._drawSearch = this.mapService.initDrawInteraction(drawSearchSource, shapeType);
+        this._map.addInteraction(this._drawSearch);
+        this._drawSearch.on('drawend', event => {
+          const feature = event.feature;
+
+          const features = this.mapService.getIntersectFeature(layerSource, feature);
+          multiHighlightSource.addFeatures(features);
+
+          const listDataId = features.map(element => element.get('Id'));
+          this._getDataMultiHighlightFeature(listDataId, layer);
+
+          this._map.removeInteraction(this._drawSearch);
+        });
+        break;
+
+      case DrawType.CircleRadius:
+        this._drawSearch = this.mapService.initDrawInteraction(drawSearchSource, shapeType);
+        this._map.addInteraction(this._drawSearch);
+        this._drawSearch.on('drawstart', event => {
+          const feature = event.feature;
+          const geometry = feature.getGeometry();
+          const circle = geometry as Circle;
+          if (this._centerCircleRadius) circle.setCenter(this._centerCircleRadius);
+          circle.setRadius(this._circleRadius);
+
+          const features = this.mapService.getIntersectFeature(layerSource, feature);
+          multiHighlightSource.addFeatures(features);
+
+          const listDataId = features.map(element => element.get('Id'));
+          this._getDataMultiHighlightFeature(listDataId, layer);
+
+          this._drawSearch.finishDrawing();
+        });
+
+        this._drawSearch.on('drawend', event => {
+          const geometry = event.feature.getGeometry();
+          const circle = geometry as Circle;
+          this._centerCircleRadius = circle.getCenter();
+          this._map.removeInteraction(this._drawSearch);
+          return;
+        });
+        break;
+
+      case DrawType.CircleChangeRadius:
+        if (!this._centerCircleRadius) break;
+        const circle = this.mapService.initCircleGeometry(this._centerCircleRadius, radius)
+
+        const feature = this.mapService.initFeature(new Point(this._centerCircleRadius));
+        feature.setGeometry(circle);
+
+        this._drawSearchLayer.getSource().addFeature(feature);
+
+        const features = this.mapService.getIntersectFeature(layerSource, feature);
+        multiHighlightSource.addFeatures(features);
+
+        const listDataId = features.map(element => element.get('Id'));
+        this._getDataMultiHighlightFeature(listDataId, layer);
+        break;
+
+      default:
+        this.mapService.clearInteractionsByType(this._map, this._drawSearch);
+        break;
+    }
+  }
+
+  handleClearDrawSearch($event) {
+    if (!this._drawSearch) return;
+
+    this._abortDrawSearchEvent();
+    this._drawSearch = undefined;
+  }
+
+  handleRefreshDrawSearch($event) {
+    if (!this._drawSearch) return;
+
+    this._abortDrawSearchEvent();
+    this._centerCircleRadius = undefined;
+    this._map.addInteraction(this._drawSearch);
+  }
+
+  handleExportDataDrawSearchToExcel($event) {
+    const { data, layer } = $event;
+
+    const searchLayer = {
+      code: layer.code,
+      subCode: layer.subCode,
+      name: layer.name
+    } as LayerEditorModel;
+
+    if (!data?.length) return;
+
+    const listDataId = data.map(element => element.id.value);
+    this._exportDataDrawSearchToExcel(listDataId, searchLayer);
+  }
+
+  handleExportDataAttributeSearchToExcel($event) {
+    const { searchKey, layer } = $event;
+    if (!layer) return;
+
+    this._exportDataAttributeSearchToExcel(searchKey, layer);
+  }
+
+  //#endregion
+
+  //#region Event (Editor Widget)
+
+  handleSubmitEditorWidget($event) {
+    const data = $event as MapClickedModel;
+    if (!data) return;
+
+    const shape = data?.shape;
+    if (!shape) return;
+
+    const { type, coordinates } = shape;
+
+    this._coordinateData = {
+      shape: {
+        coordinates: coordinates,
+        type: type,
+      },
+      district: data.district,
+      ward: data.ward,
+    }
+
+    this._openPopupCreateFeature(this._selectedLayerToEditor);
+  }
+
+  handleRefreshEditorWidget() {
+    this.handleSelectLayerEditor({
+      mode: EditorWidgetConfig.mode.handmade,
+      data: this._selectedLayerToEditor
+    });
+    this._map.addInteraction(this._drawCreate);
+  }
+
+  handleCancelEditorWidget() {
+    this._abortDrawCreateEvent();
+    this._abortReviewImportFeatureEvent();
+    this._drawCreate = undefined;
+  }
+
+  handleSubmitImportExcelEditorWidget($event) {
+    debugger
+    const dataSubmit = $event;
+    if (!dataSubmit) return;
+
+    const selectedLayer = dataSubmit.selectedLayer as LayerListModel;
+    const { excelFileData, fileUpload, callback } = dataSubmit;
+    if (!selectedLayer || !excelFileData || !fileUpload) return;
+
+    this._importExcel(selectedLayer, excelFileData, fileUpload, callback);
+  }
+
+  handleReviewImportExcelEditorWidget($event) {
+    this._abortAllEvent();
+
+    const { type, data } = $event;
+    const features = data.map((element) => {
+      if (type === DrawType.Point) {
+        const coordStrArr = element.ShapeCoords.split(",");
+        const coordinate = [
+          parseFloat(coordStrArr[0]),
+          parseFloat(coordStrArr[1]),
+        ];
+        const point = this.mapService.initFeature(new Point(coordinate));
+        return point;
+      }
+      if (type === DrawType.Polygon) {
+        const coordStrArr = element.ShapeCoords.split(";");
+        const coordinates = [];
+        for (const coordStr of coordStrArr) {
+          const coord = coordStr.split(",");
+          const coordinate = [parseFloat(coord[0]), parseFloat(coord[1])];
+          coordinates.push(coordinate);
+        }
+        const polygon = this.mapService.initFeature(new Polygon([coordinates]));
+        return polygon;
+      }
+    });
+    this._multiReviewImportFeatureLayer.getSource().clear();
+    this._multiReviewImportFeatureLayer.getSource().addFeatures(features);
+  }
+
+  handleSubmitInputCoordinateEditorWidget($event) {
+    if (!$event) return;
+    const coordinate = $event;
+
+    const districtVectorImageSource = this._districtVectorImageLayer.getSource();
+    const wardVectorImageSource = this._wardVectorImageLayer.getSource();
+    const districtProperties = this.mapService.getDistrictPropertiesFeature(districtVectorImageSource, coordinate);
+    const wardProperties = this.mapService.getWardPropertiesFeature(wardVectorImageSource, coordinate);
+
+    this._coordinateData = {
+      shape: {
+        type: this._selectedLayerToEditor.shapeType,
+        coordinates: coordinate
+      },
+      district: districtProperties,
+      ward: wardProperties,
+    };
+
+    // Kiểm tra ngoài tỉnh Bình Dương
+    if (!districtProperties || !wardProperties) {
+      this._coordinateData.error = "editor-widget-add_feature_error";
+    }
+
+    // Kiểm tra điểm/vùng trùng nhau
+    const messageError = this._checkIntersectFeature(this._selectedLayerToEditor.vectorImageLayer.getSource(), DrawType.Point, coordinate);
+    if (messageError) {
+      this._coordinateData.error = messageError;
+    }
+
+    this.mapService.clearInteractionsByType(this._map, this._drawCreate);
+
+    const point = this.mapService.initFeature(new Point(coordinate));
+    this._drawCreateLayer.getSource().addFeature(point);
+
+    const maxResolution = this._drawCreateLayer.getMaxResolution();
+    const zoom = this._view.getZoomForResolution(maxResolution);
+    this.mapService.goTo(this._view, coordinate, Math.ceil(zoom));
+
+    this._editorWidgetComponent.subscribeDrawEnd(this._coordinateData);
+  }
+
+  handleSelectLayerEditor($event) {
+    this._popupEditorComponent.close();
+
+    this._abortAllEvent();
+
+    const mode = $event.mode;
+    if (!mode) return;
+
+    this._selectedLayerToEditor = $event.data;
+    this._getLayerFields(this._selectedLayerToEditor.code, this._selectedLayerToEditor.subCode);
+
+    if (mode == EditorWidgetConfig.mode.handmade) {
+      const drawSource = this._drawCreateLayer.getSource();
+      const shapeType = this._selectedLayerToEditor.shapeType;
+      if (shapeType === DrawType.Point) {
+        this._drawCreate = this.mapService.initDrawInteraction(drawSource, shapeType);
+        this._map.addInteraction(this._drawCreate);
+
+        this._drawCreate.on('drawend', event => {
+          const geometry = event.feature.getGeometry();
+          const point = geometry as Point;
+          const coordinate = point.getCoordinates();
+
+          const districtVectorImageSource = this._districtVectorImageLayer.getSource();
+          const wardVectorImageSource = this._wardVectorImageLayer.getSource();
+          const districtProperties = this.mapService.getDistrictPropertiesFeature(districtVectorImageSource, coordinate);
+          const wardProperties = this.mapService.getWardPropertiesFeature(wardVectorImageSource, coordinate);
+
+          const result: MapClickedModel = {
+            district: districtProperties,
+            ward: wardProperties,
+            shape: {
+              type: shapeType,
+              coordinates: coordinate
+            },
+          };
+
+          // Kiểm tra ngoài tỉnh Bình Dương
+          if (!districtProperties || !wardProperties) {
+            result.error = "editor-widget-add_feature_error";
+          }
+
+          // Kiểm tra điểm/vùng trùng nhau
+          const messageError = this._checkIntersectFeature(this._selectedLayerToEditor?.vectorImageLayer?.getSource(), shapeType, coordinate);
+          if (messageError) {
+            result.error = messageError;
+          }
+
+          this._editorWidgetComponent.subscribeDrawEnd(result);
+
+          this._map.removeInteraction(this._drawCreate);
+        });
+      }
+      if (shapeType === DrawType.Polygon) {
+        this._drawCreate = this.mapService.initDrawInteraction(drawSource, shapeType);
+        this._map.addInteraction(this._drawCreate);
+
+        this._drawCreate.on('drawend', event => {
+          const geometry = event.feature.getGeometry();
+          const polygon = geometry as Polygon;
+          const coordinatesArray = polygon.getCoordinates();
+          const extent = polygon.getExtent();
+
+          const result: MapClickedModel = {
+            district: null,
+            ward: null,
+            shape: {
+              type: this._selectedLayerToEditor.shapeType,
+              coordinates: coordinatesArray
+            }
+          };
+
+          const coordinatesWGS84 = coordinatesArray?.map(subCoordinates => {
+            const result = subCoordinates.map(coordinate => this.mapService.transformCoordinate(coordinate, SRID.VN2000.project, SRID.WGS84.project))
+            return result;
+          });
+
+          // Kiểm tra ngoài tỉnh Bình Dương
+          const districtFeatures = this._districtVectorImageLayer.getSource().getFeaturesInExtent(extent);
+          if (districtFeatures?.length > 0) {
+            const unionDistrictPolygon = districtFeatures.map(districtFeature => districtFeature.getGeometry() as Polygon);
+            const unionDistrictFeature = this.mapService.unionPolygon(unionDistrictPolygon);
+            const isFeatureInsideDistrict = this.mapService.isPolygonWithinPolygon(polygon, unionDistrictFeature as Polygon);
+            const isFeatureIntersectDistrict = this.mapService.isPolygonIntersectPolygon(polygon, unionDistrictFeature as Polygon);
+            if (!(isFeatureInsideDistrict && !isFeatureIntersectDistrict)) {
+              result.error = "editor-widget-add_feature_error";
+            }
+          }
+
+          // Kiểm tra vẽ hình phức tạp
+          if (coordinatesWGS84?.length > 0) {
+            const isComplex = MapLib.checkComplexPolygon(coordinatesWGS84[0]);
+            if (isComplex) {
+              result.error = "editor-widget-error_polygon_complex";
+            }
+          }
+
+          // Kiểm tra điểm/vùng trùng nhau
+          const messageError = this._checkIntersectFeature(this._selectedLayerToEditor?.vectorImageLayer?.getSource(), shapeType, coordinatesArray);
+          if (messageError) {
+            result.error = messageError;
+          }
+
+          this._editorWidgetComponent.subscribeDrawEnd(result);
+
+          this._map.removeInteraction(this._drawCreate);
+        });
+      }
+    }
+  }
+
+  //#endregion
+
+  //#region Event (Popup)
+
+  handleOpenPopupUpdateFeature($event) {
+    this._abortAllEvent();
+    this._selectedLayerToUpdate = $event.layer as LayerListModel;
+    const data = $event.data;
+    const size = $event.size;
+    const coordinates = data.shape.coordinates;
+    this._getLayerFields(this._selectedLayerToUpdate.code, this._selectedLayerToUpdate.subCode, fields => {
+      this._popupEditorComponent?.open(this._selectedLayerToUpdate, fields, size, data);
+      this._popupEditorComponent?.setCoordinatesFeature(coordinates);
+    });
+
+    const features = this._singleHighlightLayer?.getSource()?.getFeatures();
+    if (!features?.length) return;
+
+    const modifyFeature = features[0];
+    const modifyFeatureId = modifyFeature.getId().toString();
+    const layerCode = modifyFeatureId.split('.')?.length ? modifyFeatureId.split('.')[0] : undefined;
+    const layer = this.listLayers.find(element => element.codeOnDb === layerCode);
+    if (!layer) return;
+
+    this.mapService.addFeature(this._singleHighlightModifyLayer?.getSource(), modifyFeature);
+    this.mapService.modifyFeature(this._modifyLayer?.getSource(), modifyFeature, layer.iconUrl);
+
+    if (this._selectedLayerToUpdate.shapeType === DrawType.Point) {
+      this._modify = this.mapService.initModifyInteraction(this._modifyLayer);
+      this._modify.on('modifyend', event => {
+        const features = event.features?.getArray();
+        const activeFeature = features?.length ? features[0] : undefined;
+        if (!activeFeature) return;
+
+        const geometry = activeFeature.getGeometry();
+        const point = geometry as Point;
+        const coordinates = point.getCoordinates();
+
+        this._popupEditorComponent?.setCoordinatesFeature(coordinates);
+      });
+      this._map.addInteraction(this._modify);
+    }
+  }
+
+  handleSubmitPopupCreate($event) {
+    const data = $event;
+    const obj = this._dataProcessingForActionObj(data);
+    //create shape
+    obj['shape'] = this._coordinateData.shape;
+    //create dist/ward
+    if (this._selectedLayerToEditor.shapeType === DrawType.Point) {
+      obj['district'] = this._coordinateData.district;
+      obj['ward'] = this._coordinateData.ward;
+    }
+
+    this._addFeature(obj);
+  }
+
+  handleSavePopupUpdate($event) {
+    const data = $event.data;
+    const obj = this._dataProcessingForActionObj(data) as any;
+
+    if (this._selectedLayerToUpdate.shapeType === DrawType.Point) {
+      // Kiểm tra điểm/vùng trùng nhau
+      const messageError = this._checkIntersectFeature(this._selectedLayerToUpdate?.vectorImageLayer?.getSource(), obj?.shape?.type, obj?.shape?.coordinates);
+      if (messageError) {
+        this.toast.error(this.translate.instant(messageError));
+        return;
+      }
+    }
+
+    const coordinates = obj?.shape?.coordinates;
+    if (coordinates) {
+      const districtVectorImageSource = this._districtVectorImageLayer.getSource();
+      const wardVectorImageSource = this._wardVectorImageLayer.getSource();
+      const districtProperties = this.mapService.getDistrictPropertiesFeature(districtVectorImageSource, coordinates);
+      const wardProperties = this.mapService.getWardPropertiesFeature(wardVectorImageSource, coordinates);
+
+      if (!districtProperties || !wardProperties) {
+        this.toast.error(this.translate.instant("editor-widget-add_feature_error"));
+        return;
+      }
+
+      obj.district = districtProperties;
+      obj.ward = wardProperties;
+    }
+
+    this._updateFeature(this._selectedLayerToUpdate, $event.id, obj);
+  }
+
+  handleDeleteFeature($event) {
+    const layerCode = $event.code;
+    const layer = this.listLayers.find(element => element.code === layerCode);
+    layer?.vectorImageLayer?.getSource()?.refresh();
+
+    const feature = this._singleHighlightLayer.getSource().getFeatures()[0];
+    const geometry = feature.getGeometry();
+    const extent = geometry.getExtent();
+    this.mapService.reloadTileByExtent(this._view, this._dataLayer.getSource(), extent, geometry.getType() as DrawType);
+  }
+
+  handleClosePopupData() {
+    this.mapService.removeFeature(this._singleHighlightLayer?.getSource());
+  }
+
+  handleClosePopupUpdate() {
+    this._map.removeInteraction(this._modify);
+    this._modify = undefined;
+
+    this.mapService.removeFeature(this._singleHighlightModifyLayer?.getSource());
+    this.mapService.removeFeature(this._modifyLayer?.getSource());
+  }
+
+  //#endregion
+
+  //#region Event (Map)
+
+  handleZoomToFeature($event) {
+    const data = $event.data;
+    const layer = $event.layer as LayerListModel;
+    if (!data || !layer) return;
+
+    const dataId = data.id.value;
+    const source = layer.vectorImageLayer.getSource();
+    const singleHighlightSource = this._singleHighlightLayer.getSource();
+    if (!dataId || !source || !singleHighlightSource) return;
+
+    const features = source.getFeatures();
+    if (!features?.length) return;
+
+    const feature = features.find(element => element.get('Id') === dataId);
+    if (!feature) return;
+
+    this._getDataSingleHighlightFeature(dataId, layer);
+
+    singleHighlightSource.addFeature(feature);
+
+    const geometry = feature.getGeometry();
+    const coordinates = (geometry as Point | Polygon).getFirstCoordinate();
+    const maxResolution = this._singleHighlightLayer.getMaxResolution();
+    const zoom = this._view.getZoomForResolution(maxResolution);
+    this.mapService.goTo(this._view, coordinates, Math.ceil(zoom));
+  }
+
+  handleZoom($event) {
+    const stepZoom = Number($event);
+    if (isNaN(stepZoom)) return;
+
+    this.mapService.adjustZoomView(this._view, stepZoom);
+  }
+
+  handleGoToHome($event) {
+    this.mapService.goTo(this._view);
+  }
+
+  handleTrackPosition($event) {
+    const tracking = Boolean($event);
+    this._userPosition.setTracking(tracking);
+  }
+
+  handleOpenLayerlist() {
+    this._closeOtherWidgets(WidgetType.Layerlist);
+    if (!this._isShowLayerList) {
+      this._layerListComponent.open();
+      this._isShowLayerList = !this._isShowLayerList;
+    }
+    else this._layerListComponent.close();
+  }
+
+  handleOpenSearchWidget() {
+    this._closeOtherWidgets(WidgetType.SearchWidget);
+    if (!this._isShowSearchWidget) {
+      this._searchWidgetComponent.open();
+      this._isShowSearchWidget = !this._isShowSearchWidget;
+    }
+    else this._searchWidgetComponent.close();
+  }
+
+  handleOpenEditorWidget() {
+    this._closeOtherWidgets(WidgetType.EditorWidget);
+    if (!this._isShowEditorWidget) {
+      this._editorWidgetComponent.open();
+      this._isShowEditorWidget = !this._isShowEditorWidget;
+    }
+    else this._editorWidgetComponent.close();
+  }
+
+  handleCloseLayerlist() {
+    this._isShowLayerList = false;
+  }
+
+  handleCloseSearchWidget() {
+    this._isShowSearchWidget = false;
+    this._abortDrawSearchEvent();
+  }
+
+  handleCloseEditorWidget() {
+    this._isShowEditorWidget = false;
+    this._abortDrawCreateEvent();
+  }
+
+  //#endregion
+
+  //#region Event (Add-on)
+
+  handleMeasure($event) {
+    this._abortDrawSearchEvent();
+    this._abortDrawCreateEvent();
+    this._abortDrawUpdateEvent();
+    this._abortReviewImportFeatureEvent();
+    const type = $event as MeasureType;
+    let measureTooltipElement: HTMLElement;
+    let measureTooltip: Overlay;
+
+    const polygonElement = this._overlayMeasurePolygon?.getElement();
+    const lineElement = this._overlayMeasureLine?.getElement();
+
+    switch (type) {
+      case MeasureType.Area:
+        this._toggleDrawMeasureTool(MeasureType.Area);
+
+        if (polygonElement) polygonElement.hidden = false;
+        if (lineElement) lineElement.hidden = true;
+        if (this._drawMeasurePolygon) break;
+
+        measureTooltipElement = document.createElement('div');
+        this.mapService.setStyleOverlay(measureTooltipElement);
+        measureTooltip = this.mapService.createHelpTooltip(measureTooltipElement);
+        this._overlayMeasurePolygon = measureTooltip;
+        this._map.addOverlay(measureTooltip);
+
+        this._drawMeasurePolygon = this.mapService.initDrawInteraction(this._measurePolygonLayer.getSource(), DrawType.Polygon, StyleConstant.STYLE_MEASURE_DRAW);
+        this._modifyMeasurePolygon = this.mapService.initModifyInteraction(this._measurePolygonLayer);
+        this._snapMeasurePolygon = this.mapService.initSnapInteraction(this._measurePolygonLayer.getSource());
+        this._map.addInteraction(this._drawMeasurePolygon);
+        this._map.addInteraction(this._modifyMeasurePolygon);
+        this._map.addInteraction(this._snapMeasurePolygon);
+
+        this._drawMeasurePolygon.on('drawstart', event => {
+          const feature = event.feature;
+          feature.getGeometry().on('change', event => {
+            const geom = event.target;
+            const output = this.mapService.formatArea(geom);
+            const tooltipCoord = geom.getInteriorPoint().getCoordinates();
+            const polygonElement = this._overlayMeasurePolygon?.getElement();
+            if (polygonElement) {
+              polygonElement.innerHTML = output;
+            }
+            measureTooltip.setPosition(tooltipCoord);
+          });
+        });
+
+        this._drawMeasurePolygon.on('drawend', event => {
+          measureTooltip.setOffset([0, -7]);
+          measureTooltipElement = null;
+          this.mapService.createMeasureTooltip(measureTooltipElement);
+          this._map.removeInteraction(this._drawMeasurePolygon);
+        });
+
+        break;
+      case MeasureType.Distance:
+        this._toggleDrawMeasureTool(MeasureType.Distance);
+
+        if (polygonElement) polygonElement.hidden = true;
+        if (lineElement) lineElement.hidden = false;
+        if (this._drawMeasureLine) break;
+
+        measureTooltipElement = document.createElement('div');
+        this.mapService.setStyleOverlay(measureTooltipElement);
+        measureTooltip = this.mapService.createHelpTooltip(measureTooltipElement);
+        this._overlayMeasureLine = measureTooltip;
+        this._map.addOverlay(measureTooltip);
+
+        this._drawMeasureLine = this.mapService.initDrawInteraction(this._measureLineLayer.getSource(), DrawType.LineString, StyleConstant.STYLE_MEASURE_DRAW);
+        this._modifyMeasureLine = this.mapService.initModifyInteraction(this._measureLineLayer);
+        this._snapMeasureLine = this.mapService.initSnapInteraction(this._measureLineLayer.getSource());
+        this._map.addInteraction(this._drawMeasureLine);
+        this._map.addInteraction(this._modifyMeasureLine);
+        this._map.addInteraction(this._snapMeasureLine);
+
+        this._drawMeasureLine.on('drawstart', event => {
+          const feature = event.feature;
+          feature.getGeometry().on('change', event => {
+            const geom = event.target;
+            const output = this.mapService.formatLength(geom);
+            const tooltipCoord = geom.getLastCoordinate();
+            const polygonElement = this._overlayMeasureLine?.getElement();
+            if (polygonElement) {
+              polygonElement.innerHTML = output;
+            }
+            measureTooltip.setPosition(tooltipCoord);
+          });
+        });
+
+        this._drawMeasureLine.on('drawend', event => {
+          measureTooltip.setOffset([0, -7]);
+          measureTooltipElement = null;
+          this.mapService.createMeasureTooltip(measureTooltipElement);
+          this._map.removeInteraction(this._drawMeasureLine);
+        });
+
+        break;
+      case MeasureType.Refresh:
+        if (this._measurePolygonLayer.getOpacity()) {
+          if (polygonElement) polygonElement.parentNode?.removeChild(polygonElement);
+          this._abortDrawMeasureEvent(MeasureType.Area);
+          this.handleMeasure(MeasureType.Area);
+        }
+        else if (this._measureLineLayer.getOpacity()) {
+          if (lineElement) lineElement.parentNode?.removeChild(lineElement);
+          this._abortDrawMeasureEvent(MeasureType.Distance);
+          this.handleMeasure(MeasureType.Distance);
+        }
+        break;
+      case MeasureType.Delete:
+        if (polygonElement) polygonElement.parentNode?.removeChild(polygonElement);
+        if (lineElement) lineElement.parentNode?.removeChild(lineElement);
+        this._abortDrawMeasureEvent();
+        break;
+      default:
+        break;
+    }
+  }
+
+  //#endregion
+
+  //#endregion
+
+  //#region Data
+
+  private _getListLayer() {
+    this.layerListService.getList("").subscribe(rs => {
+      const result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listLayers = result.data as LayerListModel[];
+        this.sortedListLayers = [...this.listLayers].sort((curr, prev) => curr.shapeType < prev.shapeType ? 1 : curr.shapeType > prev.shapeType ? -1 : 0);
+        this._registryDataLayer();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  private _getLayerFields(layerCode, layerSubCode, callback?: Function) {
+    this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(response => {
+      const result = response as ApiReturnModel;
+      if (result.code == 0) {
+        const data = result.data as LayerFieldsModel[];
+        this.selectedLayerFieldsSearch = data;
+
+        if (callback instanceof Function) {
+          callback(data);
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  private _getDataSingleHighlightFeature(dataId: string, layer: LayerListModel) {
+    this.mapService.getFeatureOfLayerById(dataId, layer.code, layer.subCode).subscribe(rs => {
+      const result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        const data = result.data as ClickResultModel;
+        if (data) {
+          this._openPopupData(layer.name, layer.code, layer.subCode, data);
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  private _getDataMultiHighlightFeature(listDataId: string[], layer: LayerListModel) {
+    if (!listDataId?.length || !layer) {
+      this._searchWidgetComponent.showDataDrawSearch([]);
+      return;
+    }
+
+    this.mapService.getFeatureOfLayerByListId(listDataId, layer).subscribe(rs => {
+      const result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        const data = result?.data?.data;
+        if (!data?.length) return;
+
+        this._searchWidgetComponent.showDataDrawSearch(data);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  private _exportDataDrawSearchToExcel(listDataId: string[], searchLayer: LayerEditorModel) {
+    this.mapService.exportDrawSearchDataToExcel(listDataId, searchLayer).subscribe(rs => {
+      Basic.exportExcel(rs, searchLayer.code);
+    }, error => {
+      this.toast.error(error.message);
+    });
+  }
+
+  private _exportDataAttributeSearchToExcel(searchKey: string, layer: LayerEditorModel) {
+    this.mapService.exportAttributeSearchDataToExcel(layer.code, layer.subCode, searchKey).subscribe(rs => {
+      Basic.exportExcel(rs, layer.code);
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  private _importExcel(selectedLayer: LayerListModel, excelFileData, fileUpload, callback) {
+    this.mapService.importFeatureByExcelToLayer(selectedLayer.code, selectedLayer.subCode, fileUpload).subscribe(rs => {
+      if (callback instanceof Function) callback();
+
+      const result = rs as ApiReturnModel;
+      if (!this.authService.checkInvalidResponse(result)) {
+        this._exportResultModalComponent.open(excelFileData, result.data);
+      }
+
+      const source = selectedLayer?.vectorImageLayer?.getSource();
+      if (!source) return;
+
+      source.once('featuresloadend', event => {
+        const features = event.features;
+        features.forEach(feature => {
+          const geometry = feature.getGeometry();
+          const extent = geometry.getExtent();
+          this.mapService.reloadTileByExtent(this._view, this._dataLayer.getSource(), extent, geometry.getType() as DrawType);
+        });
+      });
+      source.refresh();
+    }, error => {
+      if (callback instanceof Function) callback();
+      this.toast.error(error.message);
+    })
+  }
+
+  private _addFeature(data: object) {
+    this.mapService.addFeatureToLayer(this._selectedLayerToEditor.code, this._selectedLayerToEditor.subCode, data).subscribe(rs => {
+      const result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("editor-widget-create_success") + this._selectedLayerToEditor.name);
+        const layer = this.listLayers.find(element => element.code === this._selectedLayerToEditor.code);
+        if (!layer) return;
+
+        // publish add success to Editor Widget
+        this._publishAddingSuccess();
+
+        this._map.removeInteraction(this._drawCreate);
+        this._drawCreate = undefined;
+
+        layer?.vectorImageLayer?.getSource()?.refresh();
+        const shape = data['shape'];
+        if (!shape) return;
+
+        const type = shape['type'];
+        const coordinates = type === DrawType.Point ? [...shape['coordinates'], ...shape['coordinates']] : new Polygon(shape['coordinates']).getExtent();
+        this.mapService.reloadTileByExtent(this._view, this._dataLayer.getSource(), coordinates, type);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  private _updateFeature(layer: LayerListModel, dataId: string, data: object) {
+    this.mapService.updateFeatureToLayer(layer.code, layer.subCode, dataId, data).subscribe(rs => {
+      const result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("editor-widget-update_success") + this._selectedLayerToUpdate.name);
+
+        this._map.removeInteraction(this._modify);
+        this._modify = undefined;
+
+        const feature = this.mapService.getFirstOrDefaultFeature(this._singleHighlightLayer?.getSource());
+        const geometry = feature.getGeometry();
+        const extent = geometry.getExtent();
+        this.mapService.reloadTileByExtent(this._view, this._dataLayer.getSource(), extent, geometry.getType() as DrawType);
+
+        const featureModify = this.mapService.getFirstOrDefaultFeature(this._modifyLayer?.getSource());
+        const geometryModify = featureModify.getGeometry();
+        const extentModify = geometryModify.getExtent();
+        this.mapService.reloadTileByExtent(this._view, this._dataLayer.getSource(), extentModify, geometryModify.getType() as DrawType);
+
+        this.mapService.removeFeature(this._singleHighlightLayer?.getSource());
+        this.mapService.removeFeature(this._singleHighlightModifyLayer?.getSource());
+        this.mapService.removeFeature(this._modifyLayer?.getSource());
+
+        layer.vectorImageLayer.getSource().refresh();
+
+        this._popupDataComponent.close();
+
+        // publish add success to Editor Widget
+        this._publishAddingSuccess();
+
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  //#endregion
+
+  //#region Method
+
+  private _openPopupData(layerName: string, layerCode: string, layerSubCode: string, data: any) {
+    this._popupDataComponent.open(layerName, data, layerCode, layerSubCode);
+    this._popupEditorComponent.close();
+  }
+
+  private _openPopupCreateFeature(layer: LayerListModel) {
+    this._getLayerFields(layer.code, layer.subCode, fields => {
+      this._popupEditorComponent?.open(layer, fields, PopupSize.MD);
+    });
+  }
+
+  private _closeOtherWidgets(openWidget: string) {
+    this._abortAllEvent();
+    const widgetType = openWidget as WidgetType;
+    switch (widgetType) {
+      case WidgetType.Layerlist:
+        this._searchWidgetComponent.close();
+        this._editorWidgetComponent.close();
+        break;
+      case WidgetType.SearchWidget:
+        this._layerListComponent.close();
+        this._editorWidgetComponent.close();
+        break;
+      case WidgetType.EditorWidget:
+        this._layerListComponent.close();
+        this._searchWidgetComponent.close();
+        break;
+      default:
+        break;
+    }
+  }
+
+  private _abortDrawSearchEvent() {
+    this.mapService.clearInteractionsByType(this._map, this._drawSearch);
+    this._drawSearchLayer.getSource().clear();
+    this._multiHighlightLayer.getSource().clear();
+    this._searchWidgetComponent?.clearAttributesSearch();
+  }
+
+  private _abortDrawCreateEvent() {
+    this.mapService.clearInteractionsByType(this._map, this._drawCreate);
+    this._drawCreateLayer.getSource().clear();
+    this._editorWidgetComponent?.clearResultDrawCreate();
+  }
+
+  private _abortDrawUpdateEvent() {
+    this.mapService.clearInteractionsByType(this._map, this._modify);
+    this._modifyLayer.getSource().clear();
+    this._singleHighlightModifyLayer.getSource().clear();
+    this._popupEditorComponent?.close();
+  }
+
+  private _abortReviewImportFeatureEvent() {
+    this._multiReviewImportFeatureLayer.getSource().clear();
+  }
+
+  private _abortDrawMeasureEvent(type: MeasureType = null) {
+    if (type === MeasureType.Area || type === null) {
+      this.mapService.removeFeature(this._measurePolygonLayer.getSource());
+      this._map.removeInteraction(this._drawMeasurePolygon);
+      this._map.removeInteraction(this._modifyMeasurePolygon);
+      this._map.removeInteraction(this._snapMeasurePolygon);
+      this._map.removeOverlay(this._overlayMeasurePolygon);
+      this._drawMeasurePolygon = undefined;
+      this._modifyMeasurePolygon = undefined;
+      this._snapMeasurePolygon = undefined;
+      this._overlayMeasurePolygon = undefined;
+    }
+    if (type === MeasureType.Distance || type === null) {
+      this.mapService.removeFeature(this._measureLineLayer.getSource());
+      this._map.removeInteraction(this._drawMeasureLine);
+      this._map.removeInteraction(this._modifyMeasureLine);
+      this._map.removeInteraction(this._snapMeasureLine);
+      this._map.removeOverlay(this._overlayMeasureLine);
+      this._drawMeasureLine = undefined;
+      this._modifyMeasureLine = undefined;
+      this._snapMeasureLine = undefined;
+      this._overlayMeasurePolygon = undefined;
+    }
+    if (type === null) {
+      this._addOnWidgetComponent.abortMeasurementWidget();
+      this._addOnWidgetComponent.closeIntroInfoModal();
+    }
+  }
+
+  private _abortAllEvent() {
+    this._abortDrawSearchEvent();
+    this._abortDrawCreateEvent();
+    this._abortDrawUpdateEvent();
+    this._abortDrawMeasureEvent();
+    this._abortReviewImportFeatureEvent();
+  }
+
+  private _toggleDrawMeasureTool(type: MeasureType) {
+    if (type !== MeasureType.Area && type !== MeasureType.Distance) return;
+
+    const isActive = type === MeasureType.Area;
+    this._measureLineLayer?.setOpacity(Number(!isActive));
+    this._drawMeasureLine?.setActive(!isActive);
+    this._modifyMeasureLine?.setActive(!isActive);
+    this._snapMeasureLine?.setActive(!isActive);
+
+    this._measurePolygonLayer?.setOpacity(Number(isActive));
+    this._drawMeasurePolygon?.setActive(isActive);
+    this._modifyMeasurePolygon?.setActive(isActive);
+    this._snapMeasurePolygon?.setActive(isActive);
+  }
+
+  private _dataProcessingForActionObj(data) {
+    let obj = {}
+    for (const [key, value] of Object.entries(data)) {
+      let _value = value as any
+      if (_value.componentUi == "Combobox(SingleChoice)") {
+        if (_value.value) {
+          obj[key] = {
+            code: _value.value
+          }
+        } else {
+          obj[key] = null
+        }
+      } else if (_value.type == "ArrayObjType" && _value.componentUi == "Combobox(MultiChoice)") {
+        if (_value.value) {
+          let stringArr = _value.value as string[];
+          let arr = [];
+          for (let i of stringArr) {
+            arr.push({
+              code: i
+            })
+          }
+          obj[key] = arr;
+        } else {
+          obj[key] = null
+        }
+      } else if (_value.type == "string" && _value.componentUi == "InputText") {
+        obj[key] = Basic.trimAndRemoveDoubleSpace(_value.value);
+      } else if (_value.type == "DateTime") {
+        obj[key] = Basic.DateTimeLocalToDateTime(_value.value);
+      } else {
+        obj[key] = _value.value;
+      }
+      //edit coordinates/district/ward
+      if (key === "district" || key === "shape") {
+        obj["district"] = {
+          code: _value.code
+        };
+      }
+      if (key === "ward") {
+        obj["ward"] = {
+          code: _value.code
+        };
+      }
+      if (key === "shape") {
+        obj["shape"] = _value;
+      }
+      //applied fields
+      if (key === "appliedFields") {
+        obj["appliedFields"] = _value;
+      }
+    }
+
+    return obj;
+  }
+
+  private _publishAddingSuccess() {
+    this._popupEditorComponent.close();
+    this._editorWidgetComponent.addingSuccess();
+  }
+
+  private _checkIntersectFeature(source: VectorSource, type: string, coordinates: Coordinate | Coordinate[][]): string {
+    let messageError = 'editor-widget-error_geometry_invalid';
+    if (!source || !type || !coordinates) return messageError;
+
+    let geometry: Geometry;
+    if (type === DrawType.Point) {
+      geometry = this.mapService.initCircleGeometry(coordinates as Coordinate);
+      messageError = 'editor-widget-error_point_intersect';
+    }
+    else if (type === DrawType.Polygon) {
+      geometry = new Polygon(coordinates);
+      messageError = 'editor-widget-error_polygon_intersect';
+    }
+
+    if (!geometry) {
+      return messageError;
+    }
+
+    const feature = this.mapService.initFeature(geometry);
+    const features = this.mapService.getIntersectFeature(source, feature);
+    if (features?.length === 0) {
+      messageError = undefined;
+    }
+    return messageError;
+  }
+
+  //#endregion
+
+}

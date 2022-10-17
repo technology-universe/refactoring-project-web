@@ -10,6 +10,8 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 })
 export class AdministrativeDocumentTypeService {
     mainApiUrl = environment.MAIN_API_URL;
+    catApiUrl = environment.CAT_API_URL;
+
     //auth
     token: string;
     userId: string;
@@ -20,24 +22,24 @@ export class AdministrativeDocumentTypeService {
     }
 
     getAllAdministrativeDocumentTypes() {
-        const url = this.mainApiUrl.concat(Constant.ADMSTRDOCTYPE_LIST);
+        const url = this.catApiUrl.concat(Constant.ADMSTRDOCTYPE_LIST);
         return this.http.get(url);
     }
 
     searchAdministrativeDocumentTypes(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.ADMSTRDOCTYPE_SEARCH).replace("{sortBy}", sortBy)
+        const url = this.catApiUrl.concat(Constant.ADMSTRDOCTYPE_SEARCH).replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
         return this.http.get(url)
     }
 
     create(data: any) {
-        const url = this.mainApiUrl.concat(Constant.ADMSTRDOCTYPE_CRUD).replace("/{id}", "");
+        const url = this.catApiUrl.concat(Constant.ADMSTRDOCTYPE_CRUD).replace("/{id}", "");
         return this.http.post(url, data);
     }
 
     update(data: any, id: string) {
-        const url = this.mainApiUrl.concat(Constant.ADMSTRDOCTYPE_CRUD).replace("{id}", id);
+        const url = this.catApiUrl.concat(Constant.ADMSTRDOCTYPE_CRUD).replace("{id}", id);
         return this.http.put(url, data);
     }
 }

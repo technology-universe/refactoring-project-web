@@ -27,6 +27,8 @@ import { NgxDocViewerModule } from 'ngx-doc-viewer';
 import { DangerChemiscalMngForDocComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/link-table-mng/childs/danger-chemiscal-mng/danger-chemiscal-mng.component';
 import { CreateDcForDocComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/link-table-mng/childs/danger-chemiscal-mng/create-dc/create-dc.component';
 import { EFormResponseComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/e-form-response/e-form-response.component';
+import { TabDocumentInforComponent } from './detail-document/tabs/tab-document-infor/tab-document-infor.component';
+import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 
 @NgModule({
   declarations: [
@@ -51,7 +53,8 @@ import { EFormResponseComponent } from './detail-document/tabs/tab-handle/tabs-c
     ModalLicenseComponent,
     DangerChemiscalMngForDocComponent,
     CreateDcForDocComponent,
-    EFormResponseComponent
+    EFormResponseComponent,
+    TabDocumentInforComponent
   ],
   imports: [
     CommonModule,
@@ -59,7 +62,8 @@ import { EFormResponseComponent } from './detail-document/tabs/tab-handle/tabs-c
     SharedModule,
     ReusedModule,
     MajorHandlingModule,
-    NgxDocViewerModule
+    NgxDocViewerModule,
+    AutoFormModule,
   ],
   exports: [
     InfoGeneralComponent,

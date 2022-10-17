@@ -2,7 +2,6 @@ import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angu
 import {NgbModal, ModalDismissReasons, NgbModalRef} from '@ng-bootstrap/ng-bootstrap';
 import { LayerFieldsModel, LayerListModel, ChildTableModel } from '@shared/models/layerlist.model';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { MapService } from '@core/map/services/map.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
@@ -13,6 +12,7 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { CreateDcForDocComponent } from './create-dc/create-dc.component';
+import { MapOLService } from '@app/core/map-ol/services/map.service';
 
 @Component({
   selector: 'danger-chemiscal-mng-modal-for-doc',
@@ -40,7 +40,7 @@ export class DangerChemiscalMngForDocComponent implements OnInit {
   childData: ChildTableModel = new ChildTableModel;
   childLayer: LayerListModel = new LayerListModel;
   childFields: LayerFieldsModel[] = [];
-  notShowingFields: string[] = ["id", "createdat", "updatedat", "statusupdat", "shape", "district", "ward"];
+  notShowingFields: string[] = ["id", "createdat", "updatedat", "statusupdat", "shape", "district", "ward", "tradecode"];
   
   dangerChemicalCode: string = "ChemicalDanger";
   tradeCode: string = "";
@@ -58,7 +58,7 @@ export class DangerChemiscalMngForDocComponent implements OnInit {
   _permissionDeleteType: PermissionType = PermissionType.delete;
 
   constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
-    private authService: AuthService, private mapService: MapService, private userPermService: UserPermissionService) { }
+    private authService: AuthService, private mapService: MapOLService, private userPermService: UserPermissionService) { }
 
   ngOnInit(): void {
     if (!this.centerPage) this.centerPage = false;
@@ -70,6 +70,7 @@ export class DangerChemiscalMngForDocComponent implements OnInit {
   }
 
   open(tradeCode: string, data: ChildTableModel, parentData: any, parentLayer: LayerListModel) {
+    
     this.childData = new ChildTableModel;
     this.childLayer = new LayerListModel;
     this.childFields = [];
@@ -149,21 +150,23 @@ export class DangerChemiscalMngForDocComponent implements OnInit {
 
   loadData(tradeCode: string, searchKey: string) {
     this.isShowLoading = true;
-      this.mapService.getLinkTableByCode(this.dangerChemicalCode, tradeCode, searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        this.isShowLoading = false;
-        if (result.code == 0) {
-          this.showingData = result.data;
-        } else if (result.code == 4) {
-          this.showingData = [];
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.isShowLoading = false;
-        this.toast.error(error.message);
-      })
-
+    
+    // this.mapService.getLinkTableByCode(this.dangerChemicalCode, tradeCode, searchKey)
+    let code = this.parentData.code;
+    this.mapService.getLinkTableChildByCode(this.dangerChemicalCode, code, tradeCode, searchKey).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      this.isShowLoading = false;
+      if (result.code == 0) {
+        this.showingData = result.data;
+      } else if (result.code == 4) {
+        this.showingData = [];
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.isShowLoading = false;
+      this.toast.error(error.message);
+    })
   }
 
   returnFieldData(objField: LayerFieldsModel, data){

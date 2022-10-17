@@ -115,6 +115,7 @@ export class EnterpriseDpiComponent implements OnInit {
       filterData.typeCode ? filterData.typeCode : "", 
       filterData.nationalityCode ? filterData.nationalityCode : "", 
       filterData.mainSectorCode ? filterData.mainSectorCode : "",
+      filterData.supportIndustryId ? filterData.supportIndustryId : "",
       filterData.group1 ? filterData.group1 : "", 
       filterData.group2 ? filterData.group2 : ""
     ).subscribe(rs => {
@@ -254,7 +255,9 @@ export class EnterpriseDpiComponent implements OnInit {
       maxCharterCapital: null,
       minCharterCapital: null,
       typeCode: "",
+      typeSectorCode: "",
       mainSectorCode: "",
+      supportIndustryId: "",
       group1: "",
       group2: "",
       nationalityCode: ""
@@ -288,6 +291,7 @@ export class EnterpriseDpiComponent implements OnInit {
       filterData.typeCode ? filterData.typeCode : "", 
       filterData.nationalityCode ? filterData.nationalityCode : "", 
       filterData.mainSectorCode ? filterData.mainSectorCode : "",
+      filterData.supportIndustryId ? filterData.supportIndustryId : "",
       filterData.group1 ? filterData.group1 : "", 
       filterData.group2 ? filterData.group2 : ""
     ).subscribe(rs => {

@@ -10,6 +10,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 })
 export class LegalDocumentTypeService {
     mainApiUrl = environment.MAIN_API_URL;
+    catApiUrl = environment.CAT_API_URL;
     //auth
     token: string;
     userId: string;
@@ -20,7 +21,7 @@ export class LegalDocumentTypeService {
     }
 
     getAllLegalDocumentTypes(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.LEGALDOCTYPE_LIST)
+        const url = this.catApiUrl.concat(Constant.LEGALDOCTYPE_LIST)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
@@ -28,12 +29,12 @@ export class LegalDocumentTypeService {
     }
 
     create(data: any) {
-        const url = this.mainApiUrl.concat(Constant.LEGALDOCTYPE_CRUD).replace("/{id}", "");
+        const url = this.catApiUrl.concat(Constant.LEGALDOCTYPE_CRUD).replace("/{id}", "");
         return this.http.post(url, data);
     }
 
     update(data: any, id: string) {
-        const url = this.mainApiUrl.concat(Constant.LEGALDOCTYPE_CRUD).replace("{id}", id);
+        const url = this.catApiUrl.concat(Constant.LEGALDOCTYPE_CRUD).replace("{id}", id);
         return this.http.put(url, data);
     }
 }

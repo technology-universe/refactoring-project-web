@@ -1,4 +1,15 @@
-<div class="map-view" #map>
-    <!-- <popup-sharing (onClose)="closePopupData()"></popup-sharing> -->
-    <selection-widget (onClickSearchRow)="onSelectionWidgetRowClick($event)"></selection-widget>
+<div class="esri-view">
+  <div class="map-view" #map>
+    <selection-widget
+      (onChangeTabTable)="handleChangeTabTable($event)"
+      (onClickRowTable)="handleZoomToFeature($event)"
+      (onSubmitSearch)="handleSubmitSearch($event)"
+    >
+    </selection-widget>
+    <popup-data-survey
+      [position]="'top-right'"
+      (onSubmit)="handleReloadAfterSubmitPopup($event)"
+      (onClose)="handleClosePopupData()"
+    ></popup-data-survey>
+  </div>
 </div>

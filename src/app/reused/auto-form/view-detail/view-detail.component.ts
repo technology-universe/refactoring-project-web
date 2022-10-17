@@ -1,7 +1,8 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, OnInit, Input, ViewChild } from '@angular/core';
 import { ObjectFieldModel } from '@shared/models/main.model';
 import { AutoFormProcess } from '@core/lib/auto-form-process';
 import { Basic } from '@core/lib/basic';
+import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
 
 @Component({
   selector: 'view-detail',
@@ -9,6 +10,8 @@ import { Basic } from '@core/lib/basic';
   styleUrls: ['./view-detail.component.scss']
 })
 export class ViewDetailComponent implements OnInit {
+  @ViewChild(ViewAttachFileModalComponent) _viewAttachFileModal: ViewAttachFileModalComponent;
+  
   @Input() objFields: ObjectFieldModel[];
   @Input() notShowFields: string[];
   @Input() data;
@@ -43,4 +46,13 @@ export class ViewDetailComponent implements OnInit {
     return Basic.formatDateTime(date);
   }
 
+  openDocViewer(srcUrl: string) {
+    this._viewAttachFileModal.open(srcUrl);
+  }
+
+  renderFileName(srcUrl: string) {
+    let arrItem = srcUrl.split('/');
+    let fileName = arrItem[arrItem.length - 1];
+    return fileName;
+  }
 }

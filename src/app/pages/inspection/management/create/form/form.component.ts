@@ -1,5 +1,4 @@
-import { Component, OnInit } from '@angular/core';
-import { MapService } from '@core/map/services/map.service';
+import { Component, OnInit, ViewChild , } from '@angular/core';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
@@ -7,13 +6,15 @@ import { LayerListModel, LayerFieldsModel, LayerEditorModel } from '@shared/mode
 import { FormSubscribedModel } from '@app/pages/maps/extended/shared/models/extended-management.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { PopupConfig } from '@reused/shared/config/popup.config';
-import { Basic } from '@app/core/lib/basic';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { Router } from "@angular/router";
 import { BasicService } from '@core/services/basic/basic.service';
 import { AutoFormProcess } from "@core/lib/auto-form-process";
-import { AutoFormRegex } from '@core/lib/auto-form-regex';
+import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
+import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
+import { PlanService } from '@app/pages/inspection/shared/services/plan.service';
+import { MapOLService } from '@app/core/map-ol/services/map.service';
 
 @Component({
   selector: 'extended-form',
@@ -21,7 +22,6 @@ import { AutoFormRegex } from '@core/lib/auto-form-regex';
   styleUrls: ['./form.component.scss']
 })
 export class FormComponent implements OnInit {
-  // @Output() onMapView = new EventEmitter<any>();
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   _data: any = {};
@@ -44,71 +44,90 @@ export class FormComponent implements OnInit {
   allFields: LayerFieldsModel[] = [];
   codeField: LayerFieldsModel = new LayerFieldsModel;
 
-  constructor(public translate: TranslateService, private router: Router, private mapService: MapService, private toast: ToastrService,
-    private layerListService: LayerListService, private authService: AuthService, private basicService : BasicService) {
+  //TODO i18ndev
+  @ViewChild(FileUploadModalComponent) _uploadFileModal: FileUploadModalComponent;
+  inspectionFileType: string = "InspectionDoc"
+  modalTitle: string = 'Tải tập tin';
+  title: string = "";
+  subTitle: string = "";
+  fileInfoUploaded: FilesUploadModel[] = [];
+  inspectionScopeStore: any;
+  selectedScope: any;
+
+  constructor(public translate: TranslateService, private router: Router, private mapService: MapOLService, private toast: ToastrService,
+    private layerListService: LayerListService, private authService: AuthService, private basicService: BasicService,
+    private planService: PlanService) {
     this._iscreateByCode = this.router.url.includes("/createByCode")
   }
 
   ngOnInit(): void {
   }
 
-  subscribedFromSelectionEnterprise(data: FormSubscribedModel) {
+  subscribedFromSelectionEnterprise(data: any) {
     this.selectionExtendedLayer = data.extendedLayer;
     this.selectionDataLayer = data.dataLayer;
     this.baseEntData = data.enterprise;
     this.publishData = data;
     this._isCreateExtened = data.isCreatePage;
     this._data = data.extendData;
+    this.selectedScope = data.selectedScope;
     this.getLayerFields(this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode);
   }
 
-  //#region Main Func + Auto Form
   back() {
     this.basicService.backToPreviousPage("inspection/management");
   }
 
-  getDataFromExtendedByCode(code, layerCode, layerSubCode) {
-    this.mapService.getFeatureOfLayerByCode(code, layerCode, layerSubCode).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        if (result.data[0]) {
-          this._data = result.data[0];
-          this._isCreateExtened = false;
-        } else {
-          this._data = null;
-          this._isCreateExtened = true;
-        }
-        this.filterNotInputFields();
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
+  // getDataFromExtendedByCode(code, layerCode, layerSubCode) {
+  //   this.mapService.getFeatureOfLayerByCode(code, layerCode, layerSubCode).subscribe(rs => {
+  //     let result = rs as ApiReturnModel;
+  //     if (result.code == 0) {
+  //       if (result.data[0]) {
+  //         this._data = result.data[0];
+  //         this._isCreateExtened = false;
+  //       } else {
+  //         this._data = null;
+  //         this._isCreateExtened = true;
+  //       }
+  //       this.filterNotInputFields();
+  //     } else {
+  //       if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  //     }
+  //   }, error => {
+  //     this.toast.error(error.message);
+  //   })
+  // }
+
+  // getDataFromExtendedById(id: string, layerCode: string, layerSubCode: string) {
+  //   this.mapService.getFeatureOfLayerById(id, layerCode, layerSubCode).subscribe(rs => {
+  //     let result = rs as ApiReturnModel;
+  //     if (result.code == 0) {
+  //       if (result.data[0]) {
+  //         this._data = result.data[0];
+  //         this._isCreateExtened = false;
+  //       } else {
+  //         this._data = null;
+  //         this._isCreateExtened = true;
+  //       }
+  //       this.filterNotInputFields();
+  //     } else {
+  //       if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  //     }
+  //   }, error => {
+  //     this.toast.error(error.message);
+  //   })
+  // }
+
+  //#region upload file
+  openUploadFileModal() {
+    this._uploadFileModal.open(this.modalTitle, this.title, this.subTitle);
   }
 
-  getDataFromExtendedById(id: string, layerCode: string, layerSubCode: string) {
-    this.mapService.getFeatureOfLayerById(id, layerCode, layerSubCode).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        if (result.data[0]) {
-          this._data = result.data[0];
-          this._isCreateExtened = false;
-        } else {
-          this._data = null;
-          this._isCreateExtened = true;
-        }
-        this.filterNotInputFields();
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
+  updateURL($event) {
+    this.fileInfoUploaded = [...$event];
   }
-
   //#endregion
-  
+
   //#region Auto Form
   getCodeField() {
     this.codeField = new LayerFieldsModel;
@@ -118,7 +137,31 @@ export class FormComponent implements OnInit {
   }
 
   filterNotInputFields() {
-    this._returnData = AutoFormProcess.FormatToShowing(this._data, this._isCreateExtened, this.allFields, this._notShowingEditorFields);
+    let saveInspectionScopeValue = (inspectionCodeValue) => {
+      if (this._returnData['InspectionScope']) {
+        this._returnData['InspectionScope'].value = inspectionCodeValue;
+        this.inspectionScopeStore = this._returnData['InspectionScope'];
+        delete this._returnData['InspectionScope'];
+      }
+    };
+
+    if (this._iscreateByCode) { // button tạo mới trong form Chi tiết. this._data = null;
+      this._returnData = AutoFormProcess.FormatToShowing(null, true, this.allFields, this._notShowingEditorFields);
+
+      let inspectionCode = this._data.inspectionScope.code;
+      saveInspectionScopeValue(inspectionCode);
+    } else {
+      if (this._isCreateExtened) { // button tạo mới ngoài form Chi tiết. this._data = null;
+        this._returnData = AutoFormProcess.FormatToShowing(this._data, true, this.allFields, this._notShowingEditorFields);
+
+        saveInspectionScopeValue(null);
+      } else { // button chỉnh sửa trong form Chi tiết.
+        this._returnData = AutoFormProcess.FormatToShowing(this._data, false, this.allFields, this._notShowingEditorFields);
+
+        let inspectionCode = this._data.inspectionScope.code;
+        saveInspectionScopeValue(inspectionCode);
+      }
+    }
   }
 
   onFormChange($event) {
@@ -144,16 +187,48 @@ export class FormComponent implements OnInit {
   //#endregion
 
   submit() {
+    if (this._iscreateByCode) { // button tạo mới trong form Chi tiết.
+      this._returnData["InspectionScope"] = this.inspectionScopeStore;
+    } else {
+      if (this._isCreateExtened) { // button tạo mới ngoài form Chi tiết.
+        this._returnData["InspectionScope"] = this.inspectionScopeStore;
+        this._returnData["InspectionScope"].value = this.selectedScope.code;
+      } else {
+        this._returnData["InspectionScope"] = this.inspectionScopeStore;
+      }
+    }
+
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     if (requirementData.isValid) {
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-      data["Code"] = this.baseEntData.code;
+      // if (this.selectedScope === 'OUTPLAN') {
+      //   data["Fields"] = this.selectionDataLayer;
+      // }
+      if (!data["Fields"]) data["Fields"] = this.selectionDataLayer;
+      data["Code"] = this.baseEntData.businessCode;
       data["Name"] = this.baseEntData.name;
+
+      let filesUpload = [];
+      for (let item of this.fileInfoUploaded) {
+        let itemFile = {
+          "InspectionCode": data["Code"],
+          "FileName": item.fileName,
+          "Name": item.name,
+          "FileSize": item.fileSize.toString(),
+          "FileType": this.inspectionFileType,
+          "FileURL": item.downloadFileURI
+        };
+        filesUpload.push(itemFile);
+      }
+      data["Files"] = filesUpload;
       if (this._isCreateExtened) this.createExtend(data)
       else this.updateExtend(this._data.id, data);
     } else {
       let fields = requirementData.invalidFields.join(", ");
-      this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
+      this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields));
+    }
+    if (this._returnData['InspectionScope']) {
+      delete this._returnData['InspectionScope'];
     }
   }
 

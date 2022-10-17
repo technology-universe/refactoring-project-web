@@ -221,7 +221,7 @@ export class CreateComponent implements OnInit {
   }
   //create user
   createUser(data: CreateUserModel){
-    this.userService.createUser(data).subscribe(rs => {
+    this.userService.createEnterpriseUser(data).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("user-create-success"));

@@ -60,4 +60,32 @@ export class SurveyPlanService {
       .replace("{id}", id);
     return this.http.delete(url);
   }
+
+  createSurveyPlace(data) {
+    const url = this.fstApiUrl.concat(FSTConstant.CREATE_SURVEY_PLACE);
+    return this.http.post(url, data);
+  }
+
+  deleteSurveyPlace(id: string) {
+    const url = this.fstApiUrl.concat(FSTConstant.CRUD_SURVEY_PLACE)
+      .replace("{id}", id);
+    return this.http.delete(url)
+  }
+
+  getListSurveyPlace(surveyCode: string, page: number, pageSize: number, sort: string, sortBy: string, searchKey: string) {
+    const url = this.fstApiUrl.concat(FSTConstant.LIST_PAGING_SURVEY_PLACE)
+      .replace("{surveyCode}", surveyCode)
+      .replace("{page}", "" + page)
+      .replace("{pageSize}", "" + pageSize)
+      .replace("{sort}", sort)
+      .replace("{sortBy}", sortBy)
+      .replace("{searchKey}", searchKey);
+    return this.http.get(url)
+  }
+
+  getSurveyPlaceById(id: string) {
+    const url = this.fstApiUrl.concat(FSTConstant.CRUD_SURVEY_PLACE)
+      .replace("{id}", id);
+    return this.http.get(url)
+  }
 }

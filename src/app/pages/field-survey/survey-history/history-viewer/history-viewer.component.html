@@ -8,7 +8,7 @@
         <perfect-scrollbar [config]="scrollbarBody">
             <div class="mb-2">
                 <h5>{{'label-class_title' | translate}}:<span style="color: red;"> *</span> </h5>
-                <selectbox-w-search #SurveyHistoryViewerSelectSearchBox [searchId]="'SurveyHistoryViewerId'" [data]="listLayers" [title]="selectboxTitle" (onSelect)="onSelectLayer($event)"></selectbox-w-search>
+                <selectbox-w-search #SurveyHistoryViewerSelectSearchBox [searchId]="'SurveyHistoryViewerId'" [data]="listLayers" [title]="selectboxTitle" (onSelect)="handleSelectLayer($event)"></selectbox-w-search>
             </div>
             <div class="mb-2">
                 <h5>{{'label-survey_title' | translate}}:<span style="color: red;"> *</span> </h5>

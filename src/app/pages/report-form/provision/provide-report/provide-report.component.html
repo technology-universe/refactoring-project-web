@@ -1,0 +1,25 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                    class="mdi mdi-keyboard-backspace"></i></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;"
+                        class="cursor-disabled">{{"sidebar-menu-enterprise_report" |
+                        translate}}</a></li>
+                <li class="breadcrumb-item"><a
+                        routerLink="/report-form/provision">{{"sidebar-menu-business_report_provide_infor" |
+                        translate}}</a></li>
+                <li class="breadcrumb-item active"><a>{{'enterprise-simple-report-management-provide-report'|
+                        translate}}</a></li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card full-height">
+        <div class="card-body">
+            <app-extended-form [hidden]="isSelectedEnterprise" class="w-100"></app-extended-form>
+        </div>
+    </div>
+</div>

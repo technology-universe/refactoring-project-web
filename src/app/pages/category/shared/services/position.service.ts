@@ -12,6 +12,7 @@ import { PositionModel } from '../models/position.model';
 })
 export class PositionService {
     mainApiUrl = environment.MAIN_API_URL;
+    catApiUrl = environment.CAT_API_URL;
     token: string
     userId: string
     constructor(private http: HttpClient) {
@@ -20,40 +21,37 @@ export class PositionService {
     }
 
     getList(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.POSITION_LIST)
-            .replace("{sortBy}", sortBy)
-            .replace("{sortOrder}", sortOrder)
-            .replace("{searchKey}", searchKey)
+        const url = this.catApiUrl.concat(Constant.POSITION_LIST)
         return this.http.get(url);
     }
 
     getDetail(id: string) {
-        const url = this.mainApiUrl.concat(Constant.POSITION_DETAIL).replace('{id}', id);
+        const url = this.catApiUrl.concat(Constant.POSITION_DETAIL).replace('{id}', id);
         return this.http.get(url);
     }
 
     getByParentId(parentId: string) {
-        const url = this.mainApiUrl.concat(Constant.POSITION_GET_BY_PARENTID).replace('{id}', parentId);
+        const url = this.catApiUrl.concat(Constant.POSITION_GET_BY_PARENTID).replace('{id}', parentId);
         return this.http.get(url);
     }
 
     create(data: any) {
-        const url = this.mainApiUrl.concat(Constant.POSITION_CREATE);
+        const url = this.catApiUrl.concat(Constant.POSITION_CREATE);
         return this.http.post(url, data);
     }
 
     update(data: PositionModel) {
-        const url = this.mainApiUrl.concat(Constant.POSITION_UPDATE).replace('{id}', data.id);
+        const url = this.catApiUrl.concat(Constant.POSITION_UPDATE).replace('{id}', data.id);
         return this.http.put(url, data);
     }
 
     delete(id: string) {
-        const url = this.mainApiUrl.concat(Constant.POSITION_DELETE).replace('{id}', id)
+        const url = this.catApiUrl.concat(Constant.POSITION_DELETE).replace('{id}', id)
         return this.http.delete(url)
     }
 
     getListHide(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.POSITION_GET_HIDE)
+        const url = this.catApiUrl.concat(Constant.POSITION_GET_HIDE)
             .replace("{userId}", userId)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
@@ -62,7 +60,7 @@ export class PositionService {
     }
 
     getListShow(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.POSITION_GET_SHOW)
+        const url = this.catApiUrl.concat(Constant.POSITION_GET_SHOW)
             .replace("{userId}", userId)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)

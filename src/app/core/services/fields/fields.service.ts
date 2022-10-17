@@ -6,6 +6,7 @@ import { TTL, CacheConst } from '@core/constant/AnyConstant';
 import { LayerFieldsModel } from '@shared/models/layerlist.model';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 import { ApiReturnModel } from '@shared/models/global.model';
+import { Constant } from '@app/core/constant/api-system/Constant';
 
 @Injectable({
   providedIn: 'root'
@@ -14,11 +15,17 @@ export class FieldsService {
   //this service use to init dictionary and dropdown for fields of Popup Component
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
+  itpApiUrl = environment.ITP_API_URL;
+  catApiUrl = environment.CAT_API_URL;
+  itdApiUrl = environment.ITD_API_URL;
+  pbApiUrl = environment.PB_API_URL;
+
+  reportApiUrl = environment.REPORT_API_URL;
   dictionary: LayerFieldsModel[] = [];
 
   constructor(private http: HttpClient) { }
 
-  getDictionaryForAllFields(){    
+  getDictionaryForAllFields(){
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_ALL_FIELDS);
     return this.http.get(url);
   }
@@ -38,7 +45,7 @@ export class FieldsService {
     if (dic) this.dictionary = JSON.parse(dic) as LayerFieldsModel[];
     if (this.dictionary.length == 0){
       this.generateDictionary()
-    } 
+    }
   }
 
   getFieldsDropdownData(code: string, parentId: string){
@@ -49,8 +56,19 @@ export class FieldsService {
     return this.http.get(url);
   }
 
-  getSelectboxForPopupEditor(apiUrl: string){    
-    let url = apiUrl.replace('{MainApiURL}/', this.mainApiUrl).replace('{SystemApiURL}/', this.systemApiUrl);
+  getSelectboxForPopupEditor(apiUrl: string){
+    let url = apiUrl.replace('{MainApiURL}/', this.mainApiUrl)
+    .replace('{SystemApiURL}/', this.systemApiUrl)
+    .replace('{ReportApiURL}/', this.reportApiUrl)
+    .replace('{CatApiURL}/', this.catApiUrl)
+    .replace('{ItdApiURL}/', this.itdApiUrl)
+    .replace('{ItpApiURL}/', this.itpApiUrl)
+    .replace('{PbApiURL}/', this.pbApiUrl)
+    return this.http.get(url);
+  }
+
+  getStatusOfReportTemplate(typeCode: string){
+    let url = this.systemApiUrl.concat(Constant.GET_STATUS_BY_OBJCLASS).replace("{typeCode}", typeCode);
     return this.http.get(url);
   }
 }

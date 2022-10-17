@@ -108,7 +108,9 @@ export class ConfigModalComponent implements OnInit {
       if (result.code == 0) {
         this.permUsers = [];
         for (let item of result.data as UserBPPermissionModel[]){
-          this.permUsers.push(item.user)
+          if (item.user) {
+            this.permUsers.push(item.user)
+          }
         }
         this.showingUsers = Basic.diffArray(this.allUsers, this.permUsers);
       } else {

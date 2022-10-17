@@ -2,7 +2,6 @@ import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angu
 import {NgbModal, ModalDismissReasons, NgbModalRef} from '@ng-bootstrap/ng-bootstrap';
 import { LayerFieldsModel, LayerListModel, ChildTableModel } from '@shared/models/layerlist.model';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { MapService } from '@core/map/services/map.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
@@ -15,6 +14,8 @@ import { MapModalForDocComponent } from './map-modal/map-modal.component';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { DangerChemiscalMngForDocComponent } from './childs/danger-chemiscal-mng/danger-chemiscal-mng.component';
+import { AutoFormProcess } from '@app/core/lib/auto-form-process';
+import { MapOLService } from '@app/core/map-ol/services/map.service';
 
 @Component({
   selector: 'link-table-mng-for-doc',
@@ -48,7 +49,8 @@ export class LinkTableMngForDocComponent implements OnInit {
   childData: ChildTableModel = new ChildTableModel;
   childLayer: LayerListModel = new LayerListModel;
   childFields: LayerFieldsModel[] = [];
-  notShowingFields: string[] = ["id", "createdat", "updatedat", "statusupdat", "shape", "district", "ward"]
+  // notShowingFields: string[] = ["id", "createdat", "updatedat", "statusupdat", "shape", "district", "ward"]
+  notShowingFields: string[] = ["code", "businesscode", "id", "createdat", "updatedat", "statusupdat", "shape", "objectid", "chemicaldangers", "tradecode"];
 
   parentLayer: LayerListModel = new LayerListModel;
   showingData: any = [];
@@ -64,7 +66,7 @@ export class LinkTableMngForDocComponent implements OnInit {
   _permissionDeleteType: PermissionType = PermissionType.delete;
 
   constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
-    private authService: AuthService, private mapService: MapService, private userPermService: UserPermissionService) { }
+    private authService: AuthService, private mapService: MapOLService, private userPermService: UserPermissionService) { }
 
   ngOnInit(): void {
     if (!this.centerPage) this.centerPage = false;
@@ -127,7 +129,32 @@ export class LinkTableMngForDocComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       })
+  }
 
+  checkUnitField(field: LayerFieldsModel): boolean {
+    if (!field) return false;
+    const extra = field?.extra;
+    if(extra && Basic.checkValidJSONString(extra)) {
+      const jsonExtra = JSON.parse(extra);
+      return jsonExtra?.isMeasureUnit;
+    }
+    return false;
+  }
+
+  getUnitField(field: LayerFieldsModel): LayerFieldsModel {
+    if (!field) return null;
+
+    for (const childField of this.childFields) {
+      const extra = childField?.extra;
+      if(extra && Basic.checkValidJSONString(extra)) {
+        const jsonExtra = JSON.parse(extra);
+        if(jsonExtra?.parentComponentUI === field.code) {
+          return childField;
+        }
+      }
+    }
+
+    return null;
   }
 
   getCurrentObjClass(layerCode, layerSubCode) {
@@ -158,6 +185,7 @@ export class LinkTableMngForDocComponent implements OnInit {
         this.isShowLoading = false;
         if (result.code == 0) {
           this.showingData = result.data;
+          console.log("showingData", this.showingData);
           this.getLayerFields(this.childData.code, this.childData.subCode);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -169,7 +197,37 @@ export class LinkTableMngForDocComponent implements OnInit {
 
   }
 
+  // returnFieldData(objField: LayerFieldsModel, data){
+  //   let returnData;
+  //   let returnVal = "";
+  //   for (const [key, value] of Object.entries(data)) {
+  //     if (key.toLowerCase() === objField.code.toLowerCase()) returnData = value;
+  //   } 
+  //   if (returnData) {
+  //     let checkTypeReturnString = ["string", "double", "int", "number", "float"];
+  //     if (checkTypeReturnString.includes(objField.dataType))  returnVal = returnData;
+  //     if (objField.componentUI == "Combobox(SingleChoice)") returnVal = returnData.name;
+  //     if (objField.componentUI == "Combobox(MultiChoice)") {
+  //       if (returnData && returnData.length > 0) {
+  //         returnVal = ""
+  //         for (let data of returnData) {
+  //           if (returnVal == "") returnVal = returnVal.concat(data.name);
+  //           else returnVal = returnVal.concat("<br>" + data.name);
+  //         }
+  //       }
+  //     } 
+  //     if (objField.dataType === "Date") returnVal = Basic.formatDate(returnData);
+  //     if (objField.dataType === "DateTime") returnVal = Basic.formatDateTime(returnData);
+
+  //     if (returnVal) return returnVal;
+  //     else return null;  
+  //   } else {
+  //     return null;
+  //   }
+  // }
+
   returnFieldData(objField: LayerFieldsModel, data){
+    if (!objField) return null;
     let returnData;
     let returnVal = "";
     for (const [key, value] of Object.entries(data)) {
@@ -178,6 +236,7 @@ export class LinkTableMngForDocComponent implements OnInit {
     if (returnData) {
       let checkTypeReturnString = ["string", "double", "int", "number", "float"];
       if (checkTypeReturnString.includes(objField.dataType))  returnVal = returnData;
+      if (objField.componentUI == "TextArea") returnVal = AutoFormProcess.formatTextArea(returnData);
       if (objField.componentUI == "Combobox(SingleChoice)") returnVal = returnData.name;
       if (objField.componentUI == "Combobox(MultiChoice)") {
         if (returnData && returnData.length > 0) {
@@ -190,7 +249,6 @@ export class LinkTableMngForDocComponent implements OnInit {
       } 
       if (objField.dataType === "Date") returnVal = Basic.formatDate(returnData);
       if (objField.dataType === "DateTime") returnVal = Basic.formatDateTime(returnData);
-
       if (returnVal) return returnVal;
       else return null;  
     } else {

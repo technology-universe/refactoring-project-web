@@ -50,7 +50,12 @@ export class Basic {
         if (datetimeLocal) {
             let returnData = "";
             let arr = datetimeLocal.split("T");
-            returnData = arr[0] + " " + arr[1] + ":00"
+            // returnData = arr[0] + " " + arr[1] + ":00"
+            if (arr[1].split(":").length === 2) {
+                returnData = arr[0] + " " + arr[1] + ":00"
+            } else {
+                returnData = arr[0] + " " + arr[1]
+            }
             return returnData;
         } 
         else return null;
@@ -283,8 +288,10 @@ export class Basic {
     }
 
     public static formatDateTime(dateTime: string){
+
         const [date, time] = dateTime.split(' ');
         const [year, month, day] = date.split('-');
+        // console.log(`${day}-${month}-${year}`);
         if (time) return `${time} ${day}-${month}-${year}`;
         else return `${day}-${month}-${year}`;
     }

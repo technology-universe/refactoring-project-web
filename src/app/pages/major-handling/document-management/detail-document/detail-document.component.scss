@@ -61,11 +61,13 @@ $b: 1;
         background-color: hsla(0, 89%, 62%, $opa);
     } @else if $i == 7 {
         background-color: #2f74ff;
+    } @else if $i == 8 {
+        background-color: red;
     } @else {
         background-color: hsla(299, 87%, 35%, $opa);
     }
 }
-@for $i from 0 through 8 {
+@for $i from 0 through 9 {
     .backColor#{$i} {
         color: #fff;
         border-radius: 10px;
@@ -77,4 +79,9 @@ $b: 1;
         font-family: "ubuntu-medium", sans-serif;
         display: inline-block;
     }
+}
+
+.btn-status {
+    // border-radius: 15px;
+    // font-size: 0.7rem
 }

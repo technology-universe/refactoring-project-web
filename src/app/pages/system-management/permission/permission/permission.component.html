@@ -7,6 +7,9 @@
             <div class="mb-2">
                 <searchbox [id]='"searchPermissionId"' (onSearch)="searchObjClass($event)"></searchbox>
             </div>
+            <div class="col-12 text-right">
+                <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{showingData.length}}</b></span>
+            </div>
             <div class="table-responsive">
                 <table class="table table-borderless table-hover">
                     <thead class="table-light">

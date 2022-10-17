@@ -40,6 +40,9 @@ export class MainComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
+
+
+  totalRowOfTable: number = 0;
   
   constructor(public authService: AuthService, public userService: UserService, private routerService: Router, public activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) {
@@ -101,6 +104,7 @@ export class MainComponent implements OnInit {
         this.changeUrl();
         let data = result.data as ListPagingModel;
         this.totalUsers = data.totalElements;
+        this.totalRowOfTable = data.totalElements;
         this.listUsers = data.content as UsersModel[];
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

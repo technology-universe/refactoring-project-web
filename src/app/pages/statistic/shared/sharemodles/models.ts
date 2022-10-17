@@ -47,6 +47,7 @@ export interface wardNames {
 }
 
 export interface layer {
+	code?: string;
 	name: string;
 	nameEn?: string;
 }
@@ -122,7 +123,8 @@ export interface statisticPBDoc{
 	toDate: string,
 	departmentCode: string,
 	criteriaCode: string,
-	admstrProcedCode: string
+	admstrProcedCode: string,
+    resultCode : string
 }
 
 export interface listCri{

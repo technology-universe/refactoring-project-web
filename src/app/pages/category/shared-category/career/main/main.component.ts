@@ -4,7 +4,7 @@ import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { BasicService } from '@core/services/basic/basic.service';
 import { TranslateService } from '@ngx-translate/core';
-import { CareerModel } from '@app/pages/zoning-management/shared/models/career.model';
+import { CareerModel } from '@app/pages/zoning-management-ol/shared/models/career.model';
 import { CareerService } from '@app/pages/category/shared/services/career.service';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { AuthService } from '@app/core/services/auth/auth.service';

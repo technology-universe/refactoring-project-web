@@ -6,7 +6,7 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { LayerListModel } from '@shared/models/layerlist.model';
-import { MapComponent } from '../map/map.component';
+import { MapComponent } from '../map-ol/map.component';
 import { UpdateNameComponent } from '../update-name/update-name.component';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ObjFieldListComponent } from '../obj-field-list/obj-field-list.component';
@@ -88,7 +88,8 @@ export class MainComponent implements OnInit {
 
   //#region layerlist
   ll_loadData(searchKey: string){
-    this.layerListService.getListByFuncCode("FMITDE,FMITDA", "asc", "funcModuleCode", searchKey).subscribe(rs => {
+    // FMITDE,
+    this.layerListService.getListByFuncCode("FMITDA", "asc", "funcModuleCode", searchKey).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.listLayers = result.data as LayerListModel[];

@@ -24,6 +24,7 @@ export class DocAssignService {
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
   reportAPI = environment.REPORT_API_URL;
+  pbApiUrl = environment.PB_API_URL;
 
 
   getLayerFields(layerCode, layerSubCode) {
@@ -53,7 +54,7 @@ export class DocAssignService {
       'Authorization': 'Bearer ' + this.token
     });
 
-    var url = `${this.mainApiUrl}${BusiProcConstant.LIST_DOCUMENT_PROC_STEP}${StepCode}`
+    var url = `${this.pbApiUrl}${BusiProcConstant.LIST_DOCUMENT_PROC_STEP}${StepCode}`
       .replace("{pageIndex}", "" + page)
       .replace("{searchKey}", searchKey)
       .replace("{pageSize}", "" + pageSize)
@@ -67,7 +68,7 @@ export class DocAssignService {
       'Authorization': 'Bearer ' + this.token
     });
 
-    var url = `${this.mainApiUrl}${BusiProcConstant.LIST_PAGING_DOCUMENT_SIZE}${urlJoint}`
+    var url = `${this.pbApiUrl}${BusiProcConstant.LIST_PAGING_DOCUMENT_SIZE}${urlJoint}`
       .replace("{page}", "" + page)
       .replace("{sort}", sort)
       .replace("{sortBy}", sortBy)
@@ -83,7 +84,7 @@ export class DocAssignService {
       'Authorization': 'Bearer ' + this.token
     });
 
-    var url = `${this.mainApiUrl}${BusiProcConstant.LIST_DOCUMENT}${urlJoint}`
+    var url = `${this.pbApiUrl}${BusiProcConstant.LIST_DOCUMENT}${urlJoint}`
       .replace("{searchKey}", searchKey)
 
     url = url.replace(/&+/g, '&')

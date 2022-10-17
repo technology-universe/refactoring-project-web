@@ -1,0 +1,151 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-chart-gantt mdi-18px"></i></span>
+            {{"business-report-business-list" | translate}}
+        </h3>
+
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;"
+                        class="cursor-disabled">{{"sidebar-menu-business_report_template" | translate}}</a></li>
+                <li class="breadcrumb-item"><a href="javascript:;"
+                        class="cursor-disabled">{{"sidebar-menu-business_report_data_synthesis" | translate}}</a></li>
+                <li class="breadcrumb-item active">{{'business-report-business-list' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card full-height">
+        <div class="card-body">
+            <div class="btn-group location d-flex justify-content-end" role="group">
+                <div class="col-lg-6 col-md-6 col-sm-2 p-0">
+                    <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                            class="mdi mdi-keyboard-backspace"></i></button>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-2 p-0">
+                    <div class="">
+                        <form class="app-search mr-2">
+                            <div>
+                                <searchbox [id]='"searchReportId"' [value]="searchKey" (onSearch)="search($event)">
+                                </searchbox>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-2 col-sm-2 p-0">
+                    <button class="btn btn-primary" [disabled]="disableAggregate" (click)="aggregateData()"><i
+                            class="mdi mdi-plus"></i>
+                        {{"business-report-aggregate" | translate}}</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="row mt-1">
+
+                    <div class="col-12 text-right">
+                        <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{collectionSize}}</b></span>
+                    </div>
+            
+                    <div class="col-12">
+                        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+                            <div class="table-responsive">
+                                <table class="table table-hover" id="exportTable" #exportTable>
+                                    <thead class="table-light">
+                                        <tr *ngIf="dataTable.length > 0">
+                                            <th class="text-center" style="min-width: 150px;" scope="col">#</th>
+                                            <th class="text-center" style="min-width: 150px;" scope="col">
+                                                {{'business-report-business-code' | translate}}</th>
+                                            <th class="text-center" style="min-width: 150px;" scope="col">
+                                                {{'business-report-business-name' | translate}}</th>
+                                            <th class="text-center" style="min-width: 150px;" scope="col">
+                                                {{'business-report-business-address' | translate}}</th>
+                                            <th class="text-center" style="min-width: 150px;" scope="col">
+                                                {{'business-report-business-phonenumber' | translate}}</th>
+                                            <th class="text-center" style="width: 100px;" scope="col">{{'global_action'
+                                                | translate}}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody *ngIf="dataTable.length > 0">
+                                        <tr *ngFor="let row of dataTable">
+                                            <td class="text-center" style="min-width: 150px;" height="30">
+                                                <input type="checkbox" id="{{row.code}}" class="form-group"
+                                                    #checkedValue (change)="onCheckValue(row, checkedValue.checked)"
+                                                    [checked]="isCheckValue(row)" title="{{row.code}}">
+                                            </td>
+                                            <td style="min-width: 150px;" height="30">
+                                                <p *ngIf="row.code">{{row.code}}</p>
+                                                <p *ngIf="!row.code" class="not-found-content mb-1">
+                                                    <i>{{'global_no-infor' | translate}}</i>
+                                                </p>
+                                            </td>
+                                            <td class="text-center" style="min-width: 150px;" height="30">
+                                                <p *ngIf="row.name">{{row.name}}</p>
+                                                <p *ngIf="!row.name" class="not-found-content mb-1">
+                                                    <i>{{'global_no-infor' | translate}}</i>
+                                                </p>
+                                            </td>
+                                            <td class="text-center" style="min-width: 150px;" height="30">
+                                                <p *ngIf="row.businessAddress">{{row.businessAddress}}</p>
+                                                <p *ngIf="!row.businessAddress" class="not-found-content mb-1">
+                                                    <i>{{'global_no-infor' | translate}}</i>
+                                                </p>
+                                            </td>
+                                            <td class="text-center" style="min-width: 150px;" height="30">
+                                                <p *ngIf="row.phoneNumber">{{row.phoneNumber}}</p>
+                                                <p *ngIf="!row.phoneNumber" class="not-found-content mb-1">
+                                                    <i>{{'global_no-infor' | translate}}</i>
+                                                </p>
+                                            </td>
+                                            <td class="text-center" style="max-width: 100px;" height="30">
+                                                <button class="btn btn-action"
+                                                    title="{{'business-report-business-detail-report' | translate}}"
+                                                    (click)="getBusinessSubmittedList(row)"><span
+                                                        class="mdi mdi-eye text-success"
+                                                        aria-hidden="true"></span></button>
+                                                <button class="btn btn-action"
+                                                    title="{{'digitized-records-view-file-signature' | translate}}"
+                                                    (click)="openUploadFileScan(row,1)"><span
+                                                        class="mdi mdi-attachment text-warning"
+                                                        aria-hidden="true"></span></button>
+                                                <button class="btn btn-action"
+                                                    title="{{'digitized-records-view-file-digital-signature' | translate}}"
+                                                    (click)="openUploadFileScan(row,2)"><span
+                                                        class="mdi mdi-attachment text-primary"
+                                                        aria-hidden="true"></span></button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <div class="mt-2" *ngIf="dataTable.length == 0">
+                                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                                </div>
+                            </div>
+                        </perfect-scrollbar>
+
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer border-top text-center">
+                <div *ngIf="dataTable.length">
+                    <ngb-pagination [(page)]="page" (pageChange)="changePage()" [pageSize]="pageSize"
+                        [collectionSize]="collectionSize" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
+                        [ellipses]="false" aria-label="Default pagination"
+                        class="pt-3 pagination-rounded d-flex justify-content-end">
+                    </ngb-pagination>
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+</div>
+
+<sample-save-modal></sample-save-modal>
+
+<view-sample [size]="size"></view-sample>
+
+<file-upload-modal #fileInfoScanChild [isViewer]="true" [type]="'pdf'" [fileData]="fileInfoScan" [multiple]="false">
+</file-upload-modal>
+<file-upload-modal #fileInfoPdfChild [isViewer]="true" [type]="'pdf'" [fileData]="fileInfoPDF" [multiple]="false">
+</file-upload-modal>

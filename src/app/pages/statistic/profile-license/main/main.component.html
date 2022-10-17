@@ -33,6 +33,18 @@
                             </select>
 
                         </div>
+
+                        <div class="ml-2 mt-3" *ngIf="typeLicense === 'HS'">
+                            <h5>{{"statistic-result" | translate }}<span class="valid"> *</span></h5>
+                            <select class="form-control custom-select mb-0" (change)="onChangeCriterion($event)"
+                                [(ngModel)]="selectionCriterionId">
+                                <option class="title" value=null>{{'statistic-select-result' | translate}}</option>
+
+                                <option *ngFor="let item of listCriterion" value="{{item.code}}">{{item.name}}</option>
+
+                            </select>
+
+                        </div>
                         <div class="ml-2 mt-3" *ngIf="typeLicense === 'GP'">
                             <h5>{{"statistic-criterion" | translate }}<span class="valid"> *</span></h5>
                             <select class="form-control custom-select mb-0" (change)="onChangeCriterion($event)"
@@ -171,21 +183,21 @@
                                 <h6>{{"statistic-license-department" | translate }}</h6>
 
                                 <selectbox-w-search class="selectbox 1 boxwidth" [searchId]="'searchWidgetAttributesIddepartment'" [data]="department"
-                                    [title]="selectboxTitle" (onSelect)="onChangeDepartment($event)"
+                                    [title]="SELECTBOX_TITLE" (onSelect)="onChangeDepartment($event)"
                                     [disabled]="isDisabledDepartment()" #searchWidgetAttributesIddepartment>
                                 </selectbox-w-search>
                             </div>
                             <div class="ml-2 mt-3" *ngIf="typeLicense === 'HS'">
                                 <h5>{{"statistic-procedure" | translate }}</h5>
                                 <selectbox-w-search class="selectbox 2 boxwidth" [searchId]="'searchWidgetAttributesIdprocedure'" [data]="procedure"
-                                    [title]="selectboxTitleProcedure" (onSelect)="onChangeProcedure($event)"
+                                    [title]="SELECTBOX_TITLE_PROCEDURE" (onSelect)="onChangeProcedure($event)"
                                     [disabled]="isDisabledProcedure()" #searchWidgetAttributesIdprocedure>
                                 </selectbox-w-search>
                             </div>
                             <div class="ml-2 mt-3" *ngIf="typeLicense === 'GP'">
                                 <h5>{{"statistic-type-object-certificate" | translate }}</h5>
                                 <selectbox-w-search class="selectbox 3 boxwidth" [searchId]="'searchWidgetAttributesIdtypeObjCert'" [data]="typeObjCert"
-                                    [title]="selectboxTitleTypeObjCert" (onSelect)="onChangeTypeObjCert($event)"
+                                    [title]="SELECTBOX_TITLE_TYPE_OBJ_CERT" (onSelect)="onChangeTypeObjCert($event)"
                                     [disabled]="isDisabledTypeObjCert()" #searchWidgetAttributesIdtypeObjCert>
                                 </selectbox-w-search>
                             </div>

@@ -11,6 +11,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 })
 export class InsTradeTargetService {
     mainApiUrl = environment.MAIN_API_URL;
+    catApiUrl = environment.CAT_API_URL;
     token: string
     userId: string;
 
@@ -20,7 +21,7 @@ export class InsTradeTargetService {
     }
 
     getList(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.INSTRADETARGET_LIST)
+        const url = this.catApiUrl.concat(Constant.INSTRADETARGET_LIST)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
@@ -28,18 +29,18 @@ export class InsTradeTargetService {
     }
 
     getDetail(id: string) {
-        const url = this.mainApiUrl.concat(Constant.INSTRADETARGET_GET_BY_ID).replace('{id}', id);
+        const url = this.catApiUrl.concat(Constant.INSTRADETARGET_GET_BY_ID).replace('{id}', id);
         return this.http.get(url);
     }
 
     getByParentCode(parentCode: string) {
-        const url = this.mainApiUrl.concat(Constant.INSTRADETARGET_GET_BY_PARENTCODE)
+        const url = this.catApiUrl.concat(Constant.INSTRADETARGET_GET_BY_PARENTCODE)
             .replace('{id}', parentCode);
         return this.http.get(url);
     }
 
     search(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.INSTRADETARGET_SEARCH)
+        const url = this.catApiUrl.concat(Constant.INSTRADETARGET_SEARCH)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
@@ -47,24 +48,24 @@ export class InsTradeTargetService {
     }
 
     create(data: any) {
-        const url = this.mainApiUrl.concat(Constant.INSTRADETARGET_CREATE);
+        const url = this.catApiUrl.concat(Constant.INSTRADETARGET_CREATE);
         return this.http.post(url, data);
     }
 
     update(data: InsTradeTargetModel) {
-        const url = this.mainApiUrl.concat(Constant.INSTRADETARGET_UPDATE)
+        const url = this.catApiUrl.concat(Constant.INSTRADETARGET_UPDATE)
             .replace('{id}', data.id);
         return this.http.put(url, data);
     }
 
     delete(id: string) {
-        const url = this.mainApiUrl.concat(Constant.INSTRADETARGET_DELETE)
+        const url = this.catApiUrl.concat(Constant.INSTRADETARGET_DELETE)
             .replace('{id}', id)
         return this.http.delete(url)
     }
 
     getListHide(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.INSTRADETARGET_GET_HIDE)
+        const url = this.catApiUrl.concat(Constant.INSTRADETARGET_GET_HIDE)
             .replace("{userId}", userId)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
@@ -73,7 +74,7 @@ export class InsTradeTargetService {
     }
 
     getListShow(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.INSTRADETARGET_GET_SHOW)
+        const url = this.catApiUrl.concat(Constant.INSTRADETARGET_GET_SHOW)
             .replace("{userId}", userId)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
@@ -82,7 +83,7 @@ export class InsTradeTargetService {
     }
 
     getChildren(parentId: string, sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.INSTRADETARGET_GET_CHILDREN)
+        const url = this.catApiUrl.concat(Constant.INSTRADETARGET_GET_CHILDREN)
             .replace("{parentId}", parentId)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)

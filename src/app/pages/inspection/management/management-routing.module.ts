@@ -8,7 +8,7 @@ import { DetailComponent } from './detail/detail.component';
 const routes: Routes = [
   { path: '', canActivate: [AuthGuard], component: ManagementComponent },
   { path: 'create', canActivate:[AuthGuard], component: CreateComponent },
-  { path: 'createByCode/:code', canActivate:[AuthGuard], component: CreateComponent },
+  { path: 'createByCode/:code/:id', canActivate:[AuthGuard], component: CreateComponent },
   { path: 'update/:id', canActivate:[AuthGuard], component: CreateComponent },
   { path: 'detail/:code', canActivate:[AuthGuard], component: DetailComponent }
 ];

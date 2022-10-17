@@ -11,7 +11,11 @@
                         <searchbox [id]='"searchLegalDoc"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </div>
                 </form>
-                <button class="btn btn-success" (click)="showOrHidden =!showOrHidden">
+                <button class="btn btn-success" 
+                    *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="importExcel()">
+                    <span class="mdi mdi-microsoft-excel"></span> {{'category-import-excel' | translate}}</button>
+
+                <button class="btn btn-info" (click)="showOrHidden =!showOrHidden">
                     <span class="mdi mdi-magnify"></span> {{'category-advance-search' | translate}}</button>
                 <button class="btn btn-primary btnHeader"
                     *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><i
@@ -25,6 +29,9 @@
     </div>
 
     <div class="row">
+        <div class="col-12 text-right">
+            <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalLegalDocs}}</b></span>
+        </div>
         <div class="col-12">
             <div class="table-responsive">
                 <table class="table table-hover">
@@ -68,3 +75,4 @@
     </div>
 </div>
 <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<import-excel-modal [objClass]="objClass" (onActionSuccess)="onActionSuccess()"></import-excel-modal>

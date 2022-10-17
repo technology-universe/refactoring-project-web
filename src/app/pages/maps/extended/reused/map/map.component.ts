@@ -1,202 +1,270 @@
-import { Component, AfterViewInit, ViewChild, ElementRef } from '@angular/core';
-import { MapService } from '@core/map/services/map.service';
-import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { ActivatedRoute, Router } from "@angular/router";
-import { ApiReturnModel, ShapeModel } from '@shared/models/global.model';
+import { Component, AfterViewInit, ViewChild, ElementRef, OnDestroy } from '@angular/core';
+import { ActivatedRoute } from "@angular/router";
+import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
-import { TranslateService } from '@ngx-translate/core';
 import { ExtendedDataService } from '../../shared/services/extended-data.service';
 import { ExtendedManagementService } from '../../shared/services/extended-management.service';
 import { BasicService } from '@core/services/basic/basic.service';
-import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
-import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import { PopupComponent } from './popup/popup.component';
-import { LayerListModel, LayerEditorModel, ClickResultModel } from '@shared/models/layerlist.model';
+import { LayerListModel } from '@shared/models/layerlist.model';
+import { Tile, VectorImage } from 'ol/layer';
+import VectorLayer from 'ol/layer/Vector';
+import VectorSource from 'ol/source/Vector';
+import TileSource from 'ol/source/Tile';
+import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { Feature, Map, View } from 'ol';
+import * as StyleConstant from '@app/core/map-ol/constants/style.const';
+import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-map',
   templateUrl: './map.component.html',
   styleUrls: ['./map.component.scss']
 })
-export class MapComponent implements AfterViewInit {
-  //extended layer, data layer and baseent
-  extendedCode: string = "";
-  entCode: string = "";
-  selectionExtendedLayer: LayerListModel = new LayerListModel;
-  selectionDataLayer: LayerListModel = new LayerListModel;
-  selectionEnterprise: any = {};
-  extendedData: any = {};
-  // baseEntData: BaseEntModel = new BaseEntModel;
+export class MapComponent implements OnDestroy, AfterViewInit {
 
-  @ViewChild('map', { static: false })
-  mapElementRef?: ElementRef;
+  //#region Input, Output
 
-  @ViewChild(PopupComponent) _popup: PopupComponent;
-  _map: any;
-  _view: any;
-  _layerCode: string;
-  _data: any = [];
-  _layerUrl: string = "";
-  _layerId: string = "";
-  _crs_BDG: any;
-  _basemapImage: MapImageLayer;
-  selectedFeatureLayer: FeatureLayer;
-  selectedLayerToQuerySpatial: LayerEditorModel[] = [];
-  clickData: any = {};
+  @ViewChild('map', { static: false }) private _mapElementRef?: ElementRef;
+  @ViewChild(PopupComponent) private _popupComponent: PopupComponent;
 
-  returnPage: number = 1;
-  returnSearch: string = "";
+  //#endregion
 
-  constructor(private extendedDataService: ExtendedDataService, private extendedManagementService: ExtendedManagementService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, 
-    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, readonly mapService: MapService, public layerListService:LayerListService) { 
-      this.activatedRoute.params.subscribe(params => {
-        this.extendedCode = params.extendedCode;
-        this.entCode = params.entCode;
-        this.getBaseEntByCode(this.entCode)
-      })
+  //#region Variable
 
-      this.activatedRoute.queryParams.subscribe(data => {
-        this.returnPage = data.returnPage ? parseInt(data.returnPage) : 1;
-        this.returnSearch = data.returnSearch ? data.returnSearch : "";
-      })
-    }
+  //#region Variable (Map)
+
+  private _map: Map;
+  private _view: View;
+  private _districtTileLayer: Tile<TileSource>;
+  private _wardTileLayer: Tile<TileSource>;
+  private _districtVectorImageLayer: VectorImage<VectorSource>;
+  private _wardVectorImageLayer: VectorImage<VectorSource>;
+  private _singleHighlightLayer: VectorLayer<VectorSource>;
+
+  //#endregion
+
+  //#region Variable (Layer)
+
+  private _extendedCode: string = "";
+  private _entCode: string = "";
+  private _selectionDataLayer: LayerListModel = new LayerListModel;
+
+  //#endregion
+
+  //#region Variable (Subcriptions)
+
+  private _subscriptions: Subscription[] = [];
+
+  //#endregion
+
+  //#endregion
+
+  constructor(
+    private _extendedDataService: ExtendedDataService,
+    private _extendedManagementService: ExtendedManagementService,
+    private _authService: AuthService,
+    private _activatedRoute: ActivatedRoute,
+    private _toastService: ToastrService,
+    private _basicService: BasicService,
+    private _mapService: MapOLService
+  ) {
+    const activatedRouteSub = this._activatedRoute.params.subscribe(params => {
+      this._extendedCode = params.extendedCode;
+      this._entCode = params.entCode;
+      this._getBaseEntByCode(this._entCode);
+    });
+    this._subscriptions.push(activatedRouteSub);
+  }
 
   ngAfterViewInit(): void {
-    this.mapService.initDefaultMap(this.mapElementRef, {
-      showZoom: false
-    });
-    this.mapService.addAllMapWidgets();
-    this.mapService.initDistrictBasemapImage();
-    this._map = this.mapService.map;
-    this._view = this.mapService.mapView;
-
-    this.mapService.onClick((e) => {
-      if (e) {
-        this.getClickData(e);
-      } else {
-        this._popup.close();
-      }
-    })
+    this._registryView();
+    this._registryMap();
+    this._registryMapEvent();
+    this._registryBaseLayer();
+    this._registryFunctionLayer();
+    this._registryFunctionLayerEvent();
   }
 
   ngOnDestroy(): void {
-    if (this.mapService.mapView) {
-      this.mapService.mapView.destroy();
-    }
+    this._subscriptions.forEach(subscription => subscription.unsubscribe());
   }
 
-  back(){
-    this.basicService.backToPreviousPage(`data-management/extended/${this.extendedCode}`)
-    // this.routerService.navigate([`data-management/extended/${this.extendedCode}`], {queryParams: {page: this.returnPage, searchKey: this.returnSearch}});
+  //#region Map
+
+  private _registryView() {
+    this._view = this._mapService.initDefaultView();
   }
 
-  closePopupData(){
-    this.mapService.removeHighlightFeature();
+  private _registryMap() {
+    this._map = this._mapService.initDefaultMap(this._mapElementRef, this._view);
   }
 
-  getBaseEntByCode(code: string){
-    this.extendedManagementService.getBaseEntByBusinessCode(code).subscribe(rs => {
-      let result = rs as ApiReturnModel;
+  private _registryMapEvent() {
+    this._map.on('click', event => {
+      const resolution = this._view.getResolution();
+      const pixel = event.pixel;
+      const featureLikes = this._map.getFeaturesAtPixel(pixel);
+      const features = featureLikes as Feature[];
+      if (!features?.length) return;
+
+      for (const feature of features) {
+        // Không đánh dấu lớp Quận/huyện
+        const isDistrictFeature = this._districtVectorImageLayer.getSource().hasFeature(feature);
+        if (isDistrictFeature) continue;
+
+        // Không đánh dấu lớp Phường/xã
+        const isWardFeature = this._wardVectorImageLayer.getSource().hasFeature(feature);
+        if (isWardFeature) continue;
+
+        const dataId = feature.getProperties()['Id'];
+        const dataCode = feature.getProperties()['Code'];
+        if (!dataId) continue;
+
+        const maxResolution = this._selectionDataLayer.vectorImageLayer.getMaxResolution();
+        if (resolution > maxResolution) continue;
+
+        this._mapService.removeFeature(this._singleHighlightLayer?.getSource());
+        this._mapService.addFeature(this._singleHighlightLayer?.getSource(), feature);
+
+        this._getDataFromExtended(dataCode, this._extendedCode);
+
+        break;
+      }
+    });
+  }
+
+  private _registryBaseLayer() {
+    const WMTSCapabilities = this._mapService.getWMTSCapabilities();
+    this._districtTileLayer = this._mapService.initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities);
+
+    this._districtVectorImageLayer = this._mapService.initDistrictVectorImageLayer();
+    this._wardVectorImageLayer = this._mapService.initWardVectorImageLayer();
+
+    this._map.addLayer(this._districtTileLayer);
+    // this._map.addLayer(this._wardTileLayer);
+    this._map.addLayer(this._districtVectorImageLayer);
+    this._map.addLayer(this._wardVectorImageLayer);
+  }
+
+  private _registryDataLayer(layer: LayerListModel) {
+    const tileSource = this._mapService.initTileWMSSourceByCode(layer.codeOnDb);
+    const tileLayer = this._mapService.initTileLayer(tileSource);
+    const vectorSource = this._mapService.initVectorSourceByCode(layer.codeOnDb);
+    const vectorImageLayer = this._mapService.initVectorImageLayer(vectorSource);
+    vectorSource.once('featuresloadend', event => {
+      vectorImageLayer.setMaxResolution(tileLayer.getMaxResolution());
+
+      const features = this._selectionDataLayer.vectorImageLayer.getSource().getFeatures();
+      const feature = features.find(element => element.getProperties()['Code'] === this._entCode || element.getProperties()['BusinessCode'] === this._entCode);
+      const geometry = feature.getGeometry();
+      const drawType = geometry.getType();
+      const extent = geometry.getExtent();
+      const coordinate = drawType === DrawType.Point ? [extent[0], extent[1]] : [(extent[0] + extent[2]) / 2, (extent[1], extent[3]) / 2];
+      const resolution = vectorImageLayer.getMaxResolution();
+      const zoom = this._view.getZoomForResolution(resolution);
+      this._singleHighlightLayer.getSource().addFeature(feature);
+      this._mapService.goTo(this._view, coordinate, Math.ceil(zoom));
+    });
+
+    layer.tileLayer = tileLayer;
+    layer.vectorImageLayer = vectorImageLayer;
+
+    this._map.addLayer(tileLayer);
+    this._map.addLayer(vectorImageLayer);
+  }
+
+  private _registryFunctionLayer() {
+    this._singleHighlightLayer = this._mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_SINGLE_HIGHLIGHT_LAYER_STYLE);
+
+    this._map.addLayer(this._singleHighlightLayer);
+  }
+
+  private _registryFunctionLayerEvent() {
+    this._singleHighlightLayer.getSource().on('addfeature', event => {
+      const feature = event.feature;
+      // Hạn chế số lượng Feature tối đa của lớp singleHighlightLayer là 1
+      const features = this._singleHighlightLayer.getSource().getFeatures();
+      if (features?.length > 1) {
+        features.forEach(element => {
+          if (element === feature) return;
+          this._singleHighlightLayer.getSource().removeFeature(element);
+        });
+      }
+    });
+  }
+
+  //#endregion
+
+  //#region Event
+
+  handleClosePopupData($event) {
+    this._mapService.removeFeature(this._singleHighlightLayer?.getSource());
+  }
+
+  handleBack($event) {
+    this._basicService.backToPreviousPage(`data-management/extended/${this._extendedCode}`);
+  }
+
+  //#endregion
+
+  //#region Data
+
+  private _getBaseEntByCode(entCode: string) {
+    this._extendedManagementService.getBaseEntByBusinessCode(entCode).subscribe(rs => {
+      const result = rs as ApiReturnModel;
       if (result.code == 0) {
-        this.selectionEnterprise = result.data;
-        this.getDataLayerFromBaseEnt(this.selectionEnterprise.objClass.code, this.selectionEnterprise.objClass.subCode);
+        const selectionEnterprise = result.data;
+        this._getDataLayerFromBaseEnt(selectionEnterprise.objClass.code, selectionEnterprise.objClass.subCode);
       } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        if (!this._authService.checkInvalidResponse(result)) this._toastService.error(result.message);
       }
     }, error => {
-      this.toast.error(error.message);
+      this._toastService.error(error.message);
     })
   }
 
-  getDataLayerFromBaseEnt(code: string, subCode: string){
-    this.extendedDataService.getObjClassByCodeAndSubCode(code, subCode).subscribe(rs => {
-      let result = rs as ApiReturnModel;
+  private _getDataLayerFromBaseEnt(objClassCode: string, objClassSubCode: string) {
+    this._extendedDataService.getObjClassByCodeAndSubCode(objClassCode, objClassSubCode).subscribe(rs => {
+      const result = rs as ApiReturnModel;
       if (result.code == 0) {
-        this.selectionDataLayer = result.data[0];
-        this.showingLayer();
+        this._selectionDataLayer = result.data[0];
+        this._registryDataLayer(this._selectionDataLayer);
+        this._getDataFromExtended(this._entCode, this._extendedCode);
       } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        if (!this._authService.checkInvalidResponse(result)) this._toastService.error(result.message);
       }
     }, error => {
-      this.toast.error(error.message);
+      this._toastService.error(error.message);
     })
   }
 
-  //#region Map Func
-  loadMapData(){
-    if (this.selectedFeatureLayer) this._map.remove(this.selectedFeatureLayer);
-    if (this.selectionDataLayer.layerUrl) {
-      this.selectedFeatureLayer = this.mapService.initFeatureLayer(this.selectionDataLayer.layerUrl);
-      this._map.add(this.selectedFeatureLayer);
-    }
-  }
-
-  showingLayer(){
-    this.selectedLayerToQuerySpatial = [];
-    this.selectedLayerToQuerySpatial.push({
-      code: this.selectionDataLayer.code,
-      subCode: this.selectionDataLayer.subCode,
-      name: this.selectionDataLayer.name
-    })
-    if (this._map) this.loadMapData();
-    setTimeout(() => {
-      this.getDataFromExtended(this.entCode, this.extendedCode, true);
-    }, 500);
-  }
-
-  getClickData(e){
-    this.mapService.getDataOnMapClick(e.Id, this.selectedLayerToQuerySpatial).subscribe(rs => {
-      let result = rs as ApiReturnModel;
+  private _getDataFromExtended(code, layerCode) {
+    this._mapService.getFeatureOfLayerByCode(code, layerCode, "").subscribe(rs => {
+      const result = rs as ApiReturnModel;
       if (result.code == 0) {
-        let data = result.data as ClickResultModel;
-        if (data.data) {
-          this.selectionEnterprise = data.data;
-          this.getDataFromExtended(data.data.code, this.extendedCode, true);
-        }
+        const extendedData = result.data?.length ? result.data[0] : null;
+
+        const data = {
+          dataLayer: this._selectionDataLayer,
+          extendedCode: this._extendedCode,
+        };
+
+        this._popupComponent.open(extendedData, data);
+
       } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        if (!this._authService.checkInvalidResponse(result)) this._toastService.error(result.message);
       }
     }, error => {
-      this.toast.error(error.message);
+      this._toastService.error(error.message);
     })
   }
 
-  getDataFromExtended(code, layerCode, showPopup: boolean){
-    this.mapService.getFeatureOfLayerByCode(code, layerCode, "").subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        if (result.data[0]) {
-          this.extendedData = result.data[0];
-        } else {
-          this.extendedData = null;
-        }
-        if (showPopup) {
-          let shape;
-          if (this.selectionEnterprise.shape) shape = this.selectionEnterprise.shape;
-          if (this.selectionEnterprise.shapeCoords) shape = this.mapService.stringToCoord(this.selectionDataLayer.shapeType, this.selectionEnterprise.shapeCoords) as ShapeModel;
-          this.highlightAndZoomToEnterprise(shape, true);
-        }
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
-  }
+  //#endregion
 
-  highlightAndZoomToEnterprise(shape: ShapeModel, isZoom: boolean){
-    this.mapService.highlightFeatureByShape(shape);
-    if (isZoom) {
-      if (shape.type === "Point") this.mapService.zoomToPoint(shape, 14)
-      if (shape.type === "Polygon") this.mapService.zoomToPolygon(shape, 13);
-    }   
-    let data = {
-      dataLayer: this.selectionDataLayer,
-      extendedCode: this.extendedCode,
-    }
-    this._popup.open(this.extendedData, data)
-  }
+  //#region Method
 
   //#endregion
 }

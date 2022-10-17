@@ -13,7 +13,6 @@ import { SystemRoutingEnum } from '@shared/enums/routing.enum';
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent implements OnInit{
-  title = 'demo1';
   showSidebar: boolean = true;
   showNavbar: boolean = false;
   showFooter: boolean = false;
@@ -44,7 +43,8 @@ export class AppComponent implements OnInit{
           (!event['url'].includes(`/${SystemRoutingEnum.INSPECTION}`)) &&
           (!event['url'].includes(`/${SystemRoutingEnum.DIGITIZED_RECORD}`))&&
           (!event['url'].includes(`/${SystemRoutingEnum.FIELD_SURVEY}`))&&
-          (!event['url'].includes(`/${SystemRoutingEnum.BUSINESS_REPORT}`))
+          (!event['url'].includes(`/${SystemRoutingEnum.BUSINESS_REPORT}`)) &&
+          (!event['url'].includes(`/${SystemRoutingEnum.REPORT_FORM}`))
 
         )
         {

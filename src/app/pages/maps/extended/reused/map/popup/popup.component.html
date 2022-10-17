@@ -30,7 +30,12 @@
                         <div class="col-7 p-1">
                             <span *ngIf="!item.value.value || item.value.value.length === 0; else valueNotNull" class="popup-content-value"><i>{{'global_no-infor' | translate}}</i></span>
                             <ng-template #valueNotNull>
-                                <span *ngIf="item.key == 'shape'; else checkNext" class="popup-content-value">{{item.value.value.type}}</span>
+                                <span *ngIf="item.key == 'shape'; else checkNext" class="popup-content-value">
+                                    <div class="content geo-point-grid">
+                                        <span>{{ 'global_longitude' | translate }}: </span><span>{{ item.value.value.coordinates[0] }}</span>
+                                        <span>{{ 'global_latitude' | translate }}: </span><span>{{ item.value.value.coordinates[1] }}</span>
+                                    </div>
+                                </span>
                                 <ng-template #checkNext>
                                     <span *ngIf="item.key != 'shape' && checkType(item.value.value) == 'object' && item.value.value.name; else checkShowTime" class="popup-content-value">{{item.value.value.name}}</span>
                                     <ng-template #checkShowTime>

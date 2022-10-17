@@ -1,0 +1,105 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <button
+        class="btn btn-exit"
+        title="{{ 'global_back' | translate }}"
+        (click)="back()"
+      >
+        <i class="mdi mdi-keyboard-backspace"></i>
+      </button>
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            "sidebar-menu-enterprise_report" | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item" aria-current="page">
+          <a routerLink="/data-management-ol/extended">{{
+            "sidebar-menu-major_simple_report_management" | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+          {{ "global_design" | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="detail-page">
+        <div class="title">
+          <span
+            >{{ "global_design" | translate }}
+            {{ "sidebar-menu-enterprise_report" | translate }}</span
+          >
+        </div>
+        <div class="pr-5 pl-5 row">
+          <div
+            class="container col-2 controls"
+          >
+            <auto-control
+              (onSelectControl)="onSelectControl($event)"
+              (onDragStart)="handleControlDragStart($event)"
+              (onDragEnd)="handleControlDragEnd($event)"
+            ></auto-control>
+          </div>
+          <div
+            #container
+            class="container col-10"
+            (dragover)="handleContainerDragOver($event)"
+            (drop)="handleFormDrop($event)"
+          >
+            <auto-design-form
+              [dataSourceStore]="dataSourceStore"
+              [data]="_returnData"
+              (onFormChange)="onFormChange($event)"
+              (onMoveField)="onMoveField($event)"
+              (onDragEndField)="onDragEndField($event)"
+              (onEditField)="onEditField($event)"
+              (onDeleteField)="onDeleteField($event)"
+              (onResizeField)="onResizeField($event)"
+            ></auto-design-form>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer text-right" style="height: 4rem">
+        <button
+          *ngIf="isCreatePage"
+          class="btn btn-success p-2"
+          (click)="submit()"
+        >
+          <span class="mdi mdi-content-save"></span>
+          {{ "global_submit" | translate }}
+        </button>
+        <button
+          *ngIf="!isCreatePage"
+          class="btn btn-warning p-2"
+          (click)="submit()"
+        >
+          <span class="mdi mdi-check"></span> {{ "global_update" | translate }}
+        </button>
+        <button class="btn btn-secondary p-2 ml-2" (click)="back()">
+          <span class="mdi mdi-cancel"></span> {{ "global_cancel" | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <create-input-modal
+    [idForm]="idForm"
+    [selectedDataType]="selectedDataType"
+    [listField]="_returnData"
+    (onActionSuccess)="onActionSuccess($event)"
+  ></create-input-modal>
+
+  <confirm-modal
+    (onClick)="onSubmitDelete($event)"
+    [title]="title"
+    [content]="subTitle"
+    [type]="modalType"
+  ></confirm-modal>
+</div>

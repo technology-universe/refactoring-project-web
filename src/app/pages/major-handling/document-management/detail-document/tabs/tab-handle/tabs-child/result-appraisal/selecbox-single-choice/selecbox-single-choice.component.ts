@@ -14,8 +14,7 @@ export class SelecboxSingleChoiceDocComponent implements OnInit {
   @Input() currentValue: string;
   @Input() disabled: boolean;
   @Output() onSelect = new EventEmitter<any>();
-
-  dropdownData: any = [];
+  @Input('dataSource') dropdownData: any = [];
 
   constructor(private fieldsService: FieldsService) { }
 
@@ -32,12 +31,13 @@ export class SelecboxSingleChoiceDocComponent implements OnInit {
   }
 
   loadData(){
-    this.fieldsService.getSelectboxForPopupEditor(this.apiUrl).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.dropdownData = result.data;
-      } 
-    })
+    if (this.apiUrl) {
+      this.fieldsService.getSelectboxForPopupEditor(this.apiUrl).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.dropdownData = result.data;
+        } 
+      })
+    }
   }
-
 }

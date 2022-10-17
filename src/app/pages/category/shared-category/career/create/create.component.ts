@@ -7,7 +7,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
 import { CareerService } from '@app/pages/category/shared/services/career.service';
-import { CareerModel } from '@app/pages/zoning-management/shared/models/career.model';
+import { CareerModel } from '@app/pages/zoning-management-ol/shared/models/career.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({

@@ -1,0 +1,463 @@
+import { Component, ElementRef, OnInit, ViewChild, AfterViewChecked } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { AutoFormProcess } from '@app/core/lib/auto-form-process';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { BasicService } from '@app/core/services/basic/basic.service';
+import { FieldsService } from '@app/core/services/fields/fields.service';
+import { ReportFormFieldsModel } from '@app/pages/report-form/shared/models/report-form.model';
+import { ReportFormService } from '@app/pages/report-form/shared/services/report-form.service';
+import { ReportManagementService } from '@app/pages/report-form/shared/services/report-management.service';
+import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
+import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
+import { ApiReturnModel } from '@app/shared/models/global.model';
+import { BaseEntModel } from '@app/shared/models/main.model';
+import { TranslateService } from '@ngx-translate/core';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { ToastrService } from 'ngx-toastr';
+
+const REPORT_FILE_PDF = "ReportDataDigital";
+const REPORT_FILE_SCAN = "ReportDataText";
+
+@Component({
+  selector: 'app-extended-form',
+  templateUrl: './extended-form.component.html',
+  styleUrls: ['./extended-form.component.scss']
+})
+export class ExtendedFormComponent implements OnInit, AfterViewChecked {
+  @ViewChild("fileInfoScanChild") _uploadFileScan: FileUploadModalComponent;
+  @ViewChild("fileInfoPdfChild") _uploadFilePdf: FileUploadModalComponent;
+  @ViewChild("formInput") _formInput: ElementRef<HTMLElement>;
+  _returnData: object = {};
+  currentObjFields: ReportFormFieldsModel[] = [];
+  dataId: string = "";
+  reportFormTemplateCode: string = "";
+  businessCode: string = "";
+  isDisabledForm: boolean = true;
+
+  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  baseEntData: BaseEntModel = new BaseEntModel;
+  reportFileType: string = "ESRReportAttachFile";
+  fileInfoScan: FilesUploadModel[] = [];
+  fileInfoPDF: FilesUploadModel[] = [];
+  isNewFileScan: boolean = false;
+  isNewFilePDF: boolean = false;
+
+  dataSourceStore = [];
+  reportAssignment;
+
+  isEditorStatus: boolean = false;
+  isViewerStatus: boolean = false;
+  isEnterprise: boolean = true;
+
+  
+
+  constructor(
+    private authService: AuthService,
+    private activatedRoute: ActivatedRoute,
+    private fieldsService: FieldsService,
+    public translate: TranslateService,
+    public toast: ToastrService,
+    public basicService: BasicService,
+    public reportFormService: ReportFormService,
+    public reportManagementService: ReportManagementService,
+  ) {
+    this.activatedRoute.params.subscribe(params => {
+      this.dataId = params.id;
+    })
+
+    this.activatedRoute.queryParams.subscribe(params => {
+      this.reportFormTemplateCode = params.reportFormTemplateCode;
+      this.businessCode = params.businessCode;
+    })
+  }
+
+  ngOnInit(): void {
+    this.loadReportForm();
+    this.loadAttachFile();
+    this.getReportAssignmentData();
+    this.getAccountRole();
+  }
+
+  getAccountRole() {
+    let role = this.authService.getCurrentRole();
+    if (role != "ENTERPRISE") {
+      this.isEnterprise = false;
+    } else {
+      this.isEnterprise = true;
+    }
+  }
+
+  getReportAssignmentData() {
+    this.reportFormService.getReportAssignmentById(this.dataId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        if (this.isEnterprise) { // account Enterprise
+          if (result.data.status.code === '0') { 
+            // edit
+            this.isViewerStatus = false;
+            this.isEditorStatus = true;
+          } else {
+            // view
+            this.isViewerStatus = true;
+            this.isEditorStatus = false;
+          }
+        } else {
+          // view
+          this.isViewerStatus = true;
+          this.isEditorStatus = false;
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  loadAttachFile() {
+    this.reportFormService.getReportAttachFile(this.reportFormTemplateCode, this.businessCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let getFileValue = (item) => {
+          return {
+            id: item.id,
+            downloadFileURI: item.fileURL,
+            fileName: item.fileName,
+            type: item.fileType,
+            fileSize: item.fileSize,
+            name: item.name
+          }
+        };
+        for (let item of result.data) {
+          let fileInfo = getFileValue(item);
+          if (item.type.code === REPORT_FILE_SCAN) {
+            this.fileInfoScan.push(fileInfo);
+          }
+          if (item.type.code === REPORT_FILE_PDF) {
+            this.fileInfoPDF.push(fileInfo);
+          }
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  ngAfterViewChecked() {
+    this.disableForm(this.isDisabledForm);
+  }
+
+  setData(data) {
+    this.baseEntData = data;
+  }
+
+  back() {
+    this.basicService.backToPreviousPage(`report-form/provision`);
+  }
+
+  openUploadFileScan() {
+    let modalTitle = "Tập tin scan";
+    let title = "";
+    let subTitle = "";
+    this._uploadFileScan.open(modalTitle, title, subTitle);
+  }
+
+  openUploadFilePdf() {
+    let modalTitle = "Tập tin pdf";
+    let title = "";
+    let subTitle = "";
+    this._uploadFilePdf.open(modalTitle, title, subTitle);
+  }
+
+  loadReportForm() {
+    this.reportFormService.getReportForm(this.reportFormTemplateCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.currentObjFields = this.reportFormService.customFieldReportForm(result.data);
+
+        this.filterNotInputFields();
+        result.data.forEach(element => {
+          this.reportFormService.customDataReportForm(this._returnData, element);
+          const extra = JSON.parse(element.extra);
+          this.getDataSource(extra.dataSourceApi, this._returnData[element.code].idFieldParent);
+          this.getDataSource(extra.dataSourceApiL1);
+        });
+
+        this.loadReportFormData();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  loadReportFormData() {
+    this.reportFormService.getReportFormData(this.reportFormTemplateCode, this.businessCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        result.data.forEach(element => {
+          try {
+            const json = JSON.parse(element.value);
+            if (this._returnData[element.reportDesignCode].componentUI === 'Combobox(SingleChoice)') {
+              this._returnData[element.reportDesignCode].value = json;
+            } else if (this._returnData[element.reportDesignCode].componentUI === 'Combobox(MultiChoice)') {
+              this._returnData[element.reportDesignCode].value = json.map(ele => ele.code);
+            } else {
+              this._returnData[element.reportDesignCode].value = json;
+            }
+          } catch (error) {
+            this._returnData[element.reportDesignCode].value = element.value;
+          }
+        });
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  submitUpdateScanURL($event) {
+    if ($event.length === 0) {
+      this.isNewFileScan = false;
+      this.deleteReportAttachFile(this.fileInfoScan, (result) => {
+        this.fileInfoScan = [];
+      });
+    } else {
+      this.isNewFileScan = true;
+      this.fileInfoScan = [...$event];
+    }
+  }
+
+  submitUpdatePdfURL($event) {
+    if ($event.length === 0) {
+      this.isNewFilePDF = false;
+      this.deleteReportAttachFile(this.fileInfoPDF, (result) => {
+        this.fileInfoPDF = [];
+      });
+    } else {
+      this.isNewFilePDF = true;
+      this.fileInfoPDF = [...$event];
+    }
+  }
+
+  deleteScanURL($event) {
+    console.log("deleteSCAN", $event);
+  }
+
+  deletePdfURL($event) {
+    console.log("deletePDF", $event);
+  }
+
+  deleteReportAttachFile(fileList, callbackSuccess) {
+    for (let item of fileList) { // fileList has only lenght = 1
+      if (item.id) {
+        this.reportFormService.deleteReportAttachFile(item.id).subscribe((rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            callbackSuccess(result);
+            // this.toast.success(result.message);
+            // this.back();
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.message);
+        })
+      }
+    }
+  }
+
+  filterNotInputFields() {
+    this._returnData = AutoFormProcess.FormatToShowing({}, true, this.currentObjFields, [], true);
+  }
+
+  onCancel() {
+    this.updateReportAssignment('2').then((rs) => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(result.message);
+        this.back();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  onSubmit() {
+    Promise.all([
+      this.create(),
+      this.updateReportAssignment('1'),
+      ...this.uploadAttachFile()
+    ]).then((response) => {
+      let successAll = true;
+      for (let rs of response) {
+        if (rs) continue;
+        let result = rs as ApiReturnModel;
+        if (result?.code == 0) {
+          // this.toast.success(result.message);
+        } else {
+          successAll = false;
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }
+      if (successAll) {
+        this.toast.success(this.translate.instant("business-report-successful_submission"));
+        this.back();
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  onUpdate() {
+    Promise.all([
+      this.create(),
+      ...this.uploadAttachFile()
+    ]).then((response) => {
+      let successAll = true;
+      for (let rs of response) {
+        if (rs) continue;
+        let result = rs as ApiReturnModel;
+        if (result?.code == 0) {
+          // this.toast.success(result.message);
+        } else {
+          successAll = false;
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }
+      if (successAll) {
+        this.toast.success(this.translate.instant("global_edit_success"));
+        this.back();
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  create() {
+    if (this.isDisabledForm) {
+      this.toast.error("Vui lòng chuyển trạng thái chỉnh sửa");
+      return;
+    }
+
+    for (const key in this._returnData) {
+      if (Object.prototype.hasOwnProperty.call(this._returnData, key)) {
+        const element = this._returnData[key];
+        if (element.errorMessage) {
+          this.toast.error(element.errorMessage);
+          return;
+        }
+      }
+    }
+
+    let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
+    if (requirementData.isValid) {
+      const data = AutoFormProcess.ProcessingDataToObjectReportForm(this._returnData);
+      const postData = {
+        "objClassITDCode": this.baseEntData.objClass.code,
+        "businessCode": this.baseEntData.businessCode,
+        "reportTemplateCode": this.reportFormTemplateCode,
+        "ESRReportDatas": []
+      };
+
+      for (const [key, value] of Object.entries(data)) {
+        postData.ESRReportDatas.push({
+          "objClassITDCode": this.baseEntData.objClass.code,
+          "businessCode": this.baseEntData.businessCode,
+          "reportTemplateCode": this.reportFormTemplateCode,
+          "reportDesignCode": key,
+          "value": typeof value === 'string' ? value : (value !== null ? JSON.stringify(value) : undefined),
+        });
+      }
+
+      return this.reportFormService.createReportFormData(postData).toPromise();
+
+    } else {
+      let fields = requirementData.invalidFields.join(", ");
+      this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
+      return;
+    }
+  }
+
+  uploadAttachFile() {
+    let bodyData = {
+      "objClassITDCode": this.baseEntData.objClass.code,
+      "businessCode": this.baseEntData.businessCode,
+      "reportTemplateCode": this.reportFormTemplateCode,
+      "type": {
+        "code": "",
+        "name": "pdf",
+        "objClass": "ESRReportAttachFileType"
+      }
+    };
+    let getFileInfo = (fileInfo: FilesUploadModel) => {
+      return {
+        "name": fileInfo.name,
+        "fileName": fileInfo.fileName,
+        "fileType": this.reportFileType,
+        "fileSize": fileInfo.fileSize.toString(),
+        "fileURL": fileInfo.downloadFileURI
+      }
+    };
+    let responseUploadList = [];
+    let updateAttachFile = (isNewFile, fileInfoList, typeCode) => {
+      if (isNewFile && fileInfoList.length > 0) {
+        bodyData["type"].code = typeCode;
+        bodyData = Object.assign(bodyData, getFileInfo(fileInfoList[0]));
+        let promsieScran = this.reportFormService.reportAttachFile(bodyData).toPromise();
+        responseUploadList.push(promsieScran);
+      }
+    };
+    updateAttachFile(this.isNewFileScan, this.fileInfoScan, REPORT_FILE_SCAN);
+    updateAttachFile(this.isNewFilePDF, this.fileInfoPDF, REPORT_FILE_PDF);
+
+    if (this.fileInfoPDF.length === 0 && this.fileInfoScan.length === 0) return [];
+    return responseUploadList;
+  }
+
+  updateReportAssignment(code: string) {
+    // code: 1. xác nhận.  code: 2. từ chối.
+    let bodyData = {
+      "status": {
+        "code": code
+      }
+    };
+    return this.reportFormService.updateReportAssignment(this.dataId, bodyData).toPromise();
+  }
+
+  async getDataSource(url: string, idFieldParent: string = '') {
+    let apiUrl = url;
+    if (!apiUrl) return;
+
+    if (idFieldParent) {
+      const valueFieldParent = this._returnData[idFieldParent]?.value?.code || this._returnData[idFieldParent]?.value;
+
+      if (!valueFieldParent) return;
+
+      apiUrl = apiUrl
+        .replace('District', 'District/of/' + valueFieldParent)
+        .replace('Ward', 'Ward/of/' + valueFieldParent);
+    } else {
+      const dataSource = this.dataSourceStore.find(element => element.url === apiUrl);
+      if (dataSource?.data) return dataSource;
+    }
+
+
+    const result = await this.fieldsService.getSelectboxForPopupEditor(apiUrl).toPromise();
+    if (result['code'] !== 0) return;
+  }
+
+  disableForm(disabled: boolean) {
+    const elements = (this._formInput.nativeElement as any).elements;
+    for (var i = 0, len = elements.length; i < len; ++i) {
+      if (elements[i].id === 'dropdownMultiSelectbox') continue;
+      elements[i].disabled = disabled;
+    }
+  }
+}

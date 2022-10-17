@@ -101,7 +101,7 @@ export class GenderComponent implements OnInit {
                 this.isLoading = false;
                 this.toast.error(this.translate.instant('category-sync-error'));
             }
-        }, 5000);
+        }, 30000);
     }
     //
     async submit() {

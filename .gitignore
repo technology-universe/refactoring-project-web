@@ -44,4 +44,4 @@ testem.log
 Thumbs.db
 
 #Environment
-src/environments/environment.dev.ts
+#src/environments/environment.ts

@@ -1,7 +1,7 @@
 <div class="map-view" #map>
-    <popup-extended (onClose)="closePopupData()" [position]="'top-right'"></popup-extended>
+    <popup-extended (onClose)="handleClosePopupData($event)" [position]="'top-right'"></popup-extended>
     <div class="group-btn">
-        <button class="btn btn-action" (click)="back()" title="{{'global_back' | translate}}">
+        <button class="btn btn-action" (click)="handleBack($event)" title="{{'global_back' | translate}}">
             <i class="mdi mdi-keyboard-backspace mdi-18px"></i>
         </button>
     </div>

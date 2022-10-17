@@ -14,33 +14,52 @@
     <div class="card full-height">
         <div class="card-body">
             <div class="row justify-content-between groupheader">
-                <div class="row col-lg-7 col-md-7 col-sm-12 lbdep">
-                    <label for="deparmant" class="col-form-p col-lg-2 col-md-2 col-sm-4 pl-4 font-weight-bold mb-2 ">{{'deparmant'|
+                <div class="row col-lg-8 col-md-8 col-sm-12 lbdep">
+                    <label for="deparmant" class="col-form-p col-lg-1 col-md-1 col-sm-4 pl-4 font-weight-bold mb-2 ">{{'deparmant'|
                         translate}}
                         :</label>
-
-                    <select class="col-lg-4 col-md-4 col-sm-8 boxwidth mb-2" (change)="onChangeDepartment($event)"
+                    <!-- <select class="col-lg-4 col-md-4 col-sm-8 boxwidth mb-2" (change)="onChangeDepartment($event)"
                         [(ngModel)]="departmentID">
-                        <option *ngFor="let item of department" value="{{item.code}}">{{item.name}}</option>
-                    </select>
-                    <label for="admsProcedSector" class="col-form-p col-lg-2 col-md-2 col-sm-4 pl-4 font-weight-bold mb-2 ">{{'digitized-records-adms-proced-sector'|
+                        <ng-container *ngFor="let item of department">
+                            <option *ngIf="item.show === '1'"  value="{{item.code}}">{{item.name}}</option>
+                        </ng-container>
+                    </select> -->
+                    <div class="col-lg-4 col-md-4 col-sm-8 boxwidth mb-2">
+                    <!-- [title]="('deparmant'| translate)" -->
+                      <selectbox-w-search #departmentSelectboxId
+                          [data]="department"
+                          [searchId]="'deparmant'"
+                          (onSelect)="onChangeDepartmentSearchbox($event)"
+                      ></selectbox-w-search>
+                    </div>
+                    
+                    <label for="admsProcedSector" class="col-form-p col-lg-1 col-md-1 col-sm-4 pl-4 font-weight-bold mb-2 ">{{'digitized-records-adms-proced-sector'|
                         translate}}
                         :</label>
-
-                    <select class="col-lg-4 col-md-4 col-sm-8 boxwidth mb-2" (change)="onChangeAdmsProcedSector($event)"
+                    <!-- <select class="col-lg-4 col-md-4 col-sm-8 boxwidth mb-2" (change)="onChangeAdmsProcedSector($event)"
                         [(ngModel)]="admsProcedSectorCode">
                         <option *ngFor="let adm of admstrProcedSector" value="{{adm.code}}">{{adm.name}}</option>
-                    </select>
-
+                    </select> -->
+                    <div class="col-lg-6 col-md-6 col-sm-8 boxwidth mb-2">
+                    <!-- [title]="('digitized-records-adms-proced-sector'| translate)" -->
+                      <selectbox-w-search #fieldSelectboxId
+                          [data]="admstrProcedSector"
+                          [searchId]="'digitized-records-adms-proced-sector'"
+                          (onSelect)="onChangeAdmsProcedSectorSearchbox($event)"
+                          [title]="'digitized-records-selectbox_field'"
+                      ></selectbox-w-search>
+                    </div>
                 </div>
-                <div class="row ml-auto col-lg-5 col-md-5 col-sm-12">
+                <div class="row ml-auto col-lg-4 col-md-4 col-sm-12">
                     <div class=" p-0 mr-2 ml-auto">
                         <div class="search">
-                            <div class="iconsearch">
+                            <!-- <div class="iconsearch">
                                 <div class=""><i class="mdi mdi-magnify"></i></div>
                             </div>
                             <input class="searchInput" type="text" name="search" [(ngModel)]="searchInput"
-                                autocomplete="off" placeholder="Tìm kiếm..." (ngModelChange)="search($event)">
+                                autocomplete="off" placeholder="Tìm kiếm..." (change)="search($event)"> -->
+                            <searchbox [id]='"processManagementSearchId"' [value]="searchKey" (onSearch)="search($event)">
+                            </searchbox>
                         </div>
                     </div>
 
@@ -52,24 +71,32 @@
             </div>
           
             <div class="row mt-4">
+
+                <div class="col-12 text-right">
+                    <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalDocs}}</b></span>
+                </div>
+        
                 <div class="col-12">
                     <div class="table-responsive">
                         <perfect-scrollbar [config]="scrollbarConfig">
                             <table class="table table-hover fixed-width" *ngIf="totalDocs > 0">
                                 <thead class="table-light">
                                     <tr>
-                                        <th class="text-center" style="width: 30%">{{'digitized-records-deparment' |
+                                        <th class="text-center" style="width: 20%">{{'digitized-records-deparment' |
                                             translate}}</th>
+                                        <!-- <th class="text-center" style="width: 20%">{{'digitized-records-layer-data' |
+                                            translate}}</th> -->
+                                        <th class="text-center" style="width: 20%">{{'digitized-records-field-data' |
+                                            translate}}</th> 
                                         <th class="text-center" style="width: 20%">{{'digitized-records-business-code' |
                                             translate}}</th>
-                                        <th class="text-center" style="width: 30%">{{'digitized-records-business-name' |
+                                        <th class="text-center" style="width: 40%">{{'digitized-records-business-name' |
                                             translate}}</th>
                                         <th class="text-center row-w-100" style="width: 10%">{{'global_action' |
                                             translate}}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-
                                     <tr *ngFor="let row of listData; let i=index;">
                                         <td class="pl-3 text-center">
                                             <p *ngIf="row?.department?.name" class="mb-1">{{row?.department?.name}}</p>
@@ -77,6 +104,18 @@
                                                 <i>{{'global_no-infor' | translate}}</i>
                                             </p>
                                         </td>
+                                        <!-- <td class="pl-3 text-center">
+                                            <p *ngIf="row?.objClass?.name" class="mb-1">{{row?.objClass?.name}}</p>
+                                            <p *ngIf="!row?.objClass?.name" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i>
+                                            </p>
+                                        </td>     -->
+                                        <td class="pl-3 text-center">
+                                            <p *ngIf="row?.admstrProcedSector?.name" class="mb-1">{{row?.admstrProcedSector?.name}}</p>
+                                            <p *ngIf="!row?.admstrProcedSector?.name" class="not-found-content mb-1">
+                                                <i>{{'global_no-infor' | translate}}</i>
+                                            </p>
+                                        </td>   
                                         <td class="pl-3 text-center">
                                             <p *ngIf="row?.businessCode" class="mb-1">{{row?.businessCode}}</p>
                                             <p *ngIf="!row?.businessCode" class="not-found-content mb-1">
@@ -88,7 +127,7 @@
                                             <p *ngIf="!row?.businessName" class="not-found-content mb-1">
                                                 <i>{{'global_no-infor' | translate}}</i>
                                             </p>
-                                        </td>                                    
+                                        </td>                                 
                                         <td class="text-center">
                                             <button class="btn btn-action" title="{{'global_detail' | translate}}"
                                                 (click)="selectCompany(row)"><span

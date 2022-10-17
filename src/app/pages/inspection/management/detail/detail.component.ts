@@ -22,6 +22,9 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ExtendedManagementService } from '@app/pages/maps/extended/shared/services/extended-management.service';
 import { BaseEntModel } from '@app/pages/maps/extended/shared/models/extended-data.model';
 import { ExtendedDataService } from '@app/pages/maps/extended/shared/services/extended-data.service';
+import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
+import { PlanService } from '../../shared/services/plan.service';
+import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
 
 @Component({
   selector: 'app-detail',
@@ -29,6 +32,7 @@ import { ExtendedDataService } from '@app/pages/maps/extended/shared/services/ex
   styleUrls: ['./detail.component.scss']
 })
 export class DetailComponent implements OnInit, OnDestroy {
+  @ViewChild(ViewAttachFileModalComponent) _viewAttachFileModal: ViewAttachFileModalComponent;
   @ViewChild("selectboxTimeId") _selectboxTime: SelectboxWSearchComponent;
   @ViewChild(ConfirmModalComponent) deleteModal;
   constructor(private router: Router,
@@ -40,6 +44,7 @@ export class DetailComponent implements OnInit, OnDestroy {
     private translate: TranslateService,
     private basicService: BasicService,
     private userPermService: UserPermissionService,
+    private planService: PlanService,
     private extendedDataService: ExtendedDataService) {
     this.activatedRoute.paramMap.subscribe(params => {
       this.enterpriseCode = params.get('code');
@@ -72,9 +77,9 @@ export class DetailComponent implements OnInit, OnDestroy {
   public inspectionInfo: any;
   public selectionLinkTime: boolean = false;
   private _notShowingExtendedFields: string[] = PopupConfig.notShowingExtendedFields;
-  private _notShowingEditorFields: string[] = PopupConfig.notShowingEditorFields;
   private getDetail$: any;
   public currentLayer: LayerListModel = new LayerListModel;
+  attachFiles: FilesUploadModel[] = [];
 
   _permissionViewType: PermissionType = PermissionType.view;
   _permissionUpdateType: PermissionType = PermissionType.update;
@@ -130,6 +135,7 @@ export class DetailComponent implements OnInit, OnDestroy {
       const inspectionInfo = values[3] as ApiReturnModel;
       if (inspectionInfo.code == 0) {
         this.inspectionInfo = inspectionInfo.data[0];
+        this.loadAttachFile(this.inspectionInfo.code);
       } else {
         if (!this.authService.checkInvalidResponse(inspectionInfo)) this.toast.error(inspectionInfo.message);
       }
@@ -177,7 +183,7 @@ export class DetailComponent implements OnInit, OnDestroy {
     }
   }
   createLink() {
-    this.router.navigate([`inspection/management/createByCode/${this.enterpriseCode}`]);
+    this.router.navigate([`inspection/management/createByCode/${this.enterpriseCode}/${this.curId}`]);
   }
   updateLink() {
     if(this.listTime.length == 0) return;
@@ -215,6 +221,24 @@ export class DetailComponent implements OnInit, OnDestroy {
     this.basicService.replaceUrlParams(currentUrl, data);
   }
   //#endregion
+
+  loadAttachFile(inspectionCode: string) {
+    this.planService.getDocByInspectionCode(inspectionCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.attachFiles = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  openDocViewer(srcUrl: string) {
+    this._viewAttachFileModal.open(srcUrl);
+  }
+
   //#region Function Data
   getEnterprisesByCode(code: string) {
     this.extMgntService.getBaseEntByBusinessCode(code).subscribe(rs => {

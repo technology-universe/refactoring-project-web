@@ -10,6 +10,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 })
 export class SupportIndustryService {
     mainApiUrl = environment.MAIN_API_URL;
+    catApiUrl = environment.CAT_API_URL;
     //auth
     token: string;
 
@@ -18,7 +19,7 @@ export class SupportIndustryService {
     }
 
     getList(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.SUPPORT_INDUSTRY_LIST)
+        const url = this.catApiUrl.concat(Constant.SUPPORT_INDUSTRY_LIST)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
@@ -26,27 +27,27 @@ export class SupportIndustryService {
     }
 
     create(data: any) {
-        const url = this.mainApiUrl.concat(Constant.SUPPORT_INDUSTRY_CRUD).replace("/{id}", "");
+        const url = this.catApiUrl.concat(Constant.SUPPORT_INDUSTRY_CRUD).replace("/{id}", "");
         return this.http.post(url, data);
     }
 
     update(data: any) {
-        const url = this.mainApiUrl.concat(Constant.SUPPORT_INDUSTRY_CRUD).replace("{id}", data.id);
+        const url = this.catApiUrl.concat(Constant.SUPPORT_INDUSTRY_CRUD).replace("{id}", data.id);
         return this.http.put(url, data);
     }
 
     read(id: string) {
-        const url = this.mainApiUrl.concat(Constant.SUPPORT_INDUSTRY_CRUD).replace("{id}", id);
+        const url = this.catApiUrl.concat(Constant.SUPPORT_INDUSTRY_CRUD).replace("{id}", id);
         return this.http.get(url);
     }
 
     delete(id: string) {
-        const url = this.mainApiUrl.concat(Constant.SUPPORT_INDUSTRY_CRUD).replace("{id}", id);
+        const url = this.catApiUrl.concat(Constant.SUPPORT_INDUSTRY_CRUD).replace("{id}", id);
         return this.http.delete(url);
     }
 
     getChildren(parentId: string, sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.SUPPORT_INDUSTRY_GET_CHILDREN)
+        const url = this.catApiUrl.concat(Constant.SUPPORT_INDUSTRY_GET_CHILDREN)
             .replace("{parentId}", parentId)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)

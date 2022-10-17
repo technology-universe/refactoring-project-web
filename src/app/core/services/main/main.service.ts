@@ -11,6 +11,10 @@ import { Constant as SystemConst } from '@core/constant/api-system/Constant';
 export class MainService {
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
+  itpApiUrl = environment.ITP_API_URL;
+  catApiUrl = environment.CAT_API_URL;
+  itdApiUrl = environment.ITD_API_URL;
+  pbApiUrl = environment.PB_API_URL;
 
   constructor(private http: HttpClient) { }
 
@@ -59,20 +63,20 @@ export class MainService {
 
   //#region Object Type
   getListObjTypes(searchKey: string){
-    const url = this.mainApiUrl.concat(LayerConstant.OBJ_TYPE_GET_LIST)
+    const url = this.catApiUrl.concat(LayerConstant.OBJ_TYPE_GET_LIST)
                                 .replace("{searchKey}", searchKey);
     return this.http.get(url);
   }
 
   getListObjTypesByObjClass(objClassCode: string, searchKey: string){
-    const url = this.mainApiUrl.concat(LayerConstant.OBJ_TYPE_GET_LIST_BY_OBJ_CLASSS)
+    const url = this.catApiUrl.concat(LayerConstant.OBJ_TYPE_GET_LIST_BY_OBJ_CLASSS)
                                 .replace("{objClass}", objClassCode)
                                 .replace("{searchKey}", searchKey);
     return this.http.get(url);
   }
 
   getListPagingObjTypes(page: number, sort: string, sortBy:string, searchKey: string){
-    const url = this.mainApiUrl.concat(LayerConstant.OBJ_TYPE_GET_LIST_PAGING)
+    const url = this.catApiUrl.concat(LayerConstant.OBJ_TYPE_GET_LIST_PAGING)
                                 .replace("{page}", "" + page)
                                 .replace("{sort}", sort)
                                 .replace("{sortBy}", sortBy)
@@ -95,15 +99,22 @@ export class MainService {
 
   //#region Economic Sectors
   getListEconomicSectors(sortBy: string, sortOrder: string, searchKey: string, level: string) {
-    const url = this.mainApiUrl.concat(MainConst.EC_GET_LIST_BY_LEVEL).replace("{sortBy}", sortBy)
+    const url = this.catApiUrl.concat(MainConst.EC_GET_LIST_BY_LEVEL).replace("{sortBy}", sortBy)
                                                 .replace("{sortOrder}", sortOrder)
                                                 .replace("{searchKey}", searchKey)
                                                 .replace("{level}", level);
     return this.http.get(url);
   }
+  
+  getListSupportSectors(sortBy: string, sortOrder: string, searchKey: string) {
+    const url = this.catApiUrl.concat(MainConst.SUPPORT_INDUSTRY_PARENT_LIST).replace("{sortBy}", sortBy)
+                                                .replace("{sortOrder}", sortOrder)
+                                                .replace("{searchKey}", searchKey);
+    return this.http.get(url);
+  }
 
   getListEconomicSectorChilds(sortBy: string, sortOrder: string, searchKey: string, parentId: string) {
-    const url = this.mainApiUrl.concat(MainConst.EC_GET_CHILDREN).replace("{sortBy}", sortBy)
+    const url = this.catApiUrl.concat(MainConst.EC_GET_CHILDREN).replace("{sortBy}", sortBy)
                                                 .replace("{sortOrder}", sortOrder)
                                                 .replace("{searchKey}", searchKey)
                                                 .replace("{parentId}", parentId);
@@ -111,19 +122,24 @@ export class MainService {
   }
 
   getListByApiUrl(apiUrl: string){    
-    let url = apiUrl.replace('{MainApiURL}/', this.mainApiUrl).replace('{SystemApiURL}/', this.systemApiUrl);
+    let url = apiUrl.replace('{MainApiURL}/', this.mainApiUrl)
+    .replace('{SystemApiURL}/', this.systemApiUrl)
+    .replace('{CatApiURL}/', this.catApiUrl)
+    .replace('{ItdApiURL}/', this.itdApiUrl)
+    .replace('{ItpApiURL}/', this.itpApiUrl)
+    .replace('{PbApiURL}/', this.pbApiUrl)
     return this.http.get(url);
   }
   //#endregion
 
   //#region BaseEnt
   getAllBaseEnt(){
-    let url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_LIST).replace("objClassCode={layer_code}&objClassSubCode={layer_subCode}&", "");
+    let url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_LIST).replace("objClassCode={layer_code}&objClassSubCode={layer_subCode}&", "");
     return this.http.get(url);
   }
 
   getListBaseEnt(layerCode: string, layerSubCode: string){
-    let url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_LIST).replace("{layer_code}", layerCode);
+    let url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_LIST).replace("{layer_code}", layerCode);
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("&objClassSubCode={layer_subCode}", "");
 
@@ -131,7 +147,7 @@ export class MainService {
   }
 
   getListPagingBaseEnt(page: number, sort: string, sortBy: string, searchKey: string){    
-    const url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_LIST_PAGING)
+    const url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_LIST_PAGING)
                                   .replace("{page}", "" + page)
                                   .replace("{sort}", sort)
                                   .replace("{sortBy}", sortBy)
@@ -141,17 +157,44 @@ export class MainService {
   }
 
   getBaseEntById(id: string){
-    const url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL).replace("{id}", id);
+  //   const url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL).replace("{id}", id);
+  //   return this.http.get(url);
+  // }
+
+  // getBaseEntByCode(code: string){
+  //   const url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL_BY_CODE).replace("{code}", code);
+    const url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL).replace("{id}", id);
     return this.http.get(url);
   }
 
-  getBaseEntByCode(code: string){
-    const url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL_BY_CODE).replace("{code}", code);
+  getBaseEntByCode(code: string, layerCode: string, layerSubcode: string = null){
+    let url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL_BY_CODE)
+      .replace("{code}", code)
+      .replace("{layerCode}", layerCode);
+
+    if (layerSubcode || layerSubcode !== '') {
+      url = url.replace("{layerSubcode}", layerSubcode);
+    } else {
+      url = url.replace("&objClassSubCode={layerSubcode}", "");
+    }
+    return this.http.get(url);
+  }
+
+  getBaseEntByBusinessCodev2(businessCode: string, layerCode: string, layerSubcode: string = null){
+    let url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL_BY_BUSINESS_CODE)
+      .replace("{businessCode}", businessCode)
+      .replace("{layerCode}", layerCode);
+
+    if (layerSubcode || layerSubcode !== '') {
+      url = url.replace("{layerSubcode}", layerSubcode);
+    } else {
+      url = url.replace("&objClassSubCode={layerSubcode}", "");
+    }
     return this.http.get(url);
   }
 
   getBaseEntByBusinessCode(businessCode: string){
-    const url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL_BY_BUSINESS_CODE).replace("{businessCode}", businessCode);
+    const url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL_BY_BUSINESS_CODE).replace("{businessCode}", businessCode);
     return this.http.get(url);
   }
 

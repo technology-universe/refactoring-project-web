@@ -9,6 +9,7 @@ import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 export class ExtendedDataService {
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
+  itdApiUrl = environment.ITD_API_URL;
   
   constructor(private http: HttpClient) { }
 
@@ -48,7 +49,7 @@ export class ExtendedDataService {
   }
 
   public getListPaging(layerCode: string, page: number, sort: string, sortBy: string, searchKey: string) {
-    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_PAGING_DATA)
+    let url = this.itdApiUrl.concat(LayerConstant.LAYER_GET_LIST_PAGING_DATA)
                                         .replace("{layer_code}", layerCode)
                                         .replace("/{layer_subCode}", "")
                                         .replace("{page}", "" + page)
@@ -59,8 +60,21 @@ export class ExtendedDataService {
     return this.http.get(url);
   }
 
+  public getListPagingByCode(layerCode: string, code: string, page: number, sort: string, sortBy: string, searchKey: string) {
+    let url = this.itdApiUrl.concat(LayerConstant.LAYER_GET_LIST_PAGING_DATA_BY_CODE)
+                                        .replace("{layer_code}", layerCode)
+                                        .replace("/{layer_subCode}", "")
+                                        .replace("{code}", code)
+                                        .replace("{page}", "" + page)
+                                        .replace("{sort}", sort)
+                                        .replace("{sortBy}", sortBy)
+                                        .replace("{searchKey}", searchKey);    
+
+    return this.http.get(url);
+  }
+
   public getDetailById(layerCode: string, id: string) {
-    let url = this.mainApiUrl.concat(LayerConstant.LAYER_DETAIL_DATA)
+    let url = this.itdApiUrl.concat(LayerConstant.LAYER_DETAIL_DATA)
                              .replace("{layer_code}", layerCode)
                              .replace("/{layer_subCode}", "")
                              .replace("{data_id}", id);
@@ -70,7 +84,7 @@ export class ExtendedDataService {
   }
 
   public createData(layerCode: string, data) {
-    let url = this.mainApiUrl.concat(LayerConstant.LAYER_CREATE_DATA)
+    let url = this.itdApiUrl.concat(LayerConstant.LAYER_CREATE_DATA)
                               .replace("{layer_code}", layerCode)                             
                               .replace("/{layer_subCode}", "");
 
@@ -78,7 +92,7 @@ export class ExtendedDataService {
   }
 
   public updateData(layerCode: string, id: string, data) {
-    let url = this.mainApiUrl.concat(LayerConstant.LAYER_UPDATE_DATA)
+    let url = this.itdApiUrl.concat(LayerConstant.LAYER_UPDATE_DATA)
                             .replace("{layer_code}", layerCode)
                             .replace("{data_id}", id)
                             .replace("/{layer_subCode}", "");
@@ -87,7 +101,7 @@ export class ExtendedDataService {
   }
 
   public deleteData(layerCode: string, id: string) {
-    let url = this.mainApiUrl.concat(LayerConstant.LAYER_DELETE_DATA)
+    let url = this.itdApiUrl.concat(LayerConstant.LAYER_DELETE_DATA)
                               .replace("{layer_code}", layerCode)
                               .replace("{data_id}", id)
                               .replace("/{layer_subCode}", "");
@@ -96,7 +110,7 @@ export class ExtendedDataService {
   }
 
   public getListLinkDataByCode(linkCode: string, code: string, sort?: string, sortBy?: string) {
-    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA_BY_CODE)
+    let url = this.itdApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA_BY_CODE)
                               .replace("{layer_code}", linkCode)
                               .replace("/{layer_subCode}", "")
                               .replace("{code}", code);
@@ -109,7 +123,7 @@ export class ExtendedDataService {
   //#region Enterprise DPI
   public getListPagingEntDPI(page: number, sort: string, sortBy: string, searchKey: string, 
                             minCharterCapital: number, maxCharterCapital: number,
-                            typeCode: string, nationalityCode: string, mainSectorCode: string,
+                            typeCode: string, nationalityCode: string, mainSectorCode: string, supportIndustryId: string,
                             group1: string, group2: string) {
     let url = this.mainApiUrl.concat(LayerConstant.ENTERPRISE_DPI_LIST_PAGING)
                                         .replace("{page}", "" + page)
@@ -121,6 +135,7 @@ export class ExtendedDataService {
                                         .replace("{typeCode}", typeCode)
                                         .replace("{nationalityCode}", nationalityCode)
                                         .replace("{mainSectorCode}", mainSectorCode)
+                                        .replace("{supportIndustryId}", supportIndustryId)
                                         .replace("{group1}", group1)
                                         .replace("{group2}", group2);    
 
@@ -129,7 +144,7 @@ export class ExtendedDataService {
 
   public exportExcelEntDPI(searchKey: string, 
     minCharterCapital: number, maxCharterCapital: number,
-    typeCode: string, nationalityCode: string, mainSectorCode: string,
+    typeCode: string, nationalityCode: string, mainSectorCode: string, supportIndustryId: string,
     group1: string, group2: string) {
     let url = this.mainApiUrl.concat(LayerConstant.ENTERPRISE_DPI_EXPORT_EXCEL)
                     .replace("{searchKey}", searchKey)
@@ -138,6 +153,7 @@ export class ExtendedDataService {
                     .replace("{typeCode}", typeCode)
                     .replace("{nationalityCode}", nationalityCode)
                     .replace("{mainSectorCode}", mainSectorCode)
+                    .replace("{supportIndustryId}", supportIndustryId)
                     .replace("{group1}", group1)
                     .replace("{group2}", group2);    
 

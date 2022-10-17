@@ -10,10 +10,11 @@ const routes: Routes = [
   { path: 'map-viewer/:extendedCode/:entCode', canActivate:[AuthGuard], component: MapComponent },
   { path: 'SupportedDomesticEnt', canLoad:[AuthGuard], loadChildren: () => import('./pages/supported-domestic/supported-domestic.module').then(m => m.SupportedDomesticModule) },
   { path: 'SupportedForeignEnt', canLoad:[AuthGuard], loadChildren: () => import('./pages/supported-foreign/supported-foreign.module').then(m => m.SupportedForeignModule) },
-  { path: 'CleanerProdEnt', canLoad:[AuthGuard], loadChildren: () => import('./pages/cleaner-prod/cleaner-prod.module').then(m => m.CleanerProdModule) },
+  { path: 'CleanerProdEnt', canLoad:[AuthGuard], loadChildren: () => import('./pages/cleaner-prod-ol/cleaner-prod.module').then(m => m.CleanerProdModule) },
   { path: 'FairsEventsTradePromoDomestic', canLoad:[AuthGuard], loadChildren: () => import('./pages/fairs-evt-domestic/fairs-evt-domestic.module').then(m => m.FairsEvtDomesticModule) },
   { path: 'FairsEventsTradePromoForeign', canLoad:[AuthGuard], loadChildren: () => import('./pages/fairs-evt-foreign/fairs-evt-foreign.module').then(m => m.FairsEvtForeignModule) },
   { path: 'EnterprisesDPI', canLoad:[AuthGuard], loadChildren: () => import('./pages/enterprise-dpi/enterprise-dpi.module').then(m => m.EnterpriseDpiModule) },
+  { path: 'AgrialIndustrialFacility', canLoad:[AuthGuard], loadChildren: () => import('./pages/agri-ind-facility/agri-ind-facility.module').then(m => m.AgrialIndustrialFacilityModule) },
 ];
 
 @NgModule({

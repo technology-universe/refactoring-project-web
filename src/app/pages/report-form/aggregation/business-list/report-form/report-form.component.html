@@ -1,0 +1,55 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <button
+                class="btn btn-exit"
+                title="{{ 'global_back' | translate }}"
+                (click)="back()"
+            >
+                <i class="mdi mdi-keyboard-backspace"></i>
+            </button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="javascript:;" class="cursor-disabled">{{
+                        "sidebar-menu-business_report_template" | translate
+                    }}</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a href="javascript:;" class="cursor-disabled">{{
+                        "sidebar-menu-business_report_data_synthesis"
+                            | translate
+                    }}</a>
+                </li>
+                <li class="breadcrumb-item active">
+                    {{ "business-report-business-list" | translate }}
+                </li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card full-height">
+        <div class="card-body">
+            <div class="card stretch-card popup-data full-height">
+                <perfect-scrollbar
+                    class="scrollView"
+                    [config]="scrollbarConfig"
+                >
+                    <form #formInput>
+                        <auto-design-form
+                            [dataSourceStore]="dataSourceStore"
+                            [data]="_returnData"
+                            [isDesign]="false"
+                        ></auto-design-form>
+                    </form>
+                </perfect-scrollbar>
+                <div class="card-footer text-right" style="height: 4rem">
+                    <button class="btn btn-secondary p-2 ml-2" (click)="back()">
+                        <span class="mdi mdi-cancel"></span>
+                        {{ "global_cancel" | translate }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

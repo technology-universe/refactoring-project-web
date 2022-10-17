@@ -11,6 +11,7 @@ import { CacheAll } from '@core/lib/cache';
 })
 export class AdmstrProcedService {
     mainApiUrl = environment.MAIN_API_URL;
+    catApiUrl = environment.CAT_API_URL;
     token: string
 
     constructor(private http: HttpClient, public translate: TranslateService) {
@@ -18,34 +19,34 @@ export class AdmstrProcedService {
     }
 
     getAdmstrProced(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.AF_GET_LIST).replace("{searchKey}", searchKey)
+        const url = this.catApiUrl.concat(Constant.AF_GET_LIST).replace("{searchKey}", searchKey)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
         return this.http.get(url)
     }
 
     getById(id: string) {
-        const url = this.mainApiUrl.concat(Constant.AF_GET_BY_ID).replace('{id}', id)
+        const url = this.catApiUrl.concat(Constant.AF_GET_BY_ID).replace('{id}', id)
         return this.http.get(url)
     }
 
     create(data: any) {
-        let url = this.mainApiUrl.concat(Constant.ADMSTRPROCED_CREATE);
+        let url = this.catApiUrl.concat(Constant.ADMSTRPROCED_CREATE);
         return this.http.post(url, data).toPromise()
     }
 
     update(data: any, id: string) {
-        let url = this.mainApiUrl.concat(Constant.ADMSTRPROCED_UPDATE).replace('{id}', id);
+        let url = this.catApiUrl.concat(Constant.ADMSTRPROCED_UPDATE).replace('{id}', id);
         return this.http.put(url, data).toPromise()
     }
 
     detail(id: string) {
-        let url = this.mainApiUrl.concat(Constant.AF_GET_BY_ID).replace('{id}', id);
+        let url = this.catApiUrl.concat(Constant.AF_GET_BY_ID).replace('{id}', id);
         return this.http.get(url)
     }
 
     getAdmstrProcedByAdmstrProcedSector(admstrProcedSectorId: string, sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.LIST_ADMSTR_PROCED_BY_ADMSTR_PROCED_SECTOR_ID)
+        const url = this.catApiUrl.concat(Constant.LIST_ADMSTR_PROCED_BY_ADMSTR_PROCED_SECTOR_ID)
             .replace("{admstrProcedSectorId}", admstrProcedSectorId)
             .replace("{searchKey}", searchKey)
             .replace("{sortBy}", sortBy)
@@ -54,7 +55,7 @@ export class AdmstrProcedService {
     }
 
     getAllAdmstrProced(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.GET_ALL_ADMSTR_PROCED)
+        const url = this.catApiUrl.concat(Constant.GET_ALL_ADMSTR_PROCED)
             .replace("{searchKey}", searchKey)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)

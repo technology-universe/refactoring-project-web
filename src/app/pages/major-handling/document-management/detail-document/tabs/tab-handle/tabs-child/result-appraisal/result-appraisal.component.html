@@ -8,11 +8,15 @@
                 <div class="left col-lg-6 col-md-6 mb-2 pad">
                     <div *ngIf="layerFields" class="popup-content">
                         <p class="title-group-data bg-title-basic p-2">{{'popup-data-title_basic' | translate}}
-                            <span class="text-right">
-                                <button *ngIf="_isEnt" (click)="syncDataFromEnterpriseDPI()"
+                            <span *ngIf="!isEditingNone" class="text-right">
+                                <button (click)="syncDataFromEnterpriseDPI()"
                                     class="btn btn-primary btn-rounded float-right p-1"
                                     title="{{'popup-editor-sync_enterprise_DPI' | translate}}"><i
                                         class="mdi mdi-sync"></i></button>
+                                <button (click)="checkEnterpriseDataDPI()"
+                                    class="btn btn-success btn-rounded float-right p-1"
+                                    title="{{'popup-editor-check_and_sync_enterprise_DPI' | translate}}"><i
+                                        class="mdi mdi-checkbox-marked-circle-outline"></i></button>
                             </span>
                         </p>
                         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig"
@@ -21,10 +25,10 @@
                             <div [hidden]="!_isShowBasicInfor">
                                 <div *ngFor="let item of _basicInforData | keyvalue: orderBySeqNumber; let i = index">
                                     <div *ngIf="item.value.componentUi != 'TextView'">
-                                        <div
-                                            [hidden]="!checkConstraintFieldByAnother(item.value.parentCode, item.value.parentCondition)">
-                                            <div *ngIf="_isCreateNew || (!_isCreateNew && item.key != 'Code')"
-                                                class="row popup-row align-items-center">
+                                        <!-- [hidden]="!checkConstraintFieldByAnother(item.value.parentCode, item.value.parentCondition)" -->
+                                        <div>
+                                            <!-- *ngIf="_isCreateNew || (!_isCreateNew && item.key != 'Code')" -->
+                                            <div class="row popup-row align-items-center">
                                                 <div class="col-5 p-1">
                                                     <span class="popup-content-title">{{item.value.name}}</span><span
                                                         *ngIf="item.value.required === 1 || item.value.required === 3"
@@ -33,6 +37,7 @@
                                                 <div class="col-7 p-1">
                                                     <input [disabled]="!_isDisableInput"
                                                         *ngIf="item.value.type == 'string'" type="text"
+                                                        (ngModelChange)="onChangeInputText(item)"
                                                         [(ngModel)]="item.value.value" class="form-control mb-2">
                                                     <input [disabled]="!_isDisableInput"
                                                         *ngIf="item.value.type == 'double' || item.value.type == 'int' || item.value.type == 'float'"
@@ -66,8 +71,8 @@
                                     </div>
 
                                 </div>
-
-                                <div *ngIf="_isCreateNew || _data && _data.shape.type === 'Point'">
+                                <!-- *ngIf="_isCreateNew || _data && _data.shape.type === 'Point'" -->
+                                <div>
                                     <div class="row popup-row align-items-center">
                                         <div class="col-5 p-1">
                                             <span class="popup-content-title">{{"popup-editor-coordinates_lon" |
@@ -113,32 +118,34 @@
                                 </div>
                             </div>
                         </perfect-scrollbar>
-
                     </div>
                 </div>
                 <div class="right col-lg-6 col-md-6 mb-2">
 
                     <div *ngIf="layerFields" class="popup-content">
-                        <p class="title-group-data bg-title-detail p-2">{{'popup-data-title_detail' | translate}}
-
-                        </p>
+                        <p class="title-group-data bg-title-detail p-2">{{'popup-data-title_detail' | translate}}</p>
                         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig"
                             [ngClass]="{'scrollViewnone': notBussinessCode}">
                             <div [hidden]="!_isShowDetailInfor">
-                                <div class="row popup-row align-items-center"
-                                    *ngIf="_isCreateNew || _data && _data.shape.type === 'Point'">
+                                <!-- *ngIf="_isCreateNew || _data && _data.shape.type === 'Point'" -->
+                                <div class="row popup-row align-items-center">
                                     <div class="col-5 p-1">
                                         <span class="popup-content-title">{{'document-type_license' |
                                             translate}}</span><span class="text-danger"> *</span>:
                                     </div>
                                     <div class="col-7 p-1">
-                                        <input disabled type="text" [(ngModel)]="actTypeName" class="form-control mb-2">
+                                        <!-- <input disabled type="text" [(ngModel)]="actTypeName" class="form-control mb-2"> -->
+                                        <selecbox-single-choice-doc [disabled]="!_isDisableInput"
+                                            [dataSource]="actTypeDataList"
+                                            [currentValue]="selectedAtcType"
+                                            (onSelect)="onChangeActType($event)">
+                                        </selecbox-single-choice-doc>
                                     </div>
                                 </div>
                                 <div *ngFor="let item of _detailInforData | keyvalue: orderBySeqNumber">
                                     <div *ngIf="item.value.componentUi != 'TextView'">
-                                        <div
-                                            [hidden]="!checkConstraintFieldByAnother(item.value.parentCode, item.value.parentCondition)">
+                                        <!-- [hidden]="!checkConstraintFieldByAnother(item.value.parentCode, item.value.parentCondition)" -->
+                                        <div>
                                             <div class="row popup-row align-items-center">
                                                 <div class="col-5 p-1">
                                                     <span class="popup-content-title">{{item.value.name}}</span><span
@@ -147,8 +154,9 @@
                                                 </div>
                                                 <div class="col-7 p-1">
                                                     <input [disabled]="!_isDisableInput"
-                                                        *ngIf="item.value.type == 'string'" type="text"
-                                                        [(ngModel)]="item.value.value" class="form-control mb-2">
+                                                        *ngIf="item.value.type == 'string'" type="text" 
+                                                        [(ngModel)]="item.value.value"
+                                                        class="form-control mb-2">
                                                     <input [disabled]="!_isDisableInput"
                                                         *ngIf="item.value.type == 'double' || item.value.type == 'int' || item.value.type == 'float'"
                                                         [(ngModel)]="item.value.value" type="number"
@@ -183,7 +191,6 @@
                                 </div>
                             </div>
                         </perfect-scrollbar>
-
                     </div>
                 </div>
             </div>
@@ -206,24 +213,33 @@
     <div class="card-footer text-center mt-2">
         <div *ngIf="_isPass">
             <div class="btn-action-group">
-                <button *ngIf="_isCreateNew && _editdata" class="btn btn-success mr-2 p-2" (click)="submitCreate()"
-                    title="{{'global_submit' | translate}}"
-                    [disabled]="checkDisabledSaveUpdateBtn(editedLongitude, editedLatitude)"><i
-                        class="mdi mdi-check mr-2"></i>{{'global_submit' | translate}}</button>
-                <button *ngIf="_editdata && !_isCreateNew" class="btn btn-success mr-2 p-2" (click)="submitEdit()"
-                    title="{{'global_submit' | translate}}"
-                    [disabled]="checkDisabledSaveUpdateBtn(editedLongitude, editedLatitude)"><i
-                        class="mdi mdi-check mr-2"></i>{{'global_submit' | translate}}</button>
-                <button *ngIf="!_editdata && !_isCreateNew" class="btn btn-primary mr-2 p-2"
-                    title="{{'global_edit' | translate}}" (click)="editData()"><i
-                        class="mdi mdi-pencil mr-2"></i>{{'global_edit' | translate}}</button>
-                <button *ngIf="_editdata && !_isCreateNew" class="btn btn-danger mr-2 p-2"
-                    title="{{'global_cancel' | translate}}" (click)="cancel()"><i
-                        class="mdi mdi-cancel mr-2"></i>{{'global_cancel' | translate}}</button>
+                <ng-container *ngIf="!isEditingNone">
+                    <!-- [disabled]="checkDisabledSaveUpdateBtn(editedLongitude, editedLatitude)" -->
+                    <button *ngIf="_editdata && _isCreateNew" class="btn btn-success mr-2 p-2" (click)="submitCreate()"
+                        title="{{'global_submit' | translate}}"
+                        [disabled]="!isCheckedEnterprise">
+                        <i class="mdi mdi-check mr-2"></i>{{'global_submit' | translate}} (Tạo mới)
+                    </button>
+                    <!-- [disabled]="checkDisabledSaveUpdateBtn(editedLongitude, editedLatitude)" -->
+                    <button *ngIf="_editdata && !_isCreateNew" class="btn btn-success mr-2 p-2" (click)="submitEdit()"
+                        title="{{'global_submit' | translate}}"
+                        [disabled]="!isCheckedEnterprise">
+                        <i class="mdi mdi-check mr-2"></i>{{'global_submit' | translate}} (Cập nhật)
+                    </button>
+                    <button *ngIf="!_editdata && !_isCreateNew" class="btn btn-primary mr-2 p-2"
+                        title="{{'global_edit' | translate}}" (click)="editData()">
+                        <i class="mdi mdi-pencil mr-2"></i>{{'global_edit' | translate}}
+                    </button>
+                    <button *ngIf="_editdata && !_isCreateNew" class="btn btn-danger mr-2 p-2"
+                        title="{{'global_cancel' | translate}}" (click)="cancel()">
+                        <i class="mdi mdi-cancel mr-2"></i>{{'global_cancel' | translate}}
+                    </button>
+                </ng-container>
+            
                 <button *ngIf="!_editdata && !_isCreateNew" class="btn btn-warning mr-2 p-2"
-                    title="{{'document-license' | translate}}" (click)="openLicense()"><i
-                        class="mdi mdi-file-check mr-2"></i>{{'document-license' |
-                    translate}}</button>
+                    title="{{'document-license' | translate}}" (click)="openLicense()">
+                    <i class="mdi mdi-file-check mr-2"></i>{{'document-license' | translate}}
+                </button>
             </div>
         </div>
 

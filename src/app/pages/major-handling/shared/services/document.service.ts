@@ -24,7 +24,9 @@ export class DocumentService {
 
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
+  catApiUrl = environment.CAT_API_URL;
   reportAPI = environment.REPORT_API_URL;
+  pbApiUrl = environment.PB_API_URL;
 
   sharedocumentDetail(data) {
     this.documentDetail.next(data);
@@ -40,7 +42,7 @@ export class DocumentService {
   }
 
   listPagingAdmstrDocs(pageSize: number, page: number, sort: string, sortBy: string, searchKey: string, urlJoint: string) {
-    var url = `${this.mainApiUrl}${BusiProcConstant.LIST_PAGING_DOCUMENT_SIZE}${urlJoint}`
+    var url = `${this.pbApiUrl}${BusiProcConstant.LIST_PAGING_DOCUMENT_SIZE}${urlJoint}`
       .replace("{page}", "" + page)
       .replace("{sort}", sort)
       .replace("{sortBy}", sortBy)
@@ -51,77 +53,88 @@ export class DocumentService {
   }
 
   getDocsByID(id: string) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.CRUD_DOCUMENT}`
+    const url = `${this.pbApiUrl}${BusiProcConstant.CRUD_DOCUMENT}`
       .replace("{id}", id);
     return this.http.get(url);
   }
 
   getDocsStepByID(id: string) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.LIST_PROC_STEP_DOCID}`
+    const url = `${this.pbApiUrl}${BusiProcConstant.LIST_PROC_STEP_DOCID}`
       .replace("{documentId}", id);
     return this.http.get(url);
   }
 
+  exportExcelProcessingStatus(id: string) {
+    const url = `${this.pbApiUrl}${BusiProcConstant.LIST_PROC_STEP_DOCID_EXCEL}`
+      .replace("{documentId}", id);
+    return this.http.get(url, { responseType: 'blob' }); 
+  }
+  
+  setProcessStatusDocsStepById(id: string) {
+    const url = `${this.pbApiUrl}${BusiProcConstant.UPDATE_PROC_STEP_PROCESS_STATUS_DOCID}`.replace('{id}', id);
+    return this.http.put(url, null);
+  }
+
   getButtonDocs(id: string) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.LIST_BUTTON_DOC}`
+    const url = `${this.pbApiUrl}${BusiProcConstant.LIST_BUTTON_DOC}`
       .replace("{documentId}", id);
     return this.http.get(url);
   }
 
   listBaseSteps(searchKey: string) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_BASE_STEP).replace("{searchKey}", searchKey);
+    const url = this.pbApiUrl.concat(BusiProcConstant.LIST_BASE_STEP).replace("{searchKey}", searchKey);
     return this.http.get(url);
   }
 
   getAdmstrProcedSectorById(id: string) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.GET_ADMSTR_PROCEDSECTOR_ID}`
+    const url = `${this.catApiUrl}${BusiProcConstant.GET_ADMSTR_PROCEDSECTOR_ID}`
       .replace("{id}", id);
     return this.http.get(url);
   }
 
   getFormOfSubm() {
-    const url = `${this.mainApiUrl}${BusiProcConstant.GET_FORM_OF_SUBM}`;
+    const url = `${this.catApiUrl}${BusiProcConstant.GET_FORM_OF_SUBM}`;
     return this.http.get(url);
   }
 
   getProcStepByID(idAdmstrProced: string, admstrProcedSectorId: string) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.GET_PROC_STEP_BY_ID}`
+    const url = `${this.pbApiUrl}${BusiProcConstant.GET_PROC_STEP_BY_ID}`
       .replace("{admstrProcedId}", idAdmstrProced)
       .replace("{admstrProcedSectorId}", admstrProcedSectorId);
     return this.http.get(url);
   }
 
   getProcStepLinkByID(idAdmstrProced: string, admstrProcedSectorId: string) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.GET_PROC_STEP_LINK_BY_ID}`
+    const url = `${this.pbApiUrl}${BusiProcConstant.GET_PROC_STEP_LINK_BY_ID}`
       .replace("{admstrProcedId}", idAdmstrProced)
       .replace("{admstrProcedSectorId}", admstrProcedSectorId);
     return this.http.get(url);
   }
 
   getListAppraisalResult() {
-    const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_APPRAISAL_RESULT}`
+    const url = `${this.catApiUrl}${BusiProcConstant.GET_LIST_APPRAISAL_RESULT}`
     return this.http.get(url);
   }
   updateAppraisal(data, id) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.PUT_APPRAISAL_DOCUMENT).replace("{id}", id);
+    const url = this.pbApiUrl.concat(BusiProcConstant.PUT_APPRAISAL_DOCUMENT).replace("{id}", id);
     return this.http.put(url, data);
   }
   createAppraisal(data) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.POST_APPRAISAL_DOCUMENT);
+    const url = this.pbApiUrl.concat(BusiProcConstant.POST_APPRAISAL_DOCUMENT);
     return this.http.post(url, data);
   }
   getListAssignee(nextProcStepLinkId) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_ASSIGNEE}`
+    const url = `${this.pbApiUrl}${BusiProcConstant.GET_LIST_ASSIGNEE}`
       .replace('{nextProcStepLinkId}', nextProcStepLinkId)
     return this.http.get(url);
   }
   AssignDoc(data) {
-    const url = this.mainApiUrl.concat(BusiProcConstant.ASSIGN_DOCUMENT);
+    const url = this.pbApiUrl.concat(BusiProcConstant.ASSIGN_DOCUMENT);
     return this.http.post(url, data);
   }
 
   getListCriteriaFile(sort: string, sortBy: string, searchKey: string, admstrProcedId: string) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_CRITERIA_FILE}`
+    const url = `${this.pbApiUrl}${BusiProcConstant.GET_LIST_CRITERIA_FILE}`
       .replace("{admstrProcedId}", admstrProcedId)
       .replace("{sort}", sort)
       .replace("{sortBy}", sortBy)
@@ -131,7 +144,7 @@ export class DocumentService {
   }
 
   getListDocCriteriaFile(id: string) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_CRITERIA_DOCUMENT}`
+    const url = `${this.pbApiUrl}${BusiProcConstant.GET_LIST_CRITERIA_DOCUMENT}`
       .replace("{documentId}", id)
     return this.http.get(url);
   }
@@ -146,13 +159,13 @@ export class DocumentService {
   }
 
   getApplicantByID(id: string) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.GET_APPLICANT_BY_ID}`
+    const url = `${this.pbApiUrl}${BusiProcConstant.GET_APPLICANT_BY_ID}`
       .replace("{id}", id);
     return this.http.get(url);
   }
 
   getAttachmentByID(id: string, page: number, pageSize: number, sort: string, sortBy: string, searchKey: string) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.GET_ATTACHMENT_BY_ID}`
+    const url = `${this.pbApiUrl}${BusiProcConstant.GET_ATTACHMENT_BY_ID}`
       .replace("{id}", id)
       .replace("{sort}", sort)
       .replace("{sortBy}", sortBy)
@@ -164,14 +177,14 @@ export class DocumentService {
   }
 
   downloadAttachmentByID(id: string) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.DOWNLOAD_ATTACHMENT_BY_ID}`
+    const url = `${this.pbApiUrl}${BusiProcConstant.DOWNLOAD_ATTACHMENT_BY_ID}`
       .replace("{id}", id);
 
     return this.http.get(url, { observe: 'response', responseType: 'blob' });
   }
 
   getListDepartment(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
-    const url = this.mainApiUrl.concat(ContantDepartment.DEPARTMENT_LIST)
+    const url = this.catApiUrl.concat(ContantDepartment.DEPARTMENT_LIST)
       .replace("{sortBy}", sortBy)
       .replace("{sortOrder}", sortOrder)
       .replace("{searchKey}", searchKey);
@@ -179,7 +192,7 @@ export class DocumentService {
     return this.http.get(url);
   }
   getListDistrict(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
-    const url = `${this.mainApiUrl}${Constant.GET_LIST_DISTRICT}`
+    const url = `${this.catApiUrl}${Constant.GET_LIST_DISTRICT}`
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder)
       .replace('{searchKey}', searchKey)
@@ -188,7 +201,7 @@ export class DocumentService {
   }
 
   getListWardOfDistrictCode(districtCode: string = 'districtCode', sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
-    const url = `${this.mainApiUrl}${ConstantReport.GET_LIST_WARD_OF_DISTRICT}`
+    const url = `${this.catApiUrl}${ConstantReport.GET_LIST_WARD_OF_DISTRICT}`
       .replace('{districtCode}', districtCode)
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder)
@@ -198,26 +211,26 @@ export class DocumentService {
   }
 
   getListAdmProcedSector() {
-    const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_ADMPROCEDSECTOR}`
+    const url = `${this.catApiUrl}${BusiProcConstant.GET_LIST_ADMPROCEDSECTOR}`
     return this.http.get<any>(url)
   }
   getAdmstrProced(admstrProcedSectorId) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_ADMSTRPROCED}?admstrProcedSectorId=${admstrProcedSectorId}`
+    const url = `${this.catApiUrl}${BusiProcConstant.GET_LIST_ADMSTRPROCED}?admstrProcedSectorId=${admstrProcedSectorId}`
     return this.http.get<any>(url)
   }
   getListObjType() {
-    const url = `${this.mainApiUrl}${BusiProcConstant.GET_OBJTYPE_BY_OBJCLASS}`
+    const url = `${this.catApiUrl}${BusiProcConstant.GET_OBJTYPE_BY_OBJCLASS}`
     return this.http.get<any>(url)
   }
 
   updateDocumentId(id, body) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.UPDATE_DOCUMENT}`.replace('{id}', id)
+    const url = `${this.pbApiUrl}${BusiProcConstant.UPDATE_DOCUMENT}`.replace('{id}', id)
     return this.http.put(url, body);
   }
 
   getInfoLayerById(layer, id) {
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_INFO_BY_BUSINESSCODE}`
-      .replace('{code}', id)
+      .replace('{code}', id.trim())
       .replace('{layer}', layer);
 
     return this.http.get(url);
@@ -240,27 +253,38 @@ export class DocumentService {
     return this.http.post(url, data);
   }
   getListEform(admstrProcedSectorId, admstrProcedId) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_EFORM}?admstrProcedSectorId=${admstrProcedSectorId}&admstrProcedId=${admstrProcedId}`
+    const url = `${this.pbApiUrl}${BusiProcConstant.GET_LIST_EFORM}?admstrProcedSectorId=${admstrProcedSectorId}&admstrProcedId=${admstrProcedId}`
     return this.http.get(url);
   }
 
   LoadInfoProcStepEform(id, documentId) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.LOAD_INFO_PROC_STEP_EFORM_DETAIL}`
+    const url = `${this.pbApiUrl}${BusiProcConstant.LOAD_INFO_PROC_STEP_EFORM_DETAIL}`
       .replace('{documentId}', documentId)
       .replace('{procStepEFormId}', id)
     return this.http.get(url);
   }
   // PBDocEFormData?documentId={documentId}&procStepEFormId={procStepEFormId}
   getListProcStepEform(id) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.LIST_PROC_STEP_EFORM_DETAIL}`.replace('{procStepEFormId}', id)
+    const url = `${this.pbApiUrl}${BusiProcConstant.LIST_PROC_STEP_EFORM_DETAIL}`.replace('{procStepEFormId}', id)
     return this.http.get(url);
   }
+
+  uploadFileDocument(data) {
+    const url = `${this.pbApiUrl}${BusiProcConstant.UPLOAD_FILE_DOCUMENT_CREATE}`;
+    return this.http.post(url, data);
+  }
+
+  getFileDocumentDetail(documentCode) {
+    const url = `${this.pbApiUrl}${BusiProcConstant.UPLOAD_FILE_DOCUMENT_DETAIL}`.replace('{documentCode}', documentCode)
+    return this.http.get(url);
+  }
+
   saveEformData(data) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.EFORM_DATA}`
+    const url = `${this.pbApiUrl}${BusiProcConstant.EFORM_DATA}`
     return this.http.post(url, data);
   }
   createEformData(eId, documentId) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.CREATE_EFORM_DATA}`
+    const url = `${this.pbApiUrl}${BusiProcConstant.CREATE_EFORM_DATA}`
       .replace('{eformId}', eId)
       .replace('{documentId}', documentId)
 
@@ -269,7 +293,7 @@ export class DocumentService {
   }
   getUrlSrc(path) {
     let encodePath = encodeURIComponent(path);
-    const url = `${this.mainApiUrl}${BusiProcConstant.GET_EFORM_PATH}?path=${path}`
+    const url = `${this.pbApiUrl}${BusiProcConstant.GET_EFORM_PATH}?path=${path}`
       .replace("{path}", encodePath);
     return url
     // return this.http.get(url);
@@ -318,4 +342,52 @@ export class DocumentService {
     return url;
   }
 
+  downloadCriterial(docmentId) {
+    const url = `${this.pbApiUrl}${Constant.DOWNLOAD_CRITERIAL}`
+      .replace('{docmentId}', docmentId)
+
+    return this.http.get(url, { responseType: 'blob'});
+  }
+
+  uploadScanDocumentFile(data, endpoint, urlExtend) {
+    const url = `${this.pbApiUrl}${BusiProcConstant.UPDATE_SCAN_DOCUMENT_SCAN}/${endpoint}${urlExtend}`;
+    return this.http.post(url, data);
+  }
+
+  getListScanDocumentFile(documentCode) {
+    const url = `${this.pbApiUrl}${BusiProcConstant.LIST_UPDATE_SCAN_DOCUMENT_SCAN}`
+      .replace('{documentCode}', documentCode);
+
+    return this.http.get(url);
+  }
+
+  createDocNumber(data) {
+    const url = `${this.pbApiUrl}${BusiProcConstant.PB_DOC_NUMBER}`;
+    return this.http.post(url, data);
+  }
+
+  updateDocNumber(id: string, data) {
+    const url = `${this.pbApiUrl}${BusiProcConstant.PB_CRUD_DOC_NUMBER}`.replace('{id}', id);
+    return this.http.put(url, data);
+  }
+
+  readDocNumberById(id: string) {
+    const url = `${this.pbApiUrl}${BusiProcConstant.PB_CRUD_DOC_NUMBER}`.replace('{id}', id);
+    return this.http.get(url);
+  }
+
+  getDocNumberByDocCode(documentCode: string) {
+    const url = `${this.pbApiUrl}${BusiProcConstant.PB_DOC_NUMBER_BY_DOC_CODE}`.replace('{documentCode}', documentCode);
+    return this.http.get(url);
+  }
+
+  getDocumentOfficeResult(documentCode: string) {
+    const url = `${this.pbApiUrl}${BusiProcConstant.PB_DOCUMENT_RESULT}`.replace('{code}', documentCode);
+    return this.http.get(url);
+  }
+
+  getDocumentEgovResult(documentCode: string) {
+    const url = `${this.pbApiUrl}${BusiProcConstant.PB_DOCUMENT_EGOV_RESULT}`.replace('{code}', documentCode);
+    return this.http.get(url);
+  }
 }

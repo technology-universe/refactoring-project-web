@@ -11,6 +11,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 })
 export class InsTradeSectorService {
     mainApiUrl = environment.MAIN_API_URL;
+    catApiUrl = environment.CAT_API_URL;
     token: string
     userId: string
 
@@ -20,33 +21,33 @@ export class InsTradeSectorService {
     }
 
     getDetail(id: string) {
-        const url = this.mainApiUrl.concat(Constant.INSTRADESECTOR_DETAIL).replace('{id}', id);
+        const url = this.catApiUrl.concat(Constant.INSTRADESECTOR_DETAIL).replace('{id}', id);
         return this.http.get(url);
     }
 
     search(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.INSTRADESECTOR_SEARCH).replace("{sortBy}", sortBy)
+        const url = this.catApiUrl.concat(Constant.INSTRADESECTOR_SEARCH).replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
         return this.http.get(url)
     }
 
     create(data: any) {
-        const url = this.mainApiUrl.concat(Constant.INSTRADESECTOR_CREATE);
+        const url = this.catApiUrl.concat(Constant.INSTRADESECTOR_CREATE);
         return this.http.post(url, data);
     }
 
     update(data: InsTradeSectorModel) {
-        const url = this.mainApiUrl.concat(Constant.INSTRADESECTOR_UPDATE).replace('{id}', data.id);
+        const url = this.catApiUrl.concat(Constant.INSTRADESECTOR_UPDATE).replace('{id}', data.id);
         return this.http.put(url, data);
     }
 
     delete(id: string) {
-        const url = this.mainApiUrl.concat(Constant.INSTRADESECTOR_DELETE).replace('{id}', id)
+        const url = this.catApiUrl.concat(Constant.INSTRADESECTOR_DELETE).replace('{id}', id)
         return this.http.delete(url)
     }
 
     getListHide(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.INSTRADESECTOR_GET_HIDE).replace("{userId}", userId)
+        const url = this.catApiUrl.concat(Constant.INSTRADESECTOR_GET_HIDE).replace("{userId}", userId)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
@@ -54,7 +55,7 @@ export class InsTradeSectorService {
     }
 
     getListShow(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.INSTRADESECTOR_GET_SHOW).replace("{userId}", userId)
+        const url = this.catApiUrl.concat(Constant.INSTRADESECTOR_GET_SHOW).replace("{userId}", userId)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)

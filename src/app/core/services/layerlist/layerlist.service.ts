@@ -13,6 +13,7 @@ export class LayerListService {
   //auth
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
+  catApiUrl = environment.CAT_API_URL;
   surveyApiUrl = environment.SURVEY_API_URL;
   sampleLayerField: LayerFieldsModel = {
     allowShare: 0,
@@ -47,6 +48,7 @@ export class LayerListService {
       .replace("{sort}", sort)
       .replace("{sortBy}", sortBy)
       .replace("{funcCode}", funcCode);
+    
     return this.http.get(url);
   }
 
@@ -128,17 +130,17 @@ export class LayerListService {
   }
 
   createGroupLayer(data: CreateLayerGroupModel) {
-    const url = this.mainApiUrl.concat(LayerConstant.GROUP_LAYER_CRUD).replace("/{id}", "");
+    const url = this.catApiUrl.concat(LayerConstant.GROUP_LAYER_CRUD).replace("/{id}", "");
     return this.http.post(url, data);
   }
 
   updateGroupLayer(id: string, data: CreateLayerGroupModel) {
-    const url = this.mainApiUrl.concat(LayerConstant.GROUP_LAYER_CRUD).replace("{id}", id);
+    const url = this.catApiUrl.concat(LayerConstant.GROUP_LAYER_CRUD).replace("{id}", id);
     return this.http.put(url, data);
   }
 
   deleteGroupLayer(id: string) {
-    const url = this.mainApiUrl.concat(LayerConstant.GROUP_LAYER_CRUD).replace("{id}", id);
+    const url = this.catApiUrl.concat(LayerConstant.GROUP_LAYER_CRUD).replace("{id}", id);
     return this.http.delete(url);
   }
 
@@ -154,12 +156,12 @@ export class LayerListService {
 
   //#region survey layer
   getListSurvey(layerCode: string) {
-    let statusCode = "1";
+    let statusCodes = "1,2";
     let searchKey = ""
     const url = this.surveyApiUrl.concat(FSTConstant.LAYER_LIST_GET_SURVEY)
       .replace("{searchKey}", searchKey)
       .replace("{layer_code}", layerCode)
-      .replace("{statusCode}", statusCode)
+      .replace("{statusCodes}", statusCodes)
     return this.http.get(url);
   }
 

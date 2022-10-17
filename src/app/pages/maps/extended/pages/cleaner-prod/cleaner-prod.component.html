@@ -26,7 +26,48 @@
         <div class="card-body">
             <div class="detail-page">
                 <div class="row">
-                    <div class="col-12 pt-0 pb-0">
+                    <div class="col-8 pt-0 pb-0">
+                        <div class="row">
+                            <div class="col-md-3 col-xs-12 pl-2">
+                                <div class="row pt-0 pb-0">
+                                    <div class="col-3 pt-0 pb-0 my-auto">
+                                        <label class="title-label">{{'global_year' | translate}}</label>
+                                    </div>
+                                    <div class="col-9 pt-0 pb-0 pl-2">
+                                        <selectbox-w-search #selectboxYearListId [searchId]="'searchSelectboxYearId'"
+                                        [title]="'inspection-plan-selectbox_year_title'" [data]="yearsList"
+                                        (onSelect)="onChangeYear($event)"></selectbox-w-search>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-xs-12 pl-2">
+                                <div class="row pt-0 pb-0">
+                                    <div class="col-3 pt-0 pb-0 my-auto">
+                                        <label class="title-label">{{'busi-proc-config-evaluation_type' | translate}}</label>
+                                    </div>
+                                    <div class="col-9 pt-0 pb-0 pl-2">
+                                        <selectbox-w-search #selectboxEvaluationTypeId [searchId]="'searchSelectboxEvalType'"
+                                        [data]="listEvalType"
+                                        [title]="'extended-management-cleaner_ent-placeholder'"
+                                        (onSelect)="onSelectEvaluationType($event)"></selectbox-w-search>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-5 col-xs-12 pl-2">
+                                <div class="row pt-0 pb-0">
+                                    <div class="col-3 pt-0 pb-0 my-auto">
+                                        <label class="title-label">{{'extended-management-data_layer-title' | translate}}</label>
+                                    </div>
+                                    <div class="col-9 pt-0 pb-0 pl-2">
+                                        <selectbox-w-search #selectboxDataLayerId [searchId]="'searchSelectboxDataLayerId'"
+                                        [data]="listDataLayers" [title]="'extended-management-data_layer-placeholder'"
+                                        (onSelect)="onSelectDataLayer($event)"></selectbox-w-search>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-4 pt-2 pb-0">
                         <!-- <div class="group-right-items row">
                             <searchbox [id]='"ExtendedObjClassSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                             <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
@@ -45,6 +86,9 @@
                     </div>
                 </div>
                 <div class="row mt-4">
+                    <div class="col-12 text-right">
+                        <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{listData.length}}</b></span>
+                    </div>
                     <div class="col-12 pt-0 pb-0">
                         <div class="table-responsive">
                             <table class="table table-hover fixed-width">

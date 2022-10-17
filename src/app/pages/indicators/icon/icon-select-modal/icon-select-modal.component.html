@@ -27,7 +27,8 @@
                         <div class="dropdownTree_content" [hidden]="hideIcon">
 
                             <div *ngFor="let icon of icons" class="dropdownTree_item" (click)="onIconSelect(icon.id)">
-                                <div class="dropdownTree_img"><img src="{{apiUrl + folder + icon.id}}"></div> {{icon.description}}
+                                <!-- <div class="dropdownTree_img"><img src="{{apiUrl + folder + icon.id}}"></div> {{icon.description}} -->
+                                <div class="dropdownTree_img"><img src="{{icon.path}}"></div> {{icon.description}}
                             </div>
 
                         </div>

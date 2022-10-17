@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { ElementRef, Injectable, ViewChild } from '@angular/core';
 import { environment } from '@env/environment';
 import { CacheAll } from '@core/lib/cache';
@@ -36,36 +36,46 @@ export class ReportService {
     mainApiUrl = environment.MAIN_API_URL;
     reportAPI = environment.REPORT_API_URL;
     systemApiUrl = environment.SYSTEM_API_URL;
+    pbApiUrl = environment.PB_API_URL;
+    catApiUrl = environment.CAT_API_URL;
 
 
-    getListDepartment(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
-        const url = this.mainApiUrl.concat(ContantDepartment.DEPARTMENT_LIST)
+    getListDepartment(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', extendUrl: string = '') {
+        const url = this.catApiUrl.concat(ContantDepartment.DEPARTMENT_LIST)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
-            .replace("{searchKey}", searchKey);
+            .replace("{searchKey}", searchKey).concat(extendUrl);
 
         return this.http.get(url);
     }
     getListProcedure(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', code) {
-        const url = `${this.mainApiUrl}${ContantDepartment.AF_GET_LIST}&departmentCode=${code}`
+        const url = `${this.catApiUrl}${ContantDepartment.AF_GET_LIST}&departmentCode=${code}`
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey);
         return this.http.get(url);
     }
-    getListCriterion(code: string, subCode: string = '') {
+    getListCriterion(code: string, subCode: string = '', urlExtend: string = '') {
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CRITERION)
             .replace("{code}", code)
             .replace("{subCode}", subCode)
+            .concat(urlExtend)
         return this.http.get(url);
     }
+
+    getListResult()
+    {
+        const url = this.catApiUrl.concat(ConstantReport.STATISTIC_GET_RESULT_DOC);
+        return this.http.get(url);
+    }
+
     getListTypeObjCert(code: string) {
-        const url = this.mainApiUrl.concat(ContantDepartment.DEPART_OBJECT_CLASS_GET_LIST)
+        const url = this.catApiUrl.concat(ContantDepartment.DEPART_OBJECT_CLASS_GET_LIST)
             .replace("{code}", code)
         return this.http.get(url);
     }
     getListDistrict(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
-        const url = `${this.mainApiUrl}${Constant.GET_LIST_DISTRICT}`
+        const url = `${this.catApiUrl}${Constant.GET_LIST_DISTRICT}`
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
@@ -77,7 +87,7 @@ export class ReportService {
         return this.http.get<any>(url)
     }
     getListWardOfDistrictCode(districtCode: string = 'districtCode', sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
-        const url = `${this.mainApiUrl}${ConstantReport.GET_LIST_WARD_OF_DISTRICT}`
+        const url = `${this.catApiUrl}${ConstantReport.GET_LIST_WARD_OF_DISTRICT}`
             .replace('{districtCode}', districtCode)
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
@@ -90,16 +100,27 @@ export class ReportService {
         return this.http.post(url, data, { responseType: 'blob' });
     }
     exportExcelPBRecord(urlj, type) {
-        const url = `${this.mainApiUrl}${(Constant.EXPORT_RECORD_BY_PBDOC)}/?${urlj}`
+        const url = `${this.mainApiUrl}${(Constant.EXPORT_RECORD_BY_PBDOC)}?${urlj}`
             .replace('{type}', type);
+
         return this.http.get(url, { responseType: 'blob' });
     }
     exportExcelPB(data: any, type) {
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEEXCEL_PB).replace('{type}', type);
         return this.http.post(url, data, { responseType: 'blob' });
     }
+
+    exportPDFPB(data: any, type) {
+        const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEPDF_PB).replace('{type}', type);
+        return this.http.post(url, data, { responseType: 'blob' });
+    }
+
     createReportCtrol(data: any) {
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEREPORT);
+        return this.http.post(url, data);
+    }
+    createReportInspection(data: any) {
+        const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_INSPECTIONREPORT);
         return this.http.post(url, data);
     }
     getList(searchKey: string) {
@@ -148,6 +169,7 @@ export class ReportService {
 
         return urlExample
     }
+
     getDataTable(layer: string, subCode: string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string,criUrl:string) {
         var url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_LAYER}${urlj}${criUrl}`
             .replace('{layer}', layer)
@@ -158,15 +180,58 @@ export class ReportService {
         url = url.replace(/&+/g, '&');
         return this.http.get<any>(url)
     }
-    getDataExcel(layer: string, subCode: string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
 
-        const url = `${this.mainApiUrl}${Constant.GET_EXCELL_BY_LAYER}${urlj}`
+    getDataTableListPaging(layer: string, subCode: string, pageIndex: number, pageSize: number, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string,criUrl:string) {
+        var url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_LAYER_LIST_PAGING}${urlj}${criUrl}`
+            .replace('{layer}', layer)
+            .replace('{subCode}', subCode)
+            .replace('{pageIndex}', pageIndex.toString())
+            .replace('{pageSize}', pageSize.toString())
+            .replace('{sortBy}', sortBy)
+            .replace('{sortOrder}', sortOrder)
+            .replace('{searchKey}', searchKey)
+        url = url.replace(/&+/g, '&');
+        return this.http.get<any>(url)
+    }
+
+    getDataTableInspectionListPaging(inspectionType: string, pageIndex: number, pageSize: number, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string = '', criUrl: string = '') {
+        var url = `${this.mainApiUrl}${Constant.GET_RECORD_INSPECTION_BY_LAYER_LIST_PAGING}${urlj}${criUrl}`
+            .replace('{inspectionType}', inspectionType)
+            .replace('{pageIndex}', pageIndex.toString())
+            .replace('{pageSize}', pageSize.toString())
+            .replace('{sortBy}', sortBy)
+            .replace('{sortOrder}', sortOrder)
+            .replace('{searchKey}', searchKey)
+        url = url.replace(/&+/g, '&');
+        return this.http.get<any>(url)
+    }
+
+    getDataTableExcel(inspectionType: string, year: number, statisticType: string, urlj: string = '', criUrl: string = '') {
+        var url = `${this.mainApiUrl}${Constant.GET_RECORD_INSPECTION_EXCEL}${urlj}${criUrl}`
+            .replace('{inspectionType}', inspectionType)
+            .replace('{year}', year.toString())
+            .replace('{statisticType}', statisticType.toString())
+        url = url.replace(/&+/g, '&');
+        return this.http.get(url, { responseType: 'blob' });
+    }
+
+    getDataExcel(layer: string, subCode: string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string, criUrl:string) {
+        let url = `${this.mainApiUrl}${Constant.GET_EXCELL_BY_LAYER}${urlj}${criUrl}`
             .replace('{layer}', layer)
             .replace('{subCode}', subCode)
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
+        url = url.replace(/&+/g, '&');
         return this.http.get(url, { responseType: 'blob' });
+    }
+
+    getObjTypeByObjClass(objClass: string, sortBy: string = 'name', sortOrder: string = 'asc') {
+        const url = this.catApiUrl.concat(Constant.OBJ_TYPE_OBJ_CLASS)
+        .replace('{objClass}', objClass)
+        .replace('{sortBy}', sortBy)
+        .replace('{sortOrder}', sortOrder);
+        return this.http.get(url);
     }
 
     createStatisticPB(data: statisticPBCert) {
@@ -175,15 +240,38 @@ export class ReportService {
     }
 
     createStatisticPBCertRecord(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
-        var url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_PBCERT}${urlj}`
+        var url = `${this.pbApiUrl}${Constant.GET_RECORD_BY_PBCERT}${urlj}`
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
         url = url.replace(/&+/g, '&')
         return this.http.get<any>(url)
     }
+
+    createStatisticPBCertRecordListPaging(pageIndex: number, pageSize: number, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
+        var url = `${this.pbApiUrl}${Constant.GET_RECORD_BY_PBCERT_LIST_PAGING}${urlj}`
+            .replace('{pageIndex}', pageIndex.toString())
+            .replace('{pageSize}', pageSize.toString())
+            .replace('{sortBy}', sortBy)
+            .replace('{sortOrder}', sortOrder)
+            .replace('{searchKey}', searchKey)
+        url = url.replace(/&+/g, '&')
+        return this.http.get<any>(url)
+    }
+
     createStatisticPBDocRecord(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
-        var url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_PBDOC}${urlj}`
+        var url = `${this.pbApiUrl}${Constant.GET_RECORD_BY_PBDOC}${urlj}`
+            .replace('{sortBy}', sortBy)
+            .replace('{sortOrder}', sortOrder)
+            .replace('{searchKey}', searchKey)
+        url = url.replace(/&+/g, '&')
+        return this.http.get<any>(url)
+    }
+
+    createStatisticPBDocRecordListPaging(pageIndex: number, pageSize: number, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
+        var url = `${this.pbApiUrl}${Constant.GET_RECORD_BY_PBDOC_LIST_PAGING}${urlj}`
+            .replace('{pageIndex}', pageIndex.toString())
+            .replace('{pageSize}', pageSize.toString())
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
@@ -207,8 +295,8 @@ export class ReportService {
         doc.setFontSize(20);
         doc.text(`Hello Thái Dúi
         xuns
-        đấ 
-        
+        đấ
+
         kakaka
         áđâs ${this.sortBy} `, 10, 10);
 
@@ -304,10 +392,10 @@ export class ReportService {
     }
     checkDataCallApiRecord(data) {
         var url = "";
-        if (data.wardCode != null) {
+        if (data?.wardCode != null) {
             url = `wardCode=${data.wardCode}`;
         }
-        if (data.districtCode != null) {
+        if (data?.districtCode != null) {
             url = url + `&districtCode=${data.districtCode}`;
         }
 
@@ -334,6 +422,12 @@ export class ReportService {
         if (data.criteriaCode != null) {
             url = url + `&statuses=${code}`;
         }
+
+        if(data.resultCode != null)
+        {
+            url = url + `&resultCode=${data.resultCode }`;
+
+        }
         url = this.checkTime(data, url)
         return url
     }
@@ -351,12 +445,15 @@ export class ReportService {
         if (data.criteriaCode == 'Status') {
             url = url + `&statuses=${code}`;
         }
-        
+
         if (data.criteriaCode == 'ActType') {
             url = url + `&actTypeCodes=${code}`;
         }
         if (data.criteriaCode == 'CertType') {
             url = url + `&certTypeCode=${code}`;
+        }
+        if (data.typeOfCertExpDate) {
+            url = url + `&typeOfCertExpDate=${data.typeOfCertExpDate}`;
         }
         url = this.checkTime(data, url)
         return url

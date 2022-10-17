@@ -1,16 +1,17 @@
+import { ShapeModel } from '@app/shared/models/global.model';
 import { EconomicSectorModel } from '@app/shared/models/main.model';
 
 export class ObjFieldModel {
-  allowShare: number; ​​
+  allowShare: number;
   allowStatistic?: number;
   value?: any;
-  ​​​code: string;
+  code: string;
   createdAt: string;
-  dataType: string;​​
-  id: string;​​
-  name: string; ​​
-  nameEn: string;  ​​
-  objClassCode: string;  ​​
+  dataType: string;
+  id: string;
+  name: string;
+  nameEn: string;
+  objClassCode: string;
   objClassSubCode: string;
   apiURL: string;
   componentUI: string;
@@ -19,61 +20,61 @@ export class ObjFieldModel {
 }
 
 export class BaseEntModel {
+  "code": string;
+  "businessCode": string;
+  "name": string;
+  "economicSectors": EconomicSectorModel[];
+  "district": {
     "code": string;
-    "businessCode": string;
     "name": string;
-    "economicSectors": EconomicSectorModel[];
-    "district": {
-      "code": string;
-      "name": string;
-      "id": string;
-    };
-    "objClass": {
-      "code": string;
-      "subCode": string;
-      "name": string;
-      "nameEn": string;
-    };
-    "shapeCoords": string;
     "id": string;
-    "address": string;
-    "status": string;
-    "statusUpdAt": string;
-    "createdAt": string;
-    "updatedAt": string;
+  };
+  "objClass": {
+    "code": string;
+    "subCode": string;
+    "name": string;
+    "nameEn": string;
+  };
+  "shapeCoords": string;
+  "id": string;
+  "address": string;
+  "status": string;
+  "statusUpdAt": string;
+  "createdAt": string;
+  "updatedAt": string;
 }
 
 export class SupportedDomesticModel {
-    "id": string;
+  "id": string;
+  "code": string;
+  "phoneNumber": string;
+  "website": string;
+  "email": string;
+  "note": string;
+  "businessType": {
     "code": string;
-    "phoneNumber": string;
-    "website": string;
-    "email": string;
-    "note": string;
-    "businessType": {
-      "code": string;
-      "name": string;
-      "objClass": string;
-      "id": string;
-    };
-    "product": {
-      "code": string;
-      "name": string;
-      "objClass": string;
-      "id": string;
-    };
-    "distSystem": string;
-    "qualityStandards": string;
-    "majorMarket": {
-      "code": string;
-      "name": string;
-      "objClass": string;
-      "id": string;
-    };
-    "status": number;
-    "statusUpdAt": string;
-    "createdAt": string;
-    "updatedAt": string;
+    "name": string;
+    "objClass": string;
+    "id": string;
+  };
+  "product": {
+    "code": string;
+    "name": string;
+    "objClass": string;
+    "id": string;
+  };
+  "distSystem": string;
+  "qualityStandards": string;
+  "majorMarket": {
+    "code": string;
+    "name": string;
+    "objClass": string;
+    "id": string;
+  };
+  "status": number;
+  "statusUpdAt": string;
+  "createdAt": string;
+  "updatedAt": string;
 }
 
 export class SupportedForeignModel {
@@ -113,15 +114,15 @@ export class SupportedForeignModel {
 }
 
 export class CapacityManagDomesticModel {
-    id: string;
-    code: string;
-    outputYear: number;
-    exportTurnover: number;
-    year: number;
-    status: number;
-    statusUpdAt: string;
-    createdAt: string;
-    updatedAt: string;
+  id: string;
+  code: string;
+  outputYear: number;
+  exportTurnover: number;
+  year: number;
+  status: number;
+  statusUpdAt: string;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export class FairsEvtDomesticModel {
@@ -216,12 +217,14 @@ export class EnterpriseDpiModel {
 }
 
 export class FilterEntDPIModel {
-  minCharterCapital: number; 
+  minCharterCapital: number;
   maxCharterCapital: number;
-  typeCode: string; 
+  typeCode: string;
   nationalityCode: string;
-  mainSectorCode: string;                         
-  group1: string; 
+  typeSectorCode: string;
+  mainSectorCode: string;
+  supportIndustryId: string;
+  group1: string;
   group2: string;
 }
 
@@ -275,3 +278,153 @@ export class UpdateEntDPIModel {
   }
 }
 //#endregion
+
+//#region 
+export class AgriIndFacilityModel {
+  createdAt: string;
+  updatedAt: string;
+  id: string;
+  objectId: number;
+  code: string;
+  name: string;
+  address: string;
+  phoneNumber: string;
+  phoneNumber2: string;
+  email: string;
+  note: string;
+  status: {
+    code: string;
+    name: string;
+    objClass: string;
+    styleUI: string
+  };
+  statusCode: string;
+  statusName: string;
+  statusUpdAt: string;
+  ward: {
+    id: string;
+    code: string;
+    name: string;
+    nameEn: string;
+  };
+  district: {
+    id: string;
+    code: string;
+    name: string;
+    nameEn: string;
+  };
+  shape: ShapeModel;
+  economicSectors: object;
+  legalRep: string;
+  certStatus: {
+    id: string;
+    createdAt: string;
+    updatedAt: string;
+    code: string;
+    name: string;
+    objClass: string;
+    parentCode: string
+  };
+  certNumber: string;
+  certAuthority: string;
+  certIssuedDate: string;
+  certExpDate: string;
+  website: string
+}
+
+
+export class AgriProductManageModel {
+  createdAt: string;
+  updatedAt: string;
+  status: number;
+  statusUpdAt: string;
+  id: string;
+  code: string;
+  product: string;
+  productCode: string;
+  yearCert: string;
+  levelCertification: {
+    id: string;
+    createdAt: string;
+    updatedAt: string;
+    code: string;
+    name: string;
+    objClass: string;
+    parentCode: string
+  };
+  levelCertificationCode: string;
+  levelCertificationName: string;
+  catogory: {
+    id: string;
+    createdAt: string;
+    updatedAt: string;
+    code: string;
+    name: string;
+    objClass: string;
+    parentCode: string
+  };
+  catogoryCode: string;
+  catogoryName: string;
+  locality: {
+    id: string;
+    createdAt: string;
+    updatedAt: string;
+    code: string;
+    name: string;
+    nameEn: string;
+    level: string;
+    province: {
+      id: string;
+      createdAt: string;
+      updatedAt: string;
+      code: string;
+      name: string;
+      nameEn: string;
+      level: string;
+      lgspId: string;
+      syncStatus: string;
+      syncDate: string
+    };
+    lgspId: string;
+    syncStatus: string;
+    syncDate: string
+  };
+  localityCode: string;
+  localityName: string;
+  level: {
+    id: string;
+    createdAt: string;
+    updatedAt: string;
+    code: string;
+    name: string;
+    objClass: string;
+    parentCode: string
+  };
+  levelCode: string;
+  levelName: string;
+  yearVote: string;
+  numVote: {
+    id: string;
+    createdAt: string;
+    updatedAt: string;
+    code: string;
+    name: string;
+    objClass: string;
+    parentCode: string
+  };
+  numVoteCode: string;
+  numVoteName: string;
+  effectiveTime: string;
+  note: string
+}
+
+export class AgriFundManageModel {
+  createdAt: string;
+  updatedAt: string;
+  status: number;
+  statusUpdAt: string;
+  code: string;
+  year: string;
+  id: string;
+  content: string
+}

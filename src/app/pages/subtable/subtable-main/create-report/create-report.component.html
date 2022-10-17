@@ -22,14 +22,14 @@
                 <div class="title">
                     <span *ngIf="isCreatePage">{{'subtable-enterprise-create_title' | translate}}</span>
                     <!-- <span *ngIf="!isCreatePage">{{'subtable-enterprise-update_title' | translate}}</span> -->
-                </div> 
+                </div>
                 <div class="pr-5 pl-5">
                     <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem);" [config]="scrollbarConfig">
                         <div *ngIf="objFields" class="popup-content">
                             <auto-form [data]="_returnData" [isCreatePage]="isCreatePage" (onFormChange)="onFormChange($event)"></auto-form>
                         </div>
                     </perfect-scrollbar>
-                </div>
+                </div>BÁo 
             </div>
 
         </div>

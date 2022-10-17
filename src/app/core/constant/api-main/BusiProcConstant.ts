@@ -45,10 +45,14 @@ export const BusiProcConstant = {
     LIST_PAGING_DOC_CRITERIA: 'PBDocCriteria/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_DOC_CRITERIA: 'PBDocCriteria/{id}',
     // Hồ sơ
+    UPDATE_PROC_STEP_PROCESS_STATUS_DOCID: 'PBDocProcStep/{id}',
     LIST_PROC_STEP_DOCID: 'PBDocProcStep?documentId={documentId}&sortBy=assignedAt&sortOrder=desc',
+    LIST_PROC_STEP_DOCID_EXCEL: 'PBDocProcStep/exportExcel?documentId={documentId}&sortBy=assignedAt&sortOrder=desc',
     LIST_BUTTON_DOC: 'PBDocProcStep?documentId={documentId}&sortBy=assignedAt&sortOrder=desc&isLatest=true',
     LIST_DOCUMENT: 'PBDocument?searchKey={searchKey}',
-    LIST_DOCUMENT_PROC_STEP: 'PBDocProcStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy=code&sortOrder=desc&isLatest=true&searchKey={searchKey}',
+    LIST_DOCUMENT_PROC_STEP: 'PBDocProcStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy=code&sortOrder=desc&isLatest=true&searchKey={searchKey}', 
+    LIST_DOCUMENT_PROC_STEP_NO_PAGGING: 'PBDocProcStep?sortBy=code&sortOrder=desc&isLatest=true&searchKey={searchKey}',
+    LIST_DOCUMENT_PROC_STEP_STATISTIC: 'PBDocProcStep/Statistic?pageIndex={pageIndex}&pageSize={pageSize}&sortBy=code&sortOrder=desc&isLatest=true&searchKey={searchKey}',
 
     LIST_PAGING_DOCUMENT: 'PBDocument/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     GET_LIST_APPRAISAL_RESULT: 'ObjType/byObjClass/PBAppraisalResult',
@@ -63,9 +67,9 @@ export const BusiProcConstant = {
     UPDATE_DOCUMENT: 'PBDocument/{id}',
     GET_INFO_BY_BUSINESSCODE: '{layer}/byCode/{code}',
     GET_LIST_EFORM: 'PBProcStepEForm',
-    
 
-    
+
+
     GET_LIST_CRITERIA_FILE: 'PBAdmstrProcedCriteria?sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&admstrProcedId={admstrProcedId}',
     GET_OBJTYPE_BY_OBJCLASS: 'ObjType/byObjClass/PBActType',
     GET_APPLICANT_BY_ID: 'PBDocApplicant?documentId={id}',
@@ -83,6 +87,7 @@ export const BusiProcConstant = {
     CRUD_ADMSTR_PROCED_CRITERIA: 'PBAdmstrProcedCriteria/{id}',
     GET_LIST_ADMPROCEDSECTOR: 'AdmstrProcedSector',
     GET_LIST_ADMPROCEDSECTOR_OLD: 'ObjType/byObjClass/PBOldDocFileSector',
+    GET_LIST_ADMPROCEDSECTOR_BY_DEPARMENT: 'PBDigitDocField',
     // Proc Step E-Form | EForm List manage
     LIST_PROC_STEP_EFORM: 'PBProcStepEForm',
     LIST_PAGING_PROC_STEP_EFORM: 'PBProcStepEForm/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
@@ -90,16 +95,49 @@ export const BusiProcConstant = {
     // Proc Step E-Form Detail | Design EForm
     LIST_PROC_STEP_EFORM_DETAIL: 'PBProcStepEFormDetail?procStepEFormId={procStepEFormId}',
     LOAD_INFO_PROC_STEP_EFORM_DETAIL: 'PBDocEFormData?documentId={documentId}&procStepEFormId={procStepEFormId}',
+    UPLOAD_FILE_DOCUMENT_CREATE: 'PBDocumentDoc/List',
+    UPLOAD_FILE_DOCUMENT_DETAIL: 'PBDocumentDoc?documentCode={documentCode}',
+
 
     EFORM_DATA: 'PBDocEFormData/many',
     CREATE_EFORM_DATA: 'PBProcStepEForm/eform/importData/{eformId}/{documentId}',
     GET_EFORM_PATH: 'PBProcStepEForm/eform/view',
 
-    
+
     LIST_PAGING_PROC_STEP_EFORM_DETAIL: 'PBProcStepEFormDetail/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_PROC_STEP_EFORM_DETAIL: 'PBProcStepEFormDetail/{id}',
     // Doc E-Form Data | Filling EForm and Export file
     LIST_DOC_EFORM_DATA: 'PBProcStepEFormDetail',
     LIST_PAGING_DOC_EFORM_DATA: 'PBProcStepEFormDetail/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_DOC_EFORM_DATA: 'PBProcStepEFormDetail/{id}',
-    }
+
+    CREATE_REPORT_FORM: 'ESRReportDesign/list',
+    UPDATE_REPORT_FORM: 'ESRReportDesign/save',
+    CREATE_REPORT_FORM_DATA: 'ESRReportData/save',
+    GET_REPORT_FORM: 'ESRReportDesign?reportTemplateCode={reportTemplateCode}',
+    GET_REPORT_FORM_DATA: 'ESRReportData?reportTemplateCode={reportTemplateCode}&businessCode={businessCode}',
+
+    ESR_REPORT_ATTACH_FILE: 'ESRReportAttachFile?reportTemplateCode={reportTemplateCode}&businessCode={businessCode}',
+    ESR_UPLOAD_REPORT_ATTACH_FILE: 'ESRReportAttachFile',
+    ESR_CRUD_REPORT_ATTACH_FILE: 'ESRReportAttachFile/{id}',
+    ESR_CRUD_REPORT_ASSIGNMENT:'ESRReportAssignment/{id}',
+
+    // Payment
+    POST_PAYMENT: 'PBDocPayment',
+    PUT_PAYMENT: 'PBDocPayment/{id}',
+    POST_PAYMENT_SUBMIT: 'PBDocPayment/submit',
+    POST_PAYMENT_SYNC: 'PBDocPayment/getResult',
+    GET_PAYMENT_RESULT: 'PBDocPayment/{id}',
+    GET_ALL_PAYMENT: 'PBDocPayment',
+    UPDATE_SCAN_DOCUMENT_SCAN: 'PBDocFileMapping/list',
+    LIST_UPDATE_SCAN_DOCUMENT_SCAN: 'PBDocFileMapping?documentCode={documentCode}',
+
+    // PBDocNumber
+    PB_DOC_NUMBER: 'PBDocNumber',
+    PB_DOC_NUMBER_BY_DOC_CODE: 'PBDocNumber?documentCode={documentCode}',
+    PB_CRUD_DOC_NUMBER: 'PBDocNumber/{id}',
+
+    // PBOfficeResult
+    PB_DOCUMENT_RESULT: '/PBOfficeResult/{code}',
+    PB_DOCUMENT_EGOV_RESULT: 'PBOfficeResult/egov/{code}'
+}

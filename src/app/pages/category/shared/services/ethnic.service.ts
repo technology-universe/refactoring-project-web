@@ -11,6 +11,7 @@ import { CacheAll } from '@core/lib/cache';
 })
 export class EthnicService {
     mainApiUrl = environment.MAIN_API_URL;
+    catApiUrl = environment.CAT_API_URL;
     token: string
 
     constructor(private http: HttpClient, public translate: TranslateService) {
@@ -18,19 +19,19 @@ export class EthnicService {
     }
 
     getEthnic(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.ETH_GET_LIST).replace("{searchKey}", searchKey)
+        const url = this.catApiUrl.concat(Constant.ETH_GET_LIST).replace("{searchKey}", searchKey)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
         return this.http.get(url)
     }
 
     getById(id: string) {
-        const url = this.mainApiUrl.concat(Constant.ETH_GET_BY_ID).replace('{id}', id)
+        const url = this.catApiUrl.concat(Constant.ETH_GET_BY_ID).replace('{id}', id)
         return this.http.get(url)
     }
 
     getListPaging(page: number, sort: string, sortBy: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.ETH_LIST_PAGING)
+        const url = this.catApiUrl.concat(Constant.ETH_LIST_PAGING)
             .replace("{page}", "" + page)
             .replace("{sort}", sort)
             .replace("{sortBy}", sortBy)
@@ -39,12 +40,12 @@ export class EthnicService {
     }
 
     create(data: any) {
-        let url = this.mainApiUrl.concat(Constant.ETH_CREATE);
+        let url = this.catApiUrl.concat(Constant.ETH_CREATE);
         return this.http.post(url, data).toPromise()
     }
 
     update(data: any, id: string) {
-        let url = this.mainApiUrl.concat(Constant.ETH_UPDATE).replace('{id}', id);
+        let url = this.catApiUrl.concat(Constant.ETH_UPDATE).replace('{id}', id);
         return this.http.put(url, data).toPromise()
     }
 }

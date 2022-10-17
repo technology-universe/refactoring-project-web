@@ -68,7 +68,6 @@ export class CreateComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.objFields = result.data;
-          console.log(this.objFields);
           if (this.isCreatePage) {
             this.showingData = new SurveyPlanModel();
             this.filterNotInputFields();
@@ -130,15 +129,6 @@ export class CreateComponent implements OnInit {
     );
     if (requirementData.isValid) {
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-      //reformat data to use BusinessCode instead Code
-      // if (data["Targets"] && data["Targets"].length > 0) {
-      //   for (let target of data["Targets"]) {
-      //     let code = target["code"];
-      //     let ent = this.getEntData(code);
-      //     delete  target["code"];
-      //     target["BusinessCode"] = ent.businessCode ? ent.businessCode : ent.code;
-      //   }
-      // }
       if (this.isCreatePage) this.create(data);
       else this.update(this.dataId, data);
     } else {

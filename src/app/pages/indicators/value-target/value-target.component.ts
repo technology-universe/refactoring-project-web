@@ -398,7 +398,7 @@ export class ValueTargetComponent implements OnInit {
                 "planId": this.planDetail.id,
                 "targetId": valueTarget.id,
                 "timeId": this.timeDetail.id,
-                "planForecastId": this.planDetail.forecastId,
+                "planForecastId": this.planDetail.forecastId == '' ? null : this.planDetail.forecastId,
 
                 "amountUnitId": amountUnitId,
                 "valueUnitId": valueUnitId,

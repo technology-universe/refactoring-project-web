@@ -9,7 +9,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 import { Basic } from '@core/lib/basic';
 import { FileSizeType } from '@shared/enums/fileSizeType';
 import { AuthService } from '@core/services/auth/auth.service';
-import { FileUploadService } from '@app/pages/zoning-management/shared/services/file-upload.service';
+import { FileUploadService } from '@app/pages/zoning-management-ol/shared/services/file-upload.service';
 
 @Component({
   selector: 'app-file-upload',

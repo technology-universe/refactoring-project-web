@@ -11,6 +11,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 })
 export class CommodityMarketService {
     mainApiUrl = environment.MAIN_API_URL;
+    catApiUrl = environment.CAT_API_URL;
     //auth
     token: string;
 
@@ -19,34 +20,34 @@ export class CommodityMarketService {
     }
 
     getList(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.COMMODITY_MARKET_LIST).replace("{sortBy}", sortBy)
+        const url = this.catApiUrl.concat(Constant.COMMODITY_MARKET_LIST).replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
         return this.http.get(url);
     }
 
     create(data: any) {
-        const url = this.mainApiUrl.concat(Constant.COMMODITY_MARKET_CRUD).replace("/{id}", "");
+        const url = this.catApiUrl.concat(Constant.COMMODITY_MARKET_CRUD).replace("/{id}", "");
         return this.http.post(url, data);
     }
 
     update(data: any) {
-        const url = this.mainApiUrl.concat(Constant.COMMODITY_MARKET_CRUD).replace("{id}", data.id);
+        const url = this.catApiUrl.concat(Constant.COMMODITY_MARKET_CRUD).replace("{id}", data.id);
         return this.http.put(url, data);
     }
 
     read(id: string) {
-        const url = this.mainApiUrl.concat(Constant.COMMODITY_MARKET_CRUD).replace("{id}", id);
+        const url = this.catApiUrl.concat(Constant.COMMODITY_MARKET_CRUD).replace("{id}", id);
         return this.http.get(url);
     }
 
     delete(id: string) {
-        const url = this.mainApiUrl.concat(Constant.COMMODITY_MARKET_CRUD).replace("{id}", id);
+        const url = this.catApiUrl.concat(Constant.COMMODITY_MARKET_CRUD).replace("{id}", id);
         return this.http.delete(url);
     }
 
     getChildren(parentId: string, sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.COMMODITY_MARKET_GET_CHILDREN).replace("{parentId}", parentId)
+        const url = this.catApiUrl.concat(Constant.COMMODITY_MARKET_GET_CHILDREN).replace("{parentId}", parentId)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
@@ -54,7 +55,7 @@ export class CommodityMarketService {
     }
 
     objType_list_by_objClass(objClass: string) {
-        const url = this.mainApiUrl.concat(Constant.OBJ_TYPE_OBJ_CLASS).replace("{objClass}", objClass);
+        const url = this.catApiUrl.concat(Constant.OBJ_TYPE_OBJ_CLASS).replace("{objClass}", objClass);
         return this.http.get(url);
     }
 }

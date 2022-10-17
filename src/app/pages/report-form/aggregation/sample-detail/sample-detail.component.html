@@ -1,0 +1,111 @@
+<div class="btn-group location d-flex justify-content-end" role="group">
+    <div class="col-lg-4 col-md-4 col-sm-2 p-0">
+        <div class="">
+            <form class="app-search mr-2">
+                <div>
+                    <searchbox [id]='"searchReportId"' [value]="searchKey" (onSearch)="search($event)">
+                    </searchbox>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+<div class="card">
+    <div class="row mt-1">
+
+        <div class="col-12 text-right">
+            <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{collectionSize}}</b></span>
+        </div>
+
+        <div class="col-12">
+            <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+                <div class="table-responsive">
+                    <table class="table table-hover" id="exportTable" #exportTable>
+                        <thead class="table-light">
+                            <tr *ngIf="dataTable.length > 0">
+                                <th class="text-center" style="min-width: 150px;" scope="col">
+                                    {{'business-report-code' | translate}}</th>
+                                <th class="text-center" style="min-width: 150px;" scope="col">
+                                    {{'business-report-name-sample' | translate}}</th>
+                                <th class="text-center" style="min-width: 150px;" scope="col">
+                                    {{'business-report-decription' | translate}}</th>
+                                <th class="text-center" style="min-width: 150px;" scope="col">
+                                    {{'business-report-assignment' | translate}}</th>
+                                <th class="text-center" style="min-width: 150px;" scope="col">
+                                    {{'business-report-submitted' | translate}}</th>
+                                <th class="text-center" style="width: 100px;" scope="col">{{'global_action' |
+                                    translate}}</th>
+                            </tr>
+                        </thead>
+                        <tbody *ngIf="dataTable.length > 0">
+                            <tr *ngFor="let row of dataTable">
+                                <td style="min-width: 150px;" height="30">
+                                    <p *ngIf="row.reportTemplateCode">{{row.reportTemplateCode}}</p>
+                                    <p *ngIf="!row.reportTemplateCode" class="not-found-content mb-1">
+                                        <i>{{'global_no-infor' | translate}}</i>
+                                    </p>
+                                </td>
+                                <td style="min-width: 150px;" height="30">
+                                    <p *ngIf="row.reportTemplateName">{{row.reportTemplateName}}</p>
+                                    <p *ngIf="!row.reportTemplateName" class="not-found-content mb-1">
+                                        <i>{{'global_no-infor' | translate}}</i>
+                                    </p>
+                                </td>
+                                <td class="text-center" style="min-width: 150px;" height="30">
+                                    <p *ngIf="row.description">{{row.description}}</p>
+                                    <p *ngIf="!row.description" class="not-found-content mb-1">
+                                        <i>{{'global_no-infor' | translate}}</i>
+                                    </p>
+                                </td>
+                                <td class="text-center text-success font-weight-bold" style="min-width: 150px;"
+                                    height="30">
+                                    <p *ngIf="row.assingmentAmount === 0" class="text-danger">{{row.assingmentAmount}}</p>
+                                    <p *ngIf="row.assingmentAmount">{{row.assingmentAmount}}</p>
+                                    <p *ngIf="!row.assingmentAmount && row.assingmentAmount !== 0"
+                                        class="not-found-content mb-1">
+                                        <i>{{'global_no-infor' | translate}}</i>
+                                    </p>
+                                </td>
+                                <td class="text-center text-success font-weight-bold" style="min-width: 150px;"
+                                    height="30">
+                                    <p *ngIf="row.reportedAmount === 0" class="text-danger">{{row.reportedAmount}}</p>
+                                    <p *ngIf="row.reportedAmount">{{row.reportedAmount}}</p>
+                                    <p *ngIf="!row.reportedAmount && row.reportedAmount !== 0"
+                                        class="not-found-content mb-1">
+                                        <i>{{'global_no-infor' | translate}}</i>
+                                    </p>
+                                </td>
+                                <td class="text-center" style="max-width: 100px;" height="30">
+                                    <button class="btn btn-action"
+                                        title="{{'business-report-submitted-list' | translate}}"
+                                        (click)="getBusinessSubmittedList(row)"><span class="fa fa-list-ol text-success"
+                                            aria-hidden="true"></span></button>
+                                    <button class="btn btn-action"
+                                        title="{{'business-report-business-aggregation' | translate}}"
+                                        (click)="choseReportAggregation(row)"><span
+                                            class="fa fa-check-square text-primary" aria-hidden="true"></span></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="mt-2" *ngIf="dataTable.length == 0">
+                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                    </div>
+                </div>
+            </perfect-scrollbar>
+
+        </div>
+    </div>
+</div>
+<div class="card-footer border-top text-center">
+    <div *ngIf="dataTable.length">
+        <ngb-pagination [(page)]="page" (pageChange)="changePage()" [pageSize]="pageSize"
+            [collectionSize]="collectionSize" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+            aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+        </ngb-pagination>
+    </div>
+</div>
+<sample-save-modal></sample-save-modal>
+
+<view-sample [size]="size"></view-sample>

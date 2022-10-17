@@ -51,8 +51,8 @@ export class SampleDetailComponent implements OnInit {
     this.getListSample();
 
   }
-  openModal(code, name) {
-    this.saveModal.open(code, name);
+  openModal(code, name, requiredColumn) {
+    this.saveModal.open(code, name, requiredColumn);
   }
   getListSample() {
     this.reported.getListSample().subscribe((res: ApiReturnModel) => {

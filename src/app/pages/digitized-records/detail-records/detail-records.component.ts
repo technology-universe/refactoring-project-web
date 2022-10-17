@@ -24,6 +24,11 @@ export class DetailRecordsComponent implements OnInit {
   id: string;
   totalDocs: number = 0;
   businessCode: string;
+  objClassCode: string;
+  objClassSubCode: string;
+  rowDepartmentCode: any;
+  rowAdmstrProcedSectorCode: any;
+  docPage: number = 1;
   page: number = 1;
   pageSize: number = 10;
   layerFields: LayerFieldsModel[] = []
@@ -45,6 +50,10 @@ export class DetailRecordsComponent implements OnInit {
   dataTable: DataOld[] = [];
   energy: boolean = false;
   chemical: boolean = false;
+
+  admsProcedSectorCode: any;
+  notShowingFields = ["ObjClass"];
+
   constructor(
     public authService: AuthService,
     public toast: ToastrService,
@@ -57,7 +66,6 @@ export class DetailRecordsComponent implements OnInit {
     private http: HttpClient
 
   ) {
-
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
       this.searchKey = data.searchKey ? data.searchKey : "";
@@ -65,6 +73,13 @@ export class DetailRecordsComponent implements OnInit {
       this.sortBy = data.sortBy ? data.sortBy : "id";
       this.typeCode = data.typeCode ? data.typeCode : "file";
       this.businessCode = data.businessCode ? data.businessCode : "";
+      this.objClassCode = data.objClassCode;
+      this.objClassSubCode = data.objClassSubCode;
+      this.departmentID = data.departmentID;
+      this.admsProcedSectorCode = data.admsProcedSectorCode;
+      this.rowDepartmentCode = data.rowDepartmentCode;
+      this.rowAdmstrProcedSectorCode = data.rowAdmstrProcedSectorCode;
+      this.docPage = data.docPage ? parseInt(data.docPage) : 1;
       if (this.searchKey) {
         this.searchInput = decodeURIComponent(this.searchKey)
       }
@@ -74,32 +89,69 @@ export class DetailRecordsComponent implements OnInit {
   ngOnInit(): void {
     this.loadField()
   }
+
   changeUrl() {
     let currentUrl = window.location.pathname;
     let data = [
       {
         key: "page",
         value: this.page
-      }, {
+      },
+      {
         key: "sortOrder",
         value: this.sort
-      }, {
+      }, 
+      {
         key: "sortBy",
         value: this.sortBy
-      }, {
+      }, 
+      {
         key: "searchKey",
         value: this.searchKey
       },
       {
         key: "typeCode",
         value: 'file'
-      }, {
+      }, 
+      {
         key: "businessCode",
         value: this.businessCode
-      }] as ChangeURLModel[];
-    this.BasicService.replaceUrlParams(currentUrl, data);
+      }
+    ] as ChangeURLModel[];
 
+    if (this.objClassCode) {
+      data.push({
+        key: "objClassCode",
+        value: this.objClassCode
+      });
+    }
+    if (this.objClassSubCode) {
+      data.push({
+        key: "objClassSubCode",
+        value: this.objClassSubCode
+      });
+    }
+    if (this.rowDepartmentCode) {
+      data.push({
+        key: "rowDepartmentCode",
+        value: this.rowDepartmentCode
+      });
+    }
+    if (this.rowAdmstrProcedSectorCode) {
+      data.push({
+        key: "rowAdmstrProcedSectorCode",
+        value: this.rowAdmstrProcedSectorCode
+      });
+    }
+    if (this.docPage) {
+      data.push({
+        key: "docPage",
+        value: JSON.stringify(this.docPage)
+      });
+    }
+    this.BasicService.replaceUrlParams(currentUrl, data);
   }
+
   loadField() {
     this.service.getLayerFields("PBOldDocFile", "").subscribe(rs => {
       let result = rs as ApiReturnModel;
@@ -117,6 +169,7 @@ export class DetailRecordsComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
+
   loadDataId() {
     this.service.getDataDetail(this.id).subscribe(rs => {
       let result = rs as ApiReturnModel;
@@ -130,19 +183,29 @@ export class DetailRecordsComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
-  search($event) {
 
+  search($event) {
     this.page = 1;
-    this.searchKey = encodeURIComponent($event)
+    this.searchKey = $event
     this.loadData();
   }
+
   changePage(e) {
     this.page = e as number;
     this.loadData();
   }
 
   loadData() {
-    this.service.getFile(this.page, this.sortBy, this.sort, this.searchKey, this.typeCode, this.businessCode).subscribe(rs => {
+    let paramExtends = null;
+    if (this.rowDepartmentCode && this.rowAdmstrProcedSectorCode) {
+      paramExtends = {
+        departmentCode: this.rowDepartmentCode,
+        admstrProcedSectorCode: this.rowAdmstrProcedSectorCode
+      };
+    }
+    this.service.getFile(this.page, this.sortBy, this.sort, 
+      this.searchKey, this.typeCode, this.businessCode, this.objClassCode, this.objClassSubCode, paramExtends
+    ).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         let data = result.data as ListPagingModel;
@@ -151,8 +214,7 @@ export class DetailRecordsComponent implements OnInit {
           this.allDataTable = data.content as DataOld[];
           this.getData();
         }
-        this.totalDocs = data.totalElements;
-      } else {
+        this.totalDocs = data.totalElements;} else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
     }, error => {
@@ -167,7 +229,11 @@ export class DetailRecordsComponent implements OnInit {
       let type = this.allDataTable[0]?.admstrProcedSector?.code;
       const dateFormat = ["updatedAt", "createdAt", "issuedDate", "expiredDate"];
       this.checkField(type);
-      this.layerFields.forEach(item => this.objectData.push(item.name));
+      this.layerFields.forEach(item => {
+        if (!this.notShowingFields.includes(item.code)) {
+          this.objectData.push(item.name);
+        }
+      });
       for (let i = 0; i < this.allDataTable.length; i++) {
         let objectData = Object.keys(this.allDataTable[i]);
         let _dataDetail = {}
@@ -222,17 +288,30 @@ export class DetailRecordsComponent implements OnInit {
       if (date.includes('/')) {
         return spliTime
       }
+      
       if (spliTime[1]) {
         newDate = `${arr[2]}-${arr[1]}-${arr[0]} ${spliTime[1]}`;
       }
-      else newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
+      else {
+        newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
+      }
+
+      if (arr.length === 0) return date;
 
       return newDate
     }
     if (date == undefined) return newDate = 'Không có thông tin'
   }
   back() {
-    this.BasicService.backToPreviousPage('/digitized-records');
+    // this.BasicService.backToPreviousPage('/digitized-records');
+    let queryParamsExtends = {
+      departmentID: this.departmentID,
+      admsProcedSectorCode: this.admsProcedSectorCode,
+      docPage: this.docPage
+    };
+    this.routerService.navigate(["/digitized-records"], {
+      queryParams: queryParamsExtends,
+    });
   }
   // viewFile(row) {
   //   this.modal.open(row);
