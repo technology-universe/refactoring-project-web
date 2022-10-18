@@ -180,21 +180,15 @@ export class PlanComponent implements OnInit {
     // ] as ChangeURLModel[];
     // this.basicService.replaceUrlParams(currentUrl, data);
 
-    this.routerService.navigate(
-      [],  // Remain on current route
-      {
-      relativeTo: this.activatedRoute,
-      queryParams: {
-        page: this.page,
-        sort: this.sort,
-        sortBy: this.sortBy,
-        searchKey: this.searchKey,
-        year: this.yearValue ? this.yearValue : "",
-        objClassCode: this.selectedField.code ? this.selectedField.code : "",
-        objClassSubCode:this.selectedField.subCode ? this.selectedField.subCode : ""
-      },
-      queryParamsHandling: 'merge'  // Merge new params with existing params
-      })
+    this.basicService.setParamsURL({
+      page: this.page,
+      sort: this.sort,
+      sortBy: this.sortBy,
+      searchKey: this.searchKey,
+      year: this.yearValue ? this.yearValue : "",
+      objClassCode: this.selectedField.code ? this.selectedField.code : "",
+      objClassSubCode:this.selectedField.subCode ? this.selectedField.subCode : ""
+    });
   }
 
   changePage($event) {

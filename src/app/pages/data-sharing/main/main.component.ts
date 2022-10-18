@@ -66,17 +66,11 @@ export class MainComponent implements OnInit {
 
     // this.basicService.replaceUrlParams(this.currentUrl, data);
 
-    this.routerService.navigate(
-      [],  // Remain on current route
-      {
-        relativeTo: this.activatedRoute,
-        queryParams: {
-          layerId: this.selectedLayerId,
-          page: this.ll_page,
-          searchKey: this.ll_searchKey
-        },
-        queryParamsHandling: 'merge'  // Merge new params with existing params
-      })
+    this.basicService.setParamsURL({
+      layerId: this.selectedLayerId,
+      page: this.ll_page,
+      searchKey: this.ll_searchKey
+    });
   }
 
   checkActiveLayerlist(layer: LayerListModel){

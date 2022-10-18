@@ -295,20 +295,15 @@ export class DigitizedRecordsComponent implements OnInit {
     // ] as ChangeURLModel[];
     // this.BasicService.replaceUrlParams(currentUrl, data);
 
-    this.routerService.navigate(
-      [],  // Remain on current route
-      {
-      relativeTo: this.activatedRoute,
-      queryParams: {
-        docPage: this.page,
-        sortOrder: this.sort,
-        sortBy: this.sortBy,
-        departmentCode: this.departmentID,
-        admstrProcedSectorCode: this.admsProcedSectorCode,
-        typeCode: "ent"
-      },
-      queryParamsHandling: 'merge'  // Merge new params with existing params
-      })
+    this.BasicService.setParamsURL({
+      docPage: this.page,
+      sortOrder: this.sort,
+      sortBy: this.sortBy,
+      departmentCode: this.departmentID,
+      admsProcedSectorCode: this.admsProcedSectorCode,
+      admstrProcedSectorCode: this.admsProcedSectorCode,
+      typeCode: "ent"
+    });
   }
   viewFile(row) {
     this.modal.open(row);

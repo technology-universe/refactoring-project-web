@@ -91,66 +91,87 @@ export class DetailRecordsComponent implements OnInit {
   }
 
   changeUrl() {
-    //TODO: changeUrl
-    let currentUrl = window.location.pathname;
-    let data = [
-      {
-        key: "page",
-        value: this.page
-      },
-      {
-        key: "sortOrder",
-        value: this.sort
-      }, 
-      {
-        key: "sortBy",
-        value: this.sortBy
-      }, 
-      {
-        key: "searchKey",
-        value: this.searchKey
-      },
-      {
-        key: "typeCode",
-        value: 'file'
-      }, 
-      {
-        key: "businessCode",
-        value: this.businessCode
-      }
-    ] as ChangeURLModel[];
+    // let currentUrl = window.location.pathname;
+    // let data = [
+    //   {
+    //     key: "page",
+    //     value: this.page
+    //   },
+    //   {
+    //     key: "sortOrder",
+    //     value: this.sort
+    //   }, 
+    //   {
+    //     key: "sortBy",
+    //     value: this.sortBy
+    //   }, 
+    //   {
+    //     key: "searchKey",
+    //     value: this.searchKey
+    //   },
+    //   {
+    //     key: "typeCode",
+    //     value: 'file'
+    //   }, 
+    //   {
+    //     key: "businessCode",
+    //     value: this.businessCode
+    //   }
+    // ] as ChangeURLModel[];
 
-    if (this.objClassCode) {
-      data.push({
-        key: "objClassCode",
-        value: this.objClassCode
-      });
+    // if (this.objClassCode) {
+    //   data.push({
+    //     key: "objClassCode",
+    //     value: this.objClassCode
+    //   });
+    // }
+    // if (this.objClassSubCode) {
+    //   data.push({
+    //     key: "objClassSubCode",
+    //     value: this.objClassSubCode
+    //   });
+    // }
+    // if (this.rowDepartmentCode) {
+    //   data.push({
+    //     key: "rowDepartmentCode",
+    //     value: this.rowDepartmentCode
+    //   });
+    // }
+    // if (this.rowAdmstrProcedSectorCode) {
+    //   data.push({
+    //     key: "rowAdmstrProcedSectorCode",
+    //     value: this.rowAdmstrProcedSectorCode
+    //   });
+    // }
+    // if (this.docPage) {
+    //   data.push({
+    //     key: "docPage",
+    //     value: JSON.stringify(this.docPage)
+    //   });
+    // }
+    // this.BasicService.replaceUrlParams(currentUrl, data);
+
+    const paramsExtends = {
+      objClassCode: this.objClassCode,
+      objClassSubCode: this.objClassSubCode,
+      rowDepartmentCode: this.rowDepartmentCode,
+      rowAdmstrProcedSectorCode: this.rowAdmstrProcedSectorCode,
+      docPage: JSON.stringify(this.docPage)
+    };
+
+    for (const key in paramsExtends) {
+      if (!paramsExtends[key]) delete paramsExtends[key];
     }
-    if (this.objClassSubCode) {
-      data.push({
-        key: "objClassSubCode",
-        value: this.objClassSubCode
-      });
-    }
-    if (this.rowDepartmentCode) {
-      data.push({
-        key: "rowDepartmentCode",
-        value: this.rowDepartmentCode
-      });
-    }
-    if (this.rowAdmstrProcedSectorCode) {
-      data.push({
-        key: "rowAdmstrProcedSectorCode",
-        value: this.rowAdmstrProcedSectorCode
-      });
-    }
-    if (this.docPage) {
-      data.push({
-        key: "docPage",
-        value: JSON.stringify(this.docPage)
-      });
-    }
-    this.BasicService.replaceUrlParams(currentUrl, data);
+
+    this.BasicService.setParamsURL({
+      page: this.page,
+      sort: this.sort,
+      sortBy: this.sortBy,
+      searchKey: this.searchKey,
+      typeCode: 'file',
+      businessCode: this.businessCode,
+      ...paramsExtends
+    });
   }
 
   loadField() {

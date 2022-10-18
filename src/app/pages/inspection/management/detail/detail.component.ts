@@ -220,15 +220,9 @@ export class DetailComponent implements OnInit, OnDestroy {
     // }] as ChangeURLModel[];
     // this.basicService.replaceUrlParams(currentUrl, data);
 
-    this.router.navigate(
-      [],  // Remain on current route
-      {
-      relativeTo: this.activatedRoute,
-      queryParams: {
-        id: this.curId
-      },
-      queryParamsHandling: 'merge'  // Merge new params with existing params
-      })
+    this.basicService.setParamsURL({
+      id: this.curId
+    });
   }
   //#endregion
 
