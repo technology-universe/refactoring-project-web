@@ -4,6 +4,7 @@ const arcgisServerHost: string = 'https://vnptbinhduong.vn:6444';
 export const environment = {
   production: false,
   HOST_NAME: hostname,
+  HOST_NAME_ORIGIN: hostNameOrigin,
   SYSTEM_API_URL: hostname + '/doit-api-system/v1/',
   MAIN_API_URL: hostname + '/doit-api-main/v1/',
   CAT_API_URL: hostname + '/doit-api-cat/v1/',

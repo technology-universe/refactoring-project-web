@@ -44,6 +44,7 @@ export class MapOLService {
   //#region Constant
 
   private readonly HOST_NAME = environment.HOST_NAME;
+  private readonly HOST_NAME_ORIGIN = environment.HOST_NAME_ORIGIN;
   private readonly MAIN_API_URL = environment.MAIN_API_URL;
   private readonly ITD_API_URL = environment.ITD_API_URL;
   private readonly ITP_API_URL = environment.ITP_API_URL;
@@ -262,7 +263,7 @@ export class MapOLService {
     });
     options.cacheSize = 256;
     options.urls = options.urls.map(url => {
-      const newUrl = url.replace(this.HOST_NAME, this.MAPPROXY_URL);
+      const newUrl = url.replace(this.HOST_NAME, this.MAPPROXY_URL).replace(this.HOST_NAME_ORIGIN + '/wmts', this.MAPPROXY_URL + '/wmts');
       return newUrl;
     });
     this._districtTileSource = this._districtTileSource ? this._districtTileSource : new WMTS(options);
