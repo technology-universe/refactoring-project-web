@@ -24,7 +24,7 @@ export class ProcedLevelComponent implements OnInit {
 
     sortBy: string = 'code'
     sortOrder: string = 'asc'
-    constructor(public authService: AuthService, private router: Router, private service: AdmstrProcedLevelService, public toast: ToastrService,
+    constructor(public authService: AuthService, private routerService: Router, private service: AdmstrProcedLevelService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
@@ -59,21 +59,34 @@ export class ProcedLevelComponent implements OnInit {
     }
 
     changeUrl() {
-        let currentUrl = window.location.pathname;
-        let data = [{
-            key: "page",
-            value: this.page
-        }, {
-            key: "sort",
-            value: this.sortOrder
-        }, {
-            key: "sortBy",
-            value: this.sortBy
-        }, {
-            key: "searchKey",
-            value: this.searchKey
-        }] as ChangeURLModel[];
-        this.basicService.replaceUrlParams(currentUrl, data);
+        // let currentUrl = window.location.pathname;
+        // let data = [{
+        //     key: "page",
+        //     value: this.page
+        // }, {
+        //     key: "sort",
+        //     value: this.sortOrder
+        // }, {
+        //     key: "sortBy",
+        //     value: this.sortBy
+        // }, {
+        //     key: "searchKey",
+        //     value: this.searchKey
+        // }] as ChangeURLModel[];
+        // this.basicService.replaceUrlParams(currentUrl, data);
+    
+        this.routerService.navigate(
+            [],  // Remain on current route
+            {
+              relativeTo: this.activatedRoute,
+              queryParams: {
+                page: this.page,
+                sort: this.sortOrder,
+                sortBy: this.sortBy,
+                searchKey: this.searchKey
+              },
+              queryParamsHandling: 'merge'  // Merge new params with existing params
+            })
     }
     search($event) {
         this.page = 1

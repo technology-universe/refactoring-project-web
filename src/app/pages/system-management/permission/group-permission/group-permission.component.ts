@@ -59,7 +59,19 @@ export class GroupPermissionComponent implements OnInit {
   }
 
   changeUrl(){
-    this.basicService.replaceUrlAfterSearch(this.currentUrl, this.page, this.sort, this.sortBy, this.searchKey)
+    // this.basicService.replaceUrlAfterSearch(this.currentUrl, this.page, this.sort, this.sortBy, this.searchKey)
+    this.routerService.navigate(
+      [],  // Remain on current route
+      {
+      relativeTo: this.activatedRoute,
+      queryParams: {
+        page: this.page,
+        sort: this.sort,
+        sortBy: this.sortBy,
+        searchKey: this.searchKey
+      },
+      queryParamsHandling: 'merge'  // Merge new params with existing params
+      })
   }
 
   openDeleteModal(id: string){

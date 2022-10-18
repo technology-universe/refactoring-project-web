@@ -34,6 +34,7 @@ export class BasicService {
     this.location.replaceState(newUrl);
   }
 
+  //TODO: recheck
   replaceUrlAfterSearch(currentUrl, page, sort, sortBy, searchKey){
     let data = [{
       key: "page",

@@ -151,34 +151,50 @@ export class PlanComponent implements OnInit {
   //#endregion
 
   changeUrl(){
-    let currentUrl = window.location.pathname;
-    let data = [
+    // let currentUrl = window.location.pathname;
+    // let data = [
+    //   {
+    //     key: "page",
+    //     value: this.page
+    //   },{
+    //     key: "sort",
+    //     value: this.sort
+    //   },{
+    //     key: "sortBy",
+    //     value: this.sortBy
+    //   },{
+    //     key: "searchKey",
+    //     value: this.searchKey
+    //   },{
+    //     key: "year",
+    //     value: this.yearValue ? this.yearValue : ""
+    //   },
+    //   {
+    //     key: "objClassCode",
+    //     value: this.selectedField.code ? this.selectedField.code : ""
+    //   },
+    //   {
+    //     key: "objClassSubCode",
+    //     value: this.selectedField.subCode ? this.selectedField.subCode : ""
+    //   }
+    // ] as ChangeURLModel[];
+    // this.basicService.replaceUrlParams(currentUrl, data);
+
+    this.routerService.navigate(
+      [],  // Remain on current route
       {
-        key: "page",
-        value: this.page
-      },{
-        key: "sort",
-        value: this.sort
-      },{
-        key: "sortBy",
-        value: this.sortBy
-      },{
-        key: "searchKey",
-        value: this.searchKey
-      },{
-        key: "year",
-        value: this.yearValue ? this.yearValue : ""
+      relativeTo: this.activatedRoute,
+      queryParams: {
+        page: this.page,
+        sort: this.sort,
+        sortBy: this.sortBy,
+        searchKey: this.searchKey,
+        year: this.yearValue ? this.yearValue : "",
+        objClassCode: this.selectedField.code ? this.selectedField.code : "",
+        objClassSubCode:this.selectedField.subCode ? this.selectedField.subCode : ""
       },
-      {
-        key: "objClassCode",
-        value: this.selectedField.code ? this.selectedField.code : ""
-      },
-      {
-        key: "objClassSubCode",
-        value: this.selectedField.subCode ? this.selectedField.subCode : ""
-      }
-    ] as ChangeURLModel[];
-    this.basicService.replaceUrlParams(currentUrl, data);
+      queryParamsHandling: 'merge'  // Merge new params with existing params
+      })
   }
 
   changePage($event) {

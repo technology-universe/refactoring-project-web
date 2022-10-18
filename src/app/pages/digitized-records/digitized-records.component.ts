@@ -261,39 +261,54 @@ export class DigitizedRecordsComponent implements OnInit {
   }
 
   changeUrl() {
-    let currentUrl = window.location.pathname;
+    // let currentUrl = window.location.pathname;
 
-    let data = [
+    // let data = [
+    //   {
+    //     key: "docPage",
+    //     value: this.page,
+    //   },
+    //   {
+    //     key: "sortOrder",
+    //     value: this.sort,
+    //   },
+    //   {
+    //     key: "sortBy",
+    //     value: this.sortBy,
+    //   },
+    //   // {
+    //   //   key: "searchKey",
+    //   //   value: this.searchKey
+    //   // },
+    //   {
+    //     key: "departmentCode",
+    //     value: this.departmentID,
+    //   },
+    //   {
+    //     key: "admstrProcedSectorCode",
+    //     value: this.admsProcedSectorCode,
+    //   },
+    //   {
+    //     key: "typeCode",
+    //     value: "ent",
+    //   },
+    // ] as ChangeURLModel[];
+    // this.BasicService.replaceUrlParams(currentUrl, data);
+
+    this.routerService.navigate(
+      [],  // Remain on current route
       {
-        key: "docPage",
-        value: this.page,
+      relativeTo: this.activatedRoute,
+      queryParams: {
+        docPage: this.page,
+        sortOrder: this.sort,
+        sortBy: this.sortBy,
+        departmentCode: this.departmentID,
+        admstrProcedSectorCode: this.admsProcedSectorCode,
+        typeCode: "ent"
       },
-      {
-        key: "sortOrder",
-        value: this.sort,
-      },
-      {
-        key: "sortBy",
-        value: this.sortBy,
-      },
-      // {
-      //   key: "searchKey",
-      //   value: this.searchKey
-      // },
-      {
-        key: "departmentCode",
-        value: this.departmentID,
-      },
-      {
-        key: "admstrProcedSectorCode",
-        value: this.admsProcedSectorCode,
-      },
-      {
-        key: "typeCode",
-        value: "ent",
-      },
-    ] as ChangeURLModel[];
-    this.BasicService.replaceUrlParams(currentUrl, data);
+      queryParamsHandling: 'merge'  // Merge new params with existing params
+      })
   }
   viewFile(row) {
     this.modal.open(row);

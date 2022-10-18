@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
@@ -35,7 +35,7 @@ export class MainComponent implements OnInit {
   selectedLayer: LayerListModel;
   selectedLayerId: string = "";
 
-  constructor(public authService: AuthService, public activatedRoute: ActivatedRoute, public layerListService:LayerListService,
+  constructor(public authService: AuthService, public routerService: Router ,  public activatedRoute: ActivatedRoute, public layerListService:LayerListService,
     public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { 
       this.activatedRoute.queryParams.subscribe(data => {
         this.ll_searchKey = data.searchKey ? data.searchKey : "";
@@ -53,18 +53,30 @@ export class MainComponent implements OnInit {
 
   //#region Global Func
   changeUrl(){
-    let data = [{
-      key: "layerId",
-      value: this.selectedLayerId
-    },{
-      key: "searchKey",
-      value: this.ll_searchKey
-    },{
-      key: "page",
-      value: this.ll_page
-    }] as ChangeURLModel[];
+    // let data = [{
+    //   key: "layerId",
+    //   value: this.selectedLayerId
+    // },{
+    //   key: "searchKey",
+    //   value: this.ll_searchKey
+    // },{
+    //   key: "page",
+    //   value: this.ll_page
+    // }] as ChangeURLModel[];
 
-    this.basicService.replaceUrlParams(this.currentUrl, data);
+    // this.basicService.replaceUrlParams(this.currentUrl, data);
+
+    this.routerService.navigate(
+      [],  // Remain on current route
+      {
+        relativeTo: this.activatedRoute,
+        queryParams: {
+          layerId: this.selectedLayerId,
+          page: this.ll_page,
+          searchKey: this.ll_searchKey
+        },
+        queryParamsHandling: 'merge'  // Merge new params with existing params
+      })
   }
 
   checkActiveLayerlist(layer: LayerListModel){

@@ -1,5 +1,6 @@
 
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ChangeURLModel } from '@app/shared/models/global.model';
 
@@ -137,7 +138,9 @@ export class TabsCountComponent implements OnInit {
 
   constructor(private reported: ReportService,
     public toast: ToastrService,
-    public basicService: BasicService
+    public basicService: BasicService,
+    public routerService: Router,
+    public activatedRoute: ActivatedRoute
   ) {
 
   }
@@ -599,21 +602,34 @@ export class TabsCountComponent implements OnInit {
   }
 
   changeUrl() {
-    let currentUrl = window.location.pathname;
-    let data = [{
-      key: "page",
-      value: this.page
-    }, {
-      key: "sort",
-      value: this.sort
-    }, {
-      key: "sortBy",
-      value: this.sortBy
-    }, {
-      key: "searchKey",
-      value: this.searchKey
-    }] as ChangeURLModel[];
-    this.basicService.replaceUrlParams(currentUrl, data);
+    // let currentUrl = window.location.pathname;
+    // let data = [{
+    //   key: "page",
+    //   value: this.page
+    // }, {
+    //   key: "sort",
+    //   value: this.sort
+    // }, {
+    //   key: "sortBy",
+    //   value: this.sortBy
+    // }, {
+    //   key: "searchKey",
+    //   value: this.searchKey
+    // }] as ChangeURLModel[];
+    // this.basicService.replaceUrlParams(currentUrl, data);
+
+    this.routerService.navigate(
+      [],  // Remain on current route
+      {
+      relativeTo: this.activatedRoute,
+      queryParams: {
+        page: this.page,
+        sort: this.sort,
+        sortBy: this.sortBy,
+        searchKey: this.searchKey
+      },
+      queryParamsHandling: 'merge'  // Merge new params with existing params
+      })
   }
 
   savePDF() {

@@ -91,6 +91,7 @@ export class DetailRecordsComponent implements OnInit {
   }
 
   changeUrl() {
+    //TODO: changeUrl
     let currentUrl = window.location.pathname;
     let data = [
       {

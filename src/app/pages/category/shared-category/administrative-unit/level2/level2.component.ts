@@ -51,7 +51,7 @@ export class Level2Component implements OnInit {
 
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
-    constructor(public authService: AuthService, private router: Router, private service: AdministrativeUnitService, public toast: ToastrService,
+    constructor(public authService: AuthService, private routerService: Router, private service: AdministrativeUnitService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
         public translate: TranslateService, private lgspService: LgspService,
         private userPermService: UserPermissionService) {
@@ -110,21 +110,34 @@ export class Level2Component implements OnInit {
     }
 
     changeUrl() {
-        let currentUrl = window.location.pathname;
-        let data = [{
-            key: "page",
-            value: this.page
-        }, {
-            key: "sort",
-            value: this.sortOrder
-        }, {
-            key: "sortBy",
-            value: this.sortBy
-        }, {
-            key: "searchKey",
-            value: this.searchKey
-        }] as ChangeURLModel[];
-        this.basicService.replaceUrlParams(currentUrl, data);
+        // let currentUrl = window.location.pathname;
+        // let data = [{
+        //     key: "page",
+        //     value: this.page
+        // }, {
+        //     key: "sort",
+        //     value: this.sortOrder
+        // }, {
+        //     key: "sortBy",
+        //     value: this.sortBy
+        // }, {
+        //     key: "searchKey",
+        //     value: this.searchKey
+        // }] as ChangeURLModel[];
+        // this.basicService.replaceUrlParams(currentUrl, data);
+
+        this.routerService.navigate(
+            [],  // Remain on current route
+            {
+              relativeTo: this.activatedRoute,
+              queryParams: {
+                page: this.page,
+                sort: this.sortOrder,
+                sortBy: this.sortBy,
+                searchKey: this.searchKey
+              },
+              queryParamsHandling: 'merge'  // Merge new params with existing params
+            })
     }
 
     search($event) {

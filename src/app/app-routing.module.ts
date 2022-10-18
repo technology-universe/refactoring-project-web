@@ -4,6 +4,8 @@ import { AuthGuard } from '@core/guard/auth.guard';
 import { AdminGuard } from '@core/guard/admin.guard';
 import { EntGuard } from '@core/guard/enterprise.guard';
 import { SystemRoutingEnum } from '@shared/enums/routing.enum';
+import { APP_BASE_HREF } from '@angular/common';
+import { environment } from '@env/environment';
 
 const routes: Routes = [
   { path: '', redirectTo: SystemRoutingEnum.AUTH, pathMatch: 'full' },
@@ -32,6 +34,7 @@ const routes: Routes = [
 
 @NgModule({
   imports: [RouterModule.forRoot(routes, { relativeLinkResolution: 'legacy' })],
+  providers: [{provide: APP_BASE_HREF, useValue: environment.BASE_HREF }],
   exports: [RouterModule]
 })
 export class AppRoutingModule { }

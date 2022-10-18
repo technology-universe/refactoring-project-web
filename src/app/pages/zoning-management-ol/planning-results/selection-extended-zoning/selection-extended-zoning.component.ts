@@ -30,7 +30,9 @@ export class SelectionExtendedZoningComponent implements OnInit {
   sort: string = "asc";
   sortBy: string = "name";
 
-  constructor(private authService: AuthService, public activatedRoute: ActivatedRoute, public toast: ToastrService, private basicService: BasicService, public layerListService:LayerListService) { 
+  constructor(private authService: AuthService, 
+      public routerService: Router,
+      public activatedRoute: ActivatedRoute, public toast: ToastrService, private basicService: BasicService, public layerListService:LayerListService) { 
       this.activatedRoute.queryParams.subscribe(data => {
         this.searchKey = data.searchKey ? data.searchKey : "";
         this.page = data.page ? data.page : 1;
@@ -42,15 +44,26 @@ export class SelectionExtendedZoningComponent implements OnInit {
   }
 
   changeUrl(){
-    let currentUrl = window.location.pathname;
-    let data = [{
-      key: "searchKey",
-      value: this.searchKey
-    },{
-      key: "page",
-      value: this.page
-    }] as ChangeURLModel[];
-    this.basicService.replaceUrlParams(currentUrl, data);
+    // let currentUrl = window.location.pathname;
+    // let data = [{
+    //   key: "searchKey",
+    //   value: this.searchKey
+    // },{
+    //   key: "page",
+    //   value: this.page
+    // }] as ChangeURLModel[];
+    // this.basicService.replaceUrlParams(currentUrl, data);
+
+    this.routerService.navigate(
+      [],  // Remain on current route
+      {
+      relativeTo: this.activatedRoute,
+      queryParams: {
+        page: this.page,
+        searchKey: this.searchKey
+      },
+      queryParamsHandling: 'merge'  // Merge new params with existing params
+      })
   }
 
   checkActiveLayerlist(layer: LayerListModel){

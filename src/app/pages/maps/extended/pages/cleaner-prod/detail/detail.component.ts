@@ -201,12 +201,22 @@ export class DetailComponent implements OnInit, OnDestroy {
     return Basic.formatDateTime(date);
   }
   changeUrl(id: string = "") {
-    let currentUrl = window.location.pathname;
-    let data = [{
-      key: "id",
-      value: id != "" ? id :this.curId
-    }] as ChangeURLModel[];
-    this.basicService.replaceUrlParams(currentUrl, data);
+    // let currentUrl = window.location.pathname;
+    // let data = [{
+    //   key: "id",
+    //   value: id != "" ? id :this.curId
+    // }] as ChangeURLModel[];
+    // this.basicService.replaceUrlParams(currentUrl, data);
+
+    this.router.navigate(
+      [],  // Remain on current route
+      {
+      relativeTo: this.activatedRoute,
+      queryParams: {
+        id: id != "" ? id :this.curId
+      },
+      queryParamsHandling: 'merge'  // Merge new params with existing params
+      })
   }
   //#endregion
   //#region Function Data

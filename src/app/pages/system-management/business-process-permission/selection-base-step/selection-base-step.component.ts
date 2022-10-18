@@ -1,6 +1,6 @@
 import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@shared/models/global.model';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -31,7 +31,9 @@ export class SelectionBaseStepComponent implements OnInit {
   sort: string = "asc";
   sortBy: string = "seqNum";
 
-  constructor(private authService: AuthService, public activatedRoute: ActivatedRoute, public toast: ToastrService, 
+  constructor(private authService: AuthService, 
+    public routerService: Router,
+    public activatedRoute: ActivatedRoute, public toast: ToastrService, 
     public translate: TranslateService, private bpService: BPService, private basicService: BasicService) { 
       this.activatedRoute.queryParams.subscribe(data => {
         this.page = data.page ? parseInt(data.page) : 1;
@@ -46,21 +48,34 @@ export class SelectionBaseStepComponent implements OnInit {
   }
 
   changeUrl(){
-    let currentUrl = window.location.pathname;
-    let data = [{
-      key: "page",
-      value: this.page
-    },{
-      key: "sort",
-      value: this.sort
-    },{
-      key: "sortBy",
-      value: this.sortBy
-    },{
-      key: "searchKey",
-      value: this.searchKey
-    }] as ChangeURLModel[];
-    this.basicService.replaceUrlParams(currentUrl, data);
+    // let currentUrl = window.location.pathname;
+    // let data = [{
+    //   key: "page",
+    //   value: this.page
+    // },{
+    //   key: "sort",
+    //   value: this.sort
+    // },{
+    //   key: "sortBy",
+    //   value: this.sortBy
+    // },{
+    //   key: "searchKey",
+    //   value: this.searchKey
+    // }] as ChangeURLModel[];
+    // this.basicService.replaceUrlParams(currentUrl, data);
+
+    this.routerService.navigate(
+      [],  // Remain on current route
+      {
+      relativeTo: this.activatedRoute,
+      queryParams: {
+        page: this.page,
+        sort: this.sort,
+        sortBy: this.sortBy,
+        searchKey: this.searchKey
+      },
+      queryParamsHandling: 'merge'  // Merge new params with existing params
+      })
   }
 
   loadData(page: number, sort: string, sortBy: string, searchKey: string){

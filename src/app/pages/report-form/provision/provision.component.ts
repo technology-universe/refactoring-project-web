@@ -80,26 +80,39 @@ export class ProvisionComponent implements OnInit {
   }
 
   changeUrl() {
-    let currentUrl = window.location.pathname;
-    let data = [
+    // let currentUrl = window.location.pathname;
+    // let data = [
+    //   {
+    //     key: "page",
+    //     value: this.page,
+    //   },
+    //   {
+    //     key: "sort",
+    //     value: this.sort,
+    //   },
+    //   {
+    //     key: "sortBy",
+    //     value: this.sortBy,
+    //   },
+    //   {
+    //     key: "searchKey",
+    //     value: this.searchKey,
+    //   },
+    // ] as ChangeURLModel[];
+    // this.basicService.replaceUrlParams(currentUrl, data);
+
+    this.routerService.navigate(
+      [],  // Remain on current route
       {
-        key: "page",
-        value: this.page,
+      relativeTo: this.activatedRoute,
+      queryParams: {
+        page: this.page,
+        sort: this.sort,
+        sortBy: this.sortBy,
+        searchKey: this.searchKey
       },
-      {
-        key: "sort",
-        value: this.sort,
-      },
-      {
-        key: "sortBy",
-        value: this.sortBy,
-      },
-      {
-        key: "searchKey",
-        value: this.searchKey,
-      },
-    ] as ChangeURLModel[];
-    this.basicService.replaceUrlParams(currentUrl, data);
+      queryParamsHandling: 'merge'  // Merge new params with existing params
+      })
   }
 
   loadData(page: number, pageSize: number, sort: string, sortBy: string, searchKey: string) {

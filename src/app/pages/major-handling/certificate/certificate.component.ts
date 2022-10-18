@@ -83,30 +83,46 @@ export class CertificateComponent implements OnInit {
   }
 
   changeUrl() {
-    let currentUrl = window.location.pathname;
-    let data = [{
-      key: "page",
-      value: this.page
-    }, {
-      key: "sort",
-      value: this.sort
-    }, {
-      key: "sortBy",
-      value: this.sortBy
-    }, {
-      key: "searchKey",
-      value: this.searchKey
-    }, {
-      key: "certType",
-      value: this.filterData.certType
-    }, {
-      key: "actType",
-      value: this.filterData.actType
-    }, {
-      key: "status",
-      value: this.filterData.status
-    }] as ChangeURLModel[];
-    this.basicService.replaceUrlParams(currentUrl, data);
+    // let currentUrl = window.location.pathname;
+    // let data = [{
+    //   key: "page",
+    //   value: this.page
+    // }, {
+    //   key: "sort",
+    //   value: this.sort
+    // }, {
+    //   key: "sortBy",
+    //   value: this.sortBy
+    // }, {
+    //   key: "searchKey",
+    //   value: this.searchKey
+    // }, {
+    //   key: "certType",
+    //   value: this.filterData.certType
+    // }, {
+    //   key: "actType",
+    //   value: this.filterData.actType
+    // }, {
+    //   key: "status",
+    //   value: this.filterData.status
+    // }] as ChangeURLModel[];
+    // this.basicService.replaceUrlParams(currentUrl, data);
+
+    this.routerService.navigate(
+      [],  // Remain on current route
+      {
+      relativeTo: this.activatedRoute,
+      queryParams: {
+        page: this.page,
+        sort: this.sort,
+        sortBy: this.sortBy,
+        searchKey: this.searchKey,
+        certType: this.filterData.certType,
+        actType: this.filterData.actType,
+        status: this.filterData.status
+      },
+      queryParamsHandling: 'merge'  // Merge new params with existing params
+      })
   }
 
   changePage($event) {

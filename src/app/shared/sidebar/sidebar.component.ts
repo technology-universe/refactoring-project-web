@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from "@angular/core";
+import { Component, Inject, OnInit, ViewChild } from "@angular/core";
 import { NavigationEnd, Router } from "@angular/router";
 import { TranslateService } from "@ngx-translate/core";
 import { PubSubService } from "@core/services/pub-sub/pub-sub.service";
@@ -23,6 +23,7 @@ import { ObjClassModel } from "../models/main.model";
 import { PermissionType } from "@core/services/permission/enums/permission.enum";
 import { SystemRoutingEnum } from "@shared/enums/routing.enum";
 import { FieldSurveyRoutingEnum } from "@app/pages/field-survey/shared/enums/routing.enum";
+import { APP_BASE_HREF } from "@angular/common";
 
 @Component({
   selector: "app-sidebar",
@@ -79,11 +80,12 @@ export class SidebarComponent implements OnInit {
     public toast: ToastrService,
     public userPermService: UserPermissionService,
     private readonly notificationService: NotificationService,
-    private mainService: MainService
+    private mainService: MainService,
+    @Inject(APP_BASE_HREF) public baseHref:string
   ) {
     this.routerService.events.subscribe((val) => {
       if (val instanceof NavigationEnd) {
-        this.activeUrl = location.pathname;
+        this.activeUrl = location.pathname.replace(this.baseHref, "");
       }
     });
 
