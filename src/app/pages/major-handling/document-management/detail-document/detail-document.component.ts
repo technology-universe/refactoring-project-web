@@ -137,15 +137,9 @@ export class DetailDocumentComponent implements OnInit {
     // }] as ChangeURLModel[];
     // this.basicService.replaceUrlParams(currentUrl, data);
 
-    this.routerService.navigate(
-      [],  // Remain on current route
-      {
-      relativeTo: this.activatedRoute,
-      queryParams: {
-        currentTab: this.currentTab
-      },
-      queryParamsHandling: 'merge'  // Merge new params with existing params
-      })
+    this.basicService.setParamsURL({
+      currentTab: this.currentTab
+    });
   }
 
   ngAfterViewInit(): void {

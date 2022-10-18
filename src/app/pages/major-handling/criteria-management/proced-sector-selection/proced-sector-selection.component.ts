@@ -61,16 +61,10 @@ export class ProcedSectorSelectionComponent implements OnInit {
     // }] as ChangeURLModel[];
     // this.basicService.replaceUrlParams(currentUrl, data);
 
-    this.routerService.navigate(
-      [],  // Remain on current route
-      {
-      relativeTo: this.activatedRoute,
-      queryParams: {
-        page: this.page,
-        searchKey: this.searchKey
-      },
-      queryParamsHandling: 'merge'  // Merge new params with existing params
-      })
+    this.basicService.setParamsURL({
+      page: this.page,
+      searchKey: this.searchKey
+    });
   }
 
   checkActiveProcedSector(layer: AdmstrProcedSectorModel) {

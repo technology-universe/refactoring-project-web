@@ -73,18 +73,13 @@ export class SelectionGroupComponent implements OnInit {
     // }] as ChangeURLModel[];
     // this.basicService.replaceUrlParams(currentUrl, data);
 
-    this.routerService.navigate(
-      [],  // Remain on current route
-      {
-      relativeTo: this.activatedRoute,
-      queryParams: {
-        page: this.page,
-        sort: this.sort,
-        sortBy: this.sortBy,
-        searchKey: this.searchKey
-      },
-      queryParamsHandling: 'merge'  // Merge new params with existing params
-      })
+    this.basicService.setParamsURL({
+      page: this.page,
+      sort: this.sort,
+      sortBy: this.sortBy,
+      searchKey: this.searchKey
+    });
+      
   }
 
   loadData(searchKey: string){

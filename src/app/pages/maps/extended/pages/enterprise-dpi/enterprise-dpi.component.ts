@@ -174,25 +174,20 @@ export class EnterpriseDpiComponent implements OnInit {
 
     // this.basicService.replaceUrlParams(currentUrl, data);
 
-    this.routerService.navigate(
-      [],  // Remain on current route
-      {
-      relativeTo: this.activatedRoute,
-      queryParams: {
-        page: this.page,
-        sort: this.sort,
-        sortBy: this.sortBy,
-        searchKey: this.searchKey,
-        minCharterCapital: typeof this.filterData.minCharterCapital ? this.filterData.minCharterCapital : null,
-        maxCharterCapital: typeof this.filterData.maxCharterCapital ? this.filterData.maxCharterCapital : null,
-        typeCode: this.filterData.typeCode ? this.filterData.typeCode : "",
-        nationalityCode: this.filterData.nationalityCode ? this.filterData.nationalityCode : "",
-        mainSectorCode: this.filterData.mainSectorCode ? this.filterData.mainSectorCode : "",
-        group1: this.filterData.group1 ? this.filterData.group1 : "",
-        group2: this.filterData.group2 ? this.filterData.group2 : ""
-      },
-      queryParamsHandling: 'merge'  // Merge new params with existing params
-      })
+    this.basicService.setParamsURL({
+      page: this.page,
+      sort: this.sort,
+      sortBy: this.sortBy,
+      searchKey: this.searchKey,
+      minCharterCapital: typeof this.filterData.minCharterCapital ? this.filterData.minCharterCapital : null,
+      maxCharterCapital: typeof this.filterData.maxCharterCapital ? this.filterData.maxCharterCapital : null,
+      typeCode: this.filterData.typeCode ? this.filterData.typeCode : "",
+      nationalityCode: this.filterData.nationalityCode ? this.filterData.nationalityCode : "",
+      mainSectorCode: this.filterData.mainSectorCode ? this.filterData.mainSectorCode : "",
+      group1: this.filterData.group1 ? this.filterData.group1 : "",
+      group2: this.filterData.group2 ? this.filterData.group2 : ""
+    });
+        
   }
 
   back(){

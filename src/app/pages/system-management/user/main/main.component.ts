@@ -81,6 +81,7 @@ export class MainComponent implements OnInit {
       sortBy: this.sortBy,
       searchKey: this.searchKey
     });
+      
   }
 
   changePage($event) {

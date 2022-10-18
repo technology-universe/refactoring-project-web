@@ -119,24 +119,19 @@ export class DatabaseComponent implements OnInit {
     // }] as ChangeURLModel[];
     // this.basicService.replaceUrlParams(currentUrl, data);
 
-    this.routerService.navigate(
-      [],  // Remain on current route
-      {
-      relativeTo: this.activatedRoute,
-      queryParams: {
-        page: this.page,
-        sort: this.sort,
-        sortBy: this.sortBy,
-        searchKey: this.searchKey,
-        filter: this.filterMode,
-        fromDate: this.fromDate,
-        toDate: this.toDate,
-        code: this.selectionObjClassToFilter.code ? this.selectionObjClassToFilter.code : "",
-        subCode: this.selectionObjClassToFilter.subCode ? this.selectionObjClassToFilter.subCode : "",
-        className: this.selectionObjClassToFilter.name ? this.selectionObjClassToFilter.name : ""
-      },
-      queryParamsHandling: 'merge'  // Merge new params with existing params
-      })
+    this.basicService.setParamsURL({
+      page: this.page,
+      sort: this.sort,
+      sortBy: this.sortBy,
+      searchKey: this.searchKey,
+      filter: this.filterMode,
+      fromDate: this.fromDate,
+      toDate: this.toDate,
+      code: this.selectionObjClassToFilter.code ? this.selectionObjClassToFilter.code : "",
+      subCode: this.selectionObjClassToFilter.subCode ? this.selectionObjClassToFilter.subCode : "",
+      className: this.selectionObjClassToFilter.name ? this.selectionObjClassToFilter.name : ""
+    });
+        
   }
 
 
