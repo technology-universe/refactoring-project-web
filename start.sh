@@ -2,8 +2,11 @@
 
 mainFile="/app/main*.js"
 # Update config file from ENV
-if [ ! -z $WEB_HOST ]; then sed -i "s|const\ o=\"http.[^,]*\"|const o=\"$WEB_HOST\"|" $mainFile; fi
+NS_BASE_HREF=$(echo $BASE_HREF | sed 's/\/$//g')
 if [ ! -z $BASE_HREF ]; then sed -i "s|BASE_HREF:[^,]*|BASE_HREF:\"$BASE_HREF\"|" $mainFile; fi
+if [ ! -z $BASE_HREF ]; then sed -i "s|<base href=\".*\">|<base href=\"$NS_BASE_HREF/\">|g" index.html; fi
+
+if [ ! -z $WEB_HOST ]; then sed -i "s|const\ o=\"http.[^,]*\"|const o=\"$WEB_HOST\"|" $mainFile; fi
 if [ ! -z $API_LGSP ]; then sed -i "s|API_LGSP:[^,]*|API_LGSP:\"$API_LGSP\"|" $mainFile; fi
 if [ ! -z $ARCGIS_SERVER_URL ]; then sed -i "s|ARCGIS_SERVER_URL:[^,]*|ARCGIS_SERVER_URL:\"$ARCGIS_SERVER_URL\"|" $mainFile; fi
 if [ ! -z $ARCGIS_SXD_URL ]; then sed -i "s|ARCGIS_SXD_URL:[^,]*|ARCGIS_SXD_URL:\"$ARCGIS_SXD_URL\"|" $mainFile; fi
