@@ -2,6 +2,7 @@ const hostname: string = "http://113.161.160.168:7444";
 const arcgisServerHost: string = "https://vnptbinhduong.vn:6444";
 export const environment = {
   production: false,
+  BASE_HREF: '/dmit',
   SYSTEM_API_URL: hostname + '/doit-api-system/v1/',
   MAIN_API_URL: hostname + '/doit-api-main/v1/',
   SURVEY_API_URL: hostname + '/doit-api-fieldsurveytool/v1/',

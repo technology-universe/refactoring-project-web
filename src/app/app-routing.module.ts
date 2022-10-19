@@ -4,11 +4,13 @@ import { AuthGuard } from '@core/guard/auth.guard';
 import { AdminGuard } from '@core/guard/admin.guard';
 import { EntGuard } from '@core/guard/enterprise.guard';
 import { SystemRoutingEnum } from '@shared/enums/routing.enum';
+import { APP_BASE_HREF } from '@angular/common';
+import { environment } from '@env/environment';
 
 const routes: Routes = [
   { path: '', redirectTo: SystemRoutingEnum.AUTH, pathMatch: 'full' },
-  { path: SystemRoutingEnum.AUTH, loadChildren: () => import('./pages/auth/auth.module').then(m => m.AuthModule) },  
-  { path: SystemRoutingEnum.USER_PROFILE, canLoad:[EntGuard], loadChildren: () => import('./pages/user/user.module').then(m => m.UserModule) },
+  { path: SystemRoutingEnum.AUTH, loadChildren: () => import('./pages/auth/auth.module').then(m => m.AuthModule) },
+  { path: SystemRoutingEnum.USER_PROFILE, canLoad: [EntGuard], loadChildren: () => import('./pages/user/user.module').then(m => m.UserModule) },
   { path: SystemRoutingEnum.ERROR, loadChildren: () => import('./pages/error-pages/error-pages.module').then(m => m.ErrorPagesModule) },
   { path: SystemRoutingEnum.DATA_MANAGEMENT, redirectTo: `${SystemRoutingEnum.DATA_MANAGEMENT}/maps`, pathMatch: 'full' },
   { path: `${SystemRoutingEnum.DATA_MANAGEMENT}/maps`, canLoad:[AuthGuard], loadChildren: () => import('./pages/maps/data-management-ol/data-management.module').then(m => m.DataManagementModule) },
@@ -27,11 +29,12 @@ const routes: Routes = [
   { path: SystemRoutingEnum.INSPECTION, canLoad:[AuthGuard], loadChildren: () => import('./pages/inspection/inspection.module').then(m => m.InspectionModule) },
   { path: SystemRoutingEnum.FIELD_SURVEY, canLoad:[AuthGuard], loadChildren: () => import('./pages/field-survey/field-survey.module').then(m => m.FieldSurveyModule) },
   { path: SystemRoutingEnum.REPORT_FORM, loadChildren: () => import('./pages/report-form/report-form.module').then(m => m.ReportFormModule) },
-  { path: '**', redirectTo: SystemRoutingEnum.ERROR},
+  { path: '**', redirectTo: SystemRoutingEnum.ERROR },
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes, { relativeLinkResolution: 'legacy' })],
+  providers: [{ provide: APP_BASE_HREF, useValue: environment.BASE_HREF }],
   exports: [RouterModule]
 })
 export class AppRoutingModule { }

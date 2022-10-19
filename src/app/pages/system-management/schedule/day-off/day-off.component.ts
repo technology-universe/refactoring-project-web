@@ -9,7 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Basic } from '@core/lib/basic';
 import { CreateModalComponent } from './create-modal/create-modal.component';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-day-off',
@@ -40,7 +40,9 @@ export class DayOffComponent implements OnInit {
   sortBy: string = "startDate";
 
   constructor(public authService: AuthService, public toast: ToastrService, public translate: TranslateService, public scheduleService: ScheduleService, 
-    public basicService: BasicService, public activatedRoute: ActivatedRoute) { 
+    public basicService: BasicService, 
+    public routerService: Router,
+    public activatedRoute: ActivatedRoute) { 
       this.activatedRoute.queryParams.subscribe(data => {
         this.page = data.page ? parseInt(data.page) : 1;
         this.searchKey = data.searchKey ? data.searchKey : "";
@@ -54,21 +56,29 @@ export class DayOffComponent implements OnInit {
   }
 
   changeUrl(){
-    let currentUrl = window.location.pathname;
-    let data = [{
-      key: "page",
-      value: this.page
-    },{
-      key: "sort",
-      value: this.sort
-    },{
-      key: "sortBy",
-      value: this.sortBy
-    },{
-      key: "searchKey",
-      value: this.searchKey
-    }] as ChangeURLModel[];
-    this.basicService.replaceUrlParams(currentUrl, data);
+    // let currentUrl = window.location.pathname;
+    // let data = [{
+    //   key: "page",
+    //   value: this.page
+    // },{
+    //   key: "sort",
+    //   value: this.sort
+    // },{
+    //   key: "sortBy",
+    //   value: this.sortBy
+    // },{
+    //   key: "searchKey",
+    //   value: this.searchKey
+    // }] as ChangeURLModel[];
+    // this.basicService.replaceUrlParams(currentUrl, data);
+
+    this.basicService.setParamsURL({
+      page: this.page,
+      sort: this.sort,
+      sortBy: this.sortBy,
+      searchKey: this.searchKey
+    });
+      
   }
 
   loadData(page: number, sort: string, sortBy:string, searchKey: string){

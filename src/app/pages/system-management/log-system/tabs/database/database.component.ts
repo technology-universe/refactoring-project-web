@@ -85,39 +85,53 @@ export class DatabaseComponent implements OnInit {
   }
 
   changeUrl(){
-    let currentUrl = window.location.pathname;
-    let data = [{
-      key: "page",
-      value: this.page
-    },{
-      key: "sort",
-      value: this.sort
-    },{
-      key: "sortBy",
-      value: this.sortBy
-    },{
-      key: "searchKey",
-      value: this.searchKey
-    },{
-      key: "filter",
-      value: this.filterMode
-    },{
-      key: "fromDate",
-      value: this.fromDate
-    },{
-      key: "toDate",
-      value: this.toDate
-    },{
-      key: "code",
-      value: this.selectionObjClassToFilter.code ? this.selectionObjClassToFilter.code : ""
-    },{
-      key: "subCode",
-      value: this.selectionObjClassToFilter.subCode ? this.selectionObjClassToFilter.subCode : ""
-    },{
-      key: "className",
-      value: this.selectionObjClassToFilter.name ? this.selectionObjClassToFilter.name : ""
-    }] as ChangeURLModel[];
-    this.basicService.replaceUrlParams(currentUrl, data);
+    // let currentUrl = window.location.pathname;
+    // let data = [{
+    //   key: "page",
+    //   value: this.page
+    // },{
+    //   key: "sort",
+    //   value: this.sort
+    // },{
+    //   key: "sortBy",
+    //   value: this.sortBy
+    // },{
+    //   key: "searchKey",
+    //   value: this.searchKey
+    // },{
+    //   key: "filter",
+    //   value: this.filterMode
+    // },{
+    //   key: "fromDate",
+    //   value: this.fromDate
+    // },{
+    //   key: "toDate",
+    //   value: this.toDate
+    // },{
+    //   key: "code",
+    //   value: this.selectionObjClassToFilter.code ? this.selectionObjClassToFilter.code : ""
+    // },{
+    //   key: "subCode",
+    //   value: this.selectionObjClassToFilter.subCode ? this.selectionObjClassToFilter.subCode : ""
+    // },{
+    //   key: "className",
+    //   value: this.selectionObjClassToFilter.name ? this.selectionObjClassToFilter.name : ""
+    // }] as ChangeURLModel[];
+    // this.basicService.replaceUrlParams(currentUrl, data);
+
+    this.basicService.setParamsURL({
+      page: this.page,
+      sort: this.sort,
+      sortBy: this.sortBy,
+      searchKey: this.searchKey,
+      filter: this.filterMode,
+      fromDate: this.fromDate,
+      toDate: this.toDate,
+      code: this.selectionObjClassToFilter.code ? this.selectionObjClassToFilter.code : "",
+      subCode: this.selectionObjClassToFilter.subCode ? this.selectionObjClassToFilter.subCode : "",
+      className: this.selectionObjClassToFilter.name ? this.selectionObjClassToFilter.name : ""
+    });
+        
   }
 
 

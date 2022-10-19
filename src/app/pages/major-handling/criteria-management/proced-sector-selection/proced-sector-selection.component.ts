@@ -35,7 +35,9 @@ export class ProcedSectorSelectionComponent implements OnInit {
 
   isShowLoading: boolean = false;
 
-  constructor(private authService: AuthService, public activatedRoute: ActivatedRoute, 
+  constructor(private authService: AuthService, 
+    public routerService: Router,
+    public activatedRoute: ActivatedRoute, 
     public toast: ToastrService, private basicService: BasicService, 
     private bpService: BPService, private translate: TranslateService) {
     this.activatedRoute.queryParams.subscribe(data => {
@@ -49,15 +51,20 @@ export class ProcedSectorSelectionComponent implements OnInit {
   }
 
   changeUrl(){
-    let currentUrl = window.location.pathname;
-    let data = [{
-      key: "searchKey",
-      value: this.searchKey
-    },{
-      key: "page",
-      value: this.page
-    }] as ChangeURLModel[];
-    this.basicService.replaceUrlParams(currentUrl, data);
+    // let currentUrl = window.location.pathname;
+    // let data = [{
+    //   key: "searchKey",
+    //   value: this.searchKey
+    // },{
+    //   key: "page",
+    //   value: this.page
+    // }] as ChangeURLModel[];
+    // this.basicService.replaceUrlParams(currentUrl, data);
+
+    this.basicService.setParamsURL({
+      page: this.page,
+      searchKey: this.searchKey
+    });
   }
 
   checkActiveProcedSector(layer: AdmstrProcedSectorModel) {

@@ -1,7 +1,7 @@
 import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { ObjTypeModel, ObjClassEvent } from '../../shared/models/criteria-config.model';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
@@ -34,7 +34,9 @@ export class ObjClassSelectionComponent implements OnInit {
   sort: string = "asc";
   sortBy: string = "name";
 
-  constructor(private authService: AuthService, public activatedRoute: ActivatedRoute, public toast: ToastrService, private basicService: BasicService, 
+  constructor(private authService: AuthService, 
+    public routerService: Router,
+    public activatedRoute: ActivatedRoute, public toast: ToastrService, private basicService: BasicService, 
     public layerListService:LayerListService, public translate: TranslateService) { 
       this.activatedRoute.queryParams.subscribe(data => {
         this.searchKey = data.searchKey ? data.searchKey : "";
@@ -47,15 +49,23 @@ export class ObjClassSelectionComponent implements OnInit {
   }
 
   changeUrl(){
-    let currentUrl = window.location.pathname;
-    let data = [{
-      key: "searchKey",
-      value: this.searchKey
-    },{
-      key: "page",
-      value: this.page
-    }] as ChangeURLModel[];
-    this.basicService.replaceUrlParams(currentUrl, data);
+    // let currentUrl = window.location.pathname;
+    // let data = [{
+    //   key: "searchKey",
+    //   value: this.searchKey
+    // },{
+    //   key: "page",
+    //   value: this.page
+    // }] as ChangeURLModel[];
+    // this.basicService.replaceUrlParams(currentUrl, data);
+
+    this.basicService.setParamsURL({
+      page: this.page,
+      sort: this.sort,
+      sortBy: this.sortBy,
+      searchKey: this.searchKey
+    });
+      
   }
 
   checkActiveLayerlist(layer: LayerListModel){

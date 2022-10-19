@@ -121,21 +121,28 @@ export class AgrialIndustrialFacilityComponent implements OnInit {
   }
 
   changeUrl() {
-    let currentUrl = window.location.pathname;
-    let data = [{
-      key: "page",
-      value: this.page
-    }, {
-      key: "sort",
-      value: this.sort
-    }, {
-      key: "sortBy",
-      value: this.sortBy
-    }, {
-      key: "searchKey",
-      value: this.searchKey
-    }] as ChangeURLModel[];
-    this.basicService.replaceUrlParams(currentUrl, data);
+    // let currentUrl = window.location.pathname;
+    // let data = [{
+    //   key: "page",
+    //   value: this.page
+    // }, {
+    //   key: "sort",
+    //   value: this.sort
+    // }, {
+    //   key: "sortBy",
+    //   value: this.sortBy
+    // }, {
+    //   key: "searchKey",
+    //   value: this.searchKey
+    // }] as ChangeURLModel[];
+    // this.basicService.replaceUrlParams(currentUrl, data);
+
+    this.basicService.setParamsURL({
+      page: this.page,
+      sort: this.sort,
+      sortBy: this.sortBy,
+      searchKey: this.searchKey
+    });
   }
 
   back() {

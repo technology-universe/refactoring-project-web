@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild, Output, EventEmitter } from '@angular/core';
 import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -40,7 +40,9 @@ export class SelectionGroupComponent implements OnInit {
   @ViewChild(CreateComponent) _actionModal: CreateComponent;
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
 
-  constructor(private authService: AuthService, public activatedRoute: ActivatedRoute, public toast: ToastrService, 
+  constructor(private authService: AuthService, 
+    public routerService: Router,
+    public activatedRoute: ActivatedRoute, public toast: ToastrService, 
     public translate: TranslateService, private basicService: BasicService, private layerListService: LayerListService) { 
       this.activatedRoute.queryParams.subscribe(data => {
         this.page = data.page ? parseInt(data.page) : 1;
@@ -61,15 +63,23 @@ export class SelectionGroupComponent implements OnInit {
   }
 
   changeUrl(){
-    let currentUrl = window.location.pathname;
-    let data = [{
-      key: "page",
-      value: this.page
-    },{
-      key: "searchKey",
-      value: this.searchKey
-    }] as ChangeURLModel[];
-    this.basicService.replaceUrlParams(currentUrl, data);
+    // let currentUrl = window.location.pathname;
+    // let data = [{
+    //   key: "page",
+    //   value: this.page
+    // },{
+    //   key: "searchKey",
+    //   value: this.searchKey
+    // }] as ChangeURLModel[];
+    // this.basicService.replaceUrlParams(currentUrl, data);
+
+    this.basicService.setParamsURL({
+      page: this.page,
+      sort: this.sort,
+      sortBy: this.sortBy,
+      searchKey: this.searchKey
+    });
+      
   }
 
   loadData(searchKey: string){
