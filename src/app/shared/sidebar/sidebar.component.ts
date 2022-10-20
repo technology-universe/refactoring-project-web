@@ -84,8 +84,10 @@ export class SidebarComponent implements OnInit {
     @Inject(APP_BASE_HREF) public baseHref:string
   ) {
     this.routerService.events.subscribe((val) => {
+      console.log("activeUrl:val:", val);
       if (val instanceof NavigationEnd) {
         this.activeUrl = location.pathname.replace(this.baseHref, "");
+        console.log("activeUrl", this.activeUrl);
       }
     });
 
@@ -366,11 +368,11 @@ export class SidebarComponent implements OnInit {
             },
             {
               name: "Quản lý hồ sơ",
-              routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/document-management`,
+              routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/m-document-management`,
             },
             {
               name: "Quản lý hồ sơ đã duyệt",
-              routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/document-approved`,
+              routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/a-document-approved`,
             },
             {
               name: "Quản lý dữ liệu cấp phép",
@@ -407,7 +409,7 @@ export class SidebarComponent implements OnInit {
             },
             {
               name: "Thanh tra - Kiểm tra",
-              routerLink: `/${SystemRoutingEnum.STATISTIC}/data-inspection`,
+              routerLink: `/${SystemRoutingEnum.STATISTIC}/inspection`,
               isCheckPerm: {
                 objClass: this.getObjClass("Inspection"),
               },
@@ -474,6 +476,7 @@ export class SidebarComponent implements OnInit {
         },
       ];
     this.showMenuData = this.sidebarData; //showMenu use for Search
+    console.log("showMenuData:", this.sidebarData);
   }
 
   //#region Check Permission by ObjClass
