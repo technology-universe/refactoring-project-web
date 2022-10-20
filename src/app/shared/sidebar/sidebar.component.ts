@@ -84,10 +84,8 @@ export class SidebarComponent implements OnInit {
     @Inject(APP_BASE_HREF) public baseHref:string
   ) {
     this.routerService.events.subscribe((val) => {
-      console.log("activeUrl:val:", val);
       if (val instanceof NavigationEnd) {
         this.activeUrl = location.pathname.replace(this.baseHref, "");
-        console.log("activeUrl", this.activeUrl);
       }
     });
 
