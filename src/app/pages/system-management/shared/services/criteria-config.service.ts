@@ -10,6 +10,7 @@ import { ObjTypeModel, CreateObjTypeModel, UpdateObjTypeModel } from '../../shar
 export class CriteriaConfigService {
   //auth
   mainApiUrl = environment.MAIN_API_URL;
+  itdApiUrl = environment.ITD_API_URL;
   itpApiUrl = environment.ITP_API_URL;
   catApiUrl = environment.CAT_API_URL;
   systemApiUrl = environment.SYSTEM_API_URL;
@@ -34,9 +35,17 @@ export class CriteriaConfigService {
     return this.http.get(url);
   }
 
-  getListObjTypeByUrl(url: string, searchKey: string, sort: string, sortBy: string){
-    if (url.includes('{MainApiURL}')) url = url.replace("{MainApiURL}/", this.mainApiUrl).replace('{ItpApiURL}/', this.itpApiUrl);
-    if (url.includes('{SystemApiURL}')) url = url.replace("{SystemApiURL}/", this.systemApiUrl);
+  getListObjTypeByUrl(url: string, searchKey: string, sort: string, sortBy: string, objClassCode: string, objClassSubCode: string){
+    url = url
+    .replace(/\s/g, '')
+    .replace("{MainApiURL}/", this.mainApiUrl)
+    .replace("{ItdApiURL}/", this.itdApiUrl)
+    .replace("{ItpApiURL}/", this.itpApiUrl)
+    .replace("{CatApiURL}/", this.catApiUrl)
+    .replace("{SystemApiURL}/", this.systemApiUrl)
+    .replace("{ReportApiURL}/", this.reportApiUrl)
+    .replace("{objClassCode}", objClassCode)
+    .replace("{objClassSubCode}", objClassSubCode ?? "");
     
     url = url.concat("?searchKey=", searchKey).concat("&sortOrder=", sort).concat("&sortBy=", sortBy);
 

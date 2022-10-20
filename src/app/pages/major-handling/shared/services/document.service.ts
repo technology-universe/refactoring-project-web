@@ -27,6 +27,7 @@ export class DocumentService {
   catApiUrl = environment.CAT_API_URL;
   reportAPI = environment.REPORT_API_URL;
   pbApiUrl = environment.PB_API_URL;
+  downloadFileApiUrl = environment.DOWNLOAD_FILE_API_URL;
 
   sharedocumentDetail(data) {
     this.documentDetail.next(data);
@@ -81,8 +82,11 @@ export class DocumentService {
     return this.http.get(url);
   }
 
-  listBaseSteps(searchKey: string) {
-    const url = this.pbApiUrl.concat(BusiProcConstant.LIST_BASE_STEP).replace("{searchKey}", searchKey);
+  listBaseSteps(searchKey: string, sort: string = "asc", sortBy: string = "seqNum") {
+    const url = this.pbApiUrl.concat(BusiProcConstant.LIST_BASE_STEP)
+    .replace("{searchKey}", searchKey)
+    .replace("{sort}", sort)
+    .replace("{sortBy}", sortBy);
     return this.http.get(url);
   }
 
@@ -181,6 +185,13 @@ export class DocumentService {
       .replace("{id}", id);
 
     return this.http.get(url, { observe: 'response', responseType: 'blob' });
+  }
+
+  generateAttachmentURL(fileName: string) {
+    const url = `${this.downloadFileApiUrl}${BusiProcConstant.DOWNLOAD_ATTACHMENT_BY_FILENAME}`
+      .replace("{fileName}", fileName);
+
+    return url;
   }
 
   getListDepartment(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {

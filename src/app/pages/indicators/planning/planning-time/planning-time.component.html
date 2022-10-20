@@ -43,7 +43,7 @@
         <div class="table-responsive">
             
             <div class="title">
-                <span>{{planDetail.name}}</span>
+                <span>{{planDetail?.name ? planDetail?.name : ''}}</span>
             </div>
             
             <table class="table table-hover fixed-width">
@@ -55,7 +55,7 @@
                 </thead> -->
                 <tbody>
                     <tr *ngFor="let time of times | slice: (page-1) * pageSize : page * pageSize">
-                        <td>{{time.name}}</td>
+                        <td>{{time?.name ? time?.name : ''}}</td>
                         <td class="text-center" style="width: 10%">
                             <button class="btn btn-action" title="{{'indicator-plan_buttonViewData' | translate}}"
                                 (click)="viewReport(time.id)"><span class="mdi mdi-format-list-bulleted

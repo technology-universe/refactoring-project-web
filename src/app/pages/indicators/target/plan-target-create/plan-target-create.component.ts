@@ -183,7 +183,7 @@ export class PlanTargetCreateComponent implements OnInit {
 				this.actionFormGroup.setValue({
 					"id": this.planTargetDetail.id,
 					"name": this.planTargetDetail.name,
-					"description": this.planTargetDetail.description,
+					"description": this.planTargetDetail.description ?? '',
 					"order": this.planTargetDetail.order,
 
 					"valueUnitId": this.planTargetDetail.valueUnitId ? this.planTargetDetail.valueUnitId : null,

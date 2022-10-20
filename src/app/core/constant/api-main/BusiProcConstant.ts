@@ -13,7 +13,7 @@ export const BusiProcConstant = {
     LIST_PAGING_PROC: 'PBProcess/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_PROC: 'PBProcess/{id}',
     // Bước cơ bản trong quy trình nghiệp vụ
-    LIST_BASE_STEP: 'PBBaseStep?searchKey={searchKey}',
+    LIST_BASE_STEP: 'PBBaseStep?searchKey={searchKey}&sortOrder={sort}&sortBy={sortBy}',
     LIST_PAGING_BASE_STEP: 'PBBaseStep/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_BASE_STEP: 'PBBaseStep/{id}',
     // Bước tổng hợp trong quy trình nghiệp vụ
@@ -75,6 +75,7 @@ export const BusiProcConstant = {
     GET_APPLICANT_BY_ID: 'PBDocApplicant?documentId={id}',
     GET_ATTACHMENT_BY_ID: 'PBDocAttachment/listPaging?documentId={id}&pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     DOWNLOAD_ATTACHMENT_BY_ID: 'PBDocAttachment/download/{id}',
+    DOWNLOAD_ATTACHMENT_BY_FILENAME: 'PBDocAttachment/{fileName}',
     GET_LIST_CRITERIA_DOCUMENT: 'PBDocCriteria?documentId={documentId}',
     OBJTYPE_BY_OBJCLASS: 'ObjType/byObjClass/{objClass}',
     GET_FORM_OF_SUBM: 'ObjType/byObjClass/PBFormOfSubm',

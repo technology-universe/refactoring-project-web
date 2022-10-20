@@ -112,7 +112,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
                 let address = this.distWard?.ward?.name + ', ' + this.distWard?.district?.type + ' ' + this.distWard?.district?.name;
 
                 const wardControl = this.controls.find(control => control.code === "Ward");
-                wardControl.options = await this.getOptions('{MainApiURL}/Ward/of/' + this.districtCode);
+                wardControl.options = await this.getOptions('{CatApiURL}/Ward/of/' + this.districtCode);
 
                 this.form.controls["Address"].setValue(address);
                 this.form.controls["District"].setValue(this.districtCode);
@@ -215,7 +215,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
                     const districtCode = this.planningDetail.district.code;
                     const wardCode = this.planningDetail.ward.code;
                     const wardControl = this.controls.find(control => control.code === "Ward");
-                    wardControl.options = await this.getOptions('{MainApiURL}/Ward/of/' + districtCode);
+                    wardControl.options = await this.getOptions('{CatApiURL}/Ward/of/' + districtCode);
                     this.form.controls["Ward"].setValue(wardCode);
                     this.controls.forEach(control => {
                         for (const [key, value] of Object.entries(this.planningDetail)) {
@@ -617,7 +617,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
         this.controls.forEach(async element => {
             this.form.controls[control.code].setValue($event.target.value);
             if (element.code === "Ward" && key === "District") {
-                element.options = await this.getOptions('{MainApiURL}/Ward/of/' + $event.target.value);
+                element.options = await this.getOptions('{CatApiURL}/Ward/of/' + $event.target.value);
             }
         });
     }
