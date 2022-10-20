@@ -136,43 +136,58 @@ export class EnterpriseDpiComponent implements OnInit {
   }
 
   changeUrl(){
-    let currentUrl = window.location.pathname;
-    let data = [{
-      key: "page",
-      value: this.page
-    },{
-      key: "sort",
-      value: this.sort
-    },{
-      key: "sortBy",
-      value: this.sortBy
-    },{
-      key: "searchKey",
-      value: this.searchKey
-    },{
-      key: "minCharterCapital",
-      value: typeof this.filterData.minCharterCapital ? this.filterData.minCharterCapital : null
-    },{
-      key: "maxCharterCapital",
-      value: typeof this.filterData.maxCharterCapital ? this.filterData.maxCharterCapital : null
-    },{
-      key: "typeCode",
-      value: this.filterData.typeCode ? this.filterData.typeCode : ""
-    },{
-      key: "nationalityCode",
-      value: this.filterData.nationalityCode ? this.filterData.nationalityCode : ""
-    },{
-      key: "mainSectorCode",
-      value: this.filterData.mainSectorCode ? this.filterData.mainSectorCode : ""
-    },{
-      key: "group1",
-      value: this.filterData.group1 ? this.filterData.group1 : ""
-    },{
-      key: "group2",
-      value: this.filterData.group2 ? this.filterData.group2 : ""
-    }] as ChangeURLModel[];
+    // let currentUrl = window.location.pathname;
+    // let data = [{
+    //   key: "page",
+    //   value: this.page
+    // },{
+    //   key: "sort",
+    //   value: this.sort
+    // },{
+    //   key: "sortBy",
+    //   value: this.sortBy
+    // },{
+    //   key: "searchKey",
+    //   value: this.searchKey
+    // },{
+    //   key: "minCharterCapital",
+    //   value: typeof this.filterData.minCharterCapital ? this.filterData.minCharterCapital : null
+    // },{
+    //   key: "maxCharterCapital",
+    //   value: typeof this.filterData.maxCharterCapital ? this.filterData.maxCharterCapital : null
+    // },{
+    //   key: "typeCode",
+    //   value: this.filterData.typeCode ? this.filterData.typeCode : ""
+    // },{
+    //   key: "nationalityCode",
+    //   value: this.filterData.nationalityCode ? this.filterData.nationalityCode : ""
+    // },{
+    //   key: "mainSectorCode",
+    //   value: this.filterData.mainSectorCode ? this.filterData.mainSectorCode : ""
+    // },{
+    //   key: "group1",
+    //   value: this.filterData.group1 ? this.filterData.group1 : ""
+    // },{
+    //   key: "group2",
+    //   value: this.filterData.group2 ? this.filterData.group2 : ""
+    // }] as ChangeURLModel[];
 
-    this.basicService.replaceUrlParams(currentUrl, data);
+    // this.basicService.replaceUrlParams(currentUrl, data);
+
+    this.basicService.setParamsURL({
+      page: this.page,
+      sort: this.sort,
+      sortBy: this.sortBy,
+      searchKey: this.searchKey,
+      minCharterCapital: typeof this.filterData.minCharterCapital ? this.filterData.minCharterCapital : null,
+      maxCharterCapital: typeof this.filterData.maxCharterCapital ? this.filterData.maxCharterCapital : null,
+      typeCode: this.filterData.typeCode ? this.filterData.typeCode : "",
+      nationalityCode: this.filterData.nationalityCode ? this.filterData.nationalityCode : "",
+      mainSectorCode: this.filterData.mainSectorCode ? this.filterData.mainSectorCode : "",
+      group1: this.filterData.group1 ? this.filterData.group1 : "",
+      group2: this.filterData.group2 ? this.filterData.group2 : ""
+    });
+        
   }
 
   back(){

@@ -5,6 +5,7 @@ export const environment = {
   production: true,
   HOST_NAME: hostname,
   HOST_NAME_ORIGIN: hostNameOrigin,
+  BASE_HREF: '/dmit',
   SYSTEM_API_URL: hostname + '/doit-api-system/v1/',
   MAIN_API_URL: hostname + '/doit-api-main/v1/',
   CAT_API_URL: hostname + '/doit-api-cat/v1/',

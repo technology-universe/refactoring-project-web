@@ -110,12 +110,16 @@ export class DetailDocumentComponent implements OnInit {
   }
   changeUrl() {
 
-    let currentUrl = window.location.pathname;
-    let data = [{
-      key: "currentTab",
-      value: this.currentTab
-    }] as ChangeURLModel[];
-    this.basicService.replaceUrlParams(currentUrl, data);
+    // let currentUrl = window.location.pathname;
+    // let data = [{
+    //   key: "currentTab",
+    //   value: this.currentTab
+    // }] as ChangeURLModel[];
+    // this.basicService.replaceUrlParams(currentUrl, data);
+    
+    this.basicService.setParamsURL({
+      currentTab: this.currentTab
+    });
   }
   ngAfterViewInit(): void {
     if (!this.activeTab) {
@@ -280,7 +284,7 @@ export class DetailDocumentComponent implements OnInit {
     let arrData = url.toString();
     let arr = arrData.split('/');
     this.baseUrl = `/${arr[1]}/${arr[2]}`
-    if (arr[2] == 'document-management') {
+    if (arr[2] == 'm-document-management') {
       this.showTab = false;
     }
     else {

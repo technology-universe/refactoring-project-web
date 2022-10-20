@@ -46,7 +46,7 @@ export class SectorComponent implements OnInit {
     isHide: boolean
     isLoading: boolean;
     isSearch: boolean = false;
-    constructor(public authService: AuthService, private router: Router, private service: AdmstrProcedSectorService, public toast: ToastrService,
+    constructor(public authService: AuthService, private routerService: Router, private service: AdmstrProcedSectorService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
         private lgspService: LgspService, public translate: TranslateService,
         private userPermService: UserPermissionService) {
@@ -92,21 +92,28 @@ export class SectorComponent implements OnInit {
     }
 
     changeUrl() {
-        let currentUrl = window.location.pathname;
-        let data = [{
-            key: "page",
-            value: this.page
-        }, {
-            key: "sort",
-            value: this.sortOrder
-        }, {
-            key: "sortBy",
-            value: this.sortBy
-        }, {
-            key: "searchKey",
-            value: this.searchKey
-        }] as ChangeURLModel[];
-        this.basicService.replaceUrlParams(currentUrl, data);
+        // let currentUrl = window.location.pathname;
+        // let data = [{
+        //     key: "page",
+        //     value: this.page
+        // }, {
+        //     key: "sort",
+        //     value: this.sortOrder
+        // }, {
+        //     key: "sortBy",
+        //     value: this.sortBy
+        // }, {
+        //     key: "searchKey",
+        //     value: this.searchKey
+        // }] as ChangeURLModel[];
+        // this.basicService.replaceUrlParams(currentUrl, data);
+        
+        this.basicService.setParamsURL({
+            page: this.page,
+            sort: this.sortOrder,
+            sortBy: this.sortBy,
+            searchKey: this.searchKey
+        });
     }
 
     search($event) {

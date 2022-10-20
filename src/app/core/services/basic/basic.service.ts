@@ -2,8 +2,7 @@ import { Injectable } from '@angular/core';
 import { Location } from '@angular/common'; 
 import { ChangeURLModel, DateTimeModel } from '@shared/models/global.model';
 import { Subscription } from 'rxjs';
-import { Router, NavigationEnd } from '@angular/router';
-import { SelectionYearModel } from '@app/pages/inspection/shared/models/plan.model';
+import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
@@ -12,7 +11,11 @@ export class BasicService {
   history: string[] = [];
   historyEvt: Subscription;
   
-  constructor( private location: Location, private routerService: Router ) { 
+  constructor(
+    private location: Location, 
+    public activatedRoute: ActivatedRoute,
+    private routerService: Router
+  ) { 
     this.historyEvt = this.routerService.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
         this.history.push(event.urlAfterRedirects);
@@ -22,6 +25,17 @@ export class BasicService {
 
   ngOnDestroy(): void {
     this.historyEvt.unsubscribe();
+  }
+
+  setParamsURL(queryParams: Object) {
+    let newURL = this.routerService.createUrlTree(
+      [],  // Remain on current route
+      {
+        relativeTo: this.activatedRoute,
+        queryParams: queryParams
+      }).toString();
+    
+    this.location.replaceState(newURL);
   }
 
   replaceUrlParams(currentUrl: string, params: ChangeURLModel[]){

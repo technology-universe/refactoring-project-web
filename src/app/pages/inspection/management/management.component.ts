@@ -29,6 +29,7 @@ export class ManagementComponent implements OnInit {
     private toast: ToastrService,
     private translate: TranslateService,
     private userPermService: UserPermissionService, 
+    public routerService: Router,
     public activatedRoute: ActivatedRoute, 
     private basicService: BasicService) {
       this.activatedRoute.queryParams.subscribe(data => {
@@ -73,21 +74,28 @@ export class ManagementComponent implements OnInit {
     this.getListData(this.layerCode, this.layerSubCode, this.searchKey, "");
   }
   changeUrl(){
-    let currentUrl = window.location.pathname;
-    let data = [{
-      key: "page",
-      value: this.page
-    },{
-      key: "sort",
-      value: this.sort
-    },{
-      key: "sortBy",
-      value: this.sortBy
-    },{
-      key: "searchKey",
-      value: this.searchKey
-    }] as ChangeURLModel[];
-    this.basicService.replaceUrlParams(currentUrl, data);
+    // let currentUrl = window.location.pathname;
+    // let data = [{
+    //   key: "page",
+    //   value: this.page
+    // },{
+    //   key: "sort",
+    //   value: this.sort
+    // },{
+    //   key: "sortBy",
+    //   value: this.sortBy
+    // },{
+    //   key: "searchKey",
+    //   value: this.searchKey
+    // }] as ChangeURLModel[];
+    // this.basicService.replaceUrlParams(currentUrl, data);
+
+    this.basicService.setParamsURL({
+      page: this.page,
+      sort: this.sort,
+      sortBy: this.sortBy,
+      searchKey: this.searchKey
+    });
   }
   changePage($event) {
     this.page = $event as number;
