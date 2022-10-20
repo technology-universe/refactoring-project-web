@@ -184,16 +184,16 @@ export class TargetCreateModalComponent implements OnInit {
 				this.actionFormGroup.setValue({
 					"id": this.targetDetail.id,
 					"name": this.targetDetail.name,
-					"description": this.targetDetail.description,
+					"description": this.targetDetail.description ? this.targetDetail.description : "",
 					"order": this.targetDetail.order,
 
-					"valueUnitId": this.targetDetail.valueUnitId,
-					"valueTarget": this.targetDetail.valueTarget,
-					"valueForecast": this.targetDetail.valueForecast,
+					"valueUnitId": this.targetDetail.valueUnitId ? this.targetDetail.valueUnitId : "",
+					"valueTarget": this.targetDetail.valueTarget ? this.targetDetail.valueTarget : "",
+					"valueForecast": this.targetDetail.valueForecast ? this.targetDetail.valueForecast : "",
 
 					"amountUnitId": this.targetDetail.amountUnitId ? this.targetDetail.amountUnitId : null,
-					"amountTarget": this.targetDetail.amountTarget,
-					"amountForecast": this.targetDetail.amountForecast,
+					"amountTarget": this.targetDetail.amountTarget ? this.targetDetail.amountTarget : null,
+					"amountForecast": this.targetDetail.amountForecast ? this.targetDetail.amountForecast : null,
 
 					"iconId": this.targetDetail.iconId ? this.targetDetail.iconId : null,
 					"iconImage": this.targetDetail.icon ? this.targetDetail.icon.description : null,
@@ -268,7 +268,7 @@ export class TargetCreateModalComponent implements OnInit {
 					"reportId": this.report.reportId,
 					"type": data.type,
 					"name": data.name,
-					"description": data.description,
+					"description": data.description ?? '',
 					"show": "1",
 					"order": "1000",
 
@@ -294,7 +294,7 @@ export class TargetCreateModalComponent implements OnInit {
 						"planTargetId": planTargetId,
 						"type": data.type,
 						"name": data.name,
-						"description": data.description,
+						"description": data.description ?? '',
 						"show": "1",
 						"order": "1000",
 
@@ -370,7 +370,7 @@ export class TargetCreateModalComponent implements OnInit {
 				
 				// Loại bỏ chính Target khỏi danh sách Cha-Con
 				if(!this.isCreatePage) {
-					let exitsTarget = this.targets.find(x => x.id == this.targetDetail.id);
+					let exitsTarget = this.targets.find(x => x.id == this.targetDetail?.id);
 					this.targets.splice(this.targets.indexOf(exitsTarget), 1);
 				}
 

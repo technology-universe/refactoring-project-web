@@ -88,25 +88,32 @@ export class ValueTargetService {
         return this.http.delete(url, { headers: headers })
     }
 
-    getTargetList(planId: string, timeId: string) {
+    getTargetList(planId: string, timeId: string, sortBy: string = "", sortOrder: string = "") {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_GETTARGETLIST).replace('{planId}', planId).replace('{timeId}', timeId);
+        const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_GETTARGETLIST)
+        .replace('{planId}', planId)
+        .replace('{timeId}', timeId)
+        .replace('{sortBy}', sortBy)
+        .replace('{sortOrder}', sortOrder);
         return this.http.get(url, { headers: headers });
     }
 
-    getTargetListFromTo(planId: string, fromTimeId: string, toTimeId: string) {
+    getTargetListFromTo(planId: string, fromTimeId: string, toTimeId: string, sortBy: string = "", sortOrder: string = "") {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_GETTARGETLIST_FROMTO).replace('{planId}', planId)
-                                                                                    .replace('{fromTimeId}', fromTimeId)
-                                                                                    .replace('{toTimeId}', toTimeId);
+        const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_GETTARGETLIST_FROMTO)
+        .replace('{planId}', planId)                                               
+        .replace('{fromTimeId}', fromTimeId)
+        .replace('{toTimeId}', toTimeId)
+        .replace('{sortBy}', sortBy)
+        .replace('{sortOrder}', sortOrder);
         return this.http.get(url, { headers: headers });
     }
     
@@ -150,13 +157,16 @@ export class ValueTargetService {
         return this.http.get(url, { headers: headers, responseType: 'blob' });
     }
 
-    getTimeList(planId: string) {
+    getTimeList(planId: string, sortBy: string = "", sortOrder: string = "") {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_GETTIMELIST).replace('{planId}', planId);
+        const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_GETTIMELIST)
+        .replace('{planId}', planId)
+        .replace('{sortBy}', sortBy)
+        .replace('{sortOrder}', sortOrder);
         return this.http.get(url, { headers: headers });
     }
 }

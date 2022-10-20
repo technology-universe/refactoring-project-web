@@ -11,7 +11,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 })
 export class ProdEqptFoodService {
     mainApiUrl = environment.MAIN_API_URL;
-    catApiUrl = environment.MAIN_API_URL;
+    catApiUrl = environment.CAT_API_URL;
 
     token: string
     userId: string

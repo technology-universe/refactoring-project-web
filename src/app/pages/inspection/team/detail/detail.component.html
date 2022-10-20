@@ -30,7 +30,7 @@
                                 </div>
                             </ng-container>
                             <view-detail [objFields]="objFields" [notShowFields]="notShowingFields" [data]="showingData"></view-detail>
-                            <div class="mb-2" *ngIf="attachFiles.length > 0">
+                            <div class="mb-2" *ngIf="attachFiles?.length > 0">
                                 <table class="table table-hover">
                                     <thead class="table-light">
                                         <tr>
@@ -59,7 +59,7 @@
                 <div class="col-6 pl-2 pr-2">
                     <div class="group-infor">
                         <label class="group-label">{{"inspection-plan-detail_targets" | translate}}</label>
-                        <div class="group-content" *ngIf="targets.length > 0">
+                        <div class="group-content" *ngIf="targets?.length > 0">
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
@@ -86,7 +86,7 @@
                                 </tbody> 
                             </table>
                         </div>
-                        <div class="group-content" *ngIf="targets.length == 0">
+                        <div class="group-content" *ngIf="targets?.length == 0">
                             <i class="not-found-content">{{'inspection-plan-detail_targets_null' | translate}}</i>
                         </div>
                     </div>

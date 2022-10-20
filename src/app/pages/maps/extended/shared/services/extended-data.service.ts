@@ -125,7 +125,7 @@ export class ExtendedDataService {
                             minCharterCapital: number, maxCharterCapital: number,
                             typeCode: string, nationalityCode: string, mainSectorCode: string, supportIndustryId: string,
                             group1: string, group2: string) {
-    let url = this.mainApiUrl.concat(LayerConstant.ENTERPRISE_DPI_LIST_PAGING)
+    let url = this.itdApiUrl.concat(LayerConstant.ENTERPRISE_DPI_LIST_PAGING)
                                         .replace("{page}", "" + page)
                                         .replace("{sort}", sort)
                                         .replace("{sortBy}", sortBy)
@@ -146,7 +146,7 @@ export class ExtendedDataService {
     minCharterCapital: number, maxCharterCapital: number,
     typeCode: string, nationalityCode: string, mainSectorCode: string, supportIndustryId: string,
     group1: string, group2: string) {
-    let url = this.mainApiUrl.concat(LayerConstant.ENTERPRISE_DPI_EXPORT_EXCEL)
+    let url = this.itdApiUrl.concat(LayerConstant.ENTERPRISE_DPI_EXPORT_EXCEL)
                     .replace("{searchKey}", searchKey)
                     .replace("{minCharterCapital}", minCharterCapital + "")
                     .replace("{maxCharterCapital}", maxCharterCapital + "")
@@ -161,7 +161,7 @@ export class ExtendedDataService {
   }
 
   public autoGroupingForEnterpriseDpi() {
-    let url = this.mainApiUrl.concat(LayerConstant.ENTERPRISE_DPI_AUTO_GROUPING);
+    let url = this.itdApiUrl.concat(LayerConstant.ENTERPRISE_DPI_AUTO_GROUPING);
     return this.http.get(url);
   }
   //#endregion

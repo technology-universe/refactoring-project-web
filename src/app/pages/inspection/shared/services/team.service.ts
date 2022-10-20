@@ -8,12 +8,12 @@ import { InspectionConstant } from '@core/constant/api-main/inspection.const';
   })
   export class TeamService {
     systemApiUrl = environment.SYSTEM_API_URL;
-    mainApiUrl = environment.MAIN_API_URL;
+    itdApiUrl = environment.ITD_API_URL;
   
     constructor(private http: HttpClient) { }
   
     getListPagingInspectionTeams(page: number, pageSize: number, sort: string, sortBy:string, searchKey: string, extendUrl: string){
-        const url = this.mainApiUrl.concat(InspectionConstant.LIST_PAGING_INSPECTION_TEAM)
+        const url = this.itdApiUrl.concat(InspectionConstant.LIST_PAGING_INSPECTION_TEAM)
                                               .replace("{page}", "" + page)
                                               .replace("{pageSize}", "" + pageSize)
                                               .replace("{sort}", sort)
@@ -23,25 +23,25 @@ import { InspectionConstant } from '@core/constant/api-main/inspection.const';
     }
 
     createInspectionTeam(data: any){      
-        const url = this.mainApiUrl.concat(InspectionConstant.CRUD_INSPECTION_TEAM)
+        const url = this.itdApiUrl.concat(InspectionConstant.CRUD_INSPECTION_TEAM)
                                               .replace("/{id}", "");    
         return this.http.post(url, data);
     }
 
     readInspectionTeam(id: string){
-        const url = this.mainApiUrl.concat(InspectionConstant.CRUD_INSPECTION_TEAM)
+        const url = this.itdApiUrl.concat(InspectionConstant.CRUD_INSPECTION_TEAM)
                                               .replace("{id}", id);    
         return this.http.get(url);
     }
 
     updateInspectionTeam(id: string, data: any){
-        const url = this.mainApiUrl.concat(InspectionConstant.CRUD_INSPECTION_TEAM)
+        const url = this.itdApiUrl.concat(InspectionConstant.CRUD_INSPECTION_TEAM)
                                               .replace("{id}", id);    
         return this.http.put(url, data);
     }
 
     deleteInspectionTeam(id: string){
-        const url = this.mainApiUrl.concat(InspectionConstant.CRUD_INSPECTION_TEAM)
+        const url = this.itdApiUrl.concat(InspectionConstant.CRUD_INSPECTION_TEAM)
                                               .replace("{id}", id);    
         return this.http.delete(url);
     }

@@ -128,7 +128,7 @@ export class CreateComponent implements OnInit {
   }
 
   getEnterprisesByCode(code: string) {
-    this.extMgntService.getBaseEntByCode(code).subscribe(rs => {
+    this.extMgntService.getBaseEntByBusinessCode(code).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.enterpriseInfo = result.data;

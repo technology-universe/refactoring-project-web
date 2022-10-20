@@ -363,7 +363,7 @@ export class DetailComponent implements OnInit, OnDestroy {
           } as AutoFormDataModel;
         }
 
-        if (field.dataType.includes("List") && field.componentUI == "Combobox(MultiChoice)") {
+        if (field?.dataType?.includes("List") && field?.componentUI == "Combobox(MultiChoice)") {
           let value;
           let currentValue = dictData[Basic.lowercaseFirstLetter(field.code)];
           if (currentValue) {

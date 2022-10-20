@@ -11,6 +11,7 @@ import { FormatDatePipe } from '@app/pages/major-handling/shared/services/format
 import {  Attachment, fileAttach } from '@app/pages/major-handling/shared/models/document.model';
 import { ModalLicenseComponent } from '../../modal/modal-license/modal-license.component';
 import { HttpResponse } from '@angular/common/http';
+import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
 
 @Component({
   selector: 'info-submitted',
@@ -19,6 +20,7 @@ import { HttpResponse } from '@angular/common/http';
   providers: [FormatDatePipe]
 })
 export class InfoSubmittedComponent implements OnInit {
+  @ViewChild(ViewAttachFileModalComponent) _viewAttachFileModal: ViewAttachFileModalComponent;
   selectedDocumentId: string = '';
   actionFormGroup: FormGroup;
   applicantDetail: any;
@@ -108,13 +110,16 @@ export class InfoSubmittedComponent implements OnInit {
     })
   }
   async view(row) {
-
-    let res = <HttpResponse<Blob>>await this.documentService.downloadAttachmentByID(row.id).toPromise();
-    var blobURL = URL.createObjectURL(res.body);
-    window.open(blobURL);
+    // let res = <HttpResponse<Blob>>await this.documentService.downloadAttachmentByID(row.fileName).toPromise();
+    // var blobURL = URL.createObjectURL(res.body);
+    // window.open(blobURL);
+    const url = this.documentService.generateAttachmentURL(row.fileName);
+    this._viewAttachFileModal.open(url);
   }
   async downLoad(row:fileAttach) {
-    let res = <HttpResponse<Blob>>await this.documentService.downloadAttachmentByID(row.id).toPromise();
-    saveAs(res.body, row.fileName);
+    // let res = <HttpResponse<Blob>>await this.documentService.downloadAttachmentByID(row.fileName).toPromise();
+    // saveAs(res.body, row.fileName);    
+    const url = this.documentService.generateAttachmentURL(row.fileName);
+    window.open(url);
   }
 }

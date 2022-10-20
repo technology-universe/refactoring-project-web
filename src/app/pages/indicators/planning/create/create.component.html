@@ -83,7 +83,7 @@
                             <!-- Growth Rate UnitId -->
                             <label for="growthRateUnitId" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2 text-right" style="padding-right: 0.75rem !important">{{'indicator-plan-unit_label' | translate}}: </label>
                             <div class="col-lg-1 col-md-1">
-                                <select class="form-control custom-select" style="padding-right: 0.75rem !important; padding-left: 0.75rem !important;" formControlName="growthRateUnitId" disabled>
+                                <select class="form-control custom-select" style="padding-right: 0.75rem !important; padding-left: 0.75rem !important;" formControlName="growthRateUnitId">
                                     <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
                                 </select>
                             </div>
