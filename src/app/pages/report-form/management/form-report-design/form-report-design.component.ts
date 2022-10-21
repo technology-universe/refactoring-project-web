@@ -63,7 +63,7 @@ export class FormReportDesignComponent implements OnInit {
     public basicService: BasicService,
     public translate: TranslateService,
     public reportFormService: ReportFormService,
-    public reportManagementService: ReportManagementService,
+    public reportManagementService: ReportManagementService
   ) {
     this.activatedRoute.params.subscribe(params => {
       this.dataId = params.id;
@@ -489,6 +489,7 @@ export class FormReportDesignComponent implements OnInit {
     let apiUrl = url;
     if (!apiUrl) return;
 
+    this._returnData = { ...this._returnData };
     if (idFieldParent) {
       const value = this._returnData[idFieldParent].value;
       const valueFieldParent = typeof value === 'string' ? value : value?.code;

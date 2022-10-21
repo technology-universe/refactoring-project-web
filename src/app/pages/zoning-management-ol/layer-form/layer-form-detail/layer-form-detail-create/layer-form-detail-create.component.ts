@@ -625,7 +625,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
     async getOptions(apiUrl: string) {
         let url = apiUrl;
         let res = [];
-        if (apiUrl == "{MainApiURL}/ObjType/byObjClass/PlanningStatus?sortBy=code&sortOrder=asc&searchKey=") { // && this.planningType
+        if (apiUrl == "{CatApiURL}/ObjType/byObjClass/PlanningStatus?sortBy=code&sortOrder=asc&searchKey=") { // && this.planningType
             if (this.planningType.includes('MOI')) {
                 url = url + 'MOI';
             } else if (this.planningType.includes('GIAITOA')) {

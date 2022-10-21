@@ -84,7 +84,7 @@ export class ReportService {
         return this.http.get<any>(url)
     }
     getIndClus() {
-        const url = `${this.mainApiUrl}${ConstantReport.GET_LIST_INDUSTRY_CLUSTER}`
+        const url = `${this.itdApiUrl}${ConstantReport.GET_LIST_INDUSTRY_CLUSTER}`
         return this.http.get<any>(url)
     }
     getListWardOfDistrictCode(districtCode: string = 'districtCode', sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {

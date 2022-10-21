@@ -85,7 +85,7 @@
             <dynamic-selectbox-w-search
               [data]="!item.value.dataSourceCustom?.length ? getDataSource(item.value.dataSourceApiL1 || item.value.apiUrl, item.value.idFieldParent) : item.value.dataSourceCustom"
               [searchId]="item.value.code"
-              [title]="item.value.name"
+              [title]="item.value.value?.name"
               [selectedData]="item.value.value"
               (onSelect)="item.value.value = $event?.data; onChangeSelectbox(item.key)"
             ></dynamic-selectbox-w-search>

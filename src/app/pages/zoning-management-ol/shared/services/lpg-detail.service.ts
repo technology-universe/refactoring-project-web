@@ -180,7 +180,7 @@ export class LpgDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.mainApiUrl.concat(Constant.OBJ_TYPE_OBJ_CLASS)
+        const url = this.catApiUrl.concat(Constant.OBJ_TYPE_OBJ_CLASS)
                                                             .replace('{objClass}', type)
         return this.http.get(url, { headers: headers });
     }

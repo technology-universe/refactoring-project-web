@@ -27,6 +27,7 @@ export class DynamicSelectboxWSearchComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    if (!this.title) this.title = "global_selectbox-title";
     if (typeof this.disabled != "boolean") this.disabled = false;
     this.showingTitle = this.firstTitle = this.title;
     if (!this.searchId) this.searchId = Basic.uuidGenerator();
