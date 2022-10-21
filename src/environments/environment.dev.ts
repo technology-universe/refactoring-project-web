@@ -9,6 +9,8 @@ export const environment = {
   NOTIFICATION_API_URL: hostname + '/doit-api-notification/v1/',
   API_LGSP: 'https://api.binhduong.gov.vn:8687/',
   REPORT_API_URL: hostname + '/doit-api-report/v1/',
+  UPLOAD_FILE_API_URL: hostname + '/doit-api-system/v1/File/UploadNew/',
+  DOWNLOAD_FILE_API_URL: hostname + '/doit-api-system/v1/File/DownloadNew/',
   ARCGIS_SERVER_URL: arcgisServerHost + '/arcgis/rest/services',
   ARCGIS_SXD_URL: 'http://gisxd.binhduong.gov.vn:81',
   MQTT: {
