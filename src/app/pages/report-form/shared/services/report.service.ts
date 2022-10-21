@@ -34,6 +34,7 @@ export class ReportService {
     }
 
     mainApiUrl = environment.MAIN_API_URL;
+    itdApiUrl = environment.ITD_API_URL;
     reportAPI = environment.REPORT_API_URL;
     systemApiUrl = environment.SYSTEM_API_URL;
     pbApiUrl = environment.PB_API_URL;
@@ -75,7 +76,7 @@ export class ReportService {
         return this.http.get<any>(url)
     }
     getIndClus() {
-        const url = `${this.mainApiUrl}${ConstantReport.GET_LIST_INDUSTRY_CLUSTER}`
+        const url = `${this.itdApiUrl}${ConstantReport.GET_LIST_INDUSTRY_CLUSTER}`
         return this.http.get<any>(url)
     }
     getListWardOfDistrictCode(districtCode: string = 'districtCode', sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {

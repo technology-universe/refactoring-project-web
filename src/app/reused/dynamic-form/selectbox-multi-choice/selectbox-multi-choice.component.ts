@@ -70,7 +70,7 @@ export class DynamicSelectboxMultiChoiceComponent implements OnInit {
 
     for (let item of this.dataSource) {
       let name = item.name as string;
-      if (name.toLowerCase().includes(searchKey.toLowerCase())) this.showingData.push(item);
+      if (name.toLowerCase().includes(searchKey?.toLowerCase())) this.showingData.push(item);
     }
   }
 

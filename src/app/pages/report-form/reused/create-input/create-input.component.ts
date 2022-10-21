@@ -37,6 +37,197 @@ export class CreateInputComponent implements OnInit, OnChanges {
     { id: "3", name: "global_resource_type_custom", apiUrl: "" },
   ];
 
+  listApi = [
+    {
+      "code": "Position",
+      "api": "{CatApiURL}/Position?sortBy=name"
+    },
+    {
+      "code": "StateAgency",
+      "api": "{CatApiURL}/StateAgency?sortBy=name"
+    },
+    {
+      "code": "Ethnic",
+      "api": "{CatApiURL}/Ethnic?sortBy=name"
+    },
+    {
+      "code": "EnterprisesDPI",
+      "api": "{ItdApiURL}/EnterprisesDPI?sortBy=name"
+    },
+    {
+      "code": "Gender",
+      "api": "{CatApiURL}/Gender?sortBy=name"
+    },
+    {
+      "code": "AttachedFileType",
+      "api": "{CatApiURL}/AttachedFileType?sortBy=name"
+    },
+    {
+      "code": "AdministrativeProcedureSector",
+      "api": "{CatApiURL}/AdmstrProcedSector?sortBy=name"
+    },
+    {
+      "code": "AdministrativeDocumentType",
+      "api": "{CatApiURL}/AdmstrDocType?sortBy=name"
+    },
+    {
+      "code": "LegalDocumentType",
+      "api": "{CatApiURL}/LegalDocType?sortBy=name"
+    },
+    {
+      "code": "Career",
+      "api": "{CatApiURL}/Career?sortBy=name"
+    },
+    {
+      "code": "Department",
+      "api": "{CatApiURL}/Department?sortBy=name"
+    },
+    {
+      "code": "Ward",
+      "api": "{CatApiURL}/Ward?sortBy=name"
+    },
+    {
+      "code": "District",
+      "api": "{CatApiURL}/District?sortBy=name"
+    },
+    {
+      "code": "Nationality",
+      "api": "{CatApiURL}/Nationality?sortBy=name"
+    },
+    {
+      "code": "ProcessingTime",
+      "api": "{CatApiURL}/ProcessTime?sortBy=name"
+    },
+    {
+      "code": "AdministrativeProcedure",
+      "api": "{CatApiURL}/AdmstrProced?sortBy=name"
+    },
+    {
+      "code": "Province",
+      "api": "{CatApiURL}/Province?sortBy=name"
+    },
+    {
+      "code": "FileStatus",
+      "api": "{CatApiURL}/FileStatus?sortBy=name"
+    },
+    {
+      "code": "Religion",
+      "api": "{CatApiURL}/Religion?sortBy=name"
+    },
+    {
+      "code": "BaseEnt",
+      "api": "{ItdApiURL}/BaseEnt?sortBy=name"
+    },
+    {
+      "code": "ProductQuality",
+      "api": "{CatApiURL}/ProductQuality?sortBy=name"
+    },
+    {
+      "code": "IndustryTradeTarget",
+      "api": "{CatApiURL}/IndustryTradeTarget?sortBy=name"
+    },
+    {
+      "code": "PromulgateAgency",
+      "api": "{CatApiURL}/PromulgateAgency?sortBy=name"
+    },
+    {
+      "code": "ExportImportService",
+      "api": "{CatApiURL}/ExportImportService?sortBy=name"
+    },
+    {
+      "code": "BusinessAdmstrUnitType",
+      "api": "{CatApiURL}/BusinessAdmstrUnitType?sortBy=name"
+    },
+    {
+      "code": "Unit",
+      "api": "{CatApiURL}/Unit?sortBy=name"
+    },
+    {
+      "code": "PriceStabilizedGoods",
+      "api": "{CatApiURL}/PriceStabilizedGoods?sortBy=name"
+    },
+    {
+      "code": "ExportImportGood",
+      "api": "{CatApiURL}/ExportImportGood?sortBy=name"
+    },
+    {
+      "code": "Chemistry",
+      "api": "{CatApiURL}/Chemistry?sortBy=name"
+    },
+    {
+      "code": "IndustryTradeSector",
+      "api": "{CatApiURL}/IndustryTradeSector?sortBy=name"
+    },
+    {
+      "code": "SupportIndustry",
+      "api": "{CatApiURL}/SupportIndustry?sortBy=name"
+    },
+    {
+      "code": "EconomicSector",
+      "api": "{CatApiURL}/EconomicSector?sortBy=name"
+    },
+    {
+      "code": "ProductSector",
+      "api": "{CatApiURL}/ProductSector?sortBy=name"
+    },
+    {
+      "code": "ProductOfIndustry",
+      "api": "{CatApiURL}/ProductOfIndustry?sortBy=name"
+    },
+    {
+      "code": "ProductionEquipmentChemical",
+      "api": "{CatApiURL}/ProductionEquipmentChemical?sortBy=name"
+    },
+    {
+      "code": "ProductionEquipmentGas",
+      "api": "{CatApiURL}/ProductionEquipmentGas?sortBy=name"
+    },
+    {
+      "code": "ProductionEquipmentElectric",
+      "api": "{CatApiURL}/ProductionEquipmentElectric?sortBy=name"
+    },
+    {
+      "code": "ProductionEquipmentWine",
+      "api": "{CatApiURL}/ProductionEquipmentWine?sortBy=name"
+    },
+    {
+      "code": "ProductionEquipmentFood",
+      "api": "{CatApiURL}/ProductionEquipmentFood?sortBy=name"
+    },
+    {
+      "code": "ProductionEquipmentTobacco",
+      "api": "{CatApiURL}/ProductionEquipmentTobacco?sortBy=name"
+    },
+    {
+      "code": "ProductionEquipmentIT",
+      "api": "{CatApiURL}/ProductionEquipmentIT?sortBy=name"
+    },
+    {
+      "code": "ProductionEquipmentPetrol",
+      "api": "{CatApiURL}/ProductionEquipmentPetrol?sortBy=name"
+    },
+    {
+      "code": "CommodityMarket",
+      "api": "{CatApiURL}/CommodityMarket?sortBy=name"
+    },
+    {
+      "code": "FreshFood",
+      "api": "{CatApiURL}/FreshFood?sortBy=name"
+    },
+    {
+      "code": "LegalDoc",
+      "api": "{CatApiURL}/LegalDoc?sortBy=name"
+    },
+    {
+      "code": "FoodCoInspect",
+      "api": ""
+    },
+    {
+      "code": "FoodProTraEstabtInspect",
+      "api": ""
+    }
+  ]
+
   code: string = "PBProcStepEFormDetail";
   subCode: string = "";
   dataTypeCode: string = "";
@@ -325,9 +516,11 @@ export class CreateInputComponent implements OnInit, OnChanges {
       this.actionFormGroup.get('dataSourceCodeL1').setValue('');
       this.actionFormGroup.get('dataSourceApiL1').setValue('');
     } else {
+      const item = this.listApi.find(element => element.code === event);
+
       this.actionFormGroup.get('idFieldParent').setValue('');
       this.actionFormGroup.get('dataSourceCode').setValue(event);
-      this.actionFormGroup.get('dataSourceApi').setValue(`{MainApiURL}/${event}?sortBy=name`);
+      this.actionFormGroup.get('dataSourceApi').setValue(item.api);
     }
   }
 

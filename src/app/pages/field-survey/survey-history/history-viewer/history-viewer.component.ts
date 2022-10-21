@@ -250,7 +250,7 @@ export class HistoryViewerComponent implements OnInit {
         this.trackingStatus = FeatureStatusEnum.Done;
         let result = rs as ApiReturnModel;
         let data = result.data;
-        if (data.length === 0) {
+        if (data?.length === 0) {
           // this.mapService.clearSurveyTrackingJourney();
           this.toast.error(this.translate.instant('field-survey-survey-history-tracking_error'));
           return;
