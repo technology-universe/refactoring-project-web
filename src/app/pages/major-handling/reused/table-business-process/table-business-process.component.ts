@@ -444,7 +444,6 @@ export class TableBusinessProcessComponent implements OnInit {
 		// let idLst  = [];
 
 		// this.selectDoc.forEach(element => {
-		//     console.log(element);
 		//     idLst.push(element);
 
 		// });

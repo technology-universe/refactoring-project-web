@@ -133,7 +133,6 @@ export class BusinessListComponent implements OnInit {
   }
 
   isCheckValue(val) {
-    // console.log("isCheckValue", val);
   }
 
   aggregateData() {

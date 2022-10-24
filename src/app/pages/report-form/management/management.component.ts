@@ -248,7 +248,6 @@ export class ManagementComponent implements OnInit {
     }
 
     showOrHide($event) {
-        console.log("showOrHide", $event);
     }
 
     deleteForm($event) {

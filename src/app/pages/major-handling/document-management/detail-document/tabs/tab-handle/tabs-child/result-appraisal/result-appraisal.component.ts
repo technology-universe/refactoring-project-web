@@ -151,7 +151,6 @@ export class ResultAppraisalComponent implements OnInit {
 
   onChangeActType($event) {
     this.selectedAtcType = $event;
-    // console.log($event)
   }
 
   getLayerFields(layerCode, layerSubCode) {
@@ -593,7 +592,6 @@ export class ResultAppraisalComponent implements OnInit {
   }
 
   onChangeInputText($event) {
-    console.log($event);
     if ($event.key === 'Code' || $event.key === 'BusinessCode') {
       this.isCheckedEnterprise = false;
       this.setPointOnMap("", "");
@@ -845,7 +843,6 @@ export class ResultAppraisalComponent implements OnInit {
   }
 
   checkConstraintFieldByAnother(parent: string, condition: string): boolean {
-    // console.log(parent, " - ", condition);
     // if (!parent) return true;
     // else {
     //   let checkValueArr = []

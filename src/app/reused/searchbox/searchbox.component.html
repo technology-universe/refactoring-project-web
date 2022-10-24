@@ -1,6 +1,6 @@
 <form class="app-search nav-profile-text">
     <div class="position-relative">
-        <input type="text" id="{{id}}" class="form-control" placeholder="{{'global_search-placeholder' | translate}}" [attr.value]="value">
+        <input type="text" id="{{id}}" class="form-control" placeholder="{{'global_search-placeholder' | translate}}" [attr.value]="value" (keyup)="inputChanged($event)">
         <span class="mdi mdi-magnify"></span>
     </div>
 </form>

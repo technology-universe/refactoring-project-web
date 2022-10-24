@@ -118,7 +118,6 @@ export class MainComponent implements OnInit {
                 let data = result.data
                 if (data.content) {
                     this.listLegalDocs = data.content
-                    console.log(this.listLegalDocs)
                     this.totalLegalDocs = data.totalElements;
                 }
             }

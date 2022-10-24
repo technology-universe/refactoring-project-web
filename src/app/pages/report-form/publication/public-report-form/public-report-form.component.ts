@@ -235,10 +235,6 @@ export class PublicReportFormComponent implements OnInit {
     };
   }
 
-  // reviewImportExcel() {
-  //   console.log("reviewImportExcel");
-  // }
-
   submitImportExcel() {
     this.isAddingDataByExcel = true;
     this.reportPublicationService
@@ -310,12 +306,10 @@ export class PublicReportFormComponent implements OnInit {
         let email = itemTag.displayValue;
         emailList.push(email)
       }
-      console.log("emailList", emailList)
       let itemReportAssignment = {
         "businessCode": (item.businessCode && item.businessCode !== "") ? item.businessCode : item.code,
         "emails": emailList.join(";")
       }
-      console.log("itemReportAssignment", itemReportAssignment)
       eSRReportAssignments.push(itemReportAssignment);
     }
     return eSRReportAssignments;
