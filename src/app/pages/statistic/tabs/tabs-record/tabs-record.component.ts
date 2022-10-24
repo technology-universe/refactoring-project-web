@@ -224,7 +224,7 @@ export class TabsRecordComponent implements OnInit {
     //   });
     //   this.dataTableFilter = this.filterData;
     // }
-    this.searchKey = event;
+    this.searchKey = event.search_string;
     this.changePage(1);
   }
 

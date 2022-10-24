@@ -133,7 +133,7 @@ export class TabsRecordLicenseComponent implements OnInit {
     //     }
     //   });
     // }
-    this.searchKey = event;
+    this.searchKey = event.search_string;
     this.changePage(1);
   }
 
