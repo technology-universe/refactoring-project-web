@@ -85,7 +85,7 @@ export class SidebarComponent implements OnInit {
   ) {
     this.routerService.events.subscribe((val) => {
       if (val instanceof NavigationEnd) {
-        this.activeUrl = location.pathname.replace(this.baseHref, "");
+        this.activeUrl = this.getMainRouterURL();
       }
     });
 
@@ -109,9 +109,21 @@ export class SidebarComponent implements OnInit {
     );
   }
 
+  getMainRouterURL() {
+    let activeURL = "";
+    let urlOrigin = location.pathname.replace(this.baseHref, "");
+    let urlArr = urlOrigin.split('/');
+    if (urlArr.length >= 3) {
+      activeURL = `/${urlArr[1]}/${urlArr[2]}`; 
+    } else {
+      activeURL = urlOrigin;
+    }
+    return activeURL;
+  }
+
   ngOnInit() {
     this.getAllObjClasses();
-    this.activeUrl = location.pathname;
+    this.activeUrl = this.getMainRouterURL();
     this.checkImg();
     this.getUsername();
     this.initSearchMenu("searchMenuInput");
@@ -237,11 +249,11 @@ export class SidebarComponent implements OnInit {
           child: [
             {
               name: "Danh mục dùng chung",
-              routerLink: `/${SystemRoutingEnum.CATEGORY}/shared/1`,
+              routerLink: `/${SystemRoutingEnum.CATEGORY}/shared`,
             },
             {
               name: "Danh mục ngành công thương",
-              routerLink: `/${SystemRoutingEnum.CATEGORY}/industry-and-trade/1`,
+              routerLink: `/${SystemRoutingEnum.CATEGORY}/industry-and-trade`,
             },
           ],
         },
