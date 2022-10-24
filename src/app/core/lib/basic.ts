@@ -1,5 +1,11 @@
+import { environment } from "@env/environment";
 import { FileSizeType } from "@shared/enums/fileSizeType";
+
 export class Basic {
+    public static getLocationPathName() {
+        return window.location.pathname.replace(environment.BASE_HREF, '');
+    }
+
     public static addDays (date, daysToAdd) {
         var _24HoursInMilliseconds = 86400000;
         return new Date(date.getTime() + daysToAdd * _24HoursInMilliseconds);
