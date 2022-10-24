@@ -258,7 +258,6 @@ export class CreateComponent implements OnInit {
         }
         if (data.id.toString() === '') {
             // Tạo mới
-            console.log(this.selectedReplacedDoc)
             let reqObjectData = {
                 "code": Basic.trimAndRemoveDoubleSpace(data.code),
                 "abstract": Basic.trimAndRemoveDoubleSpace(data.abstract),
@@ -279,10 +278,10 @@ export class CreateComponent implements OnInit {
                 "attachedFile": data.attachedFile ? Basic.trimAndRemoveDoubleSpace(data.attachedFile) : null,
                 "effect": form.effect ? form.effect : null,
                 "note": data.note ? Basic.trimAndRemoveDoubleSpace(data.note) : null,
-                'admstrProceds': this.selectedAdmstrProced != [] ? this.selectedAdmstrProced : null,
-                'admstrProcedSectors': admstrProcedSectorsValue != [] ? admstrProcedSectorsValue : null,
-                'kindMissions': kindMissionValue != [] ? kindMissionValue : null,
-                "replacedDocs": this.selectedReplacedDoc != [] ? this.selectedReplacedDoc : null
+                'admstrProceds': this.selectedAdmstrProced ? this.selectedAdmstrProced : null,
+                'admstrProcedSectors': admstrProcedSectorsValue ? admstrProcedSectorsValue : null,
+                'kindMissions': kindMissionValue ? kindMissionValue : null,
+                "replacedDocs": this.selectedReplacedDoc ? this.selectedReplacedDoc : null
             }
             this.service.create(reqObjectData).subscribe(rs => {
                 let result = rs as ApiReturnModel;
@@ -318,10 +317,10 @@ export class CreateComponent implements OnInit {
                 "attachedFile": data.attachedFile ? Basic.trimAndRemoveDoubleSpace(data.attachedFile) : null,
                 "effect": form.effect ? form.effect : null,
                 "note": data.note ? Basic.trimAndRemoveDoubleSpace(data.note) : null,
-                'admstrProceds': this.selectedAdmstrProced != [] ? this.selectedAdmstrProced : null,
-                'admstrProcedSectors': admstrProcedSectorsValue != [] ? admstrProcedSectorsValue : null,
-                'kindMissions': kindMissionValue != [] ? kindMissionValue : null,
-                "replacedDocs": this.selectedReplacedDoc != [] ? this.selectedReplacedDoc : null
+                'admstrProceds': this.selectedAdmstrProced ? this.selectedAdmstrProced : null,
+                'admstrProcedSectors': admstrProcedSectorsValue ? admstrProcedSectorsValue : null,
+                'kindMissions': kindMissionValue ? kindMissionValue : null,
+                "replacedDocs": this.selectedReplacedDoc ? this.selectedReplacedDoc : null
             }
             this.service.update(reqObjectData).subscribe(rs => {
                 let result = rs as ApiReturnModel;

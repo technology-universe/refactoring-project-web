@@ -291,7 +291,6 @@ export class Basic {
 
         const [date, time] = dateTime.split(' ');
         const [year, month, day] = date.split('-');
-        // console.log(`${day}-${month}-${year}`);
         if (time) return `${time} ${day}-${month}-${year}`;
         else return `${day}-${month}-${year}`;
     }

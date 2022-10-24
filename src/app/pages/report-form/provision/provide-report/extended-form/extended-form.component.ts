@@ -245,11 +245,9 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   }
 
   deleteScanURL($event) {
-    console.log("deleteSCAN", $event);
   }
 
   deletePdfURL($event) {
-    console.log("deletePDF", $event);
   }
 
   deleteReportAttachFile(fileList, callbackSuccess) {

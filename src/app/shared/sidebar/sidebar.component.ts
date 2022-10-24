@@ -474,7 +474,6 @@ export class SidebarComponent implements OnInit {
         },
       ];
     this.showMenuData = this.sidebarData; //showMenu use for Search
-    console.log("showMenuData:", this.sidebarData);
   }
 
   //#region Check Permission by ObjClass

@@ -192,7 +192,6 @@ export class CreateComponent implements OnInit {
 
   onSelectTarget($event) {
     this.selectedTarget = $event;
-    console.log('onSelectTarget', $event);
   }
 
   renderNameByCode(code: string) {
@@ -337,7 +336,6 @@ export class CreateComponent implements OnInit {
   }
 
   getBussinessChoseList() {
-    console.log('getBussinessChoseList');
     // Lấy danh sách chi tiết các doanh nghiệp đã chọn
     this.modal.listItem = this.selectedTarget;
     this.modal.open(this.selectedTarget)
