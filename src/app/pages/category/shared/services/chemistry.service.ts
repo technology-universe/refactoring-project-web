@@ -10,7 +10,6 @@ import { CacheAll } from '@core/lib/cache';
     providedIn: 'root'
 })
 export class ChemistryService {
-    mainApiUrl = environment.MAIN_API_URL;
     catApiUrl = environment.CAT_API_URL;
     token: string
 
@@ -19,7 +18,7 @@ export class ChemistryService {
     }
 
     getList(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.CHEMISTRY_LIST)
+        const url = this.catApiUrl.concat(Constant.CHEMISTRY_LIST)
             .replace("{searchKey}", searchKey)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
@@ -32,12 +31,12 @@ export class ChemistryService {
     }
 
     getByCAS(cas: string) {
-        const url = this.mainApiUrl.concat(Constant.CHEMISTRY_GET_BY_CAS).replace('{cas}', cas);
+        const url = this.catApiUrl.concat(Constant.CHEMISTRY_GET_BY_CAS).replace('{cas}', cas);
         return this.http.get(url);
     }
 
     getListPaging(page: number, pageSize: number, sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.CHEMISTRY_LIST_PAGING)
+        const url = this.catApiUrl.concat(Constant.CHEMISTRY_LIST_PAGING)
             .replace("{pageIndex}", '' + page)
             .replace("{pageSize}", ''+ pageSize)
             .replace("{sortBy}", sortBy)

@@ -21,6 +21,7 @@ export class DetailComponent implements OnInit {
   showingData: AgriIndFacilityModel = new AgriIndFacilityModel;
   currentObjFields: LayerFieldsModel[] = [];
   baseEntsData: BaseEntModel[] = [];
+  currentMenuRoute: string = Basic.getLocationPathName();
   extendedCode: string = "";
 
   isShowLoading: boolean = false;
@@ -36,7 +37,7 @@ export class DetailComponent implements OnInit {
   ) {
     this.activatedRoute.params.subscribe(params => {
       this.dataId = params.id;
-      this.extendedCode = window.location.pathname.replace("/data-management/extended/", "").replace("/detail/" + this.dataId, "");
+      this.extendedCode = this.currentMenuRoute.replace("/data-management/extended/", "").replace("/detail/" + this.dataId, "");
     })
   }
 

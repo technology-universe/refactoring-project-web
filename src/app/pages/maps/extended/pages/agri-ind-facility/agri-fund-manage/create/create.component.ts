@@ -13,6 +13,7 @@ import { PopupConfig } from '@reused/shared/config/popup.config';
 import { AutoFormProcess } from "@core/lib/auto-form-process";
 import { FieldsService } from '@core/services/fields/fields.service';
 import { BaseEntModel } from '@app/shared/models/main.model';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'app-create',
@@ -32,6 +33,7 @@ export class CreateComponent implements OnInit {
   showingData: AgriFundManageModel = new AgriFundManageModel;
   currentObjFields: LayerFieldsModel[] = [];
   entsData: BaseEntModel[] = [];
+  currentMenuRoute: string = Basic.getLocationPathName();
   extendedParentCode: string = "";
   extendedCode: string = "";
 
@@ -58,7 +60,7 @@ export class CreateComponent implements OnInit {
   checkPageType() {
     this.isCreatePage = !this.dataId;
 
-    let pathName = window.location.pathname;
+    let pathName = this.currentMenuRoute;
     pathName = pathName.replace('/create', '').replace('/update', '').replace('/' + this.dataId, '').replace('/' + this.dataCode, '');
     this.extendedCode = pathName.substring(pathName.lastIndexOf('/') + 1);
 

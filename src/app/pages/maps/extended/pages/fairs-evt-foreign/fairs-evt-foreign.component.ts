@@ -22,7 +22,8 @@ import { PermissionType } from '@core/services/permission/enums/permission.enum'
 export class FairsEvtForeignComponent implements OnInit {
   currentLayer: LayerListModel = new LayerListModel;
   currentObjFields: LayerFieldsModel[] = [];
-  extendedCode: string = window.location.pathname.replace("/data-management/extended/", "");
+  currentMenuRoute: string = Basic.getLocationPathName();
+  extendedCode: string = this.currentMenuRoute.replace("/data-management/extended/", "");
   showingData: FairsEvtForeignModel[] = [];
   totalData: number = 0;
 
