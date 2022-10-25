@@ -20,6 +20,7 @@ export class SearchboxComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
+    this.value = this.value ? decodeURIComponent(this.value) : "";
     // if (!this.timer) this.timer = 300;
     this.subscription = this.modelChanged
       .pipe(

@@ -35,7 +35,7 @@ export class DigitizedRecordsComponent implements OnInit {
   queryParam: string;
   sort: string = "asc";
   sortBy: string = "id";
-  typeCode: string = "ent";
+  typeCode: string = "";
   searchInput: string = "";
   admsProcedSectorCode: string = "";
   scrollbarConfig: PerfectScrollbarConfigInterface = {
