@@ -362,7 +362,6 @@ export class TabsCountComponent implements OnInit {
           this.dataTableGenerateAll.push(dataTableGenerate);
         }
 
-        // console.log(this.dataTableGenerateAll)
       }
       else {
         let cri = this.cri.values;
@@ -382,7 +381,6 @@ export class TabsCountComponent implements OnInit {
 
           this.dataTableGenerateAll.push(dataTableGenerate);
         }
-        // console.log(this.dataTableGenerateAll)
       }
     }
     this.addTotal(this.dataTableGenerateAll);
@@ -633,7 +631,6 @@ export class TabsCountComponent implements OnInit {
 
   saveExcel() {
     this.reported.callExcel(this.dataStatistic).subscribe(res => {
-
       var file = new File([res], 'excel.xlsx', { type: res.type });
       const url = window.URL.createObjectURL(file);
       var link = document.createElement('a');
@@ -647,6 +644,8 @@ export class TabsCountComponent implements OnInit {
         link.remove();
 
       }, 100)
+    }, error => {
+      this.toast.error(error.message);
     });
   }
 

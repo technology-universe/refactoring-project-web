@@ -34,6 +34,7 @@ export class ReportService {
     }
 
     mainApiUrl = environment.MAIN_API_URL;
+    itdApiUrl = environment.ITD_API_URL;
     reportAPI = environment.REPORT_API_URL;
     systemApiUrl = environment.SYSTEM_API_URL;
     pbApiUrl = environment.PB_API_URL;
@@ -83,7 +84,7 @@ export class ReportService {
         return this.http.get<any>(url)
     }
     getIndClus() {
-        const url = `${this.mainApiUrl}${ConstantReport.GET_LIST_INDUSTRY_CLUSTER}`
+        const url = `${this.itdApiUrl}${ConstantReport.GET_LIST_INDUSTRY_CLUSTER}`
         return this.http.get<any>(url)
     }
     getListWardOfDistrictCode(districtCode: string = 'districtCode', sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
@@ -100,7 +101,7 @@ export class ReportService {
         return this.http.post(url, data, { responseType: 'blob' });
     }
     exportExcelPBRecord(urlj, type) {
-        const url = `${this.mainApiUrl}${(Constant.EXPORT_RECORD_BY_PBDOC)}?${urlj}`
+        const url = `${this.pbApiUrl}${(Constant.EXPORT_RECORD_BY_PBDOC)}?${urlj}`
             .replace('{type}', type);
 
         return this.http.get(url, { responseType: 'blob' });
@@ -182,7 +183,7 @@ export class ReportService {
     }
 
     getDataTableListPaging(layer: string, subCode: string, pageIndex: number, pageSize: number, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string,criUrl:string) {
-        var url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_LAYER_LIST_PAGING}${urlj}${criUrl}`
+        var url = `${this.itdApiUrl}${Constant.GET_RECORD_BY_LAYER_LIST_PAGING}${urlj}${criUrl}`
             .replace('{layer}', layer)
             .replace('{subCode}', subCode)
             .replace('{pageIndex}', pageIndex.toString())
@@ -195,7 +196,7 @@ export class ReportService {
     }
 
     getDataTableInspectionListPaging(inspectionType: string, pageIndex: number, pageSize: number, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string = '', criUrl: string = '') {
-        var url = `${this.mainApiUrl}${Constant.GET_RECORD_INSPECTION_BY_LAYER_LIST_PAGING}${urlj}${criUrl}`
+        var url = `${this.itdApiUrl}${Constant.GET_RECORD_INSPECTION_BY_LAYER_LIST_PAGING}${urlj}${criUrl}`
             .replace('{inspectionType}', inspectionType)
             .replace('{pageIndex}', pageIndex.toString())
             .replace('{pageSize}', pageSize.toString())
@@ -207,7 +208,7 @@ export class ReportService {
     }
 
     getDataTableExcel(inspectionType: string, year: number, statisticType: string, urlj: string = '', criUrl: string = '') {
-        var url = `${this.mainApiUrl}${Constant.GET_RECORD_INSPECTION_EXCEL}${urlj}${criUrl}`
+        var url = `${this.itdApiUrl}${Constant.GET_RECORD_INSPECTION_EXCEL}${urlj}${criUrl}`
             .replace('{inspectionType}', inspectionType)
             .replace('{year}', year.toString())
             .replace('{statisticType}', statisticType.toString())
@@ -216,7 +217,7 @@ export class ReportService {
     }
 
     getDataExcel(layer: string, subCode: string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string, criUrl:string) {
-        let url = `${this.mainApiUrl}${Constant.GET_EXCELL_BY_LAYER}${urlj}${criUrl}`
+        let url = `${this.itdApiUrl}${Constant.GET_EXCELL_BY_LAYER}${urlj}${criUrl}`
             .replace('{layer}', layer)
             .replace('{subCode}', subCode)
             .replace('{sortBy}', sortBy)

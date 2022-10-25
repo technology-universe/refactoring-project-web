@@ -11,6 +11,7 @@ import { BaseEntModel, EnterpriseDpiModel, UpdateEntDPIModel } from '../../../sh
 import { MainService } from '@core/services/main/main.service';
 import { EconomicSectorModel } from '@app/shared/models/main.model';
 import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'app-create',
@@ -27,6 +28,7 @@ export class CreateComponent implements OnInit {
   dataId: string = "";
   showingData: EnterpriseDpiModel = new EnterpriseDpiModel;
   allBaseEntData: BaseEntModel[] = [];
+  currentMenuRoute: string = Basic.getLocationPathName();
   extendedCode: string = "";
 
   ecLevel1Data: EconomicSectorModel[] = []; 
@@ -51,7 +53,7 @@ export class CreateComponent implements OnInit {
     this.loadEconomicSectorsByLevel("1");
     this.loadEconomicSectorsByLevel("2");
     this.loadObjFieldsData();
-    this.extendedCode = window.location.pathname.replace("/data-management/extended/", "").replace("/update/"+this.dataId, "");
+    this.extendedCode = this.currentMenuRoute.replace("/data-management/extended/", "").replace("/update/"+this.dataId, "");
     this.loadData(this.extendedCode, this.dataId);
   }
 

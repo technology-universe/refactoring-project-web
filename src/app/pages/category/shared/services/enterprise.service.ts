@@ -9,7 +9,7 @@ import { CacheAll } from '@core/lib/cache';
     providedIn: 'root'
 })
 export class EnterpriseService {
-    mainApiUrl = environment.MAIN_API_URL;
+    itdApiUrl = environment.ITD_API_URL;
     token: string
 
     constructor(private http: HttpClient, public translate: TranslateService) {
@@ -17,19 +17,19 @@ export class EnterpriseService {
     }
 
     getList(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.ENTERPRISE_LIST).replace("{searchKey}", searchKey)
+        const url = this.itdApiUrl.concat(Constant.ENTERPRISE_LIST).replace("{searchKey}", searchKey)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
         return this.http.get(url)
     }
 
     getById(id: string) {
-        const url = this.mainApiUrl.concat(Constant.ENTERPRISE_GET_BY_ID).replace('{id}', id)
+        const url = this.itdApiUrl.concat(Constant.ENTERPRISE_GET_BY_ID).replace('{id}', id)
         return this.http.get(url)
     }
 
     getListPaging(page: number, sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.mainApiUrl.concat(Constant.ENTERPRISE_LIST_PAGING)
+        const url = this.itdApiUrl.concat(Constant.ENTERPRISE_LIST_PAGING)
             .replace("{page}", "" + page)
             .replace("{sort}", sortOrder)
             .replace("{sortBy}", sortBy)

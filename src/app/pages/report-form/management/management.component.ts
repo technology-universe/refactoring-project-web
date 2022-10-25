@@ -22,6 +22,7 @@ import { FieldsService } from "@app/core/services/fields/fields.service";
 import { SelectboxWSearchComponent } from "@app/reused/selectbox-w-search/selectbox-w-search.component";
 import { ReportManagementService } from "../shared/services/report-management.service";
 import { ConfirmModalComponent } from "@app/reused/confirm-modal/confirm-modal.component";
+import { Basic } from "@app/core/lib/basic";
 
 @Component({
     selector: "app-management",
@@ -35,7 +36,7 @@ export class ManagementComponent implements OnInit {
     subTitle: string;
     modalType: string;
 
-    currentMenuRoute: string = window.location.pathname;
+    currentMenuRoute: string = Basic.getLocationPathName();
     listProcesses: EnterpriseReportTemplateModel[] = [];
     totalProcesses: number = 0;
 
@@ -247,7 +248,6 @@ export class ManagementComponent implements OnInit {
     }
 
     showOrHide($event) {
-        console.log("showOrHide", $event);
     }
 
     deleteForm($event) {

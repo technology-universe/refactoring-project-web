@@ -94,7 +94,7 @@ export class CreateComponent implements OnInit {
             id: new FormControl(''),
             type: new FormControl("2", [Validators.required]),
             name: new FormControl('', [Validators.required]),
-            reportId: new FormControl('', [Validators.required]),
+            reportId: new FormControl({value: '', disabled: true}, [Validators.required]),
             year: new FormControl('', [Validators.required]),
             origin: new FormControl(''),
             forecast: new FormControl(''),

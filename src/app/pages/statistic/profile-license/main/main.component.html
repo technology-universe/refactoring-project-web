@@ -35,7 +35,7 @@
                         </div>
 
                         <div class="ml-2 mt-3" *ngIf="typeLicense === 'HS'">
-                            <h5>{{"statistic-result" | translate }}<span class="valid"> *</span></h5>
+                            <h5>{{"statistic-result" | translate }}</h5>
                             <select class="form-control custom-select mb-0" (change)="onChangeCriterion($event)"
                                 [(ngModel)]="selectionCriterionId">
                                 <option class="title" value=null>{{'statistic-select-result' | translate}}</option>
@@ -222,9 +222,11 @@
                 <p class="center">Thông tin chi tiết thống kê theo thời gian/ phòng ban</p>
             </div>
             <div class="card report-detail">
-                <div class="card-body">
+                <perfect-scrollbar [config]="scrollbarConfig">
+                <!-- <div class="card-body"> -->
                     <profile-license-detail [data]="data"></profile-license-detail>
-                </div>
+                <!-- </div> -->
+                </perfect-scrollbar>
             </div>
         </div>
     </div>

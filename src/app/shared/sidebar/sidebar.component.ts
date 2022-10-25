@@ -85,7 +85,7 @@ export class SidebarComponent implements OnInit {
   ) {
     this.routerService.events.subscribe((val) => {
       if (val instanceof NavigationEnd) {
-        this.activeUrl = location.pathname.replace(this.baseHref, "");
+        this.activeUrl = this.getMainRouterURL();
       }
     });
 
@@ -109,9 +109,21 @@ export class SidebarComponent implements OnInit {
     );
   }
 
+  getMainRouterURL() {
+    let activeURL = "";
+    let urlOrigin = location.pathname.replace(this.baseHref, "");
+    let urlArr = urlOrigin.split('/');
+    if (urlArr.length >= 3) {
+      activeURL = `/${urlArr[1]}/${urlArr[2]}`; 
+    } else {
+      activeURL = urlOrigin;
+    }
+    return activeURL;
+  }
+
   ngOnInit() {
     this.getAllObjClasses();
-    this.activeUrl = location.pathname;
+    this.activeUrl = this.getMainRouterURL();
     this.checkImg();
     this.getUsername();
     this.initSearchMenu("searchMenuInput");
@@ -237,11 +249,11 @@ export class SidebarComponent implements OnInit {
           child: [
             {
               name: "Danh mục dùng chung",
-              routerLink: `/${SystemRoutingEnum.CATEGORY}/shared/1`,
+              routerLink: `/${SystemRoutingEnum.CATEGORY}/shared`,
             },
             {
               name: "Danh mục ngành công thương",
-              routerLink: `/${SystemRoutingEnum.CATEGORY}/industry-and-trade/1`,
+              routerLink: `/${SystemRoutingEnum.CATEGORY}/industry-and-trade`,
             },
           ],
         },
@@ -366,11 +378,11 @@ export class SidebarComponent implements OnInit {
             },
             {
               name: "Quản lý hồ sơ",
-              routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/document-management`,
+              routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/m-document-management`,
             },
             {
               name: "Quản lý hồ sơ đã duyệt",
-              routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/document-approved`,
+              routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/a-document-approved`,
             },
             {
               name: "Quản lý dữ liệu cấp phép",
@@ -407,7 +419,7 @@ export class SidebarComponent implements OnInit {
             },
             {
               name: "Thanh tra - Kiểm tra",
-              routerLink: `/${SystemRoutingEnum.STATISTIC}/data-inspection`,
+              routerLink: `/${SystemRoutingEnum.STATISTIC}/inspection`,
               isCheckPerm: {
                 objClass: this.getObjClass("Inspection"),
               },

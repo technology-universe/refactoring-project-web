@@ -361,7 +361,6 @@ export class TabsCountComponent implements OnInit {
           this.dataTableGenerateAll.push(dataTableGenerate);
         }
 
-        // console.log(this.dataTableGenerateAll)
       }
       else {
         let cri = this.cri.values;
@@ -381,7 +380,6 @@ export class TabsCountComponent implements OnInit {
 
           this.dataTableGenerateAll.push(dataTableGenerate);
         }
-        // console.log(this.dataTableGenerateAll)
       }
     }
     this.addTotal(this.dataTableGenerateAll);

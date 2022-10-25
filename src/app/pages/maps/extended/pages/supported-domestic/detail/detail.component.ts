@@ -13,6 +13,7 @@ import { CreateLinkDataComponent } from './create-link-data/create-link-data.com
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'app-detail',
@@ -24,6 +25,7 @@ export class DetailComponent implements OnInit {
   showingData: SupportedDomesticModel = new SupportedDomesticModel;
   currentObjFields: LayerFieldsModel[] = [];
   baseEntData: BaseEntModel = new BaseEntModel;
+  currentMenuRoute: string = Basic.getLocationPathName();
   extendedCode: string = "";
 
   linkCode: string = "CapacityManagDomestic";
@@ -49,7 +51,7 @@ export class DetailComponent implements OnInit {
     public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private userPermService: UserPermissionService) { 
     this.activatedRoute.params.subscribe(params => {
       this.dataId = params.id;
-      this.extendedCode = window.location.pathname.replace("/data-management/extended/", "").replace("/detail/"+this.dataId, "");
+      this.extendedCode = this.currentMenuRoute.replace("/data-management/extended/", "").replace("/detail/"+this.dataId, "");
     })
   }
 

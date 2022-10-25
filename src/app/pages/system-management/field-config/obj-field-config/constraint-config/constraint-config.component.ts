@@ -132,7 +132,7 @@ export class ConstraintConfigComponent implements OnInit {
   }
 
   loadParentValues(data: CriteriaModel, searchKey: string, sort: string, sortBy: string){
-    this.criteriaConfigService.getListObjTypeByUrl(data.apiURL, searchKey, sort, sortBy).subscribe(rs => {
+    this.criteriaConfigService.getListObjTypeByUrl(data.apiURL, searchKey, sort, sortBy, data.objClassCode, data.objClassSubCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.listParentValues = result.data as ObjTypeModel[];

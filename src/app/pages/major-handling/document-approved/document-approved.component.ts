@@ -241,7 +241,7 @@ export class DocumentApprovedComponent implements OnInit {
   }
 
   selectCert(id, idx) {
-    this.routerService.navigate(['major-handling/document-approved', id, 'general-information']);
+    this.routerService.navigate(['major-handling/a-document-approved', id, 'general-information']);
   }
 
   getData() {

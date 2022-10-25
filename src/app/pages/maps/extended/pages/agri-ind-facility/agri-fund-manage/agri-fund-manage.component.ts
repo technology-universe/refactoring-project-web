@@ -24,6 +24,7 @@ export class AgrialFundManageComponent implements OnInit {
   currentLayer: LayerListModel = new LayerListModel;
   currentObjFields: LayerFieldsModel[] = [];
 
+  currentMenuRoute: string = Basic.getLocationPathName();
   extendedParentCode: string = "";
   extendedCode: string = "";
   showingData: AgriFundManageModel[] = [];
@@ -67,7 +68,7 @@ export class AgrialFundManageComponent implements OnInit {
       this.sort = data.sort ? data.sort : "desc";
       this.sortBy = data.sortBy ? data.sortBy : "createdAt";
 
-      let pathName = window.location.pathname;
+      let pathName = this.currentMenuRoute;
       pathName = pathName.replace('/' + this.dataCode, '');
       this.extendedCode = pathName.substring(pathName.lastIndexOf('/') + 1);
 

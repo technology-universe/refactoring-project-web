@@ -134,8 +134,8 @@ export class CreateComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.showingData = result.data;
-        if (result.data.plan.start) {
-          this.yearValue = result.data.plan.start.split("-")[0];
+        if (this.showingData?.plan?.start) {
+          this.yearValue = this.showingData?.plan?.start.split("-")[0];
           let selectedYear = this.yearsList.filter((item) => item.id === this.yearValue)[0];
           if (selectedYear) {
             this._selectboxYearList.selectedRow(selectedYear);
@@ -143,7 +143,7 @@ export class CreateComponent implements OnInit {
             this._selectboxYearList.selectedRow(this.yearsList[0]);
           }
         }
-        this.objClassCode = result.data.plan.fields.code;
+        this.objClassCode = this.showingData?.plan?.fields?.code;
         let selectedObjClass = this.objClassList.filter((item) => item.code === this.objClassCode)[0];
         if (selectedObjClass) {
           this._selectboxObjClass.selectedRow(selectedObjClass);
@@ -154,8 +154,8 @@ export class CreateComponent implements OnInit {
         this.selectedPlan = this.showingData.plan ? this.showingData.plan : new InspectionPlanModel;
         this.setValue(this.selectedPlan);
         this.filterNotInputFields();
-        let item = result.data.files;
-        if (item.length > 0) {
+        let item = result.data?.files;
+        if (item?.length > 0) {
           this.documentFile.push({
             downloadFileURI: item[0].fileURL,
             fileName: item[0].fileName,

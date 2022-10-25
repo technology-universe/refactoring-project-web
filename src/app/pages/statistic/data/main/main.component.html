@@ -195,9 +195,11 @@
                         class="mdi mdi-view-list"></i> {{'statistic-list_saving_data' | translate}}</button>
             </div>
             <div class="card report-detail">
-                <div class="card-body">
+                <perfect-scrollbar [config]="scrollbarConfig">
+                <!-- <div class="card-body"> -->
                     <report-detail [data]="dataStatistic" ></report-detail>
-                </div>
+                <!-- </div> -->
+                </perfect-scrollbar>
             </div>
         </div>
     </div>

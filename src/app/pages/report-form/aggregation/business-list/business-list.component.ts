@@ -26,7 +26,7 @@ export class BusinessListComponent implements OnInit {
   filterData = [];
 
   boolen = false;
-  objectData = ["reportTemplateName", "description"];
+  objectData = ["name", "businessCode", "businessName", "businessAddress", "legalRep", "address", "email"];
   page: number = 1;
   pageSize: number = 7;
   collectionSize: number;
@@ -133,7 +133,6 @@ export class BusinessListComponent implements OnInit {
   }
 
   isCheckValue(val) {
-    // console.log("isCheckValue", val);
   }
 
   aggregateData() {

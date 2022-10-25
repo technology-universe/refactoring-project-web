@@ -337,13 +337,16 @@ export class BPService {
   //#endregion
 
   //#region Bước cơ bản trong quy trình nghiệp vụ
-  listBaseSteps(searchKey: string){
+  listBaseSteps(searchKey: string, sort: string = "asc", sortBy: string = "seqNum"){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.pbApiUrl.concat(BusiProcConstant.LIST_BASE_STEP).replace("{searchKey}", searchKey);
+    const url = this.pbApiUrl.concat(BusiProcConstant.LIST_BASE_STEP)
+    .replace("{searchKey}", searchKey)
+    .replace("{sort}", sort)
+    .replace("{sortBy}", sortBy);
     return this.http.get(url, {headers: headers});
   }
 

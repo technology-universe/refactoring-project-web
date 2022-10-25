@@ -204,27 +204,28 @@ export class TabsRecordComponent implements OnInit {
   }
 
   onModelChangeForm(event) {
-    let a = event;
-    let sear = a.trim().toLowerCase();
-    if (a == '') {
-      this.dataTableFilter = this.newData;
-    }
-    else {
-      this.filterData = this.newData.filter(x => {
-        let row = x;
-        for (let key of this.objectData) {
-          let cell = row[key];
-          if (cell != null) {
-            let cell = row[key].toString().toLowerCase()
-            if (cell.includes(sear)) {
-              return row
-            }
-          }
-        }
-      });
-      this.dataTableFilter = this.filterData;
-    }
-    // this.changePage();
+    // let a = event;
+    // let sear = a.trim().toLowerCase();
+    // if (a == '') {
+    //   this.dataTableFilter = this.newData;
+    // }
+    // else {
+    //   this.filterData = this.newData.filter(x => {
+    //     let row = x;
+    //     for (let key of this.objectData) {
+    //       let cell = row[key];
+    //       if (cell != null) {
+    //         let cell = row[key].toString().toLowerCase()
+    //         if (cell.includes(sear)) {
+    //           return row
+    //         }
+    //       }
+    //     }
+    //   });
+    //   this.dataTableFilter = this.filterData;
+    // }
+    this.searchKey = event.search_string;
+    this.changePage(1);
   }
 
   onChangeCriterion(e) {
@@ -259,7 +260,7 @@ export class TabsRecordComponent implements OnInit {
     //     this.countRecord = result.data.length.toString();
     //   }
     // });
-    this.reported.getDataTableListPaging(this.objClassCode, this.objClassSubCode, this.page, this.pageSize, "code", "asc", "", this.url, criUrl).subscribe(rs => {
+    this.reported.getDataTableListPaging(this.objClassCode, this.objClassSubCode, this.page, this.pageSize, "code", "asc", this.searchKey, this.url, criUrl).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.allDataTable = result.data.content;

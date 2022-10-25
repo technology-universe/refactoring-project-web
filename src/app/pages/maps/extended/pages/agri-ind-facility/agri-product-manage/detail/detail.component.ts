@@ -22,6 +22,7 @@ export class DetailComponent implements OnInit {
   showingData: AgriProductManageModel = new AgriProductManageModel;
   currentObjFields: LayerFieldsModel[] = [];
   baseEntsData: BaseEntModel[] = [];
+  currentMenuRoute: string = Basic.getLocationPathName();
   extendedCode: string = "";
   extendedParentCode: string = "";
 
@@ -43,7 +44,7 @@ export class DetailComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    let pathName = window.location.pathname;
+    let pathName = this.currentMenuRoute;
     pathName = pathName.replace('/detail', '').replace('/' + this.dataId, '').replace('/' + this.dataCode, '');
     this.extendedCode = pathName.substring(pathName.lastIndexOf('/') + 1);
 

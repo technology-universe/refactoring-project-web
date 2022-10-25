@@ -169,7 +169,7 @@ export class DocumentManagementComponent implements OnInit {
 
 
   selectCert(id, idx) {
-    this.routerService.navigate(['major-handling/document-management', id,'general-information']);
+    this.routerService.navigate(['major-handling/m-document-management', id,'general-information']);
   }
 
   getData() {

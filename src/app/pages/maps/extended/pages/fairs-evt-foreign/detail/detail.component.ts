@@ -21,6 +21,7 @@ export class DetailComponent implements OnInit {
   showingData: FairsEvtForeignModel = new FairsEvtForeignModel;
   currentObjFields: LayerFieldsModel[] = [];
   baseEntsData: BaseEntModel[] = [];
+  currentMenuRoute: string = Basic.getLocationPathName();
   extendedCode: string = "";
 
   isShowLoading: boolean = false;
@@ -29,7 +30,7 @@ export class DetailComponent implements OnInit {
     public toast: ToastrService, public basicService: BasicService, public translate: TranslateService) { 
     this.activatedRoute.params.subscribe(params => {
       this.dataId = params.id;
-      this.extendedCode = window.location.pathname.replace("/data-management/extended/", "").replace("/detail/"+this.dataId, "");
+      this.extendedCode = this.currentMenuRoute.replace("/data-management/extended/", "").replace("/detail/"+this.dataId, "");
     })
   }
 

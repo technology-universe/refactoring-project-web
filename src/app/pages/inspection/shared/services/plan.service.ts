@@ -16,14 +16,14 @@ export class PlanService {
     constructor(private http: HttpClient) { }
 
     getListInspectionPlans(fieldsCode: string, year: string) {
-        const url = this.mainApiUrl.concat(InspectionConstant.LIST_INSPECTION_PLAN)
+        const url = this.itdApiUrl.concat(InspectionConstant.LIST_INSPECTION_PLAN)
             .replace("{fieldsCode}", fieldsCode)
             .replace("{year}", year);
         return this.http.get(url);
     }
 
     getListPagingInspectionPlans(page: number, pageSize: number, sort: string, sortBy: string, searchKey: string, year: string, extendUrl: string) {
-        const url = this.mainApiUrl.concat(InspectionConstant.LIST_PAGING_INSPECTION_PLAN)
+        const url = this.itdApiUrl.concat(InspectionConstant.LIST_PAGING_INSPECTION_PLAN)
             .replace("{page}", "" + page)
             .replace("{pageSize}", "" + pageSize)
             .replace("{sort}", sort)
@@ -34,25 +34,25 @@ export class PlanService {
     }
 
     createInspectionPlan(data: any) {
-        const url = this.mainApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN)
+        const url = this.itdApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN)
             .replace("/{id}", "");
         return this.http.post(url, data);
     }
 
     readInspectionPlan(id: string) {
-        const url = this.mainApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN)
+        const url = this.itdApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN)
             .replace("{id}", id);
         return this.http.get(url);
     }
 
     updateInspectionPlan(id: string, data: any) {
-        const url = this.mainApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN)
+        const url = this.itdApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN)
             .replace("{id}", id);
         return this.http.put(url, data);
     }
 
     deleteInspectionPlan(id: string) {
-        const url = this.mainApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN)
+        const url = this.itdApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN)
             .replace("{id}", id);
         return this.http.delete(url);
     }
@@ -69,17 +69,17 @@ export class PlanService {
     }
 
     getListInspectionPlanDoc() {
-        const url = this.mainApiUrl.concat(InspectionConstant.LIST_INSPECTION_PLAN_DOC);
+        const url = this.itdApiUrl.concat(InspectionConstant.LIST_INSPECTION_PLAN_DOC);
         return this.http.get(url);
     }
 
     getDocByInspectionPlanCode(inspectionPlanCode: string) {
-        const url = this.mainApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN_DOC).replace("{inspectionPlanCode}", inspectionPlanCode);
+        const url = this.itdApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN_DOC).replace("{inspectionPlanCode}", inspectionPlanCode);
         return this.http.get(url);
     }
 
     getDocByInspectionCode(inspectionCode: string) {
-        const url = this.mainApiUrl.concat(InspectionConstant.CRUD_INSPECTION_DOC).replace("{inspectionCode}", inspectionCode);
+        const url = this.itdApiUrl.concat(InspectionConstant.CRUD_INSPECTION_DOC).replace("{inspectionCode}", inspectionCode);
         return this.http.get(url);
     }
 
@@ -94,7 +94,7 @@ export class PlanService {
     }
 
     exportExcelPlan() {
-        var url = this.mainApiUrl.concat(InspectionConstant.EXPORTEXCEL_INSPECTION_PLAN)
+        var url = this.itdApiUrl.concat(InspectionConstant.EXPORTEXCEL_INSPECTION_PLAN)
         return this.http.get(url, { responseType: 'blob' } );
     }
 }

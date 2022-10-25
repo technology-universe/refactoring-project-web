@@ -85,6 +85,5 @@ export class SurveyorComponent implements OnInit {
   }
 
   searchSurveyor($event) {
-    console.log($event);
   }
 }

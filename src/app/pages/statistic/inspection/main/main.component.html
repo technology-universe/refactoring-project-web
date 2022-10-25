@@ -16,7 +16,7 @@
     <div class="row bodystatistic">
         <div class="col-xl-3 col-lg-3 col-md-4 col-xs-6 col-12 stretch-card pl-2">
             <div class="card full-height">
-                <perfect-scrollbar style="max-height: calc(100vh - 6rem);" [config]="scrollbarConfig">
+                <perfect-scrollbar [config]="scrollbarConfig">
                     <div class="card-body">
                         <h4>{{"statistic-infor" | translate }} </h4>
                         <div class="line mt-3"></div>
@@ -212,16 +212,19 @@
             </div>
         </div>
         <div class="col-xl-9 col-lg-9 col-md-8 col-xs-6 col-12 pl-2">
-            <!-- <div class="header-stats">
-                <button *ngIf="showOrHiden" class="btn btn-success header-btn" (click)="openSaveStatisticModal()"><i
+            <div class="header-stats">
+                <!-- <button *ngIf="showOrHiden" class="btn btn-success header-btn" (click)="openSaveStatisticModal()"><i
                         class="mdi mdi-content-save"></i> {{'statistic-save' | translate}}</button>
                 <button class="btn btn-info header-btn ml-2" (click)="viewListSavingStatistic()"><i
-                        class="mdi mdi-view-list"></i> {{'statistic-list_saving_data' | translate}}</button>
-            </div> -->
+                        class="mdi mdi-view-list"></i> {{'statistic-list_saving_data' | translate}}</button> -->
+                <p class="center">Thông tin chi tiết thống kê theo thời gian/lĩnh vực</p>
+            </div>
             <div class="card report-detail">
-                <div class="card-body">
+                <perfect-scrollbar [config]="scrollbarConfig">
+                <!-- <div class="card-body"> -->
                     <report-detail [data]="dataStatistic" [inspectionTypeList]="inspectionTypeList" ></report-detail>
-                </div>
+                <!-- </div> -->
+                </perfect-scrollbar>
             </div>
         </div>
     </div>

@@ -40,6 +40,7 @@ export class CreateComponent implements OnInit {
   showingData: AgriIndFacilityModel = new AgriIndFacilityModel;
   currentObjFields: LayerFieldsModel[] = [];
   entsData: BaseEntModel[] = [];
+  currentMenuRoute: string = Basic.getLocationPathName();
   extendedCode: string = "";
   mapShape: ShapeModel = new ShapeModel;
 
@@ -74,11 +75,11 @@ export class CreateComponent implements OnInit {
   checkPageType() {
     if (this.dataId) {
       this.isCreatePage = false;
-      this.extendedCode = window.location.pathname.replace("/data-management/extended/", "").replace("/update/" + this.dataId, "");
+      this.extendedCode = this.currentMenuRoute.replace("/data-management/extended/", "").replace("/update/" + this.dataId, "");
     }
     else {
       this.isCreatePage = true;
-      this.extendedCode = window.location.pathname.replace("/data-management/extended/", "").replace("/create", "");
+      this.extendedCode = this.currentMenuRoute.replace("/data-management/extended/", "").replace("/create", "");
     }
     this.loadObjFieldsData();
   }

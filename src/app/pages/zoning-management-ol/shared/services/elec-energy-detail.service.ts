@@ -45,7 +45,8 @@ export class ElecEnergyDetailService {
     detailId: string;
     detailFormGroup: any;
     typeElectricityEnergy: string
-    apiUrl = environment.MAIN_API_URL;
+    mainApiUrl = environment.MAIN_API_URL;
+    catApiUrl = environment.CAT_API_URL;
     itpApiUrl = environment.ITP_API_URL;
     token: string;
     formGroup: any;
@@ -113,7 +114,7 @@ export class ElecEnergyDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.DISTRICT_OF).replace('{code}', '74')
+        const url = this.catApiUrl.concat(Constant.DISTRICT_OF).replace('{code}', '74')
             .replace('{sortBy}', 'name')
             .replace('{sortOrder}', 'asc')
             .replace('{searchKey}', '')
@@ -126,7 +127,7 @@ export class ElecEnergyDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.WARD_OF).replace('{code}', districtCode)
+        const url = this.catApiUrl.concat(Constant.WARD_OF).replace('{code}', districtCode)
             .replace('{sortBy}', 'name')
             .replace('{sortOrder}', 'asc')
             .replace('{searchKey}', '')
@@ -139,7 +140,7 @@ export class ElecEnergyDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.WARD_BY).replace('{code}', proviceCode)
+        const url = this.catApiUrl.concat(Constant.WARD_BY).replace('{code}', proviceCode)
             .replace('{sortBy}', 'name')
             .replace('{sortOrder}', 'asc')
             .replace('{searchKey}', '')
@@ -165,7 +166,7 @@ export class ElecEnergyDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.OBJ_TYPE_GET_LIST)
+        const url = this.mainApiUrl.concat(Constant.OBJ_TYPE_GET_LIST)
             .replace('{sortBy}', 'name')
             .replace('{sortOrder}', 'asc')
             .replace('{searchKey}', '')
@@ -178,7 +179,7 @@ export class ElecEnergyDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.OBJ_TYPE_OBJ_CLASS)
+        const url = this.catApiUrl.concat(Constant.OBJ_TYPE_OBJ_CLASS)
             .replace('{objClass}', type)
         return this.http.get(url, { headers: headers });
     }
@@ -189,7 +190,7 @@ export class ElecEnergyDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.OBJ_TYPE_GET_LIST)
+        const url = this.mainApiUrl.concat(Constant.OBJ_TYPE_GET_LIST)
             .replace('{sortBy}', 'name')
             .replace('{sortOrder}', 'asc')
             .replace('{searchKey}', '')

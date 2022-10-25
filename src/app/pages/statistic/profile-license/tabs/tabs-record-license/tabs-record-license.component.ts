@@ -114,26 +114,27 @@ export class TabsRecordLicenseComponent implements OnInit {
   //#region Event
 
   onModelChangeForm(event) {
-    let a = event;
-    let sear = a.trim().toLowerCase();
-    if (a == '') {
-      this.dataTableFilter = this.newData;
-    }
-    else {
-      this.dataTableFilter = this.newData.filter(x => {
-        let row = x;
-        for (let key of this.objectData) {
-          let cell = row[key];
-          if (cell != null) {
-            let cell = row[key].toString().toLowerCase()
-            if (cell.includes(sear)) {
-              return row
-            }
-          }
-        }
-      });
-    }
-    // this.changePage();
+    // let a = event;
+    // let sear = a.trim().toLowerCase();
+    // if (a == '') {
+    //   this.dataTableFilter = this.newData;
+    // }
+    // else {
+    //   this.dataTableFilter = this.newData.filter(x => {
+    //     let row = x;
+    //     for (let key of this.objectData) {
+    //       let cell = row[key];
+    //       if (cell != null) {
+    //         let cell = row[key].toString().toLowerCase()
+    //         if (cell.includes(sear)) {
+    //           return row
+    //         }
+    //       }
+    //     }
+    //   });
+    // }
+    this.searchKey = event.search_string;
+    this.changePage(1);
   }
 
   changePage($event) {
@@ -215,7 +216,7 @@ export class TabsRecordLicenseComponent implements OnInit {
 
   async getdataPBCert(item) {
     let url = await this.statistictService.checkDataCallApiRecordPBCert(this.static, item.code);
-    this.statistictService.createStatisticPBCertRecordListPaging(this.page, this.pageSize, "code", "asc", "", url).subscribe(rs => {
+    this.statistictService.createStatisticPBCertRecordListPaging(this.page, this.pageSize, "code", "asc", this.searchKey, url).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code === 0) {
         this.allDataTable = result.data.content;
@@ -236,7 +237,7 @@ export class TabsRecordLicenseComponent implements OnInit {
 
   async getdataPBDoc(item) {
     let url = await this.statistictService.checkDataCallApiRecordPBDoc(this.static, item.code);
-    this.statistictService.createStatisticPBDocRecordListPaging(this.page, this.pageSize, "code", "asc", "", url).subscribe(rs => {
+    this.statistictService.createStatisticPBDocRecordListPaging(this.page, this.pageSize, "code", "asc", this.searchKey, url).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code === 0) {
         this.allDataTable = result.data.content;

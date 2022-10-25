@@ -12,6 +12,7 @@ import { BasicService } from '@core/services/basic/basic.service';
 import { BaseEntModel, SupportedDomesticModel } from '../../../shared/models/extended-data.model';
 import { PopupConfig } from '@reused/shared/config/popup.config';
 import { AutoFormProcess } from "@core/lib/auto-form-process";
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'app-create',
@@ -35,6 +36,7 @@ export class CreateComponent implements OnInit {
   showingData: SupportedDomesticModel = new SupportedDomesticModel;
   currentObjFields: LayerFieldsModel[] = [];
   allBaseEntData: BaseEntModel[] = [];
+  currentMenuRoute: string = Basic.getLocationPathName();
   extendedCode: string = "";
 
   constructor(private extendedDataService: ExtendedDataService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, 
@@ -52,11 +54,11 @@ export class CreateComponent implements OnInit {
   checkPageType(){
     if (this.dataId) {
       this.isCreatePage = false;
-      this.extendedCode = window.location.pathname.replace("/data-management/extended/", "").replace("/update/"+this.dataId, "");
+      this.extendedCode = this.currentMenuRoute.replace("/data-management/extended/", "").replace("/update/"+this.dataId, "");
     }
     else {
       this.isCreatePage = true;
-      this.extendedCode = window.location.pathname.replace("/data-management/extended/", "").replace("/create", "");
+      this.extendedCode = this.currentMenuRoute.replace("/data-management/extended/", "").replace("/create", "");
     }
     this.loadObjFieldsData();
   }

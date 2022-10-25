@@ -1058,7 +1058,7 @@ export class MapOLService {
   }
 
   public getEnterpriseDpiByCode(code: string) {
-    const url = this.MAIN_API_URL
+    const url = this.ITD_API_URL
       .concat(LayerConstant.ENTERPRISE_DPI_GET_DETAIL_BY_CODE)
       .replace("{code}", code);
 

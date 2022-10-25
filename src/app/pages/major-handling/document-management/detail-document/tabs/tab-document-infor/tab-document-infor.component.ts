@@ -173,10 +173,10 @@ export class TabDocumentInforComponent implements OnInit {
         this.fileInfoUploadedProcessing = [];
         this.fileInfoUploadedSignature = [];
         for (let item of result.data) {
-          if (item.attachmentType.code === AttachmentType.Processing) {
+          if (item?.attachmentType?.code === AttachmentType.Processing) {
             this.fileInfoUploadedProcessing.push(createUploadModel(item));
           }
-          if (item.attachmentType.code === AttachmentType.Signature) {
+          if (item?.attachmentType?.code === AttachmentType.Signature) {
             this.fileInfoUploadedSignature.push(createUploadModel(item));
           }
         }

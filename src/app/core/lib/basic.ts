@@ -1,5 +1,11 @@
+import { environment } from "@env/environment";
 import { FileSizeType } from "@shared/enums/fileSizeType";
+
 export class Basic {
+    public static getLocationPathName() {
+        return window.location.pathname.replace(environment.BASE_HREF, '');
+    }
+
     public static addDays (date, daysToAdd) {
         var _24HoursInMilliseconds = 86400000;
         return new Date(date.getTime() + daysToAdd * _24HoursInMilliseconds);
@@ -291,7 +297,6 @@ export class Basic {
 
         const [date, time] = dateTime.split(' ');
         const [year, month, day] = date.split('-');
-        // console.log(`${day}-${month}-${year}`);
         if (time) return `${time} ${day}-${month}-${year}`;
         else return `${day}-${month}-${year}`;
     }

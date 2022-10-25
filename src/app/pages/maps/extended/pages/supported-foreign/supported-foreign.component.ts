@@ -12,6 +12,7 @@ import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.compo
 import { TranslateService } from '@ngx-translate/core';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'app-supported-foreign',
@@ -21,7 +22,8 @@ import { PermissionType } from '@core/services/permission/enums/permission.enum'
 export class SupportedForeignComponent implements OnInit {
   currentLayer: LayerListModel = new LayerListModel;
   currentObjFields: LayerFieldsModel[] = [];
-  extendedCode: string = window.location.pathname.replace("/data-management/extended/", "");
+  currentMenuRoute: string = Basic.getLocationPathName();
+  extendedCode: string = this.currentMenuRoute.replace("/data-management/extended/", "");
   showingData: SupportedForeignModel[] = [];
   totalData: number = 0;
 

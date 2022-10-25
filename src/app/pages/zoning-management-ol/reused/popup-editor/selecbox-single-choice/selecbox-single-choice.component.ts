@@ -33,7 +33,7 @@ export class SelecboxSingleChoiceComponent implements OnInit {
   }
 
   loadData(){
-    if (this.apiUrl == "{MainApiURL}/ObjType/byObjClass/PlanningStatus?sortBy=code&sortOrder=asc&searchKey=" && this.planningType) {
+    if (this.apiUrl == "{CatApiURL}/ObjType/byObjClass/PlanningStatus?sortBy=code&sortOrder=asc&searchKey=" && this.planningType) {
       this.apiUrl = this.apiUrl + this.planningType;
     }
     this.fieldsService.getSelectboxForPopupEditor(this.apiUrl).subscribe(rs => {

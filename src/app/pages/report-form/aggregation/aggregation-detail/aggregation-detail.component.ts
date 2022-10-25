@@ -23,7 +23,7 @@ export class AggregationDetailComponent implements OnInit {
   filterData = [];
 
   boolen = false;
-  objectData = ["reportTemplateName", "description"];
+  objectData = ["businessName", "valueField"];
   page: number = 1;
   pageSize: number = 7;
   collectionSize: number;
@@ -91,7 +91,6 @@ export class AggregationDetailComponent implements OnInit {
     }
     this.reported.getAggregationDetail('code', 'asc', '', this.reportTemplateCode, this.businessCodeArr).subscribe(res => {
       if (res.code == 0) {
-        // console.log(res.data);
         this.allDataTable = res.data;
         this.dataTableFilter = this.allDataTable;
         this.convertDatasource();
@@ -122,13 +121,15 @@ export class AggregationDetailComponent implements OnInit {
     }
     else {
       this.filterData = this.allDataTable.filter(x => {
-        let row = x;
-        for (let key of this.objectData) {
-          let cell = row[key];
-          if (cell != null) {
-            let cell = row[key].toString().toLowerCase()
-            if (cell.includes(sear)) {
-              return row
+        let rows = x;
+        for (const row of rows) {
+          for (let key of this.objectData) {
+            let cell = row[key];
+            if (cell != null) {
+              let cell = row[key].toString().toLowerCase()
+              if (cell.includes(sear)) {
+                return row
+              }
             }
           }
         }
@@ -139,20 +140,15 @@ export class AggregationDetailComponent implements OnInit {
   }
 
   getBusinessSubmittedList(row) {
-    // console.log('getBusinessSubmittedList', row);
   }
 
   choseReportAggregation(row) {
-    // console.log('choseReportAggregation', row);
   }
 
   onCheckValue(row, checkValue) {
-    console.log("row", row);
-    // console.log("checkValue", checkValue);
   }
 
   isCheckValue(val) {
-    // console.log("isCheckValue", val);
   }
 
   aggregateDownloadFile(type) {
@@ -180,7 +176,6 @@ export class AggregationDetailComponent implements OnInit {
     let obj1: any = {};
     this.dsValue = [];
     this.dsHeader = [];
-    //console.log(this.dataTableFilter);
     for (let i = 0; i < this.dataTableFilter.length; i++) {
       // get value
       obj1 = {};
@@ -215,9 +210,6 @@ export class AggregationDetailComponent implements OnInit {
         
     //   }
     // }
-    //console.log("obj3", obj3);
-    console.log("dsValue", this.dsValue);
-    //console.log("dsHeader", this.dsHeader);
   }
   
 }

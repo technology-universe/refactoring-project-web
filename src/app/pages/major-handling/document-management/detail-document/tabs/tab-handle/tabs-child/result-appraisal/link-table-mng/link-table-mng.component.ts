@@ -185,7 +185,6 @@ export class LinkTableMngForDocComponent implements OnInit {
         this.isShowLoading = false;
         if (result.code == 0) {
           this.showingData = result.data;
-          console.log("showingData", this.showingData);
           this.getLayerFields(this.childData.code, this.childData.subCode);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
