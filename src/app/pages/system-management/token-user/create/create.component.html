@@ -1,0 +1,103 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-system_management" | translate}}</a></li>
+            <li class="breadcrumb-item"><a routerLink="/system-management/user">{{"sidebar-menu-system_management_user" | translate}}</a></li>
+            <li *ngIf="isCreatePage" class="breadcrumb-item active" aria-current="page">{{"user-create-title" | translate}}</li>
+            <li *ngIf="!isCreatePage" class="breadcrumb-item active" aria-current="page">{{"user-edit-title" | translate}}</li>
+          </ol>
+        </nav>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="detail-page">
+                <div class="title">
+                    <span *ngIf="isCreatePage">{{'user-create-title' | translate}}</span>
+                    <span *ngIf="!isCreatePage">{{'user-edit-title' | translate}}</span>
+                </div>  
+                <div class="pr-5 pl-5">
+                    <form class="form" [formGroup]='actionFormGroup' (keydown.enter)="$event.preventDefault()">
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12">
+                                <div class="row mb-3">
+                                    <label for="lastName" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-lastname' | translate}} <span style="color:red;">*</span></label>
+                                    <div class="col-lg-8 col-md-6">
+                                        <input type="text" [autofocus]="!isCreatePage" class="form-control form-control-lg" id="lastName" formControlName="lastName" placeholder="{{'user-lastname' | translate}}">
+                                        <div *ngIf="lastName.invalid && (lastName.dirty || lastName.touched)" class="error-status">
+                                            <div *ngIf="lastName.errors.required">
+                                                {{'validate-lastname_require' | translate}}
+                                            </div>
+                                            <div *ngIf="!lastName.errors.required && lastName.invalid">
+                                                {{'validate-lastname_invalid' | translate}}
+                                            </div>
+                                        </div> 
+                                    </div>
+                                  </div> 
+                                <div class="row mb-3">
+                                    <label for="firstName" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-firstname' | translate}} <span style="color:red;">*</span></label>
+                                    <div class="col-lg-8 col-md-6">
+                                        <input type="text" class="form-control form-control-lg" id="firstName" formControlName="firstName" placeholder="{{'user-firstname' | translate}}">
+                                        <div *ngIf="firstName.invalid && (firstName.dirty || firstName.touched)" class="error-status">
+                                              <div *ngIf="firstName.errors.required">
+                                                  {{'validate-firstname_require' | translate}}
+                                              </div>
+                                              <div *ngIf="!firstName.errors.required && firstName.invalid">
+                                                  {{'validate-firstname_invalid' | translate}}
+                                              </div>
+                                        </div> 
+                                    </div>
+                                </div>  
+                                <div class="row mb-3">
+                                    <label for="email" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-mail' | translate}} <span style="color:red;">*</span></label>
+                                    <div class="col-lg-8 col-md-6">
+                                        <input type="text" class="form-control form-control-lg" id="email" formControlName="email" placeholder="{{'user-mail' | translate}}">
+                                        <div *ngIf="email.invalid && (email.dirty || email.touched)" class="error-status">
+                                            <div *ngIf="email.errors.required">
+                                                {{'validate-mail_require' | translate}}
+                                            </div>
+                                            <div *ngIf="!email.errors.required && email.invalid">
+                                                {{'validate-mail_invalid' | translate}}
+                                            </div>
+                                        </div> 
+                                    </div>
+                                </div> 
+                                <div class="row mb-3">
+                                    <label for="phone" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-phone' | translate}}</label>
+                                    <div class="col-lg-8 col-md-6">
+                                        <input type="text" class="form-control form-control-lg" id="phone" formControlName="phone" placeholder="{{'user-phone' | translate}}">
+                                        <div *ngIf="phone.value && phone.invalid" class="error-status">
+                                            {{'validate-phone_invalid' | translate}}
+                                        </div> 
+                                    </div>
+                                </div> 
+                                <div class="row mb-3">
+                                    <label for="note" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-note' | translate}}</label>
+                                    <div class="col-lg-8 col-md-6">
+                                        <input type="text" class="form-control form-control-lg" id="note" formControlName="note" placeholder="{{'user-note' | translate}}">
+                                    </div>
+                                </div> 
+                                <div class="row mb-3">
+                                    <label for="note" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-status' | translate}}</label>
+                                    <div class="col-lg-8 col-md-6">
+                                        <input type="checkbox" id="status" formControlName="status" [checked]="status" (change)="onChangeStatus($event)" placeholder="{{'user-status' | translate}}" />
+                                    </div>
+                                </div> 
+                            </div>
+                        </div>                      
+                    </form>
+                    <div class="row mb-3">
+                        <div class="col-12 text-right">
+                            <button *ngIf="isCreatePage" class="btn btn-success p-2" [disabled]="disabledCreateButton()" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+                            <button *ngIf="!isCreatePage" class="btn btn-success p-2" [disabled]="disabledEditButton()" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+                            <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
