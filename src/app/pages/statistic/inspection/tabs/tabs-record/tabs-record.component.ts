@@ -208,28 +208,28 @@ export class TabsRecordComponent implements OnInit {
   }
 
   onModelChangeForm(event) {
-    let a = event;
-    let sear = a.trim().toLowerCase();
-    if (a == '') {
-      this.dataTableFilter = this.newData;
-    }
-    else {
-      this.filterData = this.newData.filter(x => {
-        let row = x;
-        for (let key of this.objectData) {
-          let cell = row[key];
-          if (cell != null) {
-            let cell = row[key].toString().toLowerCase()
-            if (cell.includes(sear)) {
-              return row
-            }
-          }
-        }
-      });
-      this.dataTableFilter = this.filterData;
-    }
+    // let a = event;
+    // let sear = a.trim().toLowerCase();
+    // if (a == '') {
+    //   this.dataTableFilter = this.newData;
+    // }
+    // else {
+    //   this.filterData = this.newData.filter(x => {
+    //     let row = x;
+    //     for (let key of this.objectData) {
+    //       let cell = row[key];
+    //       if (cell != null) {
+    //         let cell = row[key].toString().toLowerCase()
+    //         if (cell.includes(sear)) {
+    //           return row
+    //         }
+    //       }
+    //     }
+    //   });
+    //   this.dataTableFilter = this.filterData;
+    // }
+    this.searchKey = event.search_string;
     this.changePage(1);
-    this.searchKey = sear;
   }
 
   // onChangeCriterion(e) {

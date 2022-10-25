@@ -23,7 +23,7 @@ export class AggregationDetailComponent implements OnInit {
   filterData = [];
 
   boolen = false;
-  objectData = ["reportTemplateName", "description"];
+  objectData = ["businessName", "valueField"];
   page: number = 1;
   pageSize: number = 7;
   collectionSize: number;
@@ -121,13 +121,15 @@ export class AggregationDetailComponent implements OnInit {
     }
     else {
       this.filterData = this.allDataTable.filter(x => {
-        let row = x;
-        for (let key of this.objectData) {
-          let cell = row[key];
-          if (cell != null) {
-            let cell = row[key].toString().toLowerCase()
-            if (cell.includes(sear)) {
-              return row
+        let rows = x;
+        for (const row of rows) {
+          for (let key of this.objectData) {
+            let cell = row[key];
+            if (cell != null) {
+              let cell = row[key].toString().toLowerCase()
+              if (cell.includes(sear)) {
+                return row
+              }
             }
           }
         }

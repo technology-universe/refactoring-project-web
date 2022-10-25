@@ -82,7 +82,7 @@ export class CreateDigitizedRecordComponent implements OnInit {
   ngOnInit() {
     this.years = this.getyear();
     this.getListDepartment();
-    // this.getAdmstrProcedSector();
+    this.getAdmstrProcedSector();
   }
   getyear() {
     let startYear = 2000;

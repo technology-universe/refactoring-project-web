@@ -24,6 +24,7 @@ export class DocumentService {
 
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
+  itdApiUrl = environment.ITD_API_URL;
   catApiUrl = environment.CAT_API_URL;
   reportAPI = environment.REPORT_API_URL;
   pbApiUrl = environment.PB_API_URL;
@@ -240,7 +241,7 @@ export class DocumentService {
   }
 
   getInfoLayerById(layer, id) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.GET_INFO_BY_BUSINESSCODE}`
+    const url = `${this.itdApiUrl}${BusiProcConstant.GET_INFO_BY_BUSINESSCODE}`
       .replace('{code}', id.trim())
       .replace('{layer}', layer);
 
