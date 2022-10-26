@@ -257,22 +257,26 @@ export class MapOLService {
   }
 
   public initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities: any): Tile<TileSource> {
-    const options = optionsFromCapabilities(WMTSCapabilities, {
-      layer: this.DISTRICT_CODE,
-      matrixSet: this.CUSTOM_GRID,
-    });
-    options.cacheSize = 256;
-    options.urls = options.urls.map(url => {
-      const newUrl = url.replace(this.HOST_NAME, this.MAPPROXY_URL).replace(this.HOST_NAME_ORIGIN + '/wmts', this.MAPPROXY_URL + '/wmts');
-      return newUrl;
-    });
-    this._districtTileSource = this._districtTileSource ? this._districtTileSource : new WMTS(options);
-
-    const layer = this.initTileLayer(this._districtTileSource);
-    layer.unset('maxResolution');
-    layer.setMinResolution(this.MAX_RESOLUTION);
-
-    return layer;
+    try {
+      const options = optionsFromCapabilities(WMTSCapabilities, {
+        layer: this.DISTRICT_CODE,
+        matrixSet: this.CUSTOM_GRID,
+      });
+      options.cacheSize = 256;
+      options.urls = options.urls.map(url => {
+        const newUrl = url.replace(this.HOST_NAME, this.MAPPROXY_URL).replace(this.HOST_NAME_ORIGIN + '/wmts', this.MAPPROXY_URL + '/wmts');
+        return newUrl;
+      });
+      this._districtTileSource = this._districtTileSource ? this._districtTileSource : new WMTS(options);
+  
+      const layer = this.initTileLayer(this._districtTileSource);
+      layer.unset('maxResolution');
+      layer.setMinResolution(this.MAX_RESOLUTION);
+      return layer;
+    } catch (error) {
+      const layer = this.initDistrictTileLayer();
+      return layer;
+    }
   }
 
   public initWardTileLayer(): Tile<TileSource> {
