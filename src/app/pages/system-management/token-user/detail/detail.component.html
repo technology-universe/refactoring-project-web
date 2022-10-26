@@ -6,7 +6,7 @@
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
           <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-system_management" | translate}}</a></li>
-            <li class="breadcrumb-item"><a routerLink="/system-management/user">{{"sidebar-menu-system_management_user" | translate}}</a></li>
+            <li class="breadcrumb-item"><a routerLink="/system-management/token">{{"sidebar-menu-system_management_user_token" | translate}}</a></li>
             <li class="breadcrumb-item active" aria-current="page">{{"user-detail-title" | translate}}</li>
           </ol>
         </nav>
@@ -16,7 +16,7 @@
         <div class="card-body">
             <div class="detail-page">
                 <div class="row" *ngIf="userDetail">
-                    <div class="col-md-6 col-12 pl-2 pr-2 stretch-card">    
+                    <div class="col-md-4 col-12 pl-2 pr-2 stretch-card">    
                         <div class="group-infor mt-3">
                             <label class="group-label">{{'user-detail-title' | translate}}</label>
                             <div class="group-content pl-3">
@@ -27,13 +27,13 @@
                                         <span *ngIf="!(userDetail.firstName || userDetail.lastName)"><i>{{'global_no-infor' | translate}}</i></span>
                                     </div>
                                 </div> 
-                                <div class="row mb-1">
+                                <!-- <div class="row mb-1">
                                     <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'global_avatar' | translate}}:</p>
                                     <div class="col-lg-9 col-md-8 col-8">
                                         <img *ngIf="checkAvatarUrl(userDetail.avatarUrl)" src="{{userDetail.avatarUrl}}" class="rounded-circle" alt="" width="150" height="150">
                                         <span *ngIf="!checkAvatarUrl(userDetail.avatarUrl)" class="avatar-title user-default-avt bg-primary">{{userDetail.lastName.charAt(0)}}{{userDetail.firstName.charAt(0)}}</span>
                                     </div>
-                                </div>
+                                </div> -->
                                 <div class="row mb-1">
                                     <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-contact' | translate}}:</p>
                                     <div class="col-lg-9 col-md-8 col-8">
@@ -47,35 +47,36 @@
                                             <span class="pl-2" *ngIf="userDetail.phone">{{userDetail.phone}}</span>
                                             <span *ngIf="!userDetail.phone" class="not-found-content pl-2"><i>{{'global_no-infor' | translate}}</i></span>
                                         </p>
-                                        <p class="mb-3" *ngIf="userDetail.secondPhone" title="{{'user-secondphone' | translate}}">
-                                            <span class="mdi mdi-phone-plus-outline text-info"></span> 
-                                            <span class="pl-2">{{userDetail.secondPhone}}</span>
-                                        </p>
                                     </div>
                                 </div>
+                                <div class="row mb-1">
+                                    <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-note' | translate}}:</p>
+                                    <div class="col-lg-9 col-md-8 col-8">
+                                        <span *ngIf="userDetail.not" class="font-weight-bold">{{userDetail.not}}</span>
+                                        <span *ngIf="!userDetail.not"><i>{{'global_no-infor' | translate}}</i></span>
+                                    </div>
+                                </div> 
+                                <div class="row mb-1">
+                                    <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-status' | translate}}:</p>
+                                    <div class="col-lg-9 col-md-8 col-8">
+                                        <label *ngIf="userDetail.status === '0'" class="badge badge-pill badge-bg-danger">Không hoạt động</label>
+                                        <label *ngIf="userDetail.status === '1'" class="badge badge-pill badge-bg-success">Hoạt động</label>
+                                    </div>
+                                </div> 
                             </div>
                         </div>
                     </div>
-                    <!-- <div class="col-md-6 col-12 pl-2 pr-2 stretch-card">    
+                    <div class="col-md-8 col-12 pl-2 pr-2 stretch-card">    
                         <div class="group-infor mt-3">
-                            <label class="group-label">{{'user-account' | translate}}</label>
+                            <label class="group-label">{{'user-token-info' | translate}}</label>
                             <div class="group-content pl-3">
-                                <div class="row mb-1">
-                                    <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-username' | translate}}:</p>
-                                    <div class="col-lg-9 col-md-8 col-8">                           
-                                        <span class="font-weight-bold">{{userDetail.username}}</span>
-                                    </div>
-                                </div>
+                                <app-token-info [userID]="userId" ></app-token-info>
                             </div>
                         </div>
-                    </div> -->
+                    </div>
                 </div>
-                <!-- <div class="w-100 mt-3 text-center">
-                    <button class="btn btn-primary p-2" (click)="edit()"><span class="mdi mdi-pencil"></span> {{'global_edit' | translate}}</button>
-                    <button class="btn btn-danger p-2 ml-2" (click)="delete()"><span class="mdi mdi-delete"></span> {{'global_delete' | translate}}</button>
-                </div> -->
             </div>
         </div>
     </div>
 </div>
-<!-- <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal> -->
+

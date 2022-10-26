@@ -1,0 +1,42 @@
+<ng-template #createTokenModal let-modal>
+    <div class="modal-header">
+        <h5 class="modal-title">{{ modalTitle | translate}}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <div class="col-12">
+            <form class="form" [formGroup]='actionFormGroup'>
+                <div class="row mb-3">
+                    <label for="startDate" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-token-start_date' | translate}} <span style="color:red;">*</span></label>
+                    <div class="col-lg-8 col-md-6">
+                        <input type="date" class="form-control form-control-lg" [attr.disabled]="!isCreateModal ? '' : null" id="startDate" formControlName="startDate" placeholder="{{'user-token-start_date' | translate}}">
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <label for="expiredDate" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-token-expired_date' | translate}} <span style="color:red;">*</span></label>
+                    <div class="col-lg-8 col-md-6">
+                        <input type="date" class="form-control form-control-lg" id="expiredDate" formControlName="expiredDate" placeholder="{{'user-token-expired_date' | translate}}">
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <label for="note" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-note' | translate}}</label>
+                    <div class="col-lg-8 col-md-6">
+                        <input type="text" class="form-control form-control-lg" id="note" formControlName="note" placeholder="{{'user-note' | translate}}">
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <label for="note" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-status' | translate}}</label>
+                    <div class="col-lg-8 col-md-6">
+                        <input type="checkbox" id="status" formControlName="status" [checked]="status" (change)="onChangeStatus($event)" placeholder="{{'user-status' | translate}}" />
+                    </div>
+                </div> 
+            </form>
+        </div>
+    </div>
+    <div class="modal-footer mx-auto">
+        <button type="button" class="btn btn-success mr-2 p-2" (click)="clickLink()">{{'global_submit' | translate}}</button>
+        <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_cancel' | translate}}</button>
+    </div>
+  </ng-template>

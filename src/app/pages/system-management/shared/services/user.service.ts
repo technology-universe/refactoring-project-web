@@ -170,4 +170,47 @@ export class UserService {
 
     return this.http.delete(url);
   }
+
+  // token
+  getListTokenByUserId(userId: string) {
+    const url = this.systemApiUrl.concat(Constant.TOKEN_THIRD_PARTY_BY_USER_ID)
+      .replace('{id}', userId);
+
+    return this.http.get(url);
+  }
+
+  createToken(data) {
+    const url = this.systemApiUrl.concat(Constant.TOKEN_THIRD_PARTY_CRUD)
+      .replace('/{id}', '');
+
+    return this.http.post(url, data);
+  }
+
+  getTokenById(id: string) {
+    const url = this.systemApiUrl.concat(Constant.TOKEN_THIRD_PARTY_CRUD)
+      .replace('{id}', id);
+
+    return this.http.get(url);
+  }
+
+  updateToken(id: string, data) {
+    const url = this.systemApiUrl.concat(Constant.TOKEN_THIRD_PARTY_CRUD)
+      .replace('{id}', id);
+
+    return this.http.put(url, data);
+  }
+
+  deleteToken(id: string) {
+    const url = this.systemApiUrl.concat(Constant.TOKEN_THIRD_PARTY_CRUD)
+      .replace('{id}', id);
+
+    return this.http.delete(url);
+  }
+
+  sendTokenToMail(id: string) {
+    const url = this.systemApiUrl.concat(Constant.TOKEN_THIRD_PARTY_EMAIL)
+      .replace('{id}', id);
+
+    return this.http.post(url, {});
+  }
 }
