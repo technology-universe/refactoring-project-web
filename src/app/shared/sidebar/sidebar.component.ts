@@ -86,6 +86,9 @@ export class SidebarComponent implements OnInit {
     this.routerService.events.subscribe((val) => {
       if (val instanceof NavigationEnd) {
         this.activeUrl = this.getMainRouterURL();
+        this.showMenuData.forEach(menu => {
+          menu.isExpand = this.activeUrl.includes(menu.routerLink);
+        });
       }
     });
 
@@ -270,7 +273,7 @@ export class SidebarComponent implements OnInit {
           child: [
             {
               name: "Khai thác dữ liệu",
-              routerLink: `/${SystemRoutingEnum.DATA_MANAGEMENT}/maps-ol`,
+              routerLink: `/${SystemRoutingEnum.DATA_MANAGEMENT}/maps`,
             },
             {
               name: "Quản lý dữ liệu mở rộng",
@@ -324,7 +327,7 @@ export class SidebarComponent implements OnInit {
           child: [
             {
               name: "Dữ liệu quy hoạch",
-              routerLink: `/${SystemRoutingEnum.ZONING_MANAGEMENT}-ol/data`,
+              routerLink: `/${SystemRoutingEnum.ZONING_MANAGEMENT}/data`,
             },
             {
               name: "Danh mục giai đoạn",

@@ -22,7 +22,7 @@
                     <ng-container *ngSwitchCase="'Button'">
                         <td class="text-center text-break">
                             <ng-container [ngSwitch]="menuRoute">
-                                <ng-container *ngSwitchCase="'/dmit/report-form/management'">
+                                <ng-container *ngSwitchCase="'/report-form/management'">
                                     <button *ngIf="proc.status.code == '0'" class="btn btn-action" title="{{'enterprise-simple-report-management-design-report' | translate}}" (click)="designForm(proc)">
                                                 <span class="mdi mdi-note-plus-outline text-danger"></span>
                                             </button>
@@ -39,7 +39,7 @@
                                                 <span class="mdi mdi-delete text-danger"></span>
                                             </button>
                                 </ng-container>
-                                <ng-container *ngSwitchCase="'/dmit/report-form/publication'">
+                                <ng-container *ngSwitchCase="'/report-form/publication'">
                                     <button *ngIf="proc?.status?.code != 0" class="btn btn-action" title="{{'global_edit' | translate}}" (click)="publicForm(proc)">
                                         <span class="mdi mdi-pencil text-primary"></span>
                                     </button>

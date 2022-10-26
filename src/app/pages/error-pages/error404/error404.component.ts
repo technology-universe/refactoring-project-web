@@ -17,7 +17,7 @@ export class Error404Component implements OnInit {
   }
 
   back(){
-    let redirectUrl = `${SystemRoutingEnum.DATA_MANAGEMENT}/maps-ol`;
+    let redirectUrl = `${SystemRoutingEnum.DATA_MANAGEMENT}/maps`;
     if (this.userRole == "ENTERPRISE") {
       redirectUrl = SystemRoutingEnum.BUSINESS_REPORT
     }
