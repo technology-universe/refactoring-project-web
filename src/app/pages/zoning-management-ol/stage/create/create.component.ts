@@ -111,7 +111,7 @@ export class CreateComponent implements OnInit {
     }
 
     back() {
-        this.routerService.navigate(['/zoning-management-ol/stage'], { queryParams: {} });
+        this.routerService.navigate(['/zoning-management/stage'], { queryParams: {} });
     }
 
     submit() {
@@ -133,7 +133,7 @@ export class CreateComponent implements OnInit {
                         if (result.code == 0) {
                             this.toast.success(this.translate.instant("create-success"));
 
-                            this.routerService.navigate(['/zoning-management-ol/stage'], {});
+                            this.routerService.navigate(['/zoning-management/stage'], {});
                         } else {
                             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                         }
@@ -151,7 +151,7 @@ export class CreateComponent implements OnInit {
                         if (result.code == 0) {
                             this.toast.success(this.translate.instant("update-success"));
 
-                            this.routerService.navigate(['/zoning-management-ol/stage'], {});
+                            this.routerService.navigate(['/zoning-management/stage'], {});
                         } else {
                             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                         }

@@ -128,5 +128,8 @@ export const Constant = {
     //DOCUMENT
     GET_STATUS_OF_DOC:'SysStatus/byObjClass/PBDocument',
     GET_STATUS_BY_OBJCLASS:'SysStatus/byObjClass/{typeCode}',
-
+    //TOKEN_USER
+    SYS_USER_THIRD_PARTY: 'SysUserThirdParty',
+    SYS_USER_THIRD_PARTY_CRUD: 'SysUserThirdParty/{id}',
+    SYS_USER_THIRD_PARTY_LIST_PAGING: 'SysUserThirdParty/listPaging?pageIndex={page}&pageSize={pageSize}&searchKey={searchKey}',
 }

@@ -5,6 +5,7 @@ import { AuthGuard } from '@core/guard/auth.guard';
 const routes: Routes = [
   { path: '', redirectTo: 'user', pathMatch: 'full' },
   { path: 'user', canLoad:[AuthGuard], loadChildren: () => import('./user/user.module').then(m => m.UserModule) },
+  { path: 'token', canLoad:[AuthGuard], loadChildren: () => import('./token-user/token-user.module').then(m => m.TokenUserModule) },
   { path: 'enterprise', canLoad:[AuthGuard], loadChildren: () => import('./ent-management/ent-management.module').then(m => m.EntManagementModule) },
   { path: 'permission', canLoad:[AuthGuard], loadChildren: () => import('./permission/permission.module').then(m => m.PermissionModule) },
   { path: 'mail', canLoad:[AuthGuard], loadChildren: () => import('./mail/mail.module').then(m => m.MailModule) },

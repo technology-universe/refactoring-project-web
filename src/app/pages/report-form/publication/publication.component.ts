@@ -14,6 +14,7 @@ import { BasicService } from "@core/services/basic/basic.service";
 import { LayerListService } from "@app/core/services/layerlist/layerlist.service";
 import { ReportManagementService } from "../shared/services/report-management.service";
 import { ConfirmModalComponent } from "@app/reused/confirm-modal/confirm-modal.component";
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
 	selector: "app-publication",
@@ -21,7 +22,7 @@ import { ConfirmModalComponent } from "@app/reused/confirm-modal/confirm-modal.c
 	styleUrls: ["./publication.component.scss"],
 })
 export class PublicationComponent implements OnInit {
-	currentMenuRoute: string = window.location.pathname;
+	currentMenuRoute: string = Basic.getLocationPathName();
 	title: string;
 	subTitle: string;
 	modalType: string;
