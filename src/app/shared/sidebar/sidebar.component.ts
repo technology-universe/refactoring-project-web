@@ -194,6 +194,10 @@ export class SidebarComponent implements OnInit {
               routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/user`,
             },
             {
+              name: "Quản trị token",
+              routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/token`,
+            },
+            {
               name: "Quản trị doanh nghiệp",
               routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/enterprise`,
             },

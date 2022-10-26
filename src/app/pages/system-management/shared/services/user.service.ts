@@ -132,4 +132,42 @@ export class UserService {
     const url = this.catApiUrl.concat(Constant.DEPARTMENT_GET_LIST);
     return this.http.get(url);
   }
+
+  // token-user
+  getListTokenUserPaging(page: number, pageSize: number, searchKey: string) {
+    const url = this.systemApiUrl.concat(Constant.SYS_USER_THIRD_PARTY_LIST_PAGING)
+      .replace('{page}', page.toString())
+      .replace('{pageSize}', pageSize.toString())
+      .replace('{searchKey}', searchKey);
+    
+    return this.http.get(url);
+  }
+
+  createTokenUser(data) {
+    const url = this.systemApiUrl.concat(Constant.SYS_USER_THIRD_PARTY_CRUD)
+      .replace('/{id}', '');
+
+    return this.http.post(url, data);
+  }
+
+  updateTokenUser(id: string, data) {
+    const url = this.systemApiUrl.concat(Constant.SYS_USER_THIRD_PARTY_CRUD)
+      .replace('/{id}', '');
+
+    return this.http.put(url, data);
+  }
+
+  getTokenUserById(id: string) {
+    const url = this.systemApiUrl.concat(Constant.SYS_USER_THIRD_PARTY_CRUD)
+      .replace('{id}', id);
+
+    return this.http.get(url);
+  }
+
+  deleteTokenUser(id: string) {
+    const url = this.systemApiUrl.concat(Constant.SYS_USER_THIRD_PARTY_CRUD)
+      .replace('{id}', id);
+
+    return this.http.delete(url);
+  }
 }
