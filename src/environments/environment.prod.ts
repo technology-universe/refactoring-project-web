@@ -34,7 +34,7 @@ export const environment = {
     ANDROID_URL: 'https://demo-digitalization.vnptit.vn/appdownload/doit-release/DOIT_RELEASE.apk',
     IOS_URL: 'https://demo-digitalization.vnptit.vn/appdownload/doit-release/DOIT_RELEASE.plist'
   },
-  GEOSERVER_WORK_SPACE_NAME: 'DOIT_DEV',
+  GEOSERVER_WORK_SPACE_NAME: 'DOIT_DEMO',
   GEOSERVER_URL: hostNameOrigin + '/geoserver/',
   MAPPROXY_URL: hostNameOrigin + '/mapproxy/',
 };
