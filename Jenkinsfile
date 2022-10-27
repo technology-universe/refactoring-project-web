@@ -46,7 +46,7 @@ pipeline {
                 script{
                     sh '''#! /bin/bash
                         echo "Build binary release"
-                        docker run --rm -v ${WORKSPACE}:/app node:12-alpine /bin/sh -c "cd /app;npm install;npm run build --prod --aot=true --output-hashing=all --source-map=false"
+                        docker run --rm -v ${WORKSPACE}:/app node:12-alpine /bin/sh -c "cd /app;npm install;npm run build --dev --aot=true --output-hashing=all --source-map=false"
                         DOCKER_BUILDKIT=1 docker build -f Dockerfile -t ${PROJECT_NAME}:${VERSION} .
                     '''
                 }
