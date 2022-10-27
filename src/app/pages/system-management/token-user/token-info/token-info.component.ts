@@ -18,7 +18,8 @@ export class TokenInfoComponent implements OnInit {
 
   listTokens: any = [];
 
-  @ViewChild(ConfirmModalComponent) _deleteModal;
+  @ViewChild("deleteConfirmModal") _deleteModal: ConfirmModalComponent;
+  @ViewChild("sendMailConfirmModal") _sendMailModal: ConfirmModalComponent;
   title: string;
   subTitle: string;
   modalType: string;
@@ -56,17 +57,28 @@ export class TokenInfoComponent implements OnInit {
   }
 
   sendEmail(tokenId: string) {
-    this.userService.sendTokenToMail(tokenId).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.toast.success(this.translate.instant('user-token-send_email'));
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    this.title = "user-token-confirmsendmail_title";
+    this.subTitle = "user-token-confirmsendmail_subtitle";
+    this.modalType = "sendmail";
+    let data = {
+      type: "sendmail",
+      id: tokenId
+    }
+    this._deleteModal.open(data);
   }
+
+  // sendEmailConfirm(tokenId: string) {
+  //   this.userService.sendTokenToMail(tokenId).subscribe(rs => {
+  //     let result = rs as ApiReturnModel;
+  //     if (result.code == 0) {
+  //       this.toast.success(this.translate.instant('user-token-send_email'));
+  //     } else {
+  //       if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  //     }
+  //   }, error => {
+  //     this.toast.error(error.message);
+  //   })
+  // }
 
   deleteToken(tokenId: string) {
     this.title = "user-token-confirmdelete_title";
@@ -80,13 +92,27 @@ export class TokenInfoComponent implements OnInit {
   }
 
   submitConfirm($event) {
-    if ($event.type === "delete"){
+    if ($event.type === "delete") {
       this._deleteModal.close();
       this.userService.deleteToken($event.id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant('user-token-confirmdelete_success'));
           this.loadTokens();
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.message);
+      })
+    }
+
+    else if ($event.type === "sendmail") {
+      this._deleteModal.close();
+      this.userService.sendTokenToMail($event.id).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant('user-token-send_email'));
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
