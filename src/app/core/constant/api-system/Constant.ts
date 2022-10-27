@@ -132,4 +132,8 @@ export const Constant = {
     SYS_USER_THIRD_PARTY: 'SysUserThirdParty',
     SYS_USER_THIRD_PARTY_CRUD: 'SysUserThirdParty/{id}',
     SYS_USER_THIRD_PARTY_LIST_PAGING: 'SysUserThirdParty/listPaging?pageIndex={page}&pageSize={pageSize}&searchKey={searchKey}',
+    //TOKEN
+    TOKEN_THIRD_PARTY_BY_USER_ID: 'TokenThirdParty/byUserId/{id}',
+    TOKEN_THIRD_PARTY_CRUD: 'TokenThirdParty/{id}',
+    TOKEN_THIRD_PARTY_EMAIL : 'TokenThirdParty/Mail/{id}'
 }

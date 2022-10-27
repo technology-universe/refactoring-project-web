@@ -2,12 +2,12 @@
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-account-cog mdi-18px"></i></span> 
-            {{'user-title' | translate}}
+            {{'user-token-title' | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
           <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-system_management" | translate}}</a></li>
-            <li class="breadcrumb-item active" aria-current="page">{{"sidebar-menu-system_management_user" | translate}}</li>
+            <li class="breadcrumb-item active" aria-current="page">{{"sidebar-menu-system_management_user_token" | translate}}</li>
           </ol>
         </nav>
     </div>
@@ -59,8 +59,10 @@
                                             <p *ngIf="!user.not" class="mb-1 font-weight-600"><i>{{'global_no-infor' | translate}}</i></p>
                                         </td>
                                         <td>
-                                            <p *ngIf="user.status" class="mb-1 font-weight-600">{{user.status}}</p>
-                                            <p *ngIf="!user.status" class="mb-1 font-weight-600"><i>{{'global_no-infor' | translate}}</i></p>
+                                            <label *ngIf="user.status === '0'" class="badge badge-pill badge-bg-danger">Không hoạt động</label>
+                                            <label *ngIf="user.status === '1'" class="badge badge-pill badge-bg-success">Hoạt động</label>
+                                            <!-- <p *ngIf="user.status" class="mb-1 font-weight-600">{{(user.status === "0") ? "Không hoạt động": "Hoạt động"}}</p>
+                                            <p *ngIf="!user.status" class="mb-1 font-weight-600"><i>{{'global_no-infor' | translate}}</i></p> -->
                                         </td>
                                         <td class="text-center" ngbDropdown display="static">
                                             <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(user.id)"><span class="mdi mdi-eye text-success"></span></button>
