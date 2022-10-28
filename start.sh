@@ -17,6 +17,7 @@ if [ ! -z $ANDROID_URL ]; then sed -i "s|ANDROID_URL:[^,]*|ANDROID_URL:\"$ANDROI
 if [ ! -z $IOS_URL ]; then sed -i "s|IOS_URL:[^,]*|IOS_URL:\"$IOS_URL\"|" $mainFile; fi
 if [ ! -z $GEOSERVER_URL ]; then sed -i "s|GEOSERVER_URL:[^,|^}]*|GEOSERVER_URL:\"$GEOSERVER_URL\"|" $mainFile; fi
 if [ ! -z $MAPPROXY_URL ]; then sed -i "s|MAPPROXY_URL:[^,|^}]*|MAPPROXY_URL:\"$MAPPROXY_URL\"|" $mainFile; fi
+if [ ! -z $GEOSERVER_WORK_SPACE_NAME ]; then sed -i "s|GEOSERVER_WORK_SPACE_NAME:[^,|^}]*|GEOSERVER_WORK_SPACE_NAME:\"$GEOSERVER_WORK_SPACE_NAME\"|" $mainFile; fi
 
 # Start nginx
 nginx -g "daemon off;"
