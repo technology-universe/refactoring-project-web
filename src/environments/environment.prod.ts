@@ -1,23 +1,23 @@
-const hostname: string = 'https://10.70.123.96/api';
-const hostNameOrigin: string = new URL(hostname).origin;
+const hostNameAPI: string = 'https://10.70.123.96/api';
+const hostNameOrigin: string = new URL(hostNameAPI).origin;
 const arcgisServerHost: string = 'https://vnptbinhduong.vn:6444';
 export const environment = {
   production: true,
-  HOST_NAME: hostname,
+  HOST_NAME_API: hostNameAPI,
   HOST_NAME_ORIGIN: hostNameOrigin,
   BASE_HREF: '/dmit',
-  SYSTEM_API_URL: hostname + '/doit-api-system/v1/',
-  MAIN_API_URL: hostname + '/doit-api-main/v1/',
-  CAT_API_URL: hostname + '/doit-api-cat/v1/',
-  ITD_API_URL: hostname + '/doit-api-itd/v1/',
-  ITP_API_URL: hostname + '/doit-api-itp/v1/',
-  PB_API_URL: hostname + '/doit-api-pb/v1/',
-  SURVEY_API_URL: hostname + '/doit-api-fieldsurveytool/v1/',
-  NOTIFICATION_API_URL: hostname + '/doit-api-notification/v1/',
+  SYSTEM_API_URL: hostNameAPI + '/doit-api-system/v1/',
+  MAIN_API_URL: hostNameAPI + '/doit-api-main/v1/',
+  CAT_API_URL: hostNameAPI + '/doit-api-cat/v1/',
+  ITD_API_URL: hostNameAPI + '/doit-api-itd/v1/',
+  ITP_API_URL: hostNameAPI + '/doit-api-itp/v1/',
+  PB_API_URL: hostNameAPI + '/doit-api-pb/v1/',
+  SURVEY_API_URL: hostNameAPI + '/doit-api-fieldsurveytool/v1/',
+  NOTIFICATION_API_URL: hostNameAPI + '/doit-api-notification/v1/',
   API_LGSP: 'https://api.binhduong.gov.vn:8687/',
-  REPORT_API_URL: hostname + '/doit-api-report/v1/',
-  UPLOAD_FILE_API_URL: hostname + '/doit-api-system/v1/File/UploadNew/',
-  DOWNLOAD_FILE_API_URL: hostname + '/doit-api-system/v1/File/DownloadNew/',
+  REPORT_API_URL: hostNameAPI + '/doit-api-report/v1/',
+  UPLOAD_FILE_API_URL: hostNameAPI + '/doit-api-system/v1/File/UploadNew/',
+  DOWNLOAD_FILE_API_URL: hostNameAPI + '/doit-api-system/v1/File/DownloadNew/',
   ARCGIS_SERVER_URL: arcgisServerHost + '/arcgis/rest/services',
   ARCGIS_SXD_URL: 'http://gisxd.binhduong.gov.vn:81',
   MQTT: {
