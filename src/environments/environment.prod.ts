@@ -23,16 +23,16 @@ export const environment = {
   MQTT: {
 		SERVER: '113.161.160.168',
 		PROTOCOL: 'ws',
-		PORT: 8083
+		PORT: 8083,
 	},
   VERSION: 'v1.0.26-prod',
   PROJCS: {
     NAME: "BINHDUONG_VN2000",
-    CENTRAL_MERIDIAN: 105.75
+    CENTRAL_MERIDIAN: 105.75,
   },
   DOWNLOAD_APP: {
     ANDROID_URL: 'https://demo-digitalization.vnptit.vn/appdownload/doit-release/DOIT_RELEASE.apk',
-    IOS_URL: 'https://demo-digitalization.vnptit.vn/appdownload/doit-release/DOIT_RELEASE.plist'
+    IOS_URL: 'https://demo-digitalization.vnptit.vn/appdownload/doit-release/DOIT_RELEASE.plist',
   },
   GEOSERVER_WORK_SPACE_NAME: 'DOIT_DEMO',
   GEOSERVER_URL: hostNameOrigin + '/geoserver/',
