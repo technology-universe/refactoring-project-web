@@ -403,6 +403,10 @@ export class SidebarComponent implements OnInit {
             //   name: "Quản lý GCN",
             //   routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/certificate-management`,
             // }
+            {
+              name: "Công cụ tạo hồ sơ",
+              routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/create-document-tool`,
+            },
           ],
         },
         {

@@ -1,0 +1,217 @@
+<div class="content-wrapper">
+    <div class="card full-height">
+        <div class="card-body">
+            <div class="poButSear">
+                <button
+                    class="btn btn-success mt-3"
+                    (click)="showOrHiden = !showOrHiden"
+                >
+                    <span class="mdi mdi-magnify"></span>
+                    {{ "create_document_tool-doc_management-search_box" | translate }}
+                </button>
+                <button
+                    class="btn btn-danger mt-3"
+                    (click)="handleDeleteCertByListCode($event)"
+                >
+                    <span class="mdi mdi-delete"></span>
+                    {{ "create_document_tool-doc_management-delete_list_document_button" | translate }}
+                </button>
+            </div>
+            <div *ngIf="showOrHiden" @enterExitRight>
+                <search-box
+                    class="searbox"
+                    (submitDataOut)="handleSubmitSearch($event)"
+                ></search-box>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12 text-right">
+                    <span class="badge---badge-success"
+                        ><b class="font-8"
+                            >{{ "global_amount" | translate }} :
+                            {{ totalDocs }}</b
+                        ></span
+                    >
+                </div>
+
+                <div class="col-12">
+                    <div class="table-responsive">
+                        <perfect-scrollbar [config]="scrollbarConfig">
+                            <table
+                                class="table table-hover fixed-width"
+                                *ngIf="totalDocs > 0"
+                            >
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="text-center row-w-100">
+                                            {{
+                                                "doc-management-index"
+                                                    | translate
+                                            }}
+                                        </th>
+
+                                        <th class="text-center row-w-100">
+                                            {{ "global_action" | translate }}
+                                        </th>
+
+                                        <th
+                                            class="text-center"
+                                            *ngFor="let item of objectData"
+                                            style="min-width: 150px"
+                                        >
+                                            {{ item }}
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr
+                                        *ngFor="
+                                            let row of listDocs;
+                                            let i = index
+                                        "
+                                    >
+                                        <td class="text-center">
+                                            <p class="mb-1">
+                                                {{ indexDoc + i }}
+                                            </p>
+                                            <p class="mb-1">
+                                                <input
+                                                    type="checkbox"
+                                                    class="form-check-input my-auto"
+                                                    name="selectedDocument"
+                                                    id="{{ row.id }}"
+                                                    [checked]="isChecked(row)"
+                                                    (change)="
+                                                        handleCheckDocument(
+                                                            $event,
+                                                            row
+                                                        )
+                                                    "
+                                                />
+                                            </p>
+                                        </td>
+                                        <td class="text-center">
+                                            <button
+                                                class="btn btn-action"
+                                                title="{{
+                                                    'global_detail' | translate
+                                                }}"
+                                                (click)="handleSelectCert($event, row.id)"
+                                            >
+                                                <span
+                                                    class="mdi mdi-eye text-success"
+                                                ></span>
+                                            </button>
+                                            <button
+                                                class="btn btn-action"
+                                                title="{{
+                                                    'global_delete' | translate
+                                                }}"
+                                                (click)="
+                                                    handleDeleteCert(row.id)
+                                                "
+                                            >
+                                                <span
+                                                    class="mdi mdi-delete text-danger"
+                                                ></span>
+                                            </button>
+                                        </td>
+                                        <td
+                                            class="pl-3 text-center"
+                                            *ngFor="let col of objectData"
+                                            [ngClass]="
+                                                col === 'id' ? 'hiden' : ''
+                                            "
+                                            style="min-width: 10px"
+                                        >
+                                            <p
+                                                *ngIf="row[col]"
+                                                [ngClass]="{
+                                                    backColor0:
+                                                        row[col] ==
+                                                            'Đang xử lý' ||
+                                                        row[col] ==
+                                                            'Đã thanh toán' ||
+                                                        row[col] == 'Đạt',
+                                                    backColor1:
+                                                        row[col] ==
+                                                        'Đang chờ bổ sung',
+                                                    backColor2:
+                                                        row[col] ==
+                                                        'Chưa xử lý quá hạn',
+                                                    backColor3:
+                                                        row[col] ==
+                                                        'Đã xử lý trước hạn',
+                                                    backColor4:
+                                                        row[col] ==
+                                                        'Đã xử lý đúng hạn',
+                                                    backColor5:
+                                                        row[col] ==
+                                                        'Đã xử lý trễ hạn',
+                                                    backColor6:
+                                                        row[col] == 'Hủy' ||
+                                                        row[col] ==
+                                                            'Chưa thanh toán' ||
+                                                        row[col] == 'Không đạt',
+                                                    backColor7:
+                                                        row[col] == 'Tồn'
+                                                }"
+                                                class="mb-1"
+                                            >
+                                                {{ row[col] }}
+                                            </p>
+                                            <p
+                                                *ngIf="!row[col]"
+                                                class="not-found-content mb-1"
+                                            >
+                                                <i>{{
+                                                    "global_no-infor"
+                                                        | translate
+                                                }}</i>
+                                            </p>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </perfect-scrollbar>
+                        <div class="mt-2" *ngIf="totalDocs == 0">
+                            <i class="not-found-content">{{
+                                "global_not-found" | translate
+                            }}</i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <div class="mt-2" *ngIf="totalDocs > 0">
+                <ngb-pagination
+                    [(page)]="page"
+                    (pageChange)="handleChangePage($event)"
+                    [pageSize]="pageSize"
+                    [collectionSize]="totalDocs"
+                    [boundaryLinks]="true"
+                    [maxSize]="5"
+                    [rotate]="true"
+                    [ellipses]="false"
+                    aria-label="Default pagination"
+                    class="pt-3 pagination-rounded d-flex justify-content-end"
+                >
+                </ngb-pagination>
+            </div>
+        </div>
+    </div>
+</div>
+<confirm-modal
+    #deleteDocument
+    (onClick)="handleSubmitDelete($event)"
+    [title]="title"
+    [content]="subTitle"
+    [type]="modalType"
+></confirm-modal>
+<confirm-modal
+    #deleteDocumentByListCode
+    (onClick)="handleSubmitDeleteByListCode($event)"
+    [title]="title"
+    [content]="subTitle"
+    [type]="modalType"
+></confirm-modal>
