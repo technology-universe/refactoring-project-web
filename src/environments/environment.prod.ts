@@ -31,8 +31,8 @@ export const environment = {
     CENTRAL_MERIDIAN: 105.75,
   },
   DOWNLOAD_APP: {
-    ANDROID_URL: 'https://demo-digitalization.vnptit.vn/appdownload/doit-release/DOIT_RELEASE.apk',
-    IOS_URL: 'https://demo-digitalization.vnptit.vn/appdownload/doit-release/DOIT_RELEASE.plist',
+    ANDROID_URL: 'https://demo-digitalization.vnptit.vn/appdownload/dmit-tnh/DMIT_TNH.apk',
+    IOS_URL: 'https://demo-digitalization.vnptit.vn/appdownload/dmit-tnh/DMIT_TNH.plist',
   },
   GEOSERVER_WORK_SPACE_NAME: 'DOIT_DEMO',
   GEOSERVER_URL: hostNameOrigin + '/geoserver/',
