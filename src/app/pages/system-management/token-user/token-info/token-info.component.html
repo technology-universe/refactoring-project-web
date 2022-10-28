@@ -46,7 +46,7 @@
                     </p>
                 </td>
                 <td class="text-center" ngbDropdown display="static">
-                    <button class="btn btn-action" title="{{'global_edit' | translate}}"
+                    <button class="btn btn-action" title="{{'user-token-send_email-button' | translate}}"
                         (click)="sendEmail(tokenInfo.id)"><span
                             class="mdi mdi-email-outline text-success"></span></button>
                     <button class="btn btn-action" title="{{'global_edit' | translate}}"
@@ -59,4 +59,5 @@
     </table>
 </div>
 <app-create-modal (onClick)="submitFormCreateModal($event)" ></app-create-modal>
-<confirm-modal (onClick)="submitConfirm($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<confirm-modal #deleteConfirmModal (onClick)="submitConfirm($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<confirm-modal #sendMailConfirmModal (onClick)="submitConfirm($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

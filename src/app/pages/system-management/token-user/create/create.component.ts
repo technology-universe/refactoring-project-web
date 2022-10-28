@@ -125,7 +125,7 @@ export class CreateComponent implements OnInit {
           "lastName": this.userDetail.lastName ? this.userDetail.lastName : "",
           "phone": this.userDetail.phone ? this.userDetail.phone : "",
           "email": this.userDetail.email ? this.userDetail.email : "",
-          "note": this.userDetail.note ? this.userDetail.note : "",
+          "note": this.userDetail.not ? this.userDetail.not : "",
           "status": parseInt(this.userDetail.status) ? true : false,
         });
       } else {
