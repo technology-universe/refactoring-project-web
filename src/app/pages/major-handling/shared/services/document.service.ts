@@ -260,6 +260,76 @@ export class DocumentService {
     return this.http.post(url, data);
   }
 
+  getListDocType() {
+    const url = `${this.catApiUrl}${BusiProcConstant.GET_LIST_DOC_TYPE}`
+    return this.http.get<any>(url)
+  }
+
+  uploadPBDocumentFile(
+    file: any
+  ) {
+    const url = this.pbApiUrl.concat(BusiProcConstant.UPLOAD_PBDOCUMENT_FILE);
+
+    const formData = new FormData();
+    formData.append("File", file);
+
+    return this.http.post(url, formData);
+  }
+
+  deleteByPBDocumentFile(
+    file: any
+  ) {
+    const url = this.pbApiUrl.concat(BusiProcConstant.PBDOCUMENT_DELETE_BY_EXCEL_FILE);
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const options = {
+      body: formData
+    };
+
+    return this.http.request('DELETE', url, options);
+  }
+
+  deleteDocsByID(id: string) {
+    const url = `${this.pbApiUrl}${BusiProcConstant.CRUD_DOCUMENT}`
+      .replace("{id}", id);
+    return this.http.delete(url);
+  }
+
+  deleteDocsByListCode(codes: string[]) {
+    const url = `${this.pbApiUrl}${BusiProcConstant.PBDOCUMENT_DELETE_BY_LIST_CODE}`;
+    const options = {
+      body: { codes: codes }
+    };
+    return this.http.request('DELETE', url, options);
+  }
+
+  getDocDataConfiguration(userId: string) {
+    const url = this.pbApiUrl.concat(BusiProcConstant.PB_CONFIG_TOOL_DOC).replace('{userId}', userId);
+    return this.http.get(url);
+  }
+
+  loadListDocAssginee(admstrProcedId: string) {
+    const url = this.systemApiUrl.concat(BusiProcConstant.LIST_DOC_ASSIGNEE).replace("{admstrProcedId}", admstrProcedId);
+    return this.http.get(url);
+  }
+
+  createDocDataConfiguration(data: any) {
+    const url = this.pbApiUrl.concat(BusiProcConstant.PB_CONFIG_TOOL_DOC_CRUD);
+    return this.http.post(url, data);
+  }
+
+  deleteDocDataConfiguration(userId: any) {
+    const url = this.pbApiUrl.concat(BusiProcConstant.PB_CONFIG_TOOL_DOC).replace('{userId}', userId);
+    return this.http.delete(url);
+  }
+
+  createListDoc(data) {
+    const url = `${this.pbApiUrl}${BusiProcConstant.PB_LIST_DOC}`;
+    return this.http.post(url, data);
+  }
+
   getStatisticId(data) {
     const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_DOCPROCSTEP);
     return this.http.post(url, data);

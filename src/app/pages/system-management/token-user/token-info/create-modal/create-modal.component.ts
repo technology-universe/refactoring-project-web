@@ -127,7 +127,7 @@ export class CreateModalComponent implements OnInit {
   }
 
   isFormInvalid() {
-    if (this.getCurrentDate() > this.actionFormGroup.get("startDate").value) {
+    if (this.isCreateModal && this.getCurrentDate() > this.actionFormGroup.get("startDate").value) {
       this.toast.error("Chỉ được phép chọn Ngày bắt đầu từ hôm nay trở đi!");
       return true;
     }
@@ -167,6 +167,7 @@ export class CreateModalComponent implements OnInit {
           let data = result.data;
           this.onClick.emit(data);
           this.close();
+          this.toast.success(this.translate.instant('global_create_success'));
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -180,6 +181,7 @@ export class CreateModalComponent implements OnInit {
           let data = result.data;
           this.onClick.emit(data);
           this.close();
+          this.toast.success(this.translate.instant('global_edit_success'));
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

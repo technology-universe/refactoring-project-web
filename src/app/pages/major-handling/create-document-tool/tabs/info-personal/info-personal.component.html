@@ -1,0 +1,346 @@
+<div class="row">
+    <div class="col-lg-12 col-md-12 padRow">
+        <h4 class="">
+            {{
+                "create_document_tool-info_personal-document_applicant"
+                    | translate
+            }}
+        </h4>
+        <form class="form" [formGroup]="actionFormGroup">
+            <div class="row">
+                <!-- Họ tên người nộp hồ sơ -->
+                <div class="col-6">
+                    <div class="row">
+                        <label
+                            class="col-form-p col-lg-4 col-md-4 text-vertical-center"
+                            for="se-option"
+                            >{{
+                                "create_document_tool-info_personal-name_of_person_submit"
+                                    | translate
+                            }}:</label
+                        >
+                        <div class="col-lg-7 col-md-7 boxInput">
+                            <div
+                                placement="bottom"
+                                ngbTooltip="{{
+                                    actionFormGroup.controls.fullName.value
+                                }}"
+                            >
+                                <input
+                                    type="text"
+                                    class="form-control form-control-lg"
+                                    id="fullName"
+                                    formControlName="fullName"
+                                    placeholder="{{
+                                        'global_no-infor' | translate
+                                    }}"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Giới tính -->
+                <div class="col-3">
+                    <div class="row">
+                        <label
+                            class="col-form-p col-lg-3 col-md-3 text-vertical-center"
+                            for="se-option"
+                            >{{
+                                "create_document_tool-info_personal-gender"
+                                    | translate
+                            }}:</label
+                        >
+                        <div class="col-lg-8 col-md-8 boxInput">
+                            <selectbox
+                                [selectedId]="
+                                    actionFormGroup.controls.genderType.value
+                                        ?.id
+                                "
+                                [data]="listGenderType"
+                                [title]="
+                                    'create_document_tool-info_personal-gender-placeholder'
+                                "
+                                (onSelect)="handleChangeGenderType($event)"
+                            ></selectbox>
+                        </div>
+                    </div>
+                </div>
+                <!-- Ngày sinh -->
+                <div class="col-3">
+                    <div class="row">
+                        <label
+                            class="col-form-p col-lg-3 col-md-3 text-vertical-center"
+                            for="se-option"
+                            >{{
+                                "create_document_tool-info_personal-date_of_birth"
+                                    | translate
+                            }}:</label
+                        >
+                        <div class="col-lg-8 col-md-8 boxInput">
+                            <div
+                                placement="bottom"
+                                ngbTooltip="{{
+                                    actionFormGroup.controls.dateOfBirth.value
+                                }}"
+                            >
+                                <input
+                                    type="date"
+                                    class="form-control form-control-lg"
+                                    id="dateOfBirth"
+                                    formControlName="dateOfBirth"
+                                    placeholder="{{
+                                        'global_no-infor' | translate
+                                    }}"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Địa chỉ thường trú -->
+                <div class="col-12">
+                    <div class="row">
+                        <label
+                            class="col-form-p col-lg-2 col-md-2 text-vertical-center"
+                            for="se-option"
+                            >{{
+                                "create_document_tool-info_personal-address_permanent"
+                                    | translate
+                            }}:</label
+                        >
+                        <div class="col-lg-9 col-md-9 boxInput">
+                            <div
+                                placement="bottom"
+                                ngbTooltip="{{
+                                    actionFormGroup.controls.addressPermanent
+                                        .value
+                                }}"
+                            >
+                                <input
+                                    type="text"
+                                    class="form-control form-control-lg"
+                                    id="addressPermanent"
+                                    formControlName="addressPermanent"
+                                    placeholder="{{
+                                        'global_no-infor' | translate
+                                    }}"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Địa chỉ tạm trú -->
+                <div class="col-12">
+                    <div class="row">
+                        <label
+                            class="col-form-p col-lg-2 col-md-2 text-vertical-center"
+                            for="se-option"
+                            >{{
+                                "create_document_tool-info_personal-address"
+                                    | translate
+                            }}:</label
+                        >
+                        <div class="col-lg-9 col-md-9 boxInput">
+                            <div
+                                placement="bottom"
+                                ngbTooltip="{{
+                                    actionFormGroup.controls.address.value
+                                }}"
+                            >
+                                <input
+                                    type="text"
+                                    class="form-control form-control-lg"
+                                    id="address"
+                                    formControlName="address"
+                                    placeholder="{{
+                                        'global_no-infor' | translate
+                                    }}"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Số điện thoại -->
+                <div class="col-6">
+                    <div class="row">
+                        <label
+                            class="col-form-p col-lg-4 col-md-4 text-vertical-center"
+                            for="se-option"
+                            >{{
+                                "create_document_tool-info_personal-phone_number"
+                                    | translate
+                            }}:</label
+                        >
+                        <div class="col-lg-7 col-md-7 boxInput">
+                            <div
+                                placement="bottom"
+                                ngbTooltip="{{
+                                    actionFormGroup.controls.phoneNumber.value
+                                }}"
+                            >
+                                <input
+                                    type="text"
+                                    class="form-control form-control-lg"
+                                    id="phoneNumber"
+                                    formControlName="phoneNumber"
+                                    placeholder="{{
+                                        'global_no-infor' | translate
+                                    }}"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Email -->
+                <div class="col-6">
+                    <div class="row">
+                        <label
+                            class="col-form-p col-lg-4 col-md-4 text-vertical-center"
+                            for="se-option"
+                            >{{
+                                "create_document_tool-info_personal-email"
+                                    | translate
+                            }}:</label
+                        >
+                        <div class="col-lg-7 col-md-7 boxInput">
+                            <div
+                                placement="bottom"
+                                ngbTooltip="{{
+                                    actionFormGroup.controls.email.value
+                                }}"
+                            >
+                                <input
+                                    type="text"
+                                    class="form-control form-control-lg"
+                                    id="email"
+                                    formControlName="email"
+                                    placeholder="{{
+                                        'global_no-infor' | translate
+                                    }}"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Loại giấy tờ tùy thân -->
+                <div class="col-6">
+                    <div class="row">
+                        <label
+                            class="col-form-p col-lg-4 col-md-4 text-vertical-center"
+                            for="se-option"
+                            >{{
+                                "create_document_tool-info_personal-document_type"
+                                    | translate
+                            }}:</label
+                        >
+                        <div class="col-lg-7 col-md-7 boxInput">
+                            <selectbox
+                                [selectedId]="
+                                    actionFormGroup.controls.docType.value?.id
+                                "
+                                [data]="listDocType"
+                                [title]="
+                                    'create_document_tool-info_personal-document_type-placeholder'
+                                "
+                                (onSelect)="handleChangeDocType($event)"
+                            ></selectbox>
+                        </div>
+                    </div>
+                </div>
+                <!-- Số giấy tờ tùy thân -->
+                <div class="col-6">
+                    <div class="row">
+                        <label
+                            class="col-form-p col-lg-4 col-md-4 text-vertical-center"
+                            for="se-option"
+                            >{{
+                                "create_document_tool-info_personal-document_number"
+                                    | translate
+                            }}:</label
+                        >
+                        <div class="col-lg-7 col-md-7 boxInput">
+                            <div
+                                placement="bottom"
+                                ngbTooltip="{{
+                                    actionFormGroup.controls.docNumber.value
+                                }}"
+                            >
+                                <input
+                                    type="text"
+                                    class="form-control form-control-lg"
+                                    id="docNumber"
+                                    formControlName="docNumber"
+                                    placeholder="{{
+                                        'global_no-infor' | translate
+                                    }}"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Ngày cấp -->
+                <div class="col-6">
+                    <div class="row">
+                        <label
+                            class="col-form-p col-lg-4 col-md-4 text-vertical-center"
+                            for="se-option"
+                            >{{
+                                "create_document_tool-info_personal-licensing_date"
+                                    | translate
+                            }}:</label
+                        >
+                        <div class="col-lg-7 col-md-7 boxInput">
+                            <div
+                                placement="bottom"
+                                ngbTooltip="{{
+                                    actionFormGroup.controls.licensingDate.value
+                                }}"
+                            >
+                                <input
+                                    type="date"
+                                    class="form-control form-control-lg"
+                                    id="licensingDate"
+                                    formControlName="licensingDate"
+                                    placeholder="{{
+                                        'global_no-infor' | translate
+                                    }}"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Nơi cấp -->
+                <div class="col-6">
+                    <div class="row">
+                        <label
+                            class="col-form-p col-lg-4 col-md-4 text-vertical-center"
+                            for="se-option"
+                            >{{
+                                "create_document_tool-info_personal-licensing_place"
+                                    | translate
+                            }}:</label
+                        >
+                        <div class="col-lg-7 col-md-7 boxInput">
+                            <div
+                                placement="bottom"
+                                ngbTooltip="{{
+                                    actionFormGroup.controls.licensingPlace
+                                        .value
+                                }}"
+                            >
+                                <input
+                                    type="text"
+                                    class="form-control form-control-lg"
+                                    id="licensingPlace"
+                                    formControlName="licensingPlace"
+                                    placeholder="{{
+                                        'global_no-infor' | translate
+                                    }}"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

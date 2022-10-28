@@ -7,6 +7,7 @@ export const BusiProcConstant = {
     LIST_ADMSTR_PROCED: 'AdmstrProced?searchKey={searchKey}',
     LIST_ADMSTR_PROCED_BY_ADMSTR_PROCED_SECTOR_ID: 'AdmstrProced?admstrProcedSectorId={admstrProcedSectorId}',
     LIST_PAGING_ADMSTR_PROCED: 'AdmstrProced/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    LIST_DOC_ASSIGNEE: 'User/enterprise/AdmstrProcedId/{admstrProcedId}',
     CRUD_ADMSTR_PROCED: 'AdmstrProced/{id}',
     // Quy trình nghiệp vụ
     LIST_PROC: 'PBProcess?searchKey={searchKey}&admstrProcedSectorId={admstrProcedSectorId}&admstrProcedId={admstrProcedId}',
@@ -58,6 +59,9 @@ export const BusiProcConstant = {
     GET_LIST_APPRAISAL_RESULT: 'ObjType/byObjClass/PBAppraisalResult',
     LIST_PAGING_DOCUMENT_SIZE: 'PBDocument/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_DOCUMENT: 'PBDocument/{id}',
+    UPLOAD_PBDOCUMENT_FILE: 'PBDocument/importExcelExtension',
+    PBDOCUMENT_DELETE_BY_LIST_CODE: 'PBDocument/deleteByCodes',
+    PBDOCUMENT_DELETE_BY_EXCEL_FILE: 'PBDocument/deleteByExcelExtension',
     GET_PROC_STEP_BY_ID: 'PBProcStep?admstrProcedId={admstrProcedId}&admstrProcedSectorId={admstrProcedSectorId}',
     GET_PROC_STEP_LINK_BY_ID: 'PBProcStepLink?admstrProcedId={admstrProcedId}&admstrProcedSectorId={admstrProcedSectorId}',
     GET_LIST_ASSIGNEE: 'PBDocProcStep/getAssignees?nextProcStepLinkId={nextProcStepLinkId}',
@@ -86,6 +90,7 @@ export const BusiProcConstant = {
     LIST_ADMSTR_PROCED_CRITERIA: 'PBAdmstrProcedCriteria?admstrProcedId={admstrProcedId}&criteriaId={criteriaId}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     LIST_PAGING_ADMSTR_PROCED_CRITERIA: 'PBAdmstrProcedCriteria/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&admstrProcedId={admstrProcedId}&criteriaId={criteriaId}',
     CRUD_ADMSTR_PROCED_CRITERIA: 'PBAdmstrProcedCriteria/{id}',
+    GET_LIST_DOC_TYPE: 'ObjType/byObjClass/IdDocType',
     GET_LIST_ADMPROCEDSECTOR: 'AdmstrProcedSector',
     GET_LIST_ADMPROCEDSECTOR_OLD: 'ObjType/byObjClass/PBOldDocFileSector',
     GET_LIST_ADMPROCEDSECTOR_BY_DEPARMENT: 'PBDigitDocField',
@@ -137,8 +142,11 @@ export const BusiProcConstant = {
     PB_DOC_NUMBER: 'PBDocNumber',
     PB_DOC_NUMBER_BY_DOC_CODE: 'PBDocNumber?documentCode={documentCode}',
     PB_CRUD_DOC_NUMBER: 'PBDocNumber/{id}',
+    PB_CONFIG_TOOL_DOC: 'PBConfigToolDoc/{userId}',
+    PB_CONFIG_TOOL_DOC_CRUD: 'PBConfigToolDoc',
 
     // PBOfficeResult
     PB_DOCUMENT_RESULT: '/PBOfficeResult/{code}',
-    PB_DOCUMENT_EGOV_RESULT: 'PBOfficeResult/egov/{code}'
+    PB_DOCUMENT_EGOV_RESULT: 'PBOfficeResult/egov/{code}',
+    PB_LIST_DOC: 'PBDocument/createMany',
 }

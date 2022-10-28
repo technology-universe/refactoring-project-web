@@ -220,4 +220,60 @@ export class eformData {
     id: string
   };
   value: string
-} 
+}
+
+export class ActType {
+  code: string;
+  id: string;
+  name: string;
+  objClass: string;
+  show: string;
+}
+export class DocType {
+  code: string;
+  id: string;
+  name: string;
+  objClass: string;
+  show: string;
+}
+
+export class DocAssginee {
+  firstName: string;
+  lastName: string;
+  name: string;
+  gender: {
+    code: string;
+    name: string;
+    id: string;
+  };
+  birthday: string;
+  username: string;
+  phone: string;
+  email: string;
+  role: {
+    code: string;
+    name: string;
+    id: string;
+  };
+  position: {
+    code: string;
+    name: string;
+    id: string;
+  };
+  department: {
+    id: string;
+    code: string;
+    name: string;
+  };
+  address: string;
+  status: {
+    code: string;
+    name: string;
+    objClass: string;
+    styleUI: string;
+  };
+  statusUpdAt: string;
+  createdAt: string;
+  updatedAt: string;
+  id: string;
+}

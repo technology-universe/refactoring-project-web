@@ -43,12 +43,27 @@ pipeline {
         }
         stage('Build Docker') {
             steps {
-                script{
-                    sh '''#! /bin/bash
-                        echo "Build binary release"
-                        docker run --rm -v ${WORKSPACE}:/app node:12-alpine /bin/sh -c "cd /app;npm install;npm run build --prod --aot=true --output-hashing=all --source-map=false"
-                        DOCKER_BUILDKIT=1 docker build -f Dockerfile -t ${PROJECT_NAME}:${VERSION} .
-                    '''
+                // script{
+                //     sh '''#! /bin/bash
+                //         echo "Build binary release"
+                //         docker run --rm -v ${WORKSPACE}:/app node:12-alpine /bin/sh -c "cd /app;npm install;npm run build --dev --aot=true --output-hashing=all --source-map=false"
+                //         DOCKER_BUILDKIT=1 docker build -f Dockerfile -t ${PROJECT_NAME}:${VERSION} .
+                //     '''
+                // }
+                script {
+                    if (env.BRANCH_NAME == 'dev') {
+                        sh '''
+                            echo "Build binary release DEV"
+                            docker run --rm -v ${WORKSPACE}:/app node:12-alpine /bin/sh -c "cd /app;npm install;npm run build:dev"
+                            DOCKER_BUILDKIT=1 docker build -f Dockerfile -t ${PROJECT_NAME}:${VERSION} .
+                        '''
+                    } else {
+                        sh '''
+                            echo "Build binary release PROD"
+                            docker run --rm -v ${WORKSPACE}:/app node:12-alpine /bin/sh -c "cd /app;npm install;npm run build:prod"
+                            DOCKER_BUILDKIT=1 docker build -f Dockerfile -t ${PROJECT_NAME}:${VERSION} .
+                        '''
+                    }
                 }
             }
         }
