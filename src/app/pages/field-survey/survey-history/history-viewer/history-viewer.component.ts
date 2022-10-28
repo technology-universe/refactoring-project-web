@@ -61,7 +61,7 @@ export class HistoryViewerComponent implements OnInit {
   showingResults: any = [];
 
   sortOrder: string = "asc";
-  sortBy: string = "objectId";
+  sortBy: string = "time";
   page: number = 1;
   pageSize: number = 10;
 
@@ -245,7 +245,7 @@ export class HistoryViewerComponent implements OnInit {
     let surveyCode = this.selectedSurvey.code;
     this.trackingStatus = FeatureStatusEnum.Doing;
 
-    this.layerListService.getListPointTracking(this.sortOrder, this.sortBy, searchKey, surveyCode, surveyorId).subscribe(
+    this.layerListService.getListPointTracking(this.sortBy, this.sortOrder, searchKey, surveyCode, surveyorId).subscribe(
       (rs) => {
         this.trackingStatus = FeatureStatusEnum.Done;
         let result = rs as ApiReturnModel;
