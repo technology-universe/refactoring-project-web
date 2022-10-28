@@ -3,7 +3,7 @@ const hostNameOrigin: string = new URL(hostname).origin;
 const arcgisServerHost: string = 'https://vnptbinhduong.vn:6444';
 export const environment = {
   production: false,
-  HOST_NAME: hostname,
+  HOST_NAME_API: hostname,
   HOST_NAME_ORIGIN: hostNameOrigin,
   BASE_HREF: '/dmit',
   SYSTEM_API_URL: hostname + '/doit-api-system/v1/',
