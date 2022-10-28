@@ -14,6 +14,7 @@ export class SelectboxComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
+    this.selectedId = this.selectedId ? this.selectedId : "";
   }
 
   onChange($event){
