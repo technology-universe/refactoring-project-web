@@ -148,7 +148,7 @@ export class DocumentManagementComponent implements OnInit {
     })
   }
 
-  private _deleteDocumentById(id: string) {    
+  private _deleteDocumentById(id: string) {
     this._documentService.deleteDocsByID(id).subscribe(rs => {
       const result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -164,7 +164,7 @@ export class DocumentManagementComponent implements OnInit {
     this._deleteDocumentConfirmModalComponent.close();
   }
 
-  private _deleteDocumentByListCode() {    
+  private _deleteDocumentByListCode() {
     this._documentService.deleteDocsByListCode(this._listSelectedCheckboxDocument).subscribe(rs => {
       const result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -199,7 +199,7 @@ export class DocumentManagementComponent implements OnInit {
   }
 
   handleSelectCert($event, id) {
-    this._routerService.navigate(['major-handling/document-management', id,'general-information']);
+    this._routerService.navigate(['major-handling/m-document-management', id, 'general-information']);
   }
 
   handleDeleteCert($event) {
@@ -243,7 +243,7 @@ export class DocumentManagementComponent implements OnInit {
 
   //#region Method
 
-  private _changeIndex(){
+  private _changeIndex() {
     if (this.page != 1) {
       this.indexDoc = (this.pageSize * (this.page - 1)) + 1;
     }
@@ -251,7 +251,7 @@ export class DocumentManagementComponent implements OnInit {
       this.indexDoc = 1;
     }
   }
-  
+
   private _changeUrl() {
     // let currentUrl = window.location.pathname;
     // let data = [{
@@ -281,7 +281,7 @@ export class DocumentManagementComponent implements OnInit {
     this._newData = [];
     this.objectData = [];
     if (this._listFormatDocs.length > 0) {
-      const valueToRemove = ["id", "objectId", "code", "reprName", "email", "createdAt", "statusUpdAt", "updatedAt", "district", "ward",  "DocApplicantId", "CurrDocProcStepId", "PrevProcStep"];
+      const valueToRemove = ["id", "objectId", "code", "reprName", "email", "createdAt", "statusUpdAt", "updatedAt", "district", "ward", "DocApplicantId", "CurrDocProcStepId", "PrevProcStep"];
       const dateFormat = ["receivedDate", , "returnedDate", "completedDate"]
       for (let a = 0; a < valueToRemove.length; a++) {
         this._layerFields = this._layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
