@@ -9,6 +9,7 @@ import { docDetail, listStepDoc, listStepDocLog } from '@app/pages/major-handlin
 import { DocumentService } from '../../../../shared/services/document.service';
 import { TranslateService } from '@ngx-translate/core';
 import { FormatDatePipe } from '@app/pages/major-handling/shared/services/format-date.pipe';
+import { saveAs } from 'file-saver';
 
 @Component({
   selector: 'info-general',
