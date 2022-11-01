@@ -16,6 +16,7 @@ import { Base64 } from '@app/core/lib/encode';
 import { formatDate } from '@angular/common';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { DocAssignService } from '../../business-process/doc-assign/reused/service/service-doc-assign.service';
+import { saveAs } from 'file-saver';
 
 @Component({
   selector: 'app-detail-document',

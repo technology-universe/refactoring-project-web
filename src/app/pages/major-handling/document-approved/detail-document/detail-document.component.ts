@@ -15,6 +15,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 import { Base64 } from '@app/core/lib/encode';
 import { PaymentService } from '../../shared/services/payment.service';
 import { DatePipe } from '@angular/common';
+import { saveAs } from 'file-saver';
 
 @Component({
   selector: 'app-detail-document',
