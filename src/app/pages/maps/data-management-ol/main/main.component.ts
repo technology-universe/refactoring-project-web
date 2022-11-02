@@ -365,7 +365,7 @@ export class MainComponent implements AfterViewInit {
     const data = $event.data;
     if (type === "single") {
       const item = data?.length ? data[0] : undefined;
-      const layer = this.sortedListLayers.find(layer => layer.code === item?.code);
+      const layer = this.sortedListLayers.find(layer => layer.code === item?.code && layer.subCode === item?.subCode);
       if (!layer) return;
 
       this.mapService.toggleLayer(layer.vectorImageLayer, isVisible);
@@ -387,7 +387,7 @@ export class MainComponent implements AfterViewInit {
       this.mapService.toggleListTileLayer(this._dataLayer, isVisible, listLayerCode);
 
       data?.forEach(element => {
-        const layer = this.sortedListLayers.find(layer => layer.code === element.code);
+        const layer = this.sortedListLayers.find(layer => layer.code === element.code && layer.subCode === element.subCode);
         if (!layer) return;
 
         this.mapService.toggleLayer(layer.vectorImageLayer, isVisible);
@@ -854,7 +854,8 @@ export class MainComponent implements AfterViewInit {
 
   handleDeleteFeature($event) {
     const layerCode = $event.code;
-    const layer = this.listLayers.find(element => element.code === layerCode);
+    const layerSubCode = $event.subCode;
+    const layer = this.listLayers.find(element => element.code === layerCode && element.subCode === layerSubCode);
     layer?.vectorImageLayer?.getSource()?.refresh();
 
     const feature = this._singleHighlightLayer.getSource().getFeatures()[0];
@@ -1098,6 +1099,11 @@ export class MainComponent implements AfterViewInit {
       if (result.code == 0) {
         this.listLayers = result.data as LayerListModel[];
         this.sortedListLayers = [...this.listLayers].sort((curr, prev) => curr.shapeType < prev.shapeType ? 1 : curr.shapeType > prev.shapeType ? -1 : 0);
+        this.sortedListLayers = this.sortedListLayers.map(element => {
+          const subCode = element.subCode ? "_" + element.subCode : "";
+          element.codeOnDb = element.codeOnDb + subCode;
+          return element;
+        });
         this._registryDataLayer();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -1210,7 +1216,7 @@ export class MainComponent implements AfterViewInit {
       const result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("editor-widget-create_success") + this._selectedLayerToEditor.name);
-        const layer = this.listLayers.find(element => element.code === this._selectedLayerToEditor.code);
+        const layer = this.listLayers.find(element => element.code === this._selectedLayerToEditor.code && element.subCode === this._selectedLayerToEditor.subCode);
         if (!layer) return;
 
         // publish add success to Editor Widget
