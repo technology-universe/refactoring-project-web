@@ -38,7 +38,7 @@ export class LayerListComponent implements OnInit {
   listLayers: LayerListModel[] = [];
   selectedLayers: string[] = [];
   isCollapseDataLayer: boolean = false;
-  currentUri: string = window.location.origin;
+  // currentUri: string = window.location.origin;
   layerGroupData: LayerGroupModel[] = [];
 
   isCollapseZoningLayer: boolean = false;
