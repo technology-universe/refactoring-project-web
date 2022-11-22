@@ -340,7 +340,7 @@ export class MapOLService {
     layer?.setVisible(isVisible);
   }
 
-  public toggleTileLayer(layer: Layer, isVisible: boolean, layerCode: string, index: number) {
+  public toggleTileLayer(layer: Layer, isVisible: boolean, layerCode: string, listLayerCode: string[]) {
     if (!layer) return;
 
     const source = layer.getSource();
@@ -354,8 +354,8 @@ export class MapOLService {
     const paramLayersArray = paramLayers.split(',').filter(element => element) as string[];
     let paramLayersArrayToggle = [];
     if (isVisible) {
-      paramLayersArray.splice(index, 0, layerCode);
-      paramLayersArrayToggle = paramLayersArray;
+      paramLayersArrayToggle = [...paramLayersArray, layerCode];
+      paramLayersArrayToggle = listLayerCode.filter(element => paramLayersArrayToggle.includes(element));
     } else {
       paramLayersArrayToggle = paramLayersArray.filter(element => element !== layerCode);
     };
