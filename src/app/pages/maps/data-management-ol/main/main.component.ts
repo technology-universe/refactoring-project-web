@@ -370,10 +370,8 @@ export class MainComponent implements AfterViewInit {
 
       this.mapService.toggleLayer(layer.vectorImageLayer, isVisible);
 
-      const listLayerCodeVisible = this.sortedListLayers.filter(element => element.vectorImageLayer?.getVisible());
-      const listLayerCode = listLayerCodeVisible.map(element => element.codeOnDb);
-
-      this.mapService.toggleListTileLayer(this._dataLayer, true, listLayerCode);
+      const listLayerCode = this.sortedListLayers.map(element => element.codeOnDb);
+      this.mapService.toggleTileLayer(this._dataLayer, isVisible, layer.codeOnDb, listLayerCode);
 
       if (!isVisible) {
         const features = layer.vectorImageLayer.getSource().getFeatures();
