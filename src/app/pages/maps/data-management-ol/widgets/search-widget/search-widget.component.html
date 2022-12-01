@@ -32,22 +32,22 @@
                                 [innerHTML]="'search-widget-results_infor' | translate: {result: allResults}">
                             </i>
                         </div>
-                        <perfect-scrollbar [config]="scrollbarConfig">
+                        <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 410px);">
                             <div *ngIf="selectedLayer && showingResults.length > 0" class="table-responsive">
                                 <table class="table table-hover fixed-width">
                                     <thead class="table-light">
                                         <tr class="p-1">
                                             <th *ngFor="let field of selectedLayerFields" class="p-1 center-title">
-                                                <p *ngIf="field.code != 'Id'" title="{{field.name}}" class="search-table-title auto-break">{{field.name}}</p>
+                                                <p *ngIf="field.code != 'Id'" title="{{field.name}}" class="search-table-title auto-break text-center">{{field.name}}</p>
                                             </th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr *ngFor="let rs of showingResults" class="cursor-pointer" (click)="handleRowClick(rs)">
-                                            <td *ngFor="let item of rs | keyvalue: originalOrder" style="text-align: center;">
-                                                <p class="search-table-content" *ngIf="item.key === 'shape' && item.value.value">  {{item.value.value.type | translate}}</p>
-                                                <p class="search-table-content" *ngIf="item.key !== 'shape' && item.key !== 'id' && item.value.value === 'global_no-infor'"> <i class="not-found-content">{{item.value.value | translate}}</i></p>
-                                                <p class="search-table-content" *ngIf="item.key !== 'shape' && item.key !== 'id' &&item.value.value !== 'global_no-infor'"> {{item.value.value | translate}}</p>
+                                            <td *ngFor="let item of rs | keyvalue: originalOrder">
+                                                <p class="search-table-content text-center" *ngIf="item.key === 'shape' && item.value.value">  {{item.value.value.type | translate}}</p>
+                                                <p class="search-table-content text-center" *ngIf="item.key !== 'shape' && item.key !== 'id' && item.value.value === 'global_no-infor'"> <i class="not-found-content">{{item.value.value | translate}}</i></p>
+                                                <p class="search-table-content text-center" *ngIf="item.key !== 'shape' && item.key !== 'id' &&item.value.value !== 'global_no-infor'"> {{item.value.value | translate}}</p>
                                             </td>
                                         </tr>
                                     </tbody>
@@ -106,22 +106,22 @@
                                 [innerHTML]="'search-widget-results_infor' | translate: {result: showingResults.length}">
                             </i>
                         </div>
-                        <perfect-scrollbar [config]="scrollbarConfig">
-                            <div *ngIf="selectedLayer && showingResults.length > 0" class="table-responsive">
+                        <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 410px);">
+                            <div *ngIf="selectedLayer && showingResults.length > 0" class="table-responsive" style="position: relative; max-width: 600px; max-height: 400px;" >
                                 <table class="table table-hover fixed-width">
                                     <thead class="table-light">
                                         <tr class="p-1">
                                             <th *ngFor="let field of selectedLayerFields" class="p-1 center-title">
-                                                <p *ngIf="field.code != 'Id'" title="{{field.name}}" class="search-table-title auto-break">{{field.name}}</p>
+                                                <p title="{{field.name}}" class="search-table-title auto-break text-center">{{field.name}}</p>
                                             </th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr *ngFor="let rs of showingResults  | slice: (page-1) * pageSize : page * pageSize" class="cursor-pointer" (click)="handleRowClick(rs)">
                                             <td *ngFor="let item of rs | keyvalue: originalOrder" style="text-align: center;">
-                                                <p class="search-table-content" *ngIf="item.key === 'shape' && item.value.value">  {{item.value.value.type | translate}}</p>
-                                                <p class="search-table-content" *ngIf="item.key !== 'shape' && item.key !== 'id' && item.value.value === 'global_no-infor'"> <i class="not-found-content">{{item.value.value | translate}}</i></p>
-                                                <p class="search-table-content" *ngIf="item.key !== 'shape' && item.key !== 'id' &&item.value.value !== 'global_no-infor'"> {{item.value.value | translate}}</p>
+                                                <p class="search-table-content text-center" *ngIf="item.key === 'shape' && item.value.value">  {{item.value.value.type | translate}}</p>
+                                                <p class="search-table-content text-center" *ngIf="item.key !== 'shape' && item.value.value === 'global_no-infor'"> <i class="not-found-content">{{item.value.value | translate}}</i></p>
+                                                <p class="search-table-content text-center" *ngIf="item.key !== 'shape' && item.value.value !== 'global_no-infor'"> {{item.value.value | translate}}</p>
                                             </td>
                                         </tr>
                                     </tbody>
