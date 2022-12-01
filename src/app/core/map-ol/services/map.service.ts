@@ -187,7 +187,7 @@ export class MapOLService {
 
   public getCenterCoordinate(extent: Extent) {
     if (!extent) return;
-    
+
     const x = (extent[0] + extent[2]) / 2;
     const y = (extent[1] + extent[3]) / 2;
     const coordinate = [x, y];
@@ -268,7 +268,7 @@ export class MapOLService {
         return newUrl;
       });
       this._districtTileSource = this._districtTileSource ? this._districtTileSource : new WMTS(options);
-  
+
       const layer = this.initTileLayer(this._districtTileSource);
       layer.unset('maxResolution');
       layer.setMinResolution(this.MAX_RESOLUTION);
@@ -340,7 +340,7 @@ export class MapOLService {
     layer?.setVisible(isVisible);
   }
 
-  public toggleTileLayer(layer: Layer, isVisible: boolean, layerCode: string, index: number) {
+  public toggleTileLayer(layer: Layer, isVisible: boolean, layerCode: string, listLayerCode: string[]) {
     if (!layer) return;
 
     const source = layer.getSource();
@@ -354,8 +354,8 @@ export class MapOLService {
     const paramLayersArray = paramLayers.split(',').filter(element => element) as string[];
     let paramLayersArrayToggle = [];
     if (isVisible) {
-      paramLayersArray.splice(index, 0, layerCode);
-      paramLayersArrayToggle = paramLayersArray;
+      paramLayersArrayToggle = [...paramLayersArray, layerCode];
+      paramLayersArrayToggle = listLayerCode.filter(element => paramLayersArrayToggle.includes(element));
     } else {
       paramLayersArrayToggle = paramLayersArray.filter(element => element !== layerCode);
     };
@@ -639,27 +639,28 @@ export class MapOLService {
       const polygon = fromCircle(circle);
       coordinatesArray = polygon.getCoordinates();
     }
-    if (!coordinatesArray) return features;
 
-    const drawingPolygon = turf.polygon(coordinatesArray);
-    source.forEachFeatureIntersectingExtent(extent, feature => {
-      const geometry = feature.getGeometry();
+    source.forEachFeatureIntersectingExtent(extent, intersectingFeature => {
+      const geometry = intersectingFeature.getGeometry();
       const type = geometry.getType();
 
       if (type === DrawType.Polygon) {
-        const polygon = geometry as Polygon;
-        const coordinatesArray = polygon.getCoordinates();
+        if (!coordinatesArray) return;
+        const drawingPolygon = turf.polygon(coordinatesArray);
 
-        const sourcePolygon = turf.polygon(coordinatesArray);
+        const polygon = geometry as Polygon;
+        const coordinatesPolygonArray = polygon.getCoordinates();
+
+        const sourcePolygon = turf.polygon(coordinatesPolygonArray);
 
         const intersection = turf.intersect(drawingPolygon, sourcePolygon);
-        if (intersection) {
-          features.push(feature);
+        if (intersection && intersectingFeature.getId() !== feature.getId()) {
+          features.push(intersectingFeature);
         }
       }
       else if (type === DrawType.Point) {
-        if (drawingGeometry.intersectsExtent(geometry.getExtent())) {
-          features.push(feature);
+        if (drawingGeometry.intersectsExtent(geometry.getExtent()) && intersectingFeature.getId() !== feature.getId()) {
+          features.push(intersectingFeature);
         }
       }
     });
