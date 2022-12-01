@@ -765,7 +765,11 @@ export class MainComponent implements AfterViewInit {
   //#region Event (Popup)
 
   handleOpenPopupUpdateFeature($event) {
-    this._abortAllEvent();
+    
+    this.mapService.clearInteractionsByType(this._map, this._drawSearch);
+    this._drawSearchLayer.getSource().clear();
+    this._multiHighlightLayer.getSource().clear();
+
     this._selectedLayerToUpdate = $event.layer as LayerListModel;
     const data = $event.data;
     const size = $event.size;
