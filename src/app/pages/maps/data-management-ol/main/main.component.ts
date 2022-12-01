@@ -1450,7 +1450,7 @@ export class MainComponent implements AfterViewInit {
 
   private _checkIntersectFeature(source: VectorSource, type: string, coordinates: Coordinate | Coordinate[][]): string {
     let messageError = 'editor-widget-error_geometry_invalid';
-    if (!source || !type || !coordinates) return messageError;
+    if (!source) return messageError;
 
     let geometry: Geometry;
     if (type === DrawType.Point) {
@@ -1462,11 +1462,12 @@ export class MainComponent implements AfterViewInit {
       messageError = 'editor-widget-error_polygon_intersect';
     }
 
-    if (!geometry) {
+    if (!geometry && type && coordinates) {
       return messageError;
     }
 
-    const feature = this.mapService.initFeature(geometry);
+    const modifyFeatures = this._singleHighlightModifyLayer.getSource().getFeatures();
+    const feature = modifyFeatures.length === 0 ? this.mapService.initFeature(geometry) : modifyFeatures[0];
     const features = this.mapService.getIntersectFeature(source, feature);
     if (features?.length === 0) {
       messageError = undefined;
