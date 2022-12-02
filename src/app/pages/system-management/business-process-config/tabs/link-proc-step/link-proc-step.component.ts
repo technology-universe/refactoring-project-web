@@ -122,20 +122,26 @@ export class LinkProcStepComponent implements OnInit {
   onActionLink($event){
     this.havingSomeActions = true;
     let data = $event.data as ActionProcStepsLinkModel;
-    // let isDuplicate = false;
-    // for (let item of this.actionData) {
-    //   if (item.source.id === data.source.id && item.target.id === data.target.id) {
-    //     isDuplicate = true;
-    //     break;
-    //   }
-    // }
-    // if (isDuplicate) this.toast.error(this.translate.instant("busi-proc-config-tabs_link_action-duplicate"));
-    // else {
-    //   this.actionData = Basic.replaceOrAddObjectToArrayById(this.actionData, data);
-    //   this._actionLinkModal.close();
-    // }
-    this.actionData = Basic.replaceOrAddObjectToArrayById(this.actionData, data);
-    this._actionLinkModal.close();
+    
+    let actionModal = $event.action;
+    if (actionModal === "update") {
+      this.actionData = Basic.replaceOrAddObjectToArrayById(this.actionData, data);
+      this._actionLinkModal.close();
+      return;
+    }
+
+    let isDuplicate = false;
+    for (let item of this.actionData) {
+      if (item.source.id === data.source.id && item.target.id === data.target.id) {
+        isDuplicate = true;
+        break;
+      }
+    }
+    if (isDuplicate) this.toast.error(this.translate.instant("busi-proc-config-tabs_link_action-duplicate"));
+    else {
+      this.actionData = Basic.replaceOrAddObjectToArrayById(this.actionData, data);
+      this._actionLinkModal.close();
+    }
   }
 
   onConfirmSave(){
