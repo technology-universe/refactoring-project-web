@@ -46,8 +46,15 @@ export class CriteriaConfigService {
     .replace("{ReportApiURL}/", this.reportApiUrl)
     .replace("{objClassCode}", objClassCode)
     .replace("{objClassSubCode}", objClassSubCode ?? "");
+    if (url.indexOf("?") == -1)
+    {
+      url = url.concat("?searchKey=", searchKey).concat("&sortOrder=", sort).concat("&sortBy=", sortBy);
+    }
+    else
+    {
+      url = url.concat("&searchKey=", searchKey).concat("&sortOrder=", sort).concat("&sortBy=", sortBy);
+    }
     
-    url = url.concat("?searchKey=", searchKey).concat("&sortOrder=", sort).concat("&sortBy=", sortBy);
     return this.http.get(url);
   }
 
@@ -59,12 +66,11 @@ export class CriteriaConfigService {
                                 .replace("{objClass}", objClass);
     if (objSubClass) url = url.replace("{objSubClass}", objSubClass);
     else url = url.replace("&classSubCode={objSubClass}", "");
-
     return this.http.get(url);
   }
 
   getObjTypeDetail(id: string){
-    const url = this.catApiUrl.concat(Constant.OBJECT_TYPE_DETAIL).replace("{id}", id);    
+    const url = this.catApiUrl.concat(Constant.OBJECT_TYPE_DETAIL).replace("{id}", id);   
     return this.http.get(url);
   }
 
