@@ -60,9 +60,6 @@ export class CreateComponent implements OnInit {
     let form = this.actionFormGroup.value;
     if (this.isCreateModal) {
       let objClassType = this.criteria.apiURL.replace("{CatApiURL}/ObjType/byObjClass/", "");
-      objClassType = objClassType.replace("{ItdApiURL}/BaseEnt?objClassCode=", "");
-      objClassType = objClassType.replace("{CatApiURL}/", "");
-      objClassType = objClassType.replace("?level=4", "");
       let data = {
         code: form.code,
         name: Basic.trimAndRemoveDoubleSpace(form.name),

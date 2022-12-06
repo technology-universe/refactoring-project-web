@@ -47,14 +47,7 @@ export class CriteriaConfigService {
     .replace("{objClassCode}", objClassCode)
     .replace("{objClassSubCode}", objClassSubCode ?? "");
     
-    if (url.indexOf("?") != -1)
-    {
-      url = url.concat("&searchKey=", searchKey).concat("&sortOrder=", sort).concat("&sortBy=", sortBy);
-    }
-    else
-    {
-      url = url.concat("?searchKey=", searchKey).concat("&sortOrder=", sort).concat("&sortBy=", sortBy);
-    }
+    url = url.concat("?searchKey=", searchKey).concat("&sortOrder=", sort).concat("&sortBy=", sortBy);
     return this.http.get(url);
   }
 
@@ -72,7 +65,6 @@ export class CriteriaConfigService {
 
   getObjTypeDetail(id: string){
     const url = this.catApiUrl.concat(Constant.OBJECT_TYPE_DETAIL).replace("{id}", id);    
-    console.log("get detail", url);                           
     return this.http.get(url);
   }
 
