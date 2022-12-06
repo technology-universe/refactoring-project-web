@@ -122,6 +122,14 @@ export class LinkProcStepComponent implements OnInit {
   onActionLink($event){
     this.havingSomeActions = true;
     let data = $event.data as ActionProcStepsLinkModel;
+    
+    let actionModal = $event.action;
+    if (actionModal === "update") {
+      this.actionData = Basic.replaceOrAddObjectToArrayById(this.actionData, data);
+      this._actionLinkModal.close();
+      return;
+    }
+
     let isDuplicate = false;
     for (let item of this.actionData) {
       if (item.source.id === data.source.id && item.target.id === data.target.id) {
