@@ -1042,7 +1042,7 @@ export class MapOLService {
     const url = this.ITP_API_URL.concat(
       LayerConstant.LAYER_SEARCH_SPATIAL_EXPORT_DATA_ZONING
     );
-    return this.http.post(url, data, { responseType: "blob" });
+    return this.http.post(url, data);
   }
 
   public exportAttributeSearchZoningDataToExcel(
