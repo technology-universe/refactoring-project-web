@@ -1039,9 +1039,10 @@ export class MapOLService {
       ids: ids,
       objClass: layerData,
     };
-    const url = this.ITD_API_URL.concat(
-      LayerConstant.LAYER_SEARCH_SPATIAL_EXPORT_DATA
+    const url = this.ITP_API_URL.concat(
+      LayerConstant.LAYER_SEARCH_SPATIAL_EXPORT_DATA_ZONING
     );
+    console.log("test1", url);
     return this.http.post(url, data, { responseType: "blob" });
   }
 
