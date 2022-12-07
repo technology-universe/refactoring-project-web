@@ -123,8 +123,8 @@ export class TabsRecordComponent implements OnInit {
   isShowSelectbox: boolean = false
   listCriterion: listCri[];
   allValue = {
-    code: "all",
-    value: "all",
+    code: "",
+    value: "",
     name: "Tất cả"
   };
   criterionUrl: string;
@@ -152,7 +152,9 @@ export class TabsRecordComponent implements OnInit {
 
   //#region Lifecycle Hook
 
-  public ngOnInit() { }
+  public ngOnInit() {
+
+  }
 
   public ngOnChanges(changes: SimpleChanges): void {
     if (changes.statistic.currentValue) {
@@ -173,7 +175,7 @@ export class TabsRecordComponent implements OnInit {
         this.listCriterion = criValue.values;
       }
 
-      this.selectionCriterionCode = this.allValue.code;
+      this.selectionCriterionCode = this.allValue.value;
 
       if (extra) {
         this.url = this.reported.checkDataCallApiRecord(extra);
@@ -413,7 +415,7 @@ export class TabsRecordComponent implements OnInit {
 
     if (!this.listCriterion || !this.listCriterion?.length) return title;
 
-    if (selectionCriterionCode === 'all') {
+    if (selectionCriterionCode === '') {
       title = this.allValue.name;
     } else if (selectionCriterionCode !== 'null') {
       const result = this.listCriterion.find(element => element.code === selectionCriterionCode);
