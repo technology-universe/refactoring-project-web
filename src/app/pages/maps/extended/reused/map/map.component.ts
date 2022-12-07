@@ -17,6 +17,9 @@ import { Feature, Map, View } from 'ol';
 import * as StyleConstant from '@app/core/map-ol/constants/style.const';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
 import { Subscription } from 'rxjs';
+import { Point } from 'ol/geom';
+import { Icon, Style } from 'ol/style';
+import { Coordinate } from 'ol/coordinate';
 
 @Component({
   selector: 'app-map',
@@ -42,6 +45,7 @@ export class MapComponent implements OnDestroy, AfterViewInit {
   private _wardTileLayer: Tile<TileSource>;
   private _districtVectorImageLayer: VectorImage<VectorSource>;
   private _wardVectorImageLayer: VectorImage<VectorSource>;
+  private _singleSelectedLayer: VectorLayer<VectorSource>;
   private _singleHighlightLayer: VectorLayer<VectorSource>;
 
   //#endregion
@@ -149,36 +153,38 @@ export class MapComponent implements OnDestroy, AfterViewInit {
     this._map.addLayer(this._wardVectorImageLayer);
   }
 
-  private _registryDataLayer(layer: LayerListModel) {
-    const tileSource = this._mapService.initTileWMSSourceByCode(layer.codeOnDb);
-    const tileLayer = this._mapService.initTileLayer(tileSource);
-    const vectorSource = this._mapService.initVectorSourceByCode(layer.codeOnDb);
-    const vectorImageLayer = this._mapService.initVectorImageLayer(vectorSource);
-    vectorSource.once('featuresloadend', event => {
-      vectorImageLayer.setMaxResolution(tileLayer.getMaxResolution());
+  // private _registryDataLayer(layer: LayerListModel) {
+  //   const tileSource = this._mapService.initTileWMSSourceByCode(layer.codeOnDb);
+  //   const tileLayer = this._mapService.initTileLayer(tileSource);
+  //   const vectorSource = this._mapService.initVectorSourceByCode(layer.codeOnDb);
+  //   const vectorImageLayer = this._mapService.initVectorImageLayer(vectorSource);
+  //   vectorSource.once('featuresloadend', event => {
+  //     vectorImageLayer.setMaxResolution(tileLayer.getMaxResolution());
 
-      const features = this._selectionDataLayer.vectorImageLayer.getSource().getFeatures();
-      const feature = features.find(element => element.getProperties()['Code'] === this._entCode || element.getProperties()['BusinessCode'] === this._entCode);
-      const geometry = feature.getGeometry();
-      const drawType = geometry.getType();
-      const extent = geometry.getExtent();
-      const coordinate = drawType === DrawType.Point ? [extent[0], extent[1]] : [(extent[0] + extent[2]) / 2, (extent[1], extent[3]) / 2];
-      const resolution = vectorImageLayer.getMaxResolution();
-      const zoom = this._view.getZoomForResolution(resolution);
-      this._singleHighlightLayer.getSource().addFeature(feature);
-      this._mapService.goTo(this._view, coordinate, Math.ceil(zoom));
-    });
+  //     const features = this._selectionDataLayer.vectorImageLayer.getSource().getFeatures();
+  //     const feature = features.find(element => element.getProperties()['Code'] === this._entCode || element.getProperties()['BusinessCode'] === this._entCode);
+  //     const geometry = feature.getGeometry();
+  //     const drawType = geometry.getType();
+  //     const extent = geometry.getExtent();
+  //     const coordinate = drawType === DrawType.Point ? [extent[0], extent[1]] : [(extent[0] + extent[2]) / 2, (extent[1], extent[3]) / 2];
+  //     const resolution = vectorImageLayer.getMaxResolution();
+  //     const zoom = this._view.getZoomForResolution(resolution);
+  //     this._singleHighlightLayer.getSource().addFeature(feature);
+  //     this._mapService.goTo(this._view, coordinate, Math.ceil(zoom));
+  //   });
 
-    layer.tileLayer = tileLayer;
-    layer.vectorImageLayer = vectorImageLayer;
+  //   layer.tileLayer = tileLayer;
+  //   layer.vectorImageLayer = vectorImageLayer;
 
-    this._map.addLayer(tileLayer);
-    this._map.addLayer(vectorImageLayer);
-  }
+  //   this._map.addLayer(tileLayer);
+  //   this._map.addLayer(vectorImageLayer);
+  // }
 
   private _registryFunctionLayer() {
     this._singleHighlightLayer = this._mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_SINGLE_HIGHLIGHT_LAYER_STYLE);
+    this._singleSelectedLayer = this._mapService.initVectorLayer(new VectorSource());
 
+    this._map.addLayer(this._singleSelectedLayer);
     this._map.addLayer(this._singleHighlightLayer);
   }
 
@@ -194,6 +200,41 @@ export class MapComponent implements OnDestroy, AfterViewInit {
         });
       }
     });
+
+    this._singleSelectedLayer.getSource().on('addfeature', event => {
+      const feature = event.feature;
+      // Hạn chế số lượng Feature tối đa của lớp singleSelectedLayer là 1
+      const features = this._singleSelectedLayer.getSource().getFeatures();
+      if (features?.length > 1) {
+        features.forEach(element => {
+          if (element === feature) return;
+          this._singleSelectedLayer.getSource().removeFeature(element);
+        });
+      }
+    });
+  }
+
+  private _registryFeature(data: any, layer: LayerListModel) {
+    const singleHighlightLayerSource = this._singleHighlightLayer.getSource();
+    const singleSelectedLayerSource = this._singleSelectedLayer.getSource();
+    if (!singleSelectedLayerSource) return;
+
+    const coordinatesStringArr = data.shapeCoords.split(',').map(Number);
+    const coordinates = coordinatesStringArr as Coordinate;
+    if (!coordinates) return;
+
+    const geometry = new Point(coordinates);
+    const singleHighlightFeature = this._mapService.initFeature(geometry);
+    const singleSelectedFeature = this._mapService.initFeature(geometry);
+    singleSelectedFeature.setStyle(new Style({
+      image: new Icon({
+        src: layer.iconUrl,
+        scale: 0.08,
+      }),
+    }));
+    singleHighlightLayerSource.addFeature(singleHighlightFeature);
+    singleSelectedLayerSource.addFeature(singleSelectedFeature);
+    this._focusOnSingleFeature(singleSelectedFeature);
   }
 
   //#endregion
@@ -217,7 +258,7 @@ export class MapComponent implements OnDestroy, AfterViewInit {
       const result = rs as ApiReturnModel;
       if (result.code == 0) {
         const selectionEnterprise = result.data;
-        this._getDataLayerFromBaseEnt(selectionEnterprise.objClass.code, selectionEnterprise.objClass.subCode);
+        this._getDataLayerFromBaseEnt(selectionEnterprise.objClass.code, selectionEnterprise.objClass.subCode, selectionEnterprise);
       } else {
         if (!this._authService.checkInvalidResponse(result)) this._toastService.error(result.message);
       }
@@ -226,12 +267,13 @@ export class MapComponent implements OnDestroy, AfterViewInit {
     })
   }
 
-  private _getDataLayerFromBaseEnt(objClassCode: string, objClassSubCode: string) {
+  private _getDataLayerFromBaseEnt(objClassCode: string, objClassSubCode: string, selectionEnterprise: any) {
     this._extendedDataService.getObjClassByCodeAndSubCode(objClassCode, objClassSubCode).subscribe(rs => {
       const result = rs as ApiReturnModel;
       if (result.code == 0) {
         this._selectionDataLayer = result.data[0];
-        this._registryDataLayer(this._selectionDataLayer);
+        // this._registryDataLayer(this._selectionDataLayer);
+        this._registryFeature(selectionEnterprise, this._selectionDataLayer);
         this._getDataFromExtended(this._entCode, this._extendedCode);
       } else {
         if (!this._authService.checkInvalidResponse(result)) this._toastService.error(result.message);
@@ -265,6 +307,18 @@ export class MapComponent implements OnDestroy, AfterViewInit {
   //#endregion
 
   //#region Method
+
+  private _focusOnSingleFeature(feature: Feature) {
+    if (!feature) return;
+
+    const geometry = feature.getGeometry();
+    const extent = geometry.getExtent();
+    const coordinate = this._mapService.getCenterCoordinate(extent);
+    const maxResolution = this._singleHighlightLayer.getMaxResolution();
+    const currentZoom = this._view.getZoom();
+    const zoom = this._view.getZoomForResolution(maxResolution);
+    this._mapService.goTo(this._view, coordinate, Math.ceil(currentZoom > zoom ? currentZoom : zoom));
+  }
 
   //#endregion
 }

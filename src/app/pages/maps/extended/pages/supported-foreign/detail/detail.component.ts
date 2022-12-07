@@ -209,7 +209,7 @@ export class DetailComponent implements OnInit {
   onSelectionListLink($event){
     this.selectionLinkYear = parseFloat($event.target.value);
     for (let data of this.listLinkData){
-      if (data.year === this.selectionLinkYear) {
+      if (data.year == this.selectionLinkYear) {
         this.selectionLinkData = data;
         break;
       }

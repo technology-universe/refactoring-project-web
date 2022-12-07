@@ -865,7 +865,7 @@ export class MainComponent implements AfterViewInit {
 
   exportDataDrawSearchToExcel(listDataId: string[], searchLayer: LayerEditorModel) {
     this.mapService.exportDrawSearchZoningDataToExcel(listDataId, searchLayer).subscribe(rs => {
-      Basic.exportExcel(rs, searchLayer.code);
+      Basic.exportExcelbyidsITP(rs, searchLayer.code);
     }, error => {
       this.toast.error(error.message);
     });
