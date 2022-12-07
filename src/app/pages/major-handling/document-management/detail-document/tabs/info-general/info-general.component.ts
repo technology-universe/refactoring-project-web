@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
@@ -18,9 +18,25 @@ import { saveAs } from 'file-saver';
   providers: [FormatDatePipe]
 })
 export class InfoGeneralComponent implements OnInit {
+  @Input() set documentDetail(value: docDetail) {
+    this.admstrProcedSectorId = value?.admstrProced?.admstrProcedSectorId;
+    this.admstrProced = value?.admstrProced?.id;
+    this.actionFormGroup.setValue({
+      "receiptNumber": value?.receiptNumber ?? "",
+      "fullName": value?.applicantName ?? "",
+      "organization": value?.orgName ?? "",
+      "type": value?.actType?.name ?? "",
+      "address": value?.address ?? "",
+      "status": value?.status?.name ?? "",
+      "otherContent": "",
+      "dateReceipt": value?.receivedDate ? this.pipeDate.transform(value?.receivedDate) : "",
+      "dateReturn": value?.returnedDate ? this.pipeDate.transform(value?.returnedDate) : "",
+      "dateFinish": value?.completedDate ? this.pipeDate.transform(value?.completedDate) : "",
+      "formSubmit": value?.formOfSubm?.name ?? ""
+    });
+  }
   selectedDocumentId: string = '';
   actionFormGroup: FormGroup;
-  documentDetail: docDetail;
   admstrProcedSectorId: string;
   admstrProced: string;
   indexStep: number;
@@ -52,7 +68,7 @@ export class InfoGeneralComponent implements OnInit {
       dateReceipt: new FormControl({ value: '', disabled: true }),
       dateReturn: new FormControl({ value: '', disabled: true }),
       dateFinish: new FormControl({ value: '', disabled: true }),
-      formSubmit: new FormControl({ value: '', disabled: true})
+      formSubmit: new FormControl({ value: '', disabled: true })
     });
     this.activatedRoute.params.subscribe(params => {
       this.selectedDocumentId = params.id;
@@ -80,31 +96,31 @@ export class InfoGeneralComponent implements OnInit {
     })
   }
   getDocumentID(id) {
-    this.documentService.getDocsByID(id).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.documentDetail = result.data;
-        this.admstrProcedSectorId = this.documentDetail?.admstrProced?.admstrProcedSectorId;
-        this.admstrProced = this.documentDetail?.admstrProced?.id;
-        this.actionFormGroup.setValue({
-          "receiptNumber": this.documentDetail.receiptNumber ? this.documentDetail.receiptNumber : "",
-          "fullName": this.documentDetail.applicantName ? this.documentDetail.applicantName : "",
-          "organization": this.documentDetail.orgName ? this.documentDetail.orgName : "",
-          "type": this.documentDetail.actType.name ? this.documentDetail.actType.name : "",
-          "address": this.documentDetail.address ? this.documentDetail.address : "",
-          "status": this.documentDetail.status.name ? this.documentDetail.status.name : "",
-          "otherContent": "",
-          "dateReceipt": this.documentDetail.receivedDate ? this.pipeDate.transform(this.documentDetail.receivedDate) : "",
-          "dateReturn": this.documentDetail.returnedDate ? this.pipeDate.transform(this.documentDetail.returnedDate) : "",
-          "dateFinish": this.documentDetail.completedDate ? this.pipeDate.transform(this.documentDetail.completedDate) : "",
-          "formSubmit": this.documentDetail.formOfSubm ? this.documentDetail.formOfSubm.name : ""
-        });
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    // this.documentService.getDocsByID(id).subscribe(rs => {
+    //   let result = rs as ApiReturnModel;
+    //   if (result.code == 0) {
+    //     this.documentDetail = result.data;
+    //     this.admstrProcedSectorId = this.documentDetail?.admstrProced?.admstrProcedSectorId;
+    //     this.admstrProced = this.documentDetail?.admstrProced?.id;
+    //     this.actionFormGroup.setValue({
+    //       "receiptNumber": this.documentDetail.receiptNumber ? this.documentDetail.receiptNumber : "",
+    //       "fullName": this.documentDetail.applicantName ? this.documentDetail.applicantName : "",
+    //       "organization": this.documentDetail.orgName ? this.documentDetail.orgName : "",
+    //       "type": this.documentDetail.actType.name ? this.documentDetail.actType.name : "",
+    //       "address": this.documentDetail.address ? this.documentDetail.address : "",
+    //       "status": this.documentDetail.status.name ? this.documentDetail.status.name : "",
+    //       "otherContent": "",
+    //       "dateReceipt": this.documentDetail.receivedDate ? this.pipeDate.transform(this.documentDetail.receivedDate) : "",
+    //       "dateReturn": this.documentDetail.returnedDate ? this.pipeDate.transform(this.documentDetail.returnedDate) : "",
+    //       "dateFinish": this.documentDetail.completedDate ? this.pipeDate.transform(this.documentDetail.completedDate) : "",
+    //       "formSubmit": this.documentDetail.formOfSubm ? this.documentDetail.formOfSubm.name : ""
+    //     });
+    //   } else {
+    //     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    //   }
+    // }, error => {
+    //   this.toast.error(error.message);
+    // })
   }
 
   exportExcelProcessingStatus() {
