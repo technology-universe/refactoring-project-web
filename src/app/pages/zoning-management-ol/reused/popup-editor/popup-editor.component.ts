@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, Input, ViewChild, EventEmitter, OnChanges, ChangeDetectorRef, AfterViewChecked } from '@angular/core';
+import { Component, OnInit, Output, Input, ViewChild, EventEmitter, ChangeDetectorRef, AfterViewChecked } from '@angular/core';
 import { animate, style, transition, trigger } from '@angular/animations';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
@@ -28,13 +28,18 @@ import { PopupExtendComponent } from '../popup-data/popup-extend/popup-extend.co
         ])
     ]
 })
-export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked {
+export class PopupEditorComponent implements OnInit, AfterViewChecked {
     /****************************************
      **Component hiển thị giao diện popup****
      **chỉnh sửa + thêm mới các lớp dữ liệu**
      ****************************************/
     //#region variable golbal
-    @Input() inputShape: ShapeModel;
+    // @Input() inputShape: ShapeModel;
+    @Input() set inputShape(value: ShapeModel) {
+        this.shapeFillInput = value;
+        this.editedLongitude = value.coordinates[0];
+        this.editedLatitude = value.coordinates[1];
+    };
     @Input() position: string;
     @Output() onClose = new EventEmitter<object>();
     @Output() onSubmit = new EventEmitter<object>();
@@ -76,14 +81,6 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
 
     //#region init form
     ngOnInit(): void {
-    }
-
-    ngOnChanges() {
-        if (this.inputShape) {
-            this.shapeFillInput = this.inputShape;
-            this.editedLongitude = this.inputShape.coordinates[0];
-            this.editedLatitude = this.inputShape.coordinates[1];
-        }
     }
 
     ngAfterViewChecked() {
@@ -166,7 +163,7 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
         //delete editResult["Code"]; 
         if (this._data.shape.type === "Point" && this.editedLongitude != this._data.shape.coordinates[0] && this.editedLatitude != this._data.shape.coordinates[1]) {
             // let coord = [parseFloat(this.editedLongitude), parseFloat(this.editedLatitude)];
-            let coord = this.inputShape.coordinates;
+            let coord = this.shapeFillInput.coordinates;
             //edit coordinates
             editResult['shape'] = {
                 type: this._data.shape.type,
@@ -183,8 +180,8 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
             //     this.onSave.emit(returnData);
             // })
             const returnData = {
-              data: editResult,
-              id: this._data.id
+                data: editResult,
+                id: this._data.id
             }
             this.onSave.emit(returnData);
         } else { // edit Polygon or not change coordinates Point
@@ -284,7 +281,7 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
                     //     value = "550KV";
                     // } 
                     this.subCode = this._layerData.subCode;
-                    
+
                     this._returnData[field.code] = {
                         type: field.dataType,
                         name: field.name,

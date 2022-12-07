@@ -551,7 +551,7 @@ export class LayerFormComponent implements OnInit {
                 this.notifyDeteleSuccess = this.translate.instant('zoning-management-mining-mineral-delete-success');
                 this.objType = '';
                 break;
-            case "ITPChemistryExplosives":
+            case "ITPChemistryExplosive":
                 this.title = this.translate.instant('zoning-management-chemistry-explosives');
                 this.titleDetail = this.translate.instant('zoning-management-chemistry-explosives-detail');
                 this.titleCreate = this.translate.instant('zoning-management-chemistry-explosives-create');
