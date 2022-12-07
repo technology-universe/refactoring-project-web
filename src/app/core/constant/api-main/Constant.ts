@@ -691,8 +691,8 @@ export const Constant = {
 
     // ITP Mining Mineral
     // TODO:git-sync
-    ITP_MINING_MINERAL_LIST: "ITPFood?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
-    // ITP_MINING_MINERAL_LIST: "ITPMiningMineral?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    // ITP_MINING_MINERAL_LIST: "ITPFood?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_MINING_MINERAL_LIST: "ITPMiningMineral?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_MINING_MINERAL_DETAIL: 'ITPMiningMineral/{id}',
     ITP_MINING_MINERAL_CREATE: "ITPMiningMineral",
     ITP_MINING_MINERAL_UPDATE: "ITPMiningMineral/{id}",
