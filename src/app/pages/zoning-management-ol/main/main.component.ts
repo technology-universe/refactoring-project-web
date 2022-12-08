@@ -472,7 +472,7 @@ export class MainComponent implements AfterViewInit {
     const data = $event.data;
     if (type === "single") {
       const item = data?.length ? data[0] : undefined;
-      const layer = this.sortedListLayers.find(layer => layer.code === item?.code);
+      const layer = this.sortedListLayers.find(layer => layer.code === item?.code && layer.subCode === item?.subCode);
       if (!layer) return;
 
       this.mapService.toggleLayer(layer.tileLayer, isVisible);
@@ -487,7 +487,7 @@ export class MainComponent implements AfterViewInit {
       }
     } else if (type === "all") {
       data?.forEach(element => {
-        const layer = this.sortedListLayers.find(layer => layer.code === element.code);
+        const layer = this.sortedListLayers.find(layer => layer.code === element.code && layer.subCode === element.subCode);
         if (!layer) return;
 
         this.mapService.toggleLayer(layer.tileLayer, isVisible);
@@ -797,6 +797,11 @@ export class MainComponent implements AfterViewInit {
       if (result.code == 0) {
         this.listLayers = result.data as LayerListModel[];
         this.sortedListLayers = [...this.listLayers].sort((curr, prev) => curr.shapeType < prev.shapeType ? 1 : curr.shapeType > prev.shapeType ? -1 : 0);
+        this.sortedListLayers = this.sortedListLayers.map(element => {
+          const subCode = element.subCode ? "_" + element.subCode : "";
+          element.codeOnDb = element.codeOnDb + subCode;
+          return element;
+        });
         this.registryDataLayer();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -1400,7 +1405,7 @@ export class MainComponent implements AfterViewInit {
           this._map.removeInteraction(this._drawCreate);
           this._drawCreate = undefined;
 
-          const layer = this.sortedListLayers.find(element => element.code === this.selectedLayerToEditor.code);
+          const layer = this.sortedListLayers.find(element => element.code === this.selectedLayerToEditor.code && element.subCode === this.selectedLayerToEditor.subCode);
           layer?.vectorImageLayer?.getSource()?.refresh();
 
           const type = this.selectedLayerToEditor.shapeType as DrawType;
@@ -1489,7 +1494,7 @@ export class MainComponent implements AfterViewInit {
       if (result.code == 0) {
         this.toast.success(this.translate.instant("popup-info-modal-delete_success"));
 
-        const layer = this.sortedListLayers.find(element => element.code === layerCode);
+        const layer = this.sortedListLayers.find(element => element.code === layerCode && element.subCode === layerSubCode);
         layer?.vectorImageLayer?.getSource()?.refresh();
         const shape = data.shape;
         if (!shape) return;
