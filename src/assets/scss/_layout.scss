@@ -652,3 +652,11 @@ p-multiSelect {
 .font-8 {
   font-size: 0.8rem;
 }
+
+.header-table-fix {
+  position: sticky;
+  top: 0;
+  border-color: #eff2f7;
+  background-color: #f8f9fa;
+  z-index: 1;
+}

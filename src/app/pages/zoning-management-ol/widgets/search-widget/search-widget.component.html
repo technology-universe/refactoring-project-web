@@ -36,7 +36,7 @@
                             <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 370px);">
                                 <table class="table table-hover fixed-width">
                                     <thead class="table-light">
-                                        <tr class="p-1">
+                                        <tr class="header-table-fix p-1">
                                             <th *ngFor="let field of selectedLayerFields" class="p-1 center-title">
                                                 <p *ngIf="field.code != 'Id'" title="{{field.name}}" class="search-table-title auto-break">{{field.name}}</p>
                                             </th>
