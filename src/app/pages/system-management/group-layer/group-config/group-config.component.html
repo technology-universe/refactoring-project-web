@@ -22,31 +22,33 @@
                 <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalLayers}}</b></span>
             </div>
             <div class="table-responsive">
-                <table class="table table-hover">
-                    <thead class="table-light">
-                        <tr>
-                            <th style="width: 80px;"></th>
-                            <th>{{'group_layer-group_config_layer_name' | translate}}</th>                            
-                            <th style="width: 40%;">{{'group_layer-group_config_layer_code' | translate}}</th>                              
-                            <th class="text-center" style="width: 100px;">{{'global_action' | translate}}</th>
-                        </tr>
-                    </thead>
-                    <tbody *ngIf="totalLayers > 0">
-                        <tr *ngFor="let layer of groupLayers" style="height: 50px;">
-                            <td >
-                                <img src="{{layer.iconUrl}}" class="img-fluid userlist-img" alt="">
-                            </td>
-                            <td>{{layer.name}}</td>
-                            <td>
-                                <p class="code">{{layer.code}}</p>
-                                <p *ngIf="layer.subCode" class="subcode">{{layer.subCode}}</p>
-                            </td>
-                            <td class="text-center">
-                                <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="openDeleteModal(layer)"><span class="mdi mdi-delete text-danger"></span></button>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 27em);"  *ngIf="totalLayers > 0">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr class="header-table-fix">
+                                <th style="width: 80px;"></th>
+                                <th>{{'group_layer-group_config_layer_name' | translate}}</th>                            
+                                <th style="width: 40%;">{{'group_layer-group_config_layer_code' | translate}}</th>                              
+                                <th class="text-center" style="width: 100px;">{{'global_action' | translate}}</th>
+                            </tr>
+                        </thead>
+                        <tbody *ngIf="totalLayers > 0">
+                            <tr *ngFor="let layer of groupLayers" style="height: 50px;">
+                                <td >
+                                    <img src="{{layer.iconUrl}}" class="img-fluid userlist-img" alt="">
+                                </td>
+                                <td>{{layer.name}}</td>
+                                <td>
+                                    <p class="code">{{layer.code}}</p>
+                                    <p *ngIf="layer.subCode" class="subcode">{{layer.subCode}}</p>
+                                </td>
+                                <td class="text-center">
+                                    <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="openDeleteModal(layer)"><span class="mdi mdi-delete text-danger"></span></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </perfect-scrollbar>
                 <div class="mt-2" *ngIf="totalLayers == 0">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
@@ -57,7 +59,7 @@
         <ngb-pagination 
         [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize" [collectionSize]="totalLayers" 
         [boundaryLinks]="true" [maxSize]="3" [rotate]="true" [ellipses]="false"
-        aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"></ngb-pagination>
+        aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end"></ngb-pagination>
     </div>
 </div>
 <add-layer-modal (onSubmit)="submitAddLayers($event)"></add-layer-modal>

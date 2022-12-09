@@ -8,6 +8,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { formatDate } from '@angular/common';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
     selector: 'app-sync-task',
@@ -15,6 +16,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
     styleUrls: ['./sync-task.component.scss']
 })
 export class SyncTaskComponent implements OnInit {
+    scrollbarConfig: PerfectScrollbarConfigInterface = { };
 
     tasks: SyncTaskModel[] = []
 

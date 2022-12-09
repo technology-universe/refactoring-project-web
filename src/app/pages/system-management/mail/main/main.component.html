@@ -25,57 +25,59 @@
                 </div>
             </div>
             
-            <div class="row mt-4">
+            <div class="row">
                 <div class="col-12 text-right">
                     <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalMails}}</b></span>
                 </div>
                 <div class="col-12 pt-0 pb-0">
                     <div class="table-responsive">
-                        <table class="table table-hover fixed-width">
-                            <thead class="table-light">
-                                <tr>
-                                    <th scope="col">{{'mail-systemMail' | translate}}</th>
-                                    <th scope="col">{{'mail-host' | translate}}</th>
-                                    <th scope="col" class="text-center">{{'mail-port' | translate}}</th>
-                                    <th scope="col" class="text-center">{{'mail-protocol' | translate}}</th>
-                                    <th scope="col" class="text-center">{{'global_status' | translate}}</th>
-                                    <th style="width: 100px" class="text-center">{{'global_action' | translate}}</th>
-                                </tr>
-                            </thead>
-                            <tbody *ngIf="listMails.length > 0">
-                                <tr *ngFor="let email of listMails">
-                                    <td *ngIf="email.address">{{email.address}}</td>
-                                    <td *ngIf="!email.address" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                    <td *ngIf="email.host">{{renameHost(email.host)}}</td>
-                                    <td *ngIf="!email.host" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                    <td *ngIf="email.port" class="text-center">{{email.port}}</td>
-                                    <td *ngIf="!email.port" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                    <td *ngIf="checkMailProtocol(email.host) === 'SMTP'" class="text-center"><label class="badge badge-pill badge-bg-success">{{checkMailProtocol(email.host)}}</label></td>
-                                    <td *ngIf="checkMailProtocol(email.host) === 'POP'" class="text-center"><label class="badge badge-pill badge-bg-warning">{{checkMailProtocol(email.host)}}</label></td>
-                                    <td *ngIf="checkMailProtocol(email.host) === 'POP3'" class="text-center"><label class="badge badge-pill badge-bg-info">{{checkMailProtocol(email.host)}}</label></td>
-                                    <td *ngIf="checkMailProtocol(email.host) === 'IMAP'" class="text-center"><label class="badge badge-pill badge-bg-primary">{{checkMailProtocol(email.host)}}</label></td>
-                                    <td *ngIf="checkMailProtocol(email.host) === 'non'" class="not-found-content text-center"><i>{{'global_no-infor' | translate}}</i></td>
-                                    <td *ngIf="email.status === 1" class="text-center"><label class="badge badge-pill badge-bg-success">{{'global_status-active' | translate}}</label></td>
-                                    <td *ngIf="email.status === 0" class="text-center"><label class="badge badge-pill badge-bg-danger">{{'global_status-inactive' | translate}}</label></td>
-                                    <td class="text-center" ngbDropdown display="static">
-                                        <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(email.id)"><span class="mdi mdi-eye text-success"></span></button>
-                                        <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="update(email.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                        <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(email)"><span class="mdi mdi-delete text-danger"></span></button>
-                                        <button class="btn btn-action" title="{{'global_more' | translate}}" ngbDropdownToggle><span class="mdi mdi-dots-vertical"></span></button>
-                                        <div class="dropdown-menu dropdown-menu-end navbar-dropdown custom-dropdown" ngbDropdownMenu aria-labelledby="profileDropdown">
-                                            <a [ngClass]="{'disabled': email.status === 1 ? true: null, 'cursor-disabled': email.status === 1 ? true: null}" class="dropdown-item" (click)="activateMail(email.id)">
-                                                <i class="mdi mdi-play mr-2 text-success"></i>
-                                                {{'mail-active_config' | translate}}
-                                            </a>
-                                            <a class="dropdown-item" (click)="changePass(email.id)">
-                                                <i class="mdi mdi-sync mr-2 text-warning"></i>
-                                                {{'mail-change_pass' | translate}}
-                                            </a>
-                                        </div>  
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
+                        <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 15.5em);" *ngIf="totalMails > 0">
+                            <table class="table table-hover fixed-width">
+                                <thead class="table-light">
+                                    <tr class="header-table-fix">
+                                        <th scope="col">{{'mail-systemMail' | translate}}</th>
+                                        <th scope="col">{{'mail-host' | translate}}</th>
+                                        <th scope="col" class="text-center">{{'mail-port' | translate}}</th>
+                                        <th scope="col" class="text-center">{{'mail-protocol' | translate}}</th>
+                                        <th scope="col" class="text-center">{{'global_status' | translate}}</th>
+                                        <th style="width: 100px" class="text-center">{{'global_action' | translate}}</th>
+                                    </tr>
+                                </thead>
+                                <tbody *ngIf="listMails.length > 0">
+                                    <tr *ngFor="let email of listMails">
+                                        <td *ngIf="email.address">{{email.address}}</td>
+                                        <td *ngIf="!email.address" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="email.host">{{renameHost(email.host)}}</td>
+                                        <td *ngIf="!email.host" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="email.port" class="text-center">{{email.port}}</td>
+                                        <td *ngIf="!email.port" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="checkMailProtocol(email.host) === 'SMTP'" class="text-center"><label class="badge badge-pill badge-bg-success">{{checkMailProtocol(email.host)}}</label></td>
+                                        <td *ngIf="checkMailProtocol(email.host) === 'POP'" class="text-center"><label class="badge badge-pill badge-bg-warning">{{checkMailProtocol(email.host)}}</label></td>
+                                        <td *ngIf="checkMailProtocol(email.host) === 'POP3'" class="text-center"><label class="badge badge-pill badge-bg-info">{{checkMailProtocol(email.host)}}</label></td>
+                                        <td *ngIf="checkMailProtocol(email.host) === 'IMAP'" class="text-center"><label class="badge badge-pill badge-bg-primary">{{checkMailProtocol(email.host)}}</label></td>
+                                        <td *ngIf="checkMailProtocol(email.host) === 'non'" class="not-found-content text-center"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="email.status === 1" class="text-center"><label class="badge badge-pill badge-bg-success">{{'global_status-active' | translate}}</label></td>
+                                        <td *ngIf="email.status === 0" class="text-center"><label class="badge badge-pill badge-bg-danger">{{'global_status-inactive' | translate}}</label></td>
+                                        <td class="text-center" ngbDropdown display="static">
+                                            <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(email.id)"><span class="mdi mdi-eye text-success"></span></button>
+                                            <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="update(email.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                            <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(email)"><span class="mdi mdi-delete text-danger"></span></button>
+                                            <button class="btn btn-action" title="{{'global_more' | translate}}" ngbDropdownToggle><span class="mdi mdi-dots-vertical"></span></button>
+                                            <div class="dropdown-menu dropdown-menu-end navbar-dropdown custom-dropdown" ngbDropdownMenu aria-labelledby="profileDropdown">
+                                                <a [ngClass]="{'disabled': email.status === 1 ? true: null, 'cursor-disabled': email.status === 1 ? true: null}" class="dropdown-item" (click)="activateMail(email.id)">
+                                                    <i class="mdi mdi-play mr-2 text-success"></i>
+                                                    {{'mail-active_config' | translate}}
+                                                </a>
+                                                <a class="dropdown-item" (click)="changePass(email.id)">
+                                                    <i class="mdi mdi-sync mr-2 text-warning"></i>
+                                                    {{'mail-change_pass' | translate}}
+                                                </a>
+                                            </div>  
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </perfect-scrollbar>
                         <div class="mt-2" *ngIf="totalMails == 0">
                             <i class="not-found-content">{{'global_not-found' | translate}}</i>
                         </div>
@@ -89,7 +91,7 @@
                 <ngb-pagination 
                     [(page)]="page" (pageChange)="changePage($event)"
                     [pageSize]="pageSize" [collectionSize]="totalMails" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
-                    aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                    aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end">
                 </ngb-pagination>
             </div>
         </div>

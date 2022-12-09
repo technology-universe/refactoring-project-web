@@ -21,35 +21,37 @@
                 <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalUserBPPermissions}}</b></span>
             </div>
             <div class="table-responsive">
-                <table class="table table-hover">
-                    <thead class="table-light">
-                        <tr>
-                            <th style="width: 80px;"></th>
-                            <th style="width: 20%;">{{'user-fullname' | translate}}</th>                            
-                            <th style="width: 20%;">{{'user-username' | translate}}</th>                              
-                            <th>{{'user-mail' | translate}}</th>                              
-                            <th class="text-center" style="width: 100px;">{{'global_action' | translate}}</th>
-                        </tr>
-                    </thead>
-                    <tbody *ngIf="totalUserBPPermissions > 0">
-                        <tr *ngFor="let userPerm of selectedUserBPPermission">
-                            <td *ngIf="!userPerm.user">
-                                <span class="avatar-title bg-secondary">?</span>
-                            </td>
-                            <td *ngIf="!userPerm.user" colspan="3"><i class="not-found-content">{{'busi-proc-config-procstep_deleted_user' | translate}}</i></td>
-                            <td *ngIf="userPerm.user">
-                                <img *ngIf="checkAvatarUrl(userPerm.user.avatarUrl)" src="{{userPerm.user.avatarUrl}}" class="img-fluid userlist-img" alt="">
-                                <span *ngIf="!checkAvatarUrl(userPerm.user.avatarUrl) && userPerm.user.firstName && userPerm.user.lastName" class="avatar-title bg-primary">{{userPerm.user.lastName.charAt(0)}}{{userPerm.user.firstName.charAt(0)}}</span>
-                            </td>
-                            <td *ngIf="userPerm.user">{{userPerm.user.lastName}} {{userPerm.user.firstName}}</td>
-                            <td *ngIf="userPerm.user">{{userPerm.user.username}}</td>
-                            <td *ngIf="userPerm.user">{{userPerm.user.email}}</td>
-                            <td class="text-center">
-                                <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="openDeleteModal(userPerm)"><span class="mdi mdi-delete text-danger"></span></button>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 26em);" *ngIf="totalUserBPPermissions > 0">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr class="header-table-fix">
+                                <th style="width: 80px;"></th>
+                                <th style="width: 20%;">{{'user-fullname' | translate}}</th>                            
+                                <th style="width: 20%;">{{'user-username' | translate}}</th>                              
+                                <th>{{'user-mail' | translate}}</th>                              
+                                <th class="text-center" style="width: 100px;">{{'global_action' | translate}}</th>
+                            </tr>
+                        </thead>
+                        <tbody *ngIf="totalUserBPPermissions > 0">
+                            <tr *ngFor="let userPerm of selectedUserBPPermission">
+                                <td *ngIf="!userPerm.user">
+                                    <span class="avatar-title bg-secondary">?</span>
+                                </td>
+                                <td *ngIf="!userPerm.user" colspan="3"><i class="not-found-content">{{'busi-proc-config-procstep_deleted_user' | translate}}</i></td>
+                                <td *ngIf="userPerm.user">
+                                    <img *ngIf="checkAvatarUrl(userPerm.user.avatarUrl)" src="{{userPerm.user.avatarUrl}}" class="img-fluid userlist-img" alt="">
+                                    <span *ngIf="!checkAvatarUrl(userPerm.user.avatarUrl) && userPerm.user.firstName && userPerm.user.lastName" class="avatar-title bg-primary">{{userPerm.user.lastName.charAt(0)}}{{userPerm.user.firstName.charAt(0)}}</span>
+                                </td>
+                                <td *ngIf="userPerm.user">{{userPerm.user.lastName}} {{userPerm.user.firstName}}</td>
+                                <td *ngIf="userPerm.user">{{userPerm.user.username}}</td>
+                                <td *ngIf="userPerm.user">{{userPerm.user.email}}</td>
+                                <td class="text-center">
+                                    <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="openDeleteModal(userPerm)"><span class="mdi mdi-delete text-danger"></span></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </perfect-scrollbar>
                 <div class="mt-2" *ngIf="totalUserBPPermissions == 0">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
@@ -60,7 +62,7 @@
         <ngb-pagination 
         [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize" [collectionSize]="totalUserBPPermissions" 
         [boundaryLinks]="true" [maxSize]="3" [rotate]="true" [ellipses]="false"
-        aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"></ngb-pagination>
+        aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end"></ngb-pagination>
     </div>
 </div>
 <config-modal (onClick)="submit($event)"></config-modal>

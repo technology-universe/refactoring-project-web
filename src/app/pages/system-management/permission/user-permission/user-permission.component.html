@@ -15,23 +15,25 @@
                 <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{showingData.length}}</b></span>
             </div>
             <div class="table-responsive">
-                <table class="table table-borderless table-hover">
-                    <tbody *ngIf="showingData.length > 0">
-                        <tr>
-                            <td><b>{{'global_all' | translate}}</b></td>
-                            <td class="row" style="height: 45px!important; float: right;">
-                                <input type="checkbox" class="form-check-input my-auto" title="{{'permission-user_perm_checkall' | translate}}" [(ngModel)]="isCheckAll" (change)="onCheckAll()" name="userAllCheckbox">
-                            </td> 
-                        </tr>
-                        <tr *ngFor="let user of showingData | slice: (page-1) * pageSize : page * pageSize">           
-                            <td style="height: 45px;">{{user.user.lastName}} {{user.user.firstName}}</td>                                     
-                            <td class="row" style="height: 45px!important; float: right;">
-                                <button class="btn btn-action mr-3 hover-show" title="{{'global_delete' | translate}}" (click)="openDeleteModal('user', user.user.id)"><span class="mdi mdi-delete text-danger"></span></button>
-                                <input type="checkbox" class="form-check-input my-auto" [checked]="checkBox(user)" #checkUser (change)="onCheck(user, checkUser.checked)" name="userCheckbox">
-                            </td>
-                        </tr>
-                    </tbody> 
-                </table>
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 20.5em);" *ngIf="showingData.length > 0">
+                    <table class="table table-borderless table-hover">
+                        <tbody *ngIf="showingData.length > 0">
+                            <tr>
+                                <td><b>{{'global_all' | translate}}</b></td>
+                                <td class="row" style="height: 45px!important; float: right;">
+                                    <input type="checkbox" class="form-check-input my-auto" title="{{'permission-user_perm_checkall' | translate}}" [(ngModel)]="isCheckAll" (change)="onCheckAll()" name="userAllCheckbox">
+                                </td> 
+                            </tr>
+                            <tr *ngFor="let user of showingData | slice: (page-1) * pageSize : page * pageSize">           
+                                <td style="height: 45px;">{{user.user.lastName}} {{user.user.firstName}}</td>                                     
+                                <td class="row" style="height: 45px!important; float: right;">
+                                    <button class="btn btn-action mr-3 hover-show" title="{{'global_delete' | translate}}" (click)="openDeleteModal('user', user.user.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                                    <input type="checkbox" class="form-check-input my-auto" [checked]="checkBox(user)" #checkUser (change)="onCheck(user, checkUser.checked)" name="userCheckbox">
+                                </td>
+                            </tr>
+                        </tbody> 
+                    </table>
+                </perfect-scrollbar>
                 <div class="mt-2" *ngIf="showingData.length == 0">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i><br><br>
                     <i class="not-found-content">{{'permission-user_perm_notify_user_1' | translate}} </i>
@@ -42,7 +44,7 @@
         </div>
     </div>
     <div class="card-footer">
-        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="showingData.length" [boundaryLinks]="false" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="3" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="showingData.length" [boundaryLinks]="false" aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end"  [maxSize]="3" [rotate]="true" [ellipses]="false"></ngb-pagination> 
     </div>
 </div>
 <confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

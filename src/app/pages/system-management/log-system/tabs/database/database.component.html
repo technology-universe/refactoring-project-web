@@ -14,45 +14,47 @@
         <div class="col-12 text-right">
             <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalSystemLogs}}</b></span>
         </div>
-        <div class="table-responsive pt-3">
-            <table class="table table-hover">
-                <thead class="table-light">
-                    <tr >
-                        <th>{{'log_system-user' | translate}}</th>
-                        <th>{{'user-mail' | translate}}</th>
-                        <th>{{'user-username' | translate}}</th>
-                        <th class="text-center">{{'global_action' | translate}}</th>
-                        <th>{{'log_system-layer' | translate}}</th>
-                        <th class="text-center">{{'log_system-last_update' | translate}}</th>
-                        <th style="width: 100px;">{{'global_action' | translate}}</th>
-                    </tr>
-                </thead>
-                <tbody *ngIf="totalSystemLogs > 0">
-                    <tr class="pt-2" *ngFor="let item of showingSysUserLogs">
-                        <td *ngIf="item.user" class="font-weight-bold">{{item.user.lastName}} {{item.user.firstName}}</td>
-                        <td *ngIf="!item.user" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                        <td *ngIf="item.user">{{item.user.email}}</td>
-                        <td *ngIf="!item.user" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                        <td *ngIf="item.user">{{item.user.username}}</td>
-                        <td *ngIf="!item.user" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                        <td class="text-center" *ngIf="item.action && actionMethod.includes(item.action.code)">
-                            <label class="badge badge-pill" 
-                                    [ngClass]="{'badge-bg-success': item.action.code === 'CREATE', 'badge-bg-warning' : item.action.code === 'UPDATE', 'badge-bg-danger' : item.action.code === 'DELETE' }">
-                                    {{item.action.name}}
-                            </label>
-                        </td>
-                        <td *ngIf="item.action && !actionMethod.includes(item.action.code)"><label class="badge badge-pill badge-bg-info">{{item.action.name}}</label></td>
-                        <td *ngIf="!item.action" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                        <td *ngIf="item.objClass">{{item.objClass.name}}</td>
-                        <td *ngIf="!item.objClass" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>   
-                        <td *ngIf="item.timestamp" class="text-center">{{formatDateTime(item.timestamp)}}</td>                                                                              
-                        <td *ngIf="!item.timestamp" class="not-found-content text-center"><i>{{'global_no-infor' | translate}}</i></td>       
-                        <td class="text-center">
-                            <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(item.id)"><span class="mdi mdi-eye text-success"></span></button>
-                        </td>                                                                       
-                    </tr>
-                </tbody> 
-            </table>
+        <div class="table-responsive">
+            <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 21em);" *ngIf="totalSystemLogs > 0">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr class="header-table-fix">
+                            <th>{{'log_system-user' | translate}}</th>
+                            <th>{{'user-mail' | translate}}</th>
+                            <th>{{'user-username' | translate}}</th>
+                            <th class="text-center">{{'global_action' | translate}}</th>
+                            <th>{{'log_system-layer' | translate}}</th>
+                            <th class="text-center">{{'log_system-last_update' | translate}}</th>
+                            <th style="width: 100px;">{{'global_action' | translate}}</th>
+                        </tr>
+                    </thead>
+                    <tbody *ngIf="totalSystemLogs > 0">
+                        <tr class="pt-2" *ngFor="let item of showingSysUserLogs">
+                            <td *ngIf="item.user" class="font-weight-bold">{{item.user.lastName}} {{item.user.firstName}}</td>
+                            <td *ngIf="!item.user" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                            <td *ngIf="item.user">{{item.user.email}}</td>
+                            <td *ngIf="!item.user" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                            <td *ngIf="item.user">{{item.user.username}}</td>
+                            <td *ngIf="!item.user" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                            <td class="text-center" *ngIf="item.action && actionMethod.includes(item.action.code)">
+                                <label class="badge badge-pill" 
+                                        [ngClass]="{'badge-bg-success': item.action.code === 'CREATE', 'badge-bg-warning' : item.action.code === 'UPDATE', 'badge-bg-danger' : item.action.code === 'DELETE' }">
+                                        {{item.action.name}}
+                                </label>
+                            </td>
+                            <td *ngIf="item.action && !actionMethod.includes(item.action.code)"><label class="badge badge-pill badge-bg-info">{{item.action.name}}</label></td>
+                            <td *ngIf="!item.action" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                            <td *ngIf="item.objClass">{{item.objClass.name}}</td>
+                            <td *ngIf="!item.objClass" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>   
+                            <td *ngIf="item.timestamp" class="text-center">{{formatDateTime(item.timestamp)}}</td>                                                                              
+                            <td *ngIf="!item.timestamp" class="not-found-content text-center"><i>{{'global_no-infor' | translate}}</i></td>       
+                            <td class="text-center">
+                                <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(item.id)"><span class="mdi mdi-eye text-success"></span></button>
+                            </td>                                                                       
+                        </tr>
+                    </tbody> 
+                </table>
+            </perfect-scrollbar>
             <div class="mt-2" *ngIf="totalSystemLogs == 0">
                 <i class="not-found-content">{{'global_not-found' | translate}}</i>
             </div>
@@ -63,7 +65,7 @@
             <ngb-pagination 
                 [(page)]="page" (pageChange)="changePage($event)"
                 [pageSize]="pageSize" [collectionSize]="totalSystemLogs" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
-                aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end">
             </ngb-pagination> 
         </div>
     </div>

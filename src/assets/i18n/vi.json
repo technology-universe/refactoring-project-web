@@ -461,7 +461,7 @@
     "mail-update_success": "Cập nhật hệ thống mail thành công",
     "mail-delete_success": "Xóa hệ thống mail thành công",
 
-    "group_layer-title": "Danh sách nhóm dữ liệu",
+    "group_layer-title": "Nhóm dữ liệu",
     "group_layer-group_config_title": "Cấu hình nhóm dữ liệu",
     "group_layer-group_config_name": "Tên nhóm",
     "group_layer-group_config_code": "Mã nhóm",

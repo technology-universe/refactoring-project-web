@@ -20,10 +20,10 @@
                 <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{layerAttributes.length}}</b></span>
             </div>
             <div class="table-responsive">
-                <perfect-scrollbar [config]="scrollbarConfig">
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 17.5em);"  *ngIf="layerAttributes.length > 0">
                     <table class="table table-borderless table-hover">
                         <thead class="table-light">
-                            <tr class=" my-auto">
+                            <tr class=" my-auto header-table-fix">
                                 <th class="text-center row-w-80">{{'field_config-field_order' | translate}}</th>                            
                                 <th class="row-w-30-perc">{{'field_config-field_name' | translate}}</th>
                                 <th class="text-center">{{'field_config-field_code' | translate}}</th>
@@ -67,7 +67,7 @@
         </div>
     </div>
     <div class="card-footer" *ngIf="layerAttributes.length > 0">
-        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="layerAttributes.length" [boundaryLinks]="false" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="3" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="layerAttributes.length" [boundaryLinks]="false" aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end"  [maxSize]="3" [rotate]="true" [ellipses]="false"></ngb-pagination> 
     </div>
 </div>
 <update (onUpdateSuccess)="onUpdateSuccess()"></update>
