@@ -564,9 +564,9 @@ export class SidebarComponent implements OnInit {
     this.authService.logout().subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
-        if (result.code != 0) {
-          this.toast.error(result.message);
-        }
+        // if (result.code != 0) {
+        //   this.toast.error(result.message);
+        // }
       },
       (error) => {
         this.toast.error(error.message);
