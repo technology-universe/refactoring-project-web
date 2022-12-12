@@ -11,6 +11,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
     selector: 'app-nationality',
@@ -18,6 +19,7 @@ import { UserPermissionService } from '@app/core/services/permission/services/us
     styleUrls: ['./nationality.component.scss']
 })
 export class NationalityComponent implements OnInit {
+    scrollbarConfig: PerfectScrollbarConfigInterface = { };
     allNationalitys: NationalityModel[] = [];
     listNationalitySync: NationalityModel[] = [];
     page: number = 1;

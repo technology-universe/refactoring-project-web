@@ -12,6 +12,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { ObjClassModel } from '@core/services/permission/models/permission.model';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'app-main',
@@ -19,6 +20,7 @@ import { PermissionType } from '@core/services/permission/enums/permission.enum'
   styleUrls: ['./main.component.scss']
 })
 export class MainComponent implements OnInit {
+  scrollbarConfig: PerfectScrollbarConfigInterface = { };
   positions: PositionModel[] = [];
 
   page: number = 1;

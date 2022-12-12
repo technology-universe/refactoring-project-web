@@ -11,6 +11,7 @@ import { LgspAdmstrDocType } from '@app/pages/category/shared/models/lgsp.model'
 import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 import { TranslateService } from '@ngx-translate/core';
 import { formatDate } from '@angular/common';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
     selector: 'app-administrative-document-type',
@@ -18,6 +19,7 @@ import { formatDate } from '@angular/common';
     styleUrls: ['./administrative-document-type.component.scss']
 })
 export class AdministrativeDocumentTypeComponent implements OnInit {
+    scrollbarConfig: PerfectScrollbarConfigInterface = { };
     allAdministrativeDocumentTypes: AdministrativeDocumentTypeModel[] = [];
     listAdmstrDocTypeSync: AdministrativeDocumentTypeModel[] = [];
     //pagination

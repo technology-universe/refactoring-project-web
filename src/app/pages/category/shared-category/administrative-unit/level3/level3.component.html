@@ -52,20 +52,22 @@
         <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{listWard.length}}</b></span>
     </div>
     <div class="table-responsive">
-        <table class="table table-hover">
-            <thead class="table-light">
-                <tr>
-                    <th style="width: 50%" class="text-center">{{'category-ward-code' | translate}}</th>
-                    <th class="text-center">{{'category-ward-name' | translate}}</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr *ngFor="let ward of listWard | slice: (page-1) * pageSize : page * pageSize">
-                    <td class="text-center" style="height: 45px;">{{ward.code}}</td>
-                    <td class="text-center">{{ward.name}}</td>
-                </tr>
-            </tbody>
-        </table>
+        <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 29.5em);" *ngIf="listWard.length > 0">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr class="header-table-fix">
+                        <th style="width: 50%" class="text-center">{{'category-ward-code' | translate}}</th>
+                        <th class="text-center">{{'category-ward-name' | translate}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let ward of listWard | slice: (page-1) * pageSize : page * pageSize">
+                        <td class="text-center" style="height: 45px;">{{ward.code}}</td>
+                        <td class="text-center">{{ward.name}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </perfect-scrollbar>
         <div class="mt-2" *ngIf="listWard.length == 0">
             <i class="not-found-content">{{'global_not-found' | translate}}</i>
         </div>

@@ -17,22 +17,24 @@
         <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{listLevel.length}}</b></span>
     </div>    
     <div class="table-responsive">
-        <table class="table table-hover">
-            <thead class="table-light">
-                <tr>
-                    <th scope="col" class="text-center" style="width: 50%;">{{'category-admstrproced-level-code' |
-                        translate}}
-                    </th>
-                    <th class="text-center">{{'category-admstrproced-level-name' | translate}}</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr *ngFor="let level of listLevel | slice: (page-1) * pageSize : page * pageSize">
-                    <td class="text-center" style="height: 45px;">{{level.code}}</td>
-                    <td class="text-center">{{level.name}}</td>
-                </tr>
-            </tbody>
-        </table>
+        <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 23.5em);" *ngIf="listLevel.length > 0">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr class="header-table-fix">
+                        <th scope="col" class="text-center" style="width: 50%;">{{'category-admstrproced-level-code' |
+                            translate}}
+                        </th>
+                        <th class="text-center">{{'category-admstrproced-level-name' | translate}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let level of listLevel | slice: (page-1) * pageSize : page * pageSize">
+                        <td class="text-center" style="height: 45px;">{{level.code}}</td>
+                        <td class="text-center">{{level.name}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </perfect-scrollbar>
         <div class="mt-2" *ngIf="listLevel.length == 0">
             <i class="not-found-content">{{'global_not-found' | translate}}</i>
         </div>

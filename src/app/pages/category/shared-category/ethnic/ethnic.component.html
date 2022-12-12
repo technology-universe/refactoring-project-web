@@ -20,22 +20,24 @@
         </div>
         <div class="col-12">
             <div class="table-responsive">
-                <table class="table table-hover">
-                    <thead class="table-light">
-                        <tr>
-                            <th style="width: 50%;" class="text-center">{{'category-ethnic-code' | translate}}
-                            </th>
-                            <th class="text-center">{{'category-ethnic-name' | translate}}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr
-                            *ngFor="let ethnic of listEthnic | slice: (page-1) * pageSize : page * pageSize">
-                            <td class="text-center" style="height: 45px;">{{ethnic.code}}</td>
-                            <td class="text-center">{{ethnic.name}}</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 18em);" *ngIf="listEthnic.length > 0">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr class="header-table-fix">
+                                <th style="width: 50%;" class="text-center">{{'category-ethnic-code' | translate}}
+                                </th>
+                                <th class="text-center">{{'category-ethnic-name' | translate}}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr
+                                *ngFor="let ethnic of listEthnic | slice: (page-1) * pageSize : page * pageSize">
+                                <td class="text-center" style="height: 45px;">{{ethnic.code}}</td>
+                                <td class="text-center">{{ethnic.name}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </perfect-scrollbar>
                 <div class="mt-2" *ngIf="listEthnic.length == 0">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>

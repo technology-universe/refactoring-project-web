@@ -15,6 +15,7 @@ import { AdmstrProcedModel } from '@app/pages/category/shared/models/admstr-proc
 import { AdmstrProcedService } from '@app/pages/category/shared/services/admstr-proced.service';
 import { AdmstrProcedSectorService } from '@app/pages/category/shared/services/admstr-proced-sector.service';
 import { AdmstrProcedSectorModel } from '@app/pages/category/shared/models/admstr-proced-sector.model';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
     selector: 'app-formality',
@@ -22,6 +23,7 @@ import { AdmstrProcedSectorModel } from '@app/pages/category/shared/models/admst
     styleUrls: ['./formality.component.scss']
 })
 export class FormalityComponent implements OnInit {
+    scrollbarConfig: PerfectScrollbarConfigInterface = { };
 
     //pagination
     page: number = 1;

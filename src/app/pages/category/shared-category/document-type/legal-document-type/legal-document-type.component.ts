@@ -11,6 +11,7 @@ import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 import { TranslateService } from '@ngx-translate/core';
 import { LgspLegalDocType } from '@app/pages/category/shared/models/lgsp.model';
 import { formatDate } from '@angular/common';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
     selector: 'app-legal-document-type',
@@ -18,6 +19,7 @@ import { formatDate } from '@angular/common';
     styleUrls: ['./legal-document-type.component.scss']
 })
 export class LegalDocumentTypeComponent implements OnInit {
+    scrollbarConfig: PerfectScrollbarConfigInterface = { };
     allLegalDocumentTypes: LegalDocumentTypeModel[] = [];
     listLegalDocTypeSync: LegalDocumentTypeModel[] = []
 

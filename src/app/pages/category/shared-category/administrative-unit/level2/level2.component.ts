@@ -12,6 +12,7 @@ import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 
 @Component({
@@ -20,6 +21,7 @@ import { UserPermissionService } from '@app/core/services/permission/services/us
     styleUrls: ['./level2.component.scss']
 })
 export class Level2Component implements OnInit {
+    scrollbarConfig: PerfectScrollbarConfigInterface = { };
     listDistrict: DistrictModel[] = []
     listProvince: ProvinceModel[] = []
     allDistricts: DistrictModel[] = []

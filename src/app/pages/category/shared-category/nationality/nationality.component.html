@@ -20,20 +20,22 @@
         </div>
         <div class="col-12">
             <div class="table-responsive">
-                <table class="table table-hover">
-                    <thead class="table-light">
-                        <tr>
-                            <th style="width: 40%">{{'category-nationality-code2' | translate}}</th>
-                            <th>{{'category-nationality-name' | translate}}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr *ngFor="let nationality of allNationalitys | slice: (page-1) * pageSize : page * pageSize">
-                            <td style="height: 45px;">{{nationality.code2}}</td>
-                            <td>{{nationality.name}}</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 18em);" *ngIf="allNationalitys.length > 0">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr class="header-table-fix">
+                                <th style="width: 40%">{{'category-nationality-code2' | translate}}</th>
+                                <th>{{'category-nationality-name' | translate}}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let nationality of allNationalitys | slice: (page-1) * pageSize : page * pageSize">
+                                <td style="height: 45px;">{{nationality.code2}}</td>
+                                <td>{{nationality.name}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </perfect-scrollbar>
                 <div class="mt-2" *ngIf="allNationalitys.length == 0">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>

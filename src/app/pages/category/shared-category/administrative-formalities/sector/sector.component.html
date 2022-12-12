@@ -19,21 +19,23 @@
         <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{listSector.length}}</b></span>
     </div>
     <div class="table-responsive">
-        <table class="table table-hover">
-            <thead class="table-light">
-                <tr>
-                    <th scope="col" style="width: 30%;">{{'category-admstrproced-sector-code' | translate}}
-                    </th>
-                    <th>{{'category-admstrproced-sector-name' | translate}}</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr *ngFor="let sector of listSector | slice: (page-1) * pageSize : page * pageSize">
-                    <td style="height: 45px;">{{sector.code}}</td>
-                    <td>{{sector.name}}</td>
-                </tr>
-            </tbody>
-        </table>
+        <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 23.5em);" *ngIf="listSector.length > 0">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr class="header-table-fix">
+                        <th scope="col" style="width: 30%;">{{'category-admstrproced-sector-code' | translate}}
+                        </th>
+                        <th>{{'category-admstrproced-sector-name' | translate}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let sector of listSector | slice: (page-1) * pageSize : page * pageSize">
+                        <td style="height: 45px;">{{sector.code}}</td>
+                        <td>{{sector.name}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </perfect-scrollbar>
         <div class="mt-2" *ngIf="listSector.length == 0">
             <i class="not-found-content">{{'global_not-found' | translate}}</i>
         </div>

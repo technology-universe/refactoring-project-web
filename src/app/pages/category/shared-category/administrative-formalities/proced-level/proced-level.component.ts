@@ -7,6 +7,7 @@ import { AdmstrProcedLevelModel } from '../../../shared/models/admstr-proced-lev
 import { BasicService } from '@core/services/basic/basic.service';
 import { Router, ActivatedRoute } from '@angular/router'
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
     selector: 'app-proced-level',
@@ -14,6 +15,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
     styleUrls: ['./proced-level.component.scss']
 })
 export class ProcedLevelComponent implements OnInit {
+    scrollbarConfig: PerfectScrollbarConfigInterface = { };
 
     //pagination
     page: number = 1;
