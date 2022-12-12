@@ -21,15 +21,16 @@
             <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{trees.length}}</b></span>
         </div>
         <div class="col-12">
-            <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+            <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm"
+            [scrollable]="true" scrollHeight="calc(60vh - 70px)">
                 <ng-template pTemplate="header">
                     <tr>
-                        <th style="width: 100px;">{{'category-exim-good-code' | translate}}</th>
+                        <th>{{'category-exim-good-code' | translate}}</th>
                         <th>{{'category-exim-good-name' | translate}}</th>
                         <th class="text-center">{{'category-exim-good-unit' | translate}}</th>
                         <th class="text-center">{{'category-exim-good-type' | translate}}</th>
-                        <th style="width: 5%" class="text-center">{{'hide-show' | translate}}</th>
-                        <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" style="width: 10%" class="text-center">{{'global_action' | translate}}</th>   
+                        <th style="width: 5em" class="text-center">{{'hide-show' | translate}}</th>
+                        <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" style="width: 5.5em" class="text-center">{{'global_action' | translate}}</th>   
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
@@ -48,14 +49,14 @@
                         <td class="text-center" *ngIf="rowData.type == '3'">Xuất/Nhập khẩu</td>
                         <td class="text-center" *ngIf="!rowData.type"></td>
 
-                        <td class="text-center">
+                        <td class="text-center" style="width: 5em">
                             <button class="btn btn-action" title="{{'hide' | translate}}" 
                                     (click)="toggleHide(rowNode)">
                                 <span class="mdi mdi-eye text-success"></span>
                             </button>
                         </td>
                                                 
-                        <td *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" class="text-center">
+                        <td *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" class="text-center" style="width: 5.5em">
                             <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionUpdateType)" title="{{'global_edit' | translate}}"
                                 (click)="edit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                             <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionDeleteType)" title="{{'global_delete' | translate}}"

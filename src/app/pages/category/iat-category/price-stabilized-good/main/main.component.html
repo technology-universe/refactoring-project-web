@@ -91,15 +91,14 @@
         </div>
         <div class="col-12">
             <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true"
-                [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+                [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm" [scrollable]="true" scrollHeight="calc(60vh - 100px)">
                 <ng-template pTemplate="header">
                     <tr>
-                        <th class="row-w-15">{{'category-price-stabilized-good-code' | translate}}</th>
+                        <th>{{'category-price-stabilized-good-code' | translate}}</th>
                         <th>{{'category-price-stabilized-good-name' | translate}}</th>
-                        <th class="text-center row-w-15">{{'category-price-stabilized-good-unit' | translate}}</th>
-                        <th class="text-center row-w-5">{{'hide-show' | translate}}</th>
-                        <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)"
-                            class="text-center row-w-10">{{'global_action' | translate}}</th>
+                        <th class="text-center">{{'category-price-stabilized-good-unit' | translate}}</th>
+                        <th style="width: 5em;">{{'hide-show' | translate}}</th>
+                        <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" style="width: 5.5em;">{{'global_action' | translate}}</th>
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
@@ -112,13 +111,13 @@
                         <td *ngIf="rowData.unit" class="text-center">{{rowData.unit.name}}</td>
                         <td *ngIf="!rowData.unit"></td>
 
-                        <td class="text-center">
+                        <td class="text-center" style="width: 5em;">
                             <button class="btn btn-action" title="{{'hide' | translate}}" (click)="toggleHide(rowNode)">
                                 <span class="mdi mdi-eye text-success"></span>
                             </button>
                         </td>
                         <td class="text-center"
-                            *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)">
+                            *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" style="width: 5.5em;">
                             <button class="btn btn-action"
                                 *ngIf="checkPermission(currentObjClass, _permissionUpdateType)"
                                 title="{{'global_edit' | translate}}" (click)="edit(rowData.id)"><span

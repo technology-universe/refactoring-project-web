@@ -24,34 +24,36 @@
         </div>
         <div class="col-12">
             <div class="table-responsive">
-                <table class="table table-hover">
-                    <thead class="table-light">
-                        <tr>
-                            <th>{{'category-prod-eqpt-wine-code_label' | translate}}</th>
-                            <th>{{'category-prod-eqpt-wine-name_label' | translate}}</th>
-                            <th style="width: 10%" class="text-center">{{'hide-show' | translate}}</th>
-                            <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" style="width: 20%" class="text-center">{{'global_action' | translate}}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr *ngFor="let wine of allProdEqptWines | slice: (page-1) * pageSize : page * pageSize">
-                            <td>{{wine.code}}</td>
-                            <td>{{wine.name}}</td>
-                            <td class="text-center">
-                                <button class="btn btn-action" title="{{'hide' | translate}}" 
-                                        (click)="toggleHide(wine.id)">
-                                    <span class="mdi mdi-eye text-success"></span>
-                                </button>
-                            </td>
-                            <td *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" class="text-center">
-                                <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionUpdateType)" title="{{'global_edit' | translate}}"
-                                    (click)="edit(wine.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionDeleteType)" title="{{'global_delete' | translate}}"
-                                    (click)="delete(wine.id)"><span class="mdi mdi-delete text-danger"></span></button>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 19.5em);" *ngIf="allProdEqptWines.length > 0">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr class="header-table-fix">
+                                <th>{{'category-prod-eqpt-wine-code_label' | translate}}</th>
+                                <th>{{'category-prod-eqpt-wine-name_label' | translate}}</th>
+                                <th style="width: 10%" class="text-center">{{'hide-show' | translate}}</th>
+                                <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" style="width: 20%" class="text-center">{{'global_action' | translate}}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let wine of allProdEqptWines | slice: (page-1) * pageSize : page * pageSize">
+                                <td>{{wine.code}}</td>
+                                <td>{{wine.name}}</td>
+                                <td class="text-center">
+                                    <button class="btn btn-action" title="{{'hide' | translate}}" 
+                                            (click)="toggleHide(wine.id)">
+                                        <span class="mdi mdi-eye text-success"></span>
+                                    </button>
+                                </td>
+                                <td *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" class="text-center">
+                                    <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionUpdateType)" title="{{'global_edit' | translate}}"
+                                        (click)="edit(wine.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                    <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionDeleteType)" title="{{'global_delete' | translate}}"
+                                        (click)="delete(wine.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </perfect-scrollbar>
                 <div class="mt-2" *ngIf="allProdEqptWines.length == 0">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>

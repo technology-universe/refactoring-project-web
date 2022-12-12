@@ -11,6 +11,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
 import { ObjClassModel } from '@app/core/services/permission/models/permission.model';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'app-insTradeSector',
@@ -18,6 +19,7 @@ import { ObjClassModel } from '@app/core/services/permission/models/permission.m
   styleUrls: ['./main.component.scss']
 })
 export class MainComponent implements OnInit {
+  scrollbarConfig: PerfectScrollbarConfigInterface = { };
   allInsTradeSectorModels: InsTradeSectorModel[] = [];
 
   page: number = 1;
