@@ -13,6 +13,7 @@ import { BasicService } from '@core/services/basic/basic.service';
 import { LayerFieldsModel, LayerListModel } from '@shared/models/layerlist.model';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'app-management',
@@ -20,6 +21,7 @@ import { UserPermissionService } from '@core/services/permission/services/user-p
   styleUrls: ['./management.component.scss']
 })
 export class ManagementComponent implements OnInit {
+  scrollbarConfig: PerfectScrollbarConfigInterface =  { };
   @ViewChild(ConfirmModalComponent) deleteModal;
   @ViewChild(NotifyModalComponent) notifyModal;
   constructor(private router: Router,
