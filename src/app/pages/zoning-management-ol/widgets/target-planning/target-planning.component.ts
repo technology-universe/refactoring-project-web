@@ -30,7 +30,7 @@ export class TargetPlanningComponent implements OnInit {
 
 	isHidden: boolean = true;
 
-	scrollHeight: string = "290px";
+	scrollHeight: string = "400px";
 	targetTreeNodes: TreeNode[] = [];
 	treeService: TreeService;
 

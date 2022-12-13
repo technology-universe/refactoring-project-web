@@ -33,10 +33,10 @@
                             </i>
                         </div>
                         <div *ngIf="selectedLayer && showingResults.length > 0" class="table-responsive">
-                            <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 370px);">
+                            <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 26em);">
                                 <table class="table table-hover fixed-width">
                                     <thead class="table-light">
-                                        <tr class="header-table-fix p-1">
+                                        <tr class="p-1 header-table-fix">
                                             <th *ngFor="let field of selectedLayerFields" class="p-1 center-title">
                                                 <p *ngIf="field.code != 'Id'" title="{{field.name}}" class="search-table-title auto-break">{{field.name}}</p>
                                             </th>
@@ -106,11 +106,11 @@
                                 [innerHTML]="'search-widget-results_infor' | translate: {result: showingResults.length}">
                             </i>
                         </div>
-                        <div *ngIf="selectedLayer && showingResults.length > 0" class="table-responsive" style="position: relative; max-width: 600px; max-height: 400px;" >                            
-                            <perfect-scrollbar [config]="scrollbarConfig" [ngStyle]="{'height': this.selectedDrawSearchType === shapeTypes.radius ? 'calc(100vh - 400px)' : 'calc(100vh - 370px)'}">
+                        <div *ngIf="selectedLayer && showingResults.length > 0" class="table-responsive">
+                            <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" [ngStyle]="{'height': selectedDrawSearchType === shapeTypes.radius ? 'calc(100vh - 28em)' : 'calc(100vh - 26em)'}">
                                 <table class="table table-hover fixed-width">
                                     <thead class="table-light">
-                                        <tr class="header-table-fix p-1">
+                                        <tr class="p-1 header-table-fix">
                                             <th *ngFor="let field of selectedLayerFields" class="p-1 center-title">
                                                 <p *ngIf="field.code != 'Id'" title="{{field.name}}" class="search-table-title auto-break">{{field.name}}</p>
                                             </th>

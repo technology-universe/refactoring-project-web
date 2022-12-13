@@ -9,6 +9,7 @@ import { HideCategoryService } from '@app/pages/category/shared/services/hide-sh
 import { DiaryPlanningModel } from '../../shared/models/diary-planning.model';
 import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
 import { DiaryPlanningCreateComponent } from '../../widgets/diary-planning-create/diary-planning-create.component';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'app-diary-planning',
@@ -16,6 +17,7 @@ import { DiaryPlanningCreateComponent } from '../../widgets/diary-planning-creat
   styleUrls: ['./diary-planning.component.scss']
 })
 export class DiaryPlanningComponent implements OnInit {
+  scrollbarConfig: PerfectScrollbarConfigInterface = { };
 
   @ViewChild('deleteModal') deleteModal;
   @Output() passEntry: EventEmitter<any> = new EventEmitter();

@@ -146,7 +146,7 @@ export class LayerFormCreateComponent implements OnInit {
   //#region load data & crud data
   loadData() {
     try {
-      this.service.getDetail(this.planningId).subscribe(rs => {
+      this.service?.getDetail(this.planningId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.planningDetail = result.data;
