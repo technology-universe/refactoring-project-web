@@ -11,6 +11,7 @@ import { TimeModel } from '../../shared/models/time.model';
 import { TimeService } from '../../shared/services/time.service';
 import { ValueTargetListTargetModel } from '../../shared/models/value-target-listtarget.model';
 import { ValueTargetService } from '../../shared/services/value-target.service';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
 	selector: 'app-planning-time',
@@ -18,6 +19,7 @@ import { ValueTargetService } from '../../shared/services/value-target.service';
 	styleUrls: ['./planning-time.component.scss']
 })
 export class PlanningTimeComponent implements OnInit {
+	scrollbarConfig: PerfectScrollbarConfigInterface = { };
 
 	planId: string;
 	planDetail: PlanModel;
