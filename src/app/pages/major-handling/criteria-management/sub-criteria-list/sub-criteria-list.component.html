@@ -17,21 +17,23 @@
             </div>
 
             <div class="table-responsive">
-                <table class="table table-borderless table-hover">
-                    <tbody *ngIf="listCriteriaChildren.length > 0">
-                        <tr *ngFor="let criteria of listCriteriaChildren | slice: (page-1) * pageSize : page * pageSize" 
-                            style="cursor: pointer;">
-                            <td>
-                                <p class="title">{{criteria.name}}</p>
-                                <p class="sub-title">{{criteria.appraisalType.name}}</p>
-                            </td> 
-                            <td class="middle-right" style="width: 50px;">
-                                <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="openUpdateModal(criteria.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" (click)="openDeleteModal(criteria.id)" ><span class="mdi mdi-delete text-danger"></span></button>
-                            </td>                                    
-                        </tr>
-                    </tbody> 
-                </table>
+                <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 20.5em);" *ngIf="listCriteriaChildren.length > 0">
+                    <table class="table table-borderless table-hover">
+                        <tbody *ngIf="listCriteriaChildren.length > 0">
+                            <tr *ngFor="let criteria of listCriteriaChildren | slice: (page-1) * pageSize : page * pageSize" 
+                                style="cursor: pointer;">
+                                <td>
+                                    <p class="title">{{criteria.name}}</p>
+                                    <p class="sub-title">{{criteria.appraisalType.name}}</p>
+                                </td> 
+                                <td class="middle-right" style="width: 50px;">
+                                    <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="openUpdateModal(criteria.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                    <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" (click)="openDeleteModal(criteria.id)" ><span class="mdi mdi-delete text-danger"></span></button>
+                                </td>                                    
+                            </tr>
+                        </tbody> 
+                    </table>
+                </perfect-scrollbar>
                 <div class="mt-2" *ngIf="listCriteriaChildren.length == 0">
                     <i *ngIf="!parentCriteria" class="not-found-content">{{'busi-proc-criteria-selected-main-criteria-tips' | translate}}</i>
                     <i *ngIf="parentCriteria" class="not-found-content">{{'global_not-found' | translate}}</i>

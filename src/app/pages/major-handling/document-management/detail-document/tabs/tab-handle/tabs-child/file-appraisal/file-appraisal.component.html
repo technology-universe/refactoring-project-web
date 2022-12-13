@@ -5,10 +5,10 @@
             <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{listCriteria.length}}</b></span>
         </div>
 
-        <perfect-scrollbar [config]="scrollbarConfig">
-            <table class="table table-hover fixed-width" *ngIf="listCriteria.length>0">
+        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 20em);" *ngIf="listCriteria.length > 0">
+            <table class="table table-hover fixed-width">
                 <thead class="table-light">
-                    <tr>
+                    <tr class="header-table-fix">
                         <th class="text-center" style="width: 50%">
                             {{'document-appraisal' | translate}}
                         </th>

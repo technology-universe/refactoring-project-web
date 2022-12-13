@@ -29,10 +29,10 @@
         
                 <div class="col-12 pt-0 pb-0">
                     <div class="table-responsive">
-                        <perfect-scrollbar [config]="scrollbarConfig">
+                        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 18.5em);" *ngIf="totalProcesses > 0">
                             <table class="table table-hover fixed-width">
                                 <thead class="table-light">
-                                    <tr >
+                                    <tr class="header-table-fix">
                                         <th class="row-w-150">{{'process-management-code' | translate}}</th>                            
                                         <th >{{'process-management-name' | translate}}</th>              
                                         <th class="text-center row-w-100">{{'global_action' | translate}}</th>
