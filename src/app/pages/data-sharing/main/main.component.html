@@ -27,24 +27,26 @@
                         </div>
                 
                         <div class="table-responsive">
-                            <table class="table table-borderless table-hover w-100">
-                                <tbody *ngIf="listLayers.length > 0">
-                                    <tr *ngFor="let layer of listLayers | slice: (ll_page-1) * pageSize : ll_page * pageSize" 
-                                        [ngClass]="{ 'active-row' : checkActiveLayerlist(layer)}" 
-                                        style="cursor: pointer;" 
-                                        (click)="ll_onSelect(layer)">
-                                        <td class="row">
-                                            <div class="col-2">
-                                                <img src="{{layer.iconUrl}}" class="img-fluid layerlist-img" alt="">
-                                            </div>
-                                            <div class="col-10">
-                                                <p class="title text-overflow" title="{{layer.name}}">{{layer.name}}</p>
-                                                <p class="sub-title">{{layer.code}}</p>
-                                            </div>
-                                        </td>                                     
-                                    </tr>
-                                </tbody> 
-                            </table>
+                            <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 21em);" *ngIf="listLayers.length > 0">
+                                <table class="table table-borderless table-hover w-100">
+                                    <tbody *ngIf="listLayers.length > 0">
+                                        <tr *ngFor="let layer of listLayers | slice: (ll_page-1) * pageSize : ll_page * pageSize" 
+                                            [ngClass]="{ 'active-row' : checkActiveLayerlist(layer)}" 
+                                            style="cursor: pointer;" 
+                                            (click)="ll_onSelect(layer)">
+                                            <td class="row">
+                                                <div class="col-2">
+                                                    <img src="{{layer.iconUrl}}" class="img-fluid layerlist-img" alt="">
+                                                </div>
+                                                <div class="col-10">
+                                                    <p class="title text-overflow" title="{{layer.name}}">{{layer.name}}</p>
+                                                    <p class="sub-title">{{layer.code}}</p>
+                                                </div>
+                                            </td>                                     
+                                        </tr>
+                                    </tbody> 
+                                </table>
+                            </perfect-scrollbar>
                             <div class="mt-2" *ngIf="listLayers.length == 0">
                                 <i class="not-found-content">{{'global_not-found' | translate}}</i>
                             </div>

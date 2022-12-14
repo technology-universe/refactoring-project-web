@@ -10,6 +10,7 @@ import { UpdateNameComponent } from '../update-name/update-name.component';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { SearchboxComponent } from '@reused/searchbox/searchbox.component';
 import { Basic } from '@app/core/lib/basic';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'obj-field-list',
@@ -17,6 +18,7 @@ import { Basic } from '@app/core/lib/basic';
   styleUrls: ['./obj-field-list.component.scss']
 })
 export class ObjFieldListComponent implements OnInit {
+  scrollbarConfig: PerfectScrollbarConfigInterface = { };
   @ViewChild(SearchboxComponent) _searchbox;
   @ViewChild(UpdateNameComponent) _updateFieldNameModal;
   //url
