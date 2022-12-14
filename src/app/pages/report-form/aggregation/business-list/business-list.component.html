@@ -47,11 +47,11 @@
                     </div>
             
                     <div class="col-12">
-                        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-                            <div class="table-responsive">
+                        <div class="table-responsive">
+                            <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 18em);" *ngIf="dataTable.length > 0">
                                 <table class="table table-hover" id="exportTable" #exportTable>
-                                    <thead class="table-light">
-                                        <tr *ngIf="dataTable.length > 0">
+                                    <thead class="table-light header-table-fix">
+                                        <tr>
                                             <th class="text-center" style="min-width: 150px;" scope="col">#</th>
                                             <th class="text-center" style="min-width: 150px;" scope="col">
                                                 {{'business-report-business-code' | translate}}</th>
@@ -65,7 +65,7 @@
                                                 | translate}}</th>
                                         </tr>
                                     </thead>
-                                    <tbody *ngIf="dataTable.length > 0">
+                                    <tbody>
                                         <tr *ngFor="let row of dataTable">
                                             <td class="text-center" style="min-width: 150px;" height="30">
                                                 <input type="checkbox" id="{{row.code}}" class="form-group"
@@ -116,11 +116,11 @@
                                         </tr>
                                     </tbody>
                                 </table>
-                                <div class="mt-2" *ngIf="dataTable.length == 0">
-                                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
-                                </div>
+                            </perfect-scrollbar>
+                            <div class="mt-2" *ngIf="dataTable.length == 0">
+                                <i class="not-found-content">{{'global_not-found' | translate}}</i>
                             </div>
-                        </perfect-scrollbar>
+                        </div>
 
                     </div>
                 </div>

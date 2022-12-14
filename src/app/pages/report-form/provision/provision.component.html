@@ -36,9 +36,9 @@
         
                 <div class="col-12 pt-0 pb-0">
                     <div class="table-responsive">
-                        <perfect-scrollbar [config]="scrollbarConfig">
+                        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 20em);" *ngIf="totalProcesses > 0">
                             <table class="table table-hover fixed-width">
-                                <thead class="table-light">
+                                <thead class="table-light header-table-fix">
                                     <tr>
                                         <th class="text-center">{{'ent-management-ent_code' | translate}}</th>
                                         <th class="text-center">{{'busi-proc-config-admstr_proced_sector' | translate}}</th>
@@ -51,7 +51,7 @@
                                         <th class="text-center">{{'enterprise-simple-report-management-action' | translate}}</th>
                                     </tr>
                                 </thead>
-                                <tbody *ngIf="totalProcesses > 0">
+                                <tbody>
                                     <tr *ngFor="let proc of listProcesses">
                                         <td class="text-center" class="text-center">
                                             <p *ngIf="proc.businessCode" class="mb-1">{{proc.businessCode}}</p>
