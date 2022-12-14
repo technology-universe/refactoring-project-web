@@ -181,6 +181,11 @@
                             <div class="mt-2" *ngIf="listData.length == 0">
                                 <i class="not-found-content">{{'global_not-found' | translate}}</i>
                             </div>
+                            <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
+                                [collectionSize]="listData.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
+                                [ellipses]="false" aria-label="Default pagination"
+                                class="pt-3 pagination-rounded d-flex justify-content-end"  *ngIf="listData.length > 0">
+                            </ngb-pagination>
                         </div>
                     </div>
                 </div>
