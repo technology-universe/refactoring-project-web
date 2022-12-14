@@ -1,7 +1,7 @@
 export const SRID = {
   VN2000: {
-    code: 'VN2000',
-    name: 'VN2000',
+    code: 'GCS_VN_2000',
+    name: 'GCS_VN_2000',
     project: 'EPSG:8439',
   },
   WGS84: {
