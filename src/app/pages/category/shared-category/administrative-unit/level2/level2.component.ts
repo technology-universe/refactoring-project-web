@@ -67,7 +67,7 @@ export class Level2Component implements OnInit {
         await this.getProvince()
 
         // default value
-        this.provinceValue = '74'
+        this.provinceValue = '77'
         await this.loadData(this.provinceValue)
     }
 

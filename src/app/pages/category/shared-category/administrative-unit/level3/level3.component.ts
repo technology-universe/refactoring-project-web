@@ -70,9 +70,9 @@ export class Level3Component implements OnInit {
 
     async ngOnInit(): Promise<void> {
         this.getProvince()
-        this.provinceValue = '74'
+        this.provinceValue = '77'
         await this.getDistrict(this.provinceValue)
-        this.opSelect = '718'
+        this.opSelect = '747'
         await this.getWard(this.opSelect)
     }
 
