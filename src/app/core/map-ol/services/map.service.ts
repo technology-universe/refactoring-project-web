@@ -611,9 +611,9 @@ export class MapOLService {
 
     const properties = features[0].getProperties();
     const wardProperties: Area = properties ? {
-      code: properties.Code,
-      name: properties.Name,
-      type: properties.Level,
+      code: properties.Code ?? properties.code,
+      name: properties.Name ?? properties.name,
+      type: properties.Level ?? properties.level_,
     } : null;
 
     return wardProperties;
