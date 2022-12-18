@@ -34,28 +34,34 @@
                             </div>
                         </div>
                         
-                        <p-treeTable [scrollable]="true" [scrollHeight]="'calc(100vh - 270px)'" [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
-                            <ng-template pTemplate="header">
+                        <p-treeTable [scrollable]="true" [scrollHeight]="'calc(100vh - 270px)'" [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm" [columns]="cols" [style]="{width:'100%'}">
+                            <ng-template pTemplate="colgroup" let-columns>
+                                <colgroup>
+                                  <ng-container *ngFor="let col of columns; let i = index">
+                                    <col [style.width]="col.field === 'title' ? '280px' : ['sum1', 'sum2', 'sum3'].includes(col.field) ? '350px' : '150px'">
+                                  </ng-container>
+                                </colgroup>
+                            </ng-template>
+                            <ng-template pTemplate="header" let-columns>
                                 <tr>
-                                    <th style="text-align: center; border-bottom: 1px solid #e9ecef !important; width: 280px">{{'indicator-target-name' | translate}}</th>
-                                    <th *ngFor="let time of times" class="MainTable_RowHeader">
-                                        {{ time.label }}
-                                    </th>
-
-                                    <th class="MainTable_RowHeader" *ngIf="month != 1">Tháng {{this.month}} so với tháng {{this.month - 1}} của năm báo cáo</th> 
-                                    <th class="MainTable_RowHeader">Tháng {{this.month}} so với tháng cùng kỳ năm trước</th> 
-                                    <th class="MainTable_RowHeader">Lũy kế đến tháng {{this.month}} so với lũy kế cùng kỳ năm trước</th>
+                                    <ng-container *ngFor="let col of columns">
+                                        <th class="MainTable_RowHeader">
+                                            {{col.header}}
+                                        </th>
+                                    </ng-container>
                                 </tr>
                             </ng-template>
-                            <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                            <ng-template pTemplate="body" let-rowNode let-rowData="rowData" let-columns="columns">
                                 <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
-                                    <td style="width: 280px">
+
+                                    <td class="subTitleCol">
                                         <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                                         <img *ngIf="rowData.iconId" class="targetIcon" src="{{apiUrl + folder + rowData.iconId}}">
                                         <img *ngIf="!rowData.iconId" class="targetIcon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
                                         {{rowData.name}}
                                     </td>
-                                    <td *ngFor="let time of times" class="MainTable_RowData">
+
+                                    <td *ngFor="let time of times; let i = index" class="MainTable_RowData">
                                         {{ rowData[time.id] }}
                                     </td>
 
