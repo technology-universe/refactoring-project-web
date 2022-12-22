@@ -64,4 +64,11 @@ export const LayerConstant = {
     GET_LIST_SAMPLE_CERTIFICATE:"ManageCertSample",
     IMPORT_CERT_SAMPLE: "ManageCertSample/import",
     
+    MENU_CRUD: "menu",
+    MENU_LIST_TREE: "menu/listtree",
+
+    MENU_PERMISSION_CRUD: "menupermission",
+    MENU_PERMISSION_PERMISSIONGROUP: "menupermission/permissiongroup/{id}?sortOrder={sortOrder}&sortBy={sortBy}",
+    MENU_PERMISSION_BY_TOKEN: "menupermission/ofmine/menu?sortBy={sortBy}&sortOrder={sortOrder}",
+    MENU_PERMISSION_ACCEPT: "menupermission/accept?path={path}",
 }
