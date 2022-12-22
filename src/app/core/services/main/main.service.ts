@@ -218,4 +218,64 @@ export class MainService {
     return this.http.get(url);
   }
   //#endregion
+
+  public getMenuListTree() {
+    const url = this.systemApiUrl.concat(LayerConstant.MENU_LIST_TREE);
+    return this.http.get(url);
+  }
+
+  public getMenuById(id) {
+    const url = this.systemApiUrl.concat(LayerConstant.MENU_CRUD).concat(`/${id}`);
+    return this.http.get(url);
+  }
+
+  public getListMenuByPermissionGroup(id = '', sortOrder = 'asc', sortBy = 'seq') {
+    const url = this.systemApiUrl.concat(LayerConstant.MENU_PERMISSION_PERMISSIONGROUP)
+    .replace('{id}', id)
+    .replace('{sortOrder}', sortOrder)
+    .replace('{sortBy}', sortBy);
+    return this.http.get(url);
+  }
+
+  public getListMenuByToken(sortOrder = 'asc', sortBy = 'seq') {
+    const url = this.systemApiUrl.concat(LayerConstant.MENU_PERMISSION_BY_TOKEN)
+    .replace('{sortOrder}', sortOrder)
+    .replace('{sortBy}', sortBy);
+    return this.http.get(url);
+  }
+
+  public createMenu(data) {
+    const url = this.systemApiUrl.concat(LayerConstant.MENU_CRUD);
+    return this.http.post(url, data);
+  }
+
+  public updateMenu(data) {
+    const url = this.systemApiUrl.concat(LayerConstant.MENU_CRUD).concat(`/${data.id}`);
+    return this.http.put(url, data);
+  }
+
+  public deleteMenu(id) {
+    const url = this.systemApiUrl.concat(LayerConstant.MENU_CRUD).concat(`/${id}/cascade`);
+    return this.http.delete(url);
+  }
+
+  public createMenuPermission(data) {
+    const url = this.systemApiUrl.concat(LayerConstant.MENU_PERMISSION_CRUD);
+    return this.http.post(url, data);
+  }
+
+  public updateMenuPermission(data) {
+    const url = this.systemApiUrl.concat(LayerConstant.MENU_PERMISSION_CRUD).concat(`/${data.id}`);
+    return this.http.put(url, data);
+  }
+
+  public deleteMenuPermission(id) {
+    const url = this.systemApiUrl.concat(LayerConstant.MENU_PERMISSION_CRUD).concat(`/${id}/cascade`);
+    return this.http.delete(url);
+  }
+
+  public checkMenuPermission(path = '') {
+    const url = this.systemApiUrl.concat(LayerConstant.MENU_PERMISSION_ACCEPT).replace('{path}', path);
+    return this.http.get(url);
+  }
 }

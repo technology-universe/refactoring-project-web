@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit, ViewChild } from "@angular/core";
+import { Component, Inject, Input, OnInit, ViewChild } from "@angular/core";
 import { NavigationEnd, Router } from "@angular/router";
 import { TranslateService } from "@ngx-translate/core";
 import { PubSubService } from "@core/services/pub-sub/pub-sub.service";
@@ -31,6 +31,10 @@ import { APP_BASE_HREF } from "@angular/common";
   styleUrls: ["./sidebar.component.scss"],
 })
 export class SidebarComponent implements OnInit {
+  @Input() set menu(value: SidebarParent[]) {
+    this.showMenuData = value;
+  }
+
   public uiBasicCollapsed = false;
   public samplePagesCollapsed = false;
   appVersion: string = environment.VERSION;
@@ -161,342 +165,342 @@ export class SidebarComponent implements OnInit {
     //   isAdmin: false,
     //   child: [],
     // };
-    if (this.authService.isEnt()) 
-      this.sidebarData = [
-        {
-          name: "Báo cáo doanh nghiệp",
-          routerLink: `/${SystemRoutingEnum.BUSINESS_REPORT}`,
-          icon: "mdi mdi-table-edit",
-          isExpand: false,
-          isAdmin: false,
-          child: [],
-        },
-        {
-          name: "Cung cấp thông tin",
-          routerLink: `/${SystemRoutingEnum.REPORT_FORM}/provision`,
-          icon: "mdi-file-document",
-          isExpand: false,
-          isAdmin: false,
-          child: [],
-        },
-      ];
-    else 
-      this.sidebarData = [
-        {
-          name: "Quản trị hệ thống",
-          routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}`,
-          icon: "mdi-cogs",
-          isExpand: false,
-          isAdmin: true,
-          child: [
-            {
-              name: "Quản trị người dùng",
-              routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/user`,
-            },
-            {
-              name: "Quản trị token",
-              routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/token`,
-            },
-            {
-              name: "Quản trị doanh nghiệp",
-              routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/enterprise`,
-            },
-            {
-              name: "Phân quyền",
-              routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/permission`,
-            },
-            {
-              name: "Cấu hình nhóm dữ liệu",
-              routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/group-layer`,
-            },
-            {
-              name: "Cấu hình quy trình nghiệp vụ",
-              routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/business-process-config`,
-            },
-            {
-              name: "Cấu hình xử lý nghiệp vụ",
-              routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/business-process-permission`,
-            },
-            {
-              name: "Cấu hình hệ thống mail",
-              routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/mail`,
-            },
-            {
-              name: "Cấu hình tiêu chí",
-              routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/criteria-config`,
-            },
-            {
-              name: "Cấu hình thuộc tính",
-              routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/field-config`,
-            },
-            {
-              name: "Cấu hình lịch công tác",
-              routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/schedule`,
-            },
-            {
-              name: "Cấu hình đồng bộ",
-              routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/sync-config`,
-            },
-            {
-              name: "Cấu hình sao lưu",
-              routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/backup`,
-            },
-            {
-              name: "Nhật ký",
-              routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/log/system`,
-            },
-          ],
-        },
-        {
-          name: "Danh mục", //"sidebar-menu-shared-category",
-          routerLink: `/${SystemRoutingEnum.CATEGORY}`,
-          icon: "mdi-format-list-bulleted",
-          isExpand: false,
-          isAdmin: false,
-          child: [
-            {
-              name: "Danh mục dùng chung",
-              routerLink: `/${SystemRoutingEnum.CATEGORY}/shared`,
-            },
-            {
-              name: "Danh mục ngành công thương",
-              routerLink: `/${SystemRoutingEnum.CATEGORY}/industry-and-trade`,
-            },
-          ],
-        },
-        {
-          name: "Quản lý dữ liệu",
-          routerLink: `/${SystemRoutingEnum.DATA_MANAGEMENT}`,
-          icon: "mdi-layers-outline",
-          isExpand: false,
-          isAdmin: false,
-          child: [
-            {
-              name: "Khai thác dữ liệu",
-              routerLink: `/${SystemRoutingEnum.DATA_MANAGEMENT}/maps`,
-            },
-            {
-              name: "Quản lý dữ liệu mở rộng",
-              routerLink: `/${SystemRoutingEnum.DATA_MANAGEMENT}/extended`,
-            },
-          ],
-        },
-        {
-          name: "Thanh tra - kiểm tra",
-          routerLink: `/${SystemRoutingEnum.INSPECTION}`,
-          icon: "mdi-account-check-outline",
-          isExpand: false,
-          isAdmin: false,
-          child: [
-            {
-              name: "Quản lý kế hoạch",
-              routerLink: `/${SystemRoutingEnum.INSPECTION}/plan`,
-              isCheckPerm: {
-                objClass: this.getObjClass("InspectionPlan"),
-              },
-            },
-            {
-              name: "Quản lý đoàn thanh tra",
-              routerLink: `/${SystemRoutingEnum.INSPECTION}/team`,
-              isCheckPerm: {
-                objClass: this.getObjClass("InspectionPlan"),
-              },
-            },
-            {
-              name: "Quản lý Kết quả thanh kiểm tra",
-              routerLink: `/${SystemRoutingEnum.INSPECTION}/management`,
-              isCheckPerm: {
-                objClass: this.getObjClass("Inspection"),
-              },
-            }
-            // {
-            //   name: "Dữ liệu",
-            //   routerLink: `/${SystemRoutingEnum.INSPECTION}/data`,
-            //   isCheckPerm: {
-            //     objClass: this.getObjClass("Inspection"),
-            //   },
-            // },
-          ],
-        },
-        {
-          name: "Quản lý quy hoạch",
-          routerLink: `/${SystemRoutingEnum.ZONING_MANAGEMENT}`,
-          icon: "mdi-map",
-          isExpand: false,
-          isAdmin: false,
-          child: [
-            {
-              name: "Dữ liệu quy hoạch",
-              routerLink: `/${SystemRoutingEnum.ZONING_MANAGEMENT}/data`,
-            },
-            {
-              name: "Danh mục giai đoạn",
-              routerLink: `/${SystemRoutingEnum.ZONING_MANAGEMENT}/stage`,
-            },
-            {
-              name: "Tổng hợp thực hiện quy hoạch",
-              routerLink: `/${SystemRoutingEnum.ZONING_MANAGEMENT}/planning-results`,
-            },
-          ],
-        },
-        {
-          name: "Quản lý chỉ tiêu",
-          routerLink: `/${SystemRoutingEnum.INDICATOR}`,
-          icon: "mdi-gauge",
-          isExpand: false,
-          isAdmin: false,
-          child: [
-            {
-              name: this.translate.instant("sidebar-menu-indicators_planning"),
-              routerLink: `/${SystemRoutingEnum.INDICATOR}/planning`,
-            },
-            {
-              name: this.translate.instant("sidebar-menu-indicators"),
-              routerLink: `/${SystemRoutingEnum.INDICATOR}/target`,
-            },
-            {
-              name: this.translate.instant("sidebar-menu-indicators_valuetarget"),
-              routerLink: `/${SystemRoutingEnum.INDICATOR}/value-target`,
-            },
-            {
-              name: this.translate.instant("sidebar-menu-indicators_report"),
-              routerLink: `/${SystemRoutingEnum.INDICATOR}/report`,
-            },
-            {
-              name: this.translate.instant("sidebar-menu-indicators_icon"),
-              routerLink: `/${SystemRoutingEnum.INDICATOR}/icon`,
-            },
-          ],
-        },
-        {
-          name: "Xử lý nghiệp vụ", //"sidebar-menu-major_handling",
-          routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}`,
-          icon: "mdi-checkbox-multiple-marked-outline",
-          isExpand: false,
-          isAdmin: false,
-          child: [
-            {
-              name: "Quản lý quy trình",
-              routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/process-management`,
-            },
-            {
-              name: "Tiêu chí thẩm định",
-              routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/criteria-management`,
-            },
-            {
-              name: "Quản lý hồ sơ",
-              routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/m-document-management`,
-            },
-            {
-              name: "Quản lý hồ sơ đã duyệt",
-              routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/a-document-approved`,
-            },
-            {
-              name: "Quản lý dữ liệu cấp phép",
-              routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/certificate`,
-            },
-            {
-              name: "E-Form",
-              routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/e-form`,
-            },
-            // {
-            //   name: "Quản lý GCN",
-            //   routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/certificate-management`,
-            // }
-            {
-              name: "Công cụ tạo hồ sơ",
-              routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/create-document-tool`,
-            },
-          ],
-        },
-        {
-          name: "Báo cáo thống kê",
-          routerLink: `/${SystemRoutingEnum.STATISTIC}`,
-          icon: "mdi-chart-line",
-          isExpand: false,
-          isAdmin: false,
-          child: [
-            {
-              name: "Dữ liệu",
-              routerLink: `/${SystemRoutingEnum.STATISTIC}/data`,
-            },
-            {
-              name: "Hồ sơ - Giấy phép",
-              routerLink: `/${SystemRoutingEnum.STATISTIC}/profile-license`,
-            },
-            {
-              name: "Mẫu báo cáo",
-              routerLink: `/${SystemRoutingEnum.STATISTIC}/sample`,
-            },
-            {
-              name: "Thanh tra - Kiểm tra",
-              routerLink: `/${SystemRoutingEnum.STATISTIC}/inspection`,
-              isCheckPerm: {
-                objClass: this.getObjClass("Inspection"),
-              },
-            }
-          ],
-        },
-        {
-          name: "sidebar-menu-business_report",
-          routerLink: `/${SystemRoutingEnum.REPORT_FORM}`,
-          icon: "mdi-file-document",
-          isExpand: false,
-          isAdmin: false,
-          child: [
-            {
-              name: "sidebar-menu-major_simple_report_management",
-              routerLink: `/${SystemRoutingEnum.REPORT_FORM}/management`,
-            },
-            {
-              name: "sidebar-menu-major_simple_public_report_management",
-              routerLink: `/${SystemRoutingEnum.REPORT_FORM}/publication`,
-            },
-            {
-              name: "Cung cấp thông tin",
-              routerLink: `/${SystemRoutingEnum.REPORT_FORM}/provision`,
-            },
-            {
-              name: "Tổng hợp số liệu",
-              routerLink: `/${SystemRoutingEnum.REPORT_FORM}/aggregation`,
-            },
-          ],
-        },
-        {
-          name: "Chia sẻ dữ liệu",
-          routerLink: `/${SystemRoutingEnum.DATA_SHARING}`,
-          icon: "mdi-share-variant",
-          isExpand: false,
-          isAdmin: true,
-          child: [],
-        },
-        {
-          name: "Hồ sơ số hóa",
-          routerLink: `/${SystemRoutingEnum.DIGITIZED_RECORD}`,
-          icon: "mdi-file-multiple",
-          isExpand: false,
-          isAdmin: false,
-          child: [],
-        },
-        {
-          name: "Khảo sát thực địa",
-          routerLink: `/${SystemRoutingEnum.FIELD_SURVEY}`,
-          icon: "mdi-hiking",
-          isExpand: false,
-          isAdmin: false,
-          child: [
-            {
-              name: "Kế hoạch khảo sát",
-              routerLink: `/${SystemRoutingEnum.FIELD_SURVEY}/${FieldSurveyRoutingEnum.SURVEY_PLAN}`,
-            },
-            {
-              name: "Lịch sử khảo sát",
-              routerLink: `/${SystemRoutingEnum.FIELD_SURVEY}/${FieldSurveyRoutingEnum.SURVEY_HISTORY}`,
-            },
-          ],
-        },
-      ];
-    this.showMenuData = this.sidebarData; //showMenu use for Search
+    // if (this.authService.isEnt()) 
+    //   this.sidebarData = [
+    //     {
+    //       name: "Báo cáo doanh nghiệp",
+    //       routerLink: `/${SystemRoutingEnum.BUSINESS_REPORT}`,
+    //       icon: "mdi mdi-table-edit",
+    //       isExpand: false,
+    //       isAdmin: false,
+    //       child: [],
+    //     },
+    //     {
+    //       name: "Cung cấp thông tin",
+    //       routerLink: `/${SystemRoutingEnum.REPORT_FORM}/provision`,
+    //       icon: "mdi-file-document",
+    //       isExpand: false,
+    //       isAdmin: false,
+    //       child: [],
+    //     },
+    //   ];
+    // else 
+    //   this.sidebarData = [
+    //     {
+    //       name: "Quản trị hệ thống",
+    //       routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}`,
+    //       icon: "mdi-cogs",
+    //       isExpand: false,
+    //       isAdmin: true,
+    //       child: [
+    //         {
+    //           name: "Quản trị người dùng",
+    //           routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/user`,
+    //         },
+    //         {
+    //           name: "Quản trị token",
+    //           routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/token`,
+    //         },
+    //         {
+    //           name: "Quản trị doanh nghiệp",
+    //           routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/enterprise`,
+    //         },
+    //         {
+    //           name: "Phân quyền",
+    //           routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/permission`,
+    //         },
+    //         {
+    //           name: "Cấu hình nhóm dữ liệu",
+    //           routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/group-layer`,
+    //         },
+    //         {
+    //           name: "Cấu hình quy trình nghiệp vụ",
+    //           routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/business-process-config`,
+    //         },
+    //         {
+    //           name: "Cấu hình xử lý nghiệp vụ",
+    //           routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/business-process-permission`,
+    //         },
+    //         {
+    //           name: "Cấu hình hệ thống mail",
+    //           routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/mail`,
+    //         },
+    //         {
+    //           name: "Cấu hình tiêu chí",
+    //           routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/criteria-config`,
+    //         },
+    //         {
+    //           name: "Cấu hình thuộc tính",
+    //           routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/field-config`,
+    //         },
+    //         {
+    //           name: "Cấu hình lịch công tác",
+    //           routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/schedule`,
+    //         },
+    //         {
+    //           name: "Cấu hình đồng bộ",
+    //           routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/sync-config`,
+    //         },
+    //         {
+    //           name: "Cấu hình sao lưu",
+    //           routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/backup`,
+    //         },
+    //         {
+    //           name: "Nhật ký",
+    //           routerLink: `/${SystemRoutingEnum.SYSTEM_MANAGEMENT}/log/system`,
+    //         },
+    //       ],
+    //     },
+    //     {
+    //       name: "Danh mục", //"sidebar-menu-shared-category",
+    //       routerLink: `/${SystemRoutingEnum.CATEGORY}`,
+    //       icon: "mdi-format-list-bulleted",
+    //       isExpand: false,
+    //       isAdmin: false,
+    //       child: [
+    //         {
+    //           name: "Danh mục dùng chung",
+    //           routerLink: `/${SystemRoutingEnum.CATEGORY}/shared`,
+    //         },
+    //         {
+    //           name: "Danh mục ngành công thương",
+    //           routerLink: `/${SystemRoutingEnum.CATEGORY}/industry-and-trade`,
+    //         },
+    //       ],
+    //     },
+    //     {
+    //       name: "Quản lý dữ liệu",
+    //       routerLink: `/${SystemRoutingEnum.DATA_MANAGEMENT}`,
+    //       icon: "mdi-layers-outline",
+    //       isExpand: false,
+    //       isAdmin: false,
+    //       child: [
+    //         {
+    //           name: "Khai thác dữ liệu",
+    //           routerLink: `/${SystemRoutingEnum.DATA_MANAGEMENT}/maps`,
+    //         },
+    //         {
+    //           name: "Quản lý dữ liệu mở rộng",
+    //           routerLink: `/${SystemRoutingEnum.DATA_MANAGEMENT}/extended`,
+    //         },
+    //       ],
+    //     },
+    //     {
+    //       name: "Thanh tra - kiểm tra",
+    //       routerLink: `/${SystemRoutingEnum.INSPECTION}`,
+    //       icon: "mdi-account-check-outline",
+    //       isExpand: false,
+    //       isAdmin: false,
+    //       child: [
+    //         {
+    //           name: "Quản lý kế hoạch",
+    //           routerLink: `/${SystemRoutingEnum.INSPECTION}/plan`,
+    //           isCheckPerm: {
+    //             objClass: this.getObjClass("InspectionPlan"),
+    //           },
+    //         },
+    //         {
+    //           name: "Quản lý đoàn thanh tra",
+    //           routerLink: `/${SystemRoutingEnum.INSPECTION}/team`,
+    //           isCheckPerm: {
+    //             objClass: this.getObjClass("InspectionPlan"),
+    //           },
+    //         },
+    //         {
+    //           name: "Quản lý Kết quả thanh kiểm tra",
+    //           routerLink: `/${SystemRoutingEnum.INSPECTION}/management`,
+    //           isCheckPerm: {
+    //             objClass: this.getObjClass("Inspection"),
+    //           },
+    //         }
+    //         // {
+    //         //   name: "Dữ liệu",
+    //         //   routerLink: `/${SystemRoutingEnum.INSPECTION}/data`,
+    //         //   isCheckPerm: {
+    //         //     objClass: this.getObjClass("Inspection"),
+    //         //   },
+    //         // },
+    //       ],
+    //     },
+    //     {
+    //       name: "Quản lý quy hoạch",
+    //       routerLink: `/${SystemRoutingEnum.ZONING_MANAGEMENT}`,
+    //       icon: "mdi-map",
+    //       isExpand: false,
+    //       isAdmin: false,
+    //       child: [
+    //         {
+    //           name: "Dữ liệu quy hoạch",
+    //           routerLink: `/${SystemRoutingEnum.ZONING_MANAGEMENT}/data`,
+    //         },
+    //         {
+    //           name: "Danh mục giai đoạn",
+    //           routerLink: `/${SystemRoutingEnum.ZONING_MANAGEMENT}/stage`,
+    //         },
+    //         {
+    //           name: "Tổng hợp thực hiện quy hoạch",
+    //           routerLink: `/${SystemRoutingEnum.ZONING_MANAGEMENT}/planning-results`,
+    //         },
+    //       ],
+    //     },
+    //     {
+    //       name: "Quản lý chỉ tiêu",
+    //       routerLink: `/${SystemRoutingEnum.INDICATOR}`,
+    //       icon: "mdi-gauge",
+    //       isExpand: false,
+    //       isAdmin: false,
+    //       child: [
+    //         {
+    //           name: this.translate.instant("sidebar-menu-indicators_planning"),
+    //           routerLink: `/${SystemRoutingEnum.INDICATOR}/planning`,
+    //         },
+    //         {
+    //           name: this.translate.instant("sidebar-menu-indicators"),
+    //           routerLink: `/${SystemRoutingEnum.INDICATOR}/target`,
+    //         },
+    //         {
+    //           name: this.translate.instant("sidebar-menu-indicators_valuetarget"),
+    //           routerLink: `/${SystemRoutingEnum.INDICATOR}/value-target`,
+    //         },
+    //         {
+    //           name: this.translate.instant("sidebar-menu-indicators_report"),
+    //           routerLink: `/${SystemRoutingEnum.INDICATOR}/report`,
+    //         },
+    //         {
+    //           name: this.translate.instant("sidebar-menu-indicators_icon"),
+    //           routerLink: `/${SystemRoutingEnum.INDICATOR}/icon`,
+    //         },
+    //       ],
+    //     },
+    //     {
+    //       name: "Xử lý nghiệp vụ", //"sidebar-menu-major_handling",
+    //       routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}`,
+    //       icon: "mdi-checkbox-multiple-marked-outline",
+    //       isExpand: false,
+    //       isAdmin: false,
+    //       child: [
+    //         {
+    //           name: "Quản lý quy trình",
+    //           routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/process-management`,
+    //         },
+    //         {
+    //           name: "Tiêu chí thẩm định",
+    //           routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/criteria-management`,
+    //         },
+    //         {
+    //           name: "Quản lý hồ sơ",
+    //           routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/m-document-management`,
+    //         },
+    //         {
+    //           name: "Quản lý hồ sơ đã duyệt",
+    //           routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/a-document-approved`,
+    //         },
+    //         {
+    //           name: "Quản lý dữ liệu cấp phép",
+    //           routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/certificate`,
+    //         },
+    //         {
+    //           name: "E-Form",
+    //           routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/e-form`,
+    //         },
+    //         // {
+    //         //   name: "Quản lý GCN",
+    //         //   routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/certificate-management`,
+    //         // }
+    //         {
+    //           name: "Công cụ tạo hồ sơ",
+    //           routerLink: `/${SystemRoutingEnum.BUSINESS_PROCESS}/create-document-tool`,
+    //         },
+    //       ],
+    //     },
+    //     {
+    //       name: "Báo cáo thống kê",
+    //       routerLink: `/${SystemRoutingEnum.STATISTIC}`,
+    //       icon: "mdi-chart-line",
+    //       isExpand: false,
+    //       isAdmin: false,
+    //       child: [
+    //         {
+    //           name: "Dữ liệu",
+    //           routerLink: `/${SystemRoutingEnum.STATISTIC}/data`,
+    //         },
+    //         {
+    //           name: "Hồ sơ - Giấy phép",
+    //           routerLink: `/${SystemRoutingEnum.STATISTIC}/profile-license`,
+    //         },
+    //         {
+    //           name: "Mẫu báo cáo",
+    //           routerLink: `/${SystemRoutingEnum.STATISTIC}/sample`,
+    //         },
+    //         {
+    //           name: "Thanh tra - Kiểm tra",
+    //           routerLink: `/${SystemRoutingEnum.STATISTIC}/inspection`,
+    //           isCheckPerm: {
+    //             objClass: this.getObjClass("Inspection"),
+    //           },
+    //         }
+    //       ],
+    //     },
+    //     {
+    //       name: "sidebar-menu-business_report",
+    //       routerLink: `/${SystemRoutingEnum.REPORT_FORM}`,
+    //       icon: "mdi-file-document",
+    //       isExpand: false,
+    //       isAdmin: false,
+    //       child: [
+    //         {
+    //           name: "sidebar-menu-major_simple_report_management",
+    //           routerLink: `/${SystemRoutingEnum.REPORT_FORM}/management`,
+    //         },
+    //         {
+    //           name: "sidebar-menu-major_simple_public_report_management",
+    //           routerLink: `/${SystemRoutingEnum.REPORT_FORM}/publication`,
+    //         },
+    //         {
+    //           name: "Cung cấp thông tin",
+    //           routerLink: `/${SystemRoutingEnum.REPORT_FORM}/provision`,
+    //         },
+    //         {
+    //           name: "Tổng hợp số liệu",
+    //           routerLink: `/${SystemRoutingEnum.REPORT_FORM}/aggregation`,
+    //         },
+    //       ],
+    //     },
+    //     {
+    //       name: "Chia sẻ dữ liệu",
+    //       routerLink: `/${SystemRoutingEnum.DATA_SHARING}`,
+    //       icon: "mdi-share-variant",
+    //       isExpand: false,
+    //       isAdmin: true,
+    //       child: [],
+    //     },
+    //     {
+    //       name: "Hồ sơ số hóa",
+    //       routerLink: `/${SystemRoutingEnum.DIGITIZED_RECORD}`,
+    //       icon: "mdi-file-multiple",
+    //       isExpand: false,
+    //       isAdmin: false,
+    //       child: [],
+    //     },
+    //     {
+    //       name: "Khảo sát thực địa",
+    //       routerLink: `/${SystemRoutingEnum.FIELD_SURVEY}`,
+    //       icon: "mdi-hiking",
+    //       isExpand: false,
+    //       isAdmin: false,
+    //       child: [
+    //         {
+    //           name: "Kế hoạch khảo sát",
+    //           routerLink: `/${SystemRoutingEnum.FIELD_SURVEY}/${FieldSurveyRoutingEnum.SURVEY_PLAN}`,
+    //         },
+    //         {
+    //           name: "Lịch sử khảo sát",
+    //           routerLink: `/${SystemRoutingEnum.FIELD_SURVEY}/${FieldSurveyRoutingEnum.SURVEY_HISTORY}`,
+    //         },
+    //       ],
+    //     },
+    //   ];
+    // this.showMenuData = this.sidebarData; //showMenu use for Search
   }
 
   //#region Check Permission by ObjClass

@@ -59,6 +59,11 @@ export class UserService {
     return this.http.get(url);
   }
 
+  getListAllUsers(searchKey:string){
+    const url = this.systemApiUrl.concat(Constant.SM_USER_GET_LIST).replace("{searchKey}", searchKey).concat('&isAll=true');
+    return this.http.get(url);
+  }
+
   getListPagingUsers(page: number, sort: string, sortBy:string, searchKey: string){
     const url = this.systemApiUrl.concat(Constant.SM_USER_LIST_PAGING)
                                         .replace("{page}", "" + page)

@@ -90,7 +90,7 @@ export class CreateUserPermissionComponent implements OnInit {
   }
 
   getAllUser(searchKey: string){
-    this.userService.getListUsers(searchKey).subscribe(rs => {
+    this.userService.getListAllUsers(searchKey).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.allUsers = [];
