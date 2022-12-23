@@ -32,7 +32,8 @@ export class MenuPermissionGuard implements CanActivate, CanLoad {
     // const menuString = localStorage.getItem('menu');
     // const menu = JSON.parse(menuString);
     // const result = this.findItem(this.currentUrl, menu);
-    const menuArray = this.currentUrl.split('/').filter(element => element);
+    const urlWithoutParam = this.currentUrl.split('?');
+    const menuArray = urlWithoutParam[0].split('/').filter(element => element);
     const result = '/' + menuArray.slice(0, 2).join('/');
 
     if (!result) {
