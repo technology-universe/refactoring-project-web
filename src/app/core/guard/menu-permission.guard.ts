@@ -23,13 +23,17 @@ export class MenuPermissionGuard implements CanActivate, CanLoad {
     state: RouterStateSnapshot
   ): boolean {
     this.currentUrl = this.routerService.url;
-    if (this.currentUrl.includes('/auth') || this.currentUrl.includes('/error'))
-      return true;
+    if (
+      this.currentUrl.includes(`/${SystemRoutingEnum.AUTH}`) ||
+      this.currentUrl.includes(`/${SystemRoutingEnum.ERROR}`)
+      ) return true;
 
     this.currentUrl = this.currentUrl === '/' ? state.url : this.currentUrl;
-    const menuString = localStorage.getItem('menu');
-    const menu = JSON.parse(menuString);
-    const result = this.findItem(this.currentUrl, menu);
+    // const menuString = localStorage.getItem('menu');
+    // const menu = JSON.parse(menuString);
+    // const result = this.findItem(this.currentUrl, menu);
+    const menuArray = this.currentUrl.split('/').filter(element => element);
+    const result = '/' + menuArray.slice(0, 2).join('/');
 
     if (!result) {
       this.routerService.navigate([`${SystemRoutingEnum.ERROR}/401`]);
@@ -53,18 +57,18 @@ export class MenuPermissionGuard implements CanActivate, CanLoad {
     });
   }
 
-  findItem(searchItem, array) {
-    let result;
-    if (!array) return result;
-    for (const item of array) {
-      if (item.child?.length === 0) {
-        if (searchItem.includes(item.routerLink)) {
-          result = item.routerLink ?? result;
-          break;
-        }
-      }
-      result = this.findItem(searchItem, item.child) ?? result;
-    }
-    return result;
-  }
+  // findItem(searchItem, array) {
+  //   let result;
+  //   if (!array) return result;
+  //   for (const item of array) {
+  //     if (item.child?.length === 0) {
+  //       if (searchItem.includes(item.routerLink)) {
+  //         result = item.routerLink ?? result;
+  //         break;
+  //       }
+  //     }
+  //     result = this.findItem(searchItem, item.child) ?? result;
+  //   }
+  //   return result;
+  // }
 }
