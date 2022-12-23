@@ -46,6 +46,11 @@ export class CreateMenuPermissionComponent implements OnInit {
   hideTree: boolean;
   selectedNode: TreeNode;
   treeNodes: TreeNode[] = [];
+  allowPermList: any = [
+    { value: 0, name: 'Admin' },
+    { value: 1, name: 'Bình thường' },
+    { value: 2, name: 'Mặc định' },
+  ];
 
   data: any;
   menuPermissionId: string;
@@ -71,6 +76,10 @@ export class CreateMenuPermissionComponent implements OnInit {
         Validators.required,
         Validator.NumberValidator,
       ]),
+      allowPerm: new FormControl('', [
+        Validators.required,
+        Validator.NumberValidator,
+      ]),
     });
   }
 
@@ -93,6 +102,9 @@ export class CreateMenuPermissionComponent implements OnInit {
   }
   get seq() {
     return this.actionFormGroup.get('seq');
+  }
+  get allowPerm() {
+    return this.actionFormGroup.get('allowPerm');
   }
 
   clickLink() {
@@ -145,7 +157,7 @@ export class CreateMenuPermissionComponent implements OnInit {
       this.actionFormGroup.reset();
     } else if (this.actionType == 'update' && this.menuPermissionId) {
       this.isCreateModal = false;
-      
+
       this.actionFormGroup.patchValue({
         parent: {
           id: data.parent?.id,
@@ -155,6 +167,7 @@ export class CreateMenuPermissionComponent implements OnInit {
         path: data.data.path,
         iConUrl: data.data.iConUrl,
         seq: data.data.seq,
+        allowPerm: data.data.allowPerm,
       });
     }
   }

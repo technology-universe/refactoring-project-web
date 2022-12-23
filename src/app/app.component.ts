@@ -52,7 +52,7 @@ export class AppComponent implements OnInit{
           this.menu.every(element => !event.url.includes(element.routerLink))
         )
         {
-          this.showSidebar = false;
+          // this.showSidebar = false;
           // this.showNavbar = false;
           // this.showFooter = false;
           document.querySelector('.main-panel').classList.add('w-100');
@@ -63,7 +63,7 @@ export class AppComponent implements OnInit{
             document.querySelector('.main-content').classList.add('p-0');
           }
         } else {
-          this.showSidebar = true;
+          // this.showSidebar = true;
           // this.showNavbar = true;
           // this.showFooter = true;
           document.querySelector('.main-panel').classList.remove('w-100');
@@ -150,7 +150,7 @@ export class AppComponent implements OnInit{
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.menu = this.convertMenu(result.data);
-          localStorage.setItem('menu', JSON.stringify(this.menu));
+          // localStorage.setItem('menu', JSON.stringify(this.menu));
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);

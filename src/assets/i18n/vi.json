@@ -541,6 +541,7 @@
     "permission-menu_perm_path": "Đường dẫn",
     "permission-menu_perm_icon": "Biểu tượng",
     "permission-menu_perm_seq": "Thứ tự",
+    "permission-menu_perm_allowPerm": "Loại",
 
     "data_sharing-title": "Chia sẻ dữ liệu",
     "data_sharing-layer_list": "Lớp dữ liệu Công thương",

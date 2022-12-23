@@ -35,6 +35,7 @@ export class PermissionComponent implements OnInit {
   menu: TreeNode[];
   treeNodes: TreeNode[] = [];
   selectedNodesOriginal: TreeNode[];
+  selectedNodesDefault: TreeNode[];
   selectedNodes: TreeNode[];
   cols: any[];
   title: string;
@@ -498,6 +499,9 @@ export class PermissionComponent implements OnInit {
             (this.page - 1) * this.pageSize,
             this.page * this.pageSize
           );
+          const selectedMenu = this.flatArray(this.menu);
+          this.selectedNodesDefault = selectedMenu.filter(element => element.data?.allowPerm === 2);
+          this.selectedNodes = [...this.selectedNodesDefault];
           this.totalMenu = this.countData(this.treeNodes);
         } else {
           if (!this.authService.checkInvalidResponse(result))
@@ -519,7 +523,7 @@ export class PermissionComponent implements OnInit {
             this.convertJsonToTreeNodeMenuPermission(element)
           );
           this.selectedNodes = this.flatArray(this.selectedNodes);
-          this.selectedNodesOriginal = [...this.selectedNodes];
+          this.selectedNodesOriginal = [...this.selectedNodesDefault, ...this.selectedNodes];
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
