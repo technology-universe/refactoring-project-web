@@ -151,7 +151,7 @@
                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData" let-columns="columns">
                                 <tr>
                                     <td class="text-center">
-                                        <p-treeTableCheckbox [value]="rowNode" [disabled]="rowNode.node.data.allowPerm === 0 || rowNode.node.data.allowPerm === 2 || !groupPermissionId"></p-treeTableCheckbox>
+                                        <p-treeTableCheckbox [value]="rowNode" [disabled]="rowNode.node.data.allowPerm == 0 || rowNode.node.data.allowPerm == 2 || !groupPermissionId"></p-treeTableCheckbox>
                                     </td>
                                     <ng-container *ngFor="let col of columns; let i = index">
                                         <td [ngClass]="{'text-center': col.field === 'seq'}">
