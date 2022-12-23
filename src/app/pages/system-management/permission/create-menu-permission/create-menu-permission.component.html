@@ -77,6 +77,14 @@
                     <input type="text" class="form-control form-control-lg" (keydown.space)="$event.preventDefault();" id="seq" formControlName="seq" placeholder="{{'permission-menu_perm_seq' | translate}}">
                 </div>
             </div>
+            <div class="row mb-1 pt-0 pb-0">
+                <label for="seq" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'permission-menu_perm_allowPerm' | translate}}<required-notify></required-notify>:</label>
+                <div class="col-lg-8 col-md-7">
+                    <select formControlName="allowPerm" class="form-control custom-select edit-form" name="allowPerm">
+                        <option *ngFor="let allowPerm of allowPermList" [value]="allowPerm.value">{{allowPerm.name}}</option>                         
+                    </select> 
+                </div>
+            </div>
         </form>
     </div>
     <div class="modal-footer bg-white">
