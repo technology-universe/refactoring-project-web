@@ -558,7 +558,7 @@ export class PermissionComponent implements OnInit {
     const result = this.selectedNodes
       .filter(
         (element) =>
-          !element.data?.menuPermissionId && element.children?.length === 0
+          !element.data?.menuPermissionId && element.children?.length === 0 && element.data.allowPerm != 0
       )
       .map((element) => element.data?.id);
     const listServiceCall = result.map((item) => {
