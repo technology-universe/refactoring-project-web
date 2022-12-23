@@ -32,8 +32,13 @@ export class AppComponent implements OnInit{
 
     // Removing Sidebar, Navbar, Footer for Documentation, Error and Auth pages
     this.isLoginUser = this.authService.isLoginUser();
+    
     this.router.events.subscribe((event) => {
       if(event instanceof NavigationEnd){
+
+        // Removing Sidebar, Navbar, Footer for Documentation, Error and Auth pages
+        this.isLoginUser = this.authService.isLoginUser();
+        
         if(
           // (!event['url'].includes(`/${SystemRoutingEnum.USER_PROFILE}`)) &&
           // (!event['url'].includes(`/${SystemRoutingEnum.DATA_MANAGEMENT}`)) &&

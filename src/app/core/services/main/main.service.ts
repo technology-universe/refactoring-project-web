@@ -270,7 +270,7 @@ export class MainService {
   }
 
   public deleteMenuPermission(id) {
-    const url = this.systemApiUrl.concat(LayerConstant.MENU_PERMISSION_CRUD).concat(`/${id}/cascade`);
+    const url = this.systemApiUrl.concat(LayerConstant.MENU_PERMISSION_CRUD).concat(`/${id}`);
     return this.http.delete(url);
   }
 

@@ -34,8 +34,9 @@ import { combineLatest } from 'rxjs';
 export class PermissionComponent implements OnInit {
   menu: TreeNode[];
   treeNodes: TreeNode[] = [];
+  treeNodesDefault: TreeNode[];
+  treeNodesAdmin: TreeNode[];
   selectedNodesOriginal: TreeNode[];
-  selectedNodesDefault: TreeNode[];
   selectedNodes: TreeNode[];
   cols: any[];
   title: string;
@@ -453,13 +454,26 @@ export class PermissionComponent implements OnInit {
     // return result;
   }
 
-  flatArray(array, total = []) {
+  flatArray(array: TreeNode[], total: TreeNode[] = []): TreeNode[] {
     array.reduce((total, current) => {
       total.push(current);
       if (current.children?.length) this.flatArray(current.children, total);
       return total;
     }, total);
     return total;
+  }
+
+  findItem(searchItem: TreeNode, array: TreeNode[]): TreeNode {
+    let result;
+    if (!array) return result;
+    for (const item of array) {
+      if (searchItem.data.id.includes(item.data.id)) {
+        result = item ?? result;
+        break;
+      }
+      result = this.findItem(searchItem, item.children) ?? result;
+    }
+    return result;
   }
 
   getListTreeMenu() {
@@ -500,8 +514,13 @@ export class PermissionComponent implements OnInit {
             this.page * this.pageSize
           );
           const selectedMenu = this.flatArray(this.menu);
-          this.selectedNodesDefault = selectedMenu.filter(element => element.data?.allowPerm === 2);
-          this.selectedNodes = [...this.selectedNodesDefault];
+          this.treeNodesAdmin = selectedMenu.filter(
+            (element) => element.data?.allowPerm === 0
+          );
+          this.treeNodesDefault = selectedMenu.filter(
+            (element) => element.data?.allowPerm === 2
+          );
+          this.selectedNodes = [...this.treeNodesDefault];
           this.totalMenu = this.countData(this.treeNodes);
         } else {
           if (!this.authService.checkInvalidResponse(result))
@@ -522,9 +541,8 @@ export class PermissionComponent implements OnInit {
           this.selectedNodes = result.data.map((element) =>
             this.convertJsonToTreeNodeMenuPermission(element)
           );
-          this.selectedNodes = this.flatArray(this.selectedNodes);          
-          this.selectedNodesOriginal = [...this.selectedNodes, ...this.selectedNodesDefault];
-          this.selectedNodes = [...this.selectedNodes, ...this.selectedNodesOriginal];
+          this.selectedNodes = this.flatArray(this.selectedNodes);
+          this.selectedNodesOriginal = [...this.selectedNodes];
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -538,7 +556,10 @@ export class PermissionComponent implements OnInit {
 
   nodeSelect($event) {
     const result = this.selectedNodes
-      .filter((element) => !element.data?.menuPermissionId && element.children?.length === 0)
+      .filter(
+        (element) =>
+          !element.data?.menuPermissionId && element.children?.length === 0
+      )
       .map((element) => element.data?.id);
     const listServiceCall = result.map((item) => {
       const data = {
@@ -572,22 +593,58 @@ export class PermissionComponent implements OnInit {
   }
 
   nodeUnselect($event) {
-    const result = this.selectedNodesOriginal.find(element => element.data.id === $event.node.data.id);
-    this.mainService.deleteMenuPermission(result?.data?.menuPermissionId).subscribe(
-      (response: any) => {
-        const result = response as ApiReturnModel;
-        if (result.code == 0) {
+    const node = this.findItem($event.node, this.treeNodes);
+    const childrenNode = this.flatArray(node.children);
+    const result = this.selectedNodesOriginal.filter((element) => {
+      return (
+        childrenNode.some(
+          (childNode) => element.data.id === childNode.data.id
+        ) && element.data.allowPerm != 2
+      );
+    });
+    if (node.children.length === result.length) {
+      result.push(node);
+    }
+
+    const listServiceCall = result.map((item) =>
+      this.mainService.deleteMenuPermission(item.data.menuPermissionId)
+    );
+
+    combineLatest(listServiceCall).subscribe(
+      (resultArray: any) => {
+        const isSuccess = resultArray.every(
+          (element) => element.code == 3 || element.code == 0
+        );
+        if (isSuccess) {
           this.getListMenuByPermissionGroup(this.groupPermissionId);
         } else {
           this.toast.error(
-            this.translate.instant('permission-menu_perm_show_fail')
+            this.translate.instant('permission-menu_perm_hide_fail')
           );
         }
       },
       (error) => {
         console.error(error.message);
       }
-    )
+    );
+
+    // const menuPermissionId = result?.data?.menuPermissionId;
+    // if (!menuPermissionId) return;
+    // this.mainService.deleteMenuPermission(menuPermissionId).subscribe(
+    //   (response: any) => {
+    //     const result = response as ApiReturnModel;
+    //     if (result.code == 0) {
+    //       this.getListMenuByPermissionGroup(this.groupPermissionId);
+    //     } else {
+    //       this.toast.error(
+    //         this.translate.instant('permission-menu_perm_show_fail')
+    //       );
+    //     }
+    //   },
+    //   (error) => {
+    //     console.error(error.message);
+    //   }
+    // );
   }
 
   openCreateModal() {
