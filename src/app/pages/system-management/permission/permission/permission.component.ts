@@ -522,8 +522,9 @@ export class PermissionComponent implements OnInit {
           this.selectedNodes = result.data.map((element) =>
             this.convertJsonToTreeNodeMenuPermission(element)
           );
-          this.selectedNodes = this.flatArray(this.selectedNodes);
-          this.selectedNodesOriginal = [...this.selectedNodesDefault, ...this.selectedNodes];
+          this.selectedNodes = this.flatArray(this.selectedNodes);          
+          this.selectedNodesOriginal = [...this.selectedNodes, ...this.selectedNodesDefault];
+          this.selectedNodes = [...this.selectedNodes, ...this.selectedNodesOriginal];
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -572,7 +573,7 @@ export class PermissionComponent implements OnInit {
 
   nodeUnselect($event) {
     const result = this.selectedNodesOriginal.find(element => element.data.id === $event.node.data.id);
-    this.mainService.deleteMenuPermission(result.data?.menuPermissionId).subscribe(
+    this.mainService.deleteMenuPermission(result?.data?.menuPermissionId).subscribe(
       (response: any) => {
         const result = response as ApiReturnModel;
         if (result.code == 0) {
