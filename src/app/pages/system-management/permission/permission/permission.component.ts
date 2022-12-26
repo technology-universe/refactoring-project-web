@@ -468,7 +468,7 @@ export class PermissionComponent implements OnInit {
     if (!array) return result;
     for (const item of array) {
       if (searchItem.data.id.includes(item.data.id)) {
-        result = item ?? result;
+        result = searchItem ?? result;
         break;
       }
       result = this.findItem(searchItem, item.children) ?? result;
@@ -522,6 +522,11 @@ export class PermissionComponent implements OnInit {
           );
           this.selectedNodes = [...this.treeNodesDefault];
           this.totalMenu = this.countData(this.treeNodes);
+
+          if (this.groupPermissionId) {            
+            this.getListMenuByPermissionGroup(this.groupPermissionId);
+          }
+
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -561,6 +566,11 @@ export class PermissionComponent implements OnInit {
           !element.data?.menuPermissionId && element.children?.length === 0 && element.data.allowPerm != 0
       )
       .map((element) => element.data?.id);
+
+    if (result?.length === 0) {
+      this.getListMenuByPermissionGroup(this.groupPermissionId);
+    }
+    
     const listServiceCall = result.map((item) => {
       const data = {
         permissionGroup: {
@@ -579,6 +589,9 @@ export class PermissionComponent implements OnInit {
           (element) => element.code == 3 || element.code == 0
         );
         if (isSuccess) {
+          this.toast.success(
+            this.translate.instant('permission-menu_perm_show_success')
+          );
           this.getListMenuByPermissionGroup(this.groupPermissionId);
         } else {
           this.toast.error(
@@ -593,20 +606,19 @@ export class PermissionComponent implements OnInit {
   }
 
   nodeUnselect($event) {
-    const node = this.findItem($event.node, this.treeNodes);
-    const childrenNode = this.flatArray(node.children);
-    const result = this.selectedNodesOriginal.filter((element) => {
-      return (
-        childrenNode.some(
-          (childNode) => element.data.id === childNode.data.id
-        ) && element.data.allowPerm != 2
-      );
-    });
-    if (node.children.length === result.length) {
-      result.push(node);
+    const listUnselectedNode = this.selectedNodesOriginal
+    .filter(selectedNodeOriginal => {
+        return !this.selectedNodes.some(selectedNode => selectedNode.data.id === selectedNodeOriginal.data.id);
+        })
+    .filter(unselectedNode => unselectedNode.data.allowPerm != 0 && unselectedNode.data.allowPerm != 2)
+    .filter(unselectedNode => unselectedNode.children.every(ele => ele.data.allowPerm != 0 && ele.data.allowPerm != 2));
+
+    if (listUnselectedNode?.length === 0) {
+      this.getListMenuByPermissionGroup(this.groupPermissionId);
+      return;
     }
 
-    const listServiceCall = result.map((item) =>
+    const listServiceCall = listUnselectedNode.map((item) =>
       this.mainService.deleteMenuPermission(item.data.menuPermissionId)
     );
 
@@ -616,6 +628,9 @@ export class PermissionComponent implements OnInit {
           (element) => element.code == 3 || element.code == 0
         );
         if (isSuccess) {
+          this.toast.success(
+            this.translate.instant('permission-menu_perm_hide_success')
+          );
           this.getListMenuByPermissionGroup(this.groupPermissionId);
         } else {
           this.toast.error(
@@ -627,24 +642,6 @@ export class PermissionComponent implements OnInit {
         console.error(error.message);
       }
     );
-
-    // const menuPermissionId = result?.data?.menuPermissionId;
-    // if (!menuPermissionId) return;
-    // this.mainService.deleteMenuPermission(menuPermissionId).subscribe(
-    //   (response: any) => {
-    //     const result = response as ApiReturnModel;
-    //     if (result.code == 0) {
-    //       this.getListMenuByPermissionGroup(this.groupPermissionId);
-    //     } else {
-    //       this.toast.error(
-    //         this.translate.instant('permission-menu_perm_show_fail')
-    //       );
-    //     }
-    //   },
-    //   (error) => {
-    //     console.error(error.message);
-    //   }
-    // );
   }
 
   openCreateModal() {
