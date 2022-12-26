@@ -9,40 +9,40 @@
     <div class="card-body p-1">
 
         <div *ngIf="showingData" class="table-responsive mt-2">
-            <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-            <table *ngIf="!isCreate" class="table table-borderless table-hover">
-                <thead class="table-light">
-                    <tr>
-                        <th style="width: 15%;">#</th>
-                        <th style="width: 85%;">{{'popup-info-modal-title_name' | translate}}</th>
-                    </tr>
-                </thead>
-                <tbody *ngIf="showingData.length > 0">
-                    <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize">
-                        <td style="height: 40px;">{{data.code}}</td>
-                        <td class="p-1">{{data.name}}</td>
-                    </tr>
-                </tbody>
-            </table>
-            <table *ngIf="isCreate" class="table table-borderless table-hover">
-                <thead class="table-light">
-                    <tr>
-                        <th>Thao tác</th>
-                        <th>Mã dự án</th>
-                        <th>{{'zoning-management-stage-code' | translate}}</th>
-                    </tr>
-                </thead>
-                <tbody *ngIf="showingData.length > 0">
-                    <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize">
-                        <td class="text-center">
-                            <button class="btn btn-action" title="{{'global_submit' | translate}}"
-                                (click)="getData(data)"><span class="mdi mdi-check text-success"></span></button>
-                        </td>
-                        <td style="height: 40px;">{{data.code}}</td>
-                        <td class="p-1">{{data.stageCode}}</td>
-                    </tr>
-                </tbody>
-            </table>
+            <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" *ngIf="showingData.length" style="height: 14em;">
+                <table *ngIf="!isCreate" class="table table-borderless table-hover">
+                    <thead class="table-light">
+                        <tr class="header-table-fix">
+                            <th style="width: 15%;">#</th>
+                            <th style="width: 85%;">{{'popup-info-modal-title_name' | translate}}</th>
+                        </tr>
+                    </thead>
+                    <tbody *ngIf="showingData.length > 0">
+                        <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize">
+                            <td style="height: 40px;">{{data.code}}</td>
+                            <td class="p-1">{{data.name}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table *ngIf="isCreate" class="table table-borderless table-hover">
+                    <thead class="table-light">
+                        <tr class="header-table-fix">
+                            <th>Thao tác</th>
+                            <th>Mã dự án</th>
+                            <th>{{'zoning-management-stage-code' | translate}}</th>
+                        </tr>
+                    </thead>
+                    <tbody *ngIf="showingData.length > 0">
+                        <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize">
+                            <td class="text-center">
+                                <button class="btn btn-action" title="{{'global_submit' | translate}}"
+                                    (click)="getData(data)"><span class="mdi mdi-check text-success"></span></button>
+                            </td>
+                            <td style="height: 40px;">{{data.code}}</td>
+                            <td class="p-1">{{data.stageCode}}</td>
+                        </tr>
+                    </tbody>
+                </table>
             </perfect-scrollbar>
             <div class="mt-2" *ngIf="showingData.length == 0">
                 <i class="not-found-content">{{'global_not-found' | translate}}</i>

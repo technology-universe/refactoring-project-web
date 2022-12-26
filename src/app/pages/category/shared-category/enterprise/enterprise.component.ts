@@ -9,6 +9,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { EnterpriseModel } from '../../shared/models/enterprise.model';
 import { EnterpriseService } from '../../shared/services/enterprise.service';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'app-enterprise',
@@ -16,6 +17,7 @@ import { UserPermissionService } from '@app/core/services/permission/services/us
   styleUrls: ['./enterprise.component.scss']
 })
 export class EnterpriseComponent implements OnInit {
+  scrollbarConfig: PerfectScrollbarConfigInterface = { };
 
   //pagination
   page: number

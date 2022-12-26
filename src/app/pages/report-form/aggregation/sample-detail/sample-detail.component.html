@@ -19,10 +19,10 @@
         </div>
 
         <div class="col-12">
-            <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-                <div class="table-responsive">
+            <div class="table-responsive">
+                <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 17.5em);" *ngIf="dataTable.length > 0">
                     <table class="table table-hover" id="exportTable" #exportTable>
-                        <thead class="table-light">
+                        <thead class="table-light header-table-fix">
                             <tr *ngIf="dataTable.length > 0">
                                 <th class="text-center" style="min-width: 150px;" scope="col">
                                     {{'business-report-code' | translate}}</th>
@@ -38,7 +38,7 @@
                                     translate}}</th>
                             </tr>
                         </thead>
-                        <tbody *ngIf="dataTable.length > 0">
+                        <tbody>
                             <tr *ngFor="let row of dataTable">
                                 <td style="min-width: 150px;" height="30">
                                     <p *ngIf="row.reportTemplateCode">{{row.reportTemplateCode}}</p>
@@ -89,11 +89,11 @@
                             </tr>
                         </tbody>
                     </table>
-                    <div class="mt-2" *ngIf="dataTable.length == 0">
-                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
-                    </div>
+                </perfect-scrollbar>
+                <div class="mt-2" *ngIf="dataTable.length == 0">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
-            </perfect-scrollbar>
+            </div>
 
         </div>
     </div>

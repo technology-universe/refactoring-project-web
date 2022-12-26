@@ -78,10 +78,10 @@
         
                 <div class="col-12">
                     <div class="table-responsive">
-                        <perfect-scrollbar [config]="scrollbarConfig">
-                            <table class="table table-hover fixed-width" *ngIf="totalDocs > 0">
+                        <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 320px);" *ngIf="totalDocs > 0">
+                            <table class="table table-hover fixed-width">
                                 <thead class="table-light">
-                                    <tr>
+                                    <tr class="header-table-fix">
                                         <th class="text-center" style="width: 20%">{{'digitized-records-deparment' |
                                             translate}}</th>
                                         <!-- <th class="text-center" style="width: 20%">{{'digitized-records-layer-data' |

@@ -23,6 +23,7 @@ import { ApprovalModalComponent } from './approval-modal/approval-modal.componen
   styleUrls: ['./ent-management.component.scss']
 })
 export class EntManagementComponent implements OnInit {
+  scrollbarConfig: PerfectScrollbarConfigInterface =  { suppressScrollX: false };
   //pagination & search & sort
   page: number;
   pageSize: number = 10;

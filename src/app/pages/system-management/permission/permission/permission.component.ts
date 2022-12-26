@@ -25,6 +25,7 @@ import { TreeTable } from 'primeng/treetable';
 import { CreateMenuPermissionComponent } from '../create-menu-permission/create-menu-permission.component';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { combineLatest } from 'rxjs';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'obj-class-permission',
@@ -32,6 +33,8 @@ import { combineLatest } from 'rxjs';
   styleUrls: ['./permission.component.scss'],
 })
 export class PermissionComponent implements OnInit {
+  scrollbarConfig: PerfectScrollbarConfigInterface = { };
+  
   menu: TreeNode[];
   treeNodes: TreeNode[] = [];
   treeNodesDefault: TreeNode[];

@@ -13,6 +13,7 @@ import { IconCreateModalComponent } from './icon-create-modal/icon-create-modal.
 import { ReportModel } from '../shared/models/report.model';
 import { ReportService } from '../shared/services/report.service';
 import { IconSelectModalComponent } from './icon-select-modal/icon-select-modal.component';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
 	selector: 'app-icon',
@@ -20,6 +21,7 @@ import { IconSelectModalComponent } from './icon-select-modal/icon-select-modal.
 	styleUrls: ['./icon.component.scss']
 })
 export class IconComponent implements OnInit {
+	scrollbarConfig: PerfectScrollbarConfigInterface = { };
 	apiUrl = environment.MAIN_API_URL;
 	folder = Constant.INDICATOR_ICON_DOWNLOAD.replace("{id}", "");
 	

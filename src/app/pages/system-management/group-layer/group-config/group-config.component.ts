@@ -7,6 +7,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'group-config',
@@ -14,6 +15,7 @@ import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.compo
   styleUrls: ['./group-config.component.scss']
 })
 export class GroupConfigComponent implements OnInit {
+  scrollbarConfig: PerfectScrollbarConfigInterface = { };
   @Output() onAddLayersSuccess = new EventEmitter<LayerGroupModel>();
 
   selectedGroup: LayerGroupModel = new LayerGroupModel;

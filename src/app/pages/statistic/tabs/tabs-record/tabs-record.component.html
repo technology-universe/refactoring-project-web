@@ -41,7 +41,7 @@
     <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
         <div class="">
             <table class="table table-hover" id="exportTable" #exportTable>
-                <thead class="table-light">
+                <thead class="table-light header-table-fix">
                     <tr *ngIf="objectData.length > 0">
                         <th *ngFor="let item of objectData" class="text-center" style="min-width: 150px;" scope="col">
                             {{item.name}}</th>

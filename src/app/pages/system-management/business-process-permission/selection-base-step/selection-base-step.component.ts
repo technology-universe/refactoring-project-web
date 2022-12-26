@@ -8,6 +8,7 @@ import { BPService } from '@app/pages/major-handling/shared/services/bp.service'
 import { BaseStepModel } from '@app/pages/major-handling/shared/models/bp.model';
 import { BasicService } from '@core/services/basic/basic.service';
 import { Basic } from '@app/core/lib/basic';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'selection-base-step',
@@ -15,6 +16,7 @@ import { Basic } from '@app/core/lib/basic';
   styleUrls: ['./selection-base-step.component.scss']
 })
 export class SelectionBaseStepComponent implements OnInit {
+  scrollbarConfig: PerfectScrollbarConfigInterface = { };
   @Output() onSelectedBaseStep = new EventEmitter<BaseStepModel>();
 
   listBaseSteps: BaseStepModel[] = [];

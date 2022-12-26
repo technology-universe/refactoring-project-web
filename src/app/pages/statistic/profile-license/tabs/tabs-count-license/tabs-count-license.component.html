@@ -1,13 +1,13 @@
 <div class="card">
-    <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-        <div class="" *ngIf="dataTableGenerateAll.length > 0">
-            <div class="col-12 mrtable">
+    <div class="" *ngIf="dataTableGenerateAll.length > 0">
+        <div class="col-12 mrtable">
+            <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 19.5rem);">
                 <table
                     class="table-bordered table-hover table-striped"
                     #exportTableCount
                     id="exportTableCount"
                 >
-                    <thead class="table-light">
+                    <thead class="table-light header-table-fix">
                         <tr class="bg-primary">
                             <th
                                 *ngFor="let obj of objectData"
@@ -32,15 +32,15 @@
                         </tr>
                     </tbody>
                 </table>
-            </div>
+            </perfect-scrollbar>
         </div>
+    </div>
 
-        <div class="mt-2" *ngIf="dataTableGenerateAll.length == 0">
-            <i class="not-found-content">{{
-                "global_not-found" | translate
-            }}</i>
-        </div>
-    </perfect-scrollbar>
+    <div class="mt-2" *ngIf="dataTableGenerateAll.length == 0">
+        <i class="not-found-content">{{
+            "global_not-found" | translate
+        }}</i>
+    </div>
 </div>
 
 <div

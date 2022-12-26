@@ -8,6 +8,7 @@ import { CreateComponent } from './create/create.component';
 import { LayerListModel } from '@shared/models/layerlist.model';
 import { TranslateService } from '@ngx-translate/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'obj-types-list',
@@ -15,6 +16,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
   styleUrls: ['./obj-types-list.component.scss']
 })
 export class ObjTypesListComponent implements OnInit {
+  scrollbarConfig: PerfectScrollbarConfigInterface = { };
 
   listObjTypes: ObjTypeModel[] = [];
 

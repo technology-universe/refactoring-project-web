@@ -9,28 +9,30 @@
         </div>
 
         <div class="table-responsive">
-          <table class="table table-hover MainTable">
-            <thead>
-              <tr>
-                <th style="padding-left: 0.8rem;">{{'indicator-plan-forecast' | translate}}</th>
-                <th class="text-center">{{'indicator-plan-unit_label' | translate}}</th>
-                <th class="text-center">{{'global_last-updated' | translate}}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let planForecastModel of planForecastModels | slice: (page-1) * pageSize : page * pageSize">
-                <td style="padding-left: 0.8rem;">{{planForecastModel.value}}</td>
-                <td class="text-center">{{planForecastModel.unit ? planForecastModel.unit.name : ""}}</td>
-                <td class="text-center">{{planForecastModel.createdAt}}</td>
-              </tr>
-            </tbody>
-          </table>
+          <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 16em);" *ngIf="planForecastModels.length > 0">
+            <table class="table table-hover MainTable">
+              <thead>
+                <tr class="header-table-fix">
+                  <th style="padding-left: 0.8rem;">{{'indicator-plan-forecast' | translate}}</th>
+                  <th class="text-center">{{'indicator-plan-unit_label' | translate}}</th>
+                  <th class="text-center">{{'global_last-updated' | translate}}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let planForecastModel of planForecastModels | slice: (page-1) * pageSize : page * pageSize">
+                  <td style="padding-left: 0.8rem;">{{planForecastModel.value}}</td>
+                  <td class="text-center">{{planForecastModel.unit ? planForecastModel.unit.name : ""}}</td>
+                  <td class="text-center">{{planForecastModel.createdAt}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </perfect-scrollbar>
           <div class="mt-2" *ngIf="planForecastModels.length == 0">
             <i class="not-found-content">{{'global_not-found' | translate}}</i>
           </div>
           <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="planForecastModels.length" [boundaryLinks]="true"
             aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5"
-            [rotate]="true" [ellipses]="false"></ngb-pagination>
+            [rotate]="true" [ellipses]="false" *ngIf="planForecastModels.length > 0"></ngb-pagination>
         </div>
   
         <p class="text-center">

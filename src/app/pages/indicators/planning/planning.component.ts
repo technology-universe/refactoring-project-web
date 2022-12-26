@@ -11,6 +11,7 @@ import { PlanModel } from '../shared/models/plan.model';
 import { PlanService } from '../shared/services/plan.service';
 import { YearService } from '../shared/services/year.service';
 import { YearModel } from '../shared/models/year.model';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
 	selector: 'app-planning',
@@ -18,6 +19,7 @@ import { YearModel } from '../shared/models/year.model';
 	styleUrls: ['./planning.component.scss']
 })
 export class PlanningComponent implements OnInit {
+	scrollbarConfig: PerfectScrollbarConfigInterface = { };
 	plans: PlanModel[] = [];
 
 	page: number = 1;

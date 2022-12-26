@@ -6,6 +6,7 @@ import { TranslateService } from '@ngx-translate/core';
 
 import { PlanForecastModel } from '../../shared/models/plan-forecast.model';
 import { PlanForecastService } from '../../shared/services/plan-forecast.service';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
 	selector: 'app-planning-forecast-modal',
@@ -13,6 +14,7 @@ import { PlanForecastService } from '../../shared/services/plan-forecast.service
 	styleUrls: ['./planning-forecast-modal.component.scss']
 })
 export class PlanningForecastModalComponent implements OnInit {
+	scrollbarConfig: PerfectScrollbarConfigInterface = { };
 
 	@ViewChild('modalPlanForecast') private modalContent: TemplateRef<PlanningForecastModalComponent>
 	private modalRef: NgbModalRef

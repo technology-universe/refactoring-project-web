@@ -10,6 +10,7 @@ import { LayerGroupModel, ActionLayerGroupModel, CreateLayerGroupModel } from '@
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { CreateComponent } from './create/create.component';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'selection-group',
@@ -17,6 +18,7 @@ import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.compo
   styleUrls: ['./selection-group.component.scss']
 })
 export class SelectionGroupComponent implements OnInit {
+  scrollbarConfig: PerfectScrollbarConfigInterface = { };
   @Output() onSelectedGroup = new EventEmitter<LayerGroupModel>();
 
   listGroups: LayerGroupModel[] = [];

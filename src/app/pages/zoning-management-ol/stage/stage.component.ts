@@ -6,6 +6,7 @@ import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.compo
 import { TranslateService } from '@ngx-translate/core';
 import { StageModel } from '../shared/models/stage.model';
 import { StageService } from '@app/pages/zoning-management-ol/shared/services/stage.service';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 
 @Component({
@@ -14,6 +15,7 @@ import { StageService } from '@app/pages/zoning-management-ol/shared/services/st
     styleUrls: ['./stage.component.scss']
 })
 export class StageComponent implements OnInit {
+    scrollbarConfig: PerfectScrollbarConfigInterface = { };
 
     listStage: StageModel[] = [];
 

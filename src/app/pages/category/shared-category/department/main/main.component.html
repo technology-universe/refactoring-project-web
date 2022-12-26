@@ -18,13 +18,13 @@
             <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{trees.length}}</b></span>
         </div>        
         <div class="col-12">
-            <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+            <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm" [scrollable]="true" scrollHeight="calc(60vh - 60px)">
                 <ng-template pTemplate="header">
                     <tr>
-                        <th style="width: 25%;">{{'category-department-code' | translate}}</th>
+                        <th>{{'category-department-code' | translate}}</th>
                         <th>{{'category-department-name' | translate}}</th>
-                        <th style="width: 5%" class="text-center">{{'hide-show' | translate}}</th>
-                        <th *ngIf="isAdmin()" style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
+                        <th style="width: 5em" class="text-center">{{'hide-show' | translate}}</th>
+                        <th *ngIf="isAdmin()" style="width: 5.5em" class="text-center">{{'global_action' | translate}}</th>
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
@@ -34,13 +34,13 @@
                             {{rowData.code}}
                         </td>
                         <td>{{rowData.name}}</td>
-                        <td class="text-center">
+                        <td class="text-center" style="width: 5em">
                             <button class="btn btn-action" title="{{'hide' | translate}}" 
                                     (click)="toggleHide(rowNode)">
                                 <span class="mdi mdi-eye text-success"></span>
                             </button>
                         </td>
-                        <td *ngIf="isAdmin()" class="text-center">
+                        <td *ngIf="isAdmin()" class="text-center" style="width: 5.5em">
                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                 (click)="edit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                             <button class="btn btn-action" title="{{'global_delete' | translate}}"

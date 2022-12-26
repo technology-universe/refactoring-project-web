@@ -14,25 +14,27 @@
                 <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalGroups}}</b></span>
             </div>
             <div class="table-responsive">
-                <table class="table table-borderless table-hover">
-                    <tbody *ngIf="totalGroups > 0">
-                        <tr *ngFor="let group of listGroups | slice: (page-1) * pageSize : page * pageSize" 
-                            [ngClass]="{ 'active-row' : group.id == selectedGroupId }" 
-                            style="cursor: pointer;" 
-                            (click)="onSelect(group)">
-                            <td class="row" *ngIf="group.isFolder">
-                                <div class="col-12 pl-2">
-                                    <p class="title text-overflow" title="{{group.layerName}}">{{group.layerName}}</p>
-                                    <p *ngIf="group.code" class="sub-title text-overflow" title="{{group.code}}">{{group.code}}</p>
-                                </div>
-                            </td>   
-                            <td class="middle-right" style="width: 70px;">
-                                <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="openUpdateModal(group)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" (click)="openDeleteModal(group)" ><span class="mdi mdi-delete text-danger"></span></button>
-                            </td>                                  
-                        </tr>
-                    </tbody> 
-                </table>
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 21em);" *ngIf="totalGroups > 0">
+                    <table class="table table-borderless table-hover">
+                        <tbody *ngIf="totalGroups > 0">
+                            <tr *ngFor="let group of listGroups | slice: (page-1) * pageSize : page * pageSize" 
+                                [ngClass]="{ 'active-row' : group.id == selectedGroupId }" 
+                                style="cursor: pointer;" 
+                                (click)="onSelect(group)">
+                                <td class="row" *ngIf="group.isFolder">
+                                    <div class="col-12 pl-2">
+                                        <p class="title text-overflow" title="{{group.layerName}}">{{group.layerName}}</p>
+                                        <p *ngIf="group.code" class="sub-title text-overflow" title="{{group.code}}">{{group.code}}</p>
+                                    </div>
+                                </td>   
+                                <td class="middle-right" style="width: 70px;">
+                                    <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="openUpdateModal(group)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                    <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" (click)="openDeleteModal(group)" ><span class="mdi mdi-delete text-danger"></span></button>
+                                </td>                                  
+                            </tr>
+                        </tbody> 
+                    </table>
+                </perfect-scrollbar>
                 <div class="mt-2" *ngIf="totalGroups == 0">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
@@ -43,7 +45,7 @@
         <ngb-pagination 
             [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize" [collectionSize]="totalGroups" 
             [boundaryLinks]="true" [maxSize]="3" [rotate]="true" [ellipses]="false"
-            aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"></ngb-pagination>
+            aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end"></ngb-pagination>
     </div>
 </div>
 <create-group-modal (onSubmit)="onSubmitAction($event)"></create-group-modal>

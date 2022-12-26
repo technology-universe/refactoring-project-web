@@ -20,10 +20,10 @@
         </div>
         <div class="col-12">
             <div class="table-responsive">
-                <perfect-scrollbar [config]="scrollbarConfig">
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 19.5em);" *ngIf="allPages > 0">
                     <table class="table table-hover fixed-width">
                         <thead class="table-light">
-                            <tr>
+                            <tr class="header-table-fix">
                                 <th class="row-w-250">{{'category-chemistry-name' | translate}}</th>
                                 <th class="row-w-250">{{'category-chemistry-nameEn' | translate}}</th>
                                 <th class="text-center row-w-100">{{'category-chemistry-hs' | translate}}</th>

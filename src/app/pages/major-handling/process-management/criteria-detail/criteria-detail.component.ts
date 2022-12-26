@@ -103,7 +103,7 @@ export class CriteriaDetailComponent implements OnInit {
         this.treeService.nodeArray = []
         this.treeService.treeNodes = []
 
-        listItem = listItem.filter(s => s.criteria.appraisalType.code == typeCode)
+        listItem = listItem.filter(s => s?.criteria?.appraisalType?.code == typeCode)
         for (let i = 0; i < listItem.length; ++i) {
             // criteria
             const value = listItem[i].criteria;

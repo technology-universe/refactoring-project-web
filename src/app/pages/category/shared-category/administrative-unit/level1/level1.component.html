@@ -21,20 +21,22 @@
         <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{listProvince.length}}</b></span>
     </div>
     <div class="table-responsive">
-        <table class="table table-hover">
-            <thead class="table-light">
-                <tr>
-                    <th style="width: 50%" class="text-center">{{'category-province-code' | translate}}</th>
-                    <th class="text-center">{{'category-province-name' | translate}}</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr *ngFor="let province of listProvince | slice: (page-1) * pageSize : page * pageSize">
-                    <td class="text-center" style="height: 45px;">{{province.code}}</td>
-                    <td class="text-center">{{province.name}}</td>
-                </tr>
-            </tbody>
-        </table>
+        <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 23.5em);" *ngIf="listProvince.length > 0">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr class="header-table-fix">
+                        <th style="width: 50%" class="text-center">{{'category-province-code' | translate}}</th>
+                        <th class="text-center">{{'category-province-name' | translate}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let province of listProvince | slice: (page-1) * pageSize : page * pageSize">
+                        <td class="text-center" style="height: 45px;">{{province.code}}</td>
+                        <td class="text-center">{{province.name}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </perfect-scrollbar>
         <div class="mt-2" *ngIf="listProvince.length == 0">
             <i class="not-found-content">{{'global_not-found' | translate}}</i>
         </div>

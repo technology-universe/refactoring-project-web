@@ -17,41 +17,42 @@
     </div>
 
     <div class="card-body">
-        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-            <div class="detail-page">
-                <div class="row">
-                    <div class="col-6">
-                        <div class="col" style="display: flex">
-                            <label
-                                style="white-space: nowrap; padding: 7px; margin-left: 20px; margin-right: 10px; font-weight: bold">{{'zoning-management-stage-stage'
-                                | translate}}: </label>
-                            <select style="width: 40%;" class="form-control custom-select edit-form" [(ngModel)]="stage"
-                                (ngModelChange)="stageChange()">
-                                <option value="">{{'global_all' | translate}}</option>
-                                <option *ngFor="let item of liststageCodes" [ngValue]="item.code">{{item.name}}</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="col-6">
-                        <div class="group-right-items row">
-                            <form class="app-search mr-2">
-                                <div class="position-relative">
-                                    <searchbox [id]='"searchPlanning"' [value]="searchKey" (onSearch)="search($event)">
-                                    </searchbox>
-                                </div>
-                            </form>
-                            <button class="btn btn-primary btnHeader" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="openCreateComponent('create', 'LayerForm')"><i
-                                    class="mdi mdi-plus"></i>
-                                {{"global_create" | translate}}</button>
-                        </div>
+        <div class="detail-page">
+            <div class="row">
+                <div class="col-6">
+                    <div class="col" style="display: flex">
+                        <label
+                            style="white-space: nowrap; padding: 7px; margin-left: 20px; margin-right: 10px; font-weight: bold">{{'zoning-management-stage-stage'
+                            | translate}}: </label>
+                        <select style="width: 40%;" class="form-control custom-select edit-form" [(ngModel)]="stage"
+                            (ngModelChange)="stageChange()">
+                            <option value="">{{'global_all' | translate}}</option>
+                            <option *ngFor="let item of liststageCodes" [ngValue]="item.code">{{item.name}}</option>
+                        </select>
                     </div>
                 </div>
-                <div class="row mt-4">
-                    <div class="col-12">
-                        <div class="table-responsive">
+                <div class="col-6">
+                    <div class="group-right-items row">
+                        <form class="app-search mr-2">
+                            <div class="position-relative">
+                                <searchbox [id]='"searchPlanning"' [value]="searchKey" (onSearch)="search($event)">
+                                </searchbox>
+                            </div>
+                        </form>
+                        <button class="btn btn-primary btnHeader"
+                            *ngIf="checkPermission(currentObjClass, _permissionCreateType)"
+                            (click)="openCreateComponent('create', 'LayerForm')"><i class="mdi mdi-plus"></i>
+                            {{"global_create" | translate}}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="table-responsive">
+                        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 17.5em);" *ngIf="listPlanning.length > 0">
                             <table class="table table-hover">
                                 <thead class="table-light">
-                                    <tr>
+                                    <tr class="header-table-fix">
                                         <th *ngFor="let item of listHeader" class="text-center">{{ item.name }}</th>
                                         <th style="width: 20%" class="text-center">{{'global_action' | translate}}</th>
                                     </tr>
@@ -74,18 +75,18 @@
                                     </tr>
                                 </tbody>
                             </table>
-                            <div class="mt-2" *ngIf="listPlanning.length == 0">
-                                <i class="not-found-content">{{'global_not-found' | translate}}</i>
-                            </div>
-                            <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="listPlanning.length"
-                                [boundaryLinks]="true" aria-label="Default pagination"
-                                class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
-                                [ellipses]="false"></ngb-pagination>
+                        </perfect-scrollbar>
+                        <div class="mt-2" *ngIf="listPlanning.length == 0">
+                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
                         </div>
+                        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="listPlanning.length"
+                            [boundaryLinks]="true" aria-label="Default pagination"
+                            class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
+                            [ellipses]="false" *ngIf="listPlanning.length > 0"></ngb-pagination>
                     </div>
                 </div>
             </div>
-        </perfect-scrollbar>
+        </div>
     </div>
     <div class="card-footer text-right">
         <button type="button" class="btn btn-light" (click)="close()"><i class="mdi mdi-cancel"></i> {{'global_close' |

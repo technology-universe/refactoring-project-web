@@ -41,10 +41,10 @@
             
                     <div class="col-12">
                         <div class="table-responsive">
-                            <perfect-scrollbar [config]="scrollbarConfig">
+                            <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 20em);" *ngIf="totalData > 0">
                                 <table class="table table-hover fixed-width">
                                     <thead class="table-light">
-                                        <tr >
+                                        <tr class="header-table-fix">
                                             <th class="middle-vertical" style="width: 50px">{{'global_order_num-min' | translate}}</th>                                           
                                             <th class="middle-vertical">{{"busi-proc-e_form_replace_name" | translate}}</th>  
                                             <th class="text-center middle-vertical">{{renderTableNameByCode('InputDataType')}}</th>  

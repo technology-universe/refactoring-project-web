@@ -14,48 +14,50 @@
             <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{tasks.length}}</b></span>
         </div>
         <div class="table-responsive">
-            <table class="table table-hover fixed-width">
-                <thead class="table-light">
-                    <tr>
-                        <th>{{'sync-config-task-name' | translate}}</th>
-                        <th class="text-center">{{'sync-config-task-repeat-type' | translate}}</th>
-                        <th class="text-center">{{'sync-config-task-status' | translate}}</th>
-                        <th class="text-center">{{'sync-config-task-status-upd' | translate}}</th>
-                        <th class="text-center">{{'global_action' | translate}}</th>
-                    </tr>
-                </thead>
-                <tbody *ngIf="tasks.length > 0">
-                    <tr class="pt-2" *ngFor="let item of tasks | slice: (page-1) * pageSize : page * pageSize">
-                        <td style="height: 45px;">{{item.name}}</td>
+            <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 23em);" *ngIf="tasks.length > 0">
+                <table class="table table-hover fixed-width">
+                    <thead class="table-light">
+                        <tr class="header-table-fix">
+                            <th>{{'sync-config-task-name' | translate}}</th>
+                            <th class="text-center">{{'sync-config-task-repeat-type' | translate}}</th>
+                            <th class="text-center">{{'sync-config-task-status' | translate}}</th>
+                            <th class="text-center">{{'sync-config-task-status-upd' | translate}}</th>
+                            <th class="text-center">{{'global_action' | translate}}</th>
+                        </tr>
+                    </thead>
+                    <tbody *ngIf="tasks.length > 0">
+                        <tr class="pt-2" *ngFor="let item of tasks | slice: (page-1) * pageSize : page * pageSize">
+                            <td style="height: 45px;">{{item.name}}</td>
 
-                        <!-- Repeat -->
-                        <td *ngIf="item.repeatType === 'MONTHLY'" class="text-center"><label class="badge badge-pill badge-bg-warning">{{item.repeatType}}</label></td>
-                        <td *ngIf="item.repeatType === 'WEEKLY'" class="text-center"><label class="badge badge-pill badge-bg-primary">{{item.repeatType}}</label></td>
-                        <td *ngIf="item.repeatType === 'DAILY'" class="text-center"><label class="badge badge-pill badge-bg-success">{{item.repeatType}}</label></td>
-                        <td *ngIf="item.repeatType === 'PERIODIC'" class="text-center"><label class="badge badge-pill badge-bg-info">{{item.repeatType}}</label></td>
+                            <!-- Repeat -->
+                            <td *ngIf="item.repeatType === 'MONTHLY'" class="text-center"><label class="badge badge-pill badge-bg-warning">{{item.repeatType}}</label></td>
+                            <td *ngIf="item.repeatType === 'WEEKLY'" class="text-center"><label class="badge badge-pill badge-bg-primary">{{item.repeatType}}</label></td>
+                            <td *ngIf="item.repeatType === 'DAILY'" class="text-center"><label class="badge badge-pill badge-bg-success">{{item.repeatType}}</label></td>
+                            <td *ngIf="item.repeatType === 'PERIODIC'" class="text-center"><label class="badge badge-pill badge-bg-info">{{item.repeatType}}</label></td>
 
-                        <!-- Status -->
-                        <td *ngIf="item.syncStatus.code === '0'" class="text-center"><label class="badge badge-pill badge-bg-danger">{{item.syncStatus.name}}</label></td>
-                        <td *ngIf="item.syncStatus.code === '1'" class="text-center"><label class="badge badge-pill badge-bg-success">{{item.syncStatus.name}}</label></td>
-                        <td *ngIf="item.syncStatus.code === '2'" class="text-center"><label class="badge badge-pill badge-bg-primary">{{item.syncStatus.name}}</label></td>
-                        <td *ngIf="item.syncStatus.code === '3'" class="text-center"><label class="badge badge-pill badge-bg-primary">{{item.syncStatus.name}}</label></td>
-                        <td *ngIf="item.syncStatus.code === '4'" class="text-center"><label class="badge badge-pill badge-bg-danger">{{item.syncStatus.name}}</label></td>
-                        <td *ngIf="item.syncStatus.code === '5'" class="text-center"><label class="badge badge-pill badge-bg-success">{{item.syncStatus.name}}</label></td>
+                            <!-- Status -->
+                            <td *ngIf="item.syncStatus.code === '0'" class="text-center"><label class="badge badge-pill badge-bg-danger">{{item.syncStatus.name}}</label></td>
+                            <td *ngIf="item.syncStatus.code === '1'" class="text-center"><label class="badge badge-pill badge-bg-success">{{item.syncStatus.name}}</label></td>
+                            <td *ngIf="item.syncStatus.code === '2'" class="text-center"><label class="badge badge-pill badge-bg-primary">{{item.syncStatus.name}}</label></td>
+                            <td *ngIf="item.syncStatus.code === '3'" class="text-center"><label class="badge badge-pill badge-bg-primary">{{item.syncStatus.name}}</label></td>
+                            <td *ngIf="item.syncStatus.code === '4'" class="text-center"><label class="badge badge-pill badge-bg-danger">{{item.syncStatus.name}}</label></td>
+                            <td *ngIf="item.syncStatus.code === '5'" class="text-center"><label class="badge badge-pill badge-bg-success">{{item.syncStatus.name}}</label></td>
 
-                        <td *ngIf="item.statusUpdAt" class="text-center">{{item.statusUpdAt}}</td>
-                        <td *ngIf="!item.statusUpdAt" class="text-center not-found-content">{{'global_no-infor' | translate}}</td>
+                            <td *ngIf="item.statusUpdAt" class="text-center">{{item.statusUpdAt}}</td>
+                            <td *ngIf="!item.statusUpdAt" class="text-center not-found-content">{{'global_no-infor' | translate}}</td>
 
-                        <td class="text-center">
-                            <button class="btn btn-action" title="{{'global_detail' | translate}}"
-                                (click)="detail(item.id)"><span class="mdi mdi-eye text-success"></span></button>
-                            <button class="btn btn-action" title="{{'global_edit' | translate}}"
-                                (click)="update(item.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                            <button class="btn btn-action" title="{{'global_delete' | translate}}"
-                                (click)="delete(item.id)"><span class="mdi mdi-delete text-danger"></span></button>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+                            <td class="text-center">
+                                <button class="btn btn-action" title="{{'global_detail' | translate}}"
+                                    (click)="detail(item.id)"><span class="mdi mdi-eye text-success"></span></button>
+                                <button class="btn btn-action" title="{{'global_edit' | translate}}"
+                                    (click)="update(item.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                <button class="btn btn-action" title="{{'global_delete' | translate}}"
+                                    (click)="delete(item.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </perfect-scrollbar>
             <div class="mt-2" *ngIf="tasks.length == 0">
                 <i class="not-found-content">{{'global_not-found' | translate}}</i>
             </div>

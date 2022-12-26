@@ -11,6 +11,7 @@ import { SortModalComponent } from '../../sort-modal/sort-modal.component';
 import { FilterTypeModel } from '../../../shared/models/log.model';
 import { DateLib } from '@core/lib/date';
 import { BasicService } from '@core/services/basic/basic.service';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'tabs-database',
@@ -18,6 +19,7 @@ import { BasicService } from '@core/services/basic/basic.service';
   styleUrls: ['./database.component.scss']
 })
 export class DatabaseComponent implements OnInit {
+  scrollbarConfig: PerfectScrollbarConfigInterface = { };
 
   data: DatabaseLogModel[] = [];
 

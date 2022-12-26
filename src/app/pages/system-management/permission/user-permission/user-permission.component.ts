@@ -12,6 +12,7 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { Basic } from '@core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'user-permission',
@@ -19,6 +20,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
   styleUrls: ['./user-permission.component.scss']
 })
 export class UserPermissionComponent implements OnInit {
+  scrollbarConfig: PerfectScrollbarConfigInterface = { };
   //delete modal
   @ViewChild(ConfirmModalComponent) deleteModal;
   title: string;

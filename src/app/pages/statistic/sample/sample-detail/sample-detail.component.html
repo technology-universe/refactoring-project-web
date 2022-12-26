@@ -19,17 +19,17 @@
         </div>
 
         <div class="col-12">
-            <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-                <div class="table-responsive">
+            <div class="table-responsive">
+                <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 17.5em);" *ngIf="dataTable.length > 0">
                     <table class="table table-hover" id="exportTable" #exportTable>
-                        <thead class="table-light">
-                            <tr *ngIf="dataTable.length > 0">
+                        <thead class="table-light header-table-fix">
+                            <tr>
                                 <th class="text-center" style="min-width: 150px;" scope="col">{{'statistic-name-sample' | translate}}</th>
                                 <th class="text-center" style="min-width: 150px;" scope="col">{{'statistic-decription' | translate}}</th>
                                 <th class="text-center" style="width: 100px;" scope="col">{{'global_action' | translate}}</th>
                             </tr>
                         </thead>
-                        <tbody *ngIf="dataTable.length > 0">
+                        <tbody>
                             <tr *ngFor="let row of dataTable">
                                 <td style="min-width: 150px;" height="30">
                                     <p *ngIf="row.name">{{row.name}}</p>
@@ -55,9 +55,13 @@
                     <div class="mt-2" *ngIf="dataTable.length == 0">
                         <i class="not-found-content">{{'global_not-found' | translate}}</i>
                     </div>
-                </div>
-            </perfect-scrollbar>
-           
+                </perfect-scrollbar>
+            </div>
+            <div class="mt-2" *ngIf="dataTable.length == 0">
+                <i class="not-found-content">{{
+                    "global_not-found" | translate
+                }}</i>
+            </div>
         </div>
     </div>
 </div>

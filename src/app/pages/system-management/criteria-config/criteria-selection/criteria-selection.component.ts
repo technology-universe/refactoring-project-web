@@ -7,12 +7,14 @@ import { LayerListModel } from '@shared/models/layerlist.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Basic } from '@app/core/lib/basic';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 @Component({
   selector: 'criteria-selection',
   templateUrl: './criteria-selection.component.html',
   styleUrls: ['./criteria-selection.component.scss']
 })
 export class CriteriaSelectionComponent implements OnInit {
+  scrollbarConfig: PerfectScrollbarConfigInterface = { };
   @Output() onSelectedCriteria = new EventEmitter<CriteriaEvent>();
   selectedLayer: LayerListModel;
   listCriterias: CriteriaModel[] = [];
