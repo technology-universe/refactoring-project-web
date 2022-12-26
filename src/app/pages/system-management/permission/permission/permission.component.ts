@@ -614,7 +614,8 @@ export class PermissionComponent implements OnInit {
         return !this.selectedNodes.some(selectedNode => selectedNode.data.id === selectedNodeOriginal.data.id);
         })
     .filter(unselectedNode => unselectedNode.data.allowPerm != 0 && unselectedNode.data.allowPerm != 2)
-    .filter(unselectedNode => unselectedNode.children.every(ele => ele.data.allowPerm != 0 && ele.data.allowPerm != 2));
+    .filter(unselectedNode => unselectedNode.children.every(ele => ele.data.allowPerm != 0 && ele.data.allowPerm != 2))
+    .filter(selectedNode => selectedNode.children?.length === 0 || selectedNode.children?.every(ele => !this.selectedNodes.some(e => e.data.id === ele.data.id)));
 
     if (listUnselectedNode?.length === 0) {
       this.getListMenuByPermissionGroup(this.groupPermissionId);
