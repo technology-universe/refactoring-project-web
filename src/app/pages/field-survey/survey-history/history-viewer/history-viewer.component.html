@@ -34,10 +34,10 @@
                     [innerHTML]="'search-widget-results_infor' | translate: {result: allResults}">
                 </i>
             </div>
-            <perfect-scrollbar [config]="scrollbarConfig">
-                <div *ngIf="selectedLayer && showingResults.length > 0" class="table-responsive">
+            <perfect-scrollbar [config]="scrollbarConfig" style="height: 19em;" *ngIf="selectedLayer && showingResults.length > 0">
+                <div class="table-responsive">
                     <table class="table table-hover fixed-width">
-                        <thead class="table-light">
+                        <thead class="table-light header-table-fix">
                             <tr class="p-1">
                                 <th *ngFor="let field of selectedLayerFields" class="p-1 center-title">
                                     <p *ngIf="field.code != 'Id'" title="{{field.name}}" class="search-table-title auto-break">{{field.name}}</p>
