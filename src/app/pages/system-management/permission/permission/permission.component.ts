@@ -33,8 +33,8 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
   styleUrls: ['./permission.component.scss'],
 })
 export class PermissionComponent implements OnInit {
-  scrollbarConfig: PerfectScrollbarConfigInterface = { };
-  
+  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+
   menu: TreeNode[];
   treeNodes: TreeNode[] = [];
   treeNodesDefault: TreeNode[];
@@ -458,12 +458,22 @@ export class PermissionComponent implements OnInit {
   }
 
   flatArray(array: TreeNode[], total: TreeNode[] = []): TreeNode[] {
-    array.reduce((total, current) => {
+    return array.reduce((total, current) => {
       total.push(current);
       if (current.children?.length) this.flatArray(current.children, total);
       return total;
     }, total);
-    return total;
+  }
+
+  flatArrayUnselectEvent(node: TreeNode, total: TreeNode[] = []): TreeNode[] {
+    const array = node.children;
+    return array.reduce((total, current) => {
+      total.push(current);
+      if (current.children?.length) this.flatArrayUnselectEvent(current, total);
+      current.data.allowDelete = current.data.allowDelete === false ? current.data.allowDelete : current.data?.allowPerm != 0 && current.data?.allowPerm != 2;
+      node.data.allowDelete = node.data.allowDelete === false ? node.data.allowDelete : current.data.allowDelete;
+      return total;
+    }, total);
   }
 
   findItem(searchItem: TreeNode, array: TreeNode[]): TreeNode {
@@ -526,10 +536,9 @@ export class PermissionComponent implements OnInit {
           this.selectedNodes = [...this.treeNodesDefault];
           this.totalMenu = this.countData(this.treeNodes);
 
-          if (this.groupPermissionId) {            
+          if (this.groupPermissionId) {
             this.getListMenuByPermissionGroup(this.groupPermissionId);
           }
-
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -562,25 +571,55 @@ export class PermissionComponent implements OnInit {
     );
   }
 
-  nodeSelect($event) {
-    const result = this.selectedNodes
-      .filter(
-        (element) =>
-          !element.data?.menuPermissionId && element.children?.length === 0 && element.data.allowPerm != 0
-      )
-      .map((element) => element.data?.id);
+  getParentNodes(node: TreeNode, array: TreeNode[] = []) {
+    if (node.parent) {
+      array = this.getParentNodes(node.parent);
+    }
+    array.push(node);
+    return [...array];
+  }
 
-    if (result?.length === 0) {
+  nodeSelect($event) {
+    const node = $event.node;
+
+    const listSelectedParentNode = this.getParentNodes(node);
+
+    const listSelectedChildNode = this.flatArray(node.children);
+
+    const listSelectedNode = [
+      ...listSelectedParentNode,
+      ...listSelectedChildNode,
+    ].filter(
+      (element) => element.data.allowPerm != 0 && element.data.allowPerm != 2
+    );
+
+    const listValidSelectedNode = listSelectedNode.filter((selectedNode) => {
+      const result = this.selectedNodesOriginal.find(
+        (element) => element?.data?.id === selectedNode?.data?.id
+      );
+      return !result?.data?.menuPermissionId;
+    });
+
+    // const result = this.selectedNodes
+    //   .filter(
+    //     (element) =>
+    //       !element.data?.menuPermissionId &&
+    //       element.children?.length === 0 &&
+    //       element.data.allowPerm != 0
+    //   )
+    //   .map((element) => element.data?.id);
+
+    if (listValidSelectedNode?.length === 0) {
       this.getListMenuByPermissionGroup(this.groupPermissionId);
     }
-    
-    const listServiceCall = result.map((item) => {
+
+    const listServiceCall = listValidSelectedNode.map((item) => {
       const data = {
         permissionGroup: {
           id: this.groupPermissionId,
         },
         menu: {
-          id: item,
+          id: item.data?.id,
         },
       };
       return this.mainService.createMenuPermission(data);
@@ -609,20 +648,26 @@ export class PermissionComponent implements OnInit {
   }
 
   nodeUnselect($event) {
-    const listUnselectedNode = this.selectedNodesOriginal
-    .filter(selectedNodeOriginal => {
-        return !this.selectedNodes.some(selectedNode => selectedNode.data.id === selectedNodeOriginal.data.id);
-        })
-    .filter(unselectedNode => unselectedNode.data.allowPerm != 0 && unselectedNode.data.allowPerm != 2)
-    .filter(unselectedNode => unselectedNode.children.every(ele => ele.data.allowPerm != 0 && ele.data.allowPerm != 2))
-    .filter(selectedNode => selectedNode.children?.length === 0 || selectedNode.children?.every(ele => !this.selectedNodes.some(e => e.data.id === ele.data.id)));
+    const node = $event.node;
+    const listSelectedNode = this.flatArrayUnselectEvent(node).filter(
+      (element) => element.data.allowPerm != 0 && element.data.allowPerm != 2
+    );
+    
+    listSelectedNode.push(node);
 
-    if (listUnselectedNode?.length === 0) {
+    const listValidSelectedNode = listSelectedNode.filter((selectedNode) => {
+      const result = this.selectedNodesOriginal.find(
+        (element) => element?.data?.id === selectedNode?.data?.id
+      );
+      selectedNode.data.menuPermissionId = result?.data?.menuPermissionId;
+      return result?.data?.menuPermissionId && selectedNode.data?.allowDelete;
+    });
+    
+    if (listValidSelectedNode?.length === 0) {
       this.getListMenuByPermissionGroup(this.groupPermissionId);
-      return;
     }
 
-    const listServiceCall = listUnselectedNode.map((item) =>
+    const listServiceCall = listValidSelectedNode.map((item) =>
       this.mainService.deleteMenuPermission(item.data.menuPermissionId)
     );
 
