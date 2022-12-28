@@ -38,7 +38,7 @@ export class AssignSurveyorComponent implements OnInit {
 
   //search
   searchKey: string = "";
-  // scrollbarBody: PerfectScrollbarConfigInterface = {};
+  scrollbarBody: PerfectScrollbarConfigInterface = {};
   // scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   
   //group permission
