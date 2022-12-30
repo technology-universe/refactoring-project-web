@@ -1,0 +1,110 @@
+<div class="card full-height">
+  <div class="card-body">
+    <div class="detail-page">
+      <div class="title">
+        <span>{{
+          'obj-class-management-field_group_obj_class_title' | translate
+        }}</span>
+        <div class="group-right-items">
+          <button
+            class="btn btn-primary"
+            (click)="handleCreate()"
+            title="{{ 'global_create' | translate }}"
+          >
+            <i class="mdi mdi-plus"></i> {{ 'global_create' | translate }}
+          </button>
+        </div>
+      </div>
+      <div class="mb-2">
+        <searchbox
+          [id]="'ObjFields_GroupObjClassSearchId'"
+          [value]="searchKey"
+          (onSearch)="handleSearch($event)"
+        ></searchbox>
+      </div>
+      <div class="col-12 text-right">
+        <span class="badge---badge-success"
+          ><b class="font-8"
+            >{{ 'global_amount' | translate }} : {{ listGroupObjClass.length }}</b
+          ></span
+        >
+      </div>
+      <div class="table-responsive">
+        <perfect-scrollbar
+          [config]="scrollbarConfig"
+          style="height: calc(100vh - 19.8em)"
+          *ngIf="listGroupObjClass.length > 0"
+        >
+          <table class="table table-borderless table-hover">
+            <tbody>
+              <tr
+                *ngFor="
+                  let groupObjClass of listGroupObjClass
+                    | slice : (page - 1) * pageSize : page * pageSize
+                "
+                [ngClass]="{ 'active-row': activeGroupObjClass(groupObjClass) }"
+                style="cursor: pointer"
+                (click)="handleSelect(groupObjClass)"
+              >
+                <td class="row">
+                  <!-- <div class="col-2">
+                    <img
+                      *ngIf="layer.iconUrl"
+                      src="{{ layer.iconUrl }}"
+                      class="img-fluid layerlist-img"
+                      alt=""
+                    />
+                    <span
+                      *ngIf="!layer.iconUrl"
+                      class="avatar-title bg-primary"
+                      >{{ layer.name.charAt(0) }}</span
+                    >
+                  </div> -->
+                  <div class="col-10">
+                    <p class="title text-overflow" title="{{ groupObjClass.name }}">
+                      {{ groupObjClass.name }}
+                    </p>
+                    <p class="sub-title">{{ groupObjClass.code }}</p>
+                  </div>
+                  <div class="col-2">
+                    <button
+                      class="btn btn-action hover-show"
+                      title="{{ 'global_edit' | translate }}"
+                      (click)="handleUpdate(groupObjClass)"
+                    >
+                      <span class="mdi mdi-pencil text-primary"></span>
+                    </button>
+                    <button
+                      class="btn btn-action hover-show"
+                      title="{{ 'global_delete' | translate }}"
+                      (click)="handleDelete(groupObjClass)"
+                    >
+                      <span class="mdi mdi-delete text-danger"></span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </perfect-scrollbar>
+        <div class="mt-2" *ngIf="listGroupObjClass.length == 0">
+          <i class="not-found-content">{{ 'global_not-found' | translate }}</i>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer" *ngIf="listGroupObjClass.length">
+    <ngb-pagination
+      [(page)]="page"
+      (pageChange)="handleChangePage($event)"
+      [pageSize]="pageSize"
+      [collectionSize]="listGroupObjClass.length"
+      [boundaryLinks]="false"
+      [maxSize]="3"
+      [rotate]="true"
+      [ellipses]="false"
+      aria-label="Default pagination"
+      class="pagination-rounded d-flex justify-content-end"
+    ></ngb-pagination>
+  </div>
+</div>
