@@ -16,6 +16,9 @@ import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.c
 import { CreateObjClassComponent } from './obj-class-selection/create/create.component';
 import { PermissionService } from '../shared/services/permission.service';
 import { FuncModuleModel } from '../shared/models/permission.model';
+import { UpdateComponent } from './obj-field-config/update/update.component';
+import { EFormService } from '@app/pages/major-handling/shared/services/e-form.service';
+import { EFormDataTypeModel } from '@app/pages/major-handling/shared/models/e-form.model';
 
 @Component({
   selector: 'app-obj-class-management',
@@ -29,9 +32,12 @@ export class ObjClassManagementComponent implements OnInit {
   createGroupObjClassModal: CreateGroupObjClassComponent;
   @ViewChild(CreateObjClassComponent)
   createObjClassModal: CreateObjClassComponent;
+  @ViewChild(UpdateComponent)
+  createObjFieldModal: UpdateComponent;
   @ViewChild('deleteGroupObjClassModal')
   deleteGroupObjClassModal: ConfirmModalComponent;
   @ViewChild('deleteObjClassModal') deleteObjClassModal: ConfirmModalComponent;
+  @ViewChild('deleteObjFieldModal') deleteObjFieldModal: ConfirmModalComponent;
 
   //#endregion
 
@@ -39,10 +45,12 @@ export class ObjClassManagementComponent implements OnInit {
 
   selectedGroupObjClass: GroupObjClassModel;
   selectedObjClass: ObjClassV2Model;
+  selectedObjField: ObjFieldV2Model;
   listGroupObjClass: GroupObjClassModel[];
   listObjClass: ObjClassV2Model[];
   listObjField: ObjFieldV2Model[];
   listFuncModule: FuncModuleModel[];
+  listDataType: EFormDataTypeModel[];
   title: string;
   subTitle: string;
   modalType: string;
@@ -56,17 +64,19 @@ export class ObjClassManagementComponent implements OnInit {
     private _mainService: MainService,
     private _authService: AuthService,
     private _toastrService: ToastrService,
-    private _permissionService: PermissionService
+    private _permissionService: PermissionService,
+    private _eFormService: EFormService,
   ) {}
 
   ngOnInit(): void {
-    this.getListGroupObjClassV2();
-    this.OC_getListFuncModule();
+    this._getListGroupObjClassV2();
+    this._OC_getListFuncModule();
+    this._getDataTypeList();
   }
 
-  publishEventToObjFieldConfig(data: LayerListModel) {
-    this._objFieldConfigComponent.onSubscribeSelectedLayer(data);
-  }
+  // publishEventToObjFieldConfig(data: LayerListModel) {
+  //   this._objFieldConfigComponent.onSubscribeSelectedLayer(data);
+  // }
 
   //#region Event
 
@@ -78,7 +88,7 @@ export class ObjClassManagementComponent implements OnInit {
 
     if (!data.id) return;
 
-    this.getListObjClassV2(data.id);
+    this._getListObjClassV2(data.id);
   }
 
   handleCreateGroupObjClass() {
@@ -110,8 +120,8 @@ export class ObjClassManagementComponent implements OnInit {
     this.createGroupObjClassModal.close();
     if (!data) return;
 
-    if (!data.id) this.createGroupObjClassV2(data);
-    if (data.id) this.updateGroupObjClassV2(data);
+    if (!data.id) this._createGroupObjClassV2(data);
+    if (data.id) this._updateGroupObjClassV2(data);
   }
 
   handleSubmitDeleteGroupObjClass($event) {
@@ -120,7 +130,7 @@ export class ObjClassManagementComponent implements OnInit {
     this.deleteGroupObjClassModal.close();
     if (!data) return;
 
-    this.deleteGroupObjClassV2(data);
+    this._deleteGroupObjClassV2(data);
   }
 
   //#endregion
@@ -132,8 +142,8 @@ export class ObjClassManagementComponent implements OnInit {
     this.selectedObjClass = data;
 
     if (!data.code) return;
-    
-    this.getListObjFieldV2(data.code);
+
+    this._getListObjFieldV2(data.code);
   }
 
   handleCreateObjClass() {
@@ -154,8 +164,7 @@ export class ObjClassManagementComponent implements OnInit {
 
     this.modalType = 'delete';
     this.title = 'obj-class-management-field_obj_class_delete_title';
-    this.subTitle =
-      'obj-class-management-field_obj_class_delete_subtitle';
+    this.subTitle = 'obj-class-management-field_obj_class_delete_subtitle';
     this.deleteObjClassModal.open(data);
   }
 
@@ -165,8 +174,8 @@ export class ObjClassManagementComponent implements OnInit {
     this.createObjClassModal.close();
     if (!data) return;
 
-    if (!data.id) this.createObjClassV2(data);
-    if (data.id) this.updateObjClassV2(data);
+    if (!data.id) this._createObjClassV2(data);
+    if (data.id) this._updateObjClassV2(data);
   }
 
   handleSubmitDeleteObjClass($event) {
@@ -175,7 +184,79 @@ export class ObjClassManagementComponent implements OnInit {
     this.deleteObjClassModal.close();
     if (!data) return;
 
-    this.deleteObjClassV2(data);
+    this._deleteObjClassV2(data);
+  }
+
+  //#endregion
+
+  //#region ObjField
+
+  handleSelectedObjField($event) {
+    const data = $event as ObjFieldV2Model;
+    this.selectedObjField = data;
+
+    if (!data.code) return;
+
+    console.log(data);
+  }
+
+  handleCreateObjField() {
+    this.createObjFieldModal.open('create');
+  }
+
+  handleUpdateObjField($event) {
+    const data = $event as ObjFieldV2Model;
+
+    if (!data.id) return;
+
+    console.log(data);
+
+    // this.createObjFieldModal.open('update', data);
+  }
+
+  handleConstraintConfig($event) {
+    const data = $event as ObjFieldV2Model;
+
+    if (!data.id) return;
+
+    console.log(data);
+    
+  }
+
+  handleDeleteObjField($event) {
+    const data = $event as string;
+    
+    if (!data) return;
+
+    console.log(data);
+
+    // this.modalType = 'delete';
+    // this.title = 'obj-class-management-field_obj_class_delete_title';
+    // this.subTitle = 'obj-class-management-field_obj_class_delete_subtitle';
+    // this.deleteObjFieldModal.open(data);
+  }
+
+  handleSubmitObjField($event) {
+    const data = $event as ObjFieldV2Model;
+
+    this.createObjFieldModal.close();
+    if (!data) return;
+
+    console.log(data);
+
+    // if (!data.id) this.createObjFieldV2(data);
+    // if (data.id) this.updateObjFieldV2(data);
+  }
+
+  handleSubmitDeleteObjField($event) {
+    const data = $event as string;
+
+    this.deleteObjFieldModal.close();
+    if (!data) return;
+
+    console.log(data);
+
+    // this.deleteObjFieldV2(data);
   }
 
   //#endregion
@@ -190,7 +271,7 @@ export class ObjClassManagementComponent implements OnInit {
 
   //#region GroupObjClass
 
-  getListGroupObjClassV2() {
+  private _getListGroupObjClassV2() {
     this._mainService.getListGroupObjClassV2().subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
@@ -207,12 +288,12 @@ export class ObjClassManagementComponent implements OnInit {
     );
   }
 
-  createGroupObjClassV2(data: GroupObjClassModel) {
+  private _createGroupObjClassV2(data: GroupObjClassModel) {
     this._mainService.createGroupObjClassV2(data).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.getListGroupObjClassV2();
+          this._getListGroupObjClassV2();
           this._toastrService.success(result.message);
         } else {
           if (!this._authService.checkInvalidResponse(result))
@@ -225,12 +306,12 @@ export class ObjClassManagementComponent implements OnInit {
     );
   }
 
-  updateGroupObjClassV2(data: GroupObjClassModel) {
+  private _updateGroupObjClassV2(data: GroupObjClassModel) {
     this._mainService.updateGroupObjClassV2(data).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.getListGroupObjClassV2();
+          this._getListGroupObjClassV2();
           this._toastrService.success(result.message);
         } else {
           if (!this._authService.checkInvalidResponse(result))
@@ -243,12 +324,12 @@ export class ObjClassManagementComponent implements OnInit {
     );
   }
 
-  deleteGroupObjClassV2(id: string) {
+  private _deleteGroupObjClassV2(id: string) {
     this._mainService.deleteGroupObjClassV2(id).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.getListGroupObjClassV2();
+          this._getListGroupObjClassV2();
           this._toastrService.success(result.message);
         } else {
           if (!this._authService.checkInvalidResponse(result))
@@ -265,7 +346,7 @@ export class ObjClassManagementComponent implements OnInit {
 
   //#region ObjClass
 
-  getListObjClassV2(id: string) {
+  private _getListObjClassV2(id: string) {
     this._mainService.getByIdGroupObjClassV2(id).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
@@ -283,13 +364,13 @@ export class ObjClassManagementComponent implements OnInit {
     );
   }
 
-  createObjClassV2(data: ObjClassV2Model) {
+  private _createObjClassV2(data: ObjClassV2Model) {
     this._mainService.createObjClassV2(data).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
           if (this.selectedGroupObjClass?.id)
-            this.getListObjClassV2(this.selectedGroupObjClass.id);
+            this._getListObjClassV2(this.selectedGroupObjClass.id);
           this._toastrService.success(result.message);
         } else {
           if (!this._authService.checkInvalidResponse(result))
@@ -302,13 +383,13 @@ export class ObjClassManagementComponent implements OnInit {
     );
   }
 
-  updateObjClassV2(data: ObjClassV2Model) {
+  private _updateObjClassV2(data: ObjClassV2Model) {
     this._mainService.updateObjClassV2(data).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
           if (this.selectedGroupObjClass?.id)
-            this.getListObjClassV2(this.selectedGroupObjClass.id);
+            this._getListObjClassV2(this.selectedGroupObjClass.id);
           this._toastrService.success(result.message);
         } else {
           if (!this._authService.checkInvalidResponse(result))
@@ -321,13 +402,13 @@ export class ObjClassManagementComponent implements OnInit {
     );
   }
 
-  deleteObjClassV2(id: string) {
+  private _deleteObjClassV2(id: string) {
     this._mainService.deleteObjClassV2(id).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
           if (this.selectedGroupObjClass?.id)
-            this.getListObjClassV2(this.selectedGroupObjClass.id);
+            this._getListObjClassV2(this.selectedGroupObjClass.id);
           this._toastrService.success(result.message);
         } else {
           if (!this._authService.checkInvalidResponse(result))
@@ -344,7 +425,7 @@ export class ObjClassManagementComponent implements OnInit {
 
   //#region ObjField
 
-  getListObjFieldV2(code: string) {
+  private _getListObjFieldV2(code: string) {
     this._mainService.getListObjFieldV2('seqNum', 'asc', code).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
@@ -361,13 +442,13 @@ export class ObjClassManagementComponent implements OnInit {
     );
   }
 
-  createObjFieldV2(data: ObjFieldV2Model) {
+  private _createObjFieldV2(data: ObjFieldV2Model) {
     this._mainService.createObjFieldV2(data).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
           if (this.selectedObjClass?.id)
-            this.getListObjFieldV2(this.selectedObjClass.code);
+            this._getListObjFieldV2(this.selectedObjClass.code);
           this._toastrService.success(result.message);
         } else {
           if (!this._authService.checkInvalidResponse(result))
@@ -380,13 +461,13 @@ export class ObjClassManagementComponent implements OnInit {
     );
   }
 
-  updateObjFieldV2(data: ObjFieldV2Model) {
+  private _updateObjFieldV2(data: ObjFieldV2Model) {
     this._mainService.updateObjFieldV2(data).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
           if (this.selectedObjClass?.id)
-            this.getListObjFieldV2(this.selectedObjClass.code);
+            this._getListObjFieldV2(this.selectedObjClass.code);
           this._toastrService.success(result.message);
         } else {
           if (!this._authService.checkInvalidResponse(result))
@@ -399,13 +480,13 @@ export class ObjClassManagementComponent implements OnInit {
     );
   }
 
-  deleteObjFieldV2(id: string) {
+  private _deleteObjFieldV2(id: string) {
     this._mainService.deleteObjFieldV2(id).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
           if (this.selectedObjClass?.id)
-            this.getListObjFieldV2(this.selectedObjClass.code);
+            this._getListObjFieldV2(this.selectedObjClass.code);
           this._toastrService.success(result.message);
         } else {
           if (!this._authService.checkInvalidResponse(result))
@@ -422,7 +503,7 @@ export class ObjClassManagementComponent implements OnInit {
 
   //#region FuncModule
 
-  OC_getListFuncModule() {
+  private _OC_getListFuncModule() {
     this._permissionService.OC_getListFuncModule().subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
@@ -441,5 +522,13 @@ export class ObjClassManagementComponent implements OnInit {
 
   //#endregion
 
+  //#region DataType
+
+  private _getDataTypeList() {
+    this.listDataType = this._eFormService.getEFormDataType();
+  }
+
+  //#endregion
+  
   //#endregion
 }

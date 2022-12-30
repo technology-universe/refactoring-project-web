@@ -1,4 +1,11 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ViewChild,
+} from '@angular/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { BasicService } from '@core/services/basic/basic.service';
@@ -14,7 +21,7 @@ import { UpdateComponent } from './update/update.component';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { SearchboxComponent } from '@reused/searchbox/searchbox.component';
 import { ConstraintConfigComponent } from './constraint-config/constraint-config.component';
-import { ObjFieldV2Model } from '@app/shared/models/main.model';
+import { ObjClassV2Model, ObjFieldV2Model } from '@app/shared/models/main.model';
 
 @Component({
   selector: 'obj-field-config',
@@ -25,6 +32,13 @@ export class ObjFieldConfigComponent implements OnInit {
   //#region Input, Output
 
   @Input()
+  set objClass(value: ObjClassV2Model) {
+    this._objClass = value;
+  }
+  get objClass() {
+    return this._objClass;
+  }  
+  @Input()
   set listObjField(value: ObjFieldV2Model[]) {
     this._listObjField = value;
   }
@@ -32,101 +46,105 @@ export class ObjFieldConfigComponent implements OnInit {
     return this._listObjField ?? [];
   }
 
+  @Output() onCreate = new EventEmitter();
+  @Output() onUpdate = new EventEmitter<ObjFieldV2Model>();
+  @Output() onDelete = new EventEmitter<string>();
+  @Output() onSelected = new EventEmitter<ObjFieldV2Model>();
+  @Output() onConstraintConfig = new EventEmitter<ObjFieldV2Model>();
+
   //#endregion
 
   //#region Variable
 
+  private _objClass: ObjClassV2Model;
   private _listObjField: ObjFieldV2Model[];
+
+  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  searchKey: string = '';
+  page: number = 1;
+  pageSize: number = 10;
 
   //#endregion
 
-  @ViewChild(SearchboxComponent) _searchbox: SearchboxComponent;
-  @ViewChild(UpdateComponent) _updateModal: UpdateComponent;
-  @ViewChild(ConstraintConfigComponent)
-  _constraintConfigModal: ConstraintConfigComponent;
-  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
-  //url
-  sort: string = 'desc';
-  sortBy: string = 'createdAt';
-  searchKey: string = '';
-  //pagination
-  pageSize: number = 10;
-  page: number = 1;
+  //#region Constructor
 
-  selectedLayer: LayerListModel;
-  layerAttributes: LayerFieldsModel[] = [];
-  isShowLoading: boolean = false;
-  constructor(
-    public authService: AuthService,
-    public activatedRoute: ActivatedRoute,
-    public layerListService: LayerListService,
-    public toast: ToastrService,
-    public translate: TranslateService,
-    public basicService: BasicService
-  ) {}
+  constructor() {}
+
+  //#endregion
+
+  //#region Hook
 
   ngOnInit(): void {}
 
-  onSubscribeSelectedLayer(layer: LayerListModel) {
-    this.selectedLayer = layer;
+  //#endregion
+
+  // onSubscribeSelectedLayer(layer: LayerListModel) {
+  //   this.selectedLayer = layer;
+  //   this.page = 1;
+  //   this.searchKey = '';
+  //   this._searchbox.refresh();
+  //   this.getList(
+  //     this.selectedLayer.code,
+  //     this.selectedLayer.subCode,
+  //     this.searchKey
+  //   );
+  // }
+
+  // getList(layerCode: string, layerSubCode: string, searchKey: string) {
+  //   this.isShowLoading = true;
+  //   this.layerListService
+  //     .getLayerFieldsWithSearch(layerCode, layerSubCode, searchKey)
+  //     .subscribe(
+  //       (rs) => {
+  //         this.isShowLoading = false;
+  //         let result = rs as ApiReturnModel;
+  //         if (result.code == 0) {
+  //           this.layerAttributes = result.data as LayerFieldsModel[];
+  //         } else {
+  //           if (!this.authService.checkInvalidResponse(result))
+  //             this.toast.error(result.message);
+  //         }
+  //       },
+  //       (error) => {
+  //         this.toast.error(error.message);
+  //       }
+  //     );
+  // }
+
+  // onUpdateSuccess() {
+  //   this.getList(
+  //     this.selectedLayer.code,
+  //     this.selectedLayer.subCode,
+  //     this.searchKey
+  //   );
+  // }
+
+  //#region Event
+
+  handleSearch($event) {
+    this.searchKey = decodeURIComponent($event.search_string);
     this.page = 1;
-    this.searchKey = '';
-    this._searchbox.refresh();
-    this.getList(
-      this.selectedLayer.code,
-      this.selectedLayer.subCode,
-      this.searchKey
-    );
   }
 
-  getList(layerCode: string, layerSubCode: string, searchKey: string) {
-    this.isShowLoading = true;
-    this.layerListService
-      .getLayerFieldsWithSearch(layerCode, layerSubCode, searchKey)
-      .subscribe(
-        (rs) => {
-          this.isShowLoading = false;
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.layerAttributes = result.data as LayerFieldsModel[];
-          } else {
-            if (!this.authService.checkInvalidResponse(result))
-              this.toast.error(result.message);
-          }
-        },
-        (error) => {
-          this.toast.error(error.message);
-        }
-      );
+  handleConstraintConfig($event) {
+    const data = $event as ObjFieldV2Model;
+    if (!data) return;
+
+    this.onConstraintConfig.emit(data);
+    // this._constraintConfigModal.open(this.selectedLayer, objField);
   }
 
-  search($event) {
-    this.searchKey = $event.search_string;
-    this.page = 1;
-    this.getList(
-      this.selectedLayer.code,
-      this.selectedLayer.subCode,
-      this.searchKey
-    );
+  handleCreate() {
+    this.onCreate.emit();
   }
 
-  openUpdateFieldName(objField: LayerFieldsModel) {
-    this._updateModal.open(objField);
+  handleUpdate($event) {
+    const data = $event as ObjFieldV2Model;
+    if (!data) return;
+
+    this.onUpdate.emit(data);
+    // this._updateModal.open(objField);
   }
 
-  openConstraintConfigModal(objField: LayerFieldsModel) {
-    this._constraintConfigModal.open(this.selectedLayer, objField);
-  }
-
-  onUpdateSuccess() {
-    this.getList(
-      this.selectedLayer.code,
-      this.selectedLayer.subCode,
-      this.searchKey
-    );
-  }
-
-  openCreateModal() {
-    this._updateModal.open(null);
-  }
+  //#endregion
 }
