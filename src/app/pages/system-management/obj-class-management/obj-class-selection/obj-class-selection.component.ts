@@ -87,7 +87,7 @@ export class ObjClassSelectionComponent implements OnInit {
   }
 
   handleSearch($event) {
-    this.searchKey = $event.search_string;
+    this.searchKey = decodeURIComponent($event.search_string);
     this.page = 1;
   }
 
