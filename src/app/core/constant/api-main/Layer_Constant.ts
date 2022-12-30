@@ -71,4 +71,16 @@ export const LayerConstant = {
     MENU_PERMISSION_PERMISSIONGROUP: "menupermission/permissiongroup/{id}?sortOrder={sortOrder}&sortBy={sortBy}",
     MENU_PERMISSION_BY_TOKEN: "menupermission/ofmine/menu?sortBy={sortBy}&sortOrder={sortOrder}",
     MENU_PERMISSION_ACCEPT: "menupermission/accept?path={path}",
+
+    GROUP_OBJ_CLASS_V2_GET_LIST_PAGING: "objclassgroup/listpaging?sortBy={sortBy}&sortOrder={sortOrder}&pageIndex={pageIndex}&pageSize={pageSize}",
+    GROUP_OBJ_CLASS_V2_GET_LIST: "objclassgroup?sortBy={sortBy}&sortOrder={sortOrder}",
+    GROUP_OBJ_CLASS_V2_CRUD: "objclassgroup",
+
+    OBJ_CLASS_V2_GET_LIST_PAGING: "objclassv2/listpaging?hasPerms={hasPerms}&hasShapes={hasShapes}&funcModuleCodes={funcModuleCodes}&code={code}&subCode={subCode}&searchKey={searchKey}",
+    OBJ_CLASS_V2_GET_LIST: "objclassv2?sortBy={sortBy}&sortOrder={sortOrder}",
+    OBJ_CLASS_V2_CRUD: "objclassv2",
+
+    OBJ_FIELD_V2_GET_LIST_PAGING: "objfieldv2/listpaging?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&pageIndex={pageIndex}&pageSize={pageSize}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}",
+    OBJ_FIELD_V2_GET_LIST: "objfieldv2?sortBy={sortBy}&sortOrder={sortOrder}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}",
+    OBJ_FIELD_V2_CRUD: "objfieldv2",
 }
