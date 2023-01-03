@@ -20,6 +20,7 @@
     "global_view_attach_file-min": "Xem tệp",
     "global_attach_file_not_found": "Không tìm thấy tệp đính kèm",
     "global_back": "Trở về",
+    "global_seq-number": "Thứ tự hiển thị",
     "global_code": "Mã",
     "global_name": "Tên",
     "global_file-name": "Tên tập tin",
@@ -275,6 +276,7 @@
     "sidebar-menu-data_management_extended": "Quản lý dữ liệu mở rộng",
     "sidebar-menu-data_management_extended-inspection": "Thanh tra - kiểm tra",
     "sidebar-menu-major_handling": "Xử lý nghiệp vụ",
+    "sidebar-menu-group_obj_class": "Quản lý Nhóm lớp đối tượng",
 
     "sidebar-menu-enterprise_report": "Báo cáo doanh nghiệp",
     "sidebar-menu-major_handling_process_management": "Quản lý quy trình",

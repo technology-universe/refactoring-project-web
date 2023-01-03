@@ -72,11 +72,12 @@ export const LayerConstant = {
     MENU_PERMISSION_BY_TOKEN: "menupermission/ofmine/menu?sortBy={sortBy}&sortOrder={sortOrder}",
     MENU_PERMISSION_ACCEPT: "menupermission/accept?path={path}",
 
-    GROUP_OBJ_CLASS_V2_GET_LIST_PAGING: "objclassgroup/listpaging?sortBy={sortBy}&sortOrder={sortOrder}&pageIndex={pageIndex}&pageSize={pageSize}",
+    GROUP_OBJ_CLASS_V2_GET_LIST_PAGING: "objclassgroup/listpaging?sortBy={sortBy}&sortOrder={sortOrder}&pageIndex={pageIndex}&pageSize={pageSize}&searchKey={searchKey}",
     GROUP_OBJ_CLASS_V2_GET_LIST: "objclassgroup?sortBy={sortBy}&sortOrder={sortOrder}",
     GROUP_OBJ_CLASS_V2_CRUD: "objclassgroup",
 
-    OBJ_CLASS_V2_GET_LIST_PAGING: "objclassv2/listpaging?hasPerms={hasPerms}&hasShapes={hasShapes}&funcModuleCodes={funcModuleCodes}&code={code}&subCode={subCode}&searchKey={searchKey}",
+    OBJ_CLASS_V2_GET_LIST_PAGING: "objclassv2/listpaging?objClassGroupId={objClassGroupId}&sortBy={sortBy}&sortOrder={sortOrder}&pageIndex={pageIndex}&pageSize={pageSize}&searchKey={searchKey}",
+    OBJ_CLASS_V2_GET_LIST_OTHER_PAGING: "objclassv2/listOthersPaging?sortBy={sortBy}&sortOrder={sortOrder}&pageIndex={pageIndex}&pageSize={pageSize}&searchKey={searchKey}",
     OBJ_CLASS_V2_GET_LIST: "objclassv2?sortBy={sortBy}&sortOrder={sortOrder}",
     OBJ_CLASS_V2_CRUD: "objclassv2",
 
