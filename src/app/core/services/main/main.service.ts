@@ -287,12 +287,13 @@ export class MainService {
     return this.http.get(url);
   }
 
-  public getListPagingGroupObjClassV2(sortBy = 'seq', sortOrder = 'asc', pageIndex = '1', pageSize = '10') {
+  public getListPagingGroupObjClassV2(sortBy = 'seq', sortOrder = 'asc', pageIndex = '1', pageSize = '10', searchKey = '') {
     const url = this.systemApiUrl.concat(LayerConstant.GROUP_OBJ_CLASS_V2_GET_LIST_PAGING)
     .replace('{sortBy}', sortBy)
     .replace('{sortOrder}', sortOrder)
     .replace('{pageIndex}', pageIndex)
-    .replace('{pageSize}', pageSize);
+    .replace('{pageSize}', pageSize)
+    .replace('{searchKey}', searchKey);
     return this.http.get(url);
   }
 
@@ -316,13 +317,23 @@ export class MainService {
     return this.http.delete(url);
   }
 
-  public getListPagingObjClassV2(hasPerms = '', hasShapes = '', funcModuleCodes = '', code = '', subCode = '', searchKey = '') {
+  public getListPagingObjClassV2(objClassGroupId = '', sortBy = 'seq', sortOrder = 'asc', pageIndex = '1', pageSize = '10', searchKey = '') {
     const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST_PAGING)
-    .replace('{hasPerms}', hasPerms)
-    .replace('{hasShapes}', hasShapes)
-    .replace('{funcModuleCodes}', funcModuleCodes)
-    .replace('{code}', code)
-    .replace('{subCode}', subCode)
+    .replace('{sortBy}', sortBy)
+    .replace('{sortOrder}', sortOrder)
+    .replace('{pageIndex}', pageIndex)
+    .replace('{pageSize}', pageSize)
+    .replace('{searchKey}', searchKey)
+    .replace('{objClassGroupId}', objClassGroupId);
+    return this.http.get(url);
+  }
+
+  public getListObjClassV2ByOtherGroup(sortBy = 'seq', sortOrder = 'asc', pageIndex = '1', pageSize = '10', searchKey = '') {
+    const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST_OTHER_PAGING)
+    .replace('{sortBy}', sortBy)
+    .replace('{sortOrder}', sortOrder)
+    .replace('{pageIndex}', pageIndex)
+    .replace('{pageSize}', pageSize)
     .replace('{searchKey}', searchKey);
     return this.http.get(url);
   }
