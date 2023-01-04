@@ -1,9 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { ObjClassEvent } from '../shared/models/criteria-config.model';
-import { LayerListModel } from '@shared/models/layerlist.model';
 import { ObjFieldConfigComponent } from './obj-field-config/obj-field-config.component';
 import { MainService } from '@app/core/services/main/main.service';
-import { ApiReturnModel } from '@app/shared/models/global.model';
+import { ApiReturnModel, ListPagingModel } from '@app/shared/models/global.model';
 import {
   GroupObjClassModel,
   ObjClassV2Model,
@@ -46,11 +44,32 @@ export class ObjClassManagementComponent implements OnInit {
   selectedGroupObjClass: GroupObjClassModel;
   selectedObjClass: ObjClassV2Model;
   selectedObjField: ObjFieldV2Model;
+
   listGroupObjClass: GroupObjClassModel[];
-  listObjClass: ObjClassV2Model[];
+  // listObjClass: ObjClassV2Model[];
+  listObjClassPaging: ListPagingModel;
   listObjField: ObjFieldV2Model[];
   listFuncModule: FuncModuleModel[];
   listDataType: EFormDataTypeModel[];
+
+  // Pagination (Group ObjClass V2)
+  groupObjClassPagination = {
+    pageIndex: 1,
+    pageSize: 10,
+    sortBy: 'seq',
+    sortOrder: 'asc',
+    searchKey: '',
+  };
+
+  // Pagination (ObjClass V2)
+  objClassPagination = {
+    pageIndex: 1,
+    pageSize: 10,
+    sortBy: 'seq',
+    sortOrder: 'asc',
+    searchKey: '',
+  };
+
   title: string;
   subTitle: string;
   modalType: string;
@@ -65,7 +84,7 @@ export class ObjClassManagementComponent implements OnInit {
     private _authService: AuthService,
     private _toastrService: ToastrService,
     private _permissionService: PermissionService,
-    private _eFormService: EFormService,
+    private _eFormService: EFormService
   ) {}
 
   ngOnInit(): void {
@@ -88,7 +107,11 @@ export class ObjClassManagementComponent implements OnInit {
 
     if (!data.id) return;
 
-    this._getListObjClassV2(data.id);
+    if (data.id === 'other') {
+      this._getListObjClassV2ByOtherGroup();
+    } else {
+      this._getListPagingObjClassV2(data.id);
+    }
   }
 
   handleCreateGroupObjClass() {
@@ -144,6 +167,29 @@ export class ObjClassManagementComponent implements OnInit {
     if (!data.code) return;
 
     this._getListObjFieldV2(data.code);
+  }
+
+  handleChangePageObjClass($event) {
+    const pageIndex = $event as number;
+    this.objClassPagination.pageIndex = pageIndex;
+
+    if (this.selectedGroupObjClass.id === 'other') {
+      this._getListObjClassV2ByOtherGroup();
+    } else {
+      this._getListPagingObjClassV2(this.selectedGroupObjClass.id);
+    }
+  }
+
+  handleSearchObjClass($event) {
+    const searchKey = $event as string;
+    this.objClassPagination.pageIndex = 1;
+    this.objClassPagination.searchKey = searchKey;
+
+    if (this.selectedGroupObjClass.id === 'other') {
+      this._getListObjClassV2ByOtherGroup();
+    } else {
+      this._getListPagingObjClassV2(this.selectedGroupObjClass.id);
+    }
   }
 
   handleCreateObjClass() {
@@ -220,12 +266,11 @@ export class ObjClassManagementComponent implements OnInit {
     if (!data.id) return;
 
     console.log(data);
-    
   }
 
   handleDeleteObjField($event) {
     const data = $event as string;
-    
+
     if (!data) return;
 
     console.log(data);
@@ -346,13 +391,17 @@ export class ObjClassManagementComponent implements OnInit {
 
   //#region ObjClass
 
-  private _getListObjClassV2(id: string) {
-    this._mainService.getByIdGroupObjClassV2(id).subscribe(
+  private _getListPagingObjClassV2(groupId: string) {
+    const sortBy = this.objClassPagination.sortBy;
+    const sortOrder = this.objClassPagination.sortOrder;
+    const pageIndex = this.objClassPagination.pageIndex.toString();
+    const pageSize = this.objClassPagination.pageSize.toString();
+    const searchKey = this.objClassPagination.searchKey;
+    this._mainService.getListPagingObjClassV2(groupId, sortBy, sortOrder, pageIndex, pageSize, searchKey).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
-          const groupObjClass = result.data as GroupObjClassModel;
-          this.listObjClass = groupObjClass.objClasses;
+          this.listObjClassPaging = result.data as ListPagingModel;
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
@@ -364,13 +413,37 @@ export class ObjClassManagementComponent implements OnInit {
     );
   }
 
+  private _getListObjClassV2ByOtherGroup() {
+    const sortBy = this.objClassPagination.sortBy;
+    const sortOrder = this.objClassPagination.sortOrder;
+    const pageIndex = this.objClassPagination.pageIndex.toString();
+    const pageSize = this.objClassPagination.pageSize.toString();
+    const searchKey = this.objClassPagination.searchKey;
+    this._mainService
+      .getListObjClassV2ByOtherGroup(sortBy, sortOrder, pageIndex, pageSize, searchKey)
+      .subscribe(
+        (rs) => {
+          const result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.listObjClassPaging = result.data as ListPagingModel;
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+
   private _createObjClassV2(data: ObjClassV2Model) {
     this._mainService.createObjClassV2(data).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
           if (this.selectedGroupObjClass?.id)
-            this._getListObjClassV2(this.selectedGroupObjClass.id);
+            this._getListPagingObjClassV2(this.selectedGroupObjClass.id);
           this._toastrService.success(result.message);
         } else {
           if (!this._authService.checkInvalidResponse(result))
@@ -389,7 +462,7 @@ export class ObjClassManagementComponent implements OnInit {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
           if (this.selectedGroupObjClass?.id)
-            this._getListObjClassV2(this.selectedGroupObjClass.id);
+            this._getListPagingObjClassV2(this.selectedGroupObjClass.id);
           this._toastrService.success(result.message);
         } else {
           if (!this._authService.checkInvalidResponse(result))
@@ -408,7 +481,7 @@ export class ObjClassManagementComponent implements OnInit {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
           if (this.selectedGroupObjClass?.id)
-            this._getListObjClassV2(this.selectedGroupObjClass.id);
+            this._getListPagingObjClassV2(this.selectedGroupObjClass.id);
           this._toastrService.success(result.message);
         } else {
           if (!this._authService.checkInvalidResponse(result))
@@ -529,6 +602,6 @@ export class ObjClassManagementComponent implements OnInit {
   }
 
   //#endregion
-  
+
   //#endregion
 }

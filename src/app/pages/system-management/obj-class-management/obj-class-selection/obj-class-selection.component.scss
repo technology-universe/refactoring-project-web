@@ -25,6 +25,19 @@ td {
 .text-overflow{
     width: 95%!important;
 }
+
+.row-w-80 {
+    min-width: 80px;
+}
+
+.row-w-120 {
+    min-width: 120px;
+}
+
+.row-w-140 {
+    min-width: 140px;
+}
+
 @media screen and (min-width: 1024px) {
     .text-overflow{
         width: 120px!important;
