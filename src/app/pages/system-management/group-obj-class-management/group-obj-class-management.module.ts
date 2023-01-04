@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-import { GroupObjClassRoutingModule } from './group-obj-class-routing.module';
+import { GroupObjClassManagementRoutingModule } from './group-obj-class-management-routing.module';
 import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
 import { MainComponent } from './main/main.component';
@@ -12,9 +12,9 @@ import { DetailComponent } from './detail/detail.component';
   declarations: [MainComponent, CreateComponent, DetailComponent],
   imports: [
     CommonModule,
-    GroupObjClassRoutingModule,
+    GroupObjClassManagementRoutingModule,
     SharedModule,
     ReusedModule,
   ],
 })
-export class GroupObjClassModule {}
+export class GroupObjClassManagementModule {}
