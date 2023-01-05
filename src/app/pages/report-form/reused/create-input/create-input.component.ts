@@ -240,7 +240,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
 
   isCreateModal: boolean = true;
   actionType: string;
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   eFormInputData: ProcStepReportFormDetailModel = new ProcStepReportFormDetailModel;
   eFormData: ProcStepReportFormModel = new ProcStepReportFormModel;

@@ -53,7 +53,7 @@ export class PublicReportFormComponent implements OnInit {
 
   publicEnterpriseData: any[] = [];
 
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   objFields: ObjectFieldModel[] = [];
   _returnData: object = {};
   _notShowingEditorFields: string[] = [

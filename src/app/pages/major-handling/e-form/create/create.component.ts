@@ -27,7 +27,7 @@ export class CreateComponent implements OnInit {
   _notShowingEditorFields: string[] = ["createdat", "updatedat", "id", "filetemplateurl", "procstep"];
 
   isCreatePage: boolean = true;
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   dataId: string = "";
   showingData: ProcStepEFormModel = new ProcStepEFormModel;

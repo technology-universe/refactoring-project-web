@@ -43,7 +43,7 @@ export class PopupDataWardComponent implements OnInit {
   _permissionDeleteType: PermissionType = PermissionType.delete;
   //popup
   _isMinimizePopup: boolean = false;
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   position: string = 'top-right';
   isHiddenPopup: boolean = true;
   // disctric and ward data

@@ -18,7 +18,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
   styleUrls: ['./day-off.component.scss']
 })
 export class DayOffComponent implements OnInit {
-  scrollbarConfig: PerfectScrollbarConfigInterface = { };
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @ViewChild(CreateModalComponent) _actionModal: CreateModalComponent;
   //delete modal
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;

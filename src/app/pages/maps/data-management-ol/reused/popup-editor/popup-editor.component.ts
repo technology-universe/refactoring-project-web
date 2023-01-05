@@ -87,7 +87,7 @@ export class PopupEditorComponent implements OnInit {
   updateContent: string = "popup-editor-sync_enterprise_DPI_confirm";
   createContent: string = "popup-editor-sync_enterprise_DPI_confirm_input";
 
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   content: string = "";
   isHiddenPopup: boolean = true;
   defaultTypes = ["string", "double", "int", "ObjType", "ArrayObjType"];

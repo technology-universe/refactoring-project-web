@@ -14,7 +14,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
   styleUrls: ['./criteria-selection.component.scss']
 })
 export class CriteriaSelectionComponent implements OnInit {
-  scrollbarConfig: PerfectScrollbarConfigInterface = { };
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @Output() onSelectedCriteria = new EventEmitter<CriteriaEvent>();
   selectedLayer: LayerListModel;
   listCriterias: CriteriaModel[] = [];

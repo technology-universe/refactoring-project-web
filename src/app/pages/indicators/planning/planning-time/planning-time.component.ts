@@ -19,7 +19,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 	styleUrls: ['./planning-time.component.scss']
 })
 export class PlanningTimeComponent implements OnInit {
-	scrollbarConfig: PerfectScrollbarConfigInterface = { };
+	scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
 	planId: string;
 	planDetail: PlanModel;

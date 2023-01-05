@@ -58,7 +58,7 @@ export class GroupObjClassSelectionComponent implements OnInit {
   private _selectedGroupObjClass: GroupObjClassModel;
 
   // scrollbar
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   // pagination
   page: number = 1;

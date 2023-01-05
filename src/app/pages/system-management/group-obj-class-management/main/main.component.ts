@@ -23,7 +23,7 @@ export class MainComponent implements OnInit {
 
   //#region Variable
 
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   isShowLoading: boolean = false;
 

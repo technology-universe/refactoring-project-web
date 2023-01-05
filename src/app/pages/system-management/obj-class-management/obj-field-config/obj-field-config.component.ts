@@ -59,7 +59,7 @@ export class ObjFieldConfigComponent implements OnInit {
   private _objClass: ObjClassV2Model;
   private _listObjField: ObjFieldV2Model[];
 
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   searchKey: string = '';
   page: number = 1;
   pageSize: number = 10;
