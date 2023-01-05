@@ -85,7 +85,7 @@ export class PopupDataComponent implements OnInit {
   //link mng
   @ViewChild(LinkTableMngComponent) _linkTableModal: LinkTableMngComponent;
 
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   content: string = "";
   isHiddenPopup: boolean = true;
   

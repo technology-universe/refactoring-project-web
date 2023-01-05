@@ -20,7 +20,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
     styleUrls: ['./level1.component.scss']
 })
 export class Level1Component implements OnInit {
-    scrollbarConfig: PerfectScrollbarConfigInterface = { };
+    scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
     listProvince: ProvinceModel[] = []
     listProvinceSync : ProvinceModel[] = []
     //pagination

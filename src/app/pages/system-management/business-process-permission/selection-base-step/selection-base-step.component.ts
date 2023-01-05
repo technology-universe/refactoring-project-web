@@ -16,7 +16,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
   styleUrls: ['./selection-base-step.component.scss']
 })
 export class SelectionBaseStepComponent implements OnInit {
-  scrollbarConfig: PerfectScrollbarConfigInterface = { };
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @Output() onSelectedBaseStep = new EventEmitter<BaseStepModel>();
 
   listBaseSteps: BaseStepModel[] = [];

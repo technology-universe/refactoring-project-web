@@ -27,7 +27,7 @@ export class FormReportDesignComponent implements OnInit {
   @Input() idForm: string;
   isCreatePage: boolean = true;
   isShowLoading: boolean = false;
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   _returnData: object = {};
 
   //delete

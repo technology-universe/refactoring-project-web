@@ -20,7 +20,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
   styleUrls: ['./config-user.component.scss']
 })
 export class ConfigUserComponent implements OnInit {
-  scrollbarConfig: PerfectScrollbarConfigInterface = { };
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   selectedBaseStep: BaseStepModel = new BaseStepModel;
   selectedUserBPPermission: UserBPPermissionModel[] = [];

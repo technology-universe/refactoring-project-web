@@ -48,11 +48,11 @@ export class ObjClassSelectionComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   // Pagination
-  listObjClass: ObjClassV2Model[];
-  pageIndex: number;
-  pageSize: number;
-  totalElements: number;
-  searchKey: string;
+  listObjClass: ObjClassV2Model[] = [];
+  pageIndex: number = 1;
+  pageSize: number = 10;
+  totalElements: number = 0;
+  searchKey: string = '';
 
   //#endregion
 

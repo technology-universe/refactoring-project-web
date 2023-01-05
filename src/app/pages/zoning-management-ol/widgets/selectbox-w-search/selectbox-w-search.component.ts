@@ -14,7 +14,7 @@ export class SelectboxWSearchComponent implements OnInit {
   @Output() onSelect = new EventEmitter<any>();
 
   searchKey: string = "";
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   showingData: any = [];
   firstTitle: string = "";
   isShowSearchBox: boolean = false;

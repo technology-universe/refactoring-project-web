@@ -15,7 +15,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
   styleUrls: ['./list.component.scss']
 })
 export class ListComponent implements OnInit {
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   showingData: any[] = [];
   allData: any[] = [];
   dataStatistic: any[] = [];

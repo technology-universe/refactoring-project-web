@@ -18,7 +18,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
   styleUrls: ['./detail.component.scss']
 })
 export class DetailComponent implements OnInit {
-  scrollbarConfig: PerfectScrollbarConfigInterface = { };
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   code: string = "PBCertificate";
   subCode: string = "";
   objFields: ObjectFieldModel[] = [];

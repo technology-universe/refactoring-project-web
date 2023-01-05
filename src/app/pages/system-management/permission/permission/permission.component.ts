@@ -33,7 +33,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
   styleUrls: ['./permission.component.scss'],
 })
 export class PermissionComponent implements OnInit {
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   menu: TreeNode[];
   treeNodes: TreeNode[] = [];

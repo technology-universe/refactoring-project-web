@@ -18,7 +18,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
   styleUrls: ['./selection-group.component.scss']
 })
 export class SelectionGroupComponent implements OnInit {
-  scrollbarConfig: PerfectScrollbarConfigInterface = { };
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @Output() onSelectedGroup = new EventEmitter<LayerGroupModel>();
 
   listGroups: LayerGroupModel[] = [];

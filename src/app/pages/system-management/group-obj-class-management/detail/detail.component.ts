@@ -75,7 +75,7 @@ export class DetailComponent implements OnInit {
 
   handleGoToEditPage() {
     this._routerService.navigate(
-      ['system-management/group-obj-class/update', this.groupObjClassId],
+      ['system-management/group-obj-class-management/update', this.groupObjClassId],
       { queryParams: {} }
     );
   }
@@ -89,7 +89,7 @@ export class DetailComponent implements OnInit {
   //#region Method
 
   private _backToMain() {
-    this._basicService.backToPreviousPage('system-management/group-obj-class');
+    this._basicService.backToPreviousPage('system-management/group-obj-class-management');
   }
 
   //#endregion

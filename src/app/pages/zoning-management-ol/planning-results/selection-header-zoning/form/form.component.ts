@@ -14,7 +14,7 @@ import { AuthService } from '@core/services/auth/auth.service';
 })
 export class FormComponent implements OnInit {
 
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   layerFields: LayerFieldsModel[] = [];
   showFiledsList: LayerFieldsModel[] = [];
   resultList: any[] = [];

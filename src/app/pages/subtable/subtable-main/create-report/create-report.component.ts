@@ -25,7 +25,7 @@ export class CreateReportComponent implements OnInit {
   businessCode: string
   parentCode: string
   _notShowingEditorFields: string[] = ["createdat", "updatedat", "id", "district", "ward","code","entcode"];
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   constructor(private routerService: Router,
     private subtableService: SubtableService,

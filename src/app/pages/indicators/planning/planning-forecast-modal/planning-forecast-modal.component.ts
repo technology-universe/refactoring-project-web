@@ -14,7 +14,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 	styleUrls: ['./planning-forecast-modal.component.scss']
 })
 export class PlanningForecastModalComponent implements OnInit {
-	scrollbarConfig: PerfectScrollbarConfigInterface = { };
+	scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
 	@ViewChild('modalPlanForecast') private modalContent: TemplateRef<PlanningForecastModalComponent>
 	private modalRef: NgbModalRef

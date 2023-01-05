@@ -103,7 +103,7 @@ export class MainComponent implements OnInit {
     require: false,
     format: false
   }
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   //#endregion
 

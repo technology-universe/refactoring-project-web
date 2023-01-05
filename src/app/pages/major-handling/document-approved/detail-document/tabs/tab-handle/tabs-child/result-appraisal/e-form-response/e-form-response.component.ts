@@ -35,7 +35,7 @@ export class EFormResponseComponent implements OnInit {
     }
   }
   private _admstrProced: admstrProced = null
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @ViewChild(ViewAttachFileModalComponent) _fileViewer: ViewAttachFileModalComponent;
   selectboxTitle: string = "search-widget-selectbox_e-form";
   constructor(

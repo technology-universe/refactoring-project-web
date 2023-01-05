@@ -23,7 +23,7 @@ import { MapOLService } from '@app/core/map-ol/services/map.service';
 })
 export class FormComponent implements OnInit {
 
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   _data: any = {};
   _title: string = "";
   _layerData: LayerEditorModel;

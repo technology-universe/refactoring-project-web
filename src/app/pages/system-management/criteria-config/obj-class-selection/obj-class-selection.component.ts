@@ -16,7 +16,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
   styleUrls: ['./obj-class-selection.component.scss']
 })
 export class ObjClassSelectionComponent implements OnInit {
-  scrollbarConfig: PerfectScrollbarConfigInterface = { };
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @Output() onSelectedObjClass = new EventEmitter<ObjClassEvent>();
 
   listLayers: LayerListModel[] = [];
