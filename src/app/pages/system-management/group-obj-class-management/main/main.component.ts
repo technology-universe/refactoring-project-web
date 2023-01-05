@@ -111,9 +111,9 @@ export class MainComponent implements OnInit {
   }
 
   handleOpenDeleteConfirmPopup(id: string) {
-    this.title = 'obj-class-management-field_group_obj_class_delete_title';
+    this.title = 'group-obj-class-management_delete_title';
     this.subTitle =
-      'obj-class-management-field_group_obj_class_delete_subtitle';
+      'group-obj-class-management_delete_subtitle';
     this.modalType = 'delete';
     this._deleteModal.open(id);
   }

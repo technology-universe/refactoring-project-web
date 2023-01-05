@@ -189,8 +189,8 @@ export class CreateObjClassComponent implements OnInit {
     this._setFormData(data);
     this.title =
       this.actionType === 'create'
-        ? 'obj-class-management-field_obj_class_title-create'
-        : 'obj-class-management-field_obj_class_title-update';
+        ? 'obj-class-management_title-create'
+        : 'obj-class-management_title-update';
   }
 
   close() {

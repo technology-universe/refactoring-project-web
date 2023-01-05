@@ -1,0 +1,117 @@
+<div class="card full-height">
+  <div class="card-body">
+    <div class="detail-page">
+      <div class="title">
+        <span>{{ 'obj-type-management-field_title' | translate }}</span>
+        <div class="group-right-items">
+          <button
+            class="btn btn-primary"
+            (click)="handleCreate()"
+            title="{{ 'global_create' | translate }}"
+          >
+            <i class="mdi mdi-plus"></i> {{ 'global_create' | translate }}
+          </button>
+        </div>
+      </div>
+      <div class="mb-2">
+        <searchbox
+          [id]="'CriteriaObjTypeSearchId'"
+          [value]="searchKey"
+          (onSearch)="handleSearch($event)"
+        ></searchbox>
+      </div>
+      <div class="col-12 text-right">
+        <span class="badge---badge-success"
+          ><b class="font-8"
+            >{{ 'global_amount' | translate }} : {{ listObjType.length }}</b
+          ></span
+        >
+      </div>
+      <div class="table-responsive">
+        <perfect-scrollbar
+          [config]="scrollbarConfig"
+          style="height: calc(100vh - 19.8em)"
+          *ngIf="listObjType.length > 0"
+        >
+          <table class="table table-borderless table-hover">
+            <thead class="table-light header-table-fix">
+              <tr>
+                <th class="text-center">
+                  {{ 'obj-class-management-field_code' | translate }}
+                </th>
+                <th class="text-center">
+                  {{ 'obj-class-management-field_name' | translate }}
+                </th>
+                <th class="text-center row-w-80">
+                  {{ 'global_action' | translate }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                *ngFor="
+                  let objClass of listObjType
+                    | slice : (pageIndex - 1) * pageSize : pageIndex * pageSize
+                "
+              >
+                <td class="text-center">
+                  <ng-container *ngIf="objClass.code">
+                    {{ objClass.code }}
+                  </ng-container>
+                  <ng-container *ngIf="!objClass.code">
+                    <p class="mb-1 not-found-content">
+                      {{ 'global_no-infor' | translate }}
+                    </p>
+                  </ng-container>
+                </td>
+                <td class="text-center">
+                  <ng-container *ngIf="objClass.name">
+                    {{ objClass.name }}
+                  </ng-container>
+                  <ng-container *ngIf="!objClass.name">
+                    <p class="mb-1 not-found-content">
+                      {{ 'global_no-infor' | translate }}
+                    </p>
+                  </ng-container>
+                </td>
+                <td class="text-center">
+                  <button
+                    class="btn btn-action"
+                    title="{{ 'global_edit' | translate }}"
+                    (click)="handleUpdate(objClass)"
+                  >
+                    <span class="mdi mdi-pencil text-primary"></span>
+                  </button>
+                  <button
+                    class="btn btn-action"
+                    title="{{ 'global_delete' | translate }}"
+                    (click)="handleDelete(objClass)"
+                  >
+                    <span class="mdi mdi-delete text-danger"></span>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </perfect-scrollbar>
+        <div class="mt-2" *ngIf="listObjType.length == 0">
+          <i class="not-found-content">{{ 'global_not-found' | translate }}</i>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer" *ngIf="listObjType.length">
+    <ngb-pagination
+      [(page)]="pageIndex"
+      (pageChange)="handleChangePage($event)"
+      [pageSize]="pageSize"
+      [collectionSize]="listObjType.length"
+      [boundaryLinks]="false"
+      [maxSize]="3"
+      [rotate]="true"
+      [ellipses]="false"
+      aria-label="Default pagination"
+      class="pagination-rounded d-flex justify-content-end"
+    ></ngb-pagination>
+  </div>
+</div>
