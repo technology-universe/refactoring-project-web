@@ -86,7 +86,7 @@ export class MainComponent implements OnInit {
     if (!id) return;
 
     this._routerService.navigate(
-      ['system-management/group-obj-class/detail', id],
+      ['system-management/group-obj-class-management/detail', id],
       {
         queryParams: {},
       }
@@ -94,7 +94,7 @@ export class MainComponent implements OnInit {
   }
 
   handleGoToCreatePage() {
-    this._routerService.navigate(['system-management/group-obj-class/create'], {
+    this._routerService.navigate(['system-management/group-obj-class-management/create'], {
       queryParams: {},
     });
   }
@@ -103,7 +103,7 @@ export class MainComponent implements OnInit {
     if (!id) return;
 
     this._routerService.navigate(
-      ['system-management/group-obj-class/update', id],
+      ['system-management/group-obj-class-management/update', id],
       {
         queryParams: {},
       }

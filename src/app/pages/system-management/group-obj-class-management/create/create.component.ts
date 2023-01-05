@@ -120,7 +120,7 @@ export class CreateComponent implements OnInit {
   //#region Method
 
   private _backToMain() {
-    this._basicService.backToPreviousPage('system-management/group-obj-class');
+    this._basicService.backToPreviousPage('system-management/group-obj-class-management');
   }
 
   private _checkUrl() {
