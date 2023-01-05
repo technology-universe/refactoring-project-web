@@ -82,6 +82,9 @@ export const LayerConstant = {
     OBJ_CLASS_V2_CRUD: "objclassv2",
 
     OBJ_FIELD_V2_GET_LIST_PAGING: "objfieldv2/listpaging?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&pageIndex={pageIndex}&pageSize={pageSize}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}",
+    OBJ_FIELD_V2_GET_LIST_PAGING_BY_CODE: "objfieldv2/byCode?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&pageIndex={pageIndex}&pageSize={pageSize}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}&level={level}",
     OBJ_FIELD_V2_GET_LIST: "objfieldv2?sortBy={sortBy}&sortOrder={sortOrder}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}",
     OBJ_FIELD_V2_CRUD: "objfieldv2",
+
+    OBJ_TYPE_V2_CRUD: "objtype",
 }

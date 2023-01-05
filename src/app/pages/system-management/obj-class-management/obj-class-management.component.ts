@@ -131,9 +131,9 @@ export class ObjClassManagementComponent implements OnInit {
     if (!data) return;
 
     this.modalType = 'delete';
-    this.title = 'obj-class-management-field_group_obj_class_delete_title';
+    this.title = 'group-obj-class-management_delete_title';
     this.subTitle =
-      'obj-class-management-field_group_obj_class_delete_subtitle';
+      'group-obj-class-management_delete_subtitle';
     this.deleteGroupObjClassModal.open(data);
   }
 
@@ -209,8 +209,8 @@ export class ObjClassManagementComponent implements OnInit {
     if (!data) return;
 
     this.modalType = 'delete';
-    this.title = 'obj-class-management-field_obj_class_delete_title';
-    this.subTitle = 'obj-class-management-field_obj_class_delete_subtitle';
+    this.title = 'obj-class-management_delete_title';
+    this.subTitle = 'obj-class-management_delete_subtitle';
     this.deleteObjClassModal.open(data);
   }
 
@@ -276,8 +276,8 @@ export class ObjClassManagementComponent implements OnInit {
     console.log(data);
 
     // this.modalType = 'delete';
-    // this.title = 'obj-class-management-field_obj_class_delete_title';
-    // this.subTitle = 'obj-class-management-field_obj_class_delete_subtitle';
+    // this.title = 'obj-class-management_delete_title';
+    // this.subTitle = 'obj-class-management_delete_subtitle';
     // this.deleteObjFieldModal.open(data);
   }
 

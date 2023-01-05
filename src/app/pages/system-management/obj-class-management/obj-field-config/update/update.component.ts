@@ -245,8 +245,8 @@ export class UpdateComponent implements OnInit {
     this._setFormData(data);
     this.title =
       this.actionType === 'create'
-        ? 'obj-class-management-field_obj_field_title-create'
-        : 'obj-class-management-field_obj_field_title-update';
+        ? 'obj-field-management_title-create'
+        : 'obj-field-management_title-update';
   }
 
   close() {
