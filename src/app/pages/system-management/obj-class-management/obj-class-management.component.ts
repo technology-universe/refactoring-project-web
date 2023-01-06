@@ -93,10 +93,6 @@ export class ObjClassManagementComponent implements OnInit {
     this._getDataTypeList();
   }
 
-  // publishEventToObjFieldConfig(data: LayerListModel) {
-  //   this._objFieldConfigComponent.onSubscribeSelectedLayer(data);
-  // }
-
   //#region Event
 
   //#region GroupObjClass
