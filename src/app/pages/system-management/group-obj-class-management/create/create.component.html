@@ -94,8 +94,7 @@
             </div>
             <div class="row mb-1 pt-0 pb-0">
               <label for="nameEn" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
-                >{{ 'global_name_en' | translate
-                }}<required-notify></required-notify>:</label
+                >{{ 'global_name_en' | translate }}:</label
               >
               <div class="col-lg-8 col-md-7">
                 <input
@@ -105,46 +104,8 @@
                   formControlName="nameEn"
                   placeholder="{{ 'global_name_en' | translate }}"
                 />
-                <div
-                  *ngIf="nameEn.invalid && (nameEn.dirty || nameEn.touched)"
-                  class="error-status"
-                >
-                  <div *ngIf="nameEn.errors.required">
-                    {{ 'validate-perm_obj_name_en_require' | translate }}
-                  </div>
-                  <div *ngIf="!nameEn.errors.required && nameEn.invalid">
-                    {{ 'validate-perm_obj_name_en_invalid' | translate }}
-                  </div>
-                </div>
               </div>
             </div>
-            <!-- <div class="row mb-1 pt-0 pb-0">
-                        <label for="required" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'data_sharing-required' | translate}}<required-notify></required-notify>:</label>
-                        <div class="col-lg-8 col-md-7">
-                            <select formControlName="required" class="form-control custom-select edit-form" name="required" [attr.disabled]="(data.required == 2 || data.required == 3) ? true : null">
-                                <option value="">{{'data_sharing-select_required' | translate}}</option> 
-                                <option value="0">{{'global_optional' | translate}}</option>
-                                <option value="1">{{'global_required' | translate}}</option>       
-                                <option [hidden]="data.required === 0 || data.required === 1" value="2">{{'global_optional' | translate}}</option>
-                                <option [hidden]="data.required === 0 || data.required === 1" value="3">{{'global_required' | translate}}</option>                     
-                            </select>
-                            <div *ngIf="required.invalid && (required.dirty || required.touched)" class="error-status">
-                                <div *ngIf="required.errors.required">
-                                    {{'validate-required_require' | translate}}
-                                </div>
-                            </div>
-                        </div>
-                    </div> -->
-            <!-- <div class="row mb-1 pt-0 pb-0">
-                        <label for="allowStatistic" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'field_config-field_allow_statistic' | translate}}:</label>
-                        <div class="col-lg-8 col-md-7">
-                            <select formControlName="allowStatistic" class="form-control custom-select edit-form" name="allowStatistic" [attr.disabled]="data.allowStatistic == 2 ? true : null">
-                                <option [hidden]="data.allowStatistic != 2" value="2">{{'global-not_allow' | translate}}</option> 
-                                <option value="1">{{'global_true' | translate}}</option>                        
-                                <option value="0">{{'global_false' | translate}}</option>
-                            </select>
-                        </div>
-                    </div> -->
             <div class="row mb-1 pt-0 pb-0">
               <label for="seq" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
                 >{{ 'data_sharing-seq_numnber' | translate
