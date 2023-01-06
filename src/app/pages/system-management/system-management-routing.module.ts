@@ -17,6 +17,7 @@ const routes: Routes = [
   { path: 'criteria-config', canLoad:[AuthGuard], loadChildren: () => import('./criteria-config/criteria-config.module').then(m => m.CriteriaConfigModule) },
   { path: 'field-config', canLoad:[AuthGuard], loadChildren: () => import('./field-config/field-config.module').then(m => m.FieldConfigModule) },
   { path: 'obj-class-management', canLoad:[AuthGuard], loadChildren: () => import('./obj-class-management/obj-class-management.module').then(m => m.ObjClassManagementModule) },
+  { path: 'obj-class-extend-management', canLoad:[AuthGuard], loadChildren: () => import('./obj-class-extend-management/obj-class-extend-management.module').then(m => m.ObjClassExtendManagementModule)},
   { path: 'group-obj-class-management', canLoad:[AuthGuard], loadChildren: () => import('./group-obj-class-management/group-obj-class-management.module').then(m => m.GroupObjClassManagementModule) },
   { path: 'criteria-obj-class-management', canLoad:[AuthGuard], loadChildren: () => import('./criteria-obj-class-management/criteria-obj-class-management.module').then(m => m.CriteriaObjClassManagementModule) },
   { path: 'schedule', canLoad:[AuthGuard], loadChildren: () => import('./schedule/schedule.module').then(m => m.ScheduleModule) },
