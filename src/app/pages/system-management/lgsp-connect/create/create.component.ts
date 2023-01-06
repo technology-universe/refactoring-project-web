@@ -63,7 +63,7 @@ export class CreateComponent implements OnInit {
       ip: new FormControl('', [Validators.required, Validator.UrlValidator]),
       provinceCode: new FormControl('', [Validators.required]),
       note: new FormControl('', []),
-      statusCode: new FormControl(true, [Validators.required]),
+      statusCode: new FormControl('', [Validators.required]),
     });
     this.getListProvince();
     this.checkUrl();
@@ -124,9 +124,6 @@ export class CreateComponent implements OnInit {
     else this.isCreatePage = false;
   }
 
-  onChangeStatus($event) {
-    this.actionFormGroup.get('statusCode').setValue($event.target.checked);
-  }
 
   loadData(){
     this.lgspService.getLGSPById(this.lgspId).subscribe(rs => {
@@ -140,7 +137,7 @@ export class CreateComponent implements OnInit {
           expiredDate: this.lgspDetail.expiredDate ? this.lgspDetail.expiredDate : "",
           limitRequest: this.lgspDetail.limitRequest ? this.lgspDetail.limitRequest : "",
           note: this.lgspDetail.note ? this.lgspDetail.note : "",
-          statusCode: this.lgspDetail.statusCode == "1" ?  true : false,
+          statusCode: this.lgspDetail.statusCode == "1" ?  "1" : "0",
           ip: this.lgspDetail.ip ? this.lgspDetail.ip : "",
           provinceCode: this.lgspDetail.provinceCode ? this.lgspDetail.provinceCode : "",
         });
@@ -197,7 +194,7 @@ export class CreateComponent implements OnInit {
       name: Basic.trimAndRemoveDoubleSpace(form.name),
       startDate: form.startDate ? form.startDate : null,
       expiredDate: form.expiredDate ? form.expiredDate : null,
-      note: form.note ? form.note : null,
+      note: form.note ? form.note : '',
       ip: form.ip ? form.ip : null,
       provinceCode: form.provinceCode ? form.provinceCode : null,
       limitRequest: form.limitRequest ? form.limitRequest : null,

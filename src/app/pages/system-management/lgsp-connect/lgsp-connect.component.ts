@@ -90,6 +90,12 @@ export class LgspConnectComponent implements OnInit {
         this.totalLgsps = data.totalElements;
         this.totalRowOfTable = data.totalElements;
         this.listLgsp = data.content as LGSPsModel[];
+        let index = (this.page - 1) * 10;
+        this.listLgsp.forEach(lgsp =>{
+          lgsp.stt = index + 1;
+          index += 1;
+        })
+        console.log(this.listLgsp);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }

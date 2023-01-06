@@ -4,6 +4,7 @@ import { EnterpriseModel } from "./enterprise.model";
 export class LGSPsModel {
   constructor() {
   }
+  stt:number;
   id: string;
   code: string;
   name: string;

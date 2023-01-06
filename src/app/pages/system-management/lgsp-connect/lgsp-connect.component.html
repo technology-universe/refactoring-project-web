@@ -52,9 +52,9 @@
                                 </tr>
                             </thead>
                             <tbody *ngIf="listLgsp.length > 0">
-                                <tr *ngFor="let lgsp of listLgsp; index as i">
+                                <tr *ngFor="let lgsp of listLgsp">
                                     <td>
-                                      <p class="mb-1 font-weight-600">{{i+1}}</p>
+                                      <p class="mb-1 font-weight-600">{{lgsp.stt}}</p>
                                     </td>
               
                                     <td>

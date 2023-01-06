@@ -430,6 +430,7 @@
     "lgsp-province": "Tỉnh thành phố",
     "lgsp-limit_request": "Số lượng truy cập cho phép",
     "lgsp-select_province":"Chọn Tỉnh Thành phố",
+    "lgsp-select_status": "Chọn Trạng thái",
 
     "role-infor-modal_title": "Mô tả chi tiết vai trò",
     "role-infor-modal_admin_detail": "Vai trò Quản trị viên, có toàn quyền sử dụng các tính năng của hệ thống.",
@@ -1273,6 +1274,7 @@
     "validate-organization_require": "Vui lòng chọn Đơn vị",
     "validate-role_require": "Vui lòng chọn Vai trò người dùng",
     "validate-province_require": "Vui lòng chọn Tỉnh thành phố",
+    "validate-status_require": "Vui lòng chọn Trạng thái",
     "validate-limitRequest_require" : "Vui lòng nhập số lượng truy cập",
     "validate-limitRequest_invalid":"Số lượng truy cập là số nguyên dương",
     "validate-fullname_require": "Vui lòng nhập đầy đủ họ và tên của bạn",
