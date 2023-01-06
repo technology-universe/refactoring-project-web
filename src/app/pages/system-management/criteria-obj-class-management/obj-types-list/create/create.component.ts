@@ -65,9 +65,18 @@ export class CreateComponent implements OnInit {
   constructor(private modalService: NgbModal) {
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'update';
+  }
+
+  //#endregion
+
+  //#region Hook
+
+  ngOnInit(): void {
     this.actionFormGroup = new FormGroup({
       id: new FormControl(),
-      code: new FormControl('', [Validators.required]),
+      code: new FormControl({ value: '', disabled: true }, [
+        Validators.required,
+      ]),
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
       objClass: new FormControl('', [Validator.TextValidator]),
       show: new FormControl('1', [Validators.required]),
@@ -76,25 +85,18 @@ export class CreateComponent implements OnInit {
 
   //#endregion
 
-  //#region Hook
-
-  ngOnInit(): void {}
-
-  //#endregion
-
   //#region Event
 
   handleSubmit() {
-    const form = this.actionFormGroup.value;
     const data = {
-      id: form.id,
-      code: form.code,
-      name: Basic.trimAndRemoveDoubleSpace(form.name),
-      objClass: form.objClass,
-      show: form.show,
+      id: this.id?.value,
+      code: this.code?.value,
+      name: Basic.trimAndRemoveDoubleSpace(this.name?.value),
+      objClass: this.objClass?.value,
+      show: this.show?.value,
     } as ObjTypeV2Model;
     this.onSubmit.emit(data);
-    
+
     this.modalReference.close();
   }
 
@@ -117,7 +119,7 @@ export class CreateComponent implements OnInit {
         this.closeResult = `Dismissed ${this._getDismissReason(reason)}`;
       }
     );
-    
+
     this._setFormData(data);
     this.title =
       this.actionType === 'create'
@@ -131,6 +133,13 @@ export class CreateComponent implements OnInit {
 
   private _setFormData(data: ObjTypeV2Model) {
     this.actionFormGroup.reset();
+
+    if (this.actionType === 'update') {
+      this.code.disable();
+    } else {
+      this.code.enable();
+    }
+
     if (!data) return;
 
     this.actionFormGroup.setValue({

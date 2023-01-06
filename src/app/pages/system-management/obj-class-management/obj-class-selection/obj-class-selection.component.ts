@@ -117,7 +117,7 @@ export class ObjClassSelectionComponent implements OnInit {
     const code = $event as string;
     if (!code) return;
 
-    const result = this.listFuncModule.find(funcModule => funcModule.code === code);
+    const result = this.listFuncModule?.find(funcModule => funcModule.code === code);
     return result?.name ?? '';
   }
 
