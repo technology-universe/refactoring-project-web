@@ -135,5 +135,9 @@ export const Constant = {
     //TOKEN
     TOKEN_THIRD_PARTY_BY_USER_ID: 'TokenThirdParty/byUserId/{id}',
     TOKEN_THIRD_PARTY_CRUD: 'TokenThirdParty/{id}',
-    TOKEN_THIRD_PARTY_EMAIL : 'TokenThirdParty/Mail/{id}'
+    TOKEN_THIRD_PARTY_EMAIL : 'TokenThirdParty/Mail/{id}',
+    //LGSP
+    SYS_LGSP_CONNECTION: 'SysLGSPConnection',
+    SYS_LGSP_CONNECTION_CRUD: 'SysLGSPConnection/{id}',
+    SYS_LGSP_CONNECTION_LIST_PAGING: 'SysLGSPConnection/listPaging?pageIndex={page}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 }

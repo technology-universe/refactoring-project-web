@@ -91,7 +91,7 @@ export class Level1Component implements OnInit {
     }
 
     loadData(sortOrder: string, sortBy: string, searchKey: string) {
-        this.getProvince(sortBy, sortOrder, searchKey);
+        this.getProvince(sortBy, sortOrder, searchKey)
     }
 
     changeUrl() {
