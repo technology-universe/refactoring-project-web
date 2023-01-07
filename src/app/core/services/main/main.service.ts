@@ -329,6 +329,17 @@ export class MainService {
     return this.http.get(url);
   }
 
+  public getListPagingObjClassV2ByParentObjClassCode(parentObjClassCode = '', sortBy = 'seq', sortOrder = 'asc', pageIndex = '1', pageSize = '10', searchKey = '') {
+    const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST_PAGING)
+    .replace('{sortBy}', sortBy)
+    .replace('{sortOrder}', sortOrder)
+    .replace('{pageIndex}', pageIndex)
+    .replace('{pageSize}', pageSize)
+    .replace('{searchKey}', searchKey)
+    .replace('{parentObjClassCode}', parentObjClassCode);
+    return this.http.get(url);
+  }
+
   public getListObjClassV2ByOtherGroup(sortBy = 'seq', sortOrder = 'asc', pageIndex = '1', pageSize = '10', searchKey = '') {
     const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST_OTHER_PAGING)
     .replace('{sortBy}', sortBy)

@@ -56,9 +56,9 @@ export class ObjClassExtendManagementComponent implements OnInit {
     if (!this.selectedObjClass.id) return;
     console.log(this.selectedObjClass.code);
     if (this.selectedObjClass.code != null)
-      this._getListPagingObjClassV2(this.selectedObjClass.code,'');
+      this._getListPagingObjClassV2(this.selectedObjClass.code);
     else
-      this._getListPagingObjClassV2(null,'');
+      this._getListPagingObjClassV2(null);
   }
   handleSubmitObjClass($event) {
     const data = $event as ObjClassV2Model;
@@ -73,7 +73,7 @@ export class ObjClassExtendManagementComponent implements OnInit {
     const pageIndex = $event as number;
     this.objClassPagination.pageIndex = pageIndex;
 
-    this._getListPagingObjClassV2(this.selectedObjClass.code,'');
+    this._getListPagingObjClassV2(this.selectedObjClass.code);
   }
 
   handleSearchObjClass($event) {
@@ -81,7 +81,7 @@ export class ObjClassExtendManagementComponent implements OnInit {
     this.objClassPagination.pageIndex = 1;
     this.objClassPagination.searchKey = searchKey;
 
-    this._getListPagingObjClassV2(this.selectedObjClass.code,'');
+    this._getListPagingObjClassV2(this.selectedObjClass.code);
   }
 
   handleCreateObjClass() {
@@ -114,13 +114,13 @@ export class ObjClassExtendManagementComponent implements OnInit {
     this._deleteObjClassV2(data);
   }
   //#region ObjClass
-  private _getListPagingObjClassV2(parentObjClassCode: string, groupId: string) {
+  private _getListPagingObjClassV2(parentObjClassCode: string) {
     const sortBy = this.objClassPagination.sortBy;
     const sortOrder = this.objClassPagination.sortOrder;
     const pageIndex = this.objClassPagination.pageIndex.toString();
     const pageSize = this.objClassPagination.pageSize.toString();
     const searchKey = this.objClassPagination.searchKey;
-    this._mainService.getListPagingObjClassV2(parentObjClassCode, groupId, sortBy, sortOrder, pageIndex, pageSize, searchKey).subscribe(
+    this._mainService.getListPagingObjClassV2ByParentObjClassCode(parentObjClassCode, sortBy, sortOrder, pageIndex, pageSize, searchKey).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -137,60 +137,60 @@ export class ObjClassExtendManagementComponent implements OnInit {
   }
   
   private _createObjClassV2(data: ObjClassV2Model) {
-    // this._mainService.createObjClassV2(data).subscribe(
-    //   (rs) => {
-    //     const result = rs as ApiReturnModel;
-    //     if (result.code == 0) {
-    //       if (this.selectedGroupObjClass?.id)
-    //         this._getListPagingObjClassV2(this.selectedGroupObjClass.id);
-    //       this._toastrService.success(result.message);
-    //     } else {
-    //       if (!this._authService.checkInvalidResponse(result))
-    //         this._toastrService.error(result.message);
-    //     }
-    //   },
-    //   (error) => {
-    //     this._toastrService.error(error.message);
-    //   }
-    // );
+    this._mainService.createObjClassV2(data).subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          if (this.selectedObjClass?.id)
+            this._getListPagingObjClassV2(this.selectedObjClass.code);
+          this._toastrService.success(result.message);
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
   }
 
   private _updateObjClassV2(data: ObjClassV2Model) {
-    // this._mainService.updateObjClassV2(data).subscribe(
-    //   (rs) => {
-    //     const result = rs as ApiReturnModel;
-    //     if (result.code == 0) {
-    //       if (this.selectedGroupObjClass?.id)
-    //         this._getListPagingObjClassV2(this.selectedGroupObjClass.id);
-    //       this._toastrService.success(result.message);
-    //     } else {
-    //       if (!this._authService.checkInvalidResponse(result))
-    //         this._toastrService.error(result.message);
-    //     }
-    //   },
-    //   (error) => {
-    //     this._toastrService.error(error.message);
-    //   }
-    // );
+    this._mainService.updateObjClassV2(data).subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          if (this.selectedObjClass?.id)
+            this._getListPagingObjClassV2(this.selectedObjClass.code);
+          this._toastrService.success(result.message);
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
   }
 
   private _deleteObjClassV2(id: string) {
-    // this._mainService.deleteObjClassV2(id).subscribe(
-    //   (rs) => {
-    //     const result = rs as ApiReturnModel;
-    //     if (result.code == 0) {
-    //       if (this.selectedGroupObjClass?.id)
-    //         this._getListPagingObjClassV2(this.selectedGroupObjClass.id);
-    //       this._toastrService.success(result.message);
-    //     } else {
-    //       if (!this._authService.checkInvalidResponse(result))
-    //         this._toastrService.error(result.message);
-    //     }
-    //   },
-    //   (error) => {
-    //     this._toastrService.error(error.message);
-    //   }
-    // );
+    this._mainService.deleteObjClassV2(id).subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          if (this.selectedObjClass?.id)
+            this._getListPagingObjClassV2(this.selectedObjClass.code);
+          this._toastrService.success(result.message);
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
   }
   //#endregion ObjClass
 

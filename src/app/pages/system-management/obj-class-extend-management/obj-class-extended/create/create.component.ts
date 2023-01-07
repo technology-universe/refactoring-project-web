@@ -146,6 +146,7 @@ export class CreateObjClassComponent implements OnInit {
   //#region Event
 
   handleSubmit() {
+    console.log("submit create", this.actionFormGroup.value);
     const form = this.actionFormGroup.value;
     
     const data = {
