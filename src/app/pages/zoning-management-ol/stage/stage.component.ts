@@ -15,7 +15,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
     styleUrls: ['./stage.component.scss']
 })
 export class StageComponent implements OnInit {
-    scrollbarConfig: PerfectScrollbarConfigInterface = { };
+    scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
     listStage: StageModel[] = [];
 

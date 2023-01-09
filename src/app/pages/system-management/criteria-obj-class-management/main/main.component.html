@@ -1,0 +1,62 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <span class="page-title-icon bg-primary text-white mr-2"
+        ><i class="mdi mdi-table-cog mdi-18px"></i
+      ></span>
+      {{ 'sidebar-menu-criteria_obj_class' | translate }}
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            'sidebar-menu-system_management' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+          {{ 'sidebar-menu-criteria_obj_class' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="row">
+    <div class="col-lg-3 col-md-6 col-12 p-1 stretch-card">
+      <obj-class-selection
+        (onChangePage)="handleChangePageObjClass($event)"
+        (onSearch)="handleSearchObjClass($event)"
+        (onSelected)="handleSelectedObjClass($event)"
+        [listObjClassPaging]="listObjClassPaging"
+        class="w-100"
+      ></obj-class-selection>
+    </div>
+    <div class="col-lg-3 col-md-6 col-12 p-1 stretch-card">
+      <criteria-selection
+        (onChangePage)="handleChangePageObjField($event)"
+        (onSearch)="handleSearchObjField($event)"
+        (onSelected)="handleSelectedObjField($event)"
+        [listObjField]="listObjField"
+        [selectedObjField]="selectedObjField"
+        class="w-100"
+      ></criteria-selection>
+    </div>
+    <div class="col-lg-6 col-md-12 col-12 p-1 stretch-card">
+      <obj-types-list
+        class="w-100"
+        [listObjType]="listObjType"
+        (onCreate)="handleCreateObjType()"
+        (onUpdate)="handleUpdateObjType($event)"
+        (onDelete)="handleDeleteObjType($event)"
+      ></obj-types-list>
+    </div>
+  </div>
+</div>
+<!-- <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal> -->
+<!-- <notify-modal [title]="title" [content]="subTitle" [type]="modalType"></notify-modal> -->
+
+<confirm-modal
+  (onClick)="handleSubmitDeleteObjType($event)"
+  [title]="title"
+  [content]="subTitle"
+  [type]="modalType"
+></confirm-modal>
+<create-obj-type (onSubmit)="handleSubmitObjType($event)"></create-obj-type>

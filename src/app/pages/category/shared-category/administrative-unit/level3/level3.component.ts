@@ -23,7 +23,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
     styleUrls: ['./level3.component.scss']
 })
 export class Level3Component implements OnInit {
-    scrollbarConfig: PerfectScrollbarConfigInterface = { };
+    scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
     opSelect: any
     listDistrict: DistrictModel[] = []

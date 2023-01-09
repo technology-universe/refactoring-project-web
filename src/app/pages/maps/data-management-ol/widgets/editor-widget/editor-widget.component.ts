@@ -64,7 +64,7 @@ export class EditorWidgetComponent implements OnInit {
 
   widgetSize: WidgetSize = WidgetSize.MD;
 
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   isHiddenEditorWidget: boolean = true;
 
   selectboxTitle: string = "search-widget-selectbox_title";

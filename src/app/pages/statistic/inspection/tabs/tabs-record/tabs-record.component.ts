@@ -118,7 +118,7 @@ export class TabsRecordComponent implements OnInit {
   newData = [];
 
   layerFields: LayerFieldsModel[];
-  scrollbarBody: PerfectScrollbarConfigInterface = {};
+  scrollbarBody: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   searchKey: string = '';
   subCode: string;

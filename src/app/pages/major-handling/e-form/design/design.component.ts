@@ -29,7 +29,7 @@ export class DesignComponent implements OnInit {
   isShowLoading: boolean = false;
   @ViewChild(ViewAttachFileModalComponent) _fileViewer: ViewAttachFileModalComponent;
   @ViewChild(CreateInputComponent) _actionModal: CreateInputComponent;
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   dataId: string = "";
   showingData: ProcStepEFormDetailModel[] = [];

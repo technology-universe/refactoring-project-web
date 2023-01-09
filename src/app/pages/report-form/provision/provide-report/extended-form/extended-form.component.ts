@@ -34,7 +34,7 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   businessCode: string = "";
   isDisabledForm: boolean = true;
 
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   baseEntData: BaseEntModel = new BaseEntModel;
   reportFileType: string = "ESRReportAttachFile";
   fileInfoScan: FilesUploadModel[] = [];

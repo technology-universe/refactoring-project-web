@@ -16,7 +16,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
   styleUrls: ['./proced-sector-selection.component.scss']
 })
 export class ProcedSectorSelectionComponent implements OnInit {
-  scrollbarConfig: PerfectScrollbarConfigInterface = { };
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @Output() onSelectedProcedSector = new EventEmitter<ProcedSectorEvent>();
   @ViewChild(AdmstrProcedSelectionModalComponent) _selectionModal
   listProcedSectors: AdmstrProcedSectorModel[] = [];

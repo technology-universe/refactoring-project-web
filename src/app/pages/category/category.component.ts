@@ -12,7 +12,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
   styleUrls: ['./category.component.scss']
 })
 export class CategoryComponent implements OnInit {
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   activeUrl: string = "";
   isSharedCategoryPage: boolean = true;
   //sharedCategory

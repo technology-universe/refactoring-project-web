@@ -54,7 +54,7 @@ export class SearchWidgetComponent implements OnInit {
 
   widgetSize: string = "md";
 
-  scrollbarBody: PerfectScrollbarConfigInterface = {};
+  scrollbarBody: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   isHiddenSearchWidget: boolean = true;

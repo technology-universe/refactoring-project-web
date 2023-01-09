@@ -24,7 +24,7 @@ import { MapOLService } from '@app/core/map-ol/services/map.service';
 export class FormComponent implements OnInit {
   // @Output() onMapView = new EventEmitter<any>();
 
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   _data: any = {};
   _title: string = "";
   _layerData: LayerEditorModel;

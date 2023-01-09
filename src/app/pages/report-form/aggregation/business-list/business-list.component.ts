@@ -43,7 +43,7 @@ export class BusinessListComponent implements OnInit {
   fileInfoScan: FilesUploadModel[] = [];
   fileInfoPDF: FilesUploadModel[] = [];
 
-  scrollbarBody: PerfectScrollbarConfigInterface = {};
+  scrollbarBody: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @ViewChild(SampleSaveModalComponent) saveModal;
   @ViewChild(ViewSampleComponent) ViewSampleModal;

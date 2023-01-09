@@ -21,7 +21,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
     styleUrls: ['./level2.component.scss']
 })
 export class Level2Component implements OnInit {
-    scrollbarConfig: PerfectScrollbarConfigInterface = { };
+    scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
     listDistrict: DistrictModel[] = []
     listProvince: ProvinceModel[] = []
     allDistricts: DistrictModel[] = []

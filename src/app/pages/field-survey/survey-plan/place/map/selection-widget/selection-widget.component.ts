@@ -37,7 +37,7 @@ export class SelectionWidgetComponent implements OnInit {
   activeTab: string = surveyActiveTab.CURRENT_DATA;
   _widgetSize: string = "md";
 
-  scrollbarBody: PerfectScrollbarConfigInterface = {};
+  scrollbarBody: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   scrollbarConfig: PerfectScrollbarConfigInterface = {
     suppressScrollX: false,
   };

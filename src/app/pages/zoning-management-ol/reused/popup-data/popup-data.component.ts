@@ -87,7 +87,7 @@ export class PopupDataComponent implements OnInit {
   _isMinimizePopup: boolean = false;
   layerFields: LayerFieldsModel[] = [];
 
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   content: string = "";
   isHiddenPopup: boolean = true;
   //#endregion

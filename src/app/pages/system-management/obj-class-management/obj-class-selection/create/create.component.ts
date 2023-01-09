@@ -120,13 +120,27 @@ export class CreateObjClassComponent implements OnInit {
   constructor(private modalService: NgbModal) {
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'update';
+  }
+
+  //#endregion
+
+  //#region Hook
+
+  ngOnInit(): void {
     this.actionFormGroup = new FormGroup({
       id: new FormControl(),
-      code: new FormControl('', [Validators.required]),
-      codeOnDb: new FormControl('', [Validators.required, Validator.CodeValidator]),
+      code: new FormControl({ value: '', disabled: true }, [
+        Validators.required,
+      ]),
+      codeOnDb: new FormControl({ value: '', disabled: true }, [
+        Validators.required,
+        Validator.CodeValidator,
+      ]),
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
       nameEn: new FormControl('', [Validator.TextValidator]),
-      objClassGroupId: new FormControl(this.groupObjClass, [Validators.required]),
+      objClassGroupId: new FormControl(this.groupObjClass, [
+        Validators.required,
+      ]),
       funcModuleCode: new FormControl('', [Validators.required]),
       hasPerm: new FormControl(null, [Validators.required]),
       hasShape: new FormControl(null, [Validators.required]),
@@ -137,29 +151,21 @@ export class CreateObjClassComponent implements OnInit {
 
   //#endregion
 
-  //#region Hook
-
-  ngOnInit(): void {}
-
-  //#endregion
-
   //#region Event
 
   handleSubmit() {
-    const form = this.actionFormGroup.value;
-    
     const data = {
-      id: form.id,
-      code: form.code,
-      codeOnDb: form.codeOnDb,
-      name: Basic.trimAndRemoveDoubleSpace(form.name),
-      nameEn: Basic.trimAndRemoveDoubleSpace(form.nameEn),
-      objClassGroupId: form.objClassGroupId,
-      funcModuleCode: form.funcModuleCode,
-      hasPerm: form.hasPerm,
-      hasShape: form.hasShape,
-      allowShare: form.allowShare,
-      allowStatistic: form.allowStatistic,
+      id: this.id?.value,
+      code: this.code?.value,
+      codeOnDb: this.codeOnDb?.value,
+      name: Basic.trimAndRemoveDoubleSpace(this.name?.value),
+      nameEn: Basic.trimAndRemoveDoubleSpace(this.nameEn?.value),
+      objClassGroupId: this.objClassGroupId?.value,
+      funcModuleCode: this.funcModuleCode?.value,
+      hasPerm: this.hasPerm?.value,
+      hasShape: this.hasShape?.value,
+      allowShare: this.allowShare?.value,
+      allowStatistic: this.allowStatistic?.value,
     } as ObjClassV2Model;
 
     this.onSubmit.emit(data);
@@ -189,8 +195,8 @@ export class CreateObjClassComponent implements OnInit {
     this._setFormData(data);
     this.title =
       this.actionType === 'create'
-        ? 'obj-class-management-field_obj_class_title-create'
-        : 'obj-class-management-field_obj_class_title-update';
+        ? 'obj-class-management_title-create'
+        : 'obj-class-management_title-update';
   }
 
   close() {
@@ -199,7 +205,20 @@ export class CreateObjClassComponent implements OnInit {
 
   private _setFormData(data: ObjClassV2Model) {
     this.actionFormGroup.reset();
-    this.actionFormGroup.get('objClassGroupId').setValue(data?.objClassGroupId ? data?.objClassGroupId : this.groupObjClass?.id);
+    this.actionFormGroup
+      .get('objClassGroupId')
+      .setValue(
+        data?.objClassGroupId ? data?.objClassGroupId : this.groupObjClass?.id
+      );
+
+    if (this.actionType === 'update') {
+      this.code.disable();
+      this.codeOnDb.disable();
+    } else {
+      this.code.enable();
+      this.codeOnDb.enable();
+    }
+
     if (!data) return;
 
     this.actionFormGroup.setValue({
@@ -208,7 +227,9 @@ export class CreateObjClassComponent implements OnInit {
       codeOnDb: data.codeOnDb ? data.codeOnDb : '',
       name: data.name ? data.name : '',
       nameEn: data.nameEn ? data.nameEn : '',
-      objClassGroupId: data.objClassGroupId ? data.objClassGroupId : this.groupObjClass?.id,
+      objClassGroupId: data.objClassGroupId
+        ? data.objClassGroupId
+        : this.groupObjClass?.id,
       funcModuleCode: data.funcModuleCode ? data.funcModuleCode : '',
       hasPerm: data.hasPerm,
       hasShape: data.hasShape,

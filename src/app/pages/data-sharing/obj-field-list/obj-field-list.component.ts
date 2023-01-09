@@ -18,7 +18,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
   styleUrls: ['./obj-field-list.component.scss']
 })
 export class ObjFieldListComponent implements OnInit {
-  scrollbarConfig: PerfectScrollbarConfigInterface = { };
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @ViewChild(SearchboxComponent) _searchbox;
   @ViewChild(UpdateNameComponent) _updateFieldNameModal;
   //url
