@@ -35,7 +35,7 @@
               {{ 'validate-code_require' | translate }}
             </div>
             <div *ngIf="!code.errors.required && code.invalid">
-              {{ 'validate-code_invalid' | translate }}
+              {{ 'validate-code_invalid_alphanumeric' | translate }}
             </div>
           </div>
         </div>
@@ -63,7 +63,7 @@
               {{ 'validate-code_require' | translate }}
             </div>
             <div *ngIf="!codeOnDb.errors.required && codeOnDb.invalid">
-              {{ 'validate-code_invalid' | translate }}
+              {{ 'validate-code_invalid_alphanumeric' | translate }}
             </div>
           </div>
         </div>
@@ -111,11 +111,8 @@
             *ngIf="nameEn.invalid && (nameEn.dirty || nameEn.touched)"
             class="error-status"
           >
-            <div *ngIf="nameEn.errors.required">
-              {{ 'validate-perm_obj_name_en_require' | translate }}
-            </div>
-            <div *ngIf="!nameEn.errors.required && nameEn.invalid">
-              {{ 'validate-perm_obj_name_en_invalid' | translate }}
+            <div *ngIf="nameEn.invalid">
+              {{ 'validate-name_en_invalid' | translate }}
             </div>
           </div>
         </div>

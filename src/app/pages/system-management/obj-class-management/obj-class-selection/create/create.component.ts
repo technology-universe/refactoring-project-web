@@ -130,14 +130,14 @@ export class CreateObjClassComponent implements OnInit {
     this.actionFormGroup = new FormGroup({
       id: new FormControl(),
       code: new FormControl({ value: '', disabled: true }, [
-        Validators.required,
+        Validators.required, Validator.Anphanumeric
       ]),
       codeOnDb: new FormControl({ value: '', disabled: true }, [
         Validators.required,
-        Validator.CodeValidator,
+        Validator.Anphanumeric,
       ]),
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
-      nameEn: new FormControl('', [Validator.TextValidator]),
+      nameEn: new FormControl('', [Validator.EnglishValidator]),
       objClassGroupId: new FormControl(this.groupObjClass, [
         Validators.required,
       ]),

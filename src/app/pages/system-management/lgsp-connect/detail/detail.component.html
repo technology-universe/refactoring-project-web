@@ -1,0 +1,164 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <button class="btn btn-exit" title="{{ 'global_back' | translate }}" (click)="back()">
+                <i class="mdi mdi-keyboard-backspace"></i>
+            </button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-system_management" | translate}}</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a routerLink="/system-management/lgsp">{{"sidebar-menu-system_management_lgsp" | translate}}</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    {{ "lgsp-detail-title" | translate }}
+                </li>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="detail-page">
+                <div class="row" *ngIf="lgspDetail">
+                    <div class="col-md-8 col-12 pl-5 pr-5 stretch-card">
+                        <div class="group-infor mt-3">
+                            <label class="group-label">{{"lgsp-detail-title" | translate}}</label>
+                            <div class="group-content pl-3">
+                                <div class="row mb-1">
+                                    <p class="col-form-p col-lg-4 col-md-4 col-4 font-weight-bold">
+                                        {{ "lgsp-code" | translate }}:
+                                    </p>
+                                    <div class="col-lg-8 col-md-8 col-8">
+                                        <p class="mb-3" title="{{ 'lgsp-code' | translate }}">
+                                            <span class="font-weight-bold">{{ lgspDetail.code }}</span>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="row mb-1">
+                                    <p class="col-form-p col-lg-4 col-md-4 col-4 font-weight-bold">
+                                        {{ "lgsp-name" | translate }}:
+                                    </p>
+                                    <div class="col-lg-8 col-md-8 col-8">
+                                        <span>{{ lgspDetail.name }}</span>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-1">
+                                    <p class="col-form-p col-lg-4 col-md-4 col-4 font-weight-bold">
+                                        {{ "user-note" | translate }}:
+                                    </p>
+                                    <div class="col-lg-8 col-md-8 col-8">
+                                        <span *ngIf="lgspDetail.note">
+                                            {{lgspDetail.note}}
+                                        </span>
+                                        <span *ngIf="!lgspDetail.note">
+                                            <i>{{ "global_no-infor" | translate }}</i>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="row mb-1">
+                                    <p class="col-form-p col-lg-4 col-md-4 col-4 font-weight-bold">
+                                        {{ "user-status" | translate }}:
+                                    </p>
+                                    <div class="col-lg-8 col-md-8 col-8">
+                                        <label *ngIf="lgspDetail.statusCode === '0'"
+                                            class="badge badge-pill badge-bg-danger">
+                                            Không hoạt động
+                                        </label>
+                                        <label *ngIf="lgspDetail.statusCode === '1'"
+                                            class="badge badge-pill badge-bg-success">
+                                            Hoạt động
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="group-content pl-3">
+                                <div class="row mb-1">
+                                    <p class="col-form-p col-lg-4 col-md-4 col-4 font-weight-bold">
+                                        {{ "lgsp-ip" | translate }}:
+                                    </p>
+                                    <div class="col-lg-8 col-md-8 col-8">
+                                        <span>
+                                            <a href="{{ lgspDetail.ip }}" *ngIf="lgspDetail.ip">
+                                                {{ lgspDetail.ip }}
+                                            </a>
+                                        </span>
+                                        <span *ngIf="!lgspDetail.ip">
+                                            <i>{{ "global_no-infor" | translate }}</i>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="row mb-2">
+                                    <p class="col-form-p col-lg-4 col-md-4 col-4 font-weight-bold">
+                                        {{ "lgsp-date" | translate }}:
+                                    </p>
+                                    <div class="col-lg-8 col-md-8 col-8">
+                                        <p class="mb-3">
+                                            <span class="font-weight-600">
+                                                {{ 'lgsp-start_date' | translate }}:
+                                            </span>
+                                            <span class="pl-2" *ngIf="lgspDetail.startDate">
+                                                {{lgspDetail.startDate}}
+                                            </span>
+                                            <span *ngIf="!lgspDetail.startDate" class="not-found-content pl-2">
+                                                <i>{{ "global_no-infor" | translate }}</i>
+                                            </span>
+                                        </p>
+                                        <p class="mb-3">
+                                            <span class="font-weight-600">
+                                                {{ 'lgsp-end_date' | translate }}:
+                                            </span>
+                                            <span class="pl-2" *ngIf="lgspDetail.expiredDate">
+                                                {{lgspDetail.expiredDate}}
+                                            </span>
+                                            <span *ngIf="!lgspDetail.expiredDate" class="not-found-content pl-2">
+                                                <i>{{ "global_no-infor" | translate }}</i>
+                                            </span>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="row mb-1">
+                                    <p class="col-form-p col-lg-4 col-md-4 col-4 font-weight-bold">
+                                        {{ "lgsp-limit_request" | translate }}:
+                                    </p>
+                                    <div class="col-lg-8 col-md-8 col-8">
+                                        <span *ngIf="lgspDetail.limitRequest">
+                                            {{ lgspDetail.limitRequest }}
+                                        </span>
+                                        <span *ngIf="!lgspDetail.limitRequest">
+                                            <i>{{ "global_no-infor" | translate }}</i>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="row mb-1">
+                                    <p class="col-form-p col-lg-4 col-md-4 col-4 font-weight-bold">
+                                        {{ "lgsp-province" | translate }}:
+                                    </p>
+                                    <div class="col-lg-8 col-md-8 col-8">
+                                        <span *ngIf="province" class="font-weight-600">
+                                            {{ province.name }}
+                                        </span>
+                                        <span *ngIf="!province">
+                                            <i>{{ "global_no-infor" | translate }}</i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-100 mt-3 text-center">
+                        <button class="btn btn-primary p-2" (click)="edit()"><span class="mdi mdi-pencil"></span>
+                            {{'global_edit' | translate}}</button>
+                        <button class="btn btn-danger p-2 ml-2" (click)="delete()"><span class="mdi mdi-delete"></span>
+                            {{'global_delete' | translate}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
