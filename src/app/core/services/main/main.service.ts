@@ -4,7 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 import { Constant as MainConst } from '@core/constant/api-main/Constant';
 import { Constant as SystemConst } from '@core/constant/api-system/Constant';
-import { GroupObjClassModel, ObjClassV2Model, ObjFieldV2Model } from '@app/shared/models/main.model';
+import { GroupObjClassModel, ObjClassV2Model, ObjFieldV2Model, ObjTypeV2Model } from '@app/shared/models/main.model';
 
 @Injectable({
   providedIn: 'root'
@@ -287,12 +287,13 @@ export class MainService {
     return this.http.get(url);
   }
 
-  public getListPagingGroupObjClassV2(sortBy = 'seq', sortOrder = 'asc', pageIndex = '1', pageSize = '10') {
+  public getListPagingGroupObjClassV2(sortBy = 'seq', sortOrder = 'asc', pageIndex = '1', pageSize = '10', searchKey = '') {
     const url = this.systemApiUrl.concat(LayerConstant.GROUP_OBJ_CLASS_V2_GET_LIST_PAGING)
     .replace('{sortBy}', sortBy)
     .replace('{sortOrder}', sortOrder)
     .replace('{pageIndex}', pageIndex)
-    .replace('{pageSize}', pageSize);
+    .replace('{pageSize}', pageSize)
+    .replace('{searchKey}', searchKey);
     return this.http.get(url);
   }
 
@@ -316,13 +317,23 @@ export class MainService {
     return this.http.delete(url);
   }
 
-  public getListPagingObjClassV2(hasPerms = '', hasShapes = '', funcModuleCodes = '', code = '', subCode = '', searchKey = '') {
+  public getListPagingObjClassV2(objClassGroupId = '', sortBy = 'seq', sortOrder = 'asc', pageIndex = '1', pageSize = '10', searchKey = '') {
     const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST_PAGING)
-    .replace('{hasPerms}', hasPerms)
-    .replace('{hasShapes}', hasShapes)
-    .replace('{funcModuleCodes}', funcModuleCodes)
-    .replace('{code}', code)
-    .replace('{subCode}', subCode)
+    .replace('{sortBy}', sortBy)
+    .replace('{sortOrder}', sortOrder)
+    .replace('{pageIndex}', pageIndex)
+    .replace('{pageSize}', pageSize)
+    .replace('{searchKey}', searchKey)
+    .replace('{objClassGroupId}', objClassGroupId);
+    return this.http.get(url);
+  }
+
+  public getListObjClassV2ByOtherGroup(sortBy = 'seq', sortOrder = 'asc', pageIndex = '1', pageSize = '10', searchKey = '') {
+    const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST_OTHER_PAGING)
+    .replace('{sortBy}', sortBy)
+    .replace('{sortOrder}', sortOrder)
+    .replace('{pageIndex}', pageIndex)
+    .replace('{pageSize}', pageSize)
     .replace('{searchKey}', searchKey);
     return this.http.get(url);
   }
@@ -361,6 +372,19 @@ export class MainService {
     return this.http.get(url);
   }
 
+  public getListPagingObjFieldV2ByCode(sortBy = 'name', sortOrder = 'asc', searchKey = '', pageIndex = '1', pageSize = '10', objClassCode = '', objClassSubCode = '', level = '1') {
+    const url = this.systemApiUrl.concat(LayerConstant.OBJ_FIELD_V2_GET_LIST_PAGING_BY_CODE)
+    .replace('{sortBy}', sortBy)
+    .replace('{sortOrder}', sortOrder)
+    .replace('{searchKey}', searchKey)
+    .replace('{pageIndex}', pageIndex)
+    .replace('{pageSize}', pageSize)
+    .replace('{objClassCode}', objClassCode)
+    .replace('{objClassSubCode}', objClassSubCode)
+    .replace('{level}', level);
+    return this.http.get(url);
+  }
+
   public getListObjFieldV2(sortBy = 'seqNum', sortOrder = 'asc', objClassCode = '', objClassSubCode = '') {
     const url = this.systemApiUrl.concat(LayerConstant.OBJ_FIELD_V2_GET_LIST)
     .replace('{sortBy}', sortBy)
@@ -382,6 +406,21 @@ export class MainService {
 
   public deleteObjFieldV2(id) {
     const url = this.systemApiUrl.concat(LayerConstant.OBJ_FIELD_V2_CRUD).concat(`/${id}`);
+    return this.http.delete(url);
+  }
+
+  public createObjTypeV2(data: ObjTypeV2Model) {
+    const url = this.catApiUrl.concat(LayerConstant.OBJ_TYPE_V2_CRUD);
+    return this.http.post(url, data);
+  }
+
+  public updateObjTypeV2(data: ObjTypeV2Model) {
+    const url = this.catApiUrl.concat(LayerConstant.OBJ_TYPE_V2_CRUD).concat(`/${data.id}`);
+    return this.http.put(url, data);
+  }
+
+  public deleteObjTypeV2(id) {
+    const url = this.catApiUrl.concat(LayerConstant.OBJ_TYPE_V2_CRUD).concat(`/${id}`);
     return this.http.delete(url);
   }
 }

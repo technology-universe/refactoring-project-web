@@ -28,7 +28,7 @@ export class PopupExtendSurveyComponent implements OnInit {
   page: number = 1;
   pageSize: number = 5;
   isHiddenPopup: boolean = true;
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   isShowingTime: boolean = false;
 
   _popupPosition: string = "md";

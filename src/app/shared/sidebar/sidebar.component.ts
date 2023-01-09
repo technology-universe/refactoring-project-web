@@ -42,7 +42,7 @@ export class SidebarComponent implements OnInit {
   sidebarData: SidebarParent[] = [];
   sidebarEntData: SidebarParent = new SidebarParent();
   showMenuData: SidebarParent[] = [];
-  scrollbarConfigSidebar: PerfectScrollbarConfigInterface = {};
+  scrollbarConfigSidebar: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   avatarUrl: string;
   isAdmin: boolean = false;
   isEnt: boolean = false;

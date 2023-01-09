@@ -19,7 +19,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
     styleUrls: ['./legal-document-type.component.scss']
 })
 export class LegalDocumentTypeComponent implements OnInit {
-    scrollbarConfig: PerfectScrollbarConfigInterface = { };
+    scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
     allLegalDocumentTypes: LegalDocumentTypeModel[] = [];
     listLegalDocTypeSync: LegalDocumentTypeModel[] = []
 

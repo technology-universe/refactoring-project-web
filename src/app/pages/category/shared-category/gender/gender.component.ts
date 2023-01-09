@@ -20,7 +20,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
     styleUrls: ['./gender.component.scss']
 })
 export class GenderComponent implements OnInit {
-    scrollbarConfig: PerfectScrollbarConfigInterface = { };
+    scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
     allGenders: GenderModel[] = [];
     listGenderSync: GenderModel[] = []
     page: number = 1;

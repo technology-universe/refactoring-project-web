@@ -18,7 +18,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
   styleUrls: ['./main.component.scss']
 })
 export class MainComponent implements OnInit {
-  scrollbarConfig: PerfectScrollbarConfigInterface = { };
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @ViewChild(MapComponent) _map;
   @ViewChild(ObjFieldListComponent) _objFieldListComp;
   @ViewChild(UpdateNameComponent) _updateFieldNameModal;

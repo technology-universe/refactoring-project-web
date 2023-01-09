@@ -31,7 +31,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
     /**********************************************
     **Component chỉnh sửa phân bổ quy hoạch chợ**
     *********************************************/
-    scrollbarConfig: PerfectScrollbarConfigInterface = {};
+    scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
     @ViewChild(ConfirmModalComponent) deleteModal;
     @Output() onClose = new EventEmitter<object>();
     @Output() choseLocation = new EventEmitter<object>();

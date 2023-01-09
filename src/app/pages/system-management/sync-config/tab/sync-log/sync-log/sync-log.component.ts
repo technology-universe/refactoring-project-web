@@ -15,7 +15,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
   styleUrls: ['./sync-log.component.scss']
 })
 export class SyncLogComponent implements OnInit {
-    scrollbarConfig: PerfectScrollbarConfigInterface = { };
+    scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
     logPaging: SyncLogPagingModel
     listLog: SyncLogModel[] = []

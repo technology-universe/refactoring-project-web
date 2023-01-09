@@ -16,7 +16,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
   styleUrls: ['./main-criteria-selection.component.scss']
 })
 export class MainCriteriaSelectionComponent implements OnInit {
-  scrollbarConfig: PerfectScrollbarConfigInterface = { };
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @Output() onSelectedCriteria = new EventEmitter<CriteriaEvent>();
   @ViewChild(SubCriteriaListComponent) _subCriteriaComponent;
   selectedProcedSector: AdmstrProcedSectorModel;

@@ -53,7 +53,7 @@ export class DetailComponent implements OnInit, OnDestroy {
       this.loadObjClassData();
     })
   }
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   // Delete Modal
   public title: string;

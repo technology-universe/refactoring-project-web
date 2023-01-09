@@ -19,7 +19,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
   styleUrls: ['./main.component.scss']
 })
 export class MainComponent implements OnInit {
-  scrollbarConfig: PerfectScrollbarConfigInterface = { };
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   allBusinessAdmstrUnitTypes: BusinessAdmstrUnitTypeModel[] = [];
 
   page: number = 1;

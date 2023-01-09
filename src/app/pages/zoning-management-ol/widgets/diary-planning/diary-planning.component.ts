@@ -17,7 +17,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
   styleUrls: ['./diary-planning.component.scss']
 })
 export class DiaryPlanningComponent implements OnInit {
-  scrollbarConfig: PerfectScrollbarConfigInterface = { };
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   @ViewChild('deleteModal') deleteModal;
   @Output() passEntry: EventEmitter<any> = new EventEmitter();

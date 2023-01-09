@@ -21,7 +21,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 	styleUrls: ['./icon.component.scss']
 })
 export class IconComponent implements OnInit {
-	scrollbarConfig: PerfectScrollbarConfigInterface = { };
+	scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 	apiUrl = environment.MAIN_API_URL;
 	folder = Constant.INDICATOR_ICON_DOWNLOAD.replace("{id}", "");
 	

@@ -30,7 +30,7 @@ export class LayerListComponent implements OnInit {
   
   _widgetSize: string = "md";
 
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   content: string = "";
   searchKey: string = "";
   isHiddenLayerList: boolean = true;

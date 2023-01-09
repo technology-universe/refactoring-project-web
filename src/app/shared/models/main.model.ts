@@ -203,3 +203,11 @@ export class ObjFieldV2Model {
     validateRegex?: string;
     extra: string;
 }
+
+export class ObjTypeV2Model {
+    id: string;
+    code: string;
+    name: string;
+    objClass: string;
+    show: string;
+}

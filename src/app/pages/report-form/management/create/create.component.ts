@@ -30,7 +30,7 @@ export class CreateComponent implements OnInit {
 
     isCreatePage: boolean = true;
     isShowLoading: boolean = false;
-    scrollbarConfig: PerfectScrollbarConfigInterface = {};
+    scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
     _returnData: object = {};
     _statusData: [] = [];
     _statusUrl: string = ""

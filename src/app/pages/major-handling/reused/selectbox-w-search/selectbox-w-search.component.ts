@@ -34,7 +34,7 @@ export class SelectboxWSearchForDocComponent implements OnInit {
   sub1: string;
   sub2: string;
   searchKey: string = "";
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   showingData: any = [];
   firstTitle: string = "";
 

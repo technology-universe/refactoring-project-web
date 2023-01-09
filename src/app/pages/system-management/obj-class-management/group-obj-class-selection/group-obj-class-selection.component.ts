@@ -23,7 +23,7 @@ export class GroupObjClassSelectionComponent implements OnInit {
     this._listGroupObjClass = value;
   }
   get listGroupObjClass(): GroupObjClassModel[] {
-    const result = !this.searchKey
+    const searchList = !this.searchKey
       ? this._listGroupObjClass
       : this._listGroupObjClass.filter(
           (groupObjClass) =>
@@ -31,7 +31,9 @@ export class GroupObjClassSelectionComponent implements OnInit {
             this.includeString(groupObjClass.name, this.searchKey) ||
             this.includeString(groupObjClass.nameEn, this.searchKey)
         );
-    return result ?? [];
+
+    const result = searchList ?? [];
+    return [this._otherGroupObjClass, ...result];
   }
 
   @Output() onCreate = new EventEmitter();
@@ -45,11 +47,18 @@ export class GroupObjClassSelectionComponent implements OnInit {
 
   //#region Variable
 
+  private _otherGroupObjClass: GroupObjClassModel = {
+    id: 'other',
+    seq: -1,
+    code: 'other',
+    name: 'Nhóm khác',
+    nameEn: 'Other',
+  };
   private _listGroupObjClass: GroupObjClassModel[];
   private _selectedGroupObjClass: GroupObjClassModel;
 
   // scrollbar
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   // pagination
   page: number = 1;
@@ -91,19 +100,19 @@ export class GroupObjClassSelectionComponent implements OnInit {
     this.page = 1;
   }
 
-  handleCreate() {
-    this.onCreate.emit();
-  }
+  // handleCreate() {
+  //   this.onCreate.emit();
+  // }
 
-  handleUpdate($event) {
-    const data = $event as GroupObjClassModel;
-    this.onUpdate.emit(data);
-  }
+  // handleUpdate($event) {
+  //   const data = $event as GroupObjClassModel;
+  //   this.onUpdate.emit(data);
+  // }
 
-  handleDelete($event) {
-    const data = $event as GroupObjClassModel;
-    this.onDelete.emit(data.id);
-  }
+  // handleDelete($event) {
+  //   const data = $event as GroupObjClassModel;
+  //   this.onDelete.emit(data.id);
+  // }
 
   //#endregion
 

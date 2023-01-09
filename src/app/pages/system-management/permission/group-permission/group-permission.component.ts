@@ -19,7 +19,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
   styleUrls: ['./group-permission.component.scss']
 })
 export class GroupPermissionComponent implements OnInit {
-  scrollbarConfig: PerfectScrollbarConfigInterface = { };
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @Output() onSelectGroupPermission = new EventEmitter<object>();
   @Output() onDeleteGroupPermission = new EventEmitter<object>();
   //delete modal

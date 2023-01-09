@@ -19,7 +19,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
     styleUrls: ['./nationality.component.scss']
 })
 export class NationalityComponent implements OnInit {
-    scrollbarConfig: PerfectScrollbarConfigInterface = { };
+    scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
     allNationalitys: NationalityModel[] = [];
     listNationalitySync: NationalityModel[] = [];
     page: number = 1;

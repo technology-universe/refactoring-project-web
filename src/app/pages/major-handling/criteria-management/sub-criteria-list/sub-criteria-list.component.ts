@@ -15,7 +15,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
   styleUrls: ['./sub-criteria-list.component.scss']
 })
 export class SubCriteriaListComponent implements OnInit {
-  scrollbarConfig: PerfectScrollbarConfigInterface = { };
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   listCriteriaChildren: CriteriaModel[] = [];
 
   selectedProcedSector: AdmstrProcedSectorModel;
