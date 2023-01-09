@@ -103,7 +103,7 @@
                                                 {{ 'lgsp-start_date' | translate }}:
                                             </span>
                                             <span class="pl-2" *ngIf="lgspDetail.startDate">
-                                                {{lgspDetail.startDate}}
+                                                {{formatDate(lgspDetail.startDate)}}
                                             </span>
                                             <span *ngIf="!lgspDetail.startDate" class="not-found-content pl-2">
                                                 <i>{{ "global_no-infor" | translate }}</i>
@@ -114,7 +114,7 @@
                                                 {{ 'lgsp-end_date' | translate }}:
                                             </span>
                                             <span class="pl-2" *ngIf="lgspDetail.expiredDate">
-                                                {{lgspDetail.expiredDate}}
+                                                {{formatDate(lgspDetail.expiredDate)}}
                                             </span>
                                             <span *ngIf="!lgspDetail.expiredDate" class="not-found-content pl-2">
                                                 <i>{{ "global_no-infor" | translate }}</i>
