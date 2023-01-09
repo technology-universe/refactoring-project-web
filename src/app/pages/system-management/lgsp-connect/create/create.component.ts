@@ -69,7 +69,7 @@ export class CreateComponent implements OnInit {
     this.checkUrl();
     if (!this.isCreatePage && this.lgspId){
       this.loadData();
-    }
+    }  
   }
 
   getCurrentDate() {
@@ -199,7 +199,7 @@ export class CreateComponent implements OnInit {
       provinceCode: form.provinceCode ? form.provinceCode : null,
       limitRequest: form.limitRequest ? form.limitRequest : null,
       status:{
-        code: (form.statusCode) ? "1": "0"
+        code: form.statusCode == '1' ? "1": "0"
       },
     };
     if (this.isCreatePage){
