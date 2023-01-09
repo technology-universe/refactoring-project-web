@@ -32,7 +32,10 @@ import { APP_BASE_HREF } from "@angular/common";
 })
 export class SidebarComponent implements OnInit {
   @Input() set menu(value: SidebarParent[]) {
-    this.showMenuData = value;
+    this._showMenuData = value;
+  }
+  get showMenuData(): SidebarParent[] {
+    return this.searchMenuLocal() ?? [];
   }
 
   public uiBasicCollapsed = false;
@@ -41,7 +44,7 @@ export class SidebarComponent implements OnInit {
   activeUrl: string = "";
   sidebarData: SidebarParent[] = [];
   sidebarEntData: SidebarParent = new SidebarParent();
-  showMenuData: SidebarParent[] = [];
+  _showMenuData: SidebarParent[] = [];
   scrollbarConfigSidebar: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   avatarUrl: string;
   isAdmin: boolean = false;
@@ -597,14 +600,32 @@ export class SidebarComponent implements OnInit {
   //#endregion
 
   //#region Search Menu
-  searchMenuLocal(str: string) {
-    str = str.toLowerCase();
-    let returnData = [] as SidebarParent[];
-    for (let data of this.sidebarData) {
-      if (data.name.toLowerCase().includes(str)) returnData.push(data);
+  // searchMenuLocal(str: string) {
+  //   str = str.toLowerCase();
+  //   let returnData = [] as SidebarParent[];
+  //   for (let data of this.sidebarData) {
+  //     if (data.name.toLowerCase().includes(str)) returnData.push(data);
+  //     else if (data.child.length > 0) {
+  //       for (let child of data.child) {
+  //         if (child.name.toLowerCase().includes(str)) {
+  //           data.isExpand = true;
+  //           returnData.push(data);
+  //           break;
+  //         }
+  //       }
+  //     }
+  //   }
+  //   return returnData;
+  // }
+
+  searchMenuLocal() {
+    const searchKey = this.searchKey.toLowerCase();
+    const returnData = [] as SidebarParent[];
+    for (let data of this._showMenuData) {
+      if (data.name.toLowerCase().includes(searchKey)) returnData.push(data);
       else if (data.child.length > 0) {
         for (let child of data.child) {
-          if (child.name.toLowerCase().includes(str)) {
+          if (child.name.toLowerCase().includes(searchKey)) {
             data.isExpand = true;
             returnData.push(data);
             break;
@@ -617,7 +638,7 @@ export class SidebarComponent implements OnInit {
 
   search($event) {
     this.searchKey = $event.search_string;
-    this.showMenuData = this.searchMenuLocal(this.searchKey);
+    // this.showMenuData = this.searchMenuLocal(this.searchKey);
   }
 
   initSearchMenu(divId) {
@@ -625,12 +646,13 @@ export class SidebarComponent implements OnInit {
     searchDom.addEventListener(
       "keydown",
       this.delay(function (e) {
-        if (searchDom.value) {
-          this.showMenuData = this.searchMenuLocal(searchDom.value);
-          return;
-        } else {
-          this.showMenuData = this.sidebarData;
-        }
+        this.searchKey = searchDom.value;
+        // if (searchDom.value) {
+        //   this.showMenuData = this.searchMenuLocal(searchDom.value);
+        //   return;
+        // } else {
+        //   this.showMenuData = this.sidebarData;
+        // }
       }, 300).bind(this)
     );
   }
