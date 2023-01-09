@@ -29,75 +29,82 @@
                             <label class="group-label">{{"lgsp-detail-title" | translate}}</label>
                             <div class="group-content pl-3">
                                 <div class="row mb-1">
-                                    <p class="col-form-p col-lg-4 col-md-4 col-4 font-weight-bold">
+                                    <p class="detail-title col-lg-5 col-md-4 col-4 font-weight-bold">
                                         {{ "lgsp-code" | translate }}:
                                     </p>
-                                    <div class="col-lg-8 col-md-8 col-8">
+                                    <div class="col-lg-7 col-md-8 col-8">
                                         <p class="mb-3" title="{{ 'lgsp-code' | translate }}">
                                             <span class="font-weight-bold">{{ lgspDetail.code }}</span>
                                         </p>
                                     </div>
                                 </div>
                                 <div class="row mb-1">
-                                    <p class="col-form-p col-lg-4 col-md-4 col-4 font-weight-bold">
+                                    <p class="detail-title col-lg-5 col-md-4 col-4 font-weight-bold">
                                         {{ "lgsp-name" | translate }}:
                                     </p>
-                                    <div class="col-lg-8 col-md-8 col-8">
-                                        <span>{{ lgspDetail.name }}</span>
+                                    <div class="col-lg-7 col-md-8 col-8">
+                                        <p class="mb-3" title="{{ 'lgsp-name' | translate }}">
+                                            <span>{{ lgspDetail.name }}</span>
+                                        </p>                          
                                     </div>
                                 </div>
 
                                 <div class="row mb-1">
-                                    <p class="col-form-p col-lg-4 col-md-4 col-4 font-weight-bold">
+                                    <p class="detail-title col-lg-5 col-md-4 col-4 font-weight-bold">
                                         {{ "user-note" | translate }}:
                                     </p>
-                                    <div class="col-lg-8 col-md-8 col-8">
-                                        <span *ngIf="lgspDetail.note">
-                                            {{lgspDetail.note}}
-                                        </span>
-                                        <span *ngIf="!lgspDetail.note">
-                                            <i>{{ "global_no-infor" | translate }}</i>
-                                        </span>
+                                    <div class="col-lg-7 col-md-8 col-8">
+                                        <p class="mb-3" title="{{ 'user-note' | translate }}">
+                                            <span *ngIf="lgspDetail.note">
+                                                {{lgspDetail.note}}
+                                            </span>
+                                            <span *ngIf="!lgspDetail.note">
+                                                <i>{{ "global_no-infor" | translate }}</i>
+                                            </span>
+                                        </p>                                
                                     </div>
                                 </div>
                                 <div class="row mb-1">
-                                    <p class="col-form-p col-lg-4 col-md-4 col-4 font-weight-bold">
+                                    <p class="detail-title col-lg-5 col-md-4 col-4 font-weight-bold">
                                         {{ "user-status" | translate }}:
                                     </p>
-                                    <div class="col-lg-8 col-md-8 col-8">
-                                        <label *ngIf="lgspDetail.statusCode === '0'"
+                                    <div class="col-lg-7 col-md-8 col-8">
+                                        <p class="mb-3" title="{{ 'user-status' | translate }}">
+                                            <label *ngIf="lgspDetail.statusCode === '0'"
                                             class="badge badge-pill badge-bg-danger">
-                                            Không hoạt động
-                                        </label>
-                                        <label *ngIf="lgspDetail.statusCode === '1'"
-                                            class="badge badge-pill badge-bg-success">
-                                            Hoạt động
-                                        </label>
+                                                Không hoạt động
+                                            </label>
+                                            <label *ngIf="lgspDetail.statusCode === '1'"
+                                                class="badge badge-pill badge-bg-success">
+                                                Hoạt động
+                                            </label>
+                                        </p> 
+                                        
                                     </div>
-                                </div>
-                            </div>
-
-                            <div class="group-content pl-3">
+                                </div>   
                                 <div class="row mb-1">
-                                    <p class="col-form-p col-lg-4 col-md-4 col-4 font-weight-bold">
+                                    <p class="detail-title col-lg-5 col-md-4 col-4 font-weight-bold">
                                         {{ "lgsp-ip" | translate }}:
                                     </p>
-                                    <div class="col-lg-8 col-md-8 col-8">
-                                        <span>
-                                            <a href="{{ lgspDetail.ip }}" *ngIf="lgspDetail.ip">
-                                                {{ lgspDetail.ip }}
-                                            </a>
-                                        </span>
-                                        <span *ngIf="!lgspDetail.ip">
-                                            <i>{{ "global_no-infor" | translate }}</i>
-                                        </span>
+                                    <div class="col-lg-7 col-md-8 col-8">
+                                        <p class="mb-3" title="{{ 'lgsp-ip' | translate }}">
+                                            <span>
+                                                <a href="{{ lgspDetail.ip }}" *ngIf="lgspDetail.ip">
+                                                    {{ lgspDetail.ip }}
+                                                </a>
+                                            </span>
+                                            <span *ngIf="!lgspDetail.ip">
+                                                <i>{{ "global_no-infor" | translate }}</i>
+                                            </span>
+                                        </p>   
+                                        
                                     </div>
                                 </div>
                                 <div class="row mb-2">
-                                    <p class="col-form-p col-lg-4 col-md-4 col-4 font-weight-bold">
+                                    <p class="detail-title col-lg-5 col-md-4 col-4 font-weight-bold">
                                         {{ "lgsp-date" | translate }}:
                                     </p>
-                                    <div class="col-lg-8 col-md-8 col-8">
+                                    <div class="col-lg-7 col-md-8 col-8">
                                         <p class="mb-3">
                                             <span class="font-weight-600">
                                                 {{ 'lgsp-start_date' | translate }}:
@@ -123,29 +130,34 @@
                                     </div>
                                 </div>
                                 <div class="row mb-1">
-                                    <p class="col-form-p col-lg-4 col-md-4 col-4 font-weight-bold">
+                                    <p class="detail-title col-lg-5 col-md-4 col-4 font-weight-bold">
                                         {{ "lgsp-limit_request" | translate }}:
                                     </p>
-                                    <div class="col-lg-8 col-md-8 col-8">
-                                        <span *ngIf="lgspDetail.limitRequest">
-                                            {{ lgspDetail.limitRequest }}
-                                        </span>
-                                        <span *ngIf="!lgspDetail.limitRequest">
-                                            <i>{{ "global_no-infor" | translate }}</i>
-                                        </span>
+                                    <div class="col-lg-7 col-md-4 col-4">
+                                        <p class="mb-3" title="{{ 'lgsp-limit_request' | translate }}">
+                                            <span *ngIf="lgspDetail.limitRequest">
+                                                {{ lgspDetail.limitRequest }}
+                                            </span>
+                                            <span *ngIf="!lgspDetail.limitRequest">
+                                                <i>{{ "global_no-infor" | translate }}</i>
+                                            </span>
+                                        </p>  
                                     </div>
                                 </div>
                                 <div class="row mb-1">
-                                    <p class="col-form-p col-lg-4 col-md-4 col-4 font-weight-bold">
+                                    <p class="detail-title col-lg-5 col-md-4 col-4 font-weight-bold">
                                         {{ "lgsp-province" | translate }}:
                                     </p>
-                                    <div class="col-lg-8 col-md-8 col-8">
-                                        <span *ngIf="province" class="font-weight-600">
-                                            {{ province.name }}
-                                        </span>
-                                        <span *ngIf="!province">
-                                            <i>{{ "global_no-infor" | translate }}</i>
-                                        </span>
+                                    <div class="col-lg-7 col-md-8 col-8">
+                                        <p class="mb-3" title="{{ 'lgsp-province' | translate }}">
+                                            <span *ngIf="province" class="font-weight-600">
+                                                {{ province.name }}
+                                            </span>
+                                            <span *ngIf="!province">
+                                                <i>{{ "global_no-infor" | translate }}</i>
+                                            </span>
+                                        </p>  
+                                        
                                     </div>
                                 </div>
                             </div>
