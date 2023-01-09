@@ -95,7 +95,6 @@ export class LgspConnectComponent implements OnInit {
           lgsp.stt = index + 1;
           index += 1;
         })
-        console.log(this.listLgsp);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }

@@ -20,7 +20,7 @@
     </nav>
   </div>
 
-  <div class="card full-height" style="min-width: 60rem;">
+  <div class="card full-height">
     <div class="card-body">
         <div class="row">
             <div class="col-12 pt-0 pb-0">
@@ -39,9 +39,9 @@
             </div>
             <div class="col-12 pt-0 pb-0">
                 <div class="table-responsive">
-                    <!-- <perfect-scrollbar [config]="scrollbarConfig"> -->
+                    <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 18.5em)" *ngIf="listLgsp.length > 0">
                         <table class="table table-hover fixed-width">
-                            <thead class="table-light">
+                            <thead class="table-light header-table-fix">
                                 <tr >
                                     <th style="width: 25px;">STT</th>                            
                                     <th class="row-w-20-perc">{{'lgsp-code' | translate}}</th>
@@ -51,7 +51,7 @@
                                     <th class="row-w-120 text-center">{{'global_action' | translate}}</th>
                                 </tr>
                             </thead>
-                            <tbody *ngIf="listLgsp.length > 0">
+                            <tbody>
                                 <tr *ngFor="let lgsp of listLgsp">
                                     <td>
                                       <p class="mb-1 font-weight-600">{{lgsp.stt}}</p>
@@ -79,7 +79,7 @@
                                 </tr>
                             </tbody> 
                         </table>
-                    <!-- </perfect-scrollbar> -->
+                    </perfect-scrollbar>
                     <div class="mt-2" *ngIf="totalLgsps == 0">
                         <i class="not-found-content">{{'global_not-found' | translate}}</i>
                     </div>  
