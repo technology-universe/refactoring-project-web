@@ -135,15 +135,8 @@ select.form-control {
   color:red; 
   font-size:0.7rem; 
   margin-left: 1.5rem; 
-  // padding-bottom: .2rem; 
-  // padding-top: .2rem;
-  padding-bottom: 0; 
-  padding-top: 0;
-  position: relative;
-}
-
-.error-status * {
-  position: absolute;
+  padding-bottom: .2rem; 
+  padding-top: .2rem;
 }
 
 .warning-status {
