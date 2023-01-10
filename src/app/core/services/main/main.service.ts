@@ -324,7 +324,18 @@ export class MainService {
     .replace('{pageIndex}', pageIndex)
     .replace('{pageSize}', pageSize)
     .replace('{searchKey}', searchKey)
-    .replace('{objClassGroupId}', objClassGroupId);
+    .replace('{objClassGroupId}', objClassGroupId)
+    return this.http.get(url);
+  }
+
+  public getListPagingObjClassV2ByParentObjClassCode(parentObjClassCode = '', sortBy = 'seq', sortOrder = 'asc', pageIndex = '1', pageSize = '10', searchKey = '') {
+    const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST_PAGING_BY_PARENT_CODE)
+    .replace('{sortBy}', sortBy)
+    .replace('{sortOrder}', sortOrder)
+    .replace('{pageIndex}', pageIndex)
+    .replace('{pageSize}', pageSize)
+    .replace('{searchKey}', searchKey)
+    .replace('{parentObjClassCode}', parentObjClassCode);
     return this.http.get(url);
   }
 
@@ -338,10 +349,12 @@ export class MainService {
     return this.http.get(url);
   }
 
-  public getListObjClassV2(sortBy = 'name', sortOrder = 'asc') {
+  public getListObjClassV2(parentObjClassCode = '',sortBy = 'name', sortOrder = 'asc', searchKey='') {
     const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST)
     .replace('{sortBy}', sortBy)
-    .replace('{sortOrder}', sortOrder);
+    .replace('{sortOrder}', sortOrder)
+    .replace('{parentObjClassCode}', parentObjClassCode)
+    .replace('{searchKey}', searchKey);
     return this.http.get(url);
   }
 
