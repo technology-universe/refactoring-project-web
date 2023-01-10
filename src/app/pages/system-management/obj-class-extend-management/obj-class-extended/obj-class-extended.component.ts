@@ -112,6 +112,7 @@ export class ObjClassExtendedComponent implements OnInit {
   // }
 
   getFuncModuleNameByCode($event): string {
+    
     const code = $event as string;
     if (!code) return;
 

@@ -15,6 +15,9 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { FuncModuleModel } from '../shared/models/permission.model';
 import { PermissionService } from '../shared/services/permission.service';
+import { EFormDataTypeModel } from '@app/pages/major-handling/shared/models/e-form.model';
+import { EFormService } from '@app/pages/major-handling/shared/services/e-form.service';
+
 
 @Component({
   selector: 'app-obj-class-extend-management',
@@ -22,20 +25,23 @@ import { PermissionService } from '../shared/services/permission.service';
   styleUrls: ['./obj-class-extend-management.component.scss']
 })
 export class ObjClassExtendManagementComponent implements OnInit {
-  selectedObjClass: LayerListModel;
+  selectedObjClass: ObjClassV2Model;
   constructor(
     private _mainService: MainService,
     private _authService: AuthService,
     private _toastrService: ToastrService,
     private _permissionService: PermissionService,
+    private _eFormService: EFormService,
   ) { }
   @ViewChild(ObjClassExtendedComponent) _objFieldConfigComponent: ObjClassExtendedComponent;
   @ViewChild('deleteObjClassModal') deleteObjClassModal: ConfirmModalComponent;
   @ViewChild(CreateObjClassComponent)
   createObjClassModal: CreateObjClassComponent;
 
+
   listObjClassPaging: ListPagingModel;
   listFuncModule: FuncModuleModel[];
+  listDataType: EFormDataTypeModel[];
   // Pagination (ObjClass V2)
   objClassPagination = {
     pageIndex: 1,
@@ -50,11 +56,12 @@ export class ObjClassExtendManagementComponent implements OnInit {
 
   ngOnInit(): void {
     this._OC_getListFuncModule();
+    this._getDataTypeList();
   }
-  onSelectedObjClass(data: ObjClassEvent) {
-    this.selectedObjClass = data.objClass as LayerListModel;
+  onSelectedObjClass($event) {
+    const data = $event.objClass as ObjClassV2Model;
+    this.selectedObjClass = data;
     if (!this.selectedObjClass.id) return;
-    console.log(this.selectedObjClass.code);
     if (this.selectedObjClass.code != null)
       this._getListPagingObjClassV2(this.selectedObjClass.code);
     else
@@ -211,6 +218,13 @@ export class ObjClassExtendManagementComponent implements OnInit {
         this._toastrService.error(error.message);
       }
     );
+  }
+
+  //#endregion
+  //#region DataType
+
+  private _getDataTypeList() {
+    this.listDataType = this._eFormService.getEFormDataType();
   }
 
   //#endregion

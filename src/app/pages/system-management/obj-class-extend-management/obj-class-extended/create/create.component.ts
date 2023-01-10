@@ -37,11 +37,11 @@ export class CreateObjClassComponent implements OnInit {
     return this._objClass;
   }
   @Input()
-  set groupObjClass(value: GroupObjClassModel) {
-    this._groupObjClass = value;
+  set parentObjClass(value: ObjClassV2Model) {
+    this._parentObjClass = value;
   }
-  get groupObjClass() {
-    return this._groupObjClass;
+  get parentObjClass() {
+    return this._parentObjClass;
   }
   @Input()
   set listGroupObjClass(value: GroupObjClassModel[]) {
@@ -67,7 +67,7 @@ export class CreateObjClassComponent implements OnInit {
   //#region Variable
 
   private _objClass: ObjClassV2Model;
-  private _groupObjClass: GroupObjClassModel;
+  private _parentObjClass: ObjClassV2Model;
   private _listGroupObjClass: GroupObjClassModel[];
   private _listFuncModule: FuncModuleModel[];
 
@@ -94,8 +94,8 @@ export class CreateObjClassComponent implements OnInit {
   get nameEn() {
     return this.actionFormGroup.get('nameEn');
   }
-  get objClassGroupId() {
-    return this.actionFormGroup.get('objClassGroupId');
+  get parentObjClassCode() {
+    return this.actionFormGroup.get('parentObjClassCode');
   }
   get funcModuleCode() {
     return this.actionFormGroup.get('funcModuleCode');
@@ -118,15 +118,21 @@ export class CreateObjClassComponent implements OnInit {
   //#region Constructor
 
   constructor(private modalService: NgbModal) {
+    
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'update';
     this.actionFormGroup = new FormGroup({
       id: new FormControl(),
-      code: new FormControl('', [Validators.required]),
-      codeOnDb: new FormControl('', [Validators.required, Validator.CodeValidator]),
+      code: new FormControl({ value: '', disabled: true }, [
+        Validators.required,
+      ]),
+      codeOnDb: new FormControl({ value: '', disabled: true }, [
+        Validators.required,
+        Validator.CodeValidator,
+      ]),
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
       nameEn: new FormControl('', [Validator.TextValidator]),
-      //objClassGroupId: new FormControl(this.groupObjClass, [Validators.required]),
+      parentObjClassCode: new FormControl(this.parentObjClass?.code),
       funcModuleCode: new FormControl('', [Validators.required]),
       hasPerm: new FormControl(null, [Validators.required]),
       hasShape: new FormControl(null, [Validators.required]),
@@ -146,23 +152,35 @@ export class CreateObjClassComponent implements OnInit {
   //#region Event
 
   handleSubmit() {
-    console.log("submit create", this.actionFormGroup.value);
-    const form = this.actionFormGroup.value;
-    
+    // const form = this.actionFormGroup.value;
+    // form.parentObjClassCode = this.parentObjClass?.code;
+    // const data = {
+    //   id: form.id,
+    //   code: form.code,
+    //   codeOnDb: form.codeOnDb,
+    //   name: Basic.trimAndRemoveDoubleSpace(form.name),
+    //   nameEn: Basic.trimAndRemoveDoubleSpace(form.nameEn),
+    //   parentObjClassCode: form.parentObjClassCode,
+    //   funcModuleCode: form.funcModuleCode,
+    //   hasPerm: form.hasPerm,
+    //   hasShape: form.hasShape,
+    //   allowShare: form.allowShare,
+    //   allowStatistic: form.allowStatistic,
+    // } as ObjClassV2Model;
     const data = {
-      id: form.id,
-      code: form.code,
-      codeOnDb: form.codeOnDb,
-      name: Basic.trimAndRemoveDoubleSpace(form.name),
-      nameEn: Basic.trimAndRemoveDoubleSpace(form.nameEn),
-      //objClassGroupId: form.objClassGroupId,
-      funcModuleCode: form.funcModuleCode,
-      hasPerm: form.hasPerm,
-      hasShape: form.hasShape,
-      allowShare: form.allowShare,
-      allowStatistic: form.allowStatistic,
+      id: this.id?.value,
+      code: this.code?.value,
+      codeOnDb: this.codeOnDb?.value,
+      name: Basic.trimAndRemoveDoubleSpace(this.name?.value),
+      nameEn: Basic.trimAndRemoveDoubleSpace(this.nameEn?.value),
+      parentObjClassCode: this.parentObjClassCode?.value,
+      funcModuleCode: this.funcModuleCode?.value,
+      hasPerm: this.hasPerm?.value,
+      hasShape: this.hasShape?.value,
+      allowShare: this.allowShare?.value,
+      allowStatistic: this.allowStatistic?.value,
     } as ObjClassV2Model;
-
+    console.log("handleSubmit", data);
     this.onSubmit.emit(data);
     this.modalReference.close();
   }
@@ -186,7 +204,7 @@ export class CreateObjClassComponent implements OnInit {
         this.closeResult = `Dismissed ${this._getDismissReason(reason)}`;
       }
     );
-
+    
     this._setFormData(data);
     this.title =
       this.actionType === 'create'
@@ -200,9 +218,17 @@ export class CreateObjClassComponent implements OnInit {
 
   private _setFormData(data: ObjClassV2Model) {
     this.actionFormGroup.reset();
-    //this.actionFormGroup.get('objClassGroupId').setValue(data?.objClassGroupId ? data?.objClassGroupId : this.groupObjClass?.id);
-    if (!data) return;
-
+    if (this.actionType === 'update') {
+      this.code.disable();
+      this.codeOnDb.disable();
+    } else {
+      this.code.enable();
+      this.codeOnDb.enable();
+    }
+    if (!data) {
+      return;
+    }
+    console.log("_setFormData data", this.actionType, data);
     this.actionFormGroup.setValue({
       id: data.id ? data.id : '',
       code: data.code ? data.code : '',
@@ -210,12 +236,14 @@ export class CreateObjClassComponent implements OnInit {
       name: data.name ? data.name : '',
       nameEn: data.nameEn ? data.nameEn : '',
       //objClassGroupId: data.objClassGroupId ? data.objClassGroupId : this.groupObjClass?.id,
+      parentObjClassCode: data.parentObjClassCode ? data.parentObjClassCode : this.parentObjClass?.code,
       funcModuleCode: data.funcModuleCode ? data.funcModuleCode : '',
       hasPerm: data.hasPerm,
       hasShape: data.hasShape,
       allowShare: data.allowShare,
       allowStatistic: data.allowStatistic,
     });
+    console.log("_setFormData", this.actionType, this.actionFormGroup);
   }
 
   private _getDismissReason(reason: any): string {

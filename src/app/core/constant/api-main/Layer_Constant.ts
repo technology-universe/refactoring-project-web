@@ -76,7 +76,8 @@ export const LayerConstant = {
     GROUP_OBJ_CLASS_V2_GET_LIST: "objclassgroup?sortBy={sortBy}&sortOrder={sortOrder}",
     GROUP_OBJ_CLASS_V2_CRUD: "objclassgroup",
 
-    OBJ_CLASS_V2_GET_LIST_PAGING: "objclassv2/listpaging?objClassGroupId={objClassGroupId}&parentObjClassCode={parentObjClassCode}&sortBy={sortBy}&sortOrder={sortOrder}&pageIndex={pageIndex}&pageSize={pageSize}&searchKey={searchKey}",
+    OBJ_CLASS_V2_GET_LIST_PAGING: "objclassv2/listpaging?objClassGroupId={objClassGroupId}&sortBy={sortBy}&sortOrder={sortOrder}&pageIndex={pageIndex}&pageSize={pageSize}&searchKey={searchKey}",
+    OBJ_CLASS_V2_GET_LIST_PAGING_BY_PARENT_CODE: "objclassv2/listpaging?parentObjClassCode={parentObjClassCode}&sortBy={sortBy}&sortOrder={sortOrder}&pageIndex={pageIndex}&pageSize={pageSize}&searchKey={searchKey}",
     OBJ_CLASS_V2_GET_LIST_OTHER_PAGING: "objclassv2/listOthersPaging?sortBy={sortBy}&sortOrder={sortOrder}&pageIndex={pageIndex}&pageSize={pageSize}&searchKey={searchKey}",
     OBJ_CLASS_V2_GET_LIST: "objclassv2?sortBy={sortBy}&sortOrder={sortOrder}&parentObjClassCode={parentObjClassCode}&searchKey={searchKey}",
     OBJ_CLASS_V2_CRUD: "objclassv2",

@@ -32,6 +32,8 @@
 
 <create-obj-class
   id="createObjClassModal"
+  [parentObjClass]="selectedObjClass"
+  [listFuncModule]="listFuncModule"
   (onSubmit)="handleSubmitObjClass($event)"
 ></create-obj-class>
 <confirm-modal
