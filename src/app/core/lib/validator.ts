@@ -47,6 +47,24 @@ export class Validator{
     else return null;
   };
 
+  public static EnglishValidator: ValidatorFn = (control: AbstractControl) => {
+      
+    let text = control.value;
+    if (!text) return null;
+    const isWhitespace = (control.value || '').trim().length === 0;
+    if (isWhitespace) return  {
+      'invalidText': { value: 'Invalid text' }
+    };
+    let pattern = new RegExp(/^[A-Za-z][A-Za-z0-9\s]*$/);
+    let valid =  pattern.test(text);
+    if (!valid) {
+      return  {
+        'invalidText': { value: 'Invalid text' }
+      }
+    }
+    else return null;
+  };
+
   public static LowcaseValidator: ValidatorFn = (control: AbstractControl) => {
       let char = control.value;
       let pattern = new RegExp(/^[a-z]+$/);
