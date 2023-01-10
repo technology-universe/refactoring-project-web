@@ -97,6 +97,7 @@
     "auth_login-success": "Logged in successfully",
 
     "sidebar-menu-system_management": "System Management",
+    "sidebar-menu-system_management_objclass_extended": "Extended data layer configuration",
     "sidebar-menu-system_management_user": "User",
     "sidebar-menu-system_management_bussiness_process_config": "Config",
     "sidebar-menu-category": "Category",

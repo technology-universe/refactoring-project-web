@@ -152,35 +152,21 @@ export class CreateObjClassComponent implements OnInit {
   //#region Event
 
   handleSubmit() {
-    // const form = this.actionFormGroup.value;
-    // form.parentObjClassCode = this.parentObjClass?.code;
-    // const data = {
-    //   id: form.id,
-    //   code: form.code,
-    //   codeOnDb: form.codeOnDb,
-    //   name: Basic.trimAndRemoveDoubleSpace(form.name),
-    //   nameEn: Basic.trimAndRemoveDoubleSpace(form.nameEn),
-    //   parentObjClassCode: form.parentObjClassCode,
-    //   funcModuleCode: form.funcModuleCode,
-    //   hasPerm: form.hasPerm,
-    //   hasShape: form.hasShape,
-    //   allowShare: form.allowShare,
-    //   allowStatistic: form.allowStatistic,
-    // } as ObjClassV2Model;
+    const form = this.actionFormGroup.value;
+    form.parentObjClassCode = this.parentObjClass?.code;
     const data = {
       id: this.id?.value,
       code: this.code?.value,
       codeOnDb: this.codeOnDb?.value,
       name: Basic.trimAndRemoveDoubleSpace(this.name?.value),
       nameEn: Basic.trimAndRemoveDoubleSpace(this.nameEn?.value),
-      parentObjClassCode: this.parentObjClassCode?.value,
+      parentObjClassCode: this.parentObjClassCode?.value ? this.parentObjClass?.code : form.parentObjClassCode,
       funcModuleCode: this.funcModuleCode?.value,
       hasPerm: this.hasPerm?.value,
       hasShape: this.hasShape?.value,
       allowShare: this.allowShare?.value,
       allowStatistic: this.allowStatistic?.value,
     } as ObjClassV2Model;
-    console.log("handleSubmit", data);
     this.onSubmit.emit(data);
     this.modalReference.close();
   }
@@ -228,7 +214,6 @@ export class CreateObjClassComponent implements OnInit {
     if (!data) {
       return;
     }
-    console.log("_setFormData data", this.actionType, data);
     this.actionFormGroup.setValue({
       id: data.id ? data.id : '',
       code: data.code ? data.code : '',
@@ -243,7 +228,6 @@ export class CreateObjClassComponent implements OnInit {
       allowShare: data.allowShare,
       allowStatistic: data.allowStatistic,
     });
-    console.log("_setFormData", this.actionType, this.actionFormGroup);
   }
 
   private _getDismissReason(reason: any): string {
