@@ -37,119 +37,164 @@
           <span *ngIf="isCreatePage">{{ 'global_create' | translate }}</span>
           <span *ngIf="!isCreatePage">{{ 'global_update' | translate }}</span>
         </div>
-        <div class="pr-5 pl-5">
-          <form class="form" [formGroup]="actionFormGroup">
-            <div class="row mb-1 pt-0 pb-0">
-              <label for="code" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
-                >{{ 'global_code' | translate
-                }}<required-notify></required-notify>:</label
-              >
-              <div class="col-lg-8 col-md-7">
-                <input
-                  [autofocus]
-                  type="text"
-                  class="form-control form-control-lg"
-                  id="code"
-                  formControlName="code"
-                  placeholder="{{ 'global_code' | translate }}"
-                />
-                <div
-                  *ngIf="code.invalid && (code.dirty || code.touched)"
-                  class="error-status"
-                >
-                  <div *ngIf="code.errors.required">
-                    {{ 'validate-code_require' | translate }}
+        <div class="row">
+          <div class="col-md-4 col-sm-12">
+            <div class="card">
+              <div class="card-body">
+                <div class="detail-page">
+                  <div class="title">
+                    <span>{{ 'global_basic_infor' | translate }}</span>
                   </div>
-                  <div *ngIf="!code.errors.required && code.invalid">
-                    {{ 'validate-code_invalid' | translate }}
+                  <div>
+                    <form class="form" [formGroup]="actionFormGroup">
+                      <div class="row mb-1 pt-0 pb-0">
+                        <label
+                          for="code"
+                          class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+                          >{{ 'global_code' | translate
+                          }}<required-notify></required-notify>:</label
+                        >
+                        <div class="col-lg-8 col-md-7">
+                          <input
+                            [autofocus]
+                            type="text"
+                            class="form-control form-control-lg"
+                            id="code"
+                            formControlName="code"
+                            placeholder="{{ 'global_code' | translate }}"
+                          />
+                          <div
+                            *ngIf="code.invalid && (code.dirty || code.touched)"
+                            class="error-status"
+                          >
+                            <div *ngIf="code.errors.required">
+                              {{ 'validate-code_require' | translate }}
+                            </div>
+                            <div *ngIf="!code.errors.required && code.invalid">
+                              {{
+                                'validate-code_invalid_alphanumeric' | translate
+                              }}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row mb-1 pt-0 pb-0">
+                        <label
+                          for="name"
+                          class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+                          >{{ 'global_name' | translate
+                          }}<required-notify></required-notify>:</label
+                        >
+                        <div class="col-lg-8 col-md-7">
+                          <input
+                            type="text"
+                            class="form-control form-control-lg"
+                            id="name"
+                            formControlName="name"
+                            placeholder="{{ 'global_name' | translate }}"
+                          />
+                          <div
+                            *ngIf="name.invalid && (name.dirty || name.touched)"
+                            class="error-status"
+                          >
+                            <div *ngIf="name.errors.required">
+                              {{ 'validate-name_require' | translate }}
+                            </div>
+                            <div *ngIf="!name.errors.required && name.invalid">
+                              {{ 'validate-name_invalid' | translate }}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row mb-1 pt-0 pb-0">
+                        <label
+                          for="nameEn"
+                          class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+                          >{{ 'global_name_en' | translate }}:</label
+                        >
+                        <div class="col-lg-8 col-md-7">
+                          <input
+                            type="text"
+                            class="form-control form-control-lg"
+                            id="nameEn"
+                            formControlName="nameEn"
+                            placeholder="{{ 'global_name_en' | translate }}"
+                          />
+                          <div
+                            *ngIf="
+                              nameEn.invalid && (nameEn.dirty || nameEn.touched)
+                            "
+                            class="error-status"
+                          >
+                            <div *ngIf="nameEn.invalid">
+                              {{ 'validate-name_en_invalid' | translate }}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row mb-1 pt-0 pb-0">
+                        <label
+                          for="seq"
+                          class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+                          >{{ 'data_sharing-seq_numnber' | translate
+                          }}<required-notify></required-notify>:</label
+                        >
+                        <div class="col-lg-8 col-md-7">
+                          <input
+                            type="number"
+                            class="form-control form-control-lg"
+                            id="seq"
+                            formControlName="seq"
+                            placeholder="{{
+                              'data_sharing-seq_numnber' | translate
+                            }}"
+                          />
+                          <div
+                            *ngIf="seq.invalid && (seq.dirty || seq.touched)"
+                            class="error-status"
+                          >
+                            <div *ngIf="seq.errors.required">
+                              {{ 'validate-seq_numnber_require' | translate }}
+                            </div>
+                            <div *ngIf="!seq.errors.required && seq.invalid">
+                              {{ 'validate-seq_numnber_invalid' | translate }}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </form>
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="row mb-1 pt-0 pb-0">
-              <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
-                >{{ 'global_name' | translate
-                }}<required-notify></required-notify>:</label
-              >
-              <div class="col-lg-8 col-md-7">
-                <input
-                  type="text"
-                  class="form-control form-control-lg"
-                  id="name"
-                  formControlName="name"
-                  placeholder="{{ 'global_name' | translate }}"
-                />
-                <div
-                  *ngIf="name.invalid && (name.dirty || name.touched)"
-                  class="error-status"
-                >
-                  <div *ngIf="name.errors.required">
-                    {{ 'validate-name_require' | translate }}
-                  </div>
-                  <div *ngIf="!name.errors.required && name.invalid">
-                    {{ 'validate-name_invalid' | translate }}
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="row mb-1 pt-0 pb-0">
-              <label for="nameEn" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
-                >{{ 'global_name_en' | translate }}:</label
-              >
-              <div class="col-lg-8 col-md-7">
-                <input
-                  type="text"
-                  class="form-control form-control-lg"
-                  id="nameEn"
-                  formControlName="nameEn"
-                  placeholder="{{ 'global_name_en' | translate }}"
-                />
-              </div>
-            </div>
-            <div class="row mb-1 pt-0 pb-0">
-              <label for="seq" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
-                >{{ 'data_sharing-seq_numnber' | translate
-                }}<required-notify></required-notify>:</label
-              >
-              <div class="col-lg-8 col-md-7">
-                <input
-                  type="number"
-                  class="form-control form-control-lg"
-                  id="seq"
-                  formControlName="seq"
-                  placeholder="{{ 'data_sharing-seq_numnber' | translate }}"
-                />
-                <div
-                  *ngIf="seq.invalid && (seq.dirty || seq.touched)"
-                  class="error-status"
-                >
-                  <div *ngIf="seq.errors.required">
-                    {{ 'validate-seq_numnber_require' | translate }}
-                  </div>
-                  <div *ngIf="!seq.errors.required && seq.invalid">
-                    {{ 'validate-seq_numnber_invalid' | translate }}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </form>
-          <div class="row mb-3">
-            <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
-            <div class="col-lg-8 col-md-7">
-              <button
-                class="btn btn-success p-2"
-                (click)="handleSubmit()"
-                [disabled]="actionFormGroup.invalid"
-              >
-                <span class="mdi mdi-content-save"></span>
-                {{ 'global_submit' | translate }}
-              </button>
-              <button class="btn btn-secondary p-2 ml-2" (click)="handleBack()">
-                <span class="mdi mdi-cancel"></span>
-                {{ 'global_cancel' | translate }}
-              </button>
             </div>
           </div>
+
+          <div class="col-md-8 col-sm-12">
+            <obj-class-selection
+              [listObjClass]="listObjClass"
+              [groupObjClassId]="groupObjClassId"
+              (onMoveToTarget)="handleMoveData($event)"
+              (onMoveToSource)="handleMoveData($event)"
+              (onMoveAllToTarget)="handleMoveData($event)"
+              (onMoveAllToSource)="handleMoveData($event)"
+            ></obj-class-selection>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
+          <button
+            class="btn btn-success p-2"
+            (click)="handleSubmit()"
+            [disabled]="actionFormGroup.invalid || isShowLoading"
+          >
+            <span class="mdi mdi-content-save"></span>
+            {{ 'global_submit' | translate }}
+          </button>
+          <button class="btn btn-secondary p-2 ml-2" (click)="handleBack()">
+            <span class="mdi mdi-cancel"></span>
+            {{ 'global_cancel' | translate }}
+          </button>
         </div>
       </div>
     </div>

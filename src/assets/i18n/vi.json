@@ -585,7 +585,7 @@
     "data_sharing-update_fields_success": "Cập nhật thuộc tính thành công",
     "data_sharing-create_fields": "Tạo thuộc tính",
     "data_sharing-create_fields_succes": "Tạo thuộc tính thành công",
-    "data_sharing-seq_numnber": "Thứ tự hiển thị",
+    "data_sharing-seq_numnber": "Thứ tự",
     "data_sharing-required": "Ràng buộc dữ liệu",
     "data_sharing-resource_type": "Nguồn dữ liệu",
     "data_sharing-select_required": "--- Chọn ràng buộc dữ liệu ---",

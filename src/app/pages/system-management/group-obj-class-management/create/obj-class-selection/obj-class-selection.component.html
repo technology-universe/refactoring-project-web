@@ -1,0 +1,38 @@
+<div class="card">
+  <div class="card-body">
+    <div class="detail-page">
+      <div class="title">
+        <span>{{ 'obj-class-management_title' | translate }}</span>
+      </div>
+      <div class="mb-2">
+        <p-pickList
+          [source]="listObjClassSource"
+          [target]="listObjClassTarget"
+          sourceHeader="Chưa chọn"
+          targetHeader="Đã chọn"
+          [responsive]="true"
+          [sourceStyle]="{ height: '20rem' }"
+          [targetStyle]="{ height: '20rem' }"
+          filterBy="name"
+          sourceFilterPlaceholder="Tìm kiếm"
+          targetFilterPlaceholder="Tìm kiếm"
+          [showSourceControls]="false"
+          [showTargetControls]="false"
+          (onMoveToTarget)="handleMoveToTarget($event)"
+          (onMoveToSource)="handleMoveToSource($event)"
+          (onMoveAllToTarget)="handleMoveAllToTarget($event)"
+          (onMoveAllToSource)="handleMoveAllToSource($event)"
+        >
+          <ng-template let-objClass pTemplate="item">
+            <span>
+              <p class="title text-overflow" title="{{ objClass.name }}">
+                {{ objClass.name }}
+              </p>
+              <p class="sub-title">{{ objClass.code }}</p>
+            </span>
+          </ng-template>
+        </p-pickList>
+      </div>
+    </div>
+  </div>
+</div>
