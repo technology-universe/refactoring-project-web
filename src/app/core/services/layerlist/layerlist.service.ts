@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { UpdateObjFieldModel, LayerFieldsModel, CreateLayerGroupModel } from '@shared/models/layerlist.model';
+import { UpdateObjFieldModel, LayerFieldsModel, CreateLayerGroupModel, CreateObjFieldModel } from '@shared/models/layerlist.model';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 import { Constant } from '@core/constant/api-system/Constant';
 import { FSTConstant } from '@app/core/constant/api-fst/Constant';
@@ -51,6 +51,15 @@ export class LayerListService {
     
     return this.http.get(url);
   }
+  getListByFuncCodeV2(funcCode: string, sort: string, sortBy: string, searchKey: string) {
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_LIST_V2)
+      .replace("{searchKey}", searchKey)
+      .replace("{sort}", sort)
+      .replace("{sortBy}", sortBy)
+      .replace("{funcCode}", funcCode);
+    
+    return this.http.get(url);
+  }
 
   getList(searchKey: string) {
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_ALL).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA");
@@ -78,7 +87,18 @@ export class LayerListService {
       .replace("{searchKey}", searchKey);
     return this.http.get(url);
   }
+  getLayerFieldsWithSearchV2(layerCode: string, layerSubCode: string, searchKey: string) {
+    if (!layerSubCode) layerSubCode = ""
 
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS_WITH_SEARCH_V2).replace("{layer_code}", layerCode)
+      .replace("{layer_subCode}", layerSubCode)
+      .replace("{searchKey}", searchKey);
+    return this.http.get(url);
+  }
+  deleteLayerFieldV2(id: string) {
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_DELETE_FIELDS_V2).replace("{field_id}", id);
+    return this.http.delete(url);
+  }
   updateSharingLayerField(id: string, allowShare: boolean) {
     let data = {
       allowShare: allowShare ? 1 : 0
@@ -97,7 +117,17 @@ export class LayerListService {
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_UPDATE_FIELDS).replace("{field_id}", id);
     return this.http.put(url, data);
   }
+  
+  updateLayerFieldNameV2(id: string, data: UpdateObjFieldModel) {
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_UPDATE_FIELDS_V2).replace("{field_id}", id);
+    return this.http.put(url, data);
+  }
 
+  createLayerFieldNameV2(data: CreateObjFieldModel) {
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_CREATE_FIELDS_V2);
+    return this.http.post(url, data);
+  }
+  
   updateObjField(id: string, data) {
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_UPDATE_FIELDS).replace("{field_id}", id);
     return this.http.put(url, data);
