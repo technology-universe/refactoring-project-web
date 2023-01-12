@@ -1,0 +1,85 @@
+<ng-template #updateNameModal let-modal>
+    <div class="modal-header bg-white">
+        <h5 class="modal-title">{{'data_sharing-update_fields' | translate}}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body bg-white">
+        <form class="form" [formGroup]='actionFormGroup'>
+            <div class="row mb-1 pt-0 pb-0">
+                <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'global_name' | translate}}<required-notify></required-notify>:</label>
+                <div class="col-lg-8 col-md-7">
+                    <input [autofocus] type="text" class="form-control form-control-lg" id="name" formControlName="name" placeholder="{{'global_name' | translate}}">
+                    <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
+                        <div *ngIf="name.errors.required">
+                            {{'validate-name_require' | translate}}
+                        </div>
+                        <div *ngIf="!name.errors.required && name.invalid">
+                            {{'validate-name_invalid' | translate}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-1 pt-0 pb-0">
+                <label for="nameEn" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'global_name_en' | translate}}<required-notify></required-notify>:</label>
+                <div class="col-lg-8 col-md-7">
+                    <input type="text" class="form-control form-control-lg" id="nameEn" formControlName="nameEn" placeholder="{{'global_name_en' | translate}}">
+                    <div *ngIf="nameEn.invalid && (nameEn.dirty || nameEn.touched)" class="error-status">
+                        <div *ngIf="nameEn.errors.required">
+                            {{'validate-perm_obj_name_en_require' | translate}}
+                        </div>
+                        <div *ngIf="!nameEn.errors.required && nameEn.invalid">
+                            {{'validate-perm_obj_name_en_invalid' | translate}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-1 pt-0 pb-0">
+                <label for="required" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'data_sharing-required' | translate}}<required-notify></required-notify>:</label>
+                <div class="col-lg-8 col-md-7">
+                    <select formControlName="required" class="form-control custom-select edit-form" name="required" [attr.disabled]="(data.required == 2 || data.required == 3) ? true : null">
+                        <option value="">{{'data_sharing-select_required' | translate}}</option> 
+                        <option value="0">{{'global_optional' | translate}}</option>
+                        <option value="1">{{'global_required' | translate}}</option>       
+                        <option [hidden]="data.required === 0 || data.required === 1" value="2">{{'global_optional' | translate}}</option>
+                        <option [hidden]="data.required === 0 || data.required === 1" value="3">{{'global_required' | translate}}</option>                     
+                    </select>
+                    <div *ngIf="required.invalid && (required.dirty || required.touched)" class="error-status">
+                        <div *ngIf="required.errors.required">
+                            {{'validate-required_require' | translate}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-1 pt-0 pb-0">
+                <label for="allowStatistic" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'field_config-field_allow_statistic' | translate}}:</label>
+                <div class="col-lg-8 col-md-7">
+                    <select formControlName="allowStatistic" class="form-control custom-select edit-form" name="allowStatistic" [attr.disabled]="data.allowStatistic == 2 ? true : null">
+                        <option [hidden]="data.allowStatistic != 2" value="2">{{'global-not_allow' | translate}}</option> 
+                        <option value="1">{{'global_true' | translate}}</option>                        
+                        <option value="0">{{'global_false' | translate}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row mb-1 pt-0 pb-0">
+                <label for="seqNum" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'data_sharing-seq_numnber' | translate}}<required-notify></required-notify>:</label>
+                <div class="col-lg-8 col-md-7">
+                    <input type="number" class="form-control form-control-lg" id="seqNum" formControlName="seqNum" placeholder="{{'data_sharing-seq_numnber' | translate}}">
+                    <div *ngIf="seqNum.invalid && (seqNum.dirty || seqNum.touched)" class="error-status">
+                        <div *ngIf="seqNum.errors.required">
+                            {{'validate-seq_numnber_require' | translate}}
+                        </div>
+                        <div *ngIf="!seqNum.errors.required && seqNum.invalid">
+                            {{'validate-seq_numnber_invalid' | translate}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer bg-white">
+        <button type="button" class="btn btn-success mr-2 p-2" [disabled]="actionFormGroup.invalid" (click)="clickLink()">{{'global_submit' | translate}}</button>
+        <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_cancel' | translate}}</button>
+    </div>
+</ng-template>

@@ -20,6 +20,7 @@ const routes: Routes = [
   { path: 'group-obj-class', canLoad:[AuthGuard], loadChildren: () => import('./group-obj-class/group-obj-class.module').then(m => m.GroupObjClassModule) },
   { path: 'schedule', canLoad:[AuthGuard], loadChildren: () => import('./schedule/schedule.module').then(m => m.ScheduleModule) },
   { path: 'group-layer', canLoad:[AuthGuard], loadChildren: () => import('./group-layer/group-layer.module').then(m => m.GroupLayerModule) },
+  { path: 'obj-field-management', canLoad:[AuthGuard], loadChildren: () => import('./obj-field-management/obj-field-management.module').then(m => m.ObjFieldManagementModule) },
 ];
 
 @NgModule({
