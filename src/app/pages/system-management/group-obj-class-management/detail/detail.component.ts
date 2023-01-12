@@ -59,9 +59,9 @@ export class DetailComponent implements OnInit {
   //#region Event
 
   handleOpenDeleteConfirmPopup() {
-    this.title = 'obj-class-management-field_group_obj_class_delete_title';
+    this.title = 'group-obj-class-management_delete_title';
     this.subTitle =
-      'obj-class-management-field_group_obj_class_delete_subtitle';
+      'group-obj-class-management_delete_subtitle';
     this.modalType = 'delete';
     this._deleteModal.open(this.groupObjClassId);
   }
@@ -75,7 +75,7 @@ export class DetailComponent implements OnInit {
 
   handleGoToEditPage() {
     this._routerService.navigate(
-      ['system-management/group-obj-class/update', this.groupObjClassId],
+      ['system-management/group-obj-class-management/update', this.groupObjClassId],
       { queryParams: {} }
     );
   }
@@ -89,7 +89,7 @@ export class DetailComponent implements OnInit {
   //#region Method
 
   private _backToMain() {
-    this._basicService.backToPreviousPage('system-management/group-obj-class');
+    this._basicService.backToPreviousPage('system-management/group-obj-class-management');
   }
 
   //#endregion

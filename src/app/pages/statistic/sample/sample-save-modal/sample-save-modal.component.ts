@@ -29,7 +29,7 @@ export class SampleSaveModalComponent implements OnInit {
   _returnData: object = {};
   _notShowingEditorFields: string[] = [];
 
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   @Input() size: string;
   isLoading: boolean = false;

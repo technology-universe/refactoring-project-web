@@ -74,7 +74,7 @@ export class MainComponent implements OnInit {
   //#region Variable
 
   formatdate = 'DD/MM/YYYY';
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   actionFormGroup: FormGroup;
   districtName: any;
 

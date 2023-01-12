@@ -1,0 +1,241 @@
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { ToastrService } from 'ngx-toastr';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { TranslateService } from '@ngx-translate/core';
+import { Validator } from '@core/lib/validator';
+import { UserService } from '../../shared/services/user.service';
+import { UsersModel, CreateUserModel, UpdateUserModel } from '../../shared/models/user.model';
+import { RoleModel } from "@shared/models/auth.model";
+import { ChangeAvatarModalComponent } from '@reused/change-avatar-modal/change-avatar-modal.component';
+import { RoleInfoModalComponent } from '@reused/role-info-modal/role-info-modal.component';
+import { Basic } from '@app/core/lib/basic';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { Constant } from '@app/core/constant/AnyConstant';
+import { BasicService } from '@core/services/basic/basic.service';
+import { LgspService } from '../../shared/services/lgsp.service';
+import { AdministrativeUnitService } from '../../../category/shared/services/administrative-unit.service'
+import { ProvinceModel } from '@app/pages/category/shared/models/administrative-unit.model';
+@Component({
+  selector: 'app-create-lgsp',
+  templateUrl: './create.component.html',
+  styleUrls: ['./create.component.scss']
+})
+export class CreateComponent implements OnInit {
+  lgspDetail: any;
+  lgspId: string;
+  listProvince: ProvinceModel[] = []
+  //show/hide pass
+  isShowPassword: boolean = false;
+  //check url
+  activeUrl: string = "";
+  isCreatePage: boolean;
+  //form
+  actionFormGroup: FormGroup;
+
+  //date to check birthday
+  today: Date = new Date();
+   //change avt modal
+   @ViewChild(ChangeAvatarModalComponent) changeAvtModal;
+
+  constructor(public authService: AuthService, public toast: ToastrService, public translate: TranslateService, private lgspService: LgspService,
+    private routerService: Router, public activatedRoute: ActivatedRoute, public basicService: BasicService, private adminService:AdministrativeUnitService) { 
+    this.activatedRoute.params.subscribe(params => {
+      this.lgspId = params.id
+    })
+    this.routerService.events.subscribe((val) => {
+      if(val instanceof NavigationEnd){
+        this.activeUrl = val.url;
+        if (this.activeUrl.includes("/create")) this.isCreatePage = true;
+        else this.isCreatePage = false;
+      }
+    })
+  }
+
+  ngOnInit(): void {
+    this.actionFormGroup = new FormGroup({
+      code: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.CodeValidator]),
+      name: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
+      startDate: new FormControl(this.getCurrentDate(), [Validators.required]),
+      expiredDate: new FormControl('', [Validators.required]),
+      limitRequest: new FormControl('', [Validators.required, Validator.NumberValidator]),
+      ip: new FormControl('', [Validators.required, Validator.UrlValidator]),
+      provinceCode: new FormControl('', [Validators.required]),
+      note: new FormControl('', []),
+      statusCode: new FormControl('', [Validators.required]),
+    });
+    this.getListProvince();
+    this.checkUrl();
+    if (!this.isCreatePage && this.lgspId){
+      this.loadData();
+    }  
+  }
+
+  getCurrentDate() {
+    return new Date().toISOString().split('T')[0];
+  }
+
+  get code() {
+    return this.actionFormGroup.get('code');
+  }
+  get name() {
+    return this.actionFormGroup.get('name');
+  }
+  get startDate() {
+    return this.actionFormGroup.get('startDate');
+  }
+  get expiredDate() {
+    return this.actionFormGroup.get('expiredDate');
+  }
+  get limitRequest() {
+    return this.actionFormGroup.get('limitRequest');
+  }
+  get note() {
+    return this.actionFormGroup.get('note');
+  }
+  get ip() {
+    return this.actionFormGroup.get('ip');
+  }
+  get provinceCode() {
+    return this.actionFormGroup.get('provinceCode');
+  }
+
+  get statusCode() {
+    return this.actionFormGroup.get('statusCode');
+  }
+
+
+  disabledCreateButton(){
+    if (this.actionFormGroup.valid) return false;
+    else return true;
+  }
+
+  disabledEditButton(){
+    if (this.actionFormGroup.valid) return false;
+    else return true;
+  }
+
+  checkUrl(){
+    this.activeUrl = this.routerService.url;
+    if (this.activeUrl.includes("/create")) {
+      this.isCreatePage = true;
+    }
+    else this.isCreatePage = false;
+  }
+
+
+  loadData(){
+    this.lgspService.getLGSPById(this.lgspId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.lgspDetail = result.data;
+        this.actionFormGroup.setValue({
+          code: this.lgspDetail.code ? this.lgspDetail.code : "",
+          name: this.lgspDetail.name ? this.lgspDetail.name : "",
+          startDate: this.lgspDetail.startDate ? this.lgspDetail.startDate : "",
+          expiredDate: this.lgspDetail.expiredDate ? this.lgspDetail.expiredDate : "",
+          limitRequest: this.lgspDetail.limitRequest ? this.lgspDetail.limitRequest : "",
+          note: this.lgspDetail.note ? this.lgspDetail.note : "",
+          statusCode: this.lgspDetail.statusCode == "1" ?  "1" : "0",
+          ip: this.lgspDetail.ip ? this.lgspDetail.ip : "",
+          provinceCode: this.lgspDetail.provinceCode ? this.lgspDetail.provinceCode : "",
+        });
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  getListProvince(){
+    this.adminService.getProvince('code','asc', '').subscribe(data => {
+      let result = data as ApiReturnModel
+      if (result.code === 0) {
+          this.listProvince = result['data']     
+      }
+      else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+  }, error => {
+      this.toast.error(error.message);
+  })
+  }
+
+  back(){
+    this.basicService.backToPreviousPage('system-management/lgsp');
+  }
+
+  isFormInvalid() {
+    if (this.isCreatePage && this.getCurrentDate() > this.actionFormGroup.get("startDate").value) {
+      this.toast.error("Chỉ được phép chọn Ngày bắt đầu từ hôm nay trở đi!");
+      return true;
+    }
+
+    if (this.actionFormGroup.get("startDate").value > this.actionFormGroup.get("expiredDate").value) {
+      this.toast.error("Vui lòng chọn Ngày bắt đầu nhỏ hơn Ngày hết hạn!");
+      return true;
+    }
+
+    if (this.actionFormGroup.invalid) {
+      this.toast.error("Vui lòng nhập đầy đủ thông tin!");
+      return true;
+    }
+    return false;
+  }
+  submit(){
+    if(this.isFormInvalid()){
+      return
+    }
+    const form = this.actionFormGroup.value;
+    let data = {
+      code: Basic.trimAndRemoveDoubleSpace(form.code),
+      name: Basic.trimAndRemoveDoubleSpace(form.name),
+      startDate: form.startDate ? form.startDate : null,
+      expiredDate: form.expiredDate ? form.expiredDate : null,
+      note: form.note ? form.note : '',
+      ip: form.ip ? form.ip : null,
+      provinceCode: form.provinceCode ? form.provinceCode : null,
+      limitRequest: form.limitRequest ? form.limitRequest : null,
+      status:{
+        code: form.statusCode == '1' ? "1": "0"
+      },
+    };
+    if (this.isCreatePage){
+      this.createLGSP(data);
+    } else {    
+      this.updateLGSP(this.lgspId, data);
+    }
+  }
+
+  //create LGSP
+  createLGSP(data: any){
+    this.lgspService.createLGSP(data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("lgsp-create-success"));
+        this.routerService.navigate(['system-management/lgsp'], {queryParams: {}});
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  //update LGSP
+  updateLGSP(id:string, data: any){
+    this.lgspService.updateLGSP(id, data).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("lgsp-edit-success"));
+        this.back();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+}

@@ -19,7 +19,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
     styleUrls: ['./administrative-document-type.component.scss']
 })
 export class AdministrativeDocumentTypeComponent implements OnInit {
-    scrollbarConfig: PerfectScrollbarConfigInterface = { };
+    scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
     allAdministrativeDocumentTypes: AdministrativeDocumentTypeModel[] = [];
     listAdmstrDocTypeSync: AdministrativeDocumentTypeModel[] = [];
     //pagination

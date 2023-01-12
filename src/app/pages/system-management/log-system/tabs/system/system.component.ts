@@ -19,7 +19,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
   styleUrls: ['./system.component.scss']
 })
 export class SystemComponent implements OnInit {
-  scrollbarConfig: PerfectScrollbarConfigInterface = { };
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   data: DatabaseLogModel[] = [];
 

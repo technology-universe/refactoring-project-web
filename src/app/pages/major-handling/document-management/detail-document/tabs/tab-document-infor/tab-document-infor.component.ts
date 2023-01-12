@@ -32,7 +32,7 @@ export class TabDocumentInforComponent implements OnInit {
   
   isCreatePage: boolean = true;
   isShowLoading: boolean = false;
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   _notShowingFields: string[] = ["id", "documentid", "createdat", "updatedat"];
 

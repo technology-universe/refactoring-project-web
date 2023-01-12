@@ -1,0 +1,175 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <button class="btn btn-exit" title="{{ 'global_back' | translate }}" (click)="back()">
+        <i class="mdi mdi-keyboard-backspace"></i>
+      </button>
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-system_management" | translate}}</a>
+        </li>
+        <li class="breadcrumb-item">
+          <a routerLink="/system-management/lgsp">{{"sidebar-menu-system_management_lgsp" | translate}}</a>
+        </li>
+        <li *ngIf="isCreatePage"class="breadcrumb-item active"aria-current="page">
+          {{ "lgsp-create-title" | translate }}
+        </li>
+        <li *ngIf="!isCreatePage"class="breadcrumb-item active"aria-current="page">
+          {{ "lgsp-edit-title" | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <div class="detail-page">
+        <div class="title">
+          <span *ngIf="isCreatePage">{{"lgsp-create-title" | translate}}</span>
+          <span *ngIf="!isCreatePage">{{"lgsp-edit-title" | translate}}</span>
+        </div>
+        <div class="pr-5 pl-5">
+            <form class="form" [formGroup]='actionFormGroup' (keydown.enter)="$event.preventDefault()">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12">
+                        <div class="row mb-3">
+                            <label for="code" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'lgsp-code' | translate}}<span style="color:red;">*</span></label>
+                            <div class="col-lg-8 col-md-6">
+                                <input type="text" [autofocus]="!isCreatePage" class="form-control form-control-lg" id="code" formControlName="code" placeholder="{{'lgsp-code' | translate}}">
+                                <div *ngIf="code.invalid && (code.dirty || code.touched)" class="error-status">
+                                    <div *ngIf="code.errors.required">
+                                        {{'validate-code_require' | translate}}
+                                    </div>
+                                    <div *ngIf="!code.errors.required && code.invalid">
+                                        {{'validate-code_invalid' | translate}}
+                                    </div>
+                                </div> 
+                            </div>
+                          </div> 
+                          <div class="row mb-3">
+                            <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'lgsp-name' | translate}}<span style="color:red;">*</span></label>
+                            <div class="col-lg-8 col-md-6">
+                                <input type="text" class="form-control form-control-lg" id="name" formControlName="name" placeholder="{{'lgsp-name' | translate}}">
+                                <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
+                                    <div *ngIf="name.errors.required">
+                                        {{'validate-name_require' | translate}}
+                                    </div>
+                                    <div *ngIf="!name.errors.required && name.invalid">
+                                        {{'validate-name_invalid' | translate}}
+                                    </div>
+                                </div> 
+                            </div>
+                          </div> 
+                        <div class="row mb-3">
+                            <label for="ip" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'lgsp-ip' | translate}}<span style="color:red;">*</span></label>
+                            <div class="col-lg-8 col-md-6">
+                                <input type="text" class="form-control form-control-lg" id="ip" formControlName="ip" placeholder="{{'lgsp-ip' | translate}}">
+                                <div *ngIf="ip.invalid && (ip.dirty || ip.touched)" class="error-status">
+                                  <div *ngIf="ip.errors.required">
+                                      {{'validate-url_require' | translate}}
+                                  </div>
+                                  <div *ngIf="!ip.errors.required && ip.invalid">
+                                      {{'validate-url_invalid' | translate}}
+                                  </div>
+                              </div> 
+                            </div>
+                        </div> 
+                        <div class="row mb-3">
+                            <label for="provinceCode" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'lgsp-province' | translate}}<span style="color:red;">*</span></label>
+                            <div class="col-lg-8 col-md-6">
+                                <select formControlName="provinceCode" class="form-control custom-select edit-form" name="provinceCode">
+                                    <option value="">{{'lgsp-select_province' | translate}}</option>  
+                                    <option *ngFor="let province of listProvince" [value]="province.code">
+                                        {{province.name}}
+                                    </option>                        
+                                </select>  
+                                <div *ngIf="provinceCode.invalid && (provinceCode.dirty || provinceCode.touched)" class="error-status">
+                                    <div *ngIf="provinceCode.errors.required">
+                                        {{'validate-province_require' | translate}}
+                                    </div>
+                                </div>  
+                            </div>
+                        </div> 
+                        <div class="row mb-3">
+                          <label for="limitRequest" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'lgsp-limit_request' | translate}}<span style="color:red;">*</span></label>
+                          <div class="col-lg-8 col-md-6">
+                              <input type="number" class="form-control form-control-lg" id="limitRequest" formControlName="limitRequest" placeholder="{{'lgsp-limit_request' | translate}}">
+                              <div *ngIf="limitRequest.invalid && (limitRequest.dirty || limitRequest.touched)" class="error-status">
+                                  <div *ngIf="limitRequest.errors.required">
+                                      {{'validate-limitRequest_require' | translate}}
+                                  </div>
+                                  <div *ngIf="!limitRequest.errors.required && limitRequest.invalid">
+                                      {{'validate-limitRequest_invalid' | translate}}
+                                  </div>
+                              </div> 
+                          </div>
+                        </div> 
+                        <div class="row mb-3">
+                            <label for="note" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'lgsp-note' | translate}}</label>
+                            <div class="col-lg-8 col-md-6">
+                                <input type="text" class="form-control form-control-lg" id="note" formControlName="note" placeholder="{{'lgsp-note' | translate}}">
+                            </div>
+                        </div> 
+                        <div class="row mb-3">   
+                            <label for="startDate" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'lgsp-start_date' | translate}}<span style="color:red;">*</span></label>
+                            <div class="col-lg-8 col-md-6">
+                                <input type="date" class="form-control form-control-lg" id="startDate" formControlName="startDate" placeholder="{{'lgsp-start_date' | translate}}">        
+                                <div *ngIf="startDate.invalid && (startDate.dirty || startDate.touched)" class="error-status">
+                                  <div *ngIf="startDate.errors.required">
+                                      {{'validate-start_date_require' | translate}}
+                                  </div>
+                                </div>
+                            </div>
+                                               
+                        </div>
+                        <div class="row mb-3">   
+                            <label for="expiredDate" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'lgsp-end_date' | translate}}<span style="color:red;">*</span></label>
+                            <div class="col-lg-8 col-md-6">
+                                <input type="date" class="form-control form-control-lg" id="expiredDate" formControlName="expiredDate" placeholder="{{'lgsp-end_date' | translate}}">
+                                <div *ngIf="expiredDate.invalid && (expiredDate.dirty || expiredDate.touched)" class="error-status">
+                                  <div *ngIf="expiredDate.errors.required">
+                                      {{'validate-end_date_require' | translate}}
+                                  </div>
+                                </div>   
+                           </div>                   
+                        </div>
+                        <div class="row mb-3">
+                            <label for="note" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-status' | translate}}<span style="color:red;">*</span></label>
+                            <div class="col-lg-8 col-md-6">
+                              <select formControlName="statusCode" class="form-control custom-select edit-form" name="statusCode">
+                                <option value="" selected>{{'lgsp-select_status' | translate}}</option>  
+                                <option value="1">Hoạt động</option>
+                                <option value="0">Không hoạt động</option>                        
+                              </select>  
+                              <div *ngIf="statusCode.invalid && (statusCode.dirty || statusCode.touched)" class="error-status">
+                                <div *ngIf="statusCode.errors.required">
+                                    {{'validate-status_require' | translate}}
+                                </div>
+                              </div>
+                            </div>
+                        </div> 
+                    </div>
+                </div>                      
+            </form>
+          <div class="row mb-3">
+            <div class="col-12 text-center">
+              <button *ngIf="isCreatePage"class="btn btn-success p-2"[disabled]="disabledCreateButton()"(click)="submit()">
+                <span class="mdi mdi-content-save"></span>
+                {{ "global_submit" | translate }}
+              </button>
+              <button *ngIf="!isCreatePage"class="btn btn-success p-2"[disabled]="disabledEditButton()"(click)="submit()">
+                <span class="mdi mdi-content-save"></span>
+                {{ "global_submit" | translate }}
+              </button>
+              <button class="btn btn-secondary p-2 ml-2" (click)="back()">
+                <span class="mdi mdi-cancel"></span>
+                {{ "global_cancel" | translate }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

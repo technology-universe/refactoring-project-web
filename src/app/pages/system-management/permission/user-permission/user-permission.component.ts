@@ -20,7 +20,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
   styleUrls: ['./user-permission.component.scss']
 })
 export class UserPermissionComponent implements OnInit {
-  scrollbarConfig: PerfectScrollbarConfigInterface = { };
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   //delete modal
   @ViewChild(ConfirmModalComponent) deleteModal;
   title: string;

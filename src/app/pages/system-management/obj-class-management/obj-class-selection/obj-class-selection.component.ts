@@ -9,6 +9,8 @@ import {
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { CreateObjClassComponent } from './create/create.component';
 import { ObjClassV2Model } from '@app/shared/models/main.model';
+import { ListPagingModel } from '@app/shared/models/global.model';
+import { FuncModuleModel } from '../../shared/models/permission.model';
 
 @Component({
   selector: 'obj-class-selection',
@@ -19,25 +21,20 @@ export class ObjClassSelectionComponent implements OnInit {
   //#region Input, Output
 
   @Input()
-  set listObjClass(value: ObjClassV2Model[]) {
-    this._listObjClass = value;
+  set listObjClassPaging(value: ListPagingModel) {
+    this.listObjClass = value?.content ?? [];
+    this.pageIndex = value?.pageIndex ?? 1;
+    this.pageSize = value?.pageSize ?? 10;
+    this.totalElements = value?.totalElements ?? 0;
   }
-  get listObjClass(): ObjClassV2Model[] {
-    const result = !this.searchKey
-      ? this._listObjClass
-      : this._listObjClass.filter(
-          (groupObjClass) =>
-            this.includeString(groupObjClass.code, this.searchKey) ||
-            this.includeString(groupObjClass.name, this.searchKey) ||
-            this.includeString(groupObjClass.nameEn, this.searchKey)
-        );
-    return result ?? [];
-  }
+  @Input() listFuncModule: FuncModuleModel[];
 
   @Output() onCreate = new EventEmitter();
   @Output() onUpdate = new EventEmitter<ObjClassV2Model>();
   @Output() onDelete = new EventEmitter<string>();
   @Output() onSelected = new EventEmitter<ObjClassV2Model>();
+  @Output() onChangePage = new EventEmitter<number>();
+  @Output() onSearch = new EventEmitter<string>();
 
   @ViewChild(CreateObjClassComponent) createModal: CreateObjClassComponent;
 
@@ -45,17 +42,16 @@ export class ObjClassSelectionComponent implements OnInit {
 
   //#region Variable
 
-  private _listObjClass: ObjClassV2Model[];
   private _selectedObjClass: ObjClassV2Model;
 
   // scrollbar
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
-  // pagination
-  page: number = 1;
+  // Pagination
+  listObjClass: ObjClassV2Model[] = [];
+  pageIndex: number = 1;
   pageSize: number = 10;
-
-  // search
+  totalElements: number = 0;
   searchKey: string = '';
 
   //#endregion
@@ -74,21 +70,22 @@ export class ObjClassSelectionComponent implements OnInit {
 
   //#region Event
 
-  handleSelect($event) {
-    const selectedGroupObjClass = $event as ObjClassV2Model;
-    if (!selectedGroupObjClass) return;
+  // handleSelect($event) {
+  //   const selectedGroupObjClass = $event as ObjClassV2Model;
+  //   if (!selectedGroupObjClass) return;
 
-    this._selectedObjClass = selectedGroupObjClass;
-    this.onSelected.emit(selectedGroupObjClass);
-  }
+  //   this._selectedObjClass = selectedGroupObjClass;
+  //   this.onSelected.emit(selectedGroupObjClass);
+  // }
 
   handleChangePage($event) {
-    this.page = $event as number;
+    this.pageIndex = $event as number;
+    this.onChangePage.emit(this.pageIndex);
   }
 
   handleSearch($event) {
     this.searchKey = decodeURIComponent($event.search_string);
-    this.page = 1;
+    this.onSearch.emit(this.searchKey);
   }
 
   handleCreate() {
@@ -109,19 +106,19 @@ export class ObjClassSelectionComponent implements OnInit {
 
   //#region Method
 
-  activeObjClass($event): boolean {
-    const data = $event as ObjClassV2Model;
-    if (!data || !this._selectedObjClass) return false;
+  // activeObjClass($event): boolean {
+  //   const data = $event as ObjClassV2Model;
+  //   if (!data || !this._selectedObjClass) return false;
 
-    return data.id === this._selectedObjClass.id;
-  }
+  //   return data.id === this._selectedObjClass.id;
+  // }
 
-  includeString(str1, str2): boolean {
-    if (!str1 || !str2) return false;
+  getFuncModuleNameByCode($event): string {
+    const code = $event as string;
+    if (!code) return;
 
-    const str1LC = str1.toLowerCase();
-    const str2LC = str2.toLowerCase();
-    return str1LC.includes(str2LC);
+    const result = this.listFuncModule?.find(funcModule => funcModule.code === code);
+    return result?.name ?? '';
   }
 
   //#endregion

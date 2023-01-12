@@ -99,7 +99,7 @@ export class PopupDataSurveyComponent implements OnInit {
   // surveyor modal
   @ViewChild(AddSurveyorComponent) _surveyorModal: AddSurveyorComponent;
 
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   content: string = "";
   isHiddenPopup: boolean = true;
 

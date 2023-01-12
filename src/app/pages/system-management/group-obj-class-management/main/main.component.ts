@@ -23,7 +23,7 @@ export class MainComponent implements OnInit {
 
   //#region Variable
 
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   isShowLoading: boolean = false;
 
@@ -86,7 +86,7 @@ export class MainComponent implements OnInit {
     if (!id) return;
 
     this._routerService.navigate(
-      ['system-management/group-obj-class/detail', id],
+      ['system-management/group-obj-class-management/detail', id],
       {
         queryParams: {},
       }
@@ -94,7 +94,7 @@ export class MainComponent implements OnInit {
   }
 
   handleGoToCreatePage() {
-    this._routerService.navigate(['system-management/group-obj-class/create'], {
+    this._routerService.navigate(['system-management/group-obj-class-management/create'], {
       queryParams: {},
     });
   }
@@ -103,7 +103,7 @@ export class MainComponent implements OnInit {
     if (!id) return;
 
     this._routerService.navigate(
-      ['system-management/group-obj-class/update', id],
+      ['system-management/group-obj-class-management/update', id],
       {
         queryParams: {},
       }
@@ -111,9 +111,9 @@ export class MainComponent implements OnInit {
   }
 
   handleOpenDeleteConfirmPopup(id: string) {
-    this.title = 'obj-class-management-field_group_obj_class_delete_title';
+    this.title = 'group-obj-class-management_delete_title';
     this.subTitle =
-      'obj-class-management-field_group_obj_class_delete_subtitle';
+      'group-obj-class-management_delete_subtitle';
     this.modalType = 'delete';
     this._deleteModal.open(id);
   }

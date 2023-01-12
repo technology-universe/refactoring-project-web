@@ -40,7 +40,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
       ]
 })
 export class MainComponent implements OnInit {
-    scrollbarConfig: PerfectScrollbarConfigInterface = { };
+    scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
     @ViewChild(SearchBoxComponent) _searchbox
     @ViewChild(ImportExcelComponent) _importExcel
     //pagination

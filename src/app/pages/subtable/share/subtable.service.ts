@@ -23,6 +23,7 @@ export class SubtableService {
   }
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
+  itdApiUrl = environment.ITD_API_URL;
 
 
   getList(searchKey: string) {
@@ -39,14 +40,14 @@ export class SubtableService {
 
 
   getInfoLayerById(layer, id) {
-    const url = `${this.mainApiUrl}${BusiProcConstant.GET_INFO_BY_BUSINESSCODE}`
+    const url = `${this.itdApiUrl}${BusiProcConstant.GET_INFO_BY_BUSINESSCODE}`
       .replace('{code}', id)
       .replace('{layer}', layer);
 
     return this.http.get(url);
   }
   getListIndustrialCluster() {
-    const url = `${this.mainApiUrl}${Constant.GET_ALL_INDUSTRIAL_CLUSTER}`
+    const url = `${this.itdApiUrl}${Constant.GET_ALL_INDUSTRIAL_CLUSTER}`
       .replace('{sortBy}', "")
       .replace('{sortOrder}', "")
       .replace('{searchKey}', "")
@@ -54,7 +55,7 @@ export class SubtableService {
     return this.http.get(url);
   }
   getListIndustrialPark() {
-    const url = `${this.mainApiUrl}${Constant.GET_ALL_INDUSTRIAL_PARK}`
+    const url = `${this.itdApiUrl}${Constant.GET_ALL_INDUSTRIAL_PARK}`
       .replace('{sortBy}', "")
       .replace('{sortOrder}', "")
       .replace('{searchKey}', "")
@@ -62,7 +63,7 @@ export class SubtableService {
     return this.http.get(url);
   }
   getListEnt(code) {
-    const url = `${this.mainApiUrl}${Constant.GET_ENT_INDUSTRIAL_CLUSTER}`
+    const url = `${this.itdApiUrl}${Constant.GET_ENT_INDUSTRIAL_CLUSTER}`
       .replace('{code}', code)
     return this.http.get(url);
   }

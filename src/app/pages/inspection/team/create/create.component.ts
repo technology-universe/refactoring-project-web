@@ -45,7 +45,7 @@ export class CreateComponent implements OnInit {
   isDisabledSelectBox: boolean = false;
   isCreatePage: boolean = true;
   isShowLoading: boolean = false;
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   dataId: string = "";
   showingData: InspectionTeamModel = new InspectionTeamModel;

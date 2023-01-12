@@ -174,6 +174,7 @@ export class ObjClassV2Model {
     allowShare: number;
     allowStatistic: number;
     objClassGroupId: string;
+    parentObjClassCode: string;
 }
 
 export class ObjFieldV2Model {
@@ -202,4 +203,12 @@ export class ObjFieldV2Model {
     maxValue?: string;
     validateRegex?: string;
     extra: string;
+}
+
+export class ObjTypeV2Model {
+    id: string;
+    code: string;
+    name: string;
+    objClass: string;
+    show: string;
 }

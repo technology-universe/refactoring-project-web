@@ -24,7 +24,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
     styleUrls: ['./attached-file-type.component.scss']
 })
 export class AttachedFileTypeComponent implements OnInit {
-    scrollbarConfig: PerfectScrollbarConfigInterface = { };
+    scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
     searchKey: string = "";
     sortBy: string = 'code';
     sortOrder: string = 'asc';

@@ -24,7 +24,7 @@ export class EditorWidgetComponent implements OnInit {
   @Output() onAction = new EventEmitter<object>();
   @ViewChild(SelectboxWSearchComponent) _selectboxWSearch;
 
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   isHiddenEditorWidget: boolean = true;
 
   selectboxTitle: string = "search-widget-selectbox_title";

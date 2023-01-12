@@ -23,7 +23,7 @@ export class LayerListComponent implements OnInit {
   @Output() onChecked = new EventEmitter<object>();
   @Output() onClose = new EventEmitter<object>();
 
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   content: string = "";
   searchKey: string = "";
   isHiddenLayerList: boolean = true;

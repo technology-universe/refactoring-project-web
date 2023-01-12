@@ -61,7 +61,7 @@ export class PopupComponent implements OnInit {
   subTitle: string;
   modalType: string;
 
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   content: string = "";
   isHiddenPopup: boolean = true;
   

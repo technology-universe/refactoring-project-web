@@ -2,18 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute, NavigationEnd } from '@angular/router';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
-import {
-  MailModel,
-  MailSystemProtocolModel,
-  CreateMailModel,
-  UpdateMailModel,
-} from '../../shared/models/mail.model';
-import { MailService } from '../../shared/services/mail.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
-import { TranslateService } from '@ngx-translate/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { AES } from '@core/lib/crypto';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { MainService } from '@app/core/services/main/main.service';
 import { GroupObjClassModel } from '@app/shared/models/main.model';
@@ -31,7 +22,6 @@ export class CreateComponent implements OnInit {
 
   private _activeUrl: string;
 
-  // groupObjClass: GroupObjClassModel;
   groupObjClassId: string;
   actionFormGroup: FormGroup;
   get id() {
@@ -52,12 +42,12 @@ export class CreateComponent implements OnInit {
 
   //#endregion
 
+  //#region Constructor
 
   constructor(
     private _authService: AuthService,
     private _routerService: Router,
     private _activatedRoute: ActivatedRoute,
-    private _mailService: MailService,
     private _toastrService: ToastrService,
     private _basicService: BasicService,
     private _mainService: MainService
@@ -69,16 +59,27 @@ export class CreateComponent implements OnInit {
     this._routerService.events.subscribe((val) => {
       if (val instanceof NavigationEnd) {
         this._activeUrl = val.url;
-        if (this._activeUrl.includes('/create')) this.isCreatePage = true;
-        else this.isCreatePage = false;
+        if (this._activeUrl.includes('/create')) {
+          this.isCreatePage = true;
+          this.code.enable();
+        } else {
+          this.isCreatePage = false;
+          this.code.disable();
+        }
       }
     });
   }
 
+  //#endregion
+
+  //#region Hook
+
   ngOnInit(): void {
     this.actionFormGroup = new FormGroup({
       id: new FormControl(),
-      code: new FormControl('', [Validators.required]),
+      code: new FormControl({ value: '', disabled: true }, [
+        Validators.required,
+      ]),
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
       nameEn: new FormControl('', [Validator.TextValidator]),
       seq: new FormControl('', [
@@ -89,8 +90,11 @@ export class CreateComponent implements OnInit {
     });
 
     this._checkUrl();
-    if (!this.isCreatePage && this.groupObjClassId) this._getByIdGroupObjClassV2(this.groupObjClassId);
+    if (!this.isCreatePage && this.groupObjClassId)
+      this._getByIdGroupObjClassV2(this.groupObjClassId);
   }
+
+  //#endregion
 
   //#region Event
 
@@ -98,14 +102,13 @@ export class CreateComponent implements OnInit {
     this._backToMain();
   }
 
-  handleSubmit() {    
-    const form = this.actionFormGroup.value;
+  handleSubmit() {
     const data = {
-      id: form.id,
-      code: form.code,
-      name: Basic.trimAndRemoveDoubleSpace(form.name),
-      nameEn: Basic.trimAndRemoveDoubleSpace(form.nameEn),
-      seq: parseFloat(form.seq),
+      id: this.id?.value,
+      code: this.code?.value,
+      name: Basic.trimAndRemoveDoubleSpace(this.name?.value),
+      nameEn: Basic.trimAndRemoveDoubleSpace(this.nameEn?.value),
+      seq: parseFloat(this.seq?.value),
     } as GroupObjClassModel;
 
     if (this.isCreatePage) {
@@ -120,7 +123,9 @@ export class CreateComponent implements OnInit {
   //#region Method
 
   private _backToMain() {
-    this._basicService.backToPreviousPage('system-management/group-obj-class');
+    this._basicService.backToPreviousPage(
+      'system-management/group-obj-class-management'
+    );
   }
 
   private _checkUrl() {
@@ -163,7 +168,7 @@ export class CreateComponent implements OnInit {
       }
     );
   }
-  
+
   private _createGroupObjClassV2(data: GroupObjClassModel) {
     this._mainService.createGroupObjClassV2(data).subscribe(
       (rs) => {
