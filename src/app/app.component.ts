@@ -157,8 +157,8 @@ export class AppComponent implements OnInit{
           this.menu = this.convertMenu(result.data);
           // localStorage.setItem('menu', JSON.stringify(this.menu));
         } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
+          // if (!this.authService.checkInvalidResponse(result))
+          //   this.toast.error(result.message);
         }
       },
       (error) => {
