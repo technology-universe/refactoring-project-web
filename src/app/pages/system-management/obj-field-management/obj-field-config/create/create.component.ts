@@ -236,7 +236,7 @@ export class CreateComponent implements OnInit {
     this.actionFormGroup = new FormGroup({
       code: new FormControl('', [Validators.required, Validator.Anphanumeric]),
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
-      nameEn: new FormControl('', [Validators.required, Validator.TextValidator]),
+      nameEn: new FormControl('', [Validators.required, Validator.EnglishValidator]),
       seqNum: new FormControl('', [Validators.required, Validators.max(99), Validators.min(1)]),
       required: new FormControl('', [Validators.required]),
       allowShare: new FormControl('', [Validators.required]),
