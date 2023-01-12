@@ -11,6 +11,8 @@ import { CreateObjClassComponent } from './create/create.component';
 import { ObjClassV2Model } from '@app/shared/models/main.model';
 import { ListPagingModel } from '@app/shared/models/global.model';
 import { FuncModuleModel } from '../../shared/models/permission.model';
+import { ActivatedRoute, Router } from '@angular/router';
+
 @Component({
   selector: 'obj-class-extended',
   templateUrl: './obj-class-extended.component.html',
@@ -56,7 +58,7 @@ export class ObjClassExtendedComponent implements OnInit {
 
   //#region Constructor
 
-  constructor() {}
+  constructor(private routerService: Router) {}
 
   //#endregion
 
@@ -90,6 +92,14 @@ export class ObjClassExtendedComponent implements OnInit {
     this.onCreate.emit();
   }
 
+  handledesign($event) {
+    const data = $event as ObjClassV2Model;
+    console.log("design", data);
+    this.routerService.navigate([`system-management/obj-field-management?page=1&searchKey=`, data.code], {queryParams: {}});
+  }
+  // designEForm(data: ProcStepEFormModel) {
+  //   this.routerService.navigate([`major-handling/e-form/design`, data.id], {queryParams: {}});
+  // }
   handleUpdate($event) {
     const data = $event as ObjClassV2Model;
     this.onUpdate.emit(data);
