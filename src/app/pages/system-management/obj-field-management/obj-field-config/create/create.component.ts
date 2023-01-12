@@ -294,7 +294,6 @@ export class CreateComponent implements OnInit {
 
   clickLink() {
     let createData = this.getDataCreate();
-    console.log(createData);
     this.submit(createData);
   }
 
@@ -349,6 +348,9 @@ export class CreateComponent implements OnInit {
     }
     if (form.dataSourceApi && form.dataSourceApi != "") {
       return form.dataSourceApi;
+    }
+    if (form.dataSourceType == "3") {
+      return "{CatApiURL}/ObjType/byObjClass/" + form.code;
     }
     return "";
   }
@@ -467,7 +469,7 @@ export class CreateComponent implements OnInit {
     let f = this.actionFormGroup.value;
     let isEnable = false;
     if (f.dataType == this.dataTypeMultiCombobox || f.dataType == this.dataTypeSingleCombobox) {
-      if (!f.dataSourceCode || f.dataSourceCode == "") {
+      if ((!f.dataSourceCode || f.dataSourceCode == "") && f.dataSourceType != "3") {
         isEnable = true;
         return isEnable;
       }
