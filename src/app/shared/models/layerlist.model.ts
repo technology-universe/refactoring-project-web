@@ -125,6 +125,15 @@ export class UpdateObjFieldModel {
     allowStatistic: number;
 }
 
+export class CreateObjFieldModel extends UpdateObjFieldModel {
+    Code: string;
+    DataType: string;
+    AllowShare: number;
+    ObjClassCode: string;
+    apiURL: string;
+    componentUI: string;
+}
+
 export class PopupDataModel {
     value: any;
     name: string;
