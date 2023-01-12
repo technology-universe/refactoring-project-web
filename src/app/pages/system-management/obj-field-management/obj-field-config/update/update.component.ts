@@ -36,7 +36,7 @@ export class UpdateComponent implements OnInit {
     if (!this.actionType) this.actionType = 'update';
     this.actionFormGroup = new FormGroup({
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
-      nameEn: new FormControl('', [Validators.required, Validator.TextValidator]),
+      nameEn: new FormControl('', [Validators.required, Validator.EnglishValidator]),
       seqNum: new FormControl('', [Validators.required, Validators.max(99), Validators.min(1)]),
       required: new FormControl('', [Validators.required]),
       allowStatistic:  new FormControl('', [])
