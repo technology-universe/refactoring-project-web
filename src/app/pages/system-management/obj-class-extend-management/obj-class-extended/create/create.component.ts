@@ -125,13 +125,14 @@ export class CreateObjClassComponent implements OnInit {
       id: new FormControl(),
       code: new FormControl({ value: '', disabled: true }, [
         Validators.required,
+        Validator.Anphanumeric,
       ]),
       codeOnDb: new FormControl({ value: '', disabled: true }, [
         Validators.required,
-        Validator.CodeValidator,
+        Validator.Anphanumeric,
       ]),
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
-      nameEn: new FormControl('', [Validator.TextValidator]),
+      nameEn: new FormControl('', [Validator.EnglishValidator]),
       parentObjClassCode: new FormControl(this.parentObjClass?.code),
       funcModuleCode: new FormControl('', [Validators.required]),
       hasPerm: new FormControl(null, [Validators.required]),
@@ -194,8 +195,8 @@ export class CreateObjClassComponent implements OnInit {
     this._setFormData(data);
     this.title =
       this.actionType === 'create'
-        ? 'obj-class-management_title-create'
-        : 'obj-class-management_title-update';
+        ? 'obj-field-extended-management_title-create'
+        : 'obj-field-extended-management_title-update';
   }
 
   close() {
