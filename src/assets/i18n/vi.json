@@ -421,6 +421,7 @@
     "lgsp-edit-success": "Chỉnh sửa thông tin kết nối trục thành công",
     "lgsp-delete-success": "Xóa thông tin kết nối trục thành công",
     "lgsp-detail-title": "Thông tin kết nối trục",
+    "lgsp-token-title": "Thông tin phân quyền kết nối trục",
     "lgsp-confirmdelete_title": "Chắc chắn xóa thông tin kết nối trục?",
     "lgsp-confirmdelete_subtitle": "Sau khi xóa thành công, dữ liệu thông tin kết nối trục sẽ không thể khôi phục.",
     "lgsp-code" :"Mã",

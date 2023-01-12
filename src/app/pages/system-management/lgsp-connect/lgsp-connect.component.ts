@@ -116,6 +116,9 @@ export class LgspConnectComponent implements OnInit {
     this.routerService.navigate(['system-management/lgsp/update', id], {queryParams: {}});
   }
 
+  permission_token(id:string){
+    this.routerService.navigate(['system-management/lgsp/permission', id], {queryParams: {}});
+  }
   delete(id: string){
     this.title = "lgsp-confirmdelete_title";
     this.subTitle = "lgsp-confirmdelete_subtitle";
