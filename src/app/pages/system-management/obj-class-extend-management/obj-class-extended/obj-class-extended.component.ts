@@ -94,8 +94,7 @@ export class ObjClassExtendedComponent implements OnInit {
 
   handledesign($event) {
     const data = $event as ObjClassV2Model;
-    console.log("design", data);
-    this.routerService.navigate([`system-management/obj-field-management?page=1&searchKey=`, data.code], {queryParams: {}});
+    this.routerService.navigate([`system-management/obj-class-extend-management/detail`, data.id], {queryParams: {}});
   }
   // designEForm(data: ProcStepEFormModel) {
   //   this.routerService.navigate([`major-handling/e-form/design`, data.id], {queryParams: {}});
