@@ -48,7 +48,7 @@ export class CreateObjClassComponent implements OnInit {
     this._listGroupObjClass = value;
   }
   get listGroupObjClass() {
-    return this._listGroupObjClass ?? [];
+    return [this._otherGroupObjClass, ...this._listGroupObjClass];
   }
   @Input()
   set listFuncModule(value: FuncModuleModel[]) {
@@ -70,6 +70,13 @@ export class CreateObjClassComponent implements OnInit {
   private _groupObjClass: GroupObjClassModel;
   private _listGroupObjClass: GroupObjClassModel[];
   private _listFuncModule: FuncModuleModel[];
+  private _otherGroupObjClass: GroupObjClassModel = {
+    id: 'other',
+    seq: -1,
+    code: 'other',
+    name: 'Nhóm khác',
+    nameEn: 'Other',
+  };
 
   closeResult: string;
   modalReference: NgbModalRef;
