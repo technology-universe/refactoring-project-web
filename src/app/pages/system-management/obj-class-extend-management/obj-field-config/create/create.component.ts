@@ -327,7 +327,7 @@ export class CreateComponent implements OnInit {
 
   getDataTypeSubmit() {
     let form = this.actionFormGroup.value;
-    if (form.dataSourceType == "3") {
+    if (form.dataSourceType == "3" || form.dataType == this.dataTypeMultiCombobox || form.dataType == this.dataTypeSingleCombobox) {
       return "ObjType"
     }
     if (form.dataSourceCodeL1 && form.dataSourceCodeL1 != "") {
