@@ -44,6 +44,8 @@ export class ObjFieldConfigComponent implements OnInit {
   subTitle: string;
   modalType: string;
   idObjclass: string;
+  parentcode: string;
+  parentsubcode: string;
   constructor(public authService: AuthService, 
     public activatedRoute: ActivatedRoute, 
     public layerListService:LayerListService,
@@ -55,11 +57,15 @@ export class ObjFieldConfigComponent implements OnInit {
       this.activatedRoute.params.subscribe(params => {
         this.idObjclass = params.id;
       })
+      this.activatedRoute.queryParams.subscribe(data => {
+        this.parentcode = data.code;
+        this.parentsubcode = data.subCode;
+      });
+      this.selectedLayer = { "code": this.parentcode, "subCode": this.parentsubcode} as LayerListModel;
     }
 
   ngOnInit(): void {
-    this.getobjclass(this.idObjclass);
-    //this.onSubscribeSelectedLayer(this.selectedLayer);
+    this.getobjclass(this.selectedLayer);
   }
 
   delete(model : LayerFieldsModel){
@@ -92,21 +98,9 @@ export class ObjFieldConfigComponent implements OnInit {
     })
   }
 
-  getobjclass(id: string) {
-    this.isShowLoading = true;
-    this._mainService.getObjClassV2ById(id).subscribe(rs => {
-      this.isShowLoading = false;
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.selectedLayer = result.data  as LayerListModel;
-        console.log("getobjclass",this.selectedLayer);
-        this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey);
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
+  getobjclass(selectclass: LayerListModel) {
+    this.selectedLayer = selectclass;
+    this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey);
   }
 
   search($event){
@@ -150,6 +144,6 @@ export class ObjFieldConfigComponent implements OnInit {
   })
  }
  back(){
-  this.basicService.backToPreviousPage('system-management/lgsp');
+  this.basicService.backToPreviousPage('system-management/obj-class-extend-management');
 }
 }

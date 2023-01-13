@@ -12,6 +12,7 @@ import { ObjClassV2Model } from '@app/shared/models/main.model';
 import { ListPagingModel } from '@app/shared/models/global.model';
 import { FuncModuleModel } from '../../shared/models/permission.model';
 import { ActivatedRoute, Router } from '@angular/router';
+import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model';
 
 @Component({
   selector: 'obj-class-extended',
@@ -93,12 +94,14 @@ export class ObjClassExtendedComponent implements OnInit {
   }
 
   handledesign($event) {
-    const data = $event as ObjClassV2Model;
-    this.routerService.navigate([`system-management/obj-class-extend-management/detail`, data.id], {queryParams: {}});
+    const data = $event as LayerListModel;
+    console.log("handledesign", data);
+    this.routerService.navigate([`system-management/obj-class-extend-management/detail`, data.id], {queryParams: {
+      "code": data.code,
+      "subCode": data.subCode
+    }});
   }
-  // designEForm(data: ProcStepEFormModel) {
-  //   this.routerService.navigate([`major-handling/e-form/design`, data.id], {queryParams: {}});
-  // }
+
   handleUpdate($event) {
     const data = $event as ObjClassV2Model;
     this.onUpdate.emit(data);
