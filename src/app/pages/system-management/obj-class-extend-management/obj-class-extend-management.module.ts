@@ -7,11 +7,20 @@ import { ObjClassExtendManagementComponent } from './obj-class-extend-management
 import { ObjClassSelectionComponent } from './obj-class-selection/obj-class-selection.component';
 import { ObjClassExtendedComponent } from './obj-class-extended/obj-class-extended.component';
 import { CreateObjClassComponent } from './obj-class-extended/create/create.component';
+import { ObjFieldConfigComponent } from './obj-field-config/obj-field-config.component';
+import { UpdateComponent } from './obj-field-config/update/update.component';
+import { ConstraintConfigComponent } from './obj-field-config/constraint-config/constraint-config.component';
+import { CreateComponent } from './obj-field-config/create/create.component';
+
 @NgModule({
   declarations: [
     ObjClassExtendManagementComponent, 
     ObjClassSelectionComponent, 
     ObjClassExtendedComponent,
+    ObjFieldConfigComponent,
+    UpdateComponent, 
+    ConstraintConfigComponent, 
+    CreateComponent,
     CreateObjClassComponent
   ],
   imports: [

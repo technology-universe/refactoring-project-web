@@ -17,6 +17,7 @@ import { FuncModuleModel } from '../shared/models/permission.model';
 import { PermissionService } from '../shared/services/permission.service';
 import { EFormDataTypeModel } from '@app/pages/major-handling/shared/models/e-form.model';
 import { EFormService } from '@app/pages/major-handling/shared/services/e-form.service';
+import { ObjFieldConfigComponent } from './obj-field-config/obj-field-config.component';
 
 
 @Component({
@@ -33,7 +34,8 @@ export class ObjClassExtendManagementComponent implements OnInit {
     private _permissionService: PermissionService,
     private _eFormService: EFormService,
   ) { }
-  @ViewChild(ObjClassExtendedComponent) _objFieldConfigComponent: ObjClassExtendedComponent;
+  @ViewChild(ObjClassExtendedComponent) _objClassExtendedComponent: ObjClassExtendedComponent;
+  @ViewChild(ObjFieldConfigComponent) _objFieldConfigComponent: ObjFieldConfigComponent;
   @ViewChild('deleteObjClassModal') deleteObjClassModal: ConfirmModalComponent;
   @ViewChild(CreateObjClassComponent)
   createObjClassModal: CreateObjClassComponent;
@@ -94,6 +96,14 @@ export class ObjClassExtendManagementComponent implements OnInit {
   handleCreateObjClass() {
     this.createObjClassModal.open('create');
   }
+
+  // handleDObjClass($event) {
+  //   const data = $event as ObjClassV2Model;
+
+  //   if (!data.id) return;
+
+  //   this.createObjClassModal.open('update', data);
+  // }
 
   handleUpdateObjClass($event) {
     const data = $event as ObjClassV2Model;

@@ -358,6 +358,11 @@ export class MainService {
     return this.http.get(url);
   }
 
+  public getObjClassV2ById(id) {
+    const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_CRUD).concat(`/${id}`);
+    return this.http.get(url);
+  }
+
   public createObjClassV2(data: ObjClassV2Model) {
     const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_CRUD);
     return this.http.post(url, data);
