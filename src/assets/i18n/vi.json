@@ -1217,6 +1217,8 @@
     "group-obj-class-management_title-update": "Cập nhật Nhóm lớp đối tượng",
     "group-obj-class-management_delete_title": "Chắc chắn xóa Nhóm lớp đối tượng?",
     "group-obj-class-management_delete_subtitle": "Sau khi xóa thành công sẽ không thể khôi phục lại được và sẽ không còn hiệu lực nữa.",
+    "obj-class-management-field_obj_field_delete_title" : "Chắc chắn xóa thuộc tính?",
+    "obj-class-management-field_obj_class_delete_subtitle" : "Sau khi xóa thành công sẽ không thể khôi phục lại được và sẽ không còn hiệu lực nữa.",
     "group-obj-class-management-field": "Nhóm lớp đối tượng",
 
     "obj-class-management_title": "Lớp đối tượng",
