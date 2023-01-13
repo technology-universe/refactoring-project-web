@@ -11,6 +11,9 @@ import { CreateObjClassComponent } from './create/create.component';
 import { ObjClassV2Model } from '@app/shared/models/main.model';
 import { ListPagingModel } from '@app/shared/models/global.model';
 import { FuncModuleModel } from '../../shared/models/permission.model';
+import { ActivatedRoute, Router } from '@angular/router';
+import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model';
+
 @Component({
   selector: 'obj-class-extended',
   templateUrl: './obj-class-extended.component.html',
@@ -56,7 +59,7 @@ export class ObjClassExtendedComponent implements OnInit {
 
   //#region Constructor
 
-  constructor() {}
+  constructor(private routerService: Router) {}
 
   //#endregion
 
@@ -88,6 +91,14 @@ export class ObjClassExtendedComponent implements OnInit {
 
   handleCreate() {
     this.onCreate.emit();
+  }
+
+  handledesign($event) {
+    const data = $event as LayerListModel;
+    this.routerService.navigate([`system-management/obj-class-extend-management/detail`, data.id], {queryParams: {
+      "code": data.code,
+      "subCode": data.subCode
+    }});
   }
 
   handleUpdate($event) {

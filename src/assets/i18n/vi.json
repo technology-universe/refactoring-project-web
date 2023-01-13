@@ -264,9 +264,10 @@
     "sidebar-menu-system_management_sync-config": "Cấu hình đồng bộ",
     "sidebar-menu-system_management_criteria-config": "Cấu hình tiêu chí",
     "sidebar-menu-system_management_field-config": "Cấu hình thuộc tính",
+    "sidebar-menu-system_management_field-config-obj-class": "Cấu hình thuộc tính thuộc thuộc tính mở rộng",
     "sidebar-menu-system_management_field-config_management": "Quản lý thuộc tính",
     "sidebar-menu-system_management_schedule": "Cấu hình lịch công tác",
-    "sidebar-menu-system_management_objclass_extended": "Cấu hình lớp dữ liệu mở rộng",
+    "sidebar-menu-system_management_objclass_extended": "Cấu hình thuộc tính mở rộng",
     "sidebar-menu-inspection": "Thanh tra - kiểm tra",
     "sidebar-menu-inspection_management": "Quản lý Kết quả thanh kiểm tra",
     "sidebar-menu-inspection_team": "Quản lý đoàn thanh tra",
@@ -1180,8 +1181,12 @@
     "backup_data-quick_backup_title": "Chắc chắn sao lưu cơ sở dữ liệu?",
     "backup_data-quick_backup_subtitle": "Sau khi dữ liệu sao lưu thành công sẽ được lưu trữ vào đường dẫn bên dưới (có thể thay đổi tùy mục đích sử dụng)",
 
+    "criteria-object-field-extended_title": "Thuộc tính mở rộng",
+
     "criteria_config-title": "Cấu hình tiêu chí",
     "criteria_config-objclass_title": "Danh sách lớp dữ liệu",
+    "criteria_config-object-class_title": "Danh sách lớp đối tượng",
+    
     "criteria_config-criteria_title": "Danh sách tiêu chí",
     "criteria_config-selected_object_class_tips": "Vui lòng chọn Lớp dữ liệu để xem danh sách tiêu chí tương ứng.",
     "criteria_config-selected_criteria_tips": "Vui lòng chọn Tiêu chí để xem danh mục tương ứng.",
@@ -1197,6 +1202,7 @@
     "criteria_config-objtype_code_of_category": "Mã danh mục",
 
     "field_config-field_title": "Danh sách thuộc tính",
+    "field_config-field-obj-class-extend_title": "Danh sách thuộc tính thuộc thuộc tính mở rộng",
     "field_config-field_name": "Tên thuộc tính",
     "field_config-field_name_en": "Tên tiếng anh",
     "field_config-field_code": "Mã thuộc tính",
@@ -1226,11 +1232,13 @@
     "obj-class-management_delete_subtitle": "Sau khi xóa thành công sẽ không thể khôi phục lại được và sẽ không còn hiệu lực nữa.",
 
     "obj-field-management_title-create": "Tạo mới Thuộc tính",
+    "obj-field-extended-management_title-create": "Tạo mới Thuộc tính mở rộng",
     "obj-field-management_title-create_null": "Vui lòng chọn Thuộc tính",
     "obj-field-management_title-create_invalid_data_type": "Không thể thêm mới tiêu chí đối với Danh sách tiêu chí của hệ thống",
     "obj-field-management_title-update_invalid_data_type": "Không thể chỉnh sửa tiêu chí đối với Danh sách tiêu chí của hệ thống",
     "obj-field-management_title-delete_invalid_data_type": "Không thể xóa tiêu chí đối với Danh sách tiêu chí của hệ thống",
     "obj-field-management_title-update": "Cập nhật Thuộc tính",
+    "obj-field-extended-management_title-update": "Cập nhật Thuộc tính mở rộng",
     "obj-field-management-field_title": "Danh sách thuộc tính",
 
     "obj-type-management_title-create": "Tạo mới Tiêu chí",
