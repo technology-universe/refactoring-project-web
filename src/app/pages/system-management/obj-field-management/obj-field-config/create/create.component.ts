@@ -41,6 +41,7 @@ export class CreateComponent implements OnInit {
   ];
   dataTypeSingleCombobox = "single-combobox";
   dataTypeMultiCombobox = "multi-combobox";
+  apiType2 = "{{SystemApiURL}}/objfieldv2/byCode?objClassCode=InspectionTeam&sortBy=name&level=1";
   listApi = [
     {
       "code": "Position",
@@ -236,7 +237,7 @@ export class CreateComponent implements OnInit {
     this.actionFormGroup = new FormGroup({
       code: new FormControl('', [Validators.required, Validator.Anphanumeric]),
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
-      nameEn: new FormControl('', [Validators.required, Validator.TextValidator]),
+      nameEn: new FormControl('', [Validators.required, Validator.EnglishValidator]),
       seqNum: new FormControl('', [Validators.required, Validators.max(99), Validators.min(1)]),
       required: new FormControl('', [Validators.required]),
       allowShare: new FormControl('', [Validators.required]),
@@ -326,7 +327,7 @@ export class CreateComponent implements OnInit {
 
   getDataTypeSubmit() {
     let form = this.actionFormGroup.value;
-    if (form.dataSourceCode == 3) {
+    if (form.dataSourceType == "3") {
       return "ObjType"
     }
     if (form.dataSourceCodeL1 && form.dataSourceCodeL1 != "") {
@@ -340,17 +341,19 @@ export class CreateComponent implements OnInit {
 
   getApiUrlSubmit() {
     let form = this.actionFormGroup.value;
-    if (form.dataSourceCode == 3) {
+    if (form.dataSourceType == "3") {
       return "{CatApiURL}/ObjType/byObjClass/" + form.code;
     }
     if (form.dataSourceApiL1 && form.dataSourceApiL1 != "") {
       return form.dataSourceApiL1;
     }
     if (form.dataSourceApi && form.dataSourceApi != "") {
-      return form.dataSourceApi;
-    }
-    if (form.dataSourceType == "3") {
-      return "{CatApiURL}/ObjType/byObjClass/" + form.code;
+      if(form.dataSourceType == "2"){
+        return this.apiType2;
+      } else {
+        const item = this.listApi.find(element => element.code === form.dataSourceCode);
+        return item.api;
+      }
     }
     return "";
   }
