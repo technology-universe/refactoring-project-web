@@ -95,7 +95,6 @@ export class ObjClassExtendedComponent implements OnInit {
 
   handledesign($event) {
     const data = $event as LayerListModel;
-    console.log("handledesign", data);
     this.routerService.navigate([`system-management/obj-class-extend-management/detail`, data.id], {queryParams: {
       "code": data.code,
       "subCode": data.subCode

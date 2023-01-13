@@ -100,6 +100,8 @@
     "criteria-object-field-extended_title": "Extended Attributes",
     "obj-field-extended-management_title-create": "Create New Extended Attribute",
     "obj-field-extended-management_title-update": "Update Extended Attribute",
+    "field_config-field-obj-class-extend_title": "Extended Attribute Attribute List",
+    "sidebar-menu-system_management_field-config-obj-class": "Configure extended properties properties",
 
     "sidebar-menu-system_management": "System Management",
     "sidebar-menu-system_management_objclass_extended": "Extended Attribute Configuration",
