@@ -62,9 +62,10 @@ import { TRISTATECHECKBOX_VALUE_ACCESSOR } from 'primeng/tristatecheckbox';
     }
 
     // Lgsp Token
-    getListTokenByLgspId(lgspId:string){
+    getListTokenByLgspId(lgspId:string, searchKey:string){
       const url = this.systemApiUrl.concat(Constant.SYS_TOKEN_LGSP_CONNECTION_BY_LGSP_ID)
-      .replace('{id}', lgspId);
+      .replace('{id}', lgspId)
+      .replace('{searchKey}', searchKey);
       return this.http.get(url);
     }
 

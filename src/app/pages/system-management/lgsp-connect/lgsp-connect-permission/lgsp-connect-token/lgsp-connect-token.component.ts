@@ -56,7 +56,7 @@ export class LgspConnectTokenComponent implements OnInit {
      private clipboardService: ClipboardService) { }
 
   ngOnInit(): void {
-    this.loadTokens();
+    this.loadTokens(this.searchKey);
   }
 
   formatDate(date: string){
@@ -66,12 +66,12 @@ export class LgspConnectTokenComponent implements OnInit {
   searchToken($event){
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadTokens();
+    this.loadTokens(this.searchKey);
   }
 
-  loadTokens() {
+  loadTokens(search:string) {
     this.isShowLoading = true;
-    this.lgspService.getListTokenByLgspId(this.lgspID).subscribe(rs => {
+    this.lgspService.getListTokenByLgspId(this.lgspID, search).subscribe(rs => {
       this.isShowLoading = false;
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -86,7 +86,8 @@ export class LgspConnectTokenComponent implements OnInit {
   }
 
   submitFormCreateModal($event) {
-    this.loadTokens();
+    this.searchKey='';
+    this.loadTokens(this.searchKey);
   }
 
   createToken() {
@@ -110,7 +111,7 @@ export class LgspConnectTokenComponent implements OnInit {
         this.lgspService.updateToken(tokenId, result.data).subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
-            this.loadTokens();
+            this.loadTokens(this.searchKey);
             if(result.data.status.code == '0'){
               this.toast.success(this.translate.instant('lgsp-token_unlock-success'));
             }else{
@@ -172,7 +173,7 @@ export class LgspConnectTokenComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant('lgsp-token-confirmdelete_success'));
-          this.loadTokens();
+          this.loadTokens(this.searchKey);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

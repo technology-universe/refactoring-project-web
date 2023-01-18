@@ -146,7 +146,7 @@ export const Constant = {
     // TYPE-LGSP
     SYS_LGSP_CONNECTION_TYPE: 'ObjType/byObjClass/SysThirdParty',
     //TOKEN_LGSP
-    SYS_TOKEN_LGSP_CONNECTION_BY_LGSP_ID:'SysThirdPartyToken?thirdPartyId={id}',
+    SYS_TOKEN_LGSP_CONNECTION_BY_LGSP_ID:'SysThirdPartyToken?thirdPartyId={id}&searchKey={searchKey}',
     SYS_TOKEN_LGSP_CONNECTION_LIST_PAGING_BY_LGSP_ID:'SysThirdPartyToken/listPaging?pageIndex={page}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&thirdPartyId={id}',
     SYS_TOKEN_LGSP_CONNECTION_CRUD_BY_LGSP_ID:'SysThirdPartyToken/{id}',
 }
