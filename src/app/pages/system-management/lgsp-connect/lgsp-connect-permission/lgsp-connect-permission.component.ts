@@ -1,13 +1,9 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { PermissionService } from '../../shared/services/permission.service';
 import {
-  GroupPermissionModel,
-  _PermissionModel,
   PermissionActionModel,
-  ObjClassModel,
   ObjClassActionModel,
   FuncModuleModel,
-  MenuActionModel,
 } from '../../shared/models/permission.model';
 import { UserService } from '../../shared/services/user.service';
 import { ApiReturnModel } from '@shared/models/global.model';
@@ -26,7 +22,10 @@ import { CreateMenuPermissionComponent } from '../../permission/create-menu-perm
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { combineLatest } from 'rxjs';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { LGSPsModel } from '../../shared/models/lgsp.model';
+import { LgspPermissionModel, LgspPermissionUpdateCreate, LGSPsModel,  ObjClassModel, } from '../../shared/models/lgsp.model';
+import { AdministrativeUnitService } from '@app/pages/category/shared/services/administrative-unit.service';
+import { LgspService } from '../../shared/services/lgsp.service';
+import { ProvinceModel } from '@app/pages/category/shared/models/administrative-unit.model';
 @Component({
   selector: 'app-lgsp-connect-permission',
   templateUrl: './lgsp-connect-permission.component.html',
@@ -52,11 +51,9 @@ export class LgspConnectPermissionComponent implements OnInit {
   searchKey: string = '';
 
   // Lgsp
-  LgspId:string;
+  lgspId:string;
   lgspSelected: LGSPsModel;
-  
-  // token
-  userId:string
+  province: ProvinceModel;
 
   ////permission obj class
   showingData: ObjClassModel[] = [];  
@@ -64,12 +61,11 @@ export class LgspConnectPermissionComponent implements OnInit {
 
 
   ////permission
-  Perm_listPermissionByGroup: _PermissionModel[] = [];
-  Perm_allPermission: _PermissionModel[] = [];
-
+  listPermissionByLgspId: LgspPermissionModel[] = [];
+  selectedPermissionId:string;
+  permissionSelected:LgspPermissionModel;
   // func modules
   listFuncModules: FuncModuleModel[] = [];
-  categoryFuncModules: string[] = ['FMCCA', 'FMITCA'];
   allFuncModules: string[] = [];
   selectedFuncModuleCode: string = '';
   selectboxFuncModuleTitle: string =
@@ -84,17 +80,39 @@ export class LgspConnectPermissionComponent implements OnInit {
     public toast: ToastrService,
     public translate: TranslateService,
     public basicService: BasicService,
-    private mainService: MainService
-  ) {}
+    private mainService: MainService,
+    private lgspService: LgspService,
+    private adminService:AdministrativeUnitService
+
+  ) {
+    this.activatedRoute.params.subscribe(params => {
+      this.lgspId = params.id; 
+    })
+  }
 
   ngOnInit(): void {
+    this.loadLgsp();
     this.loadFuncModuleList();
-    this.loadAllPermission();
+    this.loadPermissionByLgspId(this.lgspId);
+    this.loadObjClass('','');
   }
 
   back(){
     this.basicService.backToPreviousPage('system-management/lgsp');
   }
+  loadLgsp(){
+    this.lgspService.getLGSPById(this.lgspId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.lgspSelected = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
   //#region Object Class & Func Module
   loadObjClass(searchKey: string, funcModuleCode: string) {
     this.permService.OC_getList(searchKey, funcModuleCode).subscribe(
@@ -119,14 +137,10 @@ export class LgspConnectPermissionComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listFuncModules = result.data;
-          this.allFuncModules = [];
           for (let fm of this.listFuncModules) {
             if (fm.code == 'FMITDL')
               this.listFuncModules = Basic.removeObj(this.listFuncModules, fm);
-            else this.allFuncModules.push(fm.code);
           }
-          this.selectedFuncModuleCode = this.allFuncModules.join(',');
-          this.loadObjClass(this.searchKey, this.selectedFuncModuleCode);
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -142,8 +156,9 @@ export class LgspConnectPermissionComponent implements OnInit {
     if (data.data) this.selectedFuncModuleCode = data.data.code;
     else this.selectedFuncModuleCode = '';
 
-    this.loadObjClass(this.searchKey, this.selectedFuncModuleCode);
     this.page = 1;
+    this.loadObjClass(this.searchKey, this.selectedFuncModuleCode);
+  
   }
 
   searchObjClass($event) {
@@ -180,13 +195,13 @@ export class LgspConnectPermissionComponent implements OnInit {
   }
   //#endregion
 
-  //#region Permission
-  loadAllPermission() {
-    this.permService.Perm_getList().subscribe(
+
+  loadPermissionByLgspId(lgspId: string) {
+    this.lgspService.Perm_getListByLgspId(lgspId).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.Perm_allPermission = result.data as _PermissionModel[];
+          this.listPermissionByLgspId = result.data as LgspPermissionModel[];
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -198,33 +213,16 @@ export class LgspConnectPermissionComponent implements OnInit {
     );
   }
 
-  loadPermissionByLgsp(lgspId: string) {
-    this.permService.Perm_getListByGroupPermission(lgspId).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.Perm_listPermissionByGroup = result.data as _PermissionModel[];
-        } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
-        }
-      },
-      (error) => {
-        this.toast.error(error.message);
-      }
-    );
+  onSelect(data: LgspPermissionModel){
+    this.permissionSelected = data;
+    console.log(data);
   }
 
   Perm_checkBox(objClass: ObjClassModel, id: string, action: string) {
     let check = false;
-    if (
-      this.categoryFuncModules.includes(objClass.funcModuleCode) &&
-      action == 'view'
-    )
-      return true;
-    if (this.Perm_listPermissionByGroup.length == 0) return false;
+    if (this.listPermissionByLgspId.length == 0) return false;
     else {
-      for (let item of this.Perm_listPermissionByGroup) {
+      for (let item of this.listPermissionByLgspId) {
         if (item.objClass.id == id) {
           switch (action) {
             case 'view':
@@ -249,89 +247,62 @@ export class LgspConnectPermissionComponent implements OnInit {
     return check;
   }
 
-  Perm_disabled(objClass: ObjClassModel, id: string, action: string) {
-    let disabled = false;
-
-    if (
-      this.categoryFuncModules.includes(objClass.funcModuleCode) &&
-      action == 'view'
-    )
-      return true;
-
-    for (let item of this.Perm_listPermissionByGroup) {
-      if (item.objClass.id == id) {
-        switch (action) {
-          case 'view':
-            if (item.allowView == 2) disabled = true;
-            break;
-          case 'create':
-            if (item.allowCreate == 2) disabled = true;
-            break;
-          case 'update':
-            if (item.allowUpdate == 2) disabled = true;
-            break;
-          case 'delete':
-            if (item.allowDelete == 2) disabled = true;
-            break;
-          default:
-            disabled = false;
-            break;
-        }
-      }
-    }
-    return disabled;
-  }
 
   Perm_onCheck(
-    objClass: ObjClassModel,
+    objClassId: string,
     checkView: boolean,
     checkCreate: boolean,
     checkUpdate: boolean,
     checkDelete: boolean
   ) {
     let data = {
+      thirdParty:{
+        id:this.lgspId
+      },
+      objClass:{
+        id:objClassId
+      },
       allowCreate: checkCreate ? 1 : 0,
       allowDelete: checkDelete ? 1 : 0,
       allowUpdate: checkUpdate ? 1 : 0,
       allowView: checkView ? 1 : 0,
-      objClass: objClass,
 
-    } as PermissionActionModel;
+    } as LgspPermissionUpdateCreate;
 
-    this.Perm_submitSaveChanges(data);
+    this.Perm_update(data);
   }
 
   Perm_checkboxAll(action: string) {
     let check = false;
-    if (this.LgspId) {
+    if (this.lgspId) {
       let arr = [];
       for (let objClass of this.showingData) {
-        for (let perm of this.Perm_listPermissionByGroup) {
+        for (let perm of this.listPermissionByLgspId) {
           if (objClass.id == perm.objClass.id) arr.push(perm);
         }
       }
       if (arr.length > 0 && arr.length >= this.showingData.length) {
         if (action == 'view') {
           check = true;
-          arr.map((perm: _PermissionModel) => {
+          arr.map((perm: LgspPermissionModel) => {
             if (perm.allowView == 0) check = false;
           });
         }
         if (action == 'update') {
           check = true;
-          arr.map((perm: _PermissionModel) => {
+          arr.map((perm: LgspPermissionModel) => {
             if (perm.allowUpdate == 0) check = false;
           });
         }
         if (action == 'create') {
           check = true;
-          arr.map((perm: _PermissionModel) => {
+          arr.map((perm: LgspPermissionModel) => {
             if (perm.allowCreate == 0) check = false;
           });
         }
         if (action == 'delete') {
           check = true;
-          arr.map((perm: _PermissionModel) => {
+          arr.map((perm: LgspPermissionModel) => {
             if (perm.allowDelete == 0) check = false;
           });
         }
@@ -341,52 +312,32 @@ export class LgspConnectPermissionComponent implements OnInit {
   }
 
   Perm_onCheckAll(action: string, isCheck: boolean) {
-    // for (let obj of this.showingData) {
-    //   let data = {
-    //     objClass: obj,
-    //     permissionLgsp: this.lgspSelected,
-    //   } as PermissionActionModel;
-    //   if (action == 'view') data.allowView = isCheck ? 1 : 0;
-    //   if (action == 'create') data.allowCreate = isCheck ? 1 : 0;
-    //   if (action == 'update') data.allowUpdate = isCheck ? 1 : 0;
-    //   if (action == 'delete') data.allowDelete = isCheck ? 1 : 0;
-    //   this.Perm_submitSaveChanges(data);
-    // }
-  }
-
-  Perm_submitSaveChanges(data: PermissionActionModel) {
-    this.Perm_update(data);
-  }
-
-  Perm_create(data: PermissionActionModel) {
-    this.permService.Perm_create(data).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(
-            this.translate.instant('permission-perm_action_success')
-          );
-          this.loadPermissionByLgsp(this.LgspId);
-        } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
+    for (let obj of this.showingData) {
+      let data = {
+        thirdParty:{
+          id:this.lgspId
+        },
+        objClass:{
+          id:obj.id
         }
-      },
-      (error) => {
-        this.toast.error(error.message);
-      }
-    );
+      } as LgspPermissionUpdateCreate;
+      if (action == 'view') data.allowView = isCheck ? 1 : 0;
+      if (action == 'create') data.allowCreate = isCheck ? 1 : 0;
+      if (action == 'update') data.allowUpdate = isCheck ? 1 : 0;
+      if (action == 'delete') data.allowDelete = isCheck ? 1 : 0;
+      this.Perm_update(data);
+    }
   }
 
-  Perm_update(data: PermissionActionModel) {
-    this.permService.Perm_update(data).subscribe(
+  Perm_update(data: LgspPermissionUpdateCreate) {
+    this.lgspService.Perm_update(data).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(
             this.translate.instant('permission-perm_action_success')
           );
-          this.loadPermissionByLgsp(this.LgspId);
+          this.loadPermissionByLgspId(this.lgspId);
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);

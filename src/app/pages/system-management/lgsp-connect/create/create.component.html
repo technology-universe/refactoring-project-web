@@ -4,6 +4,7 @@
       <button class="btn btn-exit" title="{{ 'global_back' | translate }}" (click)="back()">
         <i class="mdi mdi-keyboard-backspace"></i>
       </button>
+      {{"sidebar-menu-system_management_lgsp" | translate}}
     </h3>
     <nav class="breadcrumb-nav" aria-label="breadcrumb">
       <ol class="breadcrumb">
@@ -135,15 +136,28 @@
                            </div>                   
                         </div>
                         <div class="row mb-3">
+                          <label for="type" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'lgsp-type' | translate}}<span style="color:red;">*</span></label>
+                          <div class="col-lg-8 col-md-6">
+                            <select formControlName="type" class="form-control custom-select edit-form" name="type" >
+                              <option *ngFor="let type of listTypes" value="{{type.code}}">{{type.name}}</option>                
+                            </select>  
+                            <div *ngIf="type.invalid && (type.dirty || type.touched)" class="error-status">
+                              <div *ngIf="type.errors.required">
+                                  {{'validate-lgsp-type_require' | translate}}
+                              </div>
+                            </div>
+                          </div>
+                      </div> 
+                        <div class="row mb-3">
                             <label for="note" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-status' | translate}}<span style="color:red;">*</span></label>
                             <div class="col-lg-8 col-md-6">
-                              <select formControlName="statusCode" class="form-control custom-select edit-form" name="statusCode">
+                              <select formControlName="status" class="form-control custom-select edit-form" name="status">
                                 <option value="" selected>{{'lgsp-select_status' | translate}}</option>  
                                 <option value="1">Hoạt động</option>
                                 <option value="0">Không hoạt động</option>                        
                               </select>  
-                              <div *ngIf="statusCode.invalid && (statusCode.dirty || statusCode.touched)" class="error-status">
-                                <div *ngIf="statusCode.errors.required">
+                              <div *ngIf="status.invalid && (status.dirty || status.touched)" class="error-status">
+                                <div *ngIf="status.errors.required">
                                     {{'validate-status_require' | translate}}
                                 </div>
                               </div>

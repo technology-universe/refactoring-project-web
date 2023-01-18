@@ -44,5 +44,52 @@ import { TRISTATECHECKBOX_VALUE_ACCESSOR } from 'primeng/tristatecheckbox';
         const url = this.systemApiUrl.concat(Constant.SYS_LGSP_CONNECTION_CRUD).replace('{id}', lgsp_id);
         return this.http.delete(url);
       }
+    getType(){
+      const url = this.catApiUrl.concat(Constant.SYS_LGSP_CONNECTION_TYPE)
+      .concat('?sortBy=code')
+      return this.http.get(url);
+    }
+
+    // Lgsp Permission
+    Perm_getListByLgspId(lgsp_id:string) {
+      const url = this.systemApiUrl.concat(Constant.SYS_LGSP_CONNECTION_PERMISSION_BY_LGSP_ID).replace('{id}', lgsp_id);
+      return this.http.get(url);
+    }
+
+    Perm_update(data:any){
+      const url = this.systemApiUrl.concat(Constant.SYS_LGSP_CONNECTION_PERMISSION_CRUD_BY_LGSP_ID);
+      return this.http.put(url, data);
+    }
+
+    // Lgsp Token
+    getListTokenByLgspId(lgspId:string){
+      const url = this.systemApiUrl.concat(Constant.SYS_TOKEN_LGSP_CONNECTION_BY_LGSP_ID)
+      .replace('{id}', lgspId);
+      return this.http.get(url);
+    }
+
+    getTokenById(tokenId:string){
+      const url = this.systemApiUrl.concat(Constant.SYS_TOKEN_LGSP_CONNECTION_CRUD_BY_LGSP_ID)
+      .replace('{id}', tokenId);
+      return this.http.get(url);
+    }
+
+    createToken(data:any){
+      const url = this.systemApiUrl.concat(Constant.SYS_TOKEN_LGSP_CONNECTION_CRUD_BY_LGSP_ID)
+      .replace('/{id}', '');
+      return this.http.post(url,data);
+    }
+    
+    updateToken(tokenId:string, data:any){
+      const url = this.systemApiUrl.concat(Constant.SYS_TOKEN_LGSP_CONNECTION_CRUD_BY_LGSP_ID)
+      .replace('{id}', tokenId);
+      return this.http.put(url,data);
+    }
+    deleteToken(tokenId:string){
+      const url = this.systemApiUrl.concat(Constant.SYS_TOKEN_LGSP_CONNECTION_CRUD_BY_LGSP_ID)
+      .replace('{id}', tokenId);
+      return this.http.delete(url);
+    }
+    
     
 }

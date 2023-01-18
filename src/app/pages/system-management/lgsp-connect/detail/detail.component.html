@@ -4,6 +4,7 @@
             <button class="btn btn-exit" title="{{ 'global_back' | translate }}" (click)="back()">
                 <i class="mdi mdi-keyboard-backspace"></i>
             </button>
+            {{"sidebar-menu-system_management_lgsp" | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -70,18 +71,27 @@
                                     </p>
                                     <div class="col-lg-7 col-md-8 col-8">
                                         <p class="mb-3" title="{{ 'user-status' | translate }}">
-                                            <label *ngIf="lgspDetail.statusCode === '0'"
+                                            <label *ngIf="lgspDetail.status.code === '0'"
                                             class="badge badge-pill badge-bg-danger">
                                                 Không hoạt động
                                             </label>
-                                            <label *ngIf="lgspDetail.statusCode === '1'"
+                                            <label *ngIf="lgspDetail.status.code === '1'"
                                                 class="badge badge-pill badge-bg-success">
                                                 Hoạt động
                                             </label>
-                                        </p> 
-                                        
+                                        </p>
                                     </div>
                                 </div>   
+                                <div class="row mb-1">
+                                    <p class="detail-title col-lg-5 col-md-4 col-4 font-weight-bold">
+                                        {{ "lgsp-type" | translate }}:
+                                    </p>
+                                    <div class="col-lg-7 col-md-8 col-8">
+                                        <p class="mb-3" title="{{ 'lgsp-type' | translate }}">
+                                            <span>{{ lgspDetail.type.name }}</span>
+                                        </p>                          
+                                    </div>
+                                </div>
                                 <div class="row mb-1">
                                     <p class="detail-title col-lg-5 col-md-4 col-4 font-weight-bold">
                                         {{ "lgsp-ip" | translate }}:

@@ -13,9 +13,11 @@ import { TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
 import { PermissionModule } from "../permission/permission.module";
 import { LgspConnectTokenComponent } from './lgsp-connect-permission/lgsp-connect-token/lgsp-connect-token.component';
+import { CreateModalComponent } from './lgsp-connect-permission/lgsp-connect-token/create-modal/create-modal.component';
+import { DetailModalComponent } from './lgsp-connect-permission/lgsp-connect-token/detail-modal/detail-modal.component';
 
 @NgModule({
-    declarations: [CreateComponent, LgspConnectPermissionComponent, DetailComponent, LgspConnectComponent, LgspConnectTokenComponent],
+    declarations: [CreateComponent, LgspConnectPermissionComponent, DetailComponent, LgspConnectComponent, LgspConnectTokenComponent, CreateModalComponent, DetailModalComponent],
     imports: [
         CommonModule,
         LgspConnectRoutingModule,

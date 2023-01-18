@@ -36,7 +36,6 @@ export class DetailComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadData();
-    this.getProvince();
   }
 
   loadData(){
@@ -69,9 +68,6 @@ export class DetailComponent implements OnInit {
     })
   }
 
-  getProvince(){
-    
-  }
 
   back(){
     this.basicService.backToPreviousPage('system-management/lgsp');
