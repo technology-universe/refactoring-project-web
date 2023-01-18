@@ -41,13 +41,12 @@
                 <div class="col-12 pt-0 pb-0 group-content pl-3">
                         <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 20em)" *ngIf="listLgsp.length > 0">
                             <table class="table table-hover">
-                                <thead class="table-light">
+                                <thead class="table-light header-table-fix">
                                     <tr >
                                         <th style="width: 25px;">STT</th>                            
                                         <th>{{'lgsp-code' | translate}}</th>
                                         <th>{{'lgsp-name' | translate}}</th>  
-                                        <th>{{'lgsp-email' | translate}}</th>  
-                                        <th>{{'lgsp-note' | translate}}</th>       
+                                        <th>{{'lgsp-email' | translate}}</th>     
                                         <th>{{'lgsp-type' | translate}}</th>      
                                         <th class="text-center">{{'lgsp-status' | translate}}</th>                              
                                         <th class="text-center">{{'global_action' | translate}}</th>
@@ -66,10 +65,6 @@
                                         </td> 
                                         <td>
                                           <p class="mb-1 font-weight-600">{{lgsp.email}}</p>
-                                        </td>  
-                                        <td>
-                                          <p *ngIf="lgsp.note" class="mb-1 font-weight-600">{{lgsp.note}}</p>
-                                          <p *ngIf="!lgsp.note" class="mb-1 font-weight-600"> <i class="not-found-content">{{'global_no-infor' | translate}}</i></p>
                                         </td>  
                                         <td>
                                           <p class="mb-1 font-weight-600">{{lgsp.type.name}}</p>

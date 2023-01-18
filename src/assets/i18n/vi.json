@@ -431,6 +431,7 @@
     "lgsp-confirmdelete_subtitle": "Sau khi xóa thành công, dữ liệu thông tin kết nối trục sẽ không thể khôi phục.",
     "lgsp-code" :"Mã",
     "lgsp-name": "Tên",
+    "lgsp-email": "Email",
     "lgsp-note": "Ghi chú",
     "lgsp-type": "Loại kết nối",
     "lgsp-status": "Trạng thái",
