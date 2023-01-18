@@ -27,9 +27,14 @@ export const LayerConstant = {
     LAYER_GET_FIELDS_WITH_SEARCH: 'objField?objClassCode={layer_code}&objClassSubCode={layer_subCode}&searchKey={searchKey}&sortOrder=asc&sortBy=seqNum',
     LAYER_GET_FIELDS_DETAILS: 'objField/{field_id}',
     LAYER_UPDATE_FIELDS: 'objField/{field_id}',
+    LAYER_GET_FIELDS_WITH_SEARCH_V2: 'objFieldV2?objClassCode={layer_code}&objClassSubCode={layer_subCode}&searchKey={searchKey}&sortOrder=asc&sortBy=seqNum',
+    LAYER_UPDATE_FIELDS_V2: 'objFieldV2/{field_id}',
+    LAYER_DELETE_FIELDS_V2: 'objFieldV2/{field_id}',
+    LAYER_CREATE_FIELDS_V2: 'ObjFieldV2',
 
     LAYER_LIST_GET_ALL: 'objClass?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder=asc&sortBy=name',
     LAYER_LIST_GET_LIST: 'objClass?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder={sort}&sortBy={sortBy}',
+    LAYER_LIST_GET_LIST_V2: 'ObjClassV2?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder={sort}&sortBy={sortBy}',
     LAYER_LIST_GET_LIST_BY_CODE: 'objClass?code={code}&subCode={subCode}',
     LAYER_LIST_GET_DETAIL: 'objClass/{layer_id}',
     LAYER_LIST_UPDATE: 'objClass/{layer_id}',
@@ -77,8 +82,9 @@ export const LayerConstant = {
     GROUP_OBJ_CLASS_V2_CRUD: "objclassgroup",
 
     OBJ_CLASS_V2_GET_LIST_PAGING: "objclassv2/listpaging?objClassGroupId={objClassGroupId}&sortBy={sortBy}&sortOrder={sortOrder}&pageIndex={pageIndex}&pageSize={pageSize}&searchKey={searchKey}",
+    OBJ_CLASS_V2_GET_LIST_PAGING_BY_PARENT_CODE: "objclassv2/listpaging?parentObjClassCode={parentObjClassCode}&sortBy={sortBy}&sortOrder={sortOrder}&pageIndex={pageIndex}&pageSize={pageSize}&searchKey={searchKey}",
     OBJ_CLASS_V2_GET_LIST_OTHER_PAGING: "objclassv2/listOthersPaging?sortBy={sortBy}&sortOrder={sortOrder}&pageIndex={pageIndex}&pageSize={pageSize}&searchKey={searchKey}",
-    OBJ_CLASS_V2_GET_LIST: "objclassv2?sortBy={sortBy}&sortOrder={sortOrder}",
+    OBJ_CLASS_V2_GET_LIST: "objclassv2?sortBy={sortBy}&sortOrder={sortOrder}&parentObjClassCode={parentObjClassCode}&searchKey={searchKey}",
     OBJ_CLASS_V2_CRUD: "objclassv2",
 
     OBJ_FIELD_V2_GET_LIST_PAGING: "objfieldv2/listpaging?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&pageIndex={pageIndex}&pageSize={pageSize}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}",

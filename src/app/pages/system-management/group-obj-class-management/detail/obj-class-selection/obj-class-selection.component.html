@@ -1,0 +1,227 @@
+<div class="card">
+  <div class="card-body">
+    <div class="detail-page">
+      <div class="title">
+        <span>{{
+          'obj-class-management_title' | translate
+        }}</span>
+      </div>
+      <div class="mb-2">
+        <searchbox
+          [id]="'ObjFields_ObjClassSearchId'"
+          [value]="searchKey"
+          (onSearch)="handleSearch($event)"
+        ></searchbox>
+      </div>
+      <div class="col-12 text-right">
+        <span class="badge---badge-success"
+          ><b class="font-8"
+            >{{ 'global_amount' | translate }} : {{ totalElements }}</b
+          ></span
+        >
+      </div>
+      <div class="table-responsive">
+        <perfect-scrollbar
+          [config]="scrollbarConfig"
+          style="height: calc(100vh - 25.5em)"
+          *ngIf="listObjClass.length > 0"
+        >
+          <table
+            class="table table-borderless table-hover fixed-width"
+            style="width: 100vw"
+          >
+            <thead class="table-light header-table-fix">
+              <tr>
+                <th class="text-center">
+                  {{ 'obj-class-management-field_code' | translate }}
+                </th>
+                <th class="text-center">
+                  {{ 'obj-class-management-field_code_on_db' | translate }}
+                </th>
+                <th class="text-center">
+                  {{ 'obj-class-management-field_name' | translate }}
+                </th>
+                <th class="text-center">
+                  {{ 'obj-class-management-field_name_en' | translate }}
+                </th>
+                <th class="text-center">
+                  {{
+                    'obj-class-management-field_func_module_code' | translate
+                  }}
+                </th>
+                <th class="text-center row-w-120">
+                  {{ 'obj-class-management-field_has_perm' | translate }}
+                </th>
+                <th class="text-center row-w-140">
+                  {{ 'obj-class-management-field_has_shape' | translate }}
+                </th>
+                <th class="text-center row-w-120">
+                  {{ 'obj-class-management-field_allow_share' | translate }}
+                </th>
+                <th class="text-center row-w-120">
+                  {{ 'obj-class-management-field_allow_statistic' | translate }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let objClass of listObjClass">
+                <td class="text-center">
+                  <ng-container *ngIf="objClass.code">
+                    {{ objClass.code }}
+                  </ng-container>
+                  <ng-container *ngIf="!objClass.code">
+                    <p class="mb-1 not-found-content">
+                      {{ 'global_no-infor' | translate }}
+                    </p>
+                  </ng-container>
+                </td>
+                <td class="text-center">
+                  <ng-container *ngIf="objClass.codeOnDb">
+                    {{ objClass.codeOnDb }}
+                  </ng-container>
+                  <ng-container *ngIf="!objClass.codeOnDb">
+                    <p class="mb-1 not-found-content">
+                      {{ 'global_no-infor' | translate }}
+                    </p>
+                  </ng-container>
+                </td>
+                <td class="text-center">
+                  <ng-container *ngIf="objClass.name">
+                    {{ objClass.name }}
+                  </ng-container>
+                  <ng-container *ngIf="!objClass.name">
+                    <p class="mb-1 not-found-content">
+                      {{ 'global_no-infor' | translate }}
+                    </p>
+                  </ng-container>
+                </td>
+                <td class="text-center">
+                  <ng-container *ngIf="objClass.nameEn">
+                    {{ objClass.nameEn }}
+                  </ng-container>
+                  <ng-container *ngIf="!objClass.nameEn">
+                    <p class="mb-1 not-found-content">
+                      {{ 'global_no-infor' | translate }}
+                    </p>
+                  </ng-container>
+                </td>
+                <td class="text-center">
+                  <ng-container
+                    *ngIf="getFuncModuleNameByCode(objClass.funcModuleCode)"
+                  >
+                    {{ getFuncModuleNameByCode(objClass.funcModuleCode) }}
+                  </ng-container>
+                  <ng-container
+                    *ngIf="!getFuncModuleNameByCode(objClass.funcModuleCode)"
+                  >
+                    <p class="mb-1 not-found-content">
+                      {{ 'global_no-infor' | translate }}
+                    </p>
+                  </ng-container>
+                </td>
+                <td class="text-center">
+                  <ng-container *ngIf="objClass.hasPerm === 1">
+                    <label class="badge badge-pill badge-bg-success">{{
+                      'global_true' | translate
+                    }}</label>
+                  </ng-container>
+                  <ng-container *ngIf="objClass.hasPerm === 0">
+                    <label class="badge badge-pill badge-bg-danger">{{
+                      'global_false' | translate
+                    }}</label>
+                  </ng-container>
+                  <ng-container
+                    *ngIf="objClass.hasPerm !== 0 && objClass.hasPerm !== 1"
+                  >
+                    <p class="mb-1 not-found-content">
+                      {{ 'global-not_allow' | translate }}
+                    </p>
+                  </ng-container>
+                </td>
+                <td class="text-center">
+                  <ng-container *ngIf="objClass.hasShape === 1">
+                    <label class="badge badge-pill badge-bg-success">{{
+                      'global_true' | translate
+                    }}</label>
+                  </ng-container>
+                  <ng-container *ngIf="objClass.hasShape === 0">
+                    <label class="badge badge-pill badge-bg-danger">{{
+                      'global_false' | translate
+                    }}</label>
+                  </ng-container>
+                  <ng-container
+                    *ngIf="objClass.hasShape !== 0 && objClass.hasShape !== 1"
+                  >
+                    <p class="mb-1 not-found-content">
+                      {{ 'global-not_allow' | translate }}
+                    </p>
+                  </ng-container>
+                </td>
+                <td class="text-center">
+                  <ng-container *ngIf="objClass.allowShare === 1">
+                    <label class="badge badge-pill badge-bg-success">{{
+                      'global_true' | translate
+                    }}</label>
+                  </ng-container>
+                  <ng-container *ngIf="objClass.allowShare === 0">
+                    <label class="badge badge-pill badge-bg-danger">{{
+                      'global_false' | translate
+                    }}</label>
+                  </ng-container>
+                  <ng-container
+                    *ngIf="
+                      objClass.allowShare !== 0 && objClass.allowShare !== 1
+                    "
+                  >
+                    <p class="mb-1 not-found-content">
+                      {{ 'global-not_allow' | translate }}
+                    </p>
+                  </ng-container>
+                </td>
+                <td class="text-center">
+                  <ng-container *ngIf="objClass.allowStatistic === 1">
+                    <label class="badge badge-pill badge-bg-success">{{
+                      'global_true' | translate
+                    }}</label>
+                  </ng-container>
+                  <ng-container *ngIf="objClass.allowStatistic === 0">
+                    <label class="badge badge-pill badge-bg-danger">{{
+                      'global_false' | translate
+                    }}</label>
+                  </ng-container>
+                  <ng-container
+                    *ngIf="
+                      objClass.allowStatistic !== 0 &&
+                      objClass.allowStatistic !== 1
+                    "
+                  >
+                    <p class="mb-1 not-found-content">
+                      {{ 'global-not_allow' | translate }}
+                    </p>
+                  </ng-container>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </perfect-scrollbar>
+        <div class="mt-2" *ngIf="listObjClass.length == 0">
+          <i class="not-found-content">{{ 'global_not-found' | translate }}</i>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer" *ngIf="listObjClass.length">
+    <ngb-pagination
+      [(page)]="pageIndex"
+      (pageChange)="handleChangePage($event)"
+      [pageSize]="pageSize"
+      [collectionSize]="totalElements"
+      [boundaryLinks]="false"
+      [maxSize]="3"
+      [rotate]="true"
+      [ellipses]="false"
+      aria-label="Default pagination"
+      class="pagination-rounded d-flex justify-content-end"
+    ></ngb-pagination>
+  </div>
+</div>

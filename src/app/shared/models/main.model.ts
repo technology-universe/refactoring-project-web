@@ -174,6 +174,7 @@ export class ObjClassV2Model {
     allowShare: number;
     allowStatistic: number;
     objClassGroupId: string;
+    parentObjClassCode: string;
 }
 
 export class ObjFieldV2Model {
