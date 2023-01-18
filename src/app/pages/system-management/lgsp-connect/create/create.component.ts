@@ -58,6 +58,7 @@ export class CreateComponent implements OnInit {
     this.actionFormGroup = new FormGroup({
       code: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.CodeValidator]),
       name: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
+      email: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.EmailValidator]),
       startDate: new FormControl(this.getCurrentDate(), [Validators.required]),
       expiredDate: new FormControl('', [Validators.required]),
       limitRequest: new FormControl('', [Validators.required, Validator.NumberValidator]),
@@ -84,6 +85,9 @@ export class CreateComponent implements OnInit {
   }
   get name() {
     return this.actionFormGroup.get('name');
+  }
+  get email() {
+    return this.actionFormGroup.get('email');
   }
   get startDate() {
     return this.actionFormGroup.get('startDate');
@@ -139,6 +143,7 @@ export class CreateComponent implements OnInit {
         this.actionFormGroup.setValue({
           code: this.lgspDetail.code ? this.lgspDetail.code : "",
           name: this.lgspDetail.name ? this.lgspDetail.name : "",
+          email: this.lgspDetail.email ? this.lgspDetail.email : "",
           startDate: this.lgspDetail.startDate ? this.lgspDetail.startDate : "",
           expiredDate: this.lgspDetail.expiredDate ? this.lgspDetail.expiredDate : "",
           limitRequest: this.lgspDetail.limitRequest ? this.lgspDetail.limitRequest : "",
@@ -219,6 +224,7 @@ export class CreateComponent implements OnInit {
     let data = {
       code: Basic.trimAndRemoveDoubleSpace(form.code),
       name: Basic.trimAndRemoveDoubleSpace(form.name),
+      email: Basic.trimAndRemoveDoubleSpace(form.email),
       startDate: form.startDate ? form.startDate : null,
       expiredDate: form.expiredDate ? form.expiredDate : null,
       note: form.note ? form.note : '', //null -> lỗi

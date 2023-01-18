@@ -8,6 +8,7 @@ export class LGSPsModel {
   id: string;
   code: string;
   name: string;
+  email:string;
   startDate: string;
   expiredDate: string;
   limitRequest: string;
