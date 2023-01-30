@@ -8,6 +8,7 @@ export class LGSPsModel {
   id: string;
   code: string;
   name: string;
+  email:string;
   startDate: string;
   expiredDate: string;
   limitRequest: string;
@@ -16,7 +17,12 @@ export class LGSPsModel {
   note: string;
   createdAt: string;
   updatedAt: string;
-  statusCode: string;
+  status: {
+    code:string;
+  };
+  type:{
+    code:string;
+  };
 }
 
 export class CreateLGSPModel {
@@ -29,6 +35,9 @@ export class CreateLGSPModel {
   provinceCode: string;
   note: string;
   status: {
+    code:string;
+  };
+  type:{
     code:string;
   };
 }
@@ -46,4 +55,48 @@ export class UpdateLGSPModel {
   status: {
     code:string;
   };
+  type:{
+    code:string;
+  };
 }
+
+export class LgspPermissionModel {
+  ​​  ​id: string
+    allowCreate: number
+    allowDelete: number
+    ​​​allowUpdate: number
+    ​​​allowView: number
+    ​​​createdAt: string
+    objClass: ObjClassModel
+    thirdParty: LGSPsModel
+    ​​​updatedAt: string
+  }
+  
+  export class ObjClassModel {
+    ​​​code: string;
+    subCode: string;
+    createdAt: string;
+    funcModuleCode: string;
+    hasPerm: number; ​​
+    hasShape: number;  ​​
+    iconUrl: string;  ​​
+    id: string;​​
+    layerUrl: string;  ​​
+    name: string; ​​
+    nameEn: string;  ​​
+    shapeType: string;  ​​
+  }
+
+  export class LgspPermissionUpdateCreate{
+    thirdParty: {
+      id: string
+    };
+    objClass: {
+      id: string
+    };
+    allowView: number
+    allowCreate: number
+    allowDelete: number
+    ​​​allowUpdate: number
+  }
+  

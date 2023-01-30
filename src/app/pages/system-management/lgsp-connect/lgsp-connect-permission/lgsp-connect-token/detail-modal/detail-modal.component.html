@@ -1,0 +1,80 @@
+<ng-template #detailTokenModal let-modal>
+    <div class="modal-header">
+        <h5 class="modal-title">{{ modalTitle | translate}}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body detail-page">
+        <div class="col-12">
+            <div class="group-content pl-3">
+                <div class="row mb-1">
+                    <p class="detail-title col-lg-5 col-md-4 col-4 font-weight-bold">
+                        {{ "lgsp-token-token" | translate }}:
+                    </p>
+                    <div class="col-lg-7 col-md-8 col-8">
+                        <p class="mb-3" title="{{ 'lgsp-token-token' | translate }}">
+                            <span *ngIf="token!= ''" class="font-weight-bold">...{{token.token.substring(token.token.length - 20)}}</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="row mb-1">
+                    <p class="detail-title col-lg-5 col-md-4 col-4 font-weight-bold">
+                        {{ "lgsp-token-start_date" | translate }}:
+                    </p>
+                    <div class="col-lg-7 col-md-8 col-8">
+                        <p class="mb-3" title="{{ 'lgsp-token-start_date' | translate }}">
+                            <span *ngIf="token!= ''">{{formatDate(token.startDate )}}</span>
+                        </p>                          
+                    </div>
+                </div>
+                <div class="row mb-1">
+                    <p class="detail-title col-lg-5 col-md-4 col-4 font-weight-bold">
+                        {{ "lgsp-token-expired_date" | translate }}:
+                    </p>
+                    <div class="col-lg-7 col-md-8 col-8">
+                        <p class="mb-3" title="{{ 'lgsp-token-expired_date' | translate }}">
+                            <span *ngIf="token!= ''">{{ formatDate(token.expiredDate) }}</span>
+                        </p>                          
+                    </div>
+                </div>
+                <div class="row mb-1">
+                    <p class="detail-title col-lg-5 col-md-4 col-4 font-weight-bold">
+                        {{ "lgsp-token-note" | translate }}:
+                    </p>
+                    <div class="col-lg-7 col-md-8 col-8">
+                        <p class="mb-3" title="{{ 'lgsp-token-note' | translate }}">
+                            <span *ngIf="token != '' ">
+                                {{token.note}}
+                            </span>
+                            <span class="not-found-content" *ngIf="!token.note">
+                                <i>{{ "global_no-infor" | translate }}</i>
+                            </span>
+                        </p>                                
+                    </div>
+                </div>
+                <div class="row mb-1">
+                    <p class="detail-title col-lg-5 col-md-4 col-4 font-weight-bold">
+                        {{ "lgsp-token-status" | translate }}:
+                    </p>
+                    <div class="col-lg-7 col-md-8 col-8">
+                        <p *ngIf="token != ''" class="mb-3" title="{{ 'lgsp-token-status' | translate }}">
+                            <label *ngIf="token.status.code == '0'"
+                            class="badge badge-pill badge-bg-danger">
+                                Không hoạt động
+                            </label>
+                            <label *ngIf="token.status.code == '1'"
+                                class="badge badge-pill badge-bg-success">
+                                Hoạt động
+                            </label>
+                        </p> 
+                        
+                    </div>
+                </div>   
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer mx-auto">
+        <button type="button" class="btn btn-secondary mr-2 p-2" (click)="modal.close('Save click')">{{'global_close' | translate}}</button>
+    </div>
+  </ng-template>

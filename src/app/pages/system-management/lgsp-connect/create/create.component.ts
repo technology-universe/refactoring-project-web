@@ -25,6 +25,7 @@ import { ProvinceModel } from '@app/pages/category/shared/models/administrative-
 export class CreateComponent implements OnInit {
   lgspDetail: any;
   lgspId: string;
+  listTypes:any;
   listProvince: ProvinceModel[] = []
   //show/hide pass
   isShowPassword: boolean = false;
@@ -57,15 +58,18 @@ export class CreateComponent implements OnInit {
     this.actionFormGroup = new FormGroup({
       code: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.CodeValidator]),
       name: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
+      email: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.EmailValidator]),
       startDate: new FormControl(this.getCurrentDate(), [Validators.required]),
       expiredDate: new FormControl('', [Validators.required]),
       limitRequest: new FormControl('', [Validators.required, Validator.NumberValidator]),
       ip: new FormControl('', [Validators.required, Validator.UrlValidator]),
       provinceCode: new FormControl('', [Validators.required]),
       note: new FormControl('', []),
-      statusCode: new FormControl('', [Validators.required]),
+      type: new FormControl('', [Validators.required]),
+      status: new FormControl('', [Validators.required]),
     });
     this.getListProvince();
+    this.getListType();
     this.checkUrl();
     if (!this.isCreatePage && this.lgspId){
       this.loadData();
@@ -81,6 +85,9 @@ export class CreateComponent implements OnInit {
   }
   get name() {
     return this.actionFormGroup.get('name');
+  }
+  get email() {
+    return this.actionFormGroup.get('email');
   }
   get startDate() {
     return this.actionFormGroup.get('startDate');
@@ -100,9 +107,11 @@ export class CreateComponent implements OnInit {
   get provinceCode() {
     return this.actionFormGroup.get('provinceCode');
   }
-
-  get statusCode() {
-    return this.actionFormGroup.get('statusCode');
+  get status() {
+    return this.actionFormGroup.get('status');
+  }
+  get type() {
+    return this.actionFormGroup.get('type');
   }
 
 
@@ -130,14 +139,17 @@ export class CreateComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.lgspDetail = result.data;
+        console.log(this.lgspDetail);
         this.actionFormGroup.setValue({
           code: this.lgspDetail.code ? this.lgspDetail.code : "",
           name: this.lgspDetail.name ? this.lgspDetail.name : "",
+          email: this.lgspDetail.email ? this.lgspDetail.email : "",
           startDate: this.lgspDetail.startDate ? this.lgspDetail.startDate : "",
           expiredDate: this.lgspDetail.expiredDate ? this.lgspDetail.expiredDate : "",
           limitRequest: this.lgspDetail.limitRequest ? this.lgspDetail.limitRequest : "",
           note: this.lgspDetail.note ? this.lgspDetail.note : "",
-          statusCode: this.lgspDetail.statusCode == "1" ?  "1" : "0",
+          status: this.lgspDetail.status.code == "1" ?  "1" : "0",
+          type: this.lgspDetail.type.code ?  this.lgspDetail.type.code : "",
           ip: this.lgspDetail.ip ? this.lgspDetail.ip : "",
           provinceCode: this.lgspDetail.provinceCode ? this.lgspDetail.provinceCode : "",
         });
@@ -158,9 +170,28 @@ export class CreateComponent implements OnInit {
       else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
-  }, error => {
+    }, error => {
       this.toast.error(error.message);
-  })
+    })
+  }
+
+  getListType(){
+    this.lgspService.getType().subscribe(data => {
+      let result = data as ApiReturnModel
+      if (result.code === 0) {
+          this.listTypes = result.data;  
+          let type_default ={
+            code:'',
+            name: this.translate.instant('lgsp-select_type')
+          }   
+          this.listTypes.unshift(type_default);
+      }
+      else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   back(){
@@ -189,17 +220,22 @@ export class CreateComponent implements OnInit {
       return
     }
     const form = this.actionFormGroup.value;
+
     let data = {
       code: Basic.trimAndRemoveDoubleSpace(form.code),
       name: Basic.trimAndRemoveDoubleSpace(form.name),
+      email: Basic.trimAndRemoveDoubleSpace(form.email),
       startDate: form.startDate ? form.startDate : null,
       expiredDate: form.expiredDate ? form.expiredDate : null,
-      note: form.note ? form.note : '',
+      note: form.note ? form.note : '', //null -> lỗi
       ip: form.ip ? form.ip : null,
       provinceCode: form.provinceCode ? form.provinceCode : null,
       limitRequest: form.limitRequest ? form.limitRequest : null,
       status:{
-        code: form.statusCode == '1' ? "1": "0"
+        code: form.status == '1' ? "1": "0"
+      },
+      type:{
+        code: form.type ?  form.type : null
       },
     };
     if (this.isCreatePage){

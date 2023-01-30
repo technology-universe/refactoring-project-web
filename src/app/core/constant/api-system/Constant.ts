@@ -70,6 +70,7 @@ export const Constant = {
     SM_PO_DETAIL: 'permObject/{id}',
     //OBJECT CLASS FOR PERMISSION
     OBJECT_CLASS_GET_LIST: 'objClass?searchKey={searchKey}&sortBy=funcModuleCode&funcModuleCodes={funcModuleCode}&hasPerms=1',
+    OBJECT_CLASS_V2_GET_LIST: 'objClassV2?searchKey={searchKey}&sortBy=funcModuleCode&funcModuleCodes={funcModuleCode}&hasPerms=1',
     OBJECT_CLASS_DETAIL: 'objClass/{id}',
     OBJECT_CLASS_UPDATE: 'objClass/{id}',
     OBJECT_CLASS_EXPORT_EXCEL: 'objClass/exportExcel',
@@ -136,8 +137,17 @@ export const Constant = {
     TOKEN_THIRD_PARTY_BY_USER_ID: 'TokenThirdParty/byUserId/{id}',
     TOKEN_THIRD_PARTY_CRUD: 'TokenThirdParty/{id}',
     TOKEN_THIRD_PARTY_EMAIL : 'TokenThirdParty/Mail/{id}',
+
     //LGSP
-    SYS_LGSP_CONNECTION: 'SysLGSPConnection',
-    SYS_LGSP_CONNECTION_CRUD: 'SysLGSPConnection/{id}',
-    SYS_LGSP_CONNECTION_LIST_PAGING: 'SysLGSPConnection/listPaging?pageIndex={page}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    SYS_LGSP_CONNECTION: 'SysThirdParty',
+    SYS_LGSP_CONNECTION_CRUD: 'SysThirdParty/{id}',
+    SYS_LGSP_CONNECTION_LIST_PAGING: 'SysThirdParty/listPaging?pageIndex={page}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    SYS_LGSP_CONNECTION_PERMISSION_BY_LGSP_ID:'SysThirdPartyPermission?thirdPartyId={id}',
+    SYS_LGSP_CONNECTION_PERMISSION_CRUD_BY_LGSP_ID:'SysThirdPartyPermission',
+    // TYPE-LGSP
+    SYS_LGSP_CONNECTION_TYPE: 'ObjType/byObjClass/SysThirdParty',
+    //TOKEN_LGSP
+    SYS_TOKEN_LGSP_CONNECTION_BY_LGSP_ID:'SysThirdPartyToken?thirdPartyId={id}&searchKey={searchKey}',
+    SYS_TOKEN_LGSP_CONNECTION_LIST_PAGING_BY_LGSP_ID:'SysThirdPartyToken/listPaging?pageIndex={page}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&thirdPartyId={id}',
+    SYS_TOKEN_LGSP_CONNECTION_CRUD_BY_LGSP_ID:'SysThirdPartyToken/{id}',
 }
