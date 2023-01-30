@@ -131,11 +131,7 @@
                                                     {{perm.name}}
                                                 </p>
                                             </td>
-                                            <td class="middle-right">
-                                                <button class="btn btn-action" title="{{'global_edit' | translate}}"
-                                                    (click)="openUpdateObjClassModal(perm.id)"><span
-                                                        class="mdi mdi-pencil text-primary"></span></button>
-                                            </td>
+                                            <td class="middle-right"></td>
                                             <td class="text-center">
                                                 <input type="checkbox"
                                                     class="form-check-input my-auto"
@@ -188,4 +184,3 @@
         </div>
 </div>
 </div>
-<create-permission-obj (onClick)="submitActionObjClass($event)"></create-permission-obj>

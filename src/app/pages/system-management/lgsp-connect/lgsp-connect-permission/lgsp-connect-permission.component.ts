@@ -57,7 +57,6 @@ export class LgspConnectPermissionComponent implements OnInit {
 
   ////permission obj class
   showingData: ObjClassModel[] = [];  
-  @ViewChild(CreatePermissionObjComponent) actionModal;
 
 
   ////permission
@@ -115,7 +114,7 @@ export class LgspConnectPermissionComponent implements OnInit {
 
   //#region Object Class & Func Module
   loadObjClass(searchKey: string, funcModuleCode: string) {
-    this.permService.OC_getList(searchKey, funcModuleCode).subscribe(
+    this.permService.OC_getListV2(searchKey, funcModuleCode).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -167,12 +166,6 @@ export class LgspConnectPermissionComponent implements OnInit {
     this.loadObjClass(this.searchKey, this.selectedFuncModuleCode);
   }
 
-  submitActionObjClass($event) {
-    this.actionModal.close();
-    let data = $event.form as ObjClassActionModel;
-    this.updateObjClass($event.id, data);
-  }
-
 
   updateObjClass(id: string, data: ObjClassActionModel) {
     this.permService.OC_update(id, data).subscribe(
@@ -215,7 +208,6 @@ export class LgspConnectPermissionComponent implements OnInit {
 
   onSelect(data: LgspPermissionModel){
     this.permissionSelected = data;
-    console.log(data);
   }
 
   Perm_checkBox(objClass: ObjClassModel, id: string, action: string) {
@@ -348,14 +340,6 @@ export class LgspConnectPermissionComponent implements OnInit {
       }
     );
   }
-  //#endregion
-
-
-  openUpdateObjClassModal(id: string) {
-    this.actionModal.open(id);
-  }
-
-
   //#endregion
 }
 
