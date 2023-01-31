@@ -71,10 +71,10 @@
                                           <p class="mb-1 font-weight-600">{{lgsp.type.name}}</p>
                                         </td> 
                                         <td class="detail-page">
-                                          <p *ngIf="lgsp.startDate" class="mb-1 ml-0 position">
+                                          <p *ngIf="lgsp.startDate" class="mb-1 position">
                                             {{'user-token-start_date' | translate}}: {{formatDate(lgsp.startDate)}}
                                           </p>
-                                          <p *ngIf="lgsp.expiredDate" class="mb-0 position">
+                                          <p *ngIf="lgsp.expiredDate" class="mb-1 position">
                                             {{'user-token-expired_date' | translate}}: {{formatDate(lgsp.expiredDate)}}
                                           </p>
                                         </td>    
@@ -83,10 +83,10 @@
                                             <label *ngIf="lgsp.status.code === '1'" class="mb-1 badge badge-pill badge-bg-success">Hoạt động</label>
                                         </td>
                                         <td class="text-center" ngbDropdown display="static">
-                                            <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(lgsp.id)"><span class="mdi mdi-eye text-success"></span></button>
-                                            <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="edit(lgsp.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                            <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(lgsp.id)"><span class="mdi mdi-eye text-primary"></span></button>
+                                            <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="edit(lgsp.id)"><span class="mdi mdi-pencil text-warning"></span></button>
                                             <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(lgsp.id)"><span class="mdi mdi-delete text-danger"></span></button>
-                                            <button class="btn btn-action" title="{{'lgsp-token-title' | translate}}" (click)="permission_token(lgsp.id)"><span class="mdi mdi-account-check text-warning"></span></button>
+                                            <button class="btn btn-action" title="{{'lgsp-token-title' | translate}}" (click)="permission_token(lgsp.id)"><span class="mdi mdi-account-check text-info"></span></button>
                                         </td>
                                     </tr>
                                 </tbody> 

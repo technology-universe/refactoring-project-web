@@ -166,26 +166,6 @@ export class LgspConnectPermissionComponent implements OnInit {
     this.loadObjClass(this.searchKey, this.selectedFuncModuleCode);
   }
 
-
-  updateObjClass(id: string, data: ObjClassActionModel) {
-    this.permService.OC_update(id, data).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(
-            this.translate.instant('permission-perm_obj_update_success')
-          );
-          this.loadObjClass(this.searchKey, this.selectedFuncModuleCode);
-        } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
-        }
-      },
-      (error) => {
-        this.toast.error(error.message);
-      }
-    );
-  }
   //#endregion
 
 
@@ -327,7 +307,7 @@ export class LgspConnectPermissionComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(
-            this.translate.instant('permission-perm_action_success')
+            this.translate.instant('lgsp-perm_action_success')
           );
           this.loadPermissionByLgspId(this.lgspId);
         } else {
