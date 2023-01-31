@@ -59,9 +59,8 @@
                                     {{showingData.length}}</b></span>
                         </div>
                         <div class="col-12 pt-0 pb-0 group-content pl-3">
-                            <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 20em);"
-                                *ngIf="showingData.length > 0">
-                                <table class="table table-hover" *ngIf="showingData.length > 0">
+                            <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 20em);">
+                                <table class="table table-hover">
                                     <thead class="table-light header-table-fix">
                                         <tr>
                                             <th class="p-1">
@@ -77,6 +76,9 @@
                                             <th class="w-50px">{{'global_delete_min' | translate}}</th>
                                         </tr>
                                     </thead>
+                                    <div class="mt-2" *ngIf="showingData.length == 0">
+                                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                                    </div>
                                     <tbody *ngIf="showingData.length > 0">
                                         <tr class="all-header">
                                             <td>
@@ -164,9 +166,7 @@
                                     </tbody>
                                 </table>
                             </perfect-scrollbar>
-                            <div class="mt-2" *ngIf="showingData.length == 0">
-                                <i class="not-found-content">{{'global_not-found' | translate}}</i>
-                            </div>
+                            
                         </div>
                     </div>
                 </div>

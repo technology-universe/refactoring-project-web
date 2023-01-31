@@ -61,7 +61,7 @@ export class CreateComponent implements OnInit {
       email: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.EmailValidator]),
       startDate: new FormControl(this.getCurrentDate(), [Validators.required]),
       expiredDate: new FormControl('', [Validators.required]),
-      limitRequest: new FormControl('', [Validators.required, Validator.NumberValidator]),
+      limitRequest: new FormControl(100, [Validators.required, Validator.NumberValidator]),
       ip: new FormControl('', [Validators.required, Validator.UrlValidator]),
       provinceCode: new FormControl('', [Validators.required]),
       note: new FormControl('', []),
