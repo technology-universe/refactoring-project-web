@@ -12,6 +12,7 @@ import { UsersModel } from '../shared/models/user.model';
 import { Constant } from '@core/constant/AnyConstant';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { LGSPsModel } from '../shared/models/lgsp.model';
+import { Basic } from '@app/core/lib/basic';
 @Component({
   selector: 'app-lgsp-connect',
   templateUrl: './lgsp-connect.component.html',
@@ -55,6 +56,10 @@ export class LgspConnectComponent implements OnInit {
     this.loadData();
   }
 
+  formatDate(date: string){
+    return Basic.formatDate(date);
+  }
+  
   changeUrl(){
     this.basicService.setParamsURL({
       page: this.page,
