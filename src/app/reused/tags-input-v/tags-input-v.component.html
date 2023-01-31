@@ -13,6 +13,8 @@
         [placeholder]="getPlaceholder()"
         name="tags"
         (keyup.enter)="addTag(tagInput)" (keydown.backspace)="removeLastTag(tagInput)"
+        (keyup.tab)="addTag(tagInput)"
+        (focusout)="addTag(tagInput)"
         [disabled]="!canAddTags || maximumOfTagsReached()"
         [hidden]="!canAddTags || maximumOfTagsReached()"
         #tagInput />
