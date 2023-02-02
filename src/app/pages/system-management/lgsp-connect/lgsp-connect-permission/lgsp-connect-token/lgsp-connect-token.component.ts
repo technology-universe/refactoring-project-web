@@ -12,7 +12,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { CreateModalComponent } from './create-modal/create-modal.component';
-import {DetailModalComponent} from './detail-modal/detail-modal.component'
+import { DetailModalComponent } from './detail-modal/detail-modal.component'
 import { ClipboardService } from 'ngx-clipboard';
 @Component({ 
   selector: 'app-lgsp-connect-token',

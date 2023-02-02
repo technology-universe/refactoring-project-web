@@ -146,6 +146,8 @@ export const Constant = {
     SYS_LGSP_CONNECTION_PERMISSION_CRUD_BY_LGSP_ID:'SysThirdPartyPermission',
     // TYPE-LGSP
     SYS_LGSP_CONNECTION_TYPE: 'ObjType/byObjClass/SysThirdParty',
+    // TYPE_LIMITREQUEST-LGSP
+    SYS_LGSP_CONNECTION_TYPE_LIMITREQUEST: 'ObjType/byObjClass/AccessLogThirdParty',
     //TOKEN_LGSP
     SYS_TOKEN_LGSP_CONNECTION_BY_LGSP_ID:'SysThirdPartyToken?thirdPartyId={id}&searchKey={searchKey}',
     SYS_TOKEN_LGSP_CONNECTION_LIST_PAGING_BY_LGSP_ID:'SysThirdPartyToken/listPaging?pageIndex={page}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&thirdPartyId={id}',
