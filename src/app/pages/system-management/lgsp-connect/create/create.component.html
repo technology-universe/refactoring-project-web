@@ -125,20 +125,13 @@
                     <div class="row">
                       <div class="col-lg-3 col-md-6 p-0">
                         <div class="d-flex flex-row">
-                          <button [ngClass]="onLimit ? 'btn-light' : 'btn-dark'" type="button"
-                            class="btn form-control-lg" style="font-size: 0.8125rem !important;"
-                            (click)="changeLimit()">
-                            {{'lgsp-noLimit' | translate}}
-                          </button>
-                          <button [ngClass]="onLimit ? 'btn-dark' : 'btn-light'" type="button"
-                            class="btn form-control-lg flex-fill" style="font-size: 0.8125rem !important;"
-                            (click)="changeLimit()">
-                            {{'lgsp-limit' | translate}}
-                          </button>
+                          <select formControlName="typeLimit" (change)="onSelectTypeLimit($event.target.value)" class="form-control custom-select edit-form" name="typeLimit">
+                            <option *ngFor="let typeLimit of listTypeLimitRequest" value="{{typeLimit.code}}">{{typeLimit.name}}</option>
+                          </select>
                         </div>
                       </div>
                       <div class="col-lg-9 col-md-6 p-0">
-                        <div class="flex-fill" #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed">
+                        <div class="flex-fill pl-2" #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed">
                           <input type="number" class="form-control form-control-lg" id="limitRequest"
                             formControlName="limitRequest" placeholder="{{'lgsp-limitRequest' | translate}}">
                           <div *ngIf="limitRequest.invalid && (limitRequest.dirty || limitRequest.touched)"
@@ -155,6 +148,44 @@
                     </div>
                   </div>
                 </div>
+                <!-- <div class="row mb-3">
+                  <label for="limitRequest"
+                    class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'lgsp-limit_request' | translate}}<span
+                      style="color:red;">*</span></label>
+                  <div class="col-lg-8 col-md-6">
+                    <div class="row">
+                      <div class="col-lg-3 col-md-6 p-0">
+                        <div class="d-flex flex-row">
+                          <button [ngClass]="onLimit ? 'btn-light' : 'btn-dark'" type="button"
+                            class="btn form-control-lg" style="font-size: 0.8125rem !important;"
+                            (click)="changeLimit('UNLIMIT')">
+                            {{'lgsp-noLimit' | translate}}
+                          </button>
+                          <button [ngClass]="onLimit ? 'btn-dark' : 'btn-light'" type="button"
+                            class="btn form-control-lg flex-fill" style="font-size: 0.8125rem !important;"
+                            (click)="changeLimit('LIMIT')">
+                            {{'lgsp-limit' | translate}}
+                          </button>
+                        </div>
+                      </div>
+                      <div class="col-lg-9 col-md-6 p-0">
+                        <div class="flex-fill" #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed">
+                          <input type="text" class="form-control form-control-lg" id="limitRequest"
+                            formControlName="limitRequest" placeholder="{{'lgsp-limitRequest' | translate}}">
+                          <div *ngIf="limitRequest.invalid && (limitRequest.dirty || limitRequest.touched)"
+                            class="error-status">
+                            <div *ngIf="limitRequest.errors.required">
+                              {{'validate-limitRequest_require' | translate}}
+                            </div>
+                            <div *ngIf="!limitRequest.errors.required && limitRequest.invalid">
+                              {{'validate-limitRequest_invalid' | translate}}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div> -->
                 <div class="row mb-3">
                   <label for="note" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'lgsp-note' |
                     translate}}</label>
