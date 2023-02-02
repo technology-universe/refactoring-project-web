@@ -34,7 +34,9 @@ export class CreateComponent implements OnInit {
   isCreatePage: boolean;
   //form
   actionFormGroup: FormGroup;
-
+  //limitRequest
+  isCollapsed = true;
+  onLimit:boolean = false;
   //date to check birthday
   today: Date = new Date();
    //change avt modal
@@ -139,7 +141,6 @@ export class CreateComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.lgspDetail = result.data;
-        console.log(this.lgspDetail);
         this.actionFormGroup.setValue({
           code: this.lgspDetail.code ? this.lgspDetail.code : "",
           name: this.lgspDetail.name ? this.lgspDetail.name : "",
@@ -153,6 +154,16 @@ export class CreateComponent implements OnInit {
           ip: this.lgspDetail.ip ? this.lgspDetail.ip : "",
           provinceCode: this.lgspDetail.provinceCode ? this.lgspDetail.provinceCode : "",
         });
+
+        if(this.actionFormGroup.controls['limitRequest'].value != '-1')
+        {
+          this.onLimit = true;
+          this.isCollapsed = false;
+        }else{
+          this.onLimit = false;
+          this.isCollapsed = true;
+        }
+      
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -198,6 +209,19 @@ export class CreateComponent implements OnInit {
     this.basicService.backToPreviousPage('system-management/lgsp');
   }
 
+  changeLimit(){
+    this.onLimit = ! this.onLimit;
+    if(this.onLimit){
+      this.isCollapsed = false;
+    }else{
+      if(!this.actionFormGroup.controls['limitRequest'].valid)
+      {
+        this.actionFormGroup.controls['limitRequest'].setValue('100');
+      }
+      this.isCollapsed = true;
+    }
+  }
+
   isFormInvalid() {
     if (this.isCreatePage && this.getCurrentDate() > this.actionFormGroup.get("startDate").value) {
       this.toast.error("Chỉ được phép chọn Ngày bắt đầu từ hôm nay trở đi!");
@@ -230,7 +254,7 @@ export class CreateComponent implements OnInit {
       note: form.note ? form.note : '', //null -> lỗi
       ip: form.ip ? form.ip : null,
       provinceCode: form.provinceCode ? form.provinceCode : null,
-      limitRequest: form.limitRequest ? form.limitRequest : null,
+      limitRequest: this.onLimit ? form.limitRequest : '-1',
       status:{
         code: form.status == '1' ? "1": "0"
       },
