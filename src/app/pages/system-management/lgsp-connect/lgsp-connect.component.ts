@@ -93,7 +93,7 @@ export class LgspConnectComponent implements OnInit {
         this.changeUrl();
         let data = result.data as ListPagingModel;
         this.totalLgsps = data.totalElements;
-        this.totalRowOfTable = data.totalElements;
+        this.totalRowOfTable = data.numOfElements;
         this.listLgsp = data.content as LGSPsModel[];
         let index = (this.page - 1) * 10;
         this.listLgsp.forEach(lgsp =>{
@@ -153,7 +153,10 @@ export class LgspConnectComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant('lgsp-delete-success'));
-        this.page = 1;
+        if(this.totalRowOfTable == 1 && this.page > 1)
+        {
+          this.page -= 1;
+        }
         this.loadData();     
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

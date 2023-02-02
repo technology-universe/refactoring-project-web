@@ -34,7 +34,10 @@ export class CreateComponent implements OnInit {
   isCreatePage: boolean;
   //form
   actionFormGroup: FormGroup;
-
+  //limitRequest
+  isCollapsed = true;
+  onLimit:boolean = false;
+  listTypeLimitRequest:any;
   //date to check birthday
   today: Date = new Date();
    //change avt modal
@@ -62,14 +65,17 @@ export class CreateComponent implements OnInit {
       startDate: new FormControl(this.getCurrentDate(), [Validators.required]),
       expiredDate: new FormControl('', [Validators.required]),
       limitRequest: new FormControl(100, [Validators.required, Validator.NumberValidator]),
+      typeLimit: new FormControl('UNLIMIT', [Validators.required, Validators.maxLength(50), Validator.CodeValidator]),
       ip: new FormControl('', [Validators.required, Validator.UrlValidator]),
       provinceCode: new FormControl('', [Validators.required]),
       note: new FormControl('', []),
       type: new FormControl('', [Validators.required]),
       status: new FormControl('', [Validators.required]),
+      
     });
     this.getListProvince();
     this.getListType();
+    this.getListTypeLimitRequest();
     this.checkUrl();
     if (!this.isCreatePage && this.lgspId){
       this.loadData();
@@ -80,6 +86,9 @@ export class CreateComponent implements OnInit {
     return new Date().toISOString().split('T')[0];
   }
 
+  get typeLimit() {
+    return this.actionFormGroup.get('typeLimit');
+  }
   get code() {
     return this.actionFormGroup.get('code');
   }
@@ -139,7 +148,6 @@ export class CreateComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.lgspDetail = result.data;
-        console.log(this.lgspDetail);
         this.actionFormGroup.setValue({
           code: this.lgspDetail.code ? this.lgspDetail.code : "",
           name: this.lgspDetail.name ? this.lgspDetail.name : "",
@@ -147,12 +155,22 @@ export class CreateComponent implements OnInit {
           startDate: this.lgspDetail.startDate ? this.lgspDetail.startDate : "",
           expiredDate: this.lgspDetail.expiredDate ? this.lgspDetail.expiredDate : "",
           limitRequest: this.lgspDetail.limitRequest ? this.lgspDetail.limitRequest : "",
+          typeLimit: this.lgspDetail.limitRequest != '-1' ? 'LIMIT' : 'UNLIMIT',
           note: this.lgspDetail.note ? this.lgspDetail.note : "",
           status: this.lgspDetail.status.code == "1" ?  "1" : "0",
           type: this.lgspDetail.type.code ?  this.lgspDetail.type.code : "",
           ip: this.lgspDetail.ip ? this.lgspDetail.ip : "",
           provinceCode: this.lgspDetail.provinceCode ? this.lgspDetail.provinceCode : "",
         });
+
+        if(this.actionFormGroup.controls['limitRequest'].value != '-1')
+        {
+          this.onLimit = true;
+          this.isCollapsed = false;
+        }else{
+          this.onLimit = false;
+          this.isCollapsed = true;
+        }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -193,9 +211,45 @@ export class CreateComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
-
+  getListTypeLimitRequest(){
+    this.lgspService.getTypeLimitRequest().subscribe(data => {
+      let result = data as ApiReturnModel
+      if (result.code === 0) {
+          this.listTypeLimitRequest = result.data;  
+      }
+      else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
   back(){
     this.basicService.backToPreviousPage('system-management/lgsp');
+  }
+  onSelectTypeLimit(eventSelectLimit){
+    if(eventSelectLimit == 'UNLIMIT'){
+      this.onLimit = false;
+      if(!this.actionFormGroup.controls['limitRequest'].valid){
+        this.actionFormGroup.controls['limitRequest'].setValue('100');
+      }
+      this.isCollapsed = true;
+    }else if(eventSelectLimit == 'LIMIT'){
+      this.onLimit = true;
+      this.isCollapsed = false;
+    }
+  }
+  changeLimit(typeLimit:string){
+    if(typeLimit == 'UNLIMIT'){
+      this.onLimit = false;
+      if(!this.actionFormGroup.controls['limitRequest'].valid){
+        this.actionFormGroup.controls['limitRequest'].setValue('100');
+      }
+      this.isCollapsed = true;
+    }else{
+      this.onLimit = true;
+      this.isCollapsed = false;
+    }
   }
 
   isFormInvalid() {
@@ -220,7 +274,6 @@ export class CreateComponent implements OnInit {
       return
     }
     const form = this.actionFormGroup.value;
-
     let data = {
       code: Basic.trimAndRemoveDoubleSpace(form.code),
       name: Basic.trimAndRemoveDoubleSpace(form.name),
@@ -230,7 +283,7 @@ export class CreateComponent implements OnInit {
       note: form.note ? form.note : '', //null -> lỗi
       ip: form.ip ? form.ip : null,
       provinceCode: form.provinceCode ? form.provinceCode : null,
-      limitRequest: form.limitRequest ? form.limitRequest : null,
+      limitRequest: this.onLimit ? form.limitRequest : '-1', //cần chỉnh sửa
       status:{
         code: form.status == '1' ? "1": "0"
       },

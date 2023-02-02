@@ -15,7 +15,9 @@ import { PermissionModule } from "../permission/permission.module";
 import { LgspConnectTokenComponent } from './lgsp-connect-permission/lgsp-connect-token/lgsp-connect-token.component';
 import { CreateModalComponent } from './lgsp-connect-permission/lgsp-connect-token/create-modal/create-modal.component';
 import { DetailModalComponent } from './lgsp-connect-permission/lgsp-connect-token/detail-modal/detail-modal.component';
-
+import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModule }
+from '@ng-bootstrap/ng-bootstrap';
 @NgModule({
     declarations: [CreateComponent, LgspConnectPermissionComponent, DetailComponent, LgspConnectComponent, LgspConnectTokenComponent, CreateModalComponent, DetailModalComponent],
     imports: [
@@ -26,6 +28,8 @@ import { DetailModalComponent } from './lgsp-connect-permission/lgsp-connect-tok
         TreeModule,
         TreeTableModule,
         PermissionModule,
+        NgbCollapseModule,
+        NgbModule
     ]
 })
 export class LgspConnectModule { }

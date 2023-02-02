@@ -49,6 +49,11 @@ import { TRISTATECHECKBOX_VALUE_ACCESSOR } from 'primeng/tristatecheckbox';
       .concat('?sortBy=code')
       return this.http.get(url);
     }
+    getTypeLimitRequest(){
+      const url = this.catApiUrl.concat(Constant.SYS_LGSP_CONNECTION_TYPE_LIMITREQUEST)
+      .concat('?sortBy=code&sortOrder=desc')
+      return this.http.get(url);
+    }
 
     // Lgsp Permission
     Perm_getListByLgspId(lgsp_id:string) {
