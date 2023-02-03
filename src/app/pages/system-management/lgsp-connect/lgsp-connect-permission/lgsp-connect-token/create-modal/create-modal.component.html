@@ -12,12 +12,22 @@
                     <label for="startDate" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'lgsp-token-start_date' | translate}} <span *ngIf="isCreateModal" style="color:red;">*</span></label>
                     <div class="col-lg-8 col-md-6 pt-0">
                         <input type="date" class="form-control form-control-lg" [attr.disabled]="!isCreateModal ? '' : null" id="startDate" formControlName="startDate" placeholder="{{'user-token-start_date' | translate}}">
+                        <div *ngIf="startDate.invalid && (startDate.dirty || startDate.touched)" class="error-status">
+                            <div *ngIf="startDate.errors.required">
+                              {{'validate-start_date_require' | translate}}
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="row mb-3">
                     <label for="expiredDate" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'lgsp-token-expired_date' | translate}} <span style="color:red;">*</span></label>
                     <div class="col-lg-8 col-md-6 pt-0">
                         <input type="date" class="form-control form-control-lg" id="expiredDate" formControlName="expiredDate" placeholder="{{'user-token-expired_date' | translate}}">
+                        <div *ngIf="expiredDate.invalid && (expiredDate.dirty || expiredDate.touched)" class="error-status">
+                            <div *ngIf="expiredDate.errors.required">
+                              {{'validate-end_date_require' | translate}}
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="row mb-3">

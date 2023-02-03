@@ -34,7 +34,7 @@
           <form class="form" [formGroup]='actionFormGroup' (keydown.enter)="$event.preventDefault()">
             <div class="row">
               <div class="col-lg-12 col-md-12">
-                <div class="row mb-3">
+                <div class="row mb-2 ml-2">
                   <label for="code" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'lgsp-code' |
                     translate}}<span style="color:red;">*</span></label>
                   <div class="col-lg-8 col-md-6">
@@ -50,7 +50,7 @@
                     </div>
                   </div>
                 </div>
-                <div class="row mb-3">
+                <div class="row mb-2 ml-2">
                   <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'lgsp-name' |
                     translate}}<span style="color:red;">*</span></label>
                   <div class="col-lg-8 col-md-6">
@@ -66,7 +66,7 @@
                     </div>
                   </div>
                 </div>
-                <div class="row mb-3">
+                <div class="row mb-2 ml-2">
                   <label for="email" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'lgsp-email' |
                     translate}}<span style="color:red;">*</span></label>
                   <div class="col-lg-8 col-md-6">
@@ -82,7 +82,7 @@
                     </div>
                   </div>
                 </div>
-                <div class="row mb-3">
+                <div class="row mb-2 ml-2">
                   <label for="ip" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'lgsp-ip' |
                     translate}}<span style="color:red;">*</span></label>
                   <div class="col-lg-8 col-md-6">
@@ -98,7 +98,7 @@
                     </div>
                   </div>
                 </div>
-                <div class="row mb-3">
+                <div class="row mb-2 ml-2">
                   <label for="provinceCode" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'lgsp-province'
                     | translate}}<span style="color:red;">*</span></label>
                   <div class="col-lg-8 col-md-6">
@@ -117,7 +117,7 @@
                     </div>
                   </div>
                 </div>
-                <div class="row mb-3">
+                <div class="row mb-2 ml-2">
                   <label for="limitRequest"
                     class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'lgsp-limit_request' | translate}}<span
                       style="color:red;">*</span></label>
@@ -148,7 +148,7 @@
                     </div>
                   </div>
                 </div>
-                <!-- <div class="row mb-3">
+                <!-- <div class="row mb-2">
                   <label for="limitRequest"
                     class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'lgsp-limit_request' | translate}}<span
                       style="color:red;">*</span></label>
@@ -186,16 +186,8 @@
                     </div>
                   </div>
                 </div> -->
-                <div class="row mb-3">
-                  <label for="note" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'lgsp-note' |
-                    translate}}</label>
-                  <div class="col-lg-8 col-md-6">
-                    <input type="text" class="form-control form-control-lg" id="note" formControlName="note"
-                      placeholder="{{'lgsp-note' | translate}}">
-                  </div>
-                </div>
-                <div class="row mb-3">
-                  <label for="startDate" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'lgsp-start_date'
+                <div class="row mb-2 ml-2">
+                  <label for="startDate" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'lgsp-start_date'
                     | translate}}<span style="color:red;">*</span></label>
                   <div class="col-lg-8 col-md-6">
                     <input type="date" class="form-control form-control-lg" id="startDate" formControlName="startDate"
@@ -207,7 +199,7 @@
                     </div>
                   </div>
                 </div>
-                <div class="row mb-3">
+                <div class="row mb-2 ml-2">
                   <label for="expiredDate" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'lgsp-end_date'
                     | translate}}<span style="color:red;">*</span></label>
                   <div class="col-lg-8 col-md-6">
@@ -220,11 +212,12 @@
                     </div>
                   </div>
                 </div>
-                <div class="row mb-3">
+                <div class="row mb-2 ml-2">
                   <label for="type" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'lgsp-type' |
                     translate}}<span style="color:red;">*</span></label>
                   <div class="col-lg-8 col-md-6">
                     <select formControlName="type" class="form-control custom-select edit-form" name="type">
+                      <option value="">{{'lgsp-select_type' | translate}}</option>
                       <option *ngFor="let type of listTypes" value="{{type.code}}">{{type.name}}</option>
                     </select>
                     <div *ngIf="type.invalid && (type.dirty || type.touched)" class="error-status">
@@ -234,7 +227,7 @@
                     </div>
                   </div>
                 </div>
-                <div class="row mb-3">
+                <div class="row mb-2 ml-2">
                   <label for="note" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'user-status' |
                     translate}}<span style="color:red;">*</span></label>
                   <div class="col-lg-8 col-md-6">
@@ -250,10 +243,18 @@
                     </div>
                   </div>
                 </div>
+                <div class="row mb-2 ml-2">
+                  <label for="note" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'lgsp-note' |
+                    translate}}</label>
+                  <div class="col-lg-8 col-md-6">
+                    <input type="text" class="form-control form-control-lg" id="note" formControlName="note"
+                      placeholder="{{'lgsp-note' | translate}}">
+                  </div>
+                </div>
               </div>
             </div>
           </form>
-          <div class="row mb-3">
+          <div class="row mb-2">
             <div class="col-12 text-center">
               <button *ngIf="isCreatePage" class="btn btn-success p-2" [disabled]="disabledCreateButton()"
                 (click)="submit()">
