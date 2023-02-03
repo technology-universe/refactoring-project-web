@@ -238,10 +238,10 @@ export class CreateObjClassComponent implements OnInit {
         ? data.objClassGroupId
         : this.groupObjClass?.id,
       funcModuleCode: data.funcModuleCode ? data.funcModuleCode : '',
-      hasPerm: data.hasPerm,
-      hasShape: data.hasShape,
-      allowShare: data.allowShare,
-      allowStatistic: data.allowStatistic,
+      hasPerm: data?.hasPerm ?? '',
+      hasShape: data?.hasShape ?? '',
+      allowShare: data?.allowShare ?? '',
+      allowStatistic: data?.allowStatistic ?? '',
     });
   }
 
