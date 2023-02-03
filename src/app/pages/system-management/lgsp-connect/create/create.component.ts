@@ -155,7 +155,7 @@ export class CreateComponent implements OnInit {
           startDate: this.lgspDetail.startDate ? this.lgspDetail.startDate : "",
           expiredDate: this.lgspDetail.expiredDate ? this.lgspDetail.expiredDate : "",
           limitRequest: this.lgspDetail.limitRequest ? this.lgspDetail.limitRequest : "",
-          typeLimit: this.lgspDetail.limitRequest != '-1' ? 'LIMIT' : 'UNLIMIT',
+          typeLimit: this.lgspDetail.limitRequest != '-1' ? 'LIMIT' : 'UNLIMIT', //Update soon
           note: this.lgspDetail.note ? this.lgspDetail.note : "",
           status: this.lgspDetail.status.code == "1" ?  "1" : "0",
           type: this.lgspDetail.type.code ?  this.lgspDetail.type.code : "",
@@ -198,11 +198,11 @@ export class CreateComponent implements OnInit {
       let result = data as ApiReturnModel
       if (result.code === 0) {
           this.listTypes = result.data;  
-          let type_default ={
-            code:'',
-            name: this.translate.instant('lgsp-select_type')
-          }   
-          this.listTypes.unshift(type_default);
+          // let type_default ={
+          //   code:'',
+          //   name: this.translate.instant('lgsp-select_type')
+          // }   
+          // this.listTypes.unshift(type_default);
       }
       else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -283,7 +283,7 @@ export class CreateComponent implements OnInit {
       note: form.note ? form.note : '', //null -> lỗi
       ip: form.ip ? form.ip : null,
       provinceCode: form.provinceCode ? form.provinceCode : null,
-      limitRequest: this.onLimit ? form.limitRequest : '-1', //cần chỉnh sửa
+      limitRequest: this.onLimit ? form.limitRequest : '-1', // update soon
       status:{
         code: form.status == '1' ? "1": "0"
       },

@@ -1337,7 +1337,7 @@
     "validate-province_require": "Vui lòng chọn Tỉnh thành phố",
     "validate-status_require": "Vui lòng chọn Trạng thái",
     "validate-lgsp-type_require": "Vui lòng chọn kiểu kết nối",
-    "validate-limitRequest_require" : "Vui lòng nhập số lượng truy cập",
+    "validate-limitRequest_require" : "Vui lòng nhập số lượng truy cập cho phép",
     "validate-limitRequest_invalid":"Số lượng truy cập là số nguyên dương",
     "validate-fullname_require": "Vui lòng nhập đầy đủ họ và tên của bạn",
     "validate-birthday_require": "Vui lòng nhập ngày sinh",

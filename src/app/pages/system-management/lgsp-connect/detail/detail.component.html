@@ -154,10 +154,13 @@
                                     </p>
                                     <div class="col-lg-7 col-md-4 col-4">
                                         <p class="mb-3" title="{{ 'lgsp-limit_request' | translate }}">
-                                            <span *ngIf="lgspDetail.limitRequest">
+                                            <span *ngIf="lgspDetail.limitRequest != '-1'">
                                                 {{ lgspDetail.limitRequest }}
                                             </span>
-                                            <span *ngIf="!lgspDetail.limitRequest">
+                                            <span *ngIf="lgspDetail.limitRequest == '-1'">
+                                                {{'lgsp-noLimit' | translate}}
+                                            </span>
+                                            <span class="not-found-content" *ngIf="!lgspDetail.limitRequest">
                                                 <i>{{ "global_no-infor" | translate }}</i>
                                             </span>
                                         </p>  
