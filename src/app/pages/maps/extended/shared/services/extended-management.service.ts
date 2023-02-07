@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
+import { InspectionConstant } from '@app/core/constant/api-main/inspection.const';
 
 @Injectable({
   providedIn: 'root'
@@ -129,5 +130,11 @@ export class ExtendedManagementService {
     
     return this.http.get(url);
   }
+  exportExcel(isDetail : boolean) {
+    const url = this.itdApiUrl.concat(InspectionConstant.EXPORTEXCEL_INSPECTION_MANAGEMENT)
+                                        .replace("{isDetail}", "" + isDetail);
+                                
+    return this.http.get(url, { responseType: 'blob' } );
+}
   ///#endregion
 }

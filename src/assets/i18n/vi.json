@@ -1474,6 +1474,8 @@
     "statistic-export-excel": "Xuất Excel",
     "statistic-export-pdf": "Xuất PDF .pdf",
     "statistic-export-word": "Xuất Word .docx",
+    "statistic-export-excel-normal": "Xuất Excel tổng quan",
+    "statistic-export-excel-detail": "Xuất Excel chi tiết",
     "statistic-select-date": "Chọn ngày ...",
     "statistic-select-this-month": "Tháng hiện tại",
     "statistic-select-quarter-1": "Quý 1",

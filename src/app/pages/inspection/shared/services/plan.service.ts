@@ -93,8 +93,12 @@ export class PlanService {
         return this.http.get(url);
     }
 
-    exportExcelPlan() {
+    exportExcelPlan(year : string, code : string) {
         var url = this.itdApiUrl.concat(InspectionConstant.EXPORTEXCEL_INSPECTION_PLAN)
+                                                .replace("{foundedYear}", year)
+                                                .replace("{fieldsCode}",code);
         return this.http.get(url, { responseType: 'blob' } );
     }
 }
+
+                                       

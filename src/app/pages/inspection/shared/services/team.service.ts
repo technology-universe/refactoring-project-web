@@ -45,4 +45,10 @@ import { InspectionConstant } from '@core/constant/api-main/inspection.const';
                                               .replace("{id}", id);    
         return this.http.delete(url);
     }
+    exportExcelTeam(year : string, code : string) {
+        const url = this.itdApiUrl.concat(InspectionConstant.EXPORTEXCEL_INSPECTION_TEAM)
+                                            .replace("{foundedYear}", year)
+                                            .replace("{fieldsCode}",code);
+        return this.http.get(url, { responseType: 'blob' } );
+    }
 }
