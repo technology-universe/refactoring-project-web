@@ -218,7 +218,7 @@ export class CreateComponent implements OnInit {
     return result;
   }
 
-  private _updateObjClassByGroupId(groupId: string) {
+  private _updateObjClassByGroupId(groupId: string, message: string) {
     this.isShowLoading = true;
     const listRemoveObjClassApi = this._listRemoveObjClass
       ?.map((removeObjClass) => {
@@ -235,9 +235,15 @@ export class CreateComponent implements OnInit {
       ?.map((addObjClass) => this._updateObjClassV2(addObjClass));
 
     const listMergeObjClassApi = [
-      ...listRemoveObjClassApi,
-      ...listAddObjClassApi,
+      ...(listRemoveObjClassApi ?? []),
+      ...(listAddObjClassApi ?? []),
     ];
+
+    if (listMergeObjClassApi?.length === 0) {
+      this._toastrService.success(message);
+      this._backToMain();
+      return;
+    }
 
     const result = combineLatest(listMergeObjClassApi);
     result.subscribe(
@@ -293,7 +299,7 @@ export class CreateComponent implements OnInit {
         if (result.code == 0) {
           // this._backToMain();
           const data = result.data as ObjClassV2Model;
-          this._updateObjClassByGroupId(data.id);
+          this._updateObjClassByGroupId(data.id, result.message);
           // this._toastrService.success(result.message);
         } else {
           if (!this._authService.checkInvalidResponse(result))
@@ -315,7 +321,7 @@ export class CreateComponent implements OnInit {
         if (result.code == 0) {
           // this._backToMain();
           const data = result.data as ObjClassV2Model;
-          this._updateObjClassByGroupId(data.id);
+          this._updateObjClassByGroupId(data.id, result.message);
           // this._toastrService.success(result.message);
         } else {
           if (!this._authService.checkInvalidResponse(result))
