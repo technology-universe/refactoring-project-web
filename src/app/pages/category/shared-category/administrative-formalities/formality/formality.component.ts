@@ -16,6 +16,7 @@ import { AdmstrProcedService } from '@app/pages/category/shared/services/admstr-
 import { AdmstrProcedSectorService } from '@app/pages/category/shared/services/admstr-proced-sector.service';
 import { AdmstrProcedSectorModel } from '@app/pages/category/shared/models/admstr-proced-sector.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { ConfigModalComponent } from './config-modal/config-modal.component';
 
 @Component({
     selector: 'app-formality',
@@ -44,7 +45,8 @@ export class FormalityComponent implements OnInit {
     //
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
     @ViewChild(AttachedFileModalComponent) tableModal;
-
+    @ViewChild(ConfigModalComponent) configModal;
+    
     title: string;
     subTitle: string;
     modalType: string;
@@ -159,92 +161,96 @@ export class FormalityComponent implements OnInit {
         }, 30000);
     }
 
-    async submit() {
-        this.notifyModal.isLoading = true
-
-        if (this.createCheck == 0 && this.updateCheck == 0) {
-            this.notifyModal.close();
-            return this.toast.info(this.translate.instant("no-data-need-sync"));
-        }
-        let createMes = 0
-        let updateMes = 0
-        for (let lgsp of this.lgspList) {
-            let data = {
-                'code': lgsp.ThuTucID.toString(),
-                'name': lgsp.TenThuTuc.toString(),
-                'lgspId': lgsp.ThuTucID.toString(),
-                'admstrSectorLgspId': lgsp.LinhVucID.toString(),
-                'resolvedDate': lgsp.SoNgayGiaiQuyet.toString(),
-                'syncStatus': '1',
-                'syncDate': formatDate(new Date(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
-            } as AdmstrProcedModel
-            if (this.listAllAdmstrProceds.length == 0) {
-                await this.service.create(data).then(rs => {
-                    if (rs['code'] == 0) {
-                        createMes = 0
-                    }
-                    else {
-                        createMes = 1
-                    }
-                })
-            }
-            else {
-                let exist = 0
-                for (let sector of this.listAllAdmstrProceds) {
-                    if (sector.lgspId == lgsp.ThuTucID) {
-                        exist = 1;
-                        if (!(sector.code == lgsp.ThuTucID && sector.name == lgsp.TenThuTuc
-                            && sector.resolvedDate === lgsp.SoNgayGiaiQuyet.toString())) {
-                            await this.service.update(data, sector.id).then(rs => {
-                                if (rs['code'] == 0) {
-                                    updateMes = 0
-                                }
-                                else {
-                                    updateMes = 1
-                                }
-                            })
-                        }
-                        break
-                    }
-                    else {
-                        exist = 0
-                    }
-                }
-
-                if (exist == 0) {
-                    await this.service.create(data).then(rs => {
-                        if (rs['code'] == 0) {
-                            createMes = 0
-                        }
-                        else {
-                            createMes = 1
-                        }
-                    })
-                }
-            }
-        }
-        if (this.createCheck > 0) {
-            if (createMes == 0) {
-                this.toast.success(this.translate.instant("create-success"));
-            }
-            else {
-                this.toast.error(this.translate.instant("create-failed"));
-            }
-        }
-
-        if (this.updateCheck > 0) {
-            if (updateMes == 0 && this.updateCount > 0) {
-                this.toast.success(this.translate.instant("update-success"));
-            }
-            else {
-                this.toast.error(this.translate.instant("update-failed"))
-            }
-        }
-
-        this.loadData(this.sortOrder, this.sortBy, this.searchKey);
-        this.notifyModal.isLoading = false
-        this.notifyModal.close();
+    updateObjClass(){
+        this.toast.info(this.translate.instant("category-admstrproced-formality-update-success"));
     }
+    
+    // async submit() {
+    //     this.notifyModal.isLoading = true
+
+    //     if (this.createCheck == 0 && this.updateCheck == 0) {
+    //         this.notifyModal.close();
+    //         return this.toast.info(this.translate.instant("no-data-need-sync"));
+    //     }
+    //     let createMes = 0
+    //     let updateMes = 0
+    //     for (let lgsp of this.lgspList) {
+    //         let data = {
+    //             'code': lgsp.ThuTucID.toString(),
+    //             'name': lgsp.TenThuTuc.toString(),
+    //             'lgspId': lgsp.ThuTucID.toString(),
+    //             'admstrSectorLgspId': lgsp.LinhVucID.toString(),
+    //             'resolvedDate': lgsp.SoNgayGiaiQuyet.toString(),
+    //             'syncStatus': '1',
+    //             'syncDate': formatDate(new Date(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
+    //         } as AdmstrProcedModel
+    //         if (this.listAllAdmstrProceds.length == 0) {
+    //             await this.service.create(data).then(rs => {
+    //                 if (rs['code'] == 0) {
+    //                     createMes = 0
+    //                 }
+    //                 else {
+    //                     createMes = 1
+    //                 }
+    //             })
+    //         }
+    //         else {
+    //             let exist = 0
+    //             for (let sector of this.listAllAdmstrProceds) {
+    //                 if (sector.lgspId == lgsp.ThuTucID) {
+    //                     exist = 1;
+    //                     if (!(sector.code == lgsp.ThuTucID && sector.name == lgsp.TenThuTuc
+    //                         && sector.resolvedDate === lgsp.SoNgayGiaiQuyet.toString())) {
+    //                         await this.service.update(data, sector.id).then(rs => {
+    //                             if (rs['code'] == 0) {
+    //                                 updateMes = 0
+    //                             }
+    //                             else {
+    //                                 updateMes = 1
+    //                             }
+    //                         })
+    //                     }
+    //                     break
+    //                 }
+    //                 else {
+    //                     exist = 0
+    //                 }
+    //             }
+
+    //             if (exist == 0) {
+    //                 await this.service.create(data).then(rs => {
+    //                     if (rs['code'] == 0) {
+    //                         createMes = 0
+    //                     }
+    //                     else {
+    //                         createMes = 1
+    //                     }
+    //                 })
+    //             }
+    //         }
+    //     }
+    //     if (this.createCheck > 0) {
+    //         if (createMes == 0) {
+    //             this.toast.success(this.translate.instant("create-success"));
+    //         }
+    //         else {
+    //             this.toast.error(this.translate.instant("create-failed"));
+    //         }
+    //     }
+
+    //     if (this.updateCheck > 0) {
+    //         if (updateMes == 0 && this.updateCount > 0) {
+    //             this.toast.success(this.translate.instant("update-success"));
+    //         }
+    //         else {
+    //             this.toast.error(this.translate.instant("update-failed"))
+    //         }
+    //     }
+
+    //     this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+    //     this.notifyModal.isLoading = false
+    //     this.notifyModal.close();
+    // }
 
     notify() {
         let exist = 0
@@ -322,12 +328,15 @@ export class FormalityComponent implements OnInit {
                 else {
                     this.tableModal.listItem = []
                 }
-                this.tableModal.open(listAttachedFile)
+                this.tableModal.open(id)
             }
             else {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
+    }
+    config(id: string) { // open modal
+        this.configModal.open(id)
     }
 
     getAllAdmstrProced(sortBy: string, sortOrder: string, searchKey: string) {

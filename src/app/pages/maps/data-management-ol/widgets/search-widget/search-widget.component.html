@@ -2,7 +2,7 @@
     <div class="card-header">
         <h4>{{'map-search_widget' | translate}}</h4> 
         <button *ngIf="widgetSize == 'md'" class="btn-toggle-size" title="{{'global_maximize' | translate}}" (click)="toggleWidgetSize('lg')"><i class="mdi mdi-arrow-expand mdi-18px"></i></button>
-        <button *ngIf="widgetSize == 'lg'" class="btn-toggle-size" title="{{'global_maximize' | translate}}" (click)="toggleWidgetSize('md')"><i class="mdi mdi-arrow-collapse mdi-18px"></i></button>
+        <button *ngIf="widgetSize == 'lg'" class="btn-toggle-size" title="{{'global_minimize' | translate}}" (click)="toggleWidgetSize('md')"><i class="mdi mdi-arrow-collapse mdi-18px"></i></button>
         <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-window-close mdi-18px"></i></button>
     </div>
     <div class="card-body">

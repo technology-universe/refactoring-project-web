@@ -37,7 +37,7 @@ export class AdmstrProcedService {
 
     update(data: any, id: string) {
         let url = this.catApiUrl.concat(Constant.ADMSTRPROCED_UPDATE).replace('{id}', id);
-        return this.http.put(url, data).toPromise()
+        return this.http.put(url, data)
     }
 
     detail(id: string) {

@@ -1,26 +1,15 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { PermissionService } from '../../shared/services/permission.service';
-import {
-  PermissionActionModel,
-  ObjClassActionModel,
-  FuncModuleModel,
-} from '../../shared/models/permission.model';
+import { FuncModuleModel} from '../../shared/models/permission.model';
 import { UserService } from '../../shared/services/user.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
-import { CreatePermissionObjComponent } from '../../permission/create-permission-obj/create-permission-obj.component'
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { Basic } from '@app/core/lib/basic';
-import { TreeNode } from 'primeng/api';
 import { MainService } from '@app/core/services/main/main.service';
-import { element } from 'protractor';
-import { TreeTable } from 'primeng/treetable';
-import { CreateMenuPermissionComponent } from '../../permission/create-menu-permission/create-menu-permission.component'
-import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
-import { combineLatest } from 'rxjs';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { LgspPermissionModel, LgspPermissionUpdateCreate, LGSPsModel,  ObjClassModel, } from '../../shared/models/lgsp.model';
 import { AdministrativeUnitService } from '@app/pages/category/shared/services/administrative-unit.service';
