@@ -1250,6 +1250,7 @@
     "group-obj-class-management_delete_subtitle": "Sau khi xóa thành công sẽ không thể khôi phục lại được và sẽ không còn hiệu lực nữa.",
     "obj-class-management-field_obj_field_delete_title" : "Chắc chắn xóa thuộc tính?",
     "obj-class-management-field_obj_class_delete_subtitle" : "Sau khi xóa thành công sẽ không thể khôi phục lại được và sẽ không còn hiệu lực nữa.",
+    "obj-class-management-field_obj_field_delete_success_title" : "Xóa thành công",
     "group-obj-class-management-field": "Nhóm lớp đối tượng",
 
     "obj-class-management_title": "Lớp đối tượng",
@@ -1849,6 +1850,10 @@
     "category-admstrproced-level-name": "Tên",
     "category-admstrproced-level-name-1": "Cấp độ",
     "category-admstrproced-resolved": "Số ngày giải quyết",
+    "category-admstrproced-formality": "Lớp dữ liệu",
+    "category-admstrproced-formality-select": "Chọn lớp dữ liệu",
+    "category-admstrproced-formality-update": "Cập nhật lớp dữ liệu",
+    "category-admstrproced-formality-update-success": "Cập nhật lớp dữ liệu thành công",
     "category-sync-error": "Đồng bộ thất bại. Vui lòng thử lại.",
 
     "create-success": "Tạo mới thành công",

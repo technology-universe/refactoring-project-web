@@ -1,0 +1,30 @@
+<ng-template #confirmModal let-modal>
+    <!-- Modal body -->
+    <div class="m-auto">
+        <span class="mdi mdi-alert text-warning icon-img"></span>
+    </div>
+    <div class="text-center">
+        <b class="mb-2">{{'category-admstrproced-formality-update' | translate}}</b>
+        <form class="form" [formGroup]='actionFormGroup'>
+            <div class="row mx-auto">
+                <div class="col-12">
+                        <div class="row mb-3">
+                            <label for="objClass" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'category-admstrproced-formality' | translate}} <span style="color:red;">*</span></label>
+                            <div class="col-lg-8 col-md-6 pt-0">
+                                <select  formControlName="objClass" class="form-control custom-select edit-form pr-5 " name="objClass">
+                                    <option class="title" value="">{{ 'category-admstrproced-formality-select' | translate}}</option>  
+                                    <option *ngFor="let item of listObjClass" value="{{item.code}}" title="{{item.name}}">{{item.name | slice:0:50}}</option>                          
+                                  </select>  
+                            </div>                                                                                                                                     
+                        </div> 
+                </div>
+            </div>
+    </form>
+        <div class="modal-body mx-auto">
+            <button type="button" class="btn btn-success mr-2 p-2" (click)="submit()">{{'global_submit' |
+                translate}}</button>
+            <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_cancel' |
+                translate}}</button>
+        </div>
+    </div>
+</ng-template>

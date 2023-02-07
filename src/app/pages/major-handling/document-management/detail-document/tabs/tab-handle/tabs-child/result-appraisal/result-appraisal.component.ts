@@ -101,7 +101,7 @@ export class ResultAppraisalComponent implements OnInit {
     private mainService: MainService
   ) {
     this.activatedRoute.params.subscribe(params => {
-      this.documentId = params.id;
+      this.documentId = params.id; 
       // this.activeTab = params.id2;
     });
     this.isEditingNone = (localStorage.getItem("major-handling-tab") === "EDITING_NONE");
@@ -153,9 +153,10 @@ export class ResultAppraisalComponent implements OnInit {
     this.selectedAtcType = $event;
   }
 
-  getLayerFields(layerCode, layerSubCode) {
+  getLayerFields(layerCode, layerSubCode) {  // chưa chạy
       this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
+        console.log(result); 
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
           this.filterNotInputFields();
@@ -191,7 +192,7 @@ export class ResultAppraisalComponent implements OnInit {
     }
   }
 
-  openEdit(layerEditor: LayerEditorModel, data?: object) {
+  openEdit(layerEditor: LayerEditorModel, data?: object) { // chưa chạy
     this._layerData = layerEditor;
     // this._data = data;
 
@@ -215,7 +216,7 @@ export class ResultAppraisalComponent implements OnInit {
     this.getLayerFields(layerEditor.code, layerEditor.subCode)
   }
 
-  open(layerEditor: LayerEditorModel, data?: object) {
+  open(layerEditor: LayerEditorModel, data?: object) { // chưa chạy
     if (data) {
       this._isCreateNew = false;
       this.isEditCoor = false;
@@ -273,6 +274,7 @@ export class ResultAppraisalComponent implements OnInit {
   getListObjClasses(layerCode, layerSubCode) {
     this.layerListService.getList("").subscribe(rs => {
       let result = rs as ApiReturnModel;
+      console.log(result);
       if (result.code == 0) {
         this.listLayers = result.data as LayerListModel[];
         let layerFilter = this.listLayers.filter(item => {
@@ -282,6 +284,7 @@ export class ResultAppraisalComponent implements OnInit {
         this.layerEditor = layerFilter[0];
         if (this.actType != 'LIC_NEW') {
           if (this.businessCode) {
+            console.log('undifine',this.businessCode); // !businessCode
             this.getdataObj(this.layerEditor);
           }
           else {
@@ -291,9 +294,11 @@ export class ResultAppraisalComponent implements OnInit {
           }
         }
         if (this.actType == 'LIC_NEW' && !this.businessCode) { 
+          console.log('businessCode', this.businessCode);
           this.open(this.layerEditor);
         }
         if (this.actType == 'LIC_NEW' && this.businessCode) {
+          console.log('businessCode', this.businessCode);
           this.getdataObj(this.layerEditor);
         }
 
@@ -414,6 +419,7 @@ export class ResultAppraisalComponent implements OnInit {
   getDocumentID(id) {
     this.documentService.getDocsByID(id).subscribe(rs => {
       let result = rs as ApiReturnModel;
+      console.log(result);
       if (result.code == 0) {
         this.documentDetail = result.data;
         this.loadData(this.documentDetail);
@@ -770,13 +776,14 @@ export class ResultAppraisalComponent implements OnInit {
   }
 
   getBusinessCodeValue(infoData) {
-    let businessCode = (infoData["BusinessCode"]) ? infoData["BusinessCode"].value : infoData["Code"].value;
+    let businessCode = (infoData ? ((infoData["BusinessCode"]) ? infoData["BusinessCode"].value : infoData["Code"].value) : '');
     return businessCode;
   }
 
   checkEnterpriseDataDPI() {
+    console.log(this._basicInforData); // chưa có _basicInforData
     this.businessCode = this.getBusinessCodeValue(this._basicInforData);
-    let codeValue = this._basicInforData["Code"].value;
+    let codeValue = this._basicInforData ? this._basicInforData["Code"].value : '';
     this.getBaseEntByCode(codeValue);
   }
 
