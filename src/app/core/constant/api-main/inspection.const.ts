@@ -4,12 +4,16 @@ export const InspectionConstant = {
     LIST_INSPECTION_TEAM_BY_CODE: "InspectionTeam/byCode/{code}",
     LIST_PAGING_INSPECTION_TEAM: "InspectionTeam/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}",
     CRUD_INSPECTION_TEAM: "InspectionTeam/{id}",
+    EXPORTEXCEL_INSPECTION_TEAM: "InspectionTeam/exportExcel?foundedYear={foundedYear}&fieldsCode={fieldsCode}",
+
     //INSPECTION PLAN 
     LIST_INSPECTION_PLAN: "InspectionPlan?fieldsCode={fieldsCode}&year={year}",
     LIST_PAGING_INSPECTION_PLAN: "InspectionPlan/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&year={year}",
     CRUD_INSPECTION_PLAN: "InspectionPlan/{id}",
     DOWNLOADFILE_INSPECTION: "BaseEnt/exportExcel/byids",
-    EXPORTEXCEL_INSPECTION_PLAN: "InspectionPlan/exportExcel",
+    EXPORTEXCEL_INSPECTION_PLAN: "InspectionPlan/exportExcel?foundedYear={foundedYear}&fieldsCode={fieldsCode}",
+    
+    EXPORTEXCEL_INSPECTION_MANAGEMENT: "Inspection/exportExcel?isDetail={isDetail}",
 
     LIST_INSPECTION_PLAN_DOC: "InspectionPlanDoc",
     CRUD_INSPECTION_PLAN_DOC: "InspectionPlanDoc?inspectionPlanCode={inspectionPlanCode}",

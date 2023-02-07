@@ -336,7 +336,7 @@ export class PlanComponent implements OnInit {
   }
 
   exportExcel() {
-    this.planService.exportExcelPlan().subscribe(res => {
+    this.planService.exportExcelPlan(this.yearValue ?? "", this.selectedField?.code ?? "").subscribe(res => {
       saveAs(res, "InspectionPlan-" + new Date().toISOString().slice(0, 10));
     }, error => {
       this.toast.error(error.message);
