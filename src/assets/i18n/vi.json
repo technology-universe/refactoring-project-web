@@ -1847,6 +1847,10 @@
     "category-admstrproced-level-name": "Tên",
     "category-admstrproced-level-name-1": "Cấp độ",
     "category-admstrproced-resolved": "Số ngày giải quyết",
+    "category-admstrproced-formality": "Lớp dữ liệu",
+    "category-admstrproced-formality-select": "Chọn lớp dữ liệu",
+    "category-admstrproced-formality-update": "Cập nhật lớp dữ liệu",
+    "category-admstrproced-formality-update-success": "Cập nhật lớp dữ liệu thành công",
     "category-sync-error": "Đồng bộ thất bại. Vui lòng thử lại.",
 
     "create-success": "Tạo mới thành công",

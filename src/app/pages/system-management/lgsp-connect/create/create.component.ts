@@ -237,6 +237,9 @@ export class CreateComponent implements OnInit {
     }else if(eventSelectLimit == 'LIMIT'){
       this.onLimit = true;
       this.isCollapsed = false;
+      if(this.actionFormGroup.controls['limitRequest'].value == '-1'){
+        this.actionFormGroup.controls['limitRequest'].setValue('100');
+      }
     }
   }
   changeLimit(typeLimit:string){
