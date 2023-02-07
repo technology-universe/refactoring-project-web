@@ -1,13 +1,16 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-account-check mdi-18px"></i></span>
+            <span class="page-title-icon bg-primary text-white mr-2"><i
+                    class="mdi mdi-account-check mdi-18px"></i></span>
             {{'sidebar-menu-inspection_management' | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-inspection" | translate}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">{{"sidebar-menu-inspection_management" | translate}}</li>
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-inspection" |
+                        translate}}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{"sidebar-menu-inspection_management" |
+                    translate}}</li>
             </ol>
         </nav>
     </div>
@@ -23,18 +26,44 @@
                                         (onSearch)="search($event)"></searchbox>
                                 </div>
                             </form>
-                            <button class="btn btn-primary" *ngIf="checkPermission(currentLayer, _permissionCreateType)" (click)="create()"><i class="mdi mdi-plus"></i>
-                                {{"global_create" | translate}}</button>
+                            <div class="row">
+                                <div>
+                                    <button class="btn btn-primary"
+                                        *ngIf="checkPermission(currentLayer, _permissionCreateType)"
+                                        (click)="create()"><i class="mdi mdi-plus"></i>
+                                        {{"global_create" | translate}}</button>
+                                </div>
+
+                                <div ngbDropdown>
+                                    <div>
+                                        <button class="btn btn-success fontDrop" ngbDropdownToggle>
+                                            <i class="mdi mdi-plus"></i>
+                                            {{"statistic-export" | translate}}
+                                        </button>
+                                        <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2">
+                                            <a class="dropdown-item fontDrop" (click)="saveExcel(false)">
+                                                <i class="mdi mdi-file-excel mr-2 colorExcel"></i>
+                                                {{"statistic-export-excel-normal" | translate}}</a>
+                                            <a class="dropdown-item fontDrop" (click)="saveExcel(true)">
+                                                <i class="mdi mdi-file-excel mr-2 colorExcel"></i>
+                                                {{"statistic-export-excel-detail" | translate}}</a>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
                 <div class="row mt-4">
                     <div class="col-12 text-right">
-                        <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{listData.length}}</b></span>
+                        <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} :
+                                {{listData.length}}</b></span>
                     </div>
                     <div class="col-12 pt-0 pb-0">
                         <div class="table-responsive">
-                            <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 260px);" *ngIf="listData.length > 0">
+                            <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 260px);"
+                                *ngIf="listData.length > 0">
                                 <table class="table table-hover fixed-width">
                                     <thead class="table-light">
                                         <tr class="header-table-fix">
@@ -59,13 +88,15 @@
                                             </th>
                                             <!-- <th scope="col" class="text-center">{{'global_status' | translate}}</th> -->
                                             <!-- <th scope="col">{{'global_last-updated' | translate}}</th> -->
-                                            <th style="width: 100px" class="text-center middle-vertical">{{'global_action' |
+                                            <th style="width: 100px" class="text-center middle-vertical">
+                                                {{'global_action' |
                                                 translate}}
                                             </th>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr *ngFor="let item of listData | slice: (page-1) * pageSize : page * pageSize">
+                                        <tr
+                                            *ngFor="let item of listData | slice: (page-1) * pageSize : page * pageSize">
                                             <td *ngIf="item.code" class="text-left pl-3">{{item.code}}</td>
                                             <td *ngIf="!item.code" class="text-left pl-3 not-found-content">
                                                 <i>{{'global_no-infor' | translate}}</i>

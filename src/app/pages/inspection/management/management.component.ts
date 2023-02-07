@@ -200,5 +200,11 @@ export class ManagementComponent implements OnInit {
     const [year, month, day] = date.split('-');
     return `${time}`;
   }
-
+  saveExcel(isDetail : boolean){
+    this.extMgntService.exportExcel(isDetail).subscribe(res => {
+      saveAs(res, isDetail ? "Inspection-Detail" : "Inspection-" + new Date().toISOString().slice(0, 10));
+    }, error => {
+      this.toast.error(error.message);
+    });
+  }
 }
