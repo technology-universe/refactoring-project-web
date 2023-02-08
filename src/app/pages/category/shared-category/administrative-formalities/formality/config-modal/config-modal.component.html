@@ -13,7 +13,7 @@
                             <div class="col-lg-8 col-md-6 pt-0">
                                 <select  formControlName="objClass" class="form-control custom-select edit-form pr-5 " name="objClass">
                                     <option class="title" value="">{{ 'category-admstrproced-formality-select' | translate}}</option>  
-                                    <option *ngFor="let item of listObjClass" value="{{item.code}}" title="{{item.name}}">{{item.name | slice:0:50}}</option>                          
+                                    <option *ngFor="let item of listObjClass" value="{{item.id}}" title="{{item.name}}" >{{item.name | slice:0:50}}</option>                          
                                   </select>  
                             </div>                                                                                                                                     
                         </div> 
