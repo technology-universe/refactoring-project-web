@@ -99,7 +99,11 @@ export class ConfigModalComponent implements OnInit {
     this.admstrService.detail(id).subscribe(data => {
         let result = data as ApiReturnModel;
         if(result.code == 0){
+<<<<<<< HEAD
           // console.log(result.data);
+=======
+          console.log(result.data);
+>>>>>>> f1bf96ce73cd0a22c99ba44cb686618487330e07
           this.actionFormGroup.setValue({
             objClass: result.data.objClass? result.data.objClass.code : '',
           })
