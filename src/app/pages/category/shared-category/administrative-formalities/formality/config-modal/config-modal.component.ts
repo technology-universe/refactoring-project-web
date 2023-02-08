@@ -60,26 +60,30 @@ export class ConfigModalComponent implements OnInit {
   get objClass() {
     return this.actionFormGroup.get('objClass');
   }
+
   submit() { // update
-    let newObjClass ={ObjClass:this.actionFormGroup.get('objClass').value} ;
+    let newObjClass ={
+      objClass:{
+        code: this.actionFormGroup.get('objClass').value
+      }
+    };
     this.admstrService.update(newObjClass, this.formalityId).subscribe(rs=>{
       const result = rs as ApiReturnModel;
       if(result.code == 0){
         this.toast.success(this.translate.instant('category-admstrproced-formality-update-success'))
+        this.close();
+        this.onClick.emit();
       }else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
     }, error => {
       this.toast.error(error.message);
     })
-    this.close();
-    this.onClick.emit();
   }
 
   open(id:string) {
     this.formalityId = id;
     this.getFormality(id);
-
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title', 
       size: 'md'
@@ -95,7 +99,10 @@ export class ConfigModalComponent implements OnInit {
     this.admstrService.detail(id).subscribe(data => {
         let result = data as ApiReturnModel;
         if(result.code == 0){
-          console.log(result.data);
+          // console.log(result.data);
+          this.actionFormGroup.setValue({
+            objClass: result.data.objClass? result.data.objClass.code : '',
+          })
         }    
         else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -104,6 +111,7 @@ export class ConfigModalComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
+  
   private getDismissReason(reason: any): string {
       if (reason === ModalDismissReasons.ESC) {
           return 'by pressing ESC';
