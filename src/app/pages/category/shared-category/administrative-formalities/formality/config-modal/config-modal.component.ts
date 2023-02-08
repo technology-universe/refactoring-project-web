@@ -62,11 +62,12 @@ export class ConfigModalComponent implements OnInit {
   }
 
   submit() { // update
-    let newObjClass ={
-      objClass:{
-        code: this.actionFormGroup.get('objClass').value
-      }
-    };
+    let objClassId = this.actionFormGroup.get('objClass').value;
+    let newObjClass = {
+      objClass: objClassId ? this.listObjClass.find(function(objClass){
+        return objClass.id == objClassId;
+      }) : {code:''}
+    }
     this.admstrService.update(newObjClass, this.formalityId).subscribe(rs=>{
       const result = rs as ApiReturnModel;
       if(result.code == 0){
@@ -99,13 +100,11 @@ export class ConfigModalComponent implements OnInit {
     this.admstrService.detail(id).subscribe(data => {
         let result = data as ApiReturnModel;
         if(result.code == 0){
-<<<<<<< HEAD
-          // console.log(result.data);
-=======
-          console.log(result.data);
->>>>>>> f1bf96ce73cd0a22c99ba44cb686618487330e07
+          let findObjClass = result.data.objClass ? this.listObjClass.find(function(objClass){
+            return objClass.code == result.data.objClass.code && objClass.subCode == result.data.objClass.subCode;
+          }) : {id: ''};
           this.actionFormGroup.setValue({
-            objClass: result.data.objClass? result.data.objClass.code : '',
+            objClass: findObjClass.id
           })
         }    
         else {
