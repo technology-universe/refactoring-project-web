@@ -162,7 +162,7 @@ export class FormalityComponent implements OnInit {
     }
 
     updateObjClass(){
-        this.toast.info(this.translate.instant("category-admstrproced-formality-update-success"));
+        // this.toast.info(this.translate.instant("category-admstrproced-formality-update-success"));
     }
     
     // async submit() {
