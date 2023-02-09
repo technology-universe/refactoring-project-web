@@ -12,6 +12,7 @@ import { BaseStepModel } from '@app/pages/major-handling/shared/models/bp.model'
 import { ConfigModalComponent } from './config-modal/config-modal.component';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { UsersModel } from '@app/pages/system-management/shared/models/user.model';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'config-user',
@@ -19,6 +20,7 @@ import { UsersModel } from '@app/pages/system-management/shared/models/user.mode
   styleUrls: ['./config-user.component.scss']
 })
 export class ConfigUserComponent implements OnInit {
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   selectedBaseStep: BaseStepModel = new BaseStepModel;
   selectedUserBPPermission: UserBPPermissionModel[] = [];

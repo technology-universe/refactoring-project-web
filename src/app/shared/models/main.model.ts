@@ -152,3 +152,63 @@ export class WardModel {
     syncDate: string;
     district: DistrictModel;
 }
+
+export class GroupObjClassModel {
+    id: string;
+    seq: number;
+    code: string;
+    name: string;
+    nameEn: string;
+    objClasses?: ObjClassV2Model[];
+}
+
+export class ObjClassV2Model {
+    id: string;
+    code: string;
+    codeOnDb: string;
+    name: string;
+    nameEn: string;
+    hasPerm: number;
+    hasShape: number;
+    funcModuleCode: string;
+    allowShare: number;
+    allowStatistic: number;
+    objClassGroupId: string;
+    parentObjClassCode: string;
+}
+
+export class ObjFieldV2Model {
+    allowShare: number;
+    allowStatistic?: number;
+    value?: any;
+    code: string;
+    codeOnDb: string
+    createdAt: string;
+    dataType: string;
+    id: string;
+    name: string;
+    nameEn: string;
+    objClassCode: string;
+    objClassSubCode: string;
+    apiURL: string;
+    componentUI: string;
+    seqNum: number;
+    required: number;
+    parentCode: string;
+    parentCondition: string;
+    preventEdit?: number;
+    minSize?: number;
+    maxSize?: number;
+    minValue?: string;
+    maxValue?: string;
+    validateRegex?: string;
+    extra: string;
+}
+
+export class ObjTypeV2Model {
+    id: string;
+    code: string;
+    name: string;
+    objClass: string;
+    show: string;
+}

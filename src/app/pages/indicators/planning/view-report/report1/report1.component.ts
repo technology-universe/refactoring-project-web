@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
@@ -50,6 +50,8 @@ export class Report1Component implements OnInit {
 	treeService: TreeService;
 
 	scrollHeight: string;
+
+	cols: any[];
 
 	constructor(private service: TimeService
 		, private valueTargetService: ValueTargetService
@@ -147,6 +149,8 @@ export class Report1Component implements OnInit {
 						this.currentValueModel = valueTargetListTargets;
 					}
 
+					this.getColumnsForTable();
+
 				} else {
 					this.toast.error(result.message);
 				}
@@ -228,5 +232,19 @@ export class Report1Component implements OnInit {
 		this.planningForecastModal.open();
 	}
 
+	getColumnsForTable() {
+		this.cols = [];
+		this.cols.push({ field: 'title', header: this.translate.instant('indicator-target-name') });
+		
+		for (const time of this.times) {
+			this.cols.push({ field: time.id, header: time.label });
+		}
+
+		if (this.month != 1) {
+			this.cols.push({ field: 'sum1', header: `Tháng ${this.month} so với tháng ${this.month - 1} của năm báo cáo` });
+		}
+		this.cols.push({ field: 'sum2', header: `Tháng ${this.month} so với tháng cùng kỳ năm trước` });
+		this.cols.push({ field: 'sum3', header: `Lũy kế đến tháng ${this.month} so với lũy kế cùng kỳ năm trước` });
+	}
 
 }

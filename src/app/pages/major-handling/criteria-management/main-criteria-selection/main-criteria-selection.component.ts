@@ -8,6 +8,7 @@ import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.c
 import { TranslateService } from '@ngx-translate/core';
 import { CreateComponent } from '../create/create.component';
 import { SubCriteriaListComponent } from '../sub-criteria-list/sub-criteria-list.component';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'main-criteria-selection',
@@ -15,7 +16,7 @@ import { SubCriteriaListComponent } from '../sub-criteria-list/sub-criteria-list
   styleUrls: ['./main-criteria-selection.component.scss']
 })
 export class MainCriteriaSelectionComponent implements OnInit {
-
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @Output() onSelectedCriteria = new EventEmitter<CriteriaEvent>();
   @ViewChild(SubCriteriaListComponent) _subCriteriaComponent;
   selectedProcedSector: AdmstrProcedSectorModel;

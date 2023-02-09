@@ -19,46 +19,48 @@
                     <div class="group-infor">
                         <label class="group-label">{{"certificate-detail_title" | translate}}</label>
                         <div class="group-content">
-                            <div class="row" *ngFor="let item of objFields">
-                                <ng-container *ngIf="checkToShow('basic', item.code)">
-                                    <div class="col-3">
-                                        <label class="title">{{item.name}}:</label>
-                                    </div>
-                                    <div class="col-9 pl-3">
-                                        <div class="content" *ngIf="item.value && (item.componentUI === 'InputText' || item.componentUI === 'TextView')">{{item.value}}</div>
-                                        <div class="content" *ngIf="item.value && item.componentUI === 'TextArea'" [innerHTML]="item.value"></div>
-                                        <div class="content" *ngIf="item.value && (item.componentUI === 'Calendar(Date)' || item.componentUI === 'Calendar(DateTime)' || item.code === 'CreatedAt' || item.code === 'UpdatedAt')">{{formatDateTime(item.value)}}</div>
-                                        <div class="content" *ngIf="item.value && item.componentUI === 'Combobox(SingleChoice)'">
-                                            <label *ngIf="item.code == 'Status' && item.value.code == '1'" class="badge badge-pill badge-bg-success">{{item.value.name}}</label>
-                                            <label *ngIf="item.code == 'Status' && item.value.code == '2'" class="badge badge-pill badge-bg-warning">{{item.value.name}}</label>
-                                            <label *ngIf="item.code == 'Status' && item.value.code == '3'" class="badge badge-pill badge-bg-danger">{{item.value.name}}</label>
-                                            <label *ngIf="item.code == 'Status' && item.value.code != '1' && item.value.code != '2' && item.value.code != '3'" class="badge badge-pill badge-bg-info">{{item.value.name}}</label>
-                                            <label *ngIf="item.code == 'ActType' && item.value.code == 'LIC_NEW'" class="badge badge-pill badge-bg-success">{{item.value.name}}</label>
-                                            <label *ngIf="item.code == 'ActType' && item.value.code == 'LIC_RE'" class="badge badge-pill badge-bg-warning">{{item.value.name}}</label>
-                                            <label *ngIf="item.code == 'ActType' && item.value.code == 'LIC_CHANGE'" class="badge badge-pill badge-bg-primary">{{item.value.name}}</label>
-                                            <label *ngIf="item.code == 'ActType' && item.value.code != 'LIC_NEW' && item.value.code != 'LIC_RE' && item.value.code != 'LIC_CHANGE'" class="badge badge-pill badge-bg-info">{{item.value.name}}</label>
-                                            <p  *ngIf="item.code != 'ActType' && item.code != 'Status'" class="mb-0">{{item.value.name}}</p>
+                            <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 11em);">
+                                <div class="row" *ngFor="let item of objFields">
+                                    <ng-container *ngIf="checkToShow('basic', item.code)">
+                                        <div class="col-3">
+                                            <label class="title">{{item.name}}:</label>
                                         </div>
-                                        <div class="content" *ngIf="item.value && item.componentUI === 'Combobox(MultiChoice)'">
-                                            <table class="table">
-                                                <thead>
-                                                    <tr>
-                                                        <th class="p-0" style="width: 30%;">{{'extended-management-economic_sectors_code' | translate}}</th>   
-                                                        <th class="p-0" style="width: 70%;">{{'extended-management-economic_sectors_name' | translate}}</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <tr *ngFor="let data of item.value">
-                                                        <td style="height: 40px;">{{data.code}}</td>
-                                                        <td *ngIf="data.name" class="p-1">{{data.name}}</td>
-                                                    </tr>
-                                                </tbody> 
-                                            </table>
-                                        </div>
-                                        <div class="content" *ngIf="!item.value"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
-                                    </div>  
-                                </ng-container>
-                            </div>
+                                        <div class="col-9 pl-3">
+                                            <div class="content" *ngIf="item.value && (item.componentUI === 'InputText' || item.componentUI === 'TextView')">{{item.value}}</div>
+                                            <div class="content" *ngIf="item.value && item.componentUI === 'TextArea'" [innerHTML]="item.value"></div>
+                                            <div class="content" *ngIf="item.value && (item.componentUI === 'Calendar(Date)' || item.componentUI === 'Calendar(DateTime)' || item.code === 'CreatedAt' || item.code === 'UpdatedAt')">{{formatDateTime(item.value)}}</div>
+                                            <div class="content" *ngIf="item.value && item.componentUI === 'Combobox(SingleChoice)'">
+                                                <label *ngIf="item.code == 'Status' && item.value.code == '1'" class="badge badge-pill badge-bg-success">{{item.value.name}}</label>
+                                                <label *ngIf="item.code == 'Status' && item.value.code == '2'" class="badge badge-pill badge-bg-warning">{{item.value.name}}</label>
+                                                <label *ngIf="item.code == 'Status' && item.value.code == '3'" class="badge badge-pill badge-bg-danger">{{item.value.name}}</label>
+                                                <label *ngIf="item.code == 'Status' && item.value.code != '1' && item.value.code != '2' && item.value.code != '3'" class="badge badge-pill badge-bg-info">{{item.value.name}}</label>
+                                                <label *ngIf="item.code == 'ActType' && item.value.code == 'LIC_NEW'" class="badge badge-pill badge-bg-success">{{item.value.name}}</label>
+                                                <label *ngIf="item.code == 'ActType' && item.value.code == 'LIC_RE'" class="badge badge-pill badge-bg-warning">{{item.value.name}}</label>
+                                                <label *ngIf="item.code == 'ActType' && item.value.code == 'LIC_CHANGE'" class="badge badge-pill badge-bg-primary">{{item.value.name}}</label>
+                                                <label *ngIf="item.code == 'ActType' && item.value.code != 'LIC_NEW' && item.value.code != 'LIC_RE' && item.value.code != 'LIC_CHANGE'" class="badge badge-pill badge-bg-info">{{item.value.name}}</label>
+                                                <p  *ngIf="item.code != 'ActType' && item.code != 'Status'" class="mb-0">{{item.value.name}}</p>
+                                            </div>
+                                            <div class="content" *ngIf="item.value && item.componentUI === 'Combobox(MultiChoice)'">
+                                                <table class="table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="p-0" style="width: 30%;">{{'extended-management-economic_sectors_code' | translate}}</th>   
+                                                            <th class="p-0" style="width: 70%;">{{'extended-management-economic_sectors_name' | translate}}</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr *ngFor="let data of item.value">
+                                                            <td style="height: 40px;">{{data.code}}</td>
+                                                            <td *ngIf="data.name" class="p-1">{{data.name}}</td>
+                                                        </tr>
+                                                    </tbody> 
+                                                </table>
+                                            </div>
+                                            <div class="content" *ngIf="!item.value"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                        </div>  
+                                    </ng-container>
+                                </div>
+                            </perfect-scrollbar>
                         </div>
                     </div>
                 </div>
@@ -66,36 +68,38 @@
                     <div class="group-infor">
                         <label class="group-label">{{"certificate-detail_ent_title" | translate}}</label>
                         <div class="group-content">
-                            <div class="row" *ngFor="let item of objFields">
-                                <ng-container *ngIf="checkToShow('ent', item.code)">
-                                    <div class="col-3">
-                                        <label class="title">{{item.name}}:</label>
-                                    </div>
-                                    <div class="col-9 pl-3">
-                                        <div class="content" *ngIf="item.value && (item.componentUI === 'InputText' || item.componentUI === 'TextView')">{{item.value}}</div>
-                                        <div class="content" *ngIf="item.value && item.componentUI === 'TextArea'" [innerHTML]="item.value"></div>
-                                        <div class="content" *ngIf="item.value && (item.componentUI === 'Calendar(Date)' || item.componentUI === 'Calendar(DateTime)' || item.code === 'CreatedAt' || item.code === 'UpdatedAt')">{{formatDateTime(item.value)}}</div>
-                                        <div class="content" *ngIf="item.value && item.componentUI === 'Combobox(SingleChoice)'">{{item.value.name}}</div>
-                                        <div class="content" *ngIf="item.value && item.componentUI === 'Combobox(MultiChoice)'">
-                                            <table class="table">
-                                                <thead>
-                                                    <tr>
-                                                        <th class="p-0" style="width: 30%;">{{'extended-management-economic_sectors_code' | translate}}</th>   
-                                                        <th class="p-0" style="width: 70%;">{{'extended-management-economic_sectors_name' | translate}}</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <tr *ngFor="let data of item.value">
-                                                        <td style="height: 40px;">{{data.code}}</td>
-                                                        <td *ngIf="data.name" class="p-1">{{data.name}}</td>
-                                                    </tr>
-                                                </tbody> 
-                                            </table>
+                            <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 11em);">
+                                <div class="row" *ngFor="let item of objFields">
+                                    <ng-container *ngIf="checkToShow('ent', item.code)">
+                                        <div class="col-3">
+                                            <label class="title">{{item.name}}:</label>
                                         </div>
-                                        <div class="content" *ngIf="!item.value"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
-                                    </div>  
-                                </ng-container>
-                            </div>
+                                        <div class="col-9 pl-3">
+                                            <div class="content" *ngIf="item.value && (item.componentUI === 'InputText' || item.componentUI === 'TextView')">{{item.value}}</div>
+                                            <div class="content" *ngIf="item.value && item.componentUI === 'TextArea'" [innerHTML]="item.value"></div>
+                                            <div class="content" *ngIf="item.value && (item.componentUI === 'Calendar(Date)' || item.componentUI === 'Calendar(DateTime)' || item.code === 'CreatedAt' || item.code === 'UpdatedAt')">{{formatDateTime(item.value)}}</div>
+                                            <div class="content" *ngIf="item.value && item.componentUI === 'Combobox(SingleChoice)'">{{item.value.name}}</div>
+                                            <div class="content" *ngIf="item.value && item.componentUI === 'Combobox(MultiChoice)'">
+                                                <table class="table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="p-0" style="width: 30%;">{{'extended-management-economic_sectors_code' | translate}}</th>   
+                                                            <th class="p-0" style="width: 70%;">{{'extended-management-economic_sectors_name' | translate}}</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr *ngFor="let data of item.value">
+                                                            <td style="height: 40px;">{{data.code}}</td>
+                                                            <td *ngIf="data.name" class="p-1">{{data.name}}</td>
+                                                        </tr>
+                                                    </tbody> 
+                                                </table>
+                                            </div>
+                                            <div class="content" *ngIf="!item.value"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                        </div>  
+                                    </ng-container>
+                                </div>
+                            </perfect-scrollbar>
                         </div>
                     </div>
                 </div>

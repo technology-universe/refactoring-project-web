@@ -143,6 +143,12 @@ export class PermissionService {
     return this.http.get(url);
   }
 
+  OC_getListV2(searchKey: string, funcModuleCode: string){
+    const url = this.systemApiUrl.concat(Constant.OBJECT_CLASS_V2_GET_LIST)
+                                        .replace("{searchKey}", searchKey)
+                                        .replace("{funcModuleCode}", funcModuleCode);    
+    return this.http.get(url);
+  }
   OC_detail(id: string){
     const url = this.systemApiUrl.concat(Constant.OBJECT_CLASS_DETAIL).replace("{id}", id);    
     return this.http.get(url);

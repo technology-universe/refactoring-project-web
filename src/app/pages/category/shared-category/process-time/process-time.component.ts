@@ -9,6 +9,7 @@ import { BasicService } from '@core/services/basic/basic.service';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 import { TranslateService } from '@ngx-translate/core';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'app-process-time',
@@ -16,6 +17,7 @@ import { TranslateService } from '@ngx-translate/core';
   styleUrls: ['./process-time.component.scss']
 })
 export class ProcessTimeComponent implements OnInit {
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   //pagination
   page: number

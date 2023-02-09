@@ -6,6 +6,10 @@ import { PubSubService } from './core/services/pub-sub/pub-sub.service';
 import { CacheAll } from '@core/lib/cache';
 import { TTL, CacheConst } from '@app/core/constant/AnyConstant';
 import { SystemRoutingEnum } from '@shared/enums/routing.enum';
+import { MainService } from './core/services/main/main.service';
+import { ApiReturnModel } from './shared/models/global.model';
+import { SidebarParent } from './shared/models/sidebar.model';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-root',
@@ -13,6 +17,7 @@ import { SystemRoutingEnum } from '@shared/enums/routing.enum';
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent implements OnInit{
+  menu: SidebarParent[] = [];
   showSidebar: boolean = true;
   showNavbar: boolean = false;
   showFooter: boolean = false;
@@ -21,34 +26,38 @@ export class AppComponent implements OnInit{
   public sidebarToggled = true;
   isLoginUser: boolean = false;
 
-  constructor(private router: Router, public translate: TranslateService, private ref: ChangeDetectorRef, 
-    private pubSubService: PubSubService, private authService: AuthService) {
+  constructor(private router: Router, public translate: TranslateService, private ref: ChangeDetectorRef, private mainService: MainService, private pubSubService: PubSubService, public toast: ToastrService, private authService: AuthService) {
     translate.addLangs(['vi']);
     translate.setDefaultLang('vi');
 
     // Removing Sidebar, Navbar, Footer for Documentation, Error and Auth pages
     this.isLoginUser = this.authService.isLoginUser();
+    
     this.router.events.subscribe((event) => {
       if(event instanceof NavigationEnd){
-        if(
-          (!event['url'].includes(`/${SystemRoutingEnum.USER_PROFILE}`)) &&
-          (!event['url'].includes(`/${SystemRoutingEnum.DATA_MANAGEMENT}`)) &&
-          (!event['url'].includes(`/${SystemRoutingEnum.SYSTEM_MANAGEMENT}`)) &&
-          (!event['url'].includes(`/${SystemRoutingEnum.CATEGORY}`)) &&
-          (!event['url'].includes(`/${SystemRoutingEnum.BUSINESS_PROCESS}`)) &&
-          (!event['url'].includes(`/${SystemRoutingEnum.ZONING_MANAGEMENT}`)) &&
-          (!event['url'].includes(`/${SystemRoutingEnum.INDICATOR}`)) &&
-          (!event['url'].includes(`/${SystemRoutingEnum.STATISTIC}`)) &&
-          (!event['url'].includes(`/${SystemRoutingEnum.DATA_SHARING}`)) &&
-          (!event['url'].includes(`/${SystemRoutingEnum.INSPECTION}`)) &&
-          (!event['url'].includes(`/${SystemRoutingEnum.DIGITIZED_RECORD}`))&&
-          (!event['url'].includes(`/${SystemRoutingEnum.FIELD_SURVEY}`))&&
-          (!event['url'].includes(`/${SystemRoutingEnum.BUSINESS_REPORT}`)) &&
-          (!event['url'].includes(`/${SystemRoutingEnum.REPORT_FORM}`))
 
+        // Removing Sidebar, Navbar, Footer for Documentation, Error and Auth pages
+        this.isLoginUser = this.authService.isLoginUser();
+        
+        if(
+          // (!event['url'].includes(`/${SystemRoutingEnum.USER_PROFILE}`)) &&
+          // (!event['url'].includes(`/${SystemRoutingEnum.DATA_MANAGEMENT}`)) &&
+          // (!event['url'].includes(`/${SystemRoutingEnum.SYSTEM_MANAGEMENT}`)) &&
+          // (!event['url'].includes(`/${SystemRoutingEnum.CATEGORY}`)) &&
+          // (!event['url'].includes(`/${SystemRoutingEnum.BUSINESS_PROCESS}`)) &&
+          // (!event['url'].includes(`/${SystemRoutingEnum.ZONING_MANAGEMENT}`)) &&
+          // (!event['url'].includes(`/${SystemRoutingEnum.INDICATOR}`)) &&
+          // (!event['url'].includes(`/${SystemRoutingEnum.STATISTIC}`)) &&
+          // (!event['url'].includes(`/${SystemRoutingEnum.DATA_SHARING}`)) &&
+          // (!event['url'].includes(`/${SystemRoutingEnum.INSPECTION}`)) &&
+          // (!event['url'].includes(`/${SystemRoutingEnum.DIGITIZED_RECORD}`))&&
+          // (!event['url'].includes(`/${SystemRoutingEnum.FIELD_SURVEY}`))&&
+          // (!event['url'].includes(`/${SystemRoutingEnum.BUSINESS_REPORT}`)) &&
+          // (!event['url'].includes(`/${SystemRoutingEnum.REPORT_FORM}`))
+          this.menu.every(element => !event.url.includes(element.routerLink))
         )
         {
-          this.showSidebar = false;
+          // this.showSidebar = false;
           // this.showNavbar = false;
           // this.showFooter = false;
           document.querySelector('.main-panel').classList.add('w-100');
@@ -59,7 +68,7 @@ export class AppComponent implements OnInit{
             document.querySelector('.main-content').classList.add('p-0');
           }
         } else {
-          this.showSidebar = true;
+          // this.showSidebar = true;
           // this.showNavbar = true;
           // this.showFooter = true;
           document.querySelector('.main-panel').classList.remove('w-100');
@@ -93,6 +102,8 @@ export class AppComponent implements OnInit{
       }
       window.scrollTo(0, 0);
     });
+
+    this.getListMenu();
   }
 
   toggleSidebar(){
@@ -121,5 +132,38 @@ export class AppComponent implements OnInit{
    // toggle sidebar in small devices
    toggleOffcanvas() {
     document.querySelector('.sidebar-offcanvas').classList.toggle('active');
+  }
+
+  convertMenu(array) {
+    const result = array.map(element => {
+      const menu = {
+        name: element.name,
+        routerLink: element.path,
+        icon: element.iConUrl,
+        isExpand: false,
+        isAdmin: false,
+        child: this.convertMenu(element.children),
+      }
+      return menu;
+    });
+    return result;
+  }
+
+  getListMenu() {
+    this.mainService.getListMenuByToken().subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.menu = this.convertMenu(result.data);
+          // localStorage.setItem('menu', JSON.stringify(this.menu));
+        } else {
+          // if (!this.authService.checkInvalidResponse(result))
+          //   this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
   }
 }

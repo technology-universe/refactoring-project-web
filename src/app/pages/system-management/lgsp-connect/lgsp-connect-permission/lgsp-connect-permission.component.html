@@ -1,0 +1,186 @@
+<div class="content-wrapper">
+    <div class="page-header header-table-fix">
+        <h3 class="page-title text-uppercase">
+            <button class="btn btn-exit" title="{{ 'global_back' | translate }}" (click)="back()">
+                <i class="mdi mdi-keyboard-backspace"></i>
+            </button>
+            {{"sidebar-menu-system_management_lgsp" | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="javascript:;" class="cursor-disabled">
+                        {{"sidebar-menu-system_management" | translate}}
+                    </a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a routerLink="/system-management/lgsp">{{"sidebar-menu-system_management_lgsp" | translate}}</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    {{ "lgsp-permission-token-title" | translate }}
+                </li>
+            </ol>
+        </nav>
+    </div>
+    <div class="row">   
+        <div class="col-lg-6 col-md-6 col-12 p-1 stretch-card">
+            <div class="card full-height">
+                <div class="card-body">
+                    <div class="detail-page">
+                    <div class="row">
+                        <div class="col-7 pt-0 pb-0 mt-0 title">
+                            <span>{{'lgsp-permission-title' | translate}}</span>
+                        </div>
+                        <div class="col-5 pt-0 pb-0">
+                            <div class="group-right-items row">
+                                <form class="app-search mr-2">
+                                    <searchbox [id]='"searchPermissionId"' [value]="searchKey"
+                                        (onSearch)="searchObjClass($event)">
+                                    </searchbox>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-9 text-right">
+                            <div *ngIf="lgspSelected">
+                                <div class="row mb-0 w-100 text-left">
+                                    <div class="col-12 pt-0 pb-0 pl-2">
+                                        <b class="font-8 mt-0">{{'lgsp-code' | translate }} : </b>
+                                        <b class="font-8 mt-0 font-weight-light">{{lgspSelected.code}} - </b> 
+                                        <b class="font-8 mt-0">{{'lgsp-name' | translate }} : </b>
+                                        <b class="font-8 mt-0 font-weight-light">{{lgspSelected.name}}</b>
+                                    </div>
+                                </div>
+                        </div>
+                        </div>
+                        <div class="col-3 text-right">
+                            <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} :
+                                    {{showingData.length}}</b></span>
+                        </div>
+                        <div class="col-12 pt-0 pb-0 group-content pl-3">
+                            <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 18em);">
+                                <table class="table table-hover">
+                                    <thead class="table-light header-table-fix">
+                                        <tr>
+                                            <th class="p-1">
+                                                <selectbox [selectedId]="''" [data]="listFuncModules" class="mb-1"
+                                                    [title]="selectboxFuncModuleTitle"
+                                                    (onSelect)="onSelectFuncModule($event)">
+                                                </selectbox>
+                                            </th>
+                                            <th class="w-20px pl-0 pr-0"></th>
+                                            <th class="w-50px">{{'global_view_min' | translate}}</th>
+                                            <th class="w-50px">{{'global_create_min' | translate}}</th>
+                                            <th class="w-50px">{{'global_update_min' | translate}}</th>
+                                            <th class="w-50px">{{'global_delete_min' | translate}}</th>
+                                        </tr>
+                                    </thead>
+                                    <div class="mt-2" *ngIf="showingData.length == 0">
+                                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                                    </div>
+                                    <tbody *ngIf="showingData.length > 0">
+                                        <tr class="all-header">
+                                            <td>
+                                                <p class="mb-2 mt-2 ml-2 font-weight-bold">{{'global_all' | translate}}
+                                                </p>
+                                            </td>
+                                            <td class="middle-right"></td>
+                                            <td class="text-center">
+
+                                                <input [disabled]="!lgspId" type="checkbox"
+                                                    class="form-check-input my-auto" #perm_view_all
+                                                    [checked]="Perm_checkboxAll('view')"
+                                                    (change)="Perm_onCheckAll('view', perm_view_all.checked)"
+                                                    name="permissionCheckbox">
+
+                                            </td>
+                                            <td class="text-center">
+
+                                                <input [disabled]="!lgspId" type="checkbox"
+                                                    class="form-check-input my-auto" #perm_create_all
+                                                    [checked]="Perm_checkboxAll('create')"
+                                                    (change)="Perm_onCheckAll('create', perm_create_all.checked)"
+                                                    name="permissionCheckbox">
+
+                                            </td>
+                                            <td class="text-center">
+
+                                                <input [disabled]="!lgspId" type="checkbox"
+                                                    class="form-check-input my-auto" #perm_update_all
+                                                    [checked]="Perm_checkboxAll('update')"
+                                                    (change)="Perm_onCheckAll('update', perm_update_all.checked)"
+                                                    name="permissionCheckbox">
+
+                                            </td>
+                                            <td class="text-center">
+
+                                                <input [disabled]="!lgspId" type="checkbox"
+                                                    class="form-check-input my-auto" #perm_delete_all
+                                                    [checked]="Perm_checkboxAll('delete')"
+                                                    (change)="Perm_onCheckAll('delete', perm_delete_all.checked)"
+                                                    name="permissionCheckbox">
+
+                                            </td>
+                                        </tr>
+                                        <tr
+                                            *ngFor="let perm of showingData | slice: (page-1) * pageSize : page * pageSize"
+                                            [ngClass]="{ 'active-row' : selectedPermissionId === perm.id}" 
+                                            style="cursor: pointer;" 
+                                            (click)="onSelect(perm)">
+                                            <td>
+                                                <p class="mb-2 mt-2 ml-3 mr-2 font-weight-600">
+                                                    {{perm.name}}
+                                                </p>
+                                            </td>
+                                            <td class="middle-right"></td>
+                                            <td class="text-center">
+                                                <input type="checkbox"
+                                                    class="form-check-input my-auto"
+                                                    [checked]="Perm_checkBox(perm, perm.id, 'view')" #perm_view
+                                                    (change)="Perm_onCheck(perm.id, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)"
+                                                    name="permissionCheckbox">
+                                            </td>
+                                            <td class="text-center">
+                                                <input
+                                                    type="checkbox" class="form-check-input my-auto"
+                                                    [checked]="Perm_checkBox(perm, perm.id, 'create')" #perm_create
+                                                    (change)="Perm_onCheck(perm.id, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)"
+                                                    name="permissionCheckbox">
+                                            </td>
+                                            <td class="text-center">
+                                                <input
+                                                    type="checkbox" class="form-check-input my-auto"
+                                                    [checked]="Perm_checkBox(perm, perm.id, 'update')" #perm_update
+                                                    (change)="Perm_onCheck(perm.id, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)"
+                                                    name="permissionCheckbox">
+                                            </td>
+                                            <td class="text-center">
+                                                <input
+                                                    type="checkbox" class="form-check-input my-auto"
+                                                    [checked]="Perm_checkBox(perm, perm.id, 'delete')" #perm_delete
+                                                    (change)="Perm_onCheck(perm.id, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)"
+                                                    name="permissionCheckbox">
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </perfect-scrollbar>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="showingData.length"
+                        [boundaryLinks]="true" aria-label="Default pagination"
+                        class="pt-3 pagination-rounded d-flex justify-content-end" [maxSize]="3" [rotate]="true"
+                        [ellipses]="false" *ngIf="showingData.length > 0"></ngb-pagination>
+                </div>
+            </div>
+            </div>  
+        </div>
+        <div class="col-lg-6 col-md-6 col-12 p-1 stretch-card">
+            <app-lgsp-connect-token class="w-100" [lgspID]="lgspId"></app-lgsp-connect-token>
+        </div>
+</div>
+</div>

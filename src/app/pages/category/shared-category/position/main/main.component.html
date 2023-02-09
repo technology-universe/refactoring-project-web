@@ -19,34 +19,36 @@
         </div>        
         <div class="col-12">
             <div class="table-responsive">
-                <table class="table table-hover">
-                    <thead class="table-light">
-                        <tr>
-                            <th style="width: 20%;">{{'category-position-code' | translate}}</th>
-                            <th>{{'category-position-name' | translate}}</th>
-                            <th style="width: 8%" class="text-center">{{'hide-show' | translate}}</th>
-                            <th *ngIf="isAdmin()" style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr *ngFor="let position of positions | slice: (page-1) * pageSize : page * pageSize">
-                            <td>{{position.code}}</td>
-                            <td>{{position.name}}</td>
-                            <td class="text-center">
-                                <button class="btn btn-action" title="{{'hide' | translate}}" 
-                                        (click)="toggleHide(position.id)">
-                                    <span class="mdi mdi-eye text-success"></span>
-                                </button>
-                            </td>
-                            <td *ngIf="isAdmin()" class="text-center">
-                                <button class="btn btn-action" title="{{'global_edit' | translate}}"
-                                    (click)="edit(position.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                <button class="btn btn-action" title="{{'global_delete' | translate}}"
-                                    (click)="delete(position.id)"><span class="mdi mdi-delete text-danger"></span></button>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 18em);" *ngIf="positions.length > 0">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr class="header-table-fix">
+                                <th style="width: 20%;">{{'category-position-code' | translate}}</th>
+                                <th>{{'category-position-name' | translate}}</th>
+                                <th style="width: 8%" class="text-center">{{'hide-show' | translate}}</th>
+                                <th *ngIf="isAdmin()" style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let position of positions | slice: (page-1) * pageSize : page * pageSize">
+                                <td>{{position.code}}</td>
+                                <td>{{position.name}}</td>
+                                <td class="text-center">
+                                    <button class="btn btn-action" title="{{'hide' | translate}}" 
+                                            (click)="toggleHide(position.id)">
+                                        <span class="mdi mdi-eye text-success"></span>
+                                    </button>
+                                </td>
+                                <td *ngIf="isAdmin()" class="text-center">
+                                    <button class="btn btn-action" title="{{'global_edit' | translate}}"
+                                        (click)="edit(position.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                    <button class="btn btn-action" title="{{'global_delete' | translate}}"
+                                        (click)="delete(position.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </perfect-scrollbar>
                 <div class="mt-2" *ngIf="positions.length == 0">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>

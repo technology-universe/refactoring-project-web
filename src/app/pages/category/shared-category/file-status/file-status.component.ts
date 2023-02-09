@@ -12,6 +12,7 @@ import { formatDate } from '@angular/common';
 import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 
 @Component({
@@ -20,6 +21,7 @@ import { UserPermissionService } from '@app/core/services/permission/services/us
     styleUrls: ['./file-status.component.scss']
 })
 export class FileStatusComponent implements OnInit {
+    scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
     //pagination
     page: number

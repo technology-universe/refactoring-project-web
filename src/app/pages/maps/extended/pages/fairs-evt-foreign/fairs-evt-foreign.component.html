@@ -32,10 +32,10 @@
                 </div>
                 <div class="col-12 pt-0 pb-0">
                     <div class="table-responsive">
-                        <perfect-scrollbar [config]="scrollbarConfig">
+                        <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 280px);" *ngIf="totalData > 0">
                             <table class="table table-hover fixed-width">
                                 <thead class="table-light">
-                                    <tr >
+                                    <tr class="header-table-fix">
                                         <th class="text-left middle-vertical" style="width: 20%">{{renderTableNameByCode('Name')}}</th>                            
                                         <th class="text-left middle-vertical" style="width: 150px">{{renderTableNameByCode('Organization')}}</th>
                                         <th class="text-left middle-vertical" style="width: 150px">{{renderTableNameByCode('Address')}}</th>

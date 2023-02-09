@@ -45,7 +45,7 @@ export class HistoryViewerComponent implements OnInit {
 
   _widgetSize: string = "md";
 
-  scrollbarBody: PerfectScrollbarConfigInterface = {};
+  scrollbarBody: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   listLayers: LayerListModel[] = [];

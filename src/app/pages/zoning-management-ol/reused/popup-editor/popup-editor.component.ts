@@ -66,7 +66,7 @@ export class PopupEditorComponent implements OnInit, AfterViewChecked {
     coordinates: number[] = [];
     shapeFillInput: ShapeModel;
 
-    scrollbarConfig: PerfectScrollbarConfigInterface = {};
+    scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
     content: string = "";
     isHiddenPopup: boolean = true;
     editedLongitude: string = "";

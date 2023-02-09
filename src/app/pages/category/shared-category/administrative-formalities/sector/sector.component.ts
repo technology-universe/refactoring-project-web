@@ -12,6 +12,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 import { AdmstrProcedSectorService } from '@app/pages/category/shared/services/admstr-proced-sector.service';
 import { AdmstrProcedSectorModel } from '@app/pages/category/shared/models/admstr-proced-sector.model';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
     selector: 'app-sector',
@@ -19,6 +20,7 @@ import { AdmstrProcedSectorModel } from '@app/pages/category/shared/models/admst
     styleUrls: ['./sector.component.scss']
 })
 export class SectorComponent implements OnInit {
+    scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
     //pagination
     page: number = 1;

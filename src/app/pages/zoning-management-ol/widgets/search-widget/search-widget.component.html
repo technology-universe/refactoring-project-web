@@ -32,11 +32,11 @@
                                 [innerHTML]="'search-widget-results_infor' | translate: {result: allResults}">
                             </i>
                         </div>
-                        <perfect-scrollbar [config]="scrollbarConfig">
-                            <div *ngIf="selectedLayer && showingResults.length > 0" class="table-responsive">
+                        <div *ngIf="selectedLayer && showingResults.length > 0" class="table-responsive">
+                            <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 26em);">
                                 <table class="table table-hover fixed-width">
                                     <thead class="table-light">
-                                        <tr class="p-1">
+                                        <tr class="p-1 header-table-fix">
                                             <th *ngFor="let field of selectedLayerFields" class="p-1 center-title">
                                                 <p *ngIf="field.code != 'Id'" title="{{field.name}}" class="search-table-title auto-break">{{field.name}}</p>
                                             </th>
@@ -52,8 +52,8 @@
                                         </tr>
                                     </tbody>
                                 </table>
-                            </div>
-                        </perfect-scrollbar>
+                            </perfect-scrollbar>
+                        </div>
                         <div *ngIf="allResults > 0">
                             <ngb-pagination 
                                 [(page)]="page" (pageChange)="handleChangePage($event)"
@@ -106,11 +106,11 @@
                                 [innerHTML]="'search-widget-results_infor' | translate: {result: showingResults.length}">
                             </i>
                         </div>
-                        <perfect-scrollbar [config]="scrollbarConfig">
-                            <div *ngIf="selectedLayer && showingResults.length > 0" class="table-responsive">
+                        <div *ngIf="selectedLayer && showingResults.length > 0" class="table-responsive">
+                            <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" [ngStyle]="{'height': selectedDrawSearchType === shapeTypes.radius ? 'calc(100vh - 28em)' : 'calc(100vh - 26em)'}">
                                 <table class="table table-hover fixed-width">
                                     <thead class="table-light">
-                                        <tr class="p-1">
+                                        <tr class="p-1 header-table-fix">
                                             <th *ngFor="let field of selectedLayerFields" class="p-1 center-title">
                                                 <p *ngIf="field.code != 'Id'" title="{{field.name}}" class="search-table-title auto-break">{{field.name}}</p>
                                             </th>
@@ -126,8 +126,8 @@
                                         </tr>
                                     </tbody>
                                 </table>
-                            </div>
-                        </perfect-scrollbar>
+                            </perfect-scrollbar>
+                        </div>
                         <div *ngIf="showingResults.length > 0">
                             <ngb-pagination 
                                 [pageSize]="pageSize" [collectionSize]="showingResults.length" [ellipses]="false" [boundaryLinks]="false" [maxSize]="3" [rotate]="true"

@@ -8,6 +8,7 @@ import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { LayerListModel } from '@shared/models/layerlist.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { TranslateService } from '@ngx-translate/core';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'obj-class-selection',
@@ -15,6 +16,7 @@ import { TranslateService } from '@ngx-translate/core';
   styleUrls: ['./obj-class-selection.component.scss']
 })
 export class ObjClassSelectionComponent implements OnInit {
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @Output() onSelectedObjClass = new EventEmitter<ObjClassEvent>();
 
   listLayers: LayerListModel[] = [];

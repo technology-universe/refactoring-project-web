@@ -12,19 +12,21 @@
                 <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{listCriterias.length}}</b></span>
             </div>            
             <div class="table-responsive">
-                <table class="table table-borderless table-hover">
-                    <tbody *ngIf="listCriterias.length > 0">
-                        <tr *ngFor="let criteria of listCriterias | slice: (page-1) * pageSize : page * pageSize" 
-                            [ngClass]="{ 'active-row' : selectedCriteriaId == criteria.id }" 
-                            style="cursor: pointer;" 
-                            (click)="onSelect(criteria)">
-                            <td>
-                                <p class="title">{{criteria.name}}</p>
-                                <p class="sub-title">{{criteria.code}}</p>
-                            </td>                                     
-                        </tr>
-                    </tbody> 
-                </table>
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 20.5em);" *ngIf="listCriterias.length > 0">
+                    <table class="table table-borderless table-hover">
+                        <tbody *ngIf="listCriterias.length > 0">
+                            <tr *ngFor="let criteria of listCriterias | slice: (page-1) * pageSize : page * pageSize" 
+                                [ngClass]="{ 'active-row' : selectedCriteriaId == criteria.id }" 
+                                style="cursor: pointer;" 
+                                (click)="onSelect(criteria)">
+                                <td>
+                                    <p class="title">{{criteria.name}}</p>
+                                    <p class="sub-title">{{criteria.code}}</p>
+                                </td>                                     
+                            </tr>
+                        </tbody> 
+                    </table>
+                </perfect-scrollbar>
                 <div class="mt-2" *ngIf="listCriterias.length == 0">
                     <i *ngIf="!selectedLayer" class="not-found-content">{{'criteria_config-selected_object_class_tips' | translate}}</i>
                     <i *ngIf="selectedLayer" class="not-found-content">{{'global_not-found' | translate}}</i>
@@ -36,6 +38,6 @@
         <ngb-pagination 
             [(page)]="page" [pageSize]="pageSize" [collectionSize]="listCriterias.length" 
             [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
-            aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"></ngb-pagination>
+            aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end"></ngb-pagination>
     </div>
 </div>

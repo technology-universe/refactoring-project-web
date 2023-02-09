@@ -115,3 +115,10 @@ export class FuncModuleModel {
   nameEn: string;
 }
 
+export class MenuActionModel {
+  id: number;
+  seq: string;
+  name: string;
+  path: string;​
+  iConUrl: string;
+}

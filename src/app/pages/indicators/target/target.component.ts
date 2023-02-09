@@ -73,7 +73,7 @@ export class TargetComponent implements OnInit {
 			this.closePlanTarget();
 		})
 
-		this.scrollHeight = (window.innerHeight - 210).toString() + "px"; 
+		this.scrollHeight = (window.innerHeight - 280).toString() + "px"; 
 	}
 
 	search($event) {

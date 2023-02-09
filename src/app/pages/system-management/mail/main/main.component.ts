@@ -9,6 +9,7 @@ import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@shared/models/
 import { MailModel } from '../../shared/models/mail.model';
 import { BasicService } from '@core/services/basic/basic.service';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'app-main',
@@ -16,6 +17,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
   styleUrls: ['./main.component.scss']
 })
 export class MainComponent implements OnInit {
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   listMails: MailModel[] = [];
   totalMails: number = 0;
   //pagination

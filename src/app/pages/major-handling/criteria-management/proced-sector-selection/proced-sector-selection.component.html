@@ -17,22 +17,24 @@
             </div>
 
             <div class="table-responsive">
-                <table class="table table-borderless table-hover">
-                    <tbody *ngIf="listProcedSectors.length > 0">
-                        <tr *ngFor="let procedSector of listProcedSectors | slice: (page-1) * pageSize : page * pageSize"
-                            [ngClass]="{ 'active-row' : checkActiveProcedSector(procedSector)}" 
-                            style="cursor: pointer;" 
-                            (click)="onSelect(procedSector)">
-                            <td>
-                                <p class="title text-overflow" title="{{procedSector.name}}">{{procedSector.name}}</p>
-                                <p class="sub-title">{{procedSector.code}}</p>
-                            </td>
-                            <!-- <td class="middle-right" style="width: 50px;">
-                                <button class="btn btn-action hover-show" (click)="openSelectionModal(procedSector)" title="{{'busi-proc-criteria-selection-modal-admstr-proced-tips' | translate}}"><i class="mdi mdi-cog mdi-24px"></i></button>    
-                            </td> -->
-                        </tr>
-                    </tbody> 
-                </table>
+                <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 20.5em);" *ngIf="listProcedSectors.length > 0">
+                    <table class="table table-borderless table-hover">
+                        <tbody *ngIf="listProcedSectors.length > 0">
+                            <tr *ngFor="let procedSector of listProcedSectors | slice: (page-1) * pageSize : page * pageSize"
+                                [ngClass]="{ 'active-row' : checkActiveProcedSector(procedSector)}" 
+                                style="cursor: pointer;" 
+                                (click)="onSelect(procedSector)">
+                                <td>
+                                    <p class="title text-overflow" title="{{procedSector.name}}">{{procedSector.name}}</p>
+                                    <p class="sub-title">{{procedSector.code}}</p>
+                                </td>
+                                <!-- <td class="middle-right" style="width: 50px;">
+                                    <button class="btn btn-action hover-show" (click)="openSelectionModal(procedSector)" title="{{'busi-proc-criteria-selection-modal-admstr-proced-tips' | translate}}"><i class="mdi mdi-cog mdi-24px"></i></button>    
+                                </td> -->
+                            </tr>
+                        </tbody> 
+                    </table>
+                </perfect-scrollbar>
                 <div class="mt-2" *ngIf="listProcedSectors.length == 0">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>

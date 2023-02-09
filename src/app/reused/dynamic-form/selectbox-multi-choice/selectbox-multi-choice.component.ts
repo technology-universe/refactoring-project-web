@@ -15,7 +15,7 @@ export class DynamicSelectboxMultiChoiceComponent implements OnInit {
   @Input() dataSource: any;
   @Output() onSelect = new EventEmitter<any>();
 
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   showingData: any = [];
   searchKey: string = "";
   returnData: any = [];

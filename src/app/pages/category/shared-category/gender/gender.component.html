@@ -20,20 +20,22 @@
         </div>     
         <div class="col-12">
             <div class="table-responsive">
-                <table class="table table-hover">
-                    <thead class="table-light">
-                        <tr>
-                            <th style="width: 50%">{{'category-gender-code' | translate}}</th>
-                            <th>{{'category-gender-name' | translate}}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr *ngFor="let gender of allGenders | slice: (page-1) * pageSize : page * pageSize">
-                            <td style="height: 45px;">{{gender.code}}</td>
-                            <td>{{gender.name}}</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 18em);" *ngIf="allGenders.length > 0">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr class="header-table-fix">
+                                <th style="width: 50%">{{'category-gender-code' | translate}}</th>
+                                <th>{{'category-gender-name' | translate}}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let gender of allGenders | slice: (page-1) * pageSize : page * pageSize">
+                                <td style="height: 45px;">{{gender.code}}</td>
+                                <td>{{gender.name}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </perfect-scrollbar>
                 <div class="mt-2" *ngIf="allGenders.length == 0">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>

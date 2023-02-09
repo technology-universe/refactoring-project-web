@@ -8,6 +8,7 @@ import { AdmstrProcedSectorModel, ProcedSectorEvent } from '../../shared/models/
 import { BPService } from '@app/pages/system-management/business-process-config/shared/services/bp.service';
 import { AdmstrProcedSelectionModalComponent } from '../admstr-proced-selection-modal/admstr-proced-selection-modal.component';
 import { TranslateService } from '@ngx-translate/core';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'proced-sector-selection',
@@ -15,7 +16,7 @@ import { TranslateService } from '@ngx-translate/core';
   styleUrls: ['./proced-sector-selection.component.scss']
 })
 export class ProcedSectorSelectionComponent implements OnInit {
-
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @Output() onSelectedProcedSector = new EventEmitter<ProcedSectorEvent>();
   @ViewChild(AdmstrProcedSelectionModalComponent) _selectionModal
   listProcedSectors: AdmstrProcedSectorModel[] = [];

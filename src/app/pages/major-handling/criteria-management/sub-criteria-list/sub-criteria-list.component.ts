@@ -7,6 +7,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { AdmstrProcedSectorModel, CriteriaEvent, CriteriaModel } from '../../shared/models/bp.model';
 import { BPService } from '../../shared/services/bp.service';
 import { CreateComponent } from '../create/create.component';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'sub-criteria-list',
@@ -14,7 +15,7 @@ import { CreateComponent } from '../create/create.component';
   styleUrls: ['./sub-criteria-list.component.scss']
 })
 export class SubCriteriaListComponent implements OnInit {
-
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   listCriteriaChildren: CriteriaModel[] = [];
 
   selectedProcedSector: AdmstrProcedSectorModel;

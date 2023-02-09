@@ -47,7 +47,9 @@ export class CreateModalComponent implements OnInit {
   }
 
   getCurrentDate() {
+    console.log(new Date().toISOString());
     return new Date().toISOString().split('T')[0];
+    
   }
 
   get startDate() {

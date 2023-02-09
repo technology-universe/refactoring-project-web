@@ -20,24 +20,23 @@
         <div class="col-12">
             <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" 
                     [resizableColumns]="true" [autoLayout]="true" 
-                    columnResizeMode="expand" styleClass="p-treetable-sm">
+                    columnResizeMode="expand" styleClass="p-treetable-sm" [scrollable]="true" scrollHeight="calc(60vh - 70px)">
                 <ng-template pTemplate="header">
                     <tr>
                         <th class="row-w-60">{{'category-commodity-market-name' | translate}}</th>
                         <th class="row-w-25">{{'category-commodity-market-type' | translate}}</th>
-                        <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" class="text-center row-w-15">{{'global_action' | translate}}</th>
+                        <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" class="text-center" style="width: 5.5em">{{'global_action' | translate}}</th>
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                     <tr>
-                        <td style="white-space: nowrap;">
+                        <td style="white-space: nowrap;" class="row-w-60">
                             <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                             {{rowData.name}}
                         </td>
-                        <td *ngIf="rowData.type">{{rowData.type.name}}</td>
-                        <td *ngIf="!rowData.type"></td>
+                        <td *ngIf="rowData.type" class="row-w-25">{{rowData?.type?.name}}</td>
 
-                        <td *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" class="text-center">
+                        <td *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" class="text-center" style="width: 5.5em">
                             <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionUpdateType)"title="{{'global_edit' | translate}}"
                                 (click)="edit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                             <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionDeleteType)" title="{{'global_delete' | translate}}"

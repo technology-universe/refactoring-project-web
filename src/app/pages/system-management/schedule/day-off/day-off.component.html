@@ -27,50 +27,52 @@
                     </div>
                 </div>
             </div>
-            <div class="row mt-4">
+            <div class="row">
                 <div class="col-12 text-right">
                     <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{listDayOffSchedule.length}}</b></span>
                 </div>
                 <div class="col-12 pt-0 pb-0">
                     <div class="table-responsive">
-                        <table class="table table-hover fixed-width">
-                            <thead class="table-light">
-                                <tr >
-                                    <th class="row-w-60 text-center">{{'global_order_num-min' | translate}}</th>                            
-                                    <th>{{'schedule-day_off_name' | translate}}</th>
-                                    <th class="row-w-150 text-center">{{'schedule-day_off_start' | translate}}</th>
-                                    <th class="row-w-150 text-center">{{'schedule-day_off_stop' | translate}}</th>
-                                    <th class="row-w-250 text-center">{{'schedule-day_off_shift' | translate}}</th>
-                                    <th class="row-w-150 text-center">{{'global_action' | translate}}</th>
-                                </tr>
-                            </thead>
-                            <tbody *ngIf="showingDayOffSchedule.length > 0">
-                                <tr *ngFor="let dayOff of showingDayOffSchedule; let i = index">
-                                    <td class="text-center">{{formatIndex(i)}}</td>
-                                    <td>
-                                        <p class="font-weight-bold mb-0">{{dayOff.name}}</p>
-                                    </td>
-                                    <td class="text-center">
-                                        <p class="mb-0">{{formatDate(dayOff.startDate)}}</p>
-                                    </td>
-                                    <td class="text-center">
-                                        <p class="mb-0">{{formatDate(dayOff.endDate)}}</p>
-                                    </td>
-                                    <td *ngIf="dayOff.shifts.length == 0"><p class="not-found-content"><i>{{'global_no-infor' | translate}}</i></p></td>
-                                    <td class="text-center">
-                                        <ng-container *ngFor="let shift of dayOff.shifts">
-                                            <span *ngIf="shift === 'M'"><label class="badge badge-pill badge-bg-primary">{{'global-morning' | translate}}</label></span>
-                                            <span *ngIf="shift === 'A'"><label class="badge badge-pill badge-bg-warning">{{'global-afternoon' | translate}}</label></span>
-                                            <span *ngIf="shift === 'E'"><label class="badge badge-pill badge-bg-dark">{{'global-evening' | translate}}</label></span>
-                                        </ng-container>
-                                    </td>
-                                    <td class="text-center">
-                                        <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="update(dayOff)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                        <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(dayOff)"><span class="mdi mdi-delete text-danger"></span></button>
-                                    </td>
-                                </tr>
-                            </tbody> 
-                        </table>
+                        <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 15.5em);" *ngIf="listDayOffSchedule.length > 0">
+                            <table class="table table-hover fixed-width">
+                                <thead class="table-light">
+                                    <tr class="header-table-fix">
+                                        <th class="row-w-60 text-center">{{'global_order_num-min' | translate}}</th>                            
+                                        <th>{{'schedule-day_off_name' | translate}}</th>
+                                        <th class="row-w-150 text-center">{{'schedule-day_off_start' | translate}}</th>
+                                        <th class="row-w-150 text-center">{{'schedule-day_off_stop' | translate}}</th>
+                                        <th class="row-w-250 text-center">{{'schedule-day_off_shift' | translate}}</th>
+                                        <th class="row-w-150 text-center">{{'global_action' | translate}}</th>
+                                    </tr>
+                                </thead>
+                                <tbody *ngIf="showingDayOffSchedule.length > 0">
+                                    <tr *ngFor="let dayOff of showingDayOffSchedule; let i = index">
+                                        <td class="text-center">{{formatIndex(i)}}</td>
+                                        <td>
+                                            <p class="font-weight-bold mb-0">{{dayOff.name}}</p>
+                                        </td>
+                                        <td class="text-center">
+                                            <p class="mb-0">{{formatDate(dayOff.startDate)}}</p>
+                                        </td>
+                                        <td class="text-center">
+                                            <p class="mb-0">{{formatDate(dayOff.endDate)}}</p>
+                                        </td>
+                                        <td *ngIf="dayOff.shifts.length == 0"><p class="not-found-content"><i>{{'global_no-infor' | translate}}</i></p></td>
+                                        <td class="text-center">
+                                            <ng-container *ngFor="let shift of dayOff.shifts">
+                                                <span *ngIf="shift === 'M'"><label class="badge badge-pill badge-bg-primary">{{'global-morning' | translate}}</label></span>
+                                                <span *ngIf="shift === 'A'"><label class="badge badge-pill badge-bg-warning">{{'global-afternoon' | translate}}</label></span>
+                                                <span *ngIf="shift === 'E'"><label class="badge badge-pill badge-bg-dark">{{'global-evening' | translate}}</label></span>
+                                            </ng-container>
+                                        </td>
+                                        <td class="text-center">
+                                            <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="update(dayOff)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                            <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(dayOff)"><span class="mdi mdi-delete text-danger"></span></button>
+                                        </td>
+                                    </tr>
+                                </tbody> 
+                            </table>
+                        </perfect-scrollbar>
                         <div class="mt-2" *ngIf="showingDayOffSchedule.length == 0">
                             <i class="not-found-content">{{'schedule-day_off_not_found' | translate}}</i>
                         </div>  
@@ -83,7 +85,7 @@
                 <ngb-pagination 
                     [(page)]="page" (pageChange)="changePage($event)"
                     [pageSize]="pageSize" [collectionSize]="listDayOffSchedule.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
-                    aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                    aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end">
                 </ngb-pagination>
             </div>
         </div>

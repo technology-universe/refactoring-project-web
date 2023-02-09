@@ -25,7 +25,7 @@ export class SurveyDataTableComponent implements OnInit {
   // Search Attributes
   selectboxTitle: string = "search-widget-selectbox_title";
 
-  scrollbarBody: PerfectScrollbarConfigInterface = {};
+  scrollbarBody: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   scrollbarConfig: PerfectScrollbarConfigInterface = {
     suppressScrollX: false,
   };

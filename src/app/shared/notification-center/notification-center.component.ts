@@ -17,7 +17,7 @@ export class NotificationCenterComponent implements OnInit {
   @Output() onRead = new EventEmitter<object>();
   @Input() centerPage:boolean;
   @Input() size: string;
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   showingNotification: NotificationLogModel[] = [];
   totalNotifications: number = null;

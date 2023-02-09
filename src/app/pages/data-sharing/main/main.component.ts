@@ -10,6 +10,7 @@ import { MapComponent } from '../map-ol/map.component';
 import { UpdateNameComponent } from '../update-name/update-name.component';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ObjFieldListComponent } from '../obj-field-list/obj-field-list.component';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'app-main',
@@ -17,6 +18,7 @@ import { ObjFieldListComponent } from '../obj-field-list/obj-field-list.componen
   styleUrls: ['./main.component.scss']
 })
 export class MainComponent implements OnInit {
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @ViewChild(MapComponent) _map;
   @ViewChild(ObjFieldListComponent) _objFieldListComp;
   @ViewChild(UpdateNameComponent) _updateFieldNameModal;

@@ -20,7 +20,7 @@ import { Basic } from '@app/core/lib/basic';
 })
 export class CreateComponent implements OnInit {
   isShowLoading: boolean = false;
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   _returnData: UpdateEntDPIModel = new UpdateEntDPIModel;
 
   currentObjFields: LayerFieldsModel[] = []

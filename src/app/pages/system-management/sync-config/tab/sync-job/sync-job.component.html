@@ -11,29 +11,31 @@
             <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{jobs.length}}</b></span>
         </div>
         <div class="table-responsive">
-            <table class="table table-hover fixed-width">
-                <thead class="table-light">
-                    <tr>
-                        <th>{{'sync-config-job-name' | translate}}</th>
-                        <th>{{'sync-config-job-description' | translate}}</th>
-                        <th>{{'sync-config-job-obj-class' | translate}}</th>
-                        <th class="text-center">{{'global_action' | translate}}</th>
-                    </tr>
-                </thead>
-                <tbody *ngIf="jobs.length > 0">
-                    <tr class="pt-2" *ngFor="let item of jobs | slice: (page-1) * pageSize : page * pageSize">
-                        <td style="height: 45px;">{{item.name}}</td>
-                        <td>{{item.description}}</td>
-                        <td>{{item.objClass}}</td>
-                        <td class="text-center">
-                            <button class="btn btn-action" title="{{'global_detail' | translate}}"
-                                (click)="detail(item.id)"><span class="mdi mdi-eye text-success"></span></button>
-                            <button class="btn btn-action" title="{{'sync-config-task-create' | translate}}"
-                                (click)="taskCreate(item.id)"><span class="mdi mdi-plus text-info"></span></button>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+            <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 22em);" *ngIf="jobs.length > 0">
+                <table class="table table-hover fixed-width">
+                    <thead class="table-light">
+                        <tr class="header-table-fix">
+                            <th>{{'sync-config-job-name' | translate}}</th>
+                            <th>{{'sync-config-job-description' | translate}}</th>
+                            <th>{{'sync-config-job-obj-class' | translate}}</th>
+                            <th class="text-center">{{'global_action' | translate}}</th>
+                        </tr>
+                    </thead>
+                    <tbody *ngIf="jobs.length > 0">
+                        <tr class="pt-2" *ngFor="let item of jobs | slice: (page-1) * pageSize : page * pageSize">
+                            <td style="height: 45px;">{{item.name}}</td>
+                            <td>{{item.description}}</td>
+                            <td>{{item.objClass}}</td>
+                            <td class="text-center">
+                                <button class="btn btn-action" title="{{'global_detail' | translate}}"
+                                    (click)="detail(item.id)"><span class="mdi mdi-eye text-success"></span></button>
+                                <button class="btn btn-action" title="{{'sync-config-task-create' | translate}}"
+                                    (click)="taskCreate(item.id)"><span class="mdi mdi-plus text-info"></span></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </perfect-scrollbar>
             <div class="mt-2" *ngIf="jobs.length == 0">
                 <i class="not-found-content">{{'global_not-found' | translate}}</i>
             </div>
@@ -41,7 +43,7 @@
     </div>
     <div class="card-footer">
         <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="jobs.length" [boundaryLinks]="true"
-            aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end" [maxSize]="5"
+            aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end" [maxSize]="5"
             [rotate]="true" [ellipses]="false"></ngb-pagination>
     </div>
 </div>

@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { EnterpriseReportTemplateModel } from "../../shared/models/bp.model";
 
 @Component({
@@ -7,6 +8,7 @@ import { EnterpriseReportTemplateModel } from "../../shared/models/bp.model";
     styleUrls: ["./report-table.component.scss"],
 })
 export class ReportTableComponent implements OnInit {
+    scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
     tableData: EnterpriseReportTemplateModel[] = [];
 
     @Input() dataField: any[] = [];

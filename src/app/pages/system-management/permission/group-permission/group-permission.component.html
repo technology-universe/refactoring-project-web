@@ -14,23 +14,25 @@
                 <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{allData.length}}</b></span>
             </div>
             <div class="table-responsive">
-                <table class="table table-borderless table-hover">
-                    <tbody *ngIf="showingData.length > 0">
-                        <tr *ngFor="let groupPerm of showingData" 
-                            [ngClass]="{ 'active-row' : selectedGroupPermissionId === groupPerm.id}" 
-                            style="cursor: pointer;" 
-                            (click)="onSelect(groupPerm)">
-                            
-                            <td style="height: 45px;">{{groupPerm.name}}</td>                                     
-                            <td class="middle-right" style="width: 70px;">
-                                <button class="btn btn-action hover-show" *ngIf="groupPerm.status == 1" title="{{'global_lock' | translate}}" (click)="changeStatus(groupPerm.id, false)"><span class="mdi mdi-lock text-warning"></span></button>
-                                <button class="btn btn-action hover-show" *ngIf="groupPerm.status == 0" title="{{'global_unlock' | translate}}" (click)="changeStatus(groupPerm.id, true)"><span class="mdi mdi-lock-open text-info"></span></button>
-                                <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="openUpdateModal(groupPerm.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" (click)="openDeleteModal(groupPerm.id)" ><span class="mdi mdi-delete text-danger"></span></button>
-                            </td>
-                        </tr>
-                    </tbody> 
-                </table>
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 20.5em);"  *ngIf="showingData.length > 0">
+                    <table class="table table-borderless table-hover">
+                        <tbody *ngIf="showingData.length > 0">
+                            <tr *ngFor="let groupPerm of showingData" 
+                                [ngClass]="{ 'active-row' : selectedGroupPermissionId === groupPerm.id}" 
+                                style="cursor: pointer;" 
+                                (click)="onSelect(groupPerm)">
+                                
+                                <td style="height: 45px;">{{groupPerm.name}}</td>                                     
+                                <td class="middle-right" style="width: 70px;">
+                                    <button class="btn btn-action hover-show" *ngIf="groupPerm.status == 1" title="{{'global_lock' | translate}}" (click)="changeStatus(groupPerm.id, false)"><span class="mdi mdi-lock text-warning"></span></button>
+                                    <button class="btn btn-action hover-show" *ngIf="groupPerm.status == 0" title="{{'global_unlock' | translate}}" (click)="changeStatus(groupPerm.id, true)"><span class="mdi mdi-lock-open text-info"></span></button>
+                                    <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="openUpdateModal(groupPerm.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                    <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" (click)="openDeleteModal(groupPerm.id)" ><span class="mdi mdi-delete text-danger"></span></button>
+                                </td>
+                            </tr>
+                        </tbody> 
+                    </table>
+                </perfect-scrollbar>
                 <div class="mt-2" *ngIf="showingData.length == 0">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
@@ -41,7 +43,7 @@
         <ngb-pagination 
             [(page)]="page" (pageChange)="changePage($event)"
             [pageSize]="pageSize" [collectionSize]="allData.length" [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
-            aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+            aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end">
         </ngb-pagination> 
     </div>
 </div>

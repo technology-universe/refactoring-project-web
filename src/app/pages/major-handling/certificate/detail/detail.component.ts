@@ -10,6 +10,7 @@ import { BPCertModel } from '../../shared/models/certificate.model';
 import { ObjectFieldModel, BaseEntModel } from '@app/shared/models/main.model';
 import { Basic } from '@core/lib/basic';
 import { CertificateService } from '../../shared/services/certificate.service';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'app-detail',
@@ -17,7 +18,7 @@ import { CertificateService } from '../../shared/services/certificate.service';
   styleUrls: ['./detail.component.scss']
 })
 export class DetailComponent implements OnInit {
-
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   code: string = "PBCertificate";
   subCode: string = "";
   objFields: ObjectFieldModel[] = [];

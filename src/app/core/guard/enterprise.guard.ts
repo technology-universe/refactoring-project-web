@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { CanActivate, CanLoad } from '@angular/router';
+import { ActivatedRouteSnapshot, CanActivate, CanLoad, RouterStateSnapshot } from '@angular/router';
 import { AuthService } from '@core/services/auth/auth.service';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
@@ -7,19 +7,24 @@ import { TranslateService } from '@ngx-translate/core';
 import { CacheAll } from '../lib/cache';
 import { CacheConst } from '../constant/AnyConstant';
 import { SystemRoutingEnum } from '@shared/enums/routing.enum';
+import { MainService } from '../services/main/main.service';
+import { MenuPermissionGuard } from './menu-permission.guard';
 
 @Injectable({
   providedIn: 'root'
 })
-export class EntGuard implements CanActivate, CanLoad {
+export class EntGuard extends MenuPermissionGuard implements CanActivate, CanLoad {
   currentUrl: string = ""
 
-  constructor(private authService: AuthService, public routerService: Router, public toast: ToastrService, public translate:TranslateService) {}  
+  constructor(private authService: AuthService, public mainService: MainService, public routerService: Router, public toast: ToastrService, public translate:TranslateService) { super(mainService, routerService); }  
 
-  canActivate() :boolean {
+  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) :boolean {
     this.currentUrl = this.routerService.url;
     let userSession = CacheAll.getCookie(CacheConst.USER_SESSION); 
-    if (this.authService.isLoginUser()) return true;
+    if (this.authService.isLoginUser()) {
+      return super.canActivate(route, state);
+      // return true;
+    }
     else {
       if (userSession) {
         CacheAll.deleteCookie(CacheConst.USER_SESSION);

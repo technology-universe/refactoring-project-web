@@ -10,9 +10,10 @@ import { PERFECT_SCROLLBAR_CONFIG } from 'ngx-perfect-scrollbar';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { AutofocusDirective } from './directives/autofocus.directive';
 import { NotificationCenterComponent } from './notification-center/notification-center.component';
+import { PickListModule } from 'primeng/picklist';
 
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
-  suppressScrollX: true
+  suppressScrollX: true,
 };
 
 export function HttpLoaderFactory(http: HttpClient) {
@@ -27,7 +28,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     NgbModule,
     FormsModule,
     ReactiveFormsModule,
-    PerfectScrollbarModule
+    PerfectScrollbarModule,
+    PickListModule,
   ],
   exports: [
     CommonModule,
@@ -37,20 +39,20 @@ export function HttpLoaderFactory(http: HttpClient) {
     ReactiveFormsModule,
     PerfectScrollbarModule,
     AutofocusDirective,
-    NotificationCenterComponent
+    NotificationCenterComponent,
+    PickListModule,
   ],
   providers: [
     {
       provide: PERFECT_SCROLLBAR_CONFIG,
-      useValue: DEFAULT_PERFECT_SCROLLBAR_CONFIG
-    }
-  ]
+      useValue: DEFAULT_PERFECT_SCROLLBAR_CONFIG,
+    },
+  ],
 })
-
 export class SharedModule {
   static forRoot(): ModuleWithProviders<SharedModule> {
     return {
       ngModule: SharedModule,
-    }
+    };
   }
 }

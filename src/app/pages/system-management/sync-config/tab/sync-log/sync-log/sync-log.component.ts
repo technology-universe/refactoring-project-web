@@ -7,6 +7,7 @@ import { Router, ActivatedRoute } from '@angular/router'
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'app-sync-log',
@@ -14,6 +15,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
   styleUrls: ['./sync-log.component.scss']
 })
 export class SyncLogComponent implements OnInit {
+    scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
     logPaging: SyncLogPagingModel
     listLog: SyncLogModel[] = []

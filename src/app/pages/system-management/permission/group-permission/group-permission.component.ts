@@ -11,6 +11,7 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { Basic } from '@core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'group-permission',
@@ -18,6 +19,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
   styleUrls: ['./group-permission.component.scss']
 })
 export class GroupPermissionComponent implements OnInit {
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @Output() onSelectGroupPermission = new EventEmitter<object>();
   @Output() onDeleteGroupPermission = new EventEmitter<object>();
   //delete modal

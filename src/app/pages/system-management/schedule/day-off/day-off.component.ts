@@ -9,7 +9,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { Basic } from '@core/lib/basic';
 import { CreateModalComponent } from './create-modal/create-modal.component';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'app-day-off',
@@ -17,6 +18,7 @@ import { ActivatedRoute, Router } from '@angular/router';
   styleUrls: ['./day-off.component.scss']
 })
 export class DayOffComponent implements OnInit {
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @ViewChild(CreateModalComponent) _actionModal: CreateModalComponent;
   //delete modal
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
@@ -40,8 +42,7 @@ export class DayOffComponent implements OnInit {
   sortBy: string = "startDate";
 
   constructor(public authService: AuthService, public toast: ToastrService, public translate: TranslateService, public scheduleService: ScheduleService, 
-    public basicService: BasicService, 
-    public routerService: Router,
+    public basicService: BasicService,
     public activatedRoute: ActivatedRoute) { 
       this.activatedRoute.queryParams.subscribe(data => {
         this.page = data.page ? parseInt(data.page) : 1;

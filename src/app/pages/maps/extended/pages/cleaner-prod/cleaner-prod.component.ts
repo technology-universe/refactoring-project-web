@@ -15,6 +15,7 @@ import { UserPermissionService } from "@core/services/permission/services/user-p
 import { BasicService } from "@app/core/services/basic/basic.service";
 import { SelectboxWSearchComponent } from "@app/reused/selectbox-w-search/selectbox-w-search.component";
 import { LayerListService } from "@app/core/services/layerlist/layerlist.service";
+import { PerfectScrollbarConfigInterface } from "ngx-perfect-scrollbar";
 
 @Component({
   selector: "app-cleaner-prod",
@@ -27,6 +28,8 @@ export class CleanerProdComponent implements OnInit {
   @ViewChild("selectboxYearListId") _selectboxYearList: SelectboxWSearchComponent;
   @ViewChild("selectboxEvaluationTypeId") _selectboxEvalType: SelectboxWSearchComponent;
   @ViewChild("selectboxDataLayerId") _selectboxDataLayer: SelectboxWSearchComponent; 
+  
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   
   constructor(
     private router: Router,

@@ -15,21 +15,23 @@
                 <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{listObjTypes.length}}</b></span>
             </div>            
             <div class="table-responsive">
-                <table class="table table-borderless table-hover">
-                    <tbody *ngIf="listObjTypes.length > 0">
-                        <tr *ngFor="let objType of listObjTypes | slice: (page-1) * pageSize : page * pageSize" 
-                            style="cursor: pointer;">
-                            <td>
-                                <p class="title">{{objType.name}}</p>
-                                <p class="sub-title">{{objType.code}}</p>
-                            </td> 
-                            <td class="middle-right" style="width: 70px;">
-                                <button [disabled]="!selectedCriteria" class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="openUpdateModal(objType.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                <button [disabled]="!selectedCriteria" class="btn btn-action hover-show" title="{{'global_delete' | translate}}" (click)="openDeleteModal(objType.id)" ><span class="mdi mdi-delete text-danger"></span></button>
-                            </td>                                    
-                        </tr>
-                    </tbody> 
-                </table>
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 20.5em);" *ngIf="listObjTypes.length > 0">
+                    <table class="table table-borderless table-hover">
+                        <tbody *ngIf="listObjTypes.length > 0">
+                            <tr *ngFor="let objType of listObjTypes | slice: (page-1) * pageSize : page * pageSize" 
+                                style="cursor: pointer;">
+                                <td>
+                                    <p class="title">{{objType.name}}</p>
+                                    <p class="sub-title">{{objType.code}}</p>
+                                </td> 
+                                <td class="middle-right" style="width: 70px;">
+                                    <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="openUpdateModal(objType.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                    <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" (click)="openDeleteModal(objType.id)" ><span class="mdi mdi-delete text-danger"></span></button>
+                                </td>                                    
+                            </tr>
+                        </tbody> 
+                    </table>
+                </perfect-scrollbar>
                 <div class="mt-2" *ngIf="listObjTypes.length == 0">
                     <i *ngIf="!selectedCriteria" class="not-found-content">{{'criteria_config-selected_criteria_tips' | translate}}</i>
                     <i *ngIf="selectedCriteria" class="not-found-content">{{'global_not-found' | translate}}</i>
@@ -41,7 +43,7 @@
         <ngb-pagination 
             [(page)]="page" [pageSize]="pageSize" [collectionSize]="listObjTypes.length" 
             [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
-            aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"></ngb-pagination>
+            aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end"></ngb-pagination>
     </div>
 </div>
 <confirm-modal (onClick)="delete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

@@ -11,6 +11,7 @@ import { ObjClassModel } from '@app/core/services/permission/models/permission.m
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 import { PromulgateAgencyModel } from '@app/pages/category/shared/models/legal-doc.model';
 import { PromulgateAgencyService } from '@app/pages/category/shared/services/promulgate-agency.service';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 
 @Component({
@@ -19,6 +20,7 @@ import { PromulgateAgencyService } from '@app/pages/category/shared/services/pro
     styleUrls: ['./main.component.scss']
 })
 export class MainComponent implements OnInit {
+    scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
     listAgencys: PromulgateAgencyModel[] = [];
 

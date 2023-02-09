@@ -1,0 +1,158 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <span class="page-title-icon bg-primary text-white mr-2"
+        ><i class="mdi mdi-email mdi-18px"></i
+      ></span>
+      {{ 'sidebar-menu-group_obj_class' | translate }}
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            'sidebar-menu-system_management' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+          {{ 'sidebar-menu-group_obj_class' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="card full-height">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-12 pt-0 pb-0">
+          <div class="group-right-items row">
+            <span
+              *ngIf="isShowLoading"
+              class="spinner-border spinner-border-sm text-primary mt-2"
+            ></span>
+            <form class="app-search mr-2">
+              <searchbox
+                [id]="'searchMailSystemId'"
+                [value]="searchKey"
+                (onSearch)="handleSearch($event)"
+              ></searchbox>
+            </form>
+            <button class="btn btn-primary" (click)="handleGoToCreatePage()">
+              <i class="mdi mdi-plus"></i> {{ 'global_create' | translate }}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-12 text-right">
+          <span class="badge---badge-success"
+            ><b class="font-8"
+              >{{ 'global_amount' | translate }} : {{ totalElements }}</b
+            ></span
+          >
+        </div>
+        <div class="col-12 pt-0 pb-0">
+          <div class="table-responsive">
+            <perfect-scrollbar
+              [config]="scrollbarConfig"
+              style="height: calc(100vh - 15.5em)"
+              *ngIf="totalElements > 0"
+            >
+              <table class="table table-hover fixed-width">
+                <thead class="table-light">
+                  <tr class="header-table-fix">
+                    <th scope="col" style="width: 150px" class="text-center">
+                      {{ 'global_seq-number' | translate }}
+                    </th>
+                    <th scope="col" class="text-center">{{ 'global_code' | translate }}</th>
+                    <th scope="col" class="text-center">{{ 'global_name' | translate }}</th>
+                    <th scope="col" class="text-center">
+                      {{ 'global_name_en' | translate }}
+                    </th>
+                    <th style="width: 100px" class="text-center">
+                      {{ 'global_action' | translate }}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let groupObjClass of listGroupObjClass">
+                    <td *ngIf="groupObjClass.seq" class="text-center">
+                      {{ groupObjClass.seq }}
+                    </td>
+                    <td *ngIf="!groupObjClass.seq" class="text-center not-found-content">
+                      <i>{{ 'global_no-infor' | translate }}</i>
+                    </td>
+                    <td *ngIf="groupObjClass.code" class="text-center">{{ groupObjClass.code }}</td>
+                    <td *ngIf="!groupObjClass.code" class="text-center not-found-content">
+                      <i>{{ 'global_no-infor' | translate }}</i>
+                    </td>
+                    <td *ngIf="groupObjClass.name" class="text-center">{{ groupObjClass.name }}</td>
+                    <td *ngIf="!groupObjClass.name" class="text-center not-found-content">
+                      <i>{{ 'global_no-infor' | translate }}</i>
+                    </td>
+                    <td *ngIf="groupObjClass.nameEn" class="text-center">
+                      {{ groupObjClass.nameEn }}
+                    </td>
+                    <td *ngIf="!groupObjClass.nameEn" class="text-center not-found-content">
+                      <i>{{ 'global_no-infor' | translate }}</i>
+                    </td>
+                    <td class="text-center" ngbDropdown display="static">
+                      <button
+                        class="btn btn-action"
+                        title="{{ 'global_detail' | translate }}"
+                        (click)="handleGoToDetailPage(groupObjClass.id)"
+                      >
+                        <span class="mdi mdi-eye text-success"></span>
+                      </button>
+                      <button
+                        class="btn btn-action"
+                        title="{{ 'global_edit' | translate }}"
+                        (click)="handleGoToEditPage(groupObjClass.id)"
+                      >
+                        <span class="mdi mdi-pencil text-primary"></span>
+                      </button>
+                      <button
+                        class="btn btn-action"
+                        title="{{ 'global_delete' | translate }}"
+                        (click)="handleOpenDeleteConfirmPopup(groupObjClass.id)"
+                      >
+                        <span class="mdi mdi-delete text-danger"></span>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </perfect-scrollbar>
+            <div class="mt-2" *ngIf="totalElements == 0">
+              <i class="not-found-content">{{
+                'global_not-found' | translate
+              }}</i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div *ngIf="totalElements > 0">
+        <ngb-pagination
+          [(page)]="pageIndex"
+          (pageChange)="handleChangePage($event)"
+          [pageSize]="pageSize"
+          [collectionSize]="totalElements"
+          [boundaryLinks]="true"
+          [maxSize]="5"
+          [rotate]="true"
+          [ellipses]="false"
+          aria-label="Default pagination"
+          class="pagination-rounded d-flex justify-content-end"
+        >
+        </ngb-pagination>
+      </div>
+    </div>
+  </div>
+</div>
+<confirm-modal
+  (onClick)="handleSubmitDelete($event)"
+  [title]="title"
+  [content]="subTitle"
+  [type]="modalType"
+></confirm-modal>

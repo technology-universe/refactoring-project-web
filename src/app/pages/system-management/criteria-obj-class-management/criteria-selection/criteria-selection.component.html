@@ -1,0 +1,68 @@
+<div class="card full-height">
+  <div class="card-body">
+    <div class="detail-page">
+      <div class="title">
+        <span>{{ 'obj-field-management-field_title' | translate }}</span>
+      </div>
+      <div class="mb-2">
+        <searchbox
+          [id]="'ObjFieldSearchId'"
+          [value]="searchKey"
+          (onSearch)="handleSearch($event)"
+        ></searchbox>
+      </div>
+      <div class="col-12 text-right">
+        <span class="badge---badge-success"
+          ><b class="font-8"
+            >{{ 'global_amount' | translate }} : {{ listObjField.length }}</b
+          ></span
+        >
+      </div>
+      <div class="table-responsive">
+        <perfect-scrollbar
+          [config]="scrollbarConfig"
+          style="height: calc(100vh - 19.8em)"
+          *ngIf="listObjField.length > 0"
+        >
+          <table class="table table-borderless table-hover">
+            <tbody>
+              <tr
+                *ngFor="
+                  let objField of listObjField
+                    | slice : (pageIndex - 1) * pageSize : pageIndex * pageSize
+                "
+                [ngClass]="{ 'active-row': activeObjField(objField) }"
+                style="cursor: pointer"
+                (click)="handleSelect(objField)"
+              >
+                <td>
+                  <p class="title text-overflow" title="{{ objField.name }}">
+                    {{ objField.name }}
+                  </p>
+                  <p class="sub-title">{{ objField.code }}</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </perfect-scrollbar>
+        <div class="mt-2" *ngIf="listObjField.length == 0">
+          <i class="not-found-content">{{ 'global_not-found' | translate }}</i>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer" *ngIf="listObjField.length">
+    <ngb-pagination
+      [(page)]="pageIndex"
+      (pageChange)="handleChangePage($event)"
+      [pageSize]="pageSize"
+      [collectionSize]="listObjField.length"
+      [boundaryLinks]="false"
+      [maxSize]="3"
+      [rotate]="true"
+      [ellipses]="false"
+      aria-label="Default pagination"
+      class="pagination-rounded d-flex justify-content-end"
+    ></ngb-pagination>
+  </div>
+</div>

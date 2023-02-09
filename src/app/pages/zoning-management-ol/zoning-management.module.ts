@@ -36,6 +36,7 @@ import { LayerFormDetailComponent } from './layer-form/layer-form-detail/layer-f
 import { LayerFormDetailCreateComponent } from './layer-form/layer-form-detail/layer-form-detail-create/layer-form-detail-create.component';
 import { LayerFormDetailDetailComponent } from './layer-form/layer-form-detail/layer-form-detail-detail/layer-form-detail-detail.component';
 import { DetailLayerFormComponent } from './layer-form/detail-layer-form/detail-layer-form.component';
+import { DropdownFieldComponent } from './reused/popup-editor/dropdown-field/dropdown-field.component';
 
 @NgModule({
   declarations: [
@@ -66,6 +67,7 @@ import { DetailLayerFormComponent } from './layer-form/detail-layer-form/detail-
     LayerFormDetailCreateComponent,
     LayerFormDetailDetailComponent,
     DetailLayerFormComponent,
+    DropdownFieldComponent
   ],
   imports: [
     CommonModule,

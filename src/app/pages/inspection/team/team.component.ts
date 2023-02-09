@@ -285,4 +285,12 @@ export class TeamComponent implements OnInit {
   calcOrderNum(index: number) {
     return (this.pageSize * (this.page - 1)) + (index + 1)
   }
+
+  exportExcel() {
+   this.teamService.exportExcelTeam(this.selectedYear, this.selectedField?.code ?? "").subscribe(res => {
+      saveAs(res, "InspectionTeam-" + new Date().toISOString().slice(0, 10));
+    }, error => {
+      this.toast.error(error.message);
+    });
+  }
 }

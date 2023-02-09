@@ -47,43 +47,45 @@
         <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{plans.length}}</b></span>
     </div>
     <div class="col-12">
-        <div class="table-responsive">   
-            <table class="table table-hover fixed-width">
-                <thead>
-                    <tr>
-                        <th>{{'indicator-plan-name' | translate}}</th>
-                        <th style="width: 10%" class="text-center">{{'indicator-plan-forecast' | translate}}</th>
-                        <th style="width: 10%" class="text-center">{{'indicator-plan-growthRate_label' | translate}}</th>
-                        <th style="width: 10%" class="text-center">{{'indicator-plan-year_label' | translate}}</th>  
-                        <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr *ngFor="let plan of plans | slice: (page-1) * pageSize : page * pageSize">
-                        <td>{{plan.name}}</td>
-                        <td class="text-center" [class.ForecastRow]="plan.forecast" (click)="openForecastModal(plan.id)">{{plan.forecast ? plan.forecast.value : "" }} {{ plan.forecast && plan.forecast.unit ? plan.forecast.unit.name : "" }}</td>
-                        <td class="text-center">{{plan.growthRate}} {{plan.growthRate ? plan.growthRateUnit.name : "" }}</td>
-                        <td class="text-center">{{plan.year}}</td>
-                        <td class="text-center">
-                            <button class="btn btn-action" title="{{'indicator-plan_buttonAddTime' | translate}}"
-                                (click)="addTime(plan.id)"><span class="mdi mdi-chart-timeline text-primary"></span></button>
+        <div class="table-responsive">
+            <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 19.5em);" *ngIf="plans.length > 0">
+                <table class="table table-hover fixed-width">
+                    <thead>
+                        <tr class="header-table-fix">
+                            <th>{{'indicator-plan-name' | translate}}</th>
+                            <th style="width: 10%" class="text-center">{{'indicator-plan-forecast' | translate}}</th>
+                            <th style="width: 10%" class="text-center">{{'indicator-plan-growthRate_label' | translate}}</th>
+                            <th style="width: 10%" class="text-center">{{'indicator-plan-year_label' | translate}}</th>  
+                            <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let plan of plans | slice: (page-1) * pageSize : page * pageSize">
+                            <td>{{plan.name}}</td>
+                            <td class="text-center" [class.ForecastRow]="plan.forecast" (click)="openForecastModal(plan.id)">{{plan.forecast ? plan.forecast.value : "" }} {{ plan.forecast && plan.forecast.unit ? plan.forecast.unit.name : "" }}</td>
+                            <td class="text-center">{{plan.growthRate}} {{plan.growthRate ? plan.growthRateUnit.name : "" }}</td>
+                            <td class="text-center">{{plan.year}}</td>
+                            <td class="text-center">
+                                <button class="btn btn-action" title="{{'indicator-plan_buttonAddTime' | translate}}"
+                                    (click)="addTime(plan.id)"><span class="mdi mdi-chart-timeline text-primary"></span></button>
 
-                            <button *ngIf="module == 'planning'" class="btn btn-action" title="{{'global_edit' | translate}}"
-                                (click)="edit(plan.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                            <button *ngIf="module == 'planning'" class="btn btn-action" title="{{'global_delete' | translate}}"
-                                (click)="delete(plan.id)"><span class="mdi mdi-delete text-danger"></span></button>
-                        </td>
-                        <td class="text-center"></td>
-                    </tr>
-                </tbody>
-            </table>
+                                <button *ngIf="module == 'planning'" class="btn btn-action" title="{{'global_edit' | translate}}"
+                                    (click)="edit(plan.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                <button *ngIf="module == 'planning'" class="btn btn-action" title="{{'global_delete' | translate}}"
+                                    (click)="delete(plan.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                            </td>
+                            <td class="text-center"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </perfect-scrollbar>
             <div class="mt-2" *ngIf="plans.length == 0">
                 <i class="not-found-content">{{'global_not-found' | translate}}</i>
             </div>
             <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="plans.length"
                 [boundaryLinks]="true" aria-label="Default pagination"
                 class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
-                [ellipses]="false"></ngb-pagination>
+                [ellipses]="false" *ngIf="plans.length > 0"></ngb-pagination>
         </div>
     </div>
 </div>

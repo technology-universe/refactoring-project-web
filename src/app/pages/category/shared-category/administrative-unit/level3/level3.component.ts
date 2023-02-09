@@ -14,6 +14,7 @@ import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confir
 import { isTemplateTail } from 'typescript';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 
 @Component({
@@ -22,6 +23,7 @@ import { UserPermissionService } from '@app/core/services/permission/services/us
     styleUrls: ['./level3.component.scss']
 })
 export class Level3Component implements OnInit {
+    scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
     opSelect: any
     listDistrict: DistrictModel[] = []

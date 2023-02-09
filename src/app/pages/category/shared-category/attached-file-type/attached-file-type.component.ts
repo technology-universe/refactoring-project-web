@@ -16,6 +16,7 @@ import { LgspAttachedFileType } from '../../shared/models/lgsp.model';
 import { AdmstrProcedService } from '../../shared/services/admstr-proced.service';
 import { AdmstrProcedModel } from '../../shared/models/admstr-proced.model';
 import { formatDate } from '@angular/common';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
     selector: 'app-attached-file-type',
@@ -23,6 +24,7 @@ import { formatDate } from '@angular/common';
     styleUrls: ['./attached-file-type.component.scss']
 })
 export class AttachedFileTypeComponent implements OnInit {
+    scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
     searchKey: string = "";
     sortBy: string = 'code';
     sortOrder: string = 'asc';

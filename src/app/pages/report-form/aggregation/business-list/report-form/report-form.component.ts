@@ -28,7 +28,7 @@ export class ReportFormComponent implements OnInit, AfterViewChecked {
   isDisabledForm: boolean = true;
   dataSourceStore = [];
 
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   constructor(
     private authService: AuthService,

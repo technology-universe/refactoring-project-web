@@ -51,6 +51,7 @@
                             <searchbox [id]='"InspectionTeamSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
                         <button class="btn btn-primary" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                        <button class="btn btn-success" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="exportExcel()"><i class="mdi mdi-file-excel"></i> {{"statistic-export-excel" | translate}}</button>
                     </div>
                 </div>
             </div>
@@ -60,10 +61,10 @@
                 </div>
                 <div class="col-12 pt-0 pb-0">
                     <div class="table-responsive">
-                        <perfect-scrollbar [config]="scrollbarConfig">
+                        <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 280px);" *ngIf="totalData > 0">
                             <table class="table table-bordered fixed-width">
                                 <thead style="border-bottom: 1px #ccc solid;">
-                                    <tr style="background-color: #fafafa;">
+                                    <tr style="background-color: #fafafa;" class="header-table-fix">
                                         <th class="text-left middle-vertical" style="width: 50px">{{"global_order_num-min" | translate}}</th>                            
                                         <th class="text-left middle-vertical" style="width: 20%">{{renderTableNameByCode('Name')}}</th>                            
                                         <th class="text-center middle-vertical" style="width: 200px">{{renderTableNameByCode('Decision')}}</th>

@@ -1,8 +1,13 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { PermissionService } from '../../shared/services/permission.service';
 import {
-  GroupPermissionModel, _PermissionModel, PermissionActionModel,
-  ObjClassModel, ObjClassActionModel, FuncModuleModel
+  GroupPermissionModel,
+  _PermissionModel,
+  PermissionActionModel,
+  ObjClassModel,
+  ObjClassActionModel,
+  FuncModuleModel,
+  MenuActionModel,
 } from '../../shared/models/permission.model';
 import { UserService } from '../../shared/services/user.service';
 import { ApiReturnModel } from '@shared/models/global.model';
@@ -13,21 +18,44 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { Basic } from '@app/core/lib/basic';
+import { TreeNode } from 'primeng/api';
+import { MainService } from '@app/core/services/main/main.service';
+import { element } from 'protractor';
+import { TreeTable } from 'primeng/treetable';
+import { CreateMenuPermissionComponent } from '../create-menu-permission/create-menu-permission.component';
+import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
+import { combineLatest } from 'rxjs';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'obj-class-permission',
   templateUrl: './permission.component.html',
-  styleUrls: ['./permission.component.scss']
+  styleUrls: ['./permission.component.scss'],
 })
 export class PermissionComponent implements OnInit {
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+
+  menu: TreeNode[];
+  treeNodes: TreeNode[] = [];
+  treeNodesDefault: TreeNode[];
+  treeNodesAdmin: TreeNode[];
+  selectedNodesOriginal: TreeNode[];
+  selectedNodes: TreeNode[];
+  cols: any[];
+  title: string;
+  subTitle: string;
+  modalType: string;
+
   //sort
-  sort: string = "desc";
-  sortBy: string = "createdAt";
+  sort: string = 'desc';
+  sortBy: string = 'createdAt';
   page: number = 1;
+  pageMenu: number = 1;
   pageSize: number = 10;
+  totalMenu: number = 0;
 
   //search
-  searchKey: string = "";
+  searchKey: string = '';
 
   ////group permission
   groupPermissionId: string;
@@ -36,159 +64,202 @@ export class PermissionComponent implements OnInit {
   ////permission obj class
   showingData: ObjClassModel[] = [];
   @ViewChild(CreatePermissionObjComponent) actionModal;
-  
+  @ViewChild(CreateMenuPermissionComponent)
+  actionMenuModal: CreateMenuPermissionComponent;
+  @ViewChild(ConfirmModalComponent) deleteModal: ConfirmModalComponent;
+  @ViewChild('menuTreeTable') menuTreeTable: TreeTable;
+
   ////permission
   Perm_listPermissionByGroup: _PermissionModel[] = [];
-  Perm_allPermission: _PermissionModel[] = []
+  Perm_allPermission: _PermissionModel[] = [];
 
   // func modules
   listFuncModules: FuncModuleModel[] = [];
-  categoryFuncModules: string[] = ["FMCCA", "FMITCA"];
+  categoryFuncModules: string[] = ['FMCCA', 'FMITCA'];
   allFuncModules: string[] = [];
-  selectedFuncModuleCode: string = "";
-  selectboxFuncModuleTitle: string = "permission-perm_obj_select-funcmodulecode_all";
+  selectedFuncModuleCode: string = '';
+  selectboxFuncModuleTitle: string =
+    'permission-perm_obj_select-funcmodulecode_all';
 
-  constructor(public authService: AuthService, private permService: PermissionService, public userService: UserService, private routerService: Router, public activatedRoute: ActivatedRoute, 
-    public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { }
+  constructor(
+    public authService: AuthService,
+    private permService: PermissionService,
+    public userService: UserService,
+    private routerService: Router,
+    public activatedRoute: ActivatedRoute,
+    public toast: ToastrService,
+    public translate: TranslateService,
+    public basicService: BasicService,
+    private mainService: MainService
+  ) {}
 
   ngOnInit(): void {
     this.loadFuncModuleList();
     this.loadAllPermission();
+    this.getListTreeMenu();
   }
 
-  onSelectedGroupPermission(groupPermission: GroupPermissionModel){
+  onSelectedGroupPermission(groupPermission: GroupPermissionModel) {
     this.selectedGroupPermission = groupPermission;
     this.groupPermissionId = this.selectedGroupPermission.id;
     //sync obj class
     this.loadObjClass(this.searchKey, this.selectedFuncModuleCode);
     //sync permission
     this.loadPermissionByGroup(this.groupPermissionId);
+    this.getListMenuByPermissionGroup(this.groupPermissionId);
   }
 
-  onDeleteGroupPermission(){
+  onDeleteGroupPermission() {
     this.selectedGroupPermission = null;
-    this.groupPermissionId = "";
+    this.groupPermissionId = '';
   }
 
   //#region Object Class & Func Module
-  loadObjClass(searchKey: string, funcModuleCode: string){
-    this.permService.OC_getList(searchKey, funcModuleCode).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.showingData = result.data as ObjClassModel[];
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
-  }
-
-  loadFuncModuleList(){
-    this.permService.OC_getListFuncModule().subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.listFuncModules = result.data;
-        this.allFuncModules = [];
-        for (let fm of this.listFuncModules) {
-          if (fm.code == "FMITDL") this.listFuncModules = Basic.removeObj(this.listFuncModules, fm);
-          else this.allFuncModules.push(fm.code)
+  loadObjClass(searchKey: string, funcModuleCode: string) {
+    this.permService.OC_getList(searchKey, funcModuleCode).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.showingData = result.data as ObjClassModel[];
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
         }
-        this.selectedFuncModuleCode = this.allFuncModules.join(",");
-        this.loadObjClass(this.searchKey, this.selectedFuncModuleCode);
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
 
-  onSelectFuncModule(data: any){
+  loadFuncModuleList() {
+    this.permService.OC_getListFuncModule().subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listFuncModules = result.data;
+          this.allFuncModules = [];
+          for (let fm of this.listFuncModules) {
+            if (fm.code == 'FMITDL')
+              this.listFuncModules = Basic.removeObj(this.listFuncModules, fm);
+            else this.allFuncModules.push(fm.code);
+          }
+          this.selectedFuncModuleCode = this.allFuncModules.join(',');
+          this.loadObjClass(this.searchKey, this.selectedFuncModuleCode);
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
+
+  onSelectFuncModule(data: any) {
     if (data.data) this.selectedFuncModuleCode = data.data.code;
-    else this.selectedFuncModuleCode = "";
+    else this.selectedFuncModuleCode = '';
 
     this.loadObjClass(this.searchKey, this.selectedFuncModuleCode);
     this.page = 1;
   }
 
-  searchObjClass($event){
+  searchObjClass($event) {
     this.page = 1;
     this.searchKey = $event.search_string;
     this.loadObjClass(this.searchKey, this.selectedFuncModuleCode);
   }
 
-  openUpdateObjClassModal(id: string){
+  openUpdateObjClassModal(id: string) {
     this.actionModal.open(id);
   }
 
-  submitActionObjClass($event){
+  submitActionObjClass($event) {
     this.actionModal.close();
     let data = $event.form as ObjClassActionModel;
     this.updateObjClass($event.id, data);
   }
 
-  updateObjClass(id: string, data: ObjClassActionModel){
-    this.permService.OC_update(id, data).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.toast.success(this.translate.instant('permission-perm_obj_update_success'));
-        this.loadObjClass(this.searchKey, this.selectedFuncModuleCode);
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  updateObjClass(id: string, data: ObjClassActionModel) {
+    this.permService.OC_update(id, data).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(
+            this.translate.instant('permission-perm_obj_update_success')
+          );
+          this.loadObjClass(this.searchKey, this.selectedFuncModuleCode);
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
   //#endregion
-  
+
   //#region Permission
-  loadAllPermission(){
-    this.permService.Perm_getList().subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.Perm_allPermission = result.data as _PermissionModel[];
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  loadAllPermission() {
+    this.permService.Perm_getList().subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.Perm_allPermission = result.data as _PermissionModel[];
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
 
-  loadPermissionByGroup(groupId: string){
-    this.permService.Perm_getListByGroupPermission(groupId).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.Perm_listPermissionByGroup = result.data as _PermissionModel[];
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  loadPermissionByGroup(groupId: string) {
+    this.permService.Perm_getListByGroupPermission(groupId).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.Perm_listPermissionByGroup = result.data as _PermissionModel[];
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
 
-  Perm_checkBox(objClass: ObjClassModel, id: string, action: string){
+  Perm_checkBox(objClass: ObjClassModel, id: string, action: string) {
     let check = false;
     if (!this.groupPermissionId) return false;
-    if (this.categoryFuncModules.includes(objClass.funcModuleCode) && action == "view") return true;
-    if (this.Perm_listPermissionByGroup.length == 0) return false; 
+    if (
+      this.categoryFuncModules.includes(objClass.funcModuleCode) &&
+      action == 'view'
+    )
+      return true;
+    if (this.Perm_listPermissionByGroup.length == 0) return false;
     else {
-      for (let item of this.Perm_listPermissionByGroup){
+      for (let item of this.Perm_listPermissionByGroup) {
         if (item.objClass.id == id) {
           switch (action) {
-            case "view":
+            case 'view':
               if (item.allowView == 1) check = true;
               break;
-            case "create":
+            case 'create':
               if (item.allowCreate == 1) check = true;
               break;
-            case "update":
+            case 'update':
               if (item.allowUpdate == 1) check = true;
               break;
-            case "delete":
+            case 'delete':
               if (item.allowDelete == 1) check = true;
               break;
             default:
@@ -201,82 +272,92 @@ export class PermissionComponent implements OnInit {
     return check;
   }
 
-  Perm_disabled(objClass: ObjClassModel, id: string, action: string){
+  Perm_disabled(objClass: ObjClassModel, id: string, action: string) {
     let disabled = false;
-      
+
     if (!this.groupPermissionId) return true;
-    if (this.categoryFuncModules.includes(objClass.funcModuleCode) && action == "view") return true;
-   
-    for (let item of this.Perm_listPermissionByGroup){
+    if (
+      this.categoryFuncModules.includes(objClass.funcModuleCode) &&
+      action == 'view'
+    )
+      return true;
+
+    for (let item of this.Perm_listPermissionByGroup) {
       if (item.objClass.id == id) {
         switch (action) {
-          case "view":
+          case 'view':
             if (item.allowView == 2) disabled = true;
             break;
-          case "create":
+          case 'create':
             if (item.allowCreate == 2) disabled = true;
             break;
-          case "update":
+          case 'update':
             if (item.allowUpdate == 2) disabled = true;
             break;
-          case "delete":
+          case 'delete':
             if (item.allowDelete == 2) disabled = true;
             break;
           default:
             disabled = false;
             break;
         }
-      } 
+      }
     }
     return disabled;
   }
 
-  Perm_onCheck(objClass: ObjClassModel, checkView: boolean, checkCreate: boolean, checkUpdate: boolean, checkDelete: boolean){
+  Perm_onCheck(
+    objClass: ObjClassModel,
+    checkView: boolean,
+    checkCreate: boolean,
+    checkUpdate: boolean,
+    checkDelete: boolean
+  ) {
     let data = {
       allowCreate: checkCreate ? 1 : 0,
       allowDelete: checkDelete ? 1 : 0,
       allowUpdate: checkUpdate ? 1 : 0,
       allowView: checkView ? 1 : 0,
       objClass: objClass,
-      permissionGroup: this.selectedGroupPermission
+      permissionGroup: this.selectedGroupPermission,
     } as PermissionActionModel;
 
     this.Perm_submitSaveChanges(data);
   }
 
-  Perm_checkboxAll(action: string){
+  Perm_checkboxAll(action: string) {
     let check = false;
     if (this.groupPermissionId) {
       let arr = [];
       for (let objClass of this.showingData) {
-        for (let perm of this.Perm_listPermissionByGroup){ 
+        for (let perm of this.Perm_listPermissionByGroup) {
           if (objClass.id == perm.objClass.id) arr.push(perm);
         }
       }
-      if (arr.length > 0 && (arr.length >= this.showingData.length)) {
-        if (action == "view") { 
+      if (arr.length > 0 && arr.length >= this.showingData.length) {
+        if (action == 'view') {
           check = true;
           arr.map((perm: _PermissionModel) => {
             if (perm.allowView == 0) check = false;
-          })
+          });
         }
-        if (action == "update") { 
+        if (action == 'update') {
           check = true;
           arr.map((perm: _PermissionModel) => {
             if (perm.allowUpdate == 0) check = false;
-          })
+          });
         }
-        if (action == "create") { 
+        if (action == 'create') {
           check = true;
           arr.map((perm: _PermissionModel) => {
             if (perm.allowCreate == 0) check = false;
-          })
+          });
         }
-        if (action == "delete") { 
+        if (action == 'delete') {
           check = true;
           arr.map((perm: _PermissionModel) => {
             if (perm.allowDelete == 0) check = false;
-          })
+          });
         }
       } else check = false;
     }
@@ -284,49 +365,446 @@ export class PermissionComponent implements OnInit {
   }
 
   Perm_onCheckAll(action: string, isCheck: boolean) {
-    for (let obj of this.showingData){
+    for (let obj of this.showingData) {
       let data = {
         objClass: obj,
-        permissionGroup: this.selectedGroupPermission
+        permissionGroup: this.selectedGroupPermission,
       } as PermissionActionModel;
-      if (action == "view") data.allowView = isCheck ? 1 : 0;
-      if (action == "create") data.allowCreate = isCheck ? 1 : 0;
-      if (action == "update") data.allowUpdate = isCheck ? 1 : 0;
-      if (action == "delete") data.allowDelete = isCheck ? 1 : 0;
+      if (action == 'view') data.allowView = isCheck ? 1 : 0;
+      if (action == 'create') data.allowCreate = isCheck ? 1 : 0;
+      if (action == 'update') data.allowUpdate = isCheck ? 1 : 0;
+      if (action == 'delete') data.allowDelete = isCheck ? 1 : 0;
       this.Perm_submitSaveChanges(data);
     }
   }
 
-  Perm_submitSaveChanges(data: PermissionActionModel){
+  Perm_submitSaveChanges(data: PermissionActionModel) {
     this.Perm_update(data);
   }
 
-  Perm_create(data: PermissionActionModel){
-    this.permService.Perm_create(data).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.toast.success(this.translate.instant('permission-perm_action_success'));
-        this.loadPermissionByGroup(this.groupPermissionId);
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  Perm_create(data: PermissionActionModel) {
+    this.permService.Perm_create(data).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(
+            this.translate.instant('permission-perm_action_success')
+          );
+          this.loadPermissionByGroup(this.groupPermissionId);
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
 
-  Perm_update(data: PermissionActionModel){
-    this.permService.Perm_update(data).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.toast.success(this.translate.instant('permission-perm_action_success'));
-        this.loadPermissionByGroup(this.groupPermissionId);
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  Perm_update(data: PermissionActionModel) {
+    this.permService.Perm_update(data).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(
+            this.translate.instant('permission-perm_action_success')
+          );
+          this.loadPermissionByGroup(this.groupPermissionId);
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
+  //#endregion
+
+  //#region Menu
+
+  convertJsonToTreeNode(array) {
+    const treeNode = array.children.map((element) =>
+      this.convertJsonToTreeNode(element)
+    );
+    treeNode.sort((item1, item2) => item1.data.seq - item2.data.seq);
+    const result = {
+      children: treeNode,
+      data: array,
+    };
+    return result;
+  }
+
+  convertJsonToTreeNodeMenuPermission(element) {
+    const menu = {
+      data: { ...element.menu, menuPermissionId: element.id },
+      children: element.children,
+    };
+    if (menu.children?.length)
+      menu.children = menu.children.map((element) =>
+        this.convertJsonToTreeNodeMenuPermission(element)
+      );
+    return menu;
+
+    // const result = array.map(element => {
+    //   const menu = {...element.menu};
+    //   menu.children = element.children;
+    //   if(menu.children?.length) menu.children = this.convertJsonToTreeNodeMenuPermission(element.children);
+    //   return menu;
+    // })
+    // return result;
+  }
+
+  flatArray(array: TreeNode[], total: TreeNode[] = []): TreeNode[] {
+    return array.reduce((total, current) => {
+      total.push(current);
+      if (current.children?.length) this.flatArray(current.children, total);
+      return total;
+    }, total);
+  }
+
+  flatArrayUnselectEvent(node: TreeNode, total: TreeNode[] = []): TreeNode[] {
+    const array = node.children;
+    return array.reduce((total, current) => {
+      total.push(current);
+      if (current.children?.length) this.flatArrayUnselectEvent(current, total);
+      current.data.allowDelete = current.data.allowDelete === false ? current.data.allowDelete : current.data?.allowPerm != 0 && current.data?.allowPerm != 2;
+      node.data.allowDelete = node.data.allowDelete === false ? node.data.allowDelete : current.data.allowDelete;
+      return total;
+    }, total);
+  }
+
+  findItem(searchItem: TreeNode, array: TreeNode[]): TreeNode {
+    let result;
+    if (!array) return result;
+    for (const item of array) {
+      if (searchItem.data.id.includes(item.data.id)) {
+        result = searchItem ?? result;
+        break;
+      }
+      result = this.findItem(searchItem, item.children) ?? result;
+    }
+    return result;
+  }
+
+  getListTreeMenu() {
+    this.mainService.getMenuListTree().subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.cols = [
+            // { field: 'id', header: 'Mã' },
+            {
+              field: 'name',
+              size: '250px',
+              header: this.translate.instant('permission-menu_perm_name'),
+            },
+            {
+              field: 'path',
+              size: '200px',
+              header: this.translate.instant('permission-menu_perm_path'),
+            },
+            {
+              field: 'iConUrl',
+              size: '150px',
+              header: this.translate.instant('permission-menu_perm_icon'),
+            },
+            {
+              field: 'seq',
+              size: '80px',
+              header: this.translate.instant('permission-menu_perm_seq'),
+            },
+          ];
+          this.menu = result.data.map((element) =>
+            this.convertJsonToTreeNode(element)
+          );
+          this.menu.sort((item1, item2) => item1.data.seq - item2.data.seq);
+
+          this.treeNodes = this.menu.slice(
+            (this.page - 1) * this.pageSize,
+            this.page * this.pageSize
+          );
+          const selectedMenu = this.flatArray(this.menu);
+          this.treeNodesAdmin = selectedMenu.filter(
+            (element) => element.data?.allowPerm === 0
+          );
+          this.treeNodesDefault = selectedMenu.filter(
+            (element) => element.data?.allowPerm === 2
+          );
+          this.selectedNodes = [...this.treeNodesDefault];
+          this.totalMenu = this.countData(this.treeNodes);
+
+          if (this.groupPermissionId) {
+            this.getListMenuByPermissionGroup(this.groupPermissionId);
+          }
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
+
+  getListMenuByPermissionGroup(id) {
+    this.mainService.getListMenuByPermissionGroup(id).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.selectedNodes = result.data.map((element) =>
+            this.convertJsonToTreeNodeMenuPermission(element)
+          );
+          this.selectedNodes = this.flatArray(this.selectedNodes);
+          this.selectedNodesOriginal = [...this.selectedNodes];
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
+
+  getParentNodes(node: TreeNode, array: TreeNode[] = []) {
+    if (node.parent) {
+      array = this.getParentNodes(node.parent);
+    }
+    array.push(node);
+    return [...array];
+  }
+
+  nodeSelect($event) {
+    const node = $event.node;
+
+    const listSelectedParentNode = this.getParentNodes(node);
+
+    const listSelectedChildNode = this.flatArray(node.children);
+
+    const listSelectedNode = [
+      ...listSelectedParentNode,
+      ...listSelectedChildNode,
+    ].filter(
+      (element) => element.data.allowPerm != 0 && element.data.allowPerm != 2
+    );
+
+    const listValidSelectedNode = listSelectedNode.filter((selectedNode) => {
+      const result = this.selectedNodesOriginal.find(
+        (element) => element?.data?.id === selectedNode?.data?.id
+      );
+      return !result?.data?.menuPermissionId;
+    });
+
+    // const result = this.selectedNodes
+    //   .filter(
+    //     (element) =>
+    //       !element.data?.menuPermissionId &&
+    //       element.children?.length === 0 &&
+    //       element.data.allowPerm != 0
+    //   )
+    //   .map((element) => element.data?.id);
+
+    if (listValidSelectedNode?.length === 0) {
+      this.getListMenuByPermissionGroup(this.groupPermissionId);
+    }
+
+    const listServiceCall = listValidSelectedNode.map((item) => {
+      const data = {
+        permissionGroup: {
+          id: this.groupPermissionId,
+        },
+        menu: {
+          id: item.data?.id,
+        },
+      };
+      return this.mainService.createMenuPermission(data);
+    });
+
+    combineLatest(listServiceCall).subscribe(
+      (resultArray: any) => {
+        const isSuccess = resultArray.every(
+          (element) => element.code == 3 || element.code == 0
+        );
+        if (isSuccess) {
+          this.toast.success(
+            this.translate.instant('permission-menu_perm_show_success')
+          );
+          this.getListMenuByPermissionGroup(this.groupPermissionId);
+        } else {
+          this.toast.error(
+            this.translate.instant('permission-menu_perm_show_fail')
+          );
+        }
+      },
+      (error) => {
+        console.error(error.message);
+      }
+    );
+  }
+
+  nodeUnselect($event) {
+    const node = $event.node;
+    const listSelectedNode = this.flatArrayUnselectEvent(node).filter(
+      (element) => element.data.allowPerm != 0 && element.data.allowPerm != 2
+    );
+    
+    listSelectedNode.push(node);
+
+    const listValidSelectedNode = listSelectedNode.filter((selectedNode) => {
+      const result = this.selectedNodesOriginal.find(
+        (element) => element?.data?.id === selectedNode?.data?.id
+      );
+      selectedNode.data.menuPermissionId = result?.data?.menuPermissionId;
+      return result?.data?.menuPermissionId && selectedNode.data?.allowDelete;
+    });
+    
+    if (listValidSelectedNode?.length === 0) {
+      this.getListMenuByPermissionGroup(this.groupPermissionId);
+    }
+
+    const listServiceCall = listValidSelectedNode.map((item) =>
+      this.mainService.deleteMenuPermission(item.data.menuPermissionId)
+    );
+
+    combineLatest(listServiceCall).subscribe(
+      (resultArray: any) => {
+        const isSuccess = resultArray.every(
+          (element) => element.code == 3 || element.code == 0
+        );
+        if (isSuccess) {
+          this.toast.success(
+            this.translate.instant('permission-menu_perm_hide_success')
+          );
+          this.getListMenuByPermissionGroup(this.groupPermissionId);
+        } else {
+          this.toast.error(
+            this.translate.instant('permission-menu_perm_hide_fail')
+          );
+        }
+      },
+      (error) => {
+        console.error(error.message);
+      }
+    );
+  }
+
+  openCreateModal() {
+    const data = {
+      action: 'create',
+    };
+    this.actionMenuModal.open(data);
+  }
+
+  editMenu($event) {
+    const data = {
+      action: 'update',
+      data: $event.node.data,
+      parent: $event.parent?.data,
+    };
+
+    this.actionMenuModal.open(data);
+  }
+
+  openDeleteModal(id: string) {
+    this.modalType = 'delete';
+    this.title = 'permission-menu_perm_delete_title';
+    this.subTitle = 'permission-menu_perm_delete_subtitle';
+    this.deleteModal.open(id);
+  }
+
+  onPageChange($event) {
+    this.page = $event;
+    this.treeNodes = this.menu.slice(
+      (this.page - 1) * this.pageSize,
+      this.page * this.pageSize
+    );
+  }
+
+  searchMenu($event) {
+    this.menuTreeTable.filterGlobal($event.search_string, 'contains');
+  }
+
+  countData(array: any) {
+    return array.reduce((results: number, element: any) => {
+      if (!!element.children) {
+        results += 1 + this.countData(element.children);
+      }
+
+      return results;
+    }, 0);
+  }
+
+  onFilterMenu($event) {
+    this.totalMenu = this.countData($event.filteredValue);
+  }
+
+  submitActionMenu($event) {
+    this.actionMenuModal.close();
+    const data = $event.form as MenuActionModel;
+    if ($event.action === 'create') {
+      this.mainService.createMenu(data).subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.toast.success(
+              this.translate.instant('permission-menu_perm_create_success')
+            );
+            this.getListTreeMenu();
+          } else {
+            if (!this.authService.checkInvalidResponse(result))
+              this.toast.error(result.message);
+          }
+        },
+        (error) => {
+          this.toast.error(error.message);
+        }
+      );
+    } else {
+      this.mainService.updateMenu(data).subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.toast.success(
+              this.translate.instant('permission-menu_perm_update_success')
+            );
+            this.getListTreeMenu();
+          } else {
+            if (!this.authService.checkInvalidResponse(result))
+              this.toast.error(result.message);
+          }
+        },
+        (error) => {
+          this.toast.error(error.message);
+        }
+      );
+    }
+  }
+
+  submitDelete($event) {
+    this.mainService.deleteMenu($event).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.deleteModal.close();
+          this.toast.success(
+            this.translate.instant('permission-menu_perm_delete_success')
+          );
+          this.getListTreeMenu();
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
+
   //#endregion
 }

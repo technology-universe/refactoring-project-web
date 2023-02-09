@@ -61,7 +61,7 @@ export class LayerFormComponent implements OnInit {
     sortBy: string = 'code';
     sortOrder: string = 'asc';
 
-    scrollbarConfig: PerfectScrollbarConfigInterface = {};
+    scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
     isHidden: boolean = true;
 
     isShowCreate: boolean = false;

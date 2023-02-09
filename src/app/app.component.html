@@ -9,7 +9,7 @@
         <button *ngIf="showSidebar && isLoginUser" class="btn btn-secondary position-fixed menu-toggle-button" (click)="toggleOffcanvas()">
             <i class="mdi mdi-menu"></i>
         </button>
-        <app-sidebar *ngIf="showSidebar && isLoginUser"></app-sidebar>
+        <app-sidebar *ngIf="isLoginUser" [menu]="menu"></app-sidebar>
         <div class="main-panel" [ngClass]="{ 'main-panel-only' : !showSidebar }">
             <div [ngClass] ="'main-content'">
                 <app-spinner *ngIf="isLoading"></app-spinner>

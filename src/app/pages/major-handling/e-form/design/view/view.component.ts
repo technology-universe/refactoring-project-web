@@ -19,7 +19,7 @@ import { AutoFormRegex } from '@core/lib/auto-form-regex';
 export class ViewComponent implements OnInit {
   isShowLoading: boolean = false;
   @ViewChild(ViewAttachFileModalComponent) _fileViewer: ViewAttachFileModalComponent;
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   dataId: string = "";
   showingData: ProcStepEFormDetailModel[] = [];

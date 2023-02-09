@@ -1,0 +1,146 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3>
+      <button
+        class="btn btn-exit"
+        title="{{ 'global_back' | translate }}"
+        (click)="handleBack()"
+      >
+        <i class="mdi mdi-keyboard-backspace"></i>
+      </button>
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            'sidebar-menu-system_management' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item">
+          <a routerLink="/system-management/mail">{{
+            'sidebar-menu-system_management_mail' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item active">
+          {{ 'global_detail' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <div class="detail-page">
+        <div class="title">
+          <span>{{ 'mail-detail' | translate }}</span>
+        </div>
+        <div class="row">
+          <div class="col-md-4 col-sm-12">
+            <div class="card">
+              <div class="card-body">
+                <div class="detail-page">
+                  <div class="title">
+                    <span>{{ 'global_basic_infor' | translate }}</span>
+                  </div>
+                  <div class="pt-4">
+                    <div class="row mb-3">
+                      <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">
+                        {{ 'obj-class-management-field_order' | translate }}:
+                      </p>
+                      <p class="col-lg-9 col-md-8">
+                        <span
+                          *ngIf="groupObjClass?.seq"
+                          class="font-weight-bold"
+                          >{{ groupObjClass?.seq }}</span
+                        >
+                        <span
+                          *ngIf="!groupObjClass?.seq"
+                          class="not-found-content"
+                          ><i>{{ 'global_no-infor' | translate }}</i></span
+                        >
+                      </p>
+                    </div>
+                    <div class="row mb-3">
+                      <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">
+                        {{ 'global_code' | translate }}:
+                      </p>
+                      <p class="col-lg-9 col-md-8">
+                        <span *ngIf="groupObjClass?.code">{{
+                          groupObjClass?.code
+                        }}</span>
+                        <span
+                          *ngIf="!groupObjClass?.code"
+                          class="not-found-content"
+                          ><i>{{ 'global_no-infor' | translate }}</i></span
+                        >
+                      </p>
+                    </div>
+                    <div class="row mb-3">
+                      <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">
+                        {{ 'global_name' | translate }}:
+                      </p>
+                      <p class="col-lg-9 col-md-8">
+                        <span *ngIf="groupObjClass?.name">{{
+                          groupObjClass?.name
+                        }}</span>
+                        <span
+                          *ngIf="!groupObjClass?.name"
+                          class="not-found-content"
+                          ><i>{{ 'global_no-infor' | translate }}</i></span
+                        >
+                      </p>
+                    </div>
+                    <div class="row mb-3">
+                      <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">
+                        {{ 'global_name_en' | translate }}:
+                      </p>
+                      <p class="col-lg-9 col-md-8">
+                        <span *ngIf="groupObjClass?.nameEn">{{
+                          groupObjClass?.nameEn
+                        }}</span>
+                        <span
+                          *ngIf="!groupObjClass?.nameEn"
+                          class="not-found-content"
+                          ><i>{{ 'global_no-infor' | translate }}</i></span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-8 col-sm-12">
+            <detail-obj-class-selection
+              [listObjClassPaging]="listObjClassPaging"
+              [listFuncModule]="listFuncModule"
+              (onChangePage)="handleChangePageObjClass($event)"
+              (onSearch)="handleSearchObjClass($event)"
+              class="w-100"
+            ></detail-obj-class-selection>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <button class="btn btn-primary p-2" (click)="handleGoToEditPage()">
+            <span class="mdi mdi-pencil"></span>
+            {{ 'global_edit' | translate }}
+          </button>
+          <button
+            class="btn btn-danger p-2 ml-2"
+            (click)="handleOpenDeleteConfirmPopup()"
+          >
+            <span class="mdi mdi-delete"></span>
+            {{ 'global_delete' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<confirm-modal
+  (onClick)="handleSubmitDelete($event)"
+  [title]="title"
+  [content]="subTitle"
+  [type]="modalType"
+></confirm-modal>

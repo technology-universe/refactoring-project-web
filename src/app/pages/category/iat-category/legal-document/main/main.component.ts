@@ -15,6 +15,7 @@ import { ObjTypeModel } from '@app/shared/models/main.model';
 import { SearchBoxComponent } from '../search-box/search-box.component';
 import { animate, style, transition, trigger } from '@angular/animations';
 import { ImportExcelComponent } from '@app/pages/category/reused/import-excel/import-excel.component';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
     selector: 'app-main',
@@ -39,6 +40,7 @@ import { ImportExcelComponent } from '@app/pages/category/reused/import-excel/im
       ]
 })
 export class MainComponent implements OnInit {
+    scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
     @ViewChild(SearchBoxComponent) _searchbox
     @ViewChild(ImportExcelComponent) _importExcel
     //pagination
@@ -66,6 +68,7 @@ export class MainComponent implements OnInit {
     //search box
     showOrHidden: boolean = false;
     totalLegalDocs: number = 0;
+    scrollTableStyle;
 
     fileAppraisalUrl: string
     constructor(public authService: AuthService, private router: Router, private service: LegalDocService, public toast: ToastrService,
@@ -84,6 +87,9 @@ export class MainComponent implements OnInit {
         this.getDocumentScopeList()
         this.getListLegalDocs(this.page, this.sortBy, this.sortOrder, this.searchKey, this.url);
         this.getCurrentObjClass();
+        this.scrollTableStyle = {
+            height: !this.showOrHidden ? 'calc(100vh - 18.5em)' : 'calc(100vh - 29.5em)'
+        };
     }
 
     checkPermission(objClass: ObjClassModel, type: PermissionType) {
@@ -203,5 +209,12 @@ export class MainComponent implements OnInit {
 
     onActionSuccess(){
         this.getListLegalDocs(this.page, this.sortBy, this.sortOrder, this.searchKey, this.url);
+    }
+
+    toggleAdvancedSearch() {
+        this.showOrHidden = !this.showOrHidden;
+        this.scrollTableStyle = {
+            height: !this.showOrHidden ? 'calc(100vh - 18.5em)' : 'calc(100vh - 29.5em)'
+        };
     }
 }
