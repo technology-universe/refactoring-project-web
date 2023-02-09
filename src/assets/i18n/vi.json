@@ -264,7 +264,7 @@
     "sidebar-menu-system_management_sync-config": "Cấu hình đồng bộ",
     "sidebar-menu-system_management_criteria-config": "Cấu hình tiêu chí",
     "sidebar-menu-system_management_field-config": "Cấu hình thuộc tính",
-    "sidebar-menu-system_management_field-config-obj-class": "Cấu hình thuộc tính thuộc thuộc tính mở rộng",
+    "sidebar-menu-system_management_field-config-obj-class": "Cấu hình thuộc tính của thuộc tính mở rộng",
     "sidebar-menu-system_management_field-config_management": "Quản lý thuộc tính",
     "sidebar-menu-system_management_schedule": "Cấu hình lịch công tác",
     "sidebar-menu-system_management_objclass_extended": "Cấu hình thuộc tính mở rộng",
@@ -1227,7 +1227,7 @@
     "criteria_config-objtype_code_of_category": "Mã danh mục",
 
     "field_config-field_title": "Danh sách thuộc tính",
-    "field_config-field-obj-class-extend_title": "Danh sách thuộc tính thuộc thuộc tính mở rộng",
+    "field_config-field-obj-class-extend_title": "Danh sách thuộc tính của thuộc tính mở rộng",
     "field_config-field_name": "Tên thuộc tính",
     "field_config-field_name_en": "Tên tiếng anh",
     "field_config-field_code": "Mã thuộc tính",
@@ -1250,6 +1250,7 @@
     "group-obj-class-management_delete_subtitle": "Sau khi xóa thành công sẽ không thể khôi phục lại được và sẽ không còn hiệu lực nữa.",
     "obj-class-management-field_obj_field_delete_title" : "Chắc chắn xóa thuộc tính?",
     "obj-class-management-field_obj_class_delete_subtitle" : "Sau khi xóa thành công sẽ không thể khôi phục lại được và sẽ không còn hiệu lực nữa.",
+    "obj-class-management-field_obj_field_delete_success_title" : "Xóa thành công",
     "group-obj-class-management-field": "Nhóm lớp đối tượng",
 
     "obj-class-management_title": "Lớp đối tượng",
@@ -1849,6 +1850,10 @@
     "category-admstrproced-level-name": "Tên",
     "category-admstrproced-level-name-1": "Cấp độ",
     "category-admstrproced-resolved": "Số ngày giải quyết",
+    "category-admstrproced-formality": "Lớp dữ liệu",
+    "category-admstrproced-formality-select": "Chọn lớp dữ liệu",
+    "category-admstrproced-formality-update": "Cập nhật lớp dữ liệu",
+    "category-admstrproced-formality-update-success": "Cập nhật lớp dữ liệu thành công",
     "category-sync-error": "Đồng bộ thất bại. Vui lòng thử lại.",
 
     "create-success": "Tạo mới thành công",

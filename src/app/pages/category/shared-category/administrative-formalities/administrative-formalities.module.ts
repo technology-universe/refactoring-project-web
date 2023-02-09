@@ -8,10 +8,11 @@ import { MainComponent } from './main/main.component';
 import { FormalityComponent } from './formality/formality.component';
 import { SectorComponent } from './sector/sector.component';
 import { ProcedLevelComponent } from './proced-level/proced-level.component';
+import { ConfigModalComponent } from './formality/config-modal/config-modal.component';
 
 
 @NgModule({
-  declarations: [MainComponent, FormalityComponent, SectorComponent, ProcedLevelComponent],
+  declarations: [MainComponent, FormalityComponent, SectorComponent, ProcedLevelComponent, ConfigModalComponent],
   imports: [
     CommonModule,
     AdministrativeFormalitiesRoutingModule,
