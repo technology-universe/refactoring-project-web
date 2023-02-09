@@ -224,9 +224,10 @@ export class CreateComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.showingData = result.data;
-
         // selectField: setValue for field combobox single choice
-        this._selectboxField.selectedRow(result.data.fields);
+        if(result.data.fields){
+          this._selectboxField.selectedRow(result.data.fields);
+        }
 
         // selectTarget: setValue for target combobox multi choice
         let targetList = [];
@@ -266,20 +267,21 @@ export class CreateComponent implements OnInit {
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     if (requirementData.isValid) { 
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-
-      data["Fields"] = { code: this.selectedField.code };
-      if (this.selectedField.subCode) {
-        data["Fields"].subCode = this.selectedField.subCode;
+      if(this.selectedField){
+        data["Fields"] = { code: this.selectedField.code };
+        if (this.selectedField.subCode) {
+          data["Fields"].subCode = this.selectedField.subCode;
+        }
       }
-
-      data["Targets"] = [];
-      this.selectedTarget.forEach(element => {
-        let objBusinessCode = { 
-          "BusinessCode": element.businessCode ? element.businessCode : element.code
-        };
-        data["Targets"].push(objBusinessCode);
-      });
-
+      if(this.selectedTarget.length > 0){
+        data["Targets"] = [];
+        this.selectedTarget.forEach(element => {
+          let objBusinessCode = { 
+            "BusinessCode": element.businessCode ? element.businessCode : element.code
+          };
+          data["Targets"].push(objBusinessCode);
+        });
+      }
       let filesUpload = [];
       for (let item of this.fileInfoUploaded) {
         let itemFile = {
