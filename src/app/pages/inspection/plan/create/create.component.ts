@@ -187,6 +187,7 @@ export class CreateComponent implements OnInit {
   onSelectField($event) {
     this.selectedField = $event.data;
     this._selectboxTarget.refresh();
+    this.selectedTarget = [];
     this.loadDataComboboxTarget($event.data);
   }
 
@@ -267,6 +268,9 @@ export class CreateComponent implements OnInit {
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     if (requirementData.isValid) { 
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+
+      data["Fields"] = {};
+      data["Targets"] = [];
       if(this.selectedField){
         data["Fields"] = { code: this.selectedField.code };
         if (this.selectedField.subCode) {
@@ -274,14 +278,16 @@ export class CreateComponent implements OnInit {
         }
       }
       if(this.selectedTarget.length > 0){
-        data["Targets"] = [];
         this.selectedTarget.forEach(element => {
           let objBusinessCode = { 
             "BusinessCode": element.businessCode ? element.businessCode : element.code
           };
           data["Targets"].push(objBusinessCode);
         });
+      }else{
+        data["Targets"] = [{}];
       }
+
       let filesUpload = [];
       for (let item of this.fileInfoUploaded) {
         let itemFile = {
