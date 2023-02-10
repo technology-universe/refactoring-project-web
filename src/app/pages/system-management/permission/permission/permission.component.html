@@ -137,7 +137,8 @@
                                 <colgroup>
                                     <col style="width:80px">
                                     <col *ngFor="let col of columns" [style]="{width:col.size}">
-                                    <col style="width:80px">
+                                    <col style="width:100px">
+                                    <col style="width:100px">
                                 </colgroup>
                             </ng-template>
                             <ng-template pTemplate="header" let-columns>
@@ -148,6 +149,7 @@
                                             {{col.header}}
                                         </th>
                                     </ng-container>
+                                    <th class="text-center">{{'permission-menu_perm_active_status' | translate}}</th>
                                     <th class="text-center">{{'global_action' | translate}}</th>
                                 </tr>
                             </ng-template>
@@ -162,6 +164,18 @@
                                             {{rowData[col.field]}}
                                         </td>
                                     </ng-container>
+                                    <td class="text-center">
+                                        <ng-container *ngIf="rowData && rowData['active'] === 1">
+                                            <button class="btn btn-action" title="{{'permission-menu_perm_active' | translate}}" (click)="handleInactiveMenu(rowNode)">
+                                                <span class="mdi mdi-play text-success"></span>
+                                            </button>
+                                        </ng-container>
+                                        <ng-container *ngIf="rowData && rowData['active'] !== 1">
+                                            <button class="btn btn-action" title="{{'permission-menu_perm_inactive' | translate}}" (click)="handleActiveMenu(rowNode)">
+                                                <span class="mdi mdi-pause text-danger"></span>
+                                            </button>
+                                        </ng-container>
+                                    </td>
                                     <td class="text-center">
                                         <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="editMenu(rowNode)">
                                             <span class="mdi mdi-pencil text-primary"></span>

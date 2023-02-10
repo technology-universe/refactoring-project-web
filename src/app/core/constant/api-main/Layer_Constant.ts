@@ -70,6 +70,7 @@ export const LayerConstant = {
     IMPORT_CERT_SAMPLE: "ManageCertSample/import",
     
     MENU_CRUD: "menu",
+    MENU_ACTIVE: "menu/hide",
     MENU_LIST_TREE: "menu/listtree",
 
     MENU_PERMISSION_CRUD: "menupermission",
