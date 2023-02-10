@@ -260,6 +260,11 @@ export class MainService {
     return this.http.delete(url);
   }
 
+  public activeMenu(id) {
+    const url = this.systemApiUrl.concat(LayerConstant.MENU_ACTIVE);
+    return this.http.put(url, id);
+  }
+
   public createMenuPermission(data) {
     const url = this.systemApiUrl.concat(LayerConstant.MENU_PERMISSION_CRUD);
     return this.http.post(url, data);
