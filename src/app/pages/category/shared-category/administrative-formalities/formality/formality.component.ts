@@ -80,7 +80,7 @@ export class FormalityComponent implements OnInit {
         return this.userPermService.isAdmin()
     }
 
-    getList(sortBy: string, sortOrder: string, searchKey: string) {
+    loadData(sortOrder: string, sortBy: string, searchKey: string) {
         this.service.getAdmstrProced(sortBy, sortOrder, searchKey).subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
@@ -92,10 +92,6 @@ export class FormalityComponent implements OnInit {
         }, error => {
             this.toast.error(error.message);
         })
-    }
-
-    loadData(sortOrder: string, sortBy: string, searchKey: string) {
-        this.getList(sortBy, sortOrder, searchKey);
     }
 
     changeUrl() {
@@ -162,6 +158,13 @@ export class FormalityComponent implements OnInit {
     }
 
     updateObjClass(){
+        this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+        // this.activatedRoute.queryParams.subscribe(data => {
+        //     this.page = data.page ? parseInt(data.page) : 1;
+        //     this.searchKey = data.searchKey ? data.searchKey : "";
+        //     this.sortOrder = data.sort ? data.sort : "asc";
+        //     this.sortBy = data.sortBy ? data.sortBy : "code";
+        // })
         // this.toast.info(this.translate.instant("category-admstrproced-formality-update-success"));
     }
     
