@@ -21,6 +21,7 @@ import { SharedModule } from '@shared/shared.module';
 import { AuthService } from '@core/services/auth/auth.service';
 import { ErrorInterceptorProvider } from './core/interceptor/handle-error.intercept';
 import { HeaderInterceptorProvider } from './core/interceptor/header-config.intercept';
+import { MenuStateService } from './core/services/state/menu-state.service';
 
 @NgModule({
   declarations: [
@@ -55,6 +56,7 @@ import { HeaderInterceptorProvider } from './core/interceptor/header-config.inte
   ],
   providers: [
     AuthService,
+    MenuStateService,
     HeaderInterceptorProvider,
     ErrorInterceptorProvider
   ],
