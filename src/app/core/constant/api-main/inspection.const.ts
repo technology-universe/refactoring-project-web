@@ -11,7 +11,7 @@ export const InspectionConstant = {
     LIST_PAGING_INSPECTION_PLAN: "InspectionPlan/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&year={year}",
     CRUD_INSPECTION_PLAN: "InspectionPlan/{id}",
     DOWNLOADFILE_INSPECTION: "BaseEnt/exportExcel/byids",
-    EXPORTEXCEL_INSPECTION_PLAN: "InspectionPlan/exportExcel?foundedYear={foundedYear}&fieldsCode={fieldsCode}",
+    EXPORTEXCEL_INSPECTION_PLAN: "InspectionPlan/exportExcel?Year={foundedYear}&fieldsCode={fieldsCode}",
     
     EXPORTEXCEL_INSPECTION_MANAGEMENT: "Inspection/exportExcel?isDetail={isDetail}",
 
