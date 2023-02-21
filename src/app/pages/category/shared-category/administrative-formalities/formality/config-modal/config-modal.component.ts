@@ -109,14 +109,14 @@ export class ConfigModalComponent implements OnInit {
       //     return objClass.id == objClassId;
       //   }) : {code: ''}
       // }
-      newObjClass = this.selectedObjClass ? this.selectedObjClass : {objClass:{code: ''}};
+      newObjClass = this.selectedObjClass ? this.selectedObjClass : null;
       newConfig['objClass'] = newObjClass;
     }
     if(this.changeDep){
-      newDepartment = this.selectedDepartment ? this.selectedDepartment : {department:{code: ''}};
+      newDepartment = this.selectedDepartment ? this.selectedDepartment : null;
       newConfig['department'] = newDepartment;
     }
-    // console.log(newConfig);
+    // console.log(newConfig); 
     this.admstrService.update(newConfig, this.formalityId).subscribe(rs=>{
       const result = rs as ApiReturnModel;
       if(result.code == 0){
