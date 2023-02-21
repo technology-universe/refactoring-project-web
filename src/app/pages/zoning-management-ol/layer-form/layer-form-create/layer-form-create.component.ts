@@ -237,7 +237,7 @@ export class LayerFormCreateComponent implements OnInit {
       // Tạo mới
       try {
         this.service.create(reqObjectData).subscribe(rs => {
-          let result = rs as ApiReturnModel;
+          let result = rs as ApiReturnModel;  
           if (result.code == 0) {
             this.toast.success(this.translate.instant("create-success"));
 

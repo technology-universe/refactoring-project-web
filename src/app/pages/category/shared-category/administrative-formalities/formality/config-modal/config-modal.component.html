@@ -1,50 +1,88 @@
 <ng-template #confirmModal let-modal>
-    <div class="m-auto">
+    <div class="modal-header m-auto">
         <span class="mdi mdi-alert text-warning icon-img"></span>
+        <b class="mb-2">{{'category-admstrproced-formality-config' | translate}}</b>
     </div>
-    <div class="text-center">
-        <b class="mb-2">{{'category-admstrproced-formality-update' | translate}}</b>
+    <div class="modal-body text-center">
         <!-- <form class="form" [formGroup]='actionFormGroup'> -->
-            <div class="row mx-auto">
-                <div class="col-12">
-                        <div class="row mb-3">
-                            <label  class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'category-admstrproced-formality' | translate}}</label>
-                            <div class="col-lg-8 col-md-6 pt-0">
-                                <div ngbDropdown class="d-inline-block custom-dropdown-menu">
-                                    <button class="dropdown-menu-toggle" title="{{ selectedObjClassName  | translate}}" id="dropdownSelectbox" (click)="onClickDropdown()" ngbDropdownToggle>
-                                        <span class="text-overflow pl-3" >{{ selectedObjClassName  | translate}}</span>
-                                        <i class="mdi mdi-chevron-down dropdown-icon"></i>
-                                    </button>
-                                    <div ngbDropdownMenu aria-labelledby="dropdownSelectbox">
-                                        <div class="dropdown-input pl-2 pr-2 mb-2">
-                                            <searchbox [id]='searchId' [value]="searchKey" (onSearch)="onKeyUpSearch($event)"></searchbox>
-                                        </div>
-                                        <perfect-scrollbar class="scrollView perf-scrollbar" fxFlex="auto" [config]="scrollbarConfig">
-                                            <div *ngFor="let item of showData">
-                                                <div ngbDropdownItem class="row ml-2 dropdown-items" (click)="selectedRow(item)">
-                                                    <div class="col-12 text-overflow" title="{{item.name}}">
-                                                        {{item.name}}
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </perfect-scrollbar>
-                                    </div>
+        <div class="row mx-auto">
+            <div class="col-12">
+                <div class="row mb-3">
+                    <label
+                        class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'category-admstrproced-formality-objclass'
+                        | translate}}</label>
+                    <div class="col-lg-8 col-md-6 pt-0">
+                        <div ngbDropdown class="d-inline-block custom-dropdown-menu">
+                            <button class="dropdown-menu-toggle" title="{{ selectedObjClassName  | translate}}"
+                                id="dropdownSelectboxObj" (click)="onClickDropdown('objclass')" ngbDropdownToggle>
+                                <span class="text-overflow pl-3">{{ selectedObjClassName | translate}}</span>
+                                <i class="mdi mdi-chevron-down dropdown-icon"></i>
+                            </button>
+                            <div ngbDropdownMenu aria-labelledby="dropdownSelectboxObj">
+                                <div class="dropdown-input pl-2 pr-2 mb-2">
+                                    <searchbox [id]='searchObjId' [value]="searchObjKey"
+                                        (onSearch)="onKeyUpSearch($event,'objclass')"></searchbox>
                                 </div>
-                                <!-- <select  formControlName="objClass" class="form-control custom-select edit-form pr-5 " name="objClass">
+                                <perfect-scrollbar class="scrollView perf-scrollbar" fxFlex="auto"
+                                    [config]="scrollbarConfig">
+                                    <div *ngFor="let item of showObjData">
+                                        <div ngbDropdownItem class="row ml-2 dropdown-items"
+                                            (click)="selectedObjRow(item)">
+                                            <div class="col-12 text-overflow" title="{{item.name}}">
+                                                {{item.name}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </perfect-scrollbar>
+                            </div>
+                        </div>
+                        <!-- <select  formControlName="objClass" class="form-control custom-select edit-form pr-5 " name="objClass">
                                     <p>searchbox</p>
                                     <option class="title" value="">{{ 'category-admstrproced-formality-select' | translate}}</option>  
                                     <option *ngFor="let item of listObjClass" value="{{item.id}}" title="{{item.name}}" >{{item.name | slice:0:50}}</option>                          
                                   </select>   -->
-                            </div>                                                                                                                                     
-                        </div> 
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <label
+                        class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'category-admstrproced-formality-department'
+                        | translate}}</label>
+                    <div class="col-lg-8 col-md-6 pt-0">
+                        <div ngbDropdown class="d-inline-block custom-dropdown-menu">
+                            <button class="dropdown-menu-toggle" title="{{ selectedDepartmentName  | translate}}"
+                                id="dropdownSelectboxDep" (click)="onClickDropdown('department')" ngbDropdownToggle>
+                                <span class="text-overflow pl-3">{{ selectedDepartmentName | translate}}</span>
+                                <i class="mdi mdi-chevron-down dropdown-icon"></i>
+                            </button>
+                            <div ngbDropdownMenu aria-labelledby="dropdownSelectboxDep">
+                                <div class="dropdown-input pl-2 pr-2 mb-2">
+                                    <searchbox [id]='searchDepId' [value]="searchDepKey"
+                                        (onSearch)="onKeyUpSearch($event,'department')"></searchbox>
+                                </div>
+                                <perfect-scrollbar class="scrollView perf-scrollbar" fxFlex="auto"
+                                    [config]="scrollbarConfig">
+                                    <div *ngFor="let item of showDepData">
+                                        <div ngbDropdownItem class="row ml-2 dropdown-items"
+                                            (click)="selectedDepRow(item)">
+                                            <div class="col-12 text-overflow" title="{{item.name}}">
+                                                {{item.name}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </perfect-scrollbar>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-    <!-- </form> -->
-        <div class="modal-body mx-auto">
-            <button type="button" class="btn btn-success mr-2 p-2" [disabled]="disabled" (click)="submit()">{{'global_submit' |
+        </div>
+        <div class="mt-3">
+            <button type="button" class="btn btn-success mr-2 p-2" [disabled]="disabled"
+                (click)="submit()">{{'global_submit' |
                 translate}}</button>
             <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_cancel' |
                 translate}}</button>
         </div>
+        <!-- </form> -->
     </div>
 </ng-template>
