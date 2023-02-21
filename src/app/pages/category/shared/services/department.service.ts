@@ -21,10 +21,8 @@ export class DepartmentService {
         this.userId = CacheAll.getCookie(CacheConst.USER_ID)
     }
 
-    getList(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.catApiUrl.concat(Constant.DEPARTMENT_LIST).replace("{sortBy}", sortBy)
-            .replace("{sortOrder}", sortOrder)
-            .replace("{searchKey}", searchKey)
+    getList(searchKey: string) {
+        const url = this.catApiUrl.concat(Constant.DEPARTMENT_LIST).replace("{searchKey}", searchKey)
         return this.http.get(url);
     }
 

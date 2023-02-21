@@ -435,7 +435,7 @@ export const Constant = {
     ITP_DIARY_TARGET_PLANNING_DELETE: "ITPDiaryTargetPlanning/{id}",
 
     //DEPARTMENT CATEGORY
-    DEPARTMENT_LIST: "Department?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DEPARTMENT_LIST: "Department?sortBy=name&sortOrder={sortOrder}&searchKey={searchKey}",
     DEPARTMENT_LIST_SHOW: "Department?sortBy={sortBy}&sortOrder={sortOrder}&show=1&searchKey={searchKey}",
     DEPARTMENT_DETAIL: 'Department/{id}',
     DEPARTMENT_GET_BY_PARENTID: "Department/of/{id}",
