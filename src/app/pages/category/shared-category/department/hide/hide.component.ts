@@ -69,7 +69,7 @@ export class HideComponent implements OnInit {
     loadTreeTable() {
         this.loading = true;
         this.departments = []
-        this.departmentService.getList('code', 'asc', '').subscribe(rs => {
+        this.departmentService.getList('').subscribe(rs => {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
                 this.departments = result.data;

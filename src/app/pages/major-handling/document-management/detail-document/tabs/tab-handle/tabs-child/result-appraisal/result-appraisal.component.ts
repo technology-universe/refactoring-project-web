@@ -156,7 +156,6 @@ export class ResultAppraisalComponent implements OnInit {
   getLayerFields(layerCode, layerSubCode) {  // chưa chạy
       this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
-        console.log(result); 
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
           this.filterNotInputFields();
@@ -274,7 +273,6 @@ export class ResultAppraisalComponent implements OnInit {
   getListObjClasses(layerCode, layerSubCode) {
     this.layerListService.getList("").subscribe(rs => {
       let result = rs as ApiReturnModel;
-      console.log(result);
       if (result.code == 0) {
         this.listLayers = result.data as LayerListModel[];
         let layerFilter = this.listLayers.filter(item => {
@@ -419,7 +417,6 @@ export class ResultAppraisalComponent implements OnInit {
   getDocumentID(id) {
     this.documentService.getDocsByID(id).subscribe(rs => {
       let result = rs as ApiReturnModel;
-      console.log(result);
       if (result.code == 0) {
         this.documentDetail = result.data;
         this.loadData(this.documentDetail);
