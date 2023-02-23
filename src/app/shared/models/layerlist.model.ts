@@ -139,6 +139,7 @@ export class CreateObjFieldModel extends UpdateObjFieldModel {
     ObjClassCode: string;
     apiURL: string;
     componentUI: string;
+    ValidateRegex : string;
 }
 
 export class PopupDataModel {

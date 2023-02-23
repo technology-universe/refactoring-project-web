@@ -41,6 +41,12 @@ export class CreateComponent implements OnInit {
   ];
   dataTypeSingleCombobox = "single-combobox";
   dataTypeMultiCombobox = "multi-combobox";
+  dataTypeCode = "code";
+  dataTypeMail = "mail";
+  dataTypePhone = "phone";
+  dataTypeString = "string";
+
+  dataTypeUUI = "uui";
   apiType2 = "{{SystemApiURL}}/objfieldv2/byCode?objClassCode=InspectionTeam&sortBy=name&level=1";
   listApi = [
     {
@@ -301,7 +307,14 @@ export class CreateComponent implements OnInit {
   getDataCreate(): CreateObjFieldModel {
     let form = this.actionFormGroup.value;
     let componentUI = this.getDataTypeDetail(form.dataType).componentUi;
+    let regex = this.getDataTypeDetail(form.dataType).validateRegex;
     let dataType = this.getDataTypeSubmit();
+    if(dataType == this.dataTypeCode){
+      dataType = this.dataTypeUUI;
+    }
+    if(dataType == this.dataTypeMail || dataType == this.dataTypePhone){
+      dataType = this.dataTypeString;
+    }
     let apiURL = this.getApiUrlSubmit();
     if (form.dataType == this.dataTypeMultiCombobox) {
       dataType = "List<" + dataType + ">";
@@ -318,6 +331,7 @@ export class CreateComponent implements OnInit {
       apiURL: apiURL,
       DataType: dataType,
       AllowShare: parseFloat(form.allowShare),
+      ValidateRegex : regex,
     } as CreateObjFieldModel;
     let allowStatsNum = parseFloat(form.allowStatistic);
     if (allowStatsNum === 0 || allowStatsNum === 1) createData.allowStatistic = allowStatsNum;
@@ -407,7 +421,7 @@ export class CreateComponent implements OnInit {
     });
   }
   loadDataType() {
-    this.listDataType = this.reportFormService.getReportFormDataType();
+    this.listDataType = this.reportFormService.getReportFormDataTypeV2();
   }
 
   getDataTypeDetail(code: string) {

@@ -167,6 +167,8 @@
     "global_datatype_time": "Kiểu giờ",
     "global_datatype_single-combobox": "Kiểu danh sách (Chọn một)",
     "global_datatype_multi-combobox": "Kiểu danh sách (Chọn nhiều)",
+    "global_datatype_point": "Kiểu tọa độ",
+    "global_datatype_polygon": "Kiểu danh sách tọa độ",
     "global_number_placeholder": "Dạng số",
     "global_sync_data": "Đồng bộ dữ liệu",
     "global_sync_data-success": "Đồng bộ dữ liệu thành công",

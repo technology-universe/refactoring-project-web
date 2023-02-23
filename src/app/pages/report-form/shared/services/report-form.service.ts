@@ -155,7 +155,27 @@ export class ReportFormService {
 
     return data;
   }
-
+  getReportFormDataTypeV2(){
+    var data1 = [{
+      name: 'global_datatype_point',
+      code: 'GeoPoint',
+      componentUi: 'InputText',
+      validateRegex: RegexType.TEXT,
+      draggable: true,
+      classIcon: 'mdi mdi-pencil',
+    },] as ReportFormDataTypeModel[];
+    var data2 = [{
+      name: 'global_datatype_polygon',
+      code: 'GeoPolygon',
+      componentUi: 'InputText',
+      validateRegex: RegexType.TEXT,
+      draggable: true,
+      classIcon: 'mdi mdi-penci',
+    }] as ReportFormDataTypeModel[];
+    var ls = data1.concat(this.getReportFormDataType().concat(data2));
+    return ls;
+  }
+  
   getReportFormRequiment() {
     let data = [{
       name: "Bắt buộc",
