@@ -159,7 +159,7 @@ export class ReportFormService {
     var data1 = [{
       name: 'global_datatype_point',
       code: 'GeoPoint',
-      componentUi: 'InputText',
+      componentUi: 'GeoPoint',
       validateRegex: RegexType.TEXT,
       draggable: true,
       classIcon: 'mdi mdi-pencil',
@@ -167,7 +167,7 @@ export class ReportFormService {
     var data2 = [{
       name: 'global_datatype_polygon',
       code: 'GeoPolygon',
-      componentUi: 'InputText',
+      componentUi: 'GeoPolygon',
       validateRegex: RegexType.TEXT,
       draggable: true,
       classIcon: 'mdi mdi-penci',
