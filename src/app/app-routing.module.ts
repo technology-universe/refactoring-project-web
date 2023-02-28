@@ -9,6 +9,7 @@ import { environment } from '@env/environment';
 
 const routes: Routes = [
   { path: '', redirectTo: SystemRoutingEnum.AUTH, pathMatch: 'full' },
+  { path: SystemRoutingEnum.LANDING_PAGE, loadChildren: () => import('./pages/landing-page/landing-page.module').then(m => m.LandingPageModule) },
   { path: SystemRoutingEnum.AUTH, loadChildren: () => import('./pages/auth/auth.module').then(m => m.AuthModule) },
   { path: SystemRoutingEnum.USER_PROFILE, canLoad: [EntGuard], loadChildren: () => import('./pages/user/user.module').then(m => m.UserModule) },
   { path: SystemRoutingEnum.ERROR, loadChildren: () => import('./pages/error-pages/error-pages.module').then(m => m.ErrorPagesModule) },

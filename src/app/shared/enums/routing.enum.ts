@@ -1,4 +1,5 @@
 export enum SystemRoutingEnum {
+  LANDING_PAGE = "home",
   HOME = "data-management",
   ENT_ROLE_HOME = "business-report",
   AUTH = "auth",
