@@ -22,6 +22,13 @@ export class LayerListModel {
     vectorImageLayer?: VectorImage<VectorSource>;
 }
 
+export class DepartmentModel{
+    code:string;
+    id:string;
+    name:string;
+    parentId:string;
+    show:string
+}
 export class SurveyStatusModel {
     name: string;
     code: string;
@@ -132,6 +139,7 @@ export class CreateObjFieldModel extends UpdateObjFieldModel {
     ObjClassCode: string;
     apiURL: string;
     componentUI: string;
+    ValidateRegex : string;
 }
 
 export class PopupDataModel {

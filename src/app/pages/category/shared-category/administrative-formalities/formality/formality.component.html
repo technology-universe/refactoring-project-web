@@ -22,13 +22,13 @@
             <table class="table table-hover">
                 <thead class="table-light">
                     <tr class="header-table-fix">
-                        <th style="width: 10%" class="text-center">{{'category-admstrproced-code' | translate}}</th>
-                        <th style="width: 45%" class="text-center">{{'category-admstrproced-name' | translate}}</th>
-                        <th class="text-center">{{'category-admstrproced-sector-name-1' | translate}}
-                        </th>
-                        <th class="text-center" style="width: 10%;">{{'category-admstrproced-resolved' | translate}}
-                        </th>
-                        <th style="width: 8%" class="text-center">{{'global_action' | translate}}</th>
+                        <th style="width: 7%" class="text-center">{{'category-admstrproced-code' | translate}}</th>
+                        <th style="width: 28%" class="text-center">{{'category-admstrproced-name' | translate}}</th>
+                        <th style="width: 12%" class="text-center">{{'category-admstrproced-sector-name-1' | translate}}</th>
+                        <th style="width: 10%" class="text-center">{{'category-admstrproced-resolved' | translate}}</th>
+                        <th style="width: 18%" class="text-center">{{'category-admstrproced-formality-objclass' | translate}}</th>
+                        <th style="width: 18%" class="text-center">{{'category-admstrproced-formality-department' | translate}}</th>
+                        <th style="width: 7%" class="text-center">{{'global_action' | translate}}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -36,13 +36,24 @@
                         <td class="text-center" style="height: 45px;">{{formality.code}}</td>
                         <td>{{formality.name}}</td>
                         <td *ngIf="formality.sectorName" class="text-center">{{formality.sectorName}}</td>
-                        <td *ngIf="!formality.sectorName" class="text-center not-found-content">{{'global_no-infor' |
-                            translate}}</td>
+                        <td *ngIf="!formality.sectorName" class="text-center not-found-content">{{'global_no-infor' | translate}}</td>
                         <td class="text-center">{{formality.resolvedDate}}</td>
+                        <ng-container *ngIf="formality.objClass; else elseTemplatepObj">
+                            <td class="text-center">{{formality.objClass.name}}</td>
+                        </ng-container>
+                        <ng-template #elseTemplatepObj>
+                            <td class="text-center" style="background-color: salmon;"></td>
+                        </ng-template>
+                        <ng-container *ngIf="formality.department; else elseTemplateDep">
+                            <td class="text-center">{{formality.department.name}}</td>
+                        </ng-container>
+                        <ng-template #elseTemplateDep>
+                            <td class="text-center" style="background-color: rgb(247, 227, 44);"></td>
+                        </ng-template>
                         <td class="text-center">
                             <button class="btn btn-action" title="{{'category-attached-file-type-detail' | translate}}"
                                 (click)="detail(formality.id)"><span class="mdi mdi-eye text-success"></span></button>
-                            <button class="btn btn-action" title="{{'category-admstrproced-formality-update' | translate}}"
+                            <button class="btn btn-action" title="{{'category-admstrproced-formality-config' | translate}}"
                                 (click)="config(formality.id)"><span class="mdi mdi-arrow-right-bold-circle text-warning"></span></button>
                         </td>
 

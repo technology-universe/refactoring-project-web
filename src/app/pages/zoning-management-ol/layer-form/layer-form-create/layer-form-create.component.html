@@ -5,14 +5,14 @@
     <app-diary-planning></app-diary-planning>
     <div class="card-header">
         <div class="row">
-            <h3 class="page-title text-uppercase">
-                <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
-                        class="mdi mdi-keyboard-backspace"></i></button>
-            </h3>
-            <h4 class="title font-weight-bold pt-2 pl-2">
-                <span *ngIf="isCreatePage">{{titleCreate}}</span>
-                <span *ngIf="!isCreatePage">{{titleUpdate}}</span>
-            </h4>
+        <h3 class="page-title text-uppercase">
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                    class="mdi mdi-keyboard-backspace"></i></button>
+        </h3>
+        <h4 class="title font-weight-bold pt-2 pl-2">
+            <span *ngIf="isCreatePage">{{titleCreate}}</span>
+            <span *ngIf="!isCreatePage">{{titleUpdate}}</span>
+        </h4>
         </div>
     </div>
     <div class="card-body">

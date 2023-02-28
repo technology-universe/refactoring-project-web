@@ -17,3 +17,32 @@
     width:25%;
     height:auto
 }
+
+.content {
+    background-color: #eee;
+    padding: .5rem;
+    border-radius: 10px;
+    p {
+        margin: 0 !important;
+    }
+    p.title{
+        font-size: .7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: rgb(133, 75, 8);
+    }
+    p.subtitle {
+        font-size: .9rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: rgb(192, 120, 11);
+    }
+    p.infor{
+        font-size: .8rem;
+        font-weight: 500;
+        color: rgb(192, 120, 11)
+    }
+    .contact {
+        padding-left: 2rem;
+    }
+}

@@ -470,8 +470,14 @@ export class PermissionComponent implements OnInit {
     return array.reduce((total, current) => {
       total.push(current);
       if (current.children?.length) this.flatArrayUnselectEvent(current, total);
-      current.data.allowDelete = current.data.allowDelete === false ? current.data.allowDelete : current.data?.allowPerm != 0 && current.data?.allowPerm != 2;
-      node.data.allowDelete = node.data.allowDelete === false ? node.data.allowDelete : current.data.allowDelete;
+      current.data.allowDelete =
+        current.data.allowDelete === false
+          ? current.data.allowDelete
+          : current.data?.allowPerm != 0 && current.data?.allowPerm != 2;
+      node.data.allowDelete =
+        node.data.allowDelete === false
+          ? node.data.allowDelete
+          : current.data.allowDelete;
       return total;
     }, total);
   }
@@ -652,7 +658,15 @@ export class PermissionComponent implements OnInit {
     const listSelectedNode = this.flatArrayUnselectEvent(node).filter(
       (element) => element.data.allowPerm != 0 && element.data.allowPerm != 2
     );
-    
+
+    node.data.allowDelete =
+      node.data.allowDelete === false
+        ? node.data.allowDelete
+        : node.data?.allowPerm != 0 && node.data?.allowPerm != 2;
+    node.data.allowDelete =
+      node.data.allowDelete === false
+        ? node.data.allowDelete
+        : node.data.allowDelete;
     listSelectedNode.push(node);
 
     const listValidSelectedNode = listSelectedNode.filter((selectedNode) => {
@@ -662,7 +676,7 @@ export class PermissionComponent implements OnInit {
       selectedNode.data.menuPermissionId = result?.data?.menuPermissionId;
       return result?.data?.menuPermissionId && selectedNode.data?.allowDelete;
     });
-    
+
     if (listValidSelectedNode?.length === 0) {
       this.getListMenuByPermissionGroup(this.groupPermissionId);
     }
@@ -794,6 +808,75 @@ export class PermissionComponent implements OnInit {
           this.toast.success(
             this.translate.instant('permission-menu_perm_delete_success')
           );
+          this.getListTreeMenu();
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
+
+  handleActiveMenu($event) {
+    const node = $event.node as TreeNode;
+    if (!node) return;
+
+    const listOldInactiveMenu = this.flatArray(this.treeNodes).filter(
+      (menu) => menu.data.active === 0
+    );
+    const listActiveMenu = this.flatArray([node]);
+
+    if (!listOldInactiveMenu && !listActiveMenu) return;
+
+    const listNewInactiveMenu = listOldInactiveMenu.filter(
+      (oldInactiveMenu) =>
+        !listActiveMenu.some(
+          (activeMenu) => activeMenu.data.id === oldInactiveMenu.data.id
+        )
+    );
+    if (!listNewInactiveMenu) return;
+
+    const listIdInactiveMenu = listNewInactiveMenu.map((menu) => ({
+      id: menu?.data?.id,
+    }));
+    const message = this.translate.instant(
+      'permission-menu_perm_active_success'
+    );
+    this.activeMenu(listIdInactiveMenu, message);
+  }
+
+  handleInactiveMenu($event) {
+    const node = $event.node as TreeNode;
+    if (!node) return;
+
+    const listOldInactiveMenu = this.flatArray(this.treeNodes).filter(
+      (menu) => menu.data.active === 0
+    );
+    const listInactiveMenu = this.flatArray([node]);
+
+    if (!listOldInactiveMenu && !listInactiveMenu) return;
+
+    const listNewInactiveMenu = [...listOldInactiveMenu, ...listInactiveMenu];
+    if (!listNewInactiveMenu) return;
+
+    const listIdInactiveMenu = listNewInactiveMenu.map((menu) => ({
+      id: menu?.data?.id,
+    }));
+    const message = this.translate.instant(
+      'permission-menu_perm_inactive_success'
+    );
+    this.activeMenu(listIdInactiveMenu, message);
+  }
+
+  activeMenu(listId, message) {
+    this.mainService.activeMenu(listId).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(message);
           this.getListTreeMenu();
         } else {
           if (!this.authService.checkInvalidResponse(result))

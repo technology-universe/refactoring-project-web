@@ -10,6 +10,7 @@ import { MainService } from './core/services/main/main.service';
 import { ApiReturnModel } from './shared/models/global.model';
 import { SidebarParent } from './shared/models/sidebar.model';
 import { ToastrService } from 'ngx-toastr';
+import { MenuStateService } from './core/services/state/menu-state.service';
 
 @Component({
   selector: 'app-root',
@@ -26,7 +27,7 @@ export class AppComponent implements OnInit{
   public sidebarToggled = true;
   isLoginUser: boolean = false;
 
-  constructor(private router: Router, public translate: TranslateService, private ref: ChangeDetectorRef, private mainService: MainService, private pubSubService: PubSubService, public toast: ToastrService, private authService: AuthService) {
+  constructor(private router: Router, public translate: TranslateService, private ref: ChangeDetectorRef, private mainService: MainService, private pubSubService: PubSubService, public toast: ToastrService, private authService: AuthService, private menuStateService: MenuStateService) {
     translate.addLangs(['vi']);
     translate.setDefaultLang('vi');
 
@@ -155,6 +156,7 @@ export class AppComponent implements OnInit{
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.menu = this.convertMenu(result.data);
+          this.menuStateService.menuChange(this.menu);
           // localStorage.setItem('menu', JSON.stringify(this.menu));
         } else {
           // if (!this.authService.checkInvalidResponse(result))
