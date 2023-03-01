@@ -18,9 +18,14 @@ export class ObjFieldManagementComponent implements OnInit {
 
   ngOnInit(): void {
   }
-  onSelectedObjClass(data: ObjClassEvent) {
-    this.selectedObjClass = data.objClass as LayerListModel;
-    this.publishEventToObjFieldConfig(this.selectedObjClass);
+  onSelectedObjClass($event) {
+    if($event){
+      this.selectedObjClass = $event.objClass as LayerListModel;
+      this.publishEventToObjFieldConfig(this.selectedObjClass);
+    }else{
+      this.selectedObjClass = {code: 'null'} as LayerListModel;
+      this.publishEventToObjFieldConfig(this.selectedObjClass);
+    }
   }
   onChangeFields(){
     this._objClassSelectionComponent.loadData()
