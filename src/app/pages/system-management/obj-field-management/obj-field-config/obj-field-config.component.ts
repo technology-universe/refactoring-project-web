@@ -53,16 +53,20 @@ export class ObjFieldConfigComponent implements OnInit {
 
 
   onSubscribeSelectedLayer(layer: LayerListModel){
-    this.selectedLayer = layer;
-    this.selectedLayerStatusCode = this.selectedLayer.status ? this.selectedLayer.status.code : '0';
-    this.page = 1;
-    this.searchKey = "";
-    this._searchbox.refresh();
-    this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey);
+    if(layer.code != 'null'){
+      this.selectedLayer = layer;
+      this.selectedLayerStatusCode = this.selectedLayer.status ? this.selectedLayer.status.code : '0';
+      this.page = 1;
+      this.searchKey = "";
+      this._searchbox.refresh();
+      this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey);
+    }else{
+      this.layerAttributes = [];
+    }
+    
   }
 
   getList(layerCode: string, layerSubCode: string, searchKey: string) {
-    console.log('success');
     this.isShowLoading = true;
     this.layerListService.getLayerFieldsWithSearchV2(layerCode, layerSubCode, searchKey).subscribe(rs => {
       this.isShowLoading = false;
@@ -91,11 +95,8 @@ export class ObjFieldConfigComponent implements OnInit {
   }
 
   onUpdateSuccess(handlechange:string){
-    if(this.selectedLayerStatusCode == '0'){
+    if(this.selectedLayerStatusCode == '1'){
       this.onCreate_Table_Field.emit();
-    }
-    else if(this.selectedLayerStatusCode == '1'){
-      this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey);
     }
     else{
       if(handlechange == 'CreateTable'){

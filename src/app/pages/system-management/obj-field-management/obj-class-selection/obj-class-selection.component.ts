@@ -113,6 +113,9 @@ export class ObjClassSelectionComponent implements OnInit {
           } as ObjClassEvent;
           this.onSelectedObjClass.emit(data);
         }
+        else{
+          this.onSelectedObjClass.emit();
+        }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
