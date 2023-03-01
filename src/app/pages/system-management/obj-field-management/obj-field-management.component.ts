@@ -29,7 +29,6 @@ export class ObjFieldManagementComponent implements OnInit {
   }
   onChangeFields(){
     this._objClassSelectionComponent.loadData()
-    console.log('change');
   }
 
   publishEventToObjFieldConfig(data: LayerListModel){
