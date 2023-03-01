@@ -34,7 +34,7 @@ export const LayerConstant = {
 
     LAYER_LIST_GET_ALL: 'objClass?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder=asc&sortBy=name',
     LAYER_LIST_GET_LIST: 'objClass?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder={sort}&sortBy={sortBy}',
-    LAYER_LIST_GET_LIST_V2: 'ObjClassV2?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder={sort}&sortBy={sortBy}',
+    LAYER_LIST_GET_LIST_V2: 'ObjClassV2?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder={sort}&sortBy={sortBy}&tableStatus={status}',
     LAYER_LIST_GET_LIST_BY_CODE: 'objClass?code={code}&subCode={subCode}',
     LAYER_LIST_GET_DETAIL: 'objClass/{layer_id}',
     LAYER_LIST_UPDATE: 'objClass/{layer_id}',
