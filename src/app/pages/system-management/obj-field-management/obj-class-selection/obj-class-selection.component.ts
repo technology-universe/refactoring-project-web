@@ -106,7 +106,6 @@ export class ObjClassSelectionComponent implements OnInit {
       if (result.code == 0) {
         this.listLayers = result.data as LayerListModel[];
         if (this.listLayers[0]) {
-          console.log(this.listLayers);
           this.selectedLayer = this.listLayers[0];
           this.selectedLayerId = this.selectedLayer.id;
           let data = {

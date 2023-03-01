@@ -67,7 +67,6 @@ export class ObjFieldConfigComponent implements OnInit {
   }
 
   getList(layerCode: string, layerSubCode: string, searchKey: string) {
-    console.log('success');
     this.isShowLoading = true;
     this.layerListService.getLayerFieldsWithSearchV2(layerCode, layerSubCode, searchKey).subscribe(rs => {
       this.isShowLoading = false;
