@@ -20,6 +20,10 @@ export class LayerListModel {
     extra: string;
     tileLayer?: Tile<TileSource>;
     vectorImageLayer?: VectorImage<VectorSource>;
+    status?:{
+        code:string;
+    }
+    statusCode: string;
 }
 
 export class DepartmentModel{

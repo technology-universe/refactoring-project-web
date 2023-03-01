@@ -7,18 +7,18 @@
                     <span *ngIf="item.value.componentUi ==='GeoPoint'" class="mdi mdi-map-marker-check text-info geo-point" (click)="onClick()" title="{{ 'global_locate-coord' | translate }}"></span>
                 </div>
                 <div class="col-7 p-1 {{ getUnitField(item.key) ? 'div-unit-field' : '' }}">
-                    <!-- <input *ngIf="item.value.componentUi ==='InputText' && item.value.type ==='string'" 
+                    <input *ngIf="item.value.componentUi ==='InputText' && item.value.type ==='string'" 
                             [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
                             class="form-control mb-2" type="text">      
                     <input *ngIf="item.value.componentUi ==='InputText' && (item.value.type ==='double' || item.value.type ==='int' || item.value.type ==='float')" 
                             [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
-                            type="number" class="form-control mb-2"> -->
+                            type="number" class="form-control mb-2">
                     <textarea *ngIf="item.value.componentUi ==='TextArea'" [disabled]="isInputDisabled(item)"
                             [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
                             class="form-control mb-2" rows="4"></textarea>
-                    <input *ngIf="item.value.componentUi ==='InputText'" [disabled]="isInputDisabled(item)"
+                    <!-- <input *ngIf="item.value.componentUi ==='InputText'" [disabled]="isInputDisabled(item)"
                             [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
-                            class="form-control mb-2" type="text">
+                            class="form-control mb-2" type="text"> -->
                     <input *ngIf="item.value.componentUi ==='Calendar(Date)'" [disabled]="isInputDisabled(item)"
                             [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
                             type="date" class="form-control mb-2 pt-0 pb-0">
