@@ -20,7 +20,7 @@
                                     <button class="btn btn-primary btnHeader" (click)="createObjField()" ><i class="mdi mdi-plus"></i>
                                         {{"global_create" | translate}}
                                     </button>
-                                    <button *ngIf="selectedLayerStatusCode != '1'" (click)="handleModal(selectedLayer,'create')" class="btn btn-primary"> 
+                                    <button *ngIf="selectedLayerStatusCode && selectedLayerStatusCode != '1'" (click)="handleModal(selectedLayer,'create')" class="btn btn-primary"> 
                                         {{"obj-class-management_title_table-create" | translate}}
                                     </button>
                                 </div>

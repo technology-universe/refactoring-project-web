@@ -62,6 +62,7 @@ export class ObjFieldConfigComponent implements OnInit {
       this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey);
     }else{
       this.layerAttributes = [];
+      this.selectedLayerStatusCode = '';
     }
     
   }
@@ -145,7 +146,6 @@ export class ObjFieldConfigComponent implements OnInit {
   }
 
   submit($event){
-    console.log($event);
     this.confirmModal.close();
     if($event.type == 'create'){ // tạo mới bảng dữ liệu
       if(this.selectedLayerStatusCode == '3'){  // đang chờ cập nhật xóa thuộc tính
@@ -168,7 +168,6 @@ export class ObjFieldConfigComponent implements OnInit {
     let data = {
       objClassCode: objClassCode
     }
-    console.log('data:', data);
     this.layerListService.createTableObj(data).subscribe(rs=>{
       let result = rs as ApiReturnModel;
       if(result.code == 0){
