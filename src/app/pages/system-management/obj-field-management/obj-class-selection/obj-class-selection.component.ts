@@ -10,6 +10,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
+
 @Component({
   selector: 'obj-class-selection',
   templateUrl: './obj-class-selection.component.html',
@@ -36,6 +37,25 @@ export class ObjClassSelectionComponent implements OnInit {
   sort: string = "asc";
   sortBy: string = "name";
 
+  // status
+  tableStatus:string = '';
+  selectedStatusName:string = 'global_selectbox-status';
+  selectedStatusCode:string = '';
+  showStatusData:any[] = [
+    {
+      code:'0',
+      name:'Chưa tạo bảng'
+    },
+    {
+      code:'1',
+      name:'Đã tạo bảng'
+    },
+    {
+      code:'2',
+      name:'Chờ cập nhật'
+    }
+  ]
+
   constructor(private authService: AuthService, 
     public routerService: Router,
     public activatedRoute: ActivatedRoute, public toast: ToastrService, private basicService: BasicService, 
@@ -47,7 +67,7 @@ export class ObjClassSelectionComponent implements OnInit {
     }
 
   ngOnInit(): void {
-    this.loadData(this.searchKey);
+    this.loadData();
   }
 
   changeUrl(){
@@ -80,8 +100,8 @@ export class ObjClassSelectionComponent implements OnInit {
     } else return false;
   }
 
-  loadData(searchKey){
-    this.layerListService.getListByFuncCodeV2("", "asc", "funcModuleCode", searchKey).subscribe(rs => {
+  loadData(){
+    this.layerListService.getListByFuncCodeV2("", "asc", "funcModuleCode", this.searchKey, this.tableStatus).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.listLayers = result.data as LayerListModel[];
@@ -122,7 +142,7 @@ export class ObjClassSelectionComponent implements OnInit {
     this.page = 1;
     this.searchKey = $event.search_string;
     this.changeUrl();
-    this.loadData(this.searchKey);
+    this.loadData();
   }
 
   checkAvatarUrl(str: string){
@@ -130,4 +150,18 @@ export class ObjClassSelectionComponent implements OnInit {
     else return false;
   }
 
+
+  selectedStatusRow(item:any){
+    this.selectedStatusName = item.name;
+    this.selectedStatusCode = item.code;
+    if(item.code == '0'){  // chưa tạo bảng
+      this.tableStatus = '0'
+    }else if(item.code == '1'){  // đã tạo bảng
+      this.tableStatus = '1'
+    }else{  // chờ cập nhật
+      this.tableStatus = '2,3'
+    }
+
+    this.loadData();
+  }
 }
