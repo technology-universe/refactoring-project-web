@@ -38,8 +38,12 @@
                                                 <searchbox [id]='"ObjFields_ConfigSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                                             </div>
                                         </form>
-                                        <div (click)="create()"><button class="btn btn-primary btnHeader" ><i class="mdi mdi-plus"></i>
-                                            {{"global_create" | translate}}</button> </div>
+                                        <button class="btn btn-primary btnHeader" (click)="createObjField()" ><i class="mdi mdi-plus"></i>
+                                            {{"global_create" | translate}}
+                                        </button>
+                                        <button *ngIf="selectedLayerStatusCode && selectedLayerStatusCode != '1'" (click)="handleModal(selectedLayer,'create')" class="btn btn-primary"> 
+                                            {{"obj-class-management_title_table-create" | translate}}
+                                        </button>
                                     </div>
                             </div>
                         </div>
@@ -80,7 +84,7 @@
                                     <td class="text-center" *ngIf="attr.required === 0 || attr.required === 2"><label class="badge badge-pill badge-bg-success">{{'global_optional' | translate}}</label></td>
                                     <td class="text-center">
                                         <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="openUpdateFieldName(attr)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                        <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(attr)"><span class="mdi mdi-delete text-danger"></span> </button>
+                                        <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="handleModal(attr, 'delete')"><span class="mdi mdi-delete text-danger"></span> </button>
                                     </td>        
                                 </tr>
                             </tbody> 
@@ -101,6 +105,7 @@
     </div>
 </div>
 
-<update (onUpdateSuccess)="onUpdateSuccess()"></update>
-<create (onCreateSuccess)="onUpdateSuccess()"></create>
-<confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<update (onUpdateSuccess)="onUpdateSuccess('Update')"></update>
+<create (onCreateSuccess)="onUpdateSuccess('Create')"></create>
+<confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<confirm-modal #handleStatus3Modal (onClick)="submit3($event)" title="Bạn đã chắc chắn tạo bảng dữ liệu" type="create"></confirm-modal>
