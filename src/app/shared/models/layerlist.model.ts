@@ -22,7 +22,7 @@ export class LayerListModel {
     vectorImageLayer?: VectorImage<VectorSource>;
     status?:{
         code:string;
-    }
+    }       
     statusCode: string;
 }
 
@@ -143,7 +143,7 @@ export class CreateObjFieldModel extends UpdateObjFieldModel {
     ObjClassCode: string;
     apiURL: string;
     componentUI: string;
-    ValidateRegex : string;
+    maxSize: number;
 }
 
 export class PopupDataModel {

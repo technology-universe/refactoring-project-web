@@ -175,6 +175,10 @@ export class ObjClassV2Model {
     allowStatistic: number;
     objClassGroupId: string;
     parentObjClassCode: string;
+    status?:{
+        code:string;
+    }       
+    statusCode: string;
 }
 
 export class ObjFieldV2Model {
