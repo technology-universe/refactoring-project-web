@@ -143,6 +143,7 @@ export class CreateObjFieldModel extends UpdateObjFieldModel {
     ObjClassCode: string;
     apiURL: string;
     componentUI: string;
+    ValidateRegex: any;
     maxSize: number;
 }
 
