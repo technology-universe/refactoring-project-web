@@ -1380,6 +1380,7 @@
     "validate-code_on_db_require": "Vui lòng nhập vào Mã lưu trữ",
     "validate-code_invalid": "Mã không hợp lệ (Gợi ý: Mã chứa tối thiểu 2 ký tự, tối đa 30 ký tự, chỉ chứa chữ in hoa, số và dấu '_')",
     "validate-code_invalid_alphanumeric": "Mã không hợp lệ (Gợi ý: Mã chỉ chứa ký tự không dấu và số)",
+    "validate-code_invalid_codeplus": "Mã không hợp lệ (Gợi ý: Mã chỉ chứa ký tự không dấu, số và dấu '_')",
     "validate-code_step_require": "Vui lòng nhập vào Mã bước",
     "validate-code_step_invalid": "Mã bước không hợp lệ (Gợi ý: Mã bước chứa tối đa 50 ký tự, chỉ chứa chữ in hoa, số và dấu '_')",
     "validate-category_name_require": "Vui lòng nhập vào Tên danh mục",

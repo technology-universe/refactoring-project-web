@@ -114,18 +114,23 @@ export class ObjFieldConfigComponent implements OnInit {
   }
 
   onUpdateSuccess(handleChange:string){
-   switch(handleChange){
-    case 'CreateTable':
-      this.selectedLayerStatusCode = '1';
-      break;
-    case 'Create':
-      this.selectedLayerStatusCode = '2';
-      break;
-    case 'Delete':
-      this.selectedLayerStatusCode = '3';
-      break;
-    default: break;
-   }
+    if(this.selectedLayerStatusCode != '0'){
+      switch(handleChange){
+        case 'CreateTable':
+          this.selectedLayerStatusCode = '1';
+          break;
+        case 'Create':
+          if(this.selectedLayerStatusCode != '3'){
+            this.selectedLayerStatusCode = '2';
+          }
+          break;
+        case 'Delete':
+          this.selectedLayerStatusCode = '3';
+          break;
+        default: 
+          break;
+        }
+    }
     this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey);
   }
 

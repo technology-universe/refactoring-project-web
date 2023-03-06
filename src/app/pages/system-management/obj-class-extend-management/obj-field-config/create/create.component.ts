@@ -43,6 +43,10 @@ export class CreateComponent implements OnInit {
   ];
   dataTypeSingleCombobox = "single-combobox";
   dataTypeMultiCombobox = "multi-combobox";
+  dataTypeCode = "code";
+  dataTypeMail = "mail";
+  dataTypePhone = "phone";
+  dataTypeString = "string";
   apiType2 = "{{SystemApiURL}}/objfieldv2/byCode?objClassCode=InspectionTeam&sortBy=name&level=1";
   listApi = [
     {
@@ -237,7 +241,7 @@ export class CreateComponent implements OnInit {
   constructor(public authService: AuthService, private layerListService: LayerListService, public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal, public reportFormService: ReportFormService,) {
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     this.actionFormGroup = new FormGroup({
-      code: new FormControl('', [Validators.required, Validator.Anphanumeric]),
+      code: new FormControl('', [Validators.required, Validator.CodePlusValidator]),
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
       nameEn: new FormControl('', [Validators.required, Validator.EnglishValidator]),
       seqNum: new FormControl('', [Validators.required, Validators.max(99), Validators.min(1)]),
@@ -312,7 +316,6 @@ export class CreateComponent implements OnInit {
     if (form.dataType == this.dataTypeMultiCombobox) {
       dataType = "List<" + dataType + ">";
     }
-    console.log(form.maxLength);
     let createData = {
       Code: Basic.trimAndRemoveDoubleSpace(form.code),
       name: Basic.trimAndRemoveDoubleSpace(form.name),
@@ -407,7 +410,7 @@ export class CreateComponent implements OnInit {
       allowStatistic: typeof this.data.allowStatistic === "number" ? this.data.allowStatistic : null,
       allowShare : typeof this.data.allowShare === "number" ? this.data.allowShare : 1,
       dataType: "",
-      maxLength: this.maxLength ? this.maxLength : 255,
+      maxLength: 255,
       dataSourceType: "",
       dataSourceCode: "",
       dataSourceApi: "",
@@ -446,7 +449,7 @@ export class CreateComponent implements OnInit {
   }
 
   onSelectDataTypeField(eventMaxLength) {
-    if(eventMaxLength == 'string' || eventMaxLength == 'phone' || eventMaxLength == 'mail'){
+    if(eventMaxLength == this.dataTypeString || eventMaxLength == this.dataTypeMail || eventMaxLength == this.dataTypePhone){
       this.isCollapsed = false;
       if(!this.actionFormGroup.controls['maxLength'].valid){
         this.actionFormGroup.controls['maxLength'].setValue('255');
