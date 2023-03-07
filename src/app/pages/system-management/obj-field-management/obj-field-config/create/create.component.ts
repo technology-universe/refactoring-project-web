@@ -11,6 +11,7 @@ import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ReportFormService } from '@app/pages/report-form/shared/services/report-form.service';
 import { ReportFormDataTypeModel } from '@app/pages/report-form/shared/models/report-form.model';
+import { RegexType } from '@app/shared/enums/auto-form-regex.enum';
 
 @Component({
   selector: 'create',
@@ -28,6 +29,7 @@ export class CreateComponent implements OnInit {
 
   actionFormGroup: FormGroup;
   isCreateModal: boolean = false;
+  isCollapsed:boolean = true;
   listDataType;
   objClassCode = "";
   selectedDataTypeFieldCode: string = "";
@@ -41,6 +43,12 @@ export class CreateComponent implements OnInit {
   ];
   dataTypeSingleCombobox = "single-combobox";
   dataTypeMultiCombobox = "multi-combobox";
+  dataTypeCode = "code";
+  dataTypeMail = "mail";
+  dataTypePhone = "phone";
+  dataTypeString = "string";
+
+  dataTypeUUI = "uuid";
   apiType2 = "{{SystemApiURL}}/objfieldv2/byCode?objClassCode=InspectionTeam&sortBy=name&level=1";
   listApi = [
     {
@@ -235,7 +243,7 @@ export class CreateComponent implements OnInit {
   constructor(public authService: AuthService, private layerListService: LayerListService, public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal, public reportFormService: ReportFormService,) {
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     this.actionFormGroup = new FormGroup({
-      code: new FormControl('', [Validators.required, Validator.Anphanumeric]),
+      code: new FormControl('', [Validators.required, Validator.CodePlusValidator]),
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
       nameEn: new FormControl('', [Validators.required, Validator.EnglishValidator]),
       seqNum: new FormControl('', [Validators.required, Validators.max(99), Validators.min(1)]),
@@ -243,6 +251,7 @@ export class CreateComponent implements OnInit {
       allowShare: new FormControl('', [Validators.required]),
       allowStatistic: new FormControl('', []),
       dataType: new FormControl('', [Validators.required]),
+      maxLength: new FormControl(255, [Validators.min(1)]),
       dataSourceType: new FormControl('', []),
       dataSourceCode: new FormControl('', []),
       dataSourceApi: new FormControl('', []),
@@ -275,6 +284,9 @@ export class CreateComponent implements OnInit {
   get dataType() {
     return this.actionFormGroup.get('dataType');
   }
+  get maxLength() {
+    return this.actionFormGroup.get('maxLength');
+  }
 
   get dataSourceType() {
     return this.actionFormGroup.get('dataSourceType');
@@ -301,7 +313,16 @@ export class CreateComponent implements OnInit {
   getDataCreate(): CreateObjFieldModel {
     let form = this.actionFormGroup.value;
     let componentUI = this.getDataTypeDetail(form.dataType).componentUi;
+    let regex = null;
     let dataType = this.getDataTypeSubmit();
+    if(dataType == this.dataTypeCode){
+      dataType = this.dataTypeUUI;
+      regex = this.getDataTypeDetail(form.dataType).validateRegex
+    }
+    if(dataType == this.dataTypeMail || dataType == this.dataTypePhone){
+      dataType = this.dataTypeString;
+      regex = this.getDataTypeDetail(form.dataType).validateRegex
+    }
     let apiURL = this.getApiUrlSubmit();
     if (form.dataType == this.dataTypeMultiCombobox) {
       dataType = "List<" + dataType + ">";
@@ -317,7 +338,9 @@ export class CreateComponent implements OnInit {
       componentUI: componentUI,
       apiURL: apiURL,
       DataType: dataType,
+      maxSize: form.maxLength,
       AllowShare: parseFloat(form.allowShare),
+      ValidateRegex : regex,
     } as CreateObjFieldModel;
     let allowStatsNum = parseFloat(form.allowStatistic);
     if (allowStatsNum === 0 || allowStatsNum === 1) createData.allowStatistic = allowStatsNum;
@@ -389,6 +412,7 @@ export class CreateComponent implements OnInit {
   }
 
   loadData() {
+    this.isCollapsed = true;
     this.actionFormGroup.reset();
     this.actionFormGroup.setValue({
       code: "",
@@ -399,6 +423,7 @@ export class CreateComponent implements OnInit {
       allowStatistic: typeof this.data.allowStatistic === "number" ? this.data.allowStatistic : null,
       allowShare : typeof this.data.allowShare === "number" ? this.data.allowShare : 1,
       dataType: "",
+      maxLength: 255,
       dataSourceType: "",
       dataSourceCode: "",
       dataSourceApi: "",
@@ -407,7 +432,7 @@ export class CreateComponent implements OnInit {
     });
   }
   loadDataType() {
-    this.listDataType = this.reportFormService.getReportFormDataType();
+    this.listDataType = this.reportFormService.getReportFormDataTypeV2();
   }
 
   getDataTypeDetail(code: string) {
@@ -436,7 +461,16 @@ export class CreateComponent implements OnInit {
     })
   }
 
-  onSelectDataTypeField($event) {
+  onSelectDataTypeField(eventMaxLength) {
+    if(eventMaxLength == this.dataTypeString || eventMaxLength == this.dataTypeMail || eventMaxLength == this.dataTypePhone){
+      this.isCollapsed = false;
+      if(!this.actionFormGroup.controls['maxLength'].valid){
+        this.actionFormGroup.controls['maxLength'].setValue('255');
+      }
+    }
+    else{
+      this.isCollapsed = true;
+    }
     this.resetSelectDataType();
   }
 
