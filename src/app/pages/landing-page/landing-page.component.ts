@@ -1,6 +1,6 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import { NgImageSliderComponent } from 'ng-image-slider';
+import { Component, OnInit } from '@angular/core';
 import AOS from 'aos';
+import { ScrollSpyService } from 'ng-spy';
 
 @Component({
   selector: 'app-landing-page',
@@ -8,8 +8,6 @@ import AOS from 'aos';
   styleUrls: ['./landing-page.component.scss'],
 })
 export class LandingPageComponent implements OnInit {
-  @ViewChild('nav') slider: NgImageSliderComponent;
-  @ViewChild('home') home: ElementRef;
   menu: any = [
     {
       id: 'home',
@@ -43,35 +41,19 @@ export class LandingPageComponent implements OnInit {
     },
   ];
   isDarkMode: boolean = false;
-  isActiveMenu: boolean = false;
-  constructor() {}
+
+  constructor(private spyService: ScrollSpyService) {}
 
   ngOnInit(): void {
     AOS.init();
   }
 
+  ngAfterViewInit() {
+    this.spyService.spy({ thresholdBottom: 50 });
+  }
+
   handleChangeMode($event) {
     const checked = $event.target.checked;
     this.isDarkMode = checked;
-  }
-  handleScrollToTop($event) {
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: 'smooth',
-    });
-  }
-  handleToggleMenu($event) {
-    this.isActiveMenu = !this.isActiveMenu;
-  }
-  handleCloseMenu($event, data) {
-    $event.preventDefault();
-    this.isActiveMenu = false;
-  }
-  handlePrevImageClick() {
-    this.slider.prev();
-  }
-  handleNextImageClick() {
-    this.slider.next();
   }
 }

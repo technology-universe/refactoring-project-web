@@ -2,43 +2,45 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { CarouselModule } from 'ngx-bootstrap/carousel';
 import { ScrollToModule } from '@nicky-lenaers/ngx-scroll-to';
+import { ScrollSpyModule, ScrollSpyService } from 'ng-spy';
 
 import { LandingPageRoutingModule } from './landing-page-routing.module';
 import { LandingPageComponent } from './landing-page.component';
 import { NgImageSliderModule } from 'ng-image-slider';
-import { ImageSliderComponent } from './image-slider/image-slider.component';
 import { AboutComponent } from './about/about.component';
-import { ProgressComponent } from './progress/progress.component';
-import { ReportComponent } from './report/report.component';
-import { BarChartComponent } from './report/bar-chart/bar-chart.component';
-import { CircleChartComponent } from './report/circle-chart/circle-chart.component';
-import { SharingComponent } from './sharing/sharing.component';
-import { SurveyComponent } from './survey/survey.component';
-import { ScannerComponent } from './scanner/scanner.component';
-import { TableComponent } from './scanner/table/table.component';
+import { ReportComponent } from './feature/report/report.component';
+import { BarChartComponent } from './feature/report/bar-chart/bar-chart.component';
+import { CircleChartComponent } from './feature/report/circle-chart/circle-chart.component';
+import { ScannerComponent } from './feature/scanner/scanner.component';
 import { CustomerComponent } from './customer/customer.component';
 import { RoadmapComponent } from './roadmap/roadmap.component';
-import { ButtonGroupComponent } from './image-slider/button-group/button-group.component';
 import { ContactComponent } from './contact/contact.component';
-import { SharedModule } from '@app/shared/shared.module';
+import { GalleryComponent } from './gallery/gallery.component';
+import { ButtonGroupComponent } from './home/button-group/button-group.component';
+import { HomeComponent } from './home/home.component';
+import { MapComponent } from './feature/map/map.component';
+import { NavbarComponent } from './navbar/navbar.component';
+import { FooterComponent } from './footer/footer.component';
+import { FeatureComponent } from './feature/feature.component';
 
 @NgModule({
   declarations: [
     LandingPageComponent,
-    ImageSliderComponent,
+    HomeComponent,
     AboutComponent,
-    ProgressComponent,
     ReportComponent,
     BarChartComponent,
     CircleChartComponent,
-    SharingComponent,
-    SurveyComponent,
+    GalleryComponent,
+    MapComponent,
     ScannerComponent,
-    TableComponent,
     CustomerComponent,
     RoadmapComponent,
     ButtonGroupComponent,
     ContactComponent,
+    NavbarComponent,
+    FooterComponent,
+    FeatureComponent,
   ],
   imports: [
     CommonModule,
@@ -46,7 +48,8 @@ import { SharedModule } from '@app/shared/shared.module';
     CarouselModule.forRoot(),
     NgImageSliderModule,
     LandingPageRoutingModule,
-    SharedModule
+    ScrollSpyModule,
   ],
+  providers: [ScrollSpyService],
 })
 export class LandingPageModule {}

@@ -1,161 +1,40 @@
-<!-- BEGIN: Video -->
-<!-- <video autoplay muted loop id="myVideo">
-  <source
-    src="../../../assets/videos/background-video.webm"
-    type="video/webm"
-  />
-  <source src="../../../assets/videos/background-video.mp4" type="video/mp4" />
-</video> -->
-<!-- END: Video -->
-
-<!-- BEGIN: Navbar -->
-<div id="landing-page-nav" [ngClass]="{ dark: isDarkMode }">
-  <!-- BEGIN: Header -->
-  <nav>
-    <!-- BEGIN: Logo -->
-    <a href="#" class="logo">
-      <h1>
-        <img
-          class="logo-project"
-          src="../../../assets/images/logo/logo_vnpt_transparent_blue.png"
-          alt="VNPT DMIT"
-        />
-        <span class="jab">DM</span>
-        <span class="tv">IT</span>
-      </h1>
-    </a>
-    <!-- END: Logo -->
-
-    <!-- BEGIN: Menu -->
-    <ul [ngClass]="{ active: isActiveMenu }" (click)="handleToggleMenu($event)">
-      <li class="nav-item" *ngFor="let item of menu">
-        <a
-          [ngxScrollTo]="item.path"
-          [ngxScrollToOffset]="-80"
-          class="nav-link"
-          (click)="handleCloseMenu($event, item)"
-          >{{ item.name }}</a
-        >
-      </li>
-    </ul>
-    <!-- END: Menu -->
-
-    <!-- BEGIN: Button Group -->
-    <div class="button-group">
-      <!-- BEGIN: Buttons -->
-      <button class="btn btn-outline-primary">Tải xuống</button>
-      <button class="btn btn-outline-primary">Đăng nhập</button>
-      <!-- END: Buttons -->
-
-      <!-- BEGIN: Dark/light theme switcher -->
-      <!-- <div class="theme-switch">
-        <input
-          type="checkbox"
-          class="checkbox"
-          id="checkbox"
-          (change)="handleChangeMode($event)"
-        />
-        <label for="checkbox" class="label">
-          <i class="mdi mdi-weather-sunny light"></i>
-          <i class="mdi mdi-weather-night dark"></i>
-          <div class="switcher"></div>
-        </label>
-      </div> -->
-      <!-- END: Dark/light theme switcher -->
-
-      <!-- BEGIN: Menu (Mobile) -->
-      <div
-        [ngClass]="{ active: isActiveMenu }"
-        class="hamburger"
-        id="hamburger"
-        (click)="handleToggleMenu($event)"
-      >
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-      </div>
-      <!-- END: Menu (Mobile) -->
-    </div>
-    <!-- END: Button Group -->
-  </nav>
-  <!-- END: Header -->
+<!-- BEGIN: Header -->
+<div id="landing-page-header" [ngClass]="{ dark: isDarkMode }">
+  <div class="container">
+    <app-navbar [menu]="menu"></app-navbar>
+  </div>
 </div>
-<!-- END: Navbar -->
+<!-- END: Header -->
 
 <!-- BEGIN: Content -->
 <div id="landing-page-body" [ngClass]="{ dark: isDarkMode }">
   <!-- BEGIN: Home section -->
-  <section class="home" id="home" #home>
-    <div class="content">
-      <app-image-slider [isDarkMode]="isDarkMode"></app-image-slider>
+  <section spyTarget="home" class="home" id="home" #home>
+    <div class="container">
+      <app-home [isDarkMode]="isDarkMode"></app-home>
     </div>
   </section>
   <!-- END: Home section -->
 
   <!-- BEGIN: About section -->
-  <section class="about" id="about">
-    <div class="content">
+  <section spyTarget="about" class="about" id="about">
+    <div class="container">
       <app-about [isDarkMode]="isDarkMode"></app-about>
     </div>
   </section>
   <!-- END: About section -->
 
   <!-- BEGIN: Feature section -->
-  <section class="feature" id="feature">
-    <div class="content">
-      <div class="content-feature">
-        <div data-aos="fade-up" data-aos-delay="0">
-          <div class="title">
-            <i class="mdi mdi-state-machine"></i>
-            <h1>Quy trình</h1>
-          </div>
-          <div class="content-body feature-body"></div>
-          <div class="description">Tin học hoá quy trình xử lý hồ sơ, quản lý dữ liệu tập trung, tích hợp, chia sẻ dữ liệu với các hệ thống khác</div>
-        </div>
-      </div>
-      <div class="content-feature">
-        <div data-aos="fade-up" data-aos-delay="100">
-          <div class="title">
-            <i class="mdi mdi-map"></i>
-            <h1>Khảo sát</h1>
-          </div>
-          <div class="content-body">
-            <app-survey></app-survey>
-          </div>
-          <div class="description">Cập nhật dữ liệu GIS theo thời gian và theo luồng nghiệp vụ, hỗ trợ công tác ra quyết định, quy hoạch</div>
-        </div>
-      </div>
-      <div class="content-feature">
-        <div data-aos="fade-up" data-aos-delay="200">
-          <div class="title">
-            <i class="mdi mdi-scanner"></i>
-            <h1>Số hóa</h1>
-          </div>
-          <div class="content-body">
-            <app-scanner></app-scanner>
-          </div>
-          <div class="description">Chuyển đổi dữ liệu điện tử từ các văn bản, hồ sơ, giấy tờ truyền thống</div>
-        </div>
-      </div>
-      <div class="content-feature">
-        <div data-aos="fade-up" data-aos-delay="300">
-          <div class="title">
-            <i class="mdi mdi-chart-arc"></i>
-            <h1>Báo cáo</h1>
-          </div>
-          <div class="content-body">
-            <app-report></app-report>
-          </div>
-          <div class="description">Tra cứu, thống kê, báo cáo dữ liệu chính xác, hiệu quả, trực quan</div>
-        </div>
-      </div>
+  <section spyTarget="feature" class="feature" id="feature">
+    <div class="container">
+      <app-feature></app-feature>
     </div>
   </section>
   <!-- END: Feature section -->
 
   <!-- BEGIN: Customer section -->
-  <section class="customer" id="customer">
-    <div class="content">
+  <section spyTarget="customer" class="customer" id="customer">
+    <div class="container">
       <div class="content-body">
         <app-customer [isDarkMode]="isDarkMode"></app-customer>
       </div>
@@ -164,8 +43,8 @@
   <!-- END: Customer section -->
 
   <!-- BEGIN: Roadmap section -->
-  <section class="roadmap" id="roadmap">
-    <div class="content">
+  <section spyTarget="roadmap" class="roadmap" id="roadmap">
+    <div class="container">
       <div class="content-body">
         <app-roadmap></app-roadmap>
       </div>
@@ -174,18 +53,18 @@
   <!-- END: Roadmap section -->
 
   <!-- BEGIN: Gallery section -->
-  <section class="gallery" id="gallery">
-    <div class="content">
+  <section spyTarget="gallery" class="gallery" id="gallery">
+    <div class="container">
       <div class="content-body">
-        <app-sharing></app-sharing>
+        <app-gallery></app-gallery>
       </div>
     </div>
   </section>
-  <!-- END: Gallery section -->  
+  <!-- END: Gallery section -->
 
   <!-- BEGIN: Contact section -->
-  <section class="contact" id="contact">
-    <div class="content">
+  <section spyTarget="contact" class="contact" id="contact">
+    <div class="container">
       <app-contact></app-contact>
     </div>
   </section>
@@ -195,56 +74,8 @@
 
 <!-- BEGIN: Footer -->
 <div id="landing-page-footer">
-  <!-- Email subscription -->
-
-  <section class="sub" id="sub">
-    <h3>Xem phiên bản Demo</h3>
-    <form action="#">
-      <input
-        type="email"
-        name="email"
-        id="email-sub"
-        class="email-sub"
-        required
-      />
-      <input
-        type="submit"
-        value="Gửi thông tin"
-        id="submit-btn"
-        class="submit-btn"
-      />
-    </form>
-  </section>
-
-  <!-- Social icons -->
-
-  <section class="social">
-    <h3>Liên hệ với chúng tôi qua Mạng xã hội</h3>
-    <div class="socicons">
-      <a href="#"> <i class="mdi mdi-telegram"></i> </a>
-      <a href="#"> <i class="mdi mdi-skype"></i> </a>
-      <a href="#"> <i class="mdi mdi-facebook"></i> </a>
-    </div>
-  </section>
-
-  <!-- Footer -->
-
-  <footer>&copy;2020. All Rights Reserved</footer>
-
-  <!-- Scroll to top button -->
-
-  <i
-    class="scroll-up mdi mdi-arrow-up-bold-circle-outline"
-    id="scroll-up"
-    (click)="handleScrollToTop($event)"
-  >
-    <!-- <img
-      src="../../../assets/assets/icons/icons8-upward-arrow.png"
-      class="socicon up-arrow"
-      alt="up-arrow"
-  /> -->
-  </i>
-
-  <!-- Web page script -->
+  <div class="container">
+    <app-footer></app-footer>
+  </div>
 </div>
 <!-- END: Footer -->
