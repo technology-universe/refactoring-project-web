@@ -5,6 +5,28 @@
                 <span>{{'criteria_config-object-class_title' | translate}}</span>
             </div> 
             <div class="mb-2">
+                    <div ngbDropdown class="d-inline-block custom-dropdown-menu">
+                        <button class="dropdown-menu-toggle" title="{{ selectedStatusName  | translate}}"
+                            id="dropdownSelectboxObj" ngbDropdownToggle>
+                            <span class="text-overflow pl-3">{{ selectedStatusName | translate}}</span>
+                            <i class="mdi mdi-chevron-down dropdown-icon"></i>
+                        </button>
+                        <div ngbDropdownMenu aria-labelledby="dropdownSelectboxObj">
+                            <perfect-scrollbar class="scrollView perf-scrollbar" fxFlex="auto"
+                                [config]="scrollbarConfig">
+                                <div *ngFor="let item of showStatusData">
+                                    <div ngbDropdownItem class="row ml-2 dropdown-items"
+                                        (click)="selectedStatusRow(item)">
+                                        <div class="col-12 text-overflow" title="{{item.name}}">
+                                            {{item.name}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </perfect-scrollbar>
+                        </div>
+                    </div>
+            </div>
+            <div class="mb-2">
                 <searchbox [id]='"ObjFields_ObjClassSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
             </div>
             <div class="col-12 text-right">

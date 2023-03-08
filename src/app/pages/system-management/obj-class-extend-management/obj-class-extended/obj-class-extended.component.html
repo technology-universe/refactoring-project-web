@@ -59,6 +59,9 @@
                   <th class="text-center row-w-120">
                     {{ 'obj-class-management-field_has_perm' | translate }}
                   </th>
+                  <th class="text-center row-w-120">
+                    {{ 'global_status' | translate }}
+                  </th>
                   <th class="text-center row-w-140">
                     {{ 'obj-class-management-field_has_shape' | translate }}
                   </th>
@@ -145,6 +148,30 @@
                     >
                       <p class="mb-1 not-found-content">
                         {{ 'global-not_allow' | translate }}
+                      </p>
+                    </ng-container>
+                  </td>
+                  <td class="text-center">
+                    <ng-container *ngIf="objClass.status.code == '1'">
+                      <label class="badge badge-pill badge-bg-success">
+                        {{showStatusData[1].name}}
+                      </label>
+                    </ng-container>
+                    <ng-container *ngIf="objClass.status.code == '0'">
+                      <label class="badge badge-pill badge-bg-danger">
+                        {{showStatusData[0].name}}
+                      </label>
+                    </ng-container> 
+                    <ng-container
+                      *ngIf="objClass.status.code == '2' || objClass.status.code == '3'">
+                      <label class="badge badge-pill badge-bg-primary">
+                        {{showStatusData[2].name}}
+                      </label>
+                    </ng-container>
+                    <ng-container
+                      *ngIf="!objClass.status">
+                      <p class="mb-1 not-found-content">
+                        {{ 'global_no-infor' | translate }}
                       </p>
                     </ng-container>
                   </td>

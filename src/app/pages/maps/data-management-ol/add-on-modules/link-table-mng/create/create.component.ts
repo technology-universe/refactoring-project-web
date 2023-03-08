@@ -156,7 +156,12 @@ export class CreateComponent implements OnInit {
             this.isShowMap = true;
             break;
           }
+          if(field.code == 'IncidentType' || field.code == 'IncidentDate'){ // required update
+            field.required = 1;
+          }
+
         }
+
         if (this.isShowMap) {
           if (this.isCreateModal) this.mapShape = new ShapeModel;
           else {

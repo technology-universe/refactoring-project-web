@@ -175,8 +175,8 @@
     "global_show-tracking": "Hiển thị hành trình",
     "global_records-choosing-file": "Chọn file tải lên",
     "global_delete-file": "Xóa tập tin",
-    "global_view-file": "Xem tập tin đính kèm",
-
+    "global_view-file": "Xem tập tin đính kèm", 
+    "global_selectbox-status": "Chọn trạng thái", 
 
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
@@ -1268,6 +1268,9 @@
     "obj-class-management_delete_title": "Chắc chắn xóa Lớp đối tượng?",
     "obj-class-management_delete_subtitle": "Sau khi xóa thành công sẽ không thể khôi phục lại được và sẽ không còn hiệu lực nữa.",
 
+    "obj-class-management_field": "Lớp dữ liệu",
+    "obj-class-management_field-create_table": "Tạo bảng dữ liệu",
+
     "obj-field-management_title-create": "Tạo mới Thuộc tính",
     "obj-field-extended-management_title-create": "Tạo mới Thuộc tính mở rộng",
     "obj-field-management_title-create_null": "Vui lòng chọn Thuộc tính",
@@ -1287,12 +1290,22 @@
     "obj-type-management_delete_subtitle": "Sau khi xóa thành công sẽ không thể khôi phục lại được và sẽ không còn hiệu lực nữa.",
     "obj-type-management-field_title": "Danh sách tiêu chí",
 
+
+    "obj-class-management_title_table-create": "Tạo bảng dữ liệu",
+    "obj-class-management_table-create_success": "Tạo bảng dữ liệu thành công",
+    "obj-class-management_table-create_confirm_title": "Xác nhận tạo bảng dữ liệu",
+    "obj-class-management_table-create_confirm_content": "Bảng dữ liệu chưa được tạo, Xác nhận để tạo bảng",
+    "obj-class-management_table-create_waiting-add_title": "Dữ liệu đang chờ cập nhật thêm thuộc tính",
+    "obj-class-management_table-create_waiting-delete_title": "Dữ liệu đang chờ cập nhật xóa thuộc tính",
+    "obj-class-management_table-create_waiting-delete_content": "Vui lòng kiểm tra và liên hệ admin sao lưu dữ liệu, vì khi xóa cột sẽ bị mất dữ liệu hiện tại",
+
     "obj-class-management-field_name": "Tên",
     "obj-class-management-field_name_en": "Tên tiếng anh",
     "obj-class-management-field_code": "Mã",
     "obj-class-management-field_code_on_db": "Mã lưu trữ",
     "obj-class-management-field_order": "Thứ tự",
     "obj-class-management-field_type": "Loại dữ liệu",
+    "obj-class-management-field_maxlength": "Độ dài tối đa",
     "obj-class-management-field_allow_share": "Chia sẻ",
     "obj-class-management-field_allow_statistic": "Thống kê",
     "obj-class-management-field_data_type": "Kiểu dữ liệu",
@@ -1349,6 +1362,8 @@
     "validate-lgsp-type_require": "Vui lòng chọn kiểu kết nối",
     "validate-limitRequest_require" : "Vui lòng nhập số lượng truy cập cho phép",
     "validate-limitRequest_invalid":"Số lượng truy cập là số nguyên dương",
+    "validate-maxlength_require" : "Vui lòng nhập độ dài kí tự tối ta ( mặc đinh: 255)",
+    "validate-maxlength_invalid":"Độ dài kí tự tối đa không hợp lệ (>0)",
     "validate-fullname_require": "Vui lòng nhập đầy đủ họ và tên của bạn",
     "validate-birthday_require": "Vui lòng nhập ngày sinh",
     "validate-birthday_invalid": "Ngày sinh không hợp lệ",
@@ -1365,6 +1380,7 @@
     "validate-code_on_db_require": "Vui lòng nhập vào Mã lưu trữ",
     "validate-code_invalid": "Mã không hợp lệ (Gợi ý: Mã chứa tối thiểu 2 ký tự, tối đa 30 ký tự, chỉ chứa chữ in hoa, số và dấu '_')",
     "validate-code_invalid_alphanumeric": "Mã không hợp lệ (Gợi ý: Mã chỉ chứa ký tự không dấu và số)",
+    "validate-code_invalid_codeplus": "Mã không hợp lệ (Gợi ý: Mã chỉ chứa ký tự không dấu, số và dấu '_')",
     "validate-code_step_require": "Vui lòng nhập vào Mã bước",
     "validate-code_step_invalid": "Mã bước không hợp lệ (Gợi ý: Mã bước chứa tối đa 50 ký tự, chỉ chứa chữ in hoa, số và dấu '_')",
     "validate-category_name_require": "Vui lòng nhập vào Tên danh mục",

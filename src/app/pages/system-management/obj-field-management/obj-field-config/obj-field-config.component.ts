@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { BasicService } from '@core/services/basic/basic.service';
@@ -23,7 +23,9 @@ export class ObjFieldConfigComponent implements OnInit {
   @ViewChild(SearchboxComponent) _searchbox: SearchboxComponent;
   @ViewChild(CreateComponent) _createModal: CreateComponent;
   @ViewChild(UpdateComponent) _updateModal: UpdateComponent;
-  @ViewChild(ConfirmModalComponent) deleteModal;
+  @ViewChild(ConfirmModalComponent) confirmModal;
+  @ViewChild('handleStatus3Modal') handleStatus3Modal:ConfirmModalComponent;
+  @Output() onCreate_Table_Field = new EventEmitter();
 
   scrollbarConfig: PerfectScrollbarConfigInterface =  { suppressScrollX: false };
   //url
@@ -35,6 +37,7 @@ export class ObjFieldConfigComponent implements OnInit {
   page: number = 1;
 
   selectedLayer: LayerListModel;
+  selectedLayerStatusCode: string = '0';
   layerAttributes: LayerFieldsModel[] = [];
   isShowLoading: boolean = false;
   //delete Modal
@@ -47,19 +50,21 @@ export class ObjFieldConfigComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  delete(model : LayerFieldsModel){
-    this.title = "obj-class-management-field_obj_field_delete_title";
-    this.subTitle = "obj-class-management-field_obj_class_delete_subtitle";
-    this.modalType = "delete";
-    this.deleteModal.open(model.id);
-  }
+
 
   onSubscribeSelectedLayer(layer: LayerListModel){
-    this.selectedLayer = layer;
-    this.page = 1;
-    this.searchKey = "";
-    this._searchbox.refresh();
-    this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey);
+    if(layer.code != 'null'){
+      this.selectedLayer = layer;
+      this.selectedLayerStatusCode = this.selectedLayer.status ? this.selectedLayer.status.code : '0';
+      this.page = 1;
+      this.searchKey = "";
+      this._searchbox.refresh();
+      this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey);
+    }else{
+      this.layerAttributes = [];
+      this.selectedLayerStatusCode = '';
+    }
+    
   }
 
   getList(layerCode: string, layerSubCode: string, searchKey: string) {
@@ -90,26 +95,99 @@ export class ObjFieldConfigComponent implements OnInit {
   openConstraintConfigModal(objField: LayerFieldsModel){
   }
 
-  onUpdateSuccess(){
-    this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey);
+  onUpdateSuccess(handlechange:string){
+    if(this.selectedLayerStatusCode == '1'){
+      this.onCreate_Table_Field.emit();
+    }
+    else{
+      if(handlechange == 'CreateTable'){
+        this.onCreate_Table_Field.emit();
+      }else{
+        this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey);
+      }
+    }
+  }
+   
+
+  handleModal(model:any, type:string){
+    if(type=='create'){
+      switch(this.selectedLayerStatusCode){
+        case '0':
+          this.title = "obj-class-management_table-create_confirm_title";
+          this.subTitle = "obj-class-management_table-create_confirm_content";
+          break;
+        case '2':
+          this.title = "obj-class-management_table-create_confirm_title";
+          this.subTitle = "obj-class-management_table-create_waiting-add_title";
+          break;
+        case '3':
+          this.title = "obj-class-management_table-create_waiting-delete_title";
+          this.subTitle = "obj-class-management_table-create_waiting-delete_content";
+          break;
+        default: 
+          break;   
+      }
+    }
+    else{
+      this.title = "obj-class-management-field_obj_field_delete_title";
+      this.subTitle = "obj-class-management-field_obj_class_delete_subtitle";
+    }
+    let data = {
+      model: model,
+      type: type,
+    }
+    this.modalType = type;
+    this.confirmModal.open(data);
   }
 
-  create(){
+
+  createObjField(){
     this._createModal.open(this.selectedLayer.code);
   }
 
-  submitDelete($event){
-    this.deleteModal.close();
-    this._deleteObjFile($event);
+  submit($event){
+    this.confirmModal.close();
+    if($event.type == 'create'){ // tạo mới bảng dữ liệu
+      if(this.selectedLayerStatusCode == '3'){  // đang chờ cập nhật xóa thuộc tính
+        this.handleStatus3Modal.open($event.model)
+      }
+      else{
+        this.createTableObj($event.model.code);
+      }
+    }else if($event.type == 'delete'){  // xóa thuộc tính
+      this.deleteObjFile($event.model.id); 
+    }
   }
-  
- _deleteObjFile(id: string){
+  submit3($event){
+    this.handleStatus3Modal.close();
+    this.confirmModal.close();
+    this.createTableObj($event.code);
+  }
+
+  createTableObj(objClassCode:string){
+    let data = {
+      objClassCode: objClassCode
+    }
+    this.layerListService.createTableObj(data).subscribe(rs=>{
+      let result = rs as ApiReturnModel;
+      if(result.code == 0){
+        this.toast.success(this.translate.instant('obj-class-management_table-create_success'));
+        this.onUpdateSuccess('CreateTable')
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  deleteObjFile(id: string){
   this.isShowLoading = true;
   this.layerListService.deleteLayerFieldV2(id).subscribe(rs => {
     let result = rs as ApiReturnModel;
     if (result.code == 0) {
       this.toast.success(this.translate.instant('obj-class-management-field_obj_field_delete_success_title'));
-      this.onUpdateSuccess()
+      this.onUpdateSuccess('delete')
     } else {
       if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
     }

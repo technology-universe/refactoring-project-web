@@ -19,7 +19,7 @@
               {{'validate-code_require' | translate}}
             </div>
             <div *ngIf="!code.errors.required && code.invalid">
-              {{'validate-code_invalid' | translate}}
+              {{'validate-code_invalid_codeplus' | translate}}
             </div>
           </div>
         </div>
@@ -61,13 +61,26 @@
           class="col-lg-4 col-md-5">{{'obj-class-management-field_data_type' |
           translate}}<required-notify></required-notify>:</label>
         <div class="col-lg-8 col-md-7">
-          <select formControlName="dataType" class="form-control custom-select" (change)="onSelectDataTypeField($event)"
+          <select formControlName="dataType" class="form-control custom-select" (change)="onSelectDataTypeField($event.target.value)"
             name="dataType" id="dataType">
             <option [value]="''">{{'busi-proc-e_form_design_select_datatype_placeholder' | translate}}</option>
             <option *ngFor="let field of listDataType" [value]="field.code"
               [selected]="selectedDataTypeFieldCode == field.code">{{field.name | translate}}</option>
           </select>
         </div>
+      </div>
+      <div class="row mb-1 pt-0 pb-0" #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed">
+      <!-- max length -->
+      <label for="dataType" for="SelectedParentField" class="col-lg-4 col-md-5">
+        {{'obj-class-management-field_maxlength' | translate}}:
+      </label>
+      <div class="col-lg-8 col-md-7">
+        <input type="number" class="form-control form-control-lg" id="maxLength"
+          formControlName="maxLength" placeholder="{{'obj-class-management-field_maxlength' | translate}}">
+        <div *ngIf="maxLength.invalid" class="error-status">
+          {{'validate-maxlength_invalid' | translate}}
+        </div>
+      </div>
       </div>
       <!-- Begin: Combobox -->
       <ng-container *ngIf="

@@ -29,6 +29,7 @@ export class CreateComponent implements OnInit {
 
   actionFormGroup: FormGroup;
   isCreateModal: boolean = false;
+  isCollapsed:boolean = true;
   listDataType;
   objClassCode = "";
   selectedDataTypeFieldCode: string = "";
@@ -242,7 +243,7 @@ export class CreateComponent implements OnInit {
   constructor(public authService: AuthService, private layerListService: LayerListService, public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal, public reportFormService: ReportFormService,) {
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     this.actionFormGroup = new FormGroup({
-      code: new FormControl('', [Validators.required, Validator.Anphanumeric]),
+      code: new FormControl('', [Validators.required, Validator.CodePlusValidator]),
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
       nameEn: new FormControl('', [Validators.required, Validator.EnglishValidator]),
       seqNum: new FormControl('', [Validators.required, Validators.max(99), Validators.min(1)]),
@@ -250,6 +251,7 @@ export class CreateComponent implements OnInit {
       allowShare: new FormControl('', [Validators.required]),
       allowStatistic: new FormControl('', []),
       dataType: new FormControl('', [Validators.required]),
+      maxLength: new FormControl(255, [Validators.min(1)]),
       dataSourceType: new FormControl('', []),
       dataSourceCode: new FormControl('', []),
       dataSourceApi: new FormControl('', []),
@@ -281,6 +283,9 @@ export class CreateComponent implements OnInit {
   }
   get dataType() {
     return this.actionFormGroup.get('dataType');
+  }
+  get maxLength() {
+    return this.actionFormGroup.get('maxLength');
   }
 
   get dataSourceType() {
@@ -333,6 +338,7 @@ export class CreateComponent implements OnInit {
       componentUI: componentUI,
       apiURL: apiURL,
       DataType: dataType,
+      maxSize: form.maxLength,
       AllowShare: parseFloat(form.allowShare),
       ValidateRegex : regex,
     } as CreateObjFieldModel;
@@ -406,6 +412,7 @@ export class CreateComponent implements OnInit {
   }
 
   loadData() {
+    this.isCollapsed = true;
     this.actionFormGroup.reset();
     this.actionFormGroup.setValue({
       code: "",
@@ -416,6 +423,7 @@ export class CreateComponent implements OnInit {
       allowStatistic: typeof this.data.allowStatistic === "number" ? this.data.allowStatistic : null,
       allowShare : typeof this.data.allowShare === "number" ? this.data.allowShare : 1,
       dataType: "",
+      maxLength: 255,
       dataSourceType: "",
       dataSourceCode: "",
       dataSourceApi: "",
@@ -453,7 +461,16 @@ export class CreateComponent implements OnInit {
     })
   }
 
-  onSelectDataTypeField($event) {
+  onSelectDataTypeField(eventMaxLength) {
+    if(eventMaxLength == this.dataTypeString || eventMaxLength == this.dataTypeMail || eventMaxLength == this.dataTypePhone){
+      this.isCollapsed = false;
+      if(!this.actionFormGroup.controls['maxLength'].valid){
+        this.actionFormGroup.controls['maxLength'].setValue('255');
+      }
+    }
+    else{
+      this.isCollapsed = true;
+    }
     this.resetSelectDataType();
   }
 

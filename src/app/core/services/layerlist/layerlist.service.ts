@@ -51,13 +51,13 @@ export class LayerListService {
     
     return this.http.get(url);
   }
-  getListByFuncCodeV2(funcCode: string, sort: string, sortBy: string, searchKey: string) {
+  getListByFuncCodeV2(funcCode: string, sort: string, sortBy: string, searchKey: string, tableStatus:string) {
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_LIST_V2)
       .replace("{searchKey}", searchKey)
       .replace("{sort}", sort)
       .replace("{sortBy}", sortBy)
-      .replace("{funcCode}", funcCode);
-    
+      .replace("{funcCode}", funcCode)
+      .replace("{status}",tableStatus);
     return this.http.get(url);
   }
 
@@ -271,4 +271,11 @@ export class LayerListService {
     return this.http.get(url);
   }
   //#endregion
+
+  // #table
+  public createTableObj(data:any){
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_CREATE_FIELDS_V2).concat('/generate');
+    return this.http.post(url, data);
+  }
+  // #endregion
 }
