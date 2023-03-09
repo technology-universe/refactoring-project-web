@@ -3,10 +3,10 @@
 // BEGIN: Navbar Section
 a {
   text-decoration: none;
-  color: $primary-color;
+  color: var(--primary-color);
   cursor: pointer;
   &:hover {
-    color: $secondary-color;
+    color: var(--secondary-color);
   }
 }
 
@@ -37,7 +37,7 @@ nav {
     }
 
     .fist {
-      color: $secondary-color;
+      color: var(--secondary-color);
     }
 
     .slogan {
@@ -46,13 +46,13 @@ nav {
 
       .title {
         font-size: 1.4rem !important;
-        color: $primary-color;
+        color: var(--primary-color);
         font-weight: 600 !important;
       }
 
       .sub-title {
         font-size: 0.875rem !important;
-        color: $font-secondary-color;
+        color: var(--font-secondary-color);
       }
     }
 
@@ -67,6 +67,7 @@ nav {
     justify-content: space-between;
     align-items: center;
     font-size: $font-size;
+    transition: $transition;
 
     li {
       list-style-type: none;
@@ -89,13 +90,13 @@ nav {
             height: 3px;
             bottom: 0;
             left: 0;
-            background-color: $secondary-color;
+            background-color: var(--secondary-color);
             transform-origin: bottom left;
             transition: $transition;
           }
 
           &.navbar__link--active {
-            color: $secondary-color;
+            color: var(--secondary-color);
 
             &:after {
               transform: scaleX(1);
@@ -130,15 +131,15 @@ nav {
         padding: 0.4rem 0.8rem;
         font-size: $font-size;
         font-weight: 600;
-        color: $primary-color;
-        border-color: $primary-color;
+        color: var(--primary-color);
+        border-color: var(--primary-color);
         transition: $transition;
 
         &:hover,
         &:focus,
         &:active {
-          color: $background-primary-color;
-          background: $primary-color;
+          color: var(--background-primary-color);
+          background: var(--primary-color);
         }
       }
     }
@@ -151,10 +152,10 @@ nav {
 
       &:checked {
         + .label {
-          background-color: $background-primary-color;
+          background-color: var(--font-primary-color);
 
           .switcher {
-            background-color: $background-primary-color;
+            background-color: var(--background-primary-color);
             transform: translateX(22px);
           }
         }
@@ -164,7 +165,7 @@ nav {
     .label {
       width: 50px;
       height: 29px;
-      background-color: $black-color;
+      background-color: var(--font-primary-color);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -174,7 +175,7 @@ nav {
       transition: $transition;
 
       .switcher {
-        background-color: $background-primary-color;
+        background-color: var(--background-primary-color);
         position: absolute;
         top: 5px;
         left: 4px;
@@ -203,11 +204,12 @@ nav {
       display: none;
 
       .bar {
-        background-color: $black-color;
+        background-color: var(--font-primary-color);
         display: block;
         width: 30px;
         height: 4px;
         margin: 6px auto;
+        transition: $transition;
       }
     }
     // END: Menu Button
@@ -218,7 +220,7 @@ nav {
 @media only screen and (max-width: 768px) {
   nav {
     ul {
-      background-color: $background-primary-color;
+      background-color: var(--background-primary-color);
       flex-direction: column;
       position: fixed;
       left: 100%;

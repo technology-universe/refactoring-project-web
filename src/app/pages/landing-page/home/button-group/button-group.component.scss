@@ -40,7 +40,7 @@
         margin: 0;
         width: 3rem;
         height: 3rem;
-        background: $primary-color;
+        background: var(--primary-color);
         border-radius: 1.625rem;
 
         .icon {
@@ -49,7 +49,7 @@
           top: 0;
           bottom: 0;
           margin: auto;
-          background: $white-color;
+          background: var(--white-color);
 
           &.arrow {
             @include transition(all, 0.45s, cubic-bezier(0.65, 0, 0.076, 1));
@@ -80,8 +80,8 @@
               right: 0.0625rem;
               width: 0.625rem;
               height: 0.625rem;
-              border-top: 0.125rem solid $white-color;
-              border-right: 0.125rem solid $white-color;
+              border-top: 0.125rem solid var(--white-color);
+              border-right: 0.125rem solid var(--white-color);
               transform: rotate(45deg);
             }
           }
@@ -97,7 +97,7 @@
         bottom: 0;
         padding: 0.75rem 0;
         margin: 0 0 0 1.85rem;
-        color: $primary-color;
+        color: var(--primary-color);
         font-weight: 700;
         line-height: 1.5;
         text-align: center;
@@ -119,21 +119,21 @@
 
     &.android {
       .circle {
-        background: $android-color;
+        background: var(--android-color);
       }
 
       .button-text {
-        color: $android-color;
+        color: var(--android-color);
       }
     }
 
     &.apple {
       .circle {
-        background: $apple-color;
+        background: var(--apple-color);
       }
 
       .button-text {
-        color: $apple-color;
+        color: var(--apple-color);
       }
     }
 
@@ -149,7 +149,7 @@
             transform: translate(1rem, 0);
 
             i {
-              color: $white-color;
+              color: var(--white-color);
             }
 
             &::before {
@@ -161,7 +161,7 @@
       }
 
       .button-text {
-        color: $white-color;
+        color: var(--white-color);
       }
     }
   }

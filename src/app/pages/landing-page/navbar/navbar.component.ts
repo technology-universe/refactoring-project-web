@@ -23,6 +23,9 @@ export class NavbarComponent implements OnInit {
   handleChangeMode($event) {
     const checked = $event.target.checked;
     this.isDarkMode = checked;
+    // const tags = document.getElementsByTagName('body');
+    // tags.item(0).classList.toggle('dark');
+    document.documentElement.setAttribute("data-theme", this.isDarkMode ? "dark" : "light");
   }
 
   handleToggleMenu($event) {

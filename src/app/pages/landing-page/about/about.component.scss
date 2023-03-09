@@ -10,6 +10,8 @@
       font-size: 0.875rem;
       font-style: oblique;
       text-align: left;
+      color: var(--font-primary-color);
+      transition: $transition;
     }
   }
 
@@ -26,7 +28,8 @@
     figure {
       font-size: 0.875rem;
       font-style: oblique;
-      color: $font-secondary-color;
+      color: var(--font-secondary-color);
+      transition: $transition;
 
       figcaption {
         text-align: center;
@@ -42,12 +45,13 @@
       left: 0;
       top: 50%;
       transform: translateY(-50%);
+      color: var(--font-primary-color);
 
       &:before {
         font-size: 3rem;
         padding: 0.5rem;
         border-radius: 50%;
-        transition: 0.4s;
+        transition: $transition;
       }
     }
 
@@ -59,10 +63,14 @@
 
       .card-title {
         margin: 0;
+        color: var(--font-primary-color);
+        transition: $transition;
       }
 
       .card-text {
         text-align: left;
+        color: var(--font-secondary-color);
+        transition: $transition;
       }
     }
 

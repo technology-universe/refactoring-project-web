@@ -52,7 +52,7 @@ $content-selector: '~ .content > section';
   left: 50%;
   transform: translateX(-50%);
   position: relative;
-  background: $background-primary-color;
+  // background: var(--background-primary-color);
   padding: 10px 50px 20px;
   // padding-bottom: 80px;
   width: 100%;
@@ -180,6 +180,8 @@ $content-selector: '~ .content > section';
       .description {
         padding-left: 0.5rem;
         padding-right: 0.5rem;
+        color: var(--font-primary-color);
+        transition: $transition;
       }
 
       .feature-body {
