@@ -1121,7 +1121,6 @@ export class MainComponent implements AfterViewInit {
       if (result.code == 0) {
         const data = result.data as LayerFieldsModel[];
         this.selectedLayerFieldsSearch = data;
-        console.log(this.selectedLayerFieldsSearch);/////////////////////////
 
         if (callback instanceof Function) {
           callback(data);

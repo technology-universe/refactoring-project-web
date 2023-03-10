@@ -116,7 +116,6 @@ export class ConfigModalComponent implements OnInit {
       newDepartment = this.selectedDepartment ? this.selectedDepartment : null;
       newConfig['department'] = newDepartment;
     }
-    // console.log(newConfig); 
     this.admstrService.update(newConfig, this.formalityId).subscribe(rs=>{
       const result = rs as ApiReturnModel;
       if(result.code == 0){
