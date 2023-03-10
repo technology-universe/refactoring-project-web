@@ -6,8 +6,6 @@ import { Component, Input, OnInit } from '@angular/core';
   styleUrls: ['./home.component.scss'],
 })
 export class HomeComponent implements OnInit {
-  @Input() isDarkMode: boolean;
-
   constructor() {}
 
   ngOnInit(): void {}

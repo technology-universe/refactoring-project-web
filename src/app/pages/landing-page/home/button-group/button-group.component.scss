@@ -15,7 +15,7 @@
   background-color: transparent;
   border-radius: 0.3rem;
 
-  button {
+  .btn {
     position: relative;
     display: inline-block;
     cursor: pointer;
@@ -166,15 +166,3 @@
     }
   }
 }
-
-// @supports (display: grid) {
-//   .container {
-//     display: grid;
-//     grid-template-columns: repeat(4, 1fr);
-//     grid-gap: 0.625rem;
-//     grid-template-areas: '. main main .' '. main main .';
-//     grid-area: main;
-//     align-self: center;
-//     justify-self: center;
-//   }
-// }

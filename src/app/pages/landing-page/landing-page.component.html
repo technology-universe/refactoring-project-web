@@ -1,5 +1,5 @@
 <!-- BEGIN: Header -->
-<div id="landing-page-header" [ngClass]="{ dark: isDarkMode }">
+<div id="landing-page-header">
   <div class="container">
     <app-navbar [menu]="menu"></app-navbar>
   </div>
@@ -7,11 +7,11 @@
 <!-- END: Header -->
 
 <!-- BEGIN: Content -->
-<div id="landing-page-body" [ngClass]="{ dark: isDarkMode }">
+<div id="landing-page-body">
   <!-- BEGIN: Home section -->
-  <section spyTarget="home" class="home" id="home" #home>
+  <section spyTarget="home" class="home" id="home">
     <div class="container">
-      <app-home [isDarkMode]="isDarkMode"></app-home>
+      <app-home></app-home>
     </div>
   </section>
   <!-- END: Home section -->
@@ -19,7 +19,7 @@
   <!-- BEGIN: About section -->
   <section spyTarget="about" class="about" id="about">
     <div class="container">
-      <app-about [isDarkMode]="isDarkMode"></app-about>
+      <app-about></app-about>
     </div>
   </section>
   <!-- END: About section -->
@@ -36,7 +36,7 @@
   <section spyTarget="customer" class="customer" id="customer">
     <div class="container">
       <div class="content-body">
-        <app-customer [isDarkMode]="isDarkMode"></app-customer>
+        <app-customer></app-customer>
       </div>
     </div>
   </section>

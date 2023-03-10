@@ -46,6 +46,7 @@
     position: relative;
     top: 5rem;
     background-color: var(--background-primary-color);
+    transition: $transition;
 
     .container {
       // width: 80%;

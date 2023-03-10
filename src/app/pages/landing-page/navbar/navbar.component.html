@@ -36,8 +36,8 @@
   <!-- BEGIN: Button Group -->
   <div class="button-group">
     <!-- BEGIN: Buttons -->
-    <button class="btn btn-outline-primary">Tải xuống</button>
-    <button class="btn btn-outline-primary">Đăng nhập</button>
+    <a class="btn btn-outline-primary" [routerLink]="'/'">Tải xuống</a>
+    <a class="btn btn-outline-primary" [routerLink]="'/'">Đăng nhập</a>
     <!-- END: Buttons -->
 
     <!-- BEGIN: Dark/light theme switcher -->
@@ -47,6 +47,7 @@
         class="checkbox"
         id="checkbox"
         (change)="handleChangeMode($event)"
+        [checked]="isDarkMode"
       />
       <label for="checkbox" class="label">
         <i class="mdi mdi-weather-sunny light"></i>

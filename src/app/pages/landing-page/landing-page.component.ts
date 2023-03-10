@@ -40,7 +40,6 @@ export class LandingPageComponent implements OnInit {
       path: 'gallery',
     },
   ];
-  isDarkMode: boolean = false;
 
   constructor(private spyService: ScrollSpyService) {}
 
@@ -50,10 +49,5 @@ export class LandingPageComponent implements OnInit {
 
   ngAfterViewInit() {
     this.spyService.spy({ thresholdBottom: 50 });
-  }
-
-  handleChangeMode($event) {
-    const checked = $event.target.checked;
-    this.isDarkMode = checked;
   }
 }

@@ -1,5 +1,4 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { ScrollSpyService } from 'ng-spy';
 
 @Component({
   selector: 'app-navbar',
@@ -8,24 +7,26 @@ import { ScrollSpyService } from 'ng-spy';
 })
 export class NavbarComponent implements OnInit {
   @Input() menu: any;
-  @Input() isDarkMode: boolean = false;
-
+  isDarkMode: boolean = JSON.parse(localStorage.getItem('isDarkMode'));
   isActiveMenu: boolean = false;
 
-  constructor(private spyService: ScrollSpyService) {}
+  constructor() {
+    document.documentElement.setAttribute(
+      'data-theme',
+      this.isDarkMode ? 'dark' : 'light'
+    );
+  }
 
   ngOnInit(): void {}
-
-  ngAfterViewInit() {
-    this.spyService.spy({ thresholdBottom: 50 });
-  }
 
   handleChangeMode($event) {
     const checked = $event.target.checked;
     this.isDarkMode = checked;
-    // const tags = document.getElementsByTagName('body');
-    // tags.item(0).classList.toggle('dark');
-    document.documentElement.setAttribute("data-theme", this.isDarkMode ? "dark" : "light");
+    localStorage.setItem('isDarkMode', JSON.stringify(this.isDarkMode));
+    document.documentElement.setAttribute(
+      'data-theme',
+      this.isDarkMode ? 'dark' : 'light'
+    );
   }
 
   handleToggleMenu($event) {

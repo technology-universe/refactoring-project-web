@@ -6,8 +6,6 @@ import { Component, Input, OnInit } from '@angular/core';
   styleUrls: ['./button-group.component.scss'],
 })
 export class ButtonGroupComponent implements OnInit {
-  @Input() isDarkMode: boolean;
-
   constructor() {}
 
   ngOnInit(): void {}
