@@ -1,0 +1,44 @@
+.left-260px {
+  left: 260px;
+  display: none;
+}
+
+.left-70px {
+  left: 70px;
+}
+
+.toggle-button {
+  padding: 0.8rem 0.1rem;
+  top: 50px;
+  z-index: 1000;
+  border-radius: 0px 5px 5px 0px;
+  opacity: 0.6;
+}
+
+.toggle-button:hover {
+  opacity: 1;
+}
+
+.menu-toggle-button {
+  display: none;
+}
+
+@media (max-width: 992px) {
+  .toggle-button {
+    display: none;
+  }
+
+  .menu-toggle-button {
+    display: block;
+    top: 0.5rem;
+    right: 1rem;
+    padding: 0.5rem;
+    z-index: 1000;
+    opacity: 0.8;
+    border-radius: 50%;
+  }
+
+  .menu-toggle-button:hover {
+    opacity: 1;
+  }
+}
