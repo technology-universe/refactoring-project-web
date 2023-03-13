@@ -1283,6 +1283,7 @@
     "backup_data-quick_backup-invalid_path": "Đường dẫn không hợp lệ",
     "backup_data-quick_backup-success": "Sao lưu thành công",
     "backup_data-period_time": "Thời gian sao lưu định kỳ",
+    "backup_data-config": "Cấu hình sao lưu",
     "backup_data-save_folder": "Thư mục lưu trữ sao lưu",
     "backup_data-last": "Cuối cùng",
     "backup_data-first": "Đầu tiên",
@@ -1293,7 +1294,10 @@
     "backup_data-warning_status": "Vui lòng điền đủ thông tin trước khi lưu cấu hình sao lưu",
     "backup_data-success_status": "Lưu cấu hình sao lưu thành công",
     "backup_data-quick_backup_title": "Chắc chắn sao lưu cơ sở dữ liệu?",
-    "backup_data-quick_backup_subtitle": "Sau khi dữ liệu sao lưu thành công sẽ được lưu trữ vào đường dẫn bên dưới (có thể thay đổi tùy mục đích sử dụng)",
+    "backup_data-quick_backup_subtitle": "Tiến hành sao lưu ngay cơ sở dữ liệu hiện tại.",
+    "backup_data-quick_backup-success-async": "Đã thực hiện sao lưu, hệ thống sẽ tiến hành gửi email thông báo khi quá trình sao lưu hoàn tất.",
+    "backup_data-quick_backup-success": "Sao lưu thành công",
+    "backup_data-quick_backup-failed": "Sao lưu thất bại",
 
     "criteria-object-field-extended_title": "Thuộc tính mở rộng",
 

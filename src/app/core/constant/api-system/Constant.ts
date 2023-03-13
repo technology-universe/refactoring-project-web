@@ -139,6 +139,10 @@ export const Constant = {
     TOKEN_THIRD_PARTY_CRUD: 'TokenThirdParty/{id}',
     TOKEN_THIRD_PARTY_EMAIL : 'TokenThirdParty/Mail/{id}',
 
+    // BACKUP
+    QUICK_BACKUP: 'Configuration/backup?database={database}',
+    GET_BACKUP_CONFIG: 'SyncTask?sortBy={sortBy}&sortOrder={sortOrder}&searchKey=&type=backup',
+    CRUD_CONFIG: 'SyncTask',
     //LGSP
     SYS_LGSP_CONNECTION: 'SysThirdParty',
     SYS_LGSP_CONNECTION_CRUD: 'SysThirdParty/{id}',
