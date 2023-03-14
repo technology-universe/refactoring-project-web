@@ -739,6 +739,7 @@ export const Constant = {
     ENTERPRISE_LIST: 'EnterprisesDPI?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     ENTERPRISE_LIST_PAGING: 'EnterprisesDPI/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}',
     ENTERPRISE_GET_BY_ID: 'EnterprisesDPI/{id}',
+    ENTERPRISE_LIST_CRUD: 'EnterprisesDPI',
 
     SUPPORT_INDUSTRY_LIST: 'SupportIndustry?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     SUPPORT_INDUSTRY_PARENT_LIST: 'SupportIndustry/parent?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',

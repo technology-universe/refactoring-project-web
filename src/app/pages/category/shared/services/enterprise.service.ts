@@ -4,6 +4,9 @@ import { HttpClient } from '@angular/common/http';
 import { Constant } from '@core/constant/api-main/Constant';
 import { TranslateService } from '@ngx-translate/core';
 import { CacheAll } from '@core/lib/cache';
+import { EnterpriseDpiModel } from '@app/shared/models/main.model';
+
+
 
 @Injectable({
     providedIn: 'root'
@@ -36,4 +39,18 @@ export class EnterpriseService {
             .replace("{searchKey}", searchKey);
         return this.http.get(url);
     }
+    createEntDPI(data){
+        const url = this.itdApiUrl.concat(Constant.ENTERPRISE_LIST_CRUD);  
+        return this.http.post(url, data);
+      }
+       
+    updateEntDPI(entDPI_id: string, data){
+        const url = this.itdApiUrl.concat(Constant.ENTERPRISE_LIST_CRUD) + `/${entDPI_id}`;
+        return this.http.put(url, data);
+      }
+    
+    deleteEntDPI(entDPI_id: string){
+        const url = this.itdApiUrl.concat(Constant.ENTERPRISE_LIST_CRUD) + `/${entDPI_id}`;
+        return this.http.delete(url);
+      }
 }

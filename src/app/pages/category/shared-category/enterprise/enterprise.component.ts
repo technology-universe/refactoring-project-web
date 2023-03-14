@@ -10,6 +10,9 @@ import { EnterpriseModel } from '../../shared/models/enterprise.model';
 import { EnterpriseService } from '../../shared/services/enterprise.service';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { CreateComponent } from './create/create.component';
+import { EnterpriseDpiModel } from '@app/shared/models/main.model';
+import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 
 @Component({
   selector: 'app-enterprise',
@@ -22,13 +25,22 @@ export class EnterpriseComponent implements OnInit {
   //pagination
   page: number
   pageSize: number = 10;
-  listEnterprise: EnterpriseModel[] = []
+  listEnterprise: EnterpriseDpiModel[] = []
   numOfPage: any
   searchKey: string = ""
   sortBy: string = 'code'
   sortOrder: string = 'asc'
   isSearch: boolean = false;
   isLoading: boolean = false;
+
+  // action
+  @ViewChild(CreateComponent) _actionModal: CreateComponent;
+  @ViewChild(ConfirmModalComponent) deleteModal;
+
+  // delete modal
+  title: string;
+  subTitle: string;
+  modalType: string;
 
   constructor(public authService: AuthService, private router: Router, private service: EnterpriseService, public toast: ToastrService,
     private basicService: BasicService, public activatedRoute: ActivatedRoute, private routerService: Router,
@@ -79,6 +91,42 @@ export class EnterpriseComponent implements OnInit {
   detail(id: string) {
     this.routerService.navigate(['category/shared/9/detail', id], { queryParams: {} });
   }
+  create() {
+    // autoForm
+    this._actionModal.open(null,'create');
+  }
+  update(id: string, enterprise:any) {
+    // autoForm
+    this._actionModal.open(enterprise,'update');
+  }
+  onActionSuccess(){
+    this.getEnterprise(this.page, this.sortBy, this.sortOrder, this.searchKey);
+  }
 
+  delete(id: string){
+    this.title = "category-enterprise-delete-title";
+    this.subTitle = "category-enterprise-delete-content";
+    this.modalType = "delete";
+    let data = {
+      type: "delete",
+      id: id
+    }
+    this.deleteModal.open(data);
+  }
+  submit($event){
+    this.deleteModal.close();
+    this.service.deleteEntDPI($event.id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant('global_delete_success'));
+        this.getEnterprise(this.page, this.sortBy, this.sortOrder, this.searchKey);   
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+  
   syncConfig() { }
 }
