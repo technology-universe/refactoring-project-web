@@ -78,4 +78,16 @@ export class AdministrativeUnitService {
         const url = this.catApiUrl.concat(Constant.WARD_GET)
         return this.http.get(url)
     }
+    deleteProvince(id:string){
+        let url = this.catApiUrl.concat(Constant.PROVINCE_UPDATE).replace('{id}', id);
+        return this.http.delete(url);
+    }
+    deleteDistrict(id:string){
+        let url = this.catApiUrl.concat(Constant.DISTRICT_UPDATE).replace('{id}', id);
+        return this.http.delete(url);
+    }
+    deleteWard(id:string){
+        let url = this.catApiUrl.concat(Constant.WARD_UPDATE).replace('{id}', id);
+        return this.http.delete(url);
+    }
 }
