@@ -1,3 +1,4 @@
+import { NationalityModel } from "@app/pages/category/shared/models/nationality.model";
 import { ShapeModel } from "./global.model";
 
 export class ObjClassModel {
@@ -60,9 +61,8 @@ export class EnterpriseDpiModel {
     address: string;
     email: string;
     phoneNumber: string;
-    establishYear: string;
+    establishYear: string;//năm thành lập
     note: string;
-    economicSectors: EconomicSectorModel[];
     id: string;
     objectId: number;
     status: string;
@@ -70,18 +70,20 @@ export class EnterpriseDpiModel {
     shape: ShapeModel;
     ward: any;
     district: any;
-    legalRep: string;
-    charterCapital:	number;
-    mainSector: EconomicSectorModel;
+    Nationality: NationalityModel;
+    charterCapital:	number;//vốn điều lệ
+    mainSector: EconomicSectorModel; //ngành ngề chính
     enterpriseStatus: number;
-    registrationChange:	string;
-    numberOfLabor: number;
-    group: EconomicSectorModel;
-    type: ObjTypeModel;
-    enterpriseType:	ObjTypeModel;
+    numberOfLabor: number; //số lượng lao động
+    groupLevel2: EconomicSectorModel;
+    type: ObjTypeModel;//loại hình doanh nghiệp
+    enterpriseType:	ObjTypeModel;//loại doanh nghiệp
     createdAt: string;
     updatedAt: string;
     statusUpdAt: string;
+    legalRep:string; //người đại diện pháp luật
+    registrationChange:string //Ngày đăng kí thay đổi
+    economicSectors:EconomicSectorModel[];
 }
 
 export class EconomicSectorModel { 

@@ -8,10 +8,12 @@ import { MainComponent } from './main/main.component';
 import { Level1Component } from './level1/level1.component';
 import { Level2Component } from './level2/level2.component';
 import { Level3Component } from './level3/level3.component';
+import { CreateComponent } from './main/create/create.component';
+import { DetailComponent } from './main/detail/detail.component';
 
 
 @NgModule({
-  declarations: [MainComponent, Level1Component, Level2Component, Level3Component], // CreateComponent, DetailComponent
+  declarations: [MainComponent, Level1Component, Level2Component, Level3Component, CreateComponent, DetailComponent], // CreateComponent, DetailComponent
   imports: [
     CommonModule,
     AdministrativeUnitRoutingModule,

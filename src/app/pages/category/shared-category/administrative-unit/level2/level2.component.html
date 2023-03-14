@@ -13,6 +13,7 @@
                 <button *ngIf="isAdmin()" (click)="syncConfig()" class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i>
                     {{"log_system-sync" |
                     translate}}</button>
+                <button (click)="create()" class="btn btn-primary" ><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
             </div>
         </div>
     </div>
@@ -40,12 +41,21 @@
                     <tr class="header-table-fix">
                         <th style="width: 50%" class="text-center">{{'category-district-code' | translate}}</th>
                         <th class="text-center">{{'category-district-name' | translate}}</th>
+                        <th class="text-center">{{'global_action' | translate}}</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr *ngFor="let district of listDistrict | slice: (page-1) * pageSize : page * pageSize">
                         <td class="text-center" style="height: 45px;">{{district.code}}</td>
                         <td class="text-center">{{district.name}}</td>
+                        <td class="text-center">
+                            <button class="btn btn-action" title="{{'category-district-detail' | translate}}"
+                            (click)="detail(district)"><span class="mdi mdi-eye text-success"></span></button>
+                            <button class="btn btn-action" title="{{'category-district-update' | translate}}"
+                            (click)="update(district)"><span class="mdi mdi-pencil text-warning"></span></button>
+                            <button class="btn btn-action" title="{{'category-district-delete' | translate}}"
+                            (click)="delete(district)"><span class="mdi mdi-delete text-danger"></span></button>
+                        </td>
                     </tr>
                 </tbody>
             </table>

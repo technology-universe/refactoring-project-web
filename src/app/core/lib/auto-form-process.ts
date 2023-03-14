@@ -59,16 +59,13 @@ export class AutoFormProcess {
             type: field.dataType,
             name: field.name,
             seqNumber: field.seqNum,
-            value: isCreateForm
-              ? null
-              : data[Basic.lowercaseFirstLetter(field.code)],
+            value: isCreateForm ? null : data[Basic.lowercaseFirstLetter(field.code)],
             apiUrl: field.apiURL ? field.apiURL : "",
             componentUi: field.componentUI ? field.componentUI : "",
             required: typeof field.required == "number" ? field.required : 0,
             parentCode: field.parentCode ? field.parentCode : "",
             parentCondition: field.parentCondition ? field.parentCondition : "",
-            preventEdit:
-              typeof field.preventEdit == "number" ? field.preventEdit : 0,
+            preventEdit: typeof field.preventEdit == "number" ? field.preventEdit : 0,
             regex: field.validateRegex ? field.validateRegex : field.code.toUpperCase(),
             maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
             minSize: typeof field.minSize == "number" ? field.minSize : null,
@@ -116,8 +113,7 @@ export class AutoFormProcess {
             value = null;
           } else {
             let currentValue = data[Basic.lowercaseFirstLetter(field.code)]
-              ? data[Basic.lowercaseFirstLetter(field.code)]
-              : null;
+              ? data[Basic.lowercaseFirstLetter(field.code)] : null;
             if (currentValue) {
               value = [];
               for (let item of currentValue) {
@@ -252,9 +248,16 @@ export class AutoFormProcess {
       let _value = value as any;
       if (_value.componentUi == "Combobox(SingleChoice)") {
         if (_value.value) {
-          obj[key] = {
-            code: _value.value,
-          };
+          if(key.toLowerCase() == 'nationality'){
+            obj[key] = {
+              code: _value.value,
+              code2: _value.value
+            };
+          }else{
+            obj[key] = {
+              code: _value.value,
+            };
+          }  
         } else {
           obj[key] = null;
         }
