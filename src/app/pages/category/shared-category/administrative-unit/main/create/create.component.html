@@ -25,7 +25,7 @@
                                                 {{'validate-code_require' | translate}}
                                             </div>
                                             <div *ngIf="!code.errors.required && code.invalid">
-                                                {{'validate-code_invalid' | translate}}
+                                                {{ validate_code | translate}}
                                             </div>
                                             </div>
                                         </div>

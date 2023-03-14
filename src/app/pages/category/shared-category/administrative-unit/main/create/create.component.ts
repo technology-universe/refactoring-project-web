@@ -30,6 +30,9 @@ export class CreateComponent implements OnInit {
   name_active:string; 
   data:any;
 
+  // validate
+  validate_code:string;
+
   listProvince:any[];
   listDistrict:any[];
    //form
@@ -136,20 +139,21 @@ export class CreateComponent implements OnInit {
     switch(active){
       case 'province':
         this.actionFormGroup = new FormGroup({
-          code: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.CodeValidator]),
+          code: new FormControl('', [Validators.required, Validators.maxLength(2), Validator.NumberValidator]),
           name: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),     
         });
         //
         this.title = 'category-province'
         this.code_active = 'category-province-code';
         this.name_active = 'category-province-name';
+        this.validate_code = "validate-category-province_code_invalid";
         //
         this.isShowProvinceCbb = false;
         this.isShowDistrictCbb = false;
         break;
       case 'district':
         this.actionFormGroup = new FormGroup({
-          code: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.CodeValidator]),
+          code: new FormControl('', [Validators.required, Validators.minLength(2),Validators.maxLength(4), Validator.NumberValidator]),
           name: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),     
           provinceCode: new FormControl(provinceCode, [Validators.required]),
         });
@@ -157,6 +161,7 @@ export class CreateComponent implements OnInit {
         this.title = 'category-district'
         this.code_active = 'category-district-code';
         this.name_active = 'category-district-name';
+        this.validate_code = "validate-category-district_code_invalid";
         //
         this.isShowProvinceCbb = true;
         this.isShowDistrictCbb = false;
@@ -164,7 +169,7 @@ export class CreateComponent implements OnInit {
         break;
       case 'ward':
         this.actionFormGroup = new FormGroup({
-          code: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.CodeValidator]),
+          code: new FormControl('', [Validators.required, Validators.minLength(2),Validators.maxLength(4), Validator.NumberValidator]),
           name: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),     
           districtCode: new FormControl(districtCode, [Validators.required]),
           provinceCode: new FormControl(provinceCode, [Validators.required]),
@@ -174,6 +179,7 @@ export class CreateComponent implements OnInit {
         this.title = 'category-ward'
         this.code_active = 'category-ward-code';
         this.name_active = 'category-ward-name';
+        this.validate_code = "validate-category-ward_code_invalid";
         //
         this.isShowProvinceCbb = true;
         this.isShowDistrictCbb = true;
