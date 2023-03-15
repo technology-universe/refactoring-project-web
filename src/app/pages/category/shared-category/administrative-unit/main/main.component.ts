@@ -118,7 +118,7 @@ export class MainComponent implements OnInit {
         case 'level2':
           this.level2.reload();
           break;
-        case 'level2':
+        case 'level3':
           this.level3.reload();
           break;
        }

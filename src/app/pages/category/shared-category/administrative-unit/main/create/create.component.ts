@@ -54,7 +54,6 @@ export class CreateComponent implements OnInit {
   ngOnInit(): void {
     if (!this.centerPage) this.centerPage = false;
     if (!this.size) this.size = 'md'; //size: sm, md, lg
-    this.getListProvince();
   }
 
   get code() {
@@ -132,10 +131,12 @@ export class CreateComponent implements OnInit {
     }
     
   }
-  open(data:any,provinceCode:string,districtCode:string,type:string, active:string){
+  async open(data:any,provinceCode:string,districtCode:string,type:string, active:string){
     this.data = data;
     this.active = active;
     this.isCreateModal = type == 'create' ? true : false;
+    await this.getListProvince();
+    await this.getListDistrict(provinceCode);
     switch(active){
       case 'province':
         this.actionFormGroup = new FormGroup({
@@ -153,7 +154,7 @@ export class CreateComponent implements OnInit {
         break;
       case 'district':
         this.actionFormGroup = new FormGroup({
-          code: new FormControl('', [Validators.required, Validators.minLength(2),Validators.maxLength(4), Validator.NumberValidator]),
+          code: new FormControl('', [Validators.required, Validators.minLength(2),Validators.maxLength(3), Validator.NumberValidator]),
           name: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),     
           provinceCode: new FormControl(provinceCode, [Validators.required]),
         });
@@ -169,12 +170,11 @@ export class CreateComponent implements OnInit {
         break;
       case 'ward':
         this.actionFormGroup = new FormGroup({
-          code: new FormControl('', [Validators.required, Validators.minLength(2),Validators.maxLength(4), Validator.NumberValidator]),
+          code: new FormControl('', [Validators.required, Validators.minLength(2),Validators.maxLength(5), Validator.NumberValidator]),
           name: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),     
           districtCode: new FormControl(districtCode, [Validators.required]),
           provinceCode: new FormControl(provinceCode, [Validators.required]),
         });
-        this.getListDistrict(provinceCode);
         //
         this.title = 'category-ward'
         this.code_active = 'category-ward-code';
@@ -190,8 +190,8 @@ export class CreateComponent implements OnInit {
     this.loadModal(provinceCode,districtCode);
   }
 
-  getListProvince(){
-    this.adminService.getProvince('name', 'asc', '').subscribe(data => {
+  async getListProvince(){
+    await this.adminService.getProvince('name', 'asc', '').toPromise().then(data => {
       let result = data as ApiReturnModel
       if (result.code === 0) {
           this.listProvince = result['data'];
@@ -203,9 +203,8 @@ export class CreateComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
-  getListDistrict(proCode:string){
-    if(!this.listDistrict){
-      this.adminService.getDistrictWithProviceCode(proCode,'name','asc','').subscribe(data => {
+  async getListDistrict(proCode:string){
+    await this.adminService.getDistrictWithProviceCode(proCode,'name','asc','').toPromise().then(data => {
         let result = data as ApiReturnModel
         if (result.code === 0) {
             this.listDistrict = result['data'];
@@ -215,9 +214,7 @@ export class CreateComponent implements OnInit {
         }
       }, error => {
         this.toast.error(error.message);
-      })
-    }
-    
+      }) 
   }
   openModal() {
     this.modalReference = this.modalService.open(this.modal, {
