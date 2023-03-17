@@ -1,0 +1,45 @@
+<div class="card full-height">
+    <div class="card-body">
+        <div class="detail-page">
+            <div class="title">
+                <span>{{'layer_config-title' | translate}}</span>
+                <!-- <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="openEditGroupModal()"><span class="mdi mdi-pencil text-secondary hover-primary"></span></button> -->
+                <!-- <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span> -->
+            </div> 
+            <div class="row">
+                <div class="col-12 pb-2 pt-0">
+                    <div class="group-right-items row">
+                        <searchbox style="width: 20em;" class="app-search mr-2" [id]='"GroupLayerConfigSearchId"'></searchbox>
+                        <button class="btn btn-primary" (click)="openCreateModal()"><i class="mdi mdi-plus"></i> {{"group_layer-group_config_add_layer" | translate}}</button>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
+                    <ngb-tab id="show">
+                        <ng-template ngbTabTitle>
+                           <b class="p-4">{{"Hiện" | translate}}</b> 
+                        </ng-template>
+                        <ng-template ngbTabContent>
+                            <layer-status [totalLayerChild]="totalShowLayers" [isShow]="true" [layerChild]="showLayerChild" (onAction)="handleAction($event)"></layer-status>
+                        </ng-template>
+                    </ngb-tab>
+                    <ngb-tab id="hide">
+                        <ng-template ngbTabTitle>
+                            <b class="p-4">{{"Ẩn" | translate}}</b>
+                        </ng-template>
+                        <ng-template ngbTabContent>
+                            <layer-status [totalLayerChild]="totalHideLayers" [isShow]="false" [layerChild]="hideLayerChild" (onAction)="handleAction($event)"></layer-status>
+                        </ng-template>
+                    </ngb-tab>
+                </ngb-tabset>
+            </div>
+
+        </div>
+    </div>
+    
+</div>
+<create-layer-modal (onSubmit)="submitAddLayers($event)"></create-layer-modal>
+<update-layer-modal (onUpdate)="update($event)"></update-layer-modal>
+<detail-layer-modal></detail-layer-modal>
+<confirm-modal #deleteModal (onClick)="delete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

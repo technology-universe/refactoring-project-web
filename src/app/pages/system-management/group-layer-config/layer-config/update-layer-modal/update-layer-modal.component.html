@@ -1,0 +1,142 @@
+<ng-template #updateModal let-modal>
+  <div class="modal-header bg-white">
+    <h5 class="modal-title">{{'layer-config_update_title' | translate}}</h5>
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body bg-white">
+    <form class="form" [formGroup]='actionFormGroup'>
+      <div class="row mb-1 pt-0 pb-0">
+        <label for="code" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'layer_config_code' |
+          translate}}<required-notify></required-notify>:</label>
+        <div class="col-lg-8 col-md-7">
+          <input [autofocus] type="text" class="form-control form-control-lg" id="code" formControlName="code"
+            placeholder="{{'layer_config_code' | translate}}">
+          <div *ngIf="code.invalid && (code.dirty || code.touched)" class="error-status">
+            <div *ngIf="code.errors.required">
+              {{'validate-code_require' | translate}}
+            </div>
+            <div *ngIf="!code.errors.required && code.invalid">
+              {{'validate-code_invalid_codeplus' | translate}}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mb-1 pt-0 pb-0">
+        <label for="code_on_db" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{
+          'layer_config_codeondb' | translate}}
+          <required-notify></required-notify>:
+        </label>
+        <div class="col-lg-8 col-md-7">
+          <input type="text" class="form-control form-control-lg" id="codeOnDb" formControlName="codeOnDb"
+            placeholder="{{'layer_config_codeondb' | translate}}" />
+          <div *ngIf="codeOnDb.invalid && (codeOnDb.dirty || codeOnDb.touched)" class="error-status">
+            <div *ngIf="codeOnDb.errors.required">
+              {{ 'validate-code_on_db_require' | translate }}
+            </div>
+            <div *ngIf="!codeOnDb.errors.required && codeOnDb.invalid">
+              {{ 'validate-code_invalid' | translate }}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mb-1 pt-0 pb-0">
+        <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'layer_config_name' |
+          translate}}<required-notify></required-notify>:</label>
+        <div class="col-lg-8 col-md-7">
+          <input type="text" class="form-control form-control-lg" id="name" formControlName="name"
+            placeholder="{{'layer_config_name' | translate}}">
+          <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
+            <div *ngIf="name.errors.required">
+              {{'validate-name_require' | translate}}
+            </div>
+            <div *ngIf="!name.errors.required && name.invalid">
+              {{'validate-name_invalid' | translate}}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mb-1 pt-0 pb-0">
+        <label for="nameEn" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{ 'layer_config_nameen' | translate
+          }}<required-notify></required-notify>:</label>
+        <div class="col-lg-8 col-md-7">
+          <input type="text" class="form-control form-control-lg" id="nameEn" formControlName="nameEn"
+            placeholder="{{ 'layer_config_nameen' | translate }}" />
+          <div *ngIf="nameEn.invalid && (nameEn.dirty || nameEn.touched)" class="error-status">
+            <div *ngIf="nameEn.errors.required">
+              {{ 'validate-perm_obj_name_en_require' | translate }}
+            </div>
+            <div *ngIf="!nameEn.errors.required && nameEn.invalid">
+              {{ 'validate-perm_obj_name_en_invalid' | translate }}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mb-1 pt-0 pb-0">
+        <label for="funcModuleCode" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{
+          'layer_config_funcmodulecode' | translate
+          }}<required-notify></required-notify>:</label>
+        <div class="col-lg-8 col-md-7">
+          <select formControlName="funcModuleCode" class="form-control custom-select edit-form" name="funcModuleCode">
+            <option disabled value="">{{'permission-perm_obj_select-funcmodulecode' | translate}}</option>
+            <option *ngFor="let funcModule of listFuncModule" [ngValue]="funcModule.code">
+              {{ funcModule.name | translate }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="row mb-1 pt-0 pb-0">
+        <label for="hasPerm" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{ 'layer_config_hasperm' |
+          translate}}<required-notify></required-notify>:</label>
+        <div class="col-lg-8 col-md-7">
+          <select formControlName="hasPerm" class="form-control custom-select edit-form" name="hasPerm">
+            <option value="">{{ 'global_selectbox-title' | translate }}</option>
+            <option value="1">{{ 'global_true' | translate }}</option>
+            <option value="0">{{ 'global_false' | translate }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="row mb-1 pt-0 pb-0">
+        <label for="hasShape" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{ 'layer_config_hasshape' |
+          translate
+          }}<required-notify></required-notify>:</label>
+        <div class="col-lg-8 col-md-7">
+          <select formControlName="hasShape" class="form-control custom-select edit-form" name="hasShape">
+            <option value="">{{ 'global_selectbox-title' | translate }}</option>
+            <option value="1">{{ 'global_true' | translate }}</option>
+            <option value="0">{{ 'global_false' | translate }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="row mb-1 pt-0 pb-0">
+        <label for="seqNum" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">
+          {{'layer_config_seqnum' | translate}}:
+        </label>
+        <div class="col-lg-8 col-md-7">
+          <input type="number" class="form-control form-control-lg" id="seqNum" formControlName="seqNum"
+            placeholder="{{'layer_config_seqnum' | translate}}">
+          <div *ngIf="seqNum.invalid" class="error-status">
+            {{'validate-minlength-integer' | translate}}
+          </div>
+        </div>
+      </div>
+      <div class="row mb-1 pt-0 pb-0">
+        <label for="status" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'layer_config_status'|
+          translate}}<required-notify></required-notify>:</label>
+        <div class="col-lg-8 col-md-7">
+          <select formControlName="status" class="form-control custom-select edit-form" name="status" id="status">
+            <option disabled [value]="">{{'global_selectbox-status' | translate}}</option>
+            <option *ngFor="let status of listStatus" [value]="status.code">{{status.name}}</option>
+          </select>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer bg-white">
+    <button type="button" class="btn btn-success mr-2 p-2" [disabled]="isValid()"
+      (click)="clickLink()">{{'global_submit' | translate}}</button>
+    <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_cancel' |
+      translate}}</button>
+  </div>
+</ng-template>

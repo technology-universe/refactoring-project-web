@@ -22,8 +22,10 @@ export class LayerListModel {
     vectorImageLayer?: VectorImage<VectorSource>;
     status?:{
         code:string;
+        name:string;
     }       
     statusCode: string;
+    seqNumInGroup: string;
 }
 
 export class DepartmentModel{

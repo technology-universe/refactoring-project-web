@@ -183,7 +183,16 @@ export class LayerListService {
     return this.http.put(url, data);
   }
   //#endregion  
-
+  //#region layer config
+  getListShowByGroup(searchKey: string) {
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_CONFIG_LIST_BY_GROUP).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA");
+    return this.http.get(url);
+  }
+  updateStatusLayer(layer){
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_UPDATE).replace('{layer_id}', layer.id);
+    return this.http.put(url, layer);
+  }
+  //#endregion
   //#region survey layer
   getListSurvey(layerCode: string) {
     let statusCodes = "1,2";
