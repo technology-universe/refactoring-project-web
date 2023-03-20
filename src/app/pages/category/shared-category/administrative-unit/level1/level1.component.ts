@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, SimpleChange, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, SimpleChange, Output, EventEmitter, ViewChild } from '@angular/core';
 import { ProvinceModel } from '@app/pages/category/shared/models/administrative-unit.model';
 import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
@@ -48,6 +48,10 @@ export class Level1Component implements OnInit {
     isSearch: boolean = false;
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
+    // CRUD
+    @Input() active: string;
+    @Output() action = new EventEmitter<any>();
+    
     constructor(public authService: AuthService, private routerService: Router, private service: AdministrativeUnitService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
         public translate: TranslateService, private lgspService: LgspService,
@@ -73,6 +77,9 @@ export class Level1Component implements OnInit {
         return this.userPermService.isAdmin()
     }
 
+    reload(){
+        this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+    }
     getProvince(sortBy: string, sortOrder: string, searchKey: string) {
         this.service.getProvince(sortBy, sortOrder, searchKey).subscribe(data => {
             let result = data as ApiReturnModel
@@ -298,4 +305,37 @@ export class Level1Component implements OnInit {
         this.isLoading = true
         this.getListFromLgspDVC()
     }
+    // CRUD
+    detail(province:ProvinceModel) {
+        // this._detailModal.open();
+        let actionModel = {
+            data: province,
+            type:'detail'
+        }
+        this.action.emit(actionModel);
+    }
+    create() {
+        // this._actionModal.open(null,'create', active);
+        let actionModel = {
+            data: null,
+            type:'create'
+        }
+        this.action.emit(actionModel);
+    }
+    update(province:any) {
+        // this._actionModal.open(ward,'update', active);
+        let actionModel = {
+            data: province,
+            type:'update'
+        }
+        this.action.emit(actionModel);
+    }
+    delete(province:any){
+        let actionModel = {
+            data: province,
+            type:'delete'
+        }
+        this.action.emit(actionModel);
+    }
+
 }

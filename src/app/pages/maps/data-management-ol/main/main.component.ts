@@ -40,6 +40,7 @@ import { PopupEditorComponent } from '../reused/popup-editor/popup-editor.compon
 import { ExportResultModalComponent } from '../shared/components/export-result-modal/export-result-modal.component';
 import { WidgetType } from '../shared/configs/widget-type.config';
 import TileSource from 'ol/source/Tile';
+import { debug } from 'console';
 
 @Component({
   selector: 'app-main',
@@ -899,7 +900,6 @@ export class MainComponent implements AfterViewInit {
     if (!feature) return;
 
     this._getDataSingleHighlightFeature(dataId, layer);
-
     singleHighlightSource.addFeature(feature);
 
     const geometry = feature.getGeometry();

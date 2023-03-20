@@ -7,7 +7,7 @@
                         {{"category-province" | translate}}
                     </ng-template>
                     <ng-template ngbTabContent>
-                        <app-level1></app-level1>
+                        <app-level1 (action)="action($event)"></app-level1>
                     </ng-template>
                 </ngb-tab>
                 <ngb-tab id="district">
@@ -15,7 +15,7 @@
                         {{"category-district" | translate}}
                     </ng-template>
                     <ng-template ngbTabContent>
-                        <app-level2></app-level2>
+                        <app-level2 (action)="action($event)"></app-level2>
                     </ng-template>
                 </ngb-tab>
                 <ngb-tab id="ward">
@@ -23,10 +23,13 @@
                         {{"category-ward" | translate}}
                     </ng-template>
                     <ng-template ngbTabContent>
-                        <app-level3></app-level3>
+                        <app-level3 (action)="action($event)"></app-level3>
                     </ng-template>
                 </ngb-tab>
             </ngb-tabset>
         </div>   
     </div>
 </div>
+<app-create (onActionSuccess)="onActionSuccess($event)"></app-create>
+<app-detail></app-detail>
+<confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="content" [type]="modalType"></confirm-modal>

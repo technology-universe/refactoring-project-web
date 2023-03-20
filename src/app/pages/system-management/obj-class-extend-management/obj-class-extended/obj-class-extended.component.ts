@@ -20,7 +20,20 @@ import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model
   styleUrls: ['./obj-class-extended.component.scss']
 })
 export class ObjClassExtendedComponent implements OnInit {
-
+  showStatusData:any[] = [
+    {
+      code:'0',
+      name:'Chưa tạo bảng'
+    },
+    {
+      code:'1',
+      name:'Đã tạo bảng'
+    },
+    {
+      code:'2',
+      name:'Chờ cập nhật'
+    }
+  ]
   @Input()
   set listObjClassPaging(value: ListPagingModel) {
     this.listObjClass = value?.content ?? [];
@@ -65,7 +78,8 @@ export class ObjClassExtendedComponent implements OnInit {
 
   //#region Hook
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+  }
 
   //#endregion
 
@@ -97,7 +111,8 @@ export class ObjClassExtendedComponent implements OnInit {
     const data = $event as LayerListModel;
     this.routerService.navigate([`system-management/obj-class-extend-management/detail`, data.id], {queryParams: {
       "code": data.code,
-      "subCode": data.subCode
+      "subCode": data.subCode,
+      "statusCode": data.status.code
     }});
   }
 

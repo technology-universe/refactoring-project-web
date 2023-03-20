@@ -10,6 +10,7 @@ import { CacheConst } from '../constant/AnyConstant';
 import { SystemRoutingEnum } from '@shared/enums/routing.enum';
 import { MenuPermissionGuard } from './menu-permission.guard';
 import { MainService } from '../services/main/main.service';
+import { MenuStateService } from '../services/state/menu-state.service';
 
 @Injectable({
   providedIn: 'root'
@@ -17,7 +18,7 @@ import { MainService } from '../services/main/main.service';
 export class AuthGuard extends MenuPermissionGuard implements CanActivate, CanLoad {
   currentUrl: string = ""
 
-  constructor(private authService: AuthService, public mainService: MainService, public routerService: Router, public toast: ToastrService, public translate:TranslateService) { super(mainService, routerService); }  
+  constructor(private authService: AuthService, public mainService: MainService, public routerService: Router, public toast: ToastrService, public translate:TranslateService, public menuStateService: MenuStateService) { super(mainService, routerService, menuStateService); }  
 
   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) :boolean {
     //get current user and check valid token

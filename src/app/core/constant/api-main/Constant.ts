@@ -435,7 +435,7 @@ export const Constant = {
     ITP_DIARY_TARGET_PLANNING_DELETE: "ITPDiaryTargetPlanning/{id}",
 
     //DEPARTMENT CATEGORY
-    DEPARTMENT_LIST: "Department?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DEPARTMENT_LIST: "Department?sortBy=name&sortOrder=asc&searchKey={searchKey}",
     DEPARTMENT_LIST_SHOW: "Department?sortBy={sortBy}&sortOrder={sortOrder}&show=1&searchKey={searchKey}",
     DEPARTMENT_DETAIL: 'Department/{id}',
     DEPARTMENT_GET_BY_PARENTID: "Department/of/{id}",
@@ -739,6 +739,7 @@ export const Constant = {
     ENTERPRISE_LIST: 'EnterprisesDPI?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     ENTERPRISE_LIST_PAGING: 'EnterprisesDPI/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}',
     ENTERPRISE_GET_BY_ID: 'EnterprisesDPI/{id}',
+    ENTERPRISE_LIST_CRUD: 'EnterprisesDPI',
 
     SUPPORT_INDUSTRY_LIST: 'SupportIndustry?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     SUPPORT_INDUSTRY_PARENT_LIST: 'SupportIndustry/parent?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',

@@ -5,3 +5,7 @@ select {
 .mb-2{
     block-size: 59px;
 }
+
+.limit-request{
+    max-height: calc(1.2em + 20px);
+}

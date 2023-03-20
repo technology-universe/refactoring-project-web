@@ -659,6 +659,14 @@ export class PermissionComponent implements OnInit {
       (element) => element.data.allowPerm != 0 && element.data.allowPerm != 2
     );
 
+    node.data.allowDelete =
+      node.data.allowDelete === false
+        ? node.data.allowDelete
+        : node.data?.allowPerm != 0 && node.data?.allowPerm != 2;
+    node.data.allowDelete =
+      node.data.allowDelete === false
+        ? node.data.allowDelete
+        : node.data.allowDelete;
     listSelectedNode.push(node);
 
     const listValidSelectedNode = listSelectedNode.filter((selectedNode) => {
@@ -831,8 +839,12 @@ export class PermissionComponent implements OnInit {
     );
     if (!listNewInactiveMenu) return;
 
-    const listIdInactiveMenu = listNewInactiveMenu.map((menu) => ({ id: menu?.data?.id }));
-    const message = this.translate.instant('permission-menu_perm_active_success');
+    const listIdInactiveMenu = listNewInactiveMenu.map((menu) => ({
+      id: menu?.data?.id,
+    }));
+    const message = this.translate.instant(
+      'permission-menu_perm_active_success'
+    );
     this.activeMenu(listIdInactiveMenu, message);
   }
 
@@ -850,8 +862,12 @@ export class PermissionComponent implements OnInit {
     const listNewInactiveMenu = [...listOldInactiveMenu, ...listInactiveMenu];
     if (!listNewInactiveMenu) return;
 
-    const listIdInactiveMenu = listNewInactiveMenu.map((menu) => ({ id: menu?.data?.id }));
-    const message = this.translate.instant('permission-menu_perm_inactive_success');
+    const listIdInactiveMenu = listNewInactiveMenu.map((menu) => ({
+      id: menu?.data?.id,
+    }));
+    const message = this.translate.instant(
+      'permission-menu_perm_inactive_success'
+    );
     this.activeMenu(listIdInactiveMenu, message);
   }
 

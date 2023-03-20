@@ -1,5 +1,5 @@
-import { Component, OnInit, ViewChild, Input, SimpleChanges } from '@angular/core';
-import { DistrictModel, ProvinceModel } from '@app/pages/category/shared/models/administrative-unit.model';
+import { Component, OnInit, ViewChild, Input,Output, EventEmitter, SimpleChanges } from '@angular/core';
+import { DistrictModel, ProvinceModel, WardModel } from '@app/pages/category/shared/models/administrative-unit.model';
 import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { AdministrativeUnitService } from '../../../shared/services/administrative-unit.service';
@@ -52,6 +52,9 @@ export class Level2Component implements OnInit {
     isLoading: boolean;
 
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
+     // CRUD
+     @Input() active: string;
+     @Output() action = new EventEmitter<any>();
 
     constructor(public authService: AuthService, private routerService: Router, private service: AdministrativeUnitService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
@@ -80,7 +83,9 @@ export class Level2Component implements OnInit {
     isAdmin() {
         return this.userPermService.isAdmin()
     }
-    
+    reload(){
+        this.loadData(this.provinceCode);
+    }
     async getProvince() {
         await this.service.getProvince('name', 'asc', '').toPromise().then(data => {
             let result = data as ApiReturnModel
@@ -333,6 +338,42 @@ export class Level2Component implements OnInit {
         this.isLoading = true
         await this.getAllDistrict()
         await this.getListFromLgspDVC()
+    }
+
+    // CRUD
+    detail(district:DistrictModel) {
+        // this._detailModal.open();
+        let actionModel = {
+            data: district,
+            type:'detail',
+            provinceCode: this.provinceCode
+        }
+        this.action.emit(actionModel);
+    }
+    create() {
+        // this._actionModal.open(null,'create', active);
+        let actionModel = {
+            data: null,
+            type:'create',
+            provinceCode: this.provinceCode
+        }
+        this.action.emit(actionModel);
+    }
+    update(district:any) {
+        // this._actionModal.open(ward,'update', active);
+        let actionModel = {
+            data: district,
+            type:'update',
+            provinceCode: this.provinceCode
+        }
+        this.action.emit(actionModel);
+    }
+    delete(district:any){
+        let actionModel = {
+            data: district,
+            type:'delete'
+        }
+        this.action.emit(actionModel);
     }
 
 }

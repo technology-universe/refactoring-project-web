@@ -1,6 +1,5 @@
 <div class="detail-page">
     <app-spinner *ngIf="isLoading"></app-spinner>
-
     <div class="row">
         <div class="col-12">
             <div class="group-right-items row">
@@ -9,7 +8,8 @@
                         <searchbox [id]='"searchEnterprise"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </div>
                 </form>
-                <button *ngIf="isAdmin()" (click)="syncConfig()" class="btn btn-warning btnHeader" ><i class="mdi mdi-sync"></i> {{"log_system-sync" | translate}}</button>
+                <button *ngIf="isAdmin()" (click)="syncConfig()" class="btn btn-warning" ><i class="mdi mdi-sync"></i> {{"log_system-sync" | translate}}</button>
+                <button (click)="create()" title="{{'category-enterprise-create' | translate}}" class="btn btn-primary" ><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
             </div>
         </div>
     </div>
@@ -38,8 +38,12 @@
                                 <td>{{enterprise.name}}</td>
                                 <td>{{enterprise.address}}</td>
                                 <td class="text-center">
-                                    <button class="btn btn-action" title="{{'global_view-detail' | translate}}"
+                                    <button class="btn btn-action" title="{{'category-enterprise-detail' | translate}}"
                                     (click)="detail(enterprise.id)"><span class="mdi mdi-eye text-success"></span></button>
+                                    <button class="btn btn-action" title="{{'category-enterprise-update' | translate}}"
+                                    (click)="update(enterprise.id, enterprise)"><span class="mdi mdi-pencil text-warning"></span></button>
+                                    <button class="btn btn-action" title="{{'category-enterprise-delete' | translate}}"
+                                    (click)="delete(enterprise.id)"><span class="mdi mdi-delete text-danger"></span></button>
                                 </td>
                             </tr>
                         </tbody>
@@ -59,3 +63,5 @@
         </div>
     </div>
 </div>
+<confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<enterprise-create  (onActionSuccess)="onActionSuccess()"></enterprise-create>

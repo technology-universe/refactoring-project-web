@@ -20,8 +20,19 @@ export class LayerListModel {
     extra: string;
     tileLayer?: Tile<TileSource>;
     vectorImageLayer?: VectorImage<VectorSource>;
+    status?:{
+        code:string;
+    }       
+    statusCode: string;
 }
 
+export class DepartmentModel{
+    code:string;
+    id:string;
+    name:string;
+    parentId:string;
+    show:string
+}
 export class SurveyStatusModel {
     name: string;
     code: string;
@@ -132,6 +143,8 @@ export class CreateObjFieldModel extends UpdateObjFieldModel {
     ObjClassCode: string;
     apiURL: string;
     componentUI: string;
+    ValidateRegex: any;
+    maxSize: number;
 }
 
 export class PopupDataModel {
