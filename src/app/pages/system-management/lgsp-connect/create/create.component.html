@@ -132,7 +132,7 @@
                       </div>
                       <div class="col-lg-9 col-md-6 p-0">
                         <div class="flex-fill pl-2" #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed">
-                          <input type="number" class="form-control form-control-lg" id="limitRequest"
+                          <input type="number" class="form-control form-control-lg limit-reques" id="limitRequest"
                             formControlName="limitRequest" placeholder="{{'lgsp-limitRequest' | translate}}">
                           <div *ngIf="limitRequest.invalid && (limitRequest.dirty || limitRequest.touched)"
                             class="error-status">

@@ -282,7 +282,6 @@ export class ResultAppraisalComponent implements OnInit {
         this.layerEditor = layerFilter[0];
         if (this.actType != 'LIC_NEW') {
           if (this.businessCode) {
-            console.log('undifine',this.businessCode); // !businessCode
             this.getdataObj(this.layerEditor);
           }
           else {
@@ -292,11 +291,9 @@ export class ResultAppraisalComponent implements OnInit {
           }
         }
         if (this.actType == 'LIC_NEW' && !this.businessCode) { 
-          console.log('businessCode', this.businessCode);
           this.open(this.layerEditor);
         }
         if (this.actType == 'LIC_NEW' && this.businessCode) {
-          console.log('businessCode', this.businessCode);
           this.getdataObj(this.layerEditor);
         }
 
@@ -778,7 +775,6 @@ export class ResultAppraisalComponent implements OnInit {
   }
 
   checkEnterpriseDataDPI() {
-    console.log(this._basicInforData); // chưa có _basicInforData
     this.businessCode = this.getBusinessCodeValue(this._basicInforData);
     let codeValue = this._basicInforData ? this._basicInforData["Code"].value : '';
     this.getBaseEntByCode(codeValue);

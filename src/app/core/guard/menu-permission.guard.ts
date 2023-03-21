@@ -26,7 +26,6 @@ export class MenuPermissionGuard implements CanActivate, CanLoad {
   ) {
     this.menuStateService.execChange.subscribe((value) => {
       this.menu = value;
-      console.log(this.menu);
     });
   }
 

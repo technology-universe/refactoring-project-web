@@ -238,8 +238,6 @@ export class ObjClassManagementComponent implements OnInit {
     this.selectedObjField = data;
 
     if (!data.code) return;
-
-    console.log(data);
   }
 
   handleCreateObjField() {
@@ -251,8 +249,6 @@ export class ObjClassManagementComponent implements OnInit {
 
     if (!data.id) return;
 
-    console.log(data);
-
     // this.createObjFieldModal.open('update', data);
   }
 
@@ -260,16 +256,12 @@ export class ObjClassManagementComponent implements OnInit {
     const data = $event as ObjFieldV2Model;
 
     if (!data.id) return;
-
-    console.log(data);
   }
 
   handleDeleteObjField($event) {
     const data = $event as string;
 
     if (!data) return;
-
-    console.log(data);
 
     // this.modalType = 'delete';
     // this.title = 'obj-class-management_delete_title';
@@ -283,8 +275,6 @@ export class ObjClassManagementComponent implements OnInit {
     this.createObjFieldModal.close();
     if (!data) return;
 
-    console.log(data);
-
     // if (!data.id) this.createObjFieldV2(data);
     // if (data.id) this.updateObjFieldV2(data);
   }
@@ -294,8 +284,6 @@ export class ObjClassManagementComponent implements OnInit {
 
     this.deleteObjFieldModal.close();
     if (!data) return;
-
-    console.log(data);
 
     // this.deleteObjFieldV2(data);
   }

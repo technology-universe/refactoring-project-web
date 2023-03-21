@@ -247,7 +247,6 @@ export class PopupEditorComponent implements OnInit {
 
     this.selectedLayer = layerEditor;
     this.layerFields = layerFields;
-    console.log('fields: ', this.layerFields);
     this.title = this.selectedLayer.name;
     this.data = data;
        

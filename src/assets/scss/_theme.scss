@@ -1,34 +1,40 @@
+:root {
+  --background-primary-color: #fefefe;
+  --background-secondary-color: #e0e3e8;
+  --font-primary-color: #343536;
+  --font-secondary-color: #6a6b6c;
+  --background-primary-brightness-color: #fefefe66;
+
+  --primary-color: #428bff;
+  --secondary-color: #ff4a53;
+  --white-color: #ffffffdd;
+  --black-color: #00000055;
+  --android-color: #a4c639;
+  --apple-color: #aaaaaa;
+}
+
+// @media (prefers-color-scheme: dark) {
+:root[data-theme="dark"] {
+  --background-primary-color: #343536;
+  --background-secondary-color: #6a6b6c;
+  --font-primary-color: #efefef;
+  --font-secondary-color: #c4c5c6;
+  --background-primary-brightness-color: #343536aa;
+
+  --primary-color: #6ba3ff;
+  --secondary-color: #ff4a53;
+  --white-color: #ffffffdd;
+  --black-color: #00000055;
+  --android-color: #a4c639;
+  --apple-color: #b2b2b2;
+}
+
 $font-size: 1rem;
 $normal-font: 400;
 $bold-font: 600;
 $bolder-font: 900;
-// $light-pure-theme-color: #fff;
-// $light-theme-color: #f2f2f2dd;
-// $light-theme-font-color: #2c2c2c;
-// $dark-pure-theme-color: #000;
-// $dark-theme-color: #000000aa;
-// $dark-theme-font-color: #f2f2f2;
-// $primary-color: #659bdf;
-// $secondary-color: #ff6961;
 $line-height: 1.7rem;
-$transition: 0.275s ease-in;
-
-$background-primary-color: #FAFAFA;
-$background-secondary-color: #C0C3C8;
-$font-primary-color: #343536;
-$font-secondary-color: #4A4B4C;
-
-// $dark-background-color: #242526;
-// $dark-hover-color: #3A3B3C;
-// $dark-font-primary-color: #E4E6EB;
-// $dark-font-secondary-color: #B0B3B8;
-
-$primary-color: #0066B4;
-$secondary-color: #ff6961;
-$white-color: #FFFFFFDD;
-$black-color: #000000DD;
-$android-color: #A4C639;
-$apple-color: #aaaaaa;
+$transition: 0.4s ease-in;
 
 /* Resets */
 * {

@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, SimpleChanges, Input, ValueProvider } from '@angular/core';
+import { Component, OnInit, ViewChild, SimpleChanges, Input, Output, EventEmitter, ValueProvider } from '@angular/core';
 import { DistrictModel, ProvinceModel, WardModel } from '@app/pages/category/shared/models/administrative-unit.model';
 import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { ActivatedRoute, Router, NavigationEnd } from '@angular/router';
@@ -34,8 +34,9 @@ export class Level3Component implements OnInit {
     page: number = 1;
     pageSize: number = 10;
 
-    districtCode: string
-    searchKey: string
+    districtCode: string;
+    provinceCode: string;
+    searchKey: string;
 
     sortBy: string = 'code'
     sortOrder: string = 'asc'
@@ -49,15 +50,19 @@ export class Level3Component implements OnInit {
     title: string;
     subTitle: string;
     modalType: string;
-
+    content: string;
     lgspList: LgspWard[] = []
     // ẩn nút chi tiết modal
     isHide: boolean
-    // loadiing
+    // loading
     isLoading: boolean;
     provinceValue: string
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
-
+    data:any;
+    type:any;
+    // CRUD
+    @Input() active: string;
+    @Output() action = new EventEmitter<any>();
     constructor(public authService: AuthService, private routerService: Router, private service: AdministrativeUnitService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
         public translate: TranslateService, private lgspService: LgspService,
@@ -71,19 +76,23 @@ export class Level3Component implements OnInit {
     }
 
     async ngOnInit(): Promise<void> {
-        this.getProvince()
-        this.provinceValue = '74'
-        await this.getDistrict(this.provinceValue)
-        this.opSelect = '718'
-        await this.getWard(this.opSelect)
+        this.getProvince();
+        this.provinceValue = '74';
+        this.provinceCode = '74';
+        await this.getDistrict(this.provinceValue);
+        this.opSelect = '718';
+        await this.getWard(this.opSelect); 
     }
-
     ngOnChanges(changes: SimpleChanges) {
         this.getWard(this.districtCode)
     }
 
     isAdmin() {
         return this.userPermService.isAdmin()
+    }
+
+    reload(){
+        this.getWard(this.districtCode)
     }
 
     getProvince() {
@@ -99,7 +108,8 @@ export class Level3Component implements OnInit {
     }
 
     async getDistrict(provinceCode: string) {
-        this.opSelect = ""
+        this.opSelect = "";
+        this.provinceCode = provinceCode;
         await this.service.getDistrictWithProviceCode(provinceCode, 'name', 'asc', '').toPromise().then(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
@@ -153,7 +163,6 @@ export class Level3Component implements OnInit {
     search($event) {
         this.page = 1
         this.searchKey = $event['search_string'];
-        
         this.getWard(this.districtCode);
     }
 
@@ -348,4 +357,45 @@ export class Level3Component implements OnInit {
         await this.getAllWard()
         this.getListFromLgspDVC()
     }
+
+    // CRUD
+    detail(ward:WardModel) {
+        // this._detailModal.open();
+        let actionModel = {
+            data: ward,
+            provinceCode:this.provinceCode,
+            districtCode: this.districtCode,
+            type:'detail'
+        }
+        this.action.emit(actionModel);
+    }
+    create() {
+        // this._actionModal.open(null,'create', active);
+        let actionModel = {
+            data: null,
+            type:'create',
+            provinceCode: this.provinceCode,
+            districtCode: this.districtCode,
+        }
+        this.action.emit(actionModel);
+    }
+    update(ward:any) {
+        // this._actionModal.open(ward,'update', active);
+        let actionModel = {
+            data: ward,
+            type:'update',
+            provinceCode:this.provinceCode,
+            districtCode: this.districtCode,
+        }
+        this.action.emit(actionModel);
+    }
+    delete(ward:any){
+        let actionModel = {
+            data: ward,
+            type:'delete'
+        }
+        this.action.emit(actionModel);
+    }
+
+
 }
