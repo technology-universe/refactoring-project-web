@@ -40,6 +40,7 @@ export const LayerConstant = {
     LAYER_LIST_UPDATE: 'objClass/{layer_id}',
     LAYER_LIST_EXPORT_EXCEL: 'objClass/exportExcel',
     LAYER_LIST_BY_GROUP: 'objClass/layerGroup?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder=asc&sortBy=Code',
+    LAYER_CONFIG_LIST_BY_GROUP: 'objClass/layerGroup?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder=asc&sortBy=Code&show=1',
 
     GROUP_LAYER_CRUD: 'ObjType/LayerGroup/{id}',
     GROUP_LAYER_ADD_LAYER: 'objClass/layerGroup/{id}',

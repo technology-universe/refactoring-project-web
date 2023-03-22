@@ -135,8 +135,12 @@ export class CreateComponent implements OnInit {
     this.data = data;
     this.active = active;
     this.isCreateModal = type == 'create' ? true : false;
-    await this.getListProvince();
-    await this.getListDistrict(provinceCode);
+    if(provinceCode){
+      await this.getListProvince();
+    }
+    if(districtCode){
+      await this.getListDistrict(provinceCode);
+    }
     switch(active){
       case 'province':
         this.actionFormGroup = new FormGroup({
