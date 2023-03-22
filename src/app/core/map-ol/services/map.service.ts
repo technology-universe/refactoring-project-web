@@ -57,42 +57,18 @@ export class MapOLService {
   private readonly MAPPROXY_WMTS_CAPABILITIES = environment.MAPPROXY_URL + '/wmts/1.0.0/WMTSCapabilities.xml';
   private readonly PROJCS_NAME_DEFAULT = SRID.WGS84.project;
   private readonly PROJCS_NAME = SRID.VN2000.project;
-  private readonly CENTER_COORDINATES = [106.7, 11.15];
+  private readonly CENTER_COORDINATES = environment.CENTER_COORDINATES;
   private readonly DEFAULT_ZOOM = 10;
   private readonly MIN_ZOOM = 10;
   private readonly MAX_ZOOM = 19;
   private readonly MAX_RESOLUTION = 25;
   private readonly DEFAULT_DURATION = 400;
   private readonly INVALID_RANGE_RADIUS = 5;
-  private readonly DISTRICT_CODE = 'PC_Districts';
-  private readonly WARD_CODE = 'DOIT_WARD';
+  private readonly DISTRICT_CODE = environment.DISTRICT_CODE;
+  private readonly WARD_CODE = environment.WARD_CODE;
   private readonly CUSTOM_GRID = 'custom_grid';
   private readonly BLANK_IMAGE_BASE64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVQYV2NgYAAAAAMAAWgmWQ0AAAAASUVORK5CYII=';
-  private readonly WKT: string =
-    `PROJCS["${this.PROJCS_NAME}", 
-      GEOGCS["${this.PROJCS_NAME}", 
-        DATUM["Vietnam 2000", 
-          SPHEROID["WGS 84", 6378137.0, 298.257223563, AUTHORITY["EPSG","7030"]], 
-          TOWGS84[-191.90441429, -39.30318279, -111.45032835, 0.00928836, 0.01975479, -0.00427372, 0.252906278], 
-          AUTHORITY["EPSG","6756"]
-        ], 
-        PRIMEM["Greenwich", 0.0, AUTHORITY["EPSG","8901"]], 
-        UNIT["degree", 0.017453292519943295], 
-        AXIS["Geodetic longitude", EAST], 
-        AXIS["Geodetic latitude", NORTH], 
-        AUTHORITY["EPSG","4756"]
-      ], 
-      PROJECTION["Transverse_Mercator"], 
-      PARAMETER["central_meridian", 105.75], 
-      PARAMETER["latitude_of_origin", 0.0], 
-      PARAMETER["scale_factor", 0.9999], 
-      PARAMETER["false_easting", 500000.0], 
-      PARAMETER["false_northing", 0.0], 
-      UNIT["m", 1.0], 
-      AXIS["x", EAST], 
-      AXIS["y", NORTH], 
-      AUTHORITY["EPSG","8439"]
-    ]`;
+  private readonly WKT = environment.WKT;
 
   //#endregion
 
