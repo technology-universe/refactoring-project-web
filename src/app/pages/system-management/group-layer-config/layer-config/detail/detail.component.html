@@ -90,9 +90,9 @@
                             <div class="row mb-3">
                                 <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'layer_config_status' | translate}}:</p>
                                 <div  *ngIf="layerDetail.status" class="col-lg-8 col-md-7">
-                                    <span *ngIf="layerDetail.status.code == '1'" class="badge badge-pill badge-bg-success">{{'global_show_min' | translate}}</span>
-                                    <span *ngIf="layerDetail.status.code == '0'" class="badge badge-pill badge-bg-danger">{{'global_hide_min' | translate}}</span>
-                                    <span *ngIf="layerDetail.status.code == '2'" class="badge badge-pill badge-bg-danger">{{'Đã xóa khỏi nhóm dữ liệu' | translate}}</span>
+                                    <span *ngIf="layerDetail.status.code == '1'" class="badge badge-bg-success">{{'global_show_min' | translate}}</span>
+                                    <span *ngIf="layerDetail.status.code == '0'" class="badge badge-bg-danger">{{'global_hide_min' | translate}}</span>
+                                    <span *ngIf="layerDetail.status.code == '2'" class="badge badge-bg-danger">{{'Đã xóa khỏi nhóm dữ liệu' | translate}}</span>
                                 </div>
                                 <div  *ngIf="!layerDetail.status" class="col-lg-8 col-md-7">
                                     <span *ngIf="!layerDetail.status" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
