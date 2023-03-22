@@ -27,6 +27,7 @@ td {
     transition: 0.4s;
 }
 
+.table-responsive tr.active,
 .table-responsive tr:hover {
     background-color: #f3f3f9;
 }

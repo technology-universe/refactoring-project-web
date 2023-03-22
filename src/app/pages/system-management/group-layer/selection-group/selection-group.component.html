@@ -10,7 +10,10 @@
             title="{{ 'global_reorder' | translate }}"
           >
             <i *ngIf="!isGroupLayerReorderMode" class="mdi mdi-sort"></i>
-            <i *ngIf="isGroupLayerReorderMode" class="mdi mdi-content-save-edit"></i>
+            <i
+              *ngIf="isGroupLayerReorderMode"
+              class="mdi mdi-content-save-edit"
+            ></i>
           </button>
           <button
             class="btn btn-primary"
@@ -59,7 +62,11 @@
                 </perfect-scrollbar> -->
         <ng-container *ngIf="totalGroups > 0">
           <ng-container *ngIf="isGroupLayerReorderMode">
-            <p-table [value]="listReorderGroups" [scrollable]="true" scrollHeight="400px">
+            <p-table
+              [value]="listReorderGroups"
+              [scrollable]="true"
+              scrollHeight="400px"
+            >
               <ng-template
                 pTemplate="body"
                 let-rowData
@@ -67,8 +74,11 @@
                 let-index="rowIndex"
               >
                 <tr [pReorderableRow]="index" [pSelectableRow]="rowData">
-                  <td style="width: 2rem; text-align: center;">
-                    <i class="mdi mdi-reorder-horizontal" pReorderableRowHandle></i>
+                  <td style="width: 2rem; text-align: center">
+                    <i
+                      class="mdi mdi-reorder-horizontal"
+                      pReorderableRowHandle
+                    ></i>
                   </td>
                   <td class="row" *ngIf="rowData.isFolder">
                     <div class="col-12 pl-2">
@@ -108,15 +118,25 @@
             </p-table>
           </ng-container>
           <ng-container *ngIf="!isGroupLayerReorderMode">
-            <p-table [value]="listReorderGroups" [scrollable]="true" scrollHeight="400px" (onRowSelect)="handleSelectRow($event)" (onRowUnselect)="handleUnselectRow($event)" [(selection)]="listShowGroup">
+            <p-table
+              [value]="listReorderGroups"
+              [scrollable]="true"
+              scrollHeight="400px"
+              (onRowSelect)="handleSelectRow($event)"
+              (onRowUnselect)="handleUnselectRow($event)"
+              [(selection)]="listShowGroup"
+            >
               <ng-template
                 pTemplate="body"
                 let-rowData
                 let-columns="columns"
                 let-index="rowIndex"
               >
-                <tr (click)="onSelect(rowData)">
-                  <td style="width: 2rem; text-align: center;">
+                <tr
+                  (click)="onSelect(rowData)"
+                  [ngClass]="{ active: selectedGroupId === rowData.id }"
+                >
+                  <td style="width: 2rem; text-align: center">
                     <p-tableCheckbox [value]="rowData"></p-tableCheckbox>
                   </td>
                   <td class="row" *ngIf="rowData.isFolder">
