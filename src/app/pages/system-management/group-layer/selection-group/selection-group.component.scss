@@ -22,6 +22,15 @@ td {
     }
 }
 
+.table-responsive tr {
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.table-responsive tr:hover {
+    background-color: #f3f3f9;
+}
+
 .text-overflow{
     width: 95%!important;
 }
@@ -39,18 +48,18 @@ td {
   
   @media screen and (min-width: 1366px) {
     .text-overflow{
-        width: 195px!important;
+        width: 130px!important;
     }
   }
   
   @media screen and (min-width: 1600px) {
     .text-overflow{
-        width: 250px!important;
+        width: 180px!important;
     }
   }
   
   @media screen and (min-width: 1920px) {
     .text-overflow{
-        width: 300px!important;
+        width: 260px!important;
     }
   }

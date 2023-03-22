@@ -24,6 +24,7 @@ export class LayerListModel {
         code:string;
     }       
     statusCode: string;
+    seqNumInGroup: number;
 }
 
 export class DepartmentModel{
@@ -68,6 +69,8 @@ export class LayerGroupModel {
     isOpen?: boolean;
     childrend: LayerListModel[];
     id: string;
+    seqNum: number;
+    show: string;
 }
 
 export class ActionLayerGroupModel {
@@ -80,6 +83,8 @@ export class CreateLayerGroupModel {
     name: string;
     code: string;
     objClass: string;
+    seqNum: number;
+    show: string;
 }
 
 export class LayerFieldsModel {

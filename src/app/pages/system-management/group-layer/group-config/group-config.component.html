@@ -1,66 +1,259 @@
 <div class="card full-height">
-    <div class="card-body">
-        <div class="detail-page">
-            <div class="title">
-                <span>{{'group_layer-group_config_title' | translate}}</span>
-                <!-- <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="openEditGroupModal()"><span class="mdi mdi-pencil text-secondary hover-primary"></span></button> -->
-                <!-- <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span> -->
-            </div> 
-            <div class="content" *ngIf="selectedGroup.id">
-                <p><span>{{'group_layer-group_config_name' | translate}}:</span> {{selectedGroup.layerName}}</p>
-                <p><span>{{'group_layer-group_config_code' | translate}}:</span> {{selectedGroup.code}}</p>
-                <p><span>{{'group_layer-group_config_list' | translate}}:</span> {{totalLayers}} {{'group_layer-group_config_list-unit' | translate}}</p>
-            </div> 
-            <div class="row">
-                <div class="col-12 pt-0">
-                    <div class="group-right-items row">
-                        <button class="btn btn-primary" (click)="openCreateModal()"><i class="mdi mdi-plus"></i> {{"group_layer-group_config_add_layer" | translate}}</button>
-                    </div>
-                </div>
-            </div>
-            <div class="col-12 text-right">
-                <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalLayers}}</b></span>
-            </div>
-            <div class="table-responsive">
-                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 27em);"  *ngIf="totalLayers > 0">
-                    <table class="table table-hover">
-                        <thead class="table-light">
-                            <tr class="header-table-fix">
-                                <th style="width: 80px;"></th>
-                                <th>{{'group_layer-group_config_layer_name' | translate}}</th>                            
-                                <th style="width: 40%;">{{'group_layer-group_config_layer_code' | translate}}</th>                              
-                                <th class="text-center" style="width: 100px;">{{'global_action' | translate}}</th>
-                            </tr>
-                        </thead>
-                        <tbody *ngIf="totalLayers > 0">
-                            <tr *ngFor="let layer of groupLayers" style="height: 50px;">
-                                <td >
-                                    <img src="{{layer.iconUrl}}" class="img-fluid userlist-img" alt="">
-                                </td>
-                                <td>{{layer.name}}</td>
-                                <td>
-                                    <p class="code">{{layer.code}}</p>
-                                    <p *ngIf="layer.subCode" class="subcode">{{layer.subCode}}</p>
-                                </td>
-                                <td class="text-center">
-                                    <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="openDeleteModal(layer)"><span class="mdi mdi-delete text-danger"></span></button>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </perfect-scrollbar>
-                <div class="mt-2" *ngIf="totalLayers == 0">
-                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
-                </div>
-            </div>
+  <div class="card-body">
+    <div class="detail-page">
+      <div class="title">
+        <span>{{ 'group_layer-group_config_title' | translate }}</span>
+        <!-- <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="openEditGroupModal()"><span class="mdi mdi-pencil text-secondary hover-primary"></span></button> -->
+        <!-- <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span> -->
+      </div>
+      <div class="content" *ngIf="selectedGroup.id">
+        <p>
+          <span>{{ 'group_layer-group_config_name' | translate }}:</span>
+          {{ selectedGroup.layerName }}
+        </p>
+        <p>
+          <span>{{ 'group_layer-group_config_code' | translate }}:</span>
+          {{ selectedGroup.code }}
+        </p>
+        <p>
+          <span>{{ 'group_layer-group_config_list' | translate }}:</span>
+          {{ totalLayers }}
+          {{ 'group_layer-group_config_list-unit' | translate }}
+        </p>
+      </div>
+      <div class="row">
+        <div class="col-12 pt-0">
+          <div class="group-right-items row">
+            <button
+              class="btn btn-primary"
+              (click)="handleToggleLayerReorderMode()"
+              title="{{ 'global_reorder' | translate }}"
+            >
+              <ng-container *ngIf="!isLayerReorderMode">
+                <i class="mdi mdi-sort"></i>
+                {{ 'group_layer-group_config_reorder_layer' | translate }}
+              </ng-container>
+              <ng-container *ngIf="isLayerReorderMode">
+                <i class="mdi mdi-content-save-edit"></i>
+                {{ 'group_layer-group_config_reorder_layer-save' | translate }}
+              </ng-container>
+            </button>
+            <button class="btn btn-primary" (click)="openCreateModal()">
+              <i class="mdi mdi-plus"></i>
+              {{ 'group_layer-group_config_add_layer' | translate }}
+            </button>
+          </div>
         </div>
+      </div>
+      <div class="col-12 text-right">
+        <span class="badge---badge-success"
+          ><b class="font-8"
+            >{{ 'global_amount' | translate }} : {{ totalLayers }}</b
+          ></span
+        >
+      </div>
+      <div class="table-responsive">
+        <!-- <perfect-scrollbar
+          [config]="scrollbarConfig"
+          style="height: calc(100vh - 27em)"
+          *ngIf="totalLayers > 0"
+        >
+          <table class="table table-hover">
+            <thead class="table-light">
+              <tr class="header-table-fix">
+                <th style="width: 80px"></th>
+                <th>{{ 'group_layer-group_config_layer_name' | translate }}</th>
+                <th style="width: 40%">
+                  {{ 'group_layer-group_config_layer_code' | translate }}
+                </th>
+                <th class="text-center" style="width: 100px">
+                  {{ 'global_action' | translate }}
+                </th>
+              </tr>
+            </thead>
+            <tbody *ngIf="totalLayers > 0">
+              <tr *ngFor="let layer of groupLayers" style="height: 50px">
+                <td>
+                  <img
+                    src="{{ layer.iconUrl }}"
+                    class="img-fluid userlist-img"
+                    alt=""
+                  />
+                </td>
+                <td>{{ layer.name }}</td>
+                <td>
+                  <p class="code">{{ layer.code }}</p>
+                  <p *ngIf="layer.subCode" class="subcode">
+                    {{ layer.subCode }}
+                  </p>
+                </td>
+                <td class="text-center">
+                  <button
+                    class="btn btn-action"
+                    title="{{ 'global_delete' | translate }}"
+                    (click)="openDeleteModal(layer)"
+                  >
+                    <span class="mdi mdi-delete text-danger"></span>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </perfect-scrollbar> -->
+
+        <ng-container *ngIf="totalLayers > 0">
+          <ng-container *ngIf="isLayerReorderMode">
+            <p-table
+              [value]="listReorderLayers"
+              [scrollable]="true"
+              scrollHeight="400px"
+            >
+              <ng-template pTemplate="header">
+                <tr class="header-table-fix">
+                  <th style="width: 2rem; text-align: center"></th>
+                  <th style="width: 60px; text-align: center;"></th>
+                  <th>
+                    {{ 'group_layer-group_config_layer_name' | translate }}
+                  </th>
+                  <th style="width: 40%">
+                    {{ 'group_layer-group_config_layer_code' | translate }}
+                  </th>
+                  <th class="text-center" style="width: 100px">
+                    {{ 'global_action' | translate }}
+                  </th>
+                </tr>
+              </ng-template>
+              <ng-template
+                pTemplate="body"
+                let-rowData
+                let-columns="columns"
+                let-index="rowIndex"
+              >
+                <tr [pReorderableRow]="index">
+                  <td style="width: 2rem; text-align: center">
+                    <i
+                      class="mdi mdi-reorder-horizontal"
+                      pReorderableRowHandle
+                    ></i>
+                  </td>
+                  <td style="width: 60px; text-align: center;">
+                    <img
+                      src="{{ rowData.iconUrl }}"
+                      class="img-fluid userlist-img"
+                      alt=""
+                    />
+                  </td>
+                  <td>{{ rowData.name }}</td>
+                  <td>
+                    <p class="code">{{ rowData.code }}</p>
+                    <p *ngIf="rowData.subCode" class="subcode">
+                      {{ rowData.subCode }}
+                    </p>
+                  </td>
+                  <td class="text-center">
+                    <button
+                      class="btn btn-action"
+                      title="{{ 'global_delete' | translate }}"
+                      (click)="openDeleteModal(rowData)"
+                    >
+                      <span class="mdi mdi-delete text-danger"></span>
+                    </button>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </ng-container>
+          <ng-container *ngIf="!isLayerReorderMode">
+            <p-table
+              [value]="listReorderLayers"
+              [scrollable]="true"
+              scrollHeight="400px"
+            >
+              <ng-template pTemplate="header">
+                <tr class="header-table-fix">
+                  <th style="width: 60px; text-align: center;"></th>
+                  <th>
+                    {{ 'group_layer-group_config_layer_name' | translate }}
+                  </th>
+                  <th style="width: 40%">
+                    {{ 'group_layer-group_config_layer_code' | translate }}
+                  </th>
+                  <th class="text-center" style="width: 100px">
+                    {{ 'global_action' | translate }}
+                  </th>
+                </tr>
+              </ng-template>
+              <ng-template
+                pTemplate="body"
+                let-rowData
+                let-columns="columns"
+                let-index="rowIndex"
+              >
+                <tr>
+                  <td style="width: 60px; text-align: center;">
+                    <img
+                      src="{{ rowData.iconUrl }}"
+                      class="img-fluid userlist-img"
+                      alt=""
+                    />
+                  </td>
+                  <td>{{ rowData.name }}</td>
+                  <td>
+                    <p class="code">{{ rowData.code }}</p>
+                    <p *ngIf="rowData.subCode" class="subcode">
+                      {{ rowData.subCode }}
+                    </p>
+                  </td>
+                  <td class="text-center">
+                    <button
+                      class="btn btn-action"
+                      title="{{ 'global_delete' | translate }}"
+                      (click)="openDeleteModal(rowData)"
+                    >
+                      <span class="mdi mdi-delete text-danger"></span>
+                    </button>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </ng-container>
+        </ng-container>
+
+        <div class="mt-2" *ngIf="totalLayers == 0">
+          <i class="not-found-content">{{ 'global_not-found' | translate }}</i>
+        </div>
+      </div>
     </div>
-    <div class="card-footer" *ngIf="totalLayers > 0">
-        <ngb-pagination 
-        [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize" [collectionSize]="totalLayers" 
-        [boundaryLinks]="true" [maxSize]="3" [rotate]="true" [ellipses]="false"
-        aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end"></ngb-pagination>
-    </div>
+  </div>
+  <!-- <div class="card-footer" *ngIf="totalLayers > 0">
+    <ngb-pagination
+      [(page)]="page"
+      (pageChange)="changePage($event)"
+      [pageSize]="pageSize"
+      [collectionSize]="totalLayers"
+      [boundaryLinks]="true"
+      [maxSize]="3"
+      [rotate]="true"
+      [ellipses]="false"
+      aria-label="Default pagination"
+      class="pagination-rounded d-flex justify-content-end"
+    ></ngb-pagination>
+  </div> -->
 </div>
 <add-layer-modal (onSubmit)="submitAddLayers($event)"></add-layer-modal>
-<confirm-modal #deleteModal (onClick)="delete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<confirm-modal
+  #deleteModal
+  (onClick)="delete($event)"
+  [title]="title"
+  [content]="subTitle"
+  [type]="modalType"
+></confirm-modal>
+
+<confirm-modal
+  #reorderModal
+  (onClick)="handleConfirmReorder($event)"
+  (onClose)="handleCloseReorder($event)"
+  [title]="reorderTitle"
+  [content]="reorderSubTitle"
+  [type]="reorderModalType"
+></confirm-modal>

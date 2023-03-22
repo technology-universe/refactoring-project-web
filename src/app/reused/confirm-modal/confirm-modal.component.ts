@@ -9,6 +9,7 @@ import {NgbModal, ModalDismissReasons, NgbModalRef} from '@ng-bootstrap/ng-boots
 export class ConfirmModalComponent implements OnInit {
 
   @Output() onClick = new EventEmitter<string>();
+  @Output() onClose = new EventEmitter<string>();
   @Input() type:string;
   @Input() title:string;
   @Input() content:string;
@@ -31,6 +32,12 @@ export class ConfirmModalComponent implements OnInit {
 
   clickLink(){
     this.onClick.emit(this.confirmData);
+  }
+
+  handleClose($event){
+    const modal = $event;
+    modal.close('Save click');
+    this.onClose.emit();
   }
 
   open(data) {

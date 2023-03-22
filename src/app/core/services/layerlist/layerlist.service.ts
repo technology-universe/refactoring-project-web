@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { UpdateObjFieldModel, LayerFieldsModel, CreateLayerGroupModel, CreateObjFieldModel } from '@shared/models/layerlist.model';
+import { UpdateObjFieldModel, LayerFieldsModel, CreateLayerGroupModel, CreateObjFieldModel, LayerListModel } from '@shared/models/layerlist.model';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 import { Constant } from '@core/constant/api-system/Constant';
 import { FSTConstant } from '@app/core/constant/api-fst/Constant';
@@ -182,6 +182,12 @@ export class LayerListService {
 
     return this.http.put(url, data);
   }
+
+  updateLayer(id: string, data: LayerListModel){
+    const url = this.systemApiUrl.concat(Constant.OBJECT_CLASS_UPDATE).replace("{id}", id);    
+    return this.http.put(url, data);
+  }
+
   //#endregion  
 
   //#region survey layer
