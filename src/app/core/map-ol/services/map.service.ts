@@ -57,7 +57,7 @@ export class MapOLService {
   private readonly MAPPROXY_WMTS_CAPABILITIES = environment.MAPPROXY_URL + '/wmts/1.0.0/WMTSCapabilities.xml';
   private readonly PROJCS_NAME_DEFAULT = SRID.WGS84.project;
   private readonly PROJCS_NAME = SRID.VN2000.project;
-  private readonly CENTER_COORDINATES = environment.CENTER_COORDINATES;
+  private readonly CENTER_COORDINATES = environment.CENTER_COORDINATES?.split(',')?.length > 1 ? environment.CENTER_COORDINATES.split(',').splice(0, 2).map(Number) : [106.7, 11.15];
   private readonly DEFAULT_ZOOM = 10;
   private readonly MIN_ZOOM = 10;
   private readonly MAX_ZOOM = 19;
