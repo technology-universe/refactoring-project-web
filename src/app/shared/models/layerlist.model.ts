@@ -4,6 +4,8 @@ import VectorSource from "ol/source/Vector";
 import { ShapeModel } from "./global.model";
 
 export class LayerListModel {
+    allowShare: number; // chia sẽ
+    allowStatistic: number // thống kê
     ​​​code: string;
     codeOnDb: string;
     createdAt: string;
@@ -20,12 +22,13 @@ export class LayerListModel {
     extra: string;
     tileLayer?: Tile<TileSource>;
     vectorImageLayer?: VectorImage<VectorSource>;
-    status?:{
+    status:{
         code:string;
         name:string;
     }       
     statusCode: string;
-    seqNumInGroup: string;
+    seqNumInGroup: number;
+    layerGroupCode:string;
 }
 
 export class DepartmentModel{

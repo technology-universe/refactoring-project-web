@@ -8,7 +8,6 @@ import { BasicService } from '@core/services/basic/basic.service';
 import { Basic } from '@app/core/lib/basic';
 import { LayerGroupModel, ActionLayerGroupModel, CreateLayerGroupModel } from '@shared/models/layerlist.model';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { CreateComponent } from './create/create.component';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
@@ -39,8 +38,6 @@ export class SelectionLayerComponent implements OnInit {
   subTitle: string = "group_layer-delete_subtitle";
   modalType: string= "delete";
 
-  @ViewChild(CreateComponent) _actionModal: CreateComponent;
-  @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
 
   constructor(private authService: AuthService, 
     public routerService: Router,
@@ -128,98 +125,6 @@ export class SelectionLayerComponent implements OnInit {
     this.loadData(this.searchKey);
   }
 
-  //#region Action for GroupLayer
-  openCreateModal(){
-    let data = {
-      id: "",
-      data: new LayerGroupModel,
-      action: "create"
-    } as ActionLayerGroupModel;
 
-    this._actionModal.open(data)
-  }
 
-  openUpdateModal(group: LayerGroupModel){
-    let data = {
-      id: group.id,
-      data: group,
-      action: "update"
-    } as ActionLayerGroupModel;
-    
-    this._actionModal.open(data)
-  }
-
-  openDeleteModal(group: LayerGroupModel) {
-    this._deleteModal.open(group.id);
-  }
-
-  onSubmitAction($event) {
-    let action = $event.action;
-    let form = $event.form;
-    if (action == "create") {
-      let data = {
-        name: form.name,
-        code: form.code,
-        objClass: "LayerGroup"
-      } as CreateLayerGroupModel;
-      this.create(data);
-    }
-    if (action == "update") {
-      let data = {
-        name: form.name,
-        code: form.code,
-        objClass: "LayerGroup"
-      } as CreateLayerGroupModel;
-      let id = form.id;
-      this.update(id, data);
-    }
-  }
-
-  create(data: CreateLayerGroupModel) {
-    this.layerListService.createGroupLayer(data).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.toast.success(this.translate.instant("group_layer-create_success"));
-        this._actionModal.close();
-        this.loadData(this.searchKey);
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
-  }
-
-  update(id: string, data: CreateLayerGroupModel) {
-    this.layerListService.updateGroupLayer(id, data).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.toast.success(this.translate.instant("group_layer-update_success"));
-        this._actionModal.close();
-        this.loadData(this.searchKey);
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    }) 
-  }
-
-  delete(id: string) {
-    this.layerListService.deleteGroupLayer(id).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.toast.success(this.translate.instant("group_layer-delete_success"));
-        this.selectedGroup = new LayerGroupModel;
-        this.selectedGroupId = "";
-        this._deleteModal.close();
-        this.loadData(this.searchKey);
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
-  }
-  //#endregion
 }

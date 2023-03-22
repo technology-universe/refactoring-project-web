@@ -20,14 +20,14 @@
                         {{i + 1}}
                     </td>
                     <td >
-                        <img src="{{layer.iconUrl}}" class="img-fluid userlist-img" alt="">
+                        <img *ngIf="layer.iconUrl" src="{{layer.iconUrl}}" class="img-fluid userlist-img" alt="">
                     </td>
                     <td>{{layer.name}}</td>
                     <td>
                         <p class="code">{{layer.code}}</p>
                         <p *ngIf="layer.subCode" class="subcode">{{layer.subCode}}</p>
                     </td>
-                    <td class="text-center">
+                    <td class="text-center" ngbDropdown display="static">
                         <button *ngIf="!isShow" class="btn btn-action" title="{{'global_show_min' | translate}}"
                         (click)="show(layer)"><span class="mdi mdi-eye text-success"></span></button>
                         <button *ngIf="isShow"class="btn btn-action" title="{{'global_detail' | translate}}"

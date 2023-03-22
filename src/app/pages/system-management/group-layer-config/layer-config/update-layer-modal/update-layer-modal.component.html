@@ -1,6 +1,6 @@
 <ng-template #updateModal let-modal>
   <div class="modal-header bg-white">
-    <h5 class="modal-title">{{'layer-config_update_title' | translate}}</h5>
+    <h5 class="modal-title">{{(isCreateModal == true ? 'layer-config_create_title':'layer-config_update_title') | translate}}</h5>
     <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
       <span aria-hidden="true">&times;</span>
     </button>
@@ -74,24 +74,11 @@
         </div>
       </div>
       <div class="row mb-1 pt-0 pb-0">
-        <label for="funcModuleCode" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{
-          'layer_config_funcmodulecode' | translate
-          }}<required-notify></required-notify>:</label>
-        <div class="col-lg-8 col-md-7">
-          <select formControlName="funcModuleCode" class="form-control custom-select edit-form" name="funcModuleCode">
-            <option disabled value="">{{'permission-perm_obj_select-funcmodulecode' | translate}}</option>
-            <option *ngFor="let funcModule of listFuncModule" [ngValue]="funcModule.code">
-              {{ funcModule.name | translate }}
-            </option>
-          </select>
-        </div>
-      </div>
-      <div class="row mb-1 pt-0 pb-0">
         <label for="hasPerm" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{ 'layer_config_hasperm' |
           translate}}<required-notify></required-notify>:</label>
         <div class="col-lg-8 col-md-7">
           <select formControlName="hasPerm" class="form-control custom-select edit-form" name="hasPerm">
-            <option value="">{{ 'global_selectbox-title' | translate }}</option>
+            <option disabled value="">{{ 'global_selectbox-title' | translate }}</option>
             <option value="1">{{ 'global_true' | translate }}</option>
             <option value="0">{{ 'global_false' | translate }}</option>
           </select>
@@ -103,7 +90,31 @@
           }}<required-notify></required-notify>:</label>
         <div class="col-lg-8 col-md-7">
           <select formControlName="hasShape" class="form-control custom-select edit-form" name="hasShape">
-            <option value="">{{ 'global_selectbox-title' | translate }}</option>
+            <option disabled value="">{{ 'global_selectbox-title' | translate }}</option>
+            <option value="1">{{ 'global_true' | translate }}</option>
+            <option value="0">{{ 'global_false' | translate }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="row mb-1 pt-0 pb-0">
+        <label for="allowShare" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{ 'layer_config_allowshare' |
+          translate
+          }}<required-notify></required-notify>:</label>
+        <div class="col-lg-8 col-md-7">
+          <select formControlName="allowShare" class="form-control custom-select edit-form" name="allowShare">
+            <option disabled value="">{{ 'global_selectbox-title' | translate }}</option>
+            <option value="1">{{ 'global_true' | translate }}</option>
+            <option value="0">{{ 'global_false' | translate }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="row mb-1 pt-0 pb-0">
+        <label for="allowStatistic" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{ 'layer_config_allowstatistic' |
+          translate
+          }}<required-notify></required-notify>:</label>
+        <div class="col-lg-8 col-md-7">
+          <select formControlName="allowStatistic" class="form-control custom-select edit-form" name="allowStatistic">
+            <option disabled value="">{{ 'global_selectbox-title' | translate }}</option>
             <option value="1">{{ 'global_true' | translate }}</option>
             <option value="0">{{ 'global_false' | translate }}</option>
           </select>
@@ -126,9 +137,36 @@
           translate}}<required-notify></required-notify>:</label>
         <div class="col-lg-8 col-md-7">
           <select formControlName="status" class="form-control custom-select edit-form" name="status" id="status">
-            <option disabled [value]="">{{'global_selectbox-status' | translate}}</option>
-            <option *ngFor="let status of listStatus" [value]="status.code">{{status.name}}</option>
+            <option disabled value="">{{'global_selectbox-status' | translate}}</option>
+            <option *ngFor="let status of listStatus" [ngValue]="status.code">{{status.name}}</option>
           </select>
+        </div>
+      </div>
+      <div class="row mb-1 pt-0 pb-0">
+        <label for="status" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'group_layer-title'|
+          translate}}<required-notify></required-notify>:</label>
+        <div class="col-lg-8 col-md-7">
+          <select formControlName="layerGroupCode" class="form-control custom-select edit-form" name="layerGroupCode" id="layerGroupCode">
+            <option disabled value="">{{'layer_config_select-layergroup' | translate}}</option>
+            <option *ngFor="let layer of listLayerGroup" [ngValue]="layer.code">{{layer.layerName}}</option>
+          </select>
+        </div>
+      </div>
+      <div class="row mb-1 pt-0 pb-0">
+        <label for="status" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'layer_config_icon'|
+          translate}}:</label>
+        <div class="col-lg-8 col-md-7">
+          <div class="custom-file">
+            <input type="file" #file class="form-control mb-2 custom-file-input" id="fileInput" (change)="onFileSelected($event)"  accept="image/*">
+            <label class="custom-file-label" for="fileInput">{{"file-upload-choose-file" | translate}}</label>
+          </div>
+          <div class="image-container mx-auto mt-3">
+            <div class="overlay"></div>
+            <img *ngIf="imgUrl" src="{{imgUrl}}" alt="" class="rounded-circle img" width="150" height="150">
+            <div class="middle">
+              <button (click)="file.click()" class="btn btn-icon text-white" title="{{'layer_config_select-icon' | translate}}"><i class="mdi mdi-pencil mdi-24px"></i></button>
+            </div>
+          </div>
         </div>
       </div>
     </form>

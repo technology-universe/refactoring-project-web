@@ -1,6 +1,5 @@
 import { Component, OnInit, ViewChild, Output, EventEmitter } from '@angular/core';
 import { LayerGroupModel, LayerListModel } from '@app/shared/models/layerlist.model';
-import { CreateLayerModalComponent } from './create-layer-modal/create-layer-modal.component';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -8,11 +7,12 @@ import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { DetailLayerModalComponent } from './detail-layer-modal/detail-layer-modal.component';
 import { Basic } from '@app/core/lib/basic';
 import { UpdateLayerModalComponent } from './update-layer-modal/update-layer-modal.component';
 import { LayerStatusComponent } from './layer-status/layer-status.component';
-
+import { Router } from '@angular/router';
+import {Location} from '@angular/common'
+import { collapseTextChangeRangesAcrossMultipleVersions } from 'typescript';
 @Component({
   selector: 'layer-config',
   templateUrl: './layer-config.component.html',
@@ -27,14 +27,14 @@ export class LayerConfigComponent implements OnInit {
   totalHideLayers: number = 0;
   showLayerChild: any[] = [];
   hideLayerChild: LayerListModel[] = [];
+  isShowDetail : boolean = false;
+  layerId: string;
   isLoading : boolean = true;
   //pagination
   page: number = 1;
   pageSize: number = 10;
 
-  @ViewChild(CreateLayerModalComponent) _createLayerModal: CreateLayerModalComponent;
   @ViewChild(UpdateLayerModalComponent) _updateLayerModal: UpdateLayerModalComponent;
-  @ViewChild(DetailLayerModalComponent) _detailLayerModal: DetailLayerModalComponent;
   @ViewChild(LayerStatusComponent) _layerStatusComponent: LayerStatusComponent;
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
 
@@ -42,7 +42,13 @@ export class LayerConfigComponent implements OnInit {
   subTitle: string = "group_layer-group_config_delete_subtitle";
   modalType: string = "delete";
 
-  constructor(private authService: AuthService, public toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService) { }
+  constructor(
+    private authService: AuthService, 
+    public toast: ToastrService, 
+    public translate: TranslateService,
+    private routerService: Router,
+    private layerListService: LayerListService,
+    private location: Location) { }
 
   ngOnInit(): void {
 
@@ -59,14 +65,14 @@ export class LayerConfigComponent implements OnInit {
 
   async getShowLayerChild(){
     return this.selectedGroup.childrend.filter(item=>{
-      return item.status ? item.status.code == '1' : '';
-    }).sort((a,b) => (a.seqNumInGroup < b.seqNumInGroup) ? -1 : 1);
+      return item.status ? item.status.code == '1' : ''
+    }).sort((a,b) => (a.seqNumInGroup < b.seqNumInGroup || !b.seqNumInGroup) ? -1 : 1);
   }
 
   async getHideLayerChild(){
     return this.selectedGroup.childrend.filter(item=>{
-      return item.status ? item.status.code == '0' : '';
-    }).sort((a,b) => (a.seqNumInGroup < b.seqNumInGroup) ? -1 : 1);
+      return item.status ? item.status.code == '0' : ''
+    }).sort((a,b) => (a.seqNumInGroup < b.seqNumInGroup || !b.seqNumInGroup) ? -1 : 1);
   }
 
   async changeTab($event) {
@@ -76,7 +82,7 @@ export class LayerConfigComponent implements OnInit {
   handleAction(action: any){
     switch(action.action){
       case 'detail':
-        this.openDetailModal(action.layer);
+        this.openDetail(action.layer);
         break;
       case 'update':
         this.openUpdateModal(action.layer);
@@ -97,24 +103,26 @@ export class LayerConfigComponent implements OnInit {
   showLayer(layer: any){
     // ẩn lớp dữ liệu - cập nhật status = 1;
     layer.status.code = '1';
-    this.update(layer);
+    this.update(layer, 'show');
   }
 
   hideLayer(layer: any){
     // ẩn lớp dữ liệu - cập nhật status = 0;
     layer.status.code = '0';
-    this.update(layer);
+    this.update(layer, 'hide');
   }
 
   openCreateModal(){
-    this._createLayerModal.open(this.selectedGroup);
+    this._updateLayerModal.open(this.selectedGroup.code,null,'create');
   }
 
-  openDetailModal(layer:any){
-    this._detailLayerModal.open(layer)
+  openDetail(layer:any){
+    this.layerId = layer.id;
+    this.isShowDetail = true;
+    this.location.replaceState("system-management/layer-config/" + this.layerId);
   }
   openUpdateModal(layer:any){
-    this._updateLayerModal.open(layer);
+    this._updateLayerModal.open(this.selectedGroup.code,layer, 'update');
   }
   openDeleteModal(layer: any){
     this._deleteModal.open(layer);
@@ -124,23 +132,14 @@ export class LayerConfigComponent implements OnInit {
     this.page = $event as number;
   }
 
-  submitAddLayers($event){
-    let layersToAdd = $event.selectionLayers as LayerListModel[];
-    for (let i = 0; i < layersToAdd.length; i++ ) { 
-      if (i == (layersToAdd.length - 1)) this.create(layersToAdd[i].id, true);
-      else this.create(layersToAdd[i].id, false);
-    }
-  }
 
-  create(layerId: string, isLastLayer: boolean) {
-    this.layerListService.addLayerToGroupLayer(this.selectedGroup.code, layerId).subscribe(rs => {
+  create(layer:any) {
+    this.layerListService.createStatusLayer(layer).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        if (isLastLayer) {
-          this.toast.success(this.translate.instant("group_layer-group_config_add_layer_success"));
-          this._createLayerModal.close();
-          this.onActionSuccess.emit(this.selectedGroup);
-        }
+        this.toast.success(this.translate.instant("layer-config_create_success"));
+        this._updateLayerModal.close(); 
+        this.onActionSuccess.emit(this.selectedGroup);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -148,17 +147,26 @@ export class LayerConfigComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
-
-  update(layer:any) {
+  updateHandle($event){
+    if($event.action == 'create'){
+      this.create($event.layer);
+    }else{
+      this.update($event.layer, $event.action);
+    }
+  }
+  update(layer:any, action:string) {
     this.layerListService.updateStatusLayer(layer).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        if(layer.status.code == '0'){
+        if(action == 'update'){
           this.toast.success(this.translate.instant("layer-config_update_success"));
           this._updateLayerModal.close();// lỗi 
         }
-        if(layer.status.code == '1'){
+        if(action == 'show'){
           this.toast.success(this.translate.instant("layer-config_update_on_status_success"));
+        }
+        if(action == 'hide'){
+          this.toast.success(this.translate.instant("layer-config_update_off_status_success"));
         } 
         // reload layer
         
@@ -188,4 +196,8 @@ export class LayerConfigComponent implements OnInit {
     })
   }
 
+  closeDetail($event){
+    this.isShowDetail = false;
+    this.location.replaceState("system-management/layer-config");
+  }
 }

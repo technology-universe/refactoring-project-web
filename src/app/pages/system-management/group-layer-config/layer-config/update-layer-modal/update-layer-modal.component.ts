@@ -6,14 +6,14 @@ import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { CreateObjFieldModel, LayerFieldsModel, LayerListModel, } from '@shared/models/layerlist.model';
+import { CreateObjFieldModel, LayerFieldsModel, LayerGroupModel, LayerListModel, } from '@shared/models/layerlist.model';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ReportFormService } from '@app/pages/report-form/shared/services/report-form.service';
-import { ReportFormDataTypeModel } from '@app/pages/report-form/shared/models/report-form.model';
-import { RegexType } from '@app/shared/enums/auto-form-regex.enum';
 import { FuncModuleModel } from '@app/pages/system-management/shared/models/permission.model';
 import { PermissionService } from '@app/pages/system-management/shared/services/permission.service';
+import { FileSizeType } from '@app/shared/enums/fileSizeType';
+import { UserService } from '@app/pages/user/shared/services/user.service';
 @Component({
   selector: 'update-layer-modal',
   templateUrl: './update-layer-modal.component.html',
@@ -28,8 +28,9 @@ export class UpdateLayerModalComponent implements OnInit {
   closeResult: string;
   modalReference: NgbModalRef;
   actionFormGroup: FormGroup;
-  layer: LayerListModel;
-
+  layer: LayerListModel = new LayerListModel();
+  isCreateModal:boolean = true;
+  seletedLayerGroupCode :string = '';
   // status cbb
   listStatus = [
     {
@@ -41,26 +42,45 @@ export class UpdateLayerModalComponent implements OnInit {
       name : "Hiện"
     }
   ]
-  // list funcModuleCode
+  // list cbb
   listFuncModule:FuncModuleModel[] = [];
+  listLayerGroup: LayerGroupModel[] = [];
 
-  constructor(public authService: AuthService, private permissionService: PermissionService, private layerListService: LayerListService, public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal, public reportFormService: ReportFormService,) {
+  // icon
+  fileUpload: any;
+  token: string
+  imgUrl: string | ArrayBuffer;
+  iconUrl: string;
+  isUploading: boolean = false;
+  type_icon:string = 'image/xbm image/tiff image/jfif image/ico image/gif image/svg image/svgz image/webp image/jpeg image/jpg image/png';
+  constructor(
+    public authService: AuthService, 
+    private permissionService: PermissionService, 
+    private layerListService: LayerListService, 
+    public toast: ToastrService, 
+    public translate: TranslateService, 
+    private modalService: NgbModal, 
+    public reportFormService: ReportFormService,
+    public userService: UserService) {
     if (!this.size) this.size = 'lg'; //size: sm, md, lg
     this.actionFormGroup = new FormGroup({
       code: new FormControl('', [Validators.required, Validator.CodePlusValidator]),
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
       status: new FormControl('', [Validators.required]),
-      seqNum: new FormControl('', [Validator.NumberValidator]),
+      seqNum: new FormControl('',  [Validators.min(1), Validator.NumberValidator]),
       codeOnDb: new FormControl('', [Validators.required]),
       nameEn: new FormControl('', [Validators.required]),
-      funcModuleCode: new FormControl('', [Validators.required]),
       hasPerm: new FormControl('', [Validators.required]),
       hasShape: new FormControl('', [Validators.required]),
-    })
+      allowShare: new FormControl('',[Validators.required]),
+      allowStatistic: new FormControl('',[Validators.required]),
+      layerGroupCode: new FormControl(this.seletedLayerGroupCode,[Validators.required])
+    });
   }
 
   ngOnInit(): void {
     this.getListFuncModule();
+    this.getListLayerGroup();
   }
   get code() {
     return this.actionFormGroup.get('code');
@@ -80,14 +100,20 @@ export class UpdateLayerModalComponent implements OnInit {
   get nameEn() {
     return this.actionFormGroup.get('nameEn');
   }
-  get funcModuleCode() {
-    return this.actionFormGroup.get('funcModuleCode');
-  }
   get hasPerm() {
     return this.actionFormGroup.get('hasPerm');
   }
   get hasShape() {
     return this.actionFormGroup.get('hasShape');
+  }
+  get allowShare() {
+    return this.actionFormGroup.get('allowShare');
+  }
+  get allowStatistic() {
+    return this.actionFormGroup.get('allowStatistic');
+  }
+  get layerGroupCode() {
+    return this.actionFormGroup.get('layerGroupCode');
   }
 
   getListFuncModule() {
@@ -106,28 +132,64 @@ export class UpdateLayerModalComponent implements OnInit {
       }
     );
   }
-
+  getListLayerGroup(){
+    this.layerListService.getListShowByGroup('').subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listLayerGroup = result.data as LayerGroupModel[];
+        for (let grp of this.listLayerGroup) {
+          if (!grp.isFolder) this.listLayerGroup = Basic.removeObj(this.listLayerGroup, grp);
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
   clickLink() {
     let form = this.actionFormGroup.value;
-    this.layer.code = form.code;
-    this.layer.name = form.name;
-    this.layer.status.code = form.status;
-    this.layer.seqNumInGroup = form.seqNum.toString();
-    this.layer.codeOnDb = form.codeOnDb;
-    this.layer.nameEn = form .nameEn;
-    this.layer.hasPerm = form .hasPerm;
-    this.layer.hasShape = form .hasShape;
-    this.layer.funcModuleCode = form.funcModuleCode;
-    this.onUpdate.emit(this.layer);
+    let data = {
+      id: this.layer.id,
+      code : form.code,
+      name : form.name,
+      status:{
+        code: form.status,
+      },
+      seqNumInGroup: form.seqNum ? form.seqNum : null,
+      funcModuleCode: this.layer.funcModuleCode,
+      codeOnDb: form.codeOnDb,
+      nameEn: form .nameEn,
+      hasPerm: form .hasPerm,
+      hasShape: form .hasShape,
+      allowShare: form.allowShare,
+      allowStatistic: form.allowStatistic,
+      layerGroupCode: form.layerGroupCode,
+      iconUrl: this.iconUrl ? this.iconUrl : null 
+    }
+   
+    if(this.isCreateModal){
+      let action = {
+        layer: data,
+        action: 'create'
+      }
+      this.onUpdate.emit(action);
+    }else{
+      let action = {
+        layer: data,
+        action: 'update'
+      }
+      this.onUpdate.emit(action);
+    }
   }
   
   isValid(){
-    if (this.actionFormGroup.valid) return false;
+    if (this.actionFormGroup.valid && !this.isUploading) return false;
     else return true;
   }
 
-  open(layer: any) {
-    this.layer = layer;
+  open(layerGroupCode:string, layer: any, action:string) {
+    this.seletedLayerGroupCode = layerGroupCode;
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,
@@ -138,23 +200,67 @@ export class UpdateLayerModalComponent implements OnInit {
     }, (reason) => {
       this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
     });
-    this.loadData();
+    this.checkActionType(layer, action)
+  }
+  checkActionType(layer:any,action:string){
+    if(action == 'update'){
+      this.layer = layer;
+      this.isCreateModal = false;
+      this.loadData();
+    }else{
+      this.imgUrl = null;
+      this.iconUrl = null;
+      this.isCreateModal = true;
+      this.actionFormGroup.reset({
+        code: '',
+        name: '',
+        status: '',
+        seqNum: '',
+        codeOnDb: '',
+        nameEn: '',
+        hasPerm: '',
+        hasShape:'',
+        allowShare:'',
+        allowStatistic: '',
+        layerGroupCode:''
+      });
+    }
   }
 
- 
+  checkZeroValue(value:any){
+    if(value){
+      return value;
+    }
+    if(!value){
+      if(value == 0)
+        return '0';
+      return '';
+    }
+  }
+
   loadData() {
     this.actionFormGroup.reset();
     this.actionFormGroup.setValue({
       code: this.layer.code ? this.layer.code : '',
       name: this.layer.name ? this.layer.name : '',
       status: this.layer.status.code ? this.layer.status.code : '',
-      seqNum: this.layer.seqNumInGroup ? this.layer.seqNumInGroup : '',
+      seqNum: this.layer.seqNumInGroup ? this.layer.seqNumInGroup : null,
       codeOnDb: this.layer.codeOnDb ? this.layer.codeOnDb : '',
       nameEn: this.layer.nameEn ? this.layer.nameEn : '',
-      hasPerm: this.layer.hasPerm ? this.layer.hasPerm : null,
-      hasShape: this.layer.hasShape ? this.layer.hasShape : null,
-      funcModuleCode: this.layer.funcModuleCode ? this.layer.funcModuleCode : ''
+      hasPerm: this.checkZeroValue(this.layer.hasPerm),
+      hasShape: this.checkZeroValue(this.layer.hasShape),
+      allowShare : this.checkZeroValue(this.layer.allowShare),
+      allowStatistic :  this.checkZeroValue(this.layer.allowStatistic),
+      layerGroupCode: this.layer.layerGroupCode? this.layer.layerGroupCode : ''
     });
+    //icon
+    if(this.layer.iconUrl){
+      this.imgUrl = this.layer.iconUrl;
+      this.iconUrl = this.layer.iconUrl;
+    }else{
+      this.imgUrl = null;
+      this.iconUrl = null;
+    }
   }
 
   private getDismissReason(reason: any): string {
@@ -171,5 +277,50 @@ export class UpdateLayerModalComponent implements OnInit {
     this.modalReference.close();
   }
 
+
+  // icon
+ async onFileSelected($event){
+    let file = $event.target.files[0] as File;
+    //check if upload file
+    if (file) {
+      this.fileUpload = null;
+      //
+      let type = file.type;
+      let size = file.size;
+      //rename input
+      let fileName = Basic.removeAllSpaces(file.name);
+      let sizeInMB = Basic.formatFileSize(size, FileSizeType.mb);
+      if (this.type_icon.includes(type)) {
+        if (sizeInMB <= 15) {
+          this.imgUrl = null;
+          //convert new file
+          let blob = file.slice(0, size, type); 
+          this.fileUpload = new File([blob], fileName, {type: type});
+          //review avatar
+          const reader = new FileReader();
+          reader.onload = e => this.imgUrl = reader.result;
+          reader.readAsDataURL(this.fileUpload);
+          // get the link
+          this.isUploading = true;
+          await this.getLinkIcon();
+        }else this.toast.error(this.translate.instant("layer_config_icon_error-filesize"));
+      }else this.toast.error(this.translate.instant("layer_config_icon_error-filetype"));
+    }
+  }
+
+  async getLinkIcon(){
+    this.userService.uploadAvatar(this.fileUpload).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.iconUrl = result.data[0].downloadFileURI;
+        this.isUploading = false;
+      } else {
+        if (!this.authService.checkInvalidResponse(result))
+          this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
 }
 

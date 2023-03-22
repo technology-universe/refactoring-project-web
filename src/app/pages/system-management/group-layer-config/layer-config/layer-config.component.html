@@ -1,4 +1,4 @@
-<div class="card full-height">
+<div class="card full-height" *ngIf="!isShowDetail">
     <div class="card-body">
         <div class="detail-page">
             <div class="title">
@@ -18,7 +18,7 @@
                 <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
                     <ngb-tab id="show">
                         <ng-template ngbTabTitle>
-                           <b class="p-4">{{"Hiện" | translate}}</b> 
+                           <b class="pl-4 pr-4">{{"Hiện" | translate}}</b> 
                         </ng-template>
                         <ng-template ngbTabContent>
                             <layer-status [totalLayerChild]="totalShowLayers" [isShow]="true" [layerChild]="showLayerChild" (onAction)="handleAction($event)"></layer-status>
@@ -26,7 +26,7 @@
                     </ngb-tab>
                     <ngb-tab id="hide">
                         <ng-template ngbTabTitle>
-                            <b class="p-4">{{"Ẩn" | translate}}</b>
+                            <b class="pl-4 pr-4">{{"Ẩn" | translate}}</b>
                         </ng-template>
                         <ng-template ngbTabContent>
                             <layer-status [totalLayerChild]="totalHideLayers" [isShow]="false" [layerChild]="hideLayerChild" (onAction)="handleAction($event)"></layer-status>
@@ -37,9 +37,7 @@
 
         </div>
     </div>
-    
 </div>
-<create-layer-modal (onSubmit)="submitAddLayers($event)"></create-layer-modal>
-<update-layer-modal (onUpdate)="update($event)"></update-layer-modal>
-<detail-layer-modal></detail-layer-modal>
+<update-layer-modal (onUpdate)="updateHandle($event)"></update-layer-modal>
 <confirm-modal #deleteModal (onClick)="delete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<app-detail *ngIf="isShowDetail" [layerId]="layerId" (backHandle)="closeDetail($event)"></app-detail>

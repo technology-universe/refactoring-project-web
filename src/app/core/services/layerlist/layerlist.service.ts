@@ -188,9 +188,18 @@ export class LayerListService {
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_CONFIG_LIST_BY_GROUP).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA");
     return this.http.get(url);
   }
+  createStatusLayer(layer){
+    
+    const url = this.systemApiUrl.concat('objClass');
+    return this.http.post(url, layer);
+  }
   updateStatusLayer(layer){
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_UPDATE).replace('{layer_id}', layer.id);
     return this.http.put(url, layer);
+  }
+  getLayerById(id: string){
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_UPDATE).replace('{layer_id}', id);
+    return this.http.get(url);
   }
   //#endregion
   //#region survey layer
