@@ -57,7 +57,7 @@ export class MapOLService {
   private readonly MAPPROXY_WMTS_CAPABILITIES = environment.MAPPROXY_URL + '/wmts/1.0.0/WMTSCapabilities.xml';
   private readonly PROJCS_NAME_DEFAULT = SRID.WGS84.project;
   private readonly PROJCS_NAME = SRID.VN2000.project;
-  private readonly CENTER_COORDINATES = environment.CENTER_COORDINATES?.split(',')?.length > 1 ? environment.CENTER_COORDINATES.split(',').splice(0, 2).map(Number) : [106.7, 11.15];
+  private readonly CENTER_COORDINATES = environment.CENTER_COORDINATES?.split('$')?.length > 1 ? environment.CENTER_COORDINATES.split('$').splice(0, 2).map(Number) : [106.7, 11.15];
   private readonly DEFAULT_ZOOM = 10;
   private readonly MIN_ZOOM = 10;
   private readonly MAX_ZOOM = 19;
@@ -68,7 +68,7 @@ export class MapOLService {
   private readonly WARD_CODE = environment.WARD_CODE;
   private readonly CUSTOM_GRID = 'custom_grid';
   private readonly BLANK_IMAGE_BASE64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVQYV2NgYAAAAAMAAWgmWQ0AAAAASUVORK5CYII=';
-  private readonly WKT = environment.WKT;
+  private readonly WKT = environment.WKT.replace(/[$]/g, ',');
 
   //#endregion
 
