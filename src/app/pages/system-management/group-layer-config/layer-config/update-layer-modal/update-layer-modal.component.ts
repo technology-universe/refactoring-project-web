@@ -28,7 +28,8 @@ export class UpdateLayerModalComponent implements OnInit {
   closeResult: string;
   modalReference: NgbModalRef;
   actionFormGroup: FormGroup;
-  layer: LayerListModel = new LayerListModel();
+  funcModuleCode: string = 'FMITDA'
+  layer: LayerListModel;
   isCreateModal:boolean = true;
   seletedLayerGroupCode :string = '';
   // status cbb
@@ -150,14 +151,14 @@ export class UpdateLayerModalComponent implements OnInit {
   clickLink() {
     let form = this.actionFormGroup.value;
     let data = {
-      id: this.layer.id,
+      id: this.layer ? this.layer.id : null,
       code : form.code,
       name : form.name,
       status:{
         code: form.status,
       },
       seqNumInGroup: form.seqNum ? form.seqNum : null,
-      funcModuleCode: this.layer.funcModuleCode,
+      funcModuleCode: this.funcModuleCode,
       codeOnDb: form.codeOnDb,
       nameEn: form .nameEn,
       hasPerm: form .hasPerm,
@@ -205,6 +206,7 @@ export class UpdateLayerModalComponent implements OnInit {
   checkActionType(layer:any,action:string){
     if(action == 'update'){
       this.layer = layer;
+      this.funcModuleCode = this.layer.funcModuleCode;
       this.isCreateModal = false;
       this.loadData();
     }else{
