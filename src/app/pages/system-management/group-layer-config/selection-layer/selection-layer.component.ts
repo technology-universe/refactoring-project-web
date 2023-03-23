@@ -21,6 +21,7 @@ export class SelectionLayerComponent implements OnInit {
   @Output() onSelectedGroup = new EventEmitter<LayerGroupModel>();
 
   listGroups: LayerGroupModel[] = [];
+  filterGroup:LayerGroupModel[] = [];
   totalGroups: number = 0;
   selectedGroupId: string = "";
   selectedGroup: LayerGroupModel = new LayerGroupModel;
@@ -52,13 +53,13 @@ export class SelectionLayerComponent implements OnInit {
     }
 
   ngOnInit(): void {
-    this.loadData(this.searchKey);
+    this.loadData();
   }
 
   subscribeOnActionSuccess(group: LayerGroupModel){
     this.selectedGroup = group;
     this.selectedGroupId = group.id;
-    this.loadData(this.searchKey);
+    this.loadData();
   }
 
   changeUrl(){
@@ -81,11 +82,12 @@ export class SelectionLayerComponent implements OnInit {
       
   }
 
-  loadData(searchKey: string){
-    this.layerListService.getListShowByGroup(searchKey).subscribe(rs => {
+  loadData(){
+    this.layerListService.getListShowByGroup('').subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.listGroups = result.data as LayerGroupModel[];
+        this.filterGroup = this.listGroups;
         for (let grp of this.listGroups) {
           if (this.selectedGroupId && this.selectedGroupId == grp.id)  this.selectedGroup = grp;
           if (!grp.isFolder) this.listGroups = Basic.removeObj(this.listGroups, grp);
@@ -119,12 +121,42 @@ export class SelectionLayerComponent implements OnInit {
     this.onSelectedGroup.emit(group);
   }
 
-  search($event){
+  async search($event){
     this.page = 1;
-    this.searchKey = $event.search_string;
-    this.loadData(this.searchKey);
+    this.searchKey = decodeURIComponent($event.search_string).toLowerCase();
+    this.filterGroup = await this.getListLayer();
+    if(this.filterGroup.length == 0){
+      return;
+    }
+    this.onSelect(this.filterGroup[0]);
   }
 
-
-
+  async getListLayer(){
+    return this.listGroups.filter(item=>{
+      return this.removeAccents(item.layerName).toLowerCase().includes(this.removeAccents(this.searchKey)) || this.removeAccents(item.code).toLowerCase().includes(this.removeAccents(this.searchKey))
+    });
+  }
+  removeAccents(str:string) {
+    var AccentsMap = [
+      "aàảãáạăằẳẵắặâầẩẫấậ",
+      "AÀẢÃÁẠĂẰẲẴẮẶÂẦẨẪẤẬ",
+      "dđ", "DĐ",
+      "eèẻẽéẹêềểễếệ",
+      "EÈẺẼÉẸÊỀỂỄẾỆ",
+      "iìỉĩíị",
+      "IÌỈĨÍỊ",
+      "oòỏõóọôồổỗốộơờởỡớợ",
+      "OÒỎÕÓỌÔỒỔỖỐỘƠỜỞỠỚỢ",
+      "uùủũúụưừửữứự",
+      "UÙỦŨÚỤƯỪỬỮỨỰ",
+      "yỳỷỹýỵ",
+      "YỲỶỸÝỴ"    
+    ];
+    for (var i=0; i<AccentsMap.length; i++) {
+      var re = new RegExp('[' + AccentsMap[i].substr(1) + ']', 'g');
+      var char = AccentsMap[i][0];
+      str = str.replace(re, char);
+    }
+    return str;
+  }
 }

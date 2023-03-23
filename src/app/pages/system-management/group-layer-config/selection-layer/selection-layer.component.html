@@ -14,7 +14,7 @@
                 <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 20em);" *ngIf="totalGroups > 0">
                     <table class="table table-borderless table-hover">
                         <tbody *ngIf="totalGroups > 0">
-                            <tr *ngFor="let group of listGroups | slice: (page-1) * pageSize : page * pageSize" 
+                            <tr *ngFor="let group of filterGroup | slice: (page-1) * pageSize : page * pageSize" 
                                 [ngClass]="{ 'active-row' : group.id == selectedGroupId }" 
                                 style="cursor: pointer;" 
                                 (click)="onSelect(group)">

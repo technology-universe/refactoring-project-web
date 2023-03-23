@@ -30,9 +30,14 @@ export class LayerConfigComponent implements OnInit {
   isShowDetail : boolean = false;
   layerId: string;
   isLoading : boolean = true;
+
+  //search
+  searchKey: string = "";
+
   //pagination
   page: number = 1;
   pageSize: number = 10;
+
 
   @ViewChild(UpdateLayerModalComponent) _updateLayerModal: UpdateLayerModalComponent;
   @ViewChild(LayerStatusComponent) _layerStatusComponent: LayerStatusComponent;
@@ -54,6 +59,14 @@ export class LayerConfigComponent implements OnInit {
 
   }
 
+  async search($event){
+    this.page = 1;
+    this.searchKey = $event.search_string.toLowerCase(); 
+    this.showLayerChild = await this.getShowLayerChild();
+    this.hideLayerChild = await this.getHideLayerChild();
+  }
+
+
   async subscribeForSelectionGroup(group: LayerGroupModel) {
     this.selectedGroup = group;
     this.page = 1;
@@ -65,13 +78,13 @@ export class LayerConfigComponent implements OnInit {
 
   async getShowLayerChild(){
     return this.selectedGroup.childrend.filter(item=>{
-      return item.status ? item.status.code == '1' : ''
+      return (item.status ? item.status.code == '1' : '') && (item.name.toLowerCase().includes(this.searchKey) || item.code.toLowerCase().includes(this.searchKey))
     }).sort((a,b) => (a.seqNumInGroup < b.seqNumInGroup || !b.seqNumInGroup) ? -1 : 1);
   }
 
   async getHideLayerChild(){
     return this.selectedGroup.childrend.filter(item=>{
-      return item.status ? item.status.code == '0' : ''
+      return (item.status ? item.status.code == '0' : '') && (item.name.toLowerCase().includes(this.searchKey) || item.code.toLowerCase().includes(this.searchKey))
     }).sort((a,b) => (a.seqNumInGroup < b.seqNumInGroup || !b.seqNumInGroup) ? -1 : 1);
   }
 
