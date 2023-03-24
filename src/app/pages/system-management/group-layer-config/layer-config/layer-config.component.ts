@@ -68,6 +68,7 @@ export class LayerConfigComponent implements OnInit {
 
 
   async subscribeForSelectionGroup(group: LayerGroupModel) {
+    this.isShowDetail = false;
     this.selectedGroup = group;
     this.page = 1;
     this.showLayerChild = await this.getShowLayerChild();
