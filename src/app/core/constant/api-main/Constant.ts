@@ -145,6 +145,38 @@ export const Constant = {
     BUSINESSADMSUNITTYPE_GET_HIDE: 'BusinessAdmstrUnitType/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     BUSINESSADMSUNITTYPE_GET_SHOW: 'BusinessAdmstrUnitType/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
+    // INDUSTRIALFIELD
+    INDUSTRIALFIELD_LIST:   'IndustrialField',
+    INDUSTRIALFIELD_SEARCH: "IndustrialField?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    INDUSTRIALFIELD_DETAIL: 'IndustrialField/{id}',
+    INDUSTRIALFIELD_CREATE: "IndustrialField",
+    INDUSTRIALFIELD_UPDATE: "IndustrialField/{id}",
+    INDUSTRIALFIELD_UPDATE_LIST: "IndustrialField",
+    INDUSTRIALFIELD_DELETE: "IndustrialField/{id}",
+    INDUSTRIALFIELD_GET_HIDE: 'IndustrialField?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&show=0',
+    INDUSTRIALFIELD_GET_SHOW: 'IndustrialField?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&show=1',
+
+    // COMMERCIALFIELD
+    COMMERCIALFIELD_LIST: 'CommercialField',
+    COMMERCIALFIELD_SEARCH: "CommercialField?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMMERCIALFIELD_DETAIL: 'CommercialField/{id}',
+    COMMERCIALFIELD_CREATE: "CommercialField",
+    COMMERCIALFIELD_UPDATE: "CommercialField/{id}",
+    COMMERCIALFIELD_UPDATE_LIST: "CommercialField",
+    COMMERCIALFIELD_DELETE: "CommercialField/{id}",
+    COMMERCIALFIELD_GET_HIDE: 'CommercialField?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&show=0',
+    COMMERCIALFIELD_GET_SHOW: 'CommercialField?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&show=1',
+
+     // COMMERCIALFIELD
+     ENERGYFIELD_LIST: 'EnergyField',
+     ENERGYFIELD_SEARCH: "EnergyField?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+     ENERGYFIELD_DETAIL: 'EnergyField/{id}',
+     ENERGYFIELD_CREATE: "EnergyField",
+     ENERGYFIELD_UPDATE: "EnergyField/{id}",
+     ENERGYFIELD_UPDATE_LIST: "EnergyField",
+     ENERGYFIELD_DELETE: "EnergyField/{id}",
+     ENERGYFIELD_GET_HIDE: 'EnergyField?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&show=0',
+     ENERGYFIELD_GET_SHOW: 'EnergyField?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&show=1',
 
     // INS TRADE SECTOR
     INSTRADESECTOR_LIST: 'IndustryTradeSector',
