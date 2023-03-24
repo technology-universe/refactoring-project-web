@@ -9,6 +9,7 @@ import { SelectionGroupComponent } from './selection-group/selection-group.compo
 import { GroupConfigComponent } from './group-config/group-config.component';
 import { AddLayerModalComponent } from './group-config/add-layer-modal/add-layer-modal.component';
 import { CreateComponent } from './selection-group/create/create.component';
+import { TableModule } from 'primeng/table';
 
 
 @NgModule({
@@ -17,7 +18,8 @@ import { CreateComponent } from './selection-group/create/create.component';
     CommonModule,
     GroupLayerRoutingModule,
     ReusedModule,
-    SharedModule
+    SharedModule,
+    TableModule,
   ]
 })
 export class GroupLayerModule { }

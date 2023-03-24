@@ -23,6 +23,7 @@ const routes: Routes = [
   { path: 'criteria-obj-class-management', canLoad:[AuthGuard], loadChildren: () => import('./criteria-obj-class-management/criteria-obj-class-management.module').then(m => m.CriteriaObjClassManagementModule) },
   { path: 'schedule', canLoad:[AuthGuard], loadChildren: () => import('./schedule/schedule.module').then(m => m.ScheduleModule) },
   { path: 'group-layer', canLoad:[AuthGuard], loadChildren: () => import('./group-layer/group-layer.module').then(m => m.GroupLayerModule) },
+  { path: 'layer-config', canLoad:[AuthGuard], loadChildren: () => import('./group-layer-config/group-layer-config.module').then(m => m.GroupLayerConfigModule) },
   { path: 'obj-field-management', canLoad:[AuthGuard], loadChildren: () => import('./obj-field-management/obj-field-management.module').then(m => m.ObjFieldManagementModule) },
 ];
 

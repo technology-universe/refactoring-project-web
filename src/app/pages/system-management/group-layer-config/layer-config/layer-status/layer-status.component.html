@@ -1,0 +1,63 @@
+
+<div class="col-12 text-right">
+    <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalLayerChild}}</b></span>
+</div>
+<div class="table-responsive">
+    <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(90vh - 19em);"  *ngIf="totalLayerChild > 0">
+        <table class="table table-hover">
+            <thead class="table-light">
+                <tr class="header-table-fix">
+                    <th class="text-center"style="width: 40px;">STT</th>
+                    <th style="width: 80px;"></th>
+                    <th>{{'group_layer-group_config_layer_name' | translate}}</th>                            
+                    <th style="width: 40%;">{{'group_layer-group_config_layer_code' | translate}}</th>                              
+                    <th class="text-center" style="width: 100px;">{{'global_action' | translate}}</th>
+                </tr>
+            </thead>
+            <tbody *ngIf="totalLayerChild > 0">
+                <tr *ngFor="let layer of layerChild; let i = index " style="height: 50px;">
+                    <td  class="text-center">
+                        {{i + 1}}
+                    </td>
+                    <td >
+                        <img *ngIf="layer.iconUrl" src="{{layer.iconUrl}}" class="img-fluid userlist-img" alt="">
+                    </td>
+                    <td style="padding-right: 3rem !important;">{{layer.name}}</td>
+                    <td>
+                        <p class="code">{{layer.code}}</p>
+                        <p *ngIf="layer.subCode" class="subcode">{{layer.subCode}}</p>
+                    </td>
+                    <td class="text-center" ngbDropdown display="static">
+                        <button *ngIf="!isShow" class="btn btn-action" title="{{'global_show_min' | translate}}"
+                        (click)="show(layer)"><span class="mdi mdi-eye text-success"></span></button>
+                        <button *ngIf="isShow"class="btn btn-action" title="{{'global_detail' | translate}}"
+                        (click)="detail(layer)"><span class="mdi mdi-eye text-success"></span></button>
+                        <button *ngIf="isShow" class="btn btn-action" title="{{'global_update' | translate}}" data-boundary="viewport" ngbDropdownToggle><span class="mdi mdi-pencil text-warning"></span></button>
+                            <div class="dropdown-menu dropdown-menu-end navbar-dropdown custom-dropdown" ngbDropdownMenu aria-labelledby="profileDropdown">
+                                <a class="dropdown-item" (click)="hide(layer)">
+                                    <i class="mdi mdi-eye-off mr-2 text-danger"></i>
+                                    {{'global_hide_min' | translate}}
+                                </a>
+                                <a class="dropdown-item" (click)="update(layer)">
+                                    <i class="mdi mdi-pencil mr-2 text-warning"></i>
+                                    {{'global_update' | translate}}
+                                </a>
+                            </div>                
+                        <button *ngIf="isShow"class="btn btn-action" title="{{'global_delete' | translate}}" 
+                        (click)="delete(layer)"><span class="mdi mdi-delete text-danger"></span></button>
+                    </td>
+                    
+                </tr>
+            </tbody>
+        </table>
+    </perfect-scrollbar>
+    <div class="mt-2" *ngIf="totalLayerChild == 0">
+        <i class="not-found-content">{{'global_not-found' | translate}}</i>
+    </div> 
+</div>
+<div *ngIf="totalLayerChild > 0">
+    <ngb-pagination 
+    [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize" [collectionSize]="totalLayerChild" 
+    [boundaryLinks]="true" [maxSize]="3" [rotate]="true" [ellipses]="false"
+    aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end"></ngb-pagination>
+</div>

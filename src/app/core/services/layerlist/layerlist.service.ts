@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { UpdateObjFieldModel, LayerFieldsModel, CreateLayerGroupModel, CreateObjFieldModel } from '@shared/models/layerlist.model';
+import { UpdateObjFieldModel, LayerFieldsModel, CreateLayerGroupModel, CreateObjFieldModel, LayerListModel } from '@shared/models/layerlist.model';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 import { Constant } from '@core/constant/api-system/Constant';
 import { FSTConstant } from '@app/core/constant/api-fst/Constant';
@@ -182,8 +182,32 @@ export class LayerListService {
 
     return this.http.put(url, data);
   }
-  //#endregion  
 
+  updateLayer(id: string, data: LayerListModel){
+    const url = this.systemApiUrl.concat(Constant.OBJECT_CLASS_UPDATE).replace("{id}", id);    
+    return this.http.put(url, data);
+  }
+
+  //#endregion  
+  //#region layer config
+  getListShowByGroup(searchKey: string) {
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_CONFIG_LIST_BY_GROUP).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA");
+    return this.http.get(url);
+  }
+  createStatusLayer(layer){
+    
+    const url = this.systemApiUrl.concat('objClass');
+    return this.http.post(url, layer);
+  }
+  updateStatusLayer(layer){
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_UPDATE).replace('{layer_id}', layer.id);
+    return this.http.put(url, layer);
+  }
+  getLayerById(id: string){
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_UPDATE).replace('{layer_id}', id);
+    return this.http.get(url);
+  }
+  //#endregion
   //#region survey layer
   getListSurvey(layerCode: string) {
     let statusCodes = "1,2";

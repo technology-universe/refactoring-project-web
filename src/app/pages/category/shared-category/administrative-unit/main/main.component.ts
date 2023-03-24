@@ -86,7 +86,7 @@ export class MainComponent implements OnInit {
         switch(this.type){
             case 'create':
             case 'update':
-                this.actionModal.open(this.data,provinceCode,districtCode, this.type, this.active)
+                this.actionModal.open(this.data, provinceCode, districtCode, this.type, this.active)
                 break;
             case 'detail':
                 this.detailModal.open(this.data, this.active)

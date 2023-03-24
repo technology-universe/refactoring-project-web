@@ -20,7 +20,7 @@ import VectorSource from 'ol/source/Vector';
 import { VectorImage, Tile } from 'ol/layer';
 import { Coordinate } from 'ol/coordinate';
 import { Draw, Modify, Snap } from 'ol/interaction';
-import { Circle, Geometry, Point, Polygon } from 'ol/geom';
+import { Circle, Geometry, MultiPolygon, Point, Polygon } from 'ol/geom';
 
 import * as StyleConstant from '@app/core/map-ol/constants/style.const';
 import { SRID } from '@app/core/map-ol/constants/srid.const';
@@ -732,8 +732,18 @@ export class MainComponent implements AfterViewInit {
           if (districtFeatures?.length > 0) {
             const unionDistrictPolygon = districtFeatures.map(districtFeature => districtFeature.getGeometry() as Polygon);
             const unionDistrictFeature = this.mapService.unionPolygon(unionDistrictPolygon);
-            const isFeatureInsideDistrict = this.mapService.isPolygonWithinPolygon(polygon, unionDistrictFeature as Polygon);
-            const isFeatureIntersectDistrict = this.mapService.isPolygonIntersectPolygon(polygon, unionDistrictFeature as Polygon);
+            let parentPolygon: Polygon;
+
+            if (unionDistrictFeature.getType() === 'MultiPolygon') {
+              const parentMultiPolygon = unionDistrictFeature as MultiPolygon;
+              const parentPolygonCoordinates = parentMultiPolygon.getCoordinates().sort((a, b) => a[0].length > b[0].length ? -1 : a[0].length < b[0].length ? 1 : 0)[0];
+              parentPolygon = new Polygon(parentPolygonCoordinates);
+            } else {              
+              parentPolygon = unionDistrictFeature as Polygon;
+            }
+
+            const isFeatureInsideDistrict = this.mapService.isPolygonWithinPolygon(polygon, parentPolygon);
+            const isFeatureIntersectDistrict = this.mapService.isPolygonIntersectPolygon(polygon, parentPolygon);
             if (!(isFeatureInsideDistrict && !isFeatureIntersectDistrict)) {
               result.error = "editor-widget-add_feature_error";
             }
