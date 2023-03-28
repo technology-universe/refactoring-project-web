@@ -522,6 +522,13 @@ export class PopupDataComponent implements OnInit {
     window.open(url, '_blank');
   }
   //#endregion
+
+  handleShareLink() {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url);
+    const message = this.translate.instant('global_share_copy_link_success');
+    this.toast.success(message);
+  }
 }
 
 

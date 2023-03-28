@@ -43,6 +43,8 @@ import TileSource from 'ol/source/Tile';
 import { NgxCaptureComponent, NgxCaptureService } from 'ngx-capture';
 import { CaptureType } from '@app/core/map-ol/enums/capture-type';
 import html2canvas from 'html2canvas';
+import { BasicService } from '@app/core/services/basic/basic.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-main',
@@ -125,6 +127,10 @@ export class MainComponent implements AfterViewInit {
   sortedListLayers: LayerListModel[] = [];
   selectedLayerFieldsSearch: LayerFieldsModel[];
 
+  selectedFeatureId: string;
+  selectedFeatureLayerCode: string;
+  selectedFeatureLayerSubCode: string;
+
   private _isShowLayerList: boolean = false;
   private _isShowSearchWidget: boolean = false;
   private _isShowEditorWidget: boolean = false;
@@ -155,6 +161,8 @@ export class MainComponent implements AfterViewInit {
     private authService: AuthService,
     private userPermService: UserPermissionService,
     private captureService: NgxCaptureService,
+    private basicService: BasicService,
+    private activatedRoute: ActivatedRoute
   ) {
     //check permission
     this._isAdmin = this.authService.isAdmin();
@@ -164,6 +172,12 @@ export class MainComponent implements AfterViewInit {
         this._userPermission = e as UserPermisisonModel[];
       })
     }
+
+    this.activatedRoute.queryParams.subscribe(data => {
+      this.selectedFeatureId = data.id ?? "";
+      this.selectedFeatureLayerCode = data.layerCode ?? "";
+      this.selectedFeatureLayerSubCode = data.layerSubCode ?? "";
+    })
   }
 
   //#endregion
@@ -298,6 +312,32 @@ export class MainComponent implements AfterViewInit {
       vectorSource.once('featuresloadend', event => {
         vectorImageLayer.setVisible(false);
         vectorImageLayer.setMaxResolution(this._dataLayer.getMaxResolution());
+
+        if (!this.selectedFeatureId || !this.selectedFeatureLayerCode) return;
+
+        const selectedLayer = this.sortedListLayers.find(layer => 
+          layer.code === this.selectedFeatureLayerCode &&
+          (
+            !this.selectedFeatureLayerSubCode ||
+            (
+              this.selectedFeatureLayerSubCode &&
+              layer.subCode === this.selectedFeatureLayerSubCode
+            )
+          )
+        );
+
+        if (!selectedLayer) return;
+
+        const $event = {
+          data: {
+            id: {
+              value: this.selectedFeatureId,
+            }
+          },
+          layer: selectedLayer,
+        };
+        this.handleZoomToFeature($event);
+        this.pubSubService.onSelectLayerPub(selectedLayer);
       });
       this._map.addLayer(vectorImageLayer);
       item.vectorImageLayer = vectorImageLayer;
@@ -1217,6 +1257,12 @@ export class MainComponent implements AfterViewInit {
   }
 
   private _getDataSingleHighlightFeature(dataId: string, layer: LayerListModel) {
+    this.basicService.setParamsURL({
+      id: dataId,
+      layerCode: layer.code,
+      layerSubCode: layer.subCode
+    });
+
     this.mapService.getFeatureOfLayerById(dataId, layer.code, layer.subCode).subscribe(rs => {
       const result = rs as ApiReturnModel;
       if (result.code == 0) {
