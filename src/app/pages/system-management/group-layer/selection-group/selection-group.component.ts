@@ -384,4 +384,8 @@ export class SelectionGroupComponent implements OnInit {
       }
     );
   }
+  
+  isActiveByProvinceCode() {
+    return this.basicService.isActiveForVTU();
+  }
 }

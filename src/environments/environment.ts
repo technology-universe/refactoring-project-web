@@ -3,6 +3,7 @@ const hostNameOrigin: string = new URL(hostname).origin;
 const arcgisServerHost: string = 'https://vnptbinhduong.vn:6444';
 export const environment = {
   production: false,
+  PROVINCE_CODE: '74',
   HOST_NAME_API: hostname,
   HOST_NAME_ORIGIN: hostNameOrigin,
   BASE_HREF: '/dmit',
@@ -40,8 +41,8 @@ export const environment = {
   GEOSERVER_URL: hostNameOrigin + '/geoserver/',
   MAPPROXY_URL: hostNameOrigin + '/mapproxy/',
   CENTER_COORDINATES: '106.7$11.15',
-  DISTRICT_CODE: 'PC_Districts',
-  WARD_CODE: 'DOIT_WARD',
+  DISTRICT_LAYER: 'PC_Districts',
+  WARD_LAYER: 'DOIT_WARD',
   WKT: `PROJCS["EPSG:8439"$ 
       GEOGCS["EPSG:8439"$ 
         DATUM["Vietnam 2000"$ 

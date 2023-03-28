@@ -108,7 +108,7 @@ export class MiningMineralDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.catApiUrl.concat(Constant.DISTRICT_OF).replace('{code}', '74')
+        const url = this.catApiUrl.concat(Constant.DISTRICT_OF).replace('{code}', environment.PROVINCE_CODE)
             .replace('{sortBy}', 'name')
             .replace('{sortOrder}', 'asc')
             .replace('{searchKey}', '')

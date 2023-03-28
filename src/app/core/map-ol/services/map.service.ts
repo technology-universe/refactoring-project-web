@@ -64,8 +64,8 @@ export class MapOLService {
   private readonly MAX_RESOLUTION = 25;
   private readonly DEFAULT_DURATION = 400;
   private readonly INVALID_RANGE_RADIUS = 5;
-  private readonly DISTRICT_CODE = environment.DISTRICT_CODE;
-  private readonly WARD_CODE = environment.WARD_CODE;
+  private readonly DISTRICT_LAYER = environment.DISTRICT_LAYER;
+  private readonly WARD_LAYER = environment.WARD_LAYER;
   private readonly CUSTOM_GRID = 'custom_grid';
   private readonly BLANK_IMAGE_BASE64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVQYV2NgYAAAAAMAAWgmWQ0AAAAASUVORK5CYII=';
   private readonly WKT = environment.WKT.replace(/[$]/g, ',');
@@ -223,7 +223,7 @@ export class MapOLService {
   }
 
   public initDistrictTileLayer(): Tile<TileSource> {
-    this._districtTileSource = this._districtTileSource ? this._districtTileSource : this.initTileWMSSourceByCode(this.DISTRICT_CODE);
+    this._districtTileSource = this._districtTileSource ? this._districtTileSource : this.initTileWMSSourceByCode(this.DISTRICT_LAYER);
 
     const layer = this.initTileLayer(this._districtTileSource);
     layer.unset('maxResolution');
@@ -235,7 +235,7 @@ export class MapOLService {
   public initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities: any): Tile<TileSource> {
     try {
       const options = optionsFromCapabilities(WMTSCapabilities, {
-        layer: this.DISTRICT_CODE,
+        layer: this.DISTRICT_LAYER,
         matrixSet: this.CUSTOM_GRID,
       });
       options.cacheSize = 256;
@@ -256,7 +256,7 @@ export class MapOLService {
   }
 
   public initWardTileLayer(): Tile<TileSource> {
-    this._wardTileSource = this._wardTileSource ? this._wardTileSource : this.initTileWMSSourceByCode(this.WARD_CODE);
+    this._wardTileSource = this._wardTileSource ? this._wardTileSource : this.initTileWMSSourceByCode(this.WARD_LAYER);
 
     const layer = this.initTileLayer(this._wardTileSource);
     layer.setOpacity(0);
@@ -266,7 +266,7 @@ export class MapOLService {
 
   public initWardTileLayerByWMTSCapabilities(WMTSCapabilities: any): Tile<TileSource> {
     const options = optionsFromCapabilities(WMTSCapabilities, {
-      layer: this.WARD_CODE,
+      layer: this.WARD_LAYER,
       matrixSet: this.CUSTOM_GRID,
     });
     this._wardTileSource = this._wardTileSource ? this._wardTileSource : new WMTS(options);
@@ -278,7 +278,7 @@ export class MapOLService {
   }
 
   public initDistrictVectorImageLayer(): VectorImage<VectorSource> {
-    const source = this.initVectorSourceByCode(this.DISTRICT_CODE);
+    const source = this.initVectorSourceByCode(this.DISTRICT_LAYER);
     const layer = this.initVectorImageLayer(source);
     layer.unset('maxResolution');
 
@@ -286,7 +286,7 @@ export class MapOLService {
   }
 
   public initWardVectorImageLayer(): VectorImage<VectorSource> {
-    const source = this.initVectorSourceByCode(this.WARD_CODE);
+    const source = this.initVectorSourceByCode(this.WARD_LAYER);
     const layer = this.initVectorImageLayer(source);
     layer.unset('maxResolution');
 
