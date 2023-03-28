@@ -9,6 +9,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { combineLatest } from 'rxjs';
+import { BasicService } from '@app/core/services/basic/basic.service';
 
 @Component({
   selector: 'group-config',
@@ -42,7 +43,7 @@ export class GroupConfigComponent implements OnInit {
   reorderSubTitle: string = "group_layer-reorder_subtitle";
   reorderModalType: string= "update";
 
-  constructor(private authService: AuthService, public toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService) { }
+  constructor(private authService: AuthService, public toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, private basicService: BasicService) { }
 
   ngOnInit(): void {
   }
@@ -165,5 +166,9 @@ export class GroupConfigComponent implements OnInit {
 
   handleCloseReorder($event) {
     this.listReorderLayers = this.groupLayers.map(group => ({...group}));
+  }
+  
+  isActiveByProvinceCode() {
+    return this.basicService.isActiveForVTU();
   }
 }

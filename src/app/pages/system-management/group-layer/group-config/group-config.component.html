@@ -25,6 +25,7 @@
         <div class="col-12 pt-0">
           <div class="group-right-items row">
             <button
+              *ngIf="isActiveByProvinceCode()"
               class="btn btn-primary"
               (click)="handleToggleLayerReorderMode()"
               title="{{ 'global_reorder' | translate }}"

@@ -45,6 +45,11 @@ import * as StyleConstant from '@app/core/map-ol/constants/style.const';
 import TileSource from 'ol/source/Tile';
 import { LayerListService } from '../shared/services/layerlist.service';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { CaptureType } from '@app/core/map-ol/enums/capture-type';
+import { MeasureType } from '@app/core/map-ol/enums/measureType';
+import html2canvas from 'html2canvas';
+import { NgxCaptureComponent } from 'ngx-capture';
+import { AddOnWidgetComponent } from '../widgets/add-on-widget/add-on-widget.component';
 
 @Component({
   selector: 'app-main',
@@ -56,8 +61,8 @@ export class MainComponent implements AfterViewInit {
   //#region Input, Output
 
   @ViewChild('map', { static: false })
-  mapElementRef?: ElementRef;
-  @ViewChild('scaleLine') scaleLineElementRef?: ElementRef;
+  _mapElementRef?: ElementRef;
+  @ViewChild('scaleLine') _scaleLineElementRef?: ElementRef;
   @ViewChild(PopupDataComponent) _popup: PopupDataComponent;
   @ViewChild(LayerListComponent) _layerlist: LayerListComponent;
   @ViewChild(SearchWidgetComponent) _searchWidgetComponent: SearchWidgetComponent;
@@ -65,6 +70,8 @@ export class MainComponent implements AfterViewInit {
   @ViewChild(PopupEditorComponent) _popupEditorComponent: PopupEditorComponent;
   @ViewChild(PopupDataWardComponent) _popupDataWard: PopupDataWardComponent;
   @ViewChild(LayerFormComponent) _layerForm: LayerFormComponent;
+  @ViewChild(AddOnWidgetComponent) private _addOnWidgetComponent: AddOnWidgetComponent;
+  @ViewChild(NgxCaptureComponent) private _ngxCaptureComponent: NgxCaptureComponent;
 
   @Input() data: any;
 
@@ -172,6 +179,13 @@ export class MainComponent implements AfterViewInit {
 
   //#endregion
 
+  //#region Variable (Add-on)
+
+  isCapturing: boolean;
+  isCropScreen: boolean;
+
+  //#endregion
+
   //#endregion
 
   //#region Constructor
@@ -266,11 +280,11 @@ export class MainComponent implements AfterViewInit {
   }
 
   registryMap() {
-    this._map = this.mapService.initDefaultMap(this.mapElementRef, this._view);
+    this._map = this.mapService.initDefaultMap(this._mapElementRef, this._view);
   }
 
   registryMapTool() {
-    const scaleLineHTMLElement = this.scaleLineElementRef?.nativeElement as HTMLElement;
+    const scaleLineHTMLElement = this._scaleLineElementRef?.nativeElement as HTMLElement;
     const scaleLineControl = this.mapService.initScaleLine(scaleLineHTMLElement);
     this._map.addControl(scaleLineControl);
 
@@ -698,6 +712,189 @@ export class MainComponent implements AfterViewInit {
   //#endregion
 
   //#region Event (Add-on)
+
+  handleMeasure($event) {
+    this._abortDrawSearchEvent();
+    this._abortDrawCreateEvent();
+    this._abortDrawUpdateEvent();
+    this._abortReviewImportFeatureEvent();
+    const type = $event as MeasureType;
+    let measureTooltipElement: HTMLElement;
+    let measureTooltip: Overlay;
+
+    const polygonElement = this._overlayMeasurePolygon?.getElement();
+    const lineElement = this._overlayMeasureLine?.getElement();
+
+    switch (type) {
+      case MeasureType.Area:
+        this._toggleDrawMeasureTool(MeasureType.Area);
+
+        if (polygonElement) polygonElement.hidden = false;
+        if (lineElement) lineElement.hidden = true;
+        if (this._drawMeasurePolygon) break;
+
+        measureTooltipElement = document.createElement('div');
+        this.mapService.setStyleOverlay(measureTooltipElement);
+        measureTooltip = this.mapService.createHelpTooltip(measureTooltipElement);
+        this._overlayMeasurePolygon = measureTooltip;
+        this._map.addOverlay(measureTooltip);
+
+        this._drawMeasurePolygon = this.mapService.initDrawInteraction(this._measurePolygonLayer.getSource(), DrawType.Polygon, StyleConstant.STYLE_MEASURE_DRAW);
+        this._modifyMeasurePolygon = this.mapService.initModifyInteraction(this._measurePolygonLayer);
+        this._snapMeasurePolygon = this.mapService.initSnapInteraction(this._measurePolygonLayer.getSource());
+        this._map.addInteraction(this._drawMeasurePolygon);
+        this._map.addInteraction(this._modifyMeasurePolygon);
+        this._map.addInteraction(this._snapMeasurePolygon);
+
+        this._drawMeasurePolygon.on('drawstart', event => {
+          const feature = event.feature;
+          feature.getGeometry().on('change', event => {
+            const geom = event.target;
+            const output = this.mapService.formatArea(geom);
+            const tooltipCoord = geom.getInteriorPoint().getCoordinates();
+            const polygonElement = this._overlayMeasurePolygon?.getElement();
+            if (polygonElement) {
+              polygonElement.innerHTML = output;
+            }
+            measureTooltip.setPosition(tooltipCoord);
+          });
+        });
+
+        this._drawMeasurePolygon.on('drawend', event => {
+          measureTooltip.setOffset([0, -7]);
+          measureTooltipElement = null;
+          this.mapService.createMeasureTooltip(measureTooltipElement);
+          this._map.removeInteraction(this._drawMeasurePolygon);
+        });
+
+        break;
+      case MeasureType.Distance:
+        this._toggleDrawMeasureTool(MeasureType.Distance);
+
+        if (polygonElement) polygonElement.hidden = true;
+        if (lineElement) lineElement.hidden = false;
+        if (this._drawMeasureLine) break;
+
+        measureTooltipElement = document.createElement('div');
+        this.mapService.setStyleOverlay(measureTooltipElement);
+        measureTooltip = this.mapService.createHelpTooltip(measureTooltipElement);
+        this._overlayMeasureLine = measureTooltip;
+        this._map.addOverlay(measureTooltip);
+
+        this._drawMeasureLine = this.mapService.initDrawInteraction(this._measureLineLayer.getSource(), DrawType.LineString, StyleConstant.STYLE_MEASURE_DRAW);
+        this._modifyMeasureLine = this.mapService.initModifyInteraction(this._measureLineLayer);
+        this._snapMeasureLine = this.mapService.initSnapInteraction(this._measureLineLayer.getSource());
+        this._map.addInteraction(this._drawMeasureLine);
+        this._map.addInteraction(this._modifyMeasureLine);
+        this._map.addInteraction(this._snapMeasureLine);
+
+        this._drawMeasureLine.on('drawstart', event => {
+          const feature = event.feature;
+          feature.getGeometry().on('change', event => {
+            const geom = event.target;
+            const output = this.mapService.formatLength(geom);
+            const tooltipCoord = geom.getLastCoordinate();
+            const polygonElement = this._overlayMeasureLine?.getElement();
+            if (polygonElement) {
+              polygonElement.innerHTML = output;
+            }
+            measureTooltip.setPosition(tooltipCoord);
+          });
+        });
+
+        this._drawMeasureLine.on('drawend', event => {
+          measureTooltip.setOffset([0, -7]);
+          measureTooltipElement = null;
+          this.mapService.createMeasureTooltip(measureTooltipElement);
+          this._map.removeInteraction(this._drawMeasureLine);
+        });
+
+        break;
+      case MeasureType.Refresh:
+        if (this._measurePolygonLayer.getOpacity()) {
+          if (polygonElement) polygonElement.parentNode?.removeChild(polygonElement);
+          this._abortDrawMeasureEvent(MeasureType.Area);
+          this.handleMeasure(MeasureType.Area);
+        }
+        else if (this._measureLineLayer.getOpacity()) {
+          if (lineElement) lineElement.parentNode?.removeChild(lineElement);
+          this._abortDrawMeasureEvent(MeasureType.Distance);
+          this.handleMeasure(MeasureType.Distance);
+        }
+        break;
+      case MeasureType.Delete:
+        if (polygonElement) polygonElement.parentNode?.removeChild(polygonElement);
+        if (lineElement) lineElement.parentNode?.removeChild(lineElement);
+        this._abortDrawMeasureEvent();
+        break;
+      default:
+        break;
+    }
+  }
+
+  handleCapture($event) {
+    if (!$event) return;
+    const self = this;
+    const captureType = $event as CaptureType;
+    if (captureType === CaptureType.FullScreen) {
+      const screenshot = self._mapElementRef.nativeElement;
+      self.isCapturing = true;
+      setTimeout(() => {
+        html2canvas(screenshot, { scale: 1.2 }).then(function(canvas) {
+          canvas.toBlob(function(blob) {
+            const link = document.createElement("a");
+            link.download = "screenshot.png";
+            link.href = URL.createObjectURL(blob);
+            link.click();
+          },'image/png');
+          self.isCapturing = false;
+        });
+      }, 100);
+    } else {
+      self.isCropScreen = true;
+      const sidebar = document.getElementById('sidebar');
+      sidebar.style.position = 'relative';
+      sidebar.style.zIndex = '10002';
+    }
+  }
+
+  handleSaveImage($event) {
+    if (!$event) return;
+    const self = this;
+    self.isCapturing = true;
+    self.isCropScreen = false;
+
+    // Tính toán, trừ kích thước của sidebar
+    const mouseStart = self._ngxCaptureComponent.mouseStart;
+    const screenshot = self._mapElementRef.nativeElement;
+    const sidebar = document.getElementById('sidebar');
+    const sidebarBound = sidebar.getBoundingClientRect();
+    const windowWidth = window.innerWidth;
+    const sidebarWidth = windowWidth > sidebarBound.left ? sidebarBound.width : 0;
+
+    var i = new Image();
+    i.onload = function(){
+      html2canvas(screenshot, { 
+        scale: 1.2,
+        height: i.height,
+        width: i.width,
+        x: mouseStart.x - sidebarWidth,
+        y: mouseStart.y,
+      }).then(function(canvas) {
+        canvas.toBlob(function(blob) {
+          const link = document.createElement("a");
+          link.download = "screenshot.png";
+          link.href = URL.createObjectURL(blob);
+          link.click();
+        },'image/png');
+        sidebar.removeAttribute('style');
+        self.isCapturing = false;
+      });
+    };
+    i.src = $event;
+  }
+
+  //#endregion
 
   //#endregion
 
@@ -1856,5 +2053,85 @@ export class MainComponent implements AfterViewInit {
   closeLayerForm() {
     this.isShowLayerForm = false;
   }
+  //#endregion
+
+  //#region Method
+
+  private _abortDrawSearchEvent() {
+    this.mapService.clearInteractionsByType(this._map, this._drawSearch);
+    this._drawSearchLayer.getSource().clear();
+    this._multiHighlightLayer.getSource().clear();
+    this._searchWidgetComponent?.clearAttributesSearch();
+  }
+
+  private _abortDrawCreateEvent() {
+    this.mapService.clearInteractionsByType(this._map, this._drawCreate);
+    this._drawCreateLayer.getSource().clear();
+    // this._editorWidgetComponent?.clearResultDrawCreate();
+  }
+
+  private _abortDrawUpdateEvent() {
+    this.mapService.clearInteractionsByType(this._map, this._modify);
+    this._modifyLayer.getSource().clear();
+    this._singleHighlightModifyLayer.getSource().clear();
+    this._popupEditorComponent?.close();
+  }
+
+  private _abortReviewImportFeatureEvent() {
+    this._multiReviewImportFeatureLayer.getSource().clear();
+  }
+
+  private _abortDrawMeasureEvent(type: MeasureType = null) {
+    if (type === MeasureType.Area || type === null) {
+      this.mapService.removeFeature(this._measurePolygonLayer.getSource());
+      this._map.removeInteraction(this._drawMeasurePolygon);
+      this._map.removeInteraction(this._modifyMeasurePolygon);
+      this._map.removeInteraction(this._snapMeasurePolygon);
+      this._map.removeOverlay(this._overlayMeasurePolygon);
+      this._drawMeasurePolygon = undefined;
+      this._modifyMeasurePolygon = undefined;
+      this._snapMeasurePolygon = undefined;
+      this._overlayMeasurePolygon = undefined;
+    }
+    if (type === MeasureType.Distance || type === null) {
+      this.mapService.removeFeature(this._measureLineLayer.getSource());
+      this._map.removeInteraction(this._drawMeasureLine);
+      this._map.removeInteraction(this._modifyMeasureLine);
+      this._map.removeInteraction(this._snapMeasureLine);
+      this._map.removeOverlay(this._overlayMeasureLine);
+      this._drawMeasureLine = undefined;
+      this._modifyMeasureLine = undefined;
+      this._snapMeasureLine = undefined;
+      this._overlayMeasurePolygon = undefined;
+    }
+    if (type === null) {
+      this._addOnWidgetComponent.abortMeasurementWidget();
+      this._addOnWidgetComponent.closeIntroInfoModal();
+    }
+  }
+
+  private _abortAllEvent() {
+    this._abortDrawSearchEvent();
+    this._abortDrawCreateEvent();
+    this._abortDrawUpdateEvent();
+    this._abortDrawMeasureEvent();
+    this._abortReviewImportFeatureEvent();
+  }
+
+  private _toggleDrawMeasureTool(type: MeasureType) {
+    if (type !== MeasureType.Area && type !== MeasureType.Distance) return;
+
+    const isActive = type === MeasureType.Area;
+    this._measureLineLayer?.setOpacity(Number(!isActive));
+    this._drawMeasureLine?.setActive(!isActive);
+    this._modifyMeasureLine?.setActive(!isActive);
+    this._snapMeasureLine?.setActive(!isActive);
+
+    this._measurePolygonLayer?.setOpacity(Number(isActive));
+    this._drawMeasurePolygon?.setActive(isActive);
+    this._modifyMeasurePolygon?.setActive(isActive);
+    this._snapMeasurePolygon?.setActive(isActive);
+  }
+
   //#endregion
 }

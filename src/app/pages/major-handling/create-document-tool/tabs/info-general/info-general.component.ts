@@ -11,6 +11,7 @@ import { DocumentService } from '@app/pages/major-handling/shared/services/docum
 import { ActType, formOfSubm } from '@app/pages/major-handling/shared/models/document.model';
 import { SharedFormDataDataService } from '@app/pages/major-handling/shared/services/shared-data.service';
 import { map } from 'rxjs/operators';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'info-general',
@@ -142,7 +143,7 @@ export class InfoGeneralComponent implements OnInit {
         this.listProvince = provinceData;
 
         // select province-value
-        const selectedProvince = provinceData.find(element => element.code === '74');
+        const selectedProvince = provinceData.find(element => element.code === environment.PROVINCE_CODE);
         this.actionFormGroup.get('province').setValue(selectedProvince);
         
         this._loadListDistrict(selectedProvince.code);

@@ -1,0 +1,69 @@
+<div class="detail-page">
+    <div class="row">
+        <div class="col-12">
+            <div class="group-right-items row">
+                <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
+                <form class="app-search mr-2">
+                    <div class="position-relative">
+                        <searchbox [id]='"searchInsTradeSector"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                    </div>
+                </form>
+                <button class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i>
+                    {{"log_system-sync" | translate}}</button>
+                <button class="btn btn-info btnHeader" (click)="hide()"><i class="mdi mdi-eye-off"></i> {{'hide' |
+                    translate}}</button>
+                <button class="btn btn-primary btnHeader" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><i class="mdi mdi-plus"></i>
+                    {{"global_create" |
+                    translate}}</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12 text-right">
+            <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{listEnergyField.length}}</b></span>
+        </div>        
+        <div class="col-12">
+            <div class="table-responsive">
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 19.5em);" *ngIf="listEnergyField.length > 0">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr class="header-table-fix">
+                                <th>{{'category-ins-trade-sector-code' | translate}}</th>
+                                <th>{{'category-ins-trade-sector-name' | translate}}</th>
+                                <th style="width: 8%" class="text-center">{{'hide-show' | translate}}</th>
+                                <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let dataRow of listEnergyField | slice: (page-1) * pageSize : page * pageSize">
+                                <td style="padding: 0.9rem;">{{dataRow.code}}</td>
+                                <td>{{dataRow.name}}</td>
+                                <td class="text-center">
+                                    <button class="btn btn-action" title="{{'hide' | translate}}" 
+                                            (click)="toggleHide(dataRow.id)">
+                                        <span class="mdi mdi-eye text-success"></span>
+                                    </button>
+                                </td>
+                                <td *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" class="text-center">
+                                    <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionUpdateType)" title="{{'global_edit' | translate}}"
+                                        (click)="edit(dataRow.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                    <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionDeleteType)" title="{{'global_delete' | translate}}"
+                                        (click)="delete(dataRow.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </perfect-scrollbar>
+                <div class="mt-2" *ngIf="listEnergyField.length == 0">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                </div>
+                <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="listEnergyField.length"
+                    [boundaryLinks]="true" aria-label="Default pagination"
+                    class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
+                    [ellipses]="false"></ngb-pagination>
+            </div>
+        </div>
+    </div>
+</div>
+<confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

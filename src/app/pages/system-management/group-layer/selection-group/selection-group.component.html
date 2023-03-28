@@ -5,6 +5,7 @@
         <span>{{ 'group_layer-title' | translate }}</span>
         <div class="group-right-items">
           <button
+            *ngIf="isActiveByProvinceCode()"
             class="btn btn-primary"
             (click)="handleToggleGroupLayerReorderMode()"
             title="{{ 'global_reorder' | translate }}"
