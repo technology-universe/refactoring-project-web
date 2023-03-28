@@ -7,7 +7,8 @@
   font-family: $type1-regular;
   padding: 0;
   width: $sidebar-width-lg;
-  z-index: 999;
+  position: relative;
+  z-index: 10002;
   transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
   -webkit-transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
   -moz-transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
@@ -358,6 +359,7 @@
 @media screen and (max-width: 991px) {
   .sidebar-offcanvas {
     position: fixed;
+    z-index: 999;
     max-height: calc(100vh - #{$navbar-height});
     top: $navbar-height;
     bottom: 0;

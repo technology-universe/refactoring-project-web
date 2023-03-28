@@ -40,7 +40,9 @@ import { PopupEditorComponent } from '../reused/popup-editor/popup-editor.compon
 import { ExportResultModalComponent } from '../shared/components/export-result-modal/export-result-modal.component';
 import { WidgetType } from '../shared/configs/widget-type.config';
 import TileSource from 'ol/source/Tile';
-import { debug } from 'console';
+import { NgxCaptureComponent, NgxCaptureService } from 'ngx-capture';
+import { CaptureType } from '@app/core/map-ol/enums/capture-type';
+import html2canvas from 'html2canvas';
 
 @Component({
   selector: 'app-main',
@@ -53,7 +55,7 @@ export class MainComponent implements AfterViewInit {
 
   @Input() private _data: any;
 
-  @ViewChild('map') private _mapElementRef?: ElementRef;
+  @ViewChild('map', { static: true }) private _mapElementRef?: ElementRef;
   @ViewChild('scaleLine') private _scaleLineElementRef?: ElementRef;
   @ViewChild(PopupDataComponent) private _popupDataComponent: PopupDataComponent;
   @ViewChild(LayerListComponent) private _layerListComponent: LayerListComponent;
@@ -62,6 +64,7 @@ export class MainComponent implements AfterViewInit {
   @ViewChild(PopupEditorComponent) private _popupEditorComponent: PopupEditorComponent;
   @ViewChild(ExportResultModalComponent) private _exportResultModalComponent: ExportResultModalComponent;
   @ViewChild(AddOnWidgetComponent) private _addOnWidgetComponent: AddOnWidgetComponent;
+  @ViewChild(NgxCaptureComponent) private _ngxCaptureComponent: NgxCaptureComponent;
 
   //#endregion
 
@@ -132,6 +135,13 @@ export class MainComponent implements AfterViewInit {
 
   //#endregion
 
+  //#region Variable (Add-on)
+
+  isCapturing: boolean;
+  isCropScreen: boolean;
+
+  //#endregion
+
   //#endregion
 
   //#region Constructor
@@ -143,7 +153,8 @@ export class MainComponent implements AfterViewInit {
     private toast: ToastrService,
     private translate: TranslateService,
     private authService: AuthService,
-    private userPermService: UserPermissionService
+    private userPermService: UserPermissionService,
+    private captureService: NgxCaptureService,
   ) {
     //check permission
     this._isAdmin = this.authService.isAdmin();
@@ -1099,6 +1110,64 @@ export class MainComponent implements AfterViewInit {
     }
   }
 
+  handleCapture($event) {
+    if (!$event) return;
+    const self = this;
+    const captureType = $event as CaptureType;
+    if (captureType === CaptureType.FullScreen) {
+      const screenshot = self._mapElementRef.nativeElement;
+      self.isCapturing = true;
+      setTimeout(() => {
+        html2canvas(screenshot, { scale: 1.2 }).then(function(canvas) {
+          canvas.toBlob(function(blob) {
+            const link = document.createElement("a");
+            link.download = "screenshot.png";
+            link.href = URL.createObjectURL(blob);
+            link.click();
+          },'image/png');
+          self.isCapturing = false;
+        });
+      }, 100);
+    } else {
+      self.isCropScreen = true;
+    }
+  }
+
+  handleSaveImage($event) {
+    if (!$event) return;
+    const self = this;
+    self.isCapturing = true;
+    self.isCropScreen = false;
+
+    // Tính toán, trừ kích thước của sidebar
+    const mouseStart = self._ngxCaptureComponent.mouseStart;
+    const screenshot = self._mapElementRef.nativeElement;
+    const sidebar = document.getElementById('sidebar');
+    const sidebarBound = sidebar.getBoundingClientRect();
+    const windowWidth = window.innerWidth;
+    const sidebarWidth = windowWidth > sidebarBound.left ? sidebarBound.width : 0;
+
+    var i = new Image();
+    i.onload = function(){
+      html2canvas(screenshot, { 
+        scale: 1.2,
+        height: i.height,
+        width: i.width,
+        x: mouseStart.x - sidebarWidth,
+        y: mouseStart.y,
+      }).then(function(canvas) {
+        canvas.toBlob(function(blob) {
+          const link = document.createElement("a");
+          link.download = "screenshot.png";
+          link.href = URL.createObjectURL(blob);
+          link.click();
+        },'image/png');
+        self.isCapturing = false;
+      });
+    };
+    i.src = $event;
+  }
+
   //#endregion
 
   //#endregion
@@ -1487,6 +1556,16 @@ export class MainComponent implements AfterViewInit {
       messageError = undefined;
     }
     return messageError;
+  }
+
+  private _downloadJson(imgBase64: string) {
+    var element = document.createElement('a');
+    element.setAttribute('href', imgBase64);
+    element.setAttribute('download', 'screen-shot.png');
+    element.style.display = 'none';
+    document.body.appendChild(element);
+    element.click();
+    document.body.removeChild(element);
   }
 
   //#endregion
