@@ -1130,6 +1130,9 @@ export class MainComponent implements AfterViewInit {
       }, 100);
     } else {
       self.isCropScreen = true;
+      const sidebar = document.getElementById('sidebar');
+      sidebar.style.position = 'relative';
+      sidebar.style.zIndex = '10002';
     }
   }
 
@@ -1162,6 +1165,7 @@ export class MainComponent implements AfterViewInit {
           link.href = URL.createObjectURL(blob);
           link.click();
         },'image/png');
+        sidebar.removeAttribute('style');
         self.isCapturing = false;
       });
     };
