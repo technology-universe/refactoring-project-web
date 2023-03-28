@@ -13,9 +13,12 @@
       (onSave)="onSavePopupUpdate($event)"
     ></zoning-popup-editor>
     <add-on-widget
+      [isCapturing]="isCapturing"
+      (onCapture)="handleCapture($event)"
+      (onMeasure)="handleMeasure($event)"
+      (onZoom)="handleZoom($event)"
       (onGoToHome)="handleGoToHome($event)"
       (onTrackPosition)="handleTrackPosition($event)"
-      (onZoom)="handleZoom($event)"
     ></add-on-widget>
     <layer-list
       (onChecked)="handleToggleLayer($event)"
@@ -121,7 +124,13 @@
         />
       </button> -->
     </div>
-  </div>
+  </div>  
+  <ng-container *ngIf="isCropScreen">  
+    <div class="wrapper" #wrapper></div>
+    <div class="wrapper-crop-screen">
+      <ngx-capture [target]="map" (resultImage)="handleSaveImage($event)"></ngx-capture>
+    </div>
+  </ng-container>
 </div>
 
 <div class="ol-scale-line ol-unselectable" #scaleLine></div>

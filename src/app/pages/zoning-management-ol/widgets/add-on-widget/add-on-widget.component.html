@@ -33,6 +33,47 @@
             </button>
         </div>
     </div>
+
+    <div class="widget">
+        <div class="p-0">
+            <button  class="btn btn-light between-button" (click)="toggleCaptureWidget()">
+                <i *ngIf="!isCapturing && isShowCaptureTool" class="mdi mdi-menu-right-outline mdi-18px" title="{{'global_capture-cancel' | translate}}" aria-hidden="true"></i>
+                <i *ngIf="!isCapturing && !isShowCaptureTool" class="mdi mdi-camera mdi-18px" title="{{'global_capture' | translate}}" aria-hidden="true"></i>
+                <i *ngIf="isCapturing" class="mdi mdi-spin mdi-loading mdi-18px" title="{{'global_capturing' | translate}}" aria-hidden="true"></i>
+            </button>
+            <div class="measure-tool" [hidden]="isCapturing || !isShowCaptureTool">
+                <button  class="btn btn-light between-button" [ngClass]="{'active': currentCaptureAction === CAPTURE_TYPE.CropScreen}" (click)="handleCapture(CAPTURE_TYPE.CropScreen)" title="{{'global_capture-crop_screen' | translate}}">
+                    <i class="mdi mdi-crop mdi-18px" aria-hidden="true"></i>
+                </button>
+                <button  class="btn btn-light between-button" [ngClass]="{'active': currentCaptureAction === CAPTURE_TYPE.FullScreen}" (click)="handleCapture(CAPTURE_TYPE.FullScreen)" title="{{'global_capture-full_screen' | translate}}">
+                    <i class="mdi mdi-crop-free mdi-18px" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="widget">
+        <div class="p-0">
+            <button  class="btn btn-light between-button" (click)="toggleMeasurementWidget()">
+                <i *ngIf="isShowMeasureTool" class="mdi mdi-menu-right-outline mdi-18px" title="{{'global_measure-cancel' | translate}}" aria-hidden="true"></i>
+                <i *ngIf="!isShowMeasureTool" class="mdi mdi-ruler-square mdi-18px" title="{{'global_measure' | translate}}" aria-hidden="true"></i>
+            </button>
+            <div class="measure-tool" [hidden]="!isShowMeasureTool">
+                <button  class="btn btn-light between-button" [ngClass]="{'active': currentMeasureAction === MEASURE_TYPE.Distance}" (click)="actionMeasure(MEASURE_TYPE.Distance)" title="{{'global_measure-distance' | translate}}">
+                    <i class="mdi mdi-ruler mdi-18px" aria-hidden="true"></i>
+                </button>
+                <button  class="btn btn-light between-button" [ngClass]="{'active': currentMeasureAction === MEASURE_TYPE.Area}" (click)="actionMeasure(MEASURE_TYPE.Area)" title="{{'global_measure-area' | translate}}">
+                    <i class="mdi mdi-set-square mdi-18px" aria-hidden="true"></i>
+                </button>
+                <button  class="btn btn-light between-button" [hidden]="currentMeasureAction !== MEASURE_TYPE.Distance && currentMeasureAction !== MEASURE_TYPE.Area" (click)="actionMeasure(MEASURE_TYPE.Refresh)" title="{{'global_measure-refresh' | translate}}">
+                    <i class="mdi mdi-refresh mdi-18px" aria-hidden="true"></i>
+                </button>
+                <button  class="btn btn-light between-button" (click)="actionMeasure(MEASURE_TYPE.Delete)" title="{{'global_delete' | translate}}">
+                    <i class="mdi mdi-delete mdi-18px" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </div>
 </div>
 <ng-template #productInfoModal let-modal >
     <div class="modal-body bg-white project-infor">
