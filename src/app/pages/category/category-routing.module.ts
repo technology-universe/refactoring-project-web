@@ -70,7 +70,10 @@ const routes: Routes = [
       { path: '22', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/legal-document/legal-document.module').then(m => m.LegalDocModule) },
       { path: '23', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/support-industry/support-industry.module').then(m => m.SupportIndustryModule) },
       { path: '24', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/commodity-market/commodity-market.module').then(m => m.CommodityMarketModule) },
-      { path: '25', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/chemistry/chemistry.module').then(m => m.ChemistryModule) }
+      { path: '25', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/chemistry/chemistry.module').then(m => m.ChemistryModule) },
+      { path: '26', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/ins-field/ins-field.module').then(m => m.InsFieldModule) },
+      { path: '27', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/commer-field/commer-field.module').then(m => m.CommerFieldModule) },
+      { path: '28', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/energy-field/energy-field.module').then(m => m.EnergyFieldModule) },
     ]
   }
 ];

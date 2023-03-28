@@ -144,6 +144,21 @@ export class CategoryService {
       name: "Hóa chất",
       url: "category/industry-and-trade",
       category: ""
+    }, {
+      id: 26,
+      name: "Lĩnh vực công nghiệp",
+      url: "category/industry-and-trade",
+      category: ""
+    }, {
+      id: 27,
+      name: "Lĩnh vực thương mại",
+      url: "category/industry-and-trade",
+      category: ""
+    }, {
+      id: 28,
+      name: "Lĩnh vực năng lượng",
+      url: "category/industry-and-trade",
+      category: ""
     }];
 
     this.dataSharedCategoryMenu = [{
