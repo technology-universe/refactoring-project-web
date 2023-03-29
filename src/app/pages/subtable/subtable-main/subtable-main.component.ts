@@ -546,9 +546,9 @@ export class SubtableMainComponent implements OnInit {
     this.subtableService.getDataTableChild(code, subCode, businessCode, searchKey, parentCode).subscribe(rs => {
       // this.isShowLoading = false;
       let result = rs as ApiReturnModel;
+      this.allDataTable = [];
       if (result.code == 0) {
         this.page = 1;
-        this.allDataTable = [];
         this.allDataTable = result.data;
         this._listDocs = result.data;
         // this.getLayerFields(data.objClassCode, subCode);
