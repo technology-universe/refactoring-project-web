@@ -30,6 +30,10 @@
                                     <div *ngIf="actionFormGroupComtrol.code.errors.required">
                                         {{'category-ins-field-code_require' | translate}}
                                     </div>
+                                    <div *ngIf="actionFormGroupComtrol.code.errors.invalid">
+                                        {{'validate-code_invalid_codeplus' | translate}}
+                                    </div>
+                           
                                 </div>
                             </div>
                         </div>

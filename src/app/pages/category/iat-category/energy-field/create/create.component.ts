@@ -45,7 +45,7 @@ export class CreateComponent implements OnInit {
     ngOnInit(): void {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
-            code: new FormControl('', [Validators.required]),
+            code: new FormControl('', [Validators.required, Validator.CodePlusValidator]),
             name: new FormControl('', [Validators.required]),
         });
         this.checkUrl();
