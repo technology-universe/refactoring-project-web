@@ -187,7 +187,7 @@ export class LoginComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.routerService.navigateByUrl(this.redirectUrl).then(() => {
-            window.location.reload();
+          window.location.reload();
           });
         } else {
           if (!this.authService.checkInvalidResponse(result))
