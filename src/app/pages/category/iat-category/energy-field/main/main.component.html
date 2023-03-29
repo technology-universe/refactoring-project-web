@@ -8,8 +8,6 @@
                         <searchbox [id]='"searchInsTradeSector"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </div>
                 </form>
-                <button class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i>
-                    {{"log_system-sync" | translate}}</button>
                 <button class="btn btn-info btnHeader" (click)="hide()"><i class="mdi mdi-eye-off"></i> {{'hide' |
                     translate}}</button>
                 <button class="btn btn-primary btnHeader" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><i class="mdi mdi-plus"></i>
