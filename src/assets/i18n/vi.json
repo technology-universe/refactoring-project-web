@@ -32,7 +32,6 @@
     "global_group": "Nhóm",
     "global_key": "Key",
     "global_public": "Công khai",
-    "global_all": "Tất cả",
     "global_true": "Có",
     "global_false": "Không",
     "global_action": "Thao tác",
@@ -184,7 +183,8 @@
     "global_records-choosing-file": "Chọn file tải lên",
     "global_delete-file": "Xóa tập tin",
     "global_view-file": "Xem tập tin đính kèm", 
-    "global_selectbox-status": "Chọn trạng thái", 
+    "global_selectbox-status": "Chọn trạng thái",
+    "global_share_copy_link_success": "Sao chép địa chỉ liên kết thành công",
 
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",

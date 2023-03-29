@@ -90,7 +90,7 @@ export class SubtableService {
     if (subCode) {
       code = code + '/' + subCode
     }
-    const url = `${this.mainApiUrl}${code}`
+    const url = `${this.itdApiUrl}${code}`
     return this.http.post(url, data);
   }
   getDataTableChild(code, subCode, businessCode, searchKey, parentCode) {
@@ -101,7 +101,7 @@ export class SubtableService {
     if (parentCode) {
       entCode = parentCode + '/' + businessCode
     } if (!parentCode) { entCode = businessCode; }
-    const url = `${this.mainApiUrl}${code}/byCode/${entCode}?searchKey=${searchKey}`
+    const url = `${this.itdApiUrl}${code}/byCode/${entCode}?searchKey=${searchKey}`
     return this.http.get(url);
   }
   // getDetailObjField(id: string){
