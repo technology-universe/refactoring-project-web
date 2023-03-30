@@ -149,7 +149,7 @@ export class AppComponent implements OnInit{
     });
     return result;
   }
-
+  ///////////
   getListMenu() {
     this.mainService.getListMenuByToken().subscribe(
       (rs) => {
