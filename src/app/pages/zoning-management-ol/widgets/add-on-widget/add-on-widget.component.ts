@@ -1,4 +1,5 @@
-import { Component, AfterViewInit, ViewChild, Output, EventEmitter } from '@angular/core';
+import { Component, AfterViewInit, ViewChild, Output, EventEmitter, Input } from '@angular/core';
+import { CaptureType } from '@app/core/map-ol/enums/capture-type';
 import { MeasureType } from '@app/core/map-ol/enums/measureType';
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 
@@ -14,6 +15,17 @@ export class AddOnWidgetComponent implements AfterViewInit {
    **********************************/
   constructor(private modalService: NgbModal) { }
 
+  @Input() set isCapturing(value: boolean){
+    if (value) {
+      this.currentCaptureAction = null;
+    }
+    this._isCapturing = value ?? false;
+  }
+  get isCapturing(): boolean {
+    return this._isCapturing;
+  }
+
+  @Output() onCapture = new EventEmitter<string>();
   @Output() onMeasure = new EventEmitter<string>();
   @Output() onZoom = new EventEmitter<number>();
   @Output() onGoToHome = new EventEmitter<number[]>();
@@ -23,15 +35,23 @@ export class AddOnWidgetComponent implements AfterViewInit {
   closeResult: string;
   modalReference: NgbModalRef;
 
+  private _isCapturing: boolean = false;
+
   isLocate: boolean = false;
   isShowMeasureTool: boolean = false;
+  isShowCaptureTool: boolean = false;
   currentMeasureAction: MeasureType = null;
+  currentCaptureAction: CaptureType = null;
   readonly MEASURE_TYPE = {
     Area: MeasureType.Area,
     Distance: MeasureType.Distance,
     Refresh: MeasureType.Refresh,
     Delete: MeasureType.Delete,
-  }
+  };
+  readonly CAPTURE_TYPE = {
+    FullScreen: CaptureType.FullScreen,
+    CropScreen: CaptureType.CropScreen,
+  };
 
   ngAfterViewInit(): void { }
 
@@ -79,12 +99,24 @@ export class AddOnWidgetComponent implements AfterViewInit {
     }
   }
 
+  toggleCaptureWidget() {
+    this.isShowCaptureTool = !this.isShowCaptureTool;
+    if (!this.isShowCaptureTool) {
+      this.abortCaptureWidget();
+    }
+  }
+
   toggleMeasurementWidget() {
     this.isShowMeasureTool = !this.isShowMeasureTool;
     if (!this.isShowMeasureTool) {
       this.abortMeasurementWidget();
       this.onMeasure.emit(MeasureType.Delete);
     }
+  }
+
+  abortCaptureWidget() {
+    this.isShowCaptureTool = false;
+    this.currentCaptureAction = null;
   }
 
   abortMeasurementWidget() {
@@ -95,5 +127,10 @@ export class AddOnWidgetComponent implements AfterViewInit {
   actionMeasure(action: MeasureType) {
     if (action !== MeasureType.Refresh) this.currentMeasureAction = action;
     this.onMeasure.emit(action); //"delete", "distance", "area"
+  }
+
+  handleCapture(captureType: CaptureType) {
+    this.currentCaptureAction = captureType;
+    this.onCapture.emit(captureType);
   }
 }

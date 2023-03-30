@@ -18,6 +18,7 @@ import { PopupEditorComponent } from './reused/popup-editor/popup-editor.compone
 import { LinkTableMngModule } from './add-on-modules/link-table-mng/link-table-mng.module';
 import { ImportExcelComponent } from './widgets/editor-widget/import-excel/import-excel.component';
 import { HandmadeComponent } from './widgets/editor-widget/handmade/handmade.component';
+import { NgxCaptureModule } from 'ngx-capture';
 
 @NgModule({
   declarations: [
@@ -38,7 +39,8 @@ import { HandmadeComponent } from './widgets/editor-widget/handmade/handmade.com
     SharedModule,
     ReusedModule,
     LinkTableMngModule,
-    MapSharedModule
+    MapSharedModule,
+    NgxCaptureModule
   ]
 })
 export class DataManagementModule { }

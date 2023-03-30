@@ -172,13 +172,12 @@
             </div>
         </perfect-scrollbar>
     </div>
-    <div class="card-footer text-right border-top" [hidden]="_isMinimizePopup">
-        <button type="button" class="btn btn-primary" (click)="updateFeature()"><i class="mdi mdi-pencil"></i>
-            {{'global_update_min' | translate}}</button>
-        <button type="button" class="btn btn-danger" (click)="openDeleteModal()"><i class="mdi mdi-delete"></i>
-            {{'global_delete' | translate}}</button>
-        <button type="button" class="btn btn-light" (click)="close()"><i class="mdi mdi-cancel"></i> {{'global_close' |
-            translate}}</button>
+    <div class="card-footer text-right border-top btn-action-group" [hidden]="_isMinimizePopup">
+        <button type="button" class="btn-action-popup text-primary" title="{{'global_share' | translate}}" (click)="handleShareLink()"><i class="mdi mdi-link-variant"></i></button>
+        <button type="button" class="btn-action-popup text-primary" title="{{'global_update_min' | translate}}" (click)="updateFeature()"><i class="mdi mdi-pencil"></i></button>
+        <button type="button" class="btn-action-popup text-danger" title="{{'global_delete' | translate}}" (click)="openDeleteModal()"><i class="mdi mdi-delete"></i></button>
+        <button type="button" class="btn-action-popup text-dark" title="{{'global_close' |
+        translate}}" (click)="close()"><i class="mdi mdi-cancel"></i></button>
     </div>
 </div>
 <zoning-popup-extend [position]="position" (onAction)=actionPopupExtend($event)></zoning-popup-extend>

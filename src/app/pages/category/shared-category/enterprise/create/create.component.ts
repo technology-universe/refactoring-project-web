@@ -15,6 +15,7 @@ import { DrawType } from '@app/core/map-ol/enums/drawType';
 import { EnterpriseService } from '@app/pages/category/shared/services/enterprise.service';
 import { ObjClassModel, ObjectFieldModel } from '@app/shared/models/main.model';
 import { remove } from 'ol/array';
+import { Basic } from '@app/core/lib/basic';
 @Component({
   selector: 'enterprise-create',
   templateUrl: './create.component.html',
@@ -147,6 +148,7 @@ export class CreateComponent implements OnInit {
         if(re == ch.code.toLowerCase()){
           let index = childFields.indexOf(ch);
           childFields.splice(index, 1);
+          // childFields = Basic.removeObj(childFields, ch);
         }
       })
     })

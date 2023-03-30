@@ -57,42 +57,18 @@ export class MapOLService {
   private readonly MAPPROXY_WMTS_CAPABILITIES = environment.MAPPROXY_URL + '/wmts/1.0.0/WMTSCapabilities.xml';
   private readonly PROJCS_NAME_DEFAULT = SRID.WGS84.project;
   private readonly PROJCS_NAME = SRID.VN2000.project;
-  private readonly CENTER_COORDINATES = [107.2430, 10.5417];
+  private readonly CENTER_COORDINATES = environment.CENTER_COORDINATES?.split('$')?.length > 1 ? environment.CENTER_COORDINATES.split('$').splice(0, 2).map(Number) : [106.7, 11.15];
   private readonly DEFAULT_ZOOM = 10;
   private readonly MIN_ZOOM = 10;
   private readonly MAX_ZOOM = 19;
   private readonly MAX_RESOLUTION = 25;
   private readonly DEFAULT_DURATION = 400;
   private readonly INVALID_RANGE_RADIUS = 5;
-  private readonly DISTRICT_CODE = 'district2000';
-  private readonly WARD_CODE = 'DOIT_WARD';
+  private readonly DISTRICT_LAYER = environment.DISTRICT_LAYER;
+  private readonly WARD_LAYER = environment.WARD_LAYER;
   private readonly CUSTOM_GRID = 'custom_grid';
   private readonly BLANK_IMAGE_BASE64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVQYV2NgYAAAAAMAAWgmWQ0AAAAASUVORK5CYII=';
-  private readonly WKT: string =
-    `PROJCS["${this.PROJCS_NAME}", 
-      GEOGCS["${this.PROJCS_NAME}", 
-        DATUM["D_Vietnam_2000", 
-          SPHEROID["WGS_1984", 6378137.0, 6356752.314245179, 298.257223563, AUTHORITY["EPSG","7030"]], 
-          TOWGS84[-191.90441429, -39.30318279, -111.45032835, 0.00928836, 0.01975479, -0.00427372, 0.252906278], 
-          AUTHORITY["EPSG","6756"]
-        ], 
-        PRIMEM["Greenwich", 0.0, AUTHORITY["EPSG","8901"]], 
-        UNIT["degree", 0.0174532925199433], 
-        AXIS["Geodetic longitude", EAST], 
-        AXIS["Geodetic latitude", NORTH], 
-        AUTHORITY["EPSG","4756"]
-      ], 
-      PROJECTION["Transverse_Mercator"], 
-      PARAMETER["central_meridian", 107.75], 
-      PARAMETER["latitude_of_origin", 0.0], 
-      PARAMETER["scale_factor", 0.9999], 
-      PARAMETER["false_easting", 500000.0], 
-      PARAMETER["false_northing", 0.0], 
-      UNIT["m", 1.0], 
-      AXIS["x", EAST], 
-      AXIS["y", NORTH], 
-      AUTHORITY["EPSG","8439"]
-    ]`;
+  private readonly WKT = environment.WKT.replace(/[$]/g, ',');
 
   //#endregion
 
@@ -247,7 +223,7 @@ export class MapOLService {
   }
 
   public initDistrictTileLayer(): Tile<TileSource> {
-    this._districtTileSource = this._districtTileSource ? this._districtTileSource : this.initTileWMSSourceByCode(this.DISTRICT_CODE);
+    this._districtTileSource = this._districtTileSource ? this._districtTileSource : this.initTileWMSSourceByCode(this.DISTRICT_LAYER);
 
     const layer = this.initTileLayer(this._districtTileSource);
     layer.unset('maxResolution');
@@ -259,7 +235,7 @@ export class MapOLService {
   public initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities: any): Tile<TileSource> {
     try {
       const options = optionsFromCapabilities(WMTSCapabilities, {
-        layer: this.DISTRICT_CODE,
+        layer: this.DISTRICT_LAYER,
         matrixSet: this.CUSTOM_GRID,
       });
       options.cacheSize = 256;
@@ -280,7 +256,7 @@ export class MapOLService {
   }
 
   public initWardTileLayer(): Tile<TileSource> {
-    this._wardTileSource = this._wardTileSource ? this._wardTileSource : this.initTileWMSSourceByCode(this.WARD_CODE);
+    this._wardTileSource = this._wardTileSource ? this._wardTileSource : this.initTileWMSSourceByCode(this.WARD_LAYER);
 
     const layer = this.initTileLayer(this._wardTileSource);
     layer.setOpacity(0);
@@ -290,7 +266,7 @@ export class MapOLService {
 
   public initWardTileLayerByWMTSCapabilities(WMTSCapabilities: any): Tile<TileSource> {
     const options = optionsFromCapabilities(WMTSCapabilities, {
-      layer: this.WARD_CODE,
+      layer: this.WARD_LAYER,
       matrixSet: this.CUSTOM_GRID,
     });
     this._wardTileSource = this._wardTileSource ? this._wardTileSource : new WMTS(options);
@@ -302,7 +278,7 @@ export class MapOLService {
   }
 
   public initDistrictVectorImageLayer(): VectorImage<VectorSource> {
-    const source = this.initVectorSourceByCode(this.DISTRICT_CODE);
+    const source = this.initVectorSourceByCode(this.DISTRICT_LAYER);
     const layer = this.initVectorImageLayer(source);
     layer.unset('maxResolution');
 
@@ -310,7 +286,7 @@ export class MapOLService {
   }
 
   public initWardVectorImageLayer(): VectorImage<VectorSource> {
-    const source = this.initVectorSourceByCode(this.WARD_CODE);
+    const source = this.initVectorSourceByCode(this.WARD_LAYER);
     const layer = this.initVectorImageLayer(source);
     layer.unset('maxResolution');
 

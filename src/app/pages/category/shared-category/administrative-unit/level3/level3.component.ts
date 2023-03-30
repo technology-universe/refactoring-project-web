@@ -15,6 +15,7 @@ import { isTemplateTail } from 'typescript';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { environment } from '@env/environment';
 
 
 @Component({
@@ -76,11 +77,12 @@ export class Level3Component implements OnInit {
     }
 
     async ngOnInit(): Promise<void> {
-        this.getProvince()
-        this.provinceValue = '77'
-        await this.getDistrict(this.provinceValue)
-        this.opSelect = '747'
-        await this.getWard(this.opSelect)
+        this.getProvince();
+        this.provinceValue = environment.PROVINCE_CODE;
+        this.provinceCode = environment.PROVINCE_CODE;
+        await this.getDistrict(this.provinceValue);
+        this.opSelect = '718';
+        await this.getWard(this.opSelect); 
     }
     ngOnChanges(changes: SimpleChanges) {
         this.getWard(this.districtCode)

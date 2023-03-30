@@ -484,6 +484,48 @@ export class CategoryComponent implements OnInit {
         this.categorySubTitle = "category-chemistry-create"
         this.activeUrl = "/category/industry-and-trade/25"
         break;
+      case "/category/industry-and-trade/26":
+          this.categoryTitle = "category-ins-field_category_title";
+          this.categorySubTitle = "";
+          break;
+      case "/category/industry-and-trade/26/create":
+          this.categoryTitle = "category-ins-field_category_title";
+          this.categorySubTitle = "category-ins-field-create"
+          this.activeUrl = "/category/industry-and-trade/26"
+          break;
+      case "/category/industry-and-trade/26/hide":
+          this.categoryTitle = "category-ins-field_category_title";
+          this.categorySubTitle = "category-ins-field-hide-title"
+          this.activeUrl = "/category/industry-and-trade/26"
+          break;
+      case "/category/industry-and-trade/27":
+        this.categoryTitle = "category-commer-field_category_title";
+        this.categorySubTitle = "";
+        break;
+      case "/category/industry-and-trade/27/create":
+        this.categoryTitle = "category-commer-field_category_title";
+        this.categorySubTitle = "category-commer-field-create"
+        this.activeUrl = "/category/industry-and-trade/27"
+        break;
+      case "/category/industry-and-trade/27/hide":
+        this.categoryTitle = "category-commer-field_category_title";
+        this.categorySubTitle = "category-commer-field-hide-title"
+        this.activeUrl = "/category/industry-and-trade/27"
+        break;
+      case "/category/industry-and-trade/28":
+        this.categoryTitle = "category-energy-field_category_title";
+        this.categorySubTitle = "";
+        break;
+      case "/category/industry-and-trade/28/create":
+        this.categoryTitle = "category-energy-field_category_title";
+        this.categorySubTitle = "category-energy-field-create"
+        this.activeUrl = "/category/industry-and-trade/28"
+        break;
+      case "/category/industry-and-trade/28/hide":
+        this.categoryTitle = "category-energy-field_category_title";
+        this.categorySubTitle = "category-energy-field-hide-title"
+        this.activeUrl = "/category/industry-and-trade/28"
+        break;
     }
 
     if (this.activeUrl.includes("/category/shared/7/update/")) {
@@ -640,6 +682,21 @@ export class CategoryComponent implements OnInit {
       this.categoryTitle = "category-chemistry-title";
       this.categorySubTitle = "category-chemistry-update"
       this.activeUrl = "/category/industry-and-trade/25"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/26/update/")) {
+      this.categoryTitle = "category-ins-field_category_title";
+      this.categorySubTitle = "category-ins-field-update"
+      this.activeUrl = "/category/industry-and-trade/26"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/27/update/")) {
+      this.categoryTitle = "category-commer-field_category_title";
+      this.categorySubTitle = "category-commer-field-update"
+      this.activeUrl = "/category/industry-and-trade/27"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/28/update/")) {
+      this.categoryTitle = "category-energy-field_category_title";
+      this.categorySubTitle = "category-energy-field-update"
+      this.activeUrl = "/category/industry-and-trade/28"
     }
   }
 }
