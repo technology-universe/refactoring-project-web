@@ -68,7 +68,31 @@ export class MapOLService {
   private readonly WARD_LAYER = environment.WARD_LAYER;
   private readonly CUSTOM_GRID = 'custom_grid';
   private readonly BLANK_IMAGE_BASE64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVQYV2NgYAAAAAMAAWgmWQ0AAAAASUVORK5CYII=';
-  private readonly WKT = environment.WKT.replace(/[$]/g, ',');
+  private readonly WKT = environment.WKT !== 'WKT' ? environment.WKT.replace(/[$]/g, ',') :
+  `PROJCS["${this.PROJCS_NAME}", 
+    GEOGCS["${this.PROJCS_NAME}", 
+      DATUM["Vietnam 2000", 
+        SPHEROID["WGS 84", 6378137.0, 298.257223563, AUTHORITY["EPSG","7030"]], 
+        TOWGS84[-191.90441429, -39.30318279, -111.45032835, 0.00928836, 0.01975479, -0.00427372, 0.252906278], 
+        AUTHORITY["EPSG","6756"]
+      ], 
+      PRIMEM["Greenwich", 0.0, AUTHORITY["EPSG","8901"]], 
+      UNIT["degree", 0.017453292519943295], 
+      AXIS["Geodetic longitude", EAST], 
+      AXIS["Geodetic latitude", NORTH], 
+      AUTHORITY["EPSG","4756"]
+    ], 
+    PROJECTION["Transverse_Mercator"], 
+    PARAMETER["central_meridian", 105.75], 
+    PARAMETER["latitude_of_origin", 0.0], 
+    PARAMETER["scale_factor", 0.9999], 
+    PARAMETER["false_easting", 500000.0], 
+    PARAMETER["false_northing", 0.0], 
+    UNIT["m", 1.0], 
+    AXIS["x", EAST], 
+    AXIS["y", NORTH], 
+    AUTHORITY["EPSG","8439"]
+  ]`;
 
   //#endregion
 
