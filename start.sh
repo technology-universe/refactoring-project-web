@@ -22,7 +22,7 @@ if [ ! -z $CENTER_COORDINATES ]; then sed -i "s|CENTER_COORDINATES:[^,|^}]*|CENT
 if [ ! -z $PROVINCE_CODE ]; then sed -i "s|PROVINCE_CODE:[^,|^}]*|PROVINCE_CODE:\"$PROVINCE_CODE\"|" $mainFile; fi
 if [ ! -z $DISTRICT_LAYER ]; then sed -i "s|DISTRICT_LAYER:[^,|^}]*|DISTRICT_LAYER:\"$DISTRICT_LAYER\"|" $mainFile; fi
 if [ ! -z $WARD_LAYER ]; then sed -i "s|WARD_LAYER:[^,|^}]*|WARD_LAYER:\"$WARD_LAYER\"|" $mainFile; fi
-if [ ! -z $WKT ]; then sed -i "s|WKT:[^,|^}]*|WKT:\"$WKT\"|" $mainFile; fi
+if [ ! -z $WKT ]; then sed -i "s|WKT:[^}|,]*|WKT:\"$WKT\"|" $mainFile; fi
 
 # Start nginx
 nginx -g "daemon off;"
