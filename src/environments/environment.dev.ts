@@ -43,28 +43,5 @@ export const environment = {
   CENTER_COORDINATES: '106.7$11.15',
   DISTRICT_LAYER: 'PC_Districts',
   WARD_LAYER: 'DOIT_WARD',
-  WKT: `PROJCS["EPSG:8439"$ 
-      GEOGCS["EPSG:8439"$ 
-        DATUM["Vietnam 2000"$ 
-          SPHEROID["WGS 84"$ 6378137.0$ 298.257223563$ AUTHORITY["EPSG"$"7030"]]$ 
-          TOWGS84[-191.90441429$ -39.30318279$ -111.45032835$ 0.00928836$ 0.01975479$ -0.00427372$ 0.252906278]$ 
-          AUTHORITY["EPSG"$"6756"]
-        ]$ 
-        PRIMEM["Greenwich"$ 0.0$ AUTHORITY["EPSG"$"8901"]]$ 
-        UNIT["degree"$ 0.017453292519943295]$ 
-        AXIS["Geodetic longitude"$ EAST]$ 
-        AXIS["Geodetic latitude"$ NORTH]$ 
-        AUTHORITY["EPSG"$"4756"]
-      ]$ 
-      PROJECTION["Transverse_Mercator"]$ 
-      PARAMETER["central_meridian"$ 105.75]$ 
-      PARAMETER["latitude_of_origin"$ 0.0]$ 
-      PARAMETER["scale_factor"$ 0.9999]$ 
-      PARAMETER["false_easting"$ 500000.0]$ 
-      PARAMETER["false_northing"$ 0.0]$ 
-      UNIT["m"$ 1.0]$ 
-      AXIS["x"$ EAST]$ 
-      AXIS["y"$ NORTH]$ 
-      AUTHORITY["EPSG"$"8439"]
-    ]`,
+  WKT: 'PROJCS["EPSG:8439"$ GEOGCS["EPSG:8439"$ DATUM["Vietnam 2000"$ SPHEROID["WGS 84"$ 6378137.0$ 298.257223563$ AUTHORITY["EPSG"$"7030"]]$ TOWGS84[-191.90441429$ -39.30318279$ -111.45032835$ 0.00928836$ 0.01975479$ -0.00427372$ 0.252906278]$ AUTHORITY["EPSG"$"6756"]]$ PRIMEM["Greenwich"$ 0.0$ AUTHORITY["EPSG"$"8901"]]$ UNIT["degree"$ 0.017453292519943295]$ AXIS["Geodetic longitude"$ EAST]$ AXIS["Geodetic latitude"$ NORTH]$ AUTHORITY["EPSG"$"4756"]]$ PROJECTION["Transverse_Mercator"]$ PARAMETER["central_meridian"$ 105.75]$ PARAMETER["latitude_of_origin"$ 0.0]$ PARAMETER["scale_factor"$ 0.9999]$ PARAMETER["false_easting"$ 500000.0]$ PARAMETER["false_northing"$ 0.0]$ UNIT["m"$ 1.0]$ AXIS["x"$ EAST]$ AXIS["y"$ NORTH]$ AUTHORITY["EPSG"$"8439"]]',
 };
