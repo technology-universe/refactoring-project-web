@@ -30,10 +30,6 @@ export const environment = {
   PROJCS: {
     NAME: 'BINHDUONG_VN2000',
     CENTRAL_MERIDIAN: 105.75,
-    CENTER_COORDINATES: '106.7$11.15',
-    DISTRICT_LAYER: 'PC_Districts',
-    WARD_LAYER: 'DOIT_WARD',
-    WKT: 'WKT',
   },
   DOWNLOAD_APP: {
     ANDROID_URL:
@@ -44,4 +40,8 @@ export const environment = {
   GEOSERVER_WORK_SPACE_NAME: 'DOIT_DEV',
   GEOSERVER_URL: hostNameOrigin + '/geoserver/',
   MAPPROXY_URL: hostNameOrigin + '/mapproxy/',
+  CENTER_COORDINATES: '106.7$11.15',
+  DISTRICT_LAYER: 'PC_Districts',
+  WARD_LAYER: 'DOIT_WARD',
+  WKT: 'WKT',
 };
