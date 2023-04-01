@@ -2,7 +2,6 @@ const hostNameAPI: string = 'https://10.70.123.107/api';
 const hostNameOrigin: string = new URL(hostNameAPI).origin;
 const arcgisServerHost: string = 'https://vnptbinhduong.vn:6444';
 export const environment = {
-  production: false,
   PROVINCE_CODE: '74',
   HOST_NAME_API: hostNameAPI,
   HOST_NAME_ORIGIN: hostNameOrigin,
@@ -67,4 +66,5 @@ export const environment = {
       AXIS["y"$ NORTH]$ 
       AUTHORITY["EPSG"$"8439"]
     ]`,
+  production: false,
 };
