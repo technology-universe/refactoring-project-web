@@ -1,11 +1,11 @@
 <ng-template #modalPlanForecast>
     <div class="modal-body" style="position: relative;">
       <button style="position: absolute; top: 0.5em; right: 0.5em; opacity: 0.5;" type="button" class="close" (click)="close()"><span>×</span></button>
-      <p class="text-center"><b class="mb-2">Dự báo</b></p>
+      <p class="text-center"><strong class="mb-2">Dự báo</strong></p>
       <p class="sub-title text-center">Lịch sử thay đổi dự báo</p>
       <div class="mx-auto">
         <div class="col-12 text-right">
-            <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{planForecastModels.length}}</b></span>
+            <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{planForecastModels.length}}</strong></span>
         </div>
 
         <div class="table-responsive">
@@ -28,7 +28,7 @@
             </table>
           </perfect-scrollbar>
           <div class="mt-2" *ngIf="planForecastModels.length == 0">
-            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+            <em class="not-found-content">{{'global_not-found' | translate}}</em>
           </div>
           <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="planForecastModels.length" [boundaryLinks]="true"
             aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5"

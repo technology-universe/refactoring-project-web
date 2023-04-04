@@ -8,7 +8,7 @@
                 <searchbox [id]='"CriteriaObjClassSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
             </div>
             <div class="col-12 text-right">
-                <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{listLayers.length}}</b></span>
+                <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{listLayers.length}}</strong></span>
             </div>
             <div class="table-responsive">
                 <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 20.5em);" *ngIf="listLayers.length > 0">
@@ -33,7 +33,7 @@
                     </table>
                 </perfect-scrollbar>
                 <div class="mt-2" *ngIf="listLayers.length == 0">
-                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                    <em class="not-found-content">{{'global_not-found' | translate}}</em>
                 </div>
             </div>
         </div>

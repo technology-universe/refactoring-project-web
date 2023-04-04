@@ -7,7 +7,6 @@ form {
         display: flex;
         align-items: center;
         justify-content: center;
-        margin: 0 !important;
         padding: 0 !important;
         color: #fff;
         background-color: #2797ef;
@@ -54,7 +53,7 @@ button.btn {
     font-size: 0.8rem;
     margin-left: 80px;
 }
-:host ::ng-deep .boxwidth {
+.boxwidth {
     padding-top: 0px !important;
     span.text-overflow {
         padding-left: 0.5rem !important;

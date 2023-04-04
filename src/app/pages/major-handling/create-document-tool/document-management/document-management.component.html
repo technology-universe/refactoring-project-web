@@ -26,9 +26,9 @@
             <div class="row mt-4">
                 <div class="col-12 text-right">
                     <span class="badge---badge-success"
-                        ><b class="font-8"
+                        ><strong class="font-8"
                             >{{ "global_amount" | translate }} :
-                            {{ totalDocs }}</b
+                            {{ totalDocs }}</strong
                         ></span
                     >
                 </div>
@@ -163,10 +163,10 @@
                                                 *ngIf="!row[col]"
                                                 class="not-found-content mb-1"
                                             >
-                                                <i>{{
+                                                <em>{{
                                                     "global_no-infor"
                                                         | translate
-                                                }}</i>
+                                                }}</em>
                                             </p>
                                         </td>
                                     </tr>
@@ -174,9 +174,9 @@
                             </table>
                         </perfect-scrollbar>
                         <div class="mt-2" *ngIf="totalDocs == 0">
-                            <i class="not-found-content">{{
+                            <em class="not-found-content">{{
                                 "global_not-found" | translate
-                            }}</i>
+                            }}</em>
                         </div>
                     </div>
                 </div>

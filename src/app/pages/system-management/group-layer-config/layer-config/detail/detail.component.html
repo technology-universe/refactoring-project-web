@@ -1,8 +1,8 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
-                    class="mdi mdi-keyboard-backspace"></i></button>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
+                    class="mdi mdi-keyboard-backspace"></em></button>
         </h3>
 
     </div>
@@ -19,42 +19,42 @@
                                 <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'layer_config_code' | translate}}:</p>
                                 <div class="col-lg-8 col-md-7">
                                     <span *ngIf="layerDetail.code" class="font-weight-bold">{{layerDetail.code}}</span>
-                                    <span *ngIf="!(layerDetail.code)"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!(layerDetail.code)"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div> 
                             <div class="row mb-3">
                                 <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'layer_config_codeondb' | translate}}:</p>
                                 <div class="col-lg-8 col-md-7">
                                     <span *ngIf="layerDetail.codeOnDb">{{layerDetail.codeOnDb}}</span>
-                                    <span *ngIf="!layerDetail.codeOnDb" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!layerDetail.codeOnDb" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div>
                             <div class="row mb-3">
                                 <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'layer_config_name' | translate}}:</p>
                                 <div class="col-lg-8 col-md-7">
                                     <span *ngIf="layerDetail.name">{{layerDetail.name}}</span>
-                                    <span *ngIf="!layerDetail.name" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!layerDetail.name" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div> 
                             <div class="row mb-3">
                                 <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'layer_config_nameen' | translate}}:</p>
                                 <div class="col-lg-8 col-md-7">
                                     <span *ngIf="layerDetail.nameEn">{{layerDetail.nameEn}}</span>
-                                    <span *ngIf="!layerDetail.nameEn" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!layerDetail.nameEn" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div>
                             <div class="row mb-3">
                                 <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'layer_config_funcmodulecode' | translate}}:</p>
                                 <div class="col-lg-8 col-md-7">
                                     <span *ngIf="layerDetail.funcModuleCode">{{layerDetail.funcModuleCode}}</span>
-                                    <span *ngIf="!layerDetail.funcModuleCode" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!layerDetail.funcModuleCode" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div> 
                             <div class="row mb-3">
                                 <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'layer_config_seqnum' | translate}}:</p>
                                 <div class="col-lg-8 col-md-7">
                                     <span *ngIf="layerDetail.seqNumInGroup">{{layerDetail.seqNumInGroup}}</span>
-                                    <span *ngIf="!layerDetail.seqNumInGroup" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!layerDetail.seqNumInGroup" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div> 
                         </div>
@@ -63,28 +63,28 @@
                                 <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'layer_config_hasperm' | translate}}:</p>
                                 <div class="col-lg-8 col-md-7">
                                     <span *ngIf="layerDetail.hasPerm || layerDetail.hasPerm == 0">{{layerDetail.hasPerm == 1 ? 'Có' : 'Không'}}</span>
-                                    <span *ngIf="!layerDetail.hasPerm && layerDetail.hasPerm != 0" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!layerDetail.hasPerm && layerDetail.hasPerm != 0" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div>
                             <div class="row mb-3">
                                 <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'layer_config_hasshape' | translate}}:</p>
                                 <div class="col-lg-8 col-md-7">
                                     <span *ngIf="layerDetail.hasShape || layerDetail.hasShape == 0">{{layerDetail.hasShape == 1 ? 'Có' : 'Không'}}</span>
-                                    <span *ngIf="!layerDetail.hasShape && layerDetail.hasShape != 0" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!layerDetail.hasShape && layerDetail.hasShape != 0" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div> 
                             <div class="row mb-3">
                                 <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'layer_config_allowshare' | translate}}:</p>
                                 <div class="col-lg-8 col-md-7">
                                     <span *ngIf="layerDetail.allowShare || layerDetail.allowShare == 0">{{layerDetail.allowShare == 1 ? 'Có' : 'Không'}}</span>
-                                    <span *ngIf="!layerDetail.allowShare && layerDetail.allowShare != 0" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!layerDetail.allowShare && layerDetail.allowShare != 0" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div>
                             <div class="row mb-3">
                                 <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'layer_config_allowstatistic' | translate}}:</p>
                                 <div class="col-lg-8 col-md-7">
                                     <span *ngIf="layerDetail.allowStatistic || layerDetail.allowStatistic == 0">{{layerDetail.allowStatistic == 1 ? 'Có' : 'Không'}}</span>
-                                    <span *ngIf="!layerDetail.allowStatistic && layerDetail.allowStatistic != 0" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!layerDetail.allowStatistic && layerDetail.allowStatistic != 0" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div> 
                             <div class="row mb-3">
@@ -95,7 +95,7 @@
                                     <span *ngIf="layerDetail.status.code == '2'" class="badge badge-bg-danger">{{'Đã xóa khỏi nhóm dữ liệu' | translate}}</span>
                                 </div>
                                 <div  *ngIf="!layerDetail.status" class="col-lg-8 col-md-7">
-                                    <span *ngIf="!layerDetail.status" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!layerDetail.status" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div> 
                             <div class="row mb-3">
@@ -104,7 +104,7 @@
                                     <img src="{{layerDetail.iconUrl}}" alt="" class="rounded-circle img" width="50" height="50">
                                 </div>
                                 <div  *ngIf="!layerDetail.iconUrl" class="col-lg-8 col-md-7 mt-3">
-                                    <span class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div> 
                             

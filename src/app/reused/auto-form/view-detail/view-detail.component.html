@@ -10,10 +10,10 @@
             <div class="content" *ngIf="item.value && item.componentUI === 'File'">
                 <span>{{renderFileName(item.value)}} |</span>
                 <a *ngIf="item.value" (click)="openDocViewer(item.value)" class="btn btn-action p-0">
-                    <i class="mdi mdi-eye text-success"></i>
+                    <em class="mdi mdi-eye text-success"></em>
                 </a>
                 <a *ngIf="item.value" href="{{ item.value }}" class="btn btn-action p-0">
-                    <i class="mdi mdi-download text-info"></i>
+                    <em class="mdi mdi-download text-info"></em>
                 </a>
             </div>
             <div class="content" *ngIf="item.value && item.componentUI === 'Combobox(SingleChoice)'">{{item.value.name}}</div>
@@ -33,7 +33,7 @@
                     </tbody>
                 </table>
             </div>
-            <div class="content" *ngIf="!item.value"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+            <div class="content" *ngIf="!item.value"><em class="not-found-content">{{'global_no-infor' | translate}}</em></div>
         </div>
     </ng-container>
 </div>

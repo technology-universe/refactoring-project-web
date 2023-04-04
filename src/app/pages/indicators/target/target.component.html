@@ -1,7 +1,7 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-gauge mdi-18px"></i></span>
+            <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-gauge mdi-18px"></em></span>
             {{'sidebar-menu-indicators' | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
@@ -29,13 +29,13 @@
                                     <searchbox [id]='"searchPlan"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                                 </div>
                             </form>
-                            <button class="btn btn-primary" (click)="createPlanTarget()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                            <button class="btn btn-primary" (click)="createPlanTarget()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="col-12 text-right">
-                <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{treeNodePlanTargets.length}}</b></span>
+                <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{treeNodePlanTargets.length}}</strong></span>
             </div>          
             <p-treeTable [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodePlanTargets" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
                 selectionMode="checkbox"

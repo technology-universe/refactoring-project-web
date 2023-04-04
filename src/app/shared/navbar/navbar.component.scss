@@ -108,7 +108,7 @@
             font-family: $type1-light;
           }
         }
-        i {
+        em {
           font-size: 17px;
           margin-right: 0;
           color: $navbar-menu-color;
@@ -168,7 +168,7 @@
             margin-left: .8rem;
             margin-right: .8rem;
           }
-          i {
+          em {
             font-size: $navbar-icon-font-size;
           }
         }
@@ -205,7 +205,7 @@
                 cursor: pointer;
                 font-size: 0.8rem;
 
-                i {
+                em {
                   font-size: 17px;
                 }
 
@@ -361,7 +361,7 @@
                 color: $white;
               }
             }
-            i {
+            em {
               color: $white;
             }
           }

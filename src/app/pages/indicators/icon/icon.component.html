@@ -3,7 +3,7 @@
 <div *ngIf="!isLoading" class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-gauge mdi-18px"></i></span>
+            <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-gauge mdi-18px"></em></span>
             {{'sidebar-menu-indicators' | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
@@ -27,7 +27,7 @@
                                     <span>&nbsp;</span>
             
                                     <div class="group-right-items row">
-                                        <button class="btn btn-primary" (click)="createIcon()"><i class="mdi mdi-plus"></i> Thêm biểu tượng</button>
+                                        <button class="btn btn-primary" (click)="createIcon()"><em class="mdi mdi-plus"></em> Thêm biểu tượng</button>
                                     </div>
                                 </div>
 
@@ -55,7 +55,7 @@
                                 </form>
 
                                 <div class="col-12 text-right">
-                                    <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{icons.length}}</b></span>
+                                    <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{icons.length}}</strong></span>
                                 </div>
                                 <div class="table-responsive">
                                     <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 27.5em);" *ngIf="icons.length > 0">
@@ -71,7 +71,7 @@
                                             </thead>
                                             <tbody>
                                                 <tr *ngFor="let icon of icons | slice: (page-1) * pageSize : page * pageSize">
-                                                    <td><img [src]="icon?.path"></td>
+                                                    <td><img [src]="icon?.path" alt="{{icon.description}}"></td>
                                                     <td>{{icon.description}}</td>
                                                     <td class="text-center pointerShowHide" *ngIf="icon.show == 0" (click)="showHideIcon(icon.id)"><span class="mdi mdi-eye-off text-danger"></span></td>
                                                     <td class="text-center pointerShowHide" *ngIf="icon.show == 1" (click)="showHideIcon(icon.id)"><span class="mdi mdi-eye text-success"></span></td>
@@ -88,7 +88,7 @@
                                         </table>
                                     </perfect-scrollbar>
                                     <div class="mt-2" *ngIf="icons.length == 0">
-                                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                                        <em class="not-found-content">{{'global_not-found' | translate}}</em>
                                     </div>
                                     <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="icons.length" [boundaryLinks]="true"
                                     aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5"
@@ -105,7 +105,7 @@
                                     <span>&nbsp;</span>
                                 </div>
                                 <div class="col-12 text-right">
-                                    <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{reports.length}}</b></span>
+                                    <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{reports.length}}</strong></span>
                                 </div>       
                                 <div class="table-responsive">
                                     <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 17em);" *ngIf="icons.length > 0">
@@ -119,7 +119,7 @@
                                             </thead>
                                             <tbody>
                                                 <tr *ngFor="let report of reports">
-                                                    <td><img *ngIf="report.icon" [src]="report?.icon?.path"></td>
+                                                    <td><img *ngIf="report.icon" [src]="report?.icon?.path" alt="{{report.name}}"></td>
                                                     <td>{{report.name}}</td>
                                                     <td class="text-center">
                                                         <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="editReport(report.id)"><span class="mdi mdi-pencil text-primary"></span></button>
@@ -130,7 +130,7 @@
                                         </table>
                                     </perfect-scrollbar>
                                     <div class="mt-2" *ngIf="icons.length == 0">
-                                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                                        <em class="not-found-content">{{'global_not-found' | translate}}</em>
                                     </div>
                                 </div>
 

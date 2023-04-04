@@ -1,8 +1,8 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i
-                    class="mdi mdi-file-document-multiple mdi-18px"></i></span>
+            <span class="page-title-icon bg-primary text-white mr-2"><em
+                    class="mdi mdi-file-document-multiple mdi-18px"></em></span>
             {{"sidebar-menu-major_handling_document_management" | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
@@ -33,7 +33,7 @@
             <div class="row mt-4">
 
                 <div class="col-12 text-right">
-                    <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalDocs}}</b></span>
+                    <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{totalDocs}}</strong></span>
                 </div>
 
                 <div class="col-12">
@@ -71,8 +71,8 @@
                                             <p *ngIf="row[col]"
                                                 [ngClass]="{'backColor0': row[col]=='Đang xử lý' || row[col]=='Đã thanh toán' || row[col]=='Đạt','backColor1':row[col]=='Đang chờ bổ sung','backColor2':row[col]=='Chưa xử lý quá hạn','backColor3':row[col]=='Đã xử lý trước hạn','backColor4':row[col]=='Đã xử lý đúng hạn','backColor5':row[col]=='Đã xử lý trễ hạn' ,'backColor6':row[col]=='Hủy' || row[col]=='Chưa thanh toán' || row[col]=='Không đạt','backColor7':row[col]=='Tồn'}"
                                                 class="mb-1">{{row[col]}}</p>
-                                            <p *ngIf="!row[col]" class="not-found-content mb-1"><i>{{'global_no-infor' |
-                                                    translate}}</i></p>
+                                            <p *ngIf="!row[col]" class="not-found-content mb-1"><em>{{'global_no-infor' |
+                                                    translate}}</em></p>
                                         </td>
 
                                     </tr>
@@ -80,7 +80,7 @@
                             </table>
                         </perfect-scrollbar>
                         <div class="mt-2" *ngIf="totalDocs == 0">
-                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                            <em class="not-found-content">{{'global_not-found' | translate}}</em>
                         </div>
                     </div>
                 </div>

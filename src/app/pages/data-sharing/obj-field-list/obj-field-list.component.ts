@@ -57,7 +57,7 @@ export class ObjFieldListComponent implements OnInit {
         this.layerAttributes = result.data as LayerFieldsModel[];
         this.layerAttributes = Basic.removeObjByField(this.layerAttributes, "code", "Id");//remove Id 
         let sharingArr = [];
-        this.layerAttributes.map(e => {
+        this.layerAttributes.forEach(e => {
           if (e.allowShare == 1) sharingArr.push(e);
         })
         this.numberOfSharingAttrs = sharingArr.length;

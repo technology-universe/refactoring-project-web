@@ -142,9 +142,9 @@ export class DetailComponent implements OnInit, OnDestroy {
         const value = dictExtendInfoData[currentId]['evaluationType'];
         this.curEvalType = value ? value['name'] : this.curEvalTypeDefault;
       }
-    }), error => {
+    }, error => {
       this.toast.error(error.message);
-    };
+    });
   }
   back() {
     this.basicService.backToPreviousPage(`data-management/extended/${this.layerCode}`);

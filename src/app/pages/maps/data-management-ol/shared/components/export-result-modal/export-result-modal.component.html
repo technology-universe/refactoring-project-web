@@ -30,12 +30,12 @@
                   <td style="height: 40px;">{{data.name | translate}}</td>
                   <td *ngIf="data.result.code === 0" class="p-1 text-center"><label class="badge badge-pill badge-bg-success">{{'global_success' | translate}}</label></td>
                   <td *ngIf="data.result.code !== 0" class="p-1 text-center"><label class="badge badge-pill badge-bg-danger">{{'global_fail' | translate}}</label></td>
-                  <td class="p-1"><i>{{data.result.message}}</i></td>
+                  <td class="p-1"><em>{{data.result.message}}</em></td>
               </tr>
           </tbody> 
         </table>
         <div class="mt-2" *ngIf="showingData.length == 0">
-          <i class="not-found-content">{{'global_not-found' | translate}}</i>
+          <em class="not-found-content">{{'global_not-found' | translate}}</em>
         </div> 
       </div>
     </div>

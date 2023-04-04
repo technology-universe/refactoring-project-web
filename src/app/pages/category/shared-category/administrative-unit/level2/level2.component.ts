@@ -338,7 +338,7 @@ export class Level2Component implements OnInit {
     async syncConfig() {
         this.isLoading = true
         await this.getAllDistrict()
-        await this.getListFromLgspDVC()
+        this.getListFromLgspDVC()
     }
 
     // CRUD

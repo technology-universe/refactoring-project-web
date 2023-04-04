@@ -245,25 +245,25 @@ export class LgspConnectPermissionComponent implements OnInit {
       if (arr.length > 0 && arr.length >= this.showingData.length) {
         if (action == 'view') {
           check = true;
-          arr.map((perm: LgspPermissionModel) => {
+          arr.forEach((perm: LgspPermissionModel) => {
             if (perm.allowView == 0) check = false;
           });
         }
         if (action == 'update') {
           check = true;
-          arr.map((perm: LgspPermissionModel) => {
+          arr.forEach((perm: LgspPermissionModel) => {
             if (perm.allowUpdate == 0) check = false;
           });
         }
         if (action == 'create') {
           check = true;
-          arr.map((perm: LgspPermissionModel) => {
+          arr.forEach((perm: LgspPermissionModel) => {
             if (perm.allowCreate == 0) check = false;
           });
         }
         if (action == 'delete') {
           check = true;
-          arr.map((perm: LgspPermissionModel) => {
+          arr.forEach((perm: LgspPermissionModel) => {
             if (perm.allowDelete == 0) check = false;
           });
         }

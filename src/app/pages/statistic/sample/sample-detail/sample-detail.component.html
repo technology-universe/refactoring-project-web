@@ -15,7 +15,7 @@
     <div class="row mt-1">
 
         <div class="col-12 text-right">
-            <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{collectionSize}}</b></span>
+            <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{collectionSize}}</strong></span>
         </div>
 
         <div class="col-12">
@@ -34,12 +34,12 @@
                                 <td style="min-width: 150px;" height="30">
                                     <p *ngIf="row.name">{{row.name}}</p>
                                     <p *ngIf="!row.name" class="not-found-content mb-1">
-                                        <i>{{'global_no-infor' | translate}}</i></p>
+                                        <em>{{'global_no-infor' | translate}}</em></p>
                                 </td>
                                 <td class="text-center" style="min-width: 150px;" height="30">
                                     <p *ngIf="row.decription">{{row.decription}}</p>
                                     <p *ngIf="!row.decription" class="not-found-content mb-1">
-                                        <i>{{'global_no-infor' | translate}}</i></p>
+                                        <em>{{'global_no-infor' | translate}}</em></p>
                                 </td>
                                 <td class="text-center" style="max-width: 100px;" height="30">
                                     <button class="btn btn-action" title="{{'global_detail' | translate}}"
@@ -53,14 +53,14 @@
                         </tbody>
                     </table>
                     <div class="mt-2" *ngIf="dataTable.length == 0">
-                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                        <em class="not-found-content">{{'global_not-found' | translate}}</em>
                     </div>
                 </perfect-scrollbar>
             </div>
             <div class="mt-2" *ngIf="dataTable.length == 0">
-                <i class="not-found-content">{{
+                <em class="not-found-content">{{
                     "global_not-found" | translate
-                }}</i>
+                }}</em>
             </div>
         </div>
     </div>

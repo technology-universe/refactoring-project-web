@@ -9,9 +9,9 @@
                         </div>
                     </form>
                 </form>
-                <button class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i> {{"log_system-sync" | translate}}</button>
-                <button class="btn btn-info btnHeader" (click)="hide()"><i class="mdi mdi-eye-off"></i> {{'hide' | translate}}</button>
-                <button class="btn btn-primary btnHeader" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                <button class="btn btn-warning btnHeader"><em class="mdi mdi-sync"></em> {{"log_system-sync" | translate}}</button>
+                <button class="btn btn-info btnHeader" (click)="hide()"><em class="mdi mdi-eye-off"></em> {{'hide' | translate}}</button>
+                <button class="btn btn-primary btnHeader" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
             </div>
         </div>
     </div>
@@ -50,7 +50,7 @@
                 </ng-template>
             </p-treeTable>
             <div class="mt-2" *ngIf="trees.length == 0">
-                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                <em class="not-found-content">{{'global_not-found' | translate}}</em>
             </div>
             <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="trees.length"
             [boundaryLinks]="true" aria-label="Default pagination"

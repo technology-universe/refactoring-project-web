@@ -1,7 +1,7 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
           <ol class="breadcrumb">
@@ -24,14 +24,14 @@
                                     <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-fullname' | translate}}:</p>
                                     <div class="col-lg-9 col-md-8 col-8">
                                         <span *ngIf="userDetail.firstName || userDetail.lastName" class="font-weight-bold">{{userDetail.lastName}} {{userDetail.firstName}}</span>
-                                        <span *ngIf="!(userDetail.firstName || userDetail.lastName)"><i>{{'global_no-infor' | translate}}</i></span>
+                                        <span *ngIf="!(userDetail.firstName || userDetail.lastName)"><em>{{'global_no-infor' | translate}}</em></span>
                                     </div>
                                 </div> 
                                 <div class="row mb-1">
                                     <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-birthday' | translate}}:</p>
                                     <div class="col-lg-9 col-md-8 col-8">
                                         <span *ngIf="userDetail.birthday">{{formatDate(userDetail.birthday)}}</span>
-                                        <span *ngIf="!userDetail.birthday" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                        <span *ngIf="!userDetail.birthday" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                     </div>
                                 </div> 
                                 <div class="row mb-1">
@@ -39,7 +39,7 @@
                                     <div class="col-lg-9 col-md-8 col-8">
                                         <span *ngIf="userDetail.gender && userDetail.gender.code === '1'">{{'user-gender_m' | translate}}</span>
                                         <span *ngIf="userDetail.gender && userDetail.gender.code === '2'">{{'user-gender_f' | translate}}</span>
-                                        <span *ngIf="!userDetail.gender || (userDetail.gender && userDetail.gender.code === '0')" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                        <span *ngIf="!userDetail.gender || (userDetail.gender && userDetail.gender.code === '0')" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                     </div>
                                 </div> 
                                 <div class="row mb-1">
@@ -55,17 +55,17 @@
                                         <p class="mb-3" title="{{'user-address' | translate}}">
                                             <span class="mdi mdi-home-map-marker text-primary"></span> 
                                             <span class="pl-2" *ngIf="userDetail.address">{{userDetail.address}}</span>
-                                            <span *ngIf="!userDetail.address" class="not-found-content pl-2"><i>{{'global_no-infor' | translate}}</i></span>
+                                            <span *ngIf="!userDetail.address" class="not-found-content pl-2"><em>{{'global_no-infor' | translate}}</em></span>
                                         </p>
                                         <p class="mb-3" title="{{'user-mail' | translate}}">
                                             <span class="mdi mdi-email-outline text-warning"></span> 
                                             <span class="pl-2" *ngIf="userDetail.email">{{userDetail.email}}</span>
-                                            <span *ngIf="!userDetail.email" class="not-found-content pl-2"><i>{{'global_no-infor' | translate}}</i></span>
+                                            <span *ngIf="!userDetail.email" class="not-found-content pl-2"><em>{{'global_no-infor' | translate}}</em></span>
                                         </p>
                                         <p class="mb-3" title="{{'user-phone' | translate}}">
                                             <span class="mdi mdi-phone text-success"></span> 
                                             <span class="pl-2" *ngIf="userDetail.phone">{{userDetail.phone}}</span>
-                                            <span *ngIf="!userDetail.phone" class="not-found-content pl-2"><i>{{'global_no-infor' | translate}}</i></span>
+                                            <span *ngIf="!userDetail.phone" class="not-found-content pl-2"><em>{{'global_no-infor' | translate}}</em></span>
                                         </p>
                                         <p class="mb-3" *ngIf="userDetail.secondPhone" title="{{'user-secondphone' | translate}}">
                                             <span class="mdi mdi-phone-plus-outline text-info"></span> 
@@ -89,7 +89,7 @@
                                 <div class="row mb-1">
                                     <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-role' | translate}}:</p>
                                     <div class="col-lg-9 col-md-8 col-8">
-                                        <span *ngIf="!userDetail.role; else roleUser" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                        <span *ngIf="!userDetail.role; else roleUser" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                         <ng-template #roleUser>
                                             <span *ngIf="userDetail.role.code === 'ADMIN'" class="badge badge-bg-warning">{{userDetail.role.code}}</span>
                                             <span *ngIf="userDetail.role.code === 'OPERATOR'" class="badge badge-bg-primary">{{userDetail.role.code}}</span>
@@ -102,14 +102,14 @@
                                     <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-organization' | translate}}:</p>
                                     <div class="col-lg-9 col-md-8 col-8">
                                         <span *ngIf="userDetail.department">{{userDetail.department.name}}</span>
-                                        <span *ngIf="!userDetail.department" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                        <span *ngIf="!userDetail.department" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                     </div>
                                 </div> 
                                 <div class="row mb-1">
                                     <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-position' | translate}}:</p>
                                     <div class="col-lg-9 col-md-8 col-8">
                                         <span *ngIf="userDetail.position">{{userDetail.position.name}}</span>
-                                        <span *ngIf="!userDetail.position" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                        <span *ngIf="!userDetail.position" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                     </div>
                                 </div>
                                 <div class="row mb-1">

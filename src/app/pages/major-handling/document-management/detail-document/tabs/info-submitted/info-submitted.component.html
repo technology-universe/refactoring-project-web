@@ -105,7 +105,7 @@
     <div class="row">
 
         <div class="col-12 text-right">
-            <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalAttachment}}</b></span>
+            <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{totalAttachment}}</strong></span>
         </div>
 
         <div class="col-12">
@@ -139,36 +139,36 @@
                                 <td>
                                     <p *ngIf="row?.name">{{row?.name}}</p>
                                     <p *ngIf="!row?.name" class="not-found-content mb-1">
-                                        <i>{{'global_no-infor' |
-                                            translate}}</i>
+                                        <em>{{'global_no-infor' |
+                                            translate}}</em>
                                     </p>
                                 </td>
                                 <td class="text-center">
                                     <p *ngIf="row?.numberOfOriginal">{{row?.numberOfOriginal}}</p>
                                     <p *ngIf="!row?.numberOfOriginal" class="not-found-content mb-1">
-                                        <i>{{'global_no-infor' |
-                                            translate}}</i>
+                                        <em>{{'global_no-infor' |
+                                            translate}}</em>
                                     </p>
                                 </td>
                                 <td class="text-center">
                                     <p *ngIf="row?.numberOfNotarize">{{row?.numberOfNotarize}}</p>
                                     <p *ngIf="!row?.numberOfNotarize" class="not-found-content mb-1">
-                                        <i>{{'global_no-infor' |
-                                            translate}}</i>
+                                        <em>{{'global_no-infor' |
+                                            translate}}</em>
                                     </p>
                                 </td>
                                 <td class="text-center">
                                     <p *ngIf="row?.numberOfPhotocopy">{{row?.numberOfPhotocopy}}</p>
                                     <p *ngIf="!row?.numberOfPhotocopy" class="not-found-content mb-1">
-                                        <i>{{'global_no-infor' |
-                                            translate}}</i>
+                                        <em>{{'global_no-infor' |
+                                            translate}}</em>
                                     </p>
                                 </td>
                                 <td class="text-center">
                                     <p *ngIf="row?.fileName">{{row?.fileName | limit35}}</p>
                                     <p *ngIf="!row?.fileName" class="not-found-content mb-1">
-                                        <i>{{'global_no-infor' |
-                                            translate}}</i>
+                                        <em>{{'global_no-infor' |
+                                            translate}}</em>
                                     </p>
 
                                 </td>
@@ -185,7 +185,7 @@
                     </table>
                 </perfect-scrollbar>
                 <div class="mt-2" *ngIf="totalAttachment == 0">
-                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                    <em class="not-found-content">{{'global_not-found' | translate}}</em>
                 </div>
             </div>
         </div>

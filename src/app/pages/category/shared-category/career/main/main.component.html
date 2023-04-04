@@ -7,14 +7,14 @@
                         <searchbox [id]='"searchCareer"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </div>
                 </form>
-                <button class="btn btn-primary btnHeader" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                <button class="btn btn-primary btnHeader" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
             </div>
         </div>
     </div>
     
     <div class="row">
         <div class="col-12 text-right">
-            <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{listCareer.length}}</b></span>
+            <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{listCareer.length}}</strong></span>
         </div>        
         <div class="col-12">
             <div class="table-responsive">
@@ -44,7 +44,7 @@
                     </table>
                 </perfect-scrollbar>
                 <div class="mt-2" *ngIf="listCareer.length == 0">
-                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                    <em class="not-found-content">{{'global_not-found' | translate}}</em>
                 </div>
                 <ngb-pagination [(page)]="page"
                     (pageChange)="changePage($event)"

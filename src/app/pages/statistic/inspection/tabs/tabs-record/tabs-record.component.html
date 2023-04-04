@@ -32,35 +32,35 @@
                     </tr>
                 </thead>
                 <div class="mt-2" *ngIf="dataTable.length == 0">
-                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                    <em class="not-found-content">{{'global_not-found' | translate}}</em>
                 </div>
                 <tbody>
                     <tr *ngFor="let item of dataTable">
                         <td *ngIf="item.code" class="text-left pl-3">{{item.code}}</td>
                         <td *ngIf="!item.code" class="text-left pl-3 not-found-content">
-                            <i>{{'global_no-infor' | translate}}</i>
+                            <em>{{'global_no-infor' | translate}}</em>
                         </td>
                         <td *ngIf="item.name" class="text-left pl-3">{{item.name}}</td>
                         <td *ngIf="!item.name" class="text-left pl-3 not-found-content">
-                            <i>{{'global_no-infor' | translate}}</i>
+                            <em>{{'global_no-infor' | translate}}</em>
                         </td>
                         <td *ngIf="item.objClass" class="text-center">{{item.objClass.name}}</td>
                         <td *ngIf="!item.objClass" class="text-center not-found-content">
-                            <i>{{'global_no-infor' | translate}}</i>
+                            <em>{{'global_no-infor' | translate}}</em>
                         </td>
                         <td *ngIf="item.fields" class="text-center">{{item.fields.name}}</td>
                         <td *ngIf="!item.fields" class="text-center not-found-content">
-                            <i>{{'global_no-infor' | translate}}</i>
+                            <em>{{'global_no-infor' | translate}}</em>
                         </td>
                         <td *ngIf="statistic.statisticType === 1 && item.count" class="text-center">{{item.count}}</td>
                         <td *ngIf="statistic.statisticType === 1 && !item.count" class="text-center not-found-content">
-                            <i>{{'global_no-infor' | translate}}</i>
+                            <em>{{'global_no-infor' | translate}}</em>
                         </td>
                         <td *ngIf="item.latestTime" class="text-center">
                             {{formatToDate(item.latestTime)}}
                         </td>
                         <td *ngIf="!item.latestTime" class="text-center not-found-content">
-                            <i>{{'global_no-infor' | translate}}</i>
+                            <em>{{'global_no-infor' | translate}}</em>
                         </td>
                     </tr>
                 </tbody>
@@ -81,12 +81,12 @@
     <div ngbDropdown>
         <div class="col-lg-3 col-md-3 col-sm-3 p-0">
             <button class="btn btn-primary fontDrop" type="button" id="dropdownMenuOutlineButton6" ngbDropdownToggle>
-                <i class="mdi mdi-export-variant mr-2 colorDown"></i>
+                <em class="mdi mdi-export-variant mr-2 colorDown"></em>
                 {{"statistic-export" | translate}}
             </button>
             <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2">
                 <a class="dropdown-item fontDrop" (click)="saveExcel()">
-                    <i class="mdi mdi-file-excel mr-2 colorExcel"></i>
+                    <em class="mdi mdi-file-excel mr-2 colorExcel"></em>
                     {{"statistic-export-excel" | translate}}</a>
             </div>
         </div>
@@ -94,7 +94,7 @@
     <div class="col-lg-6 col-md-6 col-sm-6 p-0 mr-2">
         <div class="search">
             <!-- <div class="">
-                <div class=""><i class="mdi mdi-magnify"></i></div>
+                <div class=""><em class="mdi mdi-magnify"></em></div>
             </div> -->
             <!-- <input class="searchInput" type="text" name="search" [(ngModel)]="searchKey" autocomplete="off"
                 placeholder="Tìm kiếm..." (ngModelChange)="onModelChangeForm($event)"> -->

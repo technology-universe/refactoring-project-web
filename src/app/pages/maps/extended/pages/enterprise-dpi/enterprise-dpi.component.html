@@ -1,8 +1,8 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <!-- <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-email mdi-18px"></i></span>  -->
-            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+            <!-- <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-email mdi-18px"></em></span>  -->
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
             {{'extended-management-menu_enterprise_dpi' | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
@@ -22,16 +22,16 @@
                         <form class="app-search mr-2">
                             <searchbox [id]='"searchFairsEvtDomesticId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
-                        <button class="btn btn-light" *ngIf="checkShowingCancelFilterBtn()" title="{{'extended-management-ent_dpi_filter-cancel' | translate}}" (click)="cancelFilter()"><i class="mdi mdi-filter-off-outline"></i></button>
-                        <button class="btn btn-info" (click)="openFilterModal()"><i class="mdi mdi-filter-outline"></i> {{"extended-management-ent_dpi_filter-subtitle" | translate}}</button>
-                        <button class="btn btn-success" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" (click)="autoGrouping()"><i class="mdi mdi-group"></i> {{"extended-management-analytics_group_ent" | translate}}</button>
+                        <button class="btn btn-light" *ngIf="checkShowingCancelFilterBtn()" title="{{'extended-management-ent_dpi_filter-cancel' | translate}}" (click)="cancelFilter()"><em class="mdi mdi-filter-off-outline"></em></button>
+                        <button class="btn btn-info" (click)="openFilterModal()"><em class="mdi mdi-filter-outline"></em> {{"extended-management-ent_dpi_filter-subtitle" | translate}}</button>
+                        <button class="btn btn-success" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" (click)="autoGrouping()"><em class="mdi mdi-group"></em> {{"extended-management-analytics_group_ent" | translate}}</button>
                     </div>
                 </div>
             </div>
             <filter (onFilter)="submitFilter($event)" (onExportExcel)="onExportExcel()"></filter>
             <div class="row mt-4">
                 <div class="col-12 text-right">
-                    <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalData}}</b></span>
+                    <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{totalData}}</strong></span>
                 </div>
                 <div class="col-12 pt-0 pb-0">
                     <div class="table-responsive" class="mt-3">
@@ -50,19 +50,19 @@
                                 <tbody *ngIf="showingData.length > 0">
                                     <tr *ngFor="let data of showingData">
                                         <td *ngIf="data.code" class="text-left pl-3">{{data.code}}</td>
-                                        <td *ngIf="!data.code" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="!data.code" class="text-left pl-3 not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                         <td *ngIf="data.name" class="text-left pl-3">{{data.name}}</td>
-                                        <td *ngIf="!data.name" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="!data.name" class="text-left pl-3 not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                         <td *ngIf="data.phoneNumber || data.email || data.address" class="text-left">
-                                            <p *ngIf="data.address" class="mb-1" style="font-size: .8rem;"><i class="mdi mdi-home-map-marker text-primary" title="{{renderTableNameByCode('Address')}}"></i> {{data.address}}</p>
-                                            <p *ngIf="data.phoneNumber" class="mb-1" style="font-size: .8rem;"><i class="mdi mdi-phone text-success" title="{{renderTableNameByCode('PhoneNumber')}}"></i> {{data.phoneNumber}}</p>
-                                            <p *ngIf="data.email" class="mb-1" style="font-size: .8rem;"><i class="mdi mdi-email-outline text-warning" title="{{renderTableNameByCode('Email')}}"></i> {{data.email}}</p>
+                                            <p *ngIf="data.address" class="mb-1" style="font-size: .8rem;"><em class="mdi mdi-home-map-marker text-primary" title="{{renderTableNameByCode('Address')}}"></em> {{data.address}}</p>
+                                            <p *ngIf="data.phoneNumber" class="mb-1" style="font-size: .8rem;"><em class="mdi mdi-phone text-success" title="{{renderTableNameByCode('PhoneNumber')}}"></em> {{data.phoneNumber}}</p>
+                                            <p *ngIf="data.email" class="mb-1" style="font-size: .8rem;"><em class="mdi mdi-email-outline text-warning" title="{{renderTableNameByCode('Email')}}"></em> {{data.email}}</p>
                                         </td>
-                                        <td *ngIf="!data.phoneNumber && !data.email && !data.address" class="text-left not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="!data.phoneNumber && !data.email && !data.address" class="text-left not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                         <td *ngIf="data.mainSector" class="text-left">{{data.mainSector.name}}</td>
-                                        <td *ngIf="!data.mainSector" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="!data.mainSector" class="text-center not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                         <td *ngIf="data.groupLevel2" class="text-left">{{data.groupLevel2.name}}</td>
-                                        <td *ngIf="!data.groupLevel2" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="!data.groupLevel2" class="text-center not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                         <td class="text-center">
                                             <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionViewType)" title="{{'global_detail' | translate}}" (click)="detail(data.id)"><span class="mdi mdi-eye text-success"></span></button>
                                             <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data.id)"><span class="mdi mdi-pencil text-primary"></span></button>
@@ -72,7 +72,7 @@
                             </table>
                         </perfect-scrollbar>
                         <div class="mt-2" *ngIf="totalData == 0">
-                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                            <em class="not-found-content">{{'global_not-found' | translate}}</em>
                         </div>  
                     </div>
                 </div>

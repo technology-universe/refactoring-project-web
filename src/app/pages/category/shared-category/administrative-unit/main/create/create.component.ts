@@ -274,9 +274,9 @@ export class CreateComponent implements OnInit {
           }else{
             if(!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
-        }), error=>{
+        }, error=>{
           this.toast.error(error.message);
-        }
+        })
         break;
       case 'district':
         let provinceName = this.listProvince.find(item => {
@@ -299,9 +299,9 @@ export class CreateComponent implements OnInit {
           }else{
             if(!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
-        }), error=>{
+        }, error=>{
           this.toast.error(error.message);
-        }
+        })
         break;
       case 'ward':
         let districtName = this.listDistrict.find(item => {
@@ -324,9 +324,9 @@ export class CreateComponent implements OnInit {
           }else{
             if(!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
-        }), error=>{
+        }, error=>{
           this.toast.error(error.message);
-        }
+        })
         break;
       default: break;
     }
@@ -348,9 +348,9 @@ export class CreateComponent implements OnInit {
           }else{
             if(!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
-        }), error=>{
+        }, error=>{
           this.toast.error(error.message);
-        }
+        })
         break;
       case 'district':
         let provinceName = this.listProvince.find(item => {
@@ -373,9 +373,9 @@ export class CreateComponent implements OnInit {
           }else{
             if(!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
-        }), error=>{
+        }, error=>{
           this.toast.error(error.message);
-        }
+        })
         break;
       case 'ward':
         let districtName = this.listDistrict.find(item => {
@@ -398,9 +398,9 @@ export class CreateComponent implements OnInit {
           }else{
             if(!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
-        }), error=>{
+        }, error=>{
           this.toast.error(error.message);
-        }
+        })
         break;
       default: break;
     }

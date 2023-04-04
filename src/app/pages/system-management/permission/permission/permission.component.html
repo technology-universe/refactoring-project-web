@@ -12,7 +12,7 @@
                             <searchbox [id]='"searchPermissionId"' (onSearch)="searchObjClass($event)"></searchbox>
                         </div>
                         <div class="col-12 text-right">
-                            <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{showingData.length}}</b></span>
+                            <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{showingData.length}}</strong></span>
                         </div>
                         <div class="table-responsive">
                             <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 23.5em);" *ngIf="showingData.length > 0">
@@ -32,7 +32,7 @@
                                     </thead>
                                     <tbody *ngIf="showingData.length > 0">
                                         <tr class="all-header">
-                                            <td><b>{{'global_all' | translate}}</b></td>   
+                                            <td><strong>{{'global_all' | translate}}</strong></td>   
                                             <td class="middle-right"></td>                                  
                                             <td class="text-center">
                                                 <input [disabled]="!groupPermissionId" type="checkbox" class="form-check-input my-auto" 
@@ -96,7 +96,7 @@
                                 </table>
                             </perfect-scrollbar>
                             <div class="mt-2" *ngIf="showingData.length == 0">
-                                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                                <em class="not-found-content">{{'global_not-found' | translate}}</em>
                             </div>
                             <div class="card-footer">
                                 <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="showingData.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="3" [rotate]="true" [ellipses]="false" *ngIf="showingData.length > 0"></ngb-pagination> 
@@ -115,11 +115,11 @@
                         <div class="row">
                             <div class="col-6 text-left">
                                 <div class="group-left-items">
-                                    <button class="btn btn-primary" (click)="openCreateModal()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i> {{'global_create' | translate}}</button>
+                                    <button class="btn btn-primary" (click)="openCreateModal()" title="{{'global_create' | translate}}"><em class="mdi mdi-plus"></em> {{'global_create' | translate}}</button>
                                 </div>
                             </div>
                             <div class="col-6 text-right">
-                                <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalMenu}}</b></span>
+                                <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{totalMenu}}</strong></span>
                             </div>
                         </div>
                         <p-treeTable #menuTreeTable
@@ -188,7 +188,7 @@
                             </ng-template>
                         </p-treeTable>
                         <div class="mt-2" *ngIf="menu?.length === 0">
-                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                            <em class="not-found-content">{{'global_not-found' | translate}}</em>
                         </div>
                         <ngb-pagination [(page)]="pageMenu" [pageSize]="pageSize" [collectionSize]="menu.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="3" [rotate]="true" [ellipses]="false" (pageChange)="onPageChange($event)" *ngIf="menu?.length > 0"></ngb-pagination>
                     </ng-template> 

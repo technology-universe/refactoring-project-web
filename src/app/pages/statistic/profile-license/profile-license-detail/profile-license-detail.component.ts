@@ -122,7 +122,7 @@ export class ProfileLicenseDetailComponent implements OnInit {
       }
     }
 
-    let b = await this.generate(data);
+    this.generate(data);
     this.dataRecord = {
       cri: data.cri,
       static: data.static,

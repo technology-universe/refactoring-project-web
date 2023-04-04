@@ -9,7 +9,7 @@
                             <label class="title">{{"category-enterprise-code" | translate}}:</label>
                         </div>
                         <div class="col-9">
-                            <div class="content"><b>{{baseEntData.businessCode}}</b></div>
+                            <div class="content"><strong>{{baseEntData.businessCode}}</strong></div>
                         </div>
                     </div>
                     <div class="row">
@@ -27,8 +27,8 @@
                         </div>
                         <div class="col-9">
                             <div class="content" *ngIf="baseEntData.address">{{baseEntData.address}}</div>
-                            <div class="content" *ngIf="!baseEntData.address"><i
-                                    class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                            <div class="content" *ngIf="!baseEntData.address"><em
+                                    class="not-found-content">{{'global_no-infor' | translate}}</em></div>
                         </div>
                     </div>
                     <div class="row">

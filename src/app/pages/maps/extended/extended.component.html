@@ -1,7 +1,7 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-layers-plus mdi-18px"></i></span> 
+            <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-layers-plus mdi-18px"></em></span> 
             {{'sidebar-menu-data_management_extended' | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
@@ -30,7 +30,7 @@
                                     </div>
                                     <div class="mt-4 view-detail">
                                         <label class="badge badge-pill badge-bg-primary" title="{{'global_view-detail-placeholder' | translate}}" (click)="viewDetail(layer)">
-                                            {{"global_view-detail" | translate}} <i class="mdi mdi-arrow-right"></i>
+                                            {{"global_view-detail" | translate}} <em class="mdi mdi-arrow-right"></em>
                                         </label>
                                     </div>
                                 </div>
@@ -42,6 +42,6 @@
         </ng-container>
     </div>
     <div class="row" *ngIf="listLayers.length == 0">
-        <i class="not-found-content pl-3">{{'global_not-found' | translate}}</i>
+        <em class="not-found-content pl-3">{{'global_not-found' | translate}}</em>
     </div>
 </div>

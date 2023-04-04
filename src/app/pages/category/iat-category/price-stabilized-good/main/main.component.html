@@ -7,11 +7,11 @@
                         <searchbox [id]='"searchExImService"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </div>
                 </form>
-                <button class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i>
+                <button class="btn btn-warning btnHeader"><em class="mdi mdi-sync"></em>
                     {{"log_system-sync" | translate}}</button>
-                <button class="btn btn-info btnHeader" (click)="hide()"><i class="mdi mdi-eye-off"></i> {{'hide' |
+                <button class="btn btn-info btnHeader" (click)="hide()"><em class="mdi mdi-eye-off"></em> {{'hide' |
                     translate}}</button>
-                <button class="btn btn-primary btnHeader" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><i class="mdi mdi-plus"></i>
+                <button class="btn btn-primary btnHeader" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><em class="mdi mdi-plus"></em>
                     {{"global_create" |
                     translate}}</button>
             </div>
@@ -51,7 +51,7 @@
                     </tbody>
                 </table>
                 <div class="mt-2" *ngIf="allPriceStabilizedGoods.length == 0">
-                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                    <em class="not-found-content">{{'global_not-found' | translate}}</em>
                 </div>
                 <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="allPriceStabilizedGoods.length"
                     [boundaryLinks]="true" aria-label="Default pagination"
@@ -74,20 +74,20 @@
                         </div>
                     </form>
                 </form>
-                <button class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i> {{"log_system-sync" |
+                <button class="btn btn-warning btnHeader"><em class="mdi mdi-sync"></em> {{"log_system-sync" |
                     translate}}</button>
-                <button class="btn btn-info btnHeader" (click)="hide()"><i class="mdi mdi-eye-off"></i> {{'hide' |
+                <button class="btn btn-info btnHeader" (click)="hide()"><em class="mdi mdi-eye-off"></em> {{'hide' |
                     translate}}</button>
                 <button class="btn btn-primary btnHeader"
-                    *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><i
-                        class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                    *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><em
+                        class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
             </div>
         </div>
     </div>
     <br>
     <div class="row mt-4">
         <div class="col-12 text-right">
-            <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{treeNodes.length}}</b></span>
+            <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{treeNodes.length}}</strong></span>
         </div>
         <div class="col-12">
             <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true"
@@ -131,7 +131,7 @@
                 </ng-template>
             </p-treeTable>
             <div class="mt-2" *ngIf="trees.length == 0">
-                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                <em class="not-found-content">{{'global_not-found' | translate}}</em>
             </div>
             <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="trees.length" [boundaryLinks]="true"
                 aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5"

@@ -23,7 +23,7 @@
       <form class="d-flex align-items-center h-100" action="#">
         <div class="input-group">
           <div class="input-group-prepend bg-transparent">
-            <i class="input-group-text border-0 mdi mdi-magnify"></i>
+            <em class="input-group-text border-0 mdi mdi-magnify"></em>
           </div>
           <input type="text" class="form-control bg-transparent border-0" placeholder="{{'global_search-placeholder' | translate}}">
         </div>
@@ -47,17 +47,17 @@
         </a>
         <div class="dropdown-menu navbar-dropdown" ngbDropdownMenu aria-labelledby="profileDropdown">
           <a class="dropdown-item" [routerLink]="['/projects']">
-            <i class="mdi mdi-folder-multiple mr-2 text-primary"></i>
+            <em class="mdi mdi-folder-multiple mr-2 text-primary"></em>
             {{'project_projects' | translate}}
           </a>
           <div class="dropdown-divider"></div>
           <a class="dropdown-item" href="javascript:;">
-            <i class="mdi mdi-cached mr-2 text-success"></i>
+            <em class="mdi mdi-cached mr-2 text-success"></em>
             {{'auth_act-log' | translate}}
           </a>
           <div class="dropdown-divider"></div>
           <a class="dropdown-item" (click)="submitLogout()">
-            <i class="mdi mdi-logout mr-2 text-danger"></i>
+            <em class="mdi mdi-logout mr-2 text-danger"></em>
             {{'auth_logout' | translate}}
           </a>
         </div>

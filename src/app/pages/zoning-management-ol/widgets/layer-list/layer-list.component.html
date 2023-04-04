@@ -1,7 +1,7 @@
 <div class="card stretch-card layer-list" [hidden]="isHiddenLayerList">
     <div class="card-header">
         <h4>{{'map-layer_list' | translate}}</h4> 
-        <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-close mdi-18px"></i></button>
+        <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><em class="mdi mdi-close mdi-18px"></em></button>
     </div>
     <div class="card-body">
         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
@@ -16,7 +16,7 @@
                                 <img src="assets/icon-layer/new/all-layers.svg" height="28" width="28" alt=""> 
                             </div>
                             <div class="col-10 pl-3">
-                                <label class="pl-2" class="layer-list-content" for="checkboxAllLayer"> <b>{{'layer-list-all_layers' | translate}}</b></label>
+                                <label class="pl-2" class="layer-list-content" for="checkboxAllLayer"> <strong>{{'layer-list-all_layers' | translate}}</strong></label>
                             </div>
                         </div>
                     </div>
@@ -38,6 +38,6 @@
         </perfect-scrollbar>
     </div>
     <div class="card-footer text-right">
-        <button type="button" class="btn btn-light" (click)="close()"><i class="mdi mdi-cancel"></i> {{'global_close' | translate}}</button>
+        <button type="button" class="btn btn-light" (click)="close()"><em class="mdi mdi-cancel"></em> {{'global_close' | translate}}</button>
     </div>
 </div>

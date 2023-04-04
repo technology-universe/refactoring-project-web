@@ -381,7 +381,6 @@ export class LayerFormCreateComponent implements OnInit {
   submitUploadFile($event) {
     if ($event) {
       this.form.controls["AttachedFile"].setValue($event);
-      this.controls
     }
     this.uploadFileModal.close();
   }

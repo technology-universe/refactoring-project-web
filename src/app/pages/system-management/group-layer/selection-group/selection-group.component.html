@@ -10,18 +10,18 @@
             (click)="handleToggleGroupLayerReorderMode()"
             title="{{ 'global_reorder' | translate }}"
           >
-            <i *ngIf="!isGroupLayerReorderMode" class="mdi mdi-sort"></i>
-            <i
+            <em *ngIf="!isGroupLayerReorderMode" class="mdi mdi-sort"></em>
+            <em
               *ngIf="isGroupLayerReorderMode"
               class="mdi mdi-content-save-edit"
-            ></i>
+            ></em>
           </button>
           <button
             class="btn btn-primary"
             (click)="openCreateModal()"
             title="{{ 'global_create' | translate }}"
           >
-            <i class="mdi mdi-plus"></i>
+            <em class="mdi mdi-plus"></em>
           </button>
         </div>
       </div>
@@ -34,8 +34,8 @@
       </div>
       <div class="col-12 text-right">
         <span class="badge---badge-success"
-          ><b class="font-8"
-            >{{ 'global_amount' | translate }} : {{ totalGroups }}</b
+          ><strong class="font-8"
+            >{{ 'global_amount' | translate }} : {{ totalGroups }}</strong
           ></span
         >
       </div>
@@ -76,10 +76,10 @@
               >
                 <tr [pReorderableRow]="index" [pSelectableRow]="rowData">
                   <td style="width: 2rem; text-align: center">
-                    <i
+                    <em
                       class="mdi mdi-reorder-horizontal"
                       pReorderableRowHandle
-                    ></i>
+                    ></em>
                   </td>
                   <td class="row" *ngIf="rowData.isFolder">
                     <div class="col-12 pl-2">
@@ -179,7 +179,7 @@
           </ng-container>
         </ng-container>
         <div class="mt-2" *ngIf="totalGroups == 0">
-          <i class="not-found-content">{{ 'global_not-found' | translate }}</i>
+          <em class="not-found-content">{{ 'global_not-found' | translate }}</em>
         </div>
       </div>
     </div>
