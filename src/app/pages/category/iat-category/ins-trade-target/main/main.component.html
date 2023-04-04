@@ -18,7 +18,8 @@
 
     <div class="row mt-4">
         <div class="col-12">
-            <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+            <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm"
+            class="p-treetable">
                 <ng-template pTemplate="header">
                     <tr>
                         <th style="width: 100px;">{{'category-ins-trade-target-code' | translate}}</th>

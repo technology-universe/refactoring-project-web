@@ -25,7 +25,7 @@
                         <div class="dropdownTree_content" [hidden]="hideTree">
 
                             <p-treeTable styleClass="p-treetable-sm" [value]="treeNodes" [(selection)]="selectedNode" [lazy]="true" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" selectionMode="single"
-                                (onNodeSelect)="onNodeSelect($event)" (onNodeUnselect)="onNodeUnselect($event)">
+                                (onNodeSelect)="onNodeSelect($event)" (onNodeUnselect)="onNodeUnselect($event)" class="p-treetable">
                                 <ng-template pTemplate="header">
                                     <tr>
                                         <th style="width: 100px;">{{'zoning-management-target-name' | translate}}</th>

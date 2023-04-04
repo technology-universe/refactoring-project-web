@@ -50,7 +50,8 @@
                                             [(selection)]="economicNodeSelected" [lazy]="true" [loading]="loadingEconomicSector"
                                             [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
                                             selectionMode="single" (onNodeSelect)="onNodeSelectEconomicSector($event)"
-                                            [scrollable]="true" scrollHeight="calc(40vh)" [metaKeySelection]="true">
+                                            [scrollable]="true" scrollHeight="calc(40vh)" [metaKeySelection]="true"
+                                            class="p-treetable">
                                             <ng-template pTemplate="header">
                                                 <tr>
                                                     <th style="width: 40%;">{{'category-economic-sector-code' |

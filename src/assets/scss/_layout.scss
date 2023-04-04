@@ -431,7 +431,7 @@ span.content {
 // }
 
 // PrimNG Tree
-p-treetable{
+.p-treetable{
   table{
     thead{
       tr{
@@ -521,7 +521,7 @@ p-treetable{
   }
 }
 
-p-table{
+.p-table{
   // :host ::ng-deep {
   .p-datatable-header {
     background-color: white !important;
@@ -579,7 +579,7 @@ p-table{
   }
 }
 
-p-multiSelect {
+.p-multiSelect {
   .p-multiselect-label-container {
     font-family: "ubuntu-medium", sans-serif;
     font-size: 11.7px !important;

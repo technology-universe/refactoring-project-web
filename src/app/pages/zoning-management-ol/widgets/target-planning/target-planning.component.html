@@ -22,7 +22,7 @@
         
             <div class="row mt-4">
                 <div class="col-12">
-                    <p-treeTable [scrollable]="true" [scrollHeight]="scrollHeight" [value]="targetTreeNodes" [lazy]="true" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm" *ngIf="targetTreeNodes.length > 0">
+                    <p-treeTable [scrollable]="true" [scrollHeight]="scrollHeight" [value]="targetTreeNodes" [lazy]="true" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm" *ngIf="targetTreeNodes.length > 0" class="p-treetable">
                         <ng-template pTemplate="header">
                             <tr>
                                 <th>Mã</th>

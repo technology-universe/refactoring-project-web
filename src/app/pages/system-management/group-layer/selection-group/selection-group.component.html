@@ -66,7 +66,7 @@
             <p-table
               [value]="listReorderGroups"
               [scrollable]="true"
-              scrollHeight="400px"
+              scrollHeight="400px" class="p-table"
             >
               <ng-template
                 pTemplate="body"
@@ -125,7 +125,7 @@
               scrollHeight="400px"
               (onRowSelect)="handleSelectRow($event)"
               (onRowUnselect)="handleUnselectRow($event)"
-              [(selection)]="listShowGroup"
+              [(selection)]="listShowGroup" class="p-table"
             >
               <ng-template
                 pTemplate="body"

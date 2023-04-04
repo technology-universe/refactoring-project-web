@@ -20,7 +20,8 @@
         <div class="col-12">
             <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" 
                     [resizableColumns]="true" [autoLayout]="true" 
-                    columnResizeMode="expand" styleClass="p-treetable-sm" [scrollable]="true" scrollHeight="calc(60vh - 70px)">
+                    columnResizeMode="expand" styleClass="p-treetable-sm" [scrollable]="true" scrollHeight="calc(60vh - 70px)"
+                    class="p-treetable">
                 <ng-template pTemplate="header">
                     <tr>
                         <th class="row-w-60">{{'category-commodity-market-name' | translate}}</th>

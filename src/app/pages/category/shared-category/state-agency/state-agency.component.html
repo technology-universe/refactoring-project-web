@@ -19,7 +19,8 @@
             <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{trees.length}}</strong></span>
         </div>        
         <div class="col-12">
-            <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm" [scrollable]="true" scrollHeight="calc(60vh - 50px)">
+            <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm" [scrollable]="true" scrollHeight="calc(60vh - 50px)"
+            class="p-treetable">
                 <ng-template pTemplate="header">
                     <tr>
                         <th style="width: 30%;">{{'category-state-agency-code' | translate}}</th>

@@ -38,7 +38,7 @@
                             [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
                             selectionMode="checkbox" [(selection)]="selectedCriterias"
                             styleClass="p-treetable-sm" [scrollable]="true"
-                            scrollHeight="calc(100vh - 17rem)">
+                            scrollHeight="calc(100vh - 17rem)" class="p-treetable">
                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                                 <tr>
                                     <td style="width: 90% !important">
@@ -114,7 +114,7 @@
                             columnResizeMode="expand" 
                             selectionMode="checkbox" [(selection)]="selectedAdmstrProcedCriterias"
                             styleClass="p-treetable-sm"
-                            [scrollable]="true" scrollHeight="calc(100vh - 18rem)">
+                            [scrollable]="true" scrollHeight="calc(100vh - 18rem)" class="p-treetable">
                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                                 <tr>
                                     <td style="width: 90% !important">

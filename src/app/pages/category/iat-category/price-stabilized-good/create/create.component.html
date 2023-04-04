@@ -82,7 +82,8 @@
                                             [(selection)]="parentSelected" [lazy]="true" [loading]="loading"
                                             [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
                                             selectionMode="single" (onNodeSelect)="onNodeSelect($event)"
-                                            [scrollable]="true" scrollHeight="calc(40vh)" [metaKeySelection]="true">
+                                            [scrollable]="true" scrollHeight="calc(40vh)" [metaKeySelection]="true"
+                                            class="p-treetable">
                                             <ng-template pTemplate="header">
                                                 <tr>
                                                     <th style="width: 40%;">{{'category-price-stabilized-good-code' |

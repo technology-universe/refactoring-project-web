@@ -22,7 +22,8 @@
         <div class="col-12">
             <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" 
                     [resizableColumns]="true" [autoLayout]="false" 
-                    columnResizeMode="expand" styleClass="p-treetable-sm" [scrollable]="true" scrollHeight="calc(60vh - 100px)">
+                    columnResizeMode="expand" styleClass="p-treetable-sm" [scrollable]="true" scrollHeight="calc(60vh - 100px)"
+                    class="p-treetable">
                 <ng-template pTemplate="header">
                     <tr>
                         <th style="width: 20%;">{{'category-product-sector-code' | translate}}</th>

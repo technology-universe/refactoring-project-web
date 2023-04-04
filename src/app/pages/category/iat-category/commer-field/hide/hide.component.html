@@ -13,7 +13,7 @@
 <div class="col-12">
     <p-table #dt [value]="listCommerField" [(selection)]="selectedNodes" dataKey="code"
     [scrollable]="true" scrollHeight="calc(60vh - 75px)"
-    [globalFilterFields]="['code','name']" scrollHeight="flex">
+    [globalFilterFields]="['code','name']" scrollHeight="flex" class="p-table">
 
         <ng-template pTemplate="caption">
             <div class="p-d-flex row">

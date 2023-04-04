@@ -135,7 +135,7 @@
                         <div class="row mb-3">
                             <p-treeTable [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
                                 selectionMode="checkbox" [(selection)]="treeService.selectedNode"
-                                styleClass="p-treetable-sm">
+                                styleClass="p-treetable-sm" class="p-treetable">
                                 <ng-template pTemplate="header">
                                     <tr *ngIf="planDetail && planDetail.report.reportType != '2'">
                                         <th>{{'indicator-target-name' | translate}}</th>

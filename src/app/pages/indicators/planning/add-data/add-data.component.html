@@ -24,7 +24,7 @@
         <div class="card-body">
             <div class="detail-page">
                 <div class="title">
-                    <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+                    <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
                     <span *ngIf="isCreatePage">{{'indicator-report-addData' | translate}}</span>
                     <span *ngIf="!isCreatePage">{{'indicator-report-editData' | translate}}</span>
                 </div>
@@ -56,7 +56,7 @@
                         </div>
                     </div>
                     <div class="pr-5 pl-5" style="padding-right: 0px !important;">
-                        <p-treeTable *ngIf="planDetail && planDetail.report.reportType == '1'" class="report report1" [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+                        <p-treeTable *ngIf="planDetail && planDetail.report.reportType == '1'" class="p-treetable report report1" [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
                             <ng-template pTemplate="header">
                                 <tr>
                                     <th style="width: 300px !important">{{'indicator-target-name' | translate}}</th>
@@ -84,7 +84,7 @@
                         </p-treeTable>
                         
 
-                        <p-treeTable *ngIf="planDetail && planDetail.report.reportType == '2'" class="report report2" frozenWidth="300px" [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+                        <p-treeTable *ngIf="planDetail && planDetail.report.reportType == '2'" class="p-treetable report report2" frozenWidth="300px" [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
                             <ng-template pTemplate="frozencolgroup" let-columns>
                                 <colgroup>
                                     <col style="width:700px">
@@ -176,7 +176,7 @@
                         </p-treeTable>
                         
 
-                        <p-treeTable *ngIf="planDetail && planDetail.report.reportType == '3'" class="report report3" frozenWidth="300px" [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+                        <p-treeTable *ngIf="planDetail && planDetail.report.reportType == '3'" class="p-treetable report report3" frozenWidth="300px" [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
                             <ng-template pTemplate="frozencolgroup" let-columns>
                                 <colgroup>
                                     <col style="width: 700px !important; ">

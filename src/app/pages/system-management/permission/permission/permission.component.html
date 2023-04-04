@@ -132,7 +132,7 @@
                         (onFilter)="onFilterMenu($event)"
                         dataKey="id"
                         (onNodeSelect)="nodeSelect($event)" (onNodeUnselect)="nodeUnselect($event)"
-                        *ngIf="menu?.length > 0">
+                        *ngIf="menu?.length > 0" class="p-treetable">
                             <ng-template pTemplate="colgroup" let-columns>
                                 <colgroup>
                                     <col style="width:80px">
