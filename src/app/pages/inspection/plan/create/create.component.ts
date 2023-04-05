@@ -18,7 +18,8 @@ import { SelectboxMultiChoiceTableComponent } from '@app/reused/selectbox-multi-
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
 import { BusinessModalComponent } from '../business-modal/business-modal.component';
-
+import * as XLSX from 'xlsx';
+type AOA = any[][];
 @Component({
   selector: 'app-create',
   templateUrl: './create.component.html',
@@ -65,6 +66,24 @@ export class CreateComponent implements OnInit {
   subTitle: string = "";
   fileInfoUploaded: FilesUploadModel[] = [];
 
+  //Import
+  @ViewChild('selectedFormTypeSelectboxSearch') _selectedFormTypeSelectboxWSearchComponent: SelectboxWSearchComponent;
+  selectedFormTypeId: any;
+  listFormType = [
+    {
+      id: '1',
+      name: 'Nhập dữ liệu theo Form mẫu',
+    },
+    {
+      id: '2',
+      name: 'Nhập dữ liệu bằng File Excel',
+    }
+  ];
+  nextSibling:any;
+  fileUpload: any;
+  dataFileUpload: any;
+  headDataFileUpload: any // excel row header
+  ///
   constructor(
     private mainService: MainService, 
     private authService: AuthService, 
@@ -86,6 +105,7 @@ export class CreateComponent implements OnInit {
 
   ngOnInit(): void {
     this.checkPageType();
+    this.selectedFormTypeId = this.listFormType[0].id;
   }
 
   loadAttachFile(inspectionPlanCode) {
@@ -265,49 +285,62 @@ export class CreateComponent implements OnInit {
 
   //#region submit data
   submit(){
-    let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
-    if (requirementData.isValid) { 
-      let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-
-      data["Fields"] = {};
-      data["Targets"] = [];
-      if(this.selectedField){
-        data["Fields"] = { code: this.selectedField.code };
-        if (this.selectedField.subCode) {
-          data["Fields"].subCode = this.selectedField.subCode;
+    if(this.selectedFormTypeId == '1'){
+      let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
+      if (requirementData.isValid) { 
+        let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+  
+        data["Fields"] = {};
+        data["Targets"] = [];
+        if(this.selectedField){
+          data["Fields"] = { code: this.selectedField.code };
+          if (this.selectedField.subCode) {
+            data["Fields"].subCode = this.selectedField.subCode;
+          }
         }
-      }
-      if(this.selectedTarget.length > 0){
-        this.selectedTarget.forEach(element => {
-          let objBusinessCode = { 
-            "BusinessCode": element.businessCode ? element.businessCode : element.code
+        if(this.selectedTarget.length > 0){
+          this.selectedTarget.forEach(element => {
+            let objBusinessCode = { 
+              "BusinessCode": element.businessCode ? element.businessCode : element.code
+            };
+            data["Targets"].push(objBusinessCode);
+          });
+        }else{
+          data["Targets"] = [{}];
+        }
+  
+        let filesUpload = [];
+        for (let item of this.fileInfoUploaded) {
+          let itemFile = {
+            "InspectionPlanCode": data["Code"],
+            "FileName": item.fileName,
+            "Name": item.name,
+            "FileSize": item.fileSize.toString(),
+            "FileType": this.inspectionFileType,
+            "FileURL": item.downloadFileURI
           };
-          data["Targets"].push(objBusinessCode);
-        });
-      }else{
-        data["Targets"] = [{}];
-      }
+          filesUpload.push(itemFile);
+        }
+        data["Files"] = filesUpload;
 
-      let filesUpload = [];
-      for (let item of this.fileInfoUploaded) {
-        let itemFile = {
-          "InspectionPlanCode": data["Code"],
-          "FileName": item.fileName,
-          "Name": item.name,
-          "FileSize": item.fileSize.toString(),
-          "FileType": this.inspectionFileType,
-          "FileURL": item.downloadFileURI
-        };
-        filesUpload.push(itemFile);
+        if(!this.isCreatePage){
+          this.update(this.dataId, data);
+        }else{
+          this.create(data);
+        } 
+      } else {
+        let fields = requirementData.invalidFields.join(", ");
+        this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
       }
-      data["Files"] = filesUpload;
-
-      if (this.isCreatePage) this.create(data);
-      else this.update(this.dataId, data);
-    } else {
-      let fields = requirementData.invalidFields.join(", ");
-      this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
+    }else{
+      if (!this.fileUpload) {
+        const errorMessage = this.translate.instant("create_document_tool-file_management-import_excel-choosing_no_file_success_message");
+        this.toast.error(errorMessage);
+        return;
+      }
+      this.uploadInspectionPlan(this.fileUpload);
     }
+    
   }
 
   create(data){
@@ -348,4 +381,86 @@ export class CreateComponent implements OnInit {
     this.modal.listItem = this.selectedTarget;
     this.modal.open(this.selectedTarget)
   }
+
+  //Import
+  handleChangeFormType($event) {
+    this.selectedFormTypeId = $event;
+    this.resetTableExcelImport();
+  }
+
+  readFileExcelToTable(file){
+    const reader: FileReader = new FileReader();
+    reader.onload = (e: any) => {
+      /* read workbook */
+      const bstr: string = e.target.result;
+      const wb: XLSX.WorkBook = XLSX.read(bstr, {type: 'binary'});
+
+      /* grab first sheet */
+      const wsname: string = wb.SheetNames[0];
+      const ws: XLSX.WorkSheet = wb.Sheets[wsname];
+
+      /* save data */
+      this.dataFileUpload = <AOA>(XLSX.utils.sheet_to_json(ws, {header: 1, raw: false, range: 0}));
+      this.headDataFileUpload = this.dataFileUpload[0];
+      this.dataFileUpload = this.dataFileUpload.slice(1); // remove first header record
+      const ws2: XLSX.WorkSheet = wb.Sheets[wb.SheetNames[1]];
+    };
+    reader.readAsBinaryString(file);
+    
+  }
+  handleSelectFile($event) {
+    const file = $event.target.files[0];
+    if (!file) return;
+
+    if (file.type !== "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") {
+      const errorMessage = this.translate.instant("create_document_tool-file_management-import_excel-choosing_invalid_file_error_message");
+      this.toast.error(errorMessage);
+      return;
+    }
+    this.readFileExcelToTable(file);
+    this.fileUpload = file;
+    const fileName = this.fileUpload.name;
+    this.nextSibling = $event.target.nextElementSibling;
+    if(this.fileUpload){
+      this.nextSibling.innerText ="Tệp đã chọn: " + fileName;
+    }else{
+      this.nextSibling.innerText = fileName;
+    }
+
+  }
+
+  resetTableExcelImport(){
+    this.fileUpload = '';
+    this.dataFileUpload = '';
+    this.headDataFileUpload = '';
+  }
+  handleDownloadExcelSample($event) {
+    const fileName = "Quanlykehoach-MauExcel";
+    const url = "assets/file/ExcelImport_New/InspectionPlan_Example.xlsx"
+    const link = document.createElement("a");
+    link.download = fileName;
+    
+    link.href = url;
+    link.click();
+    this.toast.success(this.translate.instant("inspection-plan-download-excel_success"));
+    
+  }
+  private uploadInspectionPlan(file) {
+    const formData = new FormData();
+    formData.append('Name', 'InspectionPlan');
+    formData.append('File', file);
+    console.log(formData);
+    this.planService.importExcelPlan(formData).subscribe(response => {
+      const result = response as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("inspection-plan-import-excel_success"));
+        this.back();     
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
 }

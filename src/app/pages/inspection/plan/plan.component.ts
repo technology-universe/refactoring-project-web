@@ -28,7 +28,10 @@ import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/select
 })
 export class PlanComponent implements OnInit {
   @ViewChild("selectboxYearListId") _selectboxYearList: SelectboxWSearchComponent;
-  @ViewChild("selectboxObjClass") _selectboxObjClass: SelectboxWSearchComponent
+  @ViewChild("selectboxObjClass") _selectboxObjClass: SelectboxWSearchComponent;
+  @ViewChild("selectboxTargetList") _selectboxTarget: SelectboxWSearchComponent;
+
+
 
   code: string = "InspectionPlan";
   subCode: string = "";
@@ -56,18 +59,20 @@ export class PlanComponent implements OnInit {
   subTitle: string;
   modalType: string;
 
+  selectedTarget:any = {};
   selectedField: any = {};
   selectedYear: any = {};
   yearValue: string = "";
   yearsList: any[] = [];
   fieldsList: AdmstrProcedSectorModel[] = [];
   objClassList: any[] = [];
-
+  targetList: any[] = [];
   currentObjClass: ObjClassModel = new ObjClassModel;
   _permissionViewType: PermissionType = PermissionType.view;
   _permissionUpdateType: PermissionType = PermissionType.update;
   _permissionCreateType: PermissionType = PermissionType.create;
   _permissionDeleteType: PermissionType = PermissionType.delete;
+
 
   constructor(private routerService: Router, public activatedRoute: ActivatedRoute, private authService: AuthService, 
     private toast: ToastrService, private translate: TranslateService,
@@ -90,6 +95,7 @@ export class PlanComponent implements OnInit {
     this.loadYears();
     this.loadObjFields();
     this.loadObjClassData();
+    this.loadTarget();
   }
 
   ngAfterViewInit(): void {
@@ -149,7 +155,38 @@ export class PlanComponent implements OnInit {
     })
   }
   //#endregion
+  loadTarget(){
+    this.planService.getListInspectionPlans('','').subscribe(rs=>{
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.targetList = [];
+        let allInspectionPlan = result.data as InspectionPlanModel[];
+        allInspectionPlan.filter(itemss=>{
+          itemss.targets.filter(items=>{
+            if(!this.targetList.some(item=>{
+              return item.code == items.code;
+            })){
+              this.targetList.push(items);
+            }
+          })    
+        })
+        this.targetList.unshift({
+          code: "",
+          id: "",
+          name: "Tất cả đối tượng",
+        });
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.isShowLoading = false;
+      this.toast.error(error.message);
+    })     
+    
+  }
+  //#region target
 
+  //#endregion
   changeUrl(){
     // let currentUrl = window.location.pathname;
     // let data = [
@@ -187,25 +224,26 @@ export class PlanComponent implements OnInit {
       searchKey: this.searchKey,
       year: this.yearValue ? this.yearValue : "",
       objClassCode: this.selectedField.code ? this.selectedField.code : "",
-      objClassSubCode:this.selectedField.subCode ? this.selectedField.subCode : ""
+      objClassSubCode:this.selectedField.subCode ? this.selectedField.subCode : "",
+      targetCode: this.selectedTarget.code? this.selectedTarget.code : "",
     });
   }
 
   changePage($event) {
     this.page = $event as number;
-    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.yearValue, this.selectedField);  
+    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.yearValue, this.selectedField, this.selectedTarget);  
   }
 
   search($event){
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.yearValue, this.selectedField);
+    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.yearValue, this.selectedField, this.selectedTarget);
   }
 
-  loadData(page: number, pageSize: number, sort: string, sortBy:string, searchKey: string, year:string, selectedField){
+  loadData(page: number, pageSize: number, sort: string, sortBy:string, searchKey: string, year:string, selectedField,selectedTarget){
     let extendUrl = "";
     if (selectedField.code) extendUrl += `&fieldsCode=${selectedField.code}`;
-
+    if(selectedTarget.code) extendUrl += `&targetCode=${selectedTarget.code}`;
     this.isShowLoading = true;
     this.planService.getListPagingInspectionPlans(page, pageSize,  sort, sortBy, searchKey, year, extendUrl).subscribe(rs => {
       this.isShowLoading = false;
@@ -215,6 +253,7 @@ export class PlanComponent implements OnInit {
         let data = result.data as ListPagingModel;
         this.totalData = data.totalElements;
         this.showingData = data.content as InspectionPlanModel[];
+        
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -287,7 +326,7 @@ export class PlanComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("inspection-plan-delete_success"));
-        this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.yearValue, this.selectedField);
+        this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.yearValue, this.selectedField, this.selectedTarget);
         this._deleteModal.close();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -320,11 +359,15 @@ export class PlanComponent implements OnInit {
     })
   }
 
+
   onSelectField($event){
     this.selectedField = $event.data;
-    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.yearValue, this.selectedField);
+    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.yearValue, this.selectedField, this.selectedTarget);
   }
-
+  onSelectTarget($event){
+    this.selectedTarget = $event.data;
+    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.yearValue, this.selectedField, this.selectedTarget);
+  }
   loadYears(){
     this.yearsList = this.basicService.getYearsList(true);
   }
@@ -332,11 +375,11 @@ export class PlanComponent implements OnInit {
   onChangeYear($event){
     this.selectedYear = $event.data;
     this.yearValue = this.selectedYear.id;
-    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.yearValue, this.selectedField);
+    this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, this.yearValue, this.selectedField, this.selectedTarget);
   }
 
   exportExcel() {
-    this.planService.exportExcelPlan(this.yearValue ?? "", this.selectedField?.code ?? "").subscribe(res => {
+    this.planService.exportExcelPlan(this.yearValue ?? "", this.selectedField?.code ?? "", this.selectedTarget?.code ?? "").subscribe(res => {
       saveAs(res, "InspectionPlan-" + new Date().toISOString().slice(0, 10));
     }, error => {
       this.toast.error(error.message);

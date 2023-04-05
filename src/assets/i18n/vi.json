@@ -156,6 +156,8 @@
     "global_point": "Dạng điểm",
     "global_polygon": "Dạng vùng",
     "global_year": "Năm",
+    "global_objclass": "Đối tượng",
+
     "global_order_num": "Số thứ tự",
     "global_order_num-min": "STT",
     "global_min": "Tối thiểu",
@@ -1190,6 +1192,7 @@
     "inspection-team-fields_name": "chưa xác định",
     "inspection-team-attach_document_file": "Đính kèm file văn bản quyết định thành lập đoàn thanh/kiểm tra",
     "inspection-plan-selectbox_year_title": "Tất cả các năm",
+    "inspection-plan-selectbox_target_title": "Tất cả đối tượng",
     "inspection-plan-selectbox_field_title": "Tất cả lĩnh vực",
     "inspection-plan-goto_detail_to_view_all": "Chọn xem chi tiết để xem toàn bộ đối tượng được thanh tra",
     "inspection-plan-create_title": "Tạo mới Kế hoạch thanh tra",
@@ -1221,6 +1224,8 @@
     "inspection-plan-bussiness-list": "Danh sách đã chọn",
     "inspection-plan-bussiness-chose-list": "Danh sách doanh nghiệp đã chọn",
     "inspection-plan-scope": "Phạm vi thanh tra",
+    "inspection-plan-download-excel_success": "Tải về thành công",
+    "inspection-plan-import-excel_success": "Tạo mới Kế hoạch thanh tra từ tệp thành công",
 
     "log_system-system": "Truy cập hệ thống",
     "log_system-user": "Người thực hiện",
