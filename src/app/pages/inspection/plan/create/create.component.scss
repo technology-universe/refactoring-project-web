@@ -1,0 +1,57 @@
+/* Add application styles & imports to this file! */
+
+.excelTable {
+	border: 1px solid #B0CBEF;
+	border-width: 1px 0px 0px 1px;
+	font-size: 11pt;
+	font-family: Calibri;
+	font-weight: 100;
+	border-spacing: 0px;
+	border-collapse: collapse;
+}
+
+.excelTable th {
+	background-repeat: repeat-x; 
+	font-weight: normal;
+	font-size: 14px;
+	border: 1px solid #9EB6CE;
+	border-width: 0px 1px 1px 0px;
+	height: 17px;
+}
+
+.excelTable td {
+	border: 0px;
+	background-color: white;
+	padding: 0px 4px 0px 2px;
+	border: 1px solid #D0D7E5;
+	border-width: 0px 1px 1px 0px;
+}
+
+.excelTable td b {
+	border: 0px;
+	background-color: white;
+	font-weight: bold;
+}
+
+.excelTable td.heading {
+    z-index: 1;
+	text-align: center;
+	border: 1px solid #9EB6CE;
+	border-width: 0px 1px 1px 0px;
+}
+
+.excelTable th.heading {
+    text-align: center;
+    font-weight: bold;
+	background-repeat: none;
+}
+.excelTable thead{
+    position: sticky;
+    background-color: #f8f9fa;
+    top: 0;
+    z-index: 1;
+}
+
+.custom-file{
+	font-size: 0.8em !important;
+}

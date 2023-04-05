@@ -17,70 +17,124 @@
             </ol>
         </nav>
     </div>
-
     <div class="card">
         <div class="card-body">
-            <div class="detail-page">
-                <div class="title">
-                    <span *ngIf="isCreatePage">{{'inspection-plan-create_title' | translate}}</span>
-                    <span *ngIf="!isCreatePage">{{'inspection-plan-update_title' | translate}}</span>
-                </div>
-                <div class="pr-5 pl-5">
-                    <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem);"
-                        [config]="scrollbarConfig">
-                        <!-- [data]="listDocumentScope" [searchId]="'selectedDocumentScopeId'" [title]="titleDocumentScope" (onSelect)="onSelectDocumentScope($event)" -->
-                        <div *ngIf="objFields" class="popup-content">
-                            <div class="row popup-row align-items-center">
-                                <div class="col-5 p-1">
-                                    <span
-                                        class="popup-content-title font-weight-bold">{{renderNameByCode('Fields')}}</span><span
-                                        class="text-danger"> *</span>:
-                                </div>
-                                <div class="col-7 p-1">
-                                    <selectbox-w-search #selectboxFieldId [data]="fieldsData"
-                                        [title]="selectboxFieldTitle" [searchId]="'selectedFieldsId'"
-                                        (onSelect)="onSelectField($event)"></selectbox-w-search>
-                                </div>
-                            </div>
-                            <div class="row popup-row align-items-center">
-                                <div class="col-5 p-1">
-                                    <span
-                                        class="popup-content-title font-weight-bold">{{renderNameByCode('Targets')}}</span><span
-                                        class="text-danger"> *</span>:
-                                </div>
-                                <div class="col-5 p-1">
-                                    <selectbox-multi-choice-table #selectboxMultiTargetId
-                                        [dropdownData]="targetsDataList" [currentValue]="selectedTarget"
-                                        [title]="selectboxMultiTargetTitle" [searchId]="'selectboxMultiTargetsId'"
-                                        (onSelect)="onSelectTarget($event)"></selectbox-multi-choice-table>
-                                </div>
-                                <div class="col-2">
-                                    <button class="btn btn-success p-2 ml-2"
-                                        (click)="getBussinessChoseList()">{{'inspection-plan-bussiness-list' |
-                                        translate}}</button>
-                                </div>
-                            </div>
-                            <auto-form [data]="_returnData" [isCreatePage]="isCreatePage"
-                                (onFormChange)="onFormChange($event)"></auto-form>
-                            <div class="row popup-row align-items-center">
-                                <div class="col-5 p-1">
-                                    <span
-                                        class="popup-content-title font-weight-bold">{{renderNameByCode('Files')}}:</span>
-                                </div>
-                                <div class="col-7 p-1">
-                                    <span class="ml-4">{{fileInfoUploaded.length}} {{'global_view_uploaded_file' |
-                                        translate}}</span>
-                                    <button (click)="openUploadFileModal()" class="btn btn-icon text-info"
-                                        title="{{'digitized-records_upload_file' | translate}}"><i
-                                            class="mdi mdi-upload"></i></button>
-                                </div>
-                            </div>
+            <div class="row justify-content-md-center" *ngIf="isCreatePage">
+                <div class="col-lg-10 col-md-10">
+                    <div class="row">
+                        <p class="col-form-p col-lg-4 col-md-4 text-vertical-center">
+                            {{ "create_document_tool-form_type" | translate }} :
+                        </p>
+                        <div class="col-lg-7 col-md-7 boxInput">
+                            <select class="form-control custom-select edit-form" selectedIndex="0"
+                                (change)="handleChangeFormType($event.target.value)" name="selectedFormType"
+                                id="selectedFormType">
+                                <option *ngFor="let item of listFormType" value="{{item.id}}">{{item.name}}</option>
+                            </select>
                         </div>
-                    </perfect-scrollbar>
+                    </div>
                 </div>
             </div>
+            <hr *ngIf="isCreatePage">
+            <ng-container *ngIf="selectedFormTypeId == '1'">
+                <div class="detail-page">
+                    <div class="title">
+                        <span *ngIf="isCreatePage">{{'inspection-plan-create_title' | translate}}</span>
+                        <span *ngIf="!isCreatePage">{{'inspection-plan-update_title' | translate}}</span>
+                    </div>
+                    <div class="pr-5 pl-5">
+                        <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem);"
+                            [config]="scrollbarConfig">
+                            <!-- [data]="listDocumentScope" [searchId]="'selectedDocumentScopeId'" [title]="titleDocumentScope" (onSelect)="onSelectDocumentScope($event)" -->
+                            <div *ngIf="objFields" class="popup-content">
+                                <div class="row popup-row align-items-center">
+                                    <div class="col-5 p-1">
+                                        <span
+                                            class="popup-content-title font-weight-bold">{{renderNameByCode('Fields')}}</span><span
+                                            class="text-danger"> *</span>:
+                                    </div>
+                                    <div class="col-7 p-1">
+                                        <selectbox-w-search #selectboxFieldId [data]="fieldsData"
+                                            [title]="selectboxFieldTitle" [searchId]="'selectedFieldsId'"
+                                            (onSelect)="onSelectField($event)"></selectbox-w-search>
+                                    </div>
+                                </div>
+                                <div class="row popup-row align-items-center">
+                                    <div class="col-5 p-1">
+                                        <span
+                                            class="popup-content-title font-weight-bold">{{renderNameByCode('Targets')}}</span><span
+                                            class="text-danger"> *</span>:
+                                    </div>
+                                    <div class="col-5 p-1">
+                                        <selectbox-multi-choice-table #selectboxMultiTargetId
+                                            [dropdownData]="targetsDataList" [currentValue]="selectedTarget"
+                                            [title]="selectboxMultiTargetTitle" [searchId]="'selectboxMultiTargetsId'"
+                                            (onSelect)="onSelectTarget($event)"></selectbox-multi-choice-table>
+                                    </div>
+                                    <div class="col-2">
+                                        <button class="btn btn-success p-2 ml-2"
+                                            (click)="getBussinessChoseList()">{{'inspection-plan-bussiness-list' |
+                                            translate}}</button>
+                                    </div>
+                                </div>
+                                <auto-form [data]="_returnData" [isCreatePage]="isCreatePage"
+                                    (onFormChange)="onFormChange($event)"></auto-form>
+                                <div class="row popup-row align-items-center">
+                                    <div class="col-5 p-1">
+                                        <span
+                                            class="popup-content-title font-weight-bold">{{renderNameByCode('Files')}}:</span>
+                                    </div>
+                                    <div class="col-7 p-1">
+                                        <span class="ml-4">{{fileInfoUploaded.length}} {{'global_view_uploaded_file' |
+                                            translate}}</span>
+                                        <button (click)="openUploadFileModal()" class="btn btn-icon text-info"
+                                            title="{{'digitized-records_upload_file' | translate}}"><i
+                                                class="mdi mdi-upload"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </perfect-scrollbar>
+                    </div>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="selectedFormTypeId == '2'">
+                <div class="d-flex justify-content-center">
+                    <div class="text-right">
+                        <button class="btn btn-primary mb-2" (click)="handleDownloadExcelSample($event)">
+                            <i class="mdi mdi-download"></i>
+                            {{"create_document_tool-file_management-download_template"| translate}}
+                        </button>
+                    </div>
+                    <div class=" mb-2 custom-file w-50">
+                        <input type="file" id="fileInput" class="form-control mb-2 custom-file-input"
+                            (change)="handleSelectFile($event)"
+                            accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+                        <label class="custom-file-label" for="fileInput">{{
+                            "create_document_tool-file_management-import_excel-choosing_file" | translate}}</label>
+                    </div>
+
+                </div>
+                <perfect-scrollbar class="scrollView" style="height: calc(100vh - 19rem);" [config]="scrollbarConfig">
+                    <table id="TheTable" class="excelTable">
+                        <thead>
+                            <tr>
+                                <th class="heading" *ngFor="let headValue of headDataFileUpload">
+                                    {{headValue}}
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody #container>
+                            <tr *ngFor="let row of dataFileUpload">
+                                <td *ngFor="let val of headDataFileUpload; let i =index">
+                                    {{row[i] || ' '}}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </perfect-scrollbar>
+            </ng-container>
         </div>
-        <div class="card-footer text-right" style="height: 4rem;">
+        <div class="card-footer text-right mr-5" style="height: 4rem;">
             <button *ngIf="isCreatePage" class="btn btn-success p-2" (click)="submit()"><span
                     class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
             <button *ngIf="!isCreatePage" class="btn btn-warning p-2" (click)="submit()"><span
