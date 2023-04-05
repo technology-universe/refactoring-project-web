@@ -1,7 +1,7 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-chart-gantt mdi-18px"></i></span>
+            <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-chart-gantt mdi-18px"></em></span>
             {{"business-report-business-aggregation" | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
@@ -18,8 +18,8 @@
         <div class="card-body">
             <div class="btn-group location d-flex justify-content-end" role="group">
                 <div class="col-lg-6 col-md-6 col-sm-2 p-0">
-                    <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
-                            class="mdi mdi-keyboard-backspace"></i></button>
+                    <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
+                            class="mdi mdi-keyboard-backspace"></em></button>
                 </div>
                 <div class="col-lg-4 col-md-4 col-sm-2 p-0">
                     <div class="">
@@ -33,25 +33,25 @@
                     </div>
                 </div>
                 <div class="col-lg-2 col-md-2 col-sm-2 p-0">
-                    <!-- <button class="btn btn-primary" [disabled]="disableAggregate" (click)="aggregateDownloadFile()"><i
-                            class="mdi mdi-download"></i>
+                    <!-- <button class="btn btn-primary" [disabled]="disableAggregate" (click)="aggregateDownloadFile()"><em
+                            class="mdi mdi-download"></em>
                         {{"business-report-download" | translate}}</button> -->
                     <div class="btn-group location" role="group">
                         <div ngbDropdown>
                             <button class="btn btn-primary fontDrop" type="button" id="dropdownMenuOutlineButton6"
                                 ngbDropdownToggle>
-                                <i class="mdi mdi-download"></i>
+                                <em class="mdi mdi-download"></em>
                                 {{"business-report-download" | translate}}
                             </button>
                             <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2">
                                 <a class="dropdown-item fontDrop" (click)="aggregateDownloadFile('doc')">
-                                    <i class="mdi mdi-file-excel mr-2 colorExcel"></i>
+                                    <em class="mdi mdi-file-excel mr-2 colorExcel"></em>
                                     {{"statistic-export-word" | translate}}</a>
                                 <a class="dropdown-item fontDrop" (click)="aggregateDownloadFile('excel')">
-                                    <i class="mdi mdi-file-excel mr-2 colorExcel"></i>
+                                    <em class="mdi mdi-file-excel mr-2 colorExcel"></em>
                                     {{"statistic-export-excel" | translate}}</a>
                                 <a class="dropdown-item fontDrop" (click)="aggregateDownloadFile('pdf')">
-                                    <i class="mdi mdi-file-pdf mr-2 colorPdf"></i>
+                                    <em class="mdi mdi-file-pdf mr-2 colorPdf"></em>
                                     {{"statistic-export-pdf"| translate}}</a>
                             </div>
                         </div>
@@ -62,7 +62,7 @@
                 <div class="row mt-1">
 
                     <div class="col-12 text-right">
-                        <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{collectionSize}}</b></span>
+                        <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{collectionSize}}</strong></span>
                     </div>
             
                     <div class="col-12">
@@ -83,7 +83,7 @@
                                             <!-- <td style="min-width: 150px;" height="30">
                                                 <p *ngIf="row">{{row["00businessName"]}}</p>
                                                 <p *ngIf="!row['00businessName']" class="not-found-content mb-1">
-                                                    <i>{{'global_no-infor' | translate}}</i>
+                                                    <em>{{'global_no-infor' | translate}}</em>
                                                 </p>
                                             </td> -->
                                             <td *ngFor="let r of row | keyvalue" class="text-center"
@@ -96,7 +96,7 @@
                                 </table>
                             </perfect-scrollbar>
                             <div class="mt-2" *ngIf="dataTable.length == 0">
-                                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                                <em class="not-found-content">{{'global_not-found' | translate}}</em>
                             </div>
                         </div>
 

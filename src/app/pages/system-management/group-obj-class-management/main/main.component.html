@@ -2,7 +2,7 @@
   <div class="page-header">
     <h3 class="page-title text-uppercase">
       <span class="page-title-icon bg-primary text-white mr-2"
-        ><i class="mdi mdi-email mdi-18px"></i
+        ><em class="mdi mdi-email mdi-18px"></em
       ></span>
       {{ 'sidebar-menu-group_obj_class' | translate }}
     </h3>
@@ -36,7 +36,7 @@
               ></searchbox>
             </form>
             <button class="btn btn-primary" (click)="handleGoToCreatePage()">
-              <i class="mdi mdi-plus"></i> {{ 'global_create' | translate }}
+              <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
             </button>
           </div>
         </div>
@@ -45,8 +45,8 @@
       <div class="row">
         <div class="col-12 text-right">
           <span class="badge---badge-success"
-            ><b class="font-8"
-              >{{ 'global_amount' | translate }} : {{ totalElements }}</b
+            ><strong class="font-8"
+              >{{ 'global_amount' | translate }} : {{ totalElements }}</strong
             ></span
           >
         </div>
@@ -79,21 +79,21 @@
                       {{ groupObjClass.seq }}
                     </td>
                     <td *ngIf="!groupObjClass.seq" class="text-center not-found-content">
-                      <i>{{ 'global_no-infor' | translate }}</i>
+                      <em>{{ 'global_no-infor' | translate }}</em>
                     </td>
                     <td *ngIf="groupObjClass.code" class="text-center">{{ groupObjClass.code }}</td>
                     <td *ngIf="!groupObjClass.code" class="text-center not-found-content">
-                      <i>{{ 'global_no-infor' | translate }}</i>
+                      <em>{{ 'global_no-infor' | translate }}</em>
                     </td>
                     <td *ngIf="groupObjClass.name" class="text-center">{{ groupObjClass.name }}</td>
                     <td *ngIf="!groupObjClass.name" class="text-center not-found-content">
-                      <i>{{ 'global_no-infor' | translate }}</i>
+                      <em>{{ 'global_no-infor' | translate }}</em>
                     </td>
                     <td *ngIf="groupObjClass.nameEn" class="text-center">
                       {{ groupObjClass.nameEn }}
                     </td>
                     <td *ngIf="!groupObjClass.nameEn" class="text-center not-found-content">
-                      <i>{{ 'global_no-infor' | translate }}</i>
+                      <em>{{ 'global_no-infor' | translate }}</em>
                     </td>
                     <td class="text-center" ngbDropdown display="static">
                       <button
@@ -123,9 +123,9 @@
               </table>
             </perfect-scrollbar>
             <div class="mt-2" *ngIf="totalElements == 0">
-              <i class="not-found-content">{{
+              <em class="not-found-content">{{
                 'global_not-found' | translate
-              }}</i>
+              }}</em>
             </div>
           </div>
         </div>

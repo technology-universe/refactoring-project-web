@@ -81,11 +81,11 @@ label{
 .text-red{
     color: red !important;
 }
-:host ::ng-deep span.text-overflow{
+:host span.text-overflow{
     margin-top: 4px !important;
 
 }
-:host ::ng-deep button{
+:host button{
     padding: 5px !important;
 }
 .alert-info{

@@ -43,7 +43,7 @@
         -webkit-transition-property: color;
         cursor: pointer;
 
-        i {
+        em {
           color: inherit;
 
           &.menu-icon {
@@ -61,7 +61,7 @@
           }
 
           &.menu-arrow {
-            font: normal normal normal 24px/1 "Material Design Icons";
+            font: normal normal normal 24px/1 "Material Design Icons", sans-serif;
             line-height: 1;
             font-size: $sidebar-icon-font-size;
             margin-left: auto;
@@ -71,7 +71,7 @@
             }
             color: $sidebar-menu-arrow-color;
             &:before{
-              font-family: FontAwesome;
+              font-family: FontAwesome, sans-serif;
               content: "\f107";
               font-size: .8rem;
               color: inherit;
@@ -104,7 +104,7 @@
         &[aria-expanded="true"]{
           .menu-arrow{
             &:before{
-              font-family: FontAwesome;
+              font-family: FontAwesome, sans-serif;
               content: "\f106";
               font-size: .8rem;
             }
@@ -118,7 +118,7 @@
             color: $sidebar-menu-active-color;
             font-family: $type1-medium;            
           }
-          i {
+          em {
             color: theme-color(primary);
           }
         }
@@ -204,7 +204,7 @@
           height: auto;
           border-top: 0;
           &:before {
-            font-family: FontAwesome;
+            font-family: FontAwesome, sans-serif;
             content: "\F101";
             display: block;
             position: absolute;
@@ -261,7 +261,7 @@
               @include border-radius(0 5px 5px 0px);
               background: $sidebar-menu-hover-bg;
             }
-            i {
+            em {
               &.menu-icon {
                 margin-right: 0;
                 margin-left: 0;
@@ -453,7 +453,7 @@
       cursor: pointer;
       font-size: 0.8rem!important;
 
-      i {
+      em {
         font-size: 17px;
       }
 

@@ -1,8 +1,8 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i
-                    class="mdi mdi-folder-table mdi-18px"></i></span> {{ "sidebar-menu-business_report_provide_infor" | translate }}
+            <span class="page-title-icon bg-primary text-white mr-2"><em
+                    class="mdi mdi-folder-table mdi-18px"></em></span> {{ "sidebar-menu-business_report_provide_infor" | translate }}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -31,7 +31,7 @@
             <div class="row mt-4">
 
                 <div class="col-12 text-right">
-                    <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalProcesses}}</b></span>
+                    <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{totalProcesses}}</strong></span>
                 </div>
         
                 <div class="col-12 pt-0 pb-0">
@@ -56,39 +56,39 @@
                                         <td class="text-center" class="text-center">
                                             <p *ngIf="proc.businessCode" class="mb-1">{{proc.businessCode}}</p>
                                             <p *ngIf="!proc.businessCode" class="not-found-content mb-1">
-                                                <i>{{'global_no-infor' | translate}}</i>
+                                                <em>{{'global_no-infor' | translate}}</em>
                                             </p>
                                         </td>
                                         <td class="text-center" class="text-center">
                                             <p *ngIf="proc.objClassITD.code" class="mb-1">{{proc.objClassITD.name}}</p>
                                             <p *ngIf="!proc?.objClassITD?.code" class="not-found-content mb-1">
-                                                <i>{{'global_no-infor' | translate}}</i>
+                                                <em>{{'global_no-infor' | translate}}</em>
                                             </p>
                                         </td>
                                         <td class="text-center" class="text-center">
                                             <p *ngIf="proc.reportTemplate.code" class="mb-1">
                                                 {{proc.reportTemplate.code}}</p>
                                             <p *ngIf="!proc?.reportTemplate?.code" class="not-found-content mb-1">
-                                                <i>{{'global_no-infor' | translate}}</i>
+                                                <em>{{'global_no-infor' | translate}}</em>
                                             </p>
                                         </td>
                                         <td class="text-center" class="text-center">
                                             <p *ngIf="proc.reportTemplate.name " class="mb-1">{{proc.reportTemplate.name }}
                                             </p>
                                             <p *ngIf="!proc?.reportTemplate?.name " class="not-found-content mb-1">
-                                                <i>{{'global_no-infor' | translate}}</i>
+                                                <em>{{'global_no-infor' | translate}}</em>
                                             </p>
                                         </td>
                                         <td class="text-center" class="text-center">
                                             <p *ngIf="proc.reportTemplate.description" class="mb-1">
                                                 {{proc.reportTemplate.description}}</p>
-                                            <p *ngIf="!proc?.reportTemplate?.description" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i>
+                                            <p *ngIf="!proc?.reportTemplate?.description" class="not-found-content mb-1"><em>{{'global_no-infor' | translate}}</em>
                                             </p>
                                         </td>
                                         <!-- <td class="text-center" class="text-center">
                                             <p *ngIf="proc.reportTemplate.statusUpdAt" class="mb-1">
                                                 {{proc.reportTemplate.statusUpdAt}}</p>
-                                            <p *ngIf="!proc?.reportTemplate?.statusUpdAt" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i>
+                                            <p *ngIf="!proc?.reportTemplate?.statusUpdAt" class="not-found-content mb-1"><em>{{'global_no-infor' | translate}}</em>
                                             </p>
                                         </td> -->
                                         <td class="text-center">
@@ -99,13 +99,13 @@
                                                 {{proc.status.name}}
                                             </label>
                                             <p *ngIf="!proc?.status?.code" class="not-found-content mb-1">
-                                                <i>{{'global_no-infor' | translate}}</i>
+                                                <em>{{'global_no-infor' | translate}}</em>
                                             </p>
                                         </td>
                                         <td class="text-center">
                                             <p *ngIf="proc.statusUpdAt" class="mb-1">{{proc.statusUpdAt}}</p>
                                             <p *ngIf="!proc?.statusUpdAt" class="not-found-content mb-1">
-                                                <i>{{'global_no-infor' | translate}}</i>
+                                                <em>{{'global_no-infor' | translate}}</em>
                                             </p>
                                         </td>
                                         <td class="text-center">
@@ -131,7 +131,7 @@
                             </table>
                         </perfect-scrollbar>
                         <div class="mt-2" *ngIf="totalProcesses == 0">
-                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                            <em class="not-found-content">{{'global_not-found' | translate}}</em>
                         </div>
                     </div>
                 </div>

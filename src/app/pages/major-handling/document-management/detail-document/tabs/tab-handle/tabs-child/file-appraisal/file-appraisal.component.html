@@ -2,7 +2,7 @@
     <div class="card-body">
 
         <div class="col-12 text-right">
-            <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{listCriteria.length}}</b></span>
+            <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{listCriteria.length}}</strong></span>
         </div>
 
         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 20em);" *ngIf="listCriteria.length > 0">
@@ -38,8 +38,8 @@
                         </td>
                         <td class="pl-3 text-center" style="width: 30%">
                             <p *ngIf="item?.mapDoc?.content" >{{item?.mapDoc?.content}}</p>
-                            <p *ngIf="!item?.mapDoc?.content" class="not-found-content mb-1"><i>{{'global_no-infor' |
-                                translate}}</i></p>
+                            <p *ngIf="!item?.mapDoc?.content" class="not-found-content mb-1"><em>{{'global_no-infor' |
+                                translate}}</em></p>
                         </td>
                         <td class="pl-3 text-center" style="width: 10%">
                             <button class="btn btn-action" title="{{'global_detail' | translate}}"
@@ -56,7 +56,7 @@
     </div>
 
     <div class="mt-2" *ngIf="listCriteria.length == 0">
-        <i class="not-found-content">{{'global_not-found' | translate}}</i>
+        <em class="not-found-content">{{'global_not-found' | translate}}</em>
     </div>
     <div class="card-footer">
         <div class="mt-2" *ngIf="listCriteria.length">

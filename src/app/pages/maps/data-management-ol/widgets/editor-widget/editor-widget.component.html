@@ -11,7 +11,7 @@
       title="{{ 'global_maximize' | translate }}"
       (click)="handleToggleWidgetSize(WIDGET_SIZE.LG)"
     >
-      <i class="mdi mdi-arrow-expand mdi-18px"></i>
+      <em class="mdi mdi-arrow-expand mdi-18px"></em>
     </button>
     <button
       *ngIf="widgetSize == WIDGET_SIZE.LG"
@@ -19,14 +19,14 @@
       title="{{ 'global_maximize' | translate }}"
       (click)="handleToggleWidgetSize(WIDGET_SIZE.MD)"
     >
-      <i class="mdi mdi-arrow-collapse mdi-18px"></i>
+      <em class="mdi mdi-arrow-collapse mdi-18px"></em>
     </button>
     <button
       class="btn-close"
       title="{{ 'global_close' | translate }}"
       (click)="close()"
     >
-      <i class="mdi mdi-window-close mdi-18px"></i>
+      <em class="mdi mdi-window-close mdi-18px"></em>
     </button>
   </div>
   <div class="card-body">
@@ -48,7 +48,7 @@
             (click)="handleSelectAddingMode(ADDING_MODE.Handmade)"
             title="{{ 'editor-widget-create_by_handmade' | translate }}"
           >
-            <i class="mdi mdi-hand-pointing-up"></i>
+            <em class="mdi mdi-hand-pointing-up"></em>
             <span class="btn-title">{{
               "editor-widget-add_by_hand" | translate
             }}</span>
@@ -60,7 +60,7 @@
             (click)="handleSelectAddingMode(ADDING_MODE.ImportExcel)"
             title="{{ 'editor-widget-create_by_import' | translate }}"
           >
-            <i class="mdi mdi-microsoft-excel"></i>
+            <em class="mdi mdi-microsoft-excel"></em>
             <span class="btn-title">{{
               "editor-widget-add_by_excel" | translate
             }}</span>
@@ -89,7 +89,7 @@
   </div>
   <div class="card-footer text-right">
     <button type="button" class="btn btn-light" (click)="close()">
-      <i class="mdi mdi-cancel"></i> {{ "global_close" | translate }}
+      <em class="mdi mdi-cancel"></em> {{ "global_close" | translate }}
     </button>
   </div>
 </div>

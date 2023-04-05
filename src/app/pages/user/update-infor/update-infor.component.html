@@ -1,7 +1,7 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
           <ol class="breadcrumb">
@@ -93,7 +93,7 @@
                             <div class="col-lg-8 col-md-7">
                                 <img (click)="openChangeAvtModal()" title="{{'user-change_avatar-btn_title' | translate}}" *ngIf="avatarUrl.value" src="{{avatarUrl.value}}" class="rounded-circle cursor-pointer" alt="" width="120" height="120">
                                 <img (click)="openChangeAvtModal()" title="{{'user-change_avatar-btn_title' | translate}}" *ngIf="!avatarUrl.value" src="assets/images/icons/unknown_user.jpg" class="rounded-circle cursor-pointer" alt="" width="120" height="120">
-                                <button class="btn btn-icon" title="{{'user-change_avatar-btn_title' | translate}}" (click)="openChangeAvtModal()"><i class="mdi mdi-upload text-info"></i></button>
+                                <button class="btn btn-icon" title="{{'user-change_avatar-btn_title' | translate}}" (click)="openChangeAvtModal()"><em class="mdi mdi-upload text-info"></em></button>
                                 <div [hidden]="true">
                                     <input type="text" class="form-control form-control-lg" [attr.disabled]="true" (click)="openChangeAvtModal()" id="avatarUrl" formControlName="avatarUrl" placeholder="{{'user-avatar_url' | translate}}">
                                     <div *ngIf="avatarUrl.value && avatarUrl.invalid" class="error-status">

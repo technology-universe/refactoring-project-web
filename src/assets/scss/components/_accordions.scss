@@ -25,7 +25,7 @@
         @include transition(color .5s ease);
         padding-right: 1.5rem;
         &:before {
-          font-family:"Material Design Icons";
+          font-family:"Material Design Icons", sans-serif;
           position: absolute;
           right: 7px;
           top: 0;
@@ -50,7 +50,7 @@
       padding: 0 2rem 2rem 2rem;
       font-weight: 400;
       line-height: 1.5;
-      i {
+      em {
         font-size: 1.25rem;
       }
     }

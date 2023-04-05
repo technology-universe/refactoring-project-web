@@ -3,11 +3,11 @@
   <!-- <app-navbar *ngIf="showNavbar"></app-navbar> -->
   <div class="container-fluid page-body-wrapper">
       <button  *ngIf="showSidebar && isLoginUser" class="btn btn-secondary position-absolute toggle-button" [ngClass]="{'left-260px': !iconOnlyToggled, 'left-70px': iconOnlyToggled}" (click)="toggleSidebar()">
-          <i *ngIf="iconOnlyToggled" class="mdi mdi-menu-right-outline" title="{{'global_expand' | translate}}"></i>
-          <i *ngIf="!iconOnlyToggled" class="mdi mdi-menu-left-outline"></i>
+          <em *ngIf="iconOnlyToggled" class="mdi mdi-menu-right-outline" title="{{'global_expand' | translate}}"></em>
+          <em *ngIf="!iconOnlyToggled" class="mdi mdi-menu-left-outline"></em>
       </button>
       <button *ngIf="showSidebar && isLoginUser" class="btn btn-secondary position-fixed menu-toggle-button" (click)="toggleOffcanvas()">
-          <i class="mdi mdi-menu"></i>
+          <em class="mdi mdi-menu"></em>
       </button>
       <app-sidebar *ngIf="isLoginUser" [menu]="menu"></app-sidebar>
       <div class="main-panel" [ngClass]="{ 'main-panel-only' : !showSidebar }">

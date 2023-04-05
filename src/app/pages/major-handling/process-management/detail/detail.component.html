@@ -1,7 +1,7 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
           <ol class="breadcrumb">
@@ -19,7 +19,7 @@
                     <span>{{'process-management-detail_title' | translate}}</span>
                 </div> 
                 <div *ngIf="listProcSteps.length === 0">
-                    <p class="not-found-content mb-1"><i>{{'process-management-detail_not_found' | translate}}</i></p>
+                    <p class="not-found-content mb-1"><em>{{'process-management-detail_not_found' | translate}}</em></p>
                 </div>
                 <div *ngIf="listProcSteps.length > 0">
                     <div class="group-infor">
@@ -28,7 +28,7 @@
                     </div>
                     <!-- <div class="group-infor">
                         <p class="group-title">{{'process-management-detail_step-title' | translate}}</p>
-                        <p *ngFor="let step of listProcSteps" class="group-content"><b>Bước:</b> {{step.name}}</p>
+                        <p *ngFor="let step of listProcSteps" class="group-content"><strong>Bước:</strong> {{step.name}}</p>
                     </div> -->
 
                 </div>

@@ -11,7 +11,7 @@
                 (click)="handleCreate()"
                 title="{{ 'global_create' | translate }}"
               >
-                <i class="mdi mdi-plus"></i> {{ 'global_create' | translate }}
+                <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
               </button>
             </div>
           </div>
@@ -35,8 +35,8 @@
       </div>
       <div class="col-12 text-right">
         <span class="badge---badge-success"
-          ><b class="font-8"
-            >{{ 'global_amount' | translate }} : {{ listObjField.length }}</b
+          ><strong class="font-8"
+            >{{ 'global_amount' | translate }} : {{ listObjField.length }}</strong
           ></span
         >
       </div>
@@ -96,7 +96,7 @@
                   <p class="mb-1">{{ objField.seqNum }}</p>
                 </td>
                 <td *ngIf="!objField.seqNum" class="not-found-content">
-                  <i>{{ 'global_no-infor' | translate }}</i>
+                  <em>{{ 'global_no-infor' | translate }}</em>
                 </td>
                 <!-- END: Số thứ tự -->
 
@@ -215,7 +215,7 @@
                   *ngIf="!objField.required && objField.required != 0"
                   class="not-found-content text-center"
                 >
-                  <i>{{ 'global_no-infor' | translate }}</i>
+                  <em>{{ 'global_no-infor' | translate }}</em>
                 </td>
                 <td
                   class="text-center"
@@ -271,12 +271,12 @@
           </table>
         </perfect-scrollbar>
         <!-- <div class="mt-2" *ngIf="!selectedLayer && listObjField.length == 0">
-          <i class="not-found-content">{{
+          <em class="not-found-content">{{
             'field_config-notify_select_layer' | translate
-          }}</i>
+          }}</em>
         </div>
         <div class="mt-2" *ngIf="selectedLayer && listObjField.length == 0">
-          <i class="not-found-content">{{ 'global_not-found' | translate }}</i>
+          <em class="not-found-content">{{ 'global_not-found' | translate }}</em>
         </div> -->
       </div>
     </div>

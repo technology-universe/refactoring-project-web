@@ -7,12 +7,12 @@
                     <form class="app-search mr-2">
                         <searchbox [id]='"logDbSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </form>
-                    <button class="btn btn-info" (click)="openFilterAdv()"><i class="mdi mdi-filter-outline"></i> {{"global_filter" | translate}}</button>
+                    <button class="btn btn-info" (click)="openFilterAdv()"><em class="mdi mdi-filter-outline"></em> {{"global_filter" | translate}}</button>
                 </div>
             </div>
         </div>
         <div class="col-12 text-right">
-            <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalSystemLogs}}</b></span>
+            <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{totalSystemLogs}}</strong></span>
         </div>
         <div class="table-responsive">
             <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 21em);" *ngIf="totalSystemLogs > 0">
@@ -31,11 +31,11 @@
                     <tbody *ngIf="totalSystemLogs > 0">
                         <tr class="pt-2" *ngFor="let item of showingSysUserLogs">
                             <td *ngIf="item.user" class="font-weight-bold">{{item.user.lastName}} {{item.user.firstName}}</td>
-                            <td *ngIf="!item.user" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                            <td *ngIf="!item.user" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                             <td *ngIf="item.user">{{item.user.email}}</td>
-                            <td *ngIf="!item.user" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                            <td *ngIf="!item.user" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                             <td *ngIf="item.user">{{item.user.username}}</td>
-                            <td *ngIf="!item.user" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                            <td *ngIf="!item.user" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                             <td class="text-center" *ngIf="item.action && actionMethod.includes(item.action.code)">
                                 <label class="badge badge-pill" 
                                         [ngClass]="{'badge-bg-success': item.action.code === 'CREATE', 'badge-bg-warning' : item.action.code === 'UPDATE', 'badge-bg-danger' : item.action.code === 'DELETE' }">
@@ -43,11 +43,11 @@
                                 </label>
                             </td>
                             <td *ngIf="item.action && !actionMethod.includes(item.action.code)"><label class="badge badge-pill badge-bg-info">{{item.action.name}}</label></td>
-                            <td *ngIf="!item.action" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                            <td *ngIf="!item.action" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                             <td *ngIf="item.objClass">{{item.objClass.name}}</td>
-                            <td *ngIf="!item.objClass" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>   
+                            <td *ngIf="!item.objClass" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>   
                             <td *ngIf="item.timestamp" class="text-center">{{formatDateTime(item.timestamp)}}</td>                                                                              
-                            <td *ngIf="!item.timestamp" class="not-found-content text-center"><i>{{'global_no-infor' | translate}}</i></td>       
+                            <td *ngIf="!item.timestamp" class="not-found-content text-center"><em>{{'global_no-infor' | translate}}</em></td>       
                             <td class="text-center">
                                 <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(item.id)"><span class="mdi mdi-eye text-success"></span></button>
                             </td>                                                                       
@@ -56,7 +56,7 @@
                 </table>
             </perfect-scrollbar>
             <div class="mt-2" *ngIf="totalSystemLogs == 0">
-                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                <em class="not-found-content">{{'global_not-found' | translate}}</em>
             </div>
         </div>
     </div>

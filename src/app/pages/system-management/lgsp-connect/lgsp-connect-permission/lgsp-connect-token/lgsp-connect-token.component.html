@@ -10,15 +10,15 @@
                         <searchbox [id]='"searchForUserManagementId"' [value]="searchKey"
                             (onSearch)="searchToken($event)"></searchbox>
                     </form>
-                    <button class="btn btn-primary" title="{{ 'global_create' | translate }}" (click)="createToken()"><i class="mdi mdi-plus"></i>
+                    <button class="btn btn-primary" title="{{ 'global_create' | translate }}" (click)="createToken()"><em class="mdi mdi-plus"></em>
                         {{"global_create" | translate}}</button>
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-12 text-right">
-                <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} :
-                        {{listTokens.length}}</b></span>
+                <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} :
+                        {{listTokens.length}}</strong></span>
             </div>
             <div class="col-12 pt-0 pb-0 group-content pl-3">
                 <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 18em)" *ngIf="listTokens.length > 0">
@@ -59,7 +59,7 @@
                                         {{token.note}}
                                     </p>
                                     <p *ngIf="!token.note" class="mb-1 font-weight-600">
-                                        <i>{{'global_no-infor' | translate}}</i>
+                                        <em>{{'global_no-infor' | translate}}</em>
                                     </p>
                                 </td> -->
                                 <td class="text-center">
@@ -90,7 +90,7 @@
                     </table>
                 </perfect-scrollbar>
                 <div class="mt-2" *ngIf="listTokens == 0">
-                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                    <em class="not-found-content">{{'global_not-found' | translate}}</em>
                   </div>  
             </div>
         </div>

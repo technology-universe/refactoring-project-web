@@ -1,8 +1,8 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
-                    class="mdi mdi-keyboard-backspace"></i> </button> {{'sidebar-menu-digitized-records' |
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
+                    class="mdi mdi-keyboard-backspace"></em> </button> {{'sidebar-menu-digitized-records' |
             translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-p="breadcrumb">
@@ -21,7 +21,7 @@
                 <div class=" p-0 mr-2 ml-auto col-lg-3 lbdep">
                     <div class="search">
                         <div class="iconsearch">
-                            <div class=""><i class="mdi mdi-magnify"></i></div>
+                            <div class=""><em class="mdi mdi-magnify"></em></div>
                         </div>
                         <input class="searchInput" type="text" name="search" [(ngModel)]="searchInput"
                             autocomplete="off" placeholder="Tìm kiếm..." (ngModelChange)="search($event)">
@@ -31,7 +31,7 @@
             <div class="row mt-4">
 
                 <div class="col-12 text-right">
-                    <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalDocs}}</b></span>
+                    <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{totalDocs}}</strong></span>
                 </div>
         
                 <div class="col-12">
@@ -76,7 +76,7 @@
                             </table>
                         </perfect-scrollbar>
                         <div class="mt-2" *ngIf="totalDocs == 0">
-                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                            <em class="not-found-content">{{'global_not-found' | translate}}</em>
                         </div>
                     </div>
                 </div>

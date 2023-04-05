@@ -11,7 +11,7 @@
         </div>
         <ngx-doc-viewer  *ngIf="srcUrl" [url]="srcUrl" viewer="google" class="file-viewer" (loaded)="contentLoaded()"></ngx-doc-viewer>
         <div *ngIf="!srcUrl" class="file-viewer">
-            <p class="not-found-content mb-1"><i>{{notFoundContent | translate}}</i></p>
+            <p class="not-found-content mb-1"><em>{{notFoundContent | translate}}</em></p>
         </div>
     </div>
     <div class="modal-footer bg-white">

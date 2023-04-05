@@ -1,8 +1,8 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
-                    class="mdi mdi-keyboard-backspace"></i></button>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
+                    class="mdi mdi-keyboard-backspace"></em></button>
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -28,7 +28,7 @@
                                 <div class="col-12 pl-2 pr-2">
                                     <p-treeTable [scrollable]="true" [value]="treeAppraisalDoc" [loading]="isLoading"
                                         [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
-                                        selectionMode="checkbox" styleClass="p-treetable-sm" [scrollHeight]="'calc(100vh - 12em)'">
+                                        selectionMode="checkbox" styleClass="p-treetable-sm" [scrollHeight]="'calc(100vh - 12em)'" class="p-treetable">
                                         <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                                             <tr>
                                                 <td>
@@ -48,7 +48,7 @@
                                         </ng-template>
                                         <ng-template pTemplate="emptymessage">
                                             <tr>
-                                                <td><i class="not-found-content">{{'global_not-found' | translate}}</i>
+                                                <td><em class="not-found-content">{{'global_not-found' | translate}}</em>
                                                 </td>
                                             </tr>
                                         </ng-template>
@@ -67,7 +67,7 @@
                                 <div class="col-12 pl-2 pr-2">
                                     <p-treeTable [scrollable]="true" [value]="treeAppraisalActual" [loading]="isLoading"
                                         [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
-                                        selectionMode="checkbox" styleClass="p-treetable-sm" [scrollHeight]="'calc(100vh - 12em)'">
+                                        selectionMode="checkbox" styleClass="p-treetable-sm" [scrollHeight]="'calc(100vh - 12em)'" class="p-treetable">
                                         <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                                             <tr>
                                                 <td>
@@ -87,7 +87,7 @@
                                         </ng-template>
                                         <ng-template pTemplate="emptymessage">
                                             <tr>
-                                                <td><i class="not-found-content">{{'global_not-found' | translate}}</i>
+                                                <td><em class="not-found-content">{{'global_not-found' | translate}}</em>
                                                 </td>
                                             </tr>
                                         </ng-template>

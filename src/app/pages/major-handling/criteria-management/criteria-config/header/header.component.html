@@ -10,7 +10,7 @@
                             </div>
                             <div class="flex-grow-1 align-self-center">   
                                 <div class="text-muted" *ngIf="!data.admstrProcedSectorName">
-                                    <p class="mb-0"><i class="text-recommend">{{'busi-proc-config-selection_recommend' | translate}}</i></p>
+                                    <p class="mb-0"><em class="text-recommend">{{'busi-proc-config-selection_recommend' | translate}}</em></p>
                                 </div>
                                 <div *ngIf="data.admstrProcedSectorName">
                                     <p class="mb-0">
@@ -35,7 +35,7 @@
                         </div>
                     </div>
                     <div class="col-md-2 col-2 text-right my-auto">
-                        <button class="btn btn-primary" (click)="openSelectionModal()" title="{{'busi-proc-criteria-admstr-proced-select-title' | translate}}"><i class="mdi mdi-cog mdi-24px"></i></button>
+                        <button class="btn btn-primary" (click)="openSelectionModal()" title="{{'busi-proc-criteria-admstr-proced-select-title' | translate}}"><em class="mdi mdi-cog mdi-24px"></em></button>
                     </div>
                 </div>
             </div>

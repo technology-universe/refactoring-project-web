@@ -98,7 +98,6 @@ $content-selector: '~ .content > section';
         text-overflow: ellipsis;
         display: block;
         cursor: pointer;
-        transition: all 0.2s ease-in-out;
         white-space: nowrap;
         -webkit-touch-callout: none;
         // @include user-select(none);

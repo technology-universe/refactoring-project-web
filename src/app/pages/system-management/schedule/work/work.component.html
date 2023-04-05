@@ -1,11 +1,11 @@
 <div class="content-wrapper">
     <div class="page-header">
         <!-- <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-calendar-text mdi-18px"></i></span> 
+            <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-calendar-text mdi-18px"></em></span> 
             {{'schedule-work_title' | translate}}
         </h3> -->
         <h3 class="page-title text-uppercase">
-            <button class="btn btn-exit" title="{{'global_back' | translate}}" routerLink="/system-management/schedule"><i class="mdi mdi-keyboard-backspace"></i></button>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" routerLink="/system-management/schedule"><em class="mdi mdi-keyboard-backspace"></em></button>
        </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -36,7 +36,7 @@
                                 </tr>
                                 <tr>
                                     <td rowspan="2">
-                                        <b class="pl-2">{{'global-morning' | translate}}</b>
+                                        <strong class="pl-2">{{'global-morning' | translate}}</strong>
                                     </td>
                                     <td>
                                         <span>{{'global-from' | translate}}</span>
@@ -60,7 +60,7 @@
                                 </tr>
                                 <tr>
                                     <td rowspan="2">
-                                        <b class="pl-2">{{'global-afternoon' | translate}}</b>
+                                        <strong class="pl-2">{{'global-afternoon' | translate}}</strong>
                                     </td>
                                     <td>
                                         <span>{{'global-from' | translate}}</span>
@@ -84,7 +84,7 @@
                                 </tr>
                                 <tr>
                                     <td rowspan="2">
-                                        <b class="pl-2">{{'global-evening' | translate}}</b>
+                                        <strong class="pl-2">{{'global-evening' | translate}}</strong>
                                     </td>
                                     <td>
                                         <span>{{'global-from' | translate}}</span>
@@ -113,8 +113,8 @@
             </div>
         </div>
         <div class="card-footer text-right" *ngIf="isUpdating">
-            <button class="btn btn-secondary" (click)="discardAllChanges()"><i class="mdi mdi-refresh"></i> {{'global_discard-all-changes' | translate}}</button>
-            <button class="btn btn-success" (click)="saveChanges()"><i class="mdi mdi-content-save"></i> {{'global_submit-changes' | translate}}</button>
+            <button class="btn btn-secondary" (click)="discardAllChanges()"><em class="mdi mdi-refresh"></em> {{'global_discard-all-changes' | translate}}</button>
+            <button class="btn btn-success" (click)="saveChanges()"><em class="mdi mdi-content-save"></em> {{'global_submit-changes' | translate}}</button>
         </div>
     </div>
 </div>

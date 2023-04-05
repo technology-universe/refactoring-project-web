@@ -16,21 +16,21 @@
                                 <p class="col-form-p col-lg-4 col-md-4 col-4 font-weight-bold mb-0">{{'ent-management-ent_type' | translate}}:</p>
                                 <div class="col-lg-8 col-md-8 col-8">
                                     <span *ngIf="baseEntData.objClass">{{baseEntData.objClass.name}}</span>
-                                    <span *ngIf="!baseEntData.objClass" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!baseEntData.objClass" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div> 
                             <div class="row mb-1">
                                 <p class="col-form-p col-lg-4 col-md-4 col-4 font-weight-bold mb-0">{{'ent-management-ent_name' | translate}}:</p>
                                 <div class="col-lg-8 col-md-8 col-8">
                                     <span *ngIf="baseEntData.businessName">{{baseEntData.businessName}}</span>
-                                    <span *ngIf="!baseEntData.businessName" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!baseEntData.businessName" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div>
                             <div class="row mb-1">
                                 <p class="col-form-p col-lg-4 col-md-4 col-4 font-weight-bold mb-0">{{'ent-management-ent_code' | translate}}:</p>
                                 <div class="col-lg-8 col-md-8 col-8">                           
                                     <span *ngIf="baseEntData.businessCode">{{baseEntData.businessCode}}</span>
-                                    <span *ngIf="!baseEntData.businessCode" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!baseEntData.businessCode" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div>
                         </div>
@@ -45,14 +45,14 @@
                                 <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold mb-0">{{'ent-management-ent_name' | translate}}:</p>
                                 <div class="col-lg-8 col-md-8 col-8">
                                     <span *ngIf="entData.name">{{entData.name}}</span>
-                                    <span *ngIf="!entData.name" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!entData.name" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div>
                             <div class="row mb-1">
                                 <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold mb-0">{{'ent-management-ent_code' | translate}}:</p>
                                 <div class="col-lg-8 col-md-8 col-8">                           
                                     <span *ngIf="entData.entCode">{{entData.entCode}}</span>
-                                    <span *ngIf="!entData.entCode" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!entData.entCode" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div>
                         </div>
@@ -62,12 +62,12 @@
         </div>
 
       <div *ngIf="!baseEntData.code && !entData.entCode">
-          <i class="not-found-content">{{'ent-management-no_reg_infor' | translate}}</i>
+          <em class="not-found-content">{{'ent-management-no_reg_infor' | translate}}</em>
       </div>
     </div>
     <div class="modal-footer mx-auto">
-      <button type="button" class="btn btn-success mr-2 p-2" (click)="clickLink('1')"><i class="mdi mdi-check"></i> {{'ent-management-activate' | translate}}</button>
-      <button type="button" class="btn btn-danger p-2" (click)="clickLink('2')"><i class="mdi mdi-cancel"></i> {{'ent-management-activate_unaccepted' | translate}}</button>
+      <button type="button" class="btn btn-success mr-2 p-2" (click)="clickLink('1')"><em class="mdi mdi-check"></em> {{'ent-management-activate' | translate}}</button>
+      <button type="button" class="btn btn-danger p-2" (click)="clickLink('2')"><em class="mdi mdi-cancel"></em> {{'ent-management-activate_unaccepted' | translate}}</button>
   </div>
   </ng-template>
   <confirm-input-modal (onClick)="submitReject($event)" [title]="title" [content]="rejectContent" [type]="type" [inputValue]="message"></confirm-input-modal>

@@ -1,19 +1,19 @@
-::ng-deep p-multiselect .p-multiselect{
-    width: 424px;
-    height: 36px
+.p-multiselect{
+  width: 424px;
+  height: 36px
 }
 
-::ng-deep p-multiselect .p-multiselect-label{
-    display: flex;
-    flex-wrap: wrap;
+.p-multiselect-label{
+  display: flex;
+  flex-wrap: wrap;
 }
 
-::ng-deep p-multiselect .p-multiselect-panel{
-    max-width: 424px !important;
-   
+.p-multiselect-panel{
+  max-width: 424px !important;
+ 
 }
 
-::ng-deep p-multiselect .p-multiselect-items{
-    display: flex;
-    flex-wrap: wrap;
+.p-multiselect-items{
+  display: flex;
+  flex-wrap: wrap;
 }

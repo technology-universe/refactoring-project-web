@@ -3,7 +3,7 @@
 <div *ngIf="!isLoading" class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-gauge mdi-18px"></i></span>
+            <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-gauge mdi-18px"></em></span>
             {{'sidebar-menu-indicators' | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
@@ -27,7 +27,7 @@
                                     <span>Danh sách năm báo cáo</span>
             
                                     <div class="group-right-items row">
-                                        <button class="btn btn-primary" (click)="createYear()"><i class="mdi mdi-plus"></i> Thêm năm báo cáo</button>
+                                        <button class="btn btn-primary" (click)="createYear()"><em class="mdi mdi-plus"></em> Thêm năm báo cáo</button>
                                     </div>
                                 </div>
 
@@ -57,7 +57,7 @@
                                         </tbody>
                                     </table>
                                     <div class="mt-2" *ngIf="years.length == 0">
-                                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                                        <em class="not-found-content">{{'global_not-found' | translate}}</em>
                                     </div>
                                 </div>
                             </ng-template>
@@ -73,7 +73,7 @@
                                     <span>Danh sách năm gốc báo cáo</span>
             
                                     <div class="group-right-items row">
-                                        <button class="btn btn-primary" (click)="createOrigin()"><i class="mdi mdi-plus"></i> Thêm năm gốc</button>
+                                        <button class="btn btn-primary" (click)="createOrigin()"><em class="mdi mdi-plus"></em> Thêm năm gốc</button>
                                     </div>
                                 </div>
 
@@ -103,7 +103,7 @@
                                         </tbody>
                                     </table>
                                     <div class="mt-2" *ngIf="years.length == 0">
-                                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                                        <em class="not-found-content">{{'global_not-found' | translate}}</em>
                                     </div>
                                 </div>
                             </ng-template>
@@ -119,12 +119,12 @@
                                     <span>Danh sách mốc thời gian</span>
             
                                     <div class="group-right-items row">
-                                        <button class="btn btn-primary" (click)="createTimeData()"><i class="mdi mdi-plus"></i> Tạo dữ liệu năm</button>
+                                        <button class="btn btn-primary" (click)="createTimeData()"><em class="mdi mdi-plus"></em> Tạo dữ liệu năm</button>
                                     </div>
                                 </div>
 
                                 <div class="col-12 text-right">
-                                    <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{timeModels.length}}</b></span>
+                                    <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{timeModels.length}}</strong></span>
                                 </div>
 
                                 <div class="table-responsive">
@@ -146,7 +146,7 @@
                                         </tbody>
                                     </table>
                                     <div class="mt-2" *ngIf="timeModels.length == 0">
-                                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                                        <em class="not-found-content">{{'global_not-found' | translate}}</em>
                                     </div>
                                     <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="timeModels.length" [boundaryLinks]="true"
                                     aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5"

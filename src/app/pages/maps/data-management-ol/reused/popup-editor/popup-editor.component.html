@@ -14,10 +14,10 @@
     <div class="row p-0 pl-3">
       <div class="col-11 pt-1 text-center" (click)="handleHeaderClick()">
         <p *ngIf="isCreatePopup" class="mb-0 pb-0 text-success">
-          <b>{{ "popup-editor-create_title" | translate }}</b>
+          <strong>{{ "popup-editor-create_title" | translate }}</strong>
         </p>
         <p *ngIf="!isCreatePopup" class="mb-0 pb-0 text-warning">
-          <b>{{ "popup-editor-update_title" | translate }}</b>
+          <strong>{{ "popup-editor-update_title" | translate }}</strong>
         </p>
         <span title="{{ title }}" class="popup-subtitle text-overflow">{{
           title
@@ -30,7 +30,7 @@
           title="{{ 'global_minimize' | translate }}"
           (click)="handleTogglePopupMinimize()"
         >
-          <i class="mdi mdi-window-minimize mdi-18px"></i>
+          <em class="mdi mdi-window-minimize mdi-18px"></em>
         </button>
         <button
           *ngIf="isMinimizePopup"
@@ -38,7 +38,7 @@
           title="{{ 'global_maximize' | translate }}"
           (click)="handleTogglePopupMinimize()"
         >
-          <i class="mdi mdi-window-maximize mdi-18px"></i>
+          <em class="mdi mdi-window-maximize mdi-18px"></em>
         </button>
         <button
           *ngIf="popupSize == POPUP_SIZE.MD"
@@ -46,7 +46,7 @@
           title="{{ 'global_maximize' | translate }}"
           (click)="handleTogglePopupSize(POPUP_SIZE.LG)"
         >
-          <i class="mdi mdi-arrow-expand mdi-18px"></i>
+          <em class="mdi mdi-arrow-expand mdi-18px"></em>
         </button>
         <button
           *ngIf="popupSize == POPUP_SIZE.LG"
@@ -54,14 +54,14 @@
           title="{{ 'global_maximize' | translate }}"
           (click)="handleTogglePopupSize(POPUP_SIZE.MD)"
         >
-          <i class="mdi mdi-arrow-collapse mdi-18px"></i>
+          <em class="mdi mdi-arrow-collapse mdi-18px"></em>
         </button>
         <button
           class="btn-close"
           title="{{ 'global_close' | translate }}"
           (click)="close()"
         >
-          <i class="mdi mdi-window-close mdi-18px"></i>
+          <em class="mdi mdi-window-close mdi-18px"></em>
         </button>
       </div>
     </div>
@@ -72,8 +72,8 @@
         <p class="title-group-data bg-title-basic p-2">
           {{ "popup-data-title_basic" | translate }}
           <button class="btn btn-action" (click)="handleToggleBasicInfor()">
-            <i *ngIf="isShowBasicInfor" class="mdi mdi-chevron-down"></i>
-            <i *ngIf="!isShowBasicInfor" class="mdi mdi-chevron-left"></i>
+            <em *ngIf="isShowBasicInfor" class="mdi mdi-chevron-down"></em>
+            <em *ngIf="!isShowBasicInfor" class="mdi mdi-chevron-left"></em>
           </button>
           <span class="text-right">
             <button
@@ -82,7 +82,7 @@
               class="btn btn-primary btn-rounded float-right p-1"
               title="{{ 'popup-editor-sync_enterprise_DPI' | translate }}"
             >
-              <i class="mdi mdi-sync"></i>
+              <em class="mdi mdi-sync"></em>
             </button>
           </span>
         </p>
@@ -272,8 +272,8 @@
         <p class="title-group-data bg-title-detail p-2">
           {{ "popup-data-title_detail" | translate }}
           <button class="btn btn-action" (click)="handleToggleDetailInfor()">
-            <i *ngIf="isShowDetailInfor" class="mdi mdi-chevron-down"></i>
-            <i *ngIf="!isShowDetailInfor" class="mdi mdi-chevron-left"></i>
+            <em *ngIf="isShowDetailInfor" class="mdi mdi-chevron-down"></em>
+            <em *ngIf="!isShowDetailInfor" class="mdi mdi-chevron-left"></em>
           </button>
         </p>
         <div [hidden]="!isShowDetailInfor">
@@ -414,7 +414,7 @@
         (click)="handleSubmitCreate()"
         title="{{ 'global_submit' | translate }}"
       >
-        <i class="mdi mdi-check"></i>
+        <em class="mdi mdi-check"></em>
       </button>
       <button
         *ngIf="!isCreatePopup"
@@ -423,7 +423,7 @@
         (click)="handleSubmitUpdate()"
         title="{{ 'global_submit-changes' | translate }}"
       >
-        <i class="mdi mdi-content-save"></i>
+        <em class="mdi mdi-content-save"></em>
       </button>
       <button
         type="button"
@@ -431,7 +431,7 @@
         (click)="close()"
         title="{{ 'global_close' | translate }}"
       >
-        <i class="mdi mdi-cancel"></i>
+        <em class="mdi mdi-cancel"></em>
       </button>
     </div>
   </div>

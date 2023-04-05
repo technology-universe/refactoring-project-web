@@ -1,7 +1,7 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
           <ol class="breadcrumb">
@@ -52,8 +52,8 @@
                                     </div>
                                     <div class="col-lg-1 col-md-2">
                                         <button class="btn" (click)="togglePassword()">
-                                            <i *ngIf="!isShowPassword" class="mdi mdi-eye-off text-danger"></i>
-                                            <i *ngIf="isShowPassword" class="mdi mdi-eye text-success"></i>
+                                            <em *ngIf="!isShowPassword" class="mdi mdi-eye-off text-danger"></em>
+                                            <em *ngIf="isShowPassword" class="mdi mdi-eye text-success"></em>
                                         </button>
                                     </div>
                                 </div>  
@@ -167,7 +167,7 @@
                                         </div>  
                                     </div>
                                     <div class="col-1">
-                                        <button class="btn btn-icon text-primary" title="{{'global_more_detail' | translate}}" (click)="openRoleInforModal()"><i class="mdi mdi-information-outline"></i></button>
+                                        <button class="btn btn-icon text-primary" title="{{'global_more_detail' | translate}}" (click)="openRoleInforModal()"><em class="mdi mdi-information-outline"></em></button>
                                     </div>
                                 </div>
                                 <div class="row mb-3">
@@ -205,7 +205,7 @@
                                         </div>
                                     </div>
                                     <div class="col-1">
-                                        <button class="btn btn-icon text-info" title="{{'user-change_avatar-btn_title' | translate}}" (click)="openChangeAvtModal()"><i class="mdi mdi-upload"></i></button>
+                                        <button class="btn btn-icon text-info" title="{{'user-change_avatar-btn_title' | translate}}" (click)="openChangeAvtModal()"><em class="mdi mdi-upload"></em></button>
                                     </div>
                                 </div>
                             </div>

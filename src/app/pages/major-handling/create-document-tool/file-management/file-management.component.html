@@ -4,7 +4,7 @@
             class="btn btn-primary mb-2"
             (click)="handleDownloadExcelSample($event)"
         >
-            <i class="mdi mdi-download"></i>
+            <em class="mdi mdi-download"></em>
             {{
                 "create_document_tool-file_management-download_template"
                     | translate
@@ -15,7 +15,7 @@
             (click)="handleCreateByExcel($event)"
             [disabled]="!isValidFile"
         >
-            <i class="mdi mdi-playlist-plus"></i>
+            <em class="mdi mdi-playlist-plus"></em>
             {{
                 "create_document_tool-file_management-create_by_excel" | translate
             }}
@@ -25,7 +25,7 @@
             (click)="handleDeleteByExcel($event)"
             [disabled]="!isValidFile"
         >
-            <i class="mdi mdi-playlist-remove"></i>
+            <em class="mdi mdi-playlist-remove"></em>
             {{
                 "create_document_tool-file_management-delete_by_excel" | translate
             }}

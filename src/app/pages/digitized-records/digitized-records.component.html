@@ -1,8 +1,8 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i
-                    class="mdi mdi-checkbox-multiple-marked-outline mdi-18px"></i></span>
+            <span class="page-title-icon bg-primary text-white mr-2"><em
+                    class="mdi mdi-checkbox-multiple-marked-outline mdi-18px"></em></span>
             {{'sidebar-menu-digitized-records' | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
@@ -54,7 +54,7 @@
                     <div class=" p-0 mr-2 ml-auto">
                         <div class="search">
                             <!-- <div class="iconsearch">
-                                <div class=""><i class="mdi mdi-magnify"></i></div>
+                                <div class=""><em class="mdi mdi-magnify"></em></div>
                             </div>
                             <input class="searchInput" type="text" name="search" [(ngModel)]="searchInput"
                                 autocomplete="off" placeholder="Tìm kiếm..." (change)="search($event)"> -->
@@ -63,7 +63,7 @@
                         </div>
                     </div>
 
-                    <button class="btn btn-primary ml-2" (click)="create()"><i class="mdi mdi-plus"></i>
+                    <button class="btn btn-primary ml-2" (click)="create()"><em class="mdi mdi-plus"></em>
                         {{"global_create" | translate}}</button>
                 </div>
 
@@ -73,7 +73,7 @@
             <div class="row mt-4">
 
                 <div class="col-12 text-right">
-                    <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalDocs}}</b></span>
+                    <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{totalDocs}}</strong></span>
                 </div>
         
                 <div class="col-12">
@@ -101,31 +101,31 @@
                                         <td class="pl-3 text-center">
                                             <p *ngIf="row?.department?.name" class="mb-1">{{row?.department?.name}}</p>
                                             <p *ngIf="!row?.department?.name" class="not-found-content mb-1">
-                                                <i>{{'global_no-infor' | translate}}</i>
+                                                <em>{{'global_no-infor' | translate}}</em>
                                             </p>
                                         </td>
                                         <!-- <td class="pl-3 text-center">
                                             <p *ngIf="row?.objClass?.name" class="mb-1">{{row?.objClass?.name}}</p>
                                             <p *ngIf="!row?.objClass?.name" class="not-found-content mb-1">
-                                                <i>{{'global_no-infor' | translate}}</i>
+                                                <em>{{'global_no-infor' | translate}}</em>
                                             </p>
                                         </td>     -->
                                         <td class="pl-3 text-center">
                                             <p *ngIf="row?.admstrProcedSector?.name" class="mb-1">{{row?.admstrProcedSector?.name}}</p>
                                             <p *ngIf="!row?.admstrProcedSector?.name" class="not-found-content mb-1">
-                                                <i>{{'global_no-infor' | translate}}</i>
+                                                <em>{{'global_no-infor' | translate}}</em>
                                             </p>
                                         </td>   
                                         <td class="pl-3 text-center">
                                             <p *ngIf="row?.businessCode" class="mb-1">{{row?.businessCode}}</p>
                                             <p *ngIf="!row?.businessCode" class="not-found-content mb-1">
-                                                <i>{{'global_no-infor' | translate}}</i>
+                                                <em>{{'global_no-infor' | translate}}</em>
                                             </p>
                                         </td>
                                         <td class="pl-3 text-center">
                                             <p *ngIf="row?.businessName" class="mb-1">{{row?.businessName}}</p>
                                             <p *ngIf="!row?.businessName" class="not-found-content mb-1">
-                                                <i>{{'global_no-infor' | translate}}</i>
+                                                <em>{{'global_no-infor' | translate}}</em>
                                             </p>
                                         </td>                                 
                                         <td class="text-center">
@@ -138,7 +138,7 @@
                             </table>
                         </perfect-scrollbar>
                         <div class="mt-2" *ngIf="totalDocs == 0">
-                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                            <em class="not-found-content">{{'global_not-found' | translate}}</em>
                         </div>
                     </div>
                 </div>

@@ -1,7 +1,7 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
           <ol class="breadcrumb">
@@ -24,7 +24,7 @@
                                     <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-fullname' | translate}}:</p>
                                     <div class="col-lg-9 col-md-8 col-8">
                                         <span *ngIf="userDetail.firstName || userDetail.lastName" class="font-weight-bold">{{userDetail.lastName}} {{userDetail.firstName}}</span>
-                                        <span *ngIf="!(userDetail.firstName || userDetail.lastName)"><i>{{'global_no-infor' | translate}}</i></span>
+                                        <span *ngIf="!(userDetail.firstName || userDetail.lastName)"><em>{{'global_no-infor' | translate}}</em></span>
                                     </div>
                                 </div> 
                                 <!-- <div class="row mb-1">
@@ -40,12 +40,12 @@
                                         <p class="mb-3" title="{{'user-mail' | translate}}">
                                             <span class="mdi mdi-email-outline text-warning"></span> 
                                             <span class="pl-2" *ngIf="userDetail.email">{{userDetail.email}}</span>
-                                            <span *ngIf="!userDetail.email" class="not-found-content pl-2"><i>{{'global_no-infor' | translate}}</i></span>
+                                            <span *ngIf="!userDetail.email" class="not-found-content pl-2"><em>{{'global_no-infor' | translate}}</em></span>
                                         </p>
                                         <p class="mb-3" title="{{'user-phone' | translate}}">
                                             <span class="mdi mdi-phone text-success"></span> 
                                             <span class="pl-2" *ngIf="userDetail.phone">{{userDetail.phone}}</span>
-                                            <span *ngIf="!userDetail.phone" class="not-found-content pl-2"><i>{{'global_no-infor' | translate}}</i></span>
+                                            <span *ngIf="!userDetail.phone" class="not-found-content pl-2"><em>{{'global_no-infor' | translate}}</em></span>
                                         </p>
                                     </div>
                                 </div>
@@ -53,7 +53,7 @@
                                     <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-note' | translate}}:</p>
                                     <div class="col-lg-9 col-md-8 col-8">
                                         <span *ngIf="userDetail.not" class="font-weight-bold">{{userDetail.not}}</span>
-                                        <span *ngIf="!userDetail.not"><i>{{'global_no-infor' | translate}}</i></span>
+                                        <span *ngIf="!userDetail.not"><em>{{'global_no-infor' | translate}}</em></span>
                                     </div>
                                 </div> 
                                 <div class="row mb-1">

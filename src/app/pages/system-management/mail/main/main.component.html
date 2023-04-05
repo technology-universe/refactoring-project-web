@@ -1,7 +1,7 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-email mdi-18px"></i></span> 
+            <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-email mdi-18px"></em></span> 
             {{'sidebar-menu-system_management_mail' | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
@@ -20,14 +20,14 @@
                         <form class="app-search mr-2">
                             <searchbox [id]='"searchMailSystemId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
-                        <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                        <button class="btn btn-primary" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
                     </div>
                 </div>
             </div>
             
             <div class="row">
                 <div class="col-12 text-right">
-                    <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalMails}}</b></span>
+                    <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{totalMails}}</strong></span>
                 </div>
                 <div class="col-12 pt-0 pb-0">
                     <div class="table-responsive">
@@ -46,16 +46,16 @@
                                 <tbody *ngIf="listMails.length > 0">
                                     <tr *ngFor="let email of listMails">
                                         <td *ngIf="email.address">{{email.address}}</td>
-                                        <td *ngIf="!email.address" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="!email.address" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                         <td *ngIf="email.host">{{renameHost(email.host)}}</td>
-                                        <td *ngIf="!email.host" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="!email.host" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                         <td *ngIf="email.port" class="text-center">{{email.port}}</td>
-                                        <td *ngIf="!email.port" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="!email.port" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                         <td *ngIf="checkMailProtocol(email.host) === 'SMTP'" class="text-center"><label class="badge badge-pill badge-bg-success">{{checkMailProtocol(email.host)}}</label></td>
                                         <td *ngIf="checkMailProtocol(email.host) === 'POP'" class="text-center"><label class="badge badge-pill badge-bg-warning">{{checkMailProtocol(email.host)}}</label></td>
                                         <td *ngIf="checkMailProtocol(email.host) === 'POP3'" class="text-center"><label class="badge badge-pill badge-bg-info">{{checkMailProtocol(email.host)}}</label></td>
                                         <td *ngIf="checkMailProtocol(email.host) === 'IMAP'" class="text-center"><label class="badge badge-pill badge-bg-primary">{{checkMailProtocol(email.host)}}</label></td>
-                                        <td *ngIf="checkMailProtocol(email.host) === 'non'" class="not-found-content text-center"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="checkMailProtocol(email.host) === 'non'" class="not-found-content text-center"><em>{{'global_no-infor' | translate}}</em></td>
                                         <td *ngIf="email.status === 1" class="text-center"><label class="badge badge-pill badge-bg-success">{{'global_status-active' | translate}}</label></td>
                                         <td *ngIf="email.status === 0" class="text-center"><label class="badge badge-pill badge-bg-danger">{{'global_status-inactive' | translate}}</label></td>
                                         <td class="text-center" ngbDropdown display="static">
@@ -65,11 +65,11 @@
                                             <button class="btn btn-action" title="{{'global_more' | translate}}" ngbDropdownToggle><span class="mdi mdi-dots-vertical"></span></button>
                                             <div class="dropdown-menu dropdown-menu-end navbar-dropdown custom-dropdown" ngbDropdownMenu aria-labelledby="profileDropdown">
                                                 <a [ngClass]="{'disabled': email.status === 1 ? true: null, 'cursor-disabled': email.status === 1 ? true: null}" class="dropdown-item" (click)="activateMail(email.id)">
-                                                    <i class="mdi mdi-play mr-2 text-success"></i>
+                                                    <em class="mdi mdi-play mr-2 text-success"></em>
                                                     {{'mail-active_config' | translate}}
                                                 </a>
                                                 <a class="dropdown-item" (click)="changePass(email.id)">
-                                                    <i class="mdi mdi-sync mr-2 text-warning"></i>
+                                                    <em class="mdi mdi-sync mr-2 text-warning"></em>
                                                     {{'mail-change_pass' | translate}}
                                                 </a>
                                             </div>  
@@ -79,7 +79,7 @@
                             </table>
                         </perfect-scrollbar>
                         <div class="mt-2" *ngIf="totalMails == 0">
-                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                            <em class="not-found-content">{{'global_not-found' | translate}}</em>
                         </div>
                         
                     </div>

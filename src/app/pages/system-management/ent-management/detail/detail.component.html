@@ -1,7 +1,7 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
           <ol class="breadcrumb">
@@ -30,7 +30,7 @@
                                     <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-fullname_rep' | translate}}:</p>
                                     <div class="col-lg-9 col-md-8 col-8">
                                         <span *ngIf="userDetail.firstName || userDetail.lastName" class="font-weight-bold">{{userDetail.lastName}} {{userDetail.firstName}}</span>
-                                        <span *ngIf="!(userDetail.firstName || userDetail.lastName)"><i>{{'global_no-infor' | translate}}</i></span>
+                                        <span *ngIf="!(userDetail.firstName || userDetail.lastName)"><em>{{'global_no-infor' | translate}}</em></span>
                                     </div>
                                 </div> 
                                 <div class="row mb-1">
@@ -46,17 +46,17 @@
                                         <p class="mb-3" title="{{'user-address' | translate}}">
                                             <span class="mdi mdi-home-map-marker text-primary"></span> 
                                             <span class="pl-2" *ngIf="userDetail.address">{{userDetail.address}}</span>
-                                            <span *ngIf="!userDetail.address" class="not-found-content pl-2"><i>{{'global_no-infor' | translate}}</i></span>
+                                            <span *ngIf="!userDetail.address" class="not-found-content pl-2"><em>{{'global_no-infor' | translate}}</em></span>
                                         </p>
                                         <p class="mb-3" title="{{'user-mail' | translate}}">
                                             <span class="mdi mdi-email-outline text-warning"></span> 
                                             <span class="pl-2" *ngIf="userDetail.email">{{userDetail.email}}</span>
-                                            <span *ngIf="!userDetail.email" class="not-found-content pl-2"><i>{{'global_no-infor' | translate}}</i></span>
+                                            <span *ngIf="!userDetail.email" class="not-found-content pl-2"><em>{{'global_no-infor' | translate}}</em></span>
                                         </p>
                                         <p class="mb-3" title="{{'user-phone' | translate}}">
                                             <span class="mdi mdi-phone text-success"></span> 
                                             <span class="pl-2" *ngIf="userDetail.phone">{{userDetail.phone}}</span>
-                                            <span *ngIf="!userDetail.phone" class="not-found-content pl-2"><i>{{'global_no-infor' | translate}}</i></span>
+                                            <span *ngIf="!userDetail.phone" class="not-found-content pl-2"><em>{{'global_no-infor' | translate}}</em></span>
                                         </p>
                                         <p class="mb-3" *ngIf="userDetail.secondPhone" title="{{'user-secondphone' | translate}}">
                                             <span class="mdi mdi-phone-plus-outline text-info"></span> 
@@ -92,21 +92,21 @@
                                         <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'ent-management-ent_type' | translate}}:</p>
                                         <div class="col-lg-9 col-md-8 col-8">
                                             <span *ngIf="baseEntData.objClass">{{baseEntData.objClass.name}}</span>
-                                            <span *ngIf="!baseEntData.objClass" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                            <span *ngIf="!baseEntData.objClass" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                         </div>
                                     </div> 
                                     <div class="row mb-1">
                                         <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'ent-management-ent_name' | translate}}:</p>
                                         <div class="col-lg-9 col-md-8 col-8">
                                             <span *ngIf="baseEntData.businessName">{{baseEntData.businessName}}</span>
-                                            <span *ngIf="!baseEntData.businessName" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                            <span *ngIf="!baseEntData.businessName" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                         </div>
                                     </div>
                                     <div class="row mb-1">
                                         <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'ent-management-ent_code' | translate}}:</p>
                                         <div class="col-lg-9 col-md-8 col-8">                           
                                             <span *ngIf="baseEntData.businessCode">{{baseEntData.businessCode}}</span>
-                                            <span *ngIf="!baseEntData.businessCode" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                            <span *ngIf="!baseEntData.businessCode" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                         </div>
                                     </div>
                                 </div>
@@ -115,7 +115,7 @@
                                         <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'ent-management-ent_type' | translate}}:</p>
                                         <div class="col-lg-9 col-md-8 col-8">
                                             <!-- <span *ngIf="baseEntData.objClass">{{baseEntData.objClass.name}}</span>
-                                            <span *ngIf="!baseEntData.objClass" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span> -->
+                                            <span *ngIf="!baseEntData.objClass" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span> -->
                                             <span>{{'ent-management-ent_of_industrial_cluster' | translate}}</span>
                                         </div>
                                     </div> 
@@ -123,23 +123,23 @@
                                         <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'ent-management-ent_name' | translate}}:</p>
                                         <div class="col-lg-9 col-md-8 col-8">
                                             <span *ngIf="entData.name">{{entData.name}}</span>
-                                            <span *ngIf="!entData.name" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                            <span *ngIf="!entData.name" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                         </div>
                                     </div>
                                     <div class="row mb-1">
                                         <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'ent-management-ent_code' | translate}}:</p>
                                         <div class="col-lg-9 col-md-8 col-8">                           
                                             <span *ngIf="entData.entCode">{{entData.entCode}}</span>
-                                            <span *ngIf="!entData.entCode" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                            <span *ngIf="!entData.entCode" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                         </div>
                                     </div>
                                 </div>
                                 <div *ngIf="!baseEntData.code && !entData.entCode">
-                                    <i class="not-found-content">{{'ent-management-no_reg_infor' | translate}}</i>
+                                    <em class="not-found-content">{{'ent-management-no_reg_infor' | translate}}</em>
                                 </div>
                             </div>
                             <div class="group-content pl-3" *ngIf="!userDetail.enterprise">
-                                <i class="not-found-content">{{'ent-management-no_reg_infor' | translate}}</i>
+                                <em class="not-found-content">{{'ent-management-no_reg_infor' | translate}}</em>
                             </div>
                         </div>
                     </div>

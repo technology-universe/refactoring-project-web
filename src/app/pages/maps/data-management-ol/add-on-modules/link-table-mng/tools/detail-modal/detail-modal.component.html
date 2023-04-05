@@ -28,17 +28,17 @@
                     <ng-container *ngFor="let item of showingData">
                         <tr>
                             <td [attr.rowspan]="(item.chemicalDangers && item.chemicalDangers.length) > 0 ? item.chemicalDangers.length : 1" *ngIf="item.tradeName">{{item.tradeName}}</td>
-                            <td [attr.rowspan]="(item.chemicalDangers && item.chemicalDangers.length) > 0 ? item.chemicalDangers.length : 1" *ngIf="!item.tradeName"><i class="not-found-content pl-2">{{'global_no-infor' | translate}}</i></td>
+                            <td [attr.rowspan]="(item.chemicalDangers && item.chemicalDangers.length) > 0 ? item.chemicalDangers.length : 1" *ngIf="!item.tradeName"><em class="not-found-content pl-2">{{'global_no-infor' | translate}}</em></td>
                             <td class="pl-2" *ngIf="item.chemicalDangers && item.chemicalDangers[0]">{{item.chemicalDangers[0].name}}</td>
                             <td *ngIf="item.chemicalDangers && item.chemicalDangers[0]" class="text-center">{{item.chemicalDangers[0].cas}}</td>
                             <td *ngIf="item.chemicalDangers && item.chemicalDangers[0]" class="text-center">{{item.chemicalDangers[0].chemicalFormula}}</td>
                             <td *ngIf="item.chemicalDangers && item.chemicalDangers[0]" class="text-center">{{item.chemicalDangers[0].content}}</td>
-                            <td *ngIf="!item.chemicalDangers || (item.chemicalDangers && !item.chemicalDangers.length)" colspan="4"><i class="not-found-content pl-2">{{'global_no-infor' | translate}}</i></td>
+                            <td *ngIf="!item.chemicalDangers || (item.chemicalDangers && !item.chemicalDangers.length)" colspan="4"><em class="not-found-content pl-2">{{'global_no-infor' | translate}}</em></td>
                             <td *ngIf="item.productBusinessScale" class="text-center w-15" [attr.rowspan]="(item.chemicalDangers && item.chemicalDangers.length)  ? item.chemicalDangers.length : 1">
                                 {{item.productBusinessScale}}
                             </td>
                             <td *ngIf="!item.productBusinessScale" class="text-center w-15" [attr.rowspan]="(item.chemicalDangers && item.chemicalDangers.length)  ? item.chemicalDangers.length : 1">
-                                <i class="not-found-content pl-2">{{'global_no-infor' | translate}}</i>
+                                <em class="not-found-content pl-2">{{'global_no-infor' | translate}}</em>
                             </td>
                             <td class="text-center" [attr.rowspan]="(item.chemicalDangers && item.chemicalDangers.length)  ? item.chemicalDangers.length : 1">
                                 <div *ngIf="item.purposeOperations && item.purposeOperations.length > 0">
@@ -47,7 +47,7 @@
                                     </ng-container>
                                 </div>
                                 <div *ngIf="!item.purposeOperations || (item.purposeOperations && item.purposeOperations.length == 0)">
-                                    <i class="not-found-content pl-2">{{'global_no-infor' | translate}}</i>
+                                    <em class="not-found-content pl-2">{{'global_no-infor' | translate}}</em>
                                 </div>
                             </td>
                         </tr>

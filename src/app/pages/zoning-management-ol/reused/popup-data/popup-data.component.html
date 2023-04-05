@@ -4,16 +4,16 @@
     <div class="card-header border-bottom">
         <div class="row p-0 pl-3">
             <div class="col-11 pt-1" (click)="headerClick()">
-                <p class="mb-0 pb-0 text-primary text-center"><b>{{'popup-data-title' | translate}}</b></p>
+                <p class="mb-0 pb-0 text-primary text-center"><strong>{{'popup-data-title' | translate}}</strong></p>
                 <span title="{{_title}}" class="popup-subtitle text-overflow text-center">{{_title}}</span>
             </div>
             <div class="col-1">
                 <button *ngIf="!_isMinimizePopup" class="btn-minimize" title="{{'global_minimize' | translate}}"
-                    (click)="tooglePopupSize()"><i class="mdi mdi-window-minimize mdi-18px"></i></button>
+                    (click)="tooglePopupSize()"><em class="mdi mdi-window-minimize mdi-18px"></em></button>
                 <button *ngIf="_isMinimizePopup" class="btn-minimize" title="{{'global_maximize' | translate}}"
-                    (click)="tooglePopupSize()"><i class="mdi mdi-window-maximize mdi-18px"></i></button>
-                <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i
-                        class="mdi mdi-window-close mdi-18px"></i></button>
+                    (click)="tooglePopupSize()"><em class="mdi mdi-window-maximize mdi-18px"></em></button>
+                <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><em
+                        class="mdi mdi-window-close mdi-18px"></em></button>
             </div>
         </div>
     </div>
@@ -23,8 +23,8 @@
                 <div>
                     <p class="title-group-data bg-title-basic p-2"> {{'popup-data-title_zoning' | translate}}
                         <button class="btn btn-action" (click)="toggleBasicInfor()">
-                            <i *ngIf="_isShowBasicInfor" class="mdi mdi-chevron-down"></i>
-                            <i *ngIf="!_isShowBasicInfor" class="mdi mdi-chevron-left"></i>
+                            <em *ngIf="_isShowBasicInfor" class="mdi mdi-chevron-down"></em>
+                            <em *ngIf="!_isShowBasicInfor" class="mdi mdi-chevron-left"></em>
                         </button>
                     </p>
                     <div *ngFor="let item of _basicInforData | keyvalue: orderBySeqNumber"
@@ -35,7 +35,7 @@
                             </div>
                             <div class="col-7 p-1">
                                 <span *ngIf="!item.value.value; else valueNotNull"
-                                    class="popup-content-value"><i>{{'global_no-infor' | translate}}</i></span>
+                                    class="popup-content-value"><em>{{'global_no-infor' | translate}}</em></span>
                                 <ng-template #valueNotNull>
                                     <span
                                         *ngIf="checkType(item.value.value) == 'object' && item.value.value.name; else showArray"
@@ -50,8 +50,8 @@
                                                 <div class="col-2 pr-3 text-right">
                                                     <button class="btn btn-success p-1"
                                                         title="{{'global_view-detail' | translate}}"
-                                                        (click)="openInfoModal(item.value.name, item.value.value)"><i
-                                                            class="mdi mdi-dots-vertical"></i></button>
+                                                        (click)="openInfoModal(item.value.name, item.value.value)"><em
+                                                            class="mdi mdi-dots-vertical"></em></button>
                                                 </div>
                                             </div>
                                             <div *ngIf="!item.value.value[0]" class="row w-100">
@@ -72,8 +72,8 @@
                 <div>
                     <p class="title-group-data bg-title-detail p-2">{{'popup-data-title_detail' | translate}}
                         <button class="btn btn-action" (click)="toggleDetailInfor()">
-                            <i *ngIf="_isShowDetailInfor" class="mdi mdi-chevron-down"></i>
-                            <i *ngIf="!_isShowDetailInfor" class="mdi mdi-chevron-left"></i>
+                            <em *ngIf="_isShowDetailInfor" class="mdi mdi-chevron-down"></em>
+                            <em *ngIf="!_isShowDetailInfor" class="mdi mdi-chevron-left"></em>
                         </button>
                     </p>
                     <div *ngFor="let item of _detailInforData | keyvalue: orderBySeqNumber"
@@ -84,7 +84,7 @@
                             </div>
                             <div class="col-7 p-1">
                                 <span *ngIf="!item.value.value; else valueNotNull"
-                                    class="popup-content-value"><i>{{'global_no-infor' | translate}}</i></span>
+                                    class="popup-content-value"><em>{{'global_no-infor' | translate}}</em></span>
                                 <ng-template #valueNotNull>
                                     <span
                                         *ngIf="checkType(item.value.value) == 'object' && item.value.value.name; else showArray"
@@ -99,8 +99,8 @@
                                                 <div class="col-2 pr-3 text-right">
                                                     <button class="btn btn-success p-1"
                                                         title="{{'global_view-detail' | translate}}"
-                                                        (click)="openInfoModal(item.value.name, item.value.value)"><i
-                                                            class="mdi mdi-dots-vertical"></i></button>
+                                                        (click)="openInfoModal(item.value.name, item.value.value)"><em
+                                                            class="mdi mdi-dots-vertical"></em></button>
                                                 </div>
                                             </div>
                                             <div *ngIf="!item.value.value[0]" class="row w-100">
@@ -122,8 +122,8 @@
                 <!-- <div>
                     <p class="title-group-data bg-title-zoning p-2"> {{'popup-data-title_zoning_decision' | translate}}
                         <button class="btn btn-action" (click)="toggleZoningInfor()">
-                            <i *ngIf="_isShowZoningInfor" class="mdi mdi-chevron-down"></i>
-                            <i *ngIf="!_isShowZoningInfor" class="mdi mdi-chevron-left"></i>
+                            <em *ngIf="_isShowZoningInfor" class="mdi mdi-chevron-down"></em>
+                            <em *ngIf="!_isShowZoningInfor" class="mdi mdi-chevron-left"></em>
                         </button>
                     </p>
                     <div *ngFor="let item of _zoningInfoData | keyvalue: orderBySeqNumber"
@@ -134,7 +134,7 @@
                             </div>
                             <div class="col-7 p-1">
                                 <span *ngIf="!item.value.value; else valueNotNull"
-                                    class="popup-content-value"><i>{{'global_no-infor' | translate}}</i></span>
+                                    class="popup-content-value"><em>{{'global_no-infor' | translate}}</em></span>
                                 <ng-template #valueNotNull>
                                     <span
                                         *ngIf="checkType(item.value.value) == 'object' && item.value.value.name; else showArray"
@@ -149,8 +149,8 @@
                                                 <div class="col-2 pr-3 text-right">
                                                     <button class="btn btn-success p-1"
                                                         title="{{'global_view-detail' | translate}}"
-                                                        (click)="openInfoModal(item.value.name, item.value.value)"><i
-                                                            class="mdi mdi-dots-vertical"></i></button>
+                                                        (click)="openInfoModal(item.value.name, item.value.value)"><em
+                                                            class="mdi mdi-dots-vertical"></em></button>
                                                 </div>
                                             </div>
                                             <div *ngIf="!item.value.value[0]" class="row w-100">
@@ -173,11 +173,11 @@
         </perfect-scrollbar>
     </div>
     <div class="card-footer text-right border-top btn-action-group" [hidden]="_isMinimizePopup">
-        <button type="button" class="btn-action-popup text-primary" title="{{'global_share' | translate}}" (click)="handleShareLink()"><i class="mdi mdi-link-variant"></i></button>
-        <button type="button" class="btn-action-popup text-primary" title="{{'global_update_min' | translate}}" (click)="updateFeature()"><i class="mdi mdi-pencil"></i></button>
-        <button type="button" class="btn-action-popup text-danger" title="{{'global_delete' | translate}}" (click)="openDeleteModal()"><i class="mdi mdi-delete"></i></button>
+        <button type="button" class="btn-action-popup text-primary" title="{{'global_share' | translate}}" (click)="handleShareLink()"><em class="mdi mdi-link-variant"></em></button>
+        <button type="button" class="btn-action-popup text-primary" title="{{'global_update_min' | translate}}" (click)="updateFeature()"><em class="mdi mdi-pencil"></em></button>
+        <button type="button" class="btn-action-popup text-danger" title="{{'global_delete' | translate}}" (click)="openDeleteModal()"><em class="mdi mdi-delete"></em></button>
         <button type="button" class="btn-action-popup text-dark" title="{{'global_close' |
-        translate}}" (click)="close()"><i class="mdi mdi-cancel"></i></button>
+        translate}}" (click)="close()"><em class="mdi mdi-cancel"></em></button>
     </div>
 </div>
 <zoning-popup-extend [position]="position" (onAction)=actionPopupExtend($event)></zoning-popup-extend>

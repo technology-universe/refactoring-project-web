@@ -6,7 +6,7 @@
                 title="{{ 'global_back' | translate }}"
                 (click)="handleBack($event)"
             >
-                <i class="mdi mdi-keyboard-backspace"></i>
+                <em class="mdi mdi-keyboard-backspace"></em>
             </button>
             {{ "create_document_tool-title" | translate }}
         </h3>
@@ -168,14 +168,14 @@
                             class="btn btn-primary mb-2"
                             (click)="handleSubmit($event)"
                         >
-                            <i class="mdi mdi-plus"></i>
+                            <em class="mdi mdi-plus"></em>
                             {{ "global_create" | translate }}
                         </button>
                         <button
                             class="btn btn-secondary mb-2"
                             (click)="handleReset($event)"
                         >
-                            <i class="mdi mdi-refresh"></i>
+                            <em class="mdi mdi-refresh"></em>
                             {{ "global_reset" | translate }}
                         </button>
                     </div>
@@ -191,9 +191,9 @@
                                     "create_document_tool-general_information"
                                         | translate
                                 }}
-                                <i
+                                <em
                                     class="mdi mdi-information-outline text-info ml-2 colorinformation"
-                                ></i>
+                                ></em>
                             </ng-template>
                             <ng-template ngbTabContent>
                                 <!-- <info-general [generalData]="generalData" ></info-general>

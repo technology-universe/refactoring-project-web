@@ -6,8 +6,8 @@
     <div class="card-header">
         <div class="row">
         <h3 class="page-title text-uppercase">
-            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
-                    class="mdi mdi-keyboard-backspace"></i></button>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
+                    class="mdi mdi-keyboard-backspace"></em></button>
         </h3>
         <h4 class="title font-weight-bold pt-2 pl-2">
             <span *ngIf="isCreatePage">{{titleCreate}}</span>
@@ -36,21 +36,21 @@
                                         <div *ngIf="control.parameters !== ''" class="input-group-append">
                                             <button class="btn btn-success ml-2" title="Danh sách tiêu chí"
                                                 (click)="openPlanningDetail(control.parameters)"
-                                                [hidden]="isDisabledButton"><i
-                                                    class="mdi mdi-dots-horizontal"></i></button>
+                                                [hidden]="isDisabledButton"><em
+                                                    class="mdi mdi-dots-horizontal"></em></button>
                                         </div>
                                         <div *ngIf="control.key === 'AttachedFile'" class="input-group-append">
                                             <button *ngIf="isCreatePage" class="btn btn-success ml-2"
                                                 title="{{'upload-file-title' | translate}}"
                                                 (click)="openUploadFileModal()">
-                                                <i class="mdi mdi-upload"></i></button>
+                                                <em class="mdi mdi-upload"></em></button>
                                             <button *ngIf="!isCreatePage" class="btn btn-success ml-2"
                                                 title="{{'upload-file-title' | translate}}"
                                                 (click)="openUploadFileModal()">
-                                                <i class="mdi mdi-upload"></i></button>
+                                                <em class="mdi mdi-upload"></em></button>
                                             <button *ngIf="!isCreatePage" class="btn btn-warning ml-2"
                                                 title="{{'file-download-title' | translate}}" (click)="downloadFile()">
-                                                <i class="mdi mdi-download"></i></button>
+                                                <em class="mdi mdi-download"></em></button>
                                         </div>
                                         <select [formControlName]="control.key" [id]="control.key"
                                             *ngIf="control.componentUI == 'Combobox(SingleChoice)'"
@@ -159,8 +159,8 @@
                                         disabled>
                                     <div class="input-group-append">
                                         <button class="btn btn-success ml-2" title="Danh sách tiêu chí"
-                                            (click)="openTargetPlanning()" [hidden]="isDisabledButton"><i
-                                                class="mdi mdi-dots-horizontal"></i></button>
+                                            (click)="openTargetPlanning()" [hidden]="isDisabledButton"><em
+                                                class="mdi mdi-dots-horizontal"></em></button>
                                     </div>
                                 </div>
                             </div>
@@ -176,8 +176,8 @@
                                         placeholder="(Chưa có nhật ký quy hoạch nào)" value="{{ diary }}" disabled>
                                     <div class="input-group-append">
                                         <button class="btn btn-success ml-2" title="Danh sách nhật ký quy hoạch"
-                                            (click)="openDiaryPlanning()" [hidden]="isDisabledButton"><i
-                                                class="mdi mdi-dots-horizontal"></i></button>
+                                            (click)="openDiaryPlanning()" [hidden]="isDisabledButton"><em
+                                                class="mdi mdi-dots-horizontal"></em></button>
                                     </div>
                                 </div>
                             </div>

@@ -2,8 +2,8 @@
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <h3 class="page-title text-uppercase">
-                <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
-                        class="mdi mdi-keyboard-backspace"></i></button>
+                <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
+                        class="mdi mdi-keyboard-backspace"></em></button>
                 {{"busi-proc-criteria-config_title" | translate}}
             </h3>
         </h3>
@@ -31,14 +31,14 @@
                             <span class="title">{{'busi-proc-criteria-general-title' | translate}}</span>
                         </div>
                         <div class="col-12 text-right">
-                            <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{treeCriterias.length}}</b></span>
+                            <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{treeCriterias.length}}</strong></span>
                         </div>            
                         <p-treeTable [scrollable]="true" [value]="treeCriterias"
                             [loading]="isLoadingLeft"
                             [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
                             selectionMode="checkbox" [(selection)]="selectedCriterias"
                             styleClass="p-treetable-sm" [scrollable]="true"
-                            scrollHeight="calc(100vh - 17rem)">
+                            scrollHeight="calc(100vh - 17rem)" class="p-treetable">
                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                                 <tr>
                                     <td style="width: 90% !important">
@@ -66,7 +66,7 @@
                             </ng-template>
                             <ng-template pTemplate="emptymessage">
                                 <tr>
-                                    <td><i class="not-found-content">{{'global_not-found' | translate}}</i></td>
+                                    <td><em class="not-found-content">{{'global_not-found' | translate}}</em></td>
                                 </tr>
                             </ng-template>
                         </p-treeTable>
@@ -106,7 +106,7 @@
                             <span class="sub-title">{{admstrProcedName}}</span>
                         </div>
                         <div class="col-12 text-right">
-                            <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{treeAdmstrProcedCriteria.length}}</b></span>
+                            <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{treeAdmstrProcedCriteria.length}}</strong></span>
                         </div>         
                         <p-treeTable [scrollable]="true" [value]="treeAdmstrProcedCriteria"
                             [loading]="isLoadingRight"
@@ -114,7 +114,7 @@
                             columnResizeMode="expand" 
                             selectionMode="checkbox" [(selection)]="selectedAdmstrProcedCriterias"
                             styleClass="p-treetable-sm"
-                            [scrollable]="true" scrollHeight="calc(100vh - 18rem)">
+                            [scrollable]="true" scrollHeight="calc(100vh - 18rem)" class="p-treetable">
                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                                 <tr>
                                     <td style="width: 90% !important">
@@ -139,7 +139,7 @@
                             </ng-template>
                             <ng-template pTemplate="emptymessage">
                                 <tr>
-                                    <td><i class="not-found-content">{{'global_not-found' | translate}}</i></td>
+                                    <td><em class="not-found-content">{{'global_not-found' | translate}}</em></td>
                                 </tr>
                             </ng-template>
                         </p-treeTable>

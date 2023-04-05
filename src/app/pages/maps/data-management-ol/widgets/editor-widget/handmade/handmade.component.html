@@ -1,6 +1,6 @@
 <div class="text-note">
   <p class="mb-2">
-    <i>{{ "editor-widget-note_infor" | translate }} {{ selectedLayer.name }}</i>
+    <em>{{ "editor-widget-note_infor" | translate }} {{ selectedLayer.name }}</em>
   </p>
   <p class="warning-status ml-0">
     {{ "editor-widget-note_infor_vn2000" | translate }}
@@ -22,7 +22,7 @@
       (click)="handleToggleInputCoordinate(true)"
       title="{{ 'editor-widget-fill_input' | translate }}"
     >
-      <i class="mdi mdi-pencil-box-outline"></i>
+      <em class="mdi mdi-pencil-box-outline"></em>
     </button>
     <button
       class="btn btn-secondary"
@@ -30,14 +30,14 @@
       (click)="handleToggleInputCoordinate(false)"
       title="{{ 'editor-widget-cancel_fill_input' | translate }}"
     >
-      <i class="mdi mdi-pencil-off"></i>
+      <em class="mdi mdi-pencil-off"></em>
     </button>
     <button
       class="btn btn-secondary"
       (click)="handleCancelAdd()"
       title=" {{ 'editor-widget-cancel_add' | translate }}"
     >
-      <i class="mdi mdi-close"></i>
+      <em class="mdi mdi-close"></em>
     </button>
   </div>
 </div>
@@ -45,45 +45,45 @@
   <div class="card-body content">
     <div class="text-center">
       <div class="mt-4 mb-4">
-        <i
+        <em
           *ngIf="selectedLayer.shapeType === DRAW_TYPE.Point"
           class="mdi mdi-map-marker-plus-outline mdi-36px text-primary"
-        ></i>
-        <i
+        ></em>
+        <em
           *ngIf="selectedLayer.shapeType === DRAW_TYPE.Polygon"
           class="mdi mdi-map-plus mdi-36px text-primary"
-        ></i>
+        ></em>
       </div>
     </div>
     <div class="mt-4 mb-4">
       {{ "editor-widget-add_feature_1" | translate }}
-      <b>{{ selectedLayer.name }}</b>
+      <strong>{{ selectedLayer.name }}</strong>
       {{ "editor-widget-add_feature_2" | translate }}
       <ng-container *ngIf="selectedLayer.shapeType === DRAW_TYPE.Polygon">
         <ng-container *ngIf="coordinateData?.shape?.coordinates?.length">
           <div *ngFor="let coordinate of coordinateData?.shape?.coordinates[0]">
-            <b>[{{ coordinate }}]</b>
+            <strong>[{{ coordinate }}]</strong>
           </div>
         </ng-container>
       </ng-container>
       <ng-container *ngIf="selectedLayer.shapeType === DRAW_TYPE.Point">
-        <b>[{{ coordinateData?.shape?.coordinates }}]</b>
+        <strong>[{{ coordinateData?.shape?.coordinates }}]</strong>
       </ng-container>
       <span *ngIf="selectedLayer.shapeType === DRAW_TYPE.Point">
         {{ "editor-widget-add_feature_3" | translate }}
-        <b>{{
+        <strong>{{
           coordinateData?.ward?.name
             ? coordinateData?.ward?.name
             : ("global_unknown" | translate)
-        }}</b
+        }}</strong
         >,
         {{ coordinateData?.district?.type }}
-        <b>
+        <strong>
           {{
             coordinateData?.district?.name
               ? coordinateData?.district?.name
               : ("global_unknown" | translate)
-          }}</b
+          }}</strong
         >.
       </span>
       <p *ngIf="this.coordinateData?.error" class="error-status mb-0 ml-0">
@@ -100,7 +100,7 @@
           (click)="handleSubmitAdd()"
           title="{{ 'global_submit' | translate }}"
         >
-          <i class="mdi mdi-check mdi-18x text-success"></i>
+          <em class="mdi mdi-check mdi-18x text-success"></em>
         </button>
       </div>
       <div class="flex-fill">
@@ -109,7 +109,7 @@
           (click)="handleRefreshAdd()"
           title="{{ 'global_refresh' | translate }}"
         >
-          <i class="mdi mdi-refresh mdi-18x text-info"></i>
+          <em class="mdi mdi-refresh mdi-18x text-info"></em>
         </button>
       </div>
       <div class="flex-fill">
@@ -118,7 +118,7 @@
           (click)="handleCancelAdd()"
           title="{{ 'global_cancel' | translate }}"
         >
-          <i class="mdi mdi-cancel mdi-18x text-secondary"></i>
+          <em class="mdi mdi-cancel mdi-18x text-secondary"></em>
         </button>
       </div>
     </div>
@@ -128,7 +128,7 @@
   <div class="card-body content">
     <div class="mt-4 mb-4">
       {{ "editor-widget-note_continue_adding" | translate }}
-      <b>{{ selectedLayer.name }}</b>
+      <strong>{{ selectedLayer.name }}</strong>
     </div>
   </div>
   <div class="card-footer text-center">
@@ -138,14 +138,14 @@
         (click)="handleContinueAdding()"
         title="{{ 'global_continue' | translate }}"
       >
-        <i class="mdi mdi-refresh"></i> {{ "global_continue" | translate }}
+        <em class="mdi mdi-refresh"></em> {{ "global_continue" | translate }}
       </button>
       <button
         class="btn btn-danger"
         (click)="handleCancelContinueAdding()"
         title="{{ 'global_cancel' | translate }}"
       >
-        <i class="mdi mdi-cancel"></i> {{ "global_cancel" | translate }}
+        <em class="mdi mdi-cancel"></em> {{ "global_cancel" | translate }}
       </button>
     </div>
   </div>
