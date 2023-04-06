@@ -449,7 +449,6 @@ export class CreateComponent implements OnInit {
     const formData = new FormData();
     formData.append('Name', 'InspectionPlan');
     formData.append('File', file);
-    console.log(formData);
     this.planService.importExcelPlan(formData).subscribe(response => {
       const result = response as ApiReturnModel;
       if (result.code == 0) {
