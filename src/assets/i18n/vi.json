@@ -180,6 +180,7 @@
     "global_delete-file": "Xóa tập tin",
     "global_view-file": "Xem tập tin đính kèm", 
     "global_selectbox-status": "Chọn trạng thái", 
+    "global_selectbox-objclass": "Chọn đối tượng", 
 
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
@@ -325,6 +326,9 @@
     "sidebar-menu-business_report_sample": "Mẫu báo cáo",
     "sidebar-menu-business_report_provide_infor": "Cung cấp thông tin",
     "sidebar-menu-business_report_data_synthesis": "Tổng hợp số liệu",
+    "sidebar-menu-business_report_data_confirm": "Kiểm duyệt số liệu",
+    "sidebar-menu-form_report_data_confirm": "Kiểm duyệt dữ liệu",
+    "sidebar-menu-form_report_confirm": "Kiểm duyệt báo cáo",
     "sidebar-menu-business_report_template": "Mẫu báo cáo doanh nghiệp",
     "sidebar-menu-data_sharing": "Chia sẻ dữ liệu",
     "sidebar-menu-zoning-management": "Quản lý quy hoạch",
@@ -809,8 +813,15 @@
     "enterprise-simple-report-management-action": "Thao tác",
 
 
-
-
+    "enterprise-report-management-type": "Loại báo cáo",
+    "enterprise-report-form-amount": "Số lượng báo cáo cần kiểm duyệt",
+    "enterprise-report-form-list": "Danh sách báo cáo",
+    "enterprise-report-form-delete-title": "Xóa báo cáo từ doanh nghiệp!",
+    "enterprise-report-form-delete-subtitle": "Sau khi xóa, dữ liệu báo cáo từ doanh nghiệp sẽ không được phục hồi",
+    "enterprise-report-form-delete-success": "Xóa báo cáo thành công",
+    "enterprise-report-form-accept-title": "Kiểm duyệt báo cáo từ doanh nghiệp!",
+    "enterprise-report-form-accept-subtitle": "Bạn chắc chắn kiểm duyệt tất cả báo cáo đã chọn?",
+    "enterprise-report-form-accept-success": "Kiểm duyệt báo cáo thành công",
 
 
 

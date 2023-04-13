@@ -1,0 +1,50 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { environment } from '@env/environment';
+import { TranslateService } from '@ngx-translate/core';
+import { ConstantReport } from '@app/core/constant/api-report/Constant';
+import { LayerConstant } from '@app/core/constant/api-main/Layer_Constant';
+
+@Injectable({
+    providedIn: 'root'
+})
+export class ReportConfirmService {
+    systemApiUrl = environment.SYSTEM_API_URL;
+    mainApiUrl = environment.MAIN_API_URL;
+    reportConfirmAPI = environment.ITD_API_URL;
+
+    constructor(
+        private http: HttpClient,
+        public translate: TranslateService
+    ) { } 
+
+    getReportConfirm(code: string,subCode: string, searchKey:string, page:number) {
+        const url = this.reportConfirmAPI.concat(LayerConstant.ENTERPRISE_POST_GET_LIST_BY_CODE_PAGING)
+        .replace('{extraCode}',code)
+        .replace('{extraSubCode}',subCode == null || !subCode ? '' : subCode)
+        .replace('{sortBy}', 'createdAt')
+        .replace('{page}', page.toString())
+        .replace('{searchKey}', searchKey)
+        return this.http.get(url);
+    }
+    updateReportConfirm(code: string, subCode: string, data:any) {
+        const url = this.reportConfirmAPI.concat(LayerConstant.ENTERPRISE_POST_UPDATE_BY_ID)
+        .replace('{extraCode}',code)
+        .replace('{extraSubCode}',subCode == null || !subCode ? '' : subCode)
+        .replace('{id}',data.id)
+        return this.http.put(url,data);
+    }
+    updateListReportConfirm(code: string, subCode: string, data:any) {
+        const url = this.reportConfirmAPI.concat(LayerConstant.ENTERPRISE_POST_UPDATE_LIST_BY_ID)
+        .replace('{extraCode}',code)
+        .replace('/{extraSubCode}',subCode == null || !subCode ? '' : "/"+subCode)
+        return this.http.put(url,data);
+    }
+    deleteReportConfirm(code: string, subCode: string, id:any) {
+        const url = this.reportConfirmAPI.concat(LayerConstant.ENTERPRISE_POST_UPDATE_BY_ID)
+        .replace('{extraCode}',code)
+        .replace('/{extraSubCode}',subCode == null || !subCode ? '' : "/"+subCode)
+        .replace('{id}',id)
+        return this.http.delete(url);
+    }
+}

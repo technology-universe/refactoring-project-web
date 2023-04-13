@@ -50,4 +50,5 @@ export const ConstantReport = {
   ESR_LIST_AGGRE_REPORT: '/ESRReportData/businessReportGeneral?sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}',
   ESR_LIST_AGGRE_REPORT_DOWNLOAD: 'ESRReportData/exportDocument?sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}&reportTemplateCode={reportTemplateCode}&docType={docType}&businessCodes={businessCodes}'
 
+  
 }

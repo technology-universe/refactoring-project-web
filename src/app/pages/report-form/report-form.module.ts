@@ -6,6 +6,7 @@ import { ReportFormRoutingModule } from './report-form-routing.module';
 import { NgxGraphModule } from '@swimlane/ngx-graph';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 
+
 @NgModule({
   declarations: [],
   imports: [
