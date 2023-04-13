@@ -23,7 +23,7 @@ export class LayerListComponent implements OnInit {
    ******************************/ 
   @Output() onChecked = new EventEmitter<object>();
   @Output() onToggleQHPKSDD = new EventEmitter<boolean>();
-  @Output() onZoomToLayer = new EventEmitter<string>();
+  @Output() onZoomToLayer = new EventEmitter<object>();
   @Output() onClose = new EventEmitter<object>();
   //permission
   _permissionViewType: PermissionType = PermissionType.view;
@@ -171,7 +171,7 @@ export class LayerListComponent implements OnInit {
     this.isCollapseZoningLayer = !this.isCollapseZoningLayer;
   }
 
-  zoomToLayer(layerId: string){
-    this.onZoomToLayer.emit(layerId)
+  zoomToLayer(layer: LayerListModel){
+    this.onZoomToLayer.emit(layer)
   }
 }

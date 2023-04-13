@@ -449,6 +449,29 @@ export class MainComponent implements AfterViewInit {
     }
   }
 
+  handleZoomToLayer($event) {
+    const data = $event as LayerListModel;
+    if (!data) return;
+
+    const layer = this.sortedListLayers.find(layer => layer.code === data?.code && layer.subCode === data?.subCode);
+    if (!layer) return;
+
+    const features = layer.vectorImageLayer.getSource().getFeatures();
+    if (!features?.length) 
+    {
+      const errorMessage = this.translate.instant('map-layer-list-no-marker');
+      this.toast.warning(errorMessage);
+      return;
+    }
+
+    const feature = features[0];
+    const geometry = feature.getGeometry();
+    const coordinates = (geometry as Point | Polygon).getFirstCoordinate();
+    const maxResolution = this._singleHighlightLayer.getMaxResolution();
+    const zoom = this._view.getZoomForResolution(maxResolution);
+    this.mapService.goTo(this._view, coordinates, Math.ceil(zoom));
+  }
+
   //#endregion
 
   //#region Event (Search Widget)

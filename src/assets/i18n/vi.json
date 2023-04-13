@@ -1806,6 +1806,7 @@
     "map-toogle_to_imagery": "Chuyển sang bản đồ vệ tinh",
     "map-basemap": "Lớp bản đồ nền",
     "map-layer-list": "Lớp bản đồ chuyên đề",
+    "map-layer-list-no-marker": "Không có điểm dữ liệu",
     "map-search": "Tìm kiếm",
     "map-search-attr": "Thuộc tính",
     "map-search-area": "Không gian",
