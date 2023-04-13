@@ -337,25 +337,25 @@ export class PermissionComponent implements OnInit {
       if (arr.length > 0 && arr.length >= this.showingData.length) {
         if (action == 'view') {
           check = true;
-          arr.map((perm: _PermissionModel) => {
+          arr.forEach((perm: _PermissionModel) => {
             if (perm.allowView == 0) check = false;
           });
         }
         if (action == 'update') {
           check = true;
-          arr.map((perm: _PermissionModel) => {
+          arr.forEach((perm: _PermissionModel) => {
             if (perm.allowUpdate == 0) check = false;
           });
         }
         if (action == 'create') {
           check = true;
-          arr.map((perm: _PermissionModel) => {
+          arr.forEach((perm: _PermissionModel) => {
             if (perm.allowCreate == 0) check = false;
           });
         }
         if (action == 'delete') {
           check = true;
-          arr.map((perm: _PermissionModel) => {
+          arr.forEach((perm: _PermissionModel) => {
             if (perm.allowDelete == 0) check = false;
           });
         }
@@ -663,10 +663,6 @@ export class PermissionComponent implements OnInit {
       node.data.allowDelete === false
         ? node.data.allowDelete
         : node.data?.allowPerm != 0 && node.data?.allowPerm != 2;
-    node.data.allowDelete =
-      node.data.allowDelete === false
-        ? node.data.allowDelete
-        : node.data.allowDelete;
     listSelectedNode.push(node);
 
     const listValidSelectedNode = listSelectedNode.filter((selectedNode) => {

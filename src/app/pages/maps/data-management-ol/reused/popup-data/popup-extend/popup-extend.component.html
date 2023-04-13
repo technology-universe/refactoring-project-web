@@ -3,14 +3,14 @@
     *ngIf="!isHiddenPopup"
 >
     <div class="card-header">
-        <p class="mb-0 pb-0 text-center"><b>{{'popup-info-modal-title' | translate}}</b></p> 
+        <p class="mb-0 pb-0 text-center"><strong>{{'popup-info-modal-title' | translate}}</strong></p> 
         <span class="popup-subtitle text-overflow text-center">{{title | translate}}</span>
-        <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-window-close mdi-18px"></i></button>
+        <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><em class="mdi mdi-window-close mdi-18px"></em></button>
     </div>
     <div class="card-body p-1">
 
         <div class="text-right">
-            <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{showingData.length}}</b></span>
+            <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{showingData.length}}</strong></span>
         </div>
 
         <div class="table-responsive mt-2">
@@ -33,13 +33,13 @@
                     </tbody> 
                 </table>
                 <div class="mt-2" *ngIf="showingData.length == 0">
-                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                    <em class="not-found-content">{{'global_not-found' | translate}}</em>
                 </div>   
             </perfect-scrollbar>
         </div>
     </div>
     <div class="card-footer text-right">
-        <!-- <button type="button" class="btn btn-light" (click)="close()"><i class="mdi mdi-cancel"></i> {{'global_close' | translate}}</button> -->
+        <!-- <button type="button" class="btn btn-light" (click)="close()"><em class="mdi mdi-cancel"></em> {{'global_close' | translate}}</button> -->
         <div *ngIf="showingData.length">
             <ngb-pagination 
                 [(page)]="page" 

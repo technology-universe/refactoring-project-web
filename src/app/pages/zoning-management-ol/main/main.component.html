@@ -13,9 +13,12 @@
       (onSave)="onSavePopupUpdate($event)"
     ></zoning-popup-editor>
     <add-on-widget
+      [isCapturing]="isCapturing"
+      (onCapture)="handleCapture($event)"
+      (onMeasure)="handleMeasure($event)"
+      (onZoom)="handleZoom($event)"
       (onGoToHome)="handleGoToHome($event)"
       (onTrackPosition)="handleTrackPosition($event)"
-      (onZoom)="handleZoom($event)"
     ></add-on-widget>
     <layer-list
       (onChecked)="handleToggleLayer($event)"
@@ -69,28 +72,28 @@
         (click)="openLayerlist()"
         title="{{ 'map-layer_list' | translate }}"
       >
-        <i class="mdi mdi-layers mdi-18px"></i>
+        <em class="mdi mdi-layers mdi-18px"></em>
       </button>
       <button
         class="btn btn-action"
         (click)="openZoningForm()"
         title="{{ 'map-layer_changetype' | translate }}"
       >
-        <i class="mdi mdi-format-list-bulleted mdi-18px"></i>
+        <em class="mdi mdi-format-list-bulleted mdi-18px"></em>
       </button>
       <button
         class="btn btn-action"
         (click)="openSearchWidget()"
         title="{{ 'map-search_widget' | translate }}"
       >
-        <i class="mdi mdi-magnify mdi-18px"></i>
+        <em class="mdi mdi-magnify mdi-18px"></em>
       </button>
       <button
         class="btn btn-action"
         (click)="openEditorWidget()"
         title="{{ 'map-editor_widget' | translate }}"
       >
-        <i class="mdi mdi-pencil mdi-18px"></i>
+        <em class="mdi mdi-pencil mdi-18px"></em>
       </button>
       <!-- <button
         class="btn btn-action"
@@ -121,7 +124,13 @@
         />
       </button> -->
     </div>
-  </div>
+  </div>  
+  <ng-container *ngIf="isCropScreen">  
+    <div class="wrapper" #wrapper></div>
+    <div class="wrapper-crop-screen">
+      <ngx-capture [target]="map" (resultImage)="handleSaveImage($event)"></ngx-capture>
+    </div>
+  </ng-container>
 </div>
 
 <div class="ol-scale-line ol-unselectable" #scaleLine></div>

@@ -8,6 +8,8 @@ import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { combineLatest } from 'rxjs';
+import { BasicService } from '@app/core/services/basic/basic.service';
 
 @Component({
   selector: 'group-config',
@@ -18,6 +20,10 @@ export class GroupConfigComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @Output() onAddLayersSuccess = new EventEmitter<LayerGroupModel>();
 
+  listReorderLayers: LayerListModel[] = [];
+  listShowLayer: LayerListModel[] = [];
+  isLayerReorderMode: boolean = false;
+
   selectedGroup: LayerGroupModel = new LayerGroupModel;
   totalLayers: number = 0;
   groupLayers: LayerListModel[] = [];
@@ -26,12 +32,18 @@ export class GroupConfigComponent implements OnInit {
   pageSize: number = 10;
 
   @ViewChild(AddLayerModalComponent) _addLayerModal: AddLayerModalComponent;
-  @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
+  @ViewChild('deleteModal') _deleteModal: ConfirmModalComponent;
+  @ViewChild('reorderModal') _reorderModal: ConfirmModalComponent;
   title: string = "group_layer-group_config_delete_title";
   subTitle: string = "group_layer-group_config_delete_subtitle";
   modalType: string = "delete";
 
-  constructor(private authService: AuthService, public toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService) { }
+  //reorder modal
+  reorderTitle: string = "group_layer-reorder_title";
+  reorderSubTitle: string = "group_layer-reorder_subtitle";
+  reorderModalType: string= "update";
+
+  constructor(private authService: AuthService, public toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, private basicService: BasicService) { }
 
   ngOnInit(): void {
   }
@@ -40,7 +52,9 @@ export class GroupConfigComponent implements OnInit {
     this.selectedGroup = group;
     this.page = 1;
     this.groupLayers = this.selectedGroup.childrend;
+    this.groupLayers.sort((g1, g2) => g1.seqNumInGroup > g2.seqNumInGroup ? 1 : g1.seqNumInGroup < g2.seqNumInGroup ? -1 : 0);
     this.totalLayers = this.groupLayers ? this.groupLayers.length : 0;
+    this.listReorderLayers = this.groupLayers.map(group => ({...group}));
   }
 
   openCreateModal(){
@@ -95,4 +109,66 @@ export class GroupConfigComponent implements OnInit {
     })
   }
 
+  handleToggleLayerReorderMode() {
+    this.isLayerReorderMode = !this.isLayerReorderMode;
+
+    if (!this.isLayerReorderMode) {
+      this._reorderModal.open(null);
+    }
+  }
+  
+  handleConfirmReorder($event) {
+    this.listReorderLayers = this.listReorderLayers.map((value, index, array) => {
+      value.seqNumInGroup = index + 1;
+      return value;
+    });
+
+    const listUpdateLayer = this.listReorderLayers.filter(reorderLayer => {
+      return this.groupLayers.some(group => group.id === reorderLayer.id && group.seqNumInGroup !== reorderLayer.seqNumInGroup);
+    })
+
+    if (!listUpdateLayer?.length) {
+      this._reorderModal.close();
+      return;
+    }
+    
+    const listUpdateGroupRequest = listUpdateLayer.map(updateLayer => {
+      const updateLayerModel = new LayerListModel();
+      updateLayerModel.code = updateLayer.code;
+      updateLayerModel.name = updateLayer.name;
+      updateLayerModel.seqNumInGroup = updateLayer.seqNumInGroup;
+      return this.layerListService.updateLayer(updateLayer.id, updateLayerModel);
+    });
+
+    combineLatest(listUpdateGroupRequest).subscribe(
+      (resultArray: any) => {
+        this._reorderModal.close();
+        const isSuccess = resultArray.every(
+          (element) => element.code == 3 || element.code == 0
+        );
+        if (isSuccess) {
+          this.onAddLayersSuccess.emit(this.selectedGroup);
+          this.toast.success(
+            this.translate.instant('update-success')
+          );
+        } else {
+          this.toast.error(
+            this.translate.instant('update-failed')
+          );
+        }
+      },
+      (error) => {
+        this.listReorderLayers = this.groupLayers.map(group => ({...group}));
+        console.error(error.message);
+      }
+    );
+  }
+
+  handleCloseReorder($event) {
+    this.listReorderLayers = this.groupLayers.map(group => ({...group}));
+  }
+  
+  isActiveByProvinceCode() {
+    return this.basicService.isActiveForVTU();
+  }
 }

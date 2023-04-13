@@ -72,7 +72,7 @@ export class BackupDataComponent implements OnInit {
 
   submit(){
     //check ràng buộc trước khi submit
-    if (this.data.period == "monthly" && (this.data.monthly_arg == "" || this.data.monthly_arg == "")){
+    if (this.data.period == "monthly" && this.data.monthly_arg == ""){
       this.toast.warning(this.translate.instant("backup_data-warning_status"));
     } else if (this.data.period == "weekly" && this.data.weekly_day == "") {
       this.toast.warning(this.translate.instant("backup_data-warning_status"));

@@ -101,9 +101,9 @@ label {
     margin-right: 0 !important;
 }
 
-:host ::ng-deep .selectbox .perf-scrollbar{
+:host .selectbox .perf-scrollbar{
     max-height: 200px!important; 
 }
-:host ::ng-deep .boxwidth span.text-overflow{
+:host .boxwidth span.text-overflow{
     padding-left: 0 !important; 
 }

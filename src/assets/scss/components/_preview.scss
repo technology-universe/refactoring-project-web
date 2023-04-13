@@ -32,7 +32,7 @@
         @include display-flex;
         @include align-items(center);
         @include justify-content(center);
-        i {
+        em {
           font-size: 1.125rem;
           margin: 0;
           .rtl & {
@@ -86,7 +86,7 @@
     .preview-actions {
       @include display-flex;
       @include flex-direction(row);
-      i {
+      em {
         width: 29px;
         color: color(gray-lightest);
         height: 29px;

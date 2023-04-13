@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
 import { PlanModel } from '../shared/models/plan.model';
 import { PlanService } from '../shared/services/plan.service';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -30,7 +30,8 @@ import { PlanTargetService } from '../shared/services/plan-target.service';
 @Component({
 	selector: 'app-value-target',
 	templateUrl: './value-target.component.html',
-	styleUrls: ['./value-target.component.scss']
+	styleUrls: ['./value-target.component.scss'],
+    encapsulation: ViewEncapsulation.None,
 })
 export class ValueTargetComponent implements OnInit {
 

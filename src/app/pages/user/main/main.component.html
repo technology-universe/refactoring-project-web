@@ -1,7 +1,7 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-account mdi-18px"></i></span> 
+            <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-account mdi-18px"></em></span> 
             {{'auth_user-detail' | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
@@ -20,7 +20,7 @@
                     <img *ngIf="imgUrl" src="{{imgUrl}}" alt="" class="rounded-circle image" width="150" height="150">
                     <span *ngIf="!imgUrl" class="avatar-title user-default-avt bg-primary">{{userDetail.lastName.charAt(0)}}{{userDetail.firstName.charAt(0)}}</span>
                     <div class="middle">
-                      <button class="btn btn-icon text-white" title="{{'user-change_avatar' | translate}}" (click)="openChangeAvtModal()"><i class="mdi mdi-pencil mdi-24px"></i></button>
+                      <button class="btn btn-icon text-white" title="{{'user-change_avatar' | translate}}" (click)="openChangeAvtModal()"><em class="mdi mdi-pencil mdi-24px"></em></button>
                     </div>
                   </div>
                 <div class="mt-3">
@@ -60,28 +60,28 @@
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'user-fullname' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="userDetail.firstName || userDetail.lastName" class="font-weight-bold">{{userDetail.lastName}} {{userDetail.firstName}}</span>
-                                    <span *ngIf="!(userDetail.firstName || userDetail.lastName)"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!(userDetail.firstName || userDetail.lastName)"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div> 
                             <div class="row mb-3">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'user-mail' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="userDetail.email">{{userDetail.email}}</span>
-                                    <span *ngIf="!userDetail.email"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!userDetail.email"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div>
                             <div class="row mb-3">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'user-address' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="userDetail.address">{{userDetail.address}}</span>
-                                    <span *ngIf="!userDetail.address"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!userDetail.address"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div> 
                             <div class="row mb-3">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'user-birthday' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="userDetail.birthday">{{formatDate(userDetail.birthday)}}</span>
-                                    <span *ngIf="!userDetail.birthday"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!userDetail.birthday"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div> 
                             <div class="row mb-3">
@@ -89,21 +89,21 @@
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="userDetail.gender && userDetail.gender.code === '1'">{{'user-gender_m' | translate}}</span>
                                     <span *ngIf="userDetail.gender && userDetail.gender.code === '2'">{{'user-gender_f' | translate}}</span>
-                                    <span *ngIf="!userDetail.gender || (userDetail.gender && userDetail.gender.code === '0')"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!userDetail.gender || (userDetail.gender && userDetail.gender.code === '0')"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div> 
                             <div class="row mb-3">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'user-phone' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="userDetail.phone">{{userDetail.phone}}</span>
-                                    <span *ngIf="!userDetail.phone"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!userDetail.phone"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div> 
                             <div class="row mb-3">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'user-secondphone' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="userDetail.secondPhone">{{userDetail.secondPhone}}</span>
-                                    <span *ngIf="!userDetail.secondPhone"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!userDetail.secondPhone"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div>
                         </div>

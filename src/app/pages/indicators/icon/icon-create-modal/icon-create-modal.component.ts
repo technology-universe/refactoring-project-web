@@ -143,7 +143,6 @@ export class IconCreateModalComponent implements OnInit {
 	async submit() {
 		const form = this.actionFormGroup.value;
 		let data = form as IconModel;
-		data.type = data.type;
 		data.fileName = this.isUpload ? this.file.name : null;
 		data.fileContentType = this.isUpload ? this.file.type : null;
 		data.show = this.isShow ? "1" : "0";

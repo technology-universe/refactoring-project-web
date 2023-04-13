@@ -1,8 +1,8 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3>
-            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
-                    class="mdi mdi-keyboard-backspace"></i></button>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
+                    class="mdi mdi-keyboard-backspace"></em></button>
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -33,10 +33,10 @@
                                     <div class="mb-2 text-center">
                                         <div class="btn-action-group">
                                             <button class="btn-action-popup" title="{{'editor-widget-create_by_handmade' | translate}}" [ngClass]="{'active': selectedAddingMode === enterpriseButton.handmade}" (click)="onSelectAddingType(enterpriseButton.handmade)">
-                                                <i class="mdi mdi-hand-pointing-up"></i> <span class="btn-title">{{"editor-widget-add_by_hand" | translate}}</span>
+                                                <em class="mdi mdi-hand-pointing-up"></em> <span class="btn-title">{{"editor-widget-add_by_hand" | translate}}</span>
                                             </button>
                                             <button *ngIf="isEditorStatus()" class="btn-action-popup" title="{{'editor-widget-create_by_import' | translate}}" [ngClass]="{'active': selectedAddingMode === enterpriseButton.importExcel}" (click)="onSelectAddingType(enterpriseButton.importExcel)">
-                                                <i class="mdi mdi-microsoft-excel"></i> <span class="btn-title">{{"editor-widget-add_by_excel" | translate}}</span>
+                                                <em class="mdi mdi-microsoft-excel"></em> <span class="btn-title">{{"editor-widget-add_by_excel" | translate}}</span>
                                             </button>
                                         </div>
                                     </div>
@@ -106,7 +106,7 @@
                                     </div>
                                     <div *ngIf="selectedAddingMode === enterpriseButton.importExcel" class="mb-2">
                                         <div class="text-note">
-                                            <p class="mb-2"><i>{{"editor-widget-import_infor" | translate}}</i></p>
+                                            <p class="mb-2"><em>{{"editor-widget-import_infor" | translate}}</em></p>
                                             <div class="mb-2 custom-file">
                                                 <input type="file" class="form-control mb-2 custom-file-input" id="fileInput" (change)="onFileSelected($event)" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
                                                 <label class="custom-file-label" for="fileInput">{{"editor-widget-import_choosing_file" | translate}}</label>
@@ -114,10 +114,10 @@
 
                                             <div class="text-right mb-2">
                                                 <span *ngIf="isAddingDataByExcel" class="spinner-border spinner-border-sm text-primary mt-2"></span>
-                                                <button class="btn btn-success" [disabled]="isDisabledSubmitImport" (click)="submitImportExcel()" title="{{'global_submit' | translate}}"><i class="mdi mdi-check"></i></button>
-                                                <!-- <button class="btn btn-primary" *ngIf="excelFileData" (click)="reviewImportExcel()" title="{{'editor-widget-import_file_review' | translate}}"><i class="mdi mdi-eye"></i></button> -->
-                                                <button class="btn btn-info" (click)="downloadSampleFile()" title="{{'editor-widget-download_sample_file' | translate}}"><i class="mdi mdi-file-download"></i></button>
-                                                <button class="btn btn-secondary" (click)="cancelAdd()" title="{{'editor-widget-cancel_add' | translate}}"><i class="mdi mdi-close"></i></button>
+                                                <button class="btn btn-success" [disabled]="isDisabledSubmitImport" (click)="submitImportExcel()" title="{{'global_submit' | translate}}"><em class="mdi mdi-check"></em></button>
+                                                <!-- <button class="btn btn-primary" *ngIf="excelFileData" (click)="reviewImportExcel()" title="{{'editor-widget-import_file_review' | translate}}"><em class="mdi mdi-eye"></em></button> -->
+                                                <button class="btn btn-info" (click)="downloadSampleFile()" title="{{'editor-widget-download_sample_file' | translate}}"><em class="mdi mdi-file-download"></em></button>
+                                                <button class="btn btn-secondary" (click)="cancelAdd()" title="{{'editor-widget-cancel_add' | translate}}"><em class="mdi mdi-close"></em></button>
                                             </div>
                                         </div>
                                     </div>

@@ -79,7 +79,12 @@ export class LayerListComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.layerGroupData = result.data as LayerGroupModel[];
+        this.layerGroupData.sort((g1, g2) =>
+          g1.seqNum > g2.seqNum ? 1 : g1.seqNum < g2.seqNum ? -1 : 0
+        );
+        this.layerGroupData = this.layerGroupData.filter(layerGroup => layerGroup.show === '1');
         for (let group of this.layerGroupData) {
+          group.childrend.sort((g1, g2) => g1.seqNumInGroup > g2.seqNumInGroup ? 1 : g1.seqNumInGroup < g2.seqNumInGroup ? -1 : 0);
           for (let child of group.childrend) {
             if (!this.checkPermission(child, this._permissionViewType)) group.childrend = Basic.removeObj(group.childrend, child);
           }

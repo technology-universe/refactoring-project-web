@@ -1,8 +1,8 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
-                    class="mdi mdi-keyboard-backspace"></i></button>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
+                    class="mdi mdi-keyboard-backspace"></em></button>
         </h3>
 
     </div>
@@ -81,7 +81,8 @@
                                             selectionMode="single"
                                             (onNodeSelect)="onNodeSelect($event)"
                                             [scrollable]="true" scrollHeight="calc(40vh)"
-                                            [metaKeySelection]="true">
+                                            [metaKeySelection]="true"
+                                            class="p-treetable">
                                             <ng-template pTemplate="header">
                                                 <tr>
                                                     <th style="width: 40%;">{{'category-exim-good-code' | translate}}

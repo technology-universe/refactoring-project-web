@@ -3,6 +3,8 @@ import { Location } from '@angular/common';
 import { ChangeURLModel, DateTimeModel } from '@shared/models/global.model';
 import { Subscription } from 'rxjs';
 import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
+import { ProvinceCode } from '@app/shared/enums/province-code';
+import { environment } from '@env/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -147,5 +149,9 @@ export class BasicService {
     }
     if (hasItemAll) yearsList.unshift({ id: "", name: "Tất cả các năm" });
     return yearsList;
+  }
+  
+  isActiveForVTU() {
+    return environment.PROVINCE_CODE === ProvinceCode.VTU;
   }
 }

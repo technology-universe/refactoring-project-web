@@ -148,9 +148,9 @@ export class DetailComponent implements OnInit, OnDestroy {
         this._returnData = this.filterNotInputFields(inspectionFields.data, dictExtendInfoData[currentId]);
         this.curTime = dictExtendInfoData[currentId]['time'];
       }
-    }), error => {
+    }, error => {
       this.toast.error(error.message);
-    };
+    });
   }
   back() {
     this.basicService.backToPreviousPage("inspection/management");

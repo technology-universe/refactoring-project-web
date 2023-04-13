@@ -138,7 +138,7 @@ export class PopupEditorComponent implements OnInit {
     const requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
 
     if (requirementData.isValid) {
-      Object.keys(editResult).map(function (key, index) {
+      Object.keys(editResult).forEach(function (key, index) {
         editResult[key].value = editResult[key].value ? editResult[key].value : null;
       });
       if (this.data.shape.type === "Point" && this.editedLongitude != this.data.shape.coordinates[0] && this.editedLatitude != this.data.shape.coordinates[1]) {
@@ -247,7 +247,6 @@ export class PopupEditorComponent implements OnInit {
 
     this.selectedLayer = layerEditor;
     this.layerFields = layerFields;
-    console.log('fields: ', this.layerFields);
     this.title = this.selectedLayer.name;
     this.data = data;
        
@@ -323,7 +322,7 @@ export class PopupEditorComponent implements OnInit {
 
   syncData() {
     for (const [key, value] of Object.entries(this.basicInforData)) {
-      Object.keys(this.enterpriseDpiData).map(function (keyObj, index) {
+      Object.keys(this.enterpriseDpiData).forEach(function (keyObj, index) {
         if (key.toLowerCase() === keyObj.toLowerCase()) value.value = this.enterpriseDpiData[keyObj];
         if (key.toLowerCase() === keyObj.toLowerCase() && keyObj.toLowerCase() === "economicsectors") {
           let ecoSecs = [];
@@ -338,7 +337,7 @@ export class PopupEditorComponent implements OnInit {
       }.bind(this));
     }
     for (const [key, value] of Object.entries(this.detailInforData)) {
-      Object.keys(this.enterpriseDpiData).map(function (keyObj, index) {
+      Object.keys(this.enterpriseDpiData).forEach(function (keyObj, index) {
         if (key.toLowerCase() === keyObj.toLowerCase() && typeof this.enterpriseDpiData[keyObj] === "string") value.value = this.enterpriseDpiData[keyObj];
         if (key.toLowerCase() === keyObj.toLowerCase() && typeof this.enterpriseDpiData[keyObj] === "object") {
           if (this.enterpriseDpiData[keyObj].code) value.value = this.enterpriseDpiData[keyObj].code;

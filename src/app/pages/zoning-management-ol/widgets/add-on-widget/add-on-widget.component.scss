@@ -21,6 +21,49 @@
             border-radius:  0 0 5px 5px;
             padding: 0.25rem;
             opacity: .8;
+            &.active {
+                background-color: #ccc;
+            }
         }
     }
+}
+
+.project-infor {
+    p.title {
+        font-size: 1rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: rgb(104, 38, 0);
+    }
+    .content {
+        p.title{
+            font-size: .9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: rgb(133, 75, 8);
+        }
+        p.subtitle {
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: rgb(192, 120, 11);
+        }
+        p.infor{
+            font-size: .9rem;
+            font-weight: 500;
+            color: rgb(192, 120, 11)
+        }
+        .contact {
+            padding-left: 2rem;
+        }
+    }
+}
+
+.measure-tool {
+    position: relative;
+    float: left;
+    margin: 0;
+    background-color: white;
+    opacity: .8;
+    border-right: 1px solid #ccc;
 }

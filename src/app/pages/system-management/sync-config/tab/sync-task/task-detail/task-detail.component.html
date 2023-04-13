@@ -1,8 +1,8 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3>
-            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
-                    class="mdi mdi-keyboard-backspace"></i></button>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
+                    class="mdi mdi-keyboard-backspace"></em></button>
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -32,8 +32,8 @@
                                     {{'sync-config-task-name-detail' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="taskDetail.name" class="font-weight-bold">{{taskDetail.name}}</span>
-                                    <span *ngIf="!taskDetail.name" class="not-found-content"><i>{{'global_no-infor' |
-                                            translate}}</i></span>
+                                    <span *ngIf="!taskDetail.name" class="not-found-content"><em>{{'global_no-infor' |
+                                            translate}}</em></span>
                                 </div>
                             </div>
                             <!-- description -->
@@ -43,7 +43,7 @@
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="taskDetail.description">{{taskDetail.description}}</span>
                                     <span *ngIf="!taskDetail.description"
-                                        class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                        class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div>
                             <!-- syncJob - objClass -->
@@ -52,8 +52,8 @@
                                     translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="taskDetail.syncJob.name">{{taskDetail.syncJob.name}}</span>
-                                    <span *ngIf="!taskDetail.syncJob.name" class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
+                                    <span *ngIf="!taskDetail.syncJob.name" class="not-found-content"><em>{{'global_no-infor'
+                                            | translate}}</em></span>
                                 </div>
                             </div>
                             <!-- status -->
@@ -69,7 +69,7 @@
                                     <span *ngIf="taskDetail.syncStatus.name === 'Đã thực thi thành công'" class="badge badge-pill badge-bg-success">{{taskDetail.syncStatus.name}}</span>
 
                                     <span *ngIf="!taskDetail.syncStatus.name"
-                                        class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                        class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div>
                             <!-- repeat type -->
@@ -82,8 +82,8 @@
                                     <span *ngIf="taskDetail.repeatType === 'DAILY'" class="badge badge-pill badge-bg-success">{{taskDetail.repeatType}}</span>
                                     <span *ngIf="taskDetail.repeatType === 'PERIODIC'" class="badge badge-pill badge-bg-info">{{taskDetail.repeatType}}</span>
             
-                                    <span *ngIf="!taskDetail.repeatType" class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
+                                    <span *ngIf="!taskDetail.repeatType" class="not-found-content"><em>{{'global_no-infor'
+                                            | translate}}</em></span>
                                 </div>
                             </div>
 
@@ -92,8 +92,8 @@
                                     | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="taskDetail.createdAt">{{taskDetail.createdAt}}</span>
-                                    <span *ngIf="!taskDetail.createdAt" class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
+                                    <span *ngIf="!taskDetail.createdAt" class="not-found-content"><em>{{'global_no-infor'
+                                            | translate}}</em></span>
                                 </div>
                             </div>
                         </div>
@@ -106,7 +106,7 @@
                                     <span *ngIf="taskDetail.execTime && taskDetail.repeatType != 'PERIODIC'">{{taskDetail.execTime}}</span>
                                     <span *ngIf="!taskDetail.execTime && taskDetail.repeatType == 'PERIODIC'">{{'sync-config-task-periodic' | translate}} {{taskDetail.periodicMinute}} phút</span>
 
-                                    <span *ngIf="!taskDetail.execTime && taskDetail.repeatType != 'PERIODIC'" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!taskDetail.execTime && taskDetail.repeatType != 'PERIODIC'" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div>
                             
@@ -115,8 +115,8 @@
                                     | translate}}:</p>
                                 <div class="col-lg-7 col-md-8">
                                     <span *ngIf="taskDetail.execDate">{{taskDetail.execDate}}</span>
-                                    <span *ngIf="!taskDetail.execDate" class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
+                                    <span *ngIf="!taskDetail.execDate" class="not-found-content"><em>{{'global_no-infor'
+                                            | translate}}</em></span>
                                 </div>
                             </div>
 
@@ -125,8 +125,8 @@
                                     | translate}}:</p>
                                 <div class="col-lg-7 col-md-8">
                                     <span *ngIf="taskDetail.startedAt">{{taskDetail.startedAt}}</span>
-                                    <span *ngIf="!taskDetail.startedAt" class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
+                                    <span *ngIf="!taskDetail.startedAt" class="not-found-content"><em>{{'global_no-infor'
+                                            | translate}}</em></span>
                                 </div>
                             </div>
 
@@ -135,8 +135,8 @@
                                     | translate}}:</p>
                                 <div class="col-lg-7 col-md-8">
                                     <span *ngIf="taskDetail.doneAt">{{taskDetail.doneAt}}</span>
-                                    <span *ngIf="!taskDetail.doneAt" class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
+                                    <span *ngIf="!taskDetail.doneAt" class="not-found-content"><em>{{'global_no-infor'
+                                            | translate}}</em></span>
                                 </div>
                             </div>
 
@@ -145,8 +145,8 @@
                                     | translate}}:</p>
                                 <div class="col-lg-7 col-md-8">
                                     <span *ngIf="taskDetail.statusUpdAt">{{taskDetail.statusUpdAt}}</span>
-                                    <span *ngIf="!taskDetail.statusUpdAt" class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
+                                    <span *ngIf="!taskDetail.statusUpdAt" class="not-found-content"><em>{{'global_no-infor'
+                                            | translate}}</em></span>
                                 </div>
                             </div>
 

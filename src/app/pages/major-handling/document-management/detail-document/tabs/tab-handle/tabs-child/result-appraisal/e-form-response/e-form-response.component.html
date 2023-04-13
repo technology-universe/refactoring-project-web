@@ -36,11 +36,11 @@
                         <div class="btn-action-group btn-footer">
 
                             <button class="btn btn-success mr-2 p-2" (click)="submit()"
-                                title="{{'global_submit' | translate}}"><i
-                                    class="mdi mdi-check mr-2"></i>{{'global_submit' | translate}}</button>
+                                title="{{'global_submit' | translate}}"><em
+                                    class="mdi mdi-check mr-2"></em>{{'global_submit' | translate}}</button>
                             <button class="btn btn-warning mr-2 p-2" title="{{'document-license' | translate}}"
-                                (click)="openViewFile()"><i
-                                    class="mdi mdi-file-check mr-2"></i>{{'global_view_attach_file-min' |
+                                (click)="openViewFile()"><em
+                                    class="mdi mdi-file-check mr-2"></em>{{'global_view_attach_file-min' |
                                 translate}}</button>
                         </div>
                     </div>
@@ -59,12 +59,12 @@
                             <ngx-doc-viewer *ngIf="srcUrl" [url]="srcUrl" viewer="google" class="file-viewer"
                                 (loaded)="contentLoaded()"></ngx-doc-viewer>
                             <!-- <div *ngIf="!srcUrl" class="file-viewer">
-                                <p class="not-found-content mb-1"><i>{{notFoundContent | translate}}</i></p>
+                                <p class="not-found-content mb-1"><em>{{notFoundContent | translate}}</em></p>
                             </div> -->
                         </div>
                         <div class="modal-footer bg-white">
                             <button class="btn btn-primary p-2" (click)="download()"
-                                title="{{'global_download' | translate}}"><i class="mdi mdi-download mr-2"></i>{{'document-download-license' | translate}}</button>
+                                title="{{'global_download' | translate}}"><em class="mdi mdi-download mr-2"></em>{{'document-download-license' | translate}}</button>
                             <!-- <button type="button" class="btn btn-secondary p-2" (click)="close()">{{'global_close' |
                                 translate}}</button> -->
                         </div>
@@ -73,7 +73,7 @@
 
                 <div class="mt-2" *ngIf="totalData == 0">
 
-                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                    <em class="not-found-content">{{'global_not-found' | translate}}</em>
                 </div>
             </div>
         </div>

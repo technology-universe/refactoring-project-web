@@ -1,8 +1,8 @@
 <div class="content-wrapper">
 	<div class="page-header">
 		<h3>
-			<button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
-					class="mdi mdi-keyboard-backspace"></i></button>
+			<button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
+					class="mdi mdi-keyboard-backspace"></em></button>
 		</h3>
 		<nav class="breadcrumb-nav" aria-label="breadcrumb">
 			<ol class="breadcrumb">
@@ -34,9 +34,9 @@
 								</div>
 								<div class="col-9">
 									<div class="content" *ngIf="baseEntData.businessCode">
-										<b>{{baseEntData.businessCode}}</b></div>
-									<div class="content" *ngIf="!baseEntData.businessCode"><i
-											class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+										<strong>{{baseEntData.businessCode}}</strong></div>
+									<div class="content" *ngIf="!baseEntData.businessCode"><em
+											class="not-found-content">{{'global_no-infor' | translate}}</em></div>
 								</div>
 							</div>
 							<div class="row">
@@ -46,9 +46,9 @@
 								</div>
 								<div class="col-9">
 									<div class="content" *ngIf="baseEntData.name">{{baseEntData.name}}</div>
-									<div class="content" *ngIf="!baseEntData.name"><i
+									<div class="content" *ngIf="!baseEntData.name"><em
 											class="not-found-content">{{'global_no-infor' |
-											translate}}</i></div>
+											translate}}</em></div>
 								</div>
 							</div>
 							<div class="row">
@@ -57,9 +57,9 @@
 								</div>
 								<div class="col-9">
 									<div class="content" *ngIf="baseEntData.address">{{baseEntData.address}}</div>
-									<div class="content" *ngIf="!baseEntData.address"><i
+									<div class="content" *ngIf="!baseEntData.address"><em
 											class="not-found-content">{{'global_no-infor' |
-											translate}}</i></div>
+											translate}}</em></div>
 								</div>
 							</div>
 							<div class="row">
@@ -70,9 +70,9 @@
 								<div class="col-9">
 									<div class="content" *ngIf="baseEntData.objClass">{{baseEntData.objClass.name}}
 									</div>
-									<div class="content" *ngIf="!baseEntData.objClass"><i
+									<div class="content" *ngIf="!baseEntData.objClass"><em
 											class="not-found-content">{{'global_no-infor' |
-											translate}}</i></div>
+											translate}}</em></div>
 								</div>
 							</div>
 							<div class="row" *ngIf="cleanerProdEntInfo">
@@ -84,8 +84,8 @@
 									<div class="content" *ngIf="cleanerProdEntInfo.count">
 										{{cleanerProdEntInfo.count}}
 									</div>
-									<div class="content" *ngIf="!cleanerProdEntInfo.count"><i
-											class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+									<div class="content" *ngIf="!cleanerProdEntInfo.count"><em
+											class="not-found-content">{{'global_no-infor' | translate}}</em></div>
 								</div>
 							</div>
 							<div class="row" *ngIf="cleanerProdEntInfo">
@@ -97,8 +97,8 @@
 									<div class="content" *ngIf="cleanerProdEntInfo.latestTime">
 										{{formatDate(cleanerProdEntInfo.latestTime)}}
 									</div>
-									<div class="content" *ngIf="!cleanerProdEntInfo.latestTime"><i
-											class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+									<div class="content" *ngIf="!cleanerProdEntInfo.latestTime"><em
+											class="not-found-content">{{'global_no-infor' | translate}}</em></div>
 								</div>
 							</div>
 						</div>
@@ -162,9 +162,9 @@
                                                                         (onSelect)="item.value.value = $event">
                                                                     </selecbox-multi-choice>
                                                                 </div> -->
-											<div class="content" *ngIf="!item.value.value"><i
+											<div class="content" *ngIf="!item.value.value"><em
 													class="not-found-content">{{'global_no-infor' |
-													translate}}</i></div>
+													translate}}</em></div>
 										</div>
 									</ng-container>
 								</div>

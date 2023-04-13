@@ -35,7 +35,7 @@
                                 <td class="text-center">
                                     <p class="mb-0">{{formatDate(dayOff.endDate)}}</p>
                                 </td>
-                                <td *ngIf="dayOff.shifts.length == 0"><p class="not-found-content"><i>{{'global_no-infor' | translate}}</i></p></td>
+                                <td *ngIf="dayOff.shifts.length == 0"><p class="not-found-content"><em>{{'global_no-infor' | translate}}</em></p></td>
                                 <td class="text-center">
                                     <ng-container *ngFor="let shift of dayOff.shifts">
                                         <span *ngIf="shift === 'M'"><label class="badge badge-pill badge-bg-primary">{{'global-morning' | translate}}</label></span>
@@ -47,7 +47,7 @@
                         </tbody> 
                     </table>
                     <div class="mt-2" *ngIf="showingDayOffSchedule.length == 0">
-                        <i class="not-found-content">{{'schedule-day_off_not_found' | translate}}</i>
+                        <em class="not-found-content">{{'schedule-day_off_not_found' | translate}}</em>
                     </div>  
                 </div>
             </div>

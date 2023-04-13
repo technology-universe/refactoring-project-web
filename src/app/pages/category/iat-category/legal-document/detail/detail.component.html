@@ -1,8 +1,8 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title font-weight-bold">
-            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
-                    class="mdi mdi-keyboard-backspace"></i></button>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
+                    class="mdi mdi-keyboard-backspace"></em></button>
             <span>{{'category-legal-document-detail' | translate}}</span>
         </h3>
     </div>
@@ -16,21 +16,21 @@
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-code' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="legalDocDetail.code" class="font-weight-bold">{{legalDocDetail.code}}</span>
-                                    <span *ngIf="!legalDocDetail.code"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!legalDocDetail.code"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div>
                             <div class="row mb-1">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-abstract' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="legalDocDetail.abstract">{{legalDocDetail.abstract}}</span>
-                                    <span *ngIf="!legalDocDetail.abstract"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!legalDocDetail.abstract"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div> 
                             <div class="row mb-1">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-legal-doc-type' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="legalDocDetail.legalDocType">{{legalDocDetail.legalDocType.name}}</span>
-                                    <span *ngIf="!legalDocDetail.legalDocType"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!legalDocDetail.legalDocType"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div>
                             
@@ -38,21 +38,21 @@
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-promulgate-agency' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="legalDocDetail.promulgateAgency">{{legalDocDetail.promulgateAgency.name}}</span>
-                                    <span *ngIf="!legalDocDetail.promulgateAgency"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!legalDocDetail.promulgateAgency"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div>
                             <div class="row mb-1">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-promugate-date' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="legalDocDetail.promulgateDate">{{legalDocDetail.promulgateDate}}</span>
-                                    <span *ngIf="!legalDocDetail.promulgateDate"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!legalDocDetail.promulgateDate"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div>
                             <div class="row mb-1">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-effect-date' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="legalDocDetail.effectDate">{{legalDocDetail.effectDate}}</span>
-                                    <span *ngIf="!legalDocDetail.effectDate"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!legalDocDetail.effectDate"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div>
 
@@ -60,7 +60,7 @@
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-scope' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="legalDocDetail.scope">{{legalDocDetail.scope.name}}</span>
-                                    <span *ngIf="!legalDocDetail.scope"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!legalDocDetail.scope"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div>
 
@@ -68,7 +68,7 @@
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-admstr-proced-sector' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="listJoin != ''">{{listJoin}}</span>
-                                    <span *ngIf="listJoin == ''"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="listJoin == ''"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div>
 
@@ -76,7 +76,7 @@
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-admstr-proced' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="legalDocDetail.admstrProceds.length > 0">{{listAdmstrProceds}}</span>
-                                    <span *ngIf="legalDocDetail.admstrProceds.length == 0"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="legalDocDetail.admstrProceds.length == 0"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div>
 
@@ -84,7 +84,7 @@
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-form-type' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="legalDocDetail.docFormType">{{legalDocDetail.docFormType.name}}</span>
-                                    <span *ngIf="!legalDocDetail.docFormType"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!legalDocDetail.docFormType"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div>
 
@@ -93,7 +93,7 @@
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="legalDocDetail.effect == '1'">{{'category-legal-document-effect-1' | translate}}</span>
                                     <span *ngIf="legalDocDetail.effect == '0'">{{'category-legal-document-effect-0' | translate}}</span>
-                                    <span *ngIf="!legalDocDetail.effect"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!legalDocDetail.effect"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div>
                            
@@ -105,7 +105,7 @@
                                         <button class="col-1 btn btn-action" *ngIf="legalDocDetail.attachedFile" title="{{'view-file-title' | translate}}" (click)="viewFile()"><span
                                             class="mdi mdi-eye"></span></button>    
                                     </div>
-                                    <span *ngIf="!legalDocDetail.attachedFile"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!legalDocDetail.attachedFile"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div>
                             
@@ -113,7 +113,7 @@
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-replace-doc' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="legalDocDetail.replacedDocs.length > 0">{{listReplacedDocs}}</span>
-                                    <span *ngIf="legalDocDetail.replacedDocs.length == 0"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="legalDocDetail.replacedDocs.length == 0"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div>
 
@@ -121,7 +121,7 @@
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-note' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="legalDocDetail.note">{{legalDocDetail.note}}</span>
-                                    <span *ngIf="!legalDocDetail.note"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!legalDocDetail.note"><em>{{'global_no-infor' | translate}}</em></span>
                                 </div>
                             </div>
 

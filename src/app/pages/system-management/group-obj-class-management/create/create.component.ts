@@ -149,7 +149,6 @@ export class CreateComponent implements OnInit {
 
   handleSelectedObjClass($event) {
     // TODO: Bổ sung tính năng chọn lớp đối tượng
-    console.log($event);
   }
 
   handleChangePageObjClass($event) {

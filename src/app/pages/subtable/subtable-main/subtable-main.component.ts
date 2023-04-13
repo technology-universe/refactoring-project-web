@@ -361,12 +361,7 @@ export class SubtableMainComponent implements OnInit {
       this.subtableService.getInfoLayerById(layer, code).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          if (this.layerCode == 'IndustrialClusterEnt') {
-            this.showingData = result.data;
-          }
-          else {
-            this.showingData = result.data;
-          }
+          this.showingData = result.data;
           this.setValue();
           if (this.currentUser?.enterprise?.accept != '1') {
             this.showOrHidenButton = true;

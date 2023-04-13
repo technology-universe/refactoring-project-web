@@ -1,7 +1,7 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-gauge mdi-18px"></i></span>
+            <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-gauge mdi-18px"></em></span>
             {{'sidebar-menu-indicators' | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
@@ -23,13 +23,13 @@
                 <div class="card-body">
                     <div class="detail-page">
                         <div class="title">
-                            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+                            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
                             <span>{{'indicator-report' | translate}}</span>
 
                             <div class="group-right-items row">
-                                <button class="btn btn-primary" (click)="printReport()"><i class="mdi mdi-printer"></i> {{"indicator-report-print" | translate}}</button>
-                                <button class="btn btn-primary" (click)="exportExcel()"><i class="mdi mdi-file-excel"></i> {{"indicator-report-export" | translate}}</button>
-                                <button class="btn btn-primary" (click)="exportExcelFull()"><i class="mdi mdi-file-excel"></i> {{"indicator-report-exportFull" | translate}}</button>
+                                <button class="btn btn-primary" (click)="printReport()"><em class="mdi mdi-printer"></em> {{"indicator-report-print" | translate}}</button>
+                                <button class="btn btn-primary" (click)="exportExcel()"><em class="mdi mdi-file-excel"></em> {{"indicator-report-export" | translate}}</button>
+                                <button class="btn btn-primary" (click)="exportExcelFull()"><em class="mdi mdi-file-excel"></em> {{"indicator-report-exportFull" | translate}}</button>
                             </div>
                         </div>
 
@@ -125,7 +125,7 @@
                             <tr class="MainTable_Row">
                                 <td>{{ i + 1 }}</td>
                                 <td class="MainTable_RowName" *ngIf="vl.parentId">{{vl.name}}</td>
-                                <td class="MainTable_RowName" *ngIf="!vl.parentId"><b>{{vl.name}}</b></td>
+                                <td class="MainTable_RowName" *ngIf="!vl.parentId"><strong>{{vl.name}}</strong></td>
 
                                 <td *ngIf="currentValueModel">{{ currentValueModel[i].data1Amount }}</td>
                                 <td *ngIf="currentValueModel">{{ currentValueModel[i].data1Value }}</td>
@@ -157,9 +157,9 @@
                             <td style="text-align:center; font-size:13pt">..., ngày ... tháng ... năm ...</td>
                         </tr>
                         <tr>
-                            <td style="text-align:center; font-size:13pt"><b>Người lập biểu</b></td>
-                            <td style="text-align:center; font-size:13pt"><b>Người kiểm tra biểu</b></td>
-                            <td style="text-align:center; font-size:13pt"><b>Thủ trưởng đơn vị</b></td>
+                            <td style="text-align:center; font-size:13pt"><strong>Người lập biểu</strong></td>
+                            <td style="text-align:center; font-size:13pt"><strong>Người kiểm tra biểu</strong></td>
+                            <td style="text-align:center; font-size:13pt"><strong>Thủ trưởng đơn vị</strong></td>
                         </tr>
                         <tr>
                             <td style="text-align:center; font-size:13pt">(Ký, ghi rõ họ tên)</td>

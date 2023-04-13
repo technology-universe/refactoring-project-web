@@ -2,7 +2,7 @@
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <button class="btn btn-exit" title="{{ 'global_back' | translate }}" (click)="back()">
-                <i class="mdi mdi-keyboard-backspace"></i>
+                <em class="mdi mdi-keyboard-backspace"></em>
             </button>
             {{"sidebar-menu-system_management_lgsp" | translate}}
         </h3>
@@ -71,7 +71,7 @@
                                                         {{lgspDetail.note}}
                                                     </span>
                                                     <span class="not-found-content" *ngIf="!lgspDetail.note">
-                                                        <i>{{ "global_no-infor" | translate }}</i>
+                                                        <em>{{ "global_no-infor" | translate }}</em>
                                                     </span>
                                                 </p>                                
                                             </div>
@@ -117,7 +117,7 @@
                                                         </a>
                                                     </span>
                                                     <span *ngIf="!lgspDetail.ip">
-                                                        <i>{{ "global_no-infor" | translate }}</i>
+                                                        <em>{{ "global_no-infor" | translate }}</em>
                                                     </span>
                                                 </p>   
                                                 
@@ -136,7 +136,7 @@
                                                         {{formatDate(lgspDetail.startDate)}}
                                                     </span>
                                                     <span *ngIf="!lgspDetail.startDate" class="not-found-content pl-2">
-                                                        <i>{{ "global_no-infor" | translate }}</i>
+                                                        <em>{{ "global_no-infor" | translate }}</em>
                                                     </span>
                                                 </p>
                                                 <p class="mb-3">
@@ -147,7 +147,7 @@
                                                         {{formatDate(lgspDetail.expiredDate)}}
                                                     </span>
                                                     <span *ngIf="!lgspDetail.expiredDate" class="not-found-content pl-2">
-                                                        <i>{{ "global_no-infor" | translate }}</i>
+                                                        <em>{{ "global_no-infor" | translate }}</em>
                                                     </span>
                                                 </p>
                                             </div>
@@ -165,7 +165,7 @@
                                                         {{'lgsp-noLimit' | translate}}
                                                     </span>
                                                     <span class="not-found-content" *ngIf="!lgspDetail.limitRequest">
-                                                        <i>{{ "global_no-infor" | translate }}</i>
+                                                        <em>{{ "global_no-infor" | translate }}</em>
                                                     </span>
                                                 </p>  
                                             </div>
@@ -180,7 +180,7 @@
                                                         {{ province.name }}
                                                     </span>
                                                     <span *ngIf="!province">
-                                                        <i>{{ "global_no-infor" | translate }}</i>
+                                                        <em>{{ "global_no-infor" | translate }}</em>
                                                     </span>
                                                 </p>  
                                                 

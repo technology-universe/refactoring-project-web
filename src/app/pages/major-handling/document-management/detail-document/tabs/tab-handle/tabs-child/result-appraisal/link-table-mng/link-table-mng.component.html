@@ -9,11 +9,11 @@
         <div class="group-right-items row pt-0">
             <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
 
-            <button class="btn btn-primary" *ngIf="checkPermission(parentLayer, _permissionCreateType)" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+            <button class="btn btn-primary" *ngIf="checkPermission(parentLayer, _permissionCreateType)" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
         </div>
 
         <div class="col-12 text-right">
-            <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{showingData.length}}</b></span>
+            <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{showingData.length}}</strong></span>
         </div>
 
         <perfect-scrollbar class="scrollView" style="width: 100%; height: calc(100vh - 20rem);" [config]="scrollbarConfig">
@@ -32,7 +32,7 @@
                         <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize">
                             <!-- <td style="height: 40px; font-size: .8rem;" *ngFor="let field of childFields" class="text-center">
                                 <span *ngIf="returnFieldData(field, data)" [innerHTML]="returnFieldData(field, data)"></span>
-                                <i class="not-found-content" *ngIf="!returnFieldData(field, data)"> {{'global_no-infor'| translate}} </i>    
+                                <em class="not-found-content" *ngIf="!returnFieldData(field, data)"> {{'global_no-infor'| translate}} </em>    
                             </td> -->
                             <ng-container *ngFor="let field of childFields">
                                 <td style="height: 40px; font-size: .8rem;" *ngIf="!checkUnitField(field)" class="text-center">
@@ -40,7 +40,7 @@
                                         <span [innerHTML]="returnFieldData(field, data)"></span>
                                         <span [innerHTML]="returnFieldData(getUnitField(field), data) ? '(' + returnFieldData(getUnitField(field), data) + ')' : ''"></span>
                                     </ng-container>
-                                    <i class="not-found-content" *ngIf="!returnFieldData(field, data)"> {{'global_no-infor'| translate}} </i>
+                                    <em class="not-found-content" *ngIf="!returnFieldData(field, data)"> {{'global_no-infor'| translate}} </em>
                                 </td>
                             </ng-container>
                             <td class="text-center">
@@ -53,7 +53,7 @@
                     </tbody> 
                 </table>
                 <div class="mt-2" *ngIf="showingData.length == 0">
-                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                    <em class="not-found-content">{{'global_not-found' | translate}}</em>
                 </div>   
             </div>
         </perfect-scrollbar>

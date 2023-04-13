@@ -7,8 +7,6 @@ import AOS from 'aos';
   styleUrls: ['./customer.component.scss'],
 })
 export class CustomerComponent implements OnInit {
-  @Input() isDarkMode: boolean;
-
   constructor() {}
 
   ngOnInit(): void {

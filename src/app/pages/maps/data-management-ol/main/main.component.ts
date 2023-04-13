@@ -20,7 +20,7 @@ import VectorSource from 'ol/source/Vector';
 import { VectorImage, Tile } from 'ol/layer';
 import { Coordinate } from 'ol/coordinate';
 import { Draw, Modify, Snap } from 'ol/interaction';
-import { Circle, Geometry, Point, Polygon } from 'ol/geom';
+import { Circle, Geometry, MultiPolygon, Point, Polygon } from 'ol/geom';
 
 import * as StyleConstant from '@app/core/map-ol/constants/style.const';
 import { SRID } from '@app/core/map-ol/constants/srid.const';
@@ -40,7 +40,11 @@ import { PopupEditorComponent } from '../reused/popup-editor/popup-editor.compon
 import { ExportResultModalComponent } from '../shared/components/export-result-modal/export-result-modal.component';
 import { WidgetType } from '../shared/configs/widget-type.config';
 import TileSource from 'ol/source/Tile';
-import { debug } from 'console';
+import { NgxCaptureComponent, NgxCaptureService } from 'ngx-capture';
+import { CaptureType } from '@app/core/map-ol/enums/capture-type';
+import html2canvas from 'html2canvas';
+import { BasicService } from '@app/core/services/basic/basic.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-main',
@@ -53,7 +57,7 @@ export class MainComponent implements AfterViewInit {
 
   @Input() private _data: any;
 
-  @ViewChild('map') private _mapElementRef?: ElementRef;
+  @ViewChild('map', { static: true }) private _mapElementRef?: ElementRef;
   @ViewChild('scaleLine') private _scaleLineElementRef?: ElementRef;
   @ViewChild(PopupDataComponent) private _popupDataComponent: PopupDataComponent;
   @ViewChild(LayerListComponent) private _layerListComponent: LayerListComponent;
@@ -62,6 +66,7 @@ export class MainComponent implements AfterViewInit {
   @ViewChild(PopupEditorComponent) private _popupEditorComponent: PopupEditorComponent;
   @ViewChild(ExportResultModalComponent) private _exportResultModalComponent: ExportResultModalComponent;
   @ViewChild(AddOnWidgetComponent) private _addOnWidgetComponent: AddOnWidgetComponent;
+  @ViewChild(NgxCaptureComponent) private _ngxCaptureComponent: NgxCaptureComponent;
 
   //#endregion
 
@@ -122,6 +127,10 @@ export class MainComponent implements AfterViewInit {
   sortedListLayers: LayerListModel[] = [];
   selectedLayerFieldsSearch: LayerFieldsModel[];
 
+  selectedFeatureId: string;
+  selectedFeatureLayerCode: string;
+  selectedFeatureLayerSubCode: string;
+
   private _isShowLayerList: boolean = false;
   private _isShowSearchWidget: boolean = false;
   private _isShowEditorWidget: boolean = false;
@@ -129,6 +138,13 @@ export class MainComponent implements AfterViewInit {
   private _coordinateData: MapClickedModel;
   private _selectedLayerToEditor: LayerListModel;
   private _selectedLayerToUpdate: LayerListModel;
+
+  //#endregion
+
+  //#region Variable (Add-on)
+
+  isCapturing: boolean;
+  isCropScreen: boolean;
 
   //#endregion
 
@@ -143,7 +159,10 @@ export class MainComponent implements AfterViewInit {
     private toast: ToastrService,
     private translate: TranslateService,
     private authService: AuthService,
-    private userPermService: UserPermissionService
+    private userPermService: UserPermissionService,
+    private captureService: NgxCaptureService,
+    private basicService: BasicService,
+    private activatedRoute: ActivatedRoute
   ) {
     //check permission
     this._isAdmin = this.authService.isAdmin();
@@ -153,6 +172,12 @@ export class MainComponent implements AfterViewInit {
         this._userPermission = e as UserPermisisonModel[];
       })
     }
+
+    this.activatedRoute.queryParams.subscribe(data => {
+      this.selectedFeatureId = data.id ?? "";
+      this.selectedFeatureLayerCode = data.layerCode ?? "";
+      this.selectedFeatureLayerSubCode = data.layerSubCode ?? "";
+    })
   }
 
   //#endregion
@@ -287,6 +312,32 @@ export class MainComponent implements AfterViewInit {
       vectorSource.once('featuresloadend', event => {
         vectorImageLayer.setVisible(false);
         vectorImageLayer.setMaxResolution(this._dataLayer.getMaxResolution());
+
+        if (!this.selectedFeatureId || !this.selectedFeatureLayerCode) return;
+
+        const selectedLayer = this.sortedListLayers.find(layer => 
+          layer.code === this.selectedFeatureLayerCode &&
+          (
+            !this.selectedFeatureLayerSubCode ||
+            (
+              this.selectedFeatureLayerSubCode &&
+              layer.subCode === this.selectedFeatureLayerSubCode
+            )
+          )
+        );
+
+        if (!selectedLayer) return;
+
+        const $event = {
+          data: {
+            id: {
+              value: this.selectedFeatureId,
+            }
+          },
+          layer: selectedLayer,
+        };
+        this.handleZoomToFeature($event);
+        this.pubSubService.onSelectLayerPub(selectedLayer);
       });
       this._map.addLayer(vectorImageLayer);
       item.vectorImageLayer = vectorImageLayer;
@@ -568,7 +619,6 @@ export class MainComponent implements AfterViewInit {
   }
 
   handleSubmitImportExcelEditorWidget($event) {
-    debugger
     const dataSubmit = $event;
     if (!dataSubmit) return;
 
@@ -732,8 +782,18 @@ export class MainComponent implements AfterViewInit {
           if (districtFeatures?.length > 0) {
             const unionDistrictPolygon = districtFeatures.map(districtFeature => districtFeature.getGeometry() as Polygon);
             const unionDistrictFeature = this.mapService.unionPolygon(unionDistrictPolygon);
-            const isFeatureInsideDistrict = this.mapService.isPolygonWithinPolygon(polygon, unionDistrictFeature as Polygon);
-            const isFeatureIntersectDistrict = this.mapService.isPolygonIntersectPolygon(polygon, unionDistrictFeature as Polygon);
+            let parentPolygon: Polygon;
+
+            if (unionDistrictFeature.getType() === 'MultiPolygon') {
+              const parentMultiPolygon = unionDistrictFeature as MultiPolygon;
+              const parentPolygonCoordinates = parentMultiPolygon.getCoordinates().sort((a, b) => a[0].length > b[0].length ? -1 : a[0].length < b[0].length ? 1 : 0)[0];
+              parentPolygon = new Polygon(parentPolygonCoordinates);
+            } else {              
+              parentPolygon = unionDistrictFeature as Polygon;
+            }
+
+            const isFeatureInsideDistrict = this.mapService.isPolygonWithinPolygon(polygon, parentPolygon);
+            const isFeatureIntersectDistrict = this.mapService.isPolygonIntersectPolygon(polygon, parentPolygon);
             if (!(isFeatureInsideDistrict && !isFeatureIntersectDistrict)) {
               result.error = "editor-widget-add_feature_error";
             }
@@ -1089,6 +1149,68 @@ export class MainComponent implements AfterViewInit {
     }
   }
 
+  handleCapture($event) {
+    if (!$event) return;
+    const self = this;
+    const captureType = $event as CaptureType;
+    if (captureType === CaptureType.FullScreen) {
+      const screenshot = self._mapElementRef.nativeElement;
+      self.isCapturing = true;
+      setTimeout(() => {
+        html2canvas(screenshot, { scale: 1.2 }).then(function(canvas) {
+          canvas.toBlob(function(blob) {
+            const link = document.createElement("a");
+            link.download = "screenshot.png";
+            link.href = URL.createObjectURL(blob);
+            link.click();
+          },'image/png');
+          self.isCapturing = false;
+        });
+      }, 100);
+    } else {
+      self.isCropScreen = true;
+      const sidebar = document.getElementById('sidebar');
+      sidebar.style.position = 'relative';
+      sidebar.style.zIndex = '10002';
+    }
+  }
+
+  handleSaveImage($event) {
+    if (!$event) return;
+    const self = this;
+    self.isCapturing = true;
+    self.isCropScreen = false;
+
+    // Tính toán, trừ kích thước của sidebar
+    const mouseStart = self._ngxCaptureComponent.mouseStart;
+    const screenshot = self._mapElementRef.nativeElement;
+    const sidebar = document.getElementById('sidebar');
+    const sidebarBound = sidebar.getBoundingClientRect();
+    const windowWidth = window.innerWidth;
+    const sidebarWidth = windowWidth > sidebarBound.left ? sidebarBound.width : 0;
+
+    var i = new Image();
+    i.onload = function(){
+      html2canvas(screenshot, { 
+        scale: 1.2,
+        height: i.height,
+        width: i.width,
+        x: mouseStart.x - sidebarWidth,
+        y: mouseStart.y,
+      }).then(function(canvas) {
+        canvas.toBlob(function(blob) {
+          const link = document.createElement("a");
+          link.download = "screenshot.png";
+          link.href = URL.createObjectURL(blob);
+          link.click();
+        },'image/png');
+        sidebar.removeAttribute('style');
+        self.isCapturing = false;
+      });
+    };
+    i.src = $event;
+  }
+
   //#endregion
 
   //#endregion
@@ -1134,6 +1256,12 @@ export class MainComponent implements AfterViewInit {
   }
 
   private _getDataSingleHighlightFeature(dataId: string, layer: LayerListModel) {
+    this.basicService.setParamsURL({
+      id: dataId,
+      layerCode: layer.code,
+      layerSubCode: layer.subCode
+    });
+
     this.mapService.getFeatureOfLayerById(dataId, layer.code, layer.subCode).subscribe(rs => {
       const result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -1477,6 +1605,16 @@ export class MainComponent implements AfterViewInit {
       messageError = undefined;
     }
     return messageError;
+  }
+
+  private _downloadJson(imgBase64: string) {
+    var element = document.createElement('a');
+    element.setAttribute('href', imgBase64);
+    element.setAttribute('download', 'screen-shot.png');
+    element.style.display = 'none';
+    document.body.appendChild(element);
+    element.click();
+    document.body.removeChild(element);
   }
 
   //#endregion

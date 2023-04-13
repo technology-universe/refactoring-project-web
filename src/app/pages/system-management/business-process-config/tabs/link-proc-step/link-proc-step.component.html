@@ -5,14 +5,14 @@
             <div class="col-md-6 col-12 pt-0 pb-0">
                 <div class="group-right-items row">
                     <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
-                    <button class="btn btn-success" *ngIf="havingSomeActions" (click)="onConfirmSave()"><i class="mdi mdi-content-save"></i> {{"global_save" | translate}}</button>
-                    <button class="btn btn-primary" (click)="openCreateLinkModal()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                    <button class="btn btn-success" *ngIf="havingSomeActions" (click)="onConfirmSave()"><em class="mdi mdi-content-save"></em> {{"global_save" | translate}}</button>
+                    <button class="btn btn-primary" (click)="openCreateLinkModal()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-12 text-right">
-                <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalRowOfTable}}</b></span>
+                <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{totalRowOfTable}}</strong></span>
             </div>            
             <div class="col-12 pt-0 pb-0">
                 <div class="table-responsive">
@@ -48,7 +48,7 @@
                         </table>
                     </perfect-scrollbar>
                     <div class="mt-2" *ngIf="actionData.length == 0">
-                        <i class="not-found-content">{{'busi-proc-config-tabs_link_not_found' | translate}}</i>
+                        <em class="not-found-content">{{'busi-proc-config-tabs_link_not_found' | translate}}</em>
                     </div>  
                 </div>
             </div>

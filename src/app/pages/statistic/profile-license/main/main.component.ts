@@ -209,7 +209,7 @@ export class MainComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.title = 'Thống kê số lượng ' + result.data.structure.criteria.name.toLowerCase();
-        let a = await this.generateTitle();
+        this.generateTitle();
         this.data = {
           title: this.title,
           cri: result.data.structure.criteria.values,
@@ -232,7 +232,7 @@ export class MainComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.title = 'Thống kê số lượng ' + result.data.structure.criteria.name.toLowerCase();
-        let a = await this.generateTitle();
+        this.generateTitle();
         this.data = {
           title: this.title,
           cri: result.data.structure.criteria.values,

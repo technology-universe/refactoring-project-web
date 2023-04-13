@@ -108,7 +108,6 @@ export class CreateComponent implements OnInit {
           host: this.mailService.renameHost(this.mailDetail.host),
           port: this.mailDetail.port,
           protocol: this.mailService.renameProtocol(this.mailDetail.host),
-          password: "not-permission"
         })
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

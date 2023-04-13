@@ -1,8 +1,8 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i
-                    class="mdi mdi-account-check mdi-18px"></i></span>
+            <span class="page-title-icon bg-primary text-white mr-2"><em
+                    class="mdi mdi-account-check mdi-18px"></em></span>
             {{'sidebar-menu-inspection_management' | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
@@ -30,22 +30,22 @@
                                 <div>
                                     <button class="btn btn-primary"
                                         *ngIf="checkPermission(currentLayer, _permissionCreateType)"
-                                        (click)="create()"><i class="mdi mdi-plus"></i>
+                                        (click)="create()"><em class="mdi mdi-plus"></em>
                                         {{"global_create" | translate}}</button>
                                 </div>
 
                                 <div ngbDropdown>
                                     <div>
                                         <button class="btn btn-success fontDrop" ngbDropdownToggle>
-                                            <i class="mdi mdi-export-variant"></i>
+                                            <em class="mdi mdi-export-variant"></em>
                                             {{"statistic-export" | translate}}
                                         </button>
                                         <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2">
                                             <a class="dropdown-item fontDrop" (click)="saveExcel(false)">
-                                                <i class="mdi mdi-file-excel mr-2 colorExcel"></i>
+                                                <em class="mdi mdi-file-excel mr-2 colorExcel"></em>
                                                 {{"statistic-export-excel-normal" | translate}}</a>
                                             <a class="dropdown-item fontDrop" (click)="saveExcel(true)">
-                                                <i class="mdi mdi-file-excel mr-2 colorExcel"></i>
+                                                <em class="mdi mdi-file-excel mr-2 colorExcel"></em>
                                                 {{"statistic-export-excel-detail" | translate}}</a>
                                         </div>
 
@@ -57,8 +57,8 @@
                 </div>
                 <div class="row mt-4">
                     <div class="col-12 text-right">
-                        <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} :
-                                {{listData.length}}</b></span>
+                        <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} :
+                                {{listData.length}}</strong></span>
                     </div>
                     <div class="col-12 pt-0 pb-0">
                         <div class="table-responsive">
@@ -99,29 +99,29 @@
                                             *ngFor="let item of listData | slice: (page-1) * pageSize : page * pageSize">
                                             <td *ngIf="item.code" class="text-left pl-3">{{item.code}}</td>
                                             <td *ngIf="!item.code" class="text-left pl-3 not-found-content">
-                                                <i>{{'global_no-infor' | translate}}</i>
+                                                <em>{{'global_no-infor' | translate}}</em>
                                             </td>
                                             <td *ngIf="item.name" class="text-left pl-3">{{item.name}}</td>
                                             <td *ngIf="!item.name" class="text-left pl-3 not-found-content">
-                                                <i>{{'global_no-infor' | translate}}</i>
+                                                <em>{{'global_no-infor' | translate}}</em>
                                             </td>
                                             <td *ngIf="item.objClass" class="text-center">{{item.objClass.name}}</td>
                                             <td *ngIf="!item.objClass" class="text-center not-found-content">
-                                                <i>{{'global_no-infor' | translate}}</i>
+                                                <em>{{'global_no-infor' | translate}}</em>
                                             </td>
                                             <td *ngIf="item.fields" class="text-center">{{item.fields.name}}</td>
                                             <td *ngIf="!item.fields" class="text-center not-found-content">
-                                                <i>{{'global_no-infor' | translate}}</i>
+                                                <em>{{'global_no-infor' | translate}}</em>
                                             </td>
                                             <td *ngIf="item.count" class="text-center">{{item.count}}</td>
                                             <td *ngIf="!item.count" class="text-center not-found-content">
-                                                <i>{{'global_no-infor' | translate}}</i>
+                                                <em>{{'global_no-infor' | translate}}</em>
                                             </td>
                                             <td *ngIf="item.latestTime" class="text-center">
                                                 {{formatToDate(item.latestTime)}}
                                             </td>
                                             <td *ngIf="!item.latestTime" class="text-center not-found-content">
-                                                <i>{{'global_no-infor' | translate}}</i>
+                                                <em>{{'global_no-infor' | translate}}</em>
                                             </td>
                                             <!-- <td>{{email.updatedAt}}</td> -->
                                             <td class="text-center" ngbDropdown display="static">
@@ -141,11 +141,11 @@
                                                 <!-- <button class="btn btn-action" title="{{'global_more' | translate}}" ngbDropdownToggle><span class="mdi mdi-dots-vertical"></span></button> -->
                                                 <!-- <div class="dropdown-menu dropdown-menu-end navbar-dropdown custom-dropdown" ngbDropdownMenu aria-labelledby="profileDropdown">
                                                     <a [ngClass]="{'disabled': email.status === 1 ? true: null, 'cursor-disabled': email.status === 1 ? true: null}" class="dropdown-item" (click)="activateMail(email.id)">
-                                                        <i class="mdi mdi-play mr-2 text-success"></i>
+                                                        <em class="mdi mdi-play mr-2 text-success"></em>
                                                         {{'mail-active_config' | translate}}
                                                     </a>
                                                     <a class="dropdown-item" (click)="changePass(email.id)">
-                                                        <i class="mdi mdi-sync mr-2 text-warning"></i>
+                                                        <em class="mdi mdi-sync mr-2 text-warning"></em>
                                                         {{'mail-change_pass' | translate}}
                                                     </a>
                                                 </div>   -->
@@ -155,7 +155,7 @@
                                 </table>
                             </perfect-scrollbar>
                             <div class="mt-2" *ngIf="listData.length == 0">
-                                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                                <em class="not-found-content">{{'global_not-found' | translate}}</em>
                             </div>
                         </div>
                     </div>

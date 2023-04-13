@@ -285,7 +285,6 @@ export class TaskCreateComponent implements OnInit {
                         this.data.weekly_day = '1'
                         this.data.monthly_day = this.today
                         // Thời gian thực thi
-                        this.data.time = this.data.time
                         
                     }
                     this.actionFormGroup.setValue({

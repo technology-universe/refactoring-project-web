@@ -37,6 +37,7 @@ import { LayerFormDetailCreateComponent } from './layer-form/layer-form-detail/l
 import { LayerFormDetailDetailComponent } from './layer-form/layer-form-detail/layer-form-detail-detail/layer-form-detail-detail.component';
 import { DetailLayerFormComponent } from './layer-form/detail-layer-form/detail-layer-form.component';
 import { DropdownFieldComponent } from './reused/popup-editor/dropdown-field/dropdown-field.component';
+import { NgxCaptureModule } from 'ngx-capture';
 
 @NgModule({
   declarations: [
@@ -77,7 +78,8 @@ import { DropdownFieldComponent } from './reused/popup-editor/dropdown-field/dro
     ReusedModule,
     TreeModule,
     TreeTableModule,
-    MultiSelectModule
+    MultiSelectModule,
+    NgxCaptureModule
   ],
   exports: [
     SelectboxWSearchComponent

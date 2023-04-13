@@ -7,15 +7,15 @@
     <div class="card-header">
         <div class="row p-0 pl-3">
             <div class="col-11 pt-1 text-center" (click)="headerClick()">
-                <p class="mb-0 pb-0 text-primary"><b>{{'popup-data-title' | translate}}</b></p> 
+                <p class="mb-0 pb-0 text-primary"><strong>{{'popup-data-title' | translate}}</strong></p> 
                 <span title="{{_title}}" class="popup-subtitle text-overflow">{{_title}}</span>
             </div>
             <div class="col-1">
-                <button *ngIf="!_isMinimizePopup" class="btn-minimize" title="{{'global_minimize' | translate}}" (click)="togglePopupMinimize()"><i class="mdi mdi-window-minimize mdi-18px"></i></button>
-                <button *ngIf="_isMinimizePopup" class="btn-minimize" title="{{'global_maximize' | translate}}" (click)="togglePopupMinimize()"><i class="mdi mdi-window-maximize mdi-18px"></i></button>
-                <button *ngIf="_popupSize == 'md'" class="btn-toggle-size" title="{{'global_maximize' | translate}}" (click)="togglePopupSize('lg')"><i class="mdi mdi-arrow-expand mdi-18px"></i></button>
-                <button *ngIf="_popupSize == 'lg'" class="btn-toggle-size" title="{{'global_maximize' | translate}}" (click)="togglePopupSize('md')"><i class="mdi mdi-arrow-collapse mdi-18px"></i></button>
-                <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-window-close mdi-18px"></i></button>
+                <button *ngIf="!_isMinimizePopup" class="btn-minimize" title="{{'global_minimize' | translate}}" (click)="togglePopupMinimize()"><em class="mdi mdi-window-minimize mdi-18px"></em></button>
+                <button *ngIf="_isMinimizePopup" class="btn-minimize" title="{{'global_maximize' | translate}}" (click)="togglePopupMinimize()"><em class="mdi mdi-window-maximize mdi-18px"></em></button>
+                <button *ngIf="_popupSize == 'md'" class="btn-toggle-size" title="{{'global_maximize' | translate}}" (click)="togglePopupSize('lg')"><em class="mdi mdi-arrow-expand mdi-18px"></em></button>
+                <button *ngIf="_popupSize == 'lg'" class="btn-toggle-size" title="{{'global_maximize' | translate}}" (click)="togglePopupSize('md')"><em class="mdi mdi-arrow-collapse mdi-18px"></em></button>
+                <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><em class="mdi mdi-window-close mdi-18px"></em></button>
             </div>
         </div>
     </div>
@@ -30,8 +30,8 @@
                 <div>
                     <p class="title-group-data bg-title-basic p-2"> {{'popup-data-title_basic' | translate}} 
                         <button class="btn btn-action" (click)="toggleBasicInfor()">
-                            <i *ngIf="_isShowBasicInfor" class="mdi mdi-chevron-down"></i>
-                            <i *ngIf="!_isShowBasicInfor" class="mdi mdi-chevron-left"></i>
+                            <em *ngIf="_isShowBasicInfor" class="mdi mdi-chevron-down"></em>
+                            <em *ngIf="!_isShowBasicInfor" class="mdi mdi-chevron-left"></em>
                         </button>
                     </p>
                     <div *ngFor="let item of _basicInforData | keyvalue: orderBySeqNumber" [hidden]="!_isShowBasicInfor">
@@ -40,7 +40,7 @@
                                 <span class="popup-content-title">{{item.value.name}}</span>:
                             </div>
                             <div class="col-7 p-1">
-                                <span *ngIf="!item.value.value || item.value.value.length === 0; else valueNotNull" class="popup-content-value"><i>{{'global_no-infor' | translate}}</i></span>
+                                <span *ngIf="!item.value.value || item.value.value.length === 0; else valueNotNull" class="popup-content-value"><em>{{'global_no-infor' | translate}}</em></span>
                                 <ng-template #valueNotNull>
                                     <span *ngIf="checkType(item.value.value) == 'object' && item.value.value.name; else checkShowTime" class="popup-content-value">{{item.value.value.name}}</span>
                                     <ng-template #checkShowTime>
@@ -59,7 +59,7 @@
                                                     <span>{{'global_true' | translate}}</span>
                                                 </div>
                                                 <div class="col-2 pr-3 text-right">
-                                                    <button class="btn btn-success p-1" title="{{'global_view-detail' | translate}}" (click)="openInfoModal(item.key, item.value.name, item.value.value)"><i class="mdi mdi-dots-vertical"></i></button>
+                                                    <button class="btn btn-success p-1" title="{{'global_view-detail' | translate}}" (click)="openInfoModal(item.key, item.value.name, item.value.value)"><em class="mdi mdi-dots-vertical"></em></button>
                                                 </div>
                                             </div>
                                             <div *ngIf="!item.value.value[0]" class="row w-100">
@@ -81,8 +81,8 @@
                 <div>
                     <p class="title-group-data bg-title-detail p-2">{{'popup-data-title_detail' | translate}} 
                         <button class="btn btn-action" (click)="toggleDetailInfor()">
-                            <i *ngIf="_isShowDetailInfor" class="mdi mdi-chevron-down"></i>
-                            <i *ngIf="!_isShowDetailInfor" class="mdi mdi-chevron-left"></i>
+                            <em *ngIf="_isShowDetailInfor" class="mdi mdi-chevron-down"></em>
+                            <em *ngIf="!_isShowDetailInfor" class="mdi mdi-chevron-left"></em>
                         </button>
                     </p>
                     <div *ngFor="let item of _detailInforData | keyvalue: orderBySeqNumber" [hidden]="!_isShowDetailInfor">
@@ -92,7 +92,7 @@
                                     <span class="popup-content-title">{{item.value.name}}</span>:
                                 </div>
                                 <div class="col-7 p-1">
-                                    <span *ngIf="!item.value.value || item.value.value.length === 0; else valueNotNull" class="popup-content-value"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="!item.value.value || item.value.value.length === 0; else valueNotNull" class="popup-content-value"><em>{{'global_no-infor' | translate}}</em></span>
                                     <ng-template #valueNotNull>
                                         <span *ngIf="checkType(item.value.value) == 'object' && item.value.value.name; else checkShowTime" class="popup-content-value">{{item.value.value.name}}</span>
                                         <ng-template #checkShowTime>
@@ -118,7 +118,7 @@
                                                         </div>
                                                     </div>
                                                     <div class="col-2 pr-3 text-right my-auto">
-                                                        <button class="btn btn-success p-1" title="{{'global_view-list' | translate}}" (click)="openLinkTable('global-incident', item.value.dataType, _data.code)"><i class="mdi mdi-format-list-bulleted"></i></button>
+                                                        <button class="btn btn-success p-1" title="{{'global_view-list' | translate}}" (click)="openLinkTable('global-incident', item.value.dataType, _data.code)"><em class="mdi mdi-format-list-bulleted"></em></button>
                                                     </div>
                                                 </div>
                                             </div>
@@ -130,7 +130,7 @@
                                                         <span>{{'global_true' | translate}}</span>
                                                     </div>
                                                     <div class="col-2 pr-3 text-right">
-                                                        <button class="btn btn-success p-1" title="{{'global_view-detail' | translate}}" (click)="openInfoModal(item.key, item.value.name, item.value.value)"><i class="mdi mdi-dots-vertical"></i></button>
+                                                        <button class="btn btn-success p-1" title="{{'global_view-detail' | translate}}" (click)="openInfoModal(item.key, item.value.name, item.value.value)"><em class="mdi mdi-dots-vertical"></em></button>
                                                     </div>
                                                 </div>
                                                 <div *ngIf="!item.value.value[0]" class="row w-100">
@@ -155,11 +155,12 @@
     </div>
     <div class="card-footer text-right" [hidden]="_isMinimizePopup">
         <div class="btn-action-group">
-            <button class="btn-action-popup text-warning" (click)="redirectToAttachFile()" title="{{'global_view_attach_file' | translate}}"><i class="mdi mdi-attachment"></i></button>
-            <button class="btn-action-popup text-primary" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" (click)="updateFeature()" title="{{'global_update' | translate}}"><i class="mdi mdi-pencil"></i></button>
-            <button class="btn-action-popup text-danger" *ngIf="checkPermission(currentLayer, _permissionDeleteType)" (click)="openDeleteModal()" title="{{'global_delete' | translate}}"><i class="mdi mdi-delete"></i></button>
-            <!-- <button class="btn-action-popup text-success" (click)="downloadExcel()" title="{{'global_download' | translate}}"><i class="mdi mdi-download"></i></button> -->
-            <button  class="btn-action-popup text-dark" (click)="close()" title="{{'global_close' | translate}}"><i class="mdi mdi-cancel"></i></button>
+            <button class="btn-action-popup text-primary" (click)="handleShareLink()" title="{{'global_share' | translate}}"><em class="mdi mdi-link-variant"></em></button>
+            <button class="btn-action-popup text-warning" (click)="redirectToAttachFile()" title="{{'global_view_attach_file' | translate}}"><em class="mdi mdi-attachment"></em></button>
+            <button class="btn-action-popup text-primary" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" (click)="updateFeature()" title="{{'global_update' | translate}}"><em class="mdi mdi-pencil"></em></button>
+            <button class="btn-action-popup text-danger" *ngIf="checkPermission(currentLayer, _permissionDeleteType)" (click)="openDeleteModal()" title="{{'global_delete' | translate}}"><em class="mdi mdi-delete"></em></button>
+            <!-- <button class="btn-action-popup text-success" (click)="downloadExcel()" title="{{'global_download' | translate}}"><em class="mdi mdi-download"></em></button> -->
+            <button  class="btn-action-popup text-dark" (click)="close()" title="{{'global_close' | translate}}"><em class="mdi mdi-cancel"></em></button>
         </div>
     </div>
 </div>

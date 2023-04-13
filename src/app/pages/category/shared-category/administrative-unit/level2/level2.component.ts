@@ -13,6 +13,7 @@ import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confir
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { environment } from '@env/environment';
 
 
 @Component({
@@ -72,7 +73,7 @@ export class Level2Component implements OnInit {
         await this.getProvince()
 
         // default value
-        this.provinceValue = '74'
+        this.provinceValue = environment.PROVINCE_CODE;
         await this.loadData(this.provinceValue)
     }
 
@@ -337,7 +338,7 @@ export class Level2Component implements OnInit {
     async syncConfig() {
         this.isLoading = true
         await this.getAllDistrict()
-        await this.getListFromLgspDVC()
+        this.getListFromLgspDVC()
     }
 
     // CRUD

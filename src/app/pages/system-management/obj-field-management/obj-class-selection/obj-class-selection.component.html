@@ -9,7 +9,7 @@
                         <button class="dropdown-menu-toggle" title="{{ selectedStatusName  | translate}}"
                             id="dropdownSelectboxObj" ngbDropdownToggle>
                             <span class="text-overflow pl-3">{{ selectedStatusName | translate}}</span>
-                            <i class="mdi mdi-chevron-down dropdown-icon"></i>
+                            <em class="mdi mdi-chevron-down dropdown-icon"></em>
                         </button>
                         <div ngbDropdownMenu aria-labelledby="dropdownSelectboxObj">
                             <perfect-scrollbar class="scrollView perf-scrollbar" fxFlex="auto"
@@ -30,7 +30,7 @@
                 <searchbox [id]='"ObjFields_ObjClassSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
             </div>
             <div class="col-12 text-right">
-                <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{listLayers.length}}</b></span>
+                <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{listLayers.length}}</strong></span>
             </div>            
             <div class="table-responsive">
                 <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 19.8em);" *ngIf="listLayers.length > 0">
@@ -55,7 +55,7 @@
                     </table>
                 </perfect-scrollbar>
                 <div class="mt-2" *ngIf="listLayers.length == 0">
-                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                    <em class="not-found-content">{{'global_not-found' | translate}}</em>
                 </div>
             </div>
         </div>
