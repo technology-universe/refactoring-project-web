@@ -20,7 +20,7 @@ export class BackupDataComponent implements OnInit {
     save_folder: ""
   };
   //delete modal
-  @ViewChild(ConfirmInputModalComponent) backupModal;
+  @ViewChild(ConfirmInputModalComponent) backupModal: ConfirmInputModalComponent;
   title: string;
   subTitle: string;
   modalType: string;
@@ -91,6 +91,7 @@ export class BackupDataComponent implements OnInit {
   }
 
   quickBackup($event){
-    
+    this.backupModal.close();
+    this.toast.success(this.translate.instant("backup_data-quick_backup-success"));
   }
 }
