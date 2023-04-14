@@ -43,13 +43,15 @@ export class CreateComponent implements OnInit {
     this.listProtocols = this.mailService.systemMailProtocol;
     this.actionFormGroup = new FormGroup({
       address: new FormControl('', [Validators.required, Validator.EmailValidator]),
-      password: new FormControl('', [Validators.required]),
+      // password: new FormControl('', [Validators.required]),
       host: new FormControl('', [Validators.required, Validator.HostnameValidator]),
       port: new FormControl('', [Validators.required, Validator.MailPortValidator]),
       protocol: new FormControl('', [Validators.required])
-    })
+    });
+    
     this.checkUrl()
     if (!this.isCreatePage && this.mailId) this.loadData();
+    else this.actionFormGroup.addControl('password', new FormControl('', [Validators.required]));
   }
 
   get address() {
