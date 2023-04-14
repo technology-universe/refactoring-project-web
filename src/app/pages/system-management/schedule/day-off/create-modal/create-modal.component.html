@@ -15,7 +15,7 @@
                     </div>
                     <div class="row pb-0">
                         <textarea [autofocus] class="form-control edit-form" id="name" rows="2" formControlName="name" placeholder="{{'schedule-day_off_name' | translate}}"></textarea>
-                        <div *ngIf="name.invalid && name.dirty" class="error-status">
+                        <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
                             <div *ngIf="name.errors.required">
                                 {{'validate-day_off_name_require' | translate}}
                             </div>
@@ -33,7 +33,7 @@
                     </div>
                     <div class="row pb-0">
                         <input type="date" class="form-control form-control-lg" id="startDate" formControlName="startDate" placeholder="{{'schedule-day_off_start' | translate}}">
-                        <div *ngIf="startDate.invalid && startDate.dirty" class="error-status">
+                        <div *ngIf="startDate.invalid && (startDate.dirty || startDate.touched)" class="error-status">
                             <div *ngIf="startDate.errors.required">
                                 {{'validate-start_date_require' | translate}}
                             </div>
@@ -49,7 +49,7 @@
                     </div>
                     <div class="row pb-0">
                         <input type="date" class="form-control form-control-lg" id="endDate" formControlName="endDate" placeholder="{{'schedule-day_off_stop' | translate}}">
-                        <div *ngIf="endDate.invalid && endDate.dirty" class="error-status">
+                        <div *ngIf="endDate.invalid && (endDate.dirty || endDate.touched)" class="error-status">
                             <div *ngIf="endDate.errors.required">
                                 {{'validate-end_date_require' | translate}}
                             </div>
