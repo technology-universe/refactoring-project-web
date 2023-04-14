@@ -106,8 +106,8 @@ export class MainCriteriaSelectionComponent implements OnInit {
   }
 
   openDeleteModal(id: string){
-    this.title = "busi-proc-criteria-delete-title";
-    this.subTitle = "busi-proc-criteria-delete-subtitle";
+    this.title = "busi-proc-criteria-delete-info-title";
+    this.subTitle = "busi-proc-criteria-delete-info-subtitle";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }
@@ -117,7 +117,7 @@ export class MainCriteriaSelectionComponent implements OnInit {
     this.bpService.deleteCriteria(id).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        this.toast.success(this.translate.instant("busi-proc-criteria-delete-success"));
+        this.toast.success(this.translate.instant("busi-proc-criteria-delete-info-success"));
         this.deleteModal.close();
         this.loadData(this.searchKey, this.selectedProcedSector.id, "")
         this.onSelectedCriteria.emit(null);
