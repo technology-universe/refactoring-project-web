@@ -65,4 +65,5 @@
     </div>
 </div>
 <create-link [size]="'md'" (onClick)="onActionLink($event)"></create-link>
-<confirm-modal (onClick)="submit()" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<confirm-modal #saveModal (onClick)="submitSave()" [title]="saveModalTitle" [content]="saveModalSubTitle" [type]="saveModalModalType"></confirm-modal>
+<confirm-modal #deleteModal (onClick)="submitDelete($event)" [title]="deleteModalTitle" [content]="deleteModalSubTitle" [type]="deleteModalModalType"></confirm-modal>
