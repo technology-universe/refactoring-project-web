@@ -18,7 +18,7 @@ import { ObjectFieldModel } from '@app/shared/models/main.model';
 import { SelectionYearModel } from '../shared/models/plan.model';
 import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
-
+import { saveAs } from 'file-saver';
 @Component({
   selector: 'app-team',
   templateUrl: './team.component.html',

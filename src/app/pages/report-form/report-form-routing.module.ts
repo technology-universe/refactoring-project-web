@@ -10,6 +10,7 @@ const routes: Routes = [
   { path: 'publication', canLoad: [AuthGuard], loadChildren: () => import('./publication/publication.module').then(m => m.PublicationModule) },
   { path: 'provision', canLoad: [EntGuard], loadChildren: () => import('./provision/provision.module').then(m => m.ProvisionModule) },
   { path: 'aggregation', canLoad: [AuthGuard], loadChildren: () => import('./aggregation/aggregation.module').then(m => m.AggregationModule) },
+  { path: 'confirmation', canLoad: [AuthGuard], loadChildren: () => import('./confirmation/confirmation.module').then(m => m.ConfirmationModule) },
 ];
 
 @NgModule({

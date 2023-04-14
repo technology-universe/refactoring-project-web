@@ -76,7 +76,24 @@ export class SubtableMainComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @ViewChild('searchBusinessId') _selectboxEnt: SelectboxWSearchComponent;
 
-
+  // bổ sung kiểm duyệt dữ liệu báo cáo
+  statusList:any[] = [
+    {
+      code: 0,
+      name:'Đã duyệt',
+      class:'badge badge-pill badge-bg-success'
+    },
+    {
+      code:1,
+      name: 'Chưa duyệt',
+      class:'badge badge-pill badge-bg-warning'
+    },
+    {
+      code: 2,
+      name:'Từ chối',
+      class:'badge badge-pill badge-bg-danger'
+    }
+  ]
   constructor(
     // public activatedRoute: ActivatedRoute,
     public routerService: Router,
@@ -526,6 +543,7 @@ export class SubtableMainComponent implements OnInit {
       if (result.code == 0) {
 
         this.layerFields = result.data as LayerFieldsModel[];
+        this.layerFields.push({code: 'Status',name:'Trạng thái'});
         this.loadData(this.layerCodeChild, this.layerSubCodeChild, this.businessCode, this.searchKey, this.codeOfIndustrialCluster);
 
       } else {
@@ -563,7 +581,7 @@ export class SubtableMainComponent implements OnInit {
     this.newData = []
 
     if (this.allDataTable.length > 0) {
-      const valueToRemove = ["shape", "objectId", "status", "id"];
+      const valueToRemove = ["shape", "objectId", "id"]; //status
       const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate", "time", "endingDate", "startingDate", "startingDate"]
       for (let a = 0; a < valueToRemove.length; a++) {
         this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
@@ -579,8 +597,11 @@ export class SubtableMainComponent implements OnInit {
           if (a.length > 0) {
             this.allDataTable[i][key] = this.FormatDateToDDMMYYY(this.allDataTable[i][key])
           }
-          if (obj instanceof Object) {
+          if (obj instanceof Object && key.toLowerCase() != 'status') {
             this.allDataTable[i][key] = obj.name;
+          }
+          if(obj instanceof Object && key.toLowerCase() == 'status'){
+            this.allDataTable[i][key] = obj.code;
           }
 
 
@@ -599,7 +620,6 @@ export class SubtableMainComponent implements OnInit {
     }
 
     this.changePage();
-
   }
   changePage() {
     this.collectionSize = this.dataTableFilter.length;

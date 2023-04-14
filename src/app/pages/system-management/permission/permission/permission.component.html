@@ -18,7 +18,7 @@
                             <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 23.5em);" *ngIf="showingData.length > 0">
                                 <table class="table table-borderless table-hover" *ngIf="showingData.length > 0">
                                     <thead class="table-light header-table-fix">
-                                        <tr>
+                                        <tr> 
                                             <th class="p-0">
                                                 <selectbox [selectedId]="''" [data]="listFuncModules" [title]="selectboxFuncModuleTitle" (onSelect)="onSelectFuncModule($event)"></selectbox>
                                             </th>
