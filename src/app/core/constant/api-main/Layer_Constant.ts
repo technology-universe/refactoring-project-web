@@ -24,7 +24,7 @@ export const LayerConstant = {
 
     ENTERPRISE_POST_GET_LIST_BY_CODE_PAGING: '{extraCode}/{extraSubCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&statusCode=1',
     ENTERPRISE_POST_UPDATE_BY_ID: '{extraCode}/{extraSubCode}/{id}',
-    ENTERPRISE_POST_UPDATE_LIST_BY_ID: '{extraCode}/{extraSubCode}',
+    ENTERPRISE_POST_UPDATE_LIST_STATUS: '{extraCode}/{extraSubCode}',
 
     LAYER_GET_ALL_FIELDS: 'objField',
     LAYER_GET_FIELDS: 'objField?objClassCode={layer_code}&objClassSubCode={layer_subCode}&sortOrder=asc&sortBy=seqNum',

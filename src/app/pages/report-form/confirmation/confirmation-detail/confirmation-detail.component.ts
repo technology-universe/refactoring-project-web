@@ -10,6 +10,8 @@ import { ReportConfirmService } from '../../shared/services/report-confirm.servi
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { DetailComponent } from './detail/detail.component';
+import { UpdateComponent } from './update/update.component';
 
 @Component({
   selector: 'app-confirmation-detail',
@@ -31,18 +33,20 @@ export class ConfirmationDetailComponent implements OnInit {
   extraSubCode: string;
   listPost: any[] = [];
   showDataPost: any[] = [];
-  selectedNodes: any = []
+  selectedNodes: any[] = []
 
   //
-  objField:any = [];
-  header: any = [];
-  notShowingFields: string[] = ["id", "createdat", "updatedat","objectid"];
+  objField:any[] = [];
+  header: any[] = [];
+  notShowingFields: string[] = ["id", "updatedat","objectid"];
+  dateFormat:string[] = ["statusupdat", "updatedat", "createdat", "certexpdate", "certissueddate", "certexpdate", "certissueddate", "time", "endingdate", "startingdate", "startingdate"]
   //modal
   title: string;
   subTitle: string;
   modalType: string;
   @ViewChild(ConfirmModalComponent) actionModal;
-
+  @ViewChild(DetailComponent) createModal;
+  @ViewChild(UpdateComponent) updateModal;
 
   constructor( public layerListService:LayerListService,public reportConfirmService: ReportConfirmService ,public authService: AuthService, public toast: ToastrService, public translate: TranslateService,
     private routerService: Router, public activatedRoute: ActivatedRoute, public basicService: BasicService) { 
@@ -60,7 +64,6 @@ export class ConfirmationDetailComponent implements OnInit {
   }
 
   search($event){
-    console.log($event.search_string);
     this.searchKey = $event.search_string;
     this.getPostByCode(this.extraCode,this.extraSubCode, this.searchKey, this.page);
     this.page = 1;
@@ -106,17 +109,33 @@ export class ConfirmationDetailComponent implements OnInit {
   async customHeader(){
     this.header =  this.objField.filter(e => !this.notShowingFields.includes(e.code.toLowerCase()));
     this.header.forEach(element => {
-      element.code = element.code.charAt(0).toLowerCase() + element.code.slice(1);
+      element.code = Basic.lowercaseFirstLetter(element.code);
     });
   }
   async customData(){
     this.showDataPost.forEach(element => {
       for(var e in element){
-        if(typeof element[e] === 'object' && element[e] !== null && !Array.isArray(element[e])){
+        if(typeof element[e] === 'object' && element[e] !== null && !Array.isArray(element[e]) && e.toLowerCase() != 'status'){
           element[e] =  element[e].name;
+        }
+        if(e.toLowerCase() == 'status'){
+          element[e] =  element[e].code;
+        }
+        let a = this.dateFormat.filter(item => item.toLowerCase() == e.toLowerCase())
+        if (a.length > 0) {
+          element[e] = this.formatDateToDDMMYYY(element[e])
         }
       }
     });
+  }
+
+  formatDateToDDMMYYY(date) {
+    let newDate = "";
+    let spliTime = date.split(" ");
+
+    let arr = spliTime[0].split("-");
+    newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
+    return newDate
   }
 
   showData(row, item){
@@ -138,7 +157,7 @@ export class ConfirmationDetailComponent implements OnInit {
       ListId: [post.id],
       Status: 0
     }
-    this.reportConfirmService.updateListReportConfirm(this.extraCode, this.extraSubCode, data).subscribe(rs=>{
+    this.reportConfirmService.updateListStatusReportConfirm(this.extraCode, this.extraSubCode, data).subscribe(rs=>{
       let result = rs as ApiReturnModel;
       if(result.code == 0){
         this.toast.success(this.translate.instant("enterprise-report-form-accept-success"));
@@ -161,7 +180,7 @@ export class ConfirmationDetailComponent implements OnInit {
         ListId: ListId,
         Status: 0
       }
-      this.reportConfirmService.updateListReportConfirm(this.extraCode, this.extraSubCode, data).subscribe(rs=>{
+      this.reportConfirmService.updateListStatusReportConfirm(this.extraCode, this.extraSubCode, data).subscribe(rs=>{
         let result = rs as ApiReturnModel;
         if(result.code == 0){
           this.toast.success(this.translate.instant("enterprise-report-form-accept-success"));
@@ -174,11 +193,14 @@ export class ConfirmationDetailComponent implements OnInit {
         this.toast.error(error.message);
       })
     }
-   
   }
 
   delete(id:string){
-    this.reportConfirmService.deleteReportConfirm(this.extraCode, this.extraSubCode, id).subscribe(rs=>{
+    let data = {
+      ListId: [id],
+      Status: 2
+    }
+    this.reportConfirmService.deleteReportConfirm(this.extraCode, this.extraSubCode, data).subscribe(rs=>{
       let result = rs as ApiReturnModel;
       if(result.code == 0){
         this.toast.success(this.translate.instant("enterprise-report-form-delete-success"));
@@ -192,20 +214,15 @@ export class ConfirmationDetailComponent implements OnInit {
     })
   }
 
-  openCreate(){
-
-  }
-
-  openDetail(id:string){
-    let data = this.listPost.filter(item=>{
-      return item.id == id;
-    })
+  openDetail(post:any){
+    this.createModal.open(this.header, post)
   }
 
   openEdit(id:string){
-    let data = this.listPost.filter(item=>{
+    let data = this.listPost.find(item=>{
       return item.id == id;
     })
+    this.updateModal.open(data,this.objField)
   }
 
   openDelete(id:string){
@@ -237,5 +254,7 @@ export class ConfirmationDetailComponent implements OnInit {
     }
   }
 
-
+  onActionSuccess($event:any){
+    this.getPostByCode(this.extraCode,this.extraSubCode, this.searchKey,this.page);
+  }
 }

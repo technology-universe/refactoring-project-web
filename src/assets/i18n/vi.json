@@ -831,12 +831,15 @@
     "enterprise-report-management-type": "Loại báo cáo",
     "enterprise-report-form-amount": "Số lượng báo cáo cần kiểm duyệt",
     "enterprise-report-form-list": "Danh sách báo cáo",
+    "enterprise-report-form-detail": "Chi tiết báo cáo",
     "enterprise-report-form-delete-title": "Xóa báo cáo từ doanh nghiệp!",
     "enterprise-report-form-delete-subtitle": "Sau khi xóa, dữ liệu báo cáo từ doanh nghiệp sẽ không được phục hồi",
     "enterprise-report-form-delete-success": "Xóa báo cáo thành công",
     "enterprise-report-form-accept-title": "Kiểm duyệt báo cáo từ doanh nghiệp!",
     "enterprise-report-form-accept-subtitle": "Bạn chắc chắn kiểm duyệt tất cả báo cáo đã chọn?",
     "enterprise-report-form-accept-success": "Kiểm duyệt báo cáo thành công",
+    "enterprise-report-form-update-title": "Cập nhật báo cáo từ doanh nghiệp",
+    "enterprise-report-form-update-success": "Cập nhật báo cáo từ doanh nghiệp thành công!",
 
 
 

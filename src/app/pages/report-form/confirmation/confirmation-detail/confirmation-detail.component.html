@@ -21,8 +21,8 @@
                         <form class="app-search mr-2">
                             <searchbox [id]='"searchForUserManagementId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
-                        <button class="btn btn-primary mr-2" (click)="openCreate()" title="{{ 'global_create' | translate }}"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
-                        <button *ngIf="selectedNodes.length > 0" class="btn btn-success" (click)="openAcceptList()" title="{{ 'global_submit' | translate }}">{{"global_submit" | translate}}</button>
+                        <!-- <button class="btn btn-primary mr-2" (click)="openCreate()" title="{{ 'global_create' | translate }}"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button> -->
+                        <button *ngIf="selectedNodes.length > 0" class="btn btn-success" (click)="openAcceptList()" title="{{ 'ent-management-activate' | translate }}">{{"ent-management-activate" | translate}}</button>
                     </div>
                 </div>      
             </div>
@@ -55,17 +55,17 @@
                                         </td>   
                                         <td *ngFor="let item of header">
                                             <ng-container *ngIf="showData(post, item); else elseTemplate">
-                                                <p class="mb-1 pl-3">{{showData(post, item)}}</p>
+                                                <p class="mb-1 pl-2">{{showData(post, item)}}</p>
                                             </ng-container>
                                             <ng-template #elseTemplate>
-                                                <span class="not-found-content mb-1 pl-3">
+                                                <span class="not-found-content mb-1 pl-2">
                                                     <i>{{ "global_no-infor" | translate }}</i>
                                                 </span>
                                             </ng-template>
                                         </td>   
                                         <td class="text-center" style="max-width: 100px;" height="30">
                                             <button (click)="accept(post)" class="btn btn-action" title="{{'ent-management-activate' | translate}}"><span class="mdi mdi-check text-success font-weight-bold"></span></button>
-                                            <button (click)="openDetail(post.id)" class="btn btn-action" title="{{'global_detail' | translate}}"><span class="mdi mdi-eye text-primary"></span></button>
+                                            <button (click)="openDetail(post)" class="btn btn-action" title="{{'global_detail' | translate}}"><span class="mdi mdi-eye text-primary"></span></button>
                                             <button (click)="openEdit(post.id)" class="btn btn-action" title="{{'global_edit' | translate}}"><span class="mdi mdi-pencil text-warning"></span></button>
                                             <button (click)="openDelete(post.id)" class="btn btn-action" title="{{'global_delete' | translate}}"><span class="mdi mdi-delete text-danger"></span></button>
                                         </td>
@@ -92,3 +92,5 @@
     </div>
 </div>
 <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<app-detail-confirmreport size="md"></app-detail-confirmreport>
+<app-update-confirmreport [extraCode]="extraCode" [extraSubCode]="extraSubCode" (onActionSuccess)="onActionSuccess($event)"></app-update-confirmreport>

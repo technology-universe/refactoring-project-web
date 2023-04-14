@@ -27,24 +27,24 @@ export class ReportConfirmService {
         .replace('{searchKey}', searchKey)
         return this.http.get(url);
     }
-    updateReportConfirm(code: string, subCode: string, data:any) {
+    updateReportConfirm(id:string, code: string, subCode: string, data:any) {
         const url = this.reportConfirmAPI.concat(LayerConstant.ENTERPRISE_POST_UPDATE_BY_ID)
+        .replace('{id}',id)
         .replace('{extraCode}',code)
-        .replace('{extraSubCode}',subCode == null || !subCode ? '' : subCode)
+        .replace('/{extraSubCode}',subCode == null || !subCode ? '' : "/"+ subCode)
         .replace('{id}',data.id)
         return this.http.put(url,data);
     }
-    updateListReportConfirm(code: string, subCode: string, data:any) {
-        const url = this.reportConfirmAPI.concat(LayerConstant.ENTERPRISE_POST_UPDATE_LIST_BY_ID)
+    updateListStatusReportConfirm(code: string, subCode: string, data:any) {
+        const url = this.reportConfirmAPI.concat(LayerConstant.ENTERPRISE_POST_UPDATE_LIST_STATUS)
         .replace('{extraCode}',code)
-        .replace('/{extraSubCode}',subCode == null || !subCode ? '' : "/"+subCode)
+        .replace('/{extraSubCode}',subCode == null || !subCode ? '' : "/"+ subCode)
         return this.http.put(url,data);
     }
-    deleteReportConfirm(code: string, subCode: string, id:any) {
-        const url = this.reportConfirmAPI.concat(LayerConstant.ENTERPRISE_POST_UPDATE_BY_ID)
+    deleteReportConfirm(code: string, subCode: string, data:any) {
+        const url = this.reportConfirmAPI.concat(LayerConstant.ENTERPRISE_POST_UPDATE_LIST_STATUS)
         .replace('{extraCode}',code)
-        .replace('/{extraSubCode}',subCode == null || !subCode ? '' : "/"+subCode)
-        .replace('{id}',id)
-        return this.http.delete(url);
+        .replace('/{extraSubCode}',subCode == null || !subCode ? '' : "/"+ subCode)
+        return this.http.put(url,data);
     }
 }

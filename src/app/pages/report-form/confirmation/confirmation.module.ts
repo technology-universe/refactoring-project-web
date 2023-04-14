@@ -11,11 +11,13 @@ import { TranslateModule } from '@ngx-translate/core';
 import { ConfirmationRoutingModule } from './confirmation-routing.module';
 import { MainComponent } from './main/main.component';
 import { ConfirmationDetailComponent } from './confirmation-detail/confirmation-detail.component';
-import { CreateComponent } from './confirmation-detail/create/create.component';
+import { DetailComponent } from './confirmation-detail/detail/detail.component';
 import { TableModule } from 'primeng/table';
+import { UpdateComponent } from './confirmation-detail/update/update.component';
+import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 
 @NgModule({
-  declarations: [MainComponent, ConfirmationDetailComponent, CreateComponent],
+  declarations: [MainComponent, ConfirmationDetailComponent, DetailComponent, UpdateComponent],
   imports: [
     CommonModule,
     ConfirmationRoutingModule,
@@ -28,7 +30,8 @@ import { TableModule } from 'primeng/table';
     NgxDocViewerModule,
     ReportFormReusedModule,
     TranslateModule,
-    TableModule
+    TableModule,
+    AutoFormModule
   ]
 })
 export class ConfirmationModule { }

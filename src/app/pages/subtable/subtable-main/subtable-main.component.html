@@ -161,13 +161,21 @@
                                             </thead>
                                             <tbody>
                                                 <tr *ngFor="let row of dataTable; let i=index;">
-                                                    <td class="pl-3 text-center" *ngFor="let col of objectData"
+                                                    <td class="pl-2 text-center" *ngFor="let col of objectData"
                                                         style="min-width: 10px;">
-                                                        <p *ngIf="row[col]" class="mb-1">{{row[col]}}</p>
-                                                        <p *ngIf="!row[col]" class="not-found-content mb-1">
-                                                            <em>{{'global_no-infor' |
-                                                                translate}}</em>
-                                                        </p>
+                                                        <ng-container *ngIf="col == 'Trạng thái'; else elseTemplate">
+                                                            <label class={{statusList[row[col]].class}}>
+                                                                {{statusList[row[col]].name}}
+                                                            </label>
+                                                        </ng-container>
+                                                        <ng-template #elseTemplate>
+                                                            <p *ngIf="row[col]" class="mb-1">{{row[col]}}</p>
+                                                            <p *ngIf="!row[col]" class="not-found-content mb-1">
+                                                                <em>{{'global_no-infor' |
+                                                                    translate}}</em>
+                                                            </p>
+                                                        </ng-template>
+                                                       
                                                     </td>
 
                                                 </tr>

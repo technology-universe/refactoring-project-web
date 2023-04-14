@@ -1,0 +1,99 @@
+import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { LayerFieldsModel, LayerListModel, ChildTableModel } from '@shared/models/layerlist.model';
+import { LayerListService } from '@core/services/layerlist/layerlist.service';
+import { ToastrService } from 'ngx-toastr';
+import { TranslateService } from '@ngx-translate/core';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { ApiReturnModel, ShapeModel, MapClickedModel } from '@shared/models/global.model';
+import { AuthService } from '@core/services/auth/auth.service';
+import { AutoFormProcess } from "@core/lib/auto-form-process";
+import { AutoFormRegex } from '@core/lib/auto-form-regex';
+import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
+import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { EnterpriseService } from '@app/pages/category/shared/services/enterprise.service';
+import { ObjClassModel, ObjectFieldModel } from '@app/shared/models/main.model';
+@Component({
+  selector: 'app-detail-confirmreport',
+  templateUrl: './detail.component.html',
+  styleUrls: ['./detail.component.scss']
+})
+export class DetailComponent implements OnInit {
+
+  @Input() centerPage: boolean;
+  @Input() size: string;
+
+  showData: any;
+  //
+  header: any[] = [];
+
+  @ViewChild('actionModal') modal: any;
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+  closeResult: string;
+  modalReference: NgbModalRef;
+
+  statusList:any[] = [
+    {
+      code: 0,
+      name:'Đã duyệt',
+      class:'badge badge-pill badge-bg-success'
+    },
+    {
+      code:1,
+      name: 'Chưa duyệt',
+      class:'badge badge-pill badge-bg-warning'
+    },
+    {
+      code: 2,
+      name:'Từ chối',
+      class:'badge badge-pill badge-bg-danger'
+    }
+  ]
+  constructor(
+    private modalService: NgbModal,
+    private translate: TranslateService,
+    private authService: AuthService,) { }
+
+  ngOnInit(): void {
+  }
+
+  open(header:any,showData:any) {
+    this.showData = showData;
+    this.header = header;
+    this.addStatusToHeader();
+    this.openModal();
+  }
+
+  addStatusToHeader(){
+    if(this.showData.status){
+      this.header.push({code:'status', name:'Trạng thái'})
+    }
+  }
+  openModal() {
+    this.modalReference = this.modalService.open(this.modal, {
+      ariaLabelledBy: 'modal-basic-title',
+      centered: this.centerPage,
+      size: this.size
+    });
+    this.modalReference.result.then((result) => {
+      this.closeResult = `Closed with: ${result}`;
+    }, (reason) => {
+      this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
+    });
+  }
+  private getDismissReason(reason: any): string {
+    if (reason === ModalDismissReasons.ESC) {
+      return 'by pressing ESC';
+    } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
+      return 'by clicking on a backdrop';
+    } else {
+      return `with: ${reason}`;
+    }
+  }
+  close() {
+    this.modalReference.close();
+  }
+
+
+}

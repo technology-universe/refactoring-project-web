@@ -78,7 +78,6 @@ export class CreateComponent implements OnInit {
   open(actionData:any, actionType:string) {
     //reset data
     this.childFields = [];
-
     this.showingData = actionData;
     this.actionType = actionType;
     this.checkActionType(this.actionType);
