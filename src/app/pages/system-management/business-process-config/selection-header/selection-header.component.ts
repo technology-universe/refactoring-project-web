@@ -63,7 +63,7 @@ export class SelectionHeaderComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.selectedAdmstrProced = result.data[0];
-        if (this.selectedAdmstrProcedSector.id && this.selectedAdmstrProced.id) this.onSelection.emit({
+        if (this.selectedAdmstrProcedSector.id && this.selectedAdmstrProced?.id) this.onSelection.emit({
           admstrProcedSector: this.selectedAdmstrProcedSector,
           admstrProced: this.selectedAdmstrProced
         })
@@ -78,7 +78,7 @@ export class SelectionHeaderComponent implements OnInit {
   openSelectionModal(){
     let data = {
       admstrProcedSectorId:  this.selectedAdmstrProcedSector.id,
-      admstrProcedId: this.selectedAdmstrProced.id,
+      admstrProcedId: this.selectedAdmstrProced?.id,
       admstrProcedSector: this.selectedAdmstrProcedSector,
       admstrProced: this.selectedAdmstrProced
     } as OpenSelectionModalModel;

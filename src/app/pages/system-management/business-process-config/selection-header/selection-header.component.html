@@ -21,12 +21,12 @@
                                             {{selectedAdmstrProcedSector.name}}
                                         </span>
                                     </p>
-                                    <p class="mb-0" *ngIf="!selectedAdmstrProced.name">
+                                    <p class="mb-0" *ngIf="!selectedAdmstrProced?.name">
                                         <span class="not-found-title">
                                             {{"busi-proc-config-admstr_proced_unselect" | translate}}
                                         </span>
                                     </p>
-                                    <p class="mb-0" *ngIf="selectedAdmstrProced.name"><span class="sub-title">{{'busi-proc-config-admstr_proced' | translate}} {{selectedAdmstrProced.name}}</span></p>
+                                    <p class="mb-0" *ngIf="selectedAdmstrProced?.name"><span class="sub-title">{{'busi-proc-config-admstr_proced' | translate}} {{selectedAdmstrProced.name}}</span></p>
                                 </div>
                             </div>
                         </div>

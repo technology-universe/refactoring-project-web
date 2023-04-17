@@ -110,7 +110,7 @@ export class SelectionModalComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.availableAdmstrProceds = result.data;
-        this.titleSelectedAdmstrProced = this.selectedAdmstrProced.name;
+        this.titleSelectedAdmstrProced = this.selectedAdmstrProced?.name;
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
