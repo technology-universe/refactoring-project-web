@@ -14,6 +14,7 @@ import { UserPermissionService } from '@app/core/services/permission/services/us
 import { TreeService } from '@app/core/services/tree/tree.service';
 import { TreeNode } from 'primeng/api';
 import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
+import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
 
 @Component({
     selector: 'app-main',
@@ -32,8 +33,11 @@ export class MainComponent implements OnInit {
 
     //delete modal
     @ViewChild(ConfirmModalComponent) deleteModal;
+    @ViewChild(ConfirmSyncModalComponent) notifyModal;
     title: string;
     subTitle: string;
+    titleSync: string;
+    subTitleSync: string;
     modalType: string;
     objClass: string = 'PriceStabilizedGoods'
     currentObjClass: ObjClassModel = new ObjClassModel;
@@ -210,5 +214,16 @@ export class MainComponent implements OnInit {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
+    }
+
+    openSyncModal() {
+      this.titleSync = "warning-conflict-data";
+      this.subTitleSync = this.translate.instant('no-data-need-sync');
+      this.notifyModal.open();
+    }
+  
+    submitSync() {
+      this.toast.info(this.translate.instant("no-data-need-sync"));
+      this.notifyModal.close();
     }
 }
