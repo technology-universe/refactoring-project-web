@@ -85,6 +85,9 @@ export class CreateReportComponent implements OnInit {
       }
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
 
+      // Kiểm duyệt dữ liệu từ doanh nghiệp - VTU
+      data['StatusCode'] = "1";
+      
       this.create(data);
 
     } else {

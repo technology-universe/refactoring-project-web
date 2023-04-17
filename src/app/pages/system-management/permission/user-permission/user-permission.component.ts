@@ -72,6 +72,7 @@ export class UserPermissionComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.showingData = result.data  as UserPermissionModel[];
+        this.showingData = this.showingData.filter(item=>item.user);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }

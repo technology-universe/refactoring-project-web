@@ -1,0 +1,148 @@
+import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { LayerFieldsModel, LayerListModel, ChildTableModel } from '@shared/models/layerlist.model';
+import { LayerListService } from '@core/services/layerlist/layerlist.service';
+import { ToastrService } from 'ngx-toastr';
+import { TranslateService } from '@ngx-translate/core';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { ApiReturnModel, ShapeModel, MapClickedModel } from '@shared/models/global.model';
+import { AuthService } from '@core/services/auth/auth.service';
+import { AutoFormProcess } from "@core/lib/auto-form-process";
+import { AutoFormRegex } from '@core/lib/auto-form-regex';
+import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
+import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { EnterpriseService } from '@app/pages/category/shared/services/enterprise.service';
+import { ObjClassModel, ObjectFieldModel } from '@app/shared/models/main.model';
+import { remove } from 'ol/array';
+import { Basic } from '@app/core/lib/basic';
+import { ReportConfirmService } from '@app/pages/report-form/shared/services/report-confirm.service';
+@Component({
+  selector: 'app-update-confirmreport',
+  templateUrl: './update.component.html',
+  styleUrls: ['./update.component.scss']
+})
+export class UpdateComponent implements OnInit {
+
+  @Input() centerPage: boolean;
+  @Input() size: string;
+  @Input() extraCode: string;
+  @Input() extraSubCode: string;
+  @Output() onActionSuccess = new EventEmitter<object>();
+  @ViewChild('updateModal') modal: any;
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+  closeResult: string;
+  modalReference: NgbModalRef;
+
+  childFields: LayerFieldsModel[] = [];
+  notShowingFields: string[] = ["id", "createdat","updatedat","objectid"];
+
+  isShowLoading: boolean = false;
+  isCreateModal: boolean = false;
+  updateDataId: string = "";
+  showingData: any;
+  _returnData: object = {};
+
+  constructor(
+    public reportConfirmService: ReportConfirmService,
+    private modalService: NgbModal,
+    private toast: ToastrService,
+    private translate: TranslateService,
+
+    private authService: AuthService,
+    private enterpriseService: EnterpriseService,
+    private pubSubService: PubSubService) { }
+
+  ngOnInit(): void {
+    if (!this.centerPage) this.centerPage = false;
+    if (!this.size) this.size = 'lg'; //size: sm, md, lg
+  }
+
+  open(actionData:any, childFields:any) {
+    this.childFields = childFields;
+    this.showingData = actionData;
+    if (this.showingData) this.updateDataId = this.showingData.id;
+    this.openModal();
+    this.filterNotInputFields();
+  }
+
+  private getDismissReason(reason: any): string {
+    if (reason === ModalDismissReasons.ESC) {
+      return 'by pressing ESC';
+    } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
+      return 'by clicking on a backdrop';
+    } else {
+      return `with: ${reason}`;
+    }
+  }
+
+  openModal() {
+    this.modalReference = this.modalService.open(this.modal, {
+      ariaLabelledBy: 'modal-basic-title',
+      centered: this.centerPage,
+      size: this.size
+    });
+    this.modalReference.result.then((result) => {
+      this.closeResult = `Closed with: ${result}`;
+    }, (reason) => {
+      this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
+    });
+  }
+
+  close() {
+    this.modalReference.close();
+  }
+
+  //#region Auto Form
+  filterNotInputFields() {
+    this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreateModal, this.childFields, this.notShowingFields);
+  }
+
+  onFormChange($event) {
+    this._returnData = $event;
+  }
+  //#endregion
+
+  //#region submit data
+  submit() {
+    let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
+    if (requirementData.isValid) {
+      let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+      this.update(this.updateDataId, data);
+    } else {
+      let fields = requirementData.invalidFields.join(", ");
+      this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
+    }
+  }
+
+
+  update(id: string, data:any) {
+    this.reportConfirmService.updateReportConfirm(id, this.extraCode, this.extraSubCode, data).subscribe(rs=>{
+      let result = rs as ApiReturnModel;
+      if(result.code == 0){
+        this.toast.success(this.translate.instant("enterprise-report-form-update-success"));
+        this.close();
+        this.onActionSuccess.emit();
+      }else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+  //#endregion
+
+ 
+
+  checkFirstInputKey(key: string) {
+    return AutoFormProcess.checkFirstInputKey(key, this._returnData);
+  }
+
+
+
+  //#region Validate Input
+  validate(type: string, value, maxSize: number, minSize: number, maxValue: string, minValue: string) {
+    return AutoFormRegex.AutoValidate(type, value, maxSize, minSize, maxValue, minValue);
+  }
+  //#endregion
+}

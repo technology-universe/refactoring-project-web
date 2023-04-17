@@ -65,7 +65,7 @@
     "global_documentation": "Tài liệu tham khảo",
     "global_learn-more": "Xem thêm",
     "global_status": "Trạng thái",
-    " -active": "Hoạt động",
+    "global_status-active": "Hoạt động",
     "global_status-inactive": "Không hoạt động",
     "global_status-delete": "Đã xóa",
     "global_submit-changes": "Lưu thay đổi",
@@ -185,7 +185,8 @@
     "global_records-choosing-file": "Chọn file tải lên",
     "global_delete-file": "Xóa tập tin",
     "global_view-file": "Xem tập tin đính kèm", 
-    "global_selectbox-status": "Chọn trạng thái",
+    "global_selectbox-status": "Chọn trạng thái", 
+    "global_selectbox-objclass": "Chọn đối tượng",
     "global_share_copy_link_success": "Sao chép địa chỉ liên kết thành công",
 
     "footer_copyright": "Bản quyền bởi",
@@ -332,6 +333,9 @@
     "sidebar-menu-business_report_sample": "Mẫu báo cáo",
     "sidebar-menu-business_report_provide_infor": "Cung cấp thông tin",
     "sidebar-menu-business_report_data_synthesis": "Tổng hợp số liệu",
+    "sidebar-menu-business_report_data_confirm": "Kiểm duyệt số liệu",
+    "sidebar-menu-form_report_data_confirm": "Kiểm duyệt dữ liệu",
+    "sidebar-menu-form_report_confirm": "Kiểm duyệt báo cáo",
     "sidebar-menu-business_report_template": "Mẫu báo cáo doanh nghiệp",
     "sidebar-menu-data_sharing": "Chia sẻ dữ liệu",
     "sidebar-menu-zoning-management": "Quản lý quy hoạch",
@@ -753,6 +757,9 @@
     "busi-proc-config-tabs_link_save-success": "Lưu nghiệp vụ thành công",
     "busi-proc-config-tabs_link_save-title": "Chắc chắn lưu nghiệp vụ?",
     "busi-proc-config-tabs_link_save-subtitle": "Sau khi lưu thành công, quy trình xử lý nghiệp vụ sẽ thực hiện đúng với nghiệp vụ vừa được lưu!",
+    "busi-proc-config-tabs_link_delete-success": "Xóa nghiệp vụ thành công",
+    "busi-proc-config-tabs_link_delete-title": "Chắc chắn xóa nghiệp vụ?",
+    "busi-proc-config-tabs_link_delete-subtitle": "Sau khi xóa nghiệp vụ, cần thực hiện lưu lại để dữ liệu được cập nhật!",
 
     "busi-proc-permission-selection_user_title": "Danh sách người dùng",
     "busi-proc-permission-permission_user_title": "Danh sách người dùng được phân công",
@@ -824,8 +831,18 @@
     "enterprise-simple-report-management-action": "Thao tác",
 
 
-
-
+    "enterprise-report-management-type": "Loại báo cáo",
+    "enterprise-report-form-amount": "Số lượng báo cáo cần kiểm duyệt",
+    "enterprise-report-form-list": "Danh sách báo cáo",
+    "enterprise-report-form-detail": "Chi tiết báo cáo",
+    "enterprise-report-form-delete-title": "Xóa báo cáo từ doanh nghiệp!",
+    "enterprise-report-form-delete-subtitle": "Sau khi xóa, dữ liệu báo cáo từ doanh nghiệp sẽ không được phục hồi",
+    "enterprise-report-form-delete-success": "Xóa báo cáo thành công",
+    "enterprise-report-form-accept-title": "Kiểm duyệt báo cáo từ doanh nghiệp!",
+    "enterprise-report-form-accept-subtitle": "Bạn chắc chắn kiểm duyệt tất cả báo cáo đã chọn?",
+    "enterprise-report-form-accept-success": "Kiểm duyệt báo cáo thành công",
+    "enterprise-report-form-update-title": "Cập nhật báo cáo từ doanh nghiệp",
+    "enterprise-report-form-update-success": "Cập nhật báo cáo từ doanh nghiệp thành công!",
 
 
 
@@ -836,6 +853,9 @@
     "busi-proc-criteria-proced-sector-title": "Danh sách lĩnh vực",
     "busi-proc-criteria-parent-title": "Thông tin thẩm định",
     "busi-proc-criteria-children-title": "Tiêu chí thẩm định",
+    "busi-proc-criteria-info-name": "Tên thông tin",
+    "busi-proc-criteria-info-name-required": "Vui lòng nhập Tên thông tin",
+    "busi-proc-criteria-info-name-invalid": "Tên thông tin không hợp lệ (Gợi ý: Tên chỉ chứa chữ (bao gồm in hoa và thường), số và các ký tự '_', '-', '(', ')', '.', ',', ';', '/')",
     "busi-proc-criteria-name": "Tên tiêu chí",
     "busi-proc-criteria-name-required": "Vui lòng nhập Tên tiêu chí",
     "busi-proc-criteria-name-invalid": "Tên tiêu chí không hợp lệ (Gợi ý: Tên chỉ chứa chữ (bao gồm in hoa và thường), số và các ký tự '_', '-', '(', ')', '.', ',', ';', '/')",
@@ -1257,6 +1277,7 @@
     "backup_data-title": "Sao lưu cơ sở dữ liệu định kỳ",
     "backup_data-subtitle": "Sử dụng các cài đặt này để chống phân mảnh và thu gọn cơ sở dữ liệu sao lưu đầy đủ theo định kỳ",
     "backup_data-quick_backup": "Sao lưu ngay",
+    "backup_data-quick_backup-success": "Sao lưu thành công",
     "backup_data-period_time": "Thời gian sao lưu định kỳ",
     "backup_data-save_folder": "Thư mục lưu trữ sao lưu",
     "backup_data-last": "Cuối cùng",

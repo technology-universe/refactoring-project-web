@@ -41,10 +41,15 @@ export class LinkProcStepComponent implements OnInit {
   havingSomeActions: boolean = false;
 
   //delete modal
-  @ViewChild(ConfirmModalComponent) _confirmSubmitModal: ConfirmModalComponent;
-  title: string = "busi-proc-config-tabs_link_save-title";
-  subTitle: string = "busi-proc-config-tabs_link_save-subtitle";
-  modalType: string = "insert";
+  @ViewChild('saveModal') _saveModal: ConfirmModalComponent;
+  @ViewChild('deleteModal') _deleteModal: ConfirmModalComponent;
+  saveModalTitle: string = "busi-proc-config-tabs_link_save-title";
+  saveModalSubTitle: string = "busi-proc-config-tabs_link_save-subtitle";
+  saveModalModalType: string = "insert";
+
+  deleteModalTitle: string = "busi-proc-config-tabs_link_delete-title";
+  deleteModalSubTitle: string = "busi-proc-config-tabs_link_delete-subtitle";
+  deleteModalModalType: string = "delete";
 
   constructor(public authService: AuthService, private bpService: BPService, public toast: ToastrService, public translate: TranslateService) { }
 
@@ -115,8 +120,7 @@ export class LinkProcStepComponent implements OnInit {
   }
 
   openDeleteLinkModal(link: ProcStepsLinkModel) {
-    this.havingSomeActions = true;
-    this.actionData = Basic.removeObjByKey(this.actionData, link, "id");
+    this._deleteModal.open(link);
   }
 
   onActionLink($event){
@@ -145,10 +149,10 @@ export class LinkProcStepComponent implements OnInit {
   }
 
   onConfirmSave(){
-    this._confirmSubmitModal.open("");
+    this._saveModal.open("");
   }
 
-  submit(){
+  submitSave(){
     let submitData = [] as SaveProcStepsLinkModel[];
     for (let data of this.actionData) {
       submitData.push({
@@ -160,7 +164,7 @@ export class LinkProcStepComponent implements OnInit {
     this.bpService.saveProcStepsLink(this.admstrProcedSector.id, this.admstrProced.id, submitData).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        this._confirmSubmitModal.close();
+        this._saveModal.close();
         this.havingSomeActions = false;
         this.toast.success(this.translate.instant("busi-proc-config-tabs_link_save-success"));
         this.loadData(this.admstrProcedSector.id, this.admstrProced.id, this.page, this.sort, this.sortBy, this.searchKey);
@@ -170,5 +174,12 @@ export class LinkProcStepComponent implements OnInit {
     }, error => {
       this.toast.error(error.message);
     })
+  }
+
+  submitDelete(link: ProcStepsLinkModel){
+    this._deleteModal.close();
+    this.havingSomeActions = true;
+    this.actionData = Basic.removeObjByKey(this.actionData, link, "id");
+    this.toast.success(this.translate.instant("busi-proc-config-tabs_link_delete-success"));
   }
 }

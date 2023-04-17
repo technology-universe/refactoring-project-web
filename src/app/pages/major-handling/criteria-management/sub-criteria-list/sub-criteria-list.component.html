@@ -49,4 +49,4 @@
     </div>
 </div>
 <confirm-modal (onClick)="delete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
-<create-criteria (onActionCompleted)="onActionCompleted()"></create-criteria>
+<create-criteria (onActionCompleted)="onActionCompleted()" [type]="'criteria'"></create-criteria>
