@@ -27,7 +27,7 @@ export class SelectboxApsComponent implements OnInit {
   }
 
   ngOnChanges(changes: SimpleChange) {
-    if (this.selectedData.name) this.title = this.selectedData.name;
+    if (this.selectedData?.name) this.title = this.selectedData.name;
     else this.refresh();
   }
 
