@@ -13,36 +13,38 @@
                     <div class="pr-3 pl-3">
                         <perfect-scrollbar class="scrollView" style="width: 100%; height: calc(100vh - 20rem);" [config]="scrollbarConfig">
                             <div *ngIf="showData" class="popup-content">
-                                <div *ngFor="let item of header" class="row popup-row align-items-center">
-                                    <ng-container *ngIf="item.code != 'status'; else elseTemplate">
-                                        <div class="col-6 ">
-                                            <span class="popup-content-title font-weight-bold">{{item.name}}</span>:   
-                                        </div>
-                                        <div class="col-6 pl-5">
-                                            <ng-container *ngIf="showData[item.code]; else elseTemplate">
-                                                <span class="popup-content-title">{{showData[item.code]}}</span>
-                                            </ng-container>
-                                            <ng-template #elseTemplate>
-                                                <span class="not-found-content popup-content-title">
-                                                    <i>{{ "global_no-infor" | translate }}</i>
-                                                </span>
-                                            </ng-template>
-                                            
-                                            
-                                        </div>
-                                    </ng-container>
-                                    <ng-template #elseTemplate>
-                                        <div class="col-6 ">
-                                            <span class="popup-content-title font-weight-bold">{{item.name}}</span>:   
-                                        </div>
-                                        <div class="col-6 pl-5">
-                                            <label class={{statusList[showData[item.code]].class}}>
-                                                {{statusList[showData[item.code]].name}}
-                                            </label>
-                                        </div>
-                                        
-                                    </ng-template>
+                                <div *ngFor="let item of header" class="row popup-row">
+                                    <div class="col-4">
+                                        <span class="popup-content-title font-weight-bold">{{item.name}}</span>:   
+                                    </div>
+                                    <div class="col-8 pl-5">
+                                        <ng-container *ngIf="returnData(item.code); else elseTemplate1">
+                                            <span class="popup-content-title">{{returnData(item.code)}}</span>
+                                        </ng-container>
+                                        <ng-template #elseTemplate1>
+                                            <span class="not-found-content popup-content-title">
+                                                <i>{{ "global_no-infor" | translate }}</i>
+                                            </span>
+                                        </ng-template>                          
+                                    </div>
                                 </div>
+                                <div class="row popup-row">
+                                    <div class="col-4">
+                                        <span class="popup-content-title font-weight-bold">{{'global_status' | translate}}</span>:   
+                                    </div>
+                                    <div class="col-8 pl-5">
+                                        <ng-container *ngIf="returnData('status'); else elseTemplate2">
+                                            <label class="{{statusList[returnData('status')].class}}">
+                                                {{statusList[returnData('status')].name}}
+                                            </label>
+                                        </ng-container>
+                                        <ng-template #elseTemplate2>
+                                            <span class="not-found-content popup-content-title">
+                                                <i>{{ "global_no-infor" | translate }}</i>
+                                            </span>
+                                        </ng-template>         
+                                    </div> 
+                                </div>   
                             </div>
                         </perfect-scrollbar>
                     </div>

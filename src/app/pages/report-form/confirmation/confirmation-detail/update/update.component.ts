@@ -40,7 +40,7 @@ export class UpdateComponent implements OnInit {
   isShowLoading: boolean = false;
   isCreateModal: boolean = false;
   updateDataId: string = "";
-  showingData: any;
+  showData: any;
   _returnData: object = {};
 
   constructor(
@@ -58,14 +58,14 @@ export class UpdateComponent implements OnInit {
     if (!this.size) this.size = 'lg'; //size: sm, md, lg
   }
 
-  open(actionData:any, childFields:any) {
-    this.childFields = childFields;
-    this.showingData = actionData;
-    if (this.showingData) this.updateDataId = this.showingData.id;
-    this.openModal();
+  open(post:any, objField:any) {
+    this.showData = post;
+    this.childFields = objField;
+    this.updateDataId = post.id ? post.id : '';
     this.filterNotInputFields();
+    this.openModal();
   }
-
+ 
   private getDismissReason(reason: any): string {
     if (reason === ModalDismissReasons.ESC) {
       return 'by pressing ESC';
@@ -95,7 +95,7 @@ export class UpdateComponent implements OnInit {
 
   //#region Auto Form
   filterNotInputFields() {
-    this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreateModal, this.childFields, this.notShowingFields);
+    this._returnData = AutoFormProcess.FormatToShowing(this.showData, this.isCreateModal, this.childFields, this.notShowingFields);
   }
 
   onFormChange($event) {
@@ -108,6 +108,9 @@ export class UpdateComponent implements OnInit {
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     if (requirementData.isValid) {
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+      if(this.showData['status']){
+        data['statusCode'] = this.showData['status'].code;
+      }
       this.update(this.updateDataId, data);
     } else {
       let fields = requirementData.invalidFields.join(", ");

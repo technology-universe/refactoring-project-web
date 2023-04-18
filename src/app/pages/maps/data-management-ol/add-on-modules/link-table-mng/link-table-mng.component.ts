@@ -18,6 +18,7 @@ import { DetailModalComponent } from './tools/detail-modal/detail-modal.componen
 import { ChildsComponent } from './childs/childs.component';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { ReportConfirmService } from '@app/pages/report-form/shared/services/report-confirm.service';
 
 @Component({
   selector: 'link-table-mng',
@@ -51,11 +52,11 @@ export class LinkTableMngComponent implements OnInit {
 
   childData: ChildTableModel = new ChildTableModel;
   childLayer: LayerListModel = new LayerListModel;
-  childFields: LayerFieldsModel[] = [];
+  childFields: any[] = [];
   notShowingFields: string[] = ["code", "businesscode", "id", "createdat", "updatedat", "statusupdat", "shape", "objectid", "chemicaldangers"];
 
   parentLayer: LayerListModel = new LayerListModel;
-  showingData: any = [];
+  showingData: any[] = [];
   page: number = 1;
   pageSize: number = 5;
   searchKey: string = "";
@@ -67,7 +68,26 @@ export class LinkTableMngComponent implements OnInit {
   _permissionUpdateType: PermissionType = PermissionType.update;
   _permissionDeleteType: PermissionType = PermissionType.delete;
 
+  // Bổ sung status - kiểm duyệt báo cáo
+  statusList:any[] = [
+    {
+      code: 0,
+      name:'Đã duyệt',
+      class:'badge badge-pill badge-bg-success'
+    },
+    {
+      code:1,
+      name: 'Chưa duyệt',
+      class:'badge badge-pill badge-bg-warning'
+    },
+    {
+      code: 2,
+      name:'Từ chối',
+      class:'badge badge-pill badge-bg-danger'
+    }
+  ]
   constructor(
+    public reportConfirmService: ReportConfirmService,
     private modalService: NgbModal,
     private toast: ToastrService,
     private translate: TranslateService,
@@ -133,11 +153,8 @@ export class LinkTableMngComponent implements OnInit {
     this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        this.childFields = result.data as LayerFieldsModel[];
-        for (let field of this.childFields){
-          if (field.code.toLowerCase() === "shape") this.isShowMap = true;
-          if (this.notShowingFields.includes(field.code.toLowerCase()) || !field.componentUI) this.childFields = Basic.removeObj(this.childFields, field);
-        }
+        this.childFields = result.data;
+        this.customChildField();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -146,6 +163,12 @@ export class LinkTableMngComponent implements OnInit {
     })
   }
 
+  customChildField(){
+    for (let field of this.childFields){
+      if (field.code.toLowerCase() === "shape") this.isShowMap = true;
+      if (this.notShowingFields.includes(field.code.toLowerCase()) || !field.componentUI) this.childFields = Basic.removeObj(this.childFields, field);
+    }
+  }
   getCurrentObjClass(layerCode, layerSubCode) {
     this.layerListService.getObjClassByCodeAndSubCode(layerCode, layerSubCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
@@ -173,6 +196,7 @@ export class LinkTableMngComponent implements OnInit {
       this.isShowLoading = false;
       if (result.code == 0) {
         this.showingData = result.data;
+        console.log(this.showingData);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -182,7 +206,7 @@ export class LinkTableMngComponent implements OnInit {
     })
   }
 
-  returnFieldData(objField: LayerFieldsModel, data){
+    returnFieldData(objField: LayerFieldsModel, data){
     let returnData;
     let returnVal = "";
     for (const [key, value] of Object.entries(data)) {
@@ -211,12 +235,33 @@ export class LinkTableMngComponent implements OnInit {
     }
   }
 
+  returnStatus(data:any){
+    return data['status'] ? (data['status'].code) : '';
+  }
+
   search($event){
     this.page = 1;
     this.searchKey = $event.search_string;
     this.loadData(this.childData.code, this.usedCode, this.searchKey);
   }
 
+  accept(post:any){
+    let data = {
+      ListId: [post.id],
+      Status: 0
+    }
+    this.reportConfirmService.updateListStatusReportConfirm(this.childData.code, this.childData.subCode, data).subscribe(rs=>{
+      let result = rs as ApiReturnModel;
+      if(result.code == 0){
+        this.toast.success(this.translate.instant("enterprise-report-form-accept-success"));
+        this.loadData(this.childData.code, this.usedCode, this.searchKey);
+      }else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
   create() {
     this._actionModal.open(this.childData, "create", null, this.parentData.code, this.parentData.businessCode, this.parentLayer);
   }

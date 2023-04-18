@@ -541,9 +541,7 @@ export class SubtableMainComponent implements OnInit {
     this.subtableService.getListObjFieldsByCode(layerCode, layerSubCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-
         this.layerFields = result.data as LayerFieldsModel[];
-        this.layerFields.push({code: 'Status',name:'Trạng thái'});
         this.loadData(this.layerCodeChild, this.layerSubCodeChild, this.businessCode, this.searchKey, this.codeOfIndustrialCluster);
 
       } else {
@@ -600,18 +598,11 @@ export class SubtableMainComponent implements OnInit {
           if (obj instanceof Object && key.toLowerCase() != 'status') {
             this.allDataTable[i][key] = obj.name;
           }
-          if(obj instanceof Object && key.toLowerCase() == 'status'){
-            this.allDataTable[i][key] = obj.code;
-          }
-
-
           if (b.length == 0) {
             _dataDetail[key] = this.allDataTable[i][key];
-
           }
           if (b.length > 0) {
             _dataDetail[b[0].name] = this.allDataTable[i][key];
-
           }
         }
         this.newData.push(_dataDetail);
@@ -637,8 +628,8 @@ export class SubtableMainComponent implements OnInit {
   }
   search($event) {
     this.page = 1;
-    let a = $event;
-    let sear = a.trim().toLowerCase();
+    let a = $event.search_string;
+    let sear = decodeURIComponent(a.trim().toLowerCase()) ;
     if (a == '') {
       this.dataTableFilter = this.newData;
     }
@@ -664,6 +655,12 @@ export class SubtableMainComponent implements OnInit {
     // this.loadData(this.layerCodeChild, this.layerSubCodeChild, this.businessCode, this.searchKey);
 
   }
+
+  // kiểm duyệt báo cáo - status
+  returnStatus(data:any){
+    return data['status'] ? (data['status'].code) : '';
+  }
+
   // changePage($event) {
   //   this.page = $event as number;
   //   // this.changeIndex();

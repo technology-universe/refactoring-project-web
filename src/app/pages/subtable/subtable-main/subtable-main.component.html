@@ -130,11 +130,7 @@
                         <div class="row ml-auto col-lg-6 col-md-6 col-sm-12" *ngIf="showOrHidenCreatReport">
                             <div class=" p-0 mr-2 ml-auto">
                                 <div class="search">
-                                    <div class="iconsearch">
-                                        <div class=""><em class="mdi mdi-magnify"></em></div>
-                                    </div>
-                                    <input class="searchInput" type="text" name="search" [(ngModel)]="searchKey"
-                                        autocomplete="off" placeholder="Tìm kiếm..." (ngModelChange)="search($event)">
+                                    <searchbox [id]='"searchForLinkTableMng"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                                 </div>
                             </div>
 
@@ -150,32 +146,38 @@
                             <div class="col-12">
                                 <div class="table-responsive">
                                     <perfect-scrollbar [config]="scrollbarConfig">
-                                        <table class="table table-hover fixed-width" *ngIf="allDataTable.length > 0">
+                                        <table class="table table-hover" *ngIf="allDataTable.length > 0">
                                             <thead class="table-light">
                                                 <tr>
-                                                    <th class="text-center" *ngFor="let item of objectData"
-                                                        style="min-width: 150px;">
+                                                    <th class="align-middle" *ngFor="let item of objectData">
                                                         {{item}}
+                                                    </th>
+                                                    <th>
+                                                        {{'global_status' | translate}}
                                                     </th>
                                                 </tr>
                                             </thead>
                                             <tbody>
                                                 <tr *ngFor="let row of dataTable; let i=index;">
-                                                    <td class="pl-2 text-center" *ngFor="let col of objectData"
-                                                        style="min-width: 10px;">
-                                                        <ng-container *ngIf="col == 'Trạng thái'; else elseTemplate">
-                                                            <label class={{statusList[row[col]].class}}>
-                                                                {{statusList[row[col]].name}}
+                                                    <td class="pl-3 py-2" *ngFor="let col of objectData">
+                                                        <p *ngIf="row[col]" class="mb-1">{{row[col]}}</p>
+                                                        <p *ngIf="!row[col]" class="not-found-content mb-1">
+                                                            <em>
+                                                                {{'global_no-infor' | translate}}
+                                                            </em>
+                                                        </p>
+                                                    </td>
+                                                    <td class="pl-3">
+                                                        <ng-container *ngIf="returnStatus(row); else elseTemplate1">
+                                                            <label class="{{statusList[returnStatus(row)].class}}">
+                                                                {{statusList[returnStatus(row)].name}}
                                                             </label>
                                                         </ng-container>
-                                                        <ng-template #elseTemplate>
-                                                            <p *ngIf="row[col]" class="mb-1">{{row[col]}}</p>
-                                                            <p *ngIf="!row[col]" class="not-found-content mb-1">
-                                                                <em>{{'global_no-infor' |
-                                                                    translate}}</em>
-                                                            </p>
-                                                        </ng-template>
-                                                       
+                                                        <ng-template #elseTemplate1>
+                                                            <span class="not-found-content popup-content-title">
+                                                                <i>{{ "global_no-infor" | translate }}</i>
+                                                            </span>
+                                                        </ng-template>   
                                                     </td>
 
                                                 </tr>

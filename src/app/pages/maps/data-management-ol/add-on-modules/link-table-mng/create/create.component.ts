@@ -195,6 +195,7 @@ export class CreateComponent implements OnInit {
     if (requirementData.isValid) {
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
       data["Code"] = this.parentCode;
+      data['StatusCode'] = '0';
       if (this.parentBusinessCode) data["BusinessCode"] = this.parentBusinessCode;
       if (this.coords) {
         let lnglatArr = this.coords.split(",");
