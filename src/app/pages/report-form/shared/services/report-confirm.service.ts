@@ -21,10 +21,17 @@ export class ReportConfirmService {
     getReportConfirm(code: string,subCode: string, searchKey:string, page:number) {
         const url = this.reportConfirmAPI.concat(LayerConstant.ENTERPRISE_POST_GET_LIST_BY_CODE_PAGING)
         .replace('{extraCode}',code)
-        .replace('{extraSubCode}',subCode == null || !subCode ? '' : subCode)
+        .replace('/{extraSubCode}',subCode == null || !subCode ? '' : "/" + subCode)
         .replace('{sortBy}', 'createdAt')
         .replace('{page}', page.toString())
         .replace('{searchKey}', searchKey)
+        return this.http.get(url);
+    }
+    getReportConfirmById(id: string,code: string,subCode: string) {
+        const url = this.reportConfirmAPI.concat(LayerConstant.ENTERPRISE_POST_GET_LIST_BY_ID)
+        .replace('{extraCode}',code)
+        .replace('/{extraSubCode}',subCode == null || !subCode ? '' : "/" + subCode)
+        .replace('{id}',id)
         return this.http.get(url);
     }
     updateReportConfirm(id:string, code: string, subCode: string, data:any) {

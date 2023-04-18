@@ -38,14 +38,15 @@ export class ConfirmationDetailComponent implements OnInit {
   //
   objField:any[] = [];
   header: any[] = [];
-  notShowingFields: string[] = ["id", "updatedat","objectid"];
+  notShowingFields: string[] = ["id", "updatedat","objectid", 'status'];
   dateFormat:string[] = ["statusupdat", "updatedat", "createdat", "certexpdate", "certissueddate", "certexpdate", "certissueddate", "time", "endingdate", "startingdate", "startingdate"]
   //modal
+  postDetail:any;
   title: string;
   subTitle: string;
   modalType: string;
   @ViewChild(ConfirmModalComponent) actionModal;
-  @ViewChild(DetailComponent) createModal;
+  @ViewChild(DetailComponent) detailModal;
   @ViewChild(UpdateComponent) updateModal;
 
   constructor( public layerListService:LayerListService,public reportConfirmService: ReportConfirmService ,public authService: AuthService, public toast: ToastrService, public translate: TranslateService,
@@ -79,10 +80,9 @@ export class ConfirmationDetailComponent implements OnInit {
     this.reportConfirmService.getReportConfirm(extraCode,extraSubCode, searchKey, page).subscribe(rs=>{
       let result = rs as ApiReturnModel;
       if(result.code == 0){
-        this.listPost = result.data.content;
         this.showDataPost = result.data.content;
-        this.totalPost = result.data.totalElements;
         this.customData();
+        this.totalPost = result.data.totalElements;
         this.isShowLoading = false;
       }else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -106,40 +106,52 @@ export class ConfirmationDetailComponent implements OnInit {
     })
   }
 
-  async customHeader(){
+  customHeader(){
     this.header =  this.objField.filter(e => !this.notShowingFields.includes(e.code.toLowerCase()));
     this.header.forEach(element => {
       element.code = Basic.lowercaseFirstLetter(element.code);
     });
   }
-  async customData(){
-    this.showDataPost.forEach(element => {
-      for(var e in element){
-        if(typeof element[e] === 'object' && element[e] !== null && !Array.isArray(element[e]) && e.toLowerCase() != 'status'){
-          element[e] =  element[e].name;
-        }
-        if(e.toLowerCase() == 'status'){
-          element[e] =  element[e].code;
-        }
-        let a = this.dateFormat.filter(item => item.toLowerCase() == e.toLowerCase())
-        if (a.length > 0) {
-          element[e] = this.formatDateToDDMMYYY(element[e])
+  customData(){
+      for (let i = 0; i < this.showDataPost.length; i++){
+        let objectData = Object.keys(this.showDataPost[i]);
+        for (let key of objectData){
+          let a = this.dateFormat.filter(item => item == key.toLowerCase());
+          if (a.length > 0) {
+            this.showDataPost[i][key] = this.formatDateToDDMMYYY(this.showDataPost[i][key])
+          }
         }
       }
-    });
+
+    //   for(var e in element){
+    //     if(typeof element[e] === 'object' && element[e] !== null && !Array.isArray(element[e]) && e.toLowerCase() != 'status'){
+    //       element[e] =  element[e].name;
+    //     }
+    //     if(e.toLowerCase() == 'status'){
+    //       element[e] =  element[e].code;
+    //     }
+    //     let a = this.dateFormat.filter(item => item.toLowerCase() == e.toLowerCase())
+    //     if (a.length > 0) {
+    //       element[e] = this.formatDateToDDMMYYY(element[e])
+    //     }
+    //   }
+    // });
   }
 
   formatDateToDDMMYYY(date) {
     let newDate = "";
     let spliTime = date.split(" ");
-
     let arr = spliTime[0].split("-");
     newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
     return newDate
   }
 
-  showData(row, item){
-    return row[item.code];
+  returnData(row, item){
+    let obj = row[item.code];
+    if (obj instanceof Object) {
+      return obj.name;
+    }
+    return obj;     
   }
 
   formatDate(date: string){
@@ -215,14 +227,11 @@ export class ConfirmationDetailComponent implements OnInit {
   }
 
   openDetail(post:any){
-    this.createModal.open(this.header, post)
+    this.detailModal.open(post, this.header);
   }
 
-  openEdit(id:string){
-    let data = this.listPost.find(item=>{
-      return item.id == id;
-    })
-    this.updateModal.open(data,this.objField)
+  openEdit(post:any){
+    this.updateModal.open(post,this.objField)
   }
 
   openDelete(id:string){
