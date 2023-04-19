@@ -1289,6 +1289,7 @@
     "backup_data-title": "Sao lưu cơ sở dữ liệu định kỳ",
     "backup_data-subtitle": "Sử dụng các cài đặt này để chống phân mảnh và thu gọn cơ sở dữ liệu sao lưu đầy đủ theo định kỳ",
     "backup_data-quick_backup": "Sao lưu ngay",
+    "backup_data-quick_backup-invalid_path": "Đường dẫn không hợp lệ",
     "backup_data-quick_backup-success": "Sao lưu thành công",
     "backup_data-period_time": "Thời gian sao lưu định kỳ",
     "backup_data-save_folder": "Thư mục lưu trữ sao lưu",
