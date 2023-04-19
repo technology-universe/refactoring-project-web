@@ -91,7 +91,18 @@ export class BackupDataComponent implements OnInit {
   }
 
   quickBackup($event){
+    const path = $event.inputValue as string;
+    if (!this.isValidPath(path)) {
+      this.toast.error(this.translate.instant("backup_data-quick_backup-invalid_path"));
+      return;
+    }
     this.backupModal.close();
     this.toast.success(this.translate.instant("backup_data-quick_backup-success"));
+  }
+
+  isValidPath(path: string) {
+    const regex = new RegExp(/^(\/|([A-z]+\:\/))([A-z0-9-_+]+\/)*([A-z0-9]+)$/);
+    const result = regex.test(path);
+    return result;
   }
 }

@@ -229,7 +229,7 @@ export class PlanTargetCreateComponent implements OnInit {
 			data.reportId = this.report.id;
 
 			if (!data.name || data.name == '') {
-				this.toast.error("Tên chỉ tiêu là bắt buộc. Có độ dài từ 1 đến 1024 ký tự!");
+				this.toast.error("Tên chỉ tiêu công thương phải có độ dài từ 1 đến 1024!");
 				return;
 			}
 	

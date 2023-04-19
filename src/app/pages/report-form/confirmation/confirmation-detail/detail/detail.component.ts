@@ -14,6 +14,7 @@ import { MapOLService } from '@app/core/map-ol/services/map.service';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
 import { EnterpriseService } from '@app/pages/category/shared/services/enterprise.service';
 import { ObjClassModel, ObjectFieldModel } from '@app/shared/models/main.model';
+import { AnyARecord } from 'dns';
 @Component({
   selector: 'app-detail-confirmreport',
   templateUrl: './detail.component.html',
@@ -24,10 +25,8 @@ export class DetailComponent implements OnInit {
   @Input() centerPage: boolean;
   @Input() size: string;
 
-  showData: any;
-  //
-  header: any[] = [];
-
+  showData:any;
+  header:any[] = [];
   @ViewChild('actionModal') modal: any;
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   closeResult: string;
@@ -56,20 +55,16 @@ export class DetailComponent implements OnInit {
     private authService: AuthService,) { }
 
   ngOnInit(): void {
+    if (!this.centerPage) this.centerPage = false;
+    if (!this.size) this.size = 'lg'; //size: sm, md, lg
   }
 
-  open(header:any,showData:any) {
-    this.showData = showData;
+  open(post:any, header:any) {
+    this.showData = post;
     this.header = header;
-    this.addStatusToHeader();
     this.openModal();
   }
 
-  addStatusToHeader(){
-    if(this.showData.status){
-      this.header.push({code:'status', name:'Trạng thái'})
-    }
-  }
   openModal() {
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
@@ -83,6 +78,7 @@ export class DetailComponent implements OnInit {
     });
   }
   private getDismissReason(reason: any): string {
+
     if (reason === ModalDismissReasons.ESC) {
       return 'by pressing ESC';
     } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
@@ -95,5 +91,15 @@ export class DetailComponent implements OnInit {
     this.modalReference.close();
   }
 
-
+  returnData(code:string){
+    if(code != 'status'){
+      let obj = this.showData[code] ? this.showData[code] : '';
+      if (obj instanceof Object) {
+        return obj.name;
+      }
+      return obj;
+    }else{
+      return this.showData[code] ? (this.showData[code].code) : '';
+    }
+  }
 }
