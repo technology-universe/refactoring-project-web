@@ -9,7 +9,7 @@ import { CategoryMenuModel, MenuModel } from '../models/category.model';
   providedIn: 'root'
 })
 export class CategoryService {
-  mainApiUrl = environment.MAIN_API_URL;
+  catApiUrl = environment.CAT_API_URL;
   //auth
   token: string;
   userId: string;
@@ -268,7 +268,7 @@ export class CategoryService {
   importExcel(objClass: string, file: any) {
     const formData = new FormData();
     formData.append('File', file);
-    const url = this.mainApiUrl.concat(Constant.CATEGORY_IMPORT_EXCEL).replace('{category}', objClass)
+    const url = this.catApiUrl.concat(Constant.CATEGORY_IMPORT_EXCEL).replace('{category}', objClass)
     return this.http.post(url, formData);
   }
 }
