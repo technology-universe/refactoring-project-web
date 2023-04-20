@@ -170,6 +170,9 @@ export class EFormResponseComponent implements OnInit {
     this.isLoading = false;
   }
   download() {
-    saveAs(this.srcUrl, this.name);
+    // saveAs(this.srcUrl, this.name);
+    this.documentService.downloadProcStepEform(this.srcUrl).subscribe(res => {
+      saveAs(res, this.name);
+    });
   }
 }
