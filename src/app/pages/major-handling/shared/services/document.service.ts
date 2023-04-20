@@ -8,7 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { docDetail, statisticPBDoc } from '../models/document.model';
 import { Constant as ContantDepartment } from '@app/core/constant/api-main/Constant';
 import { Constant } from '@core/constant/api-map/Constant';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -345,6 +345,12 @@ export class DocumentService {
       .replace('{procStepEFormId}', id)
     return this.http.get(url);
   }
+    
+  downloadProcStepEform(url: string): Observable<Blob> {
+    return this.http.get(url, {
+      responseType: "blob"
+    });
+  }
   // PBDocEFormData?documentId={documentId}&procStepEFormId={procStepEFormId}
   getListProcStepEform(id) {
     const url = `${this.pbApiUrl}${BusiProcConstant.LIST_PROC_STEP_EFORM_DETAIL}`.replace('{procStepEFormId}', id)
@@ -374,10 +380,11 @@ export class DocumentService {
     return this.http.get(url);
   }
   getUrlSrc(path) {
-    let encodePath = encodeURIComponent(path);
-    const url = `${this.pbApiUrl}${BusiProcConstant.GET_EFORM_PATH}?path=${path}`
-      .replace("{path}", encodePath);
-    return url
+    // let encodePath = encodeURIComponent(path);
+    // const url = `${this.pbApiUrl}${BusiProcConstant.GET_EFORM_PATH}?path=${path}`
+    //   .replace("{path}", encodePath);
+    const url = `${this.pbApiUrl}${BusiProcConstant.GET_EFORM_PATH}/${path}`;
+    return url;
     // return this.http.get(url);
     
   }
