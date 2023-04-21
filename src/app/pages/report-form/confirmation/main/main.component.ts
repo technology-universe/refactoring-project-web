@@ -84,7 +84,7 @@ export class MainComponent implements OnInit {
 
   getListLayer(){
     // FMITDE,
-    this.layerListService.getListByFuncCode("FMITDA", "asc", "funcModuleCode",'').subscribe(rs => {
+    this.layerListService.getListByFuncCode("FMITDA", "asc", "name",'').subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.listLayers = result.data as LayerListModel[];

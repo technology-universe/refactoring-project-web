@@ -20,7 +20,7 @@ import { UpdateComponent } from './update/update.component';
 })
 export class ConfirmationDetailComponent implements OnInit {
 
-  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: true };
   //pagination
   totalPost: number = 0;
   page: number = 1;
