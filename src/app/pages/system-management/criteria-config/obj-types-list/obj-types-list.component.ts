@@ -129,4 +129,7 @@ export class ObjTypesListComponent implements OnInit {
     this.loadData(this.selectedCriteria, this.searchKey, this.sort, this.sortBy);
   }
 
+  isAllowCRUD() {
+    return this.selectedCriteria?.apiURL?.startsWith("{CatApiURL}/ObjType/byObjClass/");
+  }
 }
