@@ -29,10 +29,10 @@ export class SearchWidgetComponent implements OnInit {
 
   @Input() set inputListLayers(value: LayerListModel[]) {
     this.listLayers = value;
-    for (const layer of this.listLayers) {
-      if (!this.checkPermission(layer, this._permissionType))
+    this.listLayers.forEach(async layer => {
+      if (!(await this.checkPermission(layer, this._permissionType)))
         this.listLayers = Basic.removeObj(this.listLayers, layer);
-    }
+    });
   }
 
   @Input() set inputSelectedLayerFields(value: LayerFieldsModel[]) {
@@ -240,8 +240,8 @@ export class SearchWidgetComponent implements OnInit {
     })
   }
 
-  checkPermission(objClass: LayerListModel, type: PermissionType) {
-    return this.userPermService.checkPermission(objClass, type)
+  async checkPermission(objClass: LayerListModel, type: PermissionType) {
+    return await this.userPermService.checkPermissionForMap(objClass, type)
   }
 
   //#endregion
