@@ -88,8 +88,14 @@
                                             </td> -->
                                             <td *ngFor="let r of row | keyvalue" class="text-center"
                                                 style="min-width: 150px;" height="30">
-                                                <p>
-                                                    {{r.value}}</p>
+                                                <ng-container *ngIf="r.value; else elseTemplate">
+                                                    <p>{{r.value}}</p>
+                                                </ng-container>
+                                                <ng-template #elseTemplate>
+                                                    <span class="not-found-content mb-1 pl-1">
+                                                        <i>{{ "global_no-infor" | translate }}</i>
+                                                    </span>
+                                                </ng-template>
                                             </td>
                                         </tr>
                                     </tbody>

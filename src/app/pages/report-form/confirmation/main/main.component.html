@@ -77,7 +77,8 @@
                                                {{item.name}}
                                             </td>  
                                             <td class="text-center">
-                                                {{item.amount}}
+                                                <span *ngIf="item.amount === 0" class="text-danger">{{item.amount}}</span>
+                                                <span *ngIf="item.amount !== 0" class="text-success">{{item.amount}}</span>
                                             </td>  
                                             <td class="text-center" style="max-width: 100px;" height="30">
                                                 <button class="btn btn-action"
