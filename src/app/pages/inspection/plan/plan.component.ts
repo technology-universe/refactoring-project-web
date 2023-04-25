@@ -158,7 +158,7 @@ export class PlanComponent implements OnInit {
   loadTarget(){
     this.planService.getListInspectionPlans('','').subscribe(rs=>{
       let result = rs as ApiReturnModel;
-      if (result.code == 0) {
+      if (result.code == 0) { // lọc theo đối tượng
         this.targetList = [];
         let allInspectionPlan = result.data as InspectionPlanModel[];
         allInspectionPlan.filter(itemss=>{

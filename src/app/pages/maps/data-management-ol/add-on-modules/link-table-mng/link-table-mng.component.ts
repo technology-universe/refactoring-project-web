@@ -196,7 +196,6 @@ export class LinkTableMngComponent implements OnInit {
       this.isShowLoading = false;
       if (result.code == 0) {
         this.showingData = result.data;
-        console.log(this.showingData);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }

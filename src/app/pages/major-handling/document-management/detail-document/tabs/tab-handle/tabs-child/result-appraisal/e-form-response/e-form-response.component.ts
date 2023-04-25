@@ -93,6 +93,10 @@ export class EFormResponseComponent implements OnInit {
     let data = []
 
     for (let i = 0; i < this.totalData; i++) {
+      if (this.showingData[i].inputRequired == '1' && !this.showingData[i].value) {
+        this.toast.error('Không được bỏ trống các trường bắt buộc');
+        return;
+      }
       let object: eformData = {
         document: {
           id: this.documentId
@@ -170,6 +174,9 @@ export class EFormResponseComponent implements OnInit {
     this.isLoading = false;
   }
   download() {
-    saveAs(this.srcUrl, this.name);
+    // saveAs(this.srcUrl, this.name);
+    this.documentService.downloadProcStepEform(this.srcUrl).subscribe(res => {
+      saveAs(res, this.name);
+    });
   }
 }

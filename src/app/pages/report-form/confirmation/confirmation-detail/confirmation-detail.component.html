@@ -34,36 +34,36 @@
                     <div class="col-12">
                         <div class="table-responsive">                          
                             <p-table #dt [value]="showDataPost" [(selection)]="selectedNodes" 
-                            [scrollable]="true" scrollHeight="calc(100vh - 23.5em)">
+                            [scrollable]="true" [style]="{width:'100%'}" scrollHeight="calc(100vh - 22.5em)">
                                 <ng-template pTemplate="header">
                                     <tr *ngIf="header.length > 0">
-                                        <th style="width: 9% !important;">
+                                        <th style="width: 100px !important;">
                                             <p-tableHeaderCheckbox></p-tableHeaderCheckbox>{{'global_all' | translate}}
                                         </th>
-                                        <th *ngFor="let item of header">
+                                        <th *ngFor="let item of header" [ngStyle]="header.length > 6 ? {'width': '200px'} : ''">
                                             {{item.name}}
                                         </th>
-                                        <th class="text-center">
+                                        <th class="text-center" style="width: 165px !important;">
                                             {{'enterprise-simple-report-management-action' | translate}}
                                         </th>
                                     </tr>
                                 </ng-template>
                                 <ng-template pTemplate="body" let-post>
                                     <tr> 
-                                        <td style="width: 9%;">
+                                        <td style="width: 100px !important;">
                                             <p-tableCheckbox [value]="post"></p-tableCheckbox>
                                         </td>   
-                                        <td  *ngFor="let item of header" >
+                                        <td  *ngFor="let item of header" [ngStyle]="{'width': header.length > 6 ? '200px' : 'null'}">
                                             <ng-container *ngIf="returnData(post, item); else elseTemplate">
-                                                <p class="mb-1 pl-1">{{returnData(post, item)}}</p>
+                                                <p style="font-size:0.9em;" class="mb-1 pl-1">{{returnData(post, item)}}</p>
                                             </ng-container>
                                             <ng-template #elseTemplate>
-                                                <span class="not-found-content mb-1 pl-1">
+                                                <span style="font-size:0.9em;" class="not-found-content mb-1 pl-1">
                                                     <i>{{ "global_no-infor" | translate }}</i>
                                                 </span>
                                             </ng-template>
                                         </td>   
-                                        <td class="text-center" style="max-width: 100px;" height="30">
+                                        <td class="text-center" style="width: 165px !important;">
                                             <button (click)="accept(post)" class="btn btn-action" title="{{'ent-management-activate' | translate}}"><span class="mdi mdi-check text-success font-weight-bold"></span></button>
                                             <button (click)="openDetail(post)" class="btn btn-action" title="{{'global_detail' | translate}}"><span class="mdi mdi-eye text-primary"></span></button>
                                             <button (click)="openEdit(post)" class="btn btn-action" title="{{'global_edit' | translate}}"><span class="mdi mdi-pencil text-warning"></span></button>
@@ -79,14 +79,14 @@
             
                     </div>
                 </div>
-            </div>
-            <div class="card-footer text-center">
-                <div *ngIf="showDataPost.length > 0">
-                    <ngb-pagination [(page)]="page"  [pageSize]="pageSize"
-                        [collectionSize]="totalPost" (pageChange)="pageChanged($event)" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
-                        aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
-                    </ngb-pagination>
-                </div>
+            </div> 
+        </div>
+        <div class="card-footer text-center">
+            <div *ngIf="showDataPost.length > 0">
+                <ngb-pagination [(page)]="page"  [pageSize]="pageSize"
+                    [collectionSize]="totalPost" (pageChange)="pageChanged($event)" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                    aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                </ngb-pagination>
             </div>
         </div>
     </div>

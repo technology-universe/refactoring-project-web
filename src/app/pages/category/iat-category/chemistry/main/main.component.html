@@ -70,11 +70,14 @@
                 <div class="mt-2" *ngIf="allPages == 0">
                     <em class="not-found-content">{{'global_not-found' | translate}}</em>
                 </div>
-                <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="allPages"
-                    [boundaryLinks]="true" aria-label="Default pagination"
-                    class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
-                    [ellipses]="false"
-                    (pageChange)="changePage($event)"></ngb-pagination>
+                <ng-container *ngIf="allPages > 0">
+                    <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="allPages"
+                        [boundaryLinks]="true" aria-label="Default pagination"
+                        class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
+                        [ellipses]="false"
+                        (pageChange)="changePage($event)">
+                    </ngb-pagination>
+                </ng-container>
             </div>
         </div>
     </div>

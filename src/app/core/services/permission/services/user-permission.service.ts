@@ -71,6 +71,59 @@ export class UserPermissionService {
     return this.http.get(url);
   }
 
+  async checkPermissionForMap(objClass: ObjClassModel, type: PermissionType){
+    if (this._isAdmin) return true;
+    else if (this._currentRole && this._currentRole != "ADMIN") {
+      if (this._currentPermission.length == 0 && !this._isGetPerm) {
+        const rs = await this.getUserPermissionByToken().toPromise();
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this._isGetPerm = true;
+          this._currentPermission = result.data;
+          let allValidPerm = [] as UserPermisisonModel[];
+          let permToCheck;
+          let isHavePerm;
+          for (let perm of this._currentPermission) {
+            if (perm.objClass.id === objClass.id) allValidPerm.push(perm);
+          }
+          if (allValidPerm.length > 0) {
+            permToCheck = this.mergePermission(allValidPerm);
+            if (permToCheck) {
+              isHavePerm = this.checkByType(permToCheck, type)
+            } else {
+              isHavePerm = false;
+            }
+          } else {
+            isHavePerm = false;
+          }
+          //--- Specialized for "LGSP" Role --- 
+          if (this._currentRole == "LGSP" && type != PermissionType.view) isHavePerm = false;
+          return isHavePerm;
+        }
+      } else {
+        let allValidPerm = [] as UserPermisisonModel[];
+        let permToCheck;
+        let isHavePerm;
+        for (let perm of this._currentPermission) {
+          if (perm.objClass.id === objClass.id) allValidPerm.push(perm);
+        }
+        if (allValidPerm.length > 0) {
+          permToCheck = this.mergePermission(allValidPerm);
+          if (permToCheck) {
+            isHavePerm = this.checkByType(permToCheck, type)
+          } else {
+            isHavePerm = false;
+          }
+        } else {
+          isHavePerm = false;
+        }
+        //--- Specialized for "LGSP" Role --- 
+        if (this._currentRole == "LGSP" && type != PermissionType.view) isHavePerm = false;
+        return isHavePerm;
+      }
+    }
+  }
+
   checkPermission(objClass: ObjClassModel, type: PermissionType){
     if (this._isAdmin) return true;
     else if (this._currentRole && this._currentRole != "ADMIN") {

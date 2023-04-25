@@ -53,7 +53,7 @@ export class PagesComponent implements OnInit {
         this.isLoginUser = this.authService.isLoginUser();
 
         if (
-          this.menu.every((element) => !event.url.includes(element.routerLink))
+          this.menu?.length && this.menu.every((element) => !event.url.includes(element.routerLink))
         ) {
           document.querySelector('.main-panel')?.classList?.add('w-100');
           document
