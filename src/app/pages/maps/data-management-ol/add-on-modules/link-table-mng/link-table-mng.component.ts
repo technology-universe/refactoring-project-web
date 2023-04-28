@@ -68,24 +68,6 @@ export class LinkTableMngComponent implements OnInit {
   _permissionUpdateType: PermissionType = PermissionType.update;
   _permissionDeleteType: PermissionType = PermissionType.delete;
 
-  // Bổ sung status - kiểm duyệt báo cáo
-  statusList:any[] = [
-    {
-      code: 0,
-      name:'Đã duyệt',
-      class:'badge badge-pill badge-bg-success'
-    },
-    {
-      code:1,
-      name: 'Chưa duyệt',
-      class:'badge badge-pill badge-bg-warning'
-    },
-    {
-      code: 2,
-      name:'Từ chối',
-      class:'badge badge-pill badge-bg-danger'
-    }
-  ]
   constructor(
     public reportConfirmService: ReportConfirmService,
     private modalService: NgbModal,
@@ -165,6 +147,7 @@ export class LinkTableMngComponent implements OnInit {
 
   customChildField(){
     for (let field of this.childFields){
+      field.code = Basic.lowercaseFirstLetter(field.code);
       if (field.code.toLowerCase() === "shape") this.isShowMap = true;
       if (this.notShowingFields.includes(field.code.toLowerCase()) || !field.componentUI) this.childFields = Basic.removeObj(this.childFields, field);
     }
@@ -221,7 +204,7 @@ export class LinkTableMngComponent implements OnInit {
           returnVal = ""
           for (let data of returnData) {
             if (returnVal == "") returnVal = returnVal.concat(data.name);
-            else returnVal = returnVal.concat("<br>" + data.name);
+            else returnVal = returnVal.concat("<button class='btn btn-danger'>ok</button>" + data.name);
           }
         }
       } 
@@ -234,8 +217,12 @@ export class LinkTableMngComponent implements OnInit {
     }
   }
 
-  returnStatus(data:any){
-    return data['status'] ? (data['status'].code) : '';
+  returnStatus(code:any, data:any){
+    if(data[code]){
+      data[code].statusUI = JSON.parse(data[code].styleUI);
+      return data[code]
+    }
+    return '';
   }
 
   search($event){
