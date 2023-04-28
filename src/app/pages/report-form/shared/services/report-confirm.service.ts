@@ -18,13 +18,14 @@ export class ReportConfirmService {
         public translate: TranslateService
     ) { } 
 
-    getReportConfirm(code: string,subCode: string, searchKey:string, page:number) {
+    getReportConfirm(code: string,subCode: string, searchKey:string, page:number, statusCode:number) {
         const url = this.reportConfirmAPI.concat(LayerConstant.ENTERPRISE_POST_GET_LIST_BY_CODE_PAGING)
         .replace('{extraCode}',code)
         .replace('/{extraSubCode}',subCode == null || !subCode ? '' : "/" + subCode)
         .replace('{sortBy}', 'createdAt')
         .replace('{page}', page.toString())
         .replace('{searchKey}', searchKey)
+        .replace('{statusCode}', statusCode.toString())
         return this.http.get(url);
     }
     getReportConfirmById(id: string,code: string,subCode: string) {

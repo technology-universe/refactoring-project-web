@@ -76,24 +76,6 @@ export class SubtableMainComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @ViewChild('searchBusinessId') _selectboxEnt: SelectboxWSearchComponent;
 
-  // bổ sung kiểm duyệt dữ liệu báo cáo
-  statusList:any[] = [
-    {
-      code: 0,
-      name:'Đã duyệt',
-      class:'badge badge-pill badge-bg-success'
-    },
-    {
-      code:1,
-      name: 'Chưa duyệt',
-      class:'badge badge-pill badge-bg-warning'
-    },
-    {
-      code: 2,
-      name:'Từ chối',
-      class:'badge badge-pill badge-bg-danger'
-    }
-  ]
   constructor(
     // public activatedRoute: ActivatedRoute,
     public routerService: Router,
@@ -584,7 +566,8 @@ export class SubtableMainComponent implements OnInit {
       for (let a = 0; a < valueToRemove.length; a++) {
         this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
       }
-      this.layerFields.forEach(item => this.objectData.push(item.name));
+      this.layerFields.forEach(item => this.objectData.push(item));
+      this.objectData = this.objectData.filter(e=>e.code = Basic.lowercaseFirstLetter(e.code));
       for (let i = 0; i < this.allDataTable.length; i++) {
         let objectData = Object.keys(this.allDataTable[i]);
         let _dataDetail = {}
@@ -595,6 +578,11 @@ export class SubtableMainComponent implements OnInit {
           if (a.length > 0) {
             this.allDataTable[i][key] = this.FormatDateToDDMMYYY(this.allDataTable[i][key])
           }
+          // status UI
+          if(obj instanceof Object && key.toLowerCase() == 'status'){
+            this.allDataTable[i][key].styleUI = JSON.parse(obj.styleUI);
+          }
+          //
           if (obj instanceof Object && key.toLowerCase() != 'status') {
             this.allDataTable[i][key] = obj.name;
           }
@@ -602,7 +590,7 @@ export class SubtableMainComponent implements OnInit {
             _dataDetail[key] = this.allDataTable[i][key];
           }
           if (b.length > 0) {
-            _dataDetail[b[0].name] = this.allDataTable[i][key];
+            _dataDetail[b[0].code] = this.allDataTable[i][key];
           }
         }
         this.newData.push(_dataDetail);
@@ -656,15 +644,11 @@ export class SubtableMainComponent implements OnInit {
 
   }
 
-  // kiểm duyệt báo cáo - status
-  returnStatus(data:any){
-    return data['status'] ? (data['status'].code) : '';
-  }
-
   // changePage($event) {
   //   this.page = $event as number;
   //   // this.changeIndex();
   //   this.loadData(this.layerCodeChild, this.layerSubCodeChild, this.businessCode, this.searchKey);
   // }
   // end table
+
 }

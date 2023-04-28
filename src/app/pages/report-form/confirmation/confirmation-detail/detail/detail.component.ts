@@ -27,6 +27,7 @@ export class DetailComponent implements OnInit {
 
   showData:any;
   header:any[] = [];
+  statusUI:any;
   @ViewChild('actionModal') modal: any;
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   closeResult: string;
@@ -35,17 +36,14 @@ export class DetailComponent implements OnInit {
   statusList:any[] = [
     {
       code: 0,
-      name:'Đã duyệt',
-      class:'badge badge-pill badge-bg-success'
-    },
-    {
-      code:1,
-      name: 'Chưa duyệt',
       class:'badge badge-pill badge-bg-warning'
     },
     {
+      code: 1,
+      class:'badge badge-pill badge-bg-success'
+    },
+    {
       code: 2,
-      name:'Từ chối',
       class:'badge badge-pill badge-bg-danger'
     }
   ]
@@ -99,7 +97,8 @@ export class DetailComponent implements OnInit {
       }
       return obj;
     }else{
-      return this.showData[code] ? (this.showData[code].code) : '';
+      this.statusUI = JSON.parse(this.showData[code].styleUI);
+      return this.showData[code] ? this.showData[code] : '';
     }
   }
 }

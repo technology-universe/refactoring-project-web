@@ -18,33 +18,32 @@
                                         <span class="popup-content-title font-weight-bold">{{item.name}}</span>:   
                                     </div>
                                     <div class="col-8 pl-5">
-                                        <ng-container *ngIf="returnData(item.code); else elseTemplate1">
-                                            <span class="popup-content-title">{{returnData(item.code)}}</span>
+                                        <ng-container *ngIf="item.code != 'status'; else elseTemplate">
+                                            <ng-container *ngIf="returnData(item.code); else elseTemplate1">
+                                                <span class="popup-content-title">{{returnData(item.code)}}</span>
+                                            </ng-container>
+                                            <ng-template #elseTemplate1>
+                                                <span class="not-found-content popup-content-title">
+                                                    <i>{{ "global_no-infor" | translate }}</i>
+                                                </span>
+                                            </ng-template>     
                                         </ng-container>
-                                        <ng-template #elseTemplate1>
-                                            <span class="not-found-content popup-content-title">
-                                                <i>{{ "global_no-infor" | translate }}</i>
-                                            </span>
-                                        </ng-template>                          
+                                        <ng-template #elseTemplate>
+                                            <ng-container *ngIf="returnData(item.code); else elseTemplate2">
+                                                <label class="badge badge-pill badge-bg-{{statusUI.backgroundColor}}" [ngStyle]="{'color':statusUI.textColor}">
+                                                    {{returnData(item.code).name}}
+                                                </label>
+                                            </ng-container>
+                                            <ng-template #elseTemplate2>
+                                                <span class="not-found-content popup-content-title">
+                                                    <i>{{ "global_no-infor" | translate }}</i>
+                                                </span>
+                                            </ng-template> 
+                                        </ng-template>
+                                        
+                                                             
                                     </div>
                                 </div>
-                                <div class="row popup-row">
-                                    <div class="col-4">
-                                        <span class="popup-content-title font-weight-bold">{{'global_status' | translate}}</span>:   
-                                    </div>
-                                    <div class="col-8 pl-5">
-                                        <ng-container *ngIf="returnData('status'); else elseTemplate2">
-                                            <label class="{{statusList[returnData('status')].class}}">
-                                                {{statusList[returnData('status')].name}}
-                                            </label>
-                                        </ng-container>
-                                        <ng-template #elseTemplate2>
-                                            <span class="not-found-content popup-content-title">
-                                                <i>{{ "global_no-infor" | translate }}</i>
-                                            </span>
-                                        </ng-template>         
-                                    </div> 
-                                </div>   
                             </div>
                         </perfect-scrollbar>
                     </div>

@@ -20,7 +20,7 @@ import { UpdateComponent } from './update/update.component';
 })
 export class ConfirmationDetailComponent implements OnInit {
 
-  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: true };
+  scrollbarConfig: PerfectScrollbarConfigInterface = {suppressScrollX: false,suppressScrollY: false};
   //pagination
   totalPost: number = 0;
   page: number = 1;
@@ -38,7 +38,9 @@ export class ConfirmationDetailComponent implements OnInit {
   //
   objField:any[] = [];
   header: any[] = [];
-  notShowingFields: string[] = ["id", "updatedat","objectid", 'status'];
+  headerDetail:any[] = [];
+  notShowingFieldHeader: string[] = ["id", "updatedat","objectid", 'status'];
+  notShowingFieldHeaderDetail: string[] = ["id", "updatedat","objectid"];
   dateFormat:string[] = ["statusupdat", "updatedat", "createdat", "certexpdate", "certissueddate", "certexpdate", "certissueddate", "time", "endingdate", "startingdate", "startingdate"]
   //modal
   postDetail:any;
@@ -77,7 +79,7 @@ export class ConfirmationDetailComponent implements OnInit {
 
   getPostByCode(extraCode:string,extraSubCode:string, searchKey:string, page:number){
     this.isShowLoading = true;
-    this.reportConfirmService.getReportConfirm(extraCode,extraSubCode, searchKey, page).subscribe(rs=>{
+    this.reportConfirmService.getReportConfirm(extraCode,extraSubCode, searchKey, page, 0).subscribe(rs=>{
       let result = rs as ApiReturnModel;
       if(result.code == 0){
         this.showDataPost = result.data.content;
@@ -96,6 +98,7 @@ export class ConfirmationDetailComponent implements OnInit {
     this.layerListService.getLayerFields(this.extraCode,this.extraSubCode).subscribe(rs=>{
       let result = rs as ApiReturnModel;
       if(result.code == 0){
+        console.log(result.data);
         this.objField = result.data;
         this.customHeader();
       }else {
@@ -107,10 +110,11 @@ export class ConfirmationDetailComponent implements OnInit {
   }
 
   customHeader(){
-    this.header =  this.objField.filter(e => !this.notShowingFields.includes(e.code.toLowerCase()));
-    this.header.forEach(element => {
+    this.objField.forEach(element => {
       element.code = Basic.lowercaseFirstLetter(element.code);
     });
+    this.header =  this.objField.filter(e => !this.notShowingFieldHeader.includes(e.code.toLowerCase()));
+    this.headerDetail = this.objField.filter(e => !this.notShowingFieldHeaderDetail.includes(e.code.toLowerCase())  );
   }
   customData(){
       for (let i = 0; i < this.showDataPost.length; i++){
@@ -148,6 +152,11 @@ export class ConfirmationDetailComponent implements OnInit {
 
   returnData(row, item){
     let obj = row[item.code];
+    if(Array.isArray(obj)){
+      if(obj.length > 0){
+        return `${obj[0].name} <br/> ${obj[0].name} `
+      }
+    }
     if (obj instanceof Object) {
       return obj.name;
     }
@@ -227,7 +236,7 @@ export class ConfirmationDetailComponent implements OnInit {
   }
 
   openDetail(post:any){
-    this.detailModal.open(post, this.header);
+    this.detailModal.open(post, this.headerDetail);
   }
 
   openEdit(post:any){
