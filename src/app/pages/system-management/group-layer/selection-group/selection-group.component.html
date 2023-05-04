@@ -66,7 +66,8 @@
             <p-table
               [value]="listReorderGroups"
               [scrollable]="true"
-              scrollHeight="400px" class="p-table"
+              scrollHeight="400px"
+              class="p-table"
             >
               <ng-template
                 pTemplate="body"
@@ -125,7 +126,8 @@
               scrollHeight="400px"
               (onRowSelect)="handleSelectRow($event)"
               (onRowUnselect)="handleUnselectRow($event)"
-              [(selection)]="listShowGroup" class="p-table"
+              [(selection)]="listShowGroup"
+              class="p-table"
             >
               <ng-template
                 pTemplate="body"
@@ -137,7 +139,10 @@
                   (click)="onSelect(rowData)"
                   [ngClass]="{ active: selectedGroupId === rowData.id }"
                 >
-                  <td style="width: 2rem; text-align: center">
+                  <td
+                    *ngIf="isActiveByProvinceCode()"
+                    style="width: 2rem; text-align: center"
+                  >
                     <p-tableCheckbox [value]="rowData"></p-tableCheckbox>
                   </td>
                   <td class="row" *ngIf="rowData.isFolder">
@@ -179,7 +184,9 @@
           </ng-container>
         </ng-container>
         <div class="mt-2" *ngIf="totalGroups == 0">
-          <em class="not-found-content">{{ 'global_not-found' | translate }}</em>
+          <em class="not-found-content">{{
+            'global_not-found' | translate
+          }}</em>
         </div>
       </div>
     </div>
