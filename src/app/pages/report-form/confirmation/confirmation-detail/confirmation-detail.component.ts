@@ -98,7 +98,6 @@ export class ConfirmationDetailComponent implements OnInit {
     this.layerListService.getLayerFields(this.extraCode,this.extraSubCode).subscribe(rs=>{
       let result = rs as ApiReturnModel;
       if(result.code == 0){
-        console.log(result.data);
         this.objField = result.data;
         this.customHeader();
       }else {
