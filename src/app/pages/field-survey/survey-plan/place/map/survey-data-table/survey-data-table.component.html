@@ -2,17 +2,17 @@
     <searchbox [id]='searchId' [value]="searchKey" (onSearch)="onKeyUpSearch($event)" (keyup.enter)="submitSearchAttributes()"></searchbox>
 </div>
 <div class="text-right">
+    <span class="text-left">        
+        <em *ngIf="selectedLayer && isSearching" class="not-found-content text-primary">{{'search-widget-loading' | translate}}</em>
+        <em *ngIf="selectedLayer && showingResults.length == 0 && !isSearching" class="not-found-content">{{'global_not-found' | translate}}</em>
+        <em *ngIf="selectedLayer && showingResults.length > 0 && !isSearching" class="success-found-content" 
+            [innerHTML]="'search-widget-results_infor' | translate: {result: allResults}">
+        </em>
+    </span>
     <div *ngIf="isSearching" class="spinner-border spinner-border-sm text-primary"></div>
     <button class="btn btn-primary" [disabled]="!selectedLayer" (click)="submitSearchAttributes()" title="{{'global_search' | translate}}"><em class="mdi mdi-magnify"></em></button>
 </div>
-<div  class="mt-2">
-    <em *ngIf="selectedLayer && isSearching" class="not-found-content text-primary">{{'search-widget-loading' | translate}}</em>
-    <em *ngIf="selectedLayer && showingResults.length == 0 && !isSearching" class="not-found-content">{{'global_not-found' | translate}}</em>
-    <em *ngIf="selectedLayer && showingResults.length > 0 && !isSearching" class="success-found-content" 
-        [innerHTML]="'search-widget-results_infor' | translate: {result: allResults}">
-    </em>
-</div>
-<perfect-scrollbar [config]="scrollbarConfig" style="height: 11.5em;" *ngIf="selectedLayer && showingResults.length > 0">
+<perfect-scrollbar [config]="scrollbarConfig" style="height: 18.5em;" *ngIf="selectedLayer && showingResults.length > 0">
     <div class="table-responsive">
         <table class="table table-hover fixed-width">
             <thead class="table-light header-table-fix">
