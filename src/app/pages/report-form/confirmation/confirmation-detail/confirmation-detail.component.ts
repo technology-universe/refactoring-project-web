@@ -175,7 +175,7 @@ export class ConfirmationDetailComponent implements OnInit {
   accept(post:any){
     let data = {
       ListId: [post.id],
-      Status: 0
+      Status: 1
     }
     this.reportConfirmService.updateListStatusReportConfirm(this.extraCode, this.extraSubCode, data).subscribe(rs=>{
       let result = rs as ApiReturnModel;
@@ -198,7 +198,7 @@ export class ConfirmationDetailComponent implements OnInit {
       });
       let data = {
         ListId: ListId,
-        Status: 0
+        Status: 1
       }
       this.reportConfirmService.updateListStatusReportConfirm(this.extraCode, this.extraSubCode, data).subscribe(rs=>{
         let result = rs as ApiReturnModel;
