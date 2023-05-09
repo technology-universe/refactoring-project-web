@@ -33,6 +33,9 @@ import { APP_BASE_HREF } from "@angular/common";
 export class SidebarComponent implements OnInit {
   @Input() set menu(value: SidebarParent[]) {
     this._showMenuData = value;
+    if (this._showMenuData?.length) {
+      this.configActiveRouterLink();
+    }
   }
   get showMenuData(): SidebarParent[] {
     return this.searchMenuLocal() ?? [];
@@ -92,10 +95,7 @@ export class SidebarComponent implements OnInit {
   ) {
     this.routerService.events.subscribe((val) => {
       if (val instanceof NavigationEnd) {
-        this.activeUrl = this.getMainRouterURL();
-        this.showMenuData.forEach(menu => {
-          menu.isExpand = this.activeUrl.includes(menu.routerLink);
-        });
+        this.configActiveRouterLink();
       }
     });
 
@@ -117,6 +117,14 @@ export class SidebarComponent implements OnInit {
       "non-collapsed",
       TTL.TOKEN
     );
+  }
+
+  configActiveRouterLink() {    
+    this.activeUrl = this.getMainRouterURL();
+    this.showMenuData.forEach(menu => {   
+      const children = menu.child;          
+      menu.isExpand = children.some(child => this.activeRouterLink(child.routerLink, 2));
+    });
   }
 
   getMainRouterURL() {
@@ -738,6 +746,23 @@ export class SidebarComponent implements OnInit {
 
   onReadNotification() {
     this.getNotificationLog();
+  }
+
+  activeRouterLink(routerLink: string, level: number = 1) : boolean {
+    const listPartUrl = this.activeUrl.split('/');
+    if (!listPartUrl?.length) return false;
+    const listValidPartUrl = listPartUrl.filter(partUrl => partUrl.length > 0);
+    if (!listValidPartUrl?.length) return false;
+
+    const listUrl = [];
+    for (let index = 0; index < listValidPartUrl.length; index++) {
+      if (index === level) break;
+      listUrl.push(listValidPartUrl[index]);      
+    }
+    const url = listUrl.join('/');
+    const activeRouterLink = routerLink.startsWith('/') ? routerLink.substring(1) : routerLink.substring(0);
+    const result = url === activeRouterLink;
+    return result;
   }
   //#endregion
 }

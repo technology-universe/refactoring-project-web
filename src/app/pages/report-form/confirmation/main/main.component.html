@@ -7,7 +7,7 @@
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-business_report_template" | translate}}</a></li>
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-enterprise_report" | translate}}</a></li>
                 <li class="breadcrumb-item active">{{'sidebar-menu-form_report_data_confirm' | translate}}</li>
             </ol>
         </nav>
@@ -77,8 +77,8 @@
                                                {{item.name}}
                                             </td>  
                                             <td class="text-center">
-                                                <span *ngIf="item.amount === 0" class="text-danger">{{item.amount}}</span>
-                                                <span *ngIf="item.amount !== 0" class="text-success">{{item.amount}}</span>
+                                                <span *ngIf="item.amount !== 0" class="text-danger">{{item.amount}}</span>
+                                                <span *ngIf="item.amount === 0" class="text-success">{{item.amount}}</span>
                                             </td>  
                                             <td class="text-center" style="max-width: 100px;" height="30">
                                                 <button class="btn btn-action"

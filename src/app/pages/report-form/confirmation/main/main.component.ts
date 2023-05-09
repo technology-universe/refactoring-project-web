@@ -112,7 +112,7 @@ export class MainComponent implements OnInit {
   async getTotalReportByCode(){
     this.isShowLoading = true;
     await this.extraData.forEach(e => {
-      this.reportConfirmService.getReportConfirm(e.code,e.subCode,'',1).subscribe(rs=>{
+      this.reportConfirmService.getReportConfirm(e.code,e.subCode,'',1,0).subscribe(rs=>{
       let result = rs as ApiReturnModel;
       if(result.code == 0){
         e['amount'] = result.data.totalElements;
