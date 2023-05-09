@@ -12,7 +12,7 @@
     <div *ngIf="isSearching" class="spinner-border spinner-border-sm text-primary"></div>
     <button class="btn btn-primary" [disabled]="!selectedLayer" (click)="submitSearchAttributes()" title="{{'global_search' | translate}}"><em class="mdi mdi-magnify"></em></button>
 </div>
-<perfect-scrollbar [config]="scrollbarConfig" style="height: 18.5em;" *ngIf="selectedLayer && showingResults.length > 0">
+<perfect-scrollbar [config]="scrollbarConfig" style="height: 30em;" *ngIf="selectedLayer && showingResults.length > 0">
     <div class="table-responsive">
         <table class="table table-hover fixed-width">
             <thead class="table-light header-table-fix">
