@@ -79,6 +79,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.dropdownData = result.data;
+        this.title = this.dropdownData.find(element => element.code === this.currentValue)?.name ?? this.title;
       }
     })
   }
@@ -96,18 +97,12 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
     for (let item of this.dropdownData) {
       if (item.id === id) data = item;
     }
-    this.onSelect.emit({
-      id: id,
-      data: data
-    })
+    this.onSelect.emit(id);
   }
 
   selectedRow(data) {
     this.title = data.name;
-    this.onSelect.emit({
-      id: data.id,
-      data: data
-    })
+    this.onSelect.emit(data.code);
   }
 
   onKeyUpSearch($event) {
