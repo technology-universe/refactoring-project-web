@@ -59,6 +59,15 @@ export class UserService {
     return this.http.get(url);
   }
 
+  getListUsersByDepartmentId(searchKey:string, departmentId: string){
+    let url = this.systemApiUrl.concat(Constant.SM_USER_GET_LIST_BY_DEPARTMENT_ID).replace("{searchKey}", searchKey);
+    
+    if (departmentId) url = url.replace("{departmentId}", departmentId);
+    else url = url.replace("&departmentId={departmentId}", "");
+
+    return this.http.get(url);
+  }
+
   getListAllUsers(searchKey:string){
     const url = this.systemApiUrl.concat(Constant.SM_USER_GET_LIST).replace("{searchKey}", searchKey).concat('&isAll=true');
     return this.http.get(url);

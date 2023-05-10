@@ -7,15 +7,21 @@ import { BusinessProcessPermissionComponent } from './business-process-permissio
 import { SelectionBaseStepComponent } from './selection-base-step/selection-base-step.component';
 import { ConfigUserComponent } from './config-user/config-user.component';
 import { ConfigModalComponent } from './config-user/config-modal/config-modal.component';
-
+import { DropdownModule } from 'primeng/dropdown';
 
 @NgModule({
-  declarations: [BusinessProcessPermissionComponent, SelectionBaseStepComponent, ConfigUserComponent, ConfigModalComponent],
+  declarations: [
+    BusinessProcessPermissionComponent,
+    SelectionBaseStepComponent,
+    ConfigUserComponent,
+    ConfigModalComponent,
+  ],
   imports: [
     CommonModule,
     BusinessProcessPermissionRoutingModule,
     SharedModule,
-    ReusedModule
-  ]
+    ReusedModule,
+    DropdownModule,
+  ],
 })
-export class BusinessProcessPermissionModule { }
+export class BusinessProcessPermissionModule {}
