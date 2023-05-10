@@ -218,3 +218,19 @@ export class ObjTypeV2Model {
     objClass: string;
     show: string;
 }
+
+export class ESRReportForm {
+    id: string;
+    code: string;
+    name: string;
+    description: string;
+    excelTemplateURL: string;
+    dueDate: string;
+}
+
+export class ESRReportFormFormula {
+    id: string;
+    code: string;
+    formula: string;
+    description: string;
+}

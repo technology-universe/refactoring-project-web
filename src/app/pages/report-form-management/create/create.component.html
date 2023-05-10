@@ -1,0 +1,200 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <button
+        class="btn btn-exit"
+        title="{{ 'global_back' | translate }}"
+        (click)="handleBackToPreviousPage()"
+      >
+        <em class="mdi mdi-keyboard-backspace"></em>
+      </button>
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item" aria-current="page">
+          <a routerLink="/report-form-management">{{
+            'sidebar-menu-report_form_management' | translate
+          }}</a>
+        </li>
+        <li
+          class="breadcrumb-item active"
+          *ngIf="isCreatePage"
+          aria-current="page"
+        >
+          {{ 'global_create' | translate }}
+        </li>
+        <li
+          class="breadcrumb-item active"
+          *ngIf="!isCreatePage"
+          aria-current="page"
+        >
+          {{ 'global_edit' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="detail-page">
+        <div class="title">
+          <span *ngIf="isCreatePage">{{
+            'report_form_management-create_title' | translate
+          }}</span>
+          <span *ngIf="!isCreatePage">{{
+            'report_form_management-update_title' | translate
+          }}</span>
+        </div>
+        <div class="pr-5 pl-5">
+          <perfect-scrollbar
+            class="scrollView"
+            style="height: calc(100vh - 14rem)"
+            [config]="scrollbarConfig"
+          >
+            <form class="popup-content" [formGroup]="form">
+              <div class="row popup-row align-items-center">
+                <div class="col-md-3 col-12 p-1">
+                  <span class="popup-content-title font-weight-bold">{{
+                    'report_form_management-title-code' | translate
+                  }}</span
+                  ><span class="text-danger"> *</span>:
+                </div>
+                <div class="col-md-9 col-12 p-1">
+                  <input
+                    type="text"
+                    formControlName="code"
+                    class="form-control w-100"
+                  />
+                  <div
+                    *ngIf="code.invalid && (code.dirty || code.touched)"
+                    class="error-status"
+                  >
+                    <div *ngIf="code.errors.required">
+                      {{
+                        'report_form_management-title-code-required' | translate
+                      }}
+                    </div>
+                    <div *ngIf="!code.errors.required && code.errors.invalid">
+                      {{ 'validate-code_invalid_codeplus' | translate }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row popup-row align-items-center">
+                <div class="col-md-3 col-12 p-1">
+                  <span class="popup-content-title font-weight-bold">{{
+                    'report_form_management-title-name' | translate
+                  }}</span
+                  ><span class="text-danger"> *</span>:
+                </div>
+                <div class="col-md-9 col-12 p-1">
+                  <input
+                    type="text"
+                    formControlName="name"
+                    class="form-control w-100"
+                  />
+                  <div
+                    *ngIf="name.invalid && (name.dirty || name.touched)"
+                    class="error-status"
+                  >
+                    <div *ngIf="name.errors.required">
+                      {{
+                        'report_form_management-title-name-required' | translate
+                      }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row popup-row align-items-center">
+                <div class="col-md-3 col-12 p-1">
+                  <span class="popup-content-title font-weight-bold">{{
+                    'report_form_management-title-description' | translate
+                  }}</span
+                  >:
+                </div>
+                <div class="col-md-9 col-12 p-1">
+                  <input
+                    type="text"
+                    formControlName="description"
+                    class="form-control w-100"
+                  />
+                </div>
+              </div>
+              <div class="row popup-row align-items-center">
+                <div class="col-md-3 col-12 p-1">
+                  <span class="popup-content-title font-weight-bold">{{
+                    'report_form_management-title-due_date' | translate
+                  }}</span
+                  >:
+                </div>
+                <div class="col-md-9 col-12 p-1">
+                  <input
+                    type="date"
+                    formControlName="dueDate"
+                    class="form-control pt-0 pb-0 w-100"
+                  />
+                </div>
+              </div>
+              <div class="row popup-row align-items-center">
+                <div class="col-md-3 col-12 p-1">
+                  <span class="popup-content-title font-weight-bold">{{
+                    'report_form_management-title-sample' | translate
+                  }}</span
+                  >:
+                </div>
+                <div class="col-md-9 col-12 p-1 row">
+                  <div class="col-11 p-1">
+                    <input
+                      type="text"
+                      formControlName="excelTemplateURL"
+                      class="form-control w-100"
+                      [readOnly]="true"
+                    />
+                  </div>
+                  <div class="col-1">
+                    <button
+                      class="btn btn-icon text-info"
+                      title="{{ 'upload-file-title' | translate }}"
+                      (click)="handleOpenUploadFileModal()"
+                    >
+                      <em class="mdi mdi-upload"></em>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </perfect-scrollbar>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer text-right" style="height: 4rem">
+      <button
+        *ngIf="isCreatePage"
+        class="btn btn-success p-2"
+        [disabled]="form.invalid"
+        (click)="handleSubmit()"
+      >
+        <span class="mdi mdi-content-save"></span>
+        {{ 'global_submit' | translate }}
+      </button>
+      <button
+        *ngIf="!isCreatePage"
+        class="btn btn-warning p-2"
+        [disabled]="form.invalid"
+        (click)="handleSubmit()"
+      >
+        <span class="mdi mdi-check"></span> {{ 'global_update' | translate }}
+      </button>
+      <button
+        class="btn btn-secondary p-2 ml-2"
+        (click)="handleBackToPreviousPage()"
+      >
+        <span class="mdi mdi-cancel"></span> {{ 'global_cancel' | translate }}
+      </button>
+    </div>
+  </div>
+</div>
+<app-file-upload
+  [fileTypeCode]="'ESRReportForm'"
+  (onClick)="handleUploadFile($event)"
+></app-file-upload>

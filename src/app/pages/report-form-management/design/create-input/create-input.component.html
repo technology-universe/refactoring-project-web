@@ -1,0 +1,122 @@
+<ng-template #actionEFormInputModal let-modal>
+  <div class="modal-header bg-white">
+    <h5 class="modal-title">
+      <ng-container *ngIf="isCreateModal">
+        {{
+          'report_form_management-design_create_title' | translate
+        }}</ng-container
+      >
+      <ng-container *ngIf="!isCreateModal">
+        {{
+          'report_form_management-design_update_title' | translate
+        }}</ng-container
+      >
+    </h5>
+    <button
+      type="button"
+      class="close"
+      data-dismiss="modal"
+      aria-label="Close"
+      (click)="handleClose()"
+    >
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body bg-white">
+    <form class="form" [formGroup]="form">
+      <div class="row mb-1 pt-0 pb-0">
+        <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+          >{{ 'report_form_management-replace_code' | translate
+          }}<required-notify></required-notify>:</label
+        >
+        <div class="col-lg-8 col-md-7">
+          <input
+            type="text"
+            [autofocus]
+            class="form-control form-control-lg"
+            id="code"
+            formControlName="code"
+            placeholder="{{
+              'report_form_management-replace_code' | translate
+            }}"
+          />
+          <div *ngIf="code.invalid && code.dirty" class="error-status">
+            <div *ngIf="code.errors.required">
+              {{ 'validate-code_require' | translate }}
+            </div>
+            <div *ngIf="!code.errors.required && code.invalid">
+              {{ 'validate-code_invalid' | translate }}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mb-1 pt-0 pb-0">
+        <label for="dataType" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+          >{{ 'report_form_management-replace_formula' | translate
+          }}<required-notify></required-notify>:</label
+        >
+        <div class="col-lg-8 col-md-7">
+          <input
+            type="text"
+            [autofocus]
+            class="form-control form-control-lg"
+            id="formula"
+            formControlName="formula"
+            placeholder="{{
+              'report_form_management-replace_formula' | translate
+            }}"
+          />
+          <div *ngIf="formula.invalid && formula.dirty" class="error-status">
+            <div *ngIf="formula.errors.required">
+              {{ 'validate-formula_require' | translate }}
+            </div>
+            <div *ngIf="!formula.errors.required && formula.invalid">
+              {{ 'validate-formula_invalid' | translate }}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mb-1 pt-0 pb-0">
+        <label for="minValue" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+          >{{
+            'report_form_management-replace_description' | translate
+          }}:</label
+        >
+        <div class="col-lg-8 col-md-7">
+          <input
+            type="text"
+            class="form-control form-control-lg"
+            id="description"
+            formControlName="description"
+            placeholder="{{
+              'report_form_management-replace_description' | translate
+            }}"
+          />
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer bg-white">
+    <button
+      type="button"
+      *ngIf="isCreateModal"
+      [disabled]="form.invalid"
+      class="btn btn-success mr-2 p-2"
+      (click)="handleSubmit()"
+    >
+      {{ 'global_submit' | translate }}
+    </button>
+    <button
+      type="button"
+      *ngIf="!isCreateModal"
+      [disabled]="form.invalid"
+      class="btn btn-warning mr-2 p-2"
+      (click)="handleSubmit()"
+    >
+      {{ 'global_update' | translate }}
+    </button>
+    <button type="button" class="btn btn-secondary p-2" (click)="handleClose()">
+      {{ 'global_cancel' | translate }}
+    </button>
+  </div>
+</ng-template>
