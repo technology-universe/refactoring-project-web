@@ -1,0 +1,15 @@
+.row.popup-row.align-items-center.p-1 {
+  padding: 0.25rem !important;
+}
+
+.w-100 {
+  width: 100%;
+  overflow: auto;
+}
+
+.btn {
+  &.btn-icon {
+    width: 24px;
+    height: 24px;
+  }
+}

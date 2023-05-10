@@ -48,7 +48,11 @@ export const ConstantReport = {
 
   ESR_GET_REPORT_ASSIGNMENT: 'ESRReportAssignment?reportTemplateCode={reportTemplateCode}',
   ESR_LIST_AGGRE_REPORT: '/ESRReportData/businessReportGeneral?sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}',
-  ESR_LIST_AGGRE_REPORT_DOWNLOAD: 'ESRReportData/exportDocument?sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}&reportTemplateCode={reportTemplateCode}&docType={docType}&businessCodes={businessCodes}'
+  ESR_LIST_AGGRE_REPORT_DOWNLOAD: 'ESRReportData/exportDocument?sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}&reportTemplateCode={reportTemplateCode}&docType={docType}&businessCodes={businessCodes}',
 
-  
+  ESR_REPORT_FORM_GET_LIST_PAGING: 'ESRReportForm/listPaging?sortBy={sortBy}&sortOrder={sortOrder}&pageIndex={pageIndex}&pageSize={pageSize}&searchKey={searchKey}',
+  ESR_REPORT_FORM_CRUD: 'ESRReportForm',
+
+  ESR_REPORT_FORM_FORMULA_GET_LIST_PAGING: 'ESRReportFormFormula/listPaging?sortBy={sortBy}&sortOrder={sortOrder}&pageIndex={pageIndex}&pageSize={pageSize}&searchKey={searchKey}',
+  ESR_REPORT_FORM_FORMULA_CRUD: 'ESRReportFormFormula',
 }

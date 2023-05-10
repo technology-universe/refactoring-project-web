@@ -1,0 +1,202 @@
+import {
+  Component,
+  OnInit,
+  ViewChild,
+  Output,
+  EventEmitter,
+  Input,
+} from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { ToastrService } from 'ngx-toastr';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { TranslateService } from '@ngx-translate/core';
+import { MainService } from '@core/services/main/main.service';
+import { ESRReportFormFormula } from '@app/shared/models/main.model';
+import {
+  NgbModal,
+  ModalDismissReasons,
+  NgbModalRef,
+} from '@ng-bootstrap/ng-bootstrap';
+
+@Component({
+  selector: 'design-input-modal',
+  templateUrl: './create-input.component.html',
+  styleUrls: ['./create-input.component.scss'],
+})
+export class CreateInputComponent implements OnInit {
+  //#region Input, Output
+
+  @ViewChild('actionEFormInputModal') modal: any;
+
+  @Output() onActionSuccess = new EventEmitter<object>();
+  @Input() size: string;
+
+  //#endregion
+
+  //#region Constant
+
+  //#endregion
+
+  //#region Variable
+
+  form: FormGroup;
+  get id() {
+    return this.form.get('id');
+  }
+  get code() {
+    return this.form.get('code');
+  }
+  get formula() {
+    return this.form.get('formula');
+  }
+  get description() {
+    return this.form.get('description');
+  }
+
+  closeResult: string;
+  modalReference: NgbModalRef;
+
+  isCreateModal: boolean = true;
+  actionType: string;
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+
+  //#endregion
+
+  //#region Constructor
+
+  constructor(
+    private _mainService: MainService,
+    private _authService: AuthService,
+    private _modalService: NgbModal,
+    private _toastService: ToastrService,
+    private _translateService: TranslateService
+  ) {
+    if (!this.size) this.size = 'lg';
+    this.form = new FormGroup({
+      id: new FormControl(''),
+      code: new FormControl('', [Validators.required]),
+      formula: new FormControl('', [Validators.required]),
+      description: new FormControl('', []),
+    });
+  }
+
+  //#endregion
+
+  //#region Lifecycle Hook
+
+  ngOnInit(): void {}
+
+  //#endregion
+
+  //#region Data
+
+  create(data: ESRReportFormFormula) {
+    this._mainService.ESRReportFormFormula_Create(data).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this._toastService.success(
+            this._translateService.instant(
+              'report_form_management-design_create_success'
+            )
+          );
+          this.handleClose();
+          this.onActionSuccess.emit();
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastService.error(error.message);
+      }
+    );
+  }
+
+  update(id: string, data: ESRReportFormFormula) {
+    this._mainService.ESRReportFormFormula_Update(id, data).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this._toastService.success(
+            this._translateService.instant(
+              'report_form_management-design_update_success'
+            )
+          );
+          this.handleClose();
+          this.onActionSuccess.emit();
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastService.error(error.message);
+      }
+    );
+  }
+
+  //#endregion
+
+  //#region Event
+
+  handleSubmit() {
+    const data = this.form.value;
+    if (this.isCreateModal) this.create(data);
+    else this.update(this.id.value, data);
+  }
+
+  handleClose() {
+    this.modalReference.close();
+  }
+
+  //#endregion
+
+  //#region Method
+
+  open(data: ESRReportFormFormula, actionType: string) {
+    this.modalReference = this._modalService.open(this.modal, {
+      ariaLabelledBy: 'modal-basic-title',
+      centered: false,
+      size: this.size,
+    });
+    this.modalReference.result.then(
+      (result) => {
+        this.closeResult = `Closed with: ${result}`;
+      },
+      (reason) => {
+        this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
+      }
+    );
+    this.actionType = actionType;
+    this.checkActionType(data);
+  }
+
+  checkActionType(data: ESRReportFormFormula) {
+    if (this.actionType === 'create') {
+      this.isCreateModal = true;
+    } else if (this.actionType === 'update' && data) {
+      this.isCreateModal = false;
+      this.form.setValue({
+        id: data.id,
+        code: data.code,
+        formula: data.formula,
+        description: data.description,
+      });
+    }
+  }
+
+  private getDismissReason(reason: any): string {
+    if (reason === ModalDismissReasons.ESC) {
+      return 'by pressing ESC';
+    } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
+      return 'by clicking on a backdrop';
+    } else {
+      return `with: ${reason}`;
+    }
+  }
+
+  //#endregion
+}

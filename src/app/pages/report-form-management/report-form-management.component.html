@@ -1,0 +1,221 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <span class="page-title-icon bg-primary text-white mr-2"
+        ><em class="mdi mdi-form-textbox mdi-18px"></em
+      ></span>
+      {{ 'sidebar-menu-report_form_management' | translate }}
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            'sidebar-menu-report_form_management' | translate
+          }}</a>
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="card full-height">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-12 pt-0 pb-0">
+          <div class="group-right-items row">
+            <span
+              *ngIf="isShowLoading"
+              class="spinner-border spinner-border-sm text-primary mt-2"
+            ></span>
+            <form class="app-search mr-2">
+              <searchbox
+                [id]="'PBProcStepEFormSearchId'"
+                [value]="searchKey"
+                (onSearch)="handleSearch($event)"
+              ></searchbox>
+            </form>
+            <button class="btn btn-primary" (click)="handleGoToCreatePage()">
+              <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-4">
+        <div class="col-12 text-right">
+          <span class="badge---badge-success"
+            ><strong class="font-8"
+              >{{ 'global_amount' | translate }} : {{ totalData }}</strong
+            ></span
+          >
+        </div>
+
+        <div class="col-12 pt-0 pb-0">
+          <div class="table-responsive">
+            <perfect-scrollbar
+              class="scrollView"
+              [config]="scrollbarConfig"
+              style="height: calc(100vh - 18em)"
+              *ngIf="totalData > 0"
+            >
+              <table class="table table-hover fixed-width">
+                <thead class="table-light text-center">
+                  <tr class="header-table-fix">
+                    <th class="middle-vertical" style="width: 150px">
+                      {{ 'report_form_management-title-code' | translate }}
+                    </th>
+                    <th class="middle-vertical" style="width: 150px">
+                      {{ 'report_form_management-title-name' | translate }}
+                    </th>
+                    <th class="middle-vertical">
+                      {{
+                        'report_form_management-title-description' | translate
+                      }}
+                    </th>
+                    <th class="middle-vertical" style="width: 150px">
+                      {{ 'report_form_management-title-due_date' | translate }}
+                    </th>
+                    <th
+                      class="text-center middle-vertical"
+                      style="width: 200px"
+                    >
+                      {{ 'report_form_management-title-sample' | translate }}
+                    </th>
+                    <th
+                      class="text-center middle-vertical"
+                      style="width: 100px"
+                    >
+                      {{ 'global_action' | translate }}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody *ngIf="totalData > 0" class="text-center">
+                  <tr *ngFor="let data of listData">
+                    <ng-container>
+                      <td *ngIf="data.code">
+                        {{ data.code }}
+                      </td>
+                      <td
+                        *ngIf="!data.code"
+                        class="not-found-content text-center"
+                      >
+                        <em>{{ 'global_no-infor' | translate }}</em>
+                      </td>
+                    </ng-container>
+                    <ng-container>
+                      <td *ngIf="data.name">
+                        {{ data.name }}
+                      </td>
+                      <td
+                        *ngIf="!data.name"
+                        class="not-found-content text-center"
+                      >
+                        <em>{{ 'global_no-infor' | translate }}</em>
+                      </td>
+                    </ng-container>
+                    <ng-container>
+                      <td *ngIf="data.description">{{ data.description }}</td>
+                      <td
+                        *ngIf="!data.description"
+                        class="not-found-content text-center"
+                      >
+                        <em>{{ 'global_no-infor' | translate }}</em>
+                      </td>
+                    </ng-container>
+                    <ng-container>
+                      <td *ngIf="data.dueDate">
+                        {{ data.dueDate | date : 'dd/MM/yyyy' }}
+                      </td>
+                      <td
+                        *ngIf="!data.dueDate"
+                        class="not-found-content text-center"
+                      >
+                        <em>{{ 'global_no-infor' | translate }}</em>
+                      </td>
+                    </ng-container>
+                    <ng-container>
+                      <td
+                        *ngIf="data.excelTemplateURL"
+                        title="{{ data.excelTemplateURL }}"
+                      >
+                        <span class="text-overflow">{{
+                          data.excelTemplateURL
+                        }}</span>
+                        <button
+                          class="btn btn-action"
+                          title="{{ 'global_view_attach_file' | translate }}"
+                          (click)="handleViewAttachFile(data)"
+                        >
+                          <span class="mdi mdi-file text-warning"></span>
+                        </button>
+                      </td>
+                      <td
+                        *ngIf="!data.excelTemplateURL"
+                        class="text-center not-found-content"
+                      >
+                        <em>{{ 'global_no-infor' | translate }}</em>
+                      </td>
+                    </ng-container>
+                    <td class="text-center">
+                      <button
+                        class="btn btn-action"
+                        title="{{
+                          'report_form_management-design' | translate
+                        }}"
+                        (click)="handleGoToDesignReportForm(data)"
+                      >
+                        <span class="mdi mdi-form-textbox text-success"></span>
+                      </button>
+                      <button
+                        class="btn btn-action"
+                        title="{{ 'global_edit' | translate }}"
+                        (click)="handleGoToEditPage(data)"
+                      >
+                        <span class="mdi mdi-pencil text-primary"></span>
+                      </button>
+                      <button
+                        class="btn btn-action"
+                        title="{{ 'global_delete' | translate }}"
+                        (click)="handleOpenDeleteModal(data)"
+                      >
+                        <span class="mdi mdi-delete text-danger"></span>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </perfect-scrollbar>
+            <div class="mt-2" *ngIf="totalData == 0">
+              <em class="not-found-content">{{
+                'global_not-found' | translate
+              }}</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div *ngIf="totalData > 0">
+        <ngb-pagination
+          [(page)]="page"
+          (pageChange)="handleChangePage($event)"
+          [pageSize]="pageSize"
+          [collectionSize]="totalData"
+          [boundaryLinks]="true"
+          [maxSize]="5"
+          [rotate]="true"
+          [ellipses]="false"
+          aria-label="Default pagination"
+          class="pt-3 pagination-rounded d-flex justify-content-end"
+        >
+        </ngb-pagination>
+      </div>
+    </div>
+  </div>
+</div>
+<view-attach-file-modal
+  [title]="'busi-proc-e_form_file_viewer_title'"
+></view-attach-file-modal>
+<confirm-modal
+  (onClick)="handleSubmitDelete($event)"
+  [title]="title"
+  [content]="subTitle"
+  [type]="modalType"
+></confirm-modal>
