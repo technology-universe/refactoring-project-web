@@ -228,7 +228,7 @@ export class UserPermissionService {
     return this.http.get(url);
   }
 
-  getListPagingUserPBPermission(userId: string, baseStepId: string, page: number, sort: string, sortBy:string, searchKey: string) {
+  getListPagingUserPBPermission(userId: string, baseStepId: string, departmentId: string, page: number, sort: string, sortBy:string, searchKey: string) {
     let url = this.pbApiUrl.concat(Constant.GET_LIST_PAGING_BP_PERMISSON)
                                         .replace("{page}", "" + page)
                                         .replace("{sort}", sort)
@@ -238,6 +238,8 @@ export class UserPermissionService {
     else url = url.replace("&userId={userId}", "");
     if (baseStepId) url = url.replace("{baseStepId}", baseStepId);
     else url = url.replace("&baseStepId={baseStepId}", "");
+    if (departmentId) url = url.replace("{departmentId}", departmentId);
+    else url = url.replace("&departmentId={departmentId}", "");
 
     return this.http.get(url);
   }
