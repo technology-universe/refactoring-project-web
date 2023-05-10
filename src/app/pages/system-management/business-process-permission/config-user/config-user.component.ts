@@ -13,6 +13,8 @@ import { ConfigModalComponent } from './config-modal/config-modal.component';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { UsersModel } from '@app/pages/system-management/shared/models/user.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { DepartmentModel } from '@app/shared/models/layerlist.model';
+import { DepartmentService } from '@app/pages/category/shared/services/department.service';
 
 @Component({
   selector: 'config-user',
@@ -25,6 +27,15 @@ export class ConfigUserComponent implements OnInit {
   selectedBaseStep: BaseStepModel = new BaseStepModel;
   selectedUserBPPermission: UserBPPermissionModel[] = [];
   totalUserBPPermissions: number = 0;
+
+  listDepartment: DepartmentModel[] = [];
+  selectedDepartment: DepartmentModel = {
+    id: '',
+    code: '',
+    name: 'Tất cả',
+    parentId: '',
+    show: '1'
+  };
   
   defaultRoles: string[] = Constant.DEFAULT_ROLES;
   listBaseStep: BaseStepModel[] = [];
@@ -48,9 +59,24 @@ export class ConfigUserComponent implements OnInit {
   sortBy: string = "createdAt";
 
   constructor(private userPermissionService: UserPermissionService, private authService: AuthService, public activatedRoute: ActivatedRoute, public toast: ToastrService, 
-    public translate: TranslateService, private bpService: BPService) { }
+    public translate: TranslateService, private bpService: BPService, private departmentService: DepartmentService) { }
 
   ngOnInit(): void {
+    this.getListDepartment();
+  }
+
+  getListDepartment(){
+    this.departmentService.getList("").subscribe(rs => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listDepartment = result.data as DepartmentModel[];
+          this.listDepartment.unshift(this.selectedDepartment);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.message);
+      })
   }
 
   subscribeFromSelectionBaseStep(bs: BaseStepModel) {
@@ -58,12 +84,12 @@ export class ConfigUserComponent implements OnInit {
     this.selectedBaseStep = bs;
     this.page = 1;
     this.searchKey = "";
-    this.loadData("", this.selectedBaseStep.id, this.page, this.sort, this.sortBy, this.searchKey);
+    this.loadData("", this.selectedBaseStep.id, this.selectedDepartment.id, this.page, this.sort, this.sortBy, this.searchKey);
   }
 
-  loadData(userId: string, baseStepId: string, page: number, sort: string, sortBy:string, searchKey: string){
+  loadData(userId: string, baseStepId: string, departmentId: string, page: number, sort: string, sortBy:string, searchKey: string){
     this.isShowLoading = true;
-    this.userPermissionService.getListPagingUserPBPermission(userId, baseStepId, page, sort, sortBy, searchKey).subscribe(rs => {
+    this.userPermissionService.getListPagingUserPBPermission(userId, baseStepId, departmentId, page, sort, sortBy, searchKey).subscribe(rs => {
       let result = rs as ApiReturnModel;
       this.isShowLoading = false;
       if (result.code == 0) {
@@ -81,13 +107,13 @@ export class ConfigUserComponent implements OnInit {
 
   changePage($event) {
     this.page = $event as number;
-    this.loadData("", this.selectedBaseStep.id, this.page, this.sort, this.sortBy, this.searchKey);
+    this.loadData("", this.selectedBaseStep.id, this.selectedDepartment.id, this.page, this.sort, this.sortBy, this.searchKey);
   }
 
   search($event){
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData("", this.selectedBaseStep.id, this.page, this.sort, this.sortBy, this.searchKey);
+    this.loadData("", this.selectedBaseStep.id, this.selectedDepartment.id, this.page, this.sort, this.sortBy, this.searchKey);
   }
 
   
@@ -133,7 +159,7 @@ export class ConfigUserComponent implements OnInit {
           this._actionModal.close();
           this.isShowLoading = false;
         }
-        this.loadData("", this.selectedBaseStep.id, this.page, this.sort, this.sortBy, this.searchKey);
+        this.loadData("", this.selectedBaseStep.id, this.selectedDepartment.id, this.page, this.sort, this.sortBy, this.searchKey);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -150,7 +176,7 @@ export class ConfigUserComponent implements OnInit {
       if (result.code == 0) {
         this.toast.success(this.translate.instant("busi-proc-permission-delete-success"));
         this._deleteModal.close();
-        this.loadData("", this.selectedBaseStep.id, this.page, this.sort, this.sortBy, this.searchKey);
+        this.loadData("", this.selectedBaseStep.id, this.selectedDepartment.id, this.page, this.sort, this.sortBy, this.searchKey);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -159,4 +185,7 @@ export class ConfigUserComponent implements OnInit {
     })
   }
 
+  handleChangeDepartment() {
+    this.loadData("", this.selectedBaseStep.id, this.selectedDepartment.id, this.page, this.sort, this.sortBy, this.searchKey);
+  }
 }
