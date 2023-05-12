@@ -37,6 +37,7 @@ export const environment = {
     IOS_URL:
       'https://demo-digitalization.vnptit.vn/appdownload/doit/DOIT_BDG.plist',
   },
+  BACKUP_NAME: 'DOIT_BD',
   GEOSERVER_WORK_SPACE_NAME: 'DOIT_DEV',
   GEOSERVER_URL: hostNameOrigin + '/geoserver/',
   MAPPROXY_URL: hostNameOrigin + '/mapproxy/',
